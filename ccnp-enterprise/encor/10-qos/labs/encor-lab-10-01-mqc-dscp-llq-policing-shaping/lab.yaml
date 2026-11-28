@@ -1,0 +1,23 @@
+id: encor-lab-10-01-mqc-dscp-llq-policing-shaping
+title: MQC Classification and DSCP Marking, Hierarchical LLQ Shaping and Policing
+track: ccnp-encor
+module: 10-qos
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Architecture - Interpret wired QoS configurations (QoS components, QoS policy)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: A branch Catalyst 8000V marks traffic with DSCP at the LAN edge and shapes its WAN egress to 50 Mbps with a child LLQ/CBWFQ/WRED policy, while the provider router polices the same contract.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R1.cfg, role: "Branch CE - marking and HQoS"}
+  - {name: ISP1, type: isp, image: "Catalyst 8000V 17.x", config: configs/final/ISP1.cfg, role: "Provider PE - 50 Mbps policer"}
+  - {name: PC1, type: workstation, image: "Linux + iperf3", role: "Data user 10.1.10.11/24"}
+  - {name: PHONE1, type: workstation, image: "Linux + iperf3", role: "Voice segment 10.1.20.11/24"}
+  - {name: SRV1, type: server, image: "Linux + iperf3", role: "HQ server 10.0.100.10/24"}
+links:
+  - {a: "R1:Gi1", b: "ISP1:Gi1", subnet: "10.255.1.0/30", note: "R1 out PM-WAN-SHAPE-50M; ISP1 in PM-POLICE-50M"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.1.10.0/24", note: "input PM-MARK-DATA"}
+  - {a: "R1:Gi3", b: "PHONE1:eth0", subnet: "10.1.20.0/24", note: "input PM-MARK-VOICE"}
+  - {a: "ISP1:Gi2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
