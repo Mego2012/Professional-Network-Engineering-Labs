@@ -1,0 +1,38 @@
+id: win-lab-03-03-nps-8021x-radius
+title: NPS as RADIUS for Cisco 802.1X and Device Administration
+track: windows-server
+module: 03-network-services/03-nps-radius-and-remote-access
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: Windows Server networking - remote access and NPS (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement Network Policy Server (NPS)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, eve-ng, gns3, physical]
+validation_status: static-review
+summary: >-
+  SRV-NPS01 authenticates wired 802.1X (PEAP-MSCHAPv2) for SW1 with dynamic VLAN 10 assignment and guest VLAN 30
+  fallback, and authorizes switch SSH logins at privilege 15 for an AD admin group.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, Enterprise Root CA, 10.0.100.10"}
+  - name: SRV-NPS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "NPS RADIUS server, 10.0.100.30"
+    config: scripts/Install-NpsLab.ps1
+  - name: SW1
+    type: multilayer-switch
+    image: "Catalyst 9200/3650 IOS-XE 17.x, 3560-CX IOS 15.2, or Cat9000v"
+    role: "802.1X authenticator, SVIs 10/30/100, DHCP pools"
+    config: configs/final/SW1.cfg
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "802.1X supplicant, VLAN 10 after authentication"
+    config: scripts/Set-Lab8021xClient.ps1
+  - {name: GUEST01, type: workstation, image: "VPCS or any OS without supplicant", role: "Guest VLAN 30 fallback"}
+links:
+  - {a: "SW1:GigabitEthernet1/0/24", b: "SRV-NPS01:Ethernet", subnet: "10.0.100.0/24", note: "via hypervisor external vSwitch LAB-EXT, also DC01"}
+  - {a: "SW1:GigabitEthernet1/0/24", b: "DC01:Ethernet", subnet: "10.0.100.0/24", note: "same external vSwitch segment"}
+  - {a: "SW1:GigabitEthernet1/0/1", b: "CL01:Ethernet", subnet: "10.0.10.0/24", note: "802.1X, dynamic VLAN 10"}
+  - {a: "SW1:GigabitEthernet1/0/2", b: "GUEST01:eth0", subnet: "10.0.30.0/24", note: "no supplicant, guest VLAN 30"}

@@ -173,18 +173,18 @@ Virtual Link OSPF_VL0 to router 10.0.0.2 is up
 ```text
 R1# show ip route ospf | begin Gateway
       10.0.0.0/8 is variably subnetted, 14 subnets, 4 masks
-O        10.0.0.2/32 [110/100] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
-O IA     10.0.0.3/32 [110/200] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
-O IA     10.0.0.4/32 [110/300] via 10.255.12.2, 00:02:01, GigabitEthernet0/0
-O        10.0.0.5/32 [110/100] via 10.255.15.5, 00:04:10, GigabitEthernet0/1
+O        10.0.0.2/32 [110/112] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
+O IA     10.0.0.3/32 [110/212] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
+O IA     10.0.0.4/32 [110/312] via 10.255.12.2, 00:02:01, GigabitEthernet0/0
+O        10.0.0.5/32 [110/112] via 10.255.15.5, 00:04:10, GigabitEthernet0/1
 O        10.0.50.0/24 [110/200] via 10.255.15.5, 00:04:10, GigabitEthernet0/1
 O IA     10.1.1.0/24 [110/200] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
-O IA     10.2.0.0/22 [110/400] via 10.255.12.2, 00:02:01, GigabitEthernet0/0
+O IA     10.2.0.0/22 [110/312] via 10.255.12.2, 00:02:01, GigabitEthernet0/0
 O IA     10.255.23.0/30 [110/200] via 10.255.12.2, 00:04:10, GigabitEthernet0/0
 O IA     10.255.34.0/30 [110/300] via 10.255.12.2, 00:02:01, GigabitEthernet0/0
 ```
 
-With `auto-cost reference-bandwidth 100000` each GigabitEthernet hop costs 100. 10.2.99.0/24 is absent, as required.
+With `auto-cost reference-bandwidth 100000` each GigabitEthernet hop costs 100 and each loopback 12. 10.2.99.0/24 is absent, as required.
 
 ## 11. Troubleshooting Scenarios
 

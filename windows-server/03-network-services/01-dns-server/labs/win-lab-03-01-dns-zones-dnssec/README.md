@@ -262,9 +262,9 @@ DNSSEC DNSKEY present         Pass   2 DNSKEY records
 - *Root cause:* refresh window shorter than the DHCP lease/registration refresh (clients re-register every 24 h by default).
 - *Fix:* restore 4-day/4-day (or 7/7) intervals; on CL01 run `ipconfig /registerdns`.
 
-**Fault D — DNSSEC validation failure after deleting the trust anchor**
+**Fault D — DNSSEC validation failure caused by a stale trust anchor**
 
-- *Break it:* `Remove-DnsServerTrustAnchor -Name corp.example.com -Force` is safe, but instead *re-sign* the zone with new keys (`Invoke-DnsServerZoneUnsign -ZoneName corp.example.com -Force` then `Invoke-DnsServerZoneSign ... -SignWithDefault -Force`) while a manually added old anchor remains on a second DC.
+- *Break it:* export the current DNSKEY with `Get-DnsServerResourceRecord -ZoneName corp.example.com -RRType DnsKey`, then unsign and re-sign the zone (`Invoke-DnsServerZoneUnsign -ZoneName corp.example.com -Force`; `Invoke-DnsServerZoneSign -ZoneName corp.example.com -SignWithDefault -Force`) and manually re-add the *old* key as a trust anchor with `Add-DnsServerTrustAnchor`.
 - *Symptoms:* clients with the NRPT rule get *"Unsecured DNS packet"* / resolution failure for `*.corp.example.com`; clients without NRPT still work.
 - *Diagnose:* `Get-DnsServerTrustAnchor -Name corp.example.com` (key tag does not match `Get-DnsServerSigningKey`), `Resolve-DnsName -DnssecOk` shows no AD flag.
 - *Fix:* remove stale anchors and let the Key Master redistribute (`Set-DnsServerDnsSecZoneSetting -ZoneName corp.example.com -DistributeTrustAnchor DnsKey`).

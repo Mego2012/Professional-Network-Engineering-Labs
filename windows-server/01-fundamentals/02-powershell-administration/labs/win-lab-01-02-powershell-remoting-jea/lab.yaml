@@ -1,0 +1,40 @@
+id: win-lab-01-02-powershell-remoting-jea
+title: PowerShell Remoting, JEA HelpDesk Endpoint and Audit Logging
+track: windows-server
+module: 01-fundamentals/02-powershell-administration
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Manage Windows Servers and workloads in a hybrid environment - PowerShell remoting and JEA (confirm on learn.microsoft.com)"
+  - "AZ-802: Secure Windows Server on-premises and hybrid infrastructures - restrict administrative access"
+  - "Legacy MCSA 70-740/70-742: remote management, JEA (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Fan-out inventory with Invoke-Command, a constrained HelpDesk JEA endpoint on SRV01 running as a virtual
+  account with transcripts, and script block / module logging in corp.example.com.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 (Desktop Experience or Core) - DC of corp.example.com from win-lab-02-01"
+    role: "Domain controller and DNS, 10.0.100.10"
+    config: scripts/New-HelpDeskTestAccount.ps1
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, domain member"
+    role: "JEA target, 10.0.100.20"
+    config: scripts/Install-HelpDeskJeaEndpoint.ps1
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience, domain member"
+    role: "Admin host, 10.0.100.40"
+    config: scripts/Get-LabServerInventory.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

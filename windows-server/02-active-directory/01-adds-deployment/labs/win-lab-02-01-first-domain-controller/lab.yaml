@@ -1,0 +1,33 @@
+id: win-lab-02-01-first-domain-controller
+title: First Forest and Additional Domain Controller with PowerShell
+track: windows-server
+module: 02-active-directory/01-adds-deployment
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS in on-premises and cloud environments - deploy and manage domain controllers (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Install and configure AD DS - install and configure domain controllers (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Promote DC01 as the first DC of corp.example.com (NetBIOS CORP) with integrated DNS, add DC02 as a second
+  GC/DNS domain controller, verify DC locator records, replication and SYSVOL, and repair DNS and time faults.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard (Desktop Experience or Core)"
+    role: "First DC, forest root, DNS, GC, all FSMO roles - 10.0.100.10"
+    config: scripts/Install-LabForest.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Standard (Server Core recommended)"
+    role: "Additional DC, DNS, GC - 10.0.100.11"
+    config: scripts/Install-LabAdditionalDomainController.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
