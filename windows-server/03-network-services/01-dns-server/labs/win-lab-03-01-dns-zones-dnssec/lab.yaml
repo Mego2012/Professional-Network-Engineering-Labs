@@ -1,0 +1,39 @@
+id: win-lab-03-01-dns-zones-dnssec
+title: DNS Zones, Secure Transfers, Conditional Forwarding and DNSSEC
+track: windows-server
+module: 03-network-services/01-dns-server
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802: Windows Server networking - implement and manage DNS (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement DNS; implement advanced DNS solutions"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  DC01 hosts AD-integrated corp.example.com (signed with DNSSEC, aging enabled, DNS policy) and a file-backed
+  lab.example.net transferred to workgroup server SRV-DNS01, which also simulates partner.example.org.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Forest root DC, AD-integrated DNS, DNSSEC Key Master, 10.0.100.10"
+    config: scripts/Initialize-DnsLabPrimary.ps1
+  - name: SRV-DNS01
+    type: server
+    image: "Windows Server 2022/2025 (Server Core)"
+    role: "Workgroup DNS: secondary lab.example.net, primary partner.example.org, 10.0.100.12"
+    config: scripts/Initialize-DnsLabSecondary.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client in policy subnet 10.0.100.48/28, 10.0.100.50"
+    config: scripts/Test-DnsLab.ps1
+  - name: LAB-PRIVATE
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "VLAN 100 access, 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
