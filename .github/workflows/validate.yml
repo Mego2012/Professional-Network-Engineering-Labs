@@ -20,24 +20,34 @@ jobs:
       - name: Install validator dependencies
         run: pip install -r tools/requirements.txt
       - name: Lab, module, ticket and project structure
+        if: success() || failure()
         run: python3 tools/validate_structure.py
       - name: Internal Markdown links and anchors
+        if: success() || failure()
         run: python3 tools/check_links.py
       - name: Secret scan
+        if: success() || failure()
         run: python3 tools/check_secrets.py
       - name: Cisco configuration static lint
+        if: success() || failure()
         run: python3 tools/lint_configs.py
       - name: YAML lint
+        if: success() || failure()
         run: yamllint -s -c .yamllint .
       - name: JSON parse
+        if: success() || failure()
         run: python3 tools/check_json.py
       - name: Python byte-compile
+        if: success() || failure()
         run: python3 -m compileall -q .
       - name: Python lint (ruff)
+        if: success() || failure()
         run: ruff check .
       - name: Generated indexes are current
+        if: success() || failure()
         run: python3 tools/build_indexes.py --check
       - name: Python unit tests
+        if: success() || failure()
         run: python3 -m pytest -q automation tools
 
   powershell:
