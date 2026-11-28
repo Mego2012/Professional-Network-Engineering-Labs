@@ -1,0 +1,29 @@
+id: ccna-lab-03-01-mac-learning-port-security
+title: MAC Learning, Interface Counters and Port Security
+track: ccna
+module: 03-ethernet-and-switching
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.4 Identify interface and cable issues (collisions, errors, mismatch duplex and/or speed)"
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts (MAC learning and aging, frame switching, flooding, MAC table)"
+  - "CCNA 200-301 v1.1: 5.7 Configure and verify Layer 2 security features (port security)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two switches and four hosts are used to observe MAC learning, flooding and aging, read interface counters and secure access ports with port security.
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch with port security"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Second access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff PC, sticky max 1"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Engineer PC with VMs, max 2 restrict"}
+  - {name: PRN1, type: workstation, image: "VPCS / PT Printer", role: "Printer, configured secure MAC"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Host behind SW2"}
+  - {name: ROGUE, type: workstation, image: "VPCS / PT PC", role: "Unauthorised device used for violation tests"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", subnet: "192.168.30.0/24", note: "Uplink, access VLAN 1"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW1:Gi0/3", b: "PRN1:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW2:Gi0/1", b: "PC3:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW2:Gi0/2", b: "ROGUE:eth0", subnet: "192.168.30.0/24", note: "Moved to SW1 Gi0/1 during Fault A"}

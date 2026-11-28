@@ -1,0 +1,27 @@
+id: ccna-lab-02-01-encapsulation-analysis
+title: Encapsulation and Packet Walk Analysis across a Routed Path
+track: ccna
+module: 02-osi-and-tcpip-models
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.5 Compare TCP to UDP"
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts (MAC learning, frame switching)"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two routers and two switches connect a client and a web server; learners observe ARP, MAC rewrite, TTL and TCP behaviour and map each to an OSI layer.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg}
+  - {name: PC1, type: workstation, image: "Linux container (Alpine/Ubuntu) / PT PC", role: "Client 192.168.10.11"}
+  - {name: SRV1, type: server, image: "Linux container with python3 / PT Server-PT", role: "Web server 192.168.20.10"}
+links:
+  - {a: "PC1:eth0", b: "SW1:Gi0/1", subnet: "192.168.10.0/24"}
+  - {a: "SW1:Gi0/0", b: "R1:Gi0/0", subnet: "192.168.10.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.0.0/30"}
+  - {a: "R2:Gi0/0", b: "SW2:Gi0/0", subnet: "192.168.20.0/24"}
+  - {a: "SW2:Gi0/1", b: "SRV1:eth0", subnet: "192.168.20.0/24"}
