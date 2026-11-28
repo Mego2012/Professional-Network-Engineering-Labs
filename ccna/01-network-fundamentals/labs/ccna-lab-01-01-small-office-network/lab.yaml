@@ -1,0 +1,26 @@
+id: ccna-lab-01-01-small-office-network
+title: Small Office Network with CDP and LLDP Verification
+track: ccna
+module: 01-network-fundamentals
+difficulty: beginner
+estimated_time_minutes: 60
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for client OS"
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+  - "CCNA 200-301 v1.1: 2.8 Describe network device management access (console, SSH)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: One router, one switch and two PCs form a small office LAN with an upstream ISP router; basic hardening, SSH, CDP and LLDP are verified.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Office gateway"}
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Office access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff PC"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Staff PC"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "192.168.1.0/24"}
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "CDP disabled, LLDP enabled"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.1.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "192.168.1.0/24"}
