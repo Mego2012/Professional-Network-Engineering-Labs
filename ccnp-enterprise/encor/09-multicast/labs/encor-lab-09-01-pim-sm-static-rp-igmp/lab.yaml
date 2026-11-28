@@ -1,0 +1,26 @@
+id: encor-lab-09-01-pim-sm-static-rp-igmp
+title: PIM Sparse Mode with a Static RP, IGMP, RPF and SSM
+track: ccnp-encor
+module: 09-multicast
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: IP Services - Describe multicast protocols such as RPF check, PIM SM, IGMP v2/v3, SSM, bidir and MSDP"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: Four IOSv routers run PIM-SM with static RP 10.0.0.2; a receiver joins 239.1.1.1 (shared tree then SPT chosen by RPF over ECMP) and 232.1.1.1 via SSM with IGMPv3.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "First-hop router"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Rendezvous point"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Last-hop router, IGMPv3"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Alternate transit (SPT path)"}
+  - {name: SRC, type: server, image: "IOSv 15.9(3)M", config: configs/final/SRC.cfg, role: "Multicast source 10.0.100.10"}
+  - {name: RCV, type: workstation, image: "IOSv 15.9(3)M", config: configs/final/RCV.cfg, role: "Multicast receiver 10.0.10.10"}
+links:
+  - {a: "SRC:Gi0/0", b: "R1:Gi0/0", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.2.0/30"}
+  - {a: "R1:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.3.0/30"}
+  - {a: "R4:Gi0/2", b: "R3:Gi0/2", subnet: "10.255.4.0/30"}
+  - {a: "R3:Gi0/0", b: "RCV:Gi0/0", subnet: "10.0.10.0/24"}

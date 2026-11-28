@@ -1,0 +1,17 @@
+# Device report — {{ inventory_hostname }}
+
+| Field | Value |
+|---|---|
+| Hostname | {{ ansible_net_hostname | default('n/a') }} |
+| Model | {{ ansible_net_model | default('n/a') }} |
+| Software | {{ ansible_net_version | default('n/a') }} |
+| Serial | {{ ansible_net_serialnum | default('n/a') }} |
+| Image | {{ ansible_net_image | default('n/a') }} |
+
+## L3 interfaces
+
+| Interface | IPv4 |
+|---|---|
+{% for intf in ansible_network_resources.l3_interfaces | default([]) %}
+| {{ intf.name }} | {{ (intf.ipv4 | default([]) | map(attribute='address') | list | join(', ')) or '-' }} |
+{% endfor %}

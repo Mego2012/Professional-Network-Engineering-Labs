@@ -1,0 +1,29 @@
+id: encor-lab-01-01-mst-etherchannel-stp-guards
+title: MST, LACP EtherChannel and STP Protection Design
+track: ccnp-encor
+module: 01-advanced-layer2-switching
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 2 - Troubleshoot static and dynamic EtherChannels"
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 2 - Configure and verify RSTP and MST and STP enhancements (root guard, BPDU guard)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two distribution and two access IOSvL2 switches run MST region CAMPUS with two load-shared instances, an LACP Port-channel, root guard, loop guard and BPDU guard.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Root MSTI 0 and 1"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW2.cfg, role: "Root MSTI 2"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW2.cfg}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 USERS 10.0.10.11/24"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "VLAN 30 GUEST 10.0.30.12/24"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 LACP member, trunk native 999"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 LACP member, trunk native 999"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "trunk, root guard on DSW1"}
+  - {a: "DSW1:Gi0/3", b: "ASW2:Gi0/0", note: "trunk, root guard on DSW1"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/1", note: "trunk, root guard on DSW2"}
+  - {a: "DSW2:Gi0/3", b: "ASW2:Gi0/1", note: "trunk, root guard on DSW2"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi1/0", b: "PC2:eth0", subnet: "10.0.30.0/24"}

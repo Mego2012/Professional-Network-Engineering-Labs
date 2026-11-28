@@ -1,0 +1,41 @@
+id: ccna-lab-14-01-l2-security-device-hardening
+title: "Layer 2 security (port security, DHCP snooping, DAI) and device hardening"
+track: ccna
+module: 14-network-security-fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.3 Configure and verify device access control using local passwords"
+  - "CCNA 200-301 v1.1: 5.4 Describe security password policies elements"
+  - "CCNA 200-301 v1.1: 5.7 Configure and verify Layer 2 security features"
+  - "CCNA 200-301 v1.1: 5.8 Compare authentication, authorization, and accounting concepts"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  An access switch protects the user VLAN with port security, DHCP snooping (blocking a
+  rogue server) and DAI; the router and switch are hardened with SSH v2, AAA local
+  authentication, login block-for, local lockout and a minimum password length.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9 / ISR4331 (Packet Tracer)"
+    config: configs/final/R1.cfg
+    role: "Gateway VLAN 10/99, DHCP server"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)"
+    config: configs/final/SW1.cfg
+    role: "Access switch with L2 security"
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "DHCP client VLAN 10"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "DHCP client VLAN 10"}
+  - {name: ROGUE, type: server, image: "Linux dnsmasq / PT Server DHCP", role: "Rogue DHCP server (attack simulation)"}
+  - {name: PRINTER1, type: workstation, image: "VPCS / PT Printer", role: "Static 10.0.10.50"}
+  - {name: PC-ADMIN, type: workstation, image: "VPCS / PT PC", role: "Static 10.0.99.10, VLAN 99"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99 native 999; trusted for snooping and DAI"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/3", b: "ROGUE:eth0", subnet: "10.0.10.0/24", note: "Untrusted"}
+  - {a: "SW1:Gi1/0", b: "PRINTER1:eth0", subnet: "10.0.10.0/24", note: "Static IP, ARP ACL"}
+  - {a: "SW1:Gi1/1", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24"}

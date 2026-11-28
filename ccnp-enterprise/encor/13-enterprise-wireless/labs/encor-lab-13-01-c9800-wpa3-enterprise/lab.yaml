@@ -1,0 +1,26 @@
+id: encor-lab-13-01-c9800-wpa3-enterprise
+title: Catalyst 9800 WPA3-Enterprise and Guest WLANs with Switch Integration
+track: ccnp-encor
+module: 13-enterprise-wireless
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "Supplementary — removed from ENCOR 350-401 v1.2 (was v1.1 objectives 1.3, 3.3, 5.4)"
+scope: supplementary
+platforms: [cml, eve-ng, physical]
+validation_status: static-review
+summary: >-
+  A Catalyst 9800-CL connected by an 802.1Q trunk to a distribution switch serves a WPA3-Enterprise SSID
+  (802.1X to RADIUS, PMF mandatory, VLAN 10) and a WPA3/WPA2 transition PSK guest SSID (VLAN 30) through
+  policy and site tags. The switch provides SVIs, DHCP with option 43 and a guest ACL. Client tests need a physical AP.
+nodes:
+  - {name: WLC1, type: wlc, image: "Catalyst 9800-CL 17.9+", config: configs/final/WLC1.cfg, role: "Wireless LAN controller"}
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Distribution, gateways, DHCP"}
+  - {name: SRV-RAD1, type: server, image: "Ubuntu 22.04 + FreeRADIUS 3, or Windows Server NPS", role: "RADIUS 10.0.100.20"}
+  - {name: AP1, type: access-point, image: "Catalyst 9100-series AP (physical, optional)", role: "Local mode AP, MAC 0000.5e00.5301"}
+  - {name: ADMIN-PC, type: workstation, image: "Linux/Windows VM", role: "10.0.99.50 management"}
+links:
+  - {a: "WLC1:Gi2", b: "DSW1:Gi0/0", note: "802.1Q trunk 10,30,99 native 999"}
+  - {a: "DSW1:Gi0/1", b: "AP1:Gi0", subnet: "10.0.99.0/24", note: "access VLAN 99"}
+  - {a: "DSW1:Gi0/2", b: "SRV-RAD1:eth0", subnet: "10.0.100.0/24"}
+  - {a: "DSW1:Gi0/3", b: "ADMIN-PC:eth0", subnet: "10.0.99.0/24"}

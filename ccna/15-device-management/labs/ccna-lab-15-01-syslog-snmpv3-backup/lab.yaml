@@ -1,0 +1,43 @@
+id: ccna-lab-15-01-syslog-snmpv3-backup
+title: "Management plane baseline: syslog, SNMPv3, NTP, CDP/LLDP and configuration backup"
+track: ccna
+module: 15-device-management
+difficulty: intermediate
+estimated_time_minutes: 100
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP operating in a client and server mode"
+  - "CCNA 200-301 v1.1: 4.4 Explain the function of SNMP in network operations"
+  - "CCNA 200-301 v1.1: 4.5 Describe the use of syslog features including facilities and levels"
+  - "CCNA 200-301 v1.1: 4.9 Describe the capabilities and functions of TFTP/FTP in the network"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two routers and a switch share management VLAN 99 with a Linux NMS server. R1 is the
+  authenticated NTP source; all devices log to syslog, expose SNMPv3 authPriv to the NMS
+  only, run CDP and LLDP, and archive their configuration to TFTP on every save.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9 / ISR4331 (Packet Tracer)"
+    config: configs/final/R1.cfg
+    role: "NTP master stratum 4, edge port with CDP/LLDP disabled"
+  - name: R2
+    type: router
+    image: "IOSv 15.9 / ISR4331 (Packet Tracer)"
+    config: configs/final/R2.cfg
+    role: "NTP client"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)"
+    config: configs/final/SW1.cfg
+    role: "Management switch, NTP client"
+  - name: SRV1
+    type: server
+    image: "Ubuntu 22.04 (rsyslog, snmptrapd + net-snmp, tftpd-hpa, openssh) / PT Server"
+    role: "Syslog, SNMP manager, TFTP/SCP backup 10.0.99.100"
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.99.0/24"}
+  - {a: "SRV1:eth0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24"}

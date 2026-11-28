@@ -1,0 +1,41 @@
+id: ccna-lab-13-01-standard-extended-ipv6-acls
+title: "Standard, extended, named and IPv6 ACLs with correct placement"
+track: ccna
+module: 13-access-control-lists
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.6 Configure and verify access control lists"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two dual-stack routers protect a server LAN and a management LAN using a standard
+  numbered VTY ACL, an extended numbered user ACL, an extended named guest ACL, a
+  standard named ACL near the destination and an IPv6 traffic filter.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9 / ISR4331 (Packet Tracer)"
+    config: configs/final/R1.cfg
+    role: "Gateway for USERS, GUEST and MGMT"
+  - name: R2
+    type: router
+    image: "IOSv 15.9 / ISR4331 (Packet Tracer)"
+    config: configs/final/R2.cfg
+    role: "Gateway for SERVERS"
+  - {name: PC-USER, type: workstation, image: "VPCS / PT PC", role: "10.0.10.10"}
+  - {name: PC-GUEST, type: workstation, image: "VPCS / PT PC", role: "10.0.30.10"}
+  - {name: PC-ADMIN, type: workstation, image: "VPCS / PT PC", role: "10.0.99.10"}
+  - {name: SRV-WEB, type: server, image: "Linux / PT Server", role: "HTTP/HTTPS 10.0.100.10"}
+  - {name: SRV-DNS, type: server, image: "Linux / PT Server", role: "DNS 10.0.100.11"}
+  - {name: SW-SRV, type: switch, image: "IOSvL2 (unmanaged use) / PT 2960", role: "Server LAN switch, default config"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30, 2001:db8:ffff:12::/64"}
+  - {a: "R1:Gi0/1", b: "PC-USER:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/2", b: "PC-GUEST:eth0", subnet: "10.0.30.0/24, 2001:db8:0:30::/64"}
+  - {a: "R1:Gi0/3", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24, 2001:db8:0:99::/64"}
+  - {a: "R2:Gi0/1", b: "SW-SRV:Gi0/0", subnet: "10.0.100.0/24, 2001:db8:0:100::/64"}
+  - {a: "SW-SRV:Gi0/1", b: "SRV-WEB:eth0", subnet: "10.0.100.0/24"}
+  - {a: "SW-SRV:Gi0/2", b: "SRV-DNS:eth0", subnet: "10.0.100.0/24"}

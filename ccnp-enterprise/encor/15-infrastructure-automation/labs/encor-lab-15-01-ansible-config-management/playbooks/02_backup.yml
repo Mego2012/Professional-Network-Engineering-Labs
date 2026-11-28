@@ -1,0 +1,12 @@
+---
+# Read-only on the device: save the running configuration to backups/ on the control node.
+- name: Back up running configurations
+  hosts: ios_routers
+  gather_facts: false
+  tasks:
+    - name: Save running-config with a timestamp
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}_{{ now(fmt='%Y%m%d-%H%M%S') }}.txt"

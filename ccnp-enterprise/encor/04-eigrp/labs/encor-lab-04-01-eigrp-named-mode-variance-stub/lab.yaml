@@ -1,0 +1,23 @@
+id: encor-lab-04-01-eigrp-named-mode-variance-stub
+title: "EIGRP Named Mode: Feasible Successors, Variance, Stub and Summarization"
+track: ccnp-encor
+module: 04-eigrp
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 3 - Compare EIGRP and OSPF (load balancing, path selection, metrics)"
+  - "ENARSI 300-410 v1.1: EIGRP named mode, stub and load balancing (configuration depth)"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: Four IOSv routers in EIGRP named mode; delay tuning creates a feasible successor used with variance 2, and branch R4 is a connected/summary stub advertising 10.4.0.0/16.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ, variance 2"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Provider A transit"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Provider B transit, delay 30 us"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Branch stub"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.2.0/30", note: "delay 3 (30 us) on both ends"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.3.0/30"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/2", subnet: "10.255.4.0/30"}

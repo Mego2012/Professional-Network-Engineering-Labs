@@ -1,0 +1,20 @@
+# Inventory for ccna-lab-17-01. No secrets here: credentials come from the
+# environment variables IOS_USER and IOS_PASSWORD on the automation host.
+all:
+  children:
+    iosxe:
+      hosts:
+        R1:
+          ansible_host: 10.0.99.1
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: "{{ lookup('ansible.builtin.env', 'IOS_USER') }}"
+        ansible_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ansible_become: true
+        ansible_become_method: enable
+        ansible_become_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ntp_servers:
+          - 10.0.99.100
+        syslog_host: 10.0.99.100
+        login_banner: "Authorized access only - managed by Ansible"
