@@ -1,0 +1,26 @@
+id: ccna-lab-06-01-vlans-trunking
+title: VLANs, Access Ports and 802.1Q Trunking
+track: ccna
+module: 06-vlans-and-trunking
+difficulty: beginner
+estimated_time_minutes: 60
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs spanning multiple switches"
+  - "CCNA 200-301 v1.1: 2.2 Configure and verify interswitch connectivity (trunk ports, 802.1Q, native VLAN)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two access switches share VLANs 10, 20 and 99 over an 802.1Q trunk with an unused native VLAN.
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 SALES"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 20 ENGINEERING"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 SALES"}
+  - {name: PC4, type: workstation, image: "VPCS / PT PC", role: "VLAN 20 ENGINEERING"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", note: "802.1Q trunk, native VLAN 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "192.168.20.0/24"}
+  - {a: "SW2:Gi0/1", b: "PC3:eth0", subnet: "192.168.10.0/24"}
+  - {a: "SW2:Gi0/2", b: "PC4:eth0", subnet: "192.168.20.0/24"}

@@ -1,0 +1,68 @@
+name: Validate academy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    name: Structure, links, secrets, configs, YAML/JSON, Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependencies
+        run: pip install -r tools/requirements.txt
+      - name: Lab, module, ticket and project structure
+        run: python3 tools/validate_structure.py
+      - name: Internal Markdown links and anchors
+        run: python3 tools/check_links.py
+      - name: Secret scan
+        run: python3 tools/check_secrets.py
+      - name: Cisco configuration static lint
+        run: python3 tools/lint_configs.py
+      - name: YAML lint
+        run: yamllint -s -c .yamllint .
+      - name: JSON parse
+        run: python3 tools/check_json.py
+      - name: Python byte-compile
+        run: python3 -m compileall -q .
+      - name: Python lint (ruff)
+        run: ruff check .
+      - name: Generated indexes are current
+        run: python3 tools/build_indexes.py --check
+      - name: Python unit tests
+        run: python3 -m pytest -q automation tools
+
+  powershell:
+    name: PowerShell parse + PSScriptAnalyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+      - name: Parse and analyze all scripts
+        shell: pwsh
+        run: ./tools/Test-PowerShellSyntax.ps1 .
+
+  ansible:
+    name: Ansible playbook syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ansible and network collections
+        run: |
+          pip install ansible-core
+          ansible-galaxy collection install cisco.ios ansible.netcommon ansible.utils
+      - name: Syntax-check playbooks
+        run: bash tools/ansible_syntax.sh

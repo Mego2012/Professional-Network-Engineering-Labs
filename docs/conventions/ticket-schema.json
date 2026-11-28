@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ticket-schema.json",
+  "title": "Troubleshooting ticket metadata (ticket.yaml)",
+  "type": "object",
+  "required": ["id", "title", "domain", "difficulty", "symptom", "root_cause", "validation_status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^TS-(NET|WIN|INT)-[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 5},
+    "domain": {"enum": ["switching", "routing", "ip-services", "security", "wan", "bgp",
+                         "active-directory", "group-policy", "windows-network-services",
+                         "authentication", "windows-security", "integrated"]},
+    "difficulty": {"enum": ["beginner", "intermediate", "advanced", "expert"]},
+    "symptom": {"type": "string", "minLength": 10},
+    "root_cause": {"type": "string", "minLength": 10},
+    "related_lab": {"type": "string"},
+    "platforms": {"type": "array", "items": {"type": "string"}},
+    "validation_status": {"enum": ["static-review", "emulator-tested"]},
+    "tested_on": {"type": "string"}
+  }
+}
