@@ -30,6 +30,7 @@ IFACE_RE = re.compile(
     r"Null|Wlan-GigabitEthernet|AppGigabitEthernet|Embedded-Service-Engine|Cellular)"
     r"[0-9/.:]*(?:\s*-\s*\d+)?(?:\s*,\s*\S+(?:\s*-\s*\d+)?)*)(\s+point-to-point|\s+multipoint)?\s*$", re.I)
 EXEC_CMDS = re.compile(r"^\s*(configure terminal|conf t|copy run|write mem|wr$|show |reload|enable$|exit$ ?)", re.I)
+NON_CISCO_CFG = {"ansible.cfg", "setup.cfg", "tox.cfg"}
 IP_RE = re.compile(r"^\s*ip address (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)(\s+secondary)?")
 OSPF_NET_RE = re.compile(r"^\s*network (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+) area \S+")
 
@@ -43,6 +44,8 @@ def run(argv: list[str]) -> int:
     rep = Reporter("configs")
     count = 0
     for path in iter_files(roots_from_argv(argv), (".cfg",)):
+        if path.name in NON_CISCO_CFG:
+            continue
         count += 1
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         text = "\n".join(lines)

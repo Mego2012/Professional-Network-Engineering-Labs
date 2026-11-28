@@ -91,7 +91,7 @@ def run(argv: list[str]) -> int:
             if pattern.search(text):
                 rep.error(f"{rel(path)}: possible {label}")
         suffix = path.suffix.lower()
-        if suffix in {".cfg", ".ios"} or (suffix == ".txt" and any(p in path.parts for p in ("configs", "broken", "fixed"))):
+        if (suffix in {".cfg", ".ios"} and path.name not in {"ansible.cfg", "setup.cfg", "tox.cfg"}) or (suffix == ".txt" and any(p in path.parts for p in ("configs", "broken", "fixed"))):
             check_cisco(path, rep)
         elif suffix in {".ps1", ".psm1"}:
             for n, line in enumerate(text.splitlines(), 1):

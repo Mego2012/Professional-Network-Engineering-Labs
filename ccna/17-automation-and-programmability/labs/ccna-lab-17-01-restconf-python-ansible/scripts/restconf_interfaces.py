@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 
 import requests
@@ -47,7 +48,7 @@ def main() -> None:
     print(f"{'Interface':<22}{'Enabled':<9}{'IPv4 address':<20}Description")
     for intf in interfaces:
         addrs = intf.get("ietf-ip:ipv4", {}).get("address", [])
-        ipv4 = ", ".join(f"{a['ip']}/{a['netmask']}" for a in addrs) or "-"
+        ipv4 = ", ".join(str(ipaddress.IPv4Interface(f"{a['ip']}/{a['netmask']}")) for a in addrs) or "-"
         print(f"{intf['name']:<22}{str(intf.get('enabled', '?')):<9}{ipv4:<20}{intf.get('description', '')}")
 
 
