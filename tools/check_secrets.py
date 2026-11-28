@@ -40,7 +40,7 @@ CISCO_SAFE_VALUES = {
     "general-keys", "ascii", "hidden", "mode", "keyring", "encrypted", "unencrypted",
     "pubkey-chain", "lifetime", "send-lifetime", "accept-lifetime", "message-digest",
     "hash", "sha256", "sha512", "md5", "type", "default", "strength", "level", "expire",
-    "management", "secure", "recovery", "6", "7", "0", "1",
+    "management", "secure", "recovery", "key-string", "key-chain", "keychain", "6", "7", "0", "1",
 }
 CISCO_SKIP_LINE = re.compile(
     r"^\s*(!|service password-encryption|no service password-encryption|security passwords|"

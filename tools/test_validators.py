@@ -63,3 +63,22 @@ def test_lint_accepts_clean_config(tmp_path):
     cfg.write_text("hostname R1\ninterface GigabitEthernet0/0\n ip address 10.0.0.1 255.255.255.252\n"
                    "router ospf 1\n network 10.0.0.0 0.0.0.3 area 0\nend\n")
     assert lint_configs.run([str(cfg)]) == 0
+
+
+def test_hsrp_md5_key_string_placeholder_accepted(tmp_path):
+    assert _scan_cfg(tmp_path, " standby 10 authentication md5 key-string CHANGE_ME_LAB_ONLY\n") == []
+    assert _scan_cfg(tmp_path, " standby 10 authentication md5 key-chain HSRP-KEYS\n") == []
+
+
+def test_overlapping_vrf_addresses_allowed(tmp_path):
+    cfg = tmp_path / "PE1.cfg"
+    cfg.write_text("hostname PE1\ninterface GigabitEthernet0/1\n vrf forwarding A\n ip address 10.1.1.1 255.255.255.0\n"
+                   "interface GigabitEthernet0/2\n vrf forwarding B\n ip address 10.1.1.1 255.255.255.0\nend\n")
+    assert lint_configs.run([str(cfg)]) == 0
+
+
+def test_duplicate_address_same_vrf_rejected(tmp_path):
+    cfg = tmp_path / "R1.cfg"
+    cfg.write_text("hostname R1\ninterface GigabitEthernet0/1\n ip address 10.1.1.1 255.255.255.0\n"
+                   "interface GigabitEthernet0/2\n ip address 10.1.1.1 255.255.255.0\nend\n")
+    assert lint_configs.run([str(cfg)]) == 1

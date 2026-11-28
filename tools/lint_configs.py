@@ -9,7 +9,7 @@ It catches the obvious mistakes that make a config unusable as a lab artifact:
 - no tabs, no `configure terminal` / exec-mode commands mixed in
 - interface names have a valid shape
 - IPv4 addresses and masks are valid; masks are contiguous
-- no duplicate IPv4 address assignment within the same file
+- no duplicate IPv4 address assignment within the same file and VRF
 - `router ospf` network statements use wildcard masks (not subnet masks)
 
 Files under `broken/` or `configs/initial/` may contain deliberate faults, so
@@ -59,6 +59,7 @@ def run(argv: list[str]) -> int:
             rep.error(f"{rel(path)}: must end with 'end'")
         seen_ips: dict[str, int] = {}
         section = ""
+        vrf = ""
         # Deliberately faulty material (troubleshooting) only gets structural checks.
         if "broken" in path.parts or "initial" in path.parts:
             continue
@@ -69,6 +70,10 @@ def run(argv: list[str]) -> int:
                 rep.error(f"{rel(path)}:{n}: exec-mode command in config file: '{line.strip()}'")
             if not line.startswith(" ") and line.strip():
                 section = line.strip()
+                vrf = ""
+            vm = re.match(r"^\s+(?:ip )?vrf forwarding (\S+)", line)
+            if vm:
+                vrf = vm.group(1)
             if line.startswith("interface "):
                 if not IFACE_RE.match(line.strip()):
                     rep.error(f"{rel(path)}:{n}: unusual interface name '{line.strip()}'")
@@ -85,9 +90,10 @@ def run(argv: list[str]) -> int:
                             rep.error(f"{rel(path)}:{n}: {addr}/{iface.network.prefixlen} is a network/broadcast address")
                 except ValueError as exc:
                     rep.error(f"{rel(path)}:{n}: invalid address: {exc}")
-                if addr in seen_ips and section.lower().startswith("interface") and not m.group(3):
-                    rep.error(f"{rel(path)}:{n}: duplicate IP {addr} (also line {seen_ips[addr]})")
-                seen_ips.setdefault(addr, n)
+                key = f"{vrf}|{addr}"  # duplicates only matter within the same VRF
+                if key in seen_ips and section.lower().startswith("interface") and not m.group(3):
+                    rep.error(f"{rel(path)}:{n}: duplicate IP {addr} (also line {seen_ips[key]})")
+                seen_ips.setdefault(key, n)
             o = OSPF_NET_RE.match(line)
             if o and section.lower().startswith("router ospf"):
                 wc = o.group(2)
