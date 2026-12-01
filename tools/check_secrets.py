@@ -64,6 +64,9 @@ def check_cisco(path, rep: Reporter) -> None:
             continue
         for kw, value in CISCO_SECRET_RE.findall(line):
             v = value.lower()
+            # Only SNMP community strings are secrets; BGP communities are routing attributes.
+            if kw.lower() == "community" and not re.match(r"^\s*snmp-server community\b", line, re.I):
+                continue
             if v in CISCO_SAFE_VALUES or PLACEHOLDER.lower() in v:
                 continue
             # 'key' and 'md5' are common words; only flag when line is crypto/auth related

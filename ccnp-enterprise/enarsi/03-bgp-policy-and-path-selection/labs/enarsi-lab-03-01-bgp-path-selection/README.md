@@ -194,7 +194,7 @@ Paths: (2 available, best #1, table default)
       Community: 64501:70
 ```
 
-The `Community: 64501:70` display assumes `ip bgp-community new-format` in global configuration on ISPB and CE2 (not in the committed files; without it IOS prints the 32-bit value 4227137606).
+The `Community: 64501:70` display relies on `ip bgp-community new-format`, which is set in global configuration on CE1, CE2 and ISPB (without it IOS prints the 32-bit value 4227137606).
 
 Note on CE2 for 198.51.100.0/25: the direct ISPA path wins over CE1's iBGP path
 (both LocPrf 200, same AS-path length) at step 7, *eBGP over iBGP*.

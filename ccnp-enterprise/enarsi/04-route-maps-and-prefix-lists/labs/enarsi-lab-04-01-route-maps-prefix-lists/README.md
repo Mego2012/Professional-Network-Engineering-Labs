@@ -34,7 +34,7 @@ be used by R1.
 |---|---|
 | P1 | From R2 accept only routes *originated by* AS 65002 |
 | P2 | From R2: /16–/24 → local preference 150; /25–/26 → local preference 50; longer → drop |
-| P3 | From R3 accept only routes originated by AS 65003, tag with community 65001:300 |
+| P3 | From R3 accept only routes originated by AS 65003, set local preference 120 (customer routes preferred over any other source) |
 | P4 | Advertise only 10.4.0.0/16 to both neighbors, and only if locally originated |
 | P5 | 10.4.99.0/24 must not appear in R1's routing table |
 
@@ -120,10 +120,8 @@ ip as-path access-list 20 permit ^65002$
 Test first: `show ip bgp regexp ^65003$` must list only 192.168.30.0 and 192.168.31.0 via 10.255.13.2.
 
 **Task 4 — Route maps.** `R2-IN` (seq 10 short → LP 150, seq 20 long → LP 50),
-`R3-IN` (match as-path 10, `set community 65001:300 additive`), `TO-EBGP`
+`R3-IN` (match as-path 10, `set local-preference 120`), `TO-EBGP`
 (prefix-list LOCAL-OUT).
-
-Add `ip bgp-community new-format` on R1 so communities display as `AA:NN`.
 
 **Task 5 — Apply to neighbors.** Under `address-family ipv4`:
 `filter-list 20 in` + `route-map R2-IN in` for R2; `route-map R3-IN in` for R3;
@@ -142,7 +140,7 @@ Add `ip bgp-community new-format` on R1 so communities display as `AA:NN`.
 | `show ip bgp neighbors 10.255.12.2 routes` | R1 | Only 4 accepted prefixes (P1, P2) |
 | `show ip prefix-list detail R2-LONG` | R1 | Hit counts on seq 5 |
 | `show ip bgp 172.16.2.0/25` | R1 | LocPrf 50 |
-| `show ip bgp community 65001:300` | R1 | Exactly R3's two prefixes (P3) |
+| `show ip bgp regexp ^65003$` | R1 | Exactly R3's two prefixes, LocPrf 120 (P3) |
 | `show ip bgp neighbors 10.255.13.2 advertised-routes` | R1 | Only 10.4.0.0/16 (P4) |
 | `show ip ospf database router 10.0.0.4` | R1 | 10.4.99.0/24 stub link still present in LSDB |
 | `show ip route 10.4.99.0` | R1 | `% Subnet not in table` (P5) |
@@ -158,8 +156,8 @@ R1# show ip bgp
  *>  172.16.1.0/24    10.255.12.2              0    150      0 65002 i
  *>  172.16.2.0/25    10.255.12.2              0     50      0 65002 i
  *>  172.16.3.0/26    10.255.12.2              0     50      0 65002 i
- *>  192.168.30.0     10.255.13.2              0             0 65003 i
- *>  192.168.31.0     10.255.13.2              0             0 65003 i
+ *>  192.168.30.0     10.255.13.2              0    120      0 65003 i
+ *>  192.168.31.0     10.255.13.2              0    120      0 65003 i
 ```
 
 ```text
@@ -215,7 +213,7 @@ wrong reason, and breaks as soon as someone appends `route-map R2-IN permit 100`
 ## 12. Final Solution
 
 R1 applies `filter-list 20` + `R2-IN` (LP 150 for /16–/24, LP 50 for /25–/26,
-implicit drop of longer prefixes) to R2; `R3-IN` (only `^65003$`, tagged 65001:300)
+implicit drop of longer prefixes) to R2; `R3-IN` (only `^65003$`, local preference 120)
 to R3; `filter-list 1` (`^$`) + `TO-EBGP` (10.4.0.0/16) outbound; and an OSPF
 `distribute-list prefix NO-LAB in`. Configs: [R1](configs/final/R1.cfg) ·
 [R2](configs/final/R2.cfg) · [R3](configs/final/R3.cfg) · [R4](configs/final/R4.cfg).

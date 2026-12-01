@@ -82,3 +82,14 @@ def test_duplicate_address_same_vrf_rejected(tmp_path):
     cfg.write_text("hostname R1\ninterface GigabitEthernet0/1\n ip address 10.1.1.1 255.255.255.0\n"
                    "interface GigabitEthernet0/2\n ip address 10.1.1.1 255.255.255.0\nend\n")
     assert lint_configs.run([str(cfg)]) == 1
+
+
+def test_bgp_communities_are_not_secrets(tmp_path):
+    body = ("ip bgp-community new-format\n set community 64501:70\n match community LOWPREF-70\n"
+            " neighbor 192.0.2.1 send-community extended\n")
+    assert _scan_cfg(tmp_path, body) == []
+
+
+def test_snmp_community_must_be_placeholder(tmp_path):
+    assert _scan_cfg(tmp_path, "snmp-server community public RO\n")
+    assert _scan_cfg(tmp_path, "snmp-server community CHANGE_ME_LAB_ONLY RO 10\n") == []
