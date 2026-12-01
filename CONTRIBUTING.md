@@ -14,8 +14,8 @@ new labs, emulator test reports, translations and troubleshooting tickets.
 ## Workflow
 
 ```bash
-git clone https://github.com/Mego2012/Professional-Networking-and-Systems-Academy.git
-cd Professional-Networking-and-Systems-Academy
+git clone https://github.com/Mego2012/Professional-Network-Engineering-Labs.git
+cd Professional-Network-Engineering-Labs
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r tools/requirements.txt
 git checkout -b feature/<short-description>
