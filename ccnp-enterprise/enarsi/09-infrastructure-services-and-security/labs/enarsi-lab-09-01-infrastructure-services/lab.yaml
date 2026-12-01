@@ -1,0 +1,39 @@
+id: enarsi-lab-09-01-infrastructure-services
+title: Infrastructure Services and Security - DHCPv4/v6, IPv6 FHS, uRPF, AAA, SNMPv3, Syslog, IP SLA, NetFlow, CoPP
+track: ccnp-enarsi
+module: 09-infrastructure-services-and-security
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 3.1 Troubleshoot device security using IOS AAA (TACACS+, local)"
+  - "ENARSI 300-410 v1.1: 3.2 Troubleshoot router security features (ACLs, IPv6 traffic filter, uRPF)"
+  - "ENARSI 300-410 v1.1: 3.3 Troubleshoot control plane policing (CoPP)"
+  - "ENARSI 300-410 v1.1: 3.4 Describe IPv6 First Hop security features (RA guard, DHCP guard)"
+  - "ENARSI 300-410 v1.1: 4.1 Troubleshoot device management"
+  - "ENARSI 300-410 v1.1: 4.2 Troubleshoot SNMP (v3)"
+  - "ENARSI 300-410 v1.1: 4.3 Troubleshoot network problems using logging"
+  - "ENARSI 300-410 v1.1: 4.4 Troubleshoot IPv4 and IPv6 DHCP"
+  - "ENARSI 300-410 v1.1: 4.5 Troubleshoot network performance issues using IP SLA"
+  - "ENARSI 300-410 v1.1: 4.6 Troubleshoot NetFlow (v9, Flexible NetFlow)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  R1 is the HQ services router (DHCPv4 and DHCPv6 server, TACACS+ AAA, SNMPv3, syslog, NTP client, IP SLA
+  tracked default route, Flexible NetFlow, uRPF, CoPP). R2 relays DHCPv4/DHCPv6 for a branch LAN, SW1 applies
+  RA guard, DHCPv6 guard and DHCP snooping, SRV1 is a Linux server for TACACS+, syslog, SNMP and NetFlow.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Upstream and IP SLA target"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ services router"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Branch router, DHCP relay, SLA responder"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "HQ access switch with IPv6 FHS"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 (tac_plus, rsyslog, net-snmp, nfdump, chrony)", role: "Management server 10.0.100.10"}
+  - {name: PC1, type: workstation, image: "VPCS or Linux", role: "HQ client, DHCPv4 + SLAAC + stateless DHCPv6"}
+  - {name: PC2, type: workstation, image: "VPCS or Linux", role: "Branch client, relayed DHCPv4 + stateful DHCPv6"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24, 2001:db8:0:100::/64"}
+  - {a: "R1:Gi0/2", b: "R2:Gi0/0", subnet: "10.255.12.0/30, 2001:db8:ffff:12::/64"}
+  - {a: "R1:Gi0/3", b: "SW1:Gi0/0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64", note: "VLAN 10 access"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R2:Gi0/1", b: "PC2:eth0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64"}

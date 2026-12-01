@@ -1,0 +1,39 @@
+id: win-lab-04-04-hyperv-vswitch-replica
+title: "Nested Hyper-V: VLAN Switching, Live Migration and Replica"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: manage Hyper-V and guest virtual machines (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement Hyper-V; live migration and Hyper-V Replica"
+scope: modern
+platforms: [hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Two nested Hyper-V hosts on one lab host use trunked vNICs and VLAN-tagged host vNICs; a secure gen 2 VM is
+  live-migrated with Kerberos constrained delegation and protected by Hyper-V Replica.
+nodes:
+  - name: LABHOST
+    type: server
+    image: "Windows Server 2025 or Windows 11 Pro (physical)"
+    role: "Outer Hyper-V host, private switch LAB-TRUNK"
+    config: scripts/Initialize-NestedHyperVHost.ps1
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, VLAN 100, 10.0.100.10"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2022/2025 Datacenter (nested Hyper-V)"
+    role: "Hyper-V host 1, 10.0.100.61 / LM 10.0.120.61"
+    config: scripts/Set-LabHyperVHostNetwork.ps1
+  - {name: HV02, type: vm, image: "Windows Server 2022/2025 Datacenter (nested Hyper-V)", role: "Hyper-V host 2 and replica server"}
+  - name: VM-WEB01
+    type: vm
+    image: "Windows Server 2022 Core, generation 2"
+    role: "Guest VM, VLAN 10, 10.0.10.80"
+    config: scripts/New-LabGuestVM.ps1
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch on LABHOST", role: "Trunk 10/100/120 to HV01/HV02"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-TRUNK:trunk", note: "VLANs 10,100,120, MAC spoofing on"}
+  - {a: "HV02:Ethernet", b: "LAB-TRUNK:trunk", note: "VLANs 10,100,120, MAC spoofing on"}
+  - {a: "VM-WEB01:Ethernet", b: "HV01:VM-EXT", subnet: "10.0.10.0/24", note: "access VLAN 10"}
