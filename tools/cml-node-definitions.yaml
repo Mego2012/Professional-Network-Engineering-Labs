@@ -1,0 +1,47 @@
+# CML node definitions used by tools/cml_lab.py, per profile.
+#
+# Keys are the template classes from tools/gns3-templates.yaml (shared classification),
+# plus `vlan-switch` (a virtual switch that needs real VLANs or trunks).
+#
+#   node_definition - CML node definition ID. `import` checks every ID against the
+#                     server (GET /api/v0/node_definitions) before uploading anything.
+#   labels          - interface label scheme: iosv | iosvl2 | iosxe | cat9kv | iol | switch | connector | eth
+#   loopback        - node definition starts with a Loopback0 interface (i0)
+#   rename_from     - (free profile) rewrite interface names inside the configs from this scheme to IOL names
+#
+# VERIFIED from CiscoDevNet/cml-community exported labs: iosv, iosvl2, csr1000v, asav,
+# alpine, desktop, unmanaged_switch, external_connector (IDs and interface labels).
+# NOT VERIFIED (adjust to your server's IDs if import reports them missing):
+# iol-xe / ioll2-xe (IOL images of CML 2.7+/CML-Free), cat8000v, cat9000v-uadp, cat9800,
+# ubuntu, and any Windows definition (Windows is not shipped with CML; create your own).
+
+free_node_limit: 5
+
+profiles:
+  standard:
+    iosv: {node_definition: iosv, labels: iosv, loopback: true}
+    iosvl2: {node_definition: iosvl2, labels: iosvl2, loopback: true}
+    iosxe: {node_definition: cat8000v, labels: iosxe, loopback: true}
+    cat9kv: {node_definition: cat9000v-uadp, labels: cat9kv, loopback: true}
+    c9800cl: {node_definition: cat9800, labels: iosxe, loopback: false}
+    vpcs: {node_definition: alpine, labels: eth, default_config: "hostname {name}\n"}
+    linux: {node_definition: ubuntu, labels: eth}
+    windows-server: {node_definition: windows-server, labels: eth}
+    windows-client: {node_definition: windows-client, labels: eth}
+    ethernet-switch: {node_definition: unmanaged_switch, labels: switch}
+    vlan-switch: {node_definition: iosvl2, labels: iosvl2, loopback: true}
+    nat: {node_definition: external_connector, labels: connector, default_config: "NAT"}
+
+  free:
+    iosv: {node_definition: iol-xe, labels: iol, loopback: true, rename_from: iosv}
+    iosvl2: {node_definition: ioll2-xe, labels: iol, loopback: true, rename_from: iosvl2}
+    iosxe: {node_definition: iol-xe, labels: iol, loopback: true, rename_from: iosxe}
+    cat9kv: {node_definition: ioll2-xe, labels: iol, loopback: true, rename_from: cat9kv}
+    c9800cl: {node_definition: cat9800, labels: iosxe, loopback: false}
+    vpcs: {node_definition: alpine, labels: eth, default_config: "hostname {name}\n"}
+    linux: {node_definition: ubuntu, labels: eth}
+    windows-server: {node_definition: windows-server, labels: eth}
+    windows-client: {node_definition: windows-client, labels: eth}
+    ethernet-switch: {node_definition: unmanaged_switch, labels: switch}
+    vlan-switch: {node_definition: ioll2-xe, labels: iol, loopback: true}
+    nat: {node_definition: external_connector, labels: connector, default_config: "NAT"}

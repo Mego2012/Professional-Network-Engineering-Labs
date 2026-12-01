@@ -46,6 +46,11 @@ jobs:
       - name: Every lab maps to GNS3 (offline plan)
         if: success() || failure()
         run: python3 tools/gns3_lab.py plan --all
+      - name: Every lab exports to CML (standard and CML-Free profiles)
+        if: success() || failure()
+        run: |
+          python3 tools/cml_lab.py plan --all --profile standard
+          python3 tools/cml_lab.py plan --all --profile free
       - name: Generated indexes are current
         if: success() || failure()
         run: python3 tools/build_indexes.py --check
