@@ -1,0 +1,17 @@
+id: TS-NET-012
+title: "Public server block not reachable from the Internet although BGP is Established"
+domain: bgp
+difficulty: intermediate
+symptom: >-
+  The eBGP session R1-ISP1 is Established and R1 receives a default route, but ISP1 receives 0 prefixes from AS
+  65001 and the DMZ servers in 198.51.100.0/26 are unreachable from outside.
+root_cause: >-
+  R1 has 'network 198.51.100.0 mask 255.255.255.0' but the RIB only holds the connected 198.51.100.0/26; BGP
+  network statements require an exact prefix match in the RIB, and the Null0 anchor route for the /24 was
+  missing.
+related_lab: ccnp-enterprise/encor/05-bgp
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

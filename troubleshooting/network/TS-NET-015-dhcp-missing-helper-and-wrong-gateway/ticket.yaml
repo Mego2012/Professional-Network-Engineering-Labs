@@ -1,0 +1,16 @@
+id: TS-NET-015
+title: "Phones get no address and PCs get an address but cannot leave their subnet"
+domain: ip-services
+difficulty: intermediate
+symptom: >-
+  IP phones in VLAN 20 never obtain a lease; PCs in VLAN 10 obtain 10.0.10.x leases but can only reach hosts in
+  their own subnet.
+root_cause: >-
+  DSW1 interface Vlan20 lacks 'ip helper-address 10.255.0.1', so DHCPDISCOVER broadcasts are never relayed; and
+  the R1 USERS pool hands out default-router 10.0.10.254 instead of the SVI address 10.0.10.1.
+related_lab: ccna/12-ip-services-dhcp-dns-nat-ntp
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

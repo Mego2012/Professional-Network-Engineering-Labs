@@ -1,0 +1,43 @@
+device,rule_id,severity,status,description,detail,remediation
+BR1-R1,SEC-001,medium,FAIL,Type 7 obfuscation of plain-text passwords is enabled,missing: 'service password-encryption',service password-encryption
+BR1-R1,SEC-002,high,FAIL,No 'enable password' (reversible); use 'enable secret',found: 'enable password',no enable password ; enable algorithm-type scrypt secret <secret>
+BR1-R1,SEC-003,high,FAIL,Enable secret is configured,no line matches /^enable (algorithm-type \S+ )?secret /,enable algorithm-type scrypt secret <secret>
+BR1-R1,SEC-004,medium,FAIL,Plain HTTP management server is disabled,found: 'ip http server',no ip http server
+BR1-R1,SEC-005,critical,FAIL,No read-write SNMP community strings,found: 'snmp-server community CHANGE_ME_LAB_ONLY RW',no snmp-server community <string> RW ; migrate to SNMPv3 authPriv
+BR1-R1,SEC-006,low,FAIL,PAD service disabled,found: 'service pad',no service pad
+BR1-R1,MGMT-001,high,FAIL,VTY lines accept SSH only,non-compliant: line vty 0 4,line vty 0 15 ; transport input ssh
+BR1-R1,MGMT-002,medium,FAIL,VTY lines are protected by an inbound access-class,non-compliant: line vty 0 4,line vty 0 15 ; access-class MGMT-ONLY in
+BR1-R1,MGMT-003,high,FAIL,SSH version 2 is enforced,missing: 'ip ssh version 2',ip ssh version 2
+BR1-R1,MGMT-004,low,FAIL,Idle VTY sessions time out within 15 minutes,non-compliant: line vty 0 4,line vty 0 15 ; exec-timeout 10 0
+BR1-R1,LOG-001,medium,FAIL,A remote syslog server is configured,no line matches /^logging host \S+/,logging host 10.0.99.50
+BR1-R1,LOG-002,low,FAIL,Log timestamps include date and milliseconds,missing: 'service timestamps log datetime msec',service timestamps log datetime msec
+BR1-R1,NTP-001,medium,FAIL,At least one NTP server is configured,no line matches /^ntp server \S+/,ntp server 10.0.99.50
+BR1-R1,IF-001,low,FAIL,Physical interfaces have a description,non-compliant: interface GigabitEthernet0/1,interface <name> ; description <purpose>
+HQ-ASW1,SEC-001,medium,PASS,Type 7 obfuscation of plain-text passwords is enabled,present,
+HQ-ASW1,SEC-002,high,PASS,No 'enable password' (reversible); use 'enable secret',no match,
+HQ-ASW1,SEC-003,high,PASS,Enable secret is configured,matched: 'enable algorithm-type scrypt secret',
+HQ-ASW1,SEC-004,medium,PASS,Plain HTTP management server is disabled,no match,
+HQ-ASW1,SEC-005,critical,PASS,No read-write SNMP community strings,no match,
+HQ-ASW1,SEC-006,low,PASS,PAD service disabled,no match,
+HQ-ASW1,MGMT-001,high,PASS,VTY lines accept SSH only,2 block(s) compliant,
+HQ-ASW1,MGMT-002,medium,FAIL,VTY lines are protected by an inbound access-class,non-compliant: line vty 5 15,line vty 0 15 ; access-class MGMT-ONLY in
+HQ-ASW1,MGMT-003,high,PASS,SSH version 2 is enforced,present,
+HQ-ASW1,MGMT-004,low,PASS,Idle VTY sessions time out within 15 minutes,2 block(s) compliant,
+HQ-ASW1,LOG-001,medium,FAIL,A remote syslog server is configured,no line matches /^logging host \S+/,logging host 10.0.99.50
+HQ-ASW1,LOG-002,low,PASS,Log timestamps include date and milliseconds,present,
+HQ-ASW1,NTP-001,medium,PASS,At least one NTP server is configured,matched: 'ntp server 10.0.99.50',
+HQ-ASW1,IF-001,low,FAIL,Physical interfaces have a description,non-compliant: interface GigabitEthernet0/2,interface <name> ; description <purpose>
+HQ-R1,SEC-001,medium,PASS,Type 7 obfuscation of plain-text passwords is enabled,present,
+HQ-R1,SEC-002,high,PASS,No 'enable password' (reversible); use 'enable secret',no match,
+HQ-R1,SEC-003,high,PASS,Enable secret is configured,matched: 'enable algorithm-type scrypt secret',
+HQ-R1,SEC-004,medium,PASS,Plain HTTP management server is disabled,no match,
+HQ-R1,SEC-005,critical,PASS,No read-write SNMP community strings,no match,
+HQ-R1,SEC-006,low,PASS,PAD service disabled,no match,
+HQ-R1,MGMT-001,high,PASS,VTY lines accept SSH only,2 block(s) compliant,
+HQ-R1,MGMT-002,medium,PASS,VTY lines are protected by an inbound access-class,2 block(s) compliant,
+HQ-R1,MGMT-003,high,PASS,SSH version 2 is enforced,present,
+HQ-R1,MGMT-004,low,PASS,Idle VTY sessions time out within 15 minutes,2 block(s) compliant,
+HQ-R1,LOG-001,medium,PASS,A remote syslog server is configured,matched: 'logging host 10.0.99.50',
+HQ-R1,LOG-002,low,PASS,Log timestamps include date and milliseconds,present,
+HQ-R1,NTP-001,medium,PASS,At least one NTP server is configured,matched: 'ntp server 10.0.99.50',
+HQ-R1,IF-001,low,PASS,Physical interfaces have a description,3 block(s) compliant,

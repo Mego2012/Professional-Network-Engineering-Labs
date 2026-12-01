@@ -1,0 +1,43 @@
+id: 07-cisco-microsoft-integrated-infrastructure
+title: Cisco and Microsoft Integrated Infrastructure - AD DS, DNS, DHCP Relay, NPS 802.1X and Device Admin, NTP, Syslog, GPO
+track: project
+module: 07-cisco-microsoft-integrated-infrastructure
+difficulty: advanced
+estimated_time_minutes: 600
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 5.2 AAA (RADIUS/TACACS+) for device access; 5.4 802.1X/EAP and MAB; 4.1 NTP, syslog"
+  - "CCNA 200-301 v1.1: 4.3 NTP, 4.6 DHCP relay, 5.8 AAA, 5.7 DHCP snooping and DAI"
+  - "AZ-802 (Windows Server Administrator Associate): AD DS, DNS, DHCP, NPS - confirm objectives on the official exam page"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  HQ campus where Cisco devices and Windows Server 2022 services depend on each other: SVIs relay DHCP to Windows DHCP,
+  switches authenticate users and computers with 802.1X/MAB against NPS, administrators log in to Cisco devices with
+  their AD accounts through NPS RADIUS, one NTP hierarchy feeds both Cisco and AD, syslog is centralised, and GPOs
+  prepare clients for wired 802.1X.
+nodes:
+  - {name: INTERNET, type: cloud, role: "Simulated ISP 203.0.113.1 (NAT cloud or IOSv)"}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Edge, NAT, NTP stratum source"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW1.cfg, role: "Core, SVIs, DHCP relay"}
+  - {name: HQ-ASW1, type: switch, image: "IOSvL2 15.2", config: configs/HQ-ASW1.cfg, role: "Access, 802.1X/MAB"}
+  - {name: HQ-ASW2, type: switch, image: "IOSvL2 15.2", config: configs/HQ-ASW2.cfg, role: "Access, 802.1X/MAB"}
+  - {name: DC01, type: server, os: "Windows Server 2022", config: servers/Install-ForestRootDC.ps1, role: "AD DS, DNS, PDC time"}
+  - {name: DC02, type: server, os: "Windows Server 2022", config: servers/Install-AdditionalDC.ps1, role: "AD DS, DNS, GC"}
+  - {name: SRV-NET01, type: server, os: "Windows Server 2022", config: servers/Install-NpsRadius.ps1, role: "DHCP + NPS (see also Install-DhcpServer.ps1)"}
+  - {name: SYSLOG01, type: server, os: "Ubuntu Server 24.04 LTS", role: "rsyslog collector 10.0.100.20"}
+  - {name: CL01, type: workstation, os: "Windows 11 Enterprise", role: "Domain client, 802.1X supplicant"}
+  - {name: CL02, type: workstation, os: "Windows 11 Enterprise", role: "Domain client, 802.1X supplicant"}
+  - {name: PRN01, type: workstation, image: "VPCS (MAC 00:50:56:00:40:01)", role: "Printer simulated, MAB"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "INTERNET:eth0", subnet: "203.0.113.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CSW1:Gi0/1", subnet: "10.255.0.0/30", note: "OSPF area 0"}
+  - {a: "HQ-CSW1:Gi0/2", b: "HQ-ASW1:Gi0/0", note: "802.1Q trunk 10,20,30,40,99 native 999"}
+  - {a: "HQ-CSW1:Gi0/3", b: "HQ-ASW2:Gi0/0", note: "802.1Q trunk 10,20,30,40,99 native 999"}
+  - {a: "HQ-CSW1:Gi1/0", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/1", b: "DC02:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/2", b: "SRV-NET01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/3", b: "SYSLOG01:ens3", subnet: "10.0.100.0/24"}
+  - {a: "HQ-ASW1:Gi0/1", b: "CL01:Ethernet", subnet: "10.0.10.0/24", note: "802.1X"}
+  - {a: "HQ-ASW1:Gi0/2", b: "PRN01:eth0", subnet: "10.0.40.0/24", note: "MAB"}
+  - {a: "HQ-ASW2:Gi0/1", b: "CL02:Ethernet", subnet: "10.0.10.0/24", note: "802.1X"}

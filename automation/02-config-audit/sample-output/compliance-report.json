@@ -1,0 +1,399 @@
+{
+  "summary": {
+    "BR1-R1": {
+      "passed": 0,
+      "failed": 14,
+      "score": 0.0
+    },
+    "HQ-ASW1": {
+      "passed": 11,
+      "failed": 3,
+      "score": 78.6
+    },
+    "HQ-R1": {
+      "passed": 14,
+      "failed": 0,
+      "score": 100.0
+    }
+  },
+  "findings": [
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-001",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "Type 7 obfuscation of plain-text passwords is enabled",
+      "detail": "missing: 'service password-encryption'",
+      "remediation": "service password-encryption"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-002",
+      "severity": "high",
+      "status": "FAIL",
+      "description": "No 'enable password' (reversible); use 'enable secret'",
+      "detail": "found: 'enable password'",
+      "remediation": "no enable password ; enable algorithm-type scrypt secret <secret>"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-003",
+      "severity": "high",
+      "status": "FAIL",
+      "description": "Enable secret is configured",
+      "detail": "no line matches /^enable (algorithm-type \\S+ )?secret /",
+      "remediation": "enable algorithm-type scrypt secret <secret>"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-004",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "Plain HTTP management server is disabled",
+      "detail": "found: 'ip http server'",
+      "remediation": "no ip http server"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-005",
+      "severity": "critical",
+      "status": "FAIL",
+      "description": "No read-write SNMP community strings",
+      "detail": "found: 'snmp-server community CHANGE_ME_LAB_ONLY RW'",
+      "remediation": "no snmp-server community <string> RW ; migrate to SNMPv3 authPriv"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "SEC-006",
+      "severity": "low",
+      "status": "FAIL",
+      "description": "PAD service disabled",
+      "detail": "found: 'service pad'",
+      "remediation": "no service pad"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "MGMT-001",
+      "severity": "high",
+      "status": "FAIL",
+      "description": "VTY lines accept SSH only",
+      "detail": "non-compliant: line vty 0 4",
+      "remediation": "line vty 0 15 ; transport input ssh"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "MGMT-002",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "VTY lines are protected by an inbound access-class",
+      "detail": "non-compliant: line vty 0 4",
+      "remediation": "line vty 0 15 ; access-class MGMT-ONLY in"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "MGMT-003",
+      "severity": "high",
+      "status": "FAIL",
+      "description": "SSH version 2 is enforced",
+      "detail": "missing: 'ip ssh version 2'",
+      "remediation": "ip ssh version 2"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "MGMT-004",
+      "severity": "low",
+      "status": "FAIL",
+      "description": "Idle VTY sessions time out within 15 minutes",
+      "detail": "non-compliant: line vty 0 4",
+      "remediation": "line vty 0 15 ; exec-timeout 10 0"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "LOG-001",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "A remote syslog server is configured",
+      "detail": "no line matches /^logging host \\S+/",
+      "remediation": "logging host 10.0.99.50"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "LOG-002",
+      "severity": "low",
+      "status": "FAIL",
+      "description": "Log timestamps include date and milliseconds",
+      "detail": "missing: 'service timestamps log datetime msec'",
+      "remediation": "service timestamps log datetime msec"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "NTP-001",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "At least one NTP server is configured",
+      "detail": "no line matches /^ntp server \\S+/",
+      "remediation": "ntp server 10.0.99.50"
+    },
+    {
+      "device": "BR1-R1",
+      "rule_id": "IF-001",
+      "severity": "low",
+      "status": "FAIL",
+      "description": "Physical interfaces have a description",
+      "detail": "non-compliant: interface GigabitEthernet0/1",
+      "remediation": "interface <name> ; description <purpose>"
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-001",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "Type 7 obfuscation of plain-text passwords is enabled",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-002",
+      "severity": "high",
+      "status": "PASS",
+      "description": "No 'enable password' (reversible); use 'enable secret'",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-003",
+      "severity": "high",
+      "status": "PASS",
+      "description": "Enable secret is configured",
+      "detail": "matched: 'enable algorithm-type scrypt secret'",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-004",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "Plain HTTP management server is disabled",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-005",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "No read-write SNMP community strings",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "SEC-006",
+      "severity": "low",
+      "status": "PASS",
+      "description": "PAD service disabled",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "MGMT-001",
+      "severity": "high",
+      "status": "PASS",
+      "description": "VTY lines accept SSH only",
+      "detail": "2 block(s) compliant",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "MGMT-002",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "VTY lines are protected by an inbound access-class",
+      "detail": "non-compliant: line vty 5 15",
+      "remediation": "line vty 0 15 ; access-class MGMT-ONLY in"
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "MGMT-003",
+      "severity": "high",
+      "status": "PASS",
+      "description": "SSH version 2 is enforced",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "MGMT-004",
+      "severity": "low",
+      "status": "PASS",
+      "description": "Idle VTY sessions time out within 15 minutes",
+      "detail": "2 block(s) compliant",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "LOG-001",
+      "severity": "medium",
+      "status": "FAIL",
+      "description": "A remote syslog server is configured",
+      "detail": "no line matches /^logging host \\S+/",
+      "remediation": "logging host 10.0.99.50"
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "LOG-002",
+      "severity": "low",
+      "status": "PASS",
+      "description": "Log timestamps include date and milliseconds",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "NTP-001",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "At least one NTP server is configured",
+      "detail": "matched: 'ntp server 10.0.99.50'",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-ASW1",
+      "rule_id": "IF-001",
+      "severity": "low",
+      "status": "FAIL",
+      "description": "Physical interfaces have a description",
+      "detail": "non-compliant: interface GigabitEthernet0/2",
+      "remediation": "interface <name> ; description <purpose>"
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-001",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "Type 7 obfuscation of plain-text passwords is enabled",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-002",
+      "severity": "high",
+      "status": "PASS",
+      "description": "No 'enable password' (reversible); use 'enable secret'",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-003",
+      "severity": "high",
+      "status": "PASS",
+      "description": "Enable secret is configured",
+      "detail": "matched: 'enable algorithm-type scrypt secret'",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-004",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "Plain HTTP management server is disabled",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-005",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "No read-write SNMP community strings",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "SEC-006",
+      "severity": "low",
+      "status": "PASS",
+      "description": "PAD service disabled",
+      "detail": "no match",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "MGMT-001",
+      "severity": "high",
+      "status": "PASS",
+      "description": "VTY lines accept SSH only",
+      "detail": "2 block(s) compliant",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "MGMT-002",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "VTY lines are protected by an inbound access-class",
+      "detail": "2 block(s) compliant",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "MGMT-003",
+      "severity": "high",
+      "status": "PASS",
+      "description": "SSH version 2 is enforced",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "MGMT-004",
+      "severity": "low",
+      "status": "PASS",
+      "description": "Idle VTY sessions time out within 15 minutes",
+      "detail": "2 block(s) compliant",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "LOG-001",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "A remote syslog server is configured",
+      "detail": "matched: 'logging host 10.0.99.50'",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "LOG-002",
+      "severity": "low",
+      "status": "PASS",
+      "description": "Log timestamps include date and milliseconds",
+      "detail": "present",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "NTP-001",
+      "severity": "medium",
+      "status": "PASS",
+      "description": "At least one NTP server is configured",
+      "detail": "matched: 'ntp server 10.0.99.50'",
+      "remediation": ""
+    },
+    {
+      "device": "HQ-R1",
+      "rule_id": "IF-001",
+      "severity": "low",
+      "status": "PASS",
+      "description": "Physical interfaces have a description",
+      "detail": "3 block(s) compliant",
+      "remediation": ""
+    }
+  ]
+}

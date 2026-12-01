@@ -1,0 +1,92 @@
+# Baseline hardening policy for Cisco IOS / IOS-XE access, distribution and edge devices.
+# Rule types: required, forbidden, required_regex, forbidden_regex, child_required, child_forbidden.
+# Severity: low | medium | high | critical. Regexes are Python 're' syntax, multiline mode.
+rules:
+  - id: SEC-001
+    description: Type 7 obfuscation of plain-text passwords is enabled
+    type: required
+    severity: medium
+    pattern: service password-encryption
+    remediation: service password-encryption
+  - id: SEC-002
+    description: No 'enable password' (reversible); use 'enable secret'
+    type: forbidden_regex
+    severity: high
+    pattern: '^enable password '
+    remediation: no enable password ; enable algorithm-type scrypt secret <secret>
+  - id: SEC-003
+    description: Enable secret is configured
+    type: required_regex
+    severity: high
+    pattern: '^enable (algorithm-type \S+ )?secret '
+    remediation: enable algorithm-type scrypt secret <secret>
+  - id: SEC-004
+    description: Plain HTTP management server is disabled
+    type: forbidden_regex
+    severity: medium
+    pattern: '^ip http server\s*$'
+    remediation: no ip http server
+  - id: SEC-005
+    description: No read-write SNMP community strings
+    type: forbidden_regex
+    severity: critical
+    pattern: '^snmp-server community \S+ RW'
+    remediation: no snmp-server community <string> RW ; migrate to SNMPv3 authPriv
+  - id: SEC-006
+    description: PAD service disabled
+    type: forbidden_regex
+    severity: low
+    pattern: '^service pad\s*$'
+    remediation: no service pad
+  - id: MGMT-001
+    description: VTY lines accept SSH only
+    type: child_required
+    severity: high
+    parent: '^line vty'
+    child: '^transport input ssh$'
+    remediation: line vty 0 15 ; transport input ssh
+  - id: MGMT-002
+    description: VTY lines are protected by an inbound access-class
+    type: child_required
+    severity: medium
+    parent: '^line vty'
+    child: '^access-class \S+ in'
+    remediation: line vty 0 15 ; access-class MGMT-ONLY in
+  - id: MGMT-003
+    description: SSH version 2 is enforced
+    type: required
+    severity: high
+    pattern: ip ssh version 2
+    remediation: ip ssh version 2
+  - id: MGMT-004
+    description: Idle VTY sessions time out within 15 minutes
+    type: child_required
+    severity: low
+    parent: '^line vty'
+    child: '^exec-timeout ([1-9]|1[0-5])( \d+)?$'
+    remediation: line vty 0 15 ; exec-timeout 10 0
+  - id: LOG-001
+    description: A remote syslog server is configured
+    type: required_regex
+    severity: medium
+    pattern: '^logging host \S+'
+    remediation: logging host 10.0.99.50
+  - id: LOG-002
+    description: Log timestamps include date and milliseconds
+    type: required
+    severity: low
+    pattern: service timestamps log datetime msec
+    remediation: service timestamps log datetime msec
+  - id: NTP-001
+    description: At least one NTP server is configured
+    type: required_regex
+    severity: medium
+    pattern: '^ntp server \S+'
+    remediation: ntp server 10.0.99.50
+  - id: IF-001
+    description: Physical interfaces have a description
+    type: child_required
+    severity: low
+    parent: '^interface (GigabitEthernet|FastEthernet|TenGigabitEthernet)\S+$'
+    child: '^description \S'
+    remediation: interface <name> ; description <purpose>

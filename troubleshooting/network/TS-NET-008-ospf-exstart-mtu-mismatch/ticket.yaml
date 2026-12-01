@@ -1,0 +1,16 @@
+id: TS-NET-008
+title: "OSPF neighbor flaps between EXSTART and DOWN after WAN change"
+domain: routing
+difficulty: intermediate
+symptom: >-
+  R1 and R2 see each other in show ip ospf neighbor but stay in EXSTART/EXCHANGE and periodically drop to DOWN;
+  no routes are exchanged although hellos are received.
+root_cause: >-
+  R2 Gi0/0 was configured with 'ip mtu 1400' while R1 Gi0/0 uses 1500; DBD packets advertising the larger MTU
+  are rejected by R2, so database exchange never completes.
+related_lab: ccnp-enterprise/encor/03-ospf-advanced
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review
