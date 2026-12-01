@@ -145,7 +145,7 @@ function Test-AcademyUserRecord {
     if ($ou -and -not [string]::IsNullOrWhiteSpace([string]$ou.Value) -and [string]$ou.Value -notmatch '^OU=.+,DC=.+$') {
         $problems.Add("OU must be a distinguished name, got '$($ou.Value)'")
     }
-    return , $problems.ToArray()
+    return $problems.ToArray()
 }
 
 function Get-AcademyUserAction {
