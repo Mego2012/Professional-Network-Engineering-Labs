@@ -1,0 +1,32 @@
+# Representative console session (offline mode, nothing sent to a device). The 404 shows how
+# HTTP errors are reported: Loopback100 does not exist in the sample data.
+
+$ python3 restconf_client.py --offline sample-input/interfaces.json list
+Interface                Enabled  IPv4                 Description
+GigabitEthernet1         True     203.0.113.2/30       WAN to ISP1
+GigabitEthernet2         True     10.0.10.1/24         LAN to HQ-ASW1 Gi0/0
+GigabitEthernet3         True     10.0.99.1/24         MGMT VLAN 99
+Loopback0                True     10.0.0.1/32          Router ID
+
+$ python3 restconf_client.py --offline sample-input/interfaces.json --dry-run create-loopback 100 --ip 10.0.0.100 --description "RESTCONF demo"
+DRY-RUN PUT https://10.0.99.1:443/restconf/data/ietf-interfaces:interfaces/interface=Loopback100
+{
+  "ietf-interfaces:interface": {
+    "name": "Loopback100",
+    "description": "RESTCONF demo",
+    "type": "iana-if-type:softwareLoopback",
+    "enabled": true,
+    "ietf-ip:ipv4": {
+      "address": [
+        {
+          "ip": "10.0.0.100",
+          "netmask": "255.255.255.255"
+        }
+      ]
+    }
+  }
+}
+
+$ python3 restconf_client.py --offline sample-input/interfaces.json delete-loopback 100
+ERROR DELETE https://10.0.99.1:443/restconf/data/ietf-interfaces:interfaces/interface=Loopback100 -> HTTP 404: 
+(exit code 1)

@@ -1,0 +1,36 @@
+--- sample-input/golden/HQ-ASW1.cfg
++++ sample-input/running/HQ-ASW1.cfg
+@@ -11,6 +11,8 @@
+ ip ssh version 2
+ vlan 10
+  name USERS
++vlan 20
++ name TEMP
+ vlan 99
+  name MGMT
+ interface GigabitEthernet0/0
+@@ -22,14 +24,14 @@
+  description USER PORT
+  switchport mode access
+  switchport access vlan 10
+- spanning-tree portfast
+ interface GigabitEthernet0/2
++ description TEMP contractor laptop
+  switchport mode access
+- switchport access vlan 10
++ switchport access vlan 20
+ interface Vlan99
+  ip address 10.0.99.11 255.255.255.0
+ ip default-gateway 10.0.99.1
+-no ip http server
++ip http server
+ ip access-list standard MGMT-ONLY
+  permit 10.0.99.0 0.0.0.255
+ ntp server 10.0.99.50
+@@ -41,5 +43,5 @@
+ line vty 5 15
+  exec-timeout 10 0
+  login local
+- transport input ssh
++ transport input ssh telnet
+ end

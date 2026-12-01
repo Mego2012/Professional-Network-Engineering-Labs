@@ -32,8 +32,8 @@ first /26 is used for the DMZ. ISP1 filters customer announcements with prefix-l
 | Works | Does not work |
 |---|---|
 | eBGP session R1–ISP1 Established; R1 receives a default route | ISP1 has no route to 198.51.100.0/24 |
-| DMZ servers reach the Internet? No — replies cannot return either | External clients cannot reach 198.51.100.10 |
-| R1 pings DMZ servers | `show ip bgp neighbors 203.0.113.1 advertised-routes` is empty |
+| R1 pings DMZ servers | External clients cannot reach 198.51.100.10 |
+| DMZ servers reach their gateway R1 (198.51.100.1) | `show ip bgp neighbors 203.0.113.1 advertised-routes` is empty |
 
 ## Diagnostic Commands
 

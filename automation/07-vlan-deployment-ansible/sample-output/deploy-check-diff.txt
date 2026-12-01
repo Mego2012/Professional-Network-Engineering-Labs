@@ -1,0 +1,49 @@
+# REPRESENTATIVE output of: ansible-playbook playbooks/deploy_vlans.yml --check --diff --limit HQ-ASW1
+# (not captured from a real device; task names and structure match the playbook, values are illustrative)
+
+PLAY [Deploy and verify VLANs on access switches] ******************************
+
+TASK [Validate the VLAN data model before touching any device] *****************
+ok: [HQ-ASW1 -> localhost] => (item=10)
+ok: [HQ-ASW1 -> localhost] => (item=20)
+ok: [HQ-ASW1 -> localhost] => (item=30)
+ok: [HQ-ASW1 -> localhost] => (item=40)
+ok: [HQ-ASW1 -> localhost] => (item=99)
+ok: [HQ-ASW1 -> localhost] => (item=666)
+ok: [HQ-ASW1 -> localhost] => (item=999)
+
+TASK [Ensure VLAN IDs are unique] **********************************************
+ok: [HQ-ASW1 -> localhost]
+
+TASK [Configure VLANs (merged - adds/updates, never removes other VLANs)] *******
+changed: [HQ-ASW1]
+
+TASK [Assign access ports to VLANs] ********************************************
+changed: [HQ-ASW1]
+
+TASK [Show commands sent to the device] ****************************************
+ok: [HQ-ASW1] =>
+  vlan_result.commands:
+  - vlan 20
+  - name VOICE
+  - vlan 30
+  - name GUEST
+  - vlan 40
+  - name PRINTERS
+  - vlan 666
+  - name BLACKHOLE
+  - shutdown
+  - vlan 999
+  - name NATIVE-UNUSED
+
+TASK [Gather VLAN state from the device for verification] **********************
+skipping: [HQ-ASW1]
+
+TASK [Verify every VLAN exists with the intended name] *************************
+skipping: [HQ-ASW1]
+
+TASK [Save running-config to startup-config only if something changed] *********
+skipping: [HQ-ASW1]
+
+PLAY RECAP *********************************************************************
+HQ-ASW1                    : ok=5    changed=2    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0

@@ -70,7 +70,7 @@ def build_tree_ccp(lines: list[str]) -> Tree:
     def walk(objs) -> Tree:
         return {o.text.strip(): walk(o.children) for o in objs}
 
-    return walk([o for o in parse.objs if o.parent is o or getattr(o, "indent", 0) == 0])
+    return walk([o for o in parse.objs if getattr(o, "indent", 0) == 0])
 
 
 def diff_tree(old: Tree, new: Tree, path: tuple[str, ...] = ()) -> list[tuple[str, tuple[str, ...], str]]:
@@ -87,33 +87,53 @@ def diff_tree(old: Tree, new: Tree, path: tuple[str, ...] = ()) -> list[tuple[st
     return changes
 
 
+def group_by_section(changes: list[tuple[str, tuple[str, ...], str]]) -> dict[tuple[str, ...], list[tuple[str, str]]]:
+    groups: dict[tuple[str, ...], list[tuple[str, str]]] = {}
+    for sign, path, line in changes:
+        groups.setdefault(path, []).append((sign, line))
+    return groups
+
+
 def render_hierarchical(changes: list[tuple[str, tuple[str, ...], str]], old_name: str, new_name: str) -> str:
     out = [f"--- {old_name}", f"+++ {new_name}"]
-    current: tuple[str, ...] | None = None
-    for sign, path, line in changes:
-        if path != current:
-            out.append("")
-            out.append(" > ".join(path) if path else "[global]")
-            current = path
-        out.append(f"  {sign} {line}")
+    for path, items in group_by_section(changes).items():
+        out += ["", " > ".join(path) if path else "[global]"]
+        out += [f"  {sign} {line}" for sign, line in items]
     return "\n".join(out) + "\n"
+
+
+def _prefix(line: str) -> str:
+    words = line[3:].split() if line.startswith("no ") else line.split()
+    return " ".join(words[:2])
 
 
 def remediation(changes: list[tuple[str, tuple[str, ...], str]]) -> str:
     """Commands that would turn the *new/running* config back into the *old/golden* one.
 
-    Shown for review only — `no` forms are not always correct (e.g. for
-    `ip address` you would re-apply the golden value), so a human must check them.
+    For each section: golden lines missing from running are re-applied; extra
+    running lines are negated with `no` -- unless a golden line with the same
+    command prefix is re-applied in that section, because e.g.
+    `no switchport access vlan 20` after `switchport access vlan 10` would reset
+    the port to VLAN 1. Output is for human review only.
     """
-    out = []
-    for sign, path, line in changes:
-        cmds = list(path)
-        if sign == "+":  # present in running, not in golden -> remove
-            cmds.append(line[3:] if line.startswith("no ") else f"no {line}")
-        else:            # missing from running -> add
-            cmds.append(line)
-        out.append("\n".join(("" if i == 0 else " " * i) + c for i, c in enumerate(cmds)))
-    return "\n!\n".join(out) + ("\n" if out else "")
+    blocks = []
+    for path, items in group_by_section(changes).items():
+        add = [line for sign, line in items if sign == "-"]
+        add_prefixes = {_prefix(line) for line in add}
+        remove = []
+        for sign, line in items:
+            if sign != "+" or _prefix(line) in add_prefixes:
+                continue
+            negated = line[3:] if line.startswith("no ") else f"no {line}"
+            if negated not in add:
+                remove.append(negated)
+        cmds = remove + add
+        if not cmds:
+            continue
+        indent = " " * len(path)
+        head = [(" " * i) + p for i, p in enumerate(path)]
+        blocks.append("\n".join(head + [indent + c for c in cmds]))
+    return "\n!\n".join(blocks) + ("\n" if blocks else "")
 
 
 def fetch_running(host: str, device_type: str, timeout: int) -> str:

@@ -1,0 +1,87 @@
+! {{ d.hostname }} - rendered from data/devices/{{ d.hostname }}.yml by render_configs.py. Do not edit by hand.
+! Secrets are placeholders; real values are injected at deployment time from a vault.
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+no service pad
+!
+hostname {{ d.hostname }}
+!
+logging buffered 32000 informational
+logging host {{ c.syslog_server }}
+!
+enable algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+username netadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+!
+no ip domain-lookup
+ip domain-name {{ c.domain_name }}
+ip ssh version 2
+!
+vtp mode transparent
+!
+{% for v in c.vlans | sort(attribute='id') %}
+vlan {{ v.id }}
+ name {{ v.name }}
+{% endfor %}
+!
+{% for u in d.uplinks %}
+interface {{ u.name }}
+ description {{ u.description }}
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan {{ u.allowed_vlans | join(',') }}
+ switchport nonegotiate
+!
+{% endfor %}
+{% for p in d.access_ports %}
+interface {{ p.name }}
+ description {{ p.description }}
+ switchport mode access
+ switchport access vlan {{ p.vlan }}
+{% if p.voice_vlan is defined %}
+ switchport voice vlan {{ p.voice_vlan }}
+{% endif %}
+ switchport nonegotiate
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+{% endfor %}
+{% for name in d.unused_ports %}
+interface {{ name }}
+ description UNUSED
+ switchport mode access
+ switchport access vlan 666
+ shutdown
+!
+{% endfor %}
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan{{ c.mgmt_vlan }}
+ description Management SVI
+ ip address {{ d.mgmt_ip }} {{ d.mgmt_mask }}
+!
+ip default-gateway {{ d.default_gateway }}
+no ip http server
+no ip http secure-server
+!
+ip access-list standard MGMT-ONLY
+ permit {{ c.mgmt_acl_network }} {{ c.mgmt_acl_wildcard }}
+!
+{% for n in c.ntp_servers %}
+ntp server {{ n }}
+{% endfor %}
+!
+line con 0
+ exec-timeout 10 0
+ login local
+line vty 0 15
+ access-class MGMT-ONLY in
+ exec-timeout 10 0
+ login local
+ transport input ssh
+!
+end

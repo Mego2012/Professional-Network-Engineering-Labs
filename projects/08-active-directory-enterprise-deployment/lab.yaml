@@ -1,0 +1,46 @@
+id: 08-active-directory-enterprise-deployment
+title: Active Directory Enterprise Deployment - Multi-Site Forest, RODC, Tiered Administration and the Cisco WAN
+track: project
+module: 08-active-directory-enterprise-deployment
+difficulty: advanced
+estimated_time_minutes: 720
+exam_mapping:
+  - "AZ-802 (Windows Server Administrator Associate): deploy and manage AD DS in on-premises environments - confirm on the official exam page"
+  - "Legacy MCSA 70-742 (retired 2021): sites, RODC, FSMO, Group Policy - historical reference"
+  - "ENCOR 350-401 v1.2: 3.2.b OSPF, 1.4 QoS (supporting WAN design)"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Forest corp.example.com spread over HQ and two branches. Three AD sites with subnets and site links that mirror the
+  OSPF WAN, writable DCs at HQ and BR1, an RODC with a restrictive password replication policy at BR2, deliberate FSMO
+  placement, a tiered OU/delegation model, a GPO security baseline, DNS design and system-state backups.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "WAN hub, QoS shaping to BR2"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW1.cfg, role: "HQ core, Tier 0 PAW VLAN, DC ACL"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/BR1-R1.cfg, role: "Branch 1 router-on-a-stick, DHCP"}
+  - {name: BR1-SW1, type: switch, image: "IOSvL2 15.2", config: configs/BR1-SW1.cfg, role: "Branch 1 access"}
+  - {name: BR2-R1, type: router, image: "IOSv 15.9(3)M", config: configs/BR2-R1.cfg, role: "Branch 2 router-on-a-stick, DHCP"}
+  - {name: BR2-SW1, type: switch, image: "IOSvL2 15.2", config: configs/BR2-SW1.cfg, role: "Branch 2 access"}
+  - {name: DC01, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "Forest root, Schema/Naming/PDC, 10.0.100.11"}
+  - {name: DC02, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "RID/Infrastructure, 10.0.100.12"}
+  - {name: DC03, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "BR1 writable DC/GC, 10.1.100.11"}
+  - {name: RODC01, type: server, os: "Windows Server 2022 Core", config: servers/Install-DomainController.ps1, role: "BR2 RODC/GC, 10.2.100.11"}
+  - {name: PAW01, type: workstation, os: "Windows 11 Enterprise", config: servers/New-TieredAdminModel.ps1, role: "Tier 0 PAW, VLAN 98"}
+  - {name: CL-HQ01, type: workstation, os: "Windows 11 Enterprise", role: "HQ user"}
+  - {name: CL-BR1-01, type: workstation, os: "Windows 11 Enterprise", role: "BR1 user"}
+  - {name: CL-BR2-01, type: workstation, os: "Windows 11 Enterprise", role: "BR2 user"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "HQ-CSW1:Gi0/1", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "BR1-R1:Gi0/0", subnet: "10.255.1.0/30", note: "WAN 100 Mb/s, OSPF cost 1000"}
+  - {a: "HQ-R1:Gi0/2", b: "BR2-R1:Gi0/0", subnet: "10.255.2.0/30", note: "WAN 20 Mb/s shaped, OSPF cost 5000"}
+  - {a: "HQ-CSW1:Gi0/2", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi0/3", b: "DC02:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/0", b: "PAW01:Ethernet", subnet: "10.0.98.0/24"}
+  - {a: "HQ-CSW1:Gi1/1", b: "CL-HQ01:Ethernet", subnet: "10.0.10.0/24"}
+  - {a: "BR1-R1:Gi0/1", b: "BR1-SW1:Gi0/0", note: "802.1Q trunk 10,99,100, native 999"}
+  - {a: "BR1-SW1:Gi0/1", b: "DC03:Ethernet", subnet: "10.1.100.0/24"}
+  - {a: "BR1-SW1:Gi0/2", b: "CL-BR1-01:Ethernet", subnet: "10.1.10.0/24"}
+  - {a: "BR2-R1:Gi0/1", b: "BR2-SW1:Gi0/0", note: "802.1Q trunk 10,99,100, native 999"}
+  - {a: "BR2-SW1:Gi0/1", b: "RODC01:Ethernet", subnet: "10.2.100.0/24"}
+  - {a: "BR2-SW1:Gi0/2", b: "CL-BR2-01:Ethernet", subnet: "10.2.10.0/24"}

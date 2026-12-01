@@ -1,0 +1,97 @@
+# EXAMPLE GitHub Actions workflow for a network-configuration repository.
+# It is intentionally stored under examples/ (not .github/workflows/) so it does not run in this academy.
+# To use it: copy to .github/workflows/network-ci.yml in your config repo and adjust PROJECT_DIR.
+name: Network config CI
+
+on:
+  pull_request:
+    paths:
+      - "automation/10-gitops-ci-pipeline/**"
+      - "automation/02-config-audit/**"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: network-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT_DIR: automation/10-gitops-ci-pipeline
+  AUDIT_DIR: automation/02-config-audit
+
+jobs:
+  lint-render-audit:
+    name: Lint data, render configs, audit compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: pip install -r "$PROJECT_DIR/requirements.txt" yamllint ruff
+
+      - name: Lint YAML data and Python
+        run: |
+          yamllint -s "$PROJECT_DIR/data" "$PROJECT_DIR/examples"
+          ruff check "$PROJECT_DIR" "$AUDIT_DIR"
+
+      - name: Unit tests
+        run: python -m pytest -q "$PROJECT_DIR/tests" "$AUDIT_DIR/tests"
+
+      - name: Render configurations from data + templates
+        run: python "$PROJECT_DIR/render_configs.py" -o rendered
+
+      - name: Compliance audit (fail the PR on high/critical findings)
+        run: |
+          python "$AUDIT_DIR/config_audit.py" -c rendered -o audit-report --fail-on high
+          cat audit-report/compliance-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload rendered configs and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-configs-and-audit
+          path: |
+            rendered/
+            audit-report/
+          retention-days: 14
+
+  # Deployment is a separate, manually approved job that only runs on main.
+  # The 'production' environment has required reviewers configured in repository settings,
+  # and secrets (NET_USERNAME, NET_PASSWORD) are environment secrets, never in the repo.
+  deploy:
+    name: Deploy (manual approval)
+    needs: lint-render-audit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, network-mgmt]   # runner inside the management network
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Download rendered configs
+        uses: actions/download-artifact@v4
+        with:
+          name: rendered-configs-and-audit
+
+      - name: Dry run against devices (diff only)
+        env:
+          NET_USERNAME: ${{ secrets.NET_USERNAME }}
+          NET_PASSWORD: ${{ secrets.NET_PASSWORD }}
+        run: |
+          for cfg in rendered/*.cfg; do
+            host=$(basename "$cfg" .cfg)
+            python automation/06-config-diff/config_diff.py "$cfg" --running-from "$host" || true
+          done

@@ -1,0 +1,14 @@
+! {{ inventory_hostname }} - VLAN configuration rendered from the Ansible data model
+! Representative of what cisco.ios.ios_vlans / ios_l2_interfaces (state: merged) push.
+{% for v in vlans | sort(attribute='vlan_id') %}
+vlan {{ v.vlan_id }}
+ name {{ v.name }}
+{% if v.shutdown | default('disabled') == 'enabled' %}
+ shutdown
+{% endif %}
+{% endfor %}
+{% for p in access_ports | default([]) %}
+interface {{ p.name }}
+ switchport mode access
+ switchport access vlan {{ p.access.vlan }}
+{% endfor %}

@@ -1,0 +1,16 @@
+id: TS-WIN-004
+title: "SQL application logons fail with Cannot generate SSPI context"
+domain: authentication
+difficulty: advanced
+symptom: >-
+  Clients connecting to SQL01 with Windows authentication get 'Cannot generate SSPI context' or fall back to
+  NTLM; DC01 logs KDC event ID 11 about duplicate names.
+root_cause: >-
+  The SPN MSSQLSvc/sql01.corp.example.com:1433 is registered on both the SQL01 computer account and the svc-sql
+  service account, so the KDC cannot select a unique account.
+related_lab: windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review
