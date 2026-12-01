@@ -1,0 +1,56 @@
+id: 05-redundant-core-network
+title: Redundant Core Network - Dual Core, ECMP, BFD, Fast Convergence, HSRP/VRRP Tracking and Dual-Homed Edge
+track: project
+module: 05-redundant-core-network
+difficulty: expert
+estimated_time_minutes: 600
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1 High availability design (redundancy, FHRP, SSO concepts)"
+  - "ENCOR 350-401 v1.2: 3.2.b OSPF (ECMP, timers); 3.3 FHRP (HSRP, VRRP) and object tracking"
+  - "ENARSI 300-410 v1.1: 1.2 Route tracking with IP SLA; 1.10 OSPF convergence and BFD"
+  - "ENCOR 350-401 v1.2: 4.1 Network assurance (syslog, SNMPv3)"
+scope: modern
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two edge routers on two ISPs, two IOSv core routers and two IOSvL2 distribution switches in a full mesh
+  with OSPF ECMP, BFD and SPF/LSA throttling; HSRP and VRRP gateways with track lists, IP SLA tracked defaults,
+  and a link-by-link and node-by-node failure analysis.
+nodes:
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg, role: "Primary ISP, Internet host, DNS, NTP"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP2.cfg, role: "Backup ISP"}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Primary edge"}
+  - {name: HQ-R2, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R2.cfg, role: "Backup edge"}
+  - {name: HQ-CORE1, type: router, image: "IOSv 15.9(3)M, 5 NICs", config: configs/HQ-CORE1.cfg, role: "Core"}
+  - {name: HQ-CORE2, type: router, image: "IOSv 15.9(3)M, 5 NICs", config: configs/HQ-CORE2.cfg, role: "Core"}
+  - {name: HQ-DSW1, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW1.cfg, role: "Distribution"}
+  - {name: HQ-DSW2, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW2.cfg, role: "Distribution"}
+  - {name: HQ-ASW1, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW1.cfg, role: "Access"}
+  - {name: HQ-ASW2, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW2.cfg, role: "Access"}
+  - {name: SRV-SVC01, type: server, image: "Ubuntu Server 24.04 LTS", config: servers/setup-srv-svc01.sh, role: "Kea DHCP, syslog, NTP, SNMP"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "USERS VLAN 10"}
+  - {name: PHONE1, type: workstation, image: "VPCS (emulated IP phone)", role: "VOICE VLAN 20"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "USERS VLAN 10"}
+links:
+  - {a: "ISP1:Gi0/0", b: "HQ-R1:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "ISP2:Gi0/0", b: "HQ-R2:Gi0/0", subnet: "198.51.100.0/30"}
+  - {a: "ISP1:Gi0/1", b: "ISP2:Gi0/1", subnet: "192.0.2.0/30", note: "Inter-provider peering"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CORE1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/2", b: "HQ-CORE2:Gi0/0", subnet: "10.255.0.4/30"}
+  - {a: "HQ-R2:Gi0/1", b: "HQ-CORE1:Gi0/1", subnet: "10.255.0.8/30"}
+  - {a: "HQ-R2:Gi0/2", b: "HQ-CORE2:Gi0/1", subnet: "10.255.0.12/30"}
+  - {a: "HQ-CORE1:Gi0/2", b: "HQ-CORE2:Gi0/2", subnet: "10.255.0.16/30"}
+  - {a: "HQ-CORE1:Gi0/3", b: "HQ-DSW1:Gi0/0", subnet: "10.255.0.20/30"}
+  - {a: "HQ-CORE1:Gi0/4", b: "HQ-DSW2:Gi0/0", subnet: "10.255.0.24/30"}
+  - {a: "HQ-CORE2:Gi0/3", b: "HQ-DSW1:Gi0/1", subnet: "10.255.0.28/30"}
+  - {a: "HQ-CORE2:Gi0/4", b: "HQ-DSW2:Gi0/1", subnet: "10.255.0.32/30"}
+  - {a: "HQ-DSW1:Gi0/2", b: "HQ-DSW2:Gi0/2", note: "L2 Po1 member, trunk 10,20,99,100"}
+  - {a: "HQ-DSW1:Gi0/3", b: "HQ-DSW2:Gi0/3", note: "L2 Po1 member, trunk 10,20,99,100"}
+  - {a: "HQ-DSW1:Gi1/0", b: "HQ-ASW1:Gi0/0", note: "trunk"}
+  - {a: "HQ-DSW2:Gi1/0", b: "HQ-ASW1:Gi0/1", note: "trunk"}
+  - {a: "HQ-DSW1:Gi1/1", b: "HQ-ASW2:Gi0/0", note: "trunk"}
+  - {a: "HQ-DSW2:Gi1/1", b: "HQ-ASW2:Gi0/1", note: "trunk"}
+  - {a: "HQ-ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-ASW1:Gi1/1", b: "PHONE1:eth0", subnet: "10.0.20.0/24"}
+  - {a: "HQ-ASW2:Gi1/0", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-ASW2:Gi1/1", b: "SRV-SVC01:ens3", subnet: "10.0.100.0/24"}
