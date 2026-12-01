@@ -49,6 +49,7 @@ param(
 )
 
 if ($OperatorCredential -eq [System.Management.Automation.PSCredential]::Empty) {
+    Write-Verbose "Listing endpoint $EndpointName capabilities for $UserName on $ComputerName"
     Invoke-Command -ComputerName $ComputerName -ScriptBlock {
         $ep = $using:EndpointName
         $user = $using:UserName

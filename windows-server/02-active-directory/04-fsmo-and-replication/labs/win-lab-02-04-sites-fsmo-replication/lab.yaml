@@ -1,0 +1,51 @@
+id: win-lab-02-04-sites-fsmo-replication
+title: Sites, Subnets, Branch DC, FSMO Transfer and Seizure, Replication Health
+track: windows-server
+module: 02-active-directory/04-fsmo-and-replication
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - manage FSMO roles, configure multi-site environments, troubleshoot replication (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Manage and maintain AD DS - FSMO roles, sites and replication (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Split corp.example.com into sites HQ (10.0.100.0/24) and BR1 (10.1.100.0/24) joined by site link HQ-BR1 through
+  router RTR01, add BR1-DC01, transfer and simulate seizure of FSMO roles, configure the PDC time source and
+  troubleshoot firewall-blocked RPC and a missing subnet.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    role: "HQ DC, all FSMO roles initially - 10.0.100.10"
+    config: scripts/New-LabSiteTopology.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    role: "HQ DC, FSMO transfer target - 10.0.100.11"
+    config: scripts/Move-LabFsmoRole.ps1
+  - name: BR1-DC01
+    type: server
+    image: "Windows Server 2025 Server Core"
+    role: "Branch DC/DNS/GC in site BR1 - 10.1.100.10"
+    config: scripts/Test-LabReplicationHealth.ps1
+  - name: RTR01
+    type: server
+    image: "Windows Server 2025 Server Core with RRAS (LAN routing) - two NICs"
+    role: "Router HQ 10.0.100.1 / BR1 10.1.100.1"
+    config: scripts/Initialize-LabRouter.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private vSwitch (HQ segment)"
+    role: "10.0.100.0/24"
+  - name: BR1-SW
+    type: switch
+    image: "Hyper-V private vSwitch (BR1 segment)"
+    role: "10.1.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:HQ", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:BR1", b: "BR1-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "BR1-DC01:Ethernet", b: "BR1-SW:port2", subnet: "10.1.100.0/24"}
