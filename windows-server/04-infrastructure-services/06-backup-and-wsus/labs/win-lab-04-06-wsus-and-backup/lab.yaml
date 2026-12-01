@@ -1,0 +1,34 @@
+id: win-lab-04-06-wsus-and-backup
+title: WSUS with GPO Targeting and Windows Server Backup
+track: windows-server
+module: 04-infrastructure-services/06-backup-and-wsus
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: manage updates (WSUS, Azure Update Manager) and backup/recovery (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Maintain server installations - WSUS, Windows Server Backup"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  SRV-WSUS01 (WID, deprecated-but-supported WSUS) serves pilot/production/workstation groups via client-side
+  targeting GPOs; DC01 runs a nightly system state + BMR backup to a dedicated volume.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025 + 60 GB backup volume"
+    role: "DC, DNS, GPO host, backup source, 10.0.100.10"
+    config: scripts/Set-LabServerBackup.ps1
+  - name: SRV-WSUS01
+    type: server
+    image: "Windows Server 2022/2025 + 150 GB content volume"
+    role: "WSUS with WID, 10.0.100.80"
+    config: scripts/Install-LabWsus.ps1
+  - {name: SRV-CLN01, type: server, image: "Windows Server 2022/2025", role: "Pilot server, 10.0.100.71"}
+  - {name: CL01, type: workstation, image: "Windows 11", role: "Workstation, 10.0.100.50"}
+  - {name: LAB-NAT, type: switch, image: "Hyper-V internal switch + New-NetNat", role: "10.0.100.0/24 with Internet via host NAT"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-NAT:port", subnet: "10.0.100.0/24"}
+  - {a: "SRV-WSUS01:Ethernet", b: "LAB-NAT:port", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-NAT:port", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-NAT:port", subnet: "10.0.100.0/24"}
