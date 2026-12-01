@@ -1,0 +1,27 @@
+id: ccna-lab-08-01-rapid-pvst-tuning
+title: Rapid PVST+ Root Tuning, PortFast, BPDU Guard and Root Guard
+track: ccna
+module: 08-stp-and-etherchannel
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.5.a Root port, root bridge (primary/secondary) and other port names"
+  - "CCNA 200-301 v1.1: 2.5.b Port states and roles"
+  - "CCNA 200-301 v1.1: 2.5.c PortFast"
+  - "CCNA 200-301 v1.1: 2.5.d Root guard, loop guard, BPDU filter and BPDU guard"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: A switch triangle runs Rapid PVST+ with per-VLAN root placement, PortFast and BPDU Guard on edge ports and Root Guard on downlinks.
+nodes:
+  - {name: DSW1, type: switch, image: "IOSvL2 15.2 / Catalyst 3650 (PT)", config: configs/final/DSW1.cfg, role: "Root VLAN 10,99"}
+  - {name: DSW2, type: switch, image: "IOSvL2 15.2 / Catalyst 3650 (PT)", config: configs/final/DSW2.cfg, role: "Root VLAN 20"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (PT)", config: configs/final/ASW1.cfg, role: "Access"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 20 10.0.20.12"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "802.1Q trunk"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "802.1Q trunk, Root Guard on DSW1"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/1", note: "802.1Q trunk, Root Guard on DSW2"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:Gi1/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}

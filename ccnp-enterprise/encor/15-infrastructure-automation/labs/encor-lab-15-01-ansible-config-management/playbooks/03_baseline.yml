@@ -1,0 +1,35 @@
+---
+# Idempotent baseline. Preview first:  ansible-playbook playbooks/03_baseline.yml --check --diff
+- name: Apply the site baseline
+  hosts: ios_routers
+  gather_facts: false
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+    - name: Apply templated global baseline lines
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../templates/baseline.j2"
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}_pre-baseline.txt"
+
+    - name: Set the login banner
+      cisco.ios.ios_banner:
+        banner: login
+        text: "{{ login_banner }}"
+        state: present
+
+    - name: Install EEM applet that collects OSPF evidence on neighbour loss
+      cisco.ios.ios_config:
+        parents: event manager applet OSPF-DOWN-EVIDENCE
+        lines:
+          - event syslog pattern "%OSPF-5-ADJCHG:.*to DOWN"
+          - action 1.0 cli command "enable"
+          - action 2.0 cli command "show ip ospf neighbor | append flash:ospf-down.txt"
+          - action 3.0 cli command "show ip route ospf | append flash:ospf-down.txt"
+          - action 4.0 syslog priority warnings msg "EEM: OSPF evidence saved to flash:ospf-down.txt"
+
+    - name: Save configuration only if it changed
+      cisco.ios.ios_config:
+        save_when: modified

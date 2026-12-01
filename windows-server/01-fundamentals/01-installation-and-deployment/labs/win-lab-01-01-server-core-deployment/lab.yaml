@@ -1,0 +1,35 @@
+id: win-lab-01-01-server-core-deployment
+title: Server Core Deployment, Baseline and Remote Management
+track: windows-server
+module: 01-fundamentals/01-installation-and-deployment
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "AZ-802: Manage Windows Servers and workloads in a hybrid environment - deploy and manage Windows Server (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740: Install Windows Servers in host and compute environments (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Build a Windows Server 2025 Server Core node (SRV01) and a Desktop Experience management server (MGMT01)
+  in a workgroup, apply a scripted baseline, install roles and verify remote management and licensing.
+nodes:
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Standard (Server Core) - 2022 also works"
+    os: "Windows Server 2025"
+    role: "Managed Server Core node, 10.0.100.20"
+    config: scripts/Set-ServerBaseline.ps1
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Standard (Desktop Experience)"
+    os: "Windows Server 2025"
+    role: "Management host with RSAT and Windows Admin Center, 10.0.100.40"
+    config: scripts/Enable-LabRemoteManagement.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal/private vSwitch, VMware VMnet LAN segment or VirtualBox internal network"
+    role: "Lab segment 10.0.100.0/24 (gateway 10.0.100.1 = host NAT)"
+links:
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}

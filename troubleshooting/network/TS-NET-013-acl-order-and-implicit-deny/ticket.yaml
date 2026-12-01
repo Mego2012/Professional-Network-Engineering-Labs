@@ -1,0 +1,17 @@
+id: TS-NET-013
+title: "Users cannot open the intranet site or resolve names after ACL change"
+domain: security
+difficulty: intermediate
+symptom: >-
+  Users in VLAN 10 can ping their gateway and log on with cached credentials, but
+  https://intranet.corp.example.com times out and nslookup to 10.0.100.10 times out; the Internet by IP still
+  works.
+root_cause: >-
+  In ACL-USERS-IN the broad 'deny ip 10.0.10.0/24 10.0.100.0/24' entry was inserted as sequence 45, above the
+  HTTPS permit (seq 50), and the UDP DNS permits (seq 10/20) were removed, so DNS hits the deny entry too.
+related_lab: ccna/13-access-control-lists
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

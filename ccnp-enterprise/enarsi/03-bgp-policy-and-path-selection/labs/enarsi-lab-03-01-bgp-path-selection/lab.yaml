@@ -1,0 +1,29 @@
+id: enarsi-lab-03-01-bgp-path-selection
+title: BGP Path Selection for a Dual-Homed Enterprise - Weight, Local Preference, MED, Prepend and Communities
+track: ccnp-enarsi
+module: 03-bgp-policy-and-path-selection
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.11.b Troubleshoot BGP neighbor relationship (next hop, update source, peer states)"
+  - "ENARSI 300-410 v1.1: 1.11.c Troubleshoot BGP path preference (attributes and best path)"
+  - "ENARSI 300-410 v1.1: 1.11.e Troubleshoot BGP policies (inbound/outbound filtering, path manipulation)"
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route maps (attributes, filtering)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  AS 65001 (CE1, CE2) has two links to ISP-A (AS 64500) and a backup link to ISP-B (AS 64501).
+  Local preference and weight steer outbound traffic; MED, AS-path prepending and a provider
+  community steer inbound traffic. All addresses are RFC 5737 / RFC 1918, all ASNs documentation or private.
+nodes:
+  - {name: CE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE1.cfg, role: "Enterprise border router 1"}
+  - {name: CE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE2.cfg, role: "Enterprise border router 2"}
+  - {name: ISPA, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISPA.cfg, role: "Primary provider AS 64500"}
+  - {name: ISPB, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISPB.cfg, role: "Backup provider AS 64501"}
+links:
+  - {a: "CE1:Gi0/0", b: "ISPA:Gi0/0", subnet: "203.0.113.0/30", note: "eBGP with TCP MD5"}
+  - {a: "CE2:Gi0/0", b: "ISPA:Gi0/1", subnet: "203.0.113.4/30", note: "eBGP"}
+  - {a: "CE2:Gi0/1", b: "ISPB:Gi0/0", subnet: "203.0.113.8/30", note: "eBGP backup"}
+  - {a: "ISPA:Gi0/2", b: "ISPB:Gi0/2", subnet: "203.0.113.12/30", note: "provider peering"}
+  - {a: "CE1:Gi0/1", b: "CE2:Gi0/2", subnet: "10.255.12.0/30", note: "OSPF area 0 + iBGP between loopbacks"}

@@ -1,0 +1,74 @@
+# Deploy the VLAN data model to access switches, assign access ports, verify, save.
+# Dry run first:  ansible-playbook playbooks/deploy_vlans.yml --check --diff
+- name: Deploy and verify VLANs on access switches
+  hosts: access_switches
+  gather_facts: false
+  serial: "{{ deploy_batch | default('50%') }}"
+  max_fail_percentage: 0
+
+  tasks:
+    - name: Validate the VLAN data model before touching any device
+      ansible.builtin.assert:
+        that:
+          - item.vlan_id | int >= 2
+          - item.vlan_id | int <= 4094
+          - item.vlan_id | int not in [1002, 1003, 1004, 1005]
+          - item.name is match('^[A-Za-z0-9_-]{1,32}$')
+        fail_msg: "Invalid VLAN entry: {{ item }}"
+        quiet: true
+      loop: "{{ vlans }}"
+      loop_control:
+        label: "{{ item.vlan_id }}"
+      run_once: true
+      delegate_to: localhost
+
+    - name: Ensure VLAN IDs are unique
+      ansible.builtin.assert:
+        that:
+          - vlans | map(attribute='vlan_id') | list | unique | length == vlans | length
+        fail_msg: Duplicate vlan_id in group_vars/access_switches.yml
+      run_once: true
+      delegate_to: localhost
+
+    - name: Configure VLANs (merged - adds/updates, never removes other VLANs)
+      cisco.ios.ios_vlans:
+        config: "{{ vlans }}"
+        state: merged
+      register: vlan_result
+
+    - name: Assign access ports to VLANs
+      cisco.ios.ios_l2_interfaces:
+        config: "{{ access_ports }}"
+        state: merged
+      when: access_ports is defined
+      register: port_result
+
+    - name: Show commands sent to the device
+      ansible.builtin.debug:
+        var: vlan_result.commands
+      when: vlan_result.commands | default([]) | length > 0
+
+    - name: Gather VLAN state from the device for verification
+      cisco.ios.ios_facts:
+        gather_subset:
+          - min
+        gather_network_resources:
+          - vlans
+      when: not ansible_check_mode
+
+    - name: Verify every VLAN exists with the intended name
+      ansible.builtin.assert:
+        that:
+          - (ansible_network_resources.vlans | selectattr('vlan_id', 'equalto', item.vlan_id) | list | length) == 1
+          - (ansible_network_resources.vlans | selectattr('vlan_id', 'equalto', item.vlan_id) | first).name == item.name
+        fail_msg: "VLAN {{ item.vlan_id }} ({{ item.name }}) missing or misnamed on {{ inventory_hostname }}"
+        success_msg: "VLAN {{ item.vlan_id }} {{ item.name }} OK"
+      loop: "{{ vlans }}"
+      loop_control:
+        label: "{{ item.vlan_id }}"
+      when: not ansible_check_mode
+
+    - name: Save running-config to startup-config only if something changed
+      cisco.ios.ios_config:
+        save_when: modified
+      when: (vlan_result is changed or port_result is changed) and not ansible_check_mode

@@ -1,0 +1,20 @@
+# Back up running configurations to ../backups/<host>.cfg on the control node.
+- name: Back up switch configurations
+  hosts: access_switches
+  gather_facts: false
+
+  tasks:
+    - name: Create the local backup directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../backups"
+        state: directory
+        mode: "0700"
+      run_once: true
+      delegate_to: localhost
+
+    - name: Save a copy of the running configuration
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}.cfg"

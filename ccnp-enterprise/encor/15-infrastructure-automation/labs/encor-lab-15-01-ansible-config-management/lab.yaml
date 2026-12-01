@@ -1,0 +1,30 @@
+id: encor-lab-15-01-ansible-config-management
+title: Ansible Configuration Management for Cisco IOS Routers
+track: ccnp-encor
+module: 15-infrastructure-automation
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Automation — orchestration/configuration management tools (Ansible)"
+  - "ENCOR 350-401 v1.2: Automation — EEM applets"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  An Ubuntu control node manages three IOSv routers over an out-of-band management network. Playbooks gather facts
+  into Markdown reports, back up configurations, apply a templated baseline with banner and an EEM applet, build
+  point-to-point links and OSPF with resource modules, and verify adjacencies and reachability with assertions.
+  Playbooks pass ansible-playbook --syntax-check; they have not been run against devices.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged emulator switch / bridge", role: "OOB management segment 10.0.99.0/24"}
+  - {name: ANSIBLE, type: vm, image: "Ubuntu 22.04/24.04 with ansible-core 2.16+", role: "Control node 10.0.99.50"}
+links:
+  - {a: "R1:Gi0/0", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi0/0", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "R3:Gi0/0", b: "SW-MGMT:port3", subnet: "10.0.99.0/24"}
+  - {a: "ANSIBLE:eth0", b: "SW-MGMT:port4", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.0.0/30"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.0.4/30"}

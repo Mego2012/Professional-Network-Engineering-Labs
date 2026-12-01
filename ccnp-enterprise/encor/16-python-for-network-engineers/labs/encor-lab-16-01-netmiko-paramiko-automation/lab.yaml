@@ -1,0 +1,27 @@
+id: encor-lab-16-01-netmiko-paramiko-automation
+title: Python SSH Automation with Netmiko and Paramiko
+track: ccnp-encor
+module: 16-python-for-network-engineers
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Automation — interpret basic Python components and scripts"
+  - "ENCOR 350-401 v1.2: Automation — construct valid JSON-encoded files"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  An Ubuntu automation host runs four Python scripts against two IOSv routers and an IOSvL2 switch: concurrent
+  read-only collection with Netmiko and TextFSM into JSON, a dry-run-by-default configuration pusher with backups and
+  diffs, a raw Paramiko client with strict host-key checking, and an offline regex parser. Scripts pass ruff and
+  their dry-run modes were executed; device interaction is static review.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Management switch, VLAN 99"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+", role: "10.0.99.50, NTP/syslog"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.99.0/24"}
+  - {a: "AUTOMATION:eth0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.0.0/30"}

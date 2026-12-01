@@ -1,0 +1,39 @@
+id: 01-small-business-network
+title: Small Business Network - VLANs, Router-on-a-Stick, DHCP, NAT, Guest Isolation and Wi-Fi
+track: project
+module: 01-small-business-network
+difficulty: intermediate
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1, 1.2 Network components and topology architectures (SOHO / small office)"
+  - "CCNA 200-301 v1.1: 2.1, 2.2, 2.5 VLANs, trunking, Rapid PVST+"
+  - "CCNA 200-301 v1.1: 2.7 Physical infrastructure connections of WLAN components (AP trunk)"
+  - "CCNA 200-301 v1.1: 4.1, 4.3, 4.6 NAT, NTP, DHCP"
+  - "CCNA 200-301 v1.1: 5.3, 5.6, 5.7 Device access control, ACLs, Layer 2 security (port security)"
+scope: modern
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  One edge router (NAT, DHCP, router-on-a-stick), two IOSvL2 switches, an AP with corporate and guest SSIDs,
+  guest isolation ACL and an optional Windows Server 2022 domain controller / file server.
+nodes:
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg, role: "Simulated ISP, public DNS and NTP"}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Edge, inter-VLAN, DHCP, NAT"}
+  - {name: HQ-SW1, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-SW1.cfg, role: "Main switch, STP root"}
+  - {name: HQ-SW2, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-SW2.cfg, role: "Access switch"}
+  - {name: AP1, type: access-point, image: "Any 802.1Q-capable AP (not emulated; settings in README section 6.5)", role: "SSIDs CORP and GUEST"}
+  - {name: DC01, type: server, image: "Windows Server 2022", os: "Windows Server 2022", config: servers/Install-DC01.ps1, role: "AD DS, DNS, file server"}
+  - {name: PC1, type: workstation, image: "VPCS / Windows 11", role: "USERS VLAN 10"}
+  - {name: PC2, type: workstation, image: "VPCS / Windows 11", role: "USERS VLAN 10"}
+  - {name: PHONE1, type: workstation, image: "VPCS (emulated IP phone)", role: "VOICE VLAN 20"}
+  - {name: GUEST1, type: workstation, image: "VPCS", role: "GUEST VLAN 30"}
+links:
+  - {a: "ISP1:Gi0/0", b: "HQ-R1:Gi0/0", subnet: "203.0.113.0/30", note: "WAN, NAT outside"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-SW1:Gi0/0", note: "802.1Q trunk 10,20,30,99,100; native 999"}
+  - {a: "HQ-SW1:Gi0/1", b: "HQ-SW2:Gi0/0", note: "802.1Q trunk 10,20,30,99; native 999"}
+  - {a: "HQ-SW1:Gi0/2", b: "AP1:eth0", note: "802.1Q trunk 10,30 tagged; VLAN 99 native for AP management"}
+  - {a: "HQ-SW1:Gi0/3", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-SW2:Gi0/1", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-SW2:Gi0/2", b: "PHONE1:eth0", subnet: "10.0.20.0/24"}
+  - {a: "HQ-SW2:Gi0/3", b: "GUEST1:eth0", subnet: "10.0.30.0/24"}

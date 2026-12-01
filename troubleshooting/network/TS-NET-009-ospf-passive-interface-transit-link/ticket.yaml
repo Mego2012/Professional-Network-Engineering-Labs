@@ -1,0 +1,16 @@
+id: TS-NET-009
+title: "Branch LAN missing from the routing table after OSPF hardening change"
+domain: routing
+difficulty: intermediate
+symptom: >-
+  After a change that enabled 'passive-interface default' on R2, HQ can no longer reach Branch 1 (10.1.10.0/24);
+  R2 has no OSPF neighbor on Gi0/1 but the R2-R3 link itself is up and still appears in OSPF.
+root_cause: >-
+  R2 runs 'passive-interface default' with an exception only for Gi0/0; the transit link Gi0/1 to R3 is passive,
+  so no hellos are sent and no adjacency forms with R3.
+related_lab: ccna/10-ospf
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

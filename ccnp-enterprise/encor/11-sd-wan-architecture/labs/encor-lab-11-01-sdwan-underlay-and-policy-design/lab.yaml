@@ -1,0 +1,30 @@
+id: encor-lab-11-01-sdwan-underlay-and-policy-design
+title: SD-WAN Underlay, Per-Transport Overlay Tunnels and Policy Design
+track: ccnp-encor
+module: 11-sd-wan-architecture
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Architecture — SD-WAN control and data plane elements"
+  - "ENCOR 350-401 v1.2: Architecture — traditional WAN vs SD-WAN, benefits and limitations"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  Two WAN edges with MPLS and Internet transports build one GRE tunnel per transport with BFD, run OSPF as
+  an OMP stand-in, steer CS1 bulk traffic to the Internet tunnel only while an IP SLA meets 150 ms, and use
+  NAT for direct Internet access. Controller-mode steps are documented for Cisco dCloud / DevNet sandboxes.
+nodes:
+  - {name: HQ-EDGE1, type: router, image: "Cat8000v 17.9+ (autonomous mode)", config: configs/final/HQ-EDGE1.cfg, role: "HQ WAN edge, site 0"}
+  - {name: BR1-EDGE1, type: router, image: "Cat8000v 17.9+ (autonomous mode)", config: configs/final/BR1-EDGE1.cfg, role: "Branch WAN edge, site 1"}
+  - {name: MPLS-PE, type: isp, image: "IOSv 15.9", config: configs/final/MPLS-PE.cfg, role: "Simulated MPLS provider"}
+  - {name: ISP-INET, type: isp, image: "IOSv 15.9", config: configs/final/ISP-INET.cfg, role: "Simulated Internet + SaaS loopback"}
+  - {name: PC-HQ, type: workstation, image: "Alpine Linux / VPCS", role: "10.0.10.10/24"}
+  - {name: PC-BR1, type: workstation, image: "Alpine Linux / VPCS", role: "10.1.10.10/24"}
+links:
+  - {a: "HQ-EDGE1:Gi1", b: "MPLS-PE:Gi0/0", subnet: "100.64.0.0/30", note: "colour mpls"}
+  - {a: "BR1-EDGE1:Gi1", b: "MPLS-PE:Gi0/1", subnet: "100.64.0.4/30", note: "colour mpls"}
+  - {a: "HQ-EDGE1:Gi2", b: "ISP-INET:Gi0/0", subnet: "203.0.113.0/30", note: "colour biz-internet"}
+  - {a: "BR1-EDGE1:Gi2", b: "ISP-INET:Gi0/1", subnet: "198.51.100.0/30", note: "colour biz-internet"}
+  - {a: "HQ-EDGE1:Gi3", b: "PC-HQ:eth0", subnet: "10.0.10.0/24"}
+  - {a: "BR1-EDGE1:Gi3", b: "PC-BR1:eth0", subnet: "10.1.10.0/24"}

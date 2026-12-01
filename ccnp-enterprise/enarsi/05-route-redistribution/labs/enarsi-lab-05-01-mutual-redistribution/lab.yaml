@@ -1,0 +1,30 @@
+id: enarsi-lab-05-01-mutual-redistribution
+title: Mutual Redistribution OSPF/EIGRP/BGP with Route Tags, AD Tuning and Loop Prevention
+track: ccnp-enarsi
+module: 05-route-redistribution
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.1 Troubleshoot administrative distance"
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route map (tagging, filtering)"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms"
+  - "ENARSI 300-410 v1.1: 1.4 Troubleshoot redistribution between any routing protocols or sources"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  OSPF (R1) and EIGRP AS 100 (R4) meet at two boundary routers (R2, R3) with mutual redistribution.
+  R1 also redistributes a partner prefix from eBGP (R5, AS 65100) into OSPF. Tags 90/110/200,
+  inbound tag filters and distance ospf external 175 remove loops and suboptimal paths.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "OSPF core + eBGP edge (BGP -> OSPF)"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Boundary OSPF <-> EIGRP"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Boundary OSPF <-> EIGRP"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "EIGRP router with an external prefix"}
+  - {name: R5, type: router, image: "IOSv 15.9(3)M", config: configs/final/R5.cfg, role: "Partner AS 65100"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R1:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.13.0/30", note: "OSPF area 0"}
+  - {a: "R2:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.24.0/30", note: "EIGRP 100"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30", note: "EIGRP 100"}
+  - {a: "R1:Gi0/2", b: "R5:Gi0/0", subnet: "203.0.113.0/30", note: "eBGP 65001-65100"}

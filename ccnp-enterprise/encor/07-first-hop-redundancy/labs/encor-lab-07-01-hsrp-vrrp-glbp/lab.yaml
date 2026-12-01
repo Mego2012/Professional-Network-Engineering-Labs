@@ -1,0 +1,31 @@
+id: encor-lab-07-01-hsrp-vrrp-glbp
+title: HSRPv2 with Object Tracking, VRRP and GLBP Compared
+track: ccnp-encor
+module: 07-first-hop-redundancy
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: IP Services - Configure first hop redundancy protocols such as HSRP and VRRP"
+  - "ENCOR 350-401 v1.2: Architecture - High availability techniques (redundancy, FHRP, SSO)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two gateway routers provide HSRPv2 (VLAN 10), VRRPv2 (VLAN 20) and GLBP (VLAN 30) behind an IOSvL2
+  access switch, with interface tracking of their WAN uplinks to a core router.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HSRP active VLAN 10, GLBP AVG VLAN 30"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "VRRP master VLAN 20"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Core / data centre"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 10.0.10.11/24"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "VLAN 20 10.0.20.11/24"}
+  - {name: PC3, type: workstation, image: "VPCS", role: "VLAN 30 10.0.30.11/24"}
+links:
+  - {a: "R1:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.1.0/30"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/2", subnet: "10.255.2.0/30"}
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLANs 10,20,30,99, native 999"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", note: "802.1Q trunk VLANs 10,20,30,99, native 999"}
+  - {a: "SW1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/3", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+  - {a: "SW1:Gi1/0", b: "PC3:eth0", subnet: "10.0.30.0/24"}

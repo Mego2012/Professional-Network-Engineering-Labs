@@ -1,0 +1,47 @@
+{
+  "_comment": "DHCP configuration consumed by Set-AcademyDhcpConfiguration.ps1. Lab addressing per docs/conventions/ADDRESSING-STANDARD.md.",
+  "DhcpServer": "DC01",
+  "AuthorizeInAD": true,
+  "ServerOptions": {
+    "DnsServer": ["10.0.100.10", "10.0.100.11"],
+    "DnsDomain": "corp.example.com"
+  },
+  "Scopes": [
+    {
+      "Name": "HQ-USERS-VLAN10",
+      "ScopeId": "10.0.10.0",
+      "StartRange": "10.0.10.20",
+      "EndRange": "10.0.10.240",
+      "SubnetMask": "255.255.255.0",
+      "LeaseDurationHours": 8,
+      "Router": "10.0.10.1",
+      "Exclusions": [
+        { "StartRange": "10.0.10.20", "EndRange": "10.0.10.29" }
+      ],
+      "Reservations": [
+        { "IPAddress": "10.0.10.25", "ClientId": "00-15-5D-00-0A-25", "Name": "PRN-HQ-01", "Description": "Floor 1 printer" }
+      ]
+    },
+    {
+      "Name": "HQ-PRINTERS-VLAN40",
+      "ScopeId": "10.0.40.0",
+      "StartRange": "10.0.40.50",
+      "EndRange": "10.0.40.200",
+      "SubnetMask": "255.255.255.0",
+      "LeaseDurationHours": 72,
+      "Router": "10.0.40.1",
+      "Exclusions": [],
+      "Reservations": []
+    }
+  ],
+  "Failover": {
+    "Enabled": true,
+    "Name": "HQ-DC01-DC02",
+    "PartnerServer": "DC02",
+    "Mode": "LoadBalance",
+    "LoadBalancePercent": 50,
+    "MaxClientLeadTimeMinutes": 60,
+    "StateSwitchIntervalMinutes": 60,
+    "UseSharedSecret": true
+  }
+}

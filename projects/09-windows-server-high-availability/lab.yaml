@@ -1,0 +1,65 @@
+id: 09-windows-server-high-availability
+title: Windows Server High Availability - Failover Cluster on iSCSI, DFS-N/DFSR, DHCP Failover, Hyper-V Replica, SET and Redundant Cisco Switching
+track: project
+module: 09-windows-server-high-availability
+difficulty: expert
+estimated_time_minutes: 900
+exam_mapping:
+  - "AZ-802 (Windows Server Administrator Associate): failover clustering, storage, DFS, DHCP failover, Hyper-V Replica - confirm on the official exam page"
+  - "Legacy MCSA 70-740 (retired 2021): high availability, failover clustering, Hyper-V Replica - historical reference"
+  - "ENCOR 350-401 v1.2: 3.3.a HSRP, 1.1.a EtherChannel, 3.2.b OSPF"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Two-node file-server cluster on dual-fabric iSCSI with MPIO and a disk witness, DFS namespace and DFSR between HQ and
+  BR1, DHCP load-balance failover between two DCs, three DCs, Hyper-V Replica HQ to BR1 over a SET vSwitch, all on a
+  redundant HSRP core with separated storage, cluster and live-migration VLANs.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "WAN router dual-homed to both cores"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW1.cfg, role: "Core A, fabric A (VLAN 110)"}
+  - {name: HQ-CSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW2.cfg, role: "Core B, fabric B (VLAN 111)"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/BR1-R1.cfg, role: "Branch router, DHCP relay"}
+  - {name: BR1-SW1, type: switch, image: "IOSvL2 15.2", config: configs/BR1-SW1.cfg, role: "Branch access"}
+  - {name: DC01, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "AD DS/DNS/DHCP 10.0.100.11"}
+  - {name: DC02, type: server, os: "Windows Server 2022", config: servers/Set-DhcpFailover.ps1, role: "AD DS/DNS/DHCP partner 10.0.100.12"}
+  - {name: DC03, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "BR1 DC, DFS namespace server 10.1.100.11"}
+  - {name: SRV-FSN01, type: server, os: "Windows Server 2022 Datacenter", config: servers/Set-ClusterNodeNetwork.ps1, role: "Cluster node 1"}
+  - {name: SRV-FSN02, type: server, os: "Windows Server 2022 Datacenter", config: servers/Connect-IscsiStorage.ps1, role: "Cluster node 2"}
+  - {name: SRV-ISCSI01, type: server, os: "Windows Server 2022", config: servers/Install-IscsiTargetServer.ps1, role: "iSCSI target"}
+  - {name: SRV-HV01, type: server, os: "Windows Server 2022 Datacenter (Hyper-V)", config: servers/Enable-HyperVReplica.ps1, role: "Primary Hyper-V host, SET"}
+  - {name: SRV-HV02, type: server, os: "Windows Server 2022 Datacenter (Hyper-V)", config: servers/Enable-HyperVReplica.ps1, role: "Replica host BR1"}
+  - {name: BR1-FS01, type: server, os: "Windows Server 2022", config: servers/New-DfsNamespaceReplication.ps1, role: "DFSR member BR1"}
+  - {name: CL01, type: workstation, os: "Windows 11 Enterprise", role: "HQ client"}
+  - {name: CL02, type: workstation, os: "Windows 11 Enterprise", role: "HQ client"}
+  - {name: CL-BR1-01, type: workstation, os: "Windows 11 Enterprise", role: "BR1 client"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "HQ-CSW1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CSW2:Gi0/0", subnet: "10.255.0.4/30"}
+  - {a: "HQ-R1:Gi0/2", b: "BR1-R1:Gi0/0", subnet: "10.255.1.0/30", note: "WAN 100 Mb/s"}
+  - {a: "HQ-CSW1:Gi0/1", b: "HQ-CSW2:Gi0/1", note: "Po1 LACP trunk 10,99,100,120,130"}
+  - {a: "HQ-CSW1:Gi0/2", b: "HQ-CSW2:Gi0/2", note: "Po1 LACP trunk"}
+  - {a: "HQ-CSW1:Gi0/3", b: "CL01:Ethernet", subnet: "10.0.10.0/24"}
+  - {a: "HQ-CSW2:Gi0/3", b: "CL02:Ethernet", subnet: "10.0.10.0/24"}
+  - {a: "HQ-CSW1:Gi1/0", b: "SRV-FSN01:CLIENT1", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW2:Gi1/0", b: "SRV-FSN01:CLIENT2", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/1", b: "SRV-FSN01:ISCSI-A", subnet: "10.0.110.0/24"}
+  - {a: "HQ-CSW2:Gi1/1", b: "SRV-FSN01:ISCSI-B", subnet: "10.0.111.0/24"}
+  - {a: "HQ-CSW1:Gi2/3", b: "SRV-FSN01:CLUSTER", subnet: "10.0.120.0/24"}
+  - {a: "HQ-CSW1:Gi1/2", b: "SRV-FSN02:CLIENT1", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW2:Gi1/2", b: "SRV-FSN02:CLIENT2", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/3", b: "SRV-FSN02:ISCSI-A", subnet: "10.0.110.0/24"}
+  - {a: "HQ-CSW2:Gi1/3", b: "SRV-FSN02:ISCSI-B", subnet: "10.0.111.0/24"}
+  - {a: "HQ-CSW1:Gi3/0", b: "SRV-FSN02:CLUSTER", subnet: "10.0.120.0/24"}
+  - {a: "HQ-CSW1:Gi2/0", b: "SRV-ISCSI01:ISCSI-A", subnet: "10.0.110.0/24"}
+  - {a: "HQ-CSW2:Gi2/0", b: "SRV-ISCSI01:ISCSI-B", subnet: "10.0.111.0/24"}
+  - {a: "HQ-CSW1:Gi3/1", b: "SRV-ISCSI01:MGMT", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi2/1", b: "SRV-HV01:SET1", note: "trunk 10,100,130"}
+  - {a: "HQ-CSW2:Gi2/1", b: "SRV-HV01:SET2", note: "trunk 10,100,130"}
+  - {a: "HQ-CSW1:Gi2/2", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW2:Gi2/2", b: "DC02:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "BR1-R1:Gi0/1", b: "BR1-SW1:Gi0/0", note: "trunk 10,99,100 native 999"}
+  - {a: "BR1-SW1:Gi0/1", b: "DC03:Ethernet", subnet: "10.1.100.0/24"}
+  - {a: "BR1-SW1:Gi0/2", b: "BR1-FS01:Ethernet", subnet: "10.1.100.0/24"}
+  - {a: "BR1-SW1:Gi0/3", b: "SRV-HV02:Ethernet", subnet: "10.1.100.0/24"}
+  - {a: "BR1-SW1:Gi1/0", b: "CL-BR1-01:Ethernet", subnet: "10.1.10.0/24"}

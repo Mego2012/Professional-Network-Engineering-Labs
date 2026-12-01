@@ -1,0 +1,36 @@
+id: win-lab-04-03-iscsi-mpio
+title: iSCSI Target Server, CHAP and MPIO
+track: windows-server
+module: 04-infrastructure-services/03-iscsi-storage
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802: manage storage - block storage connectivity, MPIO (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement server storage - iSCSI, MPIO"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  SRV-ISCSI01 exposes a data and a witness LUN to cluster nodes over two storage VLANs with one-way CHAP;
+  SRV-CLN01 connects two persistent sessions merged by MPIO Round Robin.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-ISCSI01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "iSCSI Target Server, 10.0.100.50 / 10.0.110.50 / 10.0.111.50"
+    config: scripts/Initialize-LabIscsiTarget.ps1
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "iSCSI initiator with MPIO, 10.0.100.71 / 10.0.110.71 / 10.0.111.71"
+    config: scripts/Connect-LabIscsiInitiator.ps1
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLANs 100, 110, 111"}
+links:
+  - {a: "DC01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24", note: "MPIO path A"}
+  - {a: "SRV-CLN01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24", note: "MPIO path B"}

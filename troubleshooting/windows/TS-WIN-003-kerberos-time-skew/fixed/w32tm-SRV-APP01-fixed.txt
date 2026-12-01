@@ -1,0 +1,20 @@
+Output of "w32tm /query /status" and "w32tm /query /configuration" on SRV-APP01 (fixed state, representative)
+
+Leap Indicator: 0(no warning)
+Stratum: 4 (secondary reference - syncd by (S)NTP)
+ReferenceId: 0x0A00640A (source IP:  10.0.100.10)
+Last Successful Sync Time: 12/1/2026 10:21:07 AM
+Source: DC01.corp.example.com
+Poll Interval: 10 (1024s)
+
+[TimeProviders]
+NtpClient (Local)
+Enabled: 1 (Local)
+Type: NT5DS (Local)
+
+Time hierarchy for corp.example.com (target state):
+  HQ-R1 (NTP, 10.0.0.1)  ->  DC01 (PDC emulator, /reliable:yes, manual peer 10.0.0.1)
+  DC01                   ->  DC02 and all other DCs (NT5DS)
+  any DC                 ->  member servers and clients (NT5DS)
+Hyper-V guests: "Time synchronization" integration service disabled on DCs,
+or VMICTimeProvider disabled, so the domain hierarchy is authoritative.

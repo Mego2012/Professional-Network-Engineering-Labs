@@ -1,0 +1,30 @@
+id: enarsi-lab-01-01-ospf-troubleshooting
+title: Multi-Area OSPF Troubleshooting - Adjacencies, Virtual Link, Summarization and Filtering
+track: ccnp-enarsi
+module: 01-advanced-ospf
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.10.b Troubleshoot OSPF neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.10.c Troubleshoot OSPF network types, area types, router types and virtual link"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms (filtering)"
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot summarization"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Five IOSv routers in areas 0, 1 and 2 (area 2 attached via a virtual link). The initial configs
+  carry eight faults covering authentication, MTU, area ID, timers, network type, virtual link,
+  summarization and type-3 filtering.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Backbone router, DR on R1-R5 segment"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "ABR area 0/1, virtual-link endpoint"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "ABR area 1/2 via virtual link, summary and filter"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Area 2 internal router"}
+  - {name: R5, type: router, image: "IOSv 15.9(3)M", config: configs/final/R5.cfg, role: "Backbone router"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "area 0, point-to-point, MD5"}
+  - {a: "R1:Gi0/1", b: "R5:Gi0/0", subnet: "10.255.15.0/29", note: "area 0, broadcast, MD5"}
+  - {a: "R2:Gi0/3", b: "R5:Gi0/1", subnet: "10.255.25.0/30", note: "area 0, point-to-point, MD5"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30", note: "area 1 transit for virtual link"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.34.0/30", note: "area 2"}

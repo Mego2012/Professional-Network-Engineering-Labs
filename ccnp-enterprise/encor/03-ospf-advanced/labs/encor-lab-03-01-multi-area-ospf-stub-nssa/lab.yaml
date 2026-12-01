@@ -1,0 +1,26 @@
+id: encor-lab-03-01-multi-area-ospf-stub-nssa
+title: Multi-Area OSPF with Totally Stubby and NSSA Areas
+track: ccnp-encor
+module: 03-ospf-advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 3 - Compare EIGRP and OSPF concepts including area types"
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 3 - Configure simple OSPFv2/v3 environments with multiple areas, summarization and filtering"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Five IOSv routers in three OSPF areas - backbone with an ASBR, totally stubby area 10 with an inter-
+  area summary, and NSSA area 20 with Type 7 translation and filter-list.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Backbone ASBR"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "ABR area 0/10"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Internal area 10"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "ABR area 0/20, NSSA translator"}
+  - {name: R5, type: router, image: "IOSv 15.9(3)M", config: configs/final/R5.cfg, role: "Internal area 20, NSSA ASBR"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "area 0, point-to-point"}
+  - {a: "R1:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.2.0/30", note: "area 0, broadcast"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.10.0/30", note: "area 10 totally stubby"}
+  - {a: "R4:Gi0/2", b: "R5:Gi0/1", subnet: "10.255.20.0/30", note: "area 20 NSSA"}

@@ -1,0 +1,29 @@
+id: enarsi-lab-02-01-eigrp-named-mode
+title: EIGRP Named Mode - Authentication, Stub, Filtering, Unequal-Cost Load Balancing and Neighbor Faults
+track: ccnp-enarsi
+module: 02-advanced-eigrp
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.9.b Troubleshoot EIGRP neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.9.c Troubleshoot EIGRP loop-free path selection"
+  - "ENARSI 300-410 v1.1: 1.9.d Troubleshoot EIGRP stubs"
+  - "ENARSI 300-410 v1.1: 1.9.e Troubleshoot EIGRP load balancing (equal and unequal cost)"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms (filtering)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Four IOSv routers run EIGRP named mode (AS 100) with MD5 key-chain authentication. R4 is a stub
+  branch dual-homed to R2 and R3; R1 load-balances unequally with variance 2 and filters a lab prefix.
+  The initial configs contain seven faults.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ router, variance and inbound filter"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Distribution path A"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Distribution path B"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Stub branch router"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R1:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.13.0/30", note: "delay 3 on R1 side"}
+  - {a: "R2:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.24.0/30"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30"}

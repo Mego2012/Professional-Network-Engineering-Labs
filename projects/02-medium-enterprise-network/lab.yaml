@@ -1,0 +1,52 @@
+id: 02-medium-enterprise-network
+title: Medium Enterprise Network - Collapsed Core with HSRP, Rapid PVST+, EtherChannel, OSPF and Windows DHCP
+track: project
+module: 02-medium-enterprise-network
+difficulty: advanced
+estimated_time_minutes: 480
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.2 Collapsed core architecture; 2.4 EtherChannel (LACP); 2.5 Rapid PVST+"
+  - "CCNA 200-301 v1.1: 3.4 Single-area OSPFv2; 3.5 First hop redundancy protocols"
+  - "CCNA 200-301 v1.1: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6 NAT, NTP, DHCP relay, SNMP, syslog"
+  - "ENCOR 350-401 v1.2: 3.3.b FHRP (HSRP); 4.4 SNMPv3 and syslog (network assurance)"
+scope: modern
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two IOSvL2 multilayer core switches (HSRP, Rapid PVST+, LACP Po1, OSPF transit VLAN) serve three access switches;
+  an IOSv edge router runs OSPF, default origination and PAT; Windows DC01 provides AD/DNS/DHCP via ip helper,
+  Linux SRV-MON01 collects syslog and SNMPv3 traps.
+nodes:
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg, role: "Simulated ISP, DNS, NTP master"}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Edge: PAT, OSPF ASBR"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-CSW1.cfg, role: "Collapsed core 1"}
+  - {name: HQ-CSW2, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-CSW2.cfg, role: "Collapsed core 2"}
+  - {name: HQ-ASW1, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW1.cfg, role: "Floor 1 access"}
+  - {name: HQ-ASW2, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW2.cfg, role: "Floor 2 access"}
+  - {name: HQ-ASW3, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW3.cfg, role: "Server access"}
+  - {name: DC01, type: server, image: "Windows Server 2022", os: "Windows Server 2022", config: servers/Install-DC01.ps1, role: "AD DS, DNS, DHCP"}
+  - {name: SRV-MON01, type: server, image: "Ubuntu Server 24.04 LTS", config: servers/setup-srv-mon01.sh, role: "Syslog, SNMPv3"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "USERS VLAN 10"}
+  - {name: PRN1, type: workstation, image: "VPCS (printer)", role: "PRINTERS VLAN 40"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "USERS VLAN 10"}
+  - {name: GUEST1, type: workstation, image: "VPCS", role: "GUEST VLAN 30"}
+  - {name: PHONE1, type: workstation, image: "VPCS (emulated IP phone)", role: "VOICE VLAN 20"}
+links:
+  - {a: "ISP1:Gi0/0", b: "HQ-R1:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CSW1:Gi0/2", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/2", b: "HQ-CSW2:Gi0/2", subnet: "10.255.0.4/30"}
+  - {a: "HQ-CSW1:Gi0/0", b: "HQ-CSW2:Gi0/0", note: "Po1 member, LACP trunk; VLAN 900 = 10.255.0.8/30"}
+  - {a: "HQ-CSW1:Gi0/1", b: "HQ-CSW2:Gi0/1", note: "Po1 member, LACP trunk"}
+  - {a: "HQ-CSW1:Gi0/3", b: "HQ-ASW1:Gi0/0", note: "trunk 10,20,30,40,99"}
+  - {a: "HQ-CSW2:Gi0/3", b: "HQ-ASW1:Gi0/1", note: "trunk 10,20,30,40,99"}
+  - {a: "HQ-CSW1:Gi1/0", b: "HQ-ASW2:Gi0/0", note: "trunk 10,20,30,40,99"}
+  - {a: "HQ-CSW2:Gi1/0", b: "HQ-ASW2:Gi0/1", note: "trunk 10,20,30,40,99"}
+  - {a: "HQ-CSW1:Gi1/1", b: "HQ-ASW3:Gi0/0", note: "trunk 99,100"}
+  - {a: "HQ-CSW2:Gi1/1", b: "HQ-ASW3:Gi0/1", note: "trunk 99,100"}
+  - {a: "HQ-ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-ASW1:Gi1/1", b: "PRN1:eth0", subnet: "10.0.40.0/24"}
+  - {a: "HQ-ASW2:Gi1/0", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-ASW2:Gi1/1", b: "GUEST1:eth0", subnet: "10.0.30.0/24"}
+  - {a: "HQ-ASW2:Gi1/2", b: "PHONE1:eth0", subnet: "10.0.20.0/24"}
+  - {a: "HQ-ASW3:Gi1/0", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-ASW3:Gi1/1", b: "SRV-MON01:ens3", subnet: "10.0.100.0/24"}

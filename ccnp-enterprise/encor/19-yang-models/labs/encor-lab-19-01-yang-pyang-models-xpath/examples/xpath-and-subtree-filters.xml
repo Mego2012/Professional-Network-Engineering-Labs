@@ -1,0 +1,31 @@
+<!--
+  Filter examples for encor-lab-19-01. Each <filter> element can be pasted into a NETCONF
+  <get> or <get-config>. XPath filters need the :xpath capability.
+-->
+<filters>
+  <!-- 1. XPath: description of Loopback0 (IETF model) -->
+  <filter type="xpath" xmlns:if="urn:ietf:params:xml:ns:yang:ietf-interfaces"
+          select="/if:interfaces/if:interface[if:name='Loopback0']/if:description"/>
+
+  <!-- 2. XPath: all disabled interfaces (IETF model) -->
+  <filter type="xpath" xmlns:if="urn:ietf:params:xml:ns:yang:ietf-interfaces"
+          select="/if:interfaces/if:interface[if:enabled='false']/if:name"/>
+
+  <!-- 3. XPath: OpenConfig oper-status of every interface (state container) -->
+  <filter type="xpath" xmlns:oc-if="http://openconfig.net/yang/interfaces"
+          select="/oc-if:interfaces/oc-if:interface/oc-if:state/oc-if:oper-status"/>
+
+  <!-- 4. XPath: native model primary IPv4 of Loopback0 -->
+  <filter type="xpath" xmlns:ios="http://cisco.com/ns/yang/Cisco-IOS-XE-native"
+          select="/ios:native/ios:interface/ios:Loopback[ios:name='0']/ios:ip/ios:address/ios:primary"/>
+
+  <!-- 5. Subtree equivalent of example 1 -->
+  <filter type="subtree">
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface>
+        <name>Loopback0</name>
+        <description/>
+      </interface>
+    </interfaces>
+  </filter>
+</filters>

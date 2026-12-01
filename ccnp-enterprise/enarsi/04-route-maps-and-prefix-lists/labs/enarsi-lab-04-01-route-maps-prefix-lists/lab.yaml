@@ -1,0 +1,27 @@
+id: enarsi-lab-04-01-route-maps-prefix-lists
+title: Route Maps, Prefix Lists (ge/le), Distribute Lists and AS-Path Access Lists
+track: ccnp-enarsi
+module: 04-route-maps-and-prefix-lists
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route map for any routing protocol (attributes, tagging, filtering)"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms (filtering)"
+  - "ENARSI 300-410 v1.1: 1.11.e Troubleshoot BGP policies (inbound/outbound filtering)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  R1 (AS 65001) peers with R2 (AS 65002) and R3 (AS 65003) and runs OSPF with R4. Inbound policies use
+  prefix lists with ge/le, tiered route maps and AS-path access lists; outbound uses a prefix list plus ^$;
+  an OSPF distribute list hides a lab prefix from R1's RIB.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Enterprise edge, all policy"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "AS 65002, originates 172.16.0.0/16 and subnets"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "AS 65003, originates 192.168.30-31.0/24"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "OSPF internal router"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "eBGP 65001-65002"}
+  - {a: "R1:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.13.0/30", note: "eBGP 65001-65003"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.23.0/30", note: "eBGP 65002-65003"}
+  - {a: "R1:Gi0/2", b: "R4:Gi0/0", subnet: "10.255.14.0/30", note: "OSPF area 0"}

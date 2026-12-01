@@ -1,0 +1,34 @@
+id: encor-lab-20-01-assurance-netflow-sla-telemetry
+title: Network Assurance — IP SLA Failover, Flexible NetFlow, SPAN/ERSPAN, SNMPv3 and Telemetry
+track: ccnp-encor
+module: 20-network-assurance
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Network Assurance — debugs, conditional debugs, ping, traceroute, SNMP, syslog"
+  - "ENCOR 350-401 v1.2: Network Assurance — Flexible NetFlow"
+  - "ENCOR 350-401 v1.2: Network Assurance — SPAN/RSPAN/ERSPAN"
+  - "ENCOR 350-401 v1.2: Network Assurance — IP SLA"
+  - "ENCOR 350-401 v1.2: Network Assurance / Automation — model-driven telemetry"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  A dual-homed Cat8000v branch router uses an IP SLA probe to a far-end target with a pinned host route and object
+  tracking for default-route failover, runs a udp-jitter probe against a responder, exports Flexible NetFlow v9 to
+  nfcapd, sends syslog and SNMPv3 traps, mirrors WAN traffic with ERSPAN and streams CPU and interface statistics with
+  dial-out model-driven telemetry to Telegraf. The access switch mirrors a user port with local SPAN.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Branch edge"}
+  - {name: ISP1, type: isp, image: "IOSv 15.9", config: configs/final/ISP1.cfg, role: "Primary ISP, IP SLA responder"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9", config: configs/final/ISP2.cfg, role: "Backup ISP"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, local SPAN"}
+  - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.10/24 traffic generator"}
+  - {name: COLLECTOR, type: server, image: "Ubuntu 22.04/24.04: chrony, rsyslog, nfdump, snmp, Telegraf, Wireshark", role: "10.0.99.50"}
+links:
+  - {a: "R1:Gi1", b: "ISP1:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:Gi2", b: "ISP2:Gi0/0", subnet: "198.51.100.0/30"}
+  - {a: "R1:Gi3", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99 native 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "COLLECTOR:eth0", subnet: "10.0.99.0/24"}
+  - {a: "SW1:Gi0/3", b: "COLLECTOR:eth1", note: "SPAN destination, no IP"}

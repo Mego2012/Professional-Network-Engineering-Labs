@@ -1,0 +1,32 @@
+id: enarsi-lab-10-01-capstone-troubleshooting
+title: ENARSI Capstone - Ten Multi-Protocol Troubleshooting Tickets (OSPF, EIGRP, BGP, Redistribution, DMVPN, ACLs)
+track: ccnp-enarsi
+module: 10-advanced-troubleshooting
+difficulty: expert
+estimated_time_minutes: 240
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.1 / 1.3 / 1.4 Troubleshoot AD, loop prevention and redistribution"
+  - "ENARSI 300-410 v1.1: 1.9 Troubleshoot EIGRP"
+  - "ENARSI 300-410 v1.1: 1.10 Troubleshoot OSPF"
+  - "ENARSI 300-410 v1.1: 1.11 Troubleshoot BGP"
+  - "ENARSI 300-410 v1.1: 2.3 Configure and verify DMVPN"
+  - "ENARSI 300-410 v1.1: 3.2 Troubleshoot router security features (ACLs)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  HQ (HQ-R1 Internet/BGP edge, HQ-R2 DMVPN hub) runs OSPF area 0; branches BR1 and BR2 join over an
+  IPsec-protected DMVPN phase 3 cloud running EIGRP 100, mutually redistributed with OSPF at HQ-R2.
+  configs/initial contains ten injected faults; configs/final is the repaired network.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/HQ-R1.cfg, role: "OSPF, eBGP to ISP, NAT, edge ACL"}
+  - {name: HQ-R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/HQ-R2.cfg, role: "OSPF, DMVPN hub, EIGRP, redistribution"}
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "AS 64500 and Internet underlay"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR1-R1.cfg, role: "DMVPN spoke, EIGRP stub"}
+  - {name: BR2-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR2-R1.cfg, role: "DMVPN spoke, EIGRP stub"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "eBGP 65001-64500, EDGE-IN ACL"}
+  - {a: "HQ-R2:Gi0/0", b: "ISP:Gi0/1", subnet: "203.0.113.4/30", note: "DMVPN hub underlay, DMVPN-IN ACL"}
+  - {a: "BR1-R1:Gi0/0", b: "ISP:Gi0/2", subnet: "192.0.2.0/30", note: "spoke underlay"}
+  - {a: "BR2-R1:Gi0/0", b: "ISP:Gi0/3", subnet: "192.0.2.4/30", note: "spoke underlay"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-R2:Gi0/1", subnet: "10.255.12.0/30", note: "OSPF area 0"}

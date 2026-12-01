@@ -1,0 +1,29 @@
+---
+# Read-only validation: OSPF adjacencies and loopback reachability.
+- name: Verify routing state
+  hosts: ios_routers
+  gather_facts: false
+  tasks:
+    - name: Wait until the expected number of OSPF neighbours are FULL
+      cisco.ios.ios_command:
+        commands:
+          - show ip ospf neighbor
+      register: ospf_nbr
+      until: (ospf_nbr.stdout[0] | regex_findall('FULL') | length) >= expected_ospf_neighbors
+      retries: 6
+      delay: 10
+
+    - name: Assert adjacency count
+      ansible.builtin.assert:
+        that:
+          - (ospf_nbr.stdout[0] | regex_findall('FULL') | length) == expected_ospf_neighbors
+        success_msg: "{{ inventory_hostname }}: {{ expected_ospf_neighbors }} OSPF neighbour(s) FULL"
+        fail_msg: "{{ inventory_hostname }}: OSPF adjacency count wrong:\n{{ ospf_nbr.stdout[0] }}"
+
+    - name: Ping every router loopback, sourced from Loopback0
+      cisco.ios.ios_ping:
+        dest: "{{ hostvars[item].router_id }}"
+        source: Loopback0
+        count: 3
+        state: present
+      loop: "{{ groups['ios_routers'] }}"

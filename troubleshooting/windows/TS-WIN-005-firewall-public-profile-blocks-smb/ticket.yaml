@@ -1,0 +1,16 @@
+id: TS-WIN-005
+title: "File server shares unreachable after reboot although the server pings"
+domain: windows-security
+difficulty: intermediate
+symptom: >-
+  After a maintenance reboot, clients cannot open \\SRV-FS01 (TCP 445 times out) and Test-NetConnection fails;
+  ping works because ICMP is allowed in all profiles.
+root_cause: >-
+  Network Location Awareness classified SRV-FS01's NIC as Public because the DC was unreachable at boot; the
+  SMB-In rule is enabled only for the Domain profile.
+related_lab: windows-server/03-network-services/04-windows-firewall
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review

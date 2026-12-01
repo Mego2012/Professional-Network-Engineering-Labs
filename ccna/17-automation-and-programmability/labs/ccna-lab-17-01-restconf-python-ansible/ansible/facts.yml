@@ -1,0 +1,28 @@
+# Read-only: gather device facts and the interfaces resource model.
+# Run: ansible-playbook -i inventory.yml facts.yml
+- name: Gather IOS-XE facts
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Collect minimal facts and interface resource data
+      cisco.ios.ios_facts:
+        gather_subset:
+          - min
+        gather_network_resources:
+          - interfaces
+          - l3_interfaces
+
+    - name: Show a short summary
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_net_hostname }}"
+          - "Model: {{ ansible_net_model | default('n/a') }}"
+          - "IOS-XE version: {{ ansible_net_version }}"
+          - "Serial: {{ ansible_net_serialnum | default('n/a') }}"
+
+    - name: List layer-3 interfaces with IPv4 addresses
+      ansible.builtin.debug:
+        msg: "{{ item.name }} -> {{ item.ipv4 | default([]) | map(attribute='address') | list }}"
+      loop: "{{ ansible_network_resources.l3_interfaces }}"
+      loop_control:
+        label: "{{ item.name }}"

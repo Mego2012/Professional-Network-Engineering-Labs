@@ -1,0 +1,28 @@
+id: enarsi-lab-07-01-dmvpn-phase3
+title: Single-Hub DMVPN Phase 3 with NHRP, IPsec Protection and EIGRP over the Tunnel
+track: ccnp-enarsi
+module: 07-vpn-technologies
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.3.a Configure and verify DMVPN - GRE/mGRE"
+  - "ENARSI 300-410 v1.1: 2.3.b Configure and verify DMVPN - NHRP"
+  - "ENARSI 300-410 v1.1: 2.3.c Configure and verify DMVPN - IPsec"
+  - "ENARSI 300-410 v1.1: 2.3.d Configure and verify DMVPN - dynamic neighbor"
+  - "ENARSI 300-410 v1.1: 2.3.e Configure and verify DMVPN - spoke-to-spoke"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  HUB and two spokes connect over a simulated Internet router (INET, RFC 5737 addresses). Tunnel0 is
+  an IPsec-protected mGRE DMVPN phase 3 cloud (172.16.0.0/24) running EIGRP 100; the hub advertises a
+  10.0.0.0/8 summary and NHRP redirect/shortcut builds spoke-to-spoke tunnels on demand.
+nodes:
+  - {name: HUB, type: router, image: "IOSv 15.9(3)M", config: configs/final/HUB.cfg, role: "DMVPN hub / NHS"}
+  - {name: SPOKE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE1.cfg, role: "Branch 1 spoke"}
+  - {name: SPOKE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE2.cfg, role: "Branch 2 spoke"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet underlay"}
+links:
+  - {a: "HUB:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "underlay"}
+  - {a: "SPOKE1:Gi0/0", b: "INET:Gi0/1", subnet: "198.51.100.0/30", note: "underlay"}
+  - {a: "SPOKE2:Gi0/0", b: "INET:Gi0/2", subnet: "192.0.2.0/30", note: "underlay"}

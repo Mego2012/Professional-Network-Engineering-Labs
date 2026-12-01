@@ -1,0 +1,17 @@
+id: TS-NET-011
+title: "BGP sessions to the ISP and to the internal peer never reach Established"
+domain: bgp
+difficulty: advanced
+symptom: >-
+  On R1, show ip bgp summary lists 203.0.113.1 and 10.0.0.2 in Active/Idle state with zero prefixes; no default
+  route is learned from ISP1 and R2 learns nothing via iBGP.
+root_cause: >-
+  R1 defines ISP1 with the wrong remote-as (64501 instead of 64500), so ISP1 rejects the OPEN with 'bad peer
+  AS'; and neither R1 nor R2 has 'update-source Loopback0' for the loopback-based iBGP session, so each rejects
+  the other's TCP connection sourced from a physical interface address.
+related_lab: ccnp-enterprise/encor/05-bgp
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

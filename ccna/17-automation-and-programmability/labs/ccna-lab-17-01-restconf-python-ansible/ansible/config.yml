@@ -1,0 +1,42 @@
+# Push a small management baseline. Idempotent: a second run reports "ok", not "changed".
+# Dry run first: ansible-playbook -i inventory.yml config.yml --check --diff
+- name: Apply management baseline to IOS-XE
+  hosts: iosxe
+  gather_facts: false
+  tasks:
+    - name: Configure NTP servers
+      cisco.ios.ios_config:
+        lines:
+          - "ntp server {{ item }}"
+        save_when: modified
+      loop: "{{ ntp_servers }}"
+
+    - name: Configure syslog destination and level
+      cisco.ios.ios_config:
+        lines:
+          - logging trap informational
+          - "logging host {{ syslog_host }}"
+        save_when: modified
+
+    - name: Describe the LAN interface
+      cisco.ios.ios_config:
+        parents: interface GigabitEthernet2
+        lines:
+          - description LAN 10.0.10.0/24 - managed by Ansible
+        save_when: modified
+
+    - name: Set the login banner
+      cisco.ios.ios_banner:
+        banner: login
+        text: "{{ login_banner }}"
+        state: present
+
+    - name: Verify with a show command
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | include ^ntp server|^logging host
+      register: verify
+
+    - name: Print verification output
+      ansible.builtin.debug:
+        var: verify.stdout_lines

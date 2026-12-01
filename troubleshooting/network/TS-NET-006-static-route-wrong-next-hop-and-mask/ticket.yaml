@@ -1,0 +1,16 @@
+id: TS-NET-006
+title: "Branch 1 unreachable from HQ; after first fix only part of HQ can reach it"
+domain: routing
+difficulty: intermediate
+symptom: >-
+  No HQ host can reach Branch 1 (10.1.10.0/24); once the first fault is fixed, HQ hosts above 10.0.10.127 still
+  get no replies from the branch.
+root_cause: >-
+  R2 has two static-route typos: the Branch 1 route points to unresolvable next hop 10.255.0.10 instead of
+  10.255.0.6, and the HQ return route uses mask 255.255.255.128 instead of 255.255.255.0.
+related_lab: ccna/09-static-routing
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

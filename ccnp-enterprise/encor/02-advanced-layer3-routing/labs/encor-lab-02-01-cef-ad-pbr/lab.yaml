@@ -1,0 +1,31 @@
+id: encor-lab-02-01-cef-ad-pbr
+title: CEF, Administrative Distance and Policy-Based Routing
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Architecture - Describe hardware and software switching mechanisms (CEF, CAM, TCAM, FIB, RIB, adjacency tables)"
+  - "ENCOR 350-401 v1.2: Infrastructure / Layer 3 - Describe policy-based routing"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Branch router R1 uses OSPF cost for staff traffic, a floating static backup route and IP SLA-tracked
+  PBR to send guest traffic over a secondary WAN path.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Branch edge with PBR"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Primary WAN transit"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Secondary WAN transit"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "HQ data centre"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "Staff 10.1.10.11/24"}
+  - {name: GUEST1, type: workstation, image: "VPCS", role: "Guest 10.1.20.11/24"}
+  - {name: SRV1, type: server, image: "VPCS", role: "Server 10.0.100.10/24"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "primary WAN"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.2.0/30", note: "secondary WAN, OSPF cost 20 on R1"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.3.0/30"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/2", subnet: "10.255.4.0/30"}
+  - {a: "R1:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "R1:Gi0/3", b: "GUEST1:eth0", subnet: "10.1.20.0/24"}
+  - {a: "R4:Gi0/0", b: "SRV1:eth0", subnet: "10.0.100.0/24"}

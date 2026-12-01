@@ -1,0 +1,32 @@
+id: encor-lab-08-01-vrf-lite-gre-ipsec-vti
+title: VRF-Lite for Two Customers with GRE over IPsec and IPsec VTI
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Virtualization - Configure and verify data path virtualization technologies (VRF)"
+  - "ENCOR 350-401 v1.2: Virtualization - Configure and verify data path virtualization technologies (GRE and IPsec tunneling)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two site routers carry two customers with overlapping addresses in VRF-Lite; CUST-A uses GRE over
+  IPsec and CUST-B a static IPsec VTI across a simulated Internet, with per-VRF OSPF.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/HQ-R1.cfg, role: "HQ site router, VRF-Lite"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR1-R1.cfg, role: "Branch site router, VRF-Lite"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet"}
+  - {name: PC-A1, type: workstation, image: "VPCS", role: "CUST-A HQ 10.0.10.10/24"}
+  - {name: PC-B1, type: workstation, image: "VPCS", role: "CUST-B HQ 10.0.10.10/24, gw 10.0.10.254"}
+  - {name: PC-A2, type: workstation, image: "VPCS", role: "CUST-A branch 10.1.10.10/24"}
+  - {name: PC-B2, type: workstation, image: "VPCS", role: "CUST-B branch 10.1.10.10/24, gw 10.1.10.254"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "underlay, global table"}
+  - {a: "BR1-R1:Gi0/0", b: "INET:Gi0/1", subnet: "203.0.113.4/30", note: "underlay, global table"}
+  - {a: "HQ-R1:Tunnel10", b: "BR1-R1:Tunnel10", subnet: "172.16.10.0/30", note: "GRE over IPsec, VRF CUST-A"}
+  - {a: "HQ-R1:Tunnel20", b: "BR1-R1:Tunnel20", subnet: "172.16.20.0/30", note: "IPsec VTI, VRF CUST-B"}
+  - {a: "HQ-R1:Gi0/2", b: "PC-A1:eth0", subnet: "10.0.10.0/24", note: "VRF CUST-A"}
+  - {a: "HQ-R1:Gi0/3", b: "PC-B1:eth0", subnet: "10.0.10.0/24", note: "VRF CUST-B"}
+  - {a: "BR1-R1:Gi0/2", b: "PC-A2:eth0", subnet: "10.1.10.0/24", note: "VRF CUST-A"}
+  - {a: "BR1-R1:Gi0/3", b: "PC-B2:eth0", subnet: "10.1.10.0/24", note: "VRF CUST-B"}

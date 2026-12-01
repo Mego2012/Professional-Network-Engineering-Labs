@@ -1,0 +1,83 @@
+id: 04-enterprise-campus-network
+title: Enterprise Campus Network - Three-Tier Design with OSPF Areas, Summarisation, MST, HSRP and Layer 2 Security
+track: project
+module: 04-enterprise-campus-network
+difficulty: expert
+estimated_time_minutes: 720
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1 Enterprise design (2-tier, 3-tier); 3.1.b MST; 3.1.a EtherChannel"
+  - "ENCOR 350-401 v1.2: 3.2.b OSPF multi-area, summarisation; 3.3.b FHRP (HSRP)"
+  - "ENCOR 350-401 v1.2: 5.x Infrastructure security (DHCP snooping, DAI, port security)"
+  - "ENARSI 300-410 v1.1: 1.10 OSPF area types and summarisation; 3.x DHCP snooping, IP Source Guard, DAI"
+scope: modern
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two L3 core switches, two access blocks and a server farm block, each built from a distribution pair acting
+  as OSPF ABRs that summarise their block, MST with two instances, HSRP with tracking, and DHCP snooping,
+  DAI, IP Source Guard and port security at the access layer.
+nodes:
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Edge, PAT, default origination"}
+  - {name: HQ-CORE1, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-CORE1.cfg, role: "Core, area 0"}
+  - {name: HQ-CORE2, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-CORE2.cfg, role: "Core, area 0"}
+  - {name: HQ-DSW1, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW1.cfg, role: "Block 1 distribution, ABR area 1"}
+  - {name: HQ-DSW2, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW2.cfg, role: "Block 1 distribution, ABR area 1"}
+  - {name: HQ-DSW3, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW3.cfg, role: "Block 2 distribution, ABR area 2"}
+  - {name: HQ-DSW4, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-DSW4.cfg, role: "Block 2 distribution, ABR area 2"}
+  - {name: HQ-SDSW1, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-SDSW1.cfg, role: "Server distribution, ABR area 3"}
+  - {name: HQ-SDSW2, type: multilayer-switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-SDSW2.cfg, role: "Server distribution, ABR area 3"}
+  - {name: HQ-ASW1, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW1.cfg, role: "Block 1 access"}
+  - {name: HQ-ASW2, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW2.cfg, role: "Block 1 access"}
+  - {name: HQ-ASW3, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW3.cfg, role: "Block 2 access"}
+  - {name: HQ-ASW4, type: switch, image: "IOSvL2 15.2 (2020)", config: configs/HQ-ASW4.cfg, role: "Block 2 access"}
+  - {name: DC01, type: server, image: "Windows Server 2022", config: servers/Install-DC01.ps1, role: "AD DS, DNS, DHCP"}
+  - {name: SRV-MON01, type: server, image: "Ubuntu Server 24.04 LTS", config: servers/setup-srv-mon01.sh, role: "Syslog, SNMPv3"}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Line-of-business web application (APP VLAN 101)"}
+  - {name: B1-PC1, type: workstation, image: "VPCS", role: "USERS-B1 VLAN 16"}
+  - {name: B1-PRN1, type: workstation, image: "VPCS (printer)", role: "PRINTERS-B1 VLAN 18"}
+  - {name: B1-PC2, type: workstation, image: "VPCS", role: "USERS-B1 VLAN 16"}
+  - {name: B2-PC1, type: workstation, image: "VPCS", role: "USERS-B2 VLAN 24"}
+  - {name: B2-PC2, type: workstation, image: "VPCS", role: "USERS-B2 VLAN 24"}
+  - {name: B2-PHONE1, type: workstation, image: "VPCS (emulated IP phone)", role: "VOICE-B2 VLAN 25"}
+links:
+  - {a: "ISP1:Gi0/0", b: "HQ-R1:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CORE1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/2", b: "HQ-CORE2:Gi0/0", subnet: "10.255.0.4/30"}
+  - {a: "HQ-CORE1:Gi0/1", b: "HQ-CORE2:Gi0/1", subnet: "10.255.0.8/30", note: "L3 Po1 member"}
+  - {a: "HQ-CORE1:Gi0/2", b: "HQ-CORE2:Gi0/2", subnet: "10.255.0.8/30", note: "L3 Po1 member"}
+  - {a: "HQ-CORE1:Gi0/3", b: "HQ-DSW1:Gi0/0", subnet: "10.255.0.12/30"}
+  - {a: "HQ-CORE1:Gi1/0", b: "HQ-DSW2:Gi0/0", subnet: "10.255.0.16/30"}
+  - {a: "HQ-CORE2:Gi0/3", b: "HQ-DSW1:Gi0/1", subnet: "10.255.0.20/30"}
+  - {a: "HQ-CORE2:Gi1/0", b: "HQ-DSW2:Gi0/1", subnet: "10.255.0.24/30"}
+  - {a: "HQ-CORE1:Gi1/1", b: "HQ-DSW3:Gi0/0", subnet: "10.255.0.28/30"}
+  - {a: "HQ-CORE1:Gi1/2", b: "HQ-DSW4:Gi0/0", subnet: "10.255.0.32/30"}
+  - {a: "HQ-CORE2:Gi1/1", b: "HQ-DSW3:Gi0/1", subnet: "10.255.0.36/30"}
+  - {a: "HQ-CORE2:Gi1/2", b: "HQ-DSW4:Gi0/1", subnet: "10.255.0.40/30"}
+  - {a: "HQ-CORE1:Gi1/3", b: "HQ-SDSW1:Gi0/0", subnet: "10.255.0.44/30"}
+  - {a: "HQ-CORE1:Gi2/0", b: "HQ-SDSW2:Gi0/0", subnet: "10.255.0.48/30"}
+  - {a: "HQ-CORE2:Gi1/3", b: "HQ-SDSW1:Gi0/1", subnet: "10.255.0.52/30"}
+  - {a: "HQ-CORE2:Gi2/0", b: "HQ-SDSW2:Gi0/1", subnet: "10.255.0.56/30"}
+  - {a: "HQ-DSW1:Gi0/2", b: "HQ-DSW2:Gi0/2", note: "L2 Po1 member, trunk 16-19"}
+  - {a: "HQ-DSW1:Gi0/3", b: "HQ-DSW2:Gi0/3", note: "L2 Po1 member, trunk 16-19"}
+  - {a: "HQ-DSW3:Gi0/2", b: "HQ-DSW4:Gi0/2", note: "L2 Po1 member, trunk 24-27"}
+  - {a: "HQ-DSW3:Gi0/3", b: "HQ-DSW4:Gi0/3", note: "L2 Po1 member, trunk 24-27"}
+  - {a: "HQ-SDSW1:Gi0/2", b: "HQ-SDSW2:Gi0/2", note: "L2 Po1 member, trunk 100,101"}
+  - {a: "HQ-SDSW1:Gi0/3", b: "HQ-SDSW2:Gi0/3", note: "L2 Po1 member, trunk 100,101"}
+  - {a: "HQ-DSW1:Gi1/0", b: "HQ-ASW1:Gi0/0", note: "trunk 16-19"}
+  - {a: "HQ-DSW2:Gi1/0", b: "HQ-ASW1:Gi0/1", note: "trunk 16-19"}
+  - {a: "HQ-DSW1:Gi1/1", b: "HQ-ASW2:Gi0/0", note: "trunk 16-19"}
+  - {a: "HQ-DSW2:Gi1/1", b: "HQ-ASW2:Gi0/1", note: "trunk 16-19"}
+  - {a: "HQ-DSW3:Gi1/0", b: "HQ-ASW3:Gi0/0", note: "trunk 24-27"}
+  - {a: "HQ-DSW4:Gi1/0", b: "HQ-ASW3:Gi0/1", note: "trunk 24-27"}
+  - {a: "HQ-DSW3:Gi1/1", b: "HQ-ASW4:Gi0/0", note: "trunk 24-27"}
+  - {a: "HQ-DSW4:Gi1/1", b: "HQ-ASW4:Gi0/1", note: "trunk 24-27"}
+  - {a: "HQ-SDSW1:Gi1/0", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SDSW1:Gi1/1", b: "SRV-APP01:ens3", subnet: "10.0.101.0/24"}
+  - {a: "HQ-SDSW2:Gi1/0", b: "SRV-MON01:ens3", subnet: "10.0.100.0/24"}
+  - {a: "HQ-ASW1:Gi1/0", b: "B1-PC1:eth0", subnet: "10.0.16.0/24"}
+  - {a: "HQ-ASW1:Gi1/1", b: "B1-PRN1:eth0", subnet: "10.0.18.0/24"}
+  - {a: "HQ-ASW2:Gi1/0", b: "B1-PC2:eth0", subnet: "10.0.16.0/24"}
+  - {a: "HQ-ASW3:Gi1/0", b: "B2-PC1:eth0", subnet: "10.0.24.0/24"}
+  - {a: "HQ-ASW4:Gi1/0", b: "B2-PC2:eth0", subnet: "10.0.24.0/24"}
+  - {a: "HQ-ASW4:Gi1/1", b: "B2-PHONE1:eth0", subnet: "10.0.25.0/24"}

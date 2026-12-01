@@ -1,0 +1,25 @@
+id: encor-lab-06-01-ospf-eigrp-mutual-redistribution
+title: OSPF and EIGRP Mutual Redistribution with Route Tags
+track: ccnp-encor
+module: 06-route-redistribution
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "Supplementary - not on ENCOR 350-401 v1.2"
+  - "ENARSI 300-410 v1.1: route redistribution, route tags and route maps"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Two boundary routers redistribute between OSPF area 0 and EIGRP AS 100 with seed metrics, tag-and-
+  deny route maps and an OSPF external distance adjustment.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "OSPF internal"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Redistribution point"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Redistribution point"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "EIGRP internal with external static"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "OSPF"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.2.0/30", note: "OSPF"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.3.0/30", note: "EIGRP AS 100"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/2", subnet: "10.255.4.0/30", note: "EIGRP AS 100"}

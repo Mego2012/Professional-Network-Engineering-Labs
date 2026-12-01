@@ -1,0 +1,16 @@
+id: TS-WIN-003
+title: "Users cannot access the application server; Kerberos reports clock skew"
+domain: authentication
+difficulty: intermediate
+symptom: >-
+  Access to \\SRV-APP01 shares fails with access denied or repeated credential prompts; DC01 logs event 4771
+  failure code 0x25 for SRV-APP01 and klist shows no tickets.
+root_cause: >-
+  SRV-APP01's Windows Time service was set to a manual, unreachable NTP peer; its clock drifted more than 5
+  minutes from the domain hierarchy, exceeding the Kerberos maximum tolerance.
+related_lab: windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review

@@ -1,0 +1,16 @@
+id: TS-NET-014
+title: "Office has no Internet access after edge router replacement"
+domain: ip-services
+difficulty: intermediate
+symptom: >-
+  LAN hosts can ping R1 (10.0.10.1) and R1 itself can ping 192.0.2.10, but no LAN host reaches the Internet and
+  show ip nat translations is empty.
+root_cause: >-
+  On the replacement R1 the 'ip nat inside' and 'ip nat outside' interface roles are swapped, and ACL-NAT-INSIDE
+  matches 10.0.1.0/24 instead of 10.0.10.0/24, so no packet is ever translated.
+related_lab: ccna/12-ip-services-dhcp-dns-nat-ntp
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review

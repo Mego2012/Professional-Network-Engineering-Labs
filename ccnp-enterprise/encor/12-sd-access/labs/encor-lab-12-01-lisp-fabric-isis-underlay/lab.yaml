@@ -1,0 +1,29 @@
+id: encor-lab-12-01-lisp-fabric-isis-underlay
+title: LISP Fabric over an IS-IS Routed Underlay (SD-Access Building Blocks)
+track: ccnp-encor
+module: 12-sd-access
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Architecture — SD-Access control plane and data plane elements"
+  - "ENCOR 350-401 v1.2: Virtualization — LISP"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  Four Cat8000v routers form a level-2 IS-IS underlay with /31 links and loopback RLOCs. CP-BN1 is a LISP
+  map-server/map-resolver; EDGE1 and EDGE2 are xTRs that register host pools 10.0.10.0/24 and 10.0.20.0/24,
+  which never enter the IGP. VXLAN-GPO, anycast gateways and SGTs need Catalyst Center and Catalyst 9000 and are documented only.
+nodes:
+  - {name: CP-BN1, type: router, image: "Cat8000v 17.9+", config: configs/final/CP-BN1.cfg, role: "Control-plane node (MS/MR) + border position"}
+  - {name: INT1, type: router, image: "Cat8000v 17.9+", config: configs/final/INT1.cfg, role: "Intermediate node"}
+  - {name: EDGE1, type: router, image: "Cat8000v 17.9+", config: configs/final/EDGE1.cfg, role: "Edge node / xTR"}
+  - {name: EDGE2, type: router, image: "Cat8000v 17.9+", config: configs/final/EDGE2.cfg, role: "Edge node / xTR"}
+  - {name: H1, type: workstation, image: "Alpine Linux / VPCS", role: "10.0.10.10/24 gw 10.0.10.1"}
+  - {name: H2, type: workstation, image: "Alpine Linux / VPCS", role: "10.0.20.10/24 gw 10.0.20.1"}
+links:
+  - {a: "EDGE1:Gi1", b: "INT1:Gi1", subnet: "10.255.12.0/31", note: "IS-IS L2 p2p"}
+  - {a: "EDGE2:Gi1", b: "INT1:Gi2", subnet: "10.255.12.2/31", note: "IS-IS L2 p2p"}
+  - {a: "CP-BN1:Gi1", b: "INT1:Gi3", subnet: "10.255.12.4/31", note: "IS-IS L2 p2p"}
+  - {a: "EDGE1:Gi2", b: "H1:eth0", subnet: "10.0.10.0/24", note: "EID space"}
+  - {a: "EDGE2:Gi2", b: "H2:eth0", subnet: "10.0.20.0/24", note: "EID space"}

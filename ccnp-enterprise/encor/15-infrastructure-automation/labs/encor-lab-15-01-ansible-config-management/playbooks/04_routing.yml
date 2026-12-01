@@ -1,0 +1,50 @@
+---
+# Resource modules: interfaces, IPv4 addressing and OSPF from host_vars. state=merged never removes config.
+- name: Configure point-to-point links and OSPF
+  hosts: ios_routers
+  gather_facts: false
+  tasks:
+    - name: Interface descriptions and admin state
+      cisco.ios.ios_interfaces:
+        config: "{{ interfaces }}"
+        state: merged
+
+    - name: IPv4 addresses
+      cisco.ios.ios_l3_interfaces:
+        config: "{{ l3_interfaces }}"
+        state: merged
+
+    - name: OSPF process and router ID
+      cisco.ios.ios_config:
+        parents: "router ospf {{ ospf_process }}"
+        lines:
+          - "router-id {{ router_id }}"
+          - passive-interface Loopback0
+
+    - name: Start the OSPF interface list with Loopback0
+      ansible.builtin.set_fact:
+        ospf_intf_config:
+          - name: Loopback0
+            address_family:
+              - afi: ipv4
+                process:
+                  id: "{{ ospf_process }}"
+                  area_id: "{{ ospf_area }}"
+
+    - name: Add point-to-point links to the OSPF interface list
+      ansible.builtin.set_fact:
+        ospf_intf_config: >-
+          {{ ospf_intf_config + [{'name': item,
+                                  'address_family': [{'afi': 'ipv4',
+                                                      'process': {'id': ospf_process, 'area_id': ospf_area},
+                                                      'network': {'point_to_point': true}}]}] }}
+      loop: "{{ ospf_p2p_links }}"
+
+    - name: Enable OSPF on interfaces (ip ospf <pid> area <area>)
+      cisco.ios.ios_ospf_interfaces:
+        config: "{{ ospf_intf_config }}"
+        state: merged
+
+    - name: Save configuration only if it changed
+      cisco.ios.ios_config:
+        save_when: modified

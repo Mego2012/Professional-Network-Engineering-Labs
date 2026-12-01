@@ -1,0 +1,32 @@
+id: encor-lab-14-01-infrastructure-security
+title: Infrastructure Security — AAA, iACL, CoPP, uRPF and 802.1X/MAB
+track: ccnp-encor
+module: 14-network-security
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — device access control (lines, local users, AAA authentication and authorization)"
+  - "ENCOR 350-401 v1.2: Security — infrastructure security features (ACLs, CoPP)"
+  - "ENCOR 350-401 v1.2: Security — network security design components (NAC: 802.1X, MAB)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  An Internet edge router is hardened with TACACS+ AAA and command accounting, VTY access-class and SSH-only access,
+  an infrastructure ACL, CoPP, loose uRPF with allow-default plus bogon Null0 routes outside and strict uRPF inside,
+  and PAT to a documentation range. The access switch authenticates a PC with 802.1X (MAB fallback) and a printer with MAB.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Internet edge"}
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access/distribution with NAC"}
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated provider + Internet host 198.51.100.10"}
+  - {name: SRV-AAA, type: server, image: "Cisco ISE eval, or Ubuntu + FreeRADIUS 3 + tac_plus", role: "RADIUS/TACACS+/syslog 10.0.100.20"}
+  - {name: PC1, type: workstation, image: "Windows 10/11 or Linux with wpa_supplicant", role: "802.1X supplicant, VLAN 10"}
+  - {name: PRN1, type: workstation, image: "VPCS / Linux (no supplicant)", role: "MAB endpoint, VLAN 40"}
+  - {name: ADMIN-PC, type: workstation, image: "Linux VM", role: "10.0.99.50 management"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:Gi0/1", b: "SW1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PRN1:eth0", subnet: "10.0.40.0/24"}
+  - {a: "SW1:Gi0/3", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+  - {a: "SW1:Gi1/0", b: "ADMIN-PC:eth0", subnet: "10.0.99.0/24"}

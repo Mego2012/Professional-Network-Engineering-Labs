@@ -1,0 +1,22 @@
+# Offline demo: render the configuration the deployment would produce, WITHOUT any device.
+#   ansible-playbook playbooks/render_vlans.yml
+# Output: rendered/<host>.txt next to this project's playbooks directory.
+- name: Render VLAN configuration offline
+  hosts: access_switches
+  gather_facts: false
+
+  tasks:
+    - name: Create the output directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../rendered"
+        state: directory
+        mode: "0755"
+      run_once: true
+      delegate_to: localhost
+
+    - name: Render per-switch VLAN and access-port configuration
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/vlans.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}.txt"
+        mode: "0644"
+      delegate_to: localhost

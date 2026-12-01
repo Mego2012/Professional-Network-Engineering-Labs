@@ -1,0 +1,76 @@
+module acme-ntp {
+  yang-version 1.1;
+  namespace "urn:example:acme-ntp";
+  prefix ntp;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization
+    "Example lab organisation";
+  contact
+    "Lab exercise only";
+  description
+    "Teaching module for encor-lab-19-01: NTP servers (configuration) and
+     synchronisation status (operational state).";
+
+  revision 2026-11-28 {
+    description
+      "Initial revision.";
+    reference
+      "ENCOR module 19 lab encor-lab-19-01.";
+  }
+
+  container ntp {
+    description
+      "NTP client configuration and state.";
+    leaf enabled {
+      type boolean;
+      default "true";
+      description
+        "Enable the NTP client.";
+    }
+    list server {
+      key "address";
+      description
+        "Configured NTP servers.";
+      leaf address {
+        type inet:ip-address;
+        description
+          "Server address.";
+      }
+      leaf prefer {
+        type boolean;
+        default "false";
+        description
+          "Prefer this server.";
+      }
+      leaf version {
+        type uint8 {
+          range "3..4";
+        }
+        default "4";
+        description
+          "NTP version.";
+      }
+    }
+    container status {
+      config false;
+      description
+        "Operational state.";
+      leaf synchronized {
+        type boolean;
+        description
+          "True when the clock is synchronised.";
+      }
+      leaf stratum {
+        type uint8 {
+          range "1..16";
+        }
+        description
+          "Current stratum.";
+      }
+    }
+  }
+}

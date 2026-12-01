@@ -1,0 +1,57 @@
+# Roadmap
+
+The academy's development status and planned work. For the learner's study
+order, see [LEARNING-PATH.md](LEARNING-PATH.md).
+
+## Status (2026-12-01)
+
+| Area | Status | Notes |
+|---|---|---|
+| Framework: conventions, schemas, validators, CI | ✅ Complete | Structure, links, secrets, config lint, YAML/JSON, ruff, pytest, PSScriptAnalyzer, Pester, Ansible syntax, ShellCheck |
+| CCNA 200-301 v1.1 | ✅ 17 modules, 20 labs | Static review only |
+| CCNP ENCOR 350-401 v1.2 | ✅ 20 modules, 20 labs | Controller-based labs (SD-WAN/SD-Access) need dCloud/DevNet or licensed images for the full experience |
+| CCNP ENARSI 300-410 v1.1 | ✅ 10 modules, 10 labs | Includes a 10-fault capstone |
+| Windows Server (MCSA legacy + AZ-802 modern) | ✅ 22 modules, 22 labs, script library | Scripts parsed/analyzed in CI; not executed on Windows |
+| Enterprise projects | ✅ 10 projects | |
+| Troubleshooting engine | ✅ 28 tickets | Network, Windows, integrated |
+| Automation | ✅ 11 projects, offline test suites | |
+| Architecture diagrams | ✅ 9 Mermaid references | |
+
+## Next milestones
+
+### v1.1: Emulator validation
+
+- [ ] Run every CCNA lab in GNS3/CML and switch `validation_status` to `emulator-tested` with `tested_on`.
+- [ ] Capture real outputs for the *Expected Output* sections.
+- [ ] Run the ENCOR/ENARSI labs on IOSv 15.9 / Cat8000v 17.x and record image-specific differences.
+- [ ] Execute the Windows lab scripts on Windows Server 2022 and 2025 evaluation VMs.
+
+### v1.2: CCNA v2.0 alignment (exam live 2027-02-03)
+
+- [ ] Map every module to the official v2.0 exam topics once they are final.
+- [ ] Expand hands-on Ansible and AI/automation topics that v2.0 emphasizes.
+- [ ] Keep v1.1 mappings until the v1.1 exam retires.
+
+### v1.3: AZ-802 alignment
+
+- [ ] Map the Windows modules to the AZ-802 skills outline once generally available.
+- [ ] Add hybrid labs: Azure Arc, Azure Update Manager, Microsoft Entra Connect sync.
+
+### v1.4: Tooling
+
+- [ ] `tools/build_topology.py`: generate GNS3 / CML projects from `lab.yaml` via their REST APIs.
+- [ ] Containerlab definitions for labs that run on open-source NOS images.
+- [ ] Weekly external-link check job.
+
+### Content backlog
+
+- [ ] A second lab for every module (currently only CCNA 07, 08 and 10 have two).
+- [ ] IPv6-only variants of the CCNA routing labs.
+- [ ] More integrated Cisco + Microsoft tickets (PKI/EAP-TLS, NTP hierarchy, syslog collector).
+- [ ] Full Arabic translations of the lab READMEs (currently summaries only).
+
+## Known limitations
+
+- No lab has been executed on an emulator yet. Every artifact is `static-review`, and expected outputs are representative.
+- Proprietary project files (`.pkt`, `.gns3`, `.unl`) are deliberately not shipped (see [docs/lab-platforms](docs/lab-platforms/README.md)).
+- Exam blueprints change. Each mapping records the date it was checked (2026-11-28).

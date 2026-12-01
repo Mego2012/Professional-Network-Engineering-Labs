@@ -1,0 +1,20 @@
+---
+# Connection settings — no secrets here.
+# export LAB_NET_USER=netadmin
+# read -rs LAB_NET_PASSWORD && export LAB_NET_PASSWORD      (prompted, not echoed, not in shell history)
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+ansible_user: "{{ lookup('ansible.builtin.env', 'LAB_NET_USER') }}"
+ansible_password: "{{ lookup('ansible.builtin.env', 'LAB_NET_PASSWORD') }}"
+ansible_become: true
+ansible_become_method: enable
+ansible_become_password: "{{ lookup('ansible.builtin.env', 'LAB_NET_ENABLE') | default(lookup('ansible.builtin.env', 'LAB_NET_PASSWORD'), true) }}"
+
+# Source of truth: site-wide baseline
+domain_name: lab.example.com
+ntp_server: 10.0.99.50  # control node runs chrony as the lab NTP server
+syslog_server: 10.0.99.50
+login_banner: |
+  Authorized access only. Managed by Ansible - manual changes will be overwritten.
+ospf_process: 1
+ospf_area: "0"

@@ -1,0 +1,28 @@
+id: ccna-lab-04-01-dual-stack-addressing
+title: Dual-Stack IPv4 and IPv6 Addressing with SLAAC and EUI-64
+track: ccna
+module: 04-ipv4-and-ipv6-addressing
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.6 Configure and verify IPv4 addressing and subnetting"
+  - "CCNA 200-301 v1.1: 1.8 Configure and verify IPv6 addressing and prefix"
+  - "CCNA 200-301 v1.1: 1.9 Describe IPv6 address types (unicast, link-local, multicast, modified EUI-64)"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for client OS"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two routers provide dual-stack LANs; learners configure static GUAs, EUI-64, manual link-local addresses and SLAAC clients, and verify NDP.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "HQ router"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Branch router"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "HQ access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / Linux / PT PC", role: "IPv4 static, IPv6 SLAAC"}
+  - {name: PC2, type: workstation, image: "VPCS / Linux / PT PC", role: "IPv4 and IPv6 static"}
+  - {name: PC3, type: workstation, image: "VPCS / Linux / PT PC", role: "Branch host, IPv6 SLAAC"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30, 2001:db8:ffff:1::/64"}
+  - {a: "R2:Gi0/0", b: "PC3:eth0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64"}

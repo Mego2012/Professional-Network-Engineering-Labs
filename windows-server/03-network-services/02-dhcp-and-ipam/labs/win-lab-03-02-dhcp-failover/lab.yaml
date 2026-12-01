@@ -1,0 +1,47 @@
+id: win-lab-03-02-dhcp-failover
+title: DHCP Failover with Cisco Relay and IPAM
+track: windows-server
+module: 03-network-services/02-dhcp-and-ipam
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: Windows Server networking - implement and manage DHCP and IPAM (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement DHCP; Implement IPAM"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Two authorized DHCP servers share VLAN10-USERS in 50/50 load-balance failover; a CSR1000v relays VLAN 10
+  broadcasts to both with ip helper-address; IPAM is provisioned with the GPO method.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS, 10.0.100.10"}
+  - name: SRV-DHCP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP failover partner A, 10.0.100.21"
+    config: scripts/New-DhcpLabScopeFailover.ps1
+  - name: SRV-DHCP02
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP failover partner B, 10.0.100.22"
+    config: scripts/Install-DhcpLabServer.ps1
+  - name: SRV-IPAM01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "IPAM server, 10.0.100.25"
+    config: scripts/Initialize-IpamLab.ps1
+  - name: R1
+    type: router
+    image: "Cisco CSR1000v 17.x (or IOSv 15.9)"
+    role: "Inter-VLAN router and DHCP relay"
+    config: configs/final/R1.cfg
+  - {name: CL01, type: workstation, image: "Windows 11", role: "DHCP client in VLAN 10"}
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLAN 100 and VLAN 10 access ports"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet2", b: "LAB-TRUNK:vlan10", subnet: "10.0.10.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DHCP01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DHCP02:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-IPAM01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-TRUNK:vlan10", subnet: "10.0.10.0/24"}

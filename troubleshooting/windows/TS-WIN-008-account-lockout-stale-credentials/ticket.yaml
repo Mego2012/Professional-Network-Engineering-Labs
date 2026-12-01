@@ -1,0 +1,16 @@
+id: TS-WIN-008
+title: "User account locks out repeatedly every morning"
+domain: windows-security
+difficulty: intermediate
+symptom: >-
+  The account CORP\jdoe locks out several times a day shortly after each unlock, although the user enters the
+  correct new password.
+root_cause: >-
+  A scheduled task and a saved Credential Manager entry on CL07 still use jdoe's previous password and retry it,
+  exceeding the lockout threshold; the PDC emulator's event 4740 names CL07 as the caller.
+related_lab: windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review

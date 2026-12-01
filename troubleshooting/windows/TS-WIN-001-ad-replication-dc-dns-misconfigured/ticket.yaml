@@ -1,0 +1,16 @@
+id: TS-WIN-001
+title: "AD replication between HQ and Branch 1 domain controllers fails"
+domain: active-directory
+difficulty: advanced
+symptom: >-
+  repadmin /showrepl on DC02 reports error 8524 (DNS lookup failure) for inbound replication from DC01, and
+  changes made at HQ never appear at Branch 1.
+root_cause: >-
+  DC02's NIC DNS client points only to the ISP resolver 198.51.100.53, which cannot resolve the DC01 GUID CNAME
+  in _msdcs.corp.example.com.
+related_lab: windows-server/02-active-directory/04-fsmo-and-replication
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review

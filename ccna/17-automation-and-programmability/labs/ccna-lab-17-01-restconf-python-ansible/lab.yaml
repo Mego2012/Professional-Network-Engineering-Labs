@@ -1,0 +1,34 @@
+id: ccna-lab-17-01-restconf-python-ansible
+title: "RESTCONF with Python requests and Ansible on IOS-XE"
+track: ccna
+module: 17-automation-and-programmability
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.5 Describe characteristics of REST-based APIs"
+  - "CCNA 200-301 v1.1: 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform"
+  - "CCNA 200-301 v1.1: 6.7 Recognize components of JSON-encoded data"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): hands-on Ansible and API usage (confirm on the official exam page)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+summary: >-
+  An IOS-XE router exposes RESTCONF and SSH. A Linux automation host reads interfaces and
+  creates/deletes a loopback with Python requests (credentials from environment variables),
+  then gathers facts and pushes configuration with Ansible cisco.ios modules.
+nodes:
+  - name: R1
+    type: router
+    image: "Catalyst 8000V 17.9+ or CSR1000v 17.3"
+    config: configs/final/R1.cfg
+    role: "RESTCONF/NETCONF-enabled IOS-XE router"
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 with Python 3.10+, requests, ansible-core + cisco.ios"
+    os: "Ubuntu 22.04"
+    config: scripts/restconf_interfaces.py
+    role: "Automation host 10.0.99.100"
+  - {name: PC1, type: workstation, image: "VPCS", role: "LAN host 10.0.10.10"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "AUTO1:ens3", subnet: "10.0.99.0/24", note: "Management / API access"}
+  - {a: "R1:GigabitEthernet2", b: "PC1:eth0", subnet: "10.0.10.0/24"}

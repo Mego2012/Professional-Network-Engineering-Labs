@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Health Report</title>
+<style>
+  :root { --ok: #1b7f3b; --warn: #a86400; --crit: #b3261e; --line: #d0d7de; --bg: #ffffff; --fg: #1f2328; }
+  @media (prefers-color-scheme: dark) { :root { --line: #30363d; --bg: #0d1117; --fg: #e6edf3; } }
+  body { font-family: system-ui, sans-serif; margin: 16px; background: var(--bg); color: var(--fg); }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .OK { color: var(--ok); font-weight: 600; } .WARN { color: var(--warn); font-weight: 600; }
+  .CRIT { color: var(--crit); font-weight: 700; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Device Health Report</h1>
+<p>Generated {{ generated }} &middot;
+  <span class="OK">OK {{ summary.OK }}</span> &middot;
+  <span class="WARN">WARN {{ summary.WARN }}</span> &middot;
+  <span class="CRIT">CRIT {{ summary.CRIT }}</span></p>
+<div class="wrap">
+<table>
+  <tr><th>Device</th><th>Address</th><th>Status</th><th>Version</th><th>Uptime</th></tr>
+{% for r in results %}
+  <tr><td>{{ r.name }}</td><td>{{ r.host }}</td><td class="{{ r.status }}">{{ r.status }}</td>
+      <td>{{ r.version }}</td><td>{{ r.uptime or r.error }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% for r in results %}
+<h2>{{ r.name }} <span class="{{ r.status }}">{{ r.status }}</span></h2>
+{% if r.error %}
+<p class="CRIT">Collection failed: {{ r.error }}</p>
+{% else %}
+<div class="wrap">
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Status</th><th>Detail</th></tr>
+{% for c in r.checks %}
+  <tr><td>{{ c.metric }}</td><td>{{ c.value }}</td><td class="{{ c.status }}">{{ c.status }}</td><td>{{ c.detail }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+{% endfor %}
+</body>
+</html>

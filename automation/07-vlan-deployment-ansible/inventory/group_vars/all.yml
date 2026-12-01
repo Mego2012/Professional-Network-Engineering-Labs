@@ -1,0 +1,10 @@
+# Connection settings shared by all network devices.
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+# Credentials: prefer Ansible Vault variables (vault_net_*), fall back to environment variables.
+# Nothing secret is stored in this file.
+ansible_user: "{{ vault_net_username | default(lookup('ansible.builtin.env', 'NET_USERNAME')) }}"
+ansible_password: "{{ vault_net_password | default(lookup('ansible.builtin.env', 'NET_PASSWORD')) }}"
+ansible_become: true
+ansible_become_method: ansible.netcommon.enable
+ansible_become_password: "{{ vault_net_enable | default(lookup('ansible.builtin.env', 'NET_SECRET')) }}"

@@ -1,0 +1,30 @@
+id: ccna-lab-08-02-lacp-etherchannel
+title: LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)
+track: ccna
+module: 08-stp-and-etherchannel
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.4 Configure and verify (Layer 2/Layer 3) EtherChannel (LACP)"
+  - "CCNA 200-301 v1.1: 2.5 Interpret basic operations of Rapid PVST+"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: Two distribution switches and an access switch are joined with LACP, PAgP and static Layer 2 EtherChannels plus a routed LACP Layer 3 EtherChannel.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (PT)", config: configs/final/DSW1.cfg, role: "STP root, LACP active"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (PT)", config: configs/final/DSW2.cfg, role: "LACP passive"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (PT)", config: configs/final/ASW1.cfg, role: "Access"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 20 10.0.20.12"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 LACP L2 trunk"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 LACP L2 trunk"}
+  - {a: "DSW1:Gi1/0", b: "DSW2:Gi1/0", subnet: "10.255.10.0/30", note: "Po10 LACP L3"}
+  - {a: "DSW1:Gi1/1", b: "DSW2:Gi1/1", subnet: "10.255.10.0/30", note: "Po10 LACP L3"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "Po2 PAgP L2 trunk"}
+  - {a: "DSW1:Gi0/3", b: "ASW1:Gi0/1", note: "Po2 PAgP L2 trunk"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/2", note: "Po3 static L2 trunk"}
+  - {a: "DSW2:Gi0/3", b: "ASW1:Gi0/3", note: "Po3 static L2 trunk"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:Gi1/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}

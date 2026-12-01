@@ -1,0 +1,42 @@
+id: 06-bgp-multihomed-enterprise
+title: BGP Multihomed Enterprise - Dual-ISP Edge with Traffic Engineering, Anti-Transit Filtering and NAT
+track: project
+module: 06-bgp-multihomed-enterprise
+difficulty: advanced
+estimated_time_minutes: 480
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot route-maps and prefix-lists; 1.7-1.10 BGP path selection, attributes, policies"
+  - "ENCOR 350-401 v1.2: 3.2.c Configure and verify eBGP between directly connected neighbors (best path, neighbor relationships)"
+  - "ENCOR 350-401 v1.2: 3.3 IP services - NAT/PAT, IP SLA, tracking"
+scope: modern
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  AS 65001 owns PI prefix 198.51.100.0/24 and is dual-homed to ISP1 (AS 64500, primary) and ISP2 (AS 64501, backup)
+  through two edge routers joined by iBGP. Outbound preference by local-preference, inbound by AS-path prepend plus a
+  provider action community, strict prefix-list/AS-path filtering against transit, OSPF default origination, IP SLA
+  upstream-blackhole detection with EEM, and NAT designed to survive asymmetric return paths.
+nodes:
+  - {name: INET, type: cloud, image: "IOSv 15.9(3)M", config: configs/INET.cfg, role: "Rest of the Internet AS 64510, test host 192.0.2.1, beacon 192.0.2.254"}
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg, role: "Primary provider AS 64500"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP2.cfg, role: "Backup provider AS 64501"}
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R1.cfg, role: "Primary edge, eBGP ISP1, NAT, IP SLA"}
+  - {name: HQ-R2, type: router, image: "IOSv 15.9(3)M", config: configs/HQ-R2.cfg, role: "Secondary edge, eBGP ISP2, NAT, IP SLA"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW1.cfg, role: "Collapsed core, SVIs, OSPF, DHCP for VLAN 10"}
+  - {name: SRV-WEB01, type: server, image: "Windows Server 2022", os: "Windows Server 2022",
+     config: servers/Install-PublicWebServer.ps1, role: "IIS published as 198.51.100.10"}
+  - {name: MGMT-WS01, type: workstation, image: "Windows 11 / Windows Server 2022", os: "Windows",
+     config: servers/Test-InternetEdgeFailover.ps1, role: "Management + syslog collector 10.0.99.10"}
+  - {name: PC1, type: workstation, image: "VPCS or Windows 11", role: "User VLAN 10, DHCP"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "ISP1:Gi0/1", subnet: "203.0.113.0/30", note: "eBGP 65001-64500, BFD"}
+  - {a: "HQ-R2:Gi0/0", b: "ISP2:Gi0/1", subnet: "203.0.113.128/30", note: "eBGP 65001-64501, BFD"}
+  - {a: "HQ-R1:Gi0/2", b: "HQ-R2:Gi0/2", subnet: "10.255.0.8/30", note: "Edge interconnect, OSPF, NAT outside"}
+  - {a: "HQ-R1:Gi0/1", b: "HQ-CSW1:Gi0/1", subnet: "10.255.0.0/30", note: "OSPF area 0"}
+  - {a: "HQ-R2:Gi0/1", b: "HQ-CSW1:Gi0/2", subnet: "10.255.0.4/30", note: "OSPF area 0"}
+  - {a: "ISP1:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.8/30", note: "ISP1 transit"}
+  - {a: "ISP2:Gi0/0", b: "INET:Gi0/1", subnet: "203.0.113.136/30", note: "ISP2 transit"}
+  - {a: "ISP1:Gi0/2", b: "ISP2:Gi0/2", subnet: "203.0.113.16/30", note: "Settlement-free peering"}
+  - {a: "HQ-CSW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-CSW1:Gi1/1", b: "SRV-WEB01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-CSW1:Gi1/2", b: "MGMT-WS01:Ethernet", subnet: "10.0.99.0/24"}

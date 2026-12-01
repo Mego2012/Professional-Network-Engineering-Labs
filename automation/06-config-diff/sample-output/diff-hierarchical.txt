@@ -1,0 +1,33 @@
+--- sample-input/golden/HQ-ASW1.cfg
++++ sample-input/running/HQ-ASW1.cfg
+
+[global]
+  - no ip http server
+  + vlan 20
+  + ip http server
+
+interface GigabitEthernet0/1
+  - spanning-tree portfast
+
+interface GigabitEthernet0/2
+  - switchport access vlan 10
+  + description TEMP contractor laptop
+  + switchport access vlan 20
+
+line vty 5 15
+  - transport input ssh
+  + transport input ssh telnet
+
+! Suggested commands to restore the golden config (REVIEW BEFORE USE)
+no vlan 20
+no ip http server
+!
+interface GigabitEthernet0/1
+ spanning-tree portfast
+!
+interface GigabitEthernet0/2
+ no description TEMP contractor laptop
+ switchport access vlan 10
+!
+line vty 5 15
+ transport input ssh

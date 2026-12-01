@@ -1,0 +1,16 @@
+id: TS-WIN-006
+title: "Clients cannot find a domain controller; logons and domain joins fail"
+domain: windows-network-services
+difficulty: advanced
+symptom: >-
+  New clients fail to join or log on with 'domain controller could not be contacted'; nltest /dsgetdc fails with
+  ERROR_NO_SUCH_DOMAIN and SRV queries for _ldap._tcp.dc._msdcs return NXDOMAIN.
+root_cause: >-
+  Dynamic updates on the AD-integrated zones were set to None, so Netlogon could not refresh its SRV records,
+  and aggressive scavenging then deleted them.
+related_lab: windows-server/03-network-services/01-dns-server
+platforms:
+  - Windows Server 2022
+  - Windows Server 2025
+  - Windows 11 Enterprise
+validation_status: static-review

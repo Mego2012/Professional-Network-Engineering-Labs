@@ -1,0 +1,33 @@
+id: ccna-lab-10-01-single-area-ospfv2
+title: "Single-area OSPFv2: DR/BDR election, cost tuning and default route"
+track: ccna
+module: 10-ospf
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of a routing table"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+  - "CCNA 200-301 v1.1: 3.4 Configure and verify single area OSPFv2 (3.4.a, 3.4.b, 3.4.c, 3.4.d)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Three routers share a broadcast segment (DR/BDR election with priorities), R2 and R3 also
+  have a point-to-point backup link whose cost is tuned, and R1 originates a default route
+  learned from a simulated ISP.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Edge router, DR, ASBR"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "BDR, LAN 10.0.20.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "DROTHER, LAN 10.0.30.0/24"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Shared OSPF segment"}
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated provider"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.20.10"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.30.10"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.123.0/24"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.123.0/24"}
+  - {a: "R3:Gi0/0", b: "SW1:Gi0/2", subnet: "10.0.123.0/24"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/2", subnet: "10.255.23.0/30", note: "OSPF point-to-point, cost 100 (backup)"}
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "R2:Gi0/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+  - {a: "R3:Gi0/1", b: "PC3:eth0", subnet: "10.0.30.0/24"}

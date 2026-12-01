@@ -1,0 +1,17 @@
+id: TS-NET-004
+title: "Whole floor network freezes; switch CPU at 99 percent and MAC flapping logs"
+domain: switching
+difficulty: intermediate
+symptom: >-
+  Users in VLAN 10 lose connectivity, switch CPUs spike, interface broadcast counters climb by millions per
+  minute and SW1 logs MACFLAP notifications for the gateway MAC.
+root_cause: >-
+  Two SW2 wall ports configured with portfast plus 'spanning-tree bpdufilter enable' were patched together; BPDU
+  filter suppressed STP so the loop was never blocked, and no BPDU guard, root guard or storm-control existed to
+  contain it.
+related_lab: ccna/08-stp-and-etherchannel
+platforms:
+  - GNS3
+  - EVE-NG
+  - CML
+validation_status: static-review
