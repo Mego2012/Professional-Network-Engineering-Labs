@@ -1,0 +1,37 @@
+id: win-lab-04-02-dfs-namespace-replication
+title: Domain-Based DFS Namespace with DFS Replication
+track: windows-server
+module: 04-infrastructure-services/02-dfs-namespaces-and-replication
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: manage storage and file services - DFS Namespaces and Replication (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Implement Distributed File System"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Namespace \\corp.example.com\Files on DC01 and SRV-FS02 publishes Projects with two targets; DFSR RG-Projects
+  replicates E:\Projects between SRV-FS01 (HQ, primary) and SRV-FS02 (site BR1).
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, namespace server, 10.0.100.10"
+    config: scripts/New-LabDfsNamespace.ps1
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "File server, DFSR primary member, 10.0.100.40"
+    config: scripts/New-LabDfsReplication.ps1
+  - {name: SRV-FS02, type: server, image: "Windows Server 2022/2025", role: "File server, DFSR member, namespace server, site BR1, 10.0.101.41"}
+  - {name: R1, type: router, image: "Windows Server with RRAS LAN routing or CSR1000v", role: "Routes 10.0.100.0/24 and 10.0.101.0/24"}
+  - {name: CL01, type: workstation, image: "Windows 11", role: "Client in site HQ, 10.0.100.50"}
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLAN 100 and VLAN 101"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "R1:Eth0", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "R1:Eth1", b: "LAB-TRUNK:vlan101", subnet: "10.0.101.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-TRUNK:vlan101", subnet: "10.0.101.0/24"}

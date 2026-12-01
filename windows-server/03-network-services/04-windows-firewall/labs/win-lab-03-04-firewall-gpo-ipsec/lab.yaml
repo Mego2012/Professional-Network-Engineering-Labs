@@ -1,0 +1,38 @@
+id: win-lab-03-04-firewall-gpo-ipsec
+title: Firewall Baseline by GPO, IPsec-Secured Application Access and Logging
+track: windows-server
+module: 03-network-services/04-windows-firewall
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802: secure Windows Server - Windows Defender Firewall and connection security rules (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Windows Firewall, connection security rules, IPsec"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  GPOs enforce a firewall baseline on SRV-APP01 and allow TCP 8443 only from APP-Clients computers over IPsec ESP
+  AES-256; CL01 is authorized, CL02 is dropped and logged.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, GPO management, 10.0.100.10"
+    config: scripts/New-LabFirewallGpo.ps1
+  - name: SRV-APP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "IIS test app on TCP 8443, 10.0.100.45"
+    config: scripts/Initialize-LabAppServer.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Authorized client (APP-Clients), 10.0.100.50"
+    config: scripts/Test-LabFirewall.ps1
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise", role: "Unauthorized client, 10.0.100.51"}
+  - {name: LAB-PRIVATE, type: switch, image: "Hyper-V private virtual switch", role: "VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}

@@ -1,0 +1,37 @@
+id: win-lab-02-03-gpo-design-and-filtering
+title: GPO Design - Central Store, Enforcement, Security and WMI Filtering, Loopback and Backup
+track: windows-server
+module: 02-active-directory/03-group-policy
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - create and manage Group Policy objects (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Create and manage Group Policy (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Build a central store and four GPOs in corp.example.com: an enforced computer baseline, a Finance user GPO with
+  MS16-072-safe security filtering, a WMI-filtered Windows 11 GPO and a kiosk loopback GPO; verify with gpresult and back up.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Desktop Experience (GPMC) - DC from win-lab-02-01"
+    role: "DC, DNS, GC - 10.0.100.10"
+    config: scripts/New-LabGpoSet.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    role: "DC, DNS, GC - 10.0.100.11"
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    role: "Client in OU=Workstations, later OU=Kiosks - 10.0.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

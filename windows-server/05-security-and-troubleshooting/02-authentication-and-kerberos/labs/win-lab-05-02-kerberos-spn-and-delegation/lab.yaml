@@ -1,0 +1,29 @@
+id: win-lab-05-02-kerberos-spn-and-delegation
+title: Kerberos SPNs, klist, Resource-Based Constrained Delegation and Protected Users
+track: windows-server
+module: 05-security-and-troubleshooting/02-authentication-and-kerberos
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Secure AD DS - service accounts, delegation, Protected Users (confirm on the official study guide)"
+  - "AZ-802: Troubleshoot AD DS authentication and time synchronization"
+  - "Legacy MCSA 70-742: Configure service authentication (gMSA, SPN, Kerberos delegation)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Run an IIS site under a gMSA with correct SPNs, solve the PowerShell remoting double hop with
+  resource-based constrained delegation, protect an admin with Protected Users and troubleshoot
+  missing/duplicate SPNs and clock skew with klist, setspn and event 4771.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025 Datacenter", role: "AD DS, DNS, KDC, PDC emulator", config: scripts/Set-LabServiceAccountSpn.ps1}
+  - {name: SRV01, type: server, image: "Windows Server 2022/2025 Standard", role: "IIS front-end web.corp.example.com, remoting hop 1",
+     config: scripts/Set-LabResourceBasedDelegation.ps1}
+  - {name: SRV02, type: server, image: "Windows Server 2022/2025 Standard", role: "Back-end file server (share Reports)"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise 24H2", role: "Domain client, diagnostics", config: scripts/Get-LabKerberosDiagnostic.ps1}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch", role: "Server segment VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-NET:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-NET:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-NET:port4", subnet: "10.0.100.0/24"}

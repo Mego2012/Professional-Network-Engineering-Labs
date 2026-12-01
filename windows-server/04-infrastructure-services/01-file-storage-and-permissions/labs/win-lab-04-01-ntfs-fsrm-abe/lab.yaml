@@ -1,0 +1,28 @@
+id: win-lab-04-01-ntfs-fsrm-abe
+title: NTFS/Share Permissions, ABE, FSRM and Resilient Storage
+track: windows-server
+module: 04-infrastructure-services/01-file-storage-and-permissions
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: manage storage and file services (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement storage solutions; share and NTFS permissions"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  SRV-FS01 hosts a mirrored ReFS Storage Space with dedup, AGDLP-based NTFS permissions, an encrypted ABE share,
+  FSRM quotas (hard and auto-apply) and an active file screen with an IT exception.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025 + 3 x 50 GB data VHDX"
+    role: "File server, FSRM, dedup, 10.0.100.40"
+    config: scripts/New-LabDepartmentShare.ps1
+  - {name: CL01, type: workstation, image: "Windows 11", role: "Test client, 10.0.100.50"}
+  - {name: LAB-PRIVATE, type: switch, image: "Hyper-V private virtual switch", role: "VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-PRIVATE:vlan100", subnet: "10.0.100.0/24"}

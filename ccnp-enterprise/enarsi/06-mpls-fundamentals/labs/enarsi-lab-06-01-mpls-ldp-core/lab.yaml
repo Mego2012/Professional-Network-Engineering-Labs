@@ -1,0 +1,23 @@
+id: enarsi-lab-06-01-mpls-ldp-core
+title: MPLS LDP Core over OSPF - Label Verification and a BGP-Free Core
+track: ccnp-enarsi
+module: 06-mpls-fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.1 Describe MPLS operations (LSR, LDP, label switching, LSP)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+summary: >-
+  Four IOSv routers in a line form an OSPF + LDP core (PE1-P1-P2-PE2) with per-router label ranges.
+  PE1 and PE2 exchange customer prefixes over iBGP between loopbacks while P1 and P2 run no BGP.
+nodes:
+  - {name: PE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE1.cfg, role: "Ingress/egress LER, iBGP, labels 1000-1999"}
+  - {name: P1, type: router, image: "IOSv 15.9(3)M", config: configs/final/P1.cfg, role: "Transit LSR, labels 2000-2999"}
+  - {name: P2, type: router, image: "IOSv 15.9(3)M", config: configs/final/P2.cfg, role: "Transit LSR, labels 3000-3999"}
+  - {name: PE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE2.cfg, role: "Ingress/egress LER, iBGP, labels 4000-4999"}
+links:
+  - {a: "PE1:Gi0/0", b: "P1:Gi0/0", subnet: "10.255.12.0/30", note: "OSPF + LDP"}
+  - {a: "P1:Gi0/1", b: "P2:Gi0/0", subnet: "10.255.23.0/30", note: "OSPF + LDP"}
+  - {a: "P2:Gi0/1", b: "PE2:Gi0/0", subnet: "10.255.34.0/30", note: "OSPF + LDP"}

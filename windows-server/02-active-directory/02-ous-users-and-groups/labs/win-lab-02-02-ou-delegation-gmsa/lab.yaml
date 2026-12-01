@@ -1,0 +1,43 @@
+id: win-lab-02-02-ou-delegation-gmsa
+title: OU Design, Bulk Users, AGDLP Groups, Delegation, gMSA and Recycle Bin
+track: windows-server
+module: 02-active-directory/02-ous-users-and-groups
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - create and manage security principals, OUs, delegation, gMSA, Recycle Bin (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Create and manage AD users, groups and OUs; configure service accounts (retired 2021-01-31)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Build the Corp OU tree in corp.example.com, import users from CSV, implement AGDLP groups, delegate password
+  reset to GG-HelpDesk with dsacls, deploy gMSA gmsaWeb for SRV01 and restore a deleted user from the AD Recycle Bin.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Desktop Experience - DC from win-lab-02-01"
+    role: "DC, DNS, GC - 10.0.100.10"
+    config: scripts/New-LabOUStructure.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    role: "DC, DNS, GC - 10.0.100.11"
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, domain member, IIS (Web-Server)"
+    role: "Web server using gmsaWeb - 10.0.100.20"
+    config: scripts/New-LabGroupManagedServiceAccount.ps1
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience with RSAT AD tools"
+    role: "HelpDesk test host - 10.0.100.40"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
