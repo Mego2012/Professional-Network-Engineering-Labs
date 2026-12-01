@@ -25,7 +25,7 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
-from common import REPO_ROOT, Reporter, headings, main_guard, rel, roots_from_argv
+from common import REPO_ROOT, SKIP_DIRS, Reporter, headings, main_guard, rel, roots_from_argv
 
 CONV = REPO_ROOT / "docs" / "conventions"
 LAB_SCHEMA = Draft202012Validator(json.loads((CONV / "lab-schema.json").read_text()))
@@ -149,7 +149,7 @@ def run(argv: list[str]) -> int:
     for root in roots_from_argv(argv):
         root = root.resolve()
         for dirpath, dirnames, filenames in os.walk(root):
-            dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__", ".ruff_cache", "node_modules"}]
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
             d = Path(dirpath)
             if not dirnames and not filenames:
                 rep.error(f"{rel(d)}: empty directory")

@@ -40,7 +40,7 @@ Module 17 summarises the v2.0 changes. Always confirm on the
 | 16 | [Network Troubleshooting](16-network-troubleshooting/README.md) | [Multi-fault troubleshooting, L1–L4](16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) | Advanced |
 | 17 | [Automation and Programmability](17-automation-and-programmability/README.md) | [RESTCONF, Python and Ansible](17-automation-and-programmability/labs/ccna-lab-17-01-restconf-python-ansible/README.md) | Intermediate |
 
-**21 labs**, all `static-review`: the configurations are statically validated by
+**20 labs**, all `static-review`: the configurations are statically validated by
 CI but have not been executed on an emulator. See [CONTRIBUTING.md](../CONTRIBUTING.md#reporting-emulator-test-results) to report a tested run.
 
 ## Suggested schedule (12 weeks, ~8 h/week)

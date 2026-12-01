@@ -8,7 +8,7 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 | Area | Status | Notes |
 |---|---|---|
 | Framework: conventions, schemas, validators, CI | ✅ Complete | Structure, links, secrets, config lint, YAML/JSON, ruff, pytest, PSScriptAnalyzer, Pester, Ansible syntax, ShellCheck |
-| CCNA 200-301 v1.1 | ✅ 17 modules, 21 labs | Static review only |
+| CCNA 200-301 v1.1 | ✅ 17 modules, 20 labs | Static review only |
 | CCNP ENCOR 350-401 v1.2 | ✅ 20 modules, 20 labs | Controller-based labs (SD-WAN/SD-Access) need dCloud/DevNet or licensed images for the full experience |
 | CCNP ENARSI 300-410 v1.1 | ✅ 10 modules, 10 labs | Includes a 10-fault capstone |
 | Windows Server (MCSA legacy + AZ-802 modern) | ✅ 22 modules, 22 labs, script library | Scripts parsed/analyzed in CI; not executed on Windows |
@@ -45,7 +45,7 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 
 ### Content backlog
 
-- [ ] Second lab for every module (two-thirds currently have one).
+- [ ] A second lab for every module (currently only CCNA 07, 08 and 10 have two).
 - [ ] IPv6-only variants of the CCNA routing labs.
 - [ ] More integrated Cisco + Microsoft tickets (PKI/EAP-TLS, NTP hierarchy, syslog collector).
 - [ ] Full Arabic translations of the lab READMEs (currently summaries only).
