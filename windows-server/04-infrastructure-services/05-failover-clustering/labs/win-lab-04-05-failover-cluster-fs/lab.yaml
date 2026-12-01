@@ -1,0 +1,42 @@
+id: win-lab-04-05-failover-cluster-fs
+title: Two-Node File Server Cluster with Disk Witness and CAU
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: implement and manage Windows Server high availability - failover clustering (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement failover clustering"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  CLU01 (SRV-CLN01, SRV-CLN02) uses iSCSI LUNs from SRV-ISCSI01 for a disk witness and a continuously available
+  File Server for general use role FS-CLU01; CAU patches the nodes monthly.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - {name: SRV-ISCSI01, type: server, image: "Windows Server 2022/2025", role: "iSCSI target from lab 04-03"}
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Cluster node 1, 10.0.100.71"
+    config: scripts/New-LabFileCluster.ps1
+  - name: SRV-CLN02
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Cluster node 2, 10.0.100.72"
+    config: scripts/Set-LabClusterUpdating.ps1
+  - {name: CL01, type: workstation, image: "Windows 11", role: "SMB client, 10.0.100.50"}
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLANs 100, 110, 111"}
+links:
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN02:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24", note: "cluster role 0"}
+  - {a: "SRV-CLN01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24", note: "cluster role 0"}
+  - {a: "SRV-CLN02:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24", note: "cluster role 0"}
+  - {a: "SRV-CLN02:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24", note: "cluster role 0"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "DC01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}

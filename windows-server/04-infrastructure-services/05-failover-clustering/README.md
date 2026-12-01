@@ -137,7 +137,7 @@ Move-ClusterGroup -Name FS-CLU01 -Node SRV-CLN02
 Suspend-ClusterNode -Name SRV-CLN01 -Drain -Wait
 Resume-ClusterNode -Name SRV-CLN01 -Failback Immediate
 
-# CAU self-updating, second Tuesday + 1 week, Sunday 03:00
+# CAU self-updating: third Sunday of every month, from 03:00
 Add-CauClusterRole -ClusterName CLU01 -DaysOfWeek Sunday -WeeksOfMonth 3 -StartDate (Get-Date '2027-01-01 03:00') `
     -MaxFailedNodes 0 -RequireAllNodesOnline -EnableFirewallRules -Force
 Invoke-CauScan -ClusterName CLU01 -CauPluginName Microsoft.WindowsUpdatePlugin
