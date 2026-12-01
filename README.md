@@ -1,6 +1,6 @@
 # Professional Networking & Systems Engineering Academy
 
-[![Validate academy](https://github.com/Mego2012/Professional-Network-Engineering-Labs/actions/workflows/validate.yml/badge.svg)](https://github.com/Mego2012/Professional-Network-Engineering-Labs/actions/workflows/validate.yml)
+[![Validate academy](https://github.com/Mego2012/Professional-Networking-and-Systems-Academy/actions/workflows/validate.yml/badge.svg)](https://github.com/Mego2012/Professional-Networking-and-Systems-Academy/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 A practical engineering academy covering **Cisco CCNA**, **Cisco CCNP Enterprise**
@@ -87,8 +87,8 @@ flowchart LR
 ## Clone and validate
 
 ```bash
-git clone https://github.com/Mego2012/Professional-Network-Engineering-Labs.git
-cd Professional-Network-Engineering-Labs
+git clone https://github.com/Mego2012/Professional-Networking-and-Systems-Academy.git
+cd Professional-Networking-and-Systems-Academy
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r tools/requirements.txt
 tools/validate_all.sh
