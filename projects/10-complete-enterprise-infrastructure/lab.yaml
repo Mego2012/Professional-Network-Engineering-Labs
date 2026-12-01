@@ -1,0 +1,74 @@
+id: 10-complete-enterprise-infrastructure
+title: Complete Enterprise Infrastructure - Three-Tier Campus, Data Center Block, DMVPN Branches, ZBF Edge, AD/PKI/NPS, Monitoring and AAA
+track: project
+module: 10-complete-enterprise-infrastructure
+difficulty: expert
+estimated_time_minutes: 2400
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1 enterprise design, 3.2 OSPF/eBGP, 2.2.c GRE and IPsec, 3.3 FHRP/NAT/IP SLA, 4.x network assurance (SNMP, syslog, NetFlow)"
+  - "ENCOR 350-401 v1.2: 5.x security - AAA (TACACS+/RADIUS), CoPP, 802.1X, infrastructure security"
+  - "ENARSI 300-410 v1.1: 2.x DMVPN phase 3, front-door VRF; 3.x infrastructure security, CoPP, DHCP snooping, DAI"
+  - "AZ-802 (Windows Server Administrator Associate): AD DS, DNS, DHCP failover, NPS, AD CS - confirm on the official exam page"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Capstone. HQ three-tier campus (core pair, distribution pair with HSRP, 802.1X access) plus a routed data-center block,
+  an Internet edge running dual-ISP eBGP, IOS zone-based firewall, NAT and the DMVPN phase 3 hub, and two branches with
+  front-door VRF DMVPN spokes. OSPF area 0 at HQ, totally stubby area 10 for DMVPN. Windows AD/DNS/DHCP failover/NPS/
+  AD CS, TACACS+ device administration, SNMPv3/syslog/NetFlow/IP SLA monitoring, CoPP and automated config backups.
+nodes:
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP1.cfg, role: "AS 64500, HQ primary, BR1 broadband"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9(3)M", config: configs/ISP2.cfg, role: "AS 64501, HQ backup, BR2 broadband"}
+  - {name: HQ-R1, type: firewall, image: "IOSv 15.9(3)M, 5 NICs", config: configs/HQ-R1.cfg, role: "Edge router, ZBF, NAT, BGP, DMVPN hub"}
+  - {name: HQ-CSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW1.cfg, role: "Core 1"}
+  - {name: HQ-CSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-CSW2.cfg, role: "Core 2"}
+  - {name: HQ-DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-DSW1.cfg, role: "Distribution 1, HSRP 10/99"}
+  - {name: HQ-DSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-DSW2.cfg, role: "Distribution 2, HSRP 20/30"}
+  - {name: HQ-ASW1, type: switch, image: "IOSvL2 15.2", config: configs/HQ-ASW1.cfg, role: "Access, 802.1X, snooping, DAI, IPSG"}
+  - {name: HQ-SSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/HQ-SSW1.cfg, role: "Data-center block VLAN 100/110"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/BR1-R1.cfg, role: "DMVPN spoke, FVRF INET"}
+  - {name: BR1-SW1, type: switch, image: "IOSvL2 15.2", config: configs/BR1-SW1.cfg, role: "Branch 1 access"}
+  - {name: BR2-R1, type: router, image: "IOSv 15.9(3)M", config: configs/BR2-R1.cfg, role: "DMVPN spoke, FVRF INET"}
+  - {name: BR2-SW1, type: switch, image: "IOSvL2 15.2", config: configs/BR2-SW1.cfg, role: "Branch 2 access"}
+  - {name: DC01, type: server, os: "Windows Server 2022", config: servers/Install-DomainController.ps1, role: "AD DS, DNS, DHCP, PDC 10.0.100.11"}
+  - {name: DC02, type: server, os: "Windows Server 2022", config: servers/Set-DhcpFailover.ps1, role: "AD DS, DNS, DHCP partner 10.0.100.12"}
+  - {name: SRV-NPS01, type: server, os: "Windows Server 2022", config: servers/Install-NpsRadius.ps1, role: "NPS RADIUS 10.0.100.13"}
+  - {name: SRV-PKI01, type: server, os: "Windows Server 2022", config: servers/Install-EnterpriseCa.ps1, role: "AD CS issuing CA 10.0.100.14"}
+  - {name: MON01, type: server, os: "Ubuntu Server 24.04 LTS", config: docs/monitoring-and-aaa.md, role: "LibreNMS, syslog, NetFlow 10.0.110.10"}
+  - {name: SRV-AAA01, type: server, os: "Ubuntu Server 24.04 LTS", config: automation/backup_configs.py, role: "TACACS+, config backups 10.0.110.11"}
+  - {name: SRV-WEB01, type: server, os: "Ubuntu Server 24.04 LTS (nginx)", role: "DMZ web 10.0.150.10 / 198.51.100.10"}
+  - {name: CL01, type: workstation, os: "Windows 11 Enterprise", role: "HQ user, EAP-TLS"}
+  - {name: CL-BR1-01, type: workstation, os: "Windows 11 Enterprise", role: "BR1 user"}
+  - {name: CL-BR2-01, type: workstation, os: "Windows 11 Enterprise", role: "BR2 user"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "ISP1:Gi0/0", subnet: "203.0.113.0/30", note: "eBGP 65001-64500"}
+  - {a: "HQ-R1:Gi0/1", b: "ISP2:Gi0/0", subnet: "203.0.113.128/30", note: "eBGP 65001-64501"}
+  - {a: "BR1-R1:Gi0/0", b: "ISP1:Gi0/1", subnet: "203.0.113.4/30", note: "VRF INET underlay"}
+  - {a: "BR2-R1:Gi0/0", b: "ISP2:Gi0/1", subnet: "203.0.113.132/30", note: "VRF INET underlay"}
+  - {a: "ISP1:Gi0/2", b: "ISP2:Gi0/2", subnet: "203.0.113.16/30", note: "provider peering"}
+  - {a: "HQ-R1:Gi0/2", b: "HQ-CSW1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "HQ-R1:Gi0/3", b: "HQ-CSW2:Gi0/0", subnet: "10.255.0.4/30"}
+  - {a: "HQ-R1:Gi0/4", b: "SRV-WEB01:eth0", subnet: "10.0.150.0/24", note: "DMZ"}
+  - {a: "HQ-CSW1:Gi0/1", b: "HQ-CSW2:Gi0/1", subnet: "10.255.0.8/30"}
+  - {a: "HQ-CSW1:Gi0/2", b: "HQ-DSW1:Gi0/0", subnet: "10.255.0.12/30"}
+  - {a: "HQ-CSW1:Gi0/3", b: "HQ-DSW2:Gi0/0", subnet: "10.255.0.16/30"}
+  - {a: "HQ-CSW2:Gi0/2", b: "HQ-DSW1:Gi0/1", subnet: "10.255.0.20/30"}
+  - {a: "HQ-CSW2:Gi0/3", b: "HQ-DSW2:Gi0/1", subnet: "10.255.0.24/30"}
+  - {a: "HQ-CSW1:Gi1/0", b: "HQ-SSW1:Gi0/0", subnet: "10.255.0.28/30"}
+  - {a: "HQ-CSW2:Gi1/0", b: "HQ-SSW1:Gi0/1", subnet: "10.255.0.32/30"}
+  - {a: "HQ-DSW1:Gi0/2", b: "HQ-DSW2:Gi0/2", note: "Po1 LACP trunk 10,20,30,99"}
+  - {a: "HQ-DSW1:Gi0/3", b: "HQ-DSW2:Gi0/3", note: "Po1 LACP trunk"}
+  - {a: "HQ-DSW1:Gi1/0", b: "HQ-ASW1:Gi0/0", note: "trunk 10,20,30,99 native 999"}
+  - {a: "HQ-DSW2:Gi1/0", b: "HQ-ASW1:Gi0/1", note: "trunk 10,20,30,99 native 999"}
+  - {a: "HQ-ASW1:Gi1/0", b: "CL01:Ethernet", subnet: "10.0.10.0/24", note: "802.1X"}
+  - {a: "HQ-SSW1:Gi1/0", b: "DC01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SSW1:Gi1/1", b: "DC02:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SSW1:Gi1/2", b: "SRV-NPS01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SSW1:Gi1/3", b: "SRV-PKI01:Ethernet", subnet: "10.0.100.0/24"}
+  - {a: "HQ-SSW1:Gi2/0", b: "MON01:ens3", subnet: "10.0.110.0/24"}
+  - {a: "HQ-SSW1:Gi2/1", b: "SRV-AAA01:ens3", subnet: "10.0.110.0/24"}
+  - {a: "BR1-R1:Gi0/1", b: "BR1-SW1:Gi0/0", note: "trunk 10,20,99 native 999"}
+  - {a: "BR1-SW1:Gi0/1", b: "CL-BR1-01:Ethernet", subnet: "10.1.10.0/24"}
+  - {a: "BR2-R1:Gi0/1", b: "BR2-SW1:Gi0/0", note: "trunk 10,20,99 native 999"}
+  - {a: "BR2-SW1:Gi0/1", b: "CL-BR2-01:Ethernet", subnet: "10.2.10.0/24"}
