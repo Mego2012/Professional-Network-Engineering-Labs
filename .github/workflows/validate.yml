@@ -61,6 +61,17 @@ jobs:
       - name: Parse and analyze all scripts
         shell: pwsh
         run: ./tools/Test-PowerShellSyntax.ps1 .
+      - name: Pester unit tests (offline, mocked)
+        if: success() || failure()
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.5 -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.5
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = (Get-ChildItem -Recurse -Filter *.Tests.ps1 -Path windows-server, tools -ErrorAction SilentlyContinue).FullName
+          $cfg.Run.Exit = $true
+          $cfg.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $cfg
 
   ansible:
     name: Ansible playbook syntax
