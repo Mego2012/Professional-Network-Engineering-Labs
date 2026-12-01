@@ -6,7 +6,7 @@
 | Track / Module | CCNA — [11 Wireless Networking](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Packet Tracer (WLC-2504 + LAP 3702i), EVE-NG / CML (Catalyst 9800-CL + physical or virtual APs) |
+| Platforms | GNS3 (via tools/gns3_lab.py), Packet Tracer (WLC-2504 + LAP 3702i), EVE-NG / CML (Catalyst 9800-CL + physical or virtual APs) |
 | Exam mapping | CCNA 200-301 v1.1 — 1.11, 2.6, 2.7, 2.9, 5.9, 5.10 |
 | Validation status | Static review — router/switch configs checked by `tools/lint_configs.py`; WLC steps are a documented GUI/CLI procedure, not executed on an emulator |
 

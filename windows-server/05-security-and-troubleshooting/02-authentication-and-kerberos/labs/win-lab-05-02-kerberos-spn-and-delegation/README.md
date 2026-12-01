@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [05-02 Authentication and Kerberos](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — secure and troubleshoot AD DS authentication (modern); 70-742 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 

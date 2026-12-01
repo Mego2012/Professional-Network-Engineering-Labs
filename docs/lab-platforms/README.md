@@ -1,6 +1,7 @@
 # Lab Platforms
 
-Every lab declares its supported platforms in `lab.yaml`. This academy ships
+Every lab declares its supported platforms in `lab.yaml`. **Every lab and project
+builds in GNS3 with one command**: see [gns3.md](gns3.md). This academy ships
 **configurations and machine-readable topologies**, not proprietary project
 files: `.pkt` (Packet Tracer), `.gns3` and `.unl` (EVE-NG) files depend on
 locally licensed images and application versions, so they cannot be generated
@@ -10,7 +11,7 @@ legitimately here. Each guide below explains how to build a lab from
 | Platform | Best for | Licensing | Guide |
 |---|---|---|---|
 | Cisco Packet Tracer | CCNA fundamentals, wireless basics | Free with a Cisco Networking Academy (NetAcad) account | [packet-tracer.md](packet-tracer.md) |
-| GNS3 | CCNA/CCNP with real IOS images | GNS3 is free (GPL); Cisco images need a legal source (CML subscription) | [gns3.md](gns3.md) |
+| **GNS3 (recommended)** | **All 82 labs and projects, built automatically by `tools/gns3_lab.py`** | GNS3 is free (GPL); Cisco images need a legal source (CML subscription) | [gns3.md](gns3.md) |
 | EVE-NG | Large multi-vendor topologies, projects | Community edition free; images licensed separately | [eve-ng.md](eve-ng.md) |
 | Cisco Modeling Labs (CML) | Officially licensed Cisco images | Paid (CML-Personal) | [cml.md](cml.md) |
 | VMware Workstation | Windows Server labs, nested emulators | Workstation Pro is free for personal use since 2024 | [vmware-workstation.md](vmware-workstation.md) |

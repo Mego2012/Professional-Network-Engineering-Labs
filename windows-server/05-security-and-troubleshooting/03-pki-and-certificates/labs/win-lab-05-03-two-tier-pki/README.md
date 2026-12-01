@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [05-03 PKI and Certificates](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — certificates for Windows Server workloads (modern); 70-742 AD CS (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 

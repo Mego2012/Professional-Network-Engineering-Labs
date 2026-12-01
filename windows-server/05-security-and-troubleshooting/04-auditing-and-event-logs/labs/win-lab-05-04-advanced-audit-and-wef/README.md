@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [05-04 Auditing and Event Logs](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — monitor and troubleshoot, auditing (modern); 70-742 / 70-740 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 

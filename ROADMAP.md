@@ -16,6 +16,7 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 | Troubleshooting engine | ✅ 28 tickets | Network, Windows, integrated |
 | Automation | ✅ 11 projects, offline test suites | |
 | Architecture diagrams | ✅ 9 Mermaid references | |
+| GNS3 automation | ✅ `tools/gns3_lab.py` | All 82 labs/projects map; 57 built on a real GNS3 2.2.61 server; config push tested against a simulated IOS console |
 
 ## Next milestones
 
@@ -39,7 +40,8 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 
 ### v1.4: Tooling
 
-- [ ] `tools/build_topology.py`: generate GNS3 / CML projects from `lab.yaml` via their REST APIs.
+- [x] `tools/gns3_lab.py`: build any lab in GNS3 from `lab.yaml` via the REST API and push configs over the console (all 82 labs map).
+- [ ] Same for Cisco Modeling Labs (CML) via `virl2_client`.
 - [ ] Containerlab definitions for labs that run on open-source NOS images.
 - [ ] Weekly external-link check job.
 

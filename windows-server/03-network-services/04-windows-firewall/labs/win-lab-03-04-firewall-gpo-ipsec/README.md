@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [03-04 Windows Firewall](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | Modern: AZ-802 secure Windows Server (firewall, connection security) — confirm on learn.microsoft.com; Legacy: MCSA 70-740/70-741 firewall and IPsec objectives |
 | Scope | Modern — Windows Server 2022/2025, Windows 11 |
 | Validation status | Static review — scripts not executed |

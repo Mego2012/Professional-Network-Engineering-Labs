@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [02-03 Group Policy](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — create and manage GPOs; legacy 70-742 — create and manage Group Policy |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

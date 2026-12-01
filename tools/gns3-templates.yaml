@@ -1,0 +1,95 @@
+# How tools/gns3_lab.py maps lab.yaml nodes to GNS3 templates.
+#
+# `classes` describe a kind of GNS3 node:
+#   template  - regular expression matched (case-insensitive) against the names of the
+#               templates installed on YOUR GNS3 server (GET /v2/templates). The first
+#               match wins. Override on the command line with --template CLASS="Exact name".
+#   builtin   - true for templates that ship with GNS3 (VPCS, Ethernet switch, NAT).
+#   naming    - how interface names in lab.yaml become GNS3 adapter/port numbers.
+#   max_adapters / max_ports - limits checked by `plan`.
+#   console   - "ios" means configs can be pushed over the telnet console.
+#   appliance - name of the GNS3 marketplace appliance to import if the template is missing.
+#
+# `rules` are evaluated top to bottom against "image os role name type" of each node.
+# The first rule whose `match` regex (and optional `types`) fits selects the class.
+
+classes:
+  iosv:
+    template: 'iosv(?![-_ ]?l2)|vios(?![-_ ]?l2)'
+    naming: iosv
+    max_adapters: 16
+    console: ios
+    appliance: "Cisco IOSv (cisco-iosv.gns3a)"
+  iosvl2:
+    template: 'iosv[-_ ]?l2|vios[-_ ]?l2'
+    naming: iosvl2
+    max_adapters: 16
+    console: ios
+    appliance: "Cisco IOSvL2 (cisco-iosvl2.gns3a)"
+  iosxe:
+    template: 'c8000v|catalyst 8000v|cat8kv|csr ?1000v'
+    naming: iosxe
+    max_adapters: 16
+    console: ios
+    appliance: "Cisco Catalyst 8000V (cisco-c8000v.gns3a) or CSR1000v (cisco-csr1000v.gns3a)"
+  cat9kv:
+    template: 'cat9kv|catalyst 9000v|c9kv'
+    naming: cat9kv
+    max_adapters: 25
+    console: ios
+    appliance: "Cisco Catalyst 9000v (cisco-cat9kv.gns3a)"
+  c9800cl:
+    template: '9800'
+    naming: iosxe
+    max_adapters: 4
+    console: ios
+    appliance: "Cisco Catalyst 9800-CL (cisco-c9800cl.gns3a)"
+  vpcs:
+    template: '^VPCS$'
+    builtin: true
+    naming: vpcs
+    max_adapters: 1
+  ethernet-switch:
+    template: '^Ethernet switch$'
+    builtin: true
+    naming: switch
+    max_ports: 64
+  nat:
+    template: '^NAT$'
+    builtin: true
+    naming: nat
+    max_ports: 1
+  windows-server:
+    template: 'windows ?server|win(dows)?[-_ ]?20(16|19|22|25)'
+    naming: sequential
+    max_adapters: 8
+    appliance: "Windows Server (windows-server.gns3a, bring your own evaluation ISO/VHD)"
+  windows-client:
+    template: 'windows ?1[01]|win1[01]'
+    naming: sequential
+    max_adapters: 4
+    appliance: "Windows (windows.gns3a, bring your own evaluation image)"
+  linux:
+    template: 'ubuntu|debian|alpine|linux'
+    naming: sequential
+    max_adapters: 8
+    appliance: "Ubuntu Server Cloud Guest (ubuntu-cloud.gns3a) or a Docker template"
+
+rules:
+  - {class: skip, types: [access-point], reason: "physical access point - not emulated in GNS3"}
+  - {class: nat, types: [cloud], match: 'nat cloud'}
+  - {class: windows-server, match: '^windows server'}
+  - {class: c9800cl, match: '9800'}
+  - {class: iosvl2, match: 'iosv[-_ ]?l2|vios[-_ ]?l2'}
+  - {class: cat9kv, match: 'cat9000v|cat9kv|catalyst 9000v'}
+  - {class: iosxe, match: 'cat(alyst)? ?8000v|c8000v|csr ?1000v'}
+  - {class: iosv, match: 'iosv'}
+  - {class: ethernet-switch, types: [switch], match: 'hyper-v|vmware|vmnet|virtualbox|unmanaged|bridge|vswitch'}
+  - {class: nat, types: [cloud]}
+  - {class: vpcs, match: 'vpcs'}
+  - {class: windows-server, match: 'windows server'}
+  - {class: windows-client, match: 'windows (10|11)'}
+  - {class: linux, match: 'linux|ubuntu|debian|alpine|freeradius|container|python'}
+  - {class: ethernet-switch, types: [switch]}
+  - {class: windows-server, types: [server, vm]}
+  - {class: vpcs, types: [workstation]}

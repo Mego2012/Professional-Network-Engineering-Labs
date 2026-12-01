@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [02-04 FSMO and Replication](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — FSMO roles, multi-site AD DS, replication troubleshooting; legacy 70-742 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

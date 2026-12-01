@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [04-03 iSCSI Storage](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | Modern: AZ-802 manage storage (block storage, MPIO) — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement server storage" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |
