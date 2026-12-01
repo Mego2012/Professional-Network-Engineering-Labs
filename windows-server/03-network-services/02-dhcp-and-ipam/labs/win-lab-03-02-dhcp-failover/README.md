@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [03-02 DHCP and IPAM](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox (Cisco CSR1000v or IOSv as the relay router) |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox (Cisco CSR1000v or IOSv as the relay router) |
 | Exam mapping | Modern: AZ-802 networking (DHCP, IPAM) — confirm on learn.microsoft.com; Legacy: MCSA 70-741 "Implement DHCP", "Implement IPAM" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts and router config checked by repository linters, not executed |

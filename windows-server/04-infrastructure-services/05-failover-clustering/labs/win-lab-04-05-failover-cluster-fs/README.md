@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [04-05 Failover Clustering](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | Modern: AZ-802 implement and manage high availability (failover clustering) — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement failover clustering" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |

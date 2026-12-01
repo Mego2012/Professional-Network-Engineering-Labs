@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [04-06 Backup and WSUS](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes (+ WSUS sync time) |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | Modern: AZ-802 manage updates and backup/recovery — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Maintain server installations" |
 | Scope | Modern — Windows Server 2022/2025 (WSUS: deprecated Sept 2024, still supported) |
 | Validation status | Static review — scripts not executed |

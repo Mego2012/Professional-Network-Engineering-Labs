@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [05-05 Backup and Disaster Recovery](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — back up and recover Windows Server and AD DS (modern); 70-742 / 70-740 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 

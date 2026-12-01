@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [02-02 OUs, Users and Groups](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — security principals, OUs, delegation, gMSA, Recycle Bin; legacy 70-742 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

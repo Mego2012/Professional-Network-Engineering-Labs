@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [01-01 Installation and Deployment](../../README.md) |
 | Difficulty | Beginner |
 | Estimated time | 90 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — deploy and manage Windows Server; legacy 70-740 — install Windows Servers |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

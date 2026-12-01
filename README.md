@@ -30,7 +30,8 @@ tickets, enterprise capstone projects and network automation.
 ## Start here
 
 1. Read the [Learning Path](LEARNING-PATH.md) and pick a route.
-2. Set up a [lab platform](docs/lab-platforms/README.md) (Packet Tracer, GNS3, EVE-NG, CML, Hyper-V, VMware, VirtualBox).
+2. Set up a [lab platform](docs/lab-platforms/README.md). In **GNS3**, every lab and project builds with one
+   command: `python3 tools/gns3_lab.py build <lab-dir> --push-configs` ([GNS3 guide](docs/lab-platforms/gns3.md)).
 3. Open the first lab: [VLANs and 802.1Q trunking](ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md) is the reference lab format.
 4. Browse everything: [Lab Index](LAB-INDEX.md) · [Troubleshooting Index](TROUBLESHOOTING-INDEX.md) · [Glossary](GLOSSARY.md) · [References](REFERENCES.md).
 
@@ -60,7 +61,7 @@ tickets, enterprise capstone projects and network automation.
 │   ├── architecture/             9 Mermaid reference architectures
 │   ├── lab-platforms/            platform build guides
 │   └── conventions/              style guide, templates, addressing standard, JSON schemas
-├── tools/                        validators, index generator, tests
+├── tools/                        validators, GNS3 lab builder, index generator, tests
 └── .github/workflows/            CI: structure, links, secrets, configs, YAML/JSON, Python, PowerShell, Ansible, shell
 ```
 
@@ -94,8 +95,16 @@ pip install -r tools/requirements.txt
 tools/validate_all.sh
 ```
 
-To build a lab: open its `lab.yaml` (nodes, images, cabling), build the topology
-on your platform ([guides](docs/lab-platforms/README.md)), paste
+To build a lab in **GNS3** automatically:
+
+```bash
+pip install pyyaml
+python3 tools/gns3_lab.py build ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking \
+        --server http://<gns3-vm-ip>:80 --push-configs
+```
+
+On other platforms: open its `lab.yaml` (nodes, images, cabling), build the topology
+([guides](docs/lab-platforms/README.md)), paste
 `configs/initial/*` (or `configs/final/*`), then follow sections 8–11 of the lab
 README. Windows labs: run `scripts/*.ps1` with `-WhatIf` first on snapshot VMs.
 
@@ -109,7 +118,8 @@ README. Windows labs: run `scripts/*.ps1` with `-WhatIf` first on snapshot VMs.
   anchors, secret scanning, Cisco config lint (hostname/file match, masks,
   wildcards, per-VRF duplicate IPs), YAML/JSON validity, Python ruff + pytest
   (offline, mocked), PowerShell parser + PSScriptAnalyzer + Pester, Ansible
-  `--syntax-check`, `bash -n` + ShellCheck, and index freshness.
+  `--syntax-check`, `bash -n` + ShellCheck, index freshness, and an offline GNS3 build
+  plan for every lab (`tools/gns3_lab.py plan --all`).
 - **No secrets.** Configs use the placeholder `CHANGE_ME_LAB_ONLY`, scripts prompt
   for credentials, and addresses come from documentation/private ranges ([Security policy](SECURITY.md)).
 - **No proprietary project files.** `.pkt`/`.gns3`/`.unl` files depend on licensed

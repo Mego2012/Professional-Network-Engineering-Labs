@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [02-01 AD DS Deployment](../../README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — deploy and manage AD DS domain controllers; legacy 70-742 — install and configure AD DS |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

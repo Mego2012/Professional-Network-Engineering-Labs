@@ -8,7 +8,7 @@
 | Track / Module | Windows Server — [02-05 Trusts and DNS Integration](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
-| Platforms | Hyper-V, VMware Workstation, VirtualBox |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
 | Exam mapping | AZ-802 — forest trusts, Windows Server DNS; legacy 70-742 / 70-741 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 

@@ -6,7 +6,7 @@
 | Track / Module | Windows Server — [04-04 Hyper-V](../../README.md) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
-| Platforms | Hyper-V (outer host Windows Server 2022/2025 or Windows 11 Pro with ≥ 32 GB RAM); VMware Workstation with "Virtualize Intel VT-x/EPT" enabled as an alternative outer host |
+| Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V (outer host Windows Server 2022/2025 or Windows 11 Pro with ≥ 32 GB RAM); VMware Workstation with "Virtualize Intel VT-x/EPT" enabled as an alternative outer host |
 | Exam mapping | Modern: AZ-802 manage Hyper-V and guest VMs — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement Hyper-V" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |

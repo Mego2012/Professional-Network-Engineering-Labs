@@ -6,7 +6,7 @@
 | Track / Module | CCNP ENCOR — [13 Enterprise Wireless](../../README.md) (Supplementary) |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
-| Platforms | CML, EVE-NG (Catalyst 9800-CL + IOSvL2); a physical Catalyst 9100 AP for client tests |
+| Platforms | GNS3 (via tools/gns3_lab.py), CML, EVE-NG (Catalyst 9800-CL + IOSvL2); a physical Catalyst 9100 AP for client tests |
 | Exam mapping | Supplementary — removed from ENCOR 350-401 v1.2 (was v1.1 1.3, 3.3, 5.4) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
