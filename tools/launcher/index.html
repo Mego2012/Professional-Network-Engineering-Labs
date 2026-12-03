@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNS3 Lab Launcher</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2433; --muted: #5d6677; --line: #e2e5eb;
+  --accent: #1f6feb; --accent-ink: #ffffff;
+  --ok: #1a7f37; --ok-bg: #dafbe1; --warn: #9a6700; --warn-bg: #fff8c5;
+  --bad: #cf222e; --bad-bg: #ffebe9; --info-bg: #ddf4ff; --chip: #eef1f5;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --panel: #161b22; --ink: #e6edf3; --muted: #9aa4b2; --line: #2b3240;
+    --accent: #2f81f7; --ok: #3fb950; --ok-bg: #12261a; --warn: #d29922; --warn-bg: #2b2210;
+    --bad: #f85149; --bad-bg: #2d1416; --info-bg: #10233a; --chip: #21262d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; }
+header { background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 20px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+h1 { font-size: 19px; margin: 0; }
+h1 small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+.conn { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input, select, button { font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.pill { border-radius: 999px; padding: 3px 10px; font-size: 13px; white-space: nowrap; }
+.pill.on { background: var(--ok-bg); color: var(--ok); }
+.pill.off { background: var(--bad-bg); color: var(--bad); }
+main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; }
+body.has-log main { padding-bottom: 240px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.stat b { display: block; font-size: 26px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input { flex: 1 1 220px; }
+.track h2 { font-size: 16px; margin: 22px 0 8px; color: var(--muted); }
+.lab { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.lab .title { font-weight: 600; }
+.lab .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+.lab .meta code { font-family: var(--mono); font-size: 12px; }
+.lab .why { font-size: 13px; margin-top: 6px; }
+.badge { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
+.badge.ready { background: var(--ok-bg); color: var(--ok); }
+.badge.adapted { background: var(--warn-bg); color: var(--warn); }
+.badge.missing { background: var(--bad-bg); color: var(--bad); }
+.badge.unknown { background: var(--chip); color: var(--muted); }
+.badge.built { background: var(--info-bg); color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.nodes { grid-column: 1 / -1; font-family: var(--mono); font-size: 12px; background: var(--chip);
+  border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+.nodes table { border-collapse: collapse; width: 100%; }
+.nodes td { padding: 2px 8px; white-space: nowrap; }
+table.devices { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 12px; overflow: hidden; }
+table.devices th, table.devices td { text-align: start; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.devices th { font-size: 13px; color: var(--muted); font-weight: 600; }
+table.devices td small { color: var(--muted); display: block; }
+#log[hidden] { display: none; }
+#log { position: fixed; inset-inline: 0; bottom: 0; height: 200px; background: #0b0f14; color: #d1d7e0;
+  font-family: var(--mono); font-size: 12.5px; border-top: 2px solid var(--accent); display: flex; flex-direction: column; }
+#log header { background: #111823; color: #d1d7e0; border: 0; padding: 4px 14px; font-family: inherit; flex-wrap: nowrap; }
+#log header button { background: transparent; color: #d1d7e0; border-color: #3b4452; padding: 2px 10px; }
+#log pre { margin: 0; padding: 8px 14px; overflow: auto; flex: 1; white-space: pre-wrap; direction: ltr; text-align: left; }
+#log .ERROR { color: #ff7b72; } #log .WARNING { color: #e3b341; }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); max-width: 460px; width: 92vw; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog label { display: block; margin: 10px 0 4px; font-size: 14px; }
+dialog input, dialog select { width: 100%; }
+dialog p.hint { color: var(--muted); font-size: 13px; }
+.row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+@media (max-width: 720px) { .lab { grid-template-columns: 1fr; } .actions { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="title">مختبرات GNS3<small>GNS3 Lab Launcher</small></h1>
+  <form class="conn" id="connForm">
+    <input id="server" placeholder="http://192.168.56.101:80" size="26" aria-label="GNS3 server URL">
+    <input id="user" placeholder="user" size="8" aria-label="user">
+    <input id="password" type="password" placeholder="password" size="10" aria-label="password">
+    <button class="primary" data-t="connect">اتصال</button>
+    <span class="pill off" id="connPill" data-t="disconnected">غير متصل</span>
+    <button type="button" class="ghost" id="langBtn">English</button>
+  </form>
+</header>
+
+<main>
+  <section class="summary" id="summary"></section>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="labs" data-t="tabLabs">المختبرات</button>
+    <button role="tab" aria-selected="false" data-tab="devices" data-t="tabDevices">الأجهزة المثبتة</button>
+  </div>
+
+  <section id="labsView">
+    <div class="filters">
+      <input id="search" data-tp="search" placeholder="بحث عن مختبر…">
+      <select id="trackFilter"></select>
+      <select id="statusFilter"></select>
+    </div>
+    <div id="labs"></div>
+  </section>
+
+  <section id="devicesView" hidden>
+    <p class="hint" data-t="devicesHint"></p>
+    <table class="devices"><thead><tr>
+      <th data-t="thClass">نوع الجهاز</th><th data-t="thUsed">مستخدم في</th>
+      <th data-t="thMatched">القالب المستخدم عندك</th><th data-t="thChoose">اختيار يدوي</th>
+    </tr></thead><tbody id="devices"></tbody></table>
+  </section>
+</main>
+
+<section id="log" aria-live="polite" hidden>
+  <header><span><span data-t="log">السجل</span> <span id="jobTitle"></span></span><button type="button" id="logClose" aria-label="close">✕</button></header>
+  <pre id="logText"></pre>
+</section>
+
+<dialog id="runDlg">
+  <form method="dialog" id="runForm">
+    <h3 id="runTitle"></h3>
+    <label for="cfgSel" data-t="cfgLabel">الإعدادات التي تُحمَّل</label>
+    <select id="cfgSel"></select>
+    <div id="secretBox"><label for="secret" data-t="secretLabel">كلمة سر المختبر</label>
+    <input id="secret" type="password" autocomplete="off">
+    <p class="hint" data-t="secretHint"></p></div>
+    <label for="bootT" data-t="bootLabel">مهلة إقلاع كل جهاز (ثانية)</label>
+    <input id="bootT" type="number" min="60" value="600">
+    <div class="row">
+      <button value="cancel" class="ghost" data-t="cancel">إلغاء</button>
+      <button value="ok" class="primary" data-t="go">تشغيل</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+const T = {
+  ar: { title: "مختبرات GNS3", connect: "اتصال", connected: "متصل", disconnected: "غير متصل",
+    tabLabs: "المختبرات", tabDevices: "الأجهزة المثبتة", search: "بحث عن مختبر…", log: "السجل",
+    allTracks: "كل المسارات", allStatus: "كل الحالات", ready: "جاهز", adapted: "يعمل ببديل", missing: "ينقصه جهاز",
+    unknown: "غير معروف", built: "مبني في GNS3", running: "مفتوح",
+    sReady: "جاهزة بأجهزتك", sAdapted: "تعمل ببديل", sMissing: "ينقصها جهاز", sBuilt: "مبنية في GNS3", sTotal: "كل المختبرات",
+    run: "تشغيل المختبر", solution: "تحميل الحل", start: "تشغيل الأجهزة", stop: "إيقاف", del: "حذف",
+    nodes: "الأجهزة", readme: "الشرح", nodesW: "جهاز", linksW: "كابل", min: "دقيقة",
+    needs: "ينقصه:", uses: "يستخدم بديلاً:", thClass: "نوع الجهاز", thUsed: "مستخدم في", thMatched: "القالب المستخدم عندك",
+    thChoose: "اختيار يدوي", auto: "تلقائي", labsW: "مختبر", notInstalled: "غير مثبت — استورد:", via: "عبر البديل",
+    cfgLabel: "الإعدادات التي تُحمَّل", secretLabel: "كلمة سر المختبر",
+    fallback: "البديل إن لم يكن مثبتاً:",
+    secretHint: "تحل محل CHANGE_ME_LAB_ONLY في الإعدادات. تبقى في الذاكرة فقط ولا تُحفظ.",
+    bootLabel: "مهلة إقلاع كل جهاز (ثانية)", cancel: "إلغاء", go: "تشغيل",
+    cfgInitial: "إعدادات البداية (لتنفيذ المختبر بنفسك)", cfgFinal: "الحل الكامل", cfgNone: "بدون إعدادات",
+    confirmDel: "حذف مشروع هذا المختبر من GNS3؟", noLabs: "لا توجد مختبرات مطابقة.",
+    connectFirst: "اتصل بخادم GNS3 أولاً.", skipped: "غير قابل للمحاكاة:",
+    devicesHint: "هذه أنواع الأجهزة التي تحتاجها المختبرات، والقالب المثبت عندك الذي سيُستخدم لكل نوع. اختر قالباً يدوياً إذا كان الاكتشاف التلقائي غير مناسب." },
+  en: { title: "GNS3 Lab Launcher", connect: "Connect", connected: "Connected", disconnected: "Not connected",
+    tabLabs: "Labs", tabDevices: "Installed devices", search: "Search labs…", log: "Log",
+    allTracks: "All tracks", allStatus: "All statuses", ready: "Ready", adapted: "Runs with substitute", missing: "Device missing",
+    unknown: "Unknown", built: "Built in GNS3", running: "Open",
+    sReady: "Ready with your devices", sAdapted: "Run with a substitute", sMissing: "Need a device", sBuilt: "Built in GNS3", sTotal: "All labs",
+    run: "Run lab", solution: "Load solution", start: "Start", stop: "Stop", del: "Delete",
+    nodes: "Nodes", readme: "Guide", nodesW: "nodes", linksW: "links", min: "min",
+    needs: "Missing:", uses: "Uses substitute:", thClass: "Device class", thUsed: "Used by", thMatched: "Template used on your GNS3",
+    thChoose: "Manual choice", auto: "Automatic", labsW: "labs", notInstalled: "Not installed — import:", via: "via substitute",
+    cfgLabel: "Configs to load", secretLabel: "Lab secret",
+    fallback: "Substitute if not installed:",
+    secretHint: "Replaces CHANGE_ME_LAB_ONLY in the configs. Kept in memory only, never saved.",
+    bootLabel: "Boot timeout per device (s)", cancel: "Cancel", go: "Run",
+    cfgInitial: "Starting configs (do the lab yourself)", cfgFinal: "Full solution", cfgNone: "No configs",
+    confirmDel: "Delete this lab's project from GNS3?", noLabs: "No matching labs.",
+    connectFirst: "Connect to a GNS3 server first.", skipped: "Not emulated:",
+    devicesHint: "Device classes the labs need, and the template installed on your GNS3 that will be used for each. Pick a template manually if automatic detection is wrong." }
+};
+const TRACKS = { "ccna": "CCNA", "ccnp-encor": "CCNP ENCOR", "ccnp-enarsi": "CCNP ENARSI",
+  "windows-server": "Windows Server", "project": "Projects / المشاريع" };
+let lang = localStorageGet("lang") || "ar";
+let state = {}, labs = [], devices = [], openNodes = new Set(), job = null, pending = null, secretCache = "";
+
+function localStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+const t = k => (T[lang][k] ?? k);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json", "X-Academy-Launcher": "1" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if (el.dataset.t === "title") { el.firstChild.textContent = t("title"); return; }
+    el.textContent = t(el.dataset.t);
+  });
+  document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
+  $("#langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  $("#trackFilter").innerHTML = `<option value="">${t("allTracks")}</option>` +
+    Object.entries(TRACKS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("#statusFilter").innerHTML = `<option value="">${t("allStatus")}</option>` +
+    ["ready", "adapted", "missing", "built"].map(s => `<option value="${s}">${t(s)}</option>`).join("");
+  $("#cfgSel").innerHTML = ["initial", "final", "none"].map(c => `<option value="${c}">${t("cfg" + c[0].toUpperCase() + c.slice(1))}</option>`).join("");
+  renderState(); renderLabs(); renderDevices();
+}
+
+function renderState() {
+  const pill = $("#connPill");
+  pill.className = "pill " + (state.connected ? "on" : "off");
+  pill.textContent = state.connected ? `${t("connected")} · GNS3 ${state.version}` : (state.error ? state.error.slice(0, 80) : t("disconnected"));
+  if (state.server && !$("#server").value) $("#server").value = state.server;
+}
+
+function renderSummary() {
+  const c = s => labs.filter(l => l.status === s).length;
+  const built = labs.filter(l => l.project.exists).length;
+  $("#summary").innerHTML = [["sTotal", labs.length], ["sReady", c("ready")], ["sAdapted", c("adapted")],
+    ["sMissing", c("missing")], ["sBuilt", built]].map(([k, v]) => `<div class="card stat"><b>${v}</b><span>${t(k)}</span></div>`).join("");
+}
+
+function renderLabs() {
+  renderSummary();
+  const q = $("#search").value.trim().toLowerCase(), tr = $("#trackFilter").value, st = $("#statusFilter").value;
+  const list = labs.filter(l => (!q || (l.title + " " + l.id + " " + l.module).toLowerCase().includes(q))
+    && (!tr || l.track === tr) && (!st || (st === "built" ? l.project.exists : l.status === st)));
+  if (!list.length) { $("#labs").innerHTML = `<div class="empty">${t(state.connected ? "noLabs" : "connectFirst")}</div>`; return; }
+  let html = "", cur = "";
+  for (const l of list) {
+    if (l.track !== cur) { if (cur) html += "</div>"; cur = l.track; html += `<div class="track"><h2>${TRACKS[cur] || cur}</h2>`; }
+    const hint = c => (devices.find(d => d.class === c) || {}).appliance || "";
+    const why = l.status === "missing" ? `<div class="why">${t("needs")} ${l.missing.map(c => `<b title="${esc(hint(c))}">${esc(c)}</b>`).join(", ")}</div>`
+      : l.status === "adapted" ? `<div class="why">${t("uses")} ${Object.entries(l.substitutions).map(([a, b]) => `${esc(a)} → ${esc(b)}`).join(", ")}</div>` : "";
+    const skip = l.skipped.length ? `<div class="why" title="${esc(l.skipped.join("\n"))}">${t("skipped")} ${l.skipped.length}</div>` : "";
+    const can = state.connected && l.status !== "missing";
+    const built = l.project.exists;
+    html += `<article class="lab" data-id="${esc(l.id)}">
+      <div>
+        <div class="title">${esc(l.title)}</div>
+        <div class="meta"><code>${esc(l.id)}</code><span>${l.nodes} ${t("nodesW")} · ${l.links} ${t("linksW")} · ${l.minutes} ${t("min")}</span>
+          <span class="badge ${l.status}">${t(l.status)}</span>${built ? `<span class="badge built">${t("built")}</span>` : ""}</div>
+        ${why}${skip}
+      </div>
+      <div class="actions">
+        <button class="primary" data-act="build" ${can ? "" : "disabled"}>${t("run")}</button>
+        <button data-act="push-final" ${can && built && l.has_configs ? "" : "disabled"}>${t("solution")}</button>
+        <button data-act="start" ${built ? "" : "disabled"}>${t("start")}</button>
+        <button data-act="stop" ${built ? "" : "disabled"}>${t("stop")}</button>
+        <button data-act="nodes" ${built ? "" : "disabled"}>${t("nodes")}</button>
+        <button class="danger" data-act="delete" ${built ? "" : "disabled"}>${t("del")}</button>
+        <a href="${esc(l.readme)}" target="_blank" rel="noopener"><button type="button" class="ghost">${t("readme")}</button></a>
+      </div>
+      ${openNodes.has(l.id) ? `<div class="nodes" id="nodes-${esc(l.id)}">…</div>` : ""}
+    </article>`;
+  }
+  $("#labs").innerHTML = html + "</div>";
+  openNodes.forEach(id => loadNodes(id));
+}
+
+function renderDevices() {
+  if (!devices.length) { $("#devices").innerHTML = `<tr><td colspan="4" class="empty">${t("connectFirst")}</td></tr>`; return; }
+  const opts = (sel) => `<option value="">${t("auto")}</option>` + (state.templates || []).map(tp =>
+    `<option value="${esc(tp.name)}" ${sel === tp.name ? "selected" : ""}>${esc(tp.name)} (${esc(tp.type)})</option>`).join("");
+  $("#devices").innerHTML = devices.filter(d => d.labs > 0 || d.class.startsWith("iou")).map(d => `<tr>
+    <td title="${esc("/" + d.pattern + "/")}"><b>${esc(d.class)}</b>${d.fallbacks.length ? `<small>${t("fallback")} <bdi>${d.fallbacks.map(esc).join(", ")}</bdi></small>` : ""}</td>
+    <td>${d.labs} ${t("labsW")}</td>
+    <td>${d.matched ? `<span class="badge ${d.via ? "adapted" : "ready"}">${esc(d.matched)}</span>${d.via ? `<small>${t("via")} ${esc(d.via)}</small>` : ""}`
+      : `<span class="badge missing">${t("missing")}</span><small>${t("notInstalled")} ${esc(d.appliance || "-")}</small>`}</td>
+    <td>${d.builtin ? "—" : `<select data-class="${esc(d.class)}" ${state.connected ? "" : "disabled"}>${opts(d.override)}</select>`}</td>
+  </tr>`).join("");
+}
+
+async function refresh() {
+  try {
+    state = await api("/api/state");
+    [labs, devices] = await Promise.all([api("/api/labs"), api("/api/devices")]);
+  } catch (e) { state.error = e.message; }
+  renderState(); renderLabs(); renderDevices();
+}
+
+async function loadNodes(id) {
+  const box = document.getElementById("nodes-" + id);
+  if (!box) return;
+  try {
+    const nodes = await api(`/api/labs/${id}/nodes`);
+    box.innerHTML = `<table>${nodes.map(n => `<tr><td>${esc(n.name)}</td><td>${esc(n.type)}</td><td>${esc(n.status)}</td><td>${esc(n.console)}</td></tr>`).join("")}</table>`;
+  } catch (e) { box.textContent = e.message; }
+}
+
+function showJob() {
+  if (!job) return;
+  $("#log").hidden = false;
+  document.body.classList.add("has-log");
+  $("#jobTitle").textContent = `— ${job.action} ${job.lab} [${job.status}]`;
+  $("#logText").innerHTML = job.log.map(r => `<span class="${r.level}">${esc(r.t)} ${esc(r.level.padEnd(7))} ${esc(r.msg)}</span>`).join("\n");
+  $("#logText").scrollTop = 1e9;
+}
+
+async function runJob(id, action, body) {
+  try {
+    const { job: jid } = await api(`/api/labs/${id}/${action}`, body);
+    job = { id: jid, action, lab: id, status: "running", log: [] };
+    const poll = async () => {
+      job = await api(`/api/jobs/${jid}`);
+      showJob();
+      if (job.status === "running") setTimeout(poll, 1000); else refresh();
+    };
+    poll();
+  } catch (e) {
+    job = { action, lab: id, status: "failed", log: [{ t: "", level: "ERROR", msg: e.message }] };
+    showJob();
+  }
+}
+
+function askRun(lab, mode) {
+  pending = { lab, mode };
+  $("#runTitle").textContent = `${mode === "final" ? t("solution") : t("run")} — ${lab.title}`;
+  $("#cfgSel").value = mode === "final" ? "final" : (lab.has_initial ? "initial" : "none");
+  $("#cfgSel").disabled = mode === "final";
+  $("#secret").value = secretCache;
+  syncSecret();
+  $("#runDlg").showModal();
+}
+
+function syncSecret() { $("#secretBox").hidden = $("#cfgSel").value === "none"; }
+$("#cfgSel").addEventListener("change", syncSecret);
+$("#logClose").addEventListener("click", () => { $("#log").hidden = true; document.body.classList.remove("has-log"); });
+
+$("#runForm").addEventListener("submit", ev => {
+  const dlg = $("#runDlg");
+  if (ev.submitter && ev.submitter.value === "ok" && pending) {
+    const configs = $("#cfgSel").value, secret = $("#secret").value;
+    secretCache = secret;
+    const common = { configs, secret, boot_timeout: Number($("#bootT").value) || 600 };
+    if (pending.mode === "final") runJob(pending.lab.id, "push", common);
+    else runJob(pending.lab.id, "build", { ...common, start: true, push: configs !== "none" });
+  }
+  pending = null;
+  setTimeout(() => dlg.close(), 0);
+});
+
+$("#labs").addEventListener("click", ev => {
+  const btn = ev.target.closest("button[data-act]");
+  if (!btn) return;
+  const id = btn.closest(".lab").dataset.id, lab = labs.find(l => l.id === id), act = btn.dataset.act;
+  if (act === "build") askRun(lab, "build");
+  else if (act === "push-final") askRun(lab, "final");
+  else if (act === "nodes") { openNodes.has(id) ? openNodes.delete(id) : openNodes.add(id); renderLabs(); }
+  else if (act === "delete") { if (confirm(t("confirmDel"))) runJob(id, "delete", {}); }
+  else runJob(id, act, {});
+});
+
+$("#devices").addEventListener("change", async ev => {
+  const sel = ev.target.closest("select[data-class]");
+  if (!sel) return;
+  try { devices = await api("/api/overrides", { class: sel.dataset.class, template: sel.value || null }); }
+  catch (e) { alert(e.message); }
+  refresh();
+});
+
+$("#connForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  try {
+    state = await api("/api/connect", { server: $("#server").value.trim(), user: $("#user").value.trim(), password: $("#password").value });
+    $("#password").value = "";
+  } catch (e) { state = { ...state, connected: false, error: e.message }; }
+  refresh();
+});
+
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#labsView").hidden = b.dataset.tab !== "labs";
+  $("#devicesView").hidden = b.dataset.tab !== "devices";
+}));
+["#search", "#trackFilter", "#statusFilter"].forEach(s => $(s).addEventListener("input", renderLabs));
+$("#langBtn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; localStorageSet("lang", lang); applyLang(); });
+
+applyLang();
+refresh();
+setInterval(() => { if (state.connected && (!job || job.status !== "running")) refresh(); }, 15000);
+</script>
+</body>
+</html>

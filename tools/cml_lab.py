@@ -30,7 +30,6 @@ import getpass
 import json
 import logging
 import os
-import re
 import ssl
 import sys
 import urllib.error
@@ -86,30 +85,9 @@ def iface_label(scheme: str, slot: int) -> str:
     raise ValueError(f"unknown label scheme {scheme}")
 
 
-IFACE_RE = {
-    # GigabitEthernetA/P (IOSv, IOSvL2)
-    "iosv": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)/(\d+)(?![/\d])"),
-    "iosvl2": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)/(\d+)(?![/\d])"),
-    # GigabitEthernetN (Catalyst 8000V / CSR1000v)
-    "iosxe": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)(?![/\d])"),
-    # GigabitEthernet1/0/N (Cat9000v)
-    "cat9kv": re.compile(r"\b(?:GigabitEthernet|Gi)\s?1/0/(\d+)(?![/\d])"),
-}
-
-
 def rename_interfaces_for_iol(config: str, source_scheme: str) -> str:
     """Rewrite interface names in a config to IOL EthernetX/Y names (same slot numbering as the topology)."""
-    def slot_of(m: re.Match) -> int:
-        nums = [int(x) for x in m.groups()]
-        if source_scheme == "iosv":
-            return nums[1]
-        if source_scheme == "iosvl2":
-            return nums[0] * 4 + nums[1]
-        if source_scheme == "iosxe":
-            return nums[0] - 1
-        return nums[0]                      # cat9kv: Gi1/0/N is slot N
-
-    return IFACE_RE[source_scheme].sub(lambda m: f"Ethernet{slot_of(m) // 4}/{slot_of(m) % 4}", config)
+    return g.convert_interfaces(config, source_scheme, "iol")
 
 
 def build_cml_nodes(plan: g.LabPlan, defs: dict, profile: str, configs_secret: str | None) -> tuple[list[CmlNode], list[str]]:

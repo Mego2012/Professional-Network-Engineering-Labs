@@ -10,6 +10,60 @@ device's console.
 > تنشئ المشروع والأجهزة والكابلات، ثم تشغّل الأجهزة وتحمّل الإعدادات عبر الـ console.
 > تحتاج فقط إلى خادم GNS3 مع images أجهزة Cisco (من اشتراك CML) و images ويندوز/لينكس للمختبرات التي تستخدمها.
 
+## 0. The easy way: the GNS3 Lab Launcher (dashboard)
+
+![GNS3 Lab Launcher](images/gns3-launcher.png)
+
+[`tools/gns3_launcher.py`](../../tools/gns3_launcher.py) is a local web dashboard built around **the devices you
+actually have installed in GNS3**:
+
+```bash
+pip install pyyaml
+python3 tools/gns3_launcher.py --server http://<gns3-vm-ip>:80
+# your browser opens http://127.0.0.1:8765
+```
+
+| Area | What it does |
+|---|---|
+| **Labs** | All 82 labs and projects, filterable by track and status. Each lab shows **Ready** (every device installed), **Runs with substitute** (e.g. IOU/IOL instead of IOSv), or **Device missing** (names the missing device and the appliance to import) |
+| **Run lab** | Builds the project in GNS3, starts it, waits for boot and loads the starting configs (or none, for labs you build from scratch) |
+| **Load solution** | Pastes the full solution configs into a running lab |
+| **Start / Stop / Delete / Nodes** | Controls the GNS3 project. *Nodes* lists every device with its status and `telnet` console address |
+| **Installed devices** | The device classes the labs need, which of your templates is used for each, and a dropdown to choose a template manually (saved in `~/.config/academy-gns3/overrides.json`) |
+| **Log** | Live progress of every action, with GNS3's own error messages |
+
+Arabic and English interface (toggle in the header), light and dark mode.
+
+> **بالعربية — طريقة التشغيل:**
+> 1. شغّل GNS3 و GNS3 VM، واستورد الأجهزة المتوفرة لديك.
+> 2. نفّذ `python3 tools/gns3_launcher.py --server http://<عنوان-GNS3-VM>:80`
+> 3. تفتح لوحة التحكم في المتصفح: كل مختبر يظهر بحالته: **جاهز**، أو **يعمل ببديل**، أو **ينقصه جهاز**.
+> 4. اضغط **تشغيل المختبر**: يُبنى المشروع في GNS3 وتُشغَّل الأجهزة وتُحمَّل إعدادات البداية تلقائياً.
+> 5. من تبويب **الأجهزة المثبتة** يمكنك اختيار القالب المستخدم لكل نوع جهاز يدوياً.
+
+**Security.** The dashboard listens on 127.0.0.1 only, rejects requests whose `Host` is not local
+(protection against DNS rebinding), and requires a custom header on every action. Your GNS3 password and
+lab secret stay in memory and are never written to disk.
+
+### Using the devices you already have (IOU/IOL fallback)
+
+Many GNS3 users run **IOU/IOL** (IOS on Linux) instead of IOSv. When a lab needs a device that is not
+installed, the tool uses a substitute that is (see `fallbacks` in
+[`tools/gns3-templates.yaml`](../../tools/gns3-templates.yaml)):
+
+| Lab device | Substitute, in order |
+|---|---|
+| IOSv router | IOU L3 |
+| IOSvL2 switch | IOU L2 |
+| Catalyst 8000V / CSR1000v | IOU L3, then IOSv |
+| Catalyst 9000v | IOU L2, then IOSvL2 |
+
+With a substitute, the cables are mapped to the substitute's ports, and the interface names **inside the configs**
+are rewritten during the push: IOSv `GigabitEthernet0/5` becomes IOU `Ethernet1/1`, Cat8000v `GigabitEthernet2`
+becomes IOSv `GigabitEthernet0/1`. On a real GNS3 2.2.61 server, all 45 substituted ports checked carried exactly the
+interface name written into the configs. IOU needs a valid IOU licence (`iourc`) in GNS3. A few
+platform-specific commands may be rejected by a substitute, and the log lists every rejected line.
+
 ## 1. What you need
 
 | Item | Where to get it | Needed for |
@@ -62,7 +116,7 @@ in section 4 of the lab README and running. Follow sections 8–11 of the README
 | `--push-configs` | Start the nodes, wait for each device to boot (up to `--boot-timeout`, default 600 s), then paste its config |
 | `--replace` | Delete and rebuild a project with the same name |
 | `--user` / `$GNS3_USER`, `$GNS3_PASSWORD` | GNS3 server authentication, if enabled |
-| `--template CLASS=NAME` | Use an exact template for a class (`iosv`, `iosvl2`, `iosxe`, `cat9kv`, `c9800cl`, `windows-server`, `windows-client`, `linux`) |
+| `--template CLASS=NAME` | Use an exact template for a class (`iosv`, `iosvl2`, `iosxe`, `cat9kv`, `c9800cl`, `iou-l3`, `iou-l2`, `windows-server`, `windows-client`, `linux`) |
 
 Push configs again later (for example after a slow first boot):
 
