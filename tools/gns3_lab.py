@@ -150,6 +150,51 @@ def map_cisco_iface(naming: str, iface: str) -> tuple[int, int]:
     raise PlanError(f"unknown naming scheme '{naming}'")
 
 
+# Physical-port interface names per naming scheme, used to translate configs between images.
+SLOT_RE = {
+    "iosv": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)/(\d+)(?![/\d])"),
+    "iosvl2": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)/(\d+)(?![/\d])"),
+    "iosxe": re.compile(r"\b(?:GigabitEthernet|Gi)\s?(\d+)(?![/\d])"),
+    "cat9kv": re.compile(r"\b(?:GigabitEthernet|Gi)\s?1/0/(\d+)(?![/\d])"),
+}
+
+
+def _slot(naming: str, nums: list[int]) -> int:
+    if naming == "iosv":
+        return nums[1]
+    if naming == "iosvl2":
+        return nums[0] * 4 + nums[1]
+    if naming == "iosxe":
+        return nums[0] - 1
+    return nums[0]                       # cat9kv: Gi1/0/N is slot N
+
+
+def slot_label(naming: str, slot: int) -> str:
+    if naming == "iosv":
+        return f"GigabitEthernet0/{slot}"
+    if naming == "iosvl2":
+        return f"GigabitEthernet{slot // 4}/{slot % 4}"
+    if naming == "iosxe":
+        return f"GigabitEthernet{slot + 1}"
+    if naming in ("iou", "iol"):
+        return f"Ethernet{slot // 4}/{slot % 4}"
+    raise ValueError(f"no label scheme for {naming}")
+
+
+def slot_port(naming: str, slot: int) -> tuple[int, int]:
+    """GNS3 (adapter, port) of a physical slot for a naming scheme."""
+    if naming == "iou":
+        return slot // 4, slot % 4
+    return slot, 0
+
+
+def convert_interfaces(config: str, src: str, dst: str) -> str:
+    """Rewrite physical interface names in a config from one image's naming to another's."""
+    if src == dst or src not in SLOT_RE:
+        return config
+    return SLOT_RE[src].sub(lambda m: slot_label(dst, _slot(src, [int(x) for x in m.groups()])), config)
+
+
 def _assign(plan: NodePlan, cdef: dict, iface: str) -> tuple[int, int]:
     """Return the (adapter, port) for an interface of a node, allocating if needed."""
     key = iface.strip()
@@ -414,26 +459,61 @@ class GNS3Client:
         return self.request("DELETE", path)
 
 
-def resolve_templates(client: GNS3Client, plan: LabPlan, mapping: dict, overrides: dict[str, str]) -> dict[str, dict]:
-    templates = client.get("/templates")
-    needed = sorted({n.cls for n in plan.nodes.values() if n.cls not in ("?", "skip")})
-    chosen, missing = {}, []
-    for cls in needed:
-        cdef = mapping["classes"][cls]
-        if cls in overrides:
-            hits = [t for t in templates if t["name"] == overrides[cls]]
+def _template_hits(templates: list[dict], cdef: dict, exact: str | None = None) -> list[dict]:
+    if exact:
+        return [t for t in templates if t["name"] == exact]
+    rx = re.compile(cdef["template"], re.I)
+    ex = re.compile(cdef["exclude"], re.I) if cdef.get("exclude") else None
+    return [t for t in templates
+            if rx.search(t["name"])
+            and (not cdef.get("template_type") or t.get("template_type") == cdef["template_type"])
+            and not (ex and ex.search(t["name"]))]
+
+
+def match_templates(templates: list[dict], needed: set[str], mapping: dict,
+                    overrides: dict[str, str]) -> tuple[dict[str, dict], dict[str, str], list[str]]:
+    """Choose a template per class from what is installed.
+
+    Returns (chosen, substitutions, missing): chosen[cls] is the template dict,
+    substitutions[cls] the fallback class actually used (e.g. iosv -> iou-l3).
+    """
+    chosen: dict[str, dict] = {}
+    subs: dict[str, str] = {}
+    missing: list[str] = []
+    for cls in sorted(needed):
+        candidates = [cls] + list(mapping.get("fallbacks", {}).get(cls, []))
+        for cand in candidates:
+            hits = _template_hits(templates, mapping["classes"][cand], overrides.get(cand))
+            if hits:
+                chosen[cls] = hits[0]
+                if cand != cls:
+                    subs[cls] = cand
+                break
         else:
-            rx = re.compile(cdef["template"], re.I)
-            hits = [t for t in templates if rx.search(t["name"])]
-        if hits:
-            chosen[cls] = hits[0]
-        else:
-            missing.append(f"  - {cls}: no template matching /{overrides.get(cls, cdef['template'])}/"
-                           f"  -> import: {cdef.get('appliance', 'see docs/lab-platforms/gns3.md')}")
+            missing.append(cls)
+    return chosen, subs, missing
+
+
+def needed_classes(plan: LabPlan) -> set[str]:
+    return {n.cls for n in plan.nodes.values() if n.cls not in ("?", "skip")}
+
+
+def resolve_templates(client: GNS3Client, plan: LabPlan, mapping: dict,
+                      overrides: dict[str, str]) -> tuple[dict[str, dict], dict[str, str]]:
+    chosen, subs, missing = match_templates(client.get("/templates"), needed_classes(plan), mapping, overrides)
     if missing:
-        raise GNS3Error("missing GNS3 templates on the server:\n" + "\n".join(missing)
+        lines = []
+        for cls in missing:
+            cdef = mapping["classes"][cls]
+            alt = mapping.get("fallbacks", {}).get(cls, [])
+            lines.append(f"  - {cls}: no template matching /{overrides.get(cls, cdef['template'])}/"
+                         + (f" (or fallback {', '.join(alt)})" if alt else "")
+                         + f"  -> import: {cdef.get('appliance', 'see docs/lab-platforms/gns3.md')}")
+        raise GNS3Error("missing GNS3 templates on the server:\n" + "\n".join(lines)
                         + "\nInstall them or pass --template CLASS='Exact template name'.")
-    return chosen
+    for cls, alt in subs.items():
+        LOG.info("class %s not installed: using %s template '%s' instead", cls, alt, chosen[cls]["name"])
+    return chosen, subs
 
 
 def build_project(client: GNS3Client, plan: LabPlan, mapping: dict, overrides: dict[str, str],
@@ -441,7 +521,7 @@ def build_project(client: GNS3Client, plan: LabPlan, mapping: dict, overrides: d
     version = client.get("/version")
     if not str(version.get("version", "")).startswith("2."):
         LOG.warning("GNS3 server version %s: this tool targets the v2 API (GNS3 2.2.x)", version.get("version"))
-    templates = resolve_templates(client, plan, mapping, overrides)
+    templates, subs = resolve_templates(client, plan, mapping, overrides)
     name = project_name or plan.lab_id
     existing = [p for p in client.get("/projects") if p["name"] == name]
     if existing:
@@ -450,7 +530,7 @@ def build_project(client: GNS3Client, plan: LabPlan, mapping: dict, overrides: d
         client.delete(f"/projects/{existing[0]['project_id']}")
     project = client.post("/projects", {"name": name})
     try:
-        _populate(client, plan, templates, project["project_id"], compute)
+        _populate(client, plan, mapping, templates, subs, project["project_id"], compute)
     except GNS3Error as exc:
         # do not leave a half-built project behind
         try:
@@ -461,8 +541,17 @@ def build_project(client: GNS3Client, plan: LabPlan, mapping: dict, overrides: d
     return project
 
 
-def _populate(client: GNS3Client, plan: LabPlan, templates: dict[str, dict], pid: str, compute: str) -> None:
+def _populate(client: GNS3Client, plan: LabPlan, mapping: dict, templates: dict[str, dict],
+              subs: dict[str, str], pid: str, compute: str) -> None:
     node_ids: dict[str, str] = {}
+
+    def gns3_port(ep: Endpoint) -> tuple[int, int]:
+        """Translate a planned endpoint when the node uses a substitute image (e.g. IOU)."""
+        cls = plan.nodes[ep.node].cls
+        if cls in subs:
+            return slot_port(mapping["classes"][subs[cls]]["naming"], ep.adapter)
+        return ep.adapter, ep.port
+
     for npl in plan.nodes.values():
         if npl.cls in ("?", "skip"):
             continue
@@ -476,17 +565,24 @@ def _populate(client: GNS3Client, plan: LabPlan, templates: dict[str, dict], pid
                 ports.setdefault(p, {"name": f"Ethernet{p}", "port_number": p, "type": "access",
                                      "vlan": 1, "ethertype": "0x8100"})
             update["properties"] = {"ports_mapping": [ports[k] for k in sorted(ports)]}
+        elif node.get("node_type") == "iou":
+            groups = (npl.adapters_needed + 3) // 4 if subs.get(npl.cls) else npl.adapters_needed
+            current = int(node.get("properties", {}).get("ethernet_adapters") or 0)
+            if groups > current:
+                update["properties"] = {"ethernet_adapters": groups}
         elif node.get("node_type") in ("qemu", "docker", "virtualbox", "vmware"):
             current = int(node.get("properties", {}).get("adapters") or 0)
             if npl.adapters_needed > current:
                 update["properties"] = {"adapters": npl.adapters_needed}
         node = client.put(f"/projects/{pid}/nodes/{node['node_id']}", update)
         node_ids[npl.name] = node["node_id"]
-        LOG.info("node %-14s %-15s from template '%s'", npl.name, npl.cls, tmpl["name"])
+        used = f"{npl.cls} as {subs[npl.cls]}" if npl.cls in subs else npl.cls
+        LOG.info("node %-14s %-22s from template '%s'", npl.name, used, tmpl["name"])
     for a, b in plan.links:
+        (aa, ap), (ba, bp) = gns3_port(a), gns3_port(b)
         client.post(f"/projects/{pid}/links", {"nodes": [
-            {"node_id": node_ids[a.node], "adapter_number": a.adapter, "port_number": a.port},
-            {"node_id": node_ids[b.node], "adapter_number": b.adapter, "port_number": b.port}]})
+            {"node_id": node_ids[a.node], "adapter_number": aa, "port_number": ap},
+            {"node_id": node_ids[b.node], "adapter_number": ba, "port_number": bp}]})
         LOG.info("link %s:%s <-> %s:%s", a.node, a.iface, b.node, b.iface)
 
 
@@ -685,8 +781,11 @@ class IOSConsoleSession:
         return rejected
 
 
-def push_config(host: str, port: int, cfg: Path, secret: str, boot_timeout: float) -> list[str]:
+def push_config(host: str, port: int, cfg: Path, secret: str, boot_timeout: float,
+                convert: tuple[str, str] | None = None) -> list[str]:
     text = cfg.read_text(encoding="utf-8")
+    if convert:
+        text = convert_interfaces(text, *convert)
     lines = prepare_config_lines(text, secret)
     ssh = "transport input ssh" in text
     console = TelnetConsole(host, port)
@@ -699,7 +798,11 @@ def push_config(host: str, port: int, cfg: Path, secret: str, boot_timeout: floa
 
 
 def push_project_configs(client: GNS3Client, plan: LabPlan, project_name: str, secret: str,
-                         boot_timeout: float) -> int:
+                         boot_timeout: float, mapping: dict | None = None,
+                         overrides: dict[str, str] | None = None) -> int:
+    mapping = mapping or load_mapping()
+    # same template choice as the build, so substituted images get renamed interfaces
+    _, subs, _ = match_templates(client.get("/templates"), needed_classes(plan), mapping, overrides or {})
     projects = [p for p in client.get("/projects") if p["name"] == project_name]
     if not projects:
         raise GNS3Error(f"project '{project_name}' not found on the server (run build first)")
@@ -714,9 +817,13 @@ def push_project_configs(client: GNS3Client, plan: LabPlan, project_name: str, s
         host = node.get("console_host") or client.host
         if host in ("0.0.0.0", "::", "127.0.0.1", "localhost"):  # noqa: S104 - comparing, not binding
             host = client.host
-        LOG.info("pushing %s to %s (console %s:%s)", npl.config.relative_to(REPO_ROOT), npl.name, host, node["console"])
+        convert = None
+        if npl.cls in subs:
+            convert = (mapping["classes"][npl.cls]["naming"], mapping["classes"][subs[npl.cls]]["naming"])
+        LOG.info("pushing %s to %s (console %s:%s)%s", npl.config.relative_to(REPO_ROOT), npl.name, host,
+                 node["console"], f" [interfaces {convert[0]} -> {convert[1]}]" if convert else "")
         try:
-            rejected = push_config(host, int(node["console"]), npl.config, secret, boot_timeout)
+            rejected = push_config(host, int(node["console"]), npl.config, secret, boot_timeout, convert)
         except (GNS3Error, OSError) as exc:
             failures += 1
             LOG.error("%s: %s", npl.name, exc)
@@ -777,11 +884,11 @@ def main(argv: list[str] | None = None) -> int:
                        help="which configs to push (default: initial = the lab's starting point)")
         p.add_argument("--boot-timeout", type=float, default=600, help="seconds to wait for each device")
         p.add_argument("--use-proxy", action="store_true", help="honour HTTP(S)_PROXY for the GNS3 API")
+        p.add_argument("--template", action="append", metavar="CLASS=NAME", help="exact template for a class")
         if name == "build":
             p.add_argument("--replace", action="store_true", help="delete an existing project with the same name")
             p.add_argument("--start", action="store_true", help="start all nodes after building")
             p.add_argument("--push-configs", action="store_true", help="push configs after starting (implies --start)")
-            p.add_argument("--template", action="append", metavar="CLASS=NAME", help="exact template for a class")
             p.add_argument("--compute", default="local")
 
     args = parser.parse_args(argv)
@@ -821,7 +928,8 @@ def main(argv: list[str] | None = None) -> int:
             if not args.push_configs:
                 return 0
         secret = _secret() if any(n.config for n in plan.nodes.values()) else ""
-        failures = push_project_configs(client, plan, project_name, secret, args.boot_timeout)
+        overrides = _overrides(getattr(args, "template", None))
+        failures = push_project_configs(client, plan, project_name, secret, args.boot_timeout, mapping, overrides)
         return 1 if failures else 0
     except GNS3Error as exc:
         LOG.error("%s", exc)

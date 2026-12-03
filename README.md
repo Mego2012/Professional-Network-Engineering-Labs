@@ -31,7 +31,9 @@ tickets, enterprise capstone projects and network automation.
 
 1. Read the [Learning Path](LEARNING-PATH.md) and pick a route.
 2. Set up a [lab platform](docs/lab-platforms/README.md). In **GNS3**, every lab and project builds with one
-   command: `python3 tools/gns3_lab.py build <lab-dir> --push-configs` ([GNS3 guide](docs/lab-platforms/gns3.md)).
+   command: `python3 tools/gns3_lab.py build <lab-dir> --push-configs`, or from a browser dashboard that
+   shows which labs run on the devices you have installed: `python3 tools/gns3_launcher.py --server http://<gns3-vm>:80`
+   ([GNS3 guide](docs/lab-platforms/gns3.md)).
    In **Cisco Modeling Labs** (including the free edition), `python3 tools/cml_lab.py import <lab-dir> --start`
    loads a lab with all configs pre-applied ([CML guide](docs/lab-platforms/cml.md)).
 3. Open the first lab: [VLANs and 802.1Q trunking](ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md) is the reference lab format.
@@ -63,7 +65,7 @@ tickets, enterprise capstone projects and network automation.
 │   ├── architecture/             9 Mermaid reference architectures
 │   ├── lab-platforms/            platform build guides
 │   └── conventions/              style guide, templates, addressing standard, JSON schemas
-├── tools/                        validators, GNS3 and CML lab builders, index generator, tests
+├── tools/                        validators, GNS3 dashboard + lab builders (GNS3, CML), index generator, tests
 └── .github/workflows/            CI: structure, links, secrets, configs, YAML/JSON, Python, PowerShell, Ansible, shell
 ```
 

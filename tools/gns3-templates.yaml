@@ -69,11 +69,35 @@ classes:
     naming: sequential
     max_adapters: 4
     appliance: "Windows (windows.gns3a, bring your own evaluation image)"
+  iou-l3:
+    template: 'iou|iol'
+    template_type: iou
+    exclude: 'l2'
+    naming: iou
+    max_adapters: 64
+    console: ios
+    appliance: "Cisco IOU L3 (cisco-iou-l3.gns3a) - IOS on Linux, needs an IOU licence file in GNS3"
+  iou-l2:
+    template: 'l2'
+    template_type: iou
+    naming: iou
+    max_adapters: 64
+    console: ios
+    appliance: "Cisco IOU L2 (cisco-iou-l2.gns3a) - IOS on Linux, needs an IOU licence file in GNS3"
   linux:
     template: 'ubuntu|debian|alpine|linux'
     naming: sequential
     max_adapters: 8
     appliance: "Ubuntu Server Cloud Guest (ubuntu-cloud.gns3a) or a Docker template"
+
+# When a lab needs a class whose template is not installed, these classes are tried
+# instead (in order). IOU/IOL uses EthernetX/Y names: the build maps the ports and the
+# config push renames GigabitEthernet interfaces automatically.
+fallbacks:
+  iosv: [iou-l3]
+  iosxe: [iou-l3, iosv]
+  iosvl2: [iou-l2]
+  cat9kv: [iou-l2, iosvl2]
 
 rules:
   - {class: skip, types: [access-point], reason: "physical access point - not emulated in GNS3"}

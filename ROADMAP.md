@@ -17,6 +17,7 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 | Automation | ✅ 11 projects, offline test suites | |
 | Architecture diagrams | ✅ 9 Mermaid references | |
 | CML automation | ✅ `tools/cml_lab.py` | All 82 labs export (standard + free profiles); 46 fit CML-Free; not yet imported into a real CML |
+| GNS3 dashboard | ✅ `tools/gns3_launcher.py` | Shows which labs run on the devices installed on your GNS3, runs/stops/configures them; IOU/IOL fallback verified port-by-port on a real GNS3 server |
 | GNS3 automation | ✅ `tools/gns3_lab.py` | All 82 labs/projects map; 57 built on a real GNS3 2.2.61 server; config push tested against a simulated IOS console |
 
 ## Next milestones
