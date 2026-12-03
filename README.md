@@ -3,8 +3,9 @@
 [![Validate academy](https://github.com/Mego2012/Professional-Network-Engineering-Labs/actions/workflows/validate.yml/badge.svg)](https://github.com/Mego2012/Professional-Network-Engineering-Labs/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-A practical engineering academy covering **Cisco CCNA**, **Cisco CCNP Enterprise**
-and **Microsoft Windows Server administration** (MCSA legacy scope + modern AZ-802),
+A practical engineering academy covering **Cisco CCNA**, **Cisco CCNP Enterprise**,
+**Microsoft Windows Server administration** (MCSA legacy scope + modern AZ-802),
+**Veeam Backup & Replication** and **Kaspersky Security Center**,
 with real configurations, version-controlled lab topologies, troubleshooting
 tickets, enterprise capstone projects and network automation.
 
@@ -20,12 +21,14 @@ tickets, enterprise capstone projects and network automation.
 | [CCNP ENCOR](ccnp-enterprise/encor/README.md) | 20 | 20 | 350-401 v1.2 |
 | [CCNP ENARSI](ccnp-enterprise/enarsi/README.md) | 10 | 10 | 300-410 v1.1 |
 | [Windows Server](windows-server/README.md) | 22 | 22 | MCSA 70-740/741/742 (retired 2021) → AZ-802 |
+| [Veeam Backup & Replication](veeam/README.md) | 6 | 6 | VBR v13; VMCE (retired 2026-03-31) → VMCE+ |
+| [Kaspersky Security Center](kaspersky/README.md) | 6 | 6 | KSC 15.1 (Windows) / 16.x (Linux) |
 | [Enterprise projects](projects/README.md) | — | 10 capstones | Integrates all tracks |
-| [Troubleshooting engine](troubleshooting/README.md) | — | 28 tickets | Broken and fixed states |
+| [Troubleshooting engine](troubleshooting/README.md) | — | 39 tickets | Broken and fixed states |
 | [Automation](automation/README.md) | — | 11 projects | Python, Netmiko, NAPALM, Paramiko, Ansible, RESTCONF, GitHub Actions |
 
-**Totals:** 69 modules · 72 labs · 10 projects · 28 tickets · 385 device configurations ·
-140 PowerShell scripts/modules · 11 automation projects with offline test suites.
+**Totals:** 81 modules · 84 labs · 10 projects · 39 tickets · 391 device configurations ·
+183 PowerShell scripts/modules · 11 automation projects with offline test suites.
 
 ## Start here
 
@@ -58,8 +61,10 @@ tickets, enterprise capstone projects and network automation.
 │   ├── 04-infrastructure-services/ file/NTFS/FSRM, DFS, iSCSI, Hyper-V, clustering, backup/WSUS
 │   ├── 05-security-and-troubleshooting/ hardening/LAPS, Kerberos, PKI, auditing, DR
 │   └── scripts/                  reusable PowerShell library + Pester tests
+├── veeam/                        6 modules: VBR architecture, repositories/immutability, jobs, restore, DR, security
+├── kaspersky/                    6 modules: KSC deployment, agents, policies, KES protection, patching, monitoring
 ├── projects/                     10 enterprise capstones (configs/, servers/, lab.yaml)
-├── troubleshooting/              network/, windows/, integrated/ tickets (broken/ + fixed/)
+├── troubleshooting/              network/, windows/, integrated/, veeam/, kaspersky/ tickets (broken/ + fixed/)
 ├── automation/                   11 Python/Ansible projects with offline tests
 ├── docs/
 │   ├── architecture/             9 Mermaid reference architectures
@@ -86,7 +91,9 @@ flowchart LR
     CCNP --> PROJ["10 enterprise projects"]
     WIN --> PROJ
     AUTO["Automation<br/>11 projects"] --> PROJ
-    TS["Troubleshooting engine<br/>28 tickets"] -.-> CCNA & CCNP & WIN & PROJ
+    TS["Troubleshooting engine<br/>39 tickets"] -.-> CCNA & CCNP & WIN & PROJ
+    WIN --> OPS["Veeam + Kaspersky<br/>backup and endpoint security"]
+    OPS --> PROJ
 ```
 
 ## Clone and validate
