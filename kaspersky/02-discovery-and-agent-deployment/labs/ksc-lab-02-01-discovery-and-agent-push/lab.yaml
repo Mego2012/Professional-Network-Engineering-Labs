@@ -1,0 +1,50 @@
+id: ksc-lab-02-01-discovery-and-agent-push
+title: Discover Devices and Deploy Network Agent and KES with Push and GPO
+track: kaspersky
+module: 02-discovery-and-agent-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Kaspersky official training - KSC administration: device discovery, administration groups and application deployment (no public exam code)"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Discover corp.example.com computers through AD polling, build administration groups with a moving rule, open the
+  client prerequisites for push installation, deploy Network Agent and KES to CL01 with a remote installation task
+  and to CL02 with a GPO-launched stand-alone package, and verify connectivity with klnagchk.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC and DNS, GPO for firewall and stand-alone package deployment, 10.0.100.10"
+    config: scripts/New-KscGpoDeploymentShare.ps1
+  - name: KSC01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "KSC 15.1 Administration Server from lab 01-01, 10.0.100.20"
+    config: scripts/Test-KscRemoteInstallReadiness.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Push-installation target, 10.0.10.51"
+    config: scripts/Enable-KscRemoteInstallPrerequisite.ps1
+  - name: CL02
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "GPO stand-alone package target, 10.0.10.52"
+    config: scripts/Invoke-KlnagchkReport.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-CL:port3", subnet: "10.0.10.0/24"}

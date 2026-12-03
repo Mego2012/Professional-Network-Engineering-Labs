@@ -1,0 +1,39 @@
+id: vbr-lab-02-01-hardened-linux-repository
+title: Hardened Linux Repository with XFS Reflink, Single-Use Credentials and Immutability
+track: veeam
+module: 02-repositories-and-immutability
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "VMCE+ (VBR v13): backup repositories, hardened repository and immutability, backup methods and retention (confirm on veeam.com)"
+  - "Legacy VMCE v12: repositories and immutability (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Harden an Ubuntu Server 24.04 VM (dedicated non-root user, XFS with reflink, chrony, host firewall), add it to
+  VBR01 as a hardened repository with single-use credentials and 7-day immutability, disable SSH, run a backup job
+  with weekly synthetic full and GFS, and prove that restore points cannot be deleted.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication (from lab 01-01)"
+    role: "Backup server - 10.0.100.40"
+    config: scripts/Test-VbrHardenedRepository.ps1
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested virtualization enabled)"
+    role: "Hyper-V host with nested test VMs APP01/FS01 - 10.0.100.41"
+  - name: LNXREPO01
+    type: server
+    image: "Ubuntu Server 24.04 LTS (second 200 GB disk for XFS)"
+    role: "Hardened Linux repository - 10.0.100.45"
+    config: scripts/prepare-hardened-repo.sh
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "LNXREPO01:eth0", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

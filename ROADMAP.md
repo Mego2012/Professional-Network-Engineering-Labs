@@ -12,13 +12,15 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 | CCNP ENCOR 350-401 v1.2 | ✅ 20 modules, 20 labs | Controller-based labs (SD-WAN/SD-Access) need dCloud/DevNet or licensed images for the full experience |
 | CCNP ENARSI 300-410 v1.1 | ✅ 10 modules, 10 labs | Includes a 10-fault capstone |
 | Windows Server (MCSA legacy + AZ-802 modern) | ✅ 22 modules, 22 labs, script library | Scripts parsed/analyzed in CI; not executed on Windows |
+| Veeam Backup & Replication | ✅ 6 modules, 6 labs, 6 tickets | VBR v13 / VMCE+; key cmdlets checked against the Veeam PowerShell reference |
+| Kaspersky Security Center | ✅ 6 modules, 6 labs, 5 tickets | KSC 15.1 / Linux 16.x; core ports checked against the official port table |
 | Enterprise projects | ✅ 10 projects | |
-| Troubleshooting engine | ✅ 28 tickets | Network, Windows, integrated |
+| Troubleshooting engine | ✅ 39 tickets | Network, Windows, integrated, Veeam, Kaspersky |
 | Automation | ✅ 11 projects, offline test suites | |
 | Architecture diagrams | ✅ 9 Mermaid references | |
-| CML automation | ✅ `tools/cml_lab.py` | All 82 labs export (standard + free profiles); 46 fit CML-Free; not yet imported into a real CML |
+| CML automation | ✅ `tools/cml_lab.py` | All 94 labs/projects export (standard + free profiles); 57 fit CML-Free; not yet imported into a real CML |
 | GNS3 dashboard | ✅ `tools/gns3_launcher.py` | Shows which labs run on the devices installed on your GNS3, runs/stops/configures them; IOU/IOL fallback verified port-by-port on a real GNS3 server |
-| GNS3 automation | ✅ `tools/gns3_lab.py` | All 82 labs/projects map; 57 built on a real GNS3 2.2.61 server; config push tested against a simulated IOS console |
+| GNS3 automation | ✅ `tools/gns3_lab.py` | All 94 labs/projects map; 57 of the original 82 built on a real GNS3 2.2.61 server; config push tested against a simulated IOS console |
 
 ## Next milestones
 
@@ -42,7 +44,7 @@ order, see [LEARNING-PATH.md](LEARNING-PATH.md).
 
 ### v1.4: Tooling
 
-- [x] `tools/gns3_lab.py`: build any lab in GNS3 from `lab.yaml` via the REST API and push configs over the console (all 82 labs map).
+- [x] `tools/gns3_lab.py`: build any lab in GNS3 from `lab.yaml` via the REST API and push configs over the console (all 94 labs and projects map).
 - [x] `tools/cml_lab.py`: export/import every lab to CML with day-0 configs, including a CML-Free (IOL) profile.
 - [ ] Verify the CML-Free node definition IDs and IOL command compatibility on a real CML 2.8+ server.
 - [ ] Containerlab definitions for labs that run on open-source NOS images.

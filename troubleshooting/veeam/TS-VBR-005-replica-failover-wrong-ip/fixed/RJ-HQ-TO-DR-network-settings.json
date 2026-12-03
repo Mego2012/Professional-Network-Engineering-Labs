@@ -1,0 +1,17 @@
+{
+  "Export": "Network mapping and re-IP settings of replication job RJ-HQ-TO-DR after the fix (representative)",
+  "Job": "RJ-HQ-TO-DR",
+  "NetworkMapping": [ { "Source": "HV01\\NESTED-SW", "Target": "HV02\\DR-SW" } ],
+  "ReIpRules": [
+    {
+      "SourceIp": "10.0.100.*",
+      "SourceMask": "255.255.255.0",
+      "TargetIp": "10.1.100.*",
+      "TargetMask": "255.255.255.0",
+      "TargetGateway": "10.1.100.1",
+      "TargetDns": ["10.1.100.10", "10.0.100.10"]
+    }
+  ],
+  "Runbook": "After failover run Update-DrDnsRecord.ps1 -Direction Failover on DC04 (lab 05-01)",
+  "Note": "FIXED: rule matches 10.0.100.0/24; verified in a test failover with Get-NetIPConfiguration inside the replica."
+}

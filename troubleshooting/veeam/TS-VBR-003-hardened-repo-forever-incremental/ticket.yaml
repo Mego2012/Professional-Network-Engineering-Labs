@@ -1,0 +1,17 @@
+id: TS-VBR-003
+title: "Hardened repository fills up: retention cannot remove immutable restore points"
+domain: backup-recovery
+difficulty: advanced
+symptom: >-
+  Job BJ-HV-APP to hardened repository HARDENED-01 ends with Warning every night (retention/merge failed), the
+  number of restore points keeps growing beyond the 3-day retention and /mnt/veeam-repo1 usage grows daily.
+root_cause: >-
+  The job was changed to forever forward incremental (synthetic and active full disabled). Merging the oldest
+  increment into the full would modify immutable files, which a hardened repository forbids, so the chain can
+  never be shortened.
+related_lab: veeam/02-repositories-and-immutability/labs/vbr-lab-02-01-hardened-linux-repository
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Ubuntu Server 24.04 LTS (XFS reflink)
+validation_status: static-review

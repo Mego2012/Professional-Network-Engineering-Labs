@@ -1,0 +1,39 @@
+id: vbr-lab-01-01-deploy-backup-server
+title: Deploy a Veeam Backup Server and Register a Hyper-V Host with Least Privilege
+track: veeam
+module: 01-architecture-and-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "VMCE+ (VBR v13): core components, deployment and initial configuration, security best practices (confirm on veeam.com)"
+  - "Legacy VMCE v12: architecture and deployment (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Prepare VBR01 as a workgroup backup server with a dedicated backup volume, install Veeam Backup & Replication
+  (Windows installation, bundled PostgreSQL), store a least-privilege Hyper-V credential, register HV01 from
+  corp.example.com, create a Windows repository on D:\VeeamBackups and verify services, ports and licence.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard (Desktop Experience), workgroup"
+    role: "Veeam backup server, console, PostgreSQL, default proxy - 10.0.100.40"
+    config: scripts/Initialize-VbrServerHost.ps1
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested virtualization enabled)"
+    role: "Hyper-V host (on-host proxy) running nested test VMs - 10.0.100.41"
+    config: scripts/Initialize-HyperVLabHost.ps1
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "Existing DC/DNS for corp.example.com - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

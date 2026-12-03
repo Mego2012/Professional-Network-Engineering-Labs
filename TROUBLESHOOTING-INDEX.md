@@ -4,7 +4,7 @@
 
 Every ticket ships a `broken/` state to reproduce and a `fixed/` state to compare against. Work the ticket from the symptoms first; open the root cause only after you have a hypothesis.
 
-**Total tickets:** 28
+**Total tickets:** 39
 
 ## Switching
 
@@ -88,6 +88,27 @@ Every ticket ships a `broken/` state to reproduce and a `fixed/` state to compar
 | [TS-INT-001 — 802.1X authentication fails for all wired clients on a new access switch](troubleshooting/integrated/TS-INT-001-dot1x-radius-nas-client-mismatch/README.md) | Wired clients on ASW1 never pass 802.1X; the switch marks the RADIUS server dead and NPS01 logs event 13 then event 18 instead of 6272/6273. | Expert | Static review |
 | [TS-INT-002 — Clients in VLAN 10 get no DHCP lease from the Windows DHCP server](troubleshooting/integrated/TS-INT-002-dhcp-helper-points-to-wrong-server/README.md) | Clients in VLAN 10 receive 169.254.x.x addresses; VLAN 20 clients get leases from DHCP01; the DHCP01 scope for 10.0.10.0/24 shows no requests. | Intermediate | Static review |
 | [TS-INT-003 — Branch PCs cannot join the domain although HQ is reachable](troubleshooting/integrated/TS-INT-003-domain-join-fails-isp-dns/README.md) | Add-Computer at Branch 1 fails with 'An Active Directory Domain Controller for the domain corp.example.com could not be contacted'; Internet browsing works and the DCs ping by IP. | Intermediate | Static review |
+
+## Backup and Recovery (Veeam)
+
+| Ticket | Symptom | Difficulty | Status |
+|---|---|---|---|
+| [TS-VBR-001 — File server backup job fails: repository out of space despite 14-day retention](troubleshooting/veeam/TS-VBR-001-repository-out-of-space-retention/README.md) | Job BJ-FS-DAILY fails with "not enough free space" on LAB-REPO-01 (D:, 400 GB) although the source is only 80 GB and retention is 14 days; the repository holds far more restore points and full backups than expected. | Intermediate | Static review |
+| [TS-VBR-002 — Application-aware processing fails on APP01 and FS01; SQL log keeps growing](troubleshooting/veeam/TS-VBR-002-application-aware-processing-vss-failure/README.md) | Job BJ-HV-AAP ends with Warning for APP01 and FS01: guest processing cannot log on to the guests, backups fall back to crash-consistent, SQL transaction logs are no longer truncated and the APP01 log disk fills up. | Intermediate | Static review |
+| [TS-VBR-003 — Hardened repository fills up: retention cannot remove immutable restore points](troubleshooting/veeam/TS-VBR-003-hardened-repo-forever-incremental/README.md) | Job BJ-HV-APP to hardened repository HARDENED-01 ends with Warning every night (retention/merge failed), the number of restore points keeps growing beyond the 3-day retention and /mnt/veeam-repo1 usage grows daily. | Advanced | Static review |
+| [TS-VBR-004 — Rebuilt backup server cannot restore encrypted backups: password unknown](troubleshooting/veeam/TS-VBR-004-lost-encryption-password/README.md) | After VBR01 was reinstalled following a system-disk failure, the backups rescanned from HARDENED-01 show as encrypted and every restore asks for a password whose hint reads "the usual one"; nobody knows it. | Advanced | Static review |
+| [TS-VBR-005 — DR test: replicas start at the DR site but nobody can reach them](troubleshooting/veeam/TS-VBR-005-replica-failover-wrong-ip/README.md) | During the DR exercise failover plan FP-HQ powers on APP01_replica and FS01_replica on HV02, but both are unreachable from the DR network; inside the guests the HQ addresses 10.0.100.51/52 and gateway 10.0.100.1 remain. | Intermediate | Static review |
+| [TS-VBR-006 — All Hyper-V backup jobs fail after server security baseline GPO was linked](troubleshooting/veeam/TS-VBR-006-proxy-firewall-ports-blocked/README.md) | Since HV01 was moved into the OU with the new server baseline GPO, every job using HV01 as on-host proxy fails with "unable to connect" errors to the Veeam services on hv01 (ports 6160/6162/6163), and host rescans fail. | Advanced | Static review |
+
+## Endpoint Security (Kaspersky)
+
+| Ticket | Symptom | Difficulty | Status |
+|---|---|---|---|
+| [TS-KSC-001 — New and existing devices stop connecting to the KSC Administration Server](troubleshooting/kaspersky/TS-KSC-001-devices-not-connecting-port-13000/README.md) | After a server-hardening GPO was linked to the Servers OU, devices show "Not connected for a long time" in KSC, klnagchk on clients reports a connection error to KSC01, and newly installed agents never appear as managed. | Intermediate | Static review |
+| [TS-KSC-002 — Remote installation of Network Agent fails on all HQ workstations](troubleshooting/kaspersky/TS-KSC-002-remote-installation-fails-admin-share/README.md) | The KSC task "Install application remotely" fails on every workstation in Workstations/HQ with errors about connecting to the device and to ADMIN$, while the same task worked during the pilot. | Intermediate | Static review |
+| [TS-KSC-003 — USB storage block from the KES policy is not applied on Finance laptops](troubleshooting/kaspersky/TS-KSC-003-policy-settings-not-applied/README.md) | Finance desktops block USB drives as required, but Finance laptops still allow full read/write access to USB sticks; KSC shows the laptops connected, with the HQ workstation policy applied and no active profile. | Advanced | Static review |
+| [TS-KSC-004 — Download updates to the Administration Server repository task fails after proxy migration](troubleshooting/kaspersky/TS-KSC-004-update-task-fails-proxy/README.md) | The task "Download updates to the Administration Server repository" fails every hour with an error connecting to the update source; repository databases are three days old and devices turn to the "databases outdated" status. | Intermediate | Static review |
+| [TS-KSC-005 — KSC Administration Server errors and missing events - SQL Server Express database at 10 GB](troubleshooting/kaspersky/TS-KSC-005-sql-express-database-full/README.md) | The Administration Console is slow, new events and detections stop appearing, tasks show stale results, and the Windows Application log on KSC01 shows Administration Server database errors; the server service restarts several times a day. | Advanced | Static review |
 
 ## Troubleshooting Scenarios Inside Labs
 

@@ -11,9 +11,9 @@ legitimately here. Each guide below explains how to build a lab from
 | Platform | Best for | Licensing | Guide |
 |---|---|---|---|
 | Cisco Packet Tracer | CCNA fundamentals, wireless basics | Free with a Cisco Networking Academy (NetAcad) account | [packet-tracer.md](packet-tracer.md) |
-| **GNS3 (recommended)** | **All 82 labs and projects, built automatically by `tools/gns3_lab.py`** | GNS3 is free (GPL); Cisco images need a legal source (CML subscription) | [gns3.md](gns3.md) |
+| **GNS3 (recommended)** | **All 94 labs and projects, built automatically by `tools/gns3_lab.py`** | GNS3 is free (GPL); Cisco images need a legal source (CML subscription) | [gns3.md](gns3.md) |
 | EVE-NG | Large multi-vendor topologies, projects | Community edition free; images licensed separately | [eve-ng.md](eve-ng.md) |
-| **Cisco Modeling Labs (CML)** | **Legal Cisco images. All labs export automatically (`tools/cml_lab.py`); 46 labs fit the free edition** | **CML-Free** (5 nodes, IOL images) or paid Personal/Enterprise | [cml.md](cml.md) |
+| **Cisco Modeling Labs (CML)** | **Legal Cisco images. All labs export automatically (`tools/cml_lab.py`); 57 labs fit the free edition** | **CML-Free** (5 nodes, IOL images) or paid Personal/Enterprise | [cml.md](cml.md) |
 | VMware Workstation | Windows Server labs, nested emulators | Workstation Pro is free for personal use since 2024 | [vmware-workstation.md](vmware-workstation.md) |
 | VirtualBox | Windows Server labs on any host | Free (GPLv3) | [virtualbox.md](virtualbox.md) |
 | Hyper-V | Windows Server labs on Windows hosts | Included with Windows Pro/Enterprise/Server | [hyper-v.md](hyper-v.md) |

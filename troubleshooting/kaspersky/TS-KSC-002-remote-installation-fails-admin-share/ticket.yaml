@@ -1,0 +1,17 @@
+id: TS-KSC-002
+title: "Remote installation of Network Agent fails on all HQ workstations"
+domain: endpoint-security
+difficulty: intermediate
+symptom: >-
+  The KSC task "Install application remotely" fails on every workstation in Workstations/HQ with errors about
+  connecting to the device and to ADMIN$, while the same task worked during the pilot.
+root_cause: >-
+  The client firewall GPO "SEC - KSC Remote Install Prerequisites" allows SMB and Remote Service Management only from
+  10.0.100.19, the address of the retired pilot Administration Server; the production server KSC01 (10.0.100.20) is
+  blocked. The task was also edited to use the local account .\Administrator, which UAC remote restrictions filter.
+related_lab: kaspersky/02-discovery-and-agent-deployment/labs/ksc-lab-02-01-discovery-and-agent-push
+platforms:
+  - Kaspersky Security Center 15.1 for Windows
+  - Windows Server 2022
+  - Windows 11 Enterprise
+validation_status: static-review

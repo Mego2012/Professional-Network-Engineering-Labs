@@ -12,7 +12,7 @@ the devices boot already configured. No console automation is needed.
 
 | Edition | Cost | Images | Node limit | Labs that fit |
 |---|---|---|---|---|
-| **CML-Free** (CML 2.8+) | Free, Cisco account | IOL (router), IOL-L2 (switch), ASAv, Alpine/Ubuntu/desktop hosts | 5 running nodes | **46 of 82**: ENARSI 9/10, Windows 18/22, ENCOR 11/20, CCNA 8/20 (projects need more nodes) |
+| **CML-Free** (CML 2.8+) | Free, Cisco account | IOL (router), IOL-L2 (switch), ASAv, Alpine/Ubuntu/desktop hosts | 5 running nodes | **57 of 94**: Kaspersky 6/6, Veeam 5/6, ENARSI 9/10, Windows 18/22, ENCOR 11/20, CCNA 8/20 (projects need more nodes) |
 | **CML Personal** | Paid yearly licence | + IOSv, IOSvL2, Catalyst 8000V, IOS-XRv, NX-OSv, … | 20 nodes | all labs; 8 of 10 projects (all except 04 and 10, which need 23 nodes) |
 | **CML Enterprise** | Paid | all reference images | licence-based | all labs and projects |
 
@@ -74,7 +74,7 @@ A lab CML with a self-signed certificate needs `--insecure`.
   [CiscoDevNet/cml-community](https://github.com/CiscoDevNet/cml-community). The node IDs `iosv`, `iosvl2`, `csr1000v`, `alpine`,
   `desktop`, `unmanaged_switch` and `external_connector` come from those files. The API endpoints come from the official
   `virl2_client` library (v2.11).
-- **Checked in CI on every push:** all 82 labs generate a consistent topology in both profiles: unique IDs, contiguous slots,
+- **Checked in CI on every push:** all 94 labs and projects generate a consistent topology in both profiles: unique IDs, contiguous slots,
   every link referencing existing interfaces, and no interface used twice. The 251 configs converted to IOL naming pass the config lint.
   The import flow is tested against a simulated CML API.
 - **Not verified (no CML server available here):** importing into a real CML, and the IDs `iol-xe`, `ioll2-xe`, `cat8000v`,

@@ -1,0 +1,17 @@
+id: TS-VBR-004
+title: "Rebuilt backup server cannot restore encrypted backups: password unknown"
+domain: backup-recovery
+difficulty: advanced
+symptom: >-
+  After VBR01 was reinstalled following a system-disk failure, the backups rescanned from HARDENED-01 show as
+  encrypted and every restore asks for a password whose hint reads "the usual one"; nobody knows it.
+root_cause: >-
+  The job encryption password was never stored in the password vault, and the configuration backup that held the
+  key was unencrypted (no credentials/keys inside) and written to the failed server's own disk. Recovery is only
+  possible through Enterprise Manager password loss protection, which was connected before encryption was enabled.
+related_lab: veeam/03-backup-jobs-and-agents/labs/vbr-lab-03-01-hyperv-and-agent-backup
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Veeam Backup Enterprise Manager
+validation_status: static-review

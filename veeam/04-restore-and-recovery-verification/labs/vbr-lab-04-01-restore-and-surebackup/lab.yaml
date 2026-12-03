@@ -1,0 +1,39 @@
+id: vbr-lab-04-01-restore-and-surebackup
+title: Restore Operations, Secure Restore and SureBackup Verification on Hyper-V
+track: veeam
+module: 04-restore-and-recovery-verification
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "VMCE+ (VBR v13): restore scenarios, Instant Recovery, Veeam Explorers, secure restore, SureBackup (confirm on veeam.com)"
+  - "Legacy VMCE v12: restore and recovery verification (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Seed test data, then perform a full VM restore of APP01, Instant Recovery with migration to production,
+  guest file restore from FS01, AD object restore with Veeam Explorer from a nested DC backup, a secure restore
+  with Microsoft Defender scanning, and a SureBackup job with a Hyper-V virtual lab and application group.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication (mount server, Microsoft Defender)"
+    role: "Backup server and mount server - 10.0.100.40"
+    config: scripts/Restore-VbrLabVm.ps1
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01, FS01, DC03)"
+    role: "Hyper-V host, virtual lab host - 10.0.100.41; proxy appliance 10.0.100.60"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+    config: scripts/Set-LabRestoreScenario.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

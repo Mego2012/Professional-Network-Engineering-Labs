@@ -12,6 +12,8 @@ The full, generated list with symptoms is in
 | Network (Cisco IOS) | 17 | [network/](network/) |
 | Windows Server / Active Directory | 8 | [windows/](windows/) |
 | Integrated Cisco + Microsoft | 3 | [integrated/](integrated/) |
+| Backup and recovery (Veeam) | 6 | [veeam/](veeam/) |
+| Endpoint security (Kaspersky) | 5 | [kaspersky/](kaspersky/) |
 
 Every lab also contains section *11. Troubleshooting Scenarios* with at least two
 faults, and three labs are complete multi-fault exercises:

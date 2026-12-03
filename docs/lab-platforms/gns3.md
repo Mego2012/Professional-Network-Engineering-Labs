@@ -1,6 +1,6 @@
 # Running Every Lab in GNS3
 
-All **82 labs and projects** in this academy can be built in GNS3 with one
+All **94 labs and projects** in this academy can be built in GNS3 with one
 command. [`tools/gns3_lab.py`](../../tools/gns3_lab.py) reads a lab's `lab.yaml`,
 creates the GNS3 project through the GNS3 REST API (nodes, adapters, switch
 ports, cables), starts the devices and pastes the lab configs over each
@@ -25,7 +25,7 @@ python3 tools/gns3_launcher.py --server http://<gns3-vm-ip>:80
 
 | Area | What it does |
 |---|---|
-| **Labs** | All 82 labs and projects, filterable by track and status. Each lab shows **Ready** (every device installed), **Runs with substitute** (e.g. IOU/IOL instead of IOSv), or **Device missing** (names the missing device and the appliance to import) |
+| **Labs** | All 94 labs and projects, filterable by track and status. Each lab shows **Ready** (every device installed), **Runs with substitute** (e.g. IOU/IOL instead of IOSv), or **Device missing** (names the missing device and the appliance to import) |
 | **Run lab** | Builds the project in GNS3, starts it, waits for boot and loads the starting configs (or none, for labs you build from scratch) |
 | **Load solution** | Pastes the full solution configs into a running lab |
 | **Start / Stop / Delete / Nodes** | Controls the GNS3 project. *Nodes* lists every device with its status and `telnet` console address |
@@ -152,13 +152,13 @@ Adapters are added to QEMU nodes automatically when a lab needs more than the te
 
 The repository's CI checks, on every push:
 
-- `python3 tools/gns3_lab.py plan --all`: **all 82 labs map** (518 GNS3 nodes, 533 cables; 7 non-cable links skipped).
+- `python3 tools/gns3_lab.py plan --all`: **all 94 labs and projects map** (589 GNS3 nodes, 592 cables; 7 non-cable links skipped).
 - Unit tests ([`tools/test_gns3_lab.py`](../../tools/test_gns3_lab.py)): interface mapping, REST calls against a fake
   GNS3 API, and config pushing against a fake IOS console (setup dialog, enable, banners, rejected lines, SSH keys, `write memory`).
 
 It was also run against a **real GNS3 server 2.2.61** (installed from PyPI):
 
-- The tool created **57** of the 82 projects completely. GNS3's stored nodes, ports and cables matched the plan exactly.
+- The tool created **57** of the first 82 projects completely (the Veeam and Kaspersky labs were added later and checked by `plan`). GNS3's stored nodes, ports and cables matched the plan exactly.
 - The other 25 need the built-in Ethernet switch or NAT node. That test server had no Dynamips or libvirt, which the official GNS3 VM provides.
   Their switch payloads were validated against GNS3's own JSON schema.
 
