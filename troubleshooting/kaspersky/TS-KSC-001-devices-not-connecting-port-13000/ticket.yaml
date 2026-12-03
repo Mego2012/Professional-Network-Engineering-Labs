@@ -1,0 +1,17 @@
+id: TS-KSC-001
+title: "New and existing devices stop connecting to the KSC Administration Server"
+domain: endpoint-security
+difficulty: intermediate
+symptom: >-
+  After a server-hardening GPO was linked to the Servers OU, devices show "Not connected for a long time" in KSC,
+  klnagchk on clients reports a connection error to KSC01, and newly installed agents never appear as managed.
+root_cause: >-
+  The new GPO enables Windows Defender Firewall on KSC01 with local rule merging disabled, so the rules KSC setup
+  created locally for TCP/UDP 13000 are ignored and inbound Network Agent connections are dropped. Two clients
+  additionally carry a stand-alone package with the wrong server address KSC1.corp.example.com.
+related_lab: kaspersky/01-architecture-and-deployment/labs/ksc-lab-01-01-administration-server-install
+platforms:
+  - Kaspersky Security Center 15.1 for Windows
+  - Windows Server 2022
+  - Windows 11 Enterprise
+validation_status: static-review

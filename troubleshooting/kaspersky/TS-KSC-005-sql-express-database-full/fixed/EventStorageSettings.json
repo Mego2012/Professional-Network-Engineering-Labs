@@ -1,0 +1,14 @@
+{
+  "_comment": "Representative documentation after the immediate fix and the planned migration.",
+  "ImmediateFix": {
+    "EventsRepository": {"MaxEventsInDatabase": 400000, "StoreInfoEventsDays": 7, "StoreWarningEventsDays": 30, "StoreCriticalEventsDays": 90},
+    "ExportToSiem": {"Enabled": true, "Format": "Syslog", "Protocol": "TCP", "Target": "siem.corp.example.com:1514", "Events": ["Critical", "Functional failure", "Warning"]},
+    "DatabaseAfterCleanup": {"DataFileMB": 10238, "DataUsedMB": 3150, "Note": "file keeps its size; free space inside is reused"}
+  },
+  "Migration": {
+    "Change": "CHG-2026-140",
+    "Target": "SQL Server Standard on SQL01.corp.example.com",
+    "Method": "klbackup (with certificate) -> reinstall KSC 15.1 same build pointing to SQL01 -> klbackup restore",
+    "HealthCheck": "Test-KscServerHealth.ps1 daily, WARN at 80 % of the Express limit until migration"
+  }
+}

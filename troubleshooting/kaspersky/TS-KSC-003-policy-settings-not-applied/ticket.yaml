@@ -1,0 +1,17 @@
+id: TS-KSC-003
+title: "USB storage block from the KES policy is not applied on Finance laptops"
+domain: endpoint-security
+difficulty: advanced
+symptom: >-
+  Finance desktops block USB drives as required, but Finance laptops still allow full read/write access to USB
+  sticks; KSC shows the laptops connected, with the HQ workstation policy applied and no active profile.
+root_cause: >-
+  The policy profile "Finance - block USB" uses the activation rule "device is in AD OU OU=Finance" without
+  "include child organizational units"; the laptops were moved to OU=Laptops,OU=Finance during a reorganisation,
+  so the rule no longer matches them.
+related_lab: kaspersky/03-policies-tasks-and-profiles/labs/ksc-lab-03-01-policy-profiles-and-tasks
+platforms:
+  - Kaspersky Security Center 15.1 for Windows
+  - Kaspersky Endpoint Security for Windows 12.x
+  - Windows 11 Enterprise
+validation_status: static-review

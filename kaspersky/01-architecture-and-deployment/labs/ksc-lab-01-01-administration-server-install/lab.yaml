@@ -1,0 +1,36 @@
+id: ksc-lab-01-01-administration-server-install
+title: Install Kaspersky Security Center 15.1 Administration Server with SQL Server Express
+track: kaspersky
+module: 01-architecture-and-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Kaspersky official training - KSC administration: architecture, deployment planning and installation (no public exam code)"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Prepare KSC01 as a member of corp.example.com with SQL Server Express and dedicated service accounts, open the
+  KSC ports with explicit firewall rules, install the Administration Server and Web Console, and verify services,
+  listening ports and client reachability from the 10.0.10.0/24 client segment.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS for corp.example.com, 10.0.100.10"}
+  - name: KSC01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "KSC 15.1 Administration Server, SQL Server Express, Web Console, 10.0.100.20"
+    config: scripts/Set-KscServerFirewallRule.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "Test client, 10.0.10.51"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}

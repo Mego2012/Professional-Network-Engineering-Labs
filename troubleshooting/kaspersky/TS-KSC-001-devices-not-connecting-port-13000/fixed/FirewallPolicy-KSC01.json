@@ -1,0 +1,16 @@
+{
+  "_comment": "Representative effective firewall configuration on KSC01 after the fix. Local rule merging stays disabled (security baseline); the KSC rules are delivered by a dedicated GPO.",
+  "Host": "KSC01.corp.example.com",
+  "GpoLinkedToKsc01": ["SEC - Server Firewall Baseline", "SEC - KSC Administration Server Firewall"],
+  "Profiles": [
+    {"Name": "Domain", "Enabled": true, "DefaultInboundAction": "Block", "AllowLocalFirewallRules": false}
+  ],
+  "GpoRulesForKsc": [
+    {"DisplayName": "KSC - Network Agent TLS (TCP 13000)", "Protocol": "TCP", "LocalPort": 13000, "RemoteAddress": ["10.0.10.0/24", "10.0.100.0/24"], "Profile": "Domain"},
+    {"DisplayName": "KSC - Device shutdown notifications (UDP 13000)", "Protocol": "UDP", "LocalPort": 13000, "RemoteAddress": ["10.0.10.0/24", "10.0.100.0/24"], "Profile": "Domain"},
+    {"DisplayName": "KSC - Administration Console (TCP 13291)", "Protocol": "TCP", "LocalPort": 13291, "RemoteAddress": ["10.0.100.0/24"], "Profile": "Domain"},
+    {"DisplayName": "KSC - Web Console and Open API (TCP 13299)", "Protocol": "TCP", "LocalPort": 13299, "RemoteAddress": ["10.0.100.0/24"], "Profile": "Domain"},
+    {"DisplayName": "KSC - Web Console HTTPS (TCP 8080)", "Protocol": "TCP", "LocalPort": 8080, "RemoteAddress": ["10.0.100.0/24"], "Profile": "Domain"}
+  ],
+  "AgentsReconfigured": {"CL07": "klmover -address KSC01.corp.example.com", "CL08": "klmover -address KSC01.corp.example.com"}
+}
