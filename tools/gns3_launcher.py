@@ -43,7 +43,7 @@ LOG = logging.getLogger("gns3_launcher")
 STATIC = Path(__file__).with_name("launcher") / "index.html"
 CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "academy-gns3"
 REPO_URL = "https://github.com/Mego2012/Professional-Network-Engineering-Labs/blob/main/"
-TRACK_ORDER = ["ccna", "ccnp-encor", "ccnp-enarsi", "windows-server", "project"]
+TRACK_ORDER = ["ccna", "ccnp-encor", "ccnp-enarsi", "windows-server", "veeam", "kaspersky", "project"]
 ACTIONS = {"build", "start", "stop", "push", "delete"}
 
 

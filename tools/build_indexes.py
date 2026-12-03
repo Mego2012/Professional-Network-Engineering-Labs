@@ -20,6 +20,8 @@ TRACK_TITLES = {
     "ccnp-encor": "CCNP Enterprise — ENCOR 350-401",
     "ccnp-enarsi": "CCNP Enterprise — ENARSI 300-410",
     "windows-server": "Windows Server Administration (MCSA legacy + modern)",
+    "veeam": "Veeam Backup & Replication",
+    "kaspersky": "Kaspersky Security Center",
     "project": "Enterprise Projects",
     "automation": "Network Automation",
 }
@@ -30,6 +32,8 @@ DOMAIN_TITLES = {
     "windows-network-services": "Windows Network Services (DNS/DHCP/NPS)",
     "authentication": "Authentication / Kerberos", "windows-security": "Windows Security / Firewall",
     "integrated": "Integrated Cisco + Microsoft",
+    "backup-recovery": "Backup and Recovery (Veeam)",
+    "endpoint-security": "Endpoint Security (Kaspersky)",
 }
 STATUS = {"static-review": "Static review", "emulator-tested": "Emulator tested"}
 

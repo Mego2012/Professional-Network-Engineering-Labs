@@ -3,40 +3,150 @@
   "$id": "lab-schema.json",
   "title": "Academy lab metadata and topology (lab.yaml)",
   "type": "object",
-  "required": ["id", "title", "track", "module", "difficulty", "estimated_time_minutes",
-               "exam_mapping", "scope", "platforms", "validation_status", "nodes", "links"],
+  "required": [
+    "id",
+    "title",
+    "track",
+    "module",
+    "difficulty",
+    "estimated_time_minutes",
+    "exam_mapping",
+    "scope",
+    "platforms",
+    "validation_status",
+    "nodes",
+    "links"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "title": {"type": "string", "minLength": 5},
-    "track": {"enum": ["ccna", "ccnp-encor", "ccnp-enarsi", "windows-server", "project", "automation"]},
-    "module": {"type": "string", "minLength": 2},
-    "difficulty": {"enum": ["beginner", "intermediate", "advanced", "expert"]},
-    "estimated_time_minutes": {"type": "integer", "minimum": 10, "maximum": 2400},
-    "exam_mapping": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "scope": {"enum": ["exam", "supplementary", "legacy", "modern"]},
-    "platforms": {
-      "type": "array", "minItems": 1, "uniqueItems": true,
-      "items": {"enum": ["packet-tracer", "gns3", "eve-ng", "cml", "vmware-workstation",
-                          "virtualbox", "hyper-v", "containerlab", "physical"]}
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "validation_status": {"enum": ["static-review", "emulator-tested"]},
-    "tested_on": {"type": "string", "description": "Required when validation_status is emulator-tested: platform + image versions + date"},
-    "summary": {"type": "string"},
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "track": {
+      "enum": [
+        "ccna",
+        "ccnp-encor",
+        "ccnp-enarsi",
+        "windows-server",
+        "veeam",
+        "kaspersky",
+        "project",
+        "automation"
+      ]
+    },
+    "module": {
+      "type": "string",
+      "minLength": 2
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert"
+      ]
+    },
+    "estimated_time_minutes": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 2400
+    },
+    "exam_mapping": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "enum": [
+        "exam",
+        "supplementary",
+        "legacy",
+        "modern"
+      ]
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "packet-tracer",
+          "gns3",
+          "eve-ng",
+          "cml",
+          "vmware-workstation",
+          "virtualbox",
+          "hyper-v",
+          "containerlab",
+          "physical"
+        ]
+      }
+    },
+    "validation_status": {
+      "enum": [
+        "static-review",
+        "emulator-tested"
+      ]
+    },
+    "tested_on": {
+      "type": "string",
+      "description": "Required when validation_status is emulator-tested: platform + image versions + date"
+    },
+    "summary": {
+      "type": "string"
+    },
     "nodes": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["name", "type"],
+        "required": [
+          "name",
+          "type"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
-          "type": {"enum": ["router", "switch", "multilayer-switch", "firewall", "server",
-                             "workstation", "wlc", "access-point", "cloud", "isp", "vm", "controller"]},
-          "image": {"type": "string", "description": "Suggested image/model, e.g. IOSv 15.9, IOSvL2, CSR1000v 17.3, Windows Server 2022"},
-          "os": {"type": "string"},
-          "config": {"type": "string", "description": "Path (relative to the lab directory) of the final config or build script"},
-          "role": {"type": "string"}
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "type": {
+            "enum": [
+              "router",
+              "switch",
+              "multilayer-switch",
+              "firewall",
+              "server",
+              "workstation",
+              "wlc",
+              "access-point",
+              "cloud",
+              "isp",
+              "vm",
+              "controller"
+            ]
+          },
+          "image": {
+            "type": "string",
+            "description": "Suggested image/model, e.g. IOSv 15.9, IOSvL2, CSR1000v 17.3, Windows Server 2022"
+          },
+          "os": {
+            "type": "string"
+          },
+          "config": {
+            "type": "string",
+            "description": "Path (relative to the lab directory) of the final config or build script"
+          },
+          "role": {
+            "type": "string"
+          }
         }
       }
     },
@@ -44,17 +154,40 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["a", "b"],
+        "required": [
+          "a",
+          "b"
+        ],
         "additionalProperties": false,
         "properties": {
-          "a": {"type": "string", "pattern": "^[A-Za-z0-9_-]+:.+$"},
-          "b": {"type": "string", "pattern": "^[A-Za-z0-9_-]+:.+$"},
-          "subnet": {"type": "string"},
-          "note": {"type": "string"}
+          "a": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+:.+$"
+          },
+          "b": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+:.+$"
+          },
+          "subnet": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     }
   },
-  "if": {"properties": {"validation_status": {"const": "emulator-tested"}}},
-  "then": {"required": ["tested_on"]}
+  "if": {
+    "properties": {
+      "validation_status": {
+        "const": "emulator-tested"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "tested_on"
+    ]
+  }
 }
