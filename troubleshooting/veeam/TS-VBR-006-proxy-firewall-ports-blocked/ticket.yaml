@@ -1,0 +1,17 @@
+id: TS-VBR-006
+title: "All Hyper-V backup jobs fail after server security baseline GPO was linked"
+domain: backup-recovery
+difficulty: advanced
+symptom: >-
+  Since HV01 was moved into the OU with the new server baseline GPO, every job using HV01 as on-host proxy fails
+  with "unable to connect" errors to the Veeam services on hv01 (ports 6160/6162/6163), and host rescans fail.
+root_cause: >-
+  The baseline GPO sets the Windows Firewall domain profile to block inbound with "Apply local firewall rules: No",
+  so the local inbound rules created by Veeam setup are ignored; the GPO itself only allows RDP, WinRM and SMB.
+related_lab: veeam/01-architecture-and-deployment/labs/vbr-lab-01-01-deploy-backup-server
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Windows Server 2025 Hyper-V
+  - Group Policy (Windows Defender Firewall with Advanced Security)
+validation_status: static-review

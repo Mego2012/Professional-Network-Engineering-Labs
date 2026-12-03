@@ -1,0 +1,59 @@
+id: vbr-lab-05-01-hyperv-replication-failover
+title: Two-Site Hyper-V Replication with Re-IP, Failover Plan, Failover and Failback
+track: veeam
+module: 05-replication-and-disaster-recovery
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "VMCE+ (VBR v13 and Veeam Recovery Orchestrator): replication, failover and failback, failover plans, DR planning (confirm on veeam.com)"
+  - "Legacy VMCE v12: replication and failover (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Deploy VBRDR01 at the DR site, replicate APP01 and FS01 from HV01 (HQ 10.0.100.0/24) to HV02 (DR 10.1.100.0/24)
+  with network mapping and re-IP, build a failover plan, run failover, DNS update, failback and commit, and check
+  replica RPO with PowerShell.
+nodes:
+  - name: RTR01
+    type: router
+    image: "Ubuntu Server 24.04 LTS with IP forwarding (WAN simulator)"
+    role: "Routes HQ 10.0.100.0/24 (10.0.100.1) and DR 10.1.100.0/24 (10.1.100.1)"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01, FS01)"
+    role: "HQ Hyper-V host, source proxy - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "HQ AD DS / DNS - 10.0.100.10"
+  - name: VBRDR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication (workgroup)"
+    role: "DR-site backup server owning replication - 10.1.100.40"
+    config: scripts/Get-VbrReplicaStatus.ps1
+  - name: HV02
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (DR-SW external switch)"
+    role: "DR Hyper-V host, target proxy - 10.1.100.41"
+  - name: DC04
+    type: server
+    image: "Windows Server 2025 Standard, additional domain controller corp.example.com"
+    role: "DR AD DS / DNS - 10.1.100.10"
+    config: scripts/Update-DrDnsRecord.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "HQ segment 10.0.100.0/24"
+  - name: DR-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "DR segment 10.1.100.0/24"
+links:
+  - {a: "RTR01:eth0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:eth1", b: "DR-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "VBRDR01:Ethernet", b: "DR-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "HV02:Ethernet", b: "DR-SW:port3", subnet: "10.1.100.0/24"}
+  - {a: "DC04:Ethernet", b: "DR-SW:port4", subnet: "10.1.100.0/24"}

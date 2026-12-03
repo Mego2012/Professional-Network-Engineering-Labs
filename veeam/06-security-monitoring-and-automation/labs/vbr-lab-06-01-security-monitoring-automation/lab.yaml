@@ -1,0 +1,44 @@
+id: vbr-lab-06-01-security-monitoring-automation
+title: Securing, Monitoring and Automating Veeam Backup & Replication
+track: veeam
+module: 06-security-monitoring-and-automation
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "VMCE+ (VBR v13, Veeam ONE): security, malware detection, monitoring and reporting, configuration backup, automation (confirm on veeam.com)"
+  - "Legacy VMCE v12: security best practices and configuration backup (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Enforce MFA and four-eyes authorization on VBR01, enable malware detection and notifications, deploy Veeam ONE on
+  MON01 with alarms and reports, configure an encrypted configuration backup to REPO02 and test a configuration
+  restore into an isolated VM, and automate a daily health report with PowerShell and the REST API.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication"
+    role: "Backup server - 10.0.100.40"
+    config: scripts/Backup-VbrConfiguration.ps1
+  - name: MON01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam ONE (SQL Server Express)"
+    role: "Veeam ONE server, SMTP relay for the lab - 10.0.100.42"
+    config: scripts/Get-VbrHealthReport.ps1
+  - name: REPO02
+    type: server
+    image: "Windows Server 2025 Standard, workgroup, ReFS data disk"
+    role: "Secondary Windows repository for configuration backups - 10.0.100.46"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MON01:Ethernet", b: "LAB-SW:port6", subnet: "10.0.100.0/24"}
+  - {a: "REPO02:Ethernet", b: "LAB-SW:port7", subnet: "10.0.100.0/24"}

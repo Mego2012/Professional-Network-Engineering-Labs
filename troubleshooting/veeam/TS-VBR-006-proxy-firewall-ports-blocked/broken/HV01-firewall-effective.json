@@ -1,0 +1,22 @@
+{
+  "Export": "Effective firewall state on HV01 (Get-NetFirewallProfile -PolicyStore ActiveStore; Get-NetFirewallRule -PolicyStore ActiveStore) - representative",
+  "Host": "HV01 10.0.100.41",
+  "GPO": "GPO-Server-Baseline (linked to OU=Servers-Hardened,DC=corp,DC=example,DC=com)",
+  "DomainProfile": {
+    "Enabled": true,
+    "DefaultInboundAction": "Block",
+    "AllowLocalFirewallRules": false
+  },
+  "GpoInboundAllowRules": [
+    { "Name": "BL-RDP-In", "Protocol": "TCP", "LocalPort": "3389", "RemoteAddress": "10.0.100.0/24" },
+    { "Name": "BL-WinRM-In", "Protocol": "TCP", "LocalPort": "5985", "RemoteAddress": "10.0.100.0/24" },
+    { "Name": "BL-SMB-In", "Protocol": "TCP", "LocalPort": "445", "RemoteAddress": "10.0.100.0/24" }
+  ],
+  "LocalRulesPresentButIgnored": [
+    "Veeam Installer Service (TCP 6160)",
+    "Veeam Data Mover Service (TCP 6162)",
+    "Veeam Hyper-V Integration Service (TCP 6163)",
+    "Veeam Backup Transport (TCP 2500-3300)"
+  ],
+  "Note": "BROKEN: local rule merge disabled by GPO, no GPO rules for Veeam ports."
+}

@@ -1,0 +1,49 @@
+id: vbr-lab-03-01-hyperv-and-agent-backup
+title: Hyper-V VM Backup with Application-Aware Processing, Veeam Agent and Backup Copy
+track: veeam
+module: 03-backup-jobs-and-agents
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "VMCE+ (VBR v13): backup jobs, application-aware processing, agent management, backup copy, encryption (confirm on veeam.com)"
+  - "Legacy VMCE v12: backup and backup copy jobs (exam retired 2026-03-31)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Create an encrypted Hyper-V backup job for nested VMs APP01 and FS01 with application-aware processing and a
+  dedicated guest account, protect SRV-PHY01 with Veeam Agent for Microsoft Windows through an AD-based protection
+  group, add an immediate backup copy job to the hardened repository and report job results with PowerShell.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication"
+    role: "Backup server and LAB-REPO-01 - 10.0.100.40"
+    config: scripts/New-VbrLabHvBackupJob.ps1
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (NESTED-SW external, MAC spoofing on)"
+    role: "Hyper-V host - 10.0.100.41; nested APP01 10.0.100.51, FS01 10.0.100.52"
+  - name: SRV-PHY01
+    type: server
+    image: "Windows Server 2025 Standard, member of corp.example.com"
+    role: "'Physical' server protected by Veeam Agent for Microsoft Windows - 10.0.100.21"
+    config: scripts/Test-GuestVssReadiness.ps1
+  - name: LNXREPO01
+    type: server
+    image: "Ubuntu Server 24.04 LTS hardened repository (from lab 02-01)"
+    role: "Backup copy target HARDENED-01 - 10.0.100.45"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LNXREPO01:eth0", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "SRV-PHY01:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24"}

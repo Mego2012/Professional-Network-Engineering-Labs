@@ -1,0 +1,16 @@
+id: TS-VBR-005
+title: "DR test: replicas start at the DR site but nobody can reach them"
+domain: backup-recovery
+difficulty: intermediate
+symptom: >-
+  During the DR exercise failover plan FP-HQ powers on APP01_replica and FS01_replica on HV02, but both are
+  unreachable from the DR network; inside the guests the HQ addresses 10.0.100.51/52 and gateway 10.0.100.1 remain.
+root_cause: >-
+  The re-IP rule of replication job RJ-HQ-TO-DR was entered with source pattern 10.0.10.* instead of 10.0.100.*,
+  so no guest address matched and Veeam did not change the IP configuration during failover.
+related_lab: veeam/05-replication-and-disaster-recovery/labs/vbr-lab-05-01-hyperv-replication-failover
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Windows Server 2025 Hyper-V
+validation_status: static-review

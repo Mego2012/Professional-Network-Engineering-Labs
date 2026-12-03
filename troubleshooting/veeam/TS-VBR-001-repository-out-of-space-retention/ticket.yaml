@@ -1,0 +1,17 @@
+id: TS-VBR-001
+title: "File server backup job fails: repository out of space despite 14-day retention"
+domain: backup-recovery
+difficulty: intermediate
+symptom: >-
+  Job BJ-FS-DAILY fails with "not enough free space" on LAB-REPO-01 (D:, 400 GB) although the source is only
+  80 GB and retention is 14 days; the repository holds far more restore points and full backups than expected.
+root_cause: >-
+  The repository volume is NTFS (no block cloning), the job runs a weekly active full, keeps 12 monthly GFS fulls on
+  the primary repository, and an orphaned copy of the old job still sits on the volume, so every full costs its
+  full size and forward-incremental chains are only deleted as a whole.
+related_lab: veeam/02-repositories-and-immutability/labs/vbr-lab-02-01-hardened-linux-repository
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Windows Server 2025
+validation_status: static-review

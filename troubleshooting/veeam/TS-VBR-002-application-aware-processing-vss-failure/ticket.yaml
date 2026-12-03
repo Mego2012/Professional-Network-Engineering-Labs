@@ -1,0 +1,18 @@
+id: TS-VBR-002
+title: "Application-aware processing fails on APP01 and FS01; SQL log keeps growing"
+domain: backup-recovery
+difficulty: intermediate
+symptom: >-
+  Job BJ-HV-AAP ends with Warning for APP01 and FS01: guest processing cannot log on to the guests, backups fall
+  back to crash-consistent, SQL transaction logs are no longer truncated and the APP01 log disk fills up.
+root_cause: >-
+  The guest processing account CORP\svc-vbr-guest is subject to the 90-day domain password policy; its password
+  expired, so every runtime-process logon fails (status 0xC0000071). SqlServerWriter was additionally left in a
+  failed state by the repeated aborted freezes.
+related_lab: veeam/03-backup-jobs-and-agents/labs/vbr-lab-03-01-hyperv-and-agent-backup
+platforms:
+  - Veeam Backup & Replication v13
+  - Veeam Backup & Replication v12
+  - Windows Server 2025
+  - SQL Server 2022 Express
+validation_status: static-review

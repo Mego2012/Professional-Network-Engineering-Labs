@@ -1,0 +1,18 @@
+{
+  "Export": "Effective firewall state on HV01 after the fix - representative",
+  "Host": "HV01 10.0.100.41",
+  "GPO": "GPO-Server-Baseline + GPO-Veeam-Managed-Servers (linked to OU=Veeam-Managed,OU=Servers-Hardened)",
+  "DomainProfile": {
+    "Enabled": true,
+    "DefaultInboundAction": "Block",
+    "AllowLocalFirewallRules": false
+  },
+  "GpoInboundAllowRules": [
+    { "Name": "BL-RDP-In", "Protocol": "TCP", "LocalPort": "3389", "RemoteAddress": "10.0.100.0/24" },
+    { "Name": "BL-WinRM-In", "Protocol": "TCP", "LocalPort": "5985", "RemoteAddress": "10.0.100.0/24" },
+    { "Name": "BL-SMB-In", "Protocol": "TCP", "LocalPort": "445", "RemoteAddress": "10.0.100.0/24" },
+    { "Name": "VBR-Control-In", "Protocol": "TCP", "LocalPort": "6160,6162,6163", "RemoteAddress": "10.0.100.40,10.1.100.40" },
+    { "Name": "VBR-DataMover-In", "Protocol": "TCP", "LocalPort": "2500-3300", "RemoteAddress": "10.0.100.0/24,10.1.100.0/24" }
+  ],
+  "Note": "FIXED: Veeam ports allowed by GPO and scoped to backup servers / backup infrastructure subnets; local merge stays disabled."
+}
