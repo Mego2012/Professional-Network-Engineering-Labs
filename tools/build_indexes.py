@@ -7,6 +7,7 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -67,6 +68,10 @@ def cml_free_status(lab_dir: Path) -> str:
         return "No: needs " + ", ".join(other)
     if count > 5:
         return f"No: {count} nodes"
+    substituted = sorted({n.cls for n in plan.nodes.values()} & {"iosxe", "cat9kv"})
+    if substituted:
+        # the free profile runs these on IOL, which lacks IOS-XE features such as RESTCONF/NETCONF
+        return "Partial: IOL replaces " + ", ".join({"iosxe": "Cat8000v", "cat9kv": "Cat9000v"}[c] for c in substituted)
     return "Yes"
 
 
@@ -154,8 +159,52 @@ def ticket_index() -> str:
     return "\n".join(out)
 
 
+TABLE_START = "<!-- labs-table:start -->"
+TABLE_END = "<!-- labs-table:end -->"
+
+
+def track_table(readme: Path) -> str:
+    """Module -> labs table (one column per level) for a track README."""
+    base = readme.parent
+    rows = ["| Topic | 1 Fundamentals | 2 Intermediate | 3 Advanced |", "|---|---|---|---|"]
+    total = 0
+    modules = sorted(p.parent for p in base.rglob("labs") if p.is_dir() and (p.parent / "README.md").exists())
+    for mod in modules:
+        title = next((ln[2:].strip() for ln in (mod / "README.md").read_text(encoding="utf-8").splitlines()
+                      if ln.startswith("# ")), mod.name)
+        cells: dict[str, list[str]] = {"fundamentals": [], "intermediate": [], "advanced": [], None: []}
+        for lab in sorted((mod / "labs").glob("*/lab.yaml")):
+            meta = yaml.safe_load(lab.read_text(encoding="utf-8"))
+            total += 1
+            link = lab.parent.relative_to(base).as_posix() + "/README.md"
+            cells.setdefault(meta.get("level"), []).append(f"[{meta['title']}]({link})")
+        extra = (" · unassigned: " + " · ".join(cells[None])) if cells[None] else ""
+        rows.append(f"| [{title}]({mod.relative_to(base).as_posix()}/README.md){extra} | "
+                    + " | ".join("<br>".join(cells[lv]) or "-" for lv in ("fundamentals", "intermediate", "advanced"))
+                    + " |")
+    rows += ["", f"**{len(modules)} topics · {total} labs.** All labs are `static-review`: statically validated in CI, "
+             "not executed on an emulator. Each topic has three levels under the "
+             "[3-lab rule](" + os.path.relpath(REPO_ROOT / "docs/conventions/STYLE-GUIDE.md", base).replace(os.sep, "/")
+             + "#lab-rule)."]
+    return "\n".join(rows)
+
+
+def track_readmes() -> dict[Path, str]:
+    out = {}
+    for readme in REPO_ROOT.rglob("README.md"):
+        if ".git" in readme.parts:
+            continue
+        text = readme.read_text(encoding="utf-8")
+        if TABLE_START in text and TABLE_END in text:
+            head, rest = text.split(TABLE_START, 1)
+            _, tail = rest.split(TABLE_END, 1)
+            out[readme] = head + TABLE_START + "\n" + track_table(readme) + "\n" + TABLE_END + tail
+    return out
+
+
 def main(argv: list[str]) -> int:
     targets = {REPO_ROOT / "LAB-INDEX.md": lab_index(), REPO_ROOT / "TROUBLESHOOTING-INDEX.md": ticket_index()}
+    targets.update(track_readmes())
     stale = False
     for path, content in targets.items():
         content += "\n" if not content.endswith("\n") else ""

@@ -31,9 +31,9 @@ Prerequisites: [Module 15 — Device Management](../15-device-management/README.
 | 6.2 Compare traditional networks with controller-based networking | Traditional vs controller-based |
 | 6.3 Describe controller-based, software defined architecture (overlay, underlay, and fabric) — 6.3.a separation of control and data plane, 6.3.b northbound and southbound APIs | SDN architecture |
 | 6.4 Explain AI (generative and predictive) and machine learning in network operations | AI and ML in operations |
-| 6.5 Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | REST APIs, Lab 17-01 |
-| 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | Configuration management, Lab 17-01 |
-| 6.7 Recognize components of JSON-encoded data | Data formats |
+| 6.5 Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | REST APIs, Labs 17-01, 17-03 |
+| 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | Configuration management, Labs 17-01, 17-03 |
+| 6.7 Recognize components of JSON-encoded data | Data formats, Labs 17-02, 17-03 |
 
 Objective wording above reflects the v1.1 blueprint as published by Cisco; confirm the exact
 text on the official exam topics page.
@@ -381,9 +381,13 @@ PUT creates or replaces the target resource entirely; PATCH merges the supplied 
 
 ## Labs
 
-| Lab | Topic | Difficulty |
+| Lab | Level | Purpose |
 |---|---|---|
-| [Lab 17-01 — RESTCONF with Python and Ansible on IOS-XE](labs/ccna-lab-17-01-restconf-python-ansible/README.md) | Enable RESTCONF, read and create interfaces with Python `requests`, gather facts and push config with Ansible | Intermediate |
+| [Lab 17-02 — JSON, YAML and YANG-modelled data with Python (offline)](labs/ccna-lab-17-02-json-yaml-data-models/README.md) | Fundamentals | Read RESTCONF-style JSON and a YAML inventory in Python, join config with state, validate data; no device needed |
+| [Lab 17-01 — RESTCONF with Python and Ansible on IOS-XE](labs/ccna-lab-17-01-restconf-python-ansible/README.md) | Intermediate | Enable RESTCONF, read and create interfaces with Python `requests`, gather facts and push config with Ansible |
+| [Lab 17-03 — Intent-based configuration pipeline with rollback](labs/ccna-lab-17-03-config-pipeline-rollback/README.md) | Advanced | Validate → backup → plan → apply → verify → idempotency check over RESTCONF, drift detection and automatic rollback |
+
+Recommended order: 17-02 → 17-01 → 17-03.
 
 Next steps: [ENCOR 16 — Python for Network Engineers](../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md),
 [ENCOR 18 — NETCONF and RESTCONF](../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) and the

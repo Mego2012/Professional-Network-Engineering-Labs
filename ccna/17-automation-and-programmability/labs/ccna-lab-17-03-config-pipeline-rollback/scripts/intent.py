@@ -81,7 +81,7 @@ def normalise(body: dict | None) -> dict | None:
     return {
         "description": data.get("description", ""),
         "enabled": data.get("enabled", True),
-        "ipv4": sorted(f"{a['ip']}/{a['netmask']}" for a in addrs),
+        "ipv4": sorted(str(ipaddress.IPv4Interface(f"{a['ip']}/{a['netmask']}")) for a in addrs),
     }
 
 

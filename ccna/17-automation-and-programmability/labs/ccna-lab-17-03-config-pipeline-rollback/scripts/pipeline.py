@@ -82,6 +82,10 @@ def write_backup(rc: RestconfClient, device: str) -> Path:
     BACKUP_DIR.mkdir(exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = BACKUP_DIR / f"{device}-{stamp}.json"
+    n = 1
+    while path.exists():  # never overwrite an earlier backup taken in the same second
+        path = BACKUP_DIR / f"{device}-{stamp}-{n}.json"
+        n += 1
     path.write_text(json.dumps(rc.get_all_interfaces(), indent=2), encoding="utf-8")
     return path
 
@@ -100,20 +104,26 @@ def verify(rc: RestconfClient, intent: dict) -> list[str]:
 
 
 def rollback(rc: RestconfClient, touched: list[tuple[str, dict | None]]) -> bool:
+    """Undo the run in reverse order; return True if every interface is back to its saved state."""
     ok = True
     for name, saved in reversed(touched):
         try:
             if saved is None:
-                rc.delete_interface(name)
-                print(f"  DELETE  {name} (created by this run)")
+                if rc.get_interface(name) is not None:  # the failed PUT may never have created it
+                    rc.delete_interface(name)
+                    print(f"  DELETE  {name} (created by this run)")
+                else:
+                    print(f"  SKIP    {name} (was never created)")
+                restored = rc.get_interface(name) is None
             else:
                 rc.put_interface(name, restore_body(saved))
+                restored = normalise(rc.get_interface(name)) == normalise(saved)
                 print(f"  RESTORE {name}")
-            if diff(rc.get_interface(name), saved)["action"] not in ("none",) and saved is not None:
-                print(f"  WARNING {name} does not match the saved state after rollback")
-                ok = False
         except RestconfError as exc:
             print(f"  FAILED  {name}: {exc}")
+            restored = False
+        if not restored:
+            print(f"  WARNING {name} does not match the saved state - fix it manually")
             ok = False
     return ok
 

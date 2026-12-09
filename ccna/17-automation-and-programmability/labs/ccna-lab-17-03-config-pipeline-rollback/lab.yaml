@@ -1,0 +1,42 @@
+id: ccna-lab-17-03-config-pipeline-rollback
+title: "Intent-based configuration pipeline: validate, plan, deploy, verify, idempotency and automatic rollback over RESTCONF"
+track: ccna
+module: 17-automation-and-programmability
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.2 Compare traditional networks with controller-based networking"
+  - "CCNA 200-301 v1.1: 6.5 Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding)"
+  - "CCNA 200-301 v1.1: 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform"
+  - "CCNA 200-301 v1.1: 6.7 Recognize components of JSON-encoded data"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): hands-on automation workflows (confirm on the official exam page)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ with RESTCONF (CML reference platform image or Cisco account download; 4 GB RAM, 2 vCPU)"
+  - "CML-Free profile substitutes IOL-XE, which lacks RESTCONF - keep the Catalyst 8000V image or use a free Cisco DevNet IOS XE sandbox"
+  - "Ubuntu 22.04/24.04 VM with Python 3.10+, PyYAML, requests and ruff (all free)"
+  - "3 nodes: fits the CML-Free node limit when an IOS XE image is available"
+summary: >-
+  A Python pipeline treats a YAML intent file as the source of truth for R1's interfaces. It validates the intent offline,
+  backs up the device, computes a plan (diff), deploys idempotent RESTCONF PUTs, verifies the result, proves idempotency
+  with a second plan and rolls back automatically when a change is rejected. Drift detection and manual rollback from a
+  backup complete the workflow.
+nodes:
+  - name: R1
+    type: router
+    image: "Catalyst 8000V 17.9"
+    config: configs/final/R1.cfg
+    role: "Managed IOS XE router (RESTCONF)"
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 with Python 3.10+, PyYAML, requests"
+    os: "Ubuntu 22.04"
+    config: scripts/pipeline.py
+    role: "Pipeline runner 10.0.99.100"
+  - {name: PC1, type: workstation, image: "VPCS / Alpine Linux", role: "LAN host 10.0.10.10"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "AUTO1:ens3", subnet: "10.0.99.0/24", note: "Management / RESTCONF"}
+  - {a: "R1:GigabitEthernet2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
