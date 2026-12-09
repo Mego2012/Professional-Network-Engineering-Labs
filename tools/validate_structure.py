@@ -128,7 +128,9 @@ def check_lab(lab: Path, rep: Reporter) -> None:
     if meta["track"] == "project":
         check_ordered_numbered(readme, PROJECT_SECTIONS, rep)
     elif is_pending(module):
-        check_ordered_numbered(readme, LAB_SECTIONS, rep)       # legacy 13-section labs, upgrade pending
+        # module being upgraded: legacy 13-section labs and already-upgraded 14-section labs are both fine
+        sections = [h for lvl, h in headings(text) if lvl == 2 and re.match(r"^\d+\.", h)]
+        check_ordered_numbered(readme, LAB_SECTIONS_V2 if len(sections) >= 14 else LAB_SECTIONS, rep)
     else:
         check_ordered_numbered(readme, LAB_SECTIONS_V2, rep)
         for field in ("level", "requirements"):
