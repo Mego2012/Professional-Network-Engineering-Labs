@@ -56,7 +56,8 @@ PENDING_FILE = REPO_ROOT / "tools" / "lab-rule-pending.txt"
 
 
 def load_pending() -> set[str]:
-    if not PENDING_FILE.is_file():
+    # LAB_RULE_STRICT=1 checks every module against the full rule (used while upgrading modules)
+    if os.environ.get("LAB_RULE_STRICT") == "1" or not PENDING_FILE.is_file():
         return set()
     return {ln.strip() for ln in PENDING_FILE.read_text(encoding="utf-8").splitlines()
             if ln.strip() and not ln.startswith("#")}
