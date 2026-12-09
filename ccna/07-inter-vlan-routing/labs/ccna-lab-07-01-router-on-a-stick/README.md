@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-07-01-router-on-a-stick` |
 | Track / Module | CCNA — [07 Inter-VLAN Routing](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 60 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference images; CML-Free uses IOL/IOL-L2), VPCS (free); or Packet Tracer 8.x (free). 7 nodes — drop PC3/PC4 to fit CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 2.1.c, 2.2, 1.8 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -250,3 +252,10 @@ the user VLANs. SW1 Gi0/3 is a static, non-negotiating trunk allowing only
 - For larger sites, move gateways to a multilayer switch ([Lab 07-02](../ccna-lab-07-02-multilayer-switch-svi/README.md)).
 
 > **ملاحظة:** رقم الواجهة الفرعية مجرد اسم؛ الأمر `encapsulation dot1Q` هو الذي يحدد رقم الـ VLAN فعلياً.
+
+## 14. Cleanup and Reset
+
+1. Remove the router-on-a-stick from R1 if you want to reuse the router: `no interface GigabitEthernet0/0.10` (repeat for .20, .99 and .999) and `default interface GigabitEthernet0/0`.
+2. On SW1, return the router port to an unused access port: `default interface GigabitEthernet0/3`, then `switchport mode access`, `switchport access vlan 666`, `shutdown` (or leave it if you continue with Lab 07-02).
+3. For a full reset of every device: `write erase`, on the switches also `delete flash:vlan.dat`, then `reload` without saving. Clear VPCS hosts with `clear ip` and `clear ipv6`.
+4. GNS3: stop all nodes and delete the project in the GUI, or rebuild a clean copy with `python3 tools/gns3_lab.py build ccna/07-inter-vlan-routing/labs/ccna-lab-07-01-router-on-a-stick --replace`. CML: Stop → Wipe → Delete the lab in the dashboard.

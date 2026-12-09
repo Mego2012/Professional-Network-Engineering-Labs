@@ -1,0 +1,40 @@
+id: ccna-lab-12-02-multi-subnet-nat-ntp-syslog
+title: Multi-Subnet NAT/PAT with Port Forwarding, NTP Hierarchy and Syslog Timestamps
+track: ccna
+module: 12-ip-services-dhcp-dns-nat-ntp
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.1 Configure and verify inside source NAT using static and pools"
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP operating in a client and server mode"
+  - "CCNA 200-301 v1.1: 4.5 Describe the use of syslog features including facilities and levels"
+  - "CCNA 200-301 v1.1: 4.6 Configure and verify DHCP client and relay"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) for SW1 - CML-Free substitutes IOL-L2"
+  - "Ubuntu Server 22.04/24.04 LTS (free) for SRV1: nginx, OpenSSH, rsyslog (and dnsmasq for DNS)"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as clients"
+  - "Alternative: Cisco Packet Tracer 8.x (free; Server-PT provides HTTP, DNS and Syslog services; static PAT support is limited)"
+  - "6 nodes: exceeds the 5-node CML-Free limit by one - drop PC2 to fit (guest PAT then untestable)"
+summary: >-
+  One edge router translates three inside subnets: staff and servers share the interface address (PAT), guests
+  leave from their own public address (pool overload), and a server is published with static PAT including a
+  port change (2222 to 22). The router is an authenticated NTP client of the ISP and a restricted NTP server
+  for the inside; all devices log to a syslog server with time-zone-aware timestamps.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Provider, NTP stratum 3"}
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Edge: NAT, DHCP, NTP, ROAS"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 USERS (DHCP)"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 30 GUEST (DHCP)"}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS / PT Server-PT", role: "Web, SSH, DNS, syslog 10.0.100.10"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "NAT outside; ISP routes 203.0.113.16/29 to R1"}
+  - {a: "R1:Gi0/1", b: "SW1:Gi0/0", note: "802.1Q trunk 10,30,99,100, native 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.30.0/24"}
+  - {a: "SW1:Gi0/3", b: "SRV1:eth0", subnet: "10.0.100.0/24"}

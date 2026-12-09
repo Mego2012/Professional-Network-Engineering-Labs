@@ -1,0 +1,42 @@
+id: ccna-lab-08-03-l2-failure-analysis
+title: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis
+track: ccna
+module: 08-stp-and-etherchannel
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.4 Configure and verify (Layer 2/Layer 3) EtherChannel (LACP)"
+  - "CCNA 200-301 v1.1: 2.5 Interpret basic operations of Rapid PVST+ Spanning Tree Protocol"
+  - "CCNA 200-301 v1.1: 2.5.a Root port, root bridge (primary/secondary), and other port names"
+  - "CCNA 200-301 v1.1: 2.5.b Port states and roles"
+  - "CCNA 200-301 v1.1: 2.5.c PortFast"
+  - "CCNA 200-301 v1.1: 2.5.d Root Guard, Loop Guard, BPDU Filter and BPDU Guard"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account); convergence timing is not realistic there"
+  - "6 nodes: exceeds the 5-node CML-Free limit - drop PC2 and ping DSW2 Vlan10 instead, or use CML Personal, GNS3 or EVE-NG"
+summary: >-
+  A dual-homed access design with an LACP distribution bundle looks healthy until failure drills are run.
+  The learner predicts, measures and explains root-bridge failure, EtherChannel member loss and STP
+  convergence, and fixes four latent faults (no secondary root, suspended member, legacy PVST+, missing PortFast).
+nodes:
+  - {name: DSW1, type: switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW1.cfg, role: "Root primary"}
+  - {name: DSW2, type: switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW2.cfg, role: "Root secondary"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access, dual-homed"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access, dual-homed"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 10.0.10.12"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 member, LACP active/active, trunk"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 member, LACP active/active, trunk"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "trunk, Root Guard on DSW1"}
+  - {a: "DSW1:Gi0/3", b: "ASW2:Gi0/0", note: "trunk, Root Guard on DSW1"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/1", note: "trunk, Root Guard on DSW2"}
+  - {a: "DSW2:Gi0/3", b: "ASW2:Gi0/1", note: "trunk, Root Guard on DSW2"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi1/0", b: "PC2:eth0", subnet: "10.0.10.0/24"}

@@ -159,6 +159,9 @@ that contains `labs/` (CCNA, CCNP, Windows Server, Veeam, Kaspersky, Firewalls, 
 | 2 | `intermediate` | Real-world configuration: more devices, integration with other services, operational tasks |
 | 3 | `advanced` | Enterprise-scale design, failure handling, or a multi-fault troubleshooting scenario |
 
+`level` is relative to the topic: lab 1 of an advanced CCNP topic can still have `difficulty: advanced`,
+because `difficulty` compares labs across the whole curriculum.
+
 The three labs must teach **different skills**. They are not variations of the same exercise.
 Adapt the progression to the subject. Veeam labs, for example, cover backup → recovery → troubleshooting/DR,
 and Kaspersky labs cover deployment → security management → incident/troubleshooting workflows.

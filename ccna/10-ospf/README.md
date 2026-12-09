@@ -31,7 +31,7 @@ After this module you will be able to:
 |---|---|
 | 3.1 Interpret the components of a routing table (protocol code, prefix, mask, next hop, AD, metric, gateway of last resort) | Key Concepts → Routing table entries |
 | 3.2 Determine how a router makes a forwarding decision by default (longest match, AD, routing protocol metric) | Key Concepts → Route selection |
-| 3.4 Configure and verify single area OSPFv2 | Whole module, Labs 10-01 and 10-02 |
+| 3.4 Configure and verify single area OSPFv2 | Whole module, Labs 10-01, 10-02 and 10-03 (troubleshooting) |
 | 3.4.a Neighbor adjacencies | Neighbor states, adjacency requirements |
 | 3.4.b Point-to-point | Network types, Lab 10-02 |
 | 3.4.c Broadcast (DR/BDR selection) | DR/BDR election, Lab 10-01 |
@@ -433,10 +433,11 @@ The static /25, because longest prefix match is evaluated before administrative 
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [Lab 10-01 — Single-area OSPFv2: DR/BDR, cost and default route](labs/ccna-lab-10-01-single-area-ospfv2/README.md) | Broadcast segment, priorities, router IDs, passive interfaces, ECMP and cost tuning, `default-information originate` | Intermediate |
-| [Lab 10-02 — OSPF point-to-point network type and OSPFv3](labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) | Interface-level OSPF, point-to-point network type, timers, dual-stack OSPFv2/OSPFv3 | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-10-01-single-area-ospfv2](labs/ccna-lab-10-01-single-area-ospfv2/README.md) | Fundamentals | Single-area OSPFv2 on a broadcast segment: priorities, router IDs, passive interfaces, ECMP and cost tuning, `default-information originate` | Intermediate |
+| [ccna-lab-10-02-ospf-p2p-and-ospfv3](labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) | Intermediate | Interface-level OSPF, point-to-point network type, timers, dual-stack OSPFv2/OSPFv3 | Intermediate |
+| [ccna-lab-10-03-ospf-troubleshooting](labs/ccna-lab-10-03-ospf-troubleshooting/README.md) | Advanced | Five-fault area 0 hunt: hello-timer and network-type mismatch, DR priority, reference bandwidth, missing default route | Advanced |
 
 Related: troubleshooting practice in [Module 16](../16-network-troubleshooting/README.md);
 advanced multi-area OSPF in [ENCOR 03 — OSPF Advanced](../../ccnp-enterprise/encor/03-ospf-advanced/README.md).

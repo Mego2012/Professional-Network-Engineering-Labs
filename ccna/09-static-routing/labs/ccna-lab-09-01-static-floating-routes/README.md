@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-09-01-static-floating-routes` |
 | Track / Module | CCNA — [09 Static Routing](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 (CML reference image; CML-Free uses IOL-XE), VPCS (free); or Packet Tracer 8.x (free). 5 nodes — fits CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 3.1, 3.2, 3.3 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -263,3 +265,10 @@ down on both routers. Configs: [R1.cfg](configs/final/R1.cfg) · [R2.cfg](config
 - Name your static routes (`name …`) — the running config becomes self-documenting.
 
 > **ملاحظة:** المسار العائم (Floating static) لا يدخل جدول التوجيه إلا عند حذف المسار الأساسي، والمسار الثابت لا يُحذف إلا إذا سقطت واجهته.
+
+## 14. Cleanup and Reset
+
+1. Bring back any interface you shut for the failover tests (`no shutdown` on R1/R2 Gi0/1).
+2. To keep the routers but remove the lab's routing: list the routes with `show running-config | include ^ip route|^ipv6 route` and negate each line with `no`.
+3. Full reset: `write erase` and `reload` without saving on R1, R2 and ISP; `clear ip` / `clear ipv6` on the VPCS hosts.
+4. GNS3: stop the nodes and delete the project, or rebuild it clean with `python3 tools/gns3_lab.py build ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes --replace --configs none`. CML: Stop → Wipe → Delete the lab.

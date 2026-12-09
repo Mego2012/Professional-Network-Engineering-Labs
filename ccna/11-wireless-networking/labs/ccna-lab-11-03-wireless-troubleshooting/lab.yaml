@@ -1,0 +1,51 @@
+id: ccna-lab-11-03-wireless-troubleshooting
+title: Wireless Troubleshooting - AP Join, VLAN Mapping, RADIUS/802.1X and Guest Isolation Faults
+track: ccna
+module: 11-wireless-networking
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.6 Compare Cisco wireless architectures and AP modes"
+  - "CCNA 200-301 v1.1: 2.7 Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, LAG)"
+  - "CCNA 200-301 v1.1: 2.9 Interpret the wireless LAN GUI configuration for client connectivity"
+  - "CCNA 200-301 v1.1: 4.6 Configure and verify DHCP client and relay"
+  - "CCNA 200-301 v1.1: 5.9 Describe wireless security protocols (WPA, WPA2, WPA3)"
+  - "CCNA 200-301 v1.1: 5.10 Configure and verify WLAN within the GUI using WPA2 PSK"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference platform images; GNS3/EVE-NG need legally obtained images) - CML-Free substitutes IOL-XE/IOL-L2"
+  - "WLC: Packet Tracer WLC-2504 (free with Packet Tracer 8.x)"
+  - "or WLC: Catalyst 9800-CL 17.x (download with a Cisco account; check current licensing/evaluation terms)"
+  - "Lightweight APs: Packet Tracer LAP-PT/3702i, or physical Cisco APs - APs cannot be emulated in GNS3/CML/EVE-NG"
+  - "Wireless client: Packet Tracer Laptop-PT with a wireless card, or a physical client"
+  - "RADIUS: Windows Server 2022 with NPS (180-day evaluation, free) or the Packet Tracer Server-PT AAA service"
+  - "10 nodes: exceeds the 5-node CML-Free limit; full end-to-end wireless test needs Packet Tracer or real APs"
+summary: >-
+  The campus from Lab 11-02 is moved to 802.1X for the corporate SSID and breaks in seven places: AP join
+  (wrong option 43, wrong native VLAN on a FlexConnect trunk, controller clock), wrong WLAN-to-VLAN mapping,
+  RADIUS reachability and client definition, and a guest ACL in the wrong order.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Central DHCP, WAN hub"}
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650-24PS (Packet Tracer, PoE)", config: configs/final/DSW1.cfg, role: "HQ L3 switch"}
+  - {name: WLC1, type: wlc, image: "WLC-2504 (Packet Tracer) / 9800-CL 17.x", role: "WLC, mgmt 10.0.99.10"}
+  - {name: AP1, type: access-point, image: "LAP 3702i (Packet Tracer) / Catalyst 9100 AP", role: "Floor 1, local mode"}
+  - {name: AP2, type: access-point, image: "LAP 3702i (Packet Tracer) / Catalyst 9100 AP", role: "Floor 2, local mode"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/BR1-R1.cfg, role: "Branch router"}
+  - {name: BR1-SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 3560-24PS (Packet Tracer, PoE)", config: configs/final/BR1-SW1.cfg, role: "Branch switch"}
+  - {name: AP3, type: access-point, image: "LAP 3702i (Packet Tracer) / Catalyst 9100 AP", role: "Branch, FlexConnect"}
+  - {name: SRV-RAD01, type: server, image: "Windows Server 2022 NPS + DNS / PT Server-PT (AAA)", role: "RADIUS 10.0.100.10"}
+  - {name: LAPTOP1, type: workstation, image: "PT Laptop with wireless card / Windows client", role: "Wireless client"}
+links:
+  - {a: "R1:Gi0/0", b: "DSW1:Gi0/0", subnet: "10.255.0.0/30", note: "Routed port on DSW1"}
+  - {a: "R1:Gi0/1", b: "BR1-R1:Gi0/1", subnet: "10.255.1.0/30", note: "WAN"}
+  - {a: "WLC1:port1", b: "DSW1:Gi0/1", note: "Po1 static LAG member, trunk 10,11,30,99"}
+  - {a: "WLC1:port2", b: "DSW1:Gi0/2", note: "Po1 static LAG member, trunk 10,11,30,99"}
+  - {a: "AP1:Gi0", b: "DSW1:Gi1/0", subnet: "10.0.99.0/24", note: "Access VLAN 99, PoE"}
+  - {a: "AP2:Gi0", b: "DSW1:Gi1/1", subnet: "10.0.99.0/24", note: "Access VLAN 99, PoE"}
+  - {a: "BR1-R1:Gi0/0", b: "BR1-SW1:Gi0/0", note: "802.1Q trunk 10,99, native 999"}
+  - {a: "AP3:Gi0", b: "BR1-SW1:Gi0/1", note: "FlexConnect trunk, native 99, allowed 10,99"}
+  - {a: "SRV-RAD01:eth0", b: "DSW1:Gi0/3", subnet: "10.0.100.0/24", note: "Access VLAN 100"}
+  - {a: "LAPTOP1:wlan0", b: "AP1:radio", note: "802.11 association to CORP (802.1X) / GUEST"}

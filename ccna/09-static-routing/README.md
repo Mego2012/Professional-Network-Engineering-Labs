@@ -24,7 +24,7 @@ next-hop versus exit-interface routes.
 |---|---|
 | 3.1 Interpret the components of routing table (protocol code, prefix, mask, next hop, AD, metric, gateway of last resort) | Key Concepts — Reading the routing table |
 | 3.2 Determine how a router makes a forwarding decision by default (longest prefix match, AD, routing protocol metric) | Key Concepts — Forwarding decision |
-| 3.3 Configure and verify IPv4 and IPv6 static routing (default route, network route, host route, floating static) | Configuration Reference; Lab 09-01 |
+| 3.3 Configure and verify IPv4 and IPv6 static routing (default route, network route, host route, floating static) | Configuration Reference; Labs 09-01, 09-02 and 09-03 |
 
 > Dynamic routing with OSPF follows in [Module 10](../10-ospf/README.md). Confirm the
 > v2.0 objectives (live 2027-02-03) on Cisco's exam page.
@@ -276,9 +276,11 @@ A local route: the router's own interface address as a /32 (IPv4) or /128 (IPv6)
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-09-01-static-floating-routes](labs/ccna-lab-09-01-static-floating-routes/README.md) | IPv4/IPv6 network, default, host and floating static routes with a primary and backup WAN path | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-09-01-static-floating-routes](labs/ccna-lab-09-01-static-floating-routes/README.md) | Fundamentals | IPv4/IPv6 network, default, host and floating static routes with a primary and backup WAN path | Intermediate |
+| [ccna-lab-09-02-multisite-summary-routes](labs/ccna-lab-09-02-multisite-summary-routes/README.md) | Intermediate | Hub-and-spoke company: per-site summary routes, default routes, Null0 discard routes and an ISP aggregate (IPv4/IPv6) | Intermediate |
+| [ccna-lab-09-03-static-failover-troubleshooting](labs/ccna-lab-09-03-static-failover-troubleshooting/README.md) | Advanced | Five next-hop and failover faults; floating statics behind a carrier switch fixed with IP SLA tracking | Advanced |
 
 Previous: [08 — STP and EtherChannel](../08-stp-and-etherchannel/README.md) · Next: [10 — OSPF](../10-ospf/README.md)
 

@@ -26,11 +26,11 @@ and [Module 12 — IP Services](../12-ip-services-dhcp-dns-nat-ntp/README.md) (D
 | Blueprint (CCNA 200-301 v1.1) | Covered in |
 |---|---|
 | 1.11 Describe wireless principles (nonoverlapping Wi-Fi channels, SSID, RF, encryption) | RF fundamentals, 802.11 standards |
-| 2.6 Compare Cisco wireless architectures and AP modes | Architectures, AP modes |
-| 2.7 Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, LAG) | Wired connectivity, Lab 11-01 |
+| 2.6 Compare Cisco wireless architectures and AP modes | Architectures, AP modes; Lab 11-02 (FlexConnect) |
+| 2.7 Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, LAG) | Wired connectivity, Lab 11-01; Lab 11-02 (LAG) |
 | 2.8 Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, cloud managed) | WLC management |
-| 2.9 Interpret the wireless LAN GUI configuration for client connectivity (WLAN creation, security settings, QoS profiles, advanced settings) | WLC GUI walkthrough, Lab 11-01 |
-| 5.9 Describe wireless security protocols (WPA, WPA2, WPA3) | Wireless security |
+| 2.9 Interpret the wireless LAN GUI configuration for client connectivity (WLAN creation, security settings, QoS profiles, advanced settings) | WLC GUI walkthrough, Labs 11-01, 11-02, 11-03 |
+| 5.9 Describe wireless security protocols (WPA, WPA2, WPA3) | Wireless security; Lab 11-03 (802.1X troubleshooting) |
 | 5.10 Configure and verify WLAN within the GUI using WPA2 PSK | Lab 11-01 |
 
 ## Key Concepts
@@ -374,9 +374,11 @@ The SSID is the network name shared across APs in an ESS; the BSSID is the MAC a
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [Lab 11-01 — WLC-based WLAN with WPA2/WPA3-PSK and an enterprise SSID](labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) | Switch/router side for a WLC + lightweight APs, DHCP option 43, WLAN creation in the WLC GUI | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-11-01-wlc-wlan-wpa2-wpa3](labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) | Fundamentals | Switch/router side for a WLC + lightweight APs, DHCP option 43, WLAN creation in the WLC GUI (PSK, 802.1X, guest) | Intermediate |
+| [ccna-lab-11-02-campus-wlc-integration](labs/ccna-lab-11-02-campus-wlc-integration/README.md) | Intermediate | Routed campus integration: static LAG to the WLC, DHCP relay/proxy, per-floor AP groups, two-layer guest isolation, FlexConnect branch AP | Intermediate |
+| [ccna-lab-11-03-wireless-troubleshooting](labs/ccna-lab-11-03-wireless-troubleshooting/README.md) | Advanced | Seven-fault hunt: AP join (option 43, native VLAN, controller clock), WLAN-to-VLAN mapping, RADIUS reachability/client, guest ACL order | Advanced |
 
 Advanced wireless design is covered in [ENCOR 13 — Enterprise Wireless](../../ccnp-enterprise/encor/13-enterprise-wireless/README.md)
 (note: wireless was removed from ENCOR v1.2 and is kept there as supplementary content).

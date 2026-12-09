@@ -26,7 +26,7 @@ Guard) and how to build LACP, PAgP and static EtherChannels.
 |---|---|
 | 2.4 Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | Key Concepts — EtherChannel; [Lab 08-02](labs/ccna-lab-08-02-lacp-etherchannel/README.md) |
 | 2.5.a Root port, root bridge (primary/secondary) and other port names | Key Concepts — STP election; [Lab 08-01](labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) |
-| 2.5.b Port states and roles | Key Concepts — RSTP |
+| 2.5.b Port states and roles | Key Concepts — RSTP; [Lab 08-03](labs/ccna-lab-08-03-l2-failure-analysis/README.md) (failure drills) |
 | 2.5.c PortFast | Key Concepts — Edge protection |
 | 2.5.d Root Guard, Loop Guard, BPDU Filter and BPDU Guard | Key Concepts — Edge protection |
 
@@ -336,10 +336,11 @@ A unidirectional link or software failure that stops BPDUs from arriving on a ro
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-08-01-rapid-pvst-tuning](labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) | Rapid PVST+, per-VLAN root primary/secondary, port roles, PortFast, BPDU Guard, Root Guard | Intermediate |
-| [ccna-lab-08-02-lacp-etherchannel](labs/ccna-lab-08-02-lacp-etherchannel/README.md) | LACP Layer 2 trunk EtherChannel and Layer 3 EtherChannel; PAgP/static comparison and mismatch faults | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-08-01-rapid-pvst-tuning](labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) | Fundamentals | Rapid PVST+, per-VLAN root primary/secondary, port roles, PortFast, BPDU Guard, Root Guard | Intermediate |
+| [ccna-lab-08-02-lacp-etherchannel](labs/ccna-lab-08-02-lacp-etherchannel/README.md) | Intermediate | LACP Layer 2 trunk EtherChannel and Layer 3 EtherChannel; PAgP/static comparison and mismatch faults | Intermediate |
+| [ccna-lab-08-03-l2-failure-analysis](labs/ccna-lab-08-03-l2-failure-analysis/README.md) | Advanced | Failure drills on a dual-homed design (root failure, bundle member loss, convergence timing) and four latent faults | Advanced |
 
 Previous: [07 — Inter-VLAN Routing](../07-inter-vlan-routing/README.md) · Next: [09 — Static Routing](../09-static-routing/README.md)
 

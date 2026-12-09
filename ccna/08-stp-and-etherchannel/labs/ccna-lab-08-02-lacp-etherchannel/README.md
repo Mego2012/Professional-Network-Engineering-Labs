@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-08-02-lacp-etherchannel` |
 | Track / Module | CCNA — [08 STP and EtherChannel](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSvL2 15.2 (CML reference image; CML-Free uses IOL-L2), VPCS (free); or Packet Tracer 8.x (free). 5 nodes — fits CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 2.4, 2.5 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -255,3 +257,10 @@ switches hash on source/destination IP. Configs: [DSW1.cfg](configs/final/DSW1.c
 - One flow never exceeds one member's bandwidth; choose a load-balance hash that suits the traffic.
 
 > **ملاحظة:** في LACP يجب أن يكون أحد الطرفين على الأقل Active؛ إذا كان الطرفان Passive لن تتكون القناة أبداً.
+
+## 14. Cleanup and Reset
+
+1. Remove the bundles if the switches are reused: `no interface Port-channel1` (and Po2, Po3, Po10), then `default interface range GigabitEthernet0/0 - 3` / `GigabitEthernet1/0 - 1` on the members, which also removes their `channel-group` lines.
+2. Remove the Layer 3 pieces on DSW1/DSW2: the loopback host routes, `no interface Loopback0` and, if the switch returns to Layer 2 only, `no ip routing`.
+3. Full reset: on each switch `write erase`, `delete flash:vlan.dat`, `reload` without saving; `clear ip` on the VPCS hosts.
+4. GNS3: delete the project or rebuild it clean with `python3 tools/gns3_lab.py build ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel --replace`. CML: Stop → Wipe → Delete the lab.

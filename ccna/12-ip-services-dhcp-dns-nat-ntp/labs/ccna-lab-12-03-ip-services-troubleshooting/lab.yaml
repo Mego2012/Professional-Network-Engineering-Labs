@@ -1,0 +1,37 @@
+id: ccna-lab-12-03-ip-services-troubleshooting
+title: IP Services Fault Hunt - DHCP Relay, NAT ACL, DNS Option and NTP Authentication
+track: ccna
+module: 12-ip-services-dhcp-dns-nat-ntp
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.1 Configure and verify inside source NAT using static and pools"
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP operating in a client and server mode"
+  - "CCNA 200-301 v1.1: 4.3 Explain the role of DHCP and DNS within the network"
+  - "CCNA 200-301 v1.1: 4.6 Configure and verify DHCP client and relay"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for Client OS (Windows, Mac OS, Linux)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Linux server for SRV1 (Ubuntu Server LTS or an Alpine/dnsmasq container, free) providing DNS and HTTP"
+  - "VPCS (free, bundled with GNS3) or an Alpine Linux node (CML) as the DHCP client"
+  - "Alternative: Cisco Packet Tracer 8.x (free; ntp access-group support is limited - treat Fault 6 as a paper exercise there)"
+  - "5 nodes: fits CML-Free"
+summary: >-
+  The Lab 12-01 network after a year of changes: seven faults across DHCP (relay on the wrong interface,
+  an exclusion that swallows the pool, a wrong DNS option), NAT (missing inside interface, wrong ACL) and NTP
+  (an access group that blocks the upstream server, an untrusted key). The learner restores every service.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Edge: DHCP server, NAT, NTP"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "User gateway, DHCP relay, NTP client"}
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Provider, NTP master stratum 3"}
+  - {name: SRV1, type: server, image: "Linux (nginx + dnsmasq) / PT Server", role: "Web + DNS 10.0.100.10"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "DHCP client in 10.0.10.0/24"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/29", note: "NAT outside"}
+  - {a: "R1:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24", note: "NAT inside"}
+  - {a: "R1:Gi0/2", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "NAT inside"}
+  - {a: "R2:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "ip helper-address 10.255.12.1"}

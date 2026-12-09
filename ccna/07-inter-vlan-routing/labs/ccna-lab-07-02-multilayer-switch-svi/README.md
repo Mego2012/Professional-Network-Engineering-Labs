@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-07-02-multilayer-switch-svi` |
 | Track / Module | CCNA — [07 Inter-VLAN Routing](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 75 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference images; CML-Free uses IOL/IOL-L2), VPCS (free); or Packet Tracer 8.x (free). 6 nodes — omit PRN1 to fit CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 2.1.c, 1.1.b, 3.3 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -245,3 +247,10 @@ Layer 2 access switch managed in VLAN 99. Configs: [DSW1.cfg](configs/final/DSW1
 - Compared with ROAS, traffic between VLANs never leaves DSW1, so the uplink only carries north-south traffic.
 
 > **ملاحظة:** الـ SVI لا تعمل (up/up) إلا إذا كان في الـ VLAN منفذ واحد نشط على الأقل، سواء Access أو Trunk يسمح بها.
+
+## 14. Cleanup and Reset
+
+1. Remove routing from DSW1 if the switch is reused as Layer 2 only: `no ip route 0.0.0.0 0.0.0.0 10.255.0.1`, `no ipv6 route ::/0 GigabitEthernet0/0 fe80::1`, `no interface Vlan10` / `Vlan40`, `default interface GigabitEthernet0/0`, `no ip routing`, `no ipv6 unicast-routing`.
+2. On R1 remove the summary return routes: `no ip route 10.0.0.0 255.255.0.0 10.255.0.2` and `no ipv6 route 2001:db8::/48 GigabitEthernet0/0 fe80::2`.
+3. Full reset: on every device `write erase`, on the switches also `delete flash:vlan.dat`, then `reload` without saving. Clear the hosts with `clear ip` / `clear ipv6` (VPCS).
+4. GNS3: stop the nodes and delete the project in the GUI, or rebuild clean with `python3 tools/gns3_lab.py build ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi --replace`. CML: Stop → Wipe → Delete the lab.

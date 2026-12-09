@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-10-01-single-area-ospfv2` |
 | Track / Module | CCNA — [10 OSPF](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference images; CML-Free uses IOL/IOL-L2), VPCS (free); or Packet Tracer 8.x (free). 7 nodes — drop the PCs to fit CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 3.1, 3.2, 3.4.a–d |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -293,3 +295,10 @@ Complete configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cfg) ·
   static default is withdrawn — this is usually what you want.
 
 > **ملاحظة:** انتخاب الـ DR لا يتم بشكل استباقي؛ الراوتر ذو الأولوية الأعلى لا يأخذ الدور إلا إذا سقط الـ DR الحالي أو أُعيد تشغيل عملية OSPF.
+
+## 14. Cleanup and Reset
+
+1. Undo any fault you introduced (priorities, costs, passive interfaces) or simply reload the final configs.
+2. To reuse the routers without OSPF: `no router ospf 1` and remove interface-level commands (`no ip ospf priority`, `no ip ospf cost`, `no ip ospf network`); on R1 also `no ip route 0.0.0.0 0.0.0.0 203.0.113.1`.
+3. Full reset: `write erase` and `reload` without saving on R1, R2, R3, ISP and SW1 (SW1 also `delete flash:vlan.dat`); `clear ip` on the PCs.
+4. GNS3: stop the nodes and delete the project, or rebuild it clean with `python3 tools/gns3_lab.py build ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2 --replace`. CML: Stop → Wipe → Delete the lab.

@@ -1,0 +1,37 @@
+id: ccna-lab-09-03-static-failover-troubleshooting
+title: Static Routing Troubleshooting - Next-Hop Faults and Floating-Static Failover Failure
+track: ccna
+module: 09-static-routing
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+  - "CCNA 200-301 v1.1: 3.3 Configure and verify IPv4 and IPv6 static routing (floating static)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) for the carrier switch - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Packet Tracer 8.x (free) runs the routing faults, but IP SLA support there is limited - use an emulator for Fault 4"
+  - "5 nodes: fits CML-Free"
+summary: >-
+  A branch with a primary carrier-Ethernet path and a direct backup link has five static-routing faults:
+  an exit-interface-only route without proxy ARP, a backup route with the wrong AD (ECMP), a mistyped
+  IPv6 recursive next hop, a wrong link-local next hop, and floating statics that never fail over because the
+  failure is behind a switch. The fix adds IP SLA object tracking.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Branch router"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "HQ router"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Simulated carrier Ethernet"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Branch host 10.1.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "HQ host 10.0.10.12"}
+links:
+  - {a: "R1:Gi0/1", b: "SW1:Gi0/0", subnet: "10.255.1.0/30, 2001:db8:ffff:1::/64", note: "Primary path, carrier VLAN 100"}
+  - {a: "SW1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30, 2001:db8:ffff:1::/64", note: "Primary path, carrier VLAN 100"}
+  - {a: "R1:Gi0/2", b: "R2:Gi0/2", subnet: "10.255.2.0/30, 2001:db8:ffff:2::/64", note: "Backup link (floating AD 10)"}
+  - {a: "R1:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64"}
+  - {a: "R2:Gi0/0", b: "PC2:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}

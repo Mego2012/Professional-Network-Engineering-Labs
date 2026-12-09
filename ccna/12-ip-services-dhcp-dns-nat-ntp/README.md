@@ -26,10 +26,11 @@ Prerequisites: [Module 09 — Static Routing](../09-static-routing/README.md). R
 
 | Blueprint (CCNA 200-301 v1.1) | Covered in |
 |---|---|
-| 4.1 Configure and verify inside source NAT using static and pools | NAT, Lab 12-01 |
-| 4.2 Configure and verify NTP operating in a client and server mode | NTP, Lab 12-01 |
+| 4.1 Configure and verify inside source NAT using static and pools | NAT, Labs 12-01, 12-02, 12-03 |
+| 4.2 Configure and verify NTP operating in a client and server mode | NTP, Labs 12-01, 12-02, 12-03 |
 | 4.3 Explain the role of DHCP and DNS within the network | DHCP, DNS |
-| 4.6 Configure and verify DHCP client and relay | DHCP, Lab 12-01 |
+| 4.6 Configure and verify DHCP client and relay | DHCP, Labs 12-01 and 12-03 |
+| 4.5 Describe the use of syslog features including facilities and levels | [Module 15](../15-device-management/README.md) (primary); Lab 12-02 applies syslog with NTP-synchronised timestamps |
 | 1.10 Verify IP parameters for Client OS (Windows, Mac OS, Linux) | Host verification commands |
 
 SNMP (4.4), syslog (4.5), SSH (4.8) and TFTP/FTP (4.9) are in [Module 15](../15-device-management/README.md);
@@ -338,9 +339,11 @@ It sends the Offer/Ack as a unicast to the giaddr (relay interface on the client
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [Lab 12-01 — DHCP server and relay, DNS, static NAT + PAT, authenticated NTP](labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) | Complete Internet-edge service stack on two routers | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-12-01-dhcp-dns-nat-ntp](labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) | Fundamentals | DHCP server and relay, DNS, static NAT + PAT, authenticated NTP: a complete Internet-edge service stack on two routers | Intermediate |
+| [ccna-lab-12-02-multi-subnet-nat-ntp-syslog](labs/ccna-lab-12-02-multi-subnet-nat-ntp-syslog/README.md) | Intermediate | Per-subnet PAT (interface and pool), static PAT port forwarding on a routed public block, NTP hierarchy with access groups, syslog with time-zone timestamps | Intermediate |
+| [ccna-lab-12-03-ip-services-troubleshooting](labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) | Advanced | Seven-fault hunt: DHCP relay interface and exclusions, DNS option, NAT inside/ACL, NTP access group and trusted key | Advanced |
 
 Windows-based DHCP/DNS servers: [Windows Server — DNS](../../windows-server/03-network-services/01-dns-server/README.md),
 [DHCP and IPAM](../../windows-server/03-network-services/02-dhcp-and-ipam/README.md).

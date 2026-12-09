@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-10-02-ospf-p2p-and-ospfv3` |
 | Track / Module | CCNA — [10 OSPF](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 75 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 (CML reference image; CML-Free uses IOL-XE), VPCS (free); or Packet Tracer 8.x (free). 6 nodes — drop one PC to fit CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 3.4.a, 3.4.b, 3.4.d; OSPFv3 is supplementary |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -232,3 +234,10 @@ are set manually and the reference bandwidth is 10 Gbps. Complete configs:
 - OSPFv2 and OSPFv3 are independent: passive interfaces, costs and timers must be configured in each.
 
 > **ملاحظة:** في الوصلات التي تربط راوترين فقط، استخدام `ip ospf network point-to-point` يلغي انتخاب DR/BDR ويسرّع تكوين العلاقة.
+
+## 14. Cleanup and Reset
+
+1. Restore any timer or network-type change made for the troubleshooting scenarios (`no ip ospf hello-interval`, `no ip ospf dead-interval`, `ip ospf network point-to-point`).
+2. To remove the routing configuration: `no router ospf 1` and `no ipv6 router ospf 1`, then remove any interface-level `ip ospf 1 area 0` / `ipv6 ospf 1 area 0` lines that remain (check with `show running-config | include ospf`).
+3. Full reset: `write erase` and `reload` without saving on R1–R3; `clear ip` / `clear ipv6` on the PCs.
+4. GNS3: stop the nodes and delete the project, or rebuild it clean with `python3 tools/gns3_lab.py build ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3 --replace`. CML: Stop → Wipe → Delete the lab.

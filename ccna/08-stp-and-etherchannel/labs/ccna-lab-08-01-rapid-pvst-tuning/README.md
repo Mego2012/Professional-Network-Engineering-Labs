@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-08-01-rapid-pvst-tuning` |
 | Track / Module | CCNA — [08 STP and EtherChannel](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSvL2 15.2 (CML reference image; CML-Free uses IOL-L2), VPCS (free); or Packet Tracer 8.x (free). 5 nodes — fits CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 2.5.a, 2.5.b, 2.5.c, 2.5.d |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -263,3 +265,10 @@ recovery; DSW1/DSW2 run Root Guard on their downlinks. Configs:
 - RSTP's alternate port gives sub-second failover — legacy 802.1D needs 30–50 s.
 
 > **ملاحظة:** الأمر `root primary` ماكرو يُحسب مرة واحدة؛ إذا ظهر لاحقاً Switch بأولوية أقل فسيصبح هو الجذر، لذا يفضل ضبط الأولوية صراحة.
+
+## 14. Cleanup and Reset
+
+1. Remove ROGUE-SW if you added it for Fault A, and recover any err-disabled port: `shutdown` / `no shutdown` on ASW1 Gi1/x (or `show interfaces status err-disabled` first).
+2. To return to the PVST+ starting point, re-apply `configs/initial/` — or remove the tuning by hand: `spanning-tree mode pvst`, `no spanning-tree vlan 10,20,99 priority` on DSW1/DSW2, `no spanning-tree guard root` on the DSW downlinks, `no spanning-tree portfast default` and `no spanning-tree portfast bpduguard default` on ASW1.
+3. Full reset: on each switch `write erase`, `delete flash:vlan.dat`, `reload` without saving; `clear ip` on the VPCS hosts.
+4. GNS3: delete the project, or rebuild it from the initial state with `python3 tools/gns3_lab.py build ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning --replace --start --push-configs --configs initial`. CML: Stop → Wipe → Delete the lab.

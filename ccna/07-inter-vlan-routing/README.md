@@ -23,7 +23,7 @@ SVI "autostate" rules.
 
 | Blueprint item (CCNA 200-301 v1.1) | Covered in |
 |---|---|
-| 2.1.c Configure and verify VLANs — InterVLAN connectivity | Whole module; Labs 07-01 and 07-02 |
+| 2.1.c Configure and verify VLANs — InterVLAN connectivity | Whole module; Labs 07-01, 07-02 and 07-03 |
 | 2.2 Trunk ports, 802.1Q, native VLAN (router side) | Key Concepts — ROAS |
 | 1.1.b Layer 2 and Layer 3 switches | Key Concepts — Multilayer switching |
 | 3.1 / 3.2 Routing table components and forwarding decision | Verification Commands |
@@ -287,10 +287,11 @@ The default SDM template does not allocate resources for routing. Use `sdm prefe
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-07-01-router-on-a-stick](labs/ccna-lab-07-01-router-on-a-stick/README.md) | Extend Lab 06-01 with a router-on-a-stick: 802.1Q subinterfaces, native VLAN subinterface, dual stack | Beginner |
-| [ccna-lab-07-02-multilayer-switch-svi](labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | Multilayer switch with `ip routing`, SVIs, routed uplink and default routes | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-07-01-router-on-a-stick](labs/ccna-lab-07-01-router-on-a-stick/README.md) | Fundamentals | Extend Lab 06-01 with a router-on-a-stick: 802.1Q subinterfaces, native VLAN subinterface, dual stack | Beginner |
+| [ccna-lab-07-02-multilayer-switch-svi](labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | Intermediate | Multilayer switch with `ip routing`, SVIs, routed uplink and default routes | Intermediate |
+| [ccna-lab-07-03-inter-vlan-fault-hunt](labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) | Advanced | Five-fault hunt across a ROAS building and an SVI building with DHCP relay (tags, trunks, helper, return route, pool options) | Advanced |
 
 Previous: [06 — VLANs and Trunking](../06-vlans-and-trunking/README.md) · Next: [08 — STP and EtherChannel](../08-stp-and-etherchannel/README.md)
 

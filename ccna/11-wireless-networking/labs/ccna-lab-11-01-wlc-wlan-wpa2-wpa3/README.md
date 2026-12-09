@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-11-01-wlc-wlan-wpa2-wpa3` |
 | Track / Module | CCNA — [11 Wireless Networking](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Packet Tracer (WLC-2504 + LAP 3702i), EVE-NG / CML (Catalyst 9800-CL + physical or virtual APs) |
+| Requirements | IOSv 15.9 + IOSvL2 15.2 (CML reference images; CML-Free uses IOL/IOL-L2); WLC-2504 + LAPs in Packet Tracer 8.x (free) or 9800-CL + physical APs; Windows Server 2022 NPS (evaluation) or PT AAA |
 | Exam mapping | CCNA 200-301 v1.1 — 1.11, 2.6, 2.7, 2.9, 5.9, 5.10 |
 | Validation status | Static review — router/switch configs checked by `tools/lint_configs.py`; WLC steps are a documented GUI/CLI procedure, not executed on an emulator |
 
@@ -307,3 +309,10 @@ blocking). Configs: [R1](configs/final/R1.cfg) · [SW1](configs/final/SW1.cfg).
 - Never commit PSKs or RADIUS secrets — they live in the controller and the secrets vault only.
 
 > **ملاحظة:** الـ AP في وضع Local يوصل بمنفذ Access لأن حركة العملاء تمر داخل نفق CAPWAP إلى الـ WLC، أما الـ WLC نفسه فيوصل بمنفذ Trunk.
+
+## 14. Cleanup and Reset
+
+1. **WLC1:** delete WLANs 1–3, the RADIUS server entry and the dynamic interfaces `users`, `guest`, `printers` (or `clear config` + `reset system` on AireOS for a factory reset; in Packet Tracer delete the WLC).
+2. **SRV-RAD01:** remove the RADIUS client WLC1 and the wireless network policy, or revert the VM to its pre-lab checkpoint; delete test user accounts.
+3. **R1 / SW1:** `clear ip dhcp binding *` to release AP and client leases; for a full reset `write erase`, `delete flash:vlan.dat` on SW1, and `reload` without saving.
+4. **Emulator:** delete the GNS3 project or rebuild it with `python3 tools/gns3_lab.py build ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3 --replace`; in CML Stop → Wipe → Delete. Keep any `.pkt` file outside the repository.

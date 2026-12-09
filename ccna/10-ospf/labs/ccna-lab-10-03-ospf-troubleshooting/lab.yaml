@@ -1,0 +1,45 @@
+id: ccna-lab-10-03-ospf-troubleshooting
+title: OSPFv2 Area 0 Troubleshooting - Neighbours, DR/BDR, Cost and Default Route
+track: ccna
+module: 10-ospf
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.4 Configure and verify single area OSPFv2"
+  - "CCNA 200-301 v1.1: 3.4.a Neighbor adjacencies"
+  - "CCNA 200-301 v1.1: 3.4.b Point-to-point"
+  - "CCNA 200-301 v1.1: 3.4.c Broadcast (DR/BDR selection)"
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) for SW1 - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account)"
+  - "8 nodes: exceeds the 5-node CML-Free limit - use CML Personal/Enterprise, GNS3 or EVE-NG"
+summary: >-
+  A four-router OSPF area 0 with a shared DR segment, point-to-point links and an Internet edge has five
+  faults: wrong DR priority, hello-timer mismatch, network-type mismatch, inconsistent reference bandwidth
+  and a default route that is never originated. The learner restores the intended DR/BDR, ECMP and O*E2 default.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider"}
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "ASBR, DR"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "BDR, LAN 10.0.20.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "DROTHER"}
+  - {name: R4, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R4.cfg, role: "Dual-homed, LAN 10.0.40.0/24"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Shared segment VLAN 123"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "10.0.20.10"}
+  - {name: PC4, type: workstation, image: "VPCS / PT PC", role: "10.0.40.10"}
+links:
+  - {a: "ISP:Gi0/0", b: "R1:Gi0/1", subnet: "203.0.113.0/30"}
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.123.0/24", note: "OSPF broadcast segment"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.123.0/24", note: "OSPF broadcast segment"}
+  - {a: "R3:Gi0/0", b: "SW1:Gi0/2", subnet: "10.0.123.0/24", note: "OSPF broadcast segment"}
+  - {a: "R2:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.24.0/30", note: "OSPF point-to-point"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30", note: "OSPF point-to-point"}
+  - {a: "R2:Gi0/2", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+  - {a: "R4:Gi0/2", b: "PC4:eth0", subnet: "10.0.40.0/24"}

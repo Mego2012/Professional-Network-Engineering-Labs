@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-12-01-dhcp-dns-nat-ntp` |
 | Track / Module | CCNA — [12 IP Services](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 (CML reference image; CML-Free uses IOL-XE), Linux server and VPCS (free); or Packet Tracer 8.x (free). 5 nodes — fits CML-Free |
 | Exam mapping | CCNA 200-301 v1.1 — 4.1, 4.2, 4.3, 4.6 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -257,3 +259,10 @@ the NTP chain ISP (stratum 3) → R1 (4) → R2 (5). Configs: [R1](configs/final
 - NTP authentication requires the key, the trusted-key and `ntp authenticate`; a device serves time only after it is synchronized itself.
 
 > **ملاحظة:** الأمر `ip helper-address` يوضع على واجهة البوابة التي تستقبل بث العميل، وليس على واجهة الخادم.
+
+## 14. Cleanup and Reset
+
+1. Release dynamic state on R1: `clear ip nat translation *` and `clear ip dhcp binding *`; on PC1 `clear ip`.
+2. To reuse the routers, remove the services: `no ip nat inside source static 10.0.100.10 203.0.113.5`, `no ip nat inside source list NAT-INSIDE interface GigabitEthernet0/0 overload`, `no ip dhcp pool USERS`, the `ntp` lines (`no ntp server 203.0.113.1`, `no ntp authenticate`, `no ntp authentication-key 1`) and `no ip helper-address 10.255.12.1` on R2 Gi0/1.
+3. Full reset: `write erase` and `reload` without saving on R1, R2 and ISP; revert SRV1 to its snapshot (or remove the DNS records and nginx site you added).
+4. GNS3: delete the project or rebuild it clean with `python3 tools/gns3_lab.py build ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp --replace`. CML: Stop → Wipe → Delete the lab.
