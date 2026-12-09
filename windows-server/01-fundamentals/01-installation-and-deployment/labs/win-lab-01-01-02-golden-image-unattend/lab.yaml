@@ -1,0 +1,57 @@
+id: win-lab-01-01-02-golden-image-unattend
+title: Golden Image, Unattended Server Core Rollout and Fan-out Role Deployment
+track: windows-server
+module: 01-fundamentals/01-installation-and-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Manage Windows Servers and workloads in a hybrid environment - deploy and manage Windows Server, Windows Admin Center (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740: Install Windows Servers in host and compute environments - create and manage deployment images (retired 2021-01-31)"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation ISO (180-day evaluation from the Microsoft Evaluation Center); Windows Server 2022 evaluation also works"
+  - "Hyper-V host (Windows 11 Pro/Enterprise or Windows Server) for the scripted VHDX build; VMware Workstation or GNS3 QEMU templates work with manual disk steps"
+  - "Windows ADK Windows System Image Manager (optional, free) to validate the answer file against the image catalog"
+  - "Windows Admin Center (free download from Microsoft)"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images (bring-your-own QEMU images only)"
+summary: >-
+  Generalize a Server Core reference VM with sysprep, build three servers (SRV02-SRV04) from differencing disks with
+  per-node unattend.xml and SetupComplete.cmd, then roll out roles to all of them in parallel from MGMT01 and
+  manage them as a group in Windows Admin Center.
+nodes:
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience (from win-lab-01-01) with Windows Admin Center"
+    os: "Windows Server 2025"
+    role: "Management host, fan-out source - 10.0.100.40"
+    config: scripts/Invoke-LabRoleRollout.ps1
+  - name: SRV02
+    type: server
+    image: "Windows Server 2025 Server Core - differencing disk of the generalized golden VHDX"
+    os: "Windows Server 2025"
+    role: "Web node - 10.0.100.21"
+    config: scripts/New-LabUnattendFile.ps1
+  - name: SRV03
+    type: server
+    image: "Windows Server 2025 Server Core - differencing disk of the generalized golden VHDX"
+    os: "Windows Server 2025"
+    role: "File node - 10.0.100.22"
+    config: scripts/New-LabVMFromGoldenImage.ps1
+  - name: SRV04
+    type: server
+    image: "Windows Server 2025 Server Core - differencing disk of the generalized golden VHDX"
+    os: "Windows Server 2025"
+    role: "Utility node - 10.0.100.23"
+    config: scripts/SetupComplete.cmd
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV03:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV04:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

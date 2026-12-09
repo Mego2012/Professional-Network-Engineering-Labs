@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-01-01-server-core-deployment` |
 | Track / Module | Windows Server — [01-01 Installation and Deployment](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 90 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), Hyper-V/VMware/VirtualBox or GNS3 Windows templates, Windows Admin Center (free); not CML-Free compatible |
 | Exam mapping | AZ-802 — deploy and manage Windows Server; legacy 70-740 — install Windows Servers |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -255,3 +257,40 @@ Manager and Windows Admin Center. Scripts:
 - Check evaluation expiry early — converting a DC from evaluation is not supported.
 
 > **ملاحظة:** الخطأ الأكثر شيوعاً في المختبرات هو ترك ملف الشبكة على Public، مما يجعل WinRM يقبل الاتصالات من الشبكة المحلية فقط.
+
+## 14. Cleanup and Reset
+
+Later labs in this module (and Lab 01-02) reuse SRV01 and MGMT01. Before cleaning up, take a checkpoint
+named `01-01-baseline` on both VMs if you want to continue without rebuilding.
+
+**Option A — revert checkpoints (fastest).** If you checkpointed the freshly installed VMs before Task 2:
+
+```powershell
+# Hyper-V host, elevated
+Get-VMSnapshot -VMName SRV01, MGMT01 | Format-Table VMName, Name, CreationTime
+Restore-VMSnapshot -VMName SRV01 -Name 'post-install' -Confirm:$false
+Restore-VMSnapshot -VMName MGMT01 -Name 'post-install' -Confirm:$false
+```
+
+**Option B — remove what the lab created, keep the VMs.**
+
+```powershell
+# From MGMT01
+Uninstall-WindowsFeature -ComputerName SRV01 -Credential $cred -Name DNS, Windows-Server-Backup, NET-Framework-Core -WhatIf
+Uninstall-WindowsFeature -ComputerName SRV01 -Credential $cred -Name DNS, Windows-Server-Backup, NET-Framework-Core -Restart
+Clear-Item WSMan:\localhost\Client\TrustedHosts -Force
+# Windows Admin Center: Settings > Apps > Installed apps > Windows Admin Center > Uninstall
+```
+
+**Option C — tear down the whole lab (Hyper-V host).**
+
+```powershell
+Stop-VM -Name SRV01, MGMT01 -TurnOff -Force
+Remove-VM -Name SRV01, MGMT01 -Force          # then delete the VHDX files from the VM folder
+Remove-NetNat -Name LAB-NAT -Confirm:$false
+Remove-VMSwitch -Name LAB-SW -Force
+```
+
+In GNS3, stop all nodes and delete the project (rebuild it later with
+`python3 tools/gns3_lab.py build <lab-dir>` or `tools/gns3_launcher.py`); linked-clone disks are discarded with the project. Evaluation media keeps counting down while VMs
+exist — rebuild rather than re-arm when the 180 days run out.

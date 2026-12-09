@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-04-06-wsus-and-backup` |
 | Track / Module | Windows Server — [04-06 Backup and WSUS](../../README.md) |
+| Level | Fundamentals (lab.yaml `level: fundamentals`) — first WSUS deployment with GPO targeting and a first Windows Server Backup policy |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes (+ WSUS sync time) |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (free), Windows 11 Enterprise evaluation (free); Internet access for WSUS sync; not CML-Free compatible |
 | Exam mapping | Modern: AZ-802 manage updates and backup/recovery — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Maintain server installations" |
 | Scope | Modern — Windows Server 2022/2025 (WSUS: deprecated Sept 2024, still supported) |
 | Validation status | Static review — scripts not executed |
@@ -213,3 +215,13 @@ Snapshot ID: {3f2a9c4e-6b1d-4c8a-9e57-1a2b3c4d5e6f}
 - A backup is only proven by a restore — test file and system state recovery regularly.
 
 > **ملاحظة:** إعلان Microsoft في سبتمبر 2024 يعني أن WSUS لن يحصل على ميزات جديدة، لكنه ما زال يعمل ومدعوماً؛ خطط للانتقال إلى Azure Update Manager.
+
+## 14. Cleanup and Reset
+
+The intermediate lab [04-06-02](../win-lab-04-06-02-wsus-rings-and-reporting/README.md) reuses this WSUS server and its first synchronization (which takes a long time) — take a checkpoint `WSUS-Synced` of SRV-WSUS01 before resetting.
+
+1. **Fastest — revert checkpoints** (VMs off): `Restore-VMCheckpoint -VMName DC01, SRV-WSUS01, SRV-CLN01, CL01 -Name Baseline -Confirm:$false`.
+2. **GPOs (DC01):** `Remove-GPO -Name WSUS-Servers; Remove-GPO -Name WSUS-Workstations` (removes the links too). On every client run `gpupdate /force`; the policy keys under `HKLM:\Software\Policies\Microsoft\Windows\WindowsUpdate` disappear when the GPO no longer applies — if they remain, delete them and restart the *wuauserv* service.
+3. **WSUS (SRV-WSUS01):** remove the approval rule and groups from the console (*Options → Automatic Approvals*, *Computers*), or uninstall the role: `Uninstall-WindowsFeature UpdateServices, UpdateServices-WidDB, UpdateServices-Services -IncludeManagementTools`, restart, then delete `D:\WSUS` and the WID database files in `C:\Windows\WID\Data\SUSDB*.?df`.
+4. **Backup (DC01):** remove the schedule with `Remove-WBPolicy -All -Force` (or `wbadmin disable backup -quiet`), delete old versions with `wbadmin delete backup -backupTarget:E: -keepVersions:0 -quiet` if you want the space back, and delete `C:\Restore` and the test file `hosts.bak`.
+5. Remove the host NAT only if no other lab uses it: `Remove-NetNat -Name LabNat -Confirm:$false`.

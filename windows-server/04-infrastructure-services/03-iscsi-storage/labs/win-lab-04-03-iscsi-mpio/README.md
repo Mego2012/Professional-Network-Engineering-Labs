@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-04-03-iscsi-mpio` |
 | Track / Module | Windows Server — [04-03 iSCSI Storage](../../README.md) |
+| Level | Intermediate (lab.yaml `level: intermediate`) — two-path MPIO, CHAP and cluster LUNs on top of the basics in [04-03-02](../win-lab-04-03-02-iscsi-target-basics/README.md) |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (free, 180 days); Hyper-V/VMware/VirtualBox host; in-box iSCSI Target and MPIO; not CML-Free compatible |
 | Exam mapping | Modern: AZ-802 manage storage (block storage, MPIO) — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement server storage" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |
@@ -212,3 +214,30 @@ InitiatorPortalAddress TargetNodeAddress                                        
 - The Windows target is excellent for labs and small clusters; production clusters usually use a SAN or Storage Spaces Direct.
 
 > **ملاحظة:** إذا ظهر نفس الـ LUN كقرصين فلا تجعل القرص الثاني Online أبداً — فعّل MPIO أولاً.
+
+## 14. Cleanup and Reset
+
+Keep the final state if you continue with [Lab 04-03-03](../win-lab-04-03-03-iscsi-path-troubleshooting/README.md) or the cluster labs in [04-05](../../../05-failover-clustering/README.md); they start from it. To reset this lab:
+
+1. **Fastest — revert checkpoints.** If you took a `Baseline` checkpoint before Task 1 (recommended), on the lab host run
+   `Get-VM DC01, SRV-ISCSI01, SRV-CLN01, SRV-CLN02 -ErrorAction SilentlyContinue | Stop-VM -TurnOff -Force` and then
+   `Restore-VMCheckpoint -VMName SRV-ISCSI01, SRV-CLN01, SRV-CLN02 -Name Baseline -Confirm:$false`.
+2. **Manual removal — initiator(s) first** (SRV-CLN01, SRV-CLN02):
+
+   ```powershell
+   Get-IscsiSession | Where-Object IsPersistent | Unregister-IscsiSession      # remove persistent logins (stores the CHAP secret)
+   Get-IscsiTarget | Where-Object IsConnected | Disconnect-IscsiTarget -Confirm:$false
+   Get-IscsiTargetPortal | Remove-IscsiTargetPortal -Confirm:$false
+   Disable-MSDSMAutomaticClaim -BusType iSCSI                               # optional: return MPIO to defaults
+   ```
+
+3. **Target** (SRV-ISCSI01):
+
+   ```powershell
+   Remove-IscsiServerTarget -TargetName cluster-target
+   Remove-IscsiVirtualDisk -Path E:\iSCSI\Data1.vhdx, E:\iSCSI\Witness.vhdx   # removes the objects, not the files
+   Remove-Item E:\iSCSI\Data1.vhdx, E:\iSCSI\Witness.vhdx -Confirm
+   Set-IscsiTargetServerSetting -IP 10.0.100.50 -Enable $true                  # restore the default listener
+   ```
+
+4. Optional: remove the role and feature (`Uninstall-WindowsFeature FS-iSCSITarget-Server`, `Uninstall-WindowsFeature Multipath-IO`, reboot) and the extra storage vNICs on the host (`Remove-VMNetworkAdapter -VMName SRV-CLN01 -Name iSCSI-A, iSCSI-B`).

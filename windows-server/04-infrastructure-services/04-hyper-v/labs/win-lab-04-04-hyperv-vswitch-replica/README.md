@@ -223,3 +223,11 @@ VM-WEB01 Running 00:42:18
 - Always run a test failover after enabling replication; an untested replica is an assumption.
 
 > **ملاحظة:** في البيئة المتداخلة (nested) يجب تفعيل MAC spoofing على بطاقة الخادم الافتراضي، وإلا فلن تعمل شبكة الأجهزة الداخلية.
+
+## 14. Cleanup and Reset
+
+1. **Stop replication first** so neither host keeps retrying: on HV01 and HV02 `Remove-VMReplication -VMName VM-WEB01` (run on both sides; the replica VM on HV02 stays registered — delete it with `Remove-VM -Name VM-WEB01 -ComputerName HV02 -Force` and remove its files from `D:\Replica`).
+2. **Remove the guest:** `Stop-VM VM-WEB01 -TurnOff -Force; Get-VMSnapshot VM-WEB01 | Remove-VMSnapshot; Remove-VM VM-WEB01 -Force` and delete `D:\VMs\VM-WEB01`.
+3. **Host settings (HV01, HV02):** `Disable-VMMigration`; `Get-VMMigrationNetwork | Remove-VMMigrationNetwork`; `Set-VMReplicationServer -ReplicationEnabled $false`; disable the *Hyper-V Replica HTTP Listener (TCP-In)* rule; clear `msDS-AllowedToDelegateTo` on the HV01/HV02 computer objects (`Set-ADComputer HV01 -Clear msDS-AllowedToDelegateTo`).
+4. **Fastest reset:** on LABHOST revert HV01, HV02 and DC01 to the checkpoint taken after OS installation and domain join: `Restore-VMCheckpoint -VMName HV01, HV02, DC01 -Name Baseline -Confirm:$false` (VMs must be off).
+5. **Remove the nested hosts completely** (on LABHOST): `Remove-VM HV01, HV02 -Force`, delete their VHDX files, and remove the private switch if no other lab uses it (`Remove-VMSwitch LAB-TRUNK -Force`).

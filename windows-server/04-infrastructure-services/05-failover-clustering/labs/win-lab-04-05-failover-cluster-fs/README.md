@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-04-05-failover-cluster-fs` |
 | Track / Module | Windows Server — [04-05 Failover Clustering](../../README.md) |
+| Level | Fundamentals (lab.yaml `level: fundamentals`) — build a validated two-node cluster and its first role from a clean start |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (free), Windows 11 Enterprise evaluation (free); iSCSI LUNs from lab 04-03; not CML-Free compatible |
 | Exam mapping | Modern: AZ-802 implement and manage high availability (failover clustering) — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement failover clustering" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |
@@ -193,3 +195,22 @@ node may have stopped. This could also be due to the node having lost communicat
 - CAU turns patching into a routine operation; schedule it after WSUS approvals.
 
 > **ملاحظة:** الأمر `Start-ClusterNode -FixQuorum` للطوارئ فقط؛ استخدامه على جزأين من العنقود في نفس الوقت يسبب split brain.
+
+## 14. Cleanup and Reset
+
+The intermediate and advanced labs of this module ([04-05-02](../win-lab-04-05-02-cluster-hyperv-csv/README.md), [04-05-03](../win-lab-04-05-03-cluster-failure-recovery/README.md)) start from this lab's final state; take a checkpoint `Cluster-Built` of all VMs before resetting.
+
+1. **Fastest — revert checkpoints** on the lab host (VMs off): `Restore-VMCheckpoint -VMName DC01, SRV-ISCSI01, SRV-CLN01, SRV-CLN02, CL01 -Name Baseline -Confirm:$false`. Because the cluster's computer objects live in AD, revert DC01 too or remove them manually (step 4).
+2. **Remove CAU:** `Remove-CauClusterRole -ClusterName CLU01 -Force`.
+3. **Destroy the cluster** (from a node, after copying any data you need off F:):
+
+   ```powershell
+   Remove-ClusterGroup -Name FS-CLU01 -RemoveResources -Force
+   Remove-Cluster -Cluster CLU01 -CleanupAD -Force          # removes the cluster and disables/deletes the CNO
+   Get-ClusterNode -ErrorAction SilentlyContinue             # should fail on both nodes
+   Clear-ClusterNode -Name SRV-CLN02 -Force                  # only if a node still reports cluster membership
+   ```
+
+4. **AD and DNS:** on DC01 delete the computer objects `CLU01` and `FS-CLU01` from `OU=Clusters` if they remain, and their A records (`Remove-DnsServerResourceRecord -ZoneName corp.example.com -Name FS-CLU01 -RRType A -Force`). Remove the CNO's *Create Computer objects* ACE from the OU.
+5. **Storage:** the iSCSI disks keep the cluster data. To reuse them, bring them online on one node and run `Clear-Disk -Number <n> -RemoveData -Confirm:$false`, or reset the target as described in [Lab 04-03 section 14](../../../03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md#14-cleanup-and-reset).
+6. Optional: `Uninstall-WindowsFeature Failover-Clustering, FS-FileServer -IncludeManagementTools` on both nodes and restart.
