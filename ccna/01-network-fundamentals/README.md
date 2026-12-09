@@ -418,9 +418,11 @@ Multiple independent routing tables on one device. Interfaces in different VRFs 
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-01-01-small-office-network](labs/ccna-lab-01-01-small-office-network/README.md) | Build a router + switch + PC office network, basic hardening, SSH, CDP and LLDP verification | Beginner |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-01-01-small-office-network](labs/ccna-lab-01-01-small-office-network/README.md) | 1 Fundamentals | Build a router + switch + PC office network, basic hardening, SSH, CDP and LLDP verification | Beginner |
+| [ccna-lab-01-02-branch-two-subnets-dns](labs/ccna-lab-01-02-branch-two-subnets-dns/README.md) | 2 Intermediate | Branch with staff and server subnets, cross-subnet switch management, local DNS host table, NTP and a verifiable documentation pack | Intermediate |
+| [ccna-lab-01-03-office-fault-diagnosis](labs/ccna-lab-01-03-office-fault-diagnosis/README.md) | 3 Advanced | Diagnose an office that does not match its documentation: wrong uplink port, wrong gateway mask, duplicate IP, unreachable default-route next hop | Advanced |
 
 Next module: [02 — OSI and TCP/IP Models](../02-osi-and-tcpip-models/README.md).
 

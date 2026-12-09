@@ -1,0 +1,44 @@
+id: ccna-lab-13-02-mgmt-plane-dmz-acls
+title: "Edge, DMZ and management-plane protection with extended and time-based ACLs"
+track: ccna
+module: 13-access-control-lists
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.6 Configure and verify access control lists"
+  - "CCNA 200-301 v1.1: 4.1 Configure and verify inside source NAT using static and pools"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+  - "CCNA 200-301 v1.1: 5.1 Define key security concepts (threats, mitigation techniques)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and ISP (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 server for SRV-DMZ with nginx, openssh-server and chrony (free)"
+  - "Alpine or Ubuntu Linux for PC1 and PC-ADMIN with curl, openssh-client, bind-tools/dnsutils (free)"
+  - "5 nodes: fits the CML-Free node limit"
+  - "Packet Tracer 8.x (free): partial - time-range and some ACL logging behave differently, see section 3"
+summary: >-
+  An edge router publishes one DMZ web server with static NAT, filters the Internet uplink with an
+  anti-spoofing and infrastructure ACL, contains the DMZ so it can never open sessions inward, allows
+  SSH into the DMZ only during a time-based maintenance window and locks down its own management plane.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Edge router: NAT, EDGE-IN, TO-DMZ, DMZ-IN, VTY-MGMT, NTP server"
+  - name: ISP
+    type: isp
+    image: "IOSv 15.9"
+    config: configs/final/ISP.cfg
+    role: "Simulated Internet 198.51.100.0/24 and spoofed source 10.0.10.99"
+  - {name: SRV-DMZ, type: server, image: "Ubuntu 22.04 (nginx, openssh-server, chrony)", role: "Public web server 10.0.150.10 (global 203.0.113.10)"}
+  - {name: PC1, type: workstation, image: "Alpine Linux (curl, openssh-client, bind-tools)", role: "Inside user 10.0.10.10"}
+  - {name: PC-ADMIN, type: workstation, image: "Alpine Linux (curl, openssh-client)", role: "Network admin 10.0.99.10"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/28"}
+  - {a: "R1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:Gi0/2", b: "SRV-DMZ:eth0", subnet: "10.0.150.0/24"}
+  - {a: "R1:Gi0/3", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24"}

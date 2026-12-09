@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-17-01-restconf-python-ansible` |
 | Track / Module | CCNA — [17 Automation and Programmability](../../README.md) |
+| Level | 2 Intermediate — live device APIs: RESTCONF CRUD with Python and Ansible |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Catalyst 8000V or CSR1000v + Ubuntu VM) |
+| Requirements | Catalyst 8000V 17.x, Ubuntu VM with Python/Ansible (free), VPCS; 3 nodes, fits CML-Free node limit but needs an IOS XE image with RESTCONF — see section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 6.5, 6.6, 6.7; prepares for v2.0 hands-on Ansible |
 | Validation status | Static review — router config checked by `tools/lint_configs.py`, Python checked with `ruff`, YAML with `yamllint`; not executed against a device |
 
@@ -37,6 +39,8 @@ re-run reports "no change" unless someone drifted from the standard.
 
 > Packet Tracer does not implement RESTCONF or Ansible connectivity; use CML, EVE-NG or GNS3.
 > Cisco DevNet always-on IOS-XE sandboxes can also be used — adapt the host and credentials.
+
+> **Requirements and licensing:** Catalyst 8000V (or CSR1000v) is a Cisco CML reference platform image and is downloadable with a Cisco account for GNS3/EVE-NG; it needs 4 GB RAM. The 3 nodes fit the CML-Free node limit, but tools/cml_lab.py --profile free substitutes IOL-XE, which does not provide the RESTCONF/HTTPS API used here - keep an IOS XE image or use a free Cisco DevNet always-on IOS XE sandbox. Ubuntu, Python, requests, ansible-core and the cisco.ios collection are free.
 
 ## 4. Topology
 
@@ -268,3 +272,30 @@ the Ansible playbooks gather facts and enforce an idempotent baseline. Files:
 - CCNA v2.0 expects you to *use* these tools; running and modifying the playbooks here is good preparation.
 
 > **ملاحظة:** لا تضع كلمات المرور داخل السكربتات أو ملفات الـ Inventory؛ استخدم متغيرات البيئة أو Ansible Vault.
+
+## 14. Cleanup and Reset
+
+1. **Remove the objects the scripts and playbooks created:**
+
+   ```bash
+   python3 scripts/restconf_loopback.py delete --number 100
+   ```
+
+   On R1 remove what `ansible/config.yml` pushed (or let a rollback do it — see Lab 15-02):
+
+   ```text
+   no ntp server 10.0.99.100
+   no logging host 10.0.99.100
+   no banner login
+   interface GigabitEthernet2
+    no description
+   ```
+
+2. **Disable the APIs** if the router is reused for a non-automation lab: `no restconf`, `no netconf-yang`,
+   `no ip http secure-server`, then `write memory`.
+3. **Full reset:** `write erase` and `reload` without saving (the Catalyst 8000V keeps its installed packages).
+4. **Automation host:** `unset RESTCONF_USER RESTCONF_PASSWORD IOS_USER IOS_PASSWORD`, delete any exported router certificate
+   used for `RESTCONF_VERIFY`, and remove the virtual environment (`rm -rf .venv`) and Ansible collections installed only for
+   this lab (`ansible-galaxy collection list` to find them under `~/.ansible/collections`).
+5. **Emulator project:** stop, wipe and delete the CML lab, or delete the GNS3/EVE-NG project (GNS3: GUI or the **Delete**
+   button of `python3 tools/gns3_launcher.py`).

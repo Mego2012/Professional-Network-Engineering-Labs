@@ -341,9 +341,11 @@ Layer 3 already works, so move up (divide-and-conquer): test Layer 4 with `telne
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-02-01-encapsulation-analysis](labs/ccna-lab-02-01-encapsulation-analysis/README.md) | Trace ARP, MAC rewrite, TTL and TCP across a routed path and map every observation to an OSI layer | Beginner |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-02-01-encapsulation-analysis](labs/ccna-lab-02-01-encapsulation-analysis/README.md) | 1 Fundamentals | Trace ARP, MAC rewrite, TTL and TCP across a routed path and map every observation to an OSI layer | Beginner |
+| [ccna-lab-02-02-transport-ports-mtu](labs/ccna-lab-02-02-transport-ports-mtu/README.md) | 2 Intermediate | TCP vs UDP toward open/closed/filtered ports, well-known and ephemeral ports, proxy ARP, ICMP types, path MTU discovery and MSS clamping with captures | Intermediate |
+| [ccna-lab-02-03-layered-path-isolation](labs/ccna-lab-02-03-layered-path-isolation/README.md) | 3 Advanced | Isolate five coexisting faults on Layers 1, 2, 3, 4 and 7 along a client-to-server path with a bottom-up method | Advanced |
 
 Previous: [01 — Network Fundamentals](../01-network-fundamentals/README.md) · Next: [03 — Ethernet and Switching](../03-ethernet-and-switching/README.md)
 

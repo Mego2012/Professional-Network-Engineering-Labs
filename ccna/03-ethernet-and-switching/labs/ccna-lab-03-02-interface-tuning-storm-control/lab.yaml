@@ -1,0 +1,35 @@
+id: ccna-lab-03-02-interface-tuning-storm-control
+title: Access-Port Standards, Storm Control and MAC Address Table Management
+track: ccna
+module: 03-ethernet-and-switching
+difficulty: intermediate
+estimated_time_minutes: 105
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.4 Identify interface and cable issues (collisions, errors, mismatch duplex and/or speed)"
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts (MAC learning and aging, frame switching, frame flooding, MAC address table)"
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs (access ports)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "VPCS (free, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node"
+  - "Debian/Ubuntu or Alpine Linux container (free) for SRV1, able to set its MAC address and generate broadcasts"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free runs 5 nodes, enough for this lab)
+    or Packet Tracer 8.x (free); a physical Catalyst is needed to see storm-control actually drop traffic
+summary: >-
+  Two switches get an operational access-port standard (descriptions, load interval, link-status logging, storm
+  control, PortFast/BPDU guard) and a managed MAC table (per-VLAN aging, static and drop entries, change notifications).
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch, desk ports"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Server switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Desk PC 192.168.40.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Desk PC 192.168.40.12"}
+  - {name: SRV1, type: server, image: "Linux container (Alpine/Ubuntu) / PT Server-PT", role: "Server 192.168.40.10, MAC 52:54:00:00:40:10"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", note: "802.1Q trunk, VLAN 40 only"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.40.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "192.168.40.0/24"}
+  - {a: "SW2:Gi0/1", b: "SRV1:eth0", subnet: "192.168.40.0/24"}

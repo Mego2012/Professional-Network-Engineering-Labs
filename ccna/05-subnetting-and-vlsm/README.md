@@ -304,9 +304,11 @@ The /22 spans 10.0.8.0–10.0.11.255, so the last usable host is 10.0.11.254.
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-05-01-vlsm-design](labs/ccna-lab-05-01-vlsm-design/README.md) | Design a VLSM plan from host requirements (full worked solution) and implement it on a hub-and-spoke WAN | Intermediate |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-05-01-vlsm-design](labs/ccna-lab-05-01-vlsm-design/README.md) | 1 Fundamentals | Design a VLSM plan from host requirements (full worked solution) and implement it on a hub-and-spoke WAN | Intermediate |
+| [ccna-lab-05-02-route-summarization](labs/ccna-lab-05-02-route-summarization/README.md) | 2 Intermediate | Summarize branch LANs into /22 routes, handle a moved /24 by longest match, stop summary loops with Null0 and announce one /20 supernet to the ISP | Intermediate |
+| [ccna-lab-05-03-readdressing-overlap](labs/ccna-lab-05-03-readdressing-overlap/README.md) | 3 Advanced | Re-address a merged company with overlapping and exhausted subnets inside 10.40.0.0/21 using a staged, secondary-address migration | Advanced |
 
 Previous: [04 — IPv4 and IPv6 Addressing](../04-ipv4-and-ipv6-addressing/README.md) · Next: [06 — VLANs and Trunking](../06-vlans-and-trunking/README.md)
 

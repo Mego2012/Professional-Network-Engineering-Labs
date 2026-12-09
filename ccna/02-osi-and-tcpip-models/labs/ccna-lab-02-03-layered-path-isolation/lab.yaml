@@ -1,0 +1,39 @@
+id: ccna-lab-02-03-layered-path-isolation
+title: End-to-End Path Failure Isolation, Layer by Layer
+track: ccna
+module: 02-osi-and-tcpip-models
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.5 Compare TCP to UDP"
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+  - "CCNA 200-301 v1.1: 4.3 Explain the role of DNS within the network"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "Debian/Ubuntu Linux containers (free) with curl, dnsutils (dig), traceroute, tcpdump and python3"
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (6 nodes, above the
+    CML-Free limit of 5) or Packet Tracer 8.x (free, with PT Server-PT HTTP/DNS services instead of Linux)
+summary: >-
+  "The intranet site is down" — five independent faults on Layers 1, 2, 3, 4 and 7 along a client-to-server path must be
+  isolated with a bottom-up method, captures and per-layer evidence, then documented in an incident report.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Client gateway and DNS server"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Server gateway with SRV1-IN filter"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Client LAN switch"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Server LAN switch"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container / PT PC", role: "Client 192.168.10.11"}
+  - {name: SRV1, type: server, image: "Debian/Ubuntu Linux container with python3 / PT Server-PT", role: "Web server 192.168.20.10"}
+links:
+  - {a: "PC1:eth0", b: "SW1:Gi0/1", subnet: "192.168.10.0/24"}
+  - {a: "SW1:Gi0/0", b: "R1:Gi0/0", subnet: "192.168.10.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.0.0/30"}
+  - {a: "R2:Gi0/0", b: "SW2:Gi0/0", subnet: "192.168.20.0/24"}
+  - {a: "SW2:Gi0/1", b: "SRV1:eth0", subnet: "192.168.20.0/24"}

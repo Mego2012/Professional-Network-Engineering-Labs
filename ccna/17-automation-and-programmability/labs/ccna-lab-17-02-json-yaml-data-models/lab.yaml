@@ -1,0 +1,38 @@
+id: ccna-lab-17-02-json-yaml-data-models
+title: "Data formats for automation: JSON, YAML and YANG-modelled interface data with Python (offline)"
+track: ccna
+module: 17-automation-and-programmability
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.7 Recognize components of JSON-encoded data"
+  - "CCNA 200-301 v1.1: 6.5 Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding)"
+  - "CCNA 200-301 v1.1: 6.1 Explain how automation impacts network management"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): data formats and Python basics for automation (confirm on the official exam page)"
+scope: exam
+platforms: [cml, gns3, eve-ng, vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Any computer or VM with Python 3.10+ and PyYAML (free) - no network device is needed for Tasks 1-6"
+  - "Optional live mode (Task 7): Cisco Catalyst 8000V 17.x with RESTCONF (CML reference platform image or Cisco account download) and the requests library (free); CML-Free's IOL-XE has no RESTCONF"
+  - "Optional: a free Cisco DevNet always-on IOS XE sandbox instead of a local router"
+  - "2 nodes: fits the CML-Free node limit"
+summary: >-
+  Offline introduction to automation data: read RESTCONF-style JSON (ietf-interfaces configuration and state) and a YAML
+  inventory with Python, navigate nested dictionaries and lists, join config with operational data, validate an inventory
+  and convert YAML to JSON. An optional live mode runs the same parser against an IOS XE router.
+nodes:
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 (or any OS) with Python 3.10+, PyYAML, requests"
+    os: "Ubuntu 22.04"
+    config: scripts/parse_interfaces.py
+    role: "Workstation running the scripts (10.0.99.100 in live mode)"
+  - name: R1
+    type: router
+    image: "Catalyst 8000V 17.9"
+    config: configs/final/R1.cfg
+    role: "Optional live RESTCONF source for Task 7"
+links:
+  - {a: "AUTO1:ens3", b: "R1:GigabitEthernet1", subnet: "10.0.99.0/24", note: "Only for the optional live mode"}

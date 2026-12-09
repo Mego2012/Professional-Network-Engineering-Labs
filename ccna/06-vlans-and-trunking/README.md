@@ -22,8 +22,8 @@ a two-switch, three-VLAN network with a hardened trunk.
 
 | Blueprint item (CCNA 200-301 v1.1) | Covered in |
 |---|---|
-| 2.1 Configure and verify VLANs (normal range) spanning multiple switches — access ports (data and voice), default VLAN, InterVLAN connectivity | Key Concepts; Lab 06-01; inter-VLAN routing in [Module 07](../07-inter-vlan-routing/README.md) |
-| 2.2 Configure and verify interswitch connectivity — trunk ports, 802.1Q, native VLAN | Key Concepts — 802.1Q; Lab 06-01 |
+| 2.1 Configure and verify VLANs (normal range) spanning multiple switches — access ports (data and voice), default VLAN, InterVLAN connectivity | Key Concepts; Labs 06-01, 06-02 (voice), 06-03; inter-VLAN routing in [Module 07](../07-inter-vlan-routing/README.md) |
+| 2.2 Configure and verify interswitch connectivity — trunk ports, 802.1Q, native VLAN | Key Concepts — 802.1Q; Labs 06-01, 06-03 |
 | 2.3 CDP/LLDP (used to verify trunks) | [Module 01](../01-network-fundamentals/README.md) |
 | 5.x Security — VLAN hopping mitigation (unused native VLAN, DTP off, black-hole VLAN) | Key Concepts — Trunk security |
 
@@ -328,11 +328,13 @@ Transparent mode (or `off` in VTPv3). It keeps a local VLAN database and (in VTP
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-06-01-vlans-trunking](labs/ccna-lab-06-01-vlans-trunking/README.md) | VLANs, access ports, hardened 802.1Q trunk, native VLAN 999, black-hole VLAN, SSH on management VLAN | Beginner |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-06-01-vlans-trunking](labs/ccna-lab-06-01-vlans-trunking/README.md) | 1 Fundamentals | VLANs, access ports, hardened 802.1Q trunk, native VLAN 999, black-hole VLAN, SSH on management VLAN | Beginner |
+| [ccna-lab-06-02-vtp-voice-management-vlan](labs/ccna-lab-06-02-vtp-voice-management-vlan/README.md) | 2 Intermediate | VTP server/client/transparent and the revision-overwrite risk, data + voice VLAN desk ports, SSH-only management VLAN with VTY ACL | Intermediate |
+| [ccna-lab-06-03-multi-switch-vlan-fault-hunt](labs/ccna-lab-06-03-multi-switch-vlan-fault-hunt/README.md) | 3 Advanced | Four-switch fault hunt: native mismatch, DTP auto/auto, allowed list, VLAN missing on a transit switch, wrong access VLAN | Advanced |
 
-The lab is continued in [Module 07](../07-inter-vlan-routing/README.md), where a router-on-a-stick adds inter-VLAN routing to the same VLANs.
+Lab 06-01 is continued in [Module 07](../07-inter-vlan-routing/README.md), where a router-on-a-stick adds inter-VLAN routing to the same VLANs.
 
 Previous: [05 — Subnetting and VLSM](../05-subnetting-and-vlsm/README.md) · Next: [07 — Inter-VLAN Routing](../07-inter-vlan-routing/README.md)
 

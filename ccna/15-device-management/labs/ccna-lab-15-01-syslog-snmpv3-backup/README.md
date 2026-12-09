@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-15-01-syslog-snmpv3-backup` |
 | Track / Module | CCNA — [15 Device Management](../../README.md) |
+| Level | 1 Fundamentals — management-plane baseline (time, logging, SNMP, discovery, backup) |
 | Difficulty | Intermediate |
 | Estimated time | 100 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9, IOSvL2 15.2, Ubuntu server (free); 4 nodes, fits CML-Free (IOL substitution) or Packet Tracer 8.x with limits — see section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 2.3, 4.2, 4.4, 4.5, 4.9 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -36,6 +38,8 @@ every change, and topology discovery on internal links only.
 
 > **Packet Tracer limits:** PT supports syslog, TFTP backup, CDP/LLDP and NTP, but SNMP in PT is
 > v2c only and `archive` is not available. Do the SNMPv3 and archive tasks on IOSv.
+
+> **Requirements and licensing:** IOSv and IOSvL2 are Cisco CML reference platform images (CML Personal/Enterprise; GNS3 and EVE-NG need a legally obtained copy). With 4 nodes the lab fits CML-Free, where IOL-XE/IOL-L2 replace them. Ubuntu with rsyslog, net-snmp, tftpd-hpa and OpenSSH is free. Packet Tracer 8.x is free with a Networking Academy account but limited as noted above.
 
 ## 4. Topology
 
@@ -275,3 +279,27 @@ configuration to TFTP on every save. Configs: [R1](configs/final/R1.cfg) ·
 - `copy` into the running-config merges; use `configure replace` for a clean rollback.
 
 > **ملاحظة:** مستخدمو SNMPv3 لا يظهرون في `show running-config`، لذلك وثّقهم واحتفظ بكلمات المرور في مخزن آمن.
+
+## 14. Cleanup and Reset
+
+1. **Stop sending data to SRV1** if the devices are reused (on R1, R2 and SW1):
+
+   ```text
+   no logging host 10.0.99.100
+   no snmp-server host 10.0.99.100 version 3 priv nmsuser
+   no snmp-server user nmsuser NMS-GROUP v3
+   no snmp-server group NMS-GROUP v3 priv
+   no snmp-server view NMS-VIEW iso included
+   no archive
+   ```
+
+   On R2 and SW1 also remove `ntp server 10.0.99.1 key 1`; on R1 remove `ntp master 4`. Then
+   `no ntp authenticate`, `no ntp trusted-key 1`, `no ntp authentication-key 1`.
+2. **Full reset:** `write erase` (and `delete flash:vlan.dat` on SW1), then `reload` without saving.
+3. **SRV1:** delete the archived configurations in the TFTP root (`sudo rm /srv/tftp/R1-config-* /srv/tftp/R2-config-* /srv/tftp/SW1-config-*`
+   — adjust to your tftpd root), remove the SCP backup directory and the lab entries from `/etc/rsyslog.d/` and
+   `/etc/snmp/snmptrapd.conf`, then restart `rsyslog` and `snmptrapd`. These files contain device configurations
+   and must not be kept outside the lab.
+4. **Emulator project:** delete the GNS3 project (GUI or the **Delete** button of `python3 tools/gns3_launcher.py`) or stop,
+   wipe and delete the CML lab. Rebuild with `python3 tools/gns3_lab.py build <lab-dir> --server <url> --start` to repeat.
+5. **Packet Tracer:** close without saving or reopen your pre-lab copy.

@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-01-01-small-office-network` |
 | Track / Module | CCNA — [01 Network Fundamentals](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 60 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.1, 1.10, 2.3, 2.8 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -44,6 +46,14 @@ provider uses it to document customer connections.
 > supports LLDP on recent releases (8.x); older releases only support CDP.
 > Packet Tracer accepts `enable secret` but may reject `algorithm-type scrypt`;
 > use plain `enable secret` there.
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331 (free with a Cisco Networking Academy account)
+> - Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960
+> - VPCS (free, open source, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -286,3 +296,18 @@ the hand-off; LLDP runs on all three Cisco devices. Complete configs:
 - Keep the baseline consistent on every device: hostname, `no ip domain-lookup`, `logging synchronous`, local user, SSH only, saved configuration.
 
 > **ملاحظة:** الأمر `no cdp enable` يوقف الإرسال والاستقبال لـ CDP على المنفذ فقط، بينما يبقى البروتوكول يعمل على بقية المنافذ.
+
+## 14. Cleanup and Reset
+
+1. Save anything you want to keep (`show running-config` output, your documentation worksheet).
+2. **Reset the devices to the lab starting point.** On R1, ISP and SW1 run `write erase` and `reload`
+   (answer `no` to *Save?*), then paste [configs/initial](configs/initial/) for the next attempt. The RSA
+   key pair created for SSH is not removed by `write erase`; remove it with
+   `crypto key zeroize rsa` (answer `yes`) if you want a truly clean device.
+3. **Reset the hosts.** In VPCS run `clear ip` and `save` (or simply restart the node); on Linux hosts
+   `sudo ip address flush dev eth0`.
+4. **Emulator project.** GNS3: delete the project from the GUI or the launcher
+   (`python3 tools/gns3_launcher.py`, *Delete*), or rebuild it in one step with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace --push-configs --configs initial`.
+   CML: stop, wipe and delete the lab (or re-import it with `python3 tools/cml_lab.py import`).
+   Packet Tracer: close the file without saving or reopen your saved starting `.pkt`.

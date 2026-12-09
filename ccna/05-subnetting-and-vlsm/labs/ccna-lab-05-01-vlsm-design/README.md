@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-05-01-vlsm-design` |
 | Track / Module | CCNA — [05 Subnetting and VLSM](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes (45 design + 75 build) |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.6 (3.3 preview) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -48,6 +50,14 @@ At least half of the block must remain free for a future data center.
 > `3/0`); map them to Gi0/0–Gi0/3 in the configs. On branch ISR 4331s use
 > `Gi0/0/0` (LAN) and `Gi0/0/1` (WAN). In a real LAN a switch sits between router
 > and hosts; a single PC per site is enough to test the boundaries.
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331 (free with a Cisco Networking Academy account)
+> - VPCS (free, open source, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Packet Tracer only: Router-PT with 4 x NM-1CGE for HQ-R1 (four Gigabit interfaces)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -287,3 +297,15 @@ static routes plus a /22 discard route. Configs:
 - A Null0 discard route for the aggregate is a cheap insurance policy against routing loops for unused space.
 
 > **ملاحظة:** في VLSM ابدأ دائماً بالشبكة الأكبر، وتأكد أن عنوان بداية كل شبكة هو مضاعف لحجم كتلتها.
+
+## 14. Cleanup and Reset
+
+1. **Keep your design worksheet** (the VLSM allocation table) — it is reused in Labs 05-02 and 05-03.
+2. **Reset the routers.** This lab has no `configs/initial`; the starting point is a blank router. On
+   HQ-R1, BR1-R1, BR2-R1 and BR3-R1 run `write erase` and `reload` (answer `no` to *Save?*). If you only
+   want to redo the design, remove the static routes (`no ip route ...`) and interface addresses
+   (`no ip address`) instead.
+3. **Reset the hosts.** VPCS: `clear ip` and restart the node.
+4. **Emulator project.** GNS3: delete the project (GUI or `python3 tools/gns3_launcher.py`) or rebuild it
+   with `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and
+   delete the lab. Packet Tracer: close without saving.

@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-14-01-l2-security-device-hardening` |
 | Track / Module | CCNA — [14 Network Security Fundamentals](../../README.md) |
+| Level | 1 Fundamentals — core Layer 2 protections and local device hardening |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9, IOSvL2 15.2, VPCS + Linux dnsmasq host (CML-Free substitutes IOL; 7 nodes exceed CML-Free) or free Packet Tracer 8.x — see section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 5.3, 5.4, 5.7, 5.8 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -44,6 +46,8 @@ attacker (ROGUE).
 > PC1/PC2 → `Fa0/1–2`, ROGUE → `Fa0/3`, PRINTER1 → `Fa0/4`, PC-ADMIN → `Fa0/5`. On the 2960,
 > omit `switchport trunk encapsulation dot1q`. `aaa local authentication attempts max-fail` and
 > `login quiet-mode access-class` are IOS 15 features that PT may not accept — skip them in PT.
+
+> **Requirements and licensing:** IOSv and IOSvL2 are Cisco CML reference platform images (CML Personal/Enterprise; GNS3 and EVE-NG need a legally obtained copy). CML-Free runs IOL-XE/IOL-L2 instead, but this lab has 7 nodes and exceeds its 5-node limit. VPCS and the Linux dnsmasq host are free. Packet Tracer 8.x is free with a Networking Academy account.
 
 ## 4. Topology
 
@@ -287,3 +291,30 @@ block-for with a management exception, exec timeouts and a legal banner. Configs
 - Configure the local user before `aaa new-model` — and test from a second session before you log out.
 
 > **ملاحظة:** الـ DAI يعتمد على جدول DHCP Snooping، لذلك الأجهزة ذات العناوين الثابتة تحتاج إلى ARP ACL حتى لا تُرفض رسائل ARP الخاصة بها.
+
+## 14. Cleanup and Reset
+
+1. **Restore err-disabled ports** first so nothing stays down after the attack tests: `show interfaces status err-disabled`,
+   then `shutdown` / `no shutdown` on each port (or wait for `errdisable recovery`).
+2. **Remove the lab's security objects on SW1** if the switch is reused for another lab:
+
+   ```text
+   no ip arp inspection vlan 10
+   no ip arp inspection filter STATIC-HOSTS vlan 10
+   no arp access-list STATIC-HOSTS
+   no ip dhcp snooping vlan 10
+   no ip dhcp snooping
+   interface range GigabitEthernet0/1 - 3
+    no switchport port-security
+    no switchport port-security mac-address sticky
+   ```
+
+   Clear the learned state with `clear port-security sticky` (where supported), `clear ip dhcp snooping binding *`
+   and `clear arp-cache` on R1.
+3. **Full reset:** on R1 and SW1 run `write erase`, and on SW1 also `delete flash:vlan.dat` (VTP transparent mode keeps
+   the VLANs in both files), then `reload` without saving.
+4. **Hosts:** stop `dnsmasq` on ROGUE (`sudo systemctl stop dnsmasq` or kill the foreground process) and release/renew
+   the VPCS leases (`clear ip`, `ip dhcp`).
+5. **Emulator project:** delete the GNS3 project (GUI or the **Delete** button of `python3 tools/gns3_launcher.py`) or stop,
+   wipe and delete the CML lab. Rebuild with `python3 tools/gns3_lab.py build <lab-dir> --server <url> --start` to repeat.
+6. **Packet Tracer:** close without saving or reopen your pre-lab copy.

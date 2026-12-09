@@ -1,0 +1,49 @@
+id: ccna-lab-16-03-tools-sla-ticketing
+title: "Troubleshooting toolkit: extended ping, traceroute, conditional debug, IP SLA and ticket documentation"
+track: ccna
+module: 16-network-troubleshooting
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default (longest match, administrative distance)"
+  - "CCNA 200-301 v1.1: 3.4 Configure and verify single area OSPFv2"
+  - "CCNA 200-301 v1.1: 4.5 Describe the use of syslog features including facilities and levels"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1, R2 and R3 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Alpine Linux for PC1 (traceroute, curl) and Ubuntu/Alpine for SRV1 (nginx, traceroute) - free"
+  - "Packet Tracer 8.x (free): partial - IP SLA support is limited and debug output differs; use it for Tickets 1-2 only"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Three help-desk tickets on an OSPF triangle (primary and backup path to a server): a LAN not advertised, traffic stuck
+  on the backup path because of a passive interface, and asymmetric return traffic caused by a leftover static route.
+  The learner uses extended ping, traceroute in both directions, conditional debug and IP SLA as evidence and closes
+  each ticket with a structured record.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Branch router, IP SLA probes"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "Server LAN gateway"
+  - name: R3
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R3.cfg
+    role: "Backup transit"
+  - {name: PC1, type: workstation, image: "Alpine Linux (traceroute, curl)", role: "User 10.0.10.10"}
+  - {name: SRV1, type: server, image: "Ubuntu/Alpine Linux (nginx)", role: "Server 10.0.100.10"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "Primary path, OSPF cost 1"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/0", subnet: "10.255.13.0/30", note: "Backup path, OSPF cost 10"}
+  - {a: "R3:Gi0/1", b: "R2:Gi0/2", subnet: "10.255.23.0/30", note: "Backup path, OSPF cost 10"}
+  - {a: "R1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R2:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24"}

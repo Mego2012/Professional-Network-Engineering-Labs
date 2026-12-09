@@ -1,0 +1,46 @@
+id: ccna-lab-14-03-l2-attack-incident-response
+title: "Layer 2 security incident: detect, collect evidence and contain a rogue DHCP server and ARP spoofing"
+track: ccna
+module: 14-network-security-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.1 Define key security concepts (threats, vulnerabilities, exploits, mitigation techniques)"
+  - "CCNA 200-301 v1.1: 5.7 Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, port security)"
+  - "CCNA 200-301 v1.1: 4.6 Configure and verify DHCP client and relay"
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2; SPAN on virtual switches varies (fallback: link capture)"
+  - "Ubuntu 22.04/24.04 for ATTACKER with dnsmasq and dsniff (arpspoof) - free; use only inside the isolated lab"
+  - "Ubuntu 22.04/24.04 for ANALYST with tcpdump/tshark (free); Wireshark on the emulator host (free)"
+  - "Alpine or Ubuntu Linux for PC1 (free)"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Users in VLAN 10 receive a wrong gateway and their traffic is intercepted. Starting from the as-found switch
+  configuration, the learner triages the incident, captures and preserves evidence (show output saved to flash with
+  hashes, SPAN capture), contains the attacker port, hardens SW1 with correctly scoped DHCP snooping, DAI and port
+  security, recovers the clients and writes a post-incident report.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Gateway and legitimate DHCP server for VLAN 10"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch (initial = as-found, final = post-incident)"
+  - {name: PC1, type: workstation, image: "Alpine/Ubuntu Linux (DHCP client)", role: "Victim user in VLAN 10"}
+  - {name: ATTACKER, type: server, image: "Ubuntu 22.04 (dnsmasq, dsniff)", role: "Rogue DHCP server and ARP spoofer 10.0.10.254"}
+  - {name: ANALYST, type: server, image: "Ubuntu 22.04 (tcpdump, tshark)", role: "SPAN destination, evidence capture"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99, native 999; trusted for snooping and DAI"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "ATTACKER:eth0", subnet: "10.0.10.0/24", note: "Meeting-room port, quarantined in the final config"}
+  - {a: "SW1:Gi0/3", b: "ANALYST:eth0", note: "SPAN destination"}

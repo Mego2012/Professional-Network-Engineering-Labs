@@ -296,9 +296,11 @@ Multicast: it starts with `01:00:5E`, and the least-significant bit of the first
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-03-01-mac-learning-port-security](labs/ccna-lab-03-01-mac-learning-port-security/README.md) | MAC learning and aging, static MACs, interface counters, speed/duplex, port security and errdisable recovery | Beginner |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-03-01-mac-learning-port-security](labs/ccna-lab-03-01-mac-learning-port-security/README.md) | 1 Fundamentals | MAC learning and aging, static MACs, interface counters, speed/duplex, port security and errdisable recovery | Beginner |
+| [ccna-lab-03-02-interface-tuning-storm-control](labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) | 2 Intermediate | Access-port standard (descriptions, load interval, logging, PortFast/BPDU guard), storm control, per-VLAN aging, static/drop MAC entries and change notifications | Intermediate |
+| [ccna-lab-03-03-errdisable-mac-flapping](labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) | 3 Advanced | Incident handling: stale sticky MAC violation, desk-hub loop tripping BPDU guard, MAC flapping from a cloned VM, per-cause err-disable recovery policy | Advanced |
 
 Previous: [02 — OSI and TCP/IP Models](../02-osi-and-tcpip-models/README.md) · Next: [04 — IPv4 and IPv6 Addressing](../04-ipv4-and-ipv6-addressing/README.md)
 

@@ -1,0 +1,39 @@
+id: ccna-lab-01-02-branch-two-subnets-dns
+title: Branch Office with Two Subnets, Local DNS and Network Documentation
+track: ccna
+module: 01-network-fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components"
+  - "CCNA 200-301 v1.1: 1.2 Describe characteristics of network topology architectures (small office/home office)"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for client OS"
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP; 4.3 Explain the role of DNS within the network"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "VPCS (free, built into GNS3; supports ip dns and name-based ping) or Packet Tracer PC-PT/Server-PT"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (6 nodes, above the
+    CML-Free limit of 5) or Packet Tracer 8.x (free)
+summary: >-
+  A branch router joins a staff LAN and a server LAN, provides local DNS from its host table and NTP time, switches are
+  managed across subnets, and the learner produces an inventory, port map and IP plan from CDP/LLDP and show commands.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Branch router, DNS server"}
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider, NTP master"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Staff LAN switch"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Server LAN switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff PC 192.168.10.11"}
+  - {name: SRV1, type: server, image: "VPCS / PT Server-PT", role: "File server 192.168.20.10"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "192.168.10.0/24"}
+  - {a: "R1:Gi0/2", b: "SW2:Gi0/0", subnet: "192.168.20.0/24"}
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "CDP off, LLDP on"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.10.0/24"}
+  - {a: "SW2:Gi0/1", b: "SRV1:eth0", subnet: "192.168.20.0/24"}

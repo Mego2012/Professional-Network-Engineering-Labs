@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-06-01-vlans-trunking` |
 | Track / Module | CCNA — [06 VLANs and Trunking](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 60 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 2.1, 2.2 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -38,6 +40,13 @@ Inter-VLAN routing is **not** required yet (it is added in
 > `GigabitEthernet0/1-2`. Use `Gi0/1` as the trunk and `Fa0/1`, `Fa0/2` for the
 > PCs, and adapt the `interface range` for unused ports (`Fa0/3 - 24, Gi0/2`).
 > The IOSvL2 configs below use `Gi0/0` (trunk) and `Gi0/1`–`Gi0/2` (PCs).
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960
+> - VPCS (free, open source, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -273,3 +282,21 @@ management on VLAN 99. Complete configs:
 - Hosts in different VLANs need a Layer 3 device — that is the topic of Module 07.
 
 > **ملاحظة:** الـ VLAN تفصل الشبكة منطقياً على الطبقة الثانية؛ الأجهزة في VLANs مختلفة لا تتواصل إلا عبر جهاز توجيه (Router أو Multilayer Switch).
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 if you stop half-way (native VLAN, allowed list, access VLAN,
+   deleted VLAN) — or simply reset as below.
+2. **Reset to the starting point.** On SW1 and SW2 run `write erase`, then `delete flash:vlan.dat`
+   (confirm) and `reload` (answer `no` to *Save?*). In VTP transparent mode the VLANs are also stored in
+   the running-config, but `vlan.dat` keeps a copy that would otherwise reappear after the reload.
+   Paste [configs/initial](configs/initial/) for the next attempt. Remove the SSH key pair with
+   `crypto key zeroize rsa` if you want a fully clean device.
+3. **Reset the hosts.** VPCS: `clear ip` and restart the node.
+4. **Emulator project.** GNS3: delete the project (GUI or *Delete* in `python3 tools/gns3_launcher.py`) or
+   rebuild it with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace --push-configs --configs initial`.
+   CML: stop, wipe and delete the lab. Packet Tracer: close without saving.
+
+> Module 07 reuses this topology. If you continue there immediately, keep the final configuration instead
+> of resetting.

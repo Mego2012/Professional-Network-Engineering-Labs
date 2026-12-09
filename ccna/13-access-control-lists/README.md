@@ -25,7 +25,7 @@ Prerequisites: [Module 05 — Subnetting and VLSM](../05-subnetting-and-vlsm/REA
 
 | Blueprint (CCNA 200-301 v1.1) | Covered in |
 |---|---|
-| 5.6 Configure and verify access control lists | Whole module, Lab 13-01 |
+| 5.6 Configure and verify access control lists | Whole module, Labs 13-01, 13-02, 13-03 |
 | 4.1 (NAT uses standard ACLs to select inside hosts) | Cross-reference to [Module 12](../12-ip-services-dhcp-dns-nat-ntp/README.md) |
 | 4.8 Configure network devices for remote access using SSH (VTY restriction with `access-class`) | Configuration Reference |
 
@@ -304,9 +304,11 @@ TCP segments with the ACK or RST bit set, i.e. traffic belonging to connections 
 
 ## Labs
 
-| Lab | Topic | Difficulty |
+| Lab | Level | Purpose |
 |---|---|---|
-| [Lab 13-01 — Standard, extended, named and IPv6 ACLs](labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md) | VTY restriction, user and guest policies, placement, editing with sequence numbers, IPv6 traffic filter | Intermediate |
+| [Lab 13-01 — Standard, extended, named and IPv6 ACLs](labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md) | Fundamentals | Build every ACL type (VTY, user, guest, standard near destination, IPv6 filter) and prove placement with counters |
+| [Lab 13-02 — Edge, DMZ and management-plane protection](labs/ccna-lab-13-02-mgmt-plane-dmz-acls/README.md) | Intermediate | Anti-spoofing edge ACL with static NAT, DMZ containment, time-based maintenance rule, VTY/NTP management-plane ACLs |
+| [Lab 13-03 — ACL fault hunt](labs/ccna-lab-13-03-acl-fault-hunt/README.md) | Advanced | Six simultaneous ACL faults (OSPF implicit deny, ordering, port position, direction, wildcard, missing ACL) found with hit counters and logs |
 
 ### References
 

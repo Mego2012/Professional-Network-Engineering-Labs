@@ -1,0 +1,42 @@
+# Lab inventory (sample data, documentation addresses only).
+# One deliberate data-quality problem is included for Task 5: find it with inventory_report.py.
+sites:
+  HQ:
+    mgmt_subnet: 10.0.99.0/24
+  BR1:
+    mgmt_subnet: 10.1.99.0/24
+site_defaults:
+  domain: lab.example.com
+  ntp_servers:
+    - 10.0.99.100
+devices:
+  - hostname: R1
+    mgmt_ip: 10.0.99.1
+    platform: cat8000v
+    role: wan-edge
+    site: HQ
+    interfaces: [GigabitEthernet1, GigabitEthernet2, GigabitEthernet3]
+  - hostname: R2
+    mgmt_ip: 10.0.99.2
+    platform: iosv
+    role: wan-edge
+    site: HQ
+    interfaces: [GigabitEthernet0/0, GigabitEthernet0/1]
+  - hostname: SW1
+    mgmt_ip: 10.0.99.11
+    platform: iosvl2
+    role: access
+    site: HQ
+    interfaces: [GigabitEthernet0/0, GigabitEthernet0/1, GigabitEthernet0/2]
+  - hostname: BR1-R1
+    mgmt_ip: 10.1.99.1
+    platform: iosv
+    role: branch-edge
+    site: BR1
+    interfaces: [GigabitEthernet0/0, GigabitEthernet0/1]
+  - hostname: BR1-SW1
+    mgmt_ip: 10.0.99.11
+    platform: iosvl2
+    role: access
+    site: BR1
+    interfaces: [GigabitEthernet0/0, GigabitEthernet0/1]

@@ -1,0 +1,48 @@
+id: ccna-lab-16-02-layered-fault-isolation
+title: "Structured troubleshooting basics: one fault per layer on a small routed network"
+track: ccna
+module: 16-network-troubleshooting
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.4 Identify interface and cable issues (collisions, errors, mismatch duplex, and/or speed)"
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs (normal range) spanning multiple switches"
+  - "CCNA 200-301 v1.1: 3.3 Configure and verify IPv4 and IPv6 static routing"
+  - "CCNA 200-301 v1.1: 5.6 Configure and verify access control lists"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and R2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "Alpine Linux for PC1 (curl) and Ubuntu or Alpine for SRV1 (nginx) - free; VPCS works for the ping-only steps"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account)"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  PC1 in VLAN 10 cannot open the web page on SRV1. configs/initial contains exactly one fault per layer (L1 shutdown
+  gateway interface, L2 wrong access VLAN, L3 missing return route, L4 wrong port in an ACL). The learner fixes them in
+  order with a bottom-up checklist and records the evidence that proves each layer.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "VLAN 10 gateway, static route to the server LAN"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "Server gateway, return route, TO-SERVER ACL"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch VLAN 10"
+  - {name: PC1, type: workstation, image: "Alpine Linux (curl) / VPCS", role: "10.0.10.10/24 GW 10.0.10.1"}
+  - {name: SRV1, type: server, image: "Ubuntu/Alpine Linux (nginx)", role: "Web server 10.0.100.10/24 GW 10.0.100.1"}
+links:
+  - {a: "SW1:Gi0/0", b: "R1:Gi0/1", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24"}

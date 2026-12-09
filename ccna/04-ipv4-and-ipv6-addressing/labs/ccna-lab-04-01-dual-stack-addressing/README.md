@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-04-01-dual-stack-addressing` |
 | Track / Module | CCNA — [04 IPv4 and IPv6 Addressing](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.6, 1.8, 1.9, 1.10 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -40,6 +42,14 @@ are readable.
 > On PT PCs choose *IPv6 Configuration → Automatic* for SLAAC. If a PT router
 > rejects `ipv6 address fe80::1 link-local`, update to Packet Tracer 8.x. The 2960
 > forwards IPv6 frames at Layer 2 without any configuration.
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331 (free with a Cisco Networking Academy account)
+> - Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960
+> - VPCS (free; supports SLAAC with `ip auto`) or a Linux container/VM (free); Packet Tracer PC-PT
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -273,3 +283,15 @@ provide end-to-end reachability. Configs: [R1.cfg](configs/final/R1.cfg) ·
 - IPv4 and IPv6 are independent: a fault in one stack does not break the other — test both.
 
 > **ملاحظة:** عنوان Link-local يجب أن يكون فريداً على الوصلة فقط، لذلك يمكن استخدام fe80::1 على كل واجهات الراوتر.
+
+## 14. Cleanup and Reset
+
+1. **Reset the hosts.** VPCS: `clear ip`, `clear ipv6` and restart the node; Linux:
+   `sudo ip -6 address flush dev eth0 scope global` and `sudo ip address flush dev eth0`. SLAAC addresses
+   otherwise survive until their lifetimes expire.
+2. **Reset the routers and switch.** This lab has no `configs/initial`; the starting point is a blank
+   device. On R1, R2 and SW1 run `write erase` and `reload` (answer `no` to *Save?*). Clear neighbour
+   caches if you keep the devices running: `clear ipv6 neighbors`, `clear arp-cache`.
+3. **Emulator project.** GNS3: delete the project (GUI or `python3 tools/gns3_launcher.py`) or rebuild it
+   with `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and
+   delete the lab. Packet Tracer: close without saving.

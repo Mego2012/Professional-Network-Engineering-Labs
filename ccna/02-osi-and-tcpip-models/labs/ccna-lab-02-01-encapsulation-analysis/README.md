@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-02-01-encapsulation-analysis` |
 | Track / Module | CCNA — [02 OSI and TCP/IP Models](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 75 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.5, 1.13, 3.2 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -40,6 +42,15 @@ in onboarding.
 > **Simulation mode** is ideal for this lab: click each PDU to see the OSI-layer
 > view "In Layers / Out Layers" at every device. In GNS3/EVE-NG/CML, right-click a
 > link and start a Wireshark capture instead.
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331 (free with a Cisco Networking Academy account)
+> - Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960
+> - Linux container or VM (Alpine/Ubuntu, free) with tcpdump, curl, traceroute and python3
+> - Wireshark (free) for link captures in GNS3/EVE-NG/CML
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -237,3 +248,19 @@ HTTP data flows. Configs: [R1.cfg](configs/final/R1.cfg) · [R2.cfg](configs/fin
 - Routing must work in both directions; always check the return path.
 
 > **ملاحظة:** الـ Switch لا يغيّر عناوين MAC في الإطار؛ الـ Router هو من يبني ترويسة Ethernet جديدة في كل قفزة.
+
+## 14. Cleanup and Reset
+
+1. **Stop what the lab started.** Stop Wireshark captures (delete the temporary `.pcapng` files if you do
+   not need them), stop the `python3 -m http.server` process on SRV1 (Ctrl+C) and make sure no debug is
+   left running on R1/R2: `undebug all`.
+2. **Remove lab-only objects.** Access-list 100 exists only to scope `debug ip packet`; remove it with
+   `no access-list 100` if you keep the routers for other labs.
+3. **Reset the devices.** This lab has no `configs/initial`: the starting point is a blank device. On R1,
+   R2, SW1 and SW2 run `write erase` and `reload` (answer `no` to *Save?*).
+4. **Reset the hosts.** On PC1 and SRV1 `sudo ip address flush dev eth0`, `sudo ip route flush default`
+   and `sudo ip neigh flush all` (or restart the containers).
+5. **Emulator project.** GNS3: delete the project in the GUI or with the launcher
+   (`python3 tools/gns3_launcher.py`), or rebuild it with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and
+   delete the lab. Packet Tracer: close without saving.

@@ -1,0 +1,38 @@
+id: ccna-lab-03-03-errdisable-mac-flapping
+title: Err-Disabled Ports, Violation Handling and MAC Flapping Investigation
+track: ccna
+module: 03-ethernet-and-switching
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts (MAC learning, frame flooding, MAC address table)"
+  - "CCNA 200-301 v1.1: 2.5 Interpret basic operations of Rapid PVST+ (PortFast, BPDU guard)"
+  - "CCNA 200-301 v1.1: 5.7 Configure and verify Layer 2 security features (port security)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "GNS3 built-in Ethernet switch, EVE-NG/CML unmanaged switch or a Packet Tracer hub (free) as the user's desk hub"
+  - "VPCS (free) for PC1 and two Debian/Ubuntu or Alpine Linux containers (free) able to change their MAC address"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (6 nodes; CML's
+    unmanaged switch does not count against the licence, so 5 licensed nodes) or Packet Tracer 8.x (free)
+summary: >-
+  A help-desk incident is reproduced and resolved: a stale sticky MAC err-disables a desk port, a desk hub cabled twice
+  trips BPDU guard, and a cloned VM causes MAC flapping; learners design a per-cause err-disable recovery policy.
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch, floor 1"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Access switch, lab bench"}
+  - {name: HUB1, type: switch, image: "Unmanaged Ethernet switch (GNS3 built-in) / PT Hub-PT", role: "User's desk hub"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Desk 101, 192.168.50.11"}
+  - {name: LNX1, type: workstation, image: "Linux container (Alpine/Debian) / PT PC", role: "Behind the desk hub, 192.168.50.21"}
+  - {name: LNX2, type: workstation, image: "Linux container (Alpine/Debian) / PT PC", role: "Cloned VM on the lab bench, 192.168.50.22"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", note: "802.1Q trunk, VLAN 50"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.50.0/24"}
+  - {a: "SW1:Gi0/2", b: "HUB1:e0", subnet: "192.168.50.0/24"}
+  - {a: "SW1:Gi0/3", b: "HUB1:e1", note: "second cable to the same hub - creates the loop; removed in the final state"}
+  - {a: "HUB1:e2", b: "LNX1:eth0", subnet: "192.168.50.0/24"}
+  - {a: "SW2:Gi0/1", b: "LNX2:eth0", subnet: "192.168.50.0/24"}

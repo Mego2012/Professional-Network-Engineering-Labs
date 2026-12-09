@@ -1,0 +1,48 @@
+id: ccna-lab-15-02-config-archive-image-lifecycle
+title: "Configuration archive, change logging, safe rollback and IOS image, boot and licence verification"
+track: ccna
+module: 15-device-management
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.9 Describe the capabilities and functions of TFTP/FTP in the network"
+  - "CCNA 200-301 v1.1: 4.5 Describe the use of syslog features including facilities and levels"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+  - "CCNA 200-301 v1.1: 6.6 Recognize the capabilities of configuration management mechanisms (manual baseline for Module 17)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco Catalyst 8000V 17.x for R2 (CML reference platform image or Cisco account download; 4 GB RAM)"
+  - "CML-Free substitutes IOL-XE for R2: install-mode and Smart Licensing tasks become a read-only walkthrough"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "Ubuntu 22.04/24.04 for SRV1 with openssh-server, rsyslog and chrony (free)"
+  - "No licence purchase needed: Smart Licensing is only inspected, not registered"
+  - "4 nodes: fits the CML-Free node limit"
+summary: >-
+  Two routers (IOS bundle mode and IOS XE install mode) and a switch get a local configuration archive with
+  change logging. The learner makes changes safely with configure terminal revert timer / configure confirm, rolls
+  back with configure replace, verifies image integrity and boot settings, inspects licensing and moves files with SCP.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "IOS 15 router (bundle mode), archive on flash0:"
+  - name: R2
+    type: router
+    image: "Catalyst 8000V 17.9"
+    config: configs/final/R2.cfg
+    role: "IOS XE router (install mode), Smart Licensing inspection"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Management switch VLAN 99"
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 (openssh-server, rsyslog, chrony)", role: "SCP/syslog/NTP server 10.0.99.100"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet1", b: "SW1:Gi0/1", subnet: "10.0.99.0/24"}
+  - {a: "SRV1:eth0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24"}

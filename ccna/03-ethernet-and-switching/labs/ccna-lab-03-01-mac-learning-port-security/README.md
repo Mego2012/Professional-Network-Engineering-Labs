@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-03-01-mac-learning-port-security` |
 | Track / Module | CCNA — [03 Ethernet and Switching](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 75 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9 / IOSvL2 15.2 images (CML licence or own images; CML-Free uses IOL) or free Packet Tracer; free VPCS/Linux hosts — details in section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.4, 1.13, 5.7 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -42,6 +44,13 @@ the MAC table well enough to explain these controls.
 > Packet Tracer is the recommended platform for the duplex-mismatch exercise
 > because its FastEthernet ports model auto-negotiation; IOSvL2 virtual NICs do
 > not emulate a real PHY.
+
+> **Requirements and licensing** (also in `lab.yaml`):
+>
+> - Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960
+> - VPCS (free, open source, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node
+> - One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (CML-Free is limited to 5 running nodes) or Packet Tracer 8.x (free)
+> - Cisco IOSv/IOSvL2 images are licensed Cisco software (included with a CML licence); Packet Tracer and VPCS are free, so the lab can be completed at no cost in Packet Tracer.
 
 ## 4. Topology
 
@@ -270,3 +279,19 @@ ports with DTP disabled, unused ports are shut. Configs:
 - Duplex mismatches come from mixing hard-coded and auto ends; match both sides.
 
 > **ملاحظة:** عناوين Sticky تُحفظ في running-config فقط، ويجب تنفيذ `copy running-config startup-config` لكي تبقى بعد إعادة التشغيل.
+
+## 14. Cleanup and Reset
+
+1. **Recover err-disabled ports** left over from the violation tests: `show interfaces status err-disabled`,
+   then `shutdown` / `no shutdown` on each listed port.
+2. **Remove learned and static state.** `clear port-security sticky` (or `clear port-security all`),
+   `clear mac address-table dynamic`, remove any `mac address-table static` entries you added, and
+   `clear counters`. If you changed the aging time, restore it with `no mac address-table aging-time`.
+3. **Return the ROGUE host to its documented port** (SW2 Gi0/2) if you moved it for Fault A.
+4. **Reset to the starting point.** On SW1 and SW2 run `write erase` and `reload` (answer `no` to *Save?*),
+   then paste [configs/initial](configs/initial/). Sticky MACs saved with `write memory` are erased with
+   the startup-config.
+5. **Emulator project.** GNS3: delete or rebuild the project
+   (`python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace --push-configs --configs initial`,
+   or *Delete* in `python3 tools/gns3_launcher.py`). CML: stop, wipe and delete the lab. Packet Tracer:
+   close without saving.

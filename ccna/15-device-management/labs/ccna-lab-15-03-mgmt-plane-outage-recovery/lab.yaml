@@ -1,0 +1,48 @@
+id: ccna-lab-15-03-mgmt-plane-outage-recovery
+title: "Management-plane outage recovery: lost SSH, broken NTP, syslog and SNMP, config-register and password recovery"
+track: ccna
+module: 15-device-management
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP operating in a client and server mode"
+  - "CCNA 200-301 v1.1: 4.4 Explain the function of SNMP in network operations"
+  - "CCNA 200-301 v1.1: 4.5 Describe the use of syslog features including facilities and levels"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+  - "CCNA 200-301 v1.1: 5.3 Configure and verify device access control using local passwords"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and R2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "Ubuntu 22.04/24.04 for SRV1 with rsyslog, snmp (net-snmp tools), tftpd-hpa and openssh-client (free)"
+  - "Console access to every node (emulator console); the password-recovery walkthrough targets physical ISR routers"
+  - "4 nodes: fits the CML-Free node limit"
+summary: >-
+  The Lab 15-01 management baseline is broken in six places after a change window: SSH refused on two routers, NTP
+  unsynchronised, a switch logging to the wrong host, SNMP timeouts and a router that comes back empty after reload
+  because the config register was left at 0x2142. The learner restores management access from the console, fixes each
+  service and documents the password-recovery procedure.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "NTP master, syslog/SNMP client"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "NTP client, syslog/SNMP client"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Management switch, NTP client"
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 (rsyslog, snmp, tftpd-hpa, openssh-client)", role: "NMS, syslog, TFTP, admin jump host 10.0.99.100"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.99.0/24"}
+  - {a: "SRV1:eth0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24"}

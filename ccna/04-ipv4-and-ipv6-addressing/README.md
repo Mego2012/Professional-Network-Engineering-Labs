@@ -319,9 +319,11 @@ ff02::1 (all nodes) and ff02::2 (all routers).
 
 ## Labs
 
-| Lab | Topic | Difficulty |
-|---|---|---|
-| [ccna-lab-04-01-dual-stack-addressing](labs/ccna-lab-04-01-dual-stack-addressing/README.md) | Dual-stack IPv4/IPv6: static GUA, EUI-64, manual link-local, SLAAC clients, NDP verification | Beginner |
+| Lab | Level | Purpose | Difficulty |
+|---|---|---|---|
+| [ccna-lab-04-01-dual-stack-addressing](labs/ccna-lab-04-01-dual-stack-addressing/README.md) | 1 Fundamentals | Dual-stack IPv4/IPv6: static GUA, EUI-64, manual link-local, SLAAC clients, NDP verification | Beginner |
+| [ccna-lab-04-02-ipv6-dhcpv6-static-routing](labs/ccna-lab-04-02-ipv6-dhcpv6-static-routing/README.md) | 2 Intermediate | IPv6 /48-per-site plan, SLAAC + stateless DHCPv6 vs stateful DHCPv6 via RA flags, recursive/fully specified/host/default IPv6 static routes | Intermediate |
+| [ccna-lab-04-03-dual-stack-troubleshooting](labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) | 3 Advanced | Six-fault dual-stack hunt: IPv6 routing off, non-/64 prefix, suppressed RAs, wrong next hop, missing IPv4 default, wrong host gateway | Advanced |
 
 Previous: [03 — Ethernet and Switching](../03-ethernet-and-switching/README.md) · Next: [05 — Subnetting and VLSM](../05-subnetting-and-vlsm/README.md)
 

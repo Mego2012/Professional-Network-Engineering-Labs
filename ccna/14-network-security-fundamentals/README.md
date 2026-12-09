@@ -25,10 +25,10 @@ wireless security is in [Module 11](../11-wireless-networking/README.md).
 |---|---|
 | 5.1 Define key security concepts (threats, vulnerabilities, exploits, mitigation techniques) | Threat landscape |
 | 5.2 Describe security program elements (user awareness, training, physical access control) | Security program |
-| 5.3 Configure and verify device access control using local passwords | Device hardening, Lab 14-01 |
+| 5.3 Configure and verify device access control using local passwords | Device hardening, Labs 14-01, 14-02 |
 | 5.4 Describe security password policies elements (management, complexity, password alternatives: MFA, certificates, biometrics) | Password policy |
 | 5.5 Describe IPsec remote access and site-to-site VPNs | VPNs |
-| 5.7 Configure and verify Layer 2 security features (DHCP snooping, DAI, port security) | Layer 2 security, Lab 14-01 |
+| 5.7 Configure and verify Layer 2 security features (DHCP snooping, DAI, port security) | Layer 2 security, Labs 14-01, 14-03 |
 | 5.8 Compare authentication, authorization, and accounting concepts | AAA |
 
 ## Key Concepts
@@ -359,9 +359,11 @@ Option 82 insertion: the switch adds option 82 with giaddr 0.0.0.0 and the IOS D
 
 ## Labs
 
-| Lab | Topic | Difficulty |
+| Lab | Level | Purpose |
 |---|---|---|
-| [Lab 14-01 — Layer 2 security and device hardening](labs/ccna-lab-14-01-l2-security-device-hardening/README.md) | Port security, DHCP snooping, DAI, SSH, AAA local, login block-for, password policy | Intermediate |
+| [Lab 14-01 — Layer 2 security and device hardening](labs/ccna-lab-14-01-l2-security-device-hardening/README.md) | Fundamentals | Port security, DHCP snooping, DAI, SSH, local AAA, login block-for and password policy on one switch and router |
+| [Lab 14-02 — Centralised AAA with RADIUS, SSH hardening and 802.1X](labs/ccna-lab-14-02-aaa-radius-8021x/README.md) | Intermediate | FreeRADIUS integration with local break-glass fallback, privilege from RADIUS, accounting, hardened SSH, 802.1X with guest VLAN |
+| [Lab 14-03 — Layer 2 security incident response](labs/ccna-lab-14-03-l2-attack-incident-response/README.md) | Advanced | Detect, preserve evidence, contain and remediate a live rogue DHCP + ARP spoofing attack, handling hardening side effects |
 
 Further reading: [ENCOR 14 — Network Security](../../ccnp-enterprise/encor/14-network-security/README.md).
 

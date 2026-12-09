@@ -1,0 +1,21 @@
+# Change request CR-17: rename Loopback101 and add Loopback102.
+# Loopback102 overlaps the management subnet on GigabitEthernet1, which the intent does
+# not manage - local validation cannot see it, the router rejects it, the pipeline rolls back.
+device: R1
+interfaces:
+  - name: GigabitEthernet2
+    description: "LAN 10.0.10.0/24 - managed by pipeline"
+    enabled: true
+    ipv4: 10.0.10.1/24
+  - name: Loopback100
+    description: "Monitoring anchor - managed by pipeline"
+    enabled: true
+    ipv4: 10.0.0.100/32
+  - name: Loopback101
+    description: "BGP router ID - CR-17"
+    enabled: true
+    ipv4: 10.0.0.101/32
+  - name: Loopback102
+    description: "Test anchor - CR-17"
+    enabled: true
+    ipv4: 10.0.99.50/32

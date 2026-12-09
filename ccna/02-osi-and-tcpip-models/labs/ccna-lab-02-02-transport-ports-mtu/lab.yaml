@@ -1,0 +1,39 @@
+id: ccna-lab-02-02-transport-ports-mtu
+title: TCP and UDP Behaviour, Ports, ARP and ICMP with Packet Captures
+track: ccna
+module: 02-osi-and-tcpip-models
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.5 Compare TCP to UDP"
+  - "CCNA 200-301 v1.1: 1.6 Configure and verify IPv4 addressing and subnetting"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default"
+  - "CCNA 200-301 v1.1: 4.3 Explain the role of DHCP and DNS within the network; 4.2 NTP"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - >-
+    Debian/Ubuntu Linux containers or VMs (free) with tcpdump, curl, netcat-openbsd, dnsutils (dig), traceroute,
+    ntpsec-ntpdate or sntp, openssh-client and python3
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (CML-Free runs 5 nodes, enough for this
+    lab); Packet Tracer 8.x (free) covers only part of the lab (no Linux tools)
+summary: >-
+  A client and a server on two LANs joined by a reduced-MTU link are used to compare TCP and UDP port behaviour (open,
+  closed, filtered), proxy ARP, ICMP error types, path MTU discovery and TCP MSS clamping with packet captures.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Client gateway, MSS clamping, SSH server"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Server gateway, DNS, NTP, port filter"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Client LAN switch"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container", role: "Client 192.168.10.11"}
+  - {name: SRV1, type: server, image: "Debian/Ubuntu Linux container with python3", role: "Server 192.168.20.10 (HTTP 80, UDP 5005)"}
+links:
+  - {a: "PC1:eth0", b: "SW1:Gi0/1", subnet: "192.168.10.0/24"}
+  - {a: "SW1:Gi0/0", b: "R1:Gi0/0", subnet: "192.168.10.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.0.0/30", note: "ip mtu 1400"}
+  - {a: "R2:Gi0/0", b: "SRV1:eth0", subnet: "192.168.20.0/24"}

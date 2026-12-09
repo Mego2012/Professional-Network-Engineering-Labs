@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-16-01-multi-fault-troubleshooting` |
 | Track / Module | CCNA — [16 Network Troubleshooting](../../README.md) |
+| Level | 3 Advanced — seven simultaneous faults across Layers 1 to 4 |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9, IOSvL2 15.2, VPCS/Linux (free); 7 nodes exceed CML-Free (IOL substitution) — use CML Personal, GNS3, EVE-NG or free Packet Tracer 8.x — see section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 1.4, 2.1, 2.2, 3.1, 3.2, 3.4, 5.6 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -41,6 +43,8 @@ You have console access to every device. The **intended design** is documented b
 
 > **Packet Tracer mapping:** 2960 → trunk `Gi0/1`, PC1 `Fa0/1`, PC2 `Fa0/2`; remove
 > `switchport trunk encapsulation dot1q`. ISR4331 → `Gi0/0/0`–`Gi0/0/2`.
+
+> **Requirements and licensing:** IOSv and IOSvL2 are Cisco CML reference platform images (CML Personal/Enterprise; GNS3 and EVE-NG need a legally obtained copy). CML-Free runs IOL-XE/IOL-L2 instead, but this lab has 7 nodes and exceeds its 5-node limit. VPCS and Linux hosts are free. Packet Tracer 8.x is free with a Networking Academy account.
 
 ## 4. Topology
 
@@ -306,3 +310,17 @@ Summary ticket entry:
 - Enable configuration change logging (`archive` / `log config`) so the next "contractor" leaves a trail.
 
 > **ملاحظة:** عند وجود أكثر من عطل في نفس الوقت، قد لا يتغير العَرَض بعد إصلاح عطل واحد؛ أعد الاختبار بعد كل تغيير واستمر بنفس المنهجية.
+
+## 14. Cleanup and Reset
+
+1. **Repeat the fault hunt:** erase the devices (`write erase`, plus `delete flash:vlan.dat` on SW1, then `reload` without
+   saving) and push the faulty configs again with
+   `python3 tools/gns3_lab.py push <lab-dir> --server <url> --configs initial`, or rebuild the project with
+   `python3 tools/gns3_lab.py build <lab-dir> --server <url> --start --push-configs --configs initial`.
+   In CML, re-import the topology exported by `python3 tools/cml_lab.py` with the initial configs or paste
+   `configs/initial/*.cfg` from each console.
+2. **Hosts:** reset the VPCS addresses (`clear ip` / `ip 10.0.10.10/24 10.0.10.1` etc.) or reboot the Linux server.
+3. **Debugs:** if you used any `debug` command, run `undebug all` and `terminal no monitor` before leaving a session.
+4. **Emulator project:** delete the GNS3 project (GUI or the **Delete** button of `python3 tools/gns3_launcher.py`) or stop,
+   wipe and delete the CML lab.
+5. **Packet Tracer:** close without saving or reopen your copy of the initial build.

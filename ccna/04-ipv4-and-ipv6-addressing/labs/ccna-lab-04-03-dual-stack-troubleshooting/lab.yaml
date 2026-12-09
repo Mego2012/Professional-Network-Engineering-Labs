@@ -1,0 +1,39 @@
+id: ccna-lab-04-03-dual-stack-troubleshooting
+title: Dual-Stack Troubleshooting — Prefix, Gateway and Router Advertisement Faults
+track: ccna
+module: 04-ipv4-and-ipv6-addressing
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.6 Configure and verify IPv4 addressing and subnetting"
+  - "CCNA 200-301 v1.1: 1.8 Configure and verify IPv6 addressing and prefix"
+  - "CCNA 200-301 v1.1: 1.9 Describe IPv6 address types (link-local, modified EUI-64)"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for client OS"
+  - "CCNA 200-301 v1.1: 3.3 Configure and verify IPv4 and IPv6 static routing"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "VPCS (free, supports SLAAC with ip auto) and a Debian/Ubuntu Linux container (free) for PC2; Packet Tracer PC-PT"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (6 nodes, above the
+    CML-Free limit of 5) or Packet Tracer 8.x (free)
+summary: >-
+  A dual-stack HQ and branch network starts with six faults across both stacks (IPv6 routing disabled, non-/64 prefix,
+  suppressed RAs, wrong IPv6 next hop, missing IPv4 default route, wrong host gateway) that must be isolated per stack.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "HQ router"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Branch router"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "HQ access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "HQ host, IPv4 static, IPv6 SLAAC"}
+  - {name: PC2, type: workstation, image: "Debian/Ubuntu Linux container / PT PC", role: "HQ host, IPv4 static, IPv6 SLAAC"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Branch host, IPv4 static, IPv6 SLAAC"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30, 2001:db8:ffff:1::/64"}
+  - {a: "R2:Gi0/0", b: "PC3:eth0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64"}

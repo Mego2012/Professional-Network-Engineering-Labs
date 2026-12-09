@@ -27,10 +27,10 @@ checklist of symptoms and commands.
 |---|---|
 | 1.4 Identify interface and cable issues (collisions, errors, mismatch duplex and/or speed) | Layer 1 checklist |
 | 1.10 Verify IP parameters for Client OS (Windows, Mac OS, Linux) | Host checks |
-| 2.1 / 2.2 VLANs and trunks | Layer 2 checklist, Lab 16-01 faults 2–3 |
-| 3.1 / 3.2 Routing table and forwarding decision | Layer 3 checklist |
-| 3.4 Single-area OSPFv2 | Lab 16-01 faults 5–6 |
-| 5.6 ACLs | Lab 16-01 fault 7 |
+| 2.1 / 2.2 VLANs and trunks | Layer 2 checklist, Lab 16-01 faults 2–3, Lab 16-02 fault 2 |
+| 3.1 / 3.2 Routing table and forwarding decision | Layer 3 checklist, Lab 16-02 fault 3, Lab 16-03 (AD, asymmetric routing) |
+| 3.4 Single-area OSPFv2 | Lab 16-01 faults 5–6, Lab 16-03 tickets T1–T2 |
+| 5.6 ACLs | Lab 16-01 fault 7, Lab 16-02 fault 4 |
 
 ## Key Concepts
 
@@ -288,9 +288,13 @@ It is an APIPA address: the client did not receive a DHCP lease. Check DHCP serv
 
 ## Labs
 
-| Lab | Topic | Difficulty |
+| Lab | Level | Purpose |
 |---|---|---|
-| [Lab 16-01 — Structured multi-fault troubleshooting (L1–L4)](labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) | Seven faults across cabling/shutdown, VLANs, trunks, addressing, OSPF and ACLs | Advanced |
+| [Lab 16-02 — Structured troubleshooting basics: one fault per layer](labs/ccna-lab-16-02-layered-fault-isolation/README.md) | Fundamentals | Guided bottom-up method on a 5-node network with exactly one fault at Layers 1, 2, 3 and 4 |
+| [Lab 16-03 — Troubleshooting toolkit: ping, traceroute, debug, IP SLA and tickets](labs/ccna-lab-16-03-tools-sla-ticketing/README.md) | Intermediate | Three sequential tickets (unadvertised LAN, passive primary link, asymmetric static) solved with extended ping, two-way traceroute, filtered debug and IP SLA, documented as tickets |
+| [Lab 16-01 — Structured multi-fault troubleshooting (L1–L4)](labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) | Advanced | Seven simultaneous faults across cabling/shutdown, VLANs, trunks, addressing, OSPF and ACLs |
+
+Recommended order: 16-02 → 16-03 → 16-01 (the lab numbers reflect the order in which the labs were written).
 
 More practice: [troubleshooting tickets](../../troubleshooting/README.md) and
 [ENARSI 10 — Advanced Troubleshooting](../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/README.md).

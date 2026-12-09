@@ -27,9 +27,9 @@ and [Module 14 — Network Security Fundamentals](../14-network-security-fundame
 |---|---|
 | 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP) | CDP and LLDP, Lab 15-01 |
 | 2.8 Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, cloud managed) | Management access methods |
-| 4.2 Configure and verify NTP operating in a client and server mode | NTP, Lab 15-01 |
-| 4.4 Explain the function of SNMP in network operations | SNMP, Lab 15-01 |
-| 4.5 Describe the use of syslog features including facilities and levels | Syslog, Lab 15-01 |
+| 4.2 Configure and verify NTP operating in a client and server mode | NTP, Labs 15-01, 15-03 |
+| 4.4 Explain the function of SNMP in network operations | SNMP, Labs 15-01, 15-03 |
+| 4.5 Describe the use of syslog features including facilities and levels | Syslog, Labs 15-01, 15-02, 15-03 |
 | 4.8 Configure network devices for remote access using SSH | Management access methods |
 | 4.9 Describe the capabilities and functions of TFTP/FTP in the network | File transfer, backup and restore |
 
@@ -369,9 +369,11 @@ CDP advertises the platform, software version and addresses, which helps attacke
 
 ## Labs
 
-| Lab | Topic | Difficulty |
+| Lab | Level | Purpose |
 |---|---|---|
-| [Lab 15-01 — Syslog, SNMPv3, NTP, CDP/LLDP and configuration backup](labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) | Complete management-plane baseline for two routers and a switch | Intermediate |
+| [Lab 15-01 — Syslog, SNMPv3, NTP, CDP/LLDP and configuration backup](labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) | Fundamentals | Build the complete management-plane baseline for two routers and a switch |
+| [Lab 15-02 — Configuration archive, safe rollback and IOS image lifecycle](labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) | Intermediate | Local archive with change logging, revert timer, `configure replace`, image/boot verification, licensing, SCP |
+| [Lab 15-03 — Management-plane outage recovery](labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) | Advanced | Recover from six faults (SSH, VTY ACL, NTP key, syslog host, SNMP ACL, config register 0x2142) and document password recovery |
 
 Related automation: [Module 17 — Automation and Programmability](../17-automation-and-programmability/README.md).
 

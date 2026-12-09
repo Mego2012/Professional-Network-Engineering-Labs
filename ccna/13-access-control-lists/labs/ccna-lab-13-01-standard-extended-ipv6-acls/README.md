@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `ccna-lab-13-01-standard-extended-ipv6-acls` |
 | Track / Module | CCNA — [13 Access Control Lists](../../README.md) |
+| Level | 1 Fundamentals — core ACL types, placement and verification |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | Packet Tracer, GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9, IOSvL2 15.2, Linux/VPCS hosts (CML-Free substitutes IOL; 8 nodes exceed CML-Free) or free Packet Tracer 8.x — see section 3 |
 | Exam mapping | CCNA 200-301 v1.1 — 5.6, 4.8 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -44,6 +46,8 @@ security policy says:
 
 > **Packet Tracer:** PT supports numbered/named IPv4 ACLs, `ipv6 traffic-filter` and
 > `ipv6 access-class`. The `log` keyword is accepted but PT's syslog output is limited.
+
+> **Requirements and licensing:** IOSv and IOSvL2 are Cisco CML reference platform images (CML Personal/Enterprise; GNS3 and EVE-NG need a legally obtained copy). CML-Free runs IOL-XE/IOL-L2 instead, but this lab has 8 nodes and exceeds its 5-node limit. Linux hosts and VPCS are free. Packet Tracer 8.x is free with a Networking Academy account.
 
 ## 4. Topology
 
@@ -250,3 +254,39 @@ VTY-V6. Configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cfg).
 - `log` on deny lines plus `show access-lists` counters are the fastest way to prove which line acted.
 
 > **ملاحظة:** أول سطر مطابق في الـ ACL هو الذي يُطبق، لذلك ضع الأسطر المحددة قبل الأسطر العامة.
+
+## 14. Cleanup and Reset
+
+1. **Remove the lab objects (keep the routers for another lab).** On R1 remove the filters first, then the lists,
+   so no interface ever references a half-edited ACL:
+
+   ```text
+   interface GigabitEthernet0/1
+    no ip access-group 110 in
+   interface GigabitEthernet0/2
+    no ip access-group GUEST-IN in
+    no ipv6 traffic-filter GUEST-V6-IN in
+   interface GigabitEthernet0/3
+    no ip access-group PROTECT-MGMT out
+   line vty 0 15
+    no access-class 10 in
+    no ipv6 access-class VTY-V6 in
+   exit
+   no access-list 10
+   no access-list 110
+   no ip access-list extended GUEST-IN
+   no ip access-list standard PROTECT-MGMT
+   no ipv6 access-list GUEST-V6-IN
+   no ipv6 access-list VTY-V6
+   ```
+
+   On R2 remove the VTY `access-class` lines, `access-list 10` and `VTY-V6` the same way.
+2. **Full reset of a router:** `write erase`, then `reload` (answer `no` to "save modified configuration").
+   The router boots into the setup dialog with an empty startup configuration.
+3. **Emulator project:** delete the project in the GNS3 GUI or with the **Delete** button of
+   `python3 tools/gns3_launcher.py`; in CML stop the lab, **Wipe** it and delete it. To repeat the lab, rebuild it with
+   `python3 tools/gns3_lab.py build <lab-dir> --server <url> --start --push-configs --configs none` and start again
+   from Task 1 (this lab has no `configs/initial`; the baseline is addressing and routing only).
+4. **Packet Tracer:** close the file without saving, or keep a copy saved before Task 2 as your reset point.
+5. **Lab hosts:** clear the browser cache and SSH `known_hosts` entries for 10.0.10.1, 10.255.12.2 and
+   2001:db8:0:100::1 on the client VMs (`ssh-keygen -R <address>`) if the routers will be rebuilt with new keys.

@@ -1,0 +1,42 @@
+id: ccna-lab-01-03-office-fault-diagnosis
+title: Diagnosing a Mis-Cabled and Mis-Addressed Office Network
+track: ccna
+module: 01-network-fundamentals
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components"
+  - "CCNA 200-301 v1.1: 1.4 Identify interface and cable issues"
+  - "CCNA 200-301 v1.1: 1.6 Configure and verify IPv4 addressing and subnetting"
+  - "CCNA 200-301 v1.1: 1.10 Verify IP parameters for client OS"
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "VPCS (free, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (7 nodes, above the
+    CML-Free limit of 5) or Packet Tracer 8.x (free)
+summary: >-
+  An office installed by a contractor does not match its documentation: a switch uplink is on the wrong port, the router
+  LAN mask is wrong, a switch duplicates a PC's address and the default route points nowhere; learners diagnose from
+  symptoms and deliver corrected documentation.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Office router"}
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Main office switch"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Back-office switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff 192.168.30.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Staff 192.168.30.12"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Back office 192.168.30.150"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "192.168.30.0/24"}
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "SW1:Gi1/0", b: "SW2:Gi0/0", note: "actual cabling; the documentation claims SW1 Gi0/3"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "192.168.30.0/24"}
+  - {a: "SW2:Gi0/1", b: "PC3:eth0", subnet: "192.168.30.0/24"}

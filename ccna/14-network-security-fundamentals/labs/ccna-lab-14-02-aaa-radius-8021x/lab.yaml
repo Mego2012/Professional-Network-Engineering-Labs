@@ -1,0 +1,49 @@
+id: ccna-lab-14-02-aaa-radius-8021x
+title: "Centralised AAA with RADIUS, local fallback, SSH hardening and 802.1X port authentication"
+track: ccna
+module: 14-network-security-fundamentals
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.3 Configure and verify device access control using local passwords"
+  - "CCNA 200-301 v1.1: 5.4 Describe security password policies elements"
+  - "CCNA 200-301 v1.1: 5.8 Compare authentication, authorization, and accounting concepts"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2; 802.1X support on virtual switches is limited, see section 3"
+  - "Ubuntu 22.04/24.04 for SRV-RADIUS with FreeRADIUS 3.x (free, open source)"
+  - "Ubuntu or Alpine Linux for PC1 with wpa_supplicant, and for PC-ADMIN with openssh-client (free)"
+  - "Optional: Cisco ISE evaluation (90-day) instead of FreeRADIUS"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  R1 and SW1 authenticate administrators against FreeRADIUS with a local break-glass fallback, receive the privilege
+  level from RADIUS, send exec accounting and accept only hardened SSH from MGMT. SW1 enforces 802.1X (PEAP) on the
+  user port and places clients without a supplicant in a guest VLAN.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Router-on-a-stick VLAN 10/30/99/100, DHCP, RADIUS client"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch, 802.1X authenticator, RADIUS client"
+  - name: SRV-RADIUS
+    type: server
+    image: "Ubuntu 22.04 (FreeRADIUS 3.x)"
+    config: scripts/setup_freeradius.sh
+    role: "RADIUS server 10.0.100.20"
+  - {name: PC1, type: workstation, image: "Ubuntu/Alpine Linux (wpa_supplicant)", role: "802.1X supplicant, DHCP in VLAN 10 or guest VLAN 30"}
+  - {name: PC-ADMIN, type: workstation, image: "Alpine Linux (openssh-client)", role: "Administrator 10.0.99.10"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,30,99,100, native 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24 (authorized) or 10.0.30.0/24 (guest)", note: "802.1X"}
+  - {a: "SW1:Gi0/2", b: "SRV-RADIUS:eth0", subnet: "10.0.100.0/24"}
+  - {a: "SW1:Gi0/3", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24"}
