@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "certification-schema.json",
+  "title": "Certification exam blueprint and curriculum mapping (certifications/<id>.yaml)",
+  "type": "object",
+  "required": ["id", "vendor", "certification", "exam", "version", "status", "source", "tracks",
+               "coverage_claim", "domains"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*$",
+           "description": "Prefix used in lab.yaml objectives, e.g. ccna-200-301-v1.1"},
+    "vendor": {"type": "string"},
+    "certification": {"type": "string"},
+    "exam": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"enum": ["current", "upcoming", "retired", "no-public-exam"]},
+    "valid_from": {"type": "string"},
+    "valid_until": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["url", "retrieved"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string"},
+        "retrieved": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "note": {"type": "string"}
+      }
+    },
+    "tracks": {"type": "array", "minItems": 1, "items": {"type": "string"},
+               "description": "Repository directories that hold this certification's curriculum"},
+    "coverage_claim": {"enum": ["in-progress", "complete"],
+                       "description": "CI fails if 'complete' while any topic lacks theory or 3 labs"},
+    "notes": {"type": "string"},
+    "domains": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "objectives"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "weight": {"type": "number"},
+          "objectives": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/objective"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "objective": {
+      "type": "object",
+      "required": ["id", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "text": {"type": "string", "minLength": 2},
+        "status": {"enum": ["current", "retired", "new"], "default": "current"},
+        "modules": {"type": "array", "items": {"type": "string"},
+                    "description": "Module directories (repo-relative) that teach the theory"},
+        "topics": {"type": "array", "items": {"$ref": "#/$defs/objective"}}
+      }
+    }
+  }
+}
