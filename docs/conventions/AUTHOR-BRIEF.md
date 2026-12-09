@@ -54,3 +54,9 @@ python3 -m compileall -q <your-dir>
 
 All must pass, except links that point into sections another author owns and
 that do not exist yet (list them in your final report).
+
+## The 3-lab rule
+
+Every topic (module) needs at least three labs, `level: fundamentals`, `intermediate` and `advanced`,
+each teaching different skills, with section **14. Cleanup and Reset** and a `requirements` list in
+lab.yaml. See [STYLE-GUIDE.md](STYLE-GUIDE.md#lab-rule). CI fails if a topic has fewer than three labs.

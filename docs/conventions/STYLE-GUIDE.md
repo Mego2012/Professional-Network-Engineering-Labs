@@ -144,3 +144,31 @@ Use one of these badges at the top of CCNP and Windows content:
 - `**Scope:** Exam — <exam code and version>`
 - `**Scope:** Supplementary — beyond the current exam blueprint`
 - `**Scope:** Legacy — historical MCSA (70-740/741/742) content, retired 2021`
+
+<a id="lab-rule"></a>
+
+## 12. The 3-lab rule (permanent)
+
+**Every topic has at least three practical labs.** A topic is a module directory, i.e. any directory
+that contains `labs/` (CCNA, CCNP, Windows Server, Veeam, Kaspersky, Firewalls, Lab Platforms, Automation topics, …).
+`tools/validate_structure.py` enforces the rule in CI, so a new topic with fewer than three labs fails the build.
+
+| Lab | `level` in lab.yaml | Purpose |
+|---|---|---|
+| 1 | `fundamentals` | Core implementation of the topic from a clean start |
+| 2 | `intermediate` | Real-world configuration: more devices, integration with other services, operational tasks |
+| 3 | `advanced` | Enterprise-scale design, failure handling, or a multi-fault troubleshooting scenario |
+
+The three labs must teach **different skills**. They are not variations of the same exercise.
+Adapt the progression to the subject. Veeam labs, for example, cover backup → recovery → troubleshooting/DR,
+and Kaspersky labs cover deployment → security management → incident/troubleshooting workflows.
+
+Every lab also:
+
+- has the 14 numbered sections of [LAB-TEMPLATE.md](LAB-TEMPLATE.md), including **14. Cleanup and Reset**;
+- lists every external image, product and licence in `requirements` (lab.yaml) and in section 3, saying whether a
+  free/evaluation option exists. Whether a lab fits CML-Free is computed automatically and shown in `LAB-INDEX.md`;
+- builds with `tools/gns3_lab.py` and exports with `tools/cml_lab.py`. CI runs `plan --all` for both.
+
+`tools/lab-rule-pending.txt` lists modules written before the rule. They produce warnings until they are upgraded.
+Never add a new module to that file.

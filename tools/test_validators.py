@@ -93,3 +93,45 @@ def test_bgp_communities_are_not_secrets(tmp_path):
 def test_snmp_community_must_be_placeholder(tmp_path):
     assert _scan_cfg(tmp_path, "snmp-server community public RO\n")
     assert _scan_cfg(tmp_path, "snmp-server community CHANGE_ME_LAB_ONLY RO 10\n") == []
+
+
+# --------------------------------------------------------------------------- 3-lab rule
+import validate_structure as vs  # noqa: E402
+
+
+def _module(tmp_path, levels):
+    mod = tmp_path / "99-topic"
+    for i, lv in enumerate(levels, 1):
+        lab = mod / "labs" / f"lab-{i}"
+        lab.mkdir(parents=True)
+        (lab / "lab.yaml").write_text(f"level: {lv}\n" if lv else "id: x\n")
+    return mod, sorted((mod / "labs").iterdir())
+
+
+def test_topic_with_two_labs_fails(tmp_path):
+    mod, labs = _module(tmp_path, ["fundamentals", "intermediate"])
+    rep = vs.Reporter("t")
+    vs.check_topic_labs(mod, labs, rep)
+    assert any("at least 3" in e for e in rep.errors)
+
+
+def test_topic_needs_all_three_levels(tmp_path):
+    mod, labs = _module(tmp_path, ["fundamentals", "intermediate", "intermediate"])
+    rep = vs.Reporter("t")
+    vs.check_topic_labs(mod, labs, rep)
+    assert any("missing level(s): advanced" in e for e in rep.errors)
+
+
+def test_topic_meeting_rule_passes(tmp_path):
+    mod, labs = _module(tmp_path, ["fundamentals", "intermediate", "advanced", "advanced"])
+    rep = vs.Reporter("t")
+    vs.check_topic_labs(mod, labs, rep)
+    assert rep.errors == []
+
+
+def test_pending_topic_only_warns(tmp_path, monkeypatch):
+    mod, labs = _module(tmp_path, ["fundamentals"])
+    monkeypatch.setattr(vs, "PENDING", {vs.rel(mod)})
+    rep = vs.Reporter("t")
+    vs.check_topic_labs(mod, labs, rep)
+    assert rep.errors == [] and rep.warnings

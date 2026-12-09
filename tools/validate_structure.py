@@ -43,7 +43,35 @@ PROJECT_SECTIONS = ["Business Requirements", "Architecture", "Physical Topology"
 TICKET_HEADINGS = ["Scenario", "Symptoms", "Diagnostic Commands", "Root Cause Analysis",
                    "Correction", "Verification", "Lessons Learned"]
 AUTOMATION_HEADINGS = ["Purpose", "Requirements", "Usage", "Sample Input", "Sample Output", "Safe Execution"]
+LAB_SECTIONS_V2 = LAB_SECTIONS + ["Cleanup and Reset"]
 NETWORK_TRACKS = {"ccna", "ccnp-encor", "ccnp-enarsi"}
+
+# Permanent repository rule: every topic (module) has at least MIN_LABS practical labs that
+# progress fundamentals -> intermediate -> advanced, and every lab documents cleanup/reset and
+# its external requirements. Modules listed in PENDING_FILE are being upgraded to the rule:
+# they only produce warnings. The file is temporary and is deleted when it is empty.
+MIN_LABS = 3
+LEVELS = ["fundamentals", "intermediate", "advanced"]
+PENDING_FILE = REPO_ROOT / "tools" / "lab-rule-pending.txt"
+
+
+def load_pending() -> set[str]:
+    if not PENDING_FILE.is_file():
+        return set()
+    return {ln.strip() for ln in PENDING_FILE.read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.startswith("#")}
+
+
+PENDING = load_pending()
+
+
+def module_of(lab: Path) -> Path | None:
+    """The module directory of a lab (<module>/labs/<lab-id>), or None for projects."""
+    return lab.parent.parent if lab.parent.name == "labs" else None
+
+
+def is_pending(module: Path | None) -> bool:
+    return module is not None and rel(module) in PENDING
 ALLOWED_EMPTY = {"__init__.py"}
 
 
@@ -95,10 +123,16 @@ def check_lab(lab: Path, rep: Reporter) -> None:
         rep.error(f"{rel(lab)}: README.md missing")
         return
     text = readme.read_text(encoding="utf-8")
+    module = module_of(lab)
     if meta["track"] == "project":
         check_ordered_numbered(readme, PROJECT_SECTIONS, rep)
+    elif is_pending(module):
+        check_ordered_numbered(readme, LAB_SECTIONS, rep)       # legacy 13-section labs, upgrade pending
     else:
-        check_ordered_numbered(readme, LAB_SECTIONS, rep)
+        check_ordered_numbered(readme, LAB_SECTIONS_V2, rep)
+        for field in ("level", "requirements"):
+            if field not in meta:
+                rep.error(f"{rel(lab)}/lab.yaml: '{field}' is required (lab rule, see docs/conventions/STYLE-GUIDE.md)")
     if "validation status" not in text.lower():
         rep.error(f"{rel(readme)}: header table must state 'Validation status'")
     if meta["validation_status"] == "static-review" and re.search(r"(?i)\bemulator-tested\b|tested (?:in|on) (?:gns3|eve-ng|cml)", text):
@@ -118,6 +152,25 @@ def check_lab(lab: Path, rep: Reporter) -> None:
         final = lab / "configs" / "final"
         if not final.is_dir() or not any(final.glob("*.cfg")):
             rep.error(f"{rel(lab)}: network labs need configs/final/*.cfg")
+
+
+def check_topic_labs(module: Path, labs: list[Path], rep: Reporter) -> None:
+    """Every topic needs >= MIN_LABS labs covering the three levels."""
+    report = rep.warn if is_pending(module) else rep.error
+    if len(labs) < MIN_LABS:
+        report(f"{rel(module)}: topic has {len(labs)} lab(s); the repository rule requires at least {MIN_LABS}")
+    if is_pending(module):
+        return
+    levels = []
+    for lab in labs:
+        try:
+            levels.append((yaml.safe_load((lab / "lab.yaml").read_text(encoding="utf-8")) or {}).get("level"))
+        except (OSError, yaml.YAMLError):
+            levels.append(None)
+    missing = [lv for lv in LEVELS if lv not in levels]
+    if missing:
+        rep.error(f"{rel(module)}: labs must progress fundamentals -> intermediate -> advanced; missing level(s): "
+                  + ", ".join(missing))
 
 
 def check_ticket(t: Path, rep: Reporter) -> None:
@@ -167,14 +220,16 @@ def run(argv: list[str]) -> int:
                 checked += 1
                 check_contains_headings(d / "README.md", MODULE_HEADINGS, rep)
                 labs = [p for p in (d / "labs").iterdir() if p.is_dir()]
-                if not labs:
-                    rep.error(f"{rel(d)}/labs: module has no labs")
+                check_topic_labs(d, labs, rep)
             if d.parent.name == "automation" and re.match(r"^\d\d-", d.name):
                 checked += 1
                 if not (d / "README.md").exists():
                     rep.error(f"{rel(d)}: README.md missing")
                 else:
                     check_contains_headings(d / "README.md", AUTOMATION_HEADINGS, rep)
+    stale = sorted(m for m in PENDING if not (REPO_ROOT / m / "labs").is_dir())
+    for m in stale:
+        rep.error(f"{rel(PENDING_FILE)}: '{m}' is not a module directory")
     return rep.finish(checked, "modules/labs/tickets/projects")
 
 

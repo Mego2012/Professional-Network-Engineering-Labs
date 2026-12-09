@@ -14,145 +14,237 @@
 | [Kaspersky Security Center](#kaspersky) | 6 |
 | [Enterprise Projects](#project) | 10 |
 
+**CML-Free** = runs on the free edition of Cisco Modeling Labs (at most 5 nodes; IOL, IOL-L2, ASAv and Linux hosts). Other labs need CML Personal/Enterprise or GNS3 with the listed images ([platform guides](docs/lab-platforms/README.md)).
+
+## Topic coverage (3-lab rule)
+
+Every topic must have at least 3 labs that progress fundamentals → intermediate → advanced ([style guide](docs/conventions/STYLE-GUIDE.md#lab-rule)).
+
+**Topics meeting the rule:** 0 of 81
+
+| Topic | Track | Labs | Levels | Rule |
+|---|---|---|---|---|
+| [ccna/01-network-fundamentals](ccna/01-network-fundamentals/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/02-osi-and-tcpip-models](ccna/02-osi-and-tcpip-models/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | ccna | 2 | - | ⏳ upgrading |
+| [ccna/08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | ccna | 2 | - | ⏳ upgrading |
+| [ccna/09-static-routing](ccna/09-static-routing/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/10-ospf](ccna/10-ospf/README.md) | ccna | 2 | - | ⏳ upgrading |
+| [ccna/11-wireless-networking](ccna/11-wireless-networking/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/13-access-control-lists](ccna/13-access-control-lists/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/15-device-management](ccna/15-device-management/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccna/17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | ccna | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/enarsi/10-advanced-troubleshooting](ccnp-enterprise/enarsi/10-advanced-troubleshooting/README.md) | ccnp-enarsi | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/05-bgp](ccnp-enterprise/encor/05-bgp/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/06-route-redistribution](ccnp-enterprise/encor/06-route-redistribution/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/10-qos](ccnp-enterprise/encor/10-qos/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/13-enterprise-wireless](ccnp-enterprise/encor/13-enterprise-wireless/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/16-python-for-network-engineers](ccnp-enterprise/encor/16-python-for-network-engineers/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [ccnp-enterprise/encor/20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | ccnp-encor | 1 | - | ⏳ upgrading |
+| [kaspersky/01-architecture-and-deployment](kaspersky/01-architecture-and-deployment/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [kaspersky/02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [kaspersky/03-policies-tasks-and-profiles](kaspersky/03-policies-tasks-and-profiles/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [kaspersky/04-endpoint-protection-components](kaspersky/04-endpoint-protection-components/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [kaspersky/05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [kaspersky/06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md) | kaspersky | 1 | - | ⏳ upgrading |
+| [veeam/01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [veeam/02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [veeam/03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [veeam/04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [veeam/05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [veeam/06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | veeam | 1 | - | ⏳ upgrading |
+| [windows-server/01-fundamentals/01-installation-and-deployment](windows-server/01-fundamentals/01-installation-and-deployment/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/01-fundamentals/02-powershell-administration](windows-server/01-fundamentals/02-powershell-administration/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/02-active-directory/01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/02-active-directory/02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/02-active-directory/03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/02-active-directory/04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/02-active-directory/05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/03-network-services/01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/03-network-services/02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/03-network-services/03-nps-radius-and-remote-access](windows-server/03-network-services/03-nps-radius-and-remote-access/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/03-network-services/04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/04-infrastructure-services/06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/05-security-and-troubleshooting/03-pki-and-certificates](windows-server/05-security-and-troubleshooting/03-pki-and-certificates/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | windows-server | 1 | - | ⏳ upgrading |
+| [windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | windows-server | 1 | - | ⏳ upgrading |
+
 <a id="ccna"></a>
 
 ## CCNA 200-301
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Small Office Network with CDP and LLDP Verification](ccna/01-network-fundamentals/labs/ccna-lab-01-01-small-office-network/README.md) | 01-network-fundamentals | Beginner | 60 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Encapsulation and Packet Walk Analysis across a Routed Path](ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) | 02-osi-and-tcpip-models | Beginner | 75 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [MAC Learning, Interface Counters and Port Security](ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md) | 03-ethernet-and-switching | Beginner | 75 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Dual-Stack IPv4 and IPv6 Addressing with SLAAC and EUI-64](ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md) | 04-ipv4-and-ipv6-addressing | Beginner | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [VLSM Addressing Plan Design and Implementation](ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md) | 05-subnetting-and-vlsm | Intermediate | 120 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [VLANs, Access Ports and 802.1Q Trunking](ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md) | 06-vlans-and-trunking | Beginner | 60 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Router-on-a-Stick Inter-VLAN Routing](ccna/07-inter-vlan-routing/labs/ccna-lab-07-01-router-on-a-stick/README.md) | 07-inter-vlan-routing | Beginner | 60 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | 07-inter-vlan-routing | Intermediate | 75 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Rapid PVST+ Root Tuning, PortFast, BPDU Guard and Root Guard](ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) | 08-stp-and-etherchannel | Intermediate | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) | 08-stp-and-etherchannel | Intermediate | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [IPv4 and IPv6 Static, Default, Host and Floating Static Routes](ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes/README.md) | 09-static-routing | Intermediate | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Single-area OSPFv2: DR/BDR election, cost tuning and default route](ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md) | 10-ospf | Intermediate | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [OSPF point-to-point network type with interface-level OSPFv2 and OSPFv3](ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) | 10-ospf | Intermediate | 75 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [WLC-based WLAN with WPA2/WPA3-PSK and an 802.1X enterprise SSID](ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) | 11-wireless-networking | Intermediate | 120 min | exam | gns3, packet-tracer, eve-ng, cml | Static review |
-| [DHCP server and relay, DNS client, static NAT with PAT, and authenticated NTP](ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) | 12-ip-services-dhcp-dns-nat-ntp | Intermediate | 120 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Standard, extended, named and IPv6 ACLs with correct placement](ccna/13-access-control-lists/labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md) | 13-access-control-lists | Intermediate | 90 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Layer 2 security (port security, DHCP snooping, DAI) and device hardening](ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) | 14-network-security-fundamentals | Intermediate | 120 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Management plane baseline: syslog, SNMPv3, NTP, CDP/LLDP and configuration backup](ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) | 15-device-management | Intermediate | 100 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [Structured multi-fault troubleshooting across Layers 1 to 4](ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) | 16-network-troubleshooting | Advanced | 150 min | exam | packet-tracer, gns3, eve-ng, cml | Static review |
-| [RESTCONF with Python requests and Ansible on IOS-XE](ccna/17-automation-and-programmability/labs/ccna-lab-17-01-restconf-python-ansible/README.md) | 17-automation-and-programmability | Intermediate | 120 min | exam | cml, eve-ng, gns3 | Static review |
+| [Small Office Network with CDP and LLDP Verification](ccna/01-network-fundamentals/labs/ccna-lab-01-01-small-office-network/README.md) | 01-network-fundamentals | - | Beginner | 60 min | Yes | Static review |
+| [Encapsulation and Packet Walk Analysis across a Routed Path](ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) | 02-osi-and-tcpip-models | - | Beginner | 75 min | No: 6 nodes | Static review |
+| [MAC Learning, Interface Counters and Port Security](ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md) | 03-ethernet-and-switching | - | Beginner | 75 min | No: 7 nodes | Static review |
+| [Dual-Stack IPv4 and IPv6 Addressing with SLAAC and EUI-64](ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md) | 04-ipv4-and-ipv6-addressing | - | Beginner | 90 min | No: 6 nodes | Static review |
+| [VLSM Addressing Plan Design and Implementation](ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md) | 05-subnetting-and-vlsm | - | Intermediate | 120 min | No: 8 nodes | Static review |
+| [VLANs, Access Ports and 802.1Q Trunking](ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md) | 06-vlans-and-trunking | - | Beginner | 60 min | No: 6 nodes | Static review |
+| [Router-on-a-Stick Inter-VLAN Routing](ccna/07-inter-vlan-routing/labs/ccna-lab-07-01-router-on-a-stick/README.md) | 07-inter-vlan-routing | - | Beginner | 60 min | No: 7 nodes | Static review |
+| [Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | 07-inter-vlan-routing | - | Intermediate | 75 min | No: 6 nodes | Static review |
+| [Rapid PVST+ Root Tuning, PortFast, BPDU Guard and Root Guard](ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) | 08-stp-and-etherchannel | - | Intermediate | 90 min | Yes | Static review |
+| [LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) | 08-stp-and-etherchannel | - | Intermediate | 90 min | Yes | Static review |
+| [IPv4 and IPv6 Static, Default, Host and Floating Static Routes](ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes/README.md) | 09-static-routing | - | Intermediate | 90 min | Yes | Static review |
+| [Single-area OSPFv2: DR/BDR election, cost tuning and default route](ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md) | 10-ospf | - | Intermediate | 90 min | No: 7 nodes | Static review |
+| [OSPF point-to-point network type with interface-level OSPFv2 and OSPFv3](ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) | 10-ospf | - | Intermediate | 75 min | No: 6 nodes | Static review |
+| [WLC-based WLAN with WPA2/WPA3-PSK and an 802.1X enterprise SSID](ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) | 11-wireless-networking | - | Intermediate | 120 min | No: needs cat9800, windows-server | Static review |
+| [DHCP server and relay, DNS client, static NAT with PAT, and authenticated NTP](ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) | 12-ip-services-dhcp-dns-nat-ntp | - | Intermediate | 120 min | Yes | Static review |
+| [Standard, extended, named and IPv6 ACLs with correct placement](ccna/13-access-control-lists/labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md) | 13-access-control-lists | - | Intermediate | 90 min | No: 8 nodes | Static review |
+| [Layer 2 security (port security, DHCP snooping, DAI) and device hardening](ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) | 14-network-security-fundamentals | - | Intermediate | 120 min | No: 7 nodes | Static review |
+| [Management plane baseline: syslog, SNMPv3, NTP, CDP/LLDP and configuration backup](ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) | 15-device-management | - | Intermediate | 100 min | Yes | Static review |
+| [Structured multi-fault troubleshooting across Layers 1 to 4](ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) | 16-network-troubleshooting | - | Advanced | 150 min | No: 7 nodes | Static review |
+| [RESTCONF with Python requests and Ansible on IOS-XE](ccna/17-automation-and-programmability/labs/ccna-lab-17-01-restconf-python-ansible/README.md) | 17-automation-and-programmability | - | Intermediate | 120 min | Yes | Static review |
 
 <a id="ccnp-encor"></a>
 
 ## CCNP Enterprise — ENCOR 350-401
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [MST, LACP EtherChannel and STP Protection Design](ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) | 01-advanced-layer2-switching | Intermediate | 90 min | exam | gns3, eve-ng, cml | Static review |
-| [CEF, Administrative Distance and Policy-Based Routing](ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) | 02-advanced-layer3-routing | Intermediate | 75 min | exam | gns3, eve-ng, cml | Static review |
-| [Multi-Area OSPF with Totally Stubby and NSSA Areas](ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | 03-ospf-advanced | Advanced | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [EIGRP Named Mode: Feasible Successors, Variance, Stub and Summarization](ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | 04-eigrp | Intermediate | 75 min | supplementary | gns3, eve-ng, cml | Static review |
-| [eBGP Multihoming, iBGP Loopback Peering and Path Selection](ccnp-enterprise/encor/05-bgp/labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) | 05-bgp | Advanced | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [OSPF and EIGRP Mutual Redistribution with Route Tags](ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | 06-route-redistribution | Advanced | 90 min | supplementary | gns3, eve-ng, cml | Static review |
-| [HSRPv2 with Object Tracking, VRRP and GLBP Compared](ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) | 07-first-hop-redundancy | Intermediate | 90 min | exam | gns3, eve-ng, cml | Static review |
-| [VRF-Lite for Two Customers with GRE over IPsec and IPsec VTI](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) | 08-vrf-gre-and-ipsec | Advanced | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [PIM Sparse Mode with a Static RP, IGMP, RPF and SSM](ccnp-enterprise/encor/09-multicast/labs/encor-lab-09-01-pim-sm-static-rp-igmp/README.md) | 09-multicast | Advanced | 90 min | exam | gns3, eve-ng, cml | Static review |
-| [MQC Classification and DSCP Marking, Hierarchical LLQ Shaping and Policing](ccnp-enterprise/encor/10-qos/labs/encor-lab-10-01-mqc-dscp-llq-policing-shaping/README.md) | 10-qos | Advanced | 90 min | exam | gns3, eve-ng, cml | Static review |
-| [SD-WAN Underlay, Per-Transport Overlay Tunnels and Policy Design](ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) | 11-sd-wan-architecture | Advanced | 150 min | exam | cml, eve-ng, gns3 | Static review |
-| [LISP Fabric over an IS-IS Routed Underlay (SD-Access Building Blocks)](ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) | 12-sd-access | Advanced | 120 min | exam | cml, eve-ng, gns3 | Static review |
-| [Catalyst 9800 WPA3-Enterprise and Guest WLANs with Switch Integration](ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) | 13-enterprise-wireless | Advanced | 120 min | supplementary | gns3, cml, eve-ng, physical | Static review |
-| [Infrastructure Security — AAA, iACL, CoPP, uRPF and 802.1X/MAB](ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) | 14-network-security | Advanced | 180 min | exam | cml, eve-ng, gns3 | Static review |
-| [Ansible Configuration Management for Cisco IOS Routers](ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) | 15-infrastructure-automation | Intermediate | 150 min | exam | cml, eve-ng, gns3 | Static review |
-| [Python SSH Automation with Netmiko and Paramiko](ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) | 16-python-for-network-engineers | Intermediate | 150 min | exam | cml, eve-ng, gns3 | Static review |
-| [REST APIs with Python requests — RESTCONF CRUD and JSON Parsing](ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) | 17-rest-apis | Intermediate | 120 min | exam | cml, eve-ng, gns3 | Static review |
-| [NETCONF with ncclient and RESTCONF on IOS-XE](ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) | 18-netconf-and-restconf | Advanced | 150 min | exam | cml, eve-ng, gns3 | Static review |
-| [YANG Models — pyang Trees, Native vs IETF vs OpenConfig, XPath Filters](ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) | 19-yang-models | Intermediate | 120 min | exam | cml, eve-ng, gns3 | Static review |
-| [Network Assurance — IP SLA Failover, Flexible NetFlow, SPAN/ERSPAN, SNMPv3 and Telemetry](ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) | 20-network-assurance | Advanced | 180 min | exam | cml, eve-ng, gns3 | Static review |
+| [MST, LACP EtherChannel and STP Protection Design](ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) | 01-advanced-layer2-switching | - | Intermediate | 90 min | No: 6 nodes | Static review |
+| [CEF, Administrative Distance and Policy-Based Routing](ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) | 02-advanced-layer3-routing | - | Intermediate | 75 min | No: 7 nodes | Static review |
+| [Multi-Area OSPF with Totally Stubby and NSSA Areas](ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | 03-ospf-advanced | - | Advanced | 120 min | Yes | Static review |
+| [EIGRP Named Mode: Feasible Successors, Variance, Stub and Summarization](ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | 04-eigrp | - | Intermediate | 75 min | Yes | Static review |
+| [eBGP Multihoming, iBGP Loopback Peering and Path Selection](ccnp-enterprise/encor/05-bgp/labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) | 05-bgp | - | Advanced | 120 min | Yes | Static review |
+| [OSPF and EIGRP Mutual Redistribution with Route Tags](ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | 06-route-redistribution | - | Advanced | 90 min | Yes | Static review |
+| [HSRPv2 with Object Tracking, VRRP and GLBP Compared](ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) | 07-first-hop-redundancy | - | Intermediate | 90 min | No: 7 nodes | Static review |
+| [VRF-Lite for Two Customers with GRE over IPsec and IPsec VTI](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) | 08-vrf-gre-and-ipsec | - | Advanced | 120 min | No: 7 nodes | Static review |
+| [PIM Sparse Mode with a Static RP, IGMP, RPF and SSM](ccnp-enterprise/encor/09-multicast/labs/encor-lab-09-01-pim-sm-static-rp-igmp/README.md) | 09-multicast | - | Advanced | 90 min | No: 6 nodes | Static review |
+| [MQC Classification and DSCP Marking, Hierarchical LLQ Shaping and Policing](ccnp-enterprise/encor/10-qos/labs/encor-lab-10-01-mqc-dscp-llq-policing-shaping/README.md) | 10-qos | - | Advanced | 90 min | Yes | Static review |
+| [SD-WAN Underlay, Per-Transport Overlay Tunnels and Policy Design](ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) | 11-sd-wan-architecture | - | Advanced | 150 min | No: 6 nodes | Static review |
+| [LISP Fabric over an IS-IS Routed Underlay (SD-Access Building Blocks)](ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) | 12-sd-access | - | Advanced | 120 min | No: 6 nodes | Static review |
+| [Catalyst 9800 WPA3-Enterprise and Guest WLANs with Switch Integration](ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) | 13-enterprise-wireless | - | Advanced | 120 min | No: needs cat9800, windows-server | Static review |
+| [Infrastructure Security — AAA, iACL, CoPP, uRPF and 802.1X/MAB](ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) | 14-network-security | - | Advanced | 180 min | No: needs windows-client | Static review |
+| [Ansible Configuration Management for Cisco IOS Routers](ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) | 15-infrastructure-automation | - | Intermediate | 150 min | Yes | Static review |
+| [Python SSH Automation with Netmiko and Paramiko](ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) | 16-python-for-network-engineers | - | Intermediate | 150 min | Yes | Static review |
+| [REST APIs with Python requests — RESTCONF CRUD and JSON Parsing](ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) | 17-rest-apis | - | Intermediate | 120 min | Yes | Static review |
+| [NETCONF with ncclient and RESTCONF on IOS-XE](ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) | 18-netconf-and-restconf | - | Advanced | 150 min | Yes | Static review |
+| [YANG Models — pyang Trees, Native vs IETF vs OpenConfig, XPath Filters](ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) | 19-yang-models | - | Intermediate | 120 min | Yes | Static review |
+| [Network Assurance — IP SLA Failover, Flexible NetFlow, SPAN/ERSPAN, SNMPv3 and Telemetry](ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) | 20-network-assurance | - | Advanced | 180 min | No: 6 nodes | Static review |
 
 <a id="ccnp-enarsi"></a>
 
 ## CCNP Enterprise — ENARSI 300-410
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Multi-Area OSPF Troubleshooting - Adjacencies, Virtual Link, Summarization and Filtering](ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) | 01-advanced-ospf | Advanced | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [EIGRP Named Mode - Authentication, Stub, Filtering, Unequal-Cost Load Balancing and Neighbor Faults](ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) | 02-advanced-eigrp | Advanced | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [BGP Path Selection for a Dual-Homed Enterprise - Weight, Local Preference, MED, Prepend and Communities](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection/README.md) | 03-bgp-policy-and-path-selection | Advanced | 150 min | exam | gns3, eve-ng, cml | Static review |
-| [Route Maps, Prefix Lists (ge/le), Distribute Lists and AS-Path Access Lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/labs/enarsi-lab-04-01-route-maps-prefix-lists/README.md) | 04-route-maps-and-prefix-lists | Intermediate | 120 min | exam | gns3, eve-ng, cml | Static review |
-| [Mutual Redistribution OSPF/EIGRP/BGP with Route Tags, AD Tuning and Loop Prevention](ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) | 05-route-redistribution | Expert | 150 min | exam | gns3, eve-ng, cml | Static review |
-| [MPLS LDP Core over OSPF - Label Verification and a BGP-Free Core](ccnp-enterprise/enarsi/06-mpls-fundamentals/labs/enarsi-lab-06-01-mpls-ldp-core/README.md) | 06-mpls-fundamentals | Intermediate | 90 min | exam | gns3, eve-ng, cml | Static review |
-| [Single-Hub DMVPN Phase 3 with NHRP, IPsec Protection and EIGRP over the Tunnel](ccnp-enterprise/enarsi/07-vpn-technologies/labs/enarsi-lab-07-01-dmvpn-phase3/README.md) | 07-vpn-technologies | Advanced | 150 min | exam | gns3, eve-ng, cml | Static review |
-| [VRF-Lite with Overlapping Addresses and (Supplementary) MPLS L3VPN with MP-BGP VPNv4](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | 08-vrf-and-mp-bgp | Advanced | 180 min | exam | gns3, eve-ng, cml | Static review |
-| [Infrastructure Services and Security - DHCPv4/v6, IPv6 FHS, uRPF, AAA, SNMPv3, Syslog, IP SLA, NetFlow, CoPP](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) | 09-infrastructure-services-and-security | Advanced | 180 min | exam | gns3, eve-ng, cml | Static review |
-| [ENARSI Capstone - Ten Multi-Protocol Troubleshooting Tickets (OSPF, EIGRP, BGP, Redistribution, DMVPN, ACLs)](ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | 10-advanced-troubleshooting | Expert | 240 min | exam | gns3, eve-ng, cml | Static review |
+| [Multi-Area OSPF Troubleshooting - Adjacencies, Virtual Link, Summarization and Filtering](ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) | 01-advanced-ospf | - | Advanced | 120 min | Yes | Static review |
+| [EIGRP Named Mode - Authentication, Stub, Filtering, Unequal-Cost Load Balancing and Neighbor Faults](ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) | 02-advanced-eigrp | - | Advanced | 120 min | Yes | Static review |
+| [BGP Path Selection for a Dual-Homed Enterprise - Weight, Local Preference, MED, Prepend and Communities](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection/README.md) | 03-bgp-policy-and-path-selection | - | Advanced | 150 min | Yes | Static review |
+| [Route Maps, Prefix Lists (ge/le), Distribute Lists and AS-Path Access Lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/labs/enarsi-lab-04-01-route-maps-prefix-lists/README.md) | 04-route-maps-and-prefix-lists | - | Intermediate | 120 min | Yes | Static review |
+| [Mutual Redistribution OSPF/EIGRP/BGP with Route Tags, AD Tuning and Loop Prevention](ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) | 05-route-redistribution | - | Expert | 150 min | Yes | Static review |
+| [MPLS LDP Core over OSPF - Label Verification and a BGP-Free Core](ccnp-enterprise/enarsi/06-mpls-fundamentals/labs/enarsi-lab-06-01-mpls-ldp-core/README.md) | 06-mpls-fundamentals | - | Intermediate | 90 min | Yes | Static review |
+| [Single-Hub DMVPN Phase 3 with NHRP, IPsec Protection and EIGRP over the Tunnel](ccnp-enterprise/enarsi/07-vpn-technologies/labs/enarsi-lab-07-01-dmvpn-phase3/README.md) | 07-vpn-technologies | - | Advanced | 150 min | Yes | Static review |
+| [VRF-Lite with Overlapping Addresses and (Supplementary) MPLS L3VPN with MP-BGP VPNv4](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | 08-vrf-and-mp-bgp | - | Advanced | 180 min | Yes | Static review |
+| [Infrastructure Services and Security - DHCPv4/v6, IPv6 FHS, uRPF, AAA, SNMPv3, Syslog, IP SLA, NetFlow, CoPP](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) | 09-infrastructure-services-and-security | - | Advanced | 180 min | No: 7 nodes | Static review |
+| [ENARSI Capstone - Ten Multi-Protocol Troubleshooting Tickets (OSPF, EIGRP, BGP, Redistribution, DMVPN, ACLs)](ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | 10-advanced-troubleshooting | - | Expert | 240 min | Yes | Static review |
 
 <a id="windows-server"></a>
 
 ## Windows Server Administration (MCSA legacy + modern)
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Server Core Deployment, Baseline and Remote Management](windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-server-core-deployment/README.md) | 01-fundamentals/01-installation-and-deployment | Beginner | 90 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [PowerShell Remoting, JEA HelpDesk Endpoint and Audit Logging](windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) | 01-fundamentals/02-powershell-administration | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [First Forest and Additional Domain Controller with PowerShell](windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-first-domain-controller/README.md) | 02-active-directory/01-adds-deployment | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [OU Design, Bulk Users, AGDLP Groups, Delegation, gMSA and Recycle Bin](windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) | 02-active-directory/02-ous-users-and-groups | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [GPO Design - Central Store, Enforcement, Security and WMI Filtering, Loopback and Backup](windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-gpo-design-and-filtering/README.md) | 02-active-directory/03-group-policy | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Sites, Subnets, Branch DC, FSMO Transfer and Seizure, Replication Health](windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) | 02-active-directory/04-fsmo-and-replication | Advanced | 180 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Cross-Forest DNS, Forest Trust with Selective Authentication and DNS Scavenging](windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) | 02-active-directory/05-trusts-and-dns-integration | Advanced | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [DNS Zones, Secure Transfers, Conditional Forwarding and DNSSEC](windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) | 03-network-services/01-dns-server | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [DHCP Failover with Cisco Relay and IPAM](windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) | 03-network-services/02-dhcp-and-ipam | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [NPS as RADIUS for Cisco 802.1X and Device Administration](windows-server/03-network-services/03-nps-radius-and-remote-access/labs/win-lab-03-03-nps-8021x-radius/README.md) | 03-network-services/03-nps-radius-and-remote-access | Advanced | 180 min | modern | hyper-v, vmware-workstation, eve-ng, gns3, physical | Static review |
-| [Firewall Baseline by GPO, IPsec-Secured Application Access and Logging](windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-firewall-gpo-ipsec/README.md) | 03-network-services/04-windows-firewall | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [NTFS/Share Permissions, ABE, FSRM and Resilient Storage](windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) | 04-infrastructure-services/01-file-storage-and-permissions | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Domain-Based DFS Namespace with DFS Replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-dfs-namespace-replication/README.md) | 04-infrastructure-services/02-dfs-namespaces-and-replication | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [iSCSI Target Server, CHAP and MPIO](windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md) | 04-infrastructure-services/03-iscsi-storage | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Nested Hyper-V: VLAN Switching, Live Migration and Replica](windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) | 04-infrastructure-services/04-hyper-v | Advanced | 180 min | modern | gns3, hyper-v, vmware-workstation | Static review |
-| [Two-Node File Server Cluster with Disk Witness and CAU](windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-failover-cluster-fs/README.md) | 04-infrastructure-services/05-failover-clustering | Advanced | 180 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [WSUS with GPO Targeting and Windows Server Backup](windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-wsus-and-backup/README.md) | 04-infrastructure-services/06-backup-and-wsus | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Security Baseline, SMB Hardening, Windows LAPS and Local Admin Audit](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-baseline-hardening-and-laps/README.md) | 05-security-and-troubleshooting/01-hardening-and-security-policies | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Kerberos SPNs, klist, Resource-Based Constrained Delegation and Protected Users](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) | 05-security-and-troubleshooting/02-authentication-and-kerberos | Advanced | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Two-Tier AD CS Hierarchy with HTTP CDP/AIA, Templates and Auto-Enrollment](windows-server/05-security-and-troubleshooting/03-pki-and-certificates/labs/win-lab-05-03-two-tier-pki/README.md) | 05-security-and-troubleshooting/03-pki-and-certificates | Advanced | 180 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Advanced Audit Policy, Lockout Investigation and Windows Event Forwarding](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) | 05-security-and-troubleshooting/04-auditing-and-event-logs | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [AD System State Backup, Recycle Bin, Authoritative Restore in DSRM and DR Runbook](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) | 05-security-and-troubleshooting/05-backup-and-disaster-recovery | Advanced | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
+| [Server Core Deployment, Baseline and Remote Management](windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-server-core-deployment/README.md) | 01-fundamentals/01-installation-and-deployment | - | Beginner | 90 min | No: needs windows-server | Static review |
+| [PowerShell Remoting, JEA HelpDesk Endpoint and Audit Logging](windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) | 01-fundamentals/02-powershell-administration | - | Intermediate | 120 min | No: needs windows-server | Static review |
+| [First Forest and Additional Domain Controller with PowerShell](windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-first-domain-controller/README.md) | 02-active-directory/01-adds-deployment | - | Intermediate | 120 min | No: needs windows-server | Static review |
+| [OU Design, Bulk Users, AGDLP Groups, Delegation, gMSA and Recycle Bin](windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) | 02-active-directory/02-ous-users-and-groups | - | Intermediate | 120 min | No: needs windows-server | Static review |
+| [GPO Design - Central Store, Enforcement, Security and WMI Filtering, Loopback and Backup](windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-gpo-design-and-filtering/README.md) | 02-active-directory/03-group-policy | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [Sites, Subnets, Branch DC, FSMO Transfer and Seizure, Replication Health](windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) | 02-active-directory/04-fsmo-and-replication | - | Advanced | 180 min | No: needs windows-server | Static review |
+| [Cross-Forest DNS, Forest Trust with Selective Authentication and DNS Scavenging](windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) | 02-active-directory/05-trusts-and-dns-integration | - | Advanced | 150 min | No: needs windows-server | Static review |
+| [DNS Zones, Secure Transfers, Conditional Forwarding and DNSSEC](windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) | 03-network-services/01-dns-server | - | Intermediate | 120 min | No: needs windows-client, windows-server | Static review |
+| [DHCP Failover with Cisco Relay and IPAM](windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) | 03-network-services/02-dhcp-and-ipam | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [NPS as RADIUS for Cisco 802.1X and Device Administration](windows-server/03-network-services/03-nps-radius-and-remote-access/labs/win-lab-03-03-nps-8021x-radius/README.md) | 03-network-services/03-nps-radius-and-remote-access | - | Advanced | 180 min | No: needs windows-client, windows-server | Static review |
+| [Firewall Baseline by GPO, IPsec-Secured Application Access and Logging](windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-firewall-gpo-ipsec/README.md) | 03-network-services/04-windows-firewall | - | Intermediate | 120 min | No: needs windows-client, windows-server | Static review |
+| [NTFS/Share Permissions, ABE, FSRM and Resilient Storage](windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) | 04-infrastructure-services/01-file-storage-and-permissions | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [Domain-Based DFS Namespace with DFS Replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-dfs-namespace-replication/README.md) | 04-infrastructure-services/02-dfs-namespaces-and-replication | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [iSCSI Target Server, CHAP and MPIO](windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md) | 04-infrastructure-services/03-iscsi-storage | - | Intermediate | 120 min | No: needs windows-server | Static review |
+| [Nested Hyper-V: VLAN Switching, Live Migration and Replica](windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) | 04-infrastructure-services/04-hyper-v | - | Advanced | 180 min | No: needs windows-server | Static review |
+| [Two-Node File Server Cluster with Disk Witness and CAU](windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-failover-cluster-fs/README.md) | 04-infrastructure-services/05-failover-clustering | - | Advanced | 180 min | No: needs windows-client, windows-server | Static review |
+| [WSUS with GPO Targeting and Windows Server Backup](windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-wsus-and-backup/README.md) | 04-infrastructure-services/06-backup-and-wsus | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [Security Baseline, SMB Hardening, Windows LAPS and Local Admin Audit](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-baseline-hardening-and-laps/README.md) | 05-security-and-troubleshooting/01-hardening-and-security-policies | - | Intermediate | 120 min | No: needs windows-server | Static review |
+| [Kerberos SPNs, klist, Resource-Based Constrained Delegation and Protected Users](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) | 05-security-and-troubleshooting/02-authentication-and-kerberos | - | Advanced | 120 min | No: needs windows-client, windows-server | Static review |
+| [Two-Tier AD CS Hierarchy with HTTP CDP/AIA, Templates and Auto-Enrollment](windows-server/05-security-and-troubleshooting/03-pki-and-certificates/labs/win-lab-05-03-two-tier-pki/README.md) | 05-security-and-troubleshooting/03-pki-and-certificates | - | Advanced | 180 min | No: needs windows-server | Static review |
+| [Advanced Audit Policy, Lockout Investigation and Windows Event Forwarding](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) | 05-security-and-troubleshooting/04-auditing-and-event-logs | - | Intermediate | 120 min | No: needs windows-client, windows-server | Static review |
+| [AD System State Backup, Recycle Bin, Authoritative Restore in DSRM and DR Runbook](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) | 05-security-and-troubleshooting/05-backup-and-disaster-recovery | - | Advanced | 150 min | No: needs windows-server | Static review |
 
 <a id="veeam"></a>
 
 ## Veeam Backup & Replication
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Deploy a Veeam Backup Server and Register a Hyper-V Host with Least Privilege](veeam/01-architecture-and-deployment/labs/vbr-lab-01-01-deploy-backup-server/README.md) | 01-architecture-and-deployment | Intermediate | 150 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
-| [Hardened Linux Repository with XFS Reflink, Single-Use Credentials and Immutability](veeam/02-repositories-and-immutability/labs/vbr-lab-02-01-hardened-linux-repository/README.md) | 02-repositories-and-immutability | Advanced | 180 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
-| [Hyper-V VM Backup with Application-Aware Processing, Veeam Agent and Backup Copy](veeam/03-backup-jobs-and-agents/labs/vbr-lab-03-01-hyperv-and-agent-backup/README.md) | 03-backup-jobs-and-agents | Intermediate | 180 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
-| [Restore Operations, Secure Restore and SureBackup Verification on Hyper-V](veeam/04-restore-and-recovery-verification/labs/vbr-lab-04-01-restore-and-surebackup/README.md) | 04-restore-and-recovery-verification | Advanced | 210 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
-| [Two-Site Hyper-V Replication with Re-IP, Failover Plan, Failover and Failback](veeam/05-replication-and-disaster-recovery/labs/vbr-lab-05-01-hyperv-replication-failover/README.md) | 05-replication-and-disaster-recovery | Advanced | 240 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
-| [Securing, Monitoring and Automating Veeam Backup & Replication](veeam/06-security-monitoring-and-automation/labs/vbr-lab-06-01-security-monitoring-automation/README.md) | 06-security-monitoring-and-automation | Advanced | 210 min | exam | hyper-v, vmware-workstation, gns3 | Static review |
+| [Deploy a Veeam Backup Server and Register a Hyper-V Host with Least Privilege](veeam/01-architecture-and-deployment/labs/vbr-lab-01-01-deploy-backup-server/README.md) | 01-architecture-and-deployment | - | Intermediate | 150 min | No: needs windows-server | Static review |
+| [Hardened Linux Repository with XFS Reflink, Single-Use Credentials and Immutability](veeam/02-repositories-and-immutability/labs/vbr-lab-02-01-hardened-linux-repository/README.md) | 02-repositories-and-immutability | - | Advanced | 180 min | No: needs windows-server | Static review |
+| [Hyper-V VM Backup with Application-Aware Processing, Veeam Agent and Backup Copy](veeam/03-backup-jobs-and-agents/labs/vbr-lab-03-01-hyperv-and-agent-backup/README.md) | 03-backup-jobs-and-agents | - | Intermediate | 180 min | No: needs windows-server | Static review |
+| [Restore Operations, Secure Restore and SureBackup Verification on Hyper-V](veeam/04-restore-and-recovery-verification/labs/vbr-lab-04-01-restore-and-surebackup/README.md) | 04-restore-and-recovery-verification | - | Advanced | 210 min | No: needs windows-server | Static review |
+| [Two-Site Hyper-V Replication with Re-IP, Failover Plan, Failover and Failback](veeam/05-replication-and-disaster-recovery/labs/vbr-lab-05-01-hyperv-replication-failover/README.md) | 05-replication-and-disaster-recovery | - | Advanced | 240 min | No: needs windows-server | Static review |
+| [Securing, Monitoring and Automating Veeam Backup & Replication](veeam/06-security-monitoring-and-automation/labs/vbr-lab-06-01-security-monitoring-automation/README.md) | 06-security-monitoring-and-automation | - | Advanced | 210 min | No: needs windows-server | Static review |
 
 <a id="kaspersky"></a>
 
 ## Kaspersky Security Center
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Install Kaspersky Security Center 15.1 Administration Server with SQL Server Express](kaspersky/01-architecture-and-deployment/labs/ksc-lab-01-01-administration-server-install/README.md) | 01-architecture-and-deployment | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Discover Devices and Deploy Network Agent and KES with Push and GPO](kaspersky/02-discovery-and-agent-deployment/labs/ksc-lab-02-01-discovery-and-agent-push/README.md) | 02-discovery-and-agent-deployment | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [KES Policy Inheritance, Locks, Profiles and Scheduled Tasks](kaspersky/03-policies-tasks-and-profiles/labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) | 03-policies-tasks-and-profiles | Intermediate | 120 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [Configure and Test KES for Windows Protection Components and Security Controls](kaspersky/04-endpoint-protection-components/labs/ksc-lab-04-01-kes-protection-components/README.md) | 04-endpoint-protection-components | Advanced | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [KSC Update Repository, Distribution Point and Vulnerability Patching](kaspersky/05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-01-update-repository-and-patching/README.md) | 05-updates-vulnerabilities-and-patches | Intermediate | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
-| [KSC Monitoring, Syslog SIEM Export, Backup and Health Checks](kaspersky/06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) | 06-monitoring-reporting-and-maintenance | Advanced | 150 min | modern | gns3, hyper-v, vmware-workstation, virtualbox | Static review |
+| [Install Kaspersky Security Center 15.1 Administration Server with SQL Server Express](kaspersky/01-architecture-and-deployment/labs/ksc-lab-01-01-administration-server-install/README.md) | 01-architecture-and-deployment | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [Discover Devices and Deploy Network Agent and KES with Push and GPO](kaspersky/02-discovery-and-agent-deployment/labs/ksc-lab-02-01-discovery-and-agent-push/README.md) | 02-discovery-and-agent-deployment | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [KES Policy Inheritance, Locks, Profiles and Scheduled Tasks](kaspersky/03-policies-tasks-and-profiles/labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) | 03-policies-tasks-and-profiles | - | Intermediate | 120 min | No: needs windows-client, windows-server | Static review |
+| [Configure and Test KES for Windows Protection Components and Security Controls](kaspersky/04-endpoint-protection-components/labs/ksc-lab-04-01-kes-protection-components/README.md) | 04-endpoint-protection-components | - | Advanced | 150 min | No: needs windows-client, windows-server | Static review |
+| [KSC Update Repository, Distribution Point and Vulnerability Patching](kaspersky/05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-01-update-repository-and-patching/README.md) | 05-updates-vulnerabilities-and-patches | - | Intermediate | 150 min | No: needs windows-client, windows-server | Static review |
+| [KSC Monitoring, Syslog SIEM Export, Backup and Health Checks](kaspersky/06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) | 06-monitoring-reporting-and-maintenance | - | Advanced | 150 min | No: needs windows-client, windows-server | Static review |
 
 <a id="project"></a>
 
 ## Enterprise Projects
 
-| Lab | Module | Difficulty | Time | Scope | Platforms | Status |
+| Lab | Module | Level | Difficulty | Time | CML-Free | Status |
 |---|---|---|---|---|---|---|
-| [Small Business Network - VLANs, Router-on-a-Stick, DHCP, NAT, Guest Isolation and Wi-Fi](projects/01-small-business-network/README.md) | 01-small-business-network | Intermediate | 300 min | modern | gns3, eve-ng, cml | Static review |
-| [Medium Enterprise Network - Collapsed Core with HSRP, Rapid PVST+, EtherChannel, OSPF and Windows DHCP](projects/02-medium-enterprise-network/README.md) | 02-medium-enterprise-network | Advanced | 480 min | modern | gns3, eve-ng, cml | Static review |
-| [Multi-Branch Corporate Network - DMVPN Phase 3 over IPsec, EIGRP, Centralised Services and Branch Survivability](projects/03-multi-branch-corporate-network/README.md) | 03-multi-branch-corporate-network | Advanced | 540 min | modern | gns3, eve-ng, cml | Static review |
-| [Enterprise Campus Network - Three-Tier Design with OSPF Areas, Summarisation, MST, HSRP and Layer 2 Security](projects/04-enterprise-campus-network/README.md) | 04-enterprise-campus-network | Expert | 720 min | modern | gns3, eve-ng, cml | Static review |
-| [Redundant Core Network - Dual Core, ECMP, BFD, Fast Convergence, HSRP/VRRP Tracking and Dual-Homed Edge](projects/05-redundant-core-network/README.md) | 05-redundant-core-network | Expert | 600 min | modern | gns3, eve-ng, cml | Static review |
-| [BGP Multihomed Enterprise - Dual-ISP Edge with Traffic Engineering, Anti-Transit Filtering and NAT](projects/06-bgp-multihomed-enterprise/README.md) | 06-bgp-multihomed-enterprise | Advanced | 480 min | modern | gns3, eve-ng, cml | Static review |
-| [Cisco and Microsoft Integrated Infrastructure - AD DS, DNS, DHCP Relay, NPS 802.1X and Device Admin, NTP, Syslog, GPO](projects/07-cisco-microsoft-integrated-infrastructure/README.md) | 07-cisco-microsoft-integrated-infrastructure | Advanced | 600 min | modern | gns3, eve-ng, cml, hyper-v, vmware-workstation | Static review |
-| [Active Directory Enterprise Deployment - Multi-Site Forest, RODC, Tiered Administration and the Cisco WAN](projects/08-active-directory-enterprise-deployment/README.md) | 08-active-directory-enterprise-deployment | Advanced | 720 min | modern | gns3, eve-ng, cml, hyper-v, vmware-workstation | Static review |
-| [Windows Server High Availability - Failover Cluster on iSCSI, DFS-N/DFSR, DHCP Failover, Hyper-V Replica, SET and Redundant Cisco Switching](projects/09-windows-server-high-availability/README.md) | 09-windows-server-high-availability | Expert | 900 min | modern | gns3, eve-ng, cml, hyper-v, vmware-workstation | Static review |
-| [Complete Enterprise Infrastructure - Three-Tier Campus, Data Center Block, DMVPN Branches, ZBF Edge, AD/PKI/NPS, Monitoring and AAA](projects/10-complete-enterprise-infrastructure/README.md) | 10-complete-enterprise-infrastructure | Expert | 2400 min | modern | gns3, eve-ng, cml, hyper-v, vmware-workstation | Static review |
+| [Small Business Network - VLANs, Router-on-a-Stick, DHCP, NAT, Guest Isolation and Wi-Fi](projects/01-small-business-network/README.md) | 01-small-business-network | - | Intermediate | 300 min | No: needs windows-server | Static review |
+| [Medium Enterprise Network - Collapsed Core with HSRP, Rapid PVST+, EtherChannel, OSPF and Windows DHCP](projects/02-medium-enterprise-network/README.md) | 02-medium-enterprise-network | - | Advanced | 480 min | No: needs windows-server | Static review |
+| [Multi-Branch Corporate Network - DMVPN Phase 3 over IPsec, EIGRP, Centralised Services and Branch Survivability](projects/03-multi-branch-corporate-network/README.md) | 03-multi-branch-corporate-network | - | Advanced | 540 min | No: needs windows-server | Static review |
+| [Enterprise Campus Network - Three-Tier Design with OSPF Areas, Summarisation, MST, HSRP and Layer 2 Security](projects/04-enterprise-campus-network/README.md) | 04-enterprise-campus-network | - | Expert | 720 min | No: needs windows-server | Static review |
+| [Redundant Core Network - Dual Core, ECMP, BFD, Fast Convergence, HSRP/VRRP Tracking and Dual-Homed Edge](projects/05-redundant-core-network/README.md) | 05-redundant-core-network | - | Expert | 600 min | No: 14 nodes | Static review |
+| [BGP Multihomed Enterprise - Dual-ISP Edge with Traffic Engineering, Anti-Transit Filtering and NAT](projects/06-bgp-multihomed-enterprise/README.md) | 06-bgp-multihomed-enterprise | - | Advanced | 480 min | No: needs windows-server | Static review |
+| [Cisco and Microsoft Integrated Infrastructure - AD DS, DNS, DHCP Relay, NPS 802.1X and Device Admin, NTP, Syslog, GPO](projects/07-cisco-microsoft-integrated-infrastructure/README.md) | 07-cisco-microsoft-integrated-infrastructure | - | Advanced | 600 min | No: needs windows-client, windows-server | Static review |
+| [Active Directory Enterprise Deployment - Multi-Site Forest, RODC, Tiered Administration and the Cisco WAN](projects/08-active-directory-enterprise-deployment/README.md) | 08-active-directory-enterprise-deployment | - | Advanced | 720 min | No: needs windows-client, windows-server | Static review |
+| [Windows Server High Availability - Failover Cluster on iSCSI, DFS-N/DFSR, DHCP Failover, Hyper-V Replica, SET and Redundant Cisco Switching](projects/09-windows-server-high-availability/README.md) | 09-windows-server-high-availability | - | Expert | 900 min | No: needs windows-client, windows-server | Static review |
+| [Complete Enterprise Infrastructure - Three-Tier Campus, Data Center Block, DMVPN Branches, ZBF Edge, AD/PKI/NPS, Monitoring and AAA](projects/10-complete-enterprise-infrastructure/README.md) | 10-complete-enterprise-infrastructure | - | Expert | 2400 min | No: needs windows-client, windows-server | Static review |

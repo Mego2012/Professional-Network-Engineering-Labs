@@ -22,6 +22,8 @@ TRACK_TITLES = {
     "windows-server": "Windows Server Administration (MCSA legacy + modern)",
     "veeam": "Veeam Backup & Replication",
     "kaspersky": "Kaspersky Security Center",
+    "firewalls": "Firewalls (FortiGate, Sophos)",
+    "platforms": "Lab Platforms (GNS3, CML)",
     "project": "Enterprise Projects",
     "automation": "Network Automation",
 }
@@ -46,6 +48,52 @@ def load(name: str) -> list[tuple[Path, dict]]:
     return items
 
 
+CML_FREE_DEFS = {"iol-xe", "ioll2-xe", "asav", "alpine", "ubuntu", "desktop", "server",
+                 "unmanaged_switch", "external_connector"}
+LEVEL_SHORT = {"fundamentals": "1 Fundamentals", "intermediate": "2 Intermediate", "advanced": "3 Advanced"}
+
+
+def cml_free_status(lab_dir: Path) -> str:
+    """Can the lab run on CML-Free (5 nodes, IOL/IOL-L2/ASAv and Linux hosts)?"""
+    import cml_lab
+    import gns3_lab
+    plan = gns3_lab.build_plan(lab_dir, gns3_lab.load_mapping(), "final")
+    if not plan.ok:
+        return "?"
+    doc, _ = cml_lab.topology(plan, cml_lab.load_definitions(), "free")
+    other = sorted({n["node_definition"] for n in doc["nodes"]} - CML_FREE_DEFS)
+    count = cml_lab.licensed_node_count(doc)
+    if other:
+        return "No: needs " + ", ".join(other)
+    if count > 5:
+        return f"No: {count} nodes"
+    return "Yes"
+
+
+def topic_coverage(labs: list[tuple[Path, dict]]) -> list[str]:
+    """Per-topic lab counts and levels (the 3-lab rule)."""
+    import validate_structure as vs
+    by_module: dict[Path, list[dict]] = defaultdict(list)
+    for d, m in labs:
+        if d.parent.name == "labs":
+            by_module[d.parent.parent].append(m)
+    out = ["## Topic coverage (3-lab rule)", "",
+           "Every topic must have at least 3 labs that progress fundamentals → intermediate → advanced "
+           "([style guide](docs/conventions/STYLE-GUIDE.md#lab-rule)).", "",
+           "| Topic | Track | Labs | Levels | Rule |", "|---|---|---|---|---|"]
+    ok = 0
+    for module in sorted(by_module):
+        items = by_module[module]
+        levels = sorted({m.get("level") for m in items if m.get("level")}, key=vs.LEVELS.index)
+        meets = len(items) >= vs.MIN_LABS and all(lv in levels for lv in vs.LEVELS)
+        ok += meets
+        relm = module.relative_to(REPO_ROOT).as_posix()
+        out.append(f"| [{relm}]({relm}/README.md) | {items[0]['track']} | {len(items)} | "
+                   f"{', '.join(levels) or '-'} | {'✅' if meets else '⏳ upgrading'} |")
+    out[4:4] = [f"**Topics meeting the rule:** {ok} of {len(by_module)}", ""]
+    return out + [""]
+
+
 def lab_index() -> str:
     labs = load("lab.yaml")
     by_track: dict[str, list] = defaultdict(list)
@@ -58,18 +106,21 @@ def lab_index() -> str:
     for track, title in TRACK_TITLES.items():
         if by_track.get(track):
             out.append(f"| [{title}](#{track}) | {len(by_track[track])} |")
-    out.append("")
+    out += ["", "**CML-Free** = runs on the free edition of Cisco Modeling Labs (at most 5 nodes; IOL, IOL-L2, ASAv and "
+            "Linux hosts). Other labs need CML Personal/Enterprise or GNS3 with the listed images "
+            "([platform guides](docs/lab-platforms/README.md)).", ""]
+    out += topic_coverage(labs)
     for track, title in TRACK_TITLES.items():
         items = sorted(by_track.get(track, []), key=lambda x: str(x[0]))
         if not items:
             continue
         out += [f'<a id="{track}"></a>', "", f"## {title}", "",
-                "| Lab | Module | Difficulty | Time | Scope | Platforms | Status |",
+                "| Lab | Module | Level | Difficulty | Time | CML-Free | Status |",
                 "|---|---|---|---|---|---|---|"]
         for d, m in items:
             link = d.relative_to(REPO_ROOT).as_posix() + "/README.md"
-            out.append(f"| [{m['title']}]({link}) | {m['module']} | {m['difficulty'].title()} | "
-                       f"{m['estimated_time_minutes']} min | {m['scope']} | {', '.join(m['platforms'])} | "
+            out.append(f"| [{m['title']}]({link}) | {m['module']} | {LEVEL_SHORT.get(m.get('level'), '-')} | "
+                       f"{m['difficulty'].title()} | {m['estimated_time_minutes']} min | {cml_free_status(d)} | "
                        f"{STATUS[m['validation_status']]} |")
         out.append("")
     return "\n".join(out)

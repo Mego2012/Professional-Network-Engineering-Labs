@@ -32,7 +32,8 @@ must pass before review.
 | Rule | Tool |
 |---|---|
 | Module READMEs contain all required headings | `tools/validate_structure.py` |
-| Labs have the 13 numbered sections, a schema-valid `lab.yaml`, final configs | `tools/validate_structure.py` |
+| **Every topic has ≥ 3 labs (fundamentals, intermediate, advanced)** | `tools/validate_structure.py` |
+| Labs have the 14 numbered sections (incl. Cleanup and Reset), `level` and `requirements` in a schema-valid `lab.yaml`, final configs | `tools/validate_structure.py` |
 | Tickets have `broken/`, `fixed/`, `ticket.yaml` and the required headings | `tools/validate_structure.py` |
 | No empty files or directories | `tools/validate_structure.py` |
 | Relative links and anchors resolve | `tools/check_links.py` |
