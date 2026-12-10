@@ -288,9 +288,11 @@ When the goal is fast failover of whole servers to another site with low RPO/RTO
 
 ## Labs
 
-| Lab | Title | Difficulty | Time |
+| Lab | Level | Purpose | Time |
 |---|---|---|---|
-| [win-lab-05-05-ad-backup-and-restore](labs/win-lab-05-05-ad-backup-and-restore/README.md) | System state backup, Recycle Bin restore, authoritative restore in DSRM and DR runbook | Advanced | 150 min |
+| [win-lab-05-05-ad-backup-and-restore](labs/win-lab-05-05-ad-backup-and-restore/README.md) | Fundamentals | System state backup, Recycle Bin restore, authoritative OU restore in DSRM and a first DR runbook | 150 min |
+| [win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery](labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) | Intermediate | AD snapshots for attribute restore, GPO backup/restore, DSRM password sync, BitLocker-encrypted backup volume with AD escrow and recovery | 150 min |
+| [win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery](labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) | Advanced | Timed drill: FSMO seizure, metadata cleanup, SYSVOL/GPO recovery, replacement DC and secure-channel repair | 210 min |
 
 Monitoring: [Test-AcademyBackupStatus.ps1](../../scripts/Test-AcademyBackupStatus.ps1) in the [scripts library](../../scripts/README.md).
 Related: [Module 04-06 Backup and WSUS](../../04-infrastructure-services/06-backup-and-wsus/README.md).

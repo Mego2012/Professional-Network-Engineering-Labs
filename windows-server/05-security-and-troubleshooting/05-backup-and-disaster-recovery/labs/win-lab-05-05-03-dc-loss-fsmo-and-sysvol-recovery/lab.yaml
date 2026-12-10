@@ -1,0 +1,42 @@
+id: win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery
+title: "DC Loss Drill: FSMO Seizure, Metadata Cleanup, SYSVOL Recovery and Secure-Channel Repair"
+track: windows-server
+module: 05-security-and-troubleshooting/05-backup-and-disaster-recovery
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "AZ-802: Manage and troubleshoot FSMO roles"
+  - "AZ-802: Recover SYSVOL; troubleshoot AD replication and on-premises AD"
+  - "AZ-802: Troubleshoot secure channel and computer account trust issues; troubleshoot Time service"
+objectives:
+  - "az-802:1.1.e"
+  - "az-802:7.2.d"
+  - "az-802:7.3.c"
+  - "az-802:7.3.d"
+  - "az-802:7.3.e"
+  - "az-802:7.3.g"
+level: advanced
+requirements:
+  - "Windows Server 2025 or 2022 evaluation ISO (180-day evaluation from the Microsoft Evaluation Center)"
+  - "Hyper-V host for the failure simulation script (Hyper-V module, PowerShell Direct); other hypervisors need manual fault steps"
+  - "GPO backups and DC02 backup volume from win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images (bring-your-own QEMU images only)"
+scope: modern
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Timed DR drill for the permanent loss of the FSMO-holding DC: seize roles and fix the PDC time source, clean up
+  AD/DNS metadata, restore a damaged GPO and practise authoritative DFSR SYSVOL sync, promote a replacement DC and
+  repair a member's broken secure channel.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025/2022 Datacenter", role: "Failed DC (former FSMO holder)"}
+  - {name: DC02, type: server, image: "Windows Server 2025/2022 Datacenter", role: "Surviving DC, seizes FSMO",
+     config: scripts/Invoke-LabFsmoSeizure.ps1}
+  - {name: DC03, type: server, image: "Windows Server 2025/2022 Datacenter", role: "Replacement DC", config: scripts/Get-LabDirectoryHealth.ps1}
+  - {name: SRV02, type: server, image: "Windows Server 2025/2022 Standard", role: "Member server with stale secure channel"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24", note: "Down during the drill"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC03:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

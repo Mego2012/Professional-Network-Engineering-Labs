@@ -8,7 +8,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 16 | 0 | 0 | 35 | 51 | 0 | **0.0%** | 0 of 51 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 18 | 0 | 0 | 33 | 56 | 0 | **0.0%** | 0 of 56 labs emulator-tested |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 1 | 1 | 2 | 51 | 22 | **1.0%** | 0 of 51 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 44 | 24 | 0 | 0 | 7 | 50 | 0 | **0.0%** | 0 of 50 labs emulator-tested |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
@@ -311,18 +311,18 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** Deploy and manage domain controllers locally | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.1.a (1.1)** Deploy and manage domain controllers locally | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **1.1.b (1.1)** Deploy and manage domain controllers in Azure | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **1.1.c (1.1)** Deploy Read-Only Domain Controllers (RODCs) | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
 | **1.1.d (1.1)** Manage account security on an RODC | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
-| **1.1.e (1.1)** Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
+| **1.1.e (1.1)** Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
 | **1.2.a (1.2)** Configure domain and forest trust relationships | [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.2.b (1.2)** Configure and manage AD DS sites | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 2 (I) | 0 | 🟡 needs labs, questions |
-| **1.2.c (1.2)** Configure and manage AD DS replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.2.b (1.2)** Configure and manage AD DS sites | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
+| **1.2.c (1.2)** Configure and manage AD DS replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **1.3.a (1.3)** Create and manage AD DS users and groups | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **1.3.b (1.3)** Manage users and groups in multi-domain or multi-forest environments | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 1 | 0 | 🟡 needs labs, questions |
 | **1.3.c (1.3)** Select and manage service accounts | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **1.4.a (1.4)** Implement Group Policy | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.4.a (1.4)** Implement Group Policy | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **1.4.b (1.4)** Implement Group Policy preferences | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
 
 ### 2.0 Manage Windows Server instances and workloads in a hybrid environment
@@ -403,8 +403,8 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **5.3.g (5.3)** Configure Storage QoS | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
 | **5.3.i (5.3)** Configure and manage iSCSI | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.k (5.3)** Manage and recover encrypted volumes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
+| **5.3.k (5.3)** Manage and recover encrypted volumes | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 
 ### 6.0 Secure Windows Server infrastructure
 
@@ -418,7 +418,7 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **6.1.f (6.1)** Manage Windows Server security baseline by using OSConfig | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
 | **6.1.g (6.1)** Implement Windows Local Administrator Password Solution | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
 | **6.1.h (6.1)** Configure and manage Defender for Servers | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.1.i (6.1)** Manage Windows Firewall, including connection security rules | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **6.1.i (6.1)** Manage Windows Firewall, including connection security rules | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **6.2.a (6.2)** Configure password policies | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
 | **6.2.b (6.2)** Implement Microsoft Entra Password Protection for AD DS | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **6.2.c (6.2)** Manage protected users | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
@@ -437,25 +437,25 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **7.1.b (7.1)** Create and configure data collector sets | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 11 (FIA) | 0 | 🟡 needs questions |
+| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 12 (FIA) | 0 | 🟡 needs questions |
 | **7.1.f (7.1)** Configure data collection rules for Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.1.g (7.1)** Create alerts | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 7 (FA) | 0 | 🟡 needs labs, questions |
-| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
+| **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 8 (FA) | 0 | 🟡 needs labs, questions |
+| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
 | **7.2.c (7.2)** Troubleshoot Windows Update | [06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
+| **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
 | **7.2.e (7.2)** Troubleshoot performance issues | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
 | **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (IA) | 0 | 🟡 needs labs, questions |
 | **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
-| **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 1 (A) | 0 | 🟡 needs labs, questions |
-| **7.3.d (7.3)** Troubleshoot AD replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **7.3.e (7.3)** Troubleshoot on-premises AD | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md), [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
+| **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
+| **7.3.d (7.3)** Troubleshoot AD replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
+| **7.3.e (7.3)** Troubleshoot on-premises AD | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md), [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
 | **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
+| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | — | 2 (A) | 0 | 🟡 needs theory, labs, questions |
 
 <a id="ccna-200-301-v11"></a>
 
