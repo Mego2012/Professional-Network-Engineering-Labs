@@ -1,0 +1,300 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.f"
+questions:
+  - id: ccna-200-301-v1.1-3.1.f-q0001
+    difficulty: easy
+    type: single
+    question: In 'O 10.3.0.0/24 [110/21] via 10.0.0.2', what does 21 represent?
+    choices:
+      - {id: A, text: "The administrative distance", explanation: "Incorrect. AD is the first value, 110."}
+      - {id: B, text: "The age of the route in seconds", explanation: "Incorrect. Age is shown separately in hh:mm:ss."}
+      - {id: C, text: "The number of hops", explanation: "Incorrect. OSPF uses cost, not hop count."}
+      - {id: D, text: "The OSPF cost (metric) to reach the prefix", explanation: "Correct. The second value in brackets is the metric."}
+    answer: [D]
+    explanation: A metric ranks paths within one routing protocol; lower is better. OSPF's metric is the cumulative cost of the outgoing interfaces along the path.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0002
+    difficulty: easy
+    type: single
+    question: Which metric does RIP use?
+    choices:
+      - {id: A, text: "Administrative distance", explanation: "Incorrect. AD is not a metric."}
+      - {id: B, text: "Hop count", explanation: "Correct. RIP counts routers to the destination; 16 means unreachable."}
+      - {id: C, text: "Cost based on bandwidth", explanation: "Incorrect. That is OSPF's metric."}
+      - {id: D, text: "Composite bandwidth and delay", explanation: "Incorrect. That is EIGRP's default metric."}
+    answer: [B]
+    explanation: RIP's maximum valid metric is 15 hops. Hop count ignores link speed, which is why RIP may choose slow paths.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0003
+    difficulty: medium
+    type: calculation
+    question: With the default OSPF reference bandwidth of 100 Mbps, what is the OSPF cost of a 10 Mbps Ethernet interface?
+    choices:
+      - {id: A, text: "64", explanation: "Incorrect. 64 is the cost of a 1.544 Mbps serial link."}
+      - {id: B, text: "1", explanation: "Incorrect. 1 is the cost for 100 Mbps and faster links with the default reference."}
+      - {id: C, text: "10", explanation: "Correct. 100 Mbps / 10 Mbps = 10."}
+      - {id: D, text: "100", explanation: "Incorrect. 100 would require a 1 Mbps link."}
+    answer: [C]
+    explanation: OSPF cost = reference bandwidth / interface bandwidth, rounded down, minimum 1.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0004
+    difficulty: medium
+    type: single
+    question: Why should 'auto-cost reference-bandwidth' be increased on routers with 1 Gbps and 10 Gbps links?
+    choices:
+      - {id: A, text: "With the default 100 Mbps reference, FastEthernet, 1 Gbps and 10 Gbps links all get cost 1, so OSPF cannot prefer faster links", explanation: "Correct. Raising the reference (for example to 10000 Mbps) gives 1 Gbps a cost of 10 and 10 Gbps a cost of 1."}
+      - {id: B, text: "To increase the administrative distance of OSPF", explanation: "Incorrect. The command changes cost calculation, not AD."}
+      - {id: C, text: "Because the default reference bandwidth is 10 Gbps, which makes slow links free", explanation: "Incorrect. The default is 100 Mbps."}
+      - {id: D, text: "To allow OSPF to use more than four equal-cost paths", explanation: "Incorrect. That is 'maximum-paths'."}
+    answer: [A]
+    explanation: The reference bandwidth should be set identically on all OSPF routers so that costs are consistent across the domain.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0005
+    difficulty: medium
+    type: cli-output
+    question: "Refer to the exhibit. R1 connects to 10.9.9.0/24 through two paths: R1-R2-R4 and R1-R3-R4. What cost does OSPF on R1 calculate for each path to 10.9.9.0/24 (R4's Gi0/2 cost is 1)?"
+    exhibit: |
+      Outgoing interface costs (ip ospf cost / auto-cost):
+      R1 Gi0/0 -> R2 : cost 1
+      R1 Gi0/1 -> R3 : cost 10
+      R2 Gi0/1 -> R4 : cost 10
+      R3 Gi0/1 -> R4 : cost 1
+      R4 Gi0/2 -> 10.9.9.0/24 LAN : cost 1
+    choices:
+      - {id: A, text: "Via R2: 2; via R3: 2, because only hops are counted", explanation: "Incorrect. OSPF does not count hops."}
+      - {id: B, text: "Via R2 only, because its first link is faster", explanation: "Incorrect. OSPF compares total path cost, not just the first link."}
+      - {id: C, text: "Via R2: 1 + 10 + 1 = 12; via R3: 10 + 1 + 1 = 12; both are installed as equal-cost paths", explanation: "Correct. OSPF adds the cost of each outgoing interface along the path, including R4's interface to the destination LAN."}
+      - {id: D, text: "Via R2: 11; via R3: 11, because the destination interface cost is not counted", explanation: "Incorrect. The cost of the interface attached to the destination subnet is included."}
+    answer: [C]
+    explanation: Total cost is the sum of outgoing interface costs from the source router to the destination network. Equal totals produce ECMP.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0006
+    difficulty: medium
+    type: config-task
+    question: On R1, make OSPF prefer GigabitEthernet0/0 over GigabitEthernet0/1 (both 1 Gbps) by setting the OSPF cost of Gi0/1 to 50, without changing the reference bandwidth. Include a verification command.
+    model_answer: |
+      interface GigabitEthernet0/1
+       ip ospf cost 50
+      end
+      show ip ospf interface brief
+    explanation: "'ip ospf cost' sets the interface cost directly and overrides the bandwidth-based calculation. 'show ip ospf interface brief' lists each OSPF interface with its cost. The change influences outbound path selection from R1 only, because OSPF uses the outgoing interface cost."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0007
+    difficulty: easy
+    type: true-false
+    question: "True or false: a static route configured with a next-hop address appears with metric 0 in the routing table."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Static routes are shown as [1/0]: AD 1, metric 0."}
+      - {id: B, text: "False", explanation: "Incorrect. Static routes do not compute metrics and display 0."}
+    answer: [A]
+    explanation: Connected and static routes have metric 0. Metrics are calculated by dynamic routing protocols.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0008
+    difficulty: medium
+    type: single
+    question: Which components does EIGRP use in its metric by default?
+    choices:
+      - {id: A, text: "Bandwidth only", explanation: "Incorrect. Delay is also included by default."}
+      - {id: B, text: "Hop count and load", explanation: "Incorrect. Hop count is RIP's metric."}
+      - {id: C, text: "Bandwidth and delay", explanation: "Correct. With the default K values (K1 = K3 = 1, others 0), only the slowest bandwidth and the cumulative delay are used."}
+      - {id: D, text: "Reliability and MTU", explanation: "Incorrect. Reliability is disabled by default and MTU is not part of the metric calculation."}
+    answer: [C]
+    explanation: "EIGRP is not configured in CCNA v1.1, but interpreting its metric in the routing table is useful: lower values are better."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0009
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which path does R1 use to reach 10.50.0.0/24 and why?
+    exhibit: |
+      R1# show ip route 10.50.0.0
+      Routing entry for 10.50.0.0/24
+        Known via "ospf 1", distance 110, metric 3, type intra area
+        Routing Descriptor Blocks:
+        * 10.0.13.3, from 5.5.5.5, 00:00:52 ago, via GigabitEthernet0/1
+            Route metric is 3, traffic share count is 1
+
+      Topology note: the path via 10.0.12.2 (Gi0/0) has a total cost of 11.
+    choices:
+      - {id: A, text: "Via 10.0.12.2, because it is the first neighbour", explanation: "Incorrect. Neighbour order does not affect selection."}
+      - {id: B, text: "Via both next hops, because OSPF always load-balances", explanation: "Incorrect. OSPF load-balances only across equal-cost paths."}
+      - {id: C, text: "Via 10.0.13.3, because only the lowest-cost OSPF path is installed and its cost of 3 beats the other path's cost of 11", explanation: "Correct. The exhibit shows only one installed path with metric 3; the higher-cost path is kept in the LSDB but not in the RIB."}
+      - {id: D, text: "Via 10.0.12.2, because higher cost means higher bandwidth", explanation: "Incorrect. Lower cost is preferred."}
+    answer: [C]
+    explanation: OSPF runs SPF and installs only the best (lowest-cost) paths. The cost through 10.0.12.2 would be 11 according to the topology notes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0010
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands change the OSPF cost of an interface? (Choose two.)
+    choices:
+      - {id: A, text: "distance 20", explanation: "Incorrect. This changes administrative distance."}
+      - {id: B, text: "bandwidth 50000", explanation: "Correct. Changes the interface bandwidth value (in kbps) used to compute the cost (100000 / 50000 = 2)."}
+      - {id: C, text: "ip ospf priority 20", explanation: "Incorrect. Priority affects DR election, not cost."}
+      - {id: D, text: "ip ospf cost 20", explanation: "Correct. Sets the cost explicitly on the interface."}
+      - {id: E, text: "ip ospf hello-interval 20", explanation: "Incorrect. This changes the hello timer, not the cost."}
+    answer: [B, D]
+    explanation: The usual tools are 'ip ospf cost' (direct) and 'bandwidth' (indirect, also affects other protocols such as EIGRP and QoS calculations). 'auto-cost reference-bandwidth' changes the cost of all interfaces on the router.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0011
+    difficulty: easy
+    type: single
+    question: When comparing two OSPF paths to the same prefix, which one is preferred?
+    choices:
+      - {id: A, text: "The path with the higher total cost", explanation: "Incorrect. Higher cost is less preferred."}
+      - {id: B, text: "The path with the lower total cost", explanation: "Correct. Lower metric = better path for all routing protocols."}
+      - {id: C, text: "The path learned from the router with the higher router ID", explanation: "Incorrect. Router ID does not influence path selection."}
+      - {id: D, text: "The path learned most recently", explanation: "Incorrect. Recency does not affect OSPF path choice."}
+    answer: [B]
+    explanation: OSPF uses Dijkstra's SPF algorithm to find the lowest-cost path to every destination.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0012
+    difficulty: medium
+    type: calculation
+    question: A router has 'auto-cost reference-bandwidth 10000'. What is the OSPF cost of a 1 Gbps interface?
+    choices:
+      - {id: A, text: "1000", explanation: "Incorrect. That would be the cost for a 10 Mbps link."}
+      - {id: B, text: "100", explanation: "Incorrect. 100 would apply to a 100 Mbps link with this reference."}
+      - {id: C, text: "10", explanation: "Correct. 10000 Mbps / 1000 Mbps = 10."}
+      - {id: D, text: "1", explanation: "Incorrect. 1 would apply with a 1000 Mbps reference or for 10 Gbps links with a 10000 Mbps reference."}
+    answer: [C]
+    explanation: The reference bandwidth is configured in Mbps. Cost = reference / interface bandwidth (Mbps).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: OSPF routers compare metrics with EIGRP routes to the same prefix and install the one with the lower metric."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Metrics from different protocols are not comparable; AD decides between sources."}
+      - {id: B, text: "False", explanation: "Correct. The router compares the AD (EIGRP 90 vs OSPF 110). Metrics are only compared within one protocol."}
+    answer: [B]
+    explanation: "Metric scales differ greatly: an EIGRP metric may be 3072 while an equivalent OSPF cost is 2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: Two OSPF routers, R1 and R2, choose different paths for the same traffic flow, creating asymmetric routing. R1 has 'auto-cost reference-bandwidth 10000'; R2 uses the default. What is the issue?
+    choices:
+      - {id: A, text: "R2 will not install any OSPF routes", explanation: "Incorrect. R2 installs routes using its own cost values."}
+      - {id: B, text: "Inconsistent reference bandwidth produces inconsistent link costs across the domain", explanation: "Correct. R1 costs a 1 Gbps link at 10 while R2 costs it at 1, so their SPF views of path costs differ."}
+      - {id: C, text: "OSPF automatically synchronises the reference bandwidth", explanation: "Incorrect. It is a local setting; IOS even prints a reminder to configure it consistently on all routers."}
+      - {id: D, text: "The routers cannot form an adjacency with different reference bandwidths", explanation: "Incorrect. Reference bandwidth is not checked in hellos; adjacency still forms."}
+    answer: [B]
+    explanation: "Set the same reference bandwidth on every OSPF router. IOS displays '% OSPF: Reference bandwidth is changed. Please ensure reference bandwidth is consistent across all routers.'"
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0015
+    difficulty: medium
+    type: single
+    question: Which command shows the OSPF cost assigned to each OSPF-enabled interface on a router?
+    choices:
+      - {id: A, text: "show interfaces status", explanation: "Incorrect. It shows switch port status."}
+      - {id: B, text: "show ip ospf interface brief", explanation: "Correct. The Cost column lists each interface's OSPF cost."}
+      - {id: C, text: "show ip ospf neighbor", explanation: "Incorrect. It lists neighbours, not costs."}
+      - {id: D, text: "show ip route summary", explanation: "Incorrect. It counts routes by source."}
+    answer: [B]
+    explanation: "'show ip ospf interface <name>' also shows the cost along with timers, network type and DR/BDR information."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0016
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What is the OSPF cost of Serial0/1/0 and how was it derived?
+    exhibit: |
+      R7# show ip ospf interface brief
+      Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+      Se0/1/0      1     0               10.0.78.1/30       64    P2P   1/1
+      Gi0/0        1     0               10.7.0.1/24        1     DR    0/0
+    choices:
+      - {id: A, text: "65, rounded up", explanation: "Incorrect. IOS truncates the result."}
+      - {id: B, text: "1544, equal to the bandwidth", explanation: "Incorrect. Cost is inversely related to bandwidth."}
+      - {id: C, text: "64, from 100000 kbps reference / 1544 kbps bandwidth rounded down", explanation: "Correct. 100000 / 1544 = 64.8, truncated to 64."}
+      - {id: D, text: "1, because serial links are point-to-point", explanation: "Incorrect. Network type does not set cost."}
+    answer: [C]
+    explanation: Serial interfaces default to a bandwidth of 1544 kbps, giving cost 64 with a 100 Mbps reference.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0017
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about routing metrics are correct? (Choose two.)
+    choices:
+      - {id: A, text: "A lower metric indicates a more preferred path within the same protocol", explanation: "Correct. This holds for RIP, OSPF and EIGRP."}
+      - {id: B, text: "Metrics are advertised to neighbours together with AD", explanation: "Incorrect. AD is never advertised."}
+      - {id: C, text: "Equal-metric paths from the same protocol can be installed together for load balancing", explanation: "Correct. OSPF installs up to four equal-cost paths by default."}
+      - {id: D, text: "The metric overrides longest prefix match", explanation: "Incorrect. Longest match is evaluated first at forwarding time."}
+      - {id: E, text: "All routing protocols use bandwidth as their metric", explanation: "Incorrect. RIP uses hop count."}
+    answer: [A, C]
+    explanation: Metric is a per-protocol measure of path preference. It is consulted only when one protocol has several paths to the same prefix.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0018
+    difficulty: hard
+    type: scenario
+    question: An OSPF network has a primary 1 Gbps path and a backup 100 Mbps path to the same destination. With the default reference bandwidth, traffic is split evenly across both paths. What is the simplest fix that keeps OSPF in control?
+    choices:
+      - {id: A, text: "Lower the AD of OSPF", explanation: "Incorrect. AD does not differentiate paths within OSPF."}
+      - {id: B, text: "Configure a floating static route for the backup path", explanation: "Incorrect. That moves control out of OSPF and does not fix cost calculation."}
+      - {id: C, text: "Raise 'auto-cost reference-bandwidth' consistently on all routers (for example to 10000) so the 100 Mbps path gets a higher cost", explanation: "Correct. With a 10000 reference, 1 Gbps = 10 and 100 Mbps = 100, so the paths are no longer equal."}
+      - {id: D, text: "Change the OSPF process ID on the backup router", explanation: "Incorrect. The process ID is locally significant and does not affect cost."}
+    answer: [C]
+    explanation: With the default 100 Mbps reference both 100 Mbps and 1 Gbps links cost 1, so equal path totals produce ECMP across very different links.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0019
+    difficulty: easy
+    type: single
+    question: What is the RIP metric value that means a route is unreachable?
+    choices:
+      - {id: A, text: "255", explanation: "Incorrect. 255 is the AD for unusable routes, not a RIP metric."}
+      - {id: B, text: "15", explanation: "Incorrect. 15 is the largest reachable metric."}
+      - {id: C, text: "16", explanation: "Correct. RIP's 'infinity' is 16 hops."}
+      - {id: D, text: "0", explanation: "Incorrect. 0 is the metric of connected routes."}
+    answer: [C]
+    explanation: The 15-hop limit makes RIP suitable only for small networks.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.f-q0020
+    difficulty: medium
+    type: single
+    question: A router learns two OSPF paths to 10.4.0.0/16, with costs 30 and 30, and a third with cost 40. Which paths are installed (default settings)?
+    choices:
+      - {id: A, text: "The two cost-30 paths", explanation: "Correct. Only lowest-cost paths are installed; with default maximum-paths 4, both equal paths are used."}
+      - {id: B, text: "The cost-40 path, as a backup marked with *", explanation: "Incorrect. Backup paths are not shown in the RIB."}
+      - {id: C, text: "All three paths, weighted by cost", explanation: "Incorrect. OSPF does not do unequal-cost load balancing."}
+      - {id: D, text: "Only the first cost-30 path", explanation: "Incorrect. Equal-cost paths are all installed up to maximum-paths."}
+    answer: [A]
+    explanation: Unequal-cost load balancing is an EIGRP feature (variance); OSPF uses only equal-cost multipath.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
