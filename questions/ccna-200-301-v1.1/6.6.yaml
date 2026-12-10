@@ -1,0 +1,307 @@
+certification: ccna-200-301-v1.1
+topic: "6.6"
+questions:
+  - id: ccna-200-301-v1.1-6.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which statement describes how Ansible communicates with Cisco IOS devices?"
+    choices:
+      - {id: A, text: "It requires an Ansible agent installed on every router", explanation: "Incorrect. Ansible is agentless."}
+      - {id: B, text: "It only works through SNMP Set requests", explanation: "Incorrect. Not how Ansible manages network devices."}
+      - {id: C, text: "Devices pull configurations from Ansible every 30 minutes by default", explanation: "Incorrect. That is a pull model typical of agent-based tools such as Puppet."}
+      - {id: D, text: "It is agentless and connects from a control node, typically over SSH (or via NETCONF/HTTP APIs)", explanation: "Correct. No software is installed on the network devices."}
+    answer: [D]
+    explanation: "Ansible's push, agentless model suits network devices that cannot run agents. Connection plugins include network_cli (SSH CLI), netconf and httpapi."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0002
+    difficulty: easy
+    type: single
+    question: "In which format are Ansible playbooks written?"
+    choices:
+      - {id: A, text: "Python bytecode", explanation: "Incorrect. Modules may be written in Python, but playbooks are YAML."}
+      - {id: B, text: "HCL", explanation: "Incorrect. HCL is used by Terraform."}
+      - {id: C, text: "YAML", explanation: "Correct. Playbooks are YAML documents listing plays and tasks."}
+      - {id: D, text: "JSON only", explanation: "Incorrect. Ansible can read JSON data, but playbooks are normally YAML."}
+    answer: [C]
+    explanation: "Playbooks contain plays that target hosts from the inventory and run tasks using modules."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0003
+    difficulty: easy
+    type: single
+    question: "Which language and tool pair is correct for Terraform?"
+    choices:
+      - {id: A, text: "HashiCorp Configuration Language (HCL) describing desired infrastructure, executed by the terraform CLI", explanation: "Correct. Declarative infrastructure as code."}
+      - {id: B, text: "YAML playbooks executed by ansible-playbook", explanation: "Incorrect. That is Ansible."}
+      - {id: C, text: "Bash scripts executed by cron", explanation: "Incorrect. Not Terraform's model."}
+      - {id: D, text: "Ruby manifests executed by agents", explanation: "Incorrect. Not Terraform."}
+    answer: [A]
+    explanation: "Terraform configurations declare resources; providers translate them into API calls to platforms such as clouds or network controllers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0004
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the Terraform state file?"
+    choices:
+      - {id: A, text: "It records the resources Terraform manages and their current known attributes, so Terraform can compute what must change", explanation: "Correct. Maps configuration to real-world resources."}
+      - {id: B, text: "It is a log of all syslog messages", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "It stores the Ansible inventory", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "It contains the router's startup configuration", explanation: "Incorrect. Not its purpose."}
+    answer: [A]
+    explanation: "Because the state may contain sensitive values, it should be stored securely (for example in a remote backend with access control), not in public repositories."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0005
+    difficulty: medium
+    type: single
+    question: "Which Terraform command shows the changes that would be made without applying them?"
+    choices:
+      - {id: A, text: "terraform destroy", explanation: "Incorrect. Removes managed resources."}
+      - {id: B, text: "terraform apply -auto-approve", explanation: "Incorrect. Applies changes without asking."}
+      - {id: C, text: "terraform plan", explanation: "Correct. Compares desired configuration with state and real infrastructure."}
+      - {id: D, text: "terraform fmt", explanation: "Incorrect. Formats configuration files."}
+    answer: [C]
+    explanation: "Typical workflow: terraform init (download providers), terraform plan (preview), terraform apply (make changes)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0006
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement is correct?"
+    exhibit: |
+      ---
+      - name: Configure NTP on branch routers
+        hosts: branch_routers
+        gather_facts: false
+        connection: ansible.netcommon.network_cli
+        tasks:
+          - name: Set NTP server
+            cisco.ios.ios_config:
+              lines:
+                - ntp server 192.0.2.10
+          - name: Save configuration
+            cisco.ios.ios_command:
+              commands:
+                - write memory
+    choices:
+      - {id: A, text: "The playbook is written in HCL", explanation: "Incorrect. It is YAML."}
+      - {id: B, text: "An agent must be installed on each router", explanation: "Incorrect. network_cli uses SSH."}
+      - {id: C, text: "The play removes the NTP server", explanation: "Incorrect. It adds the line."}
+      - {id: D, text: "The play targets the inventory group branch_routers and uses the network_cli connection with Cisco IOS modules", explanation: "Correct. Hosts, connection and modules are listed in the play."}
+    answer: [D]
+    explanation: "ios_config pushes configuration lines (only if they are missing, which makes the task idempotent); ios_command runs EXEC commands."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0007
+    difficulty: medium
+    type: single
+    question: "Which Ansible file defines the devices (hosts) and groups that playbooks can target?"
+    choices:
+      - {id: A, text: "The running configuration", explanation: "Incorrect. A device file."}
+      - {id: B, text: "The inventory", explanation: "Correct. Lists hosts and groups, with variables."}
+      - {id: C, text: "The state file", explanation: "Incorrect. Terraform concept."}
+      - {id: D, text: "The provider block", explanation: "Incorrect. Terraform concept."}
+    answer: [B]
+    explanation: "Inventories can be static (INI or YAML) or dynamic (generated from a source of truth or cloud API)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements correctly compare Ansible and Terraform? (Choose two.)"
+    choices:
+      - {id: A, text: "Both require agents on managed devices", explanation: "Incorrect. Neither requires agents on network devices."}
+      - {id: B, text: "Ansible uses HCL and Terraform uses YAML", explanation: "Incorrect. The reverse is closer (Ansible YAML, Terraform HCL)."}
+      - {id: C, text: "Terraform tracks managed resources in a state file; Ansible typically does not keep a state file between runs", explanation: "Correct. Ansible checks state at run time."}
+      - {id: D, text: "Terraform can only manage on-premises routers", explanation: "Incorrect. It is widely used for cloud resources."}
+      - {id: E, text: "Terraform is mostly used for provisioning infrastructure declaratively, while Ansible is often used for configuration management with ordered tasks", explanation: "Correct. Different strengths, though they overlap."}
+    answer: [C, E]
+    explanation: "Many teams combine them: Terraform creates infrastructure, Ansible configures it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: Ansible is an agentless configuration management tool."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. No agent runs on the managed devices."}
+      - {id: B, text: "False", explanation: "Incorrect. Ansible pushes changes from the control node."}
+    answer: [A]
+    explanation: "This makes Ansible easy to adopt for network automation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0010
+    difficulty: medium
+    type: single
+    question: "What does an Ansible module do?"
+    choices:
+      - {id: A, text: "It performs a specific unit of work, such as configuring VLANs or running commands, and reports whether it changed anything", explanation: "Correct. Modules are the building blocks of tasks."}
+      - {id: B, text: "It encrypts SSH sessions", explanation: "Incorrect. SSH encrypts its own sessions."}
+      - {id: C, text: "It stores infrastructure state", explanation: "Incorrect. Not a module's role."}
+      - {id: D, text: "It defines hosts and groups", explanation: "Incorrect. That is the inventory."}
+    answer: [A]
+    explanation: "Network collections (for example cisco.ios) provide modules such as ios_config, ios_command and resource modules like ios_vlans and ios_interfaces."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0011
+    difficulty: hard
+    type: single
+    question: "Why is idempotency important for Ansible tasks that configure network devices?"
+    choices:
+      - {id: A, text: "It forces every task to report 'changed'", explanation: "Incorrect. The opposite."}
+      - {id: B, text: "Running the playbook again does not make unnecessary changes when the device already matches the desired state", explanation: "Correct. Safe repeated runs; output shows 'ok' rather than 'changed'."}
+      - {id: C, text: "It makes the playbook run only once in a lifetime", explanation: "Incorrect. Playbooks can run repeatedly."}
+      - {id: D, text: "It encrypts the playbook", explanation: "Incorrect. Encryption is done with Ansible Vault."}
+    answer: [B]
+    explanation: "Idempotent playbooks can be scheduled to enforce compliance and detect drift (tasks reporting 'changed' indicate drift)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0012
+    difficulty: medium
+    type: single
+    question: "Which Ansible feature protects sensitive variables such as device passwords stored in a repository?"
+    choices:
+      - {id: A, text: "Jinja2", explanation: "Incorrect. A templating language, not encryption."}
+      - {id: B, text: "Terraform state", explanation: "Incorrect. Not an Ansible feature, and it can itself contain secrets."}
+      - {id: C, text: "Ansible Vault", explanation: "Correct. Encrypts files or variables."}
+      - {id: D, text: "Inventory groups", explanation: "Incorrect. Organize hosts, do not encrypt."}
+    answer: [C]
+    explanation: "Never commit plaintext credentials. Use Vault or an external secrets manager and reference the values at run time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0013
+    difficulty: medium
+    type: config-task
+    question: "Write an Ansible playbook (YAML) that runs 'show version' on all hosts in inventory group core_switches over network_cli and displays the output. Use the cisco.ios collection."
+    model_answer: |
+      ---
+      - name: Collect software versions
+        hosts: core_switches
+        gather_facts: false
+        connection: ansible.netcommon.network_cli
+        vars:
+          ansible_network_os: cisco.ios.ios
+        tasks:
+          - name: Run show version
+            cisco.ios.ios_command:
+              commands:
+                - show version
+            register: version_output
+
+          - name: Display output
+            ansible.builtin.debug:
+              var: version_output.stdout_lines
+    explanation: "ios_command runs EXEC commands and returns stdout; 'register' stores the result and 'debug' prints it. The connection and platform variables are often set in group_vars instead of the play."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0014
+    difficulty: hard
+    type: scenario
+    question: "An engineer wants to see which configuration changes an Ansible playbook would make on production routers before running it for real. Which option is appropriate?"
+    choices:
+      - {id: A, text: "Run ansible-playbook with --check (and --diff) on modules that support check mode", explanation: "Correct. A dry run that reports would-be changes."}
+      - {id: B, text: "Run terraform plan", explanation: "Incorrect. That is Terraform, not Ansible."}
+      - {id: C, text: "Run the playbook on all routers and roll back if needed", explanation: "Incorrect. Risky."}
+      - {id: D, text: "Comment out every task", explanation: "Incorrect. Then nothing is evaluated."}
+    answer: [A]
+    explanation: "Check mode predicts changes without applying them; diff mode shows the configuration differences. Not every module supports check mode, so test in a lab too."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0015
+    difficulty: medium
+    type: single
+    question: "What is a Terraform provider?"
+    choices:
+      - {id: A, text: "A list of hosts to configure", explanation: "Incorrect. That is closer to an Ansible inventory."}
+      - {id: B, text: "An ISP that provides Internet access", explanation: "Incorrect. Not in Terraform terms."}
+      - {id: C, text: "The state file backup", explanation: "Incorrect. Not a provider."}
+      - {id: D, text: "A plugin that lets Terraform manage resources on a specific platform via its API (for example a cloud or a network controller)", explanation: "Correct. Translates resources into API calls."}
+    answer: [D]
+    explanation: "Providers are downloaded by 'terraform init'. Cisco and partners publish providers for platforms such as Catalyst Center, Meraki, ACI and IOS XE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: Terraform configurations are imperative: the engineer lists the exact order of API calls to execute."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Terraform is declarative."}
+      - {id: B, text: "False", explanation: "Correct. You declare the desired end state; Terraform works out the order and dependencies."}
+    answer: [B]
+    explanation: "Terraform builds a dependency graph of resources and calculates create/update/delete actions to reach the declared state."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which TWO practices are recommended when using Terraform in a team? (Choose two.)"
+    choices:
+      - {id: A, text: "Edit the state file by hand regularly", explanation: "Incorrect. Risky; use terraform commands."}
+      - {id: B, text: "Commit the state file to a public repository", explanation: "Incorrect. State may contain secrets."}
+      - {id: C, text: "Store state in a shared remote backend with locking and access control", explanation: "Correct. Prevents conflicting concurrent changes and protects sensitive data."}
+      - {id: D, text: "Run apply from several laptops at the same time without locking", explanation: "Incorrect. Causes state conflicts."}
+      - {id: E, text: "Review the output of terraform plan before running apply", explanation: "Correct. Prevents unintended changes."}
+    answer: [C, E]
+    explanation: "Treat infrastructure code like application code: version control, review, CI pipelines and protected state."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0018
+    difficulty: medium
+    type: single
+    question: "Which component of Ansible is the machine where Ansible is installed and from which playbooks are run?"
+    choices:
+      - {id: A, text: "Agent", explanation: "Incorrect. Ansible has no agent."}
+      - {id: B, text: "Control node", explanation: "Correct. Runs Ansible and connects to managed nodes."}
+      - {id: C, text: "Provider", explanation: "Incorrect. Terraform term."}
+      - {id: D, text: "Managed node", explanation: "Incorrect. The target device."}
+    answer: [B]
+    explanation: "Network devices are managed nodes; the control node needs Python, Ansible and the required collections."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0019
+    difficulty: easy
+    type: single
+    question: "Which tool is MOST closely associated with declarative provisioning of cloud infrastructure such as virtual networks and VMs?"
+    choices:
+      - {id: A, text: "SNMP", explanation: "Incorrect. A monitoring protocol."}
+      - {id: B, text: "Syslog", explanation: "Incorrect. A logging protocol."}
+      - {id: C, text: "TFTP", explanation: "Incorrect. A file transfer protocol."}
+      - {id: D, text: "Terraform", explanation: "Correct. Infrastructure as code with providers for major clouds."}
+    answer: [D]
+    explanation: "Terraform provisions resources across cloud and on-premises platforms using one workflow."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.6-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: "An Ansible playbook using cisco.ios.ios_config fails on every router with an error that the connection type does not support the module, while SSH works manually. Which setting is most likely wrong?"
+    choices:
+      - {id: A, text: "The routers need an Ansible agent", explanation: "Incorrect. Ansible is agentless."}
+      - {id: B, text: "The connection/network OS settings: the play should use ansible.netcommon.network_cli with ansible_network_os cisco.ios.ios", explanation: "Correct. Network modules need the network connection plugin."}
+      - {id: C, text: "The Terraform provider version", explanation: "Incorrect. Terraform is not involved."}
+      - {id: D, text: "The NTP server on the routers", explanation: "Incorrect. Unrelated."}
+    answer: [B]
+    explanation: "With the default 'ssh' (Linux shell) connection, Ansible tries to run Python on the target, which network devices cannot do. Set the connection and network OS variables."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
+    source: original

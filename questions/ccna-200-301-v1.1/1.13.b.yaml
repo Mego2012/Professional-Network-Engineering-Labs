@@ -1,0 +1,295 @@
+certification: ccna-200-301-v1.1
+topic: "1.13.b"
+questions:
+  - id: ccna-200-301-v1.1-1.13.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which information does a Layer 2 switch use to decide where to forward a unicast frame?"
+    choices:
+      - {id: A, text: "The destination MAC address and the frame's VLAN, looked up in the MAC address table", explanation: "Correct. The switch finds the port associated with that MAC in that VLAN."}
+      - {id: B, text: "The destination IP address", explanation: "Incorrect. Layer 2 switches forward based on MAC addresses, not IP addresses."}
+      - {id: C, text: "The source MAC address", explanation: "Incorrect. The source MAC is used for learning, not forwarding."}
+      - {id: D, text: "The TCP port number", explanation: "Incorrect. Layer 4 information is not used for Layer 2 forwarding."}
+    answer: [A]
+    explanation: "Learn from the source, forward based on the destination: a known unicast destination is sent out the single port recorded for it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0002
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, a frame arrives on Gi1/0/1 in VLAN 10 with destination MAC 0011.2233.4466. What does SW1 do?"
+    exhibit: |
+      SW1# show mac address-table vlan 10
+                Mac Address Table
+      -------------------------------------------
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+        10    0011.2233.4455    DYNAMIC     Gi1/0/1
+        10    0011.2233.4466    DYNAMIC     Gi1/0/7
+        10    0011.2233.4477    DYNAMIC     Gi1/0/24
+      Total Mac Addresses for this criterion: 3
+    choices:
+      - {id: A, text: "It forwards the frame only out Gi1/0/7.", explanation: "Correct. The destination is a known unicast address in VLAN 10 on Gi1/0/7."}
+      - {id: B, text: "It floods the frame out all VLAN 10 ports except Gi1/0/1.", explanation: "Incorrect. Flooding is used only for unknown, broadcast or (by default) multicast destinations."}
+      - {id: C, text: "It drops the frame.", explanation: "Incorrect. A known destination on another port is forwarded."}
+      - {id: D, text: "It forwards the frame out Gi1/0/1 and Gi1/0/7.", explanation: "Incorrect. A frame is never sent back out the port it arrived on."}
+    answer: [A]
+    explanation: "Known unicast forwarding sends the frame out exactly one port, which isolates traffic and saves bandwidth compared with a hub."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0003
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit, a frame arrives on Gi1/0/24 in VLAN 10 with destination MAC 0011.2233.4477. What does SW1 do?"
+    exhibit: |
+      SW1# show mac address-table vlan 10
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+        10    0011.2233.4455    DYNAMIC     Gi1/0/1
+        10    0011.2233.4466    DYNAMIC     Gi1/0/7
+        10    0011.2233.4477    DYNAMIC     Gi1/0/24
+    choices:
+      - {id: A, text: "It filters (discards) the frame, because the destination is reachable through the port the frame arrived on.", explanation: "Correct. Sending it back out Gi1/0/24 is unnecessary; the destination has already seen it on that segment."}
+      - {id: B, text: "It forwards the frame back out Gi1/0/24.", explanation: "Incorrect. Switches never forward a frame out its ingress port."}
+      - {id: C, text: "It floods the frame to all VLAN 10 ports.", explanation: "Incorrect. The destination is known, so there is no flooding."}
+      - {id: D, text: "It forwards the frame to Gi1/0/1 and Gi1/0/7.", explanation: "Incorrect. The destination is not on those ports."}
+    answer: [A]
+    explanation: "This happens when two devices share a segment behind one switch port, for example through a hub or another switch. The frame already reached its destination on that segment."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0004
+    difficulty: medium
+    type: single
+    question: "What does a switch using store-and-forward switching do before forwarding a frame?"
+    choices:
+      - {id: A, text: "It receives the entire frame and checks the FCS, discarding the frame if it is corrupted.", explanation: "Correct. Store-and-forward verifies integrity before forwarding."}
+      - {id: B, text: "It forwards as soon as it has read the destination MAC address.", explanation: "Incorrect. That describes cut-through switching."}
+      - {id: C, text: "It forwards after the first 64 bytes.", explanation: "Incorrect. That describes fragment-free switching."}
+      - {id: D, text: "It routes the packet based on the IP header.", explanation: "Incorrect. Routing is a Layer 3 function."}
+    answer: [A]
+    explanation: "Store-and-forward adds a little latency proportional to frame size, but prevents corrupted frames from propagating."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0005
+    difficulty: medium
+    type: single
+    question: "Which switching method begins forwarding a frame as soon as the destination MAC address has been read?"
+    choices:
+      - {id: A, text: "Cut-through", explanation: "Correct. It minimises latency by not waiting for the rest of the frame."}
+      - {id: B, text: "Store-and-forward", explanation: "Incorrect. Store-and-forward waits for the full frame and checks the FCS."}
+      - {id: C, text: "Fragment-free", explanation: "Incorrect. Fragment-free waits for the first 64 bytes."}
+      - {id: D, text: "Process switching", explanation: "Incorrect. Process switching is a router CPU-based Layer 3 method."}
+    answer: [A]
+    explanation: "Cut-through is valued in low-latency environments such as some data centres; it cannot check the FCS before forwarding begins."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0006
+    difficulty: hard
+    type: single
+    question: "What is the main drawback of cut-through switching compared with store-and-forward?"
+    choices:
+      - {id: A, text: "Frames with FCS errors may be forwarded, because forwarding starts before the FCS has been received.", explanation: "Correct. The error is only detected later, by the next store-and-forward device or the receiver."}
+      - {id: B, text: "It has higher latency.", explanation: "Incorrect. Cut-through has lower latency."}
+      - {id: C, text: "It cannot forward broadcast frames.", explanation: "Incorrect. All switching methods can flood broadcasts."}
+      - {id: D, text: "It cannot learn MAC addresses.", explanation: "Incorrect. Learning works the same way."}
+    answer: [A]
+    explanation: "On networks with many errors, cut-through can spread corrupted frames. Many switches can fall back to store-and-forward when error rates rise."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0007
+    difficulty: medium
+    type: single
+    question: "Why does fragment-free switching wait for the first 64 bytes of a frame?"
+    choices:
+      - {id: A, text: "Most collision fragments (runts) are shorter than 64 bytes, so waiting filters them out with little extra latency.", explanation: "Correct. 64 bytes is the minimum valid Ethernet frame size."}
+      - {id: B, text: "The IP header begins at byte 64.", explanation: "Incorrect. The IP header begins right after the Ethernet header."}
+      - {id: C, text: "The FCS is located in the first 64 bytes.", explanation: "Incorrect. The FCS is at the end of the frame."}
+      - {id: D, text: "VLAN tags are located at byte 64.", explanation: "Incorrect. The 802.1Q tag follows the source MAC address."}
+    answer: [A]
+    explanation: "Fragment-free is a compromise between cut-through (fastest) and store-and-forward (full error checking)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0008
+    difficulty: medium
+    type: true-false
+    question: "True or false: when a Layer 2 switch forwards a frame, it rewrites the source MAC address with its own MAC address."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Switches forward frames unchanged at Layer 2; rewriting MAC addresses is what routers do."}
+      - {id: B, text: "False", explanation: "Correct. The source and destination MAC addresses stay the same as the frame crosses a switch."}
+    answer: [B]
+    explanation: "Switches are transparent to hosts. Routers, by contrast, build a new Layer 2 header on each hop using their own MAC as the source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0009
+    difficulty: medium
+    type: single
+    question: "On a switch with 24 access ports all in VLAN 1, how many collision domains and broadcast domains are there (assuming full-duplex links)?"
+    choices:
+      - {id: A, text: "24 collision domains and 1 broadcast domain", explanation: "Correct. Each switch port is its own collision domain, and one VLAN is one broadcast domain."}
+      - {id: B, text: "1 collision domain and 24 broadcast domains", explanation: "Incorrect. This reverses the two concepts."}
+      - {id: C, text: "1 collision domain and 1 broadcast domain", explanation: "Incorrect. That describes a hub."}
+      - {id: D, text: "24 collision domains and 24 broadcast domains", explanation: "Incorrect. Broadcasts are flooded to all ports in the VLAN."}
+    answer: [A]
+    explanation: "Switches segment collision domains per port (and with full duplex there are no collisions at all). VLANs or routers are needed to split broadcast domains."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0010
+    difficulty: hard
+    type: scenario
+    question: "Host A in VLAN 10 sends a frame to the MAC address of host B. The switch has an entry for host B's MAC, but only in VLAN 20. What does the switch do?"
+    choices:
+      - {id: A, text: "It treats the destination as unknown in VLAN 10 and floods the frame to VLAN 10 ports only.", explanation: "Correct. Lookups use VLAN plus MAC; the VLAN 20 entry is not considered."}
+      - {id: B, text: "It forwards the frame to host B's port in VLAN 20.", explanation: "Incorrect. A Layer 2 switch never forwards frames between VLANs."}
+      - {id: C, text: "It drops the frame and sends an ICMP unreachable.", explanation: "Incorrect. Switches flood unknown unicast; ICMP is a Layer 3 function."}
+      - {id: D, text: "It routes the frame to VLAN 20 automatically.", explanation: "Incorrect. Inter-VLAN traffic needs a router or Layer 3 switch interface (SVI)."}
+    answer: [A]
+    explanation: "Each VLAN is a separate forwarding domain. To communicate across VLANs, hosts send frames to their default gateway, which routes the packet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0011
+    difficulty: medium
+    type: single
+    question: "A tagged frame arrives on an 802.1Q trunk with VLAN ID 30. Which part of the MAC address table does the switch use for the forwarding lookup?"
+    choices:
+      - {id: A, text: "Only the entries for VLAN 30", explanation: "Correct. The 802.1Q tag tells the switch which VLAN's forwarding table to use."}
+      - {id: B, text: "All entries in all VLANs", explanation: "Incorrect. Entries in other VLANs are ignored."}
+      - {id: C, text: "Only the native VLAN entries", explanation: "Incorrect. The native VLAN applies to untagged frames."}
+      - {id: D, text: "Only static entries", explanation: "Incorrect. Both static and dynamic entries in VLAN 30 are used."}
+    answer: [A]
+    explanation: "Untagged frames on a trunk belong to the native VLAN; tagged frames belong to the VLAN in the tag."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0012
+    difficulty: medium
+    type: multiple
+    question: "A switch receives a unicast frame whose destination MAC is in its table on a different port of the same VLAN. Which TWO actions does it take? (Choose two.)"
+    choices:
+      - {id: A, text: "Learns or refreshes the source MAC address on the ingress port", explanation: "Correct. Learning happens for every received frame."}
+      - {id: B, text: "Forwards the frame out only the port associated with the destination MAC", explanation: "Correct. Known unicast is forwarded to a single port."}
+      - {id: C, text: "Floods the frame out every port in the VLAN", explanation: "Incorrect. Flooding is only for unknown or broadcast destinations."}
+      - {id: D, text: "Rewrites the destination MAC address", explanation: "Incorrect. Switches do not modify MAC addresses."}
+    answer: [A, B]
+    explanation: "Every frame causes learning on the source side and a forwarding decision on the destination side."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0013
+    difficulty: easy
+    type: single
+    question: "At which OSI layer does a traditional Ethernet switch make its forwarding decisions?"
+    choices:
+      - {id: A, text: "Layer 2 (data link)", explanation: "Correct. It forwards frames based on MAC addresses."}
+      - {id: B, text: "Layer 1 (physical)", explanation: "Incorrect. Layer 1 devices such as hubs repeat bits without decisions."}
+      - {id: C, text: "Layer 3 (network)", explanation: "Incorrect. Routers and Layer 3 switch interfaces forward based on IP."}
+      - {id: D, text: "Layer 4 (transport)", explanation: "Incorrect. Layer 4 uses port numbers, not used for switching."}
+    answer: [A]
+    explanation: "Multilayer switches can also route, but frame switching within a VLAN is a Layer 2 operation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0014
+    difficulty: hard
+    type: single
+    question: "A store-and-forward switch receives a frame whose FCS does not match the computed value. What happens?"
+    choices:
+      - {id: A, text: "The frame is discarded and the interface input error counters (such as CRC) increase.", explanation: "Correct. Corrupted frames are dropped and counted."}
+      - {id: B, text: "The frame is forwarded and the receiver requests a retransmission.", explanation: "Incorrect. Store-and-forward does not forward frames with a bad FCS."}
+      - {id: C, text: "The switch repairs the frame and forwards it.", explanation: "Incorrect. Ethernet has no error correction."}
+      - {id: D, text: "The switch sends an error frame back to the sender.", explanation: "Incorrect. Ethernet does not notify the sender; upper layers such as TCP handle recovery."}
+    answer: [A]
+    explanation: "'show interfaces' shows CRC and input errors. Growing CRC counts usually point to cabling, duplex or hardware problems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0015
+    difficulty: medium
+    type: single
+    question: "Why can each host on a full-duplex switch port send and receive at the same time without collisions?"
+    choices:
+      - {id: A, text: "Each port is a dedicated point-to-point link with separate transmit and receive paths (microsegmentation).", explanation: "Correct. No medium is shared, so CSMA/CD is not needed."}
+      - {id: B, text: "The switch uses a token to schedule transmissions.", explanation: "Incorrect. Ethernet switches do not use token passing."}
+      - {id: C, text: "The switch converts frames to IP packets.", explanation: "Incorrect. Switches forward frames as they are."}
+      - {id: D, text: "All ports share one collision domain.", explanation: "Incorrect. That would increase collisions."}
+    answer: [A]
+    explanation: "Switches buffer frames internally, so even when two hosts send to the same destination at once the frames are queued rather than colliding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0016
+    difficulty: medium
+    type: scenario
+    question: "PC1 (VLAN 10) must send a packet to PC2 (VLAN 20) on the same switch. To which destination MAC address does PC1 send the frame?"
+    choices:
+      - {id: A, text: "The MAC address of its default gateway", explanation: "Correct. PC2 is in another subnet, so PC1 sends the frame to its gateway for routing."}
+      - {id: B, text: "PC2's MAC address", explanation: "Incorrect. PC1 does not ARP for hosts outside its subnet."}
+      - {id: C, text: "ffff.ffff.ffff", explanation: "Incorrect. Unicast data is not sent to the broadcast address."}
+      - {id: D, text: "The switch's management MAC address", explanation: "Incorrect. A Layer 2 switch is transparent and not the destination unless it is the gateway."}
+    answer: [A]
+    explanation: "The switch forwards the frame within VLAN 10 to the gateway port; the router or SVI then rewrites the frame for VLAN 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which switching method offers the lowest latency?"
+    choices:
+      - {id: A, text: "Cut-through", explanation: "Correct. It starts forwarding after reading only the destination MAC address."}
+      - {id: B, text: "Fragment-free", explanation: "Incorrect. It waits for 64 bytes, more than cut-through."}
+      - {id: C, text: "Store-and-forward", explanation: "Incorrect. It waits for the entire frame."}
+      - {id: D, text: "All methods have identical latency.", explanation: "Incorrect. The amount of the frame received before forwarding differs."}
+    answer: [A]
+    explanation: "Order by latency: cut-through < fragment-free < store-and-forward. Order by error checking is the reverse."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0018
+    difficulty: easy
+    type: true-false
+    question: "True or false: a switch never forwards a frame back out the same port on which it was received."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Sending a frame back out the ingress port would only duplicate it on that segment."}
+      - {id: B, text: "False", explanation: "Incorrect. Even when flooding, the ingress port is excluded."}
+    answer: [A]
+    explanation: "This rule applies to forwarding and flooding alike and helps avoid needless duplicates."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0019
+    difficulty: hard
+    type: troubleshooting
+    question: "Users on Gi1/0/10 report slow transfers. 'show interfaces Gi1/0/10' shows a steadily rising CRC count on the switch side. The switch uses store-and-forward. What is happening to those frames and what should be checked?"
+    choices:
+      - {id: A, text: "Corrupted frames are being dropped at the switch; check the cable, connectors and duplex/speed settings on the link.", explanation: "Correct. CRC errors mean damaged frames arrive; store-and-forward discards them, and upper layers retransmit, slowing transfers."}
+      - {id: B, text: "The frames are forwarded normally; CRC errors are only cosmetic.", explanation: "Incorrect. Frames with bad FCS are discarded, causing retransmissions."}
+      - {id: C, text: "The MAC address table is full.", explanation: "Incorrect. A full table causes flooding, not CRC errors."}
+      - {id: D, text: "The switch is flooding frames to Gi1/0/10.", explanation: "Incorrect. Flooding does not create CRC errors."}
+    answer: [A]
+    explanation: "CRC errors come from physical-layer problems or duplex mismatch. Store-and-forward ensures the bad frames go no further but cannot fix the link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.b-q0020
+    difficulty: medium
+    type: single
+    question: "How does a switch differ from a hub in handling a unicast frame for a known destination?"
+    choices:
+      - {id: A, text: "The switch sends it only to the destination's port; a hub repeats it out every port.", explanation: "Correct. Switches make per-frame forwarding decisions, hubs do not."}
+      - {id: B, text: "Both send it out every port.", explanation: "Incorrect. Switches forward known unicast to one port."}
+      - {id: C, text: "The hub sends it only to the destination port; the switch floods it.", explanation: "Incorrect. This is reversed."}
+      - {id: D, text: "Both drop it unless it is a broadcast.", explanation: "Incorrect. Unicast frames are delivered by both devices."}
+    answer: [A]
+    explanation: "Selective forwarding improves performance and privacy, and is why switches replaced hubs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

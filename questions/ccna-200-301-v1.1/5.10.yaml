@@ -1,0 +1,286 @@
+certification: ccna-200-301-v1.1
+topic: "5.10"
+questions:
+  - id: ccna-200-301-v1.1-5.10-q0001
+    difficulty: easy
+    type: single
+    question: "When configuring a WLAN for WPA2-Personal in a Cisco WLC GUI, which Authentication Key Management option must be selected?"
+    choices:
+      - {id: A, text: "PSK", explanation: "Correct. Pre-shared key authentication."}
+      - {id: B, text: "SAE", explanation: "Incorrect. SAE is for WPA3-Personal."}
+      - {id: C, text: "802.1X", explanation: "Incorrect. That is WPA2-Enterprise."}
+      - {id: D, text: "CCKM", explanation: "Incorrect. Cisco Centralized Key Management is used for fast roaming with 802.1X."}
+    answer: [A]
+    explanation: "WPA2-Personal = WPA2 policy + AES (CCMP128) encryption + PSK key management + a pre-shared key."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0002
+    difficulty: easy
+    type: single
+    question: "Which encryption cipher should be selected for a WPA2-PSK WLAN in the WLC GUI?"
+    choices:
+      - {id: A, text: "TKIP", explanation: "Incorrect. Deprecated and not recommended."}
+      - {id: B, text: "AES (CCMP128)", explanation: "Correct. The WPA2 standard cipher."}
+      - {id: C, text: "WEP 104-bit", explanation: "Incorrect. Insecure."}
+      - {id: D, text: "None", explanation: "Incorrect. The WLAN would not be encrypted."}
+    answer: [B]
+    explanation: "Choose WPA2 policy with AES (CCMP128). Avoid enabling TKIP or the older WPA policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0003
+    difficulty: medium
+    type: single
+    question: "In the WLC GUI, what is the valid length of a WPA2 pre-shared key entered in ASCII format?"
+    choices:
+      - {id: A, text: "1 to 32 characters", explanation: "Incorrect. That is the SSID length range."}
+      - {id: B, text: "Exactly 64 characters", explanation: "Incorrect. 64 hexadecimal digits is the HEX format."}
+      - {id: C, text: "8 to 63 characters", explanation: "Correct. The IEEE 802.11 passphrase range."}
+      - {id: D, text: "16 characters exactly", explanation: "Incorrect. There is no fixed length requirement."}
+    answer: [C]
+    explanation: "ASCII passphrases are 8-63 characters; the HEX option takes 64 hexadecimal characters (the 256-bit key directly). Longer random passphrases are stronger."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0004
+    difficulty: medium
+    type: single
+    question: "On a Catalyst 9800 WLC, which object maps a WLAN profile to a policy profile (VLAN and switching settings) and is then assigned to access points?"
+    choices:
+      - {id: A, text: "RF tag", explanation: "Incorrect. The RF tag contains radio settings."}
+      - {id: B, text: "Flex profile", explanation: "Incorrect. A flex profile holds FlexConnect settings, not WLAN-to-policy mapping."}
+      - {id: C, text: "Policy tag", explanation: "Correct. The policy tag links WLAN profiles to policy profiles; APs receive the tag."}
+      - {id: D, text: "Site tag", explanation: "Incorrect. The site tag defines AP join profile and local/FlexConnect settings."}
+    answer: [C]
+    explanation: "9800 configuration model: WLAN profile (SSID and security) + policy profile (VLAN, QoS, switching) joined in a policy tag; site and RF tags complete the AP configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0005
+    difficulty: medium
+    type: single
+    question: "On a Catalyst 9800 WLC, where is the client VLAN for a WLAN configured?"
+    choices:
+      - {id: A, text: "On the AP's console", explanation: "Incorrect. The controller provides the configuration."}
+      - {id: B, text: "In the RF profile", explanation: "Incorrect. Radio settings only."}
+      - {id: C, text: "In the policy profile associated with the WLAN", explanation: "Correct. The policy profile defines the VLAN for client traffic."}
+      - {id: D, text: "In the WLAN profile's Security tab", explanation: "Incorrect. Security settings do not include the VLAN."}
+    answer: [C]
+    explanation: "On AireOS controllers, the equivalent is the interface (dynamic interface) selected on the WLAN's General tab."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0006
+    difficulty: medium
+    type: config-task
+    question: "Describe the steps in the Catalyst 9800 WLC GUI to create SSID CORP-PSK (WLAN ID 5) using WPA2-Personal with AES and a pre-shared key (use CHANGE_ME_LAB_ONLY), placing clients in VLAN 20, and making it available on the access points at site 'HQ'."
+    model_answer: |
+      1. Configuration > Tags & Profiles > WLANs > + Add
+         General: Profile Name CORP-PSK, SSID CORP-PSK, WLAN ID 5, Status Enabled
+         Security > Layer2: WPA2 Policy, WPA2 Encryption AES(CCMP128), Auth Key Mgmt PSK,
+         Pre-Shared Key format ASCII, key CHANGE_ME_LAB_ONLY > Apply to Device
+      2. Configuration > Tags & Profiles > Policy > + Add
+         General: Name CORP-POLICY, Status Enabled
+         Access Policies: VLAN 20 > Apply to Device
+      3. Configuration > Tags & Profiles > Tags > Policy > + Add
+         Name HQ-POLICY-TAG; add mapping WLAN CORP-PSK -> Policy CORP-POLICY > Apply
+      4. Configuration > Wireless Setup > Tag APs (or AP details): assign policy tag HQ-POLICY-TAG to the HQ APs
+      5. Verify: Monitoring > Wireless > Clients, and CLI 'show wlan summary' / 'show wireless tag policy summary'
+    explanation: "The 9800 separates SSID/security (WLAN profile) from VLAN/switching (policy profile). A policy tag joins them and is applied to the APs. Verification can be done in the Monitoring pages or with 'show wlan summary' on the CLI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0007
+    difficulty: medium
+    type: troubleshooting
+    question: "A new WPA2-PSK WLAN was created in the WLC GUI with correct security settings, but no clients can see the SSID. What is the most likely oversight?"
+    choices:
+      - {id: A, text: "The DHCP server is down", explanation: "Incorrect. DHCP problems appear after association, not as a missing SSID."}
+      - {id: B, text: "AES was selected", explanation: "Incorrect. AES is correct."}
+      - {id: C, text: "The WLAN status was left disabled, or the WLAN was not mapped to the APs through a policy tag / AP group", explanation: "Correct. The SSID is only broadcast when enabled and assigned to APs."}
+      - {id: D, text: "The PSK is too long", explanation: "Incorrect. A long PSK would not hide the SSID."}
+    answer: [C]
+    explanation: "Check the WLAN status (enabled), its mapping to APs (policy tag on 9800, AP group on AireOS) and whether 'Broadcast SSID' is enabled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0008
+    difficulty: medium
+    type: troubleshooting
+    question: "Clients can associate to a WPA2-PSK SSID but fail during the four-way handshake, and the WLC logs show 'MIC failure' or key mismatch messages for these clients. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The clients are using a different pre-shared key from the one configured on the WLAN", explanation: "Correct. A wrong passphrase causes handshake failures."}
+      - {id: B, text: "The WLAN is disabled", explanation: "Incorrect. Clients would not see or associate with it."}
+      - {id: C, text: "The VLAN is wrong", explanation: "Incorrect. Clients would complete the handshake and then fail at DHCP."}
+      - {id: D, text: "The SSID is too long", explanation: "Incorrect. The SSID length does not cause key mismatch."}
+    answer: [A]
+    explanation: "In WPA2-PSK the handshake proves both sides know the PMK derived from the passphrase. A mistyped passphrase on clients produces handshake failures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: in the WLC GUI, enabling both WPA2 and 802.1X key management with no PSK on a WLAN results in a WPA2-Personal WLAN."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. 802.1X key management makes it WPA2-Enterprise."}
+      - {id: B, text: "False", explanation: "Correct. WPA2-Personal requires PSK key management; 802.1X makes it Enterprise."}
+    answer: [B]
+    explanation: "The authentication key management option defines Personal (PSK, or SAE for WPA3) or Enterprise (802.1X)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0010
+    difficulty: easy
+    type: single
+    question: "Which tab of a WLAN in the WLC GUI contains the SSID name and the WLAN status setting?"
+    choices:
+      - {id: A, text: "Security", explanation: "Incorrect. Layer 2/Layer 3 security settings."}
+      - {id: B, text: "Advanced", explanation: "Incorrect. Timers, FlexConnect, client limits and similar."}
+      - {id: C, text: "QoS", explanation: "Incorrect. QoS profile and related settings (AireOS)."}
+      - {id: D, text: "General", explanation: "Correct. Profile name, SSID, WLAN ID, status and broadcast settings."}
+    answer: [D]
+    explanation: "Security settings, including the WPA2 policy and PSK, are on the Security > Layer2 tab."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0011
+    difficulty: medium
+    type: single
+    question: "On an AireOS WLC, after configuring a new WLAN in the GUI, what must be done so the configuration survives a controller reboot?"
+    choices:
+      - {id: A, text: "Nothing; changes are always saved automatically", explanation: "Incorrect. AireOS requires saving."}
+      - {id: B, text: "Click 'Save Configuration'", explanation: "Correct. AireOS changes are applied immediately but saved separately."}
+      - {id: C, text: "Disable the WLAN", explanation: "Incorrect. Not related to saving."}
+      - {id: D, text: "Reboot the APs", explanation: "Incorrect. Rebooting APs does not save controller configuration."}
+    answer: [B]
+    explanation: "On AireOS, 'Apply' applies the change and 'Save Configuration' writes it to non-volatile memory. On a 9800, use 'Save Configuration' in the GUI or 'write memory' on the CLI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which TWO settings on the WLC GUI Security > Layer2 tab are required for WPA2-Personal? (Choose two.)"
+    choices:
+      - {id: A, text: "Layer 2 security set to WPA2 with AES (CCMP128)", explanation: "Correct. The WPA2 policy and cipher."}
+      - {id: B, text: "Auth Key Management set to PSK with a pre-shared key entered", explanation: "Correct. Defines Personal mode."}
+      - {id: C, text: "MAC filtering enabled", explanation: "Incorrect. Optional and not part of WPA2-PSK."}
+      - {id: D, text: "A RADIUS server assigned to the WLAN", explanation: "Incorrect. Required only for Enterprise mode."}
+      - {id: E, text: "Web authentication", explanation: "Incorrect. A Layer 3 security option, not WPA2-PSK."}
+    answer: [A, B]
+    explanation: "WPA2-Personal does not use RADIUS for key management; the PSK is configured directly on the WLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0013
+    difficulty: hard
+    type: scenario
+    question: "A small branch uses WPA2-PSK. An employee who knew the PSK leaves the company. What should the administrator do in the WLC GUI, and what is a better long-term design?"
+    choices:
+      - {id: A, text: "Change the PSK on the WLAN and distribute it to remaining users; long term, move to 802.1X (Enterprise) or per-user/identity PSKs", explanation: "Correct. A shared key cannot be revoked for one person."}
+      - {id: B, text: "Do nothing; PSKs expire automatically", explanation: "Incorrect. They do not expire."}
+      - {id: C, text: "Disable the departed employee's username on the WLC", explanation: "Incorrect. PSK networks do not use usernames."}
+      - {id: D, text: "Change the SSID name only", explanation: "Incorrect. The old PSK would still work."}
+    answer: [A]
+    explanation: "Shared keys must be rotated whenever someone who knows them leaves. Enterprise authentication or identity PSK solutions provide per-user control."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0014
+    difficulty: medium
+    type: single
+    question: "Which QoS profile is applied to a new WLAN by default on an AireOS WLC?"
+    choices:
+      - {id: A, text: "Bronze (background)", explanation: "Incorrect. Lower than best effort."}
+      - {id: B, text: "Gold (video)", explanation: "Incorrect. Must be selected explicitly."}
+      - {id: C, text: "Silver (best effort)", explanation: "Correct. The default QoS profile."}
+      - {id: D, text: "Platinum (voice)", explanation: "Incorrect. Must be selected for voice WLANs."}
+    answer: [C]
+    explanation: "Voice SSIDs are typically set to Platinum. Leaving a voice WLAN at Silver can degrade call quality."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0015
+    difficulty: easy
+    type: true-false
+    question: "True or false: a WLAN configured with WPA2-PSK requires every client to enter the same pre-shared key."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Standard WPA2-PSK uses one key for the WLAN."}
+      - {id: B, text: "False", explanation: "Incorrect. This is the definition of a shared key (unless identity PSK features are used)."}
+    answer: [A]
+    explanation: "Standard PSK is shared by all clients. Cisco iPSK can assign different PSKs to different devices using RADIUS, but that goes beyond basic WPA2-PSK."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0016
+    difficulty: hard
+    type: troubleshooting
+    question: "Clients connect to the new WPA2-PSK SSID and authenticate successfully, but receive 169.254.x.x addresses. The WLAN is mapped to policy profile CORP-POLICY. What should be checked first?"
+    choices:
+      - {id: A, text: "The WPA2 cipher", explanation: "Incorrect. Encryption is working."}
+      - {id: B, text: "The SSID name", explanation: "Incorrect. Clients found and joined the SSID."}
+      - {id: C, text: "The VLAN set in the policy profile, its presence on the WLC uplink trunk, and DHCP availability (server or helper) for that VLAN", explanation: "Correct. Clients reach Layer 2 but not DHCP."}
+      - {id: D, text: "The PSK", explanation: "Incorrect. Authentication succeeded, so the PSK is correct."}
+    answer: [C]
+    explanation: "Successful association and key exchange followed by APIPA addresses points to the wired side: wrong VLAN, VLAN not allowed on the trunk, or missing DHCP relay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0017
+    difficulty: medium
+    type: single
+    question: "Which PSK format allows you to enter the 256-bit key directly instead of a passphrase?"
+    choices:
+      - {id: A, text: "ASCII (8-63 characters)", explanation: "Incorrect. A passphrase from which the key is derived."}
+      - {id: B, text: "HEX (64 hexadecimal characters)", explanation: "Correct. The key is entered directly."}
+      - {id: C, text: "Base64", explanation: "Incorrect. Not a WLC PSK format."}
+      - {id: D, text: "Binary", explanation: "Incorrect. Not a WLC PSK format."}
+    answer: [B]
+    explanation: "Most deployments use ASCII passphrases for convenience; HEX keys are entered directly as 64 hex digits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0018
+    difficulty: medium
+    type: single
+    question: "In the WLC GUI, a WLAN has WPA2 policy with AES and PSK, plus 'WPA Policy' with TKIP also enabled. What is the risk?"
+    choices:
+      - {id: A, text: "The WLAN cannot be enabled", explanation: "Incorrect. It can be enabled."}
+      - {id: B, text: "Fast roaming is required", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "Only TKIP clients will connect", explanation: "Incorrect. Both types can connect."}
+      - {id: D, text: "Clients may connect using the deprecated WPA/TKIP mode, weakening security", explanation: "Correct. Mixed modes allow weaker ciphers."}
+    answer: [D]
+    explanation: "Enable only WPA2 with AES (and WPA3 where supported). Disable WPA/TKIP unless a legacy device absolutely requires it, ideally on a separate SSID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0019
+    difficulty: easy
+    type: single
+    question: "Which GUI page on a Catalyst 9800 WLC is used to view clients connected to a WLAN and their state?"
+    choices:
+      - {id: A, text: "Administration > Software Management", explanation: "Incorrect. Used for software upgrades."}
+      - {id: B, text: "Configuration > Tags & Profiles > WLANs", explanation: "Incorrect. Used to configure WLANs."}
+      - {id: C, text: "Troubleshooting > Packet Capture", explanation: "Incorrect. Used for captures, not the client list."}
+      - {id: D, text: "Monitoring > Wireless > Clients", explanation: "Correct. Shows clients, SSID, AP, IP address and state."}
+    answer: [D]
+    explanation: "Client monitoring confirms that clients associate to the correct WLAN, obtain an IP address and reach the RUN state."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.10-q0020
+    difficulty: hard
+    type: multiple
+    question: "A Catalyst 9800 WLAN works on some APs but not others at the same site. Which TWO items should be checked? (Choose two.)"
+    choices:
+      - {id: A, text: "Whether all APs have the policy tag that contains the WLAN-to-policy mapping", explanation: "Correct. APs without the tag do not broadcast the SSID."}
+      - {id: B, text: "The NTP stratum of the WLC", explanation: "Incorrect. Unrelated to SSID broadcast."}
+      - {id: C, text: "Whether the WLAN's radio policy allows the bands the affected APs and clients use", explanation: "Correct. A WLAN limited to one band is not offered on others."}
+      - {id: D, text: "The enable secret on the WLC", explanation: "Incorrect. Unrelated to SSID broadcast."}
+      - {id: E, text: "Whether the PSK is in HEX format", explanation: "Incorrect. The format does not affect which APs broadcast the SSID."}
+    answer: [A, C]
+    explanation: "Per-AP tag assignment and WLAN radio policy determine where an SSID is broadcast on the 9800."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

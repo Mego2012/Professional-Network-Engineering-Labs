@@ -1,0 +1,367 @@
+certification: ccna-200-301-v1.1
+topic: "6.7"
+questions:
+  - id: ccna-200-301-v1.1-6.7-q0001
+    difficulty: easy
+    type: single
+    question: "Which characters enclose a JSON object?"
+    choices:
+      - {id: A, text: "Curly braces { }", explanation: "Correct. Objects are unordered collections of name/value pairs."}
+      - {id: B, text: "Parentheses ( )", explanation: "Incorrect. Not used in JSON syntax."}
+      - {id: C, text: "Angle brackets < >", explanation: "Incorrect. Used by XML tags."}
+      - {id: D, text: "Square brackets [ ]", explanation: "Incorrect. These enclose arrays."}
+    answer: [A]
+    explanation: "JSON (RFC 8259) has two structures: objects {} containing \"key\": value pairs, and arrays [] containing ordered values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0002
+    difficulty: easy
+    type: single
+    question: "Which characters enclose a JSON array?"
+    choices:
+      - {id: A, text: "Colons", explanation: "Incorrect. Colons separate keys from values."}
+      - {id: B, text: "Double quotes", explanation: "Incorrect. These enclose strings."}
+      - {id: C, text: "Curly braces { }", explanation: "Incorrect. These enclose objects."}
+      - {id: D, text: "Square brackets [ ]", explanation: "Correct. Arrays are ordered lists of values."}
+    answer: [D]
+    explanation: "Array elements are separated by commas and may be of any JSON type, including objects and other arrays."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0003
+    difficulty: easy
+    type: single
+    question: "In a JSON object, which character separates a key from its value?"
+    choices:
+      - {id: A, text: "An equals sign (=)", explanation: "Incorrect. Not used in JSON."}
+      - {id: B, text: "A comma (,)", explanation: "Incorrect. Commas separate pairs from each other."}
+      - {id: C, text: "A semicolon (;)", explanation: "Incorrect. Not used in JSON."}
+      - {id: D, text: "A colon (:)", explanation: "Correct. For example \"hostname\": \"edge-rtr-01\"."}
+    answer: [D]
+    explanation: "Each member is \"key\": value; members are separated by commas."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which THREE are valid JSON value types? (Choose three.)"
+    choices:
+      - {id: A, text: "tuple", explanation: "Incorrect. Not a JSON type."}
+      - {id: B, text: "date", explanation: "Incorrect. JSON has no date type; dates are usually strings."}
+      - {id: C, text: "boolean (true or false)", explanation: "Correct. Lowercase literals."}
+      - {id: D, text: "number", explanation: "Correct. Integers or decimals without quotes."}
+      - {id: E, text: "string", explanation: "Correct. Text in double quotes."}
+      - {id: F, text: "comment", explanation: "Incorrect. JSON does not support comments."}
+    answer: [C, D, E]
+    explanation: "JSON value types: string, number, boolean (true/false), null, object and array."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0005
+    difficulty: medium
+    type: cli-output
+    question: "In the exhibit, what is the data type of the value of \"interfaces\"?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "An object", explanation: "Incorrect. The outer document is an object, but \"interfaces\" holds an array."}
+      - {id: B, text: "A boolean", explanation: "Incorrect. Booleans are true or false."}
+      - {id: C, text: "An array of objects", explanation: "Correct. The value is enclosed in [ ] and each element is an object { }."}
+      - {id: D, text: "A string", explanation: "Incorrect. Strings are enclosed in double quotes."}
+    answer: [C]
+    explanation: "Nested structures are common in API responses: a top-level object containing arrays of objects."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0006
+    difficulty: medium
+    type: cli-output
+    question: "In the exhibit, how many elements does the \"interfaces\" array contain, and which interface is disabled?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "2 elements; Loopback0 is disabled", explanation: "Incorrect. There are three elements and Loopback0 is enabled."}
+      - {id: B, text: "3 elements; GigabitEthernet0/0/1 is disabled", explanation: "Correct. Its \"enabled\" value is false."}
+      - {id: C, text: "9 elements; none are disabled", explanation: "Incorrect. The array has three objects, each with three members."}
+      - {id: D, text: "3 elements; GigabitEthernet0/0/0 is disabled", explanation: "Incorrect. Its \"enabled\" is true."}
+    answer: [B]
+    explanation: "Count elements at the array level: each { } inside the [ ] is one element."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0007
+    difficulty: medium
+    type: cli-output
+    question: "In the exhibit, what are the data types of \"managed\", \"uptime_days\" and \"serial\"?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "boolean, number, null", explanation: "Correct. true is a boolean, 41 is a number, null means no value."}
+      - {id: B, text: "boolean, string, boolean", explanation: "Incorrect. 41 is unquoted, so it is a number, and null is not a boolean."}
+      - {id: C, text: "string, string, string", explanation: "Incorrect. None of these values are quoted."}
+      - {id: D, text: "object, number, array", explanation: "Incorrect. Objects and arrays use braces and brackets."}
+    answer: [A]
+    explanation: "Quotes make a value a string: \"41\" would be a string, 41 is a number. true/false/null are lowercase literals."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0008
+    difficulty: hard
+    type: troubleshooting
+    question: "A script fails to parse the JSON in the exhibit. What is wrong?"
+    exhibit: |
+      {
+        "vlan_id": 20,
+        "name": "USERS",
+        "active": true,
+      }
+    choices:
+      - {id: A, text: "Keys must not be quoted", explanation: "Incorrect. JSON keys must be double-quoted strings."}
+      - {id: B, text: "Numbers must be quoted", explanation: "Incorrect. Numbers are unquoted in JSON."}
+      - {id: C, text: "true must be written as True", explanation: "Incorrect. JSON booleans are lowercase."}
+      - {id: D, text: "There is a trailing comma after the last member of the object", explanation: "Correct. JSON does not allow trailing commas."}
+    answer: [D]
+    explanation: "Common JSON errors: trailing commas, single quotes, unquoted keys, comments and capitalized True/False."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0009
+    difficulty: medium
+    type: troubleshooting
+    question: "Why is the exhibit not valid JSON?"
+    exhibit: |
+      {'hostname': 'sw-access-07', 'vlan': 10, 'role': 'access'}
+    choices:
+      - {id: A, text: "The value 10 should be quoted", explanation: "Incorrect. Numbers are unquoted."}
+      - {id: B, text: "Arrays must be used instead of objects", explanation: "Incorrect. Objects are valid."}
+      - {id: C, text: "Strings and keys use single quotes; JSON requires double quotes", explanation: "Correct. Replace ' with \"."}
+      - {id: D, text: "Objects cannot contain more than two keys", explanation: "Incorrect. There is no such limit."}
+    answer: [C]
+    explanation: "Python dictionaries printed with repr() use single quotes and are not valid JSON. Use json.dumps() to produce JSON."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: JSON allows comments using // or /* */."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. JSON has no comment syntax."}
+      - {id: B, text: "False", explanation: "Correct. Comments make a document invalid JSON."}
+    answer: [B]
+    explanation: "If comments are needed, use a field such as \"description\", or a format like YAML that supports comments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0011
+    difficulty: medium
+    type: single
+    question: "Which of the following is a valid JSON key/value pair?"
+    choices:
+      - {id: A, text: "\"mtu\" = 1400", explanation: "Incorrect. JSON uses a colon, not an equals sign."}
+      - {id: B, text: "'mtu': 9000", explanation: "Incorrect. Single quotes are invalid."}
+      - {id: C, text: "\"mtu\": 1500", explanation: "Correct. Double-quoted key, colon, number value."}
+      - {id: D, text: "mtu: 9216", explanation: "Incorrect. Keys must be quoted."}
+    answer: [C]
+    explanation: "Keys are always double-quoted strings. Values follow the colon and can be any JSON type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0012
+    difficulty: hard
+    type: cli-output
+    question: "Using the exhibit, which expression in Python returns the site name, assuming the JSON was loaded into a variable called data with json.loads()?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "data[\"location\"][0]", explanation: "Incorrect. location is an object, not an array."}
+      - {id: B, text: "data[\"site\"]", explanation: "Incorrect. site is nested inside location."}
+      - {id: C, text: "data[\"location\"][\"site\"]", explanation: "Correct. location is an object containing the key site."}
+      - {id: D, text: "data[\"interfaces\"][\"site\"]", explanation: "Incorrect. interfaces is an array of interface objects."}
+    answer: [C]
+    explanation: "Objects map to Python dictionaries (access by key) and arrays map to lists (access by index)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0013
+    difficulty: hard
+    type: cli-output
+    question: "Using the exhibit loaded into data, what does data[\"interfaces\"][2][\"ipv4\"] return?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "An error, because arrays start at index 1", explanation: "Incorrect. Arrays are zero-indexed in Python."}
+      - {id: B, text: "\"10.255.0.1\"", explanation: "Correct. Index 2 is the third element (Loopback0)."}
+      - {id: C, text: "\"10.10.0.1\"", explanation: "Incorrect. That is index 1."}
+      - {id: D, text: "\"203.0.113.2\"", explanation: "Incorrect. That is index 0."}
+    answer: [B]
+    explanation: "Array elements are accessed by zero-based index; object members by key."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0014
+    difficulty: medium
+    type: single
+    question: "Which statement about whitespace in JSON is correct?"
+    choices:
+      - {id: A, text: "Every key must be on its own line", explanation: "Incorrect. Not required."}
+      - {id: B, text: "Whitespace between tokens (spaces, tabs, newlines) is insignificant, so a document can be minified or pretty-printed with the same meaning", explanation: "Correct. Formatting does not change data."}
+      - {id: C, text: "Indentation defines nesting, as in YAML", explanation: "Incorrect. JSON uses braces and brackets for structure."}
+      - {id: D, text: "Tabs are forbidden", explanation: "Incorrect. Tabs are allowed as whitespace."}
+    answer: [B]
+    explanation: "Unlike YAML, JSON structure is defined only by delimiters. Whitespace inside strings is, of course, part of the string."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: in JSON, the value \"true\" (with quotes) and the value true (without quotes) are the same boolean."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Quoted text is a string."}
+      - {id: B, text: "False", explanation: "Correct. \"true\" is a string; true is a boolean."}
+    answer: [B]
+    explanation: "APIs often validate types, so sending a string where a boolean is expected can produce a 400 Bad Request."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0016
+    difficulty: medium
+    type: single
+    question: "Which JSON fragment correctly represents a list of three VLAN IDs?"
+    choices:
+      - {id: A, text: "\"vlans\": {40, 50, 60}", explanation: "Incorrect. Objects need key/value pairs."}
+      - {id: B, text: "\"vlans\": (70, 80, 90)", explanation: "Incorrect. Parentheses are not JSON syntax."}
+      - {id: C, text: "\"vlans\": [10, 20, 30]", explanation: "Correct. An array of numbers."}
+      - {id: D, text: "\"vlans\": \"100\" \"200\" \"300\"", explanation: "Incorrect. Multiple strings without an array are invalid."}
+    answer: [C]
+    explanation: "Use arrays for ordered lists of values; each element is separated by a comma."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which TWO JSON documents are valid? (Choose two.)"
+    choices:
+      - {id: A, text: "{\"enabled\": False}", explanation: "Incorrect. Booleans must be lowercase."}
+      - {id: B, text: "{\"asn\": 65001,}", explanation: "Incorrect. Trailing comma."}
+      - {id: C, text: "[{\"id\": 1}, {\"id\": 2}]", explanation: "Correct. A top-level array of objects is valid."}
+      - {id: D, text: "{\"enabled\": false, \"peers\": []}", explanation: "Correct. An empty array is valid."}
+      - {id: E, text: "{peer: \"192.0.2.1\"}", explanation: "Incorrect. Unquoted key."}
+    answer: [C, D]
+    explanation: "RFC 8259 allows any JSON value at the top level, including arrays. Empty arrays [] and empty objects {} are valid."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0018
+    difficulty: easy
+    type: single
+    question: "Which value type represents 'no value' in JSON?"
+    choices:
+      - {id: A, text: "None", explanation: "Incorrect. Python's equivalent, not JSON syntax."}
+      - {id: B, text: "NIL", explanation: "Incorrect. Not JSON."}
+      - {id: C, text: "null", explanation: "Correct. Lowercase literal."}
+      - {id: D, text: "undefined", explanation: "Incorrect. JavaScript concept, not valid JSON."}
+    answer: [C]
+    explanation: "When loaded into Python, JSON null becomes None."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0019
+    difficulty: medium
+    type: single
+    question: "What is the main reason REST APIs commonly use JSON?"
+    choices:
+      - {id: A, text: "It is the only format HTTP supports", explanation: "Incorrect. HTTP can carry any media type."}
+      - {id: B, text: "It compresses data better than any other format", explanation: "Incorrect. Not the main reason."}
+      - {id: C, text: "It encrypts data automatically", explanation: "Incorrect. JSON is just a format."}
+      - {id: D, text: "It is lightweight, human-readable and easy for most programming languages to parse into native data structures", explanation: "Correct. Maps to dictionaries and lists."}
+    answer: [D]
+    explanation: "JSON maps naturally to objects/dictionaries and arrays/lists in languages such as Python and JavaScript."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.7-q0020
+    difficulty: hard
+    type: cli-output
+    question: "How many key/value pairs does the top-level object in the exhibit contain?"
+    exhibit: |
+      {
+        "hostname": "edge-rtr-01",
+        "managed": true,
+        "uptime_days": 41,
+        "serial": null,
+        "interfaces": [
+          {"name": "GigabitEthernet0/0/0", "ipv4": "203.0.113.2", "enabled": true},
+          {"name": "GigabitEthernet0/0/1", "ipv4": "10.10.0.1", "enabled": false},
+          {"name": "Loopback0", "ipv4": "10.255.0.1", "enabled": true}
+        ],
+        "location": {"site": "HQ", "rack": "B12"}
+      }
+    choices:
+      - {id: A, text: "15", explanation: "Incorrect. That would count nested members too."}
+      - {id: B, text: "2", explanation: "Incorrect. That counts only the two nested containers (interfaces and location) and ignores the scalar members."}
+      - {id: C, text: "6", explanation: "Correct. hostname, managed, uptime_days, serial, interfaces and location."}
+      - {id: D, text: "3", explanation: "Incorrect. That is the number of interface objects."}
+    answer: [C]
+    explanation: "Count only the members directly inside the outermost braces; nested objects and arrays are single values of their keys."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original

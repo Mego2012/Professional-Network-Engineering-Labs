@@ -1,0 +1,299 @@
+certification: ccna-200-301-v1.1
+topic: "1.13.d"
+questions:
+  - id: ccna-200-301-v1.1-1.13.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which command displays the MAC address table on a Cisco Catalyst switch running IOS XE?"
+    choices:
+      - {id: A, text: "show mac address-table", explanation: "Correct. It lists VLAN, MAC address, entry type and port."}
+      - {id: B, text: "show arp", explanation: "Incorrect. This shows IP-to-MAC mappings, not the switching table."}
+      - {id: C, text: "show ip route", explanation: "Incorrect. This shows the Layer 3 routing table."}
+      - {id: D, text: "show cdp neighbors", explanation: "Incorrect. This lists directly connected Cisco devices."}
+    answer: [A]
+    explanation: "Filters such as 'dynamic', 'address <mac>', 'interface <id>' and 'vlan <id>' narrow the output."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which pieces of information does each dynamic entry in a switch's MAC address table contain?"
+    choices:
+      - {id: A, text: "VLAN, MAC address, entry type and port", explanation: "Correct. These are the columns shown by 'show mac address-table'."}
+      - {id: B, text: "IP address, MAC address and port", explanation: "Incorrect. IP addresses are not stored in the MAC address table."}
+      - {id: C, text: "Destination network, next hop and metric", explanation: "Incorrect. That describes a routing table."}
+      - {id: D, text: "Hostname and serial number", explanation: "Incorrect. The table holds Layer 2 forwarding information only."}
+    answer: [A]
+    explanation: "The table maps a MAC address in a VLAN to the port through which it is reachable, plus whether the entry is dynamic or static."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0003
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement is correct?"
+    exhibit: |
+      SW1# show mac address-table
+                Mac Address Table
+      -------------------------------------------
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+       All    0100.0ccc.cccc    STATIC      CPU
+        10    0011.2233.4455    DYNAMIC     Gi1/0/3
+        10    0011.2233.6677    STATIC      Gi1/0/4
+        20    0011.2233.8899    DYNAMIC     Gi1/0/48
+        20    0011.2233.aabb    DYNAMIC     Gi1/0/48
+      Total Mac Addresses for this criterion: 5
+    choices:
+      - {id: A, text: "The entry for 0011.2233.6677 was configured manually and will not age out.", explanation: "Correct. STATIC entries on a port are configured with 'mac address-table static' and do not age."}
+      - {id: B, text: "0011.2233.4455 is in VLAN 20.", explanation: "Incorrect. It is listed in VLAN 10."}
+      - {id: C, text: "The CPU entry is a host connected to the switch's console port.", explanation: "Incorrect. CPU entries are system addresses the switch processes itself, such as the address used by CDP/VTP/DTP frames."}
+      - {id: D, text: "Gi1/0/48 cannot have two MAC addresses.", explanation: "Incorrect. A port can have many MAC addresses, for example an uplink to another switch."}
+    answer: [A]
+    explanation: "Read each row as VLAN + MAC -> port. Multiple MACs on Gi1/0/48 suggest it connects to another switch, an AP or a virtualization host."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0004
+    difficulty: medium
+    type: single
+    question: "An engineer wants to find which port a device with MAC address 0011.2233.4455 is connected to. Which command is most direct?"
+    choices:
+      - {id: A, text: "show mac address-table address 0011.2233.4455", explanation: "Correct. It shows the VLAN and port for that MAC only."}
+      - {id: B, text: "show interfaces status", explanation: "Incorrect. It lists port status but not MAC addresses."}
+      - {id: C, text: "show vlan brief", explanation: "Incorrect. It lists VLANs and their ports, not MAC addresses."}
+      - {id: D, text: "show mac address-table count", explanation: "Incorrect. It shows how many entries exist, not where a MAC is."}
+    answer: [A]
+    explanation: "If the result is an uplink port, follow the uplink (using 'show cdp neighbors') to the next switch and repeat the lookup there."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0005
+    difficulty: hard
+    type: scenario
+    question: "On access switch SW2, 'show mac address-table address 0011.2233.4455' returns Gi1/0/48, which is the trunk to distribution switch DSW1. What does this tell the engineer?"
+    choices:
+      - {id: A, text: "The device is not directly connected to SW2; it is reachable via DSW1, so the search must continue there.", explanation: "Correct. A MAC learned on an uplink is located somewhere beyond that uplink."}
+      - {id: B, text: "The device is connected directly to Gi1/0/48 on SW2.", explanation: "Incorrect. Gi1/0/48 is a trunk to another switch, not a host port."}
+      - {id: C, text: "The device is the switch DSW1 itself.", explanation: "Incorrect. Many MACs can be learned on an uplink; it does not mean the MAC belongs to DSW1."}
+      - {id: D, text: "The MAC table is corrupted.", explanation: "Incorrect. Learning hosts on uplinks is normal."}
+    answer: [A]
+    explanation: "Tracing a host: look up the MAC, follow the port; if it is an uplink, move to the neighbour switch (CDP/LLDP), and repeat until the MAC appears on an access port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which global configuration command adds a static MAC entry for 0011.2233.4455 in VLAN 10 on GigabitEthernet1/0/3?"
+    choices:
+      - {id: A, text: "mac address-table static 0011.2233.4455 vlan 10 interface GigabitEthernet1/0/3", explanation: "Correct. This is the IOS XE syntax for a static unicast MAC entry."}
+      - {id: B, text: "switchport mac 0011.2233.4455 vlan 10", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "arp 10.1.1.1 0011.2233.4455 arpa", explanation: "Incorrect. This creates a static ARP entry, not a MAC table entry."}
+      - {id: D, text: "mac address-table aging-time 0011.2233.4455", explanation: "Incorrect. aging-time takes a number of seconds."}
+    answer: [A]
+    explanation: "Static entries are shown with Type STATIC and remain until removed from the configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0007
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit, what is most likely connected to Gi1/0/5, which is configured as an access port in VLAN 10?"
+    exhibit: |
+      SW1# show mac address-table interface GigabitEthernet1/0/5
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+        10    0011.2233.0a01    DYNAMIC     Gi1/0/5
+        10    0011.2233.0a02    DYNAMIC     Gi1/0/5
+        10    0011.2233.0a03    DYNAMIC     Gi1/0/5
+        10    0011.2233.0a04    DYNAMIC     Gi1/0/5
+      Total Mac Addresses for this criterion: 4
+    choices:
+      - {id: A, text: "Another switch or hub (for example a small unmanaged switch) with several hosts behind it", explanation: "Correct. Several source MACs on one access port mean multiple devices are reachable through it."}
+      - {id: B, text: "A single PC with one NIC", explanation: "Incorrect. A single NIC normally sources frames from one MAC address."}
+      - {id: C, text: "Nothing; the port is down", explanation: "Incorrect. Dynamic entries on a port are flushed when it goes down, so the port is up."}
+      - {id: D, text: "A router interface in VLAN 20", explanation: "Incorrect. The entries are in VLAN 10, and a single router interface would normally show one MAC."}
+    answer: [A]
+    explanation: "An unexpected number of MACs on an access port can indicate an unauthorised switch. Port security can limit the number of MACs allowed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0008
+    difficulty: medium
+    type: single
+    question: "Which command removes only the dynamic MAC entries learned on GigabitEthernet1/0/5?"
+    choices:
+      - {id: A, text: "clear mac address-table dynamic interface GigabitEthernet1/0/5", explanation: "Correct. It clears dynamic entries on that interface only."}
+      - {id: B, text: "clear mac address-table dynamic", explanation: "Incorrect. This clears dynamic entries on all interfaces."}
+      - {id: C, text: "shutdown (on GigabitEthernet1/0/5)", explanation: "Incorrect. Shutting the port flushes its entries but also takes the port out of service."}
+      - {id: D, text: "no mac address-table static interface GigabitEthernet1/0/5", explanation: "Incorrect. This syntax does not clear dynamic entries."}
+    answer: [A]
+    explanation: "Targeted clearing is useful after moving a device or during troubleshooting, without disturbing the rest of the table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0009
+    difficulty: medium
+    type: single
+    question: "Which command shows how many MAC addresses are currently in the table and the space still available?"
+    choices:
+      - {id: A, text: "show mac address-table count", explanation: "Correct. It summarises dynamic, static and total entries and the available space."}
+      - {id: B, text: "show mac address-table aging-time", explanation: "Incorrect. It shows aging timers only."}
+      - {id: C, text: "show interfaces counters", explanation: "Incorrect. It shows packet counters per interface."}
+      - {id: D, text: "show version", explanation: "Incorrect. It shows software and hardware information."}
+    answer: [A]
+    explanation: "Watching the count helps detect MAC flooding attacks or a table approaching its hardware limit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0010
+    difficulty: medium
+    type: single
+    question: "How many bits long is a MAC address, and what do the first 24 bits usually identify?"
+    choices:
+      - {id: A, text: "48 bits; the first 24 bits are the OUI identifying the manufacturer", explanation: "Correct. The OUI is assigned by the IEEE to the vendor; the vendor assigns the remaining 24 bits."}
+      - {id: B, text: "32 bits; the first 24 bits are the network ID", explanation: "Incorrect. 32 bits is an IPv4 address length."}
+      - {id: C, text: "64 bits; the first 24 bits are the VLAN ID", explanation: "Incorrect. Ethernet MAC addresses are 48 bits, and VLAN IDs are 12 bits in the 802.1Q tag."}
+      - {id: D, text: "48 bits; the first 24 bits are the switch port number", explanation: "Incorrect. Port numbers are not part of the MAC address."}
+    answer: [A]
+    explanation: "Cisco displays MAC addresses as three groups of four hex digits (0011.2233.4455); the OUI here is 00:11:22."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0011
+    difficulty: hard
+    type: true-false
+    question: "True or false: a switch can learn a multicast MAC address (one with the I/G bit set) as a source address in its MAC table."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Source MAC addresses must be individual (unicast) addresses; multicast and broadcast addresses are never valid sources."}
+      - {id: B, text: "False", explanation: "Correct. Only unicast source addresses are learned, which is why group addresses are flooded unless snooping or static entries are used."}
+    answer: [B]
+    explanation: "The least significant bit of the first byte (I/G bit) marks group addresses. Since no frame should come from a group address, the switch cannot learn where one is."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0012
+    difficulty: medium
+    type: troubleshooting
+    question: "A PC on Gi1/0/8 cannot communicate. 'show mac address-table interface Gi1/0/8' shows no entries, although the port is up/up. Which is a likely explanation?"
+    choices:
+      - {id: A, text: "The PC has not sent any frames recently (for example its NIC is disabled in the OS or it has no IP configuration), so nothing was learned.", explanation: "Correct. Entries appear only after the switch receives frames from the host."}
+      - {id: B, text: "The MAC table only contains static entries for access ports.", explanation: "Incorrect. Access ports normally learn dynamic entries."}
+      - {id: C, text: "The switch learns MAC addresses only on trunk ports.", explanation: "Incorrect. Access ports learn MAC addresses too."}
+      - {id: D, text: "The PC's MAC address is in another column of the output.", explanation: "Incorrect. Each entry is a row with VLAN, MAC, type and port."}
+    answer: [A]
+    explanation: "Other possibilities include port security or 802.1X blocking the port. Check the host, 'show interfaces', 'show port-security' and the port's VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0013
+    difficulty: medium
+    type: single
+    question: "What happens when a switch's MAC address table is full and a frame arrives from a new source MAC?"
+    choices:
+      - {id: A, text: "The new MAC cannot be learned, so frames destined to it are flooded as unknown unicast.", explanation: "Correct. Without free space the switch cannot store new entries."}
+      - {id: B, text: "The switch reloads to clear the table.", explanation: "Incorrect. A full table does not cause a reload."}
+      - {id: C, text: "The switch deletes all static entries.", explanation: "Incorrect. Static entries are never removed automatically."}
+      - {id: D, text: "The frame is converted into a broadcast.", explanation: "Incorrect. The frame itself is unchanged; only flooding behaviour changes for unknown destinations."}
+    answer: [A]
+    explanation: "This is the basis of MAC flooding attacks; limiting MACs per port with port security prevents the table from being exhausted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0014
+    difficulty: easy
+    type: true-false
+    question: "True or false: the MAC address table maps IP addresses to MAC addresses."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. IP-to-MAC mappings are held in the ARP table (IPv4) or neighbor cache (IPv6)."}
+      - {id: B, text: "False", explanation: "Correct. The MAC address table maps MAC address and VLAN to a switch port."}
+    answer: [B]
+    explanation: "Switching uses the MAC table; hosts and routers use ARP/ND to discover which MAC to put in the frame."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0015
+    difficulty: medium
+    type: single
+    question: "Which command shows only the MAC addresses learned in VLAN 30?"
+    choices:
+      - {id: A, text: "show mac address-table vlan 30", explanation: "Correct. The vlan keyword filters the table."}
+      - {id: B, text: "show vlan id 30", explanation: "Incorrect. It shows VLAN 30's name, status and ports, not MAC entries."}
+      - {id: C, text: "show interfaces vlan 30", explanation: "Incorrect. It shows the SVI for VLAN 30, if one exists."}
+      - {id: D, text: "show mac address-table count", explanation: "Incorrect. It summarises how many entries exist rather than listing the VLAN 30 entries."}
+    answer: [A]
+    explanation: "Filtering by VLAN is useful on busy switches where the full table may contain thousands of entries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about entries in the MAC address table are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The same MAC address can appear in more than one VLAN.", explanation: "Correct. Entries are kept per VLAN."}
+      - {id: B, text: "Dynamic entries are removed when the aging time expires without traffic from that source.", explanation: "Correct. Aging removes stale dynamic entries."}
+      - {id: C, text: "Static entries age out after 300 seconds.", explanation: "Incorrect. Static entries never age out."}
+      - {id: D, text: "Each port can have at most one MAC address.", explanation: "Incorrect. Uplinks and ports with downstream switches carry many MACs, unless limited by port security."}
+    answer: [A, B]
+    explanation: "Understanding entry types, VLAN scoping and aging explains most MAC table behaviour seen in troubleshooting."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0017
+    difficulty: hard
+    type: troubleshooting
+    question: "A host on SW1 Gi1/0/2 in VLAN 10 has MAC 0011.2233.4455. 'show mac address-table address 0011.2233.4455' shows the entry in VLAN 20 on Gi1/0/2. Users in VLAN 10 cannot reach the host. What is the most likely cause?"
+    choices:
+      - {id: A, text: "Gi1/0/2 is configured as an access port in VLAN 20 instead of VLAN 10.", explanation: "Correct. The switch places the host's frames in the port's access VLAN, so it is learned in VLAN 20 and is unreachable from VLAN 10 at Layer 2."}
+      - {id: B, text: "The host's MAC address is invalid.", explanation: "Incorrect. The MAC is learned normally, just in the wrong VLAN."}
+      - {id: C, text: "The MAC table is full.", explanation: "Incorrect. The entry exists, so the table accepted it."}
+      - {id: D, text: "The aging time is too short.", explanation: "Incorrect. Aging does not change the VLAN of an entry."}
+    answer: [A]
+    explanation: "The VLAN column of the MAC table reveals which VLAN a host is really in. Fix with 'switchport access vlan 10' on Gi1/0/2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0018
+    difficulty: easy
+    type: single
+    question: "In 'show mac address-table' output, what does the Type value DYNAMIC indicate?"
+    choices:
+      - {id: A, text: "The entry was learned automatically from a received frame's source address and is subject to aging.", explanation: "Correct. Dynamic entries come from learning."}
+      - {id: B, text: "The entry was configured manually.", explanation: "Incorrect. Manual entries are STATIC."}
+      - {id: C, text: "The entry belongs to the switch CPU.", explanation: "Incorrect. CPU entries are shown as STATIC with the CPU port."}
+      - {id: D, text: "The entry was learned via DHCP.", explanation: "Incorrect. DHCP assigns IP addresses and does not populate the MAC table."}
+    answer: [A]
+    explanation: "Most entries in a normal switch are DYNAMIC; STATIC entries come from configuration, port security sticky learning saved to config, or system addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0019
+    difficulty: medium
+    type: scenario
+    question: "A virtualization host on Gi1/0/10 (a trunk) runs 15 VMs in VLANs 10 and 20. What should the engineer expect to see in 'show mac address-table interface Gi1/0/10'?"
+    choices:
+      - {id: A, text: "Multiple dynamic entries on Gi1/0/10, one per active VM MAC in its VLAN, plus any host NIC addresses", explanation: "Correct. Each VM vNIC has its own MAC learned in the VLAN it uses."}
+      - {id: B, text: "Exactly one entry, the physical NIC's MAC", explanation: "Incorrect. VMs send frames with their own virtual MAC addresses."}
+      - {id: C, text: "No entries, because trunks do not learn MACs", explanation: "Incorrect. Trunks learn MACs per VLAN."}
+      - {id: D, text: "Entries only in the native VLAN", explanation: "Incorrect. Tagged frames are learned in their tagged VLANs."}
+    answer: [A]
+    explanation: "Virtualization hosts behave like a small switch behind the port: the virtual switch forwards many VM MAC addresses over the physical uplink."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.d-q0020
+    difficulty: medium
+    type: single
+    question: "What is the main purpose of the MAC address table in a switch?"
+    choices:
+      - {id: A, text: "To forward unicast frames out only the port where the destination is located, instead of flooding them", explanation: "Correct. The table enables efficient, targeted forwarding."}
+      - {id: B, text: "To store routes to remote networks", explanation: "Incorrect. That is a routing table."}
+      - {id: C, text: "To resolve hostnames to IP addresses", explanation: "Incorrect. That is DNS."}
+      - {id: D, text: "To assign IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
+    answer: [A]
+    explanation: "Without a MAC table a switch would behave like a hub. Learning, aging, forwarding and flooding all revolve around this table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

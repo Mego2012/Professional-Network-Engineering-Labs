@@ -1,0 +1,323 @@
+certification: ccna-200-301-v1.1
+topic: "3.5"
+questions:
+  - id: ccna-200-301-v1.1-3.5-q0001
+    difficulty: easy
+    type: single
+    question: What problem do first hop redundancy protocols (FHRPs) solve?
+    choices:
+      - {id: A, text: "They provide redundant paths between switches without loops", explanation: "Incorrect. That is STP's job."}
+      - {id: B, text: "They keep hosts' default gateway available when one gateway router fails, without reconfiguring the hosts", explanation: "Correct. Hosts use a virtual IP that moves between routers."}
+      - {id: C, text: "They load balance traffic between routing protocols", explanation: "Incorrect. FHRPs are not related to routing protocol selection."}
+      - {id: D, text: "They assign IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
+    answer: [B]
+    explanation: Hosts typically have a single static or DHCP-assigned default gateway. An FHRP presents a virtual IP and virtual MAC shared by two or more routers.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0002
+    difficulty: easy
+    type: single
+    question: Which FHRP is an open standard?
+    choices:
+      - {id: A, text: "CDP", explanation: "Incorrect. CDP is a discovery protocol, not an FHRP."}
+      - {id: B, text: "GLBP", explanation: "Incorrect. GLBP is Cisco proprietary."}
+      - {id: C, text: "HSRP", explanation: "Incorrect. HSRP is Cisco proprietary (described in informational RFC 2281)."}
+      - {id: D, text: "VRRP", explanation: "Correct. VRRP is defined by the IETF (RFC 5798 for VRRPv3)."}
+    answer: [D]
+    explanation: Use VRRP in multi-vendor environments; HSRP and GLBP run only on Cisco devices.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0003
+    difficulty: medium
+    type: multiple
+    question: Which TWO components are shared by the routers in an HSRP group and configured as the hosts' gateway? (Choose two.)
+    choices:
+      - {id: A, text: "A shared routing table", explanation: "Incorrect. Routing tables are independent."}
+      - {id: B, text: "A virtual MAC address", explanation: "Correct. The active router answers ARP for the virtual IP with the virtual MAC."}
+      - {id: C, text: "A shared router ID", explanation: "Incorrect. Each router keeps its own identity."}
+      - {id: D, text: "A virtual IP address", explanation: "Correct. Hosts use the virtual IP as their default gateway."}
+      - {id: E, text: "A shared physical interface", explanation: "Incorrect. Each router uses its own interface."}
+    answer: [B, D]
+    explanation: Because the virtual MAC moves with the active role, hosts' ARP caches stay valid after a failover.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0004
+    difficulty: medium
+    type: single
+    question: What is the default HSRP priority, and which router becomes active when priorities are equal?
+    choices:
+      - {id: A, text: "100; the router with the lowest MAC address", explanation: "Incorrect. MAC address is not the tie-breaker."}
+      - {id: B, text: "100; the router with the highest interface IP address", explanation: "Correct. Priority ties are broken by the highest IP address."}
+      - {id: C, text: "1; the router with the lowest IP address", explanation: "Incorrect. Default is 100 and highest IP wins."}
+      - {id: D, text: "255; the router that booted first", explanation: "Incorrect. 255 is the maximum value, not the default."}
+    answer: [B]
+    explanation: To control the outcome, set 'standby <group> priority <value>' and enable preemption.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: HSRP preemption is disabled by default, so a router with a higher priority does not take over the active role from an existing active router unless 'standby preempt' is configured."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. HSRP requires 'standby <group> preempt' for a higher-priority router to reclaim the active role."}
+      - {id: B, text: "False", explanation: "Incorrect. Without preempt, HSRP keeps the current active router."}
+    answer: [A]
+    explanation: VRRP, by contrast, has preemption enabled by default.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0006
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which statement is correct?
+    exhibit: |
+      SW1# show standby brief
+                           P indicates configured to preempt.
+                           |
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Vl10        10   110 P Active  local           10.10.10.3      10.10.10.1
+    choices:
+      - {id: A, text: "The group is using VRRP", explanation: "Incorrect. 'show standby' is HSRP output."}
+      - {id: B, text: "SW1 is the active router for VLAN 10 and will preempt because P is set; 10.10.10.3 is standby", explanation: "Correct. 'Active local' and the P flag show this."}
+      - {id: C, text: "SW1 is the standby router", explanation: "Incorrect. The State column says Active."}
+      - {id: D, text: "Hosts should use 10.10.10.2 as their gateway", explanation: "Incorrect. Hosts use the virtual IP 10.10.10.1."}
+    answer: [B]
+    explanation: In 'show standby brief', 'local' means the local router holds that role.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0007
+    difficulty: medium
+    type: config-task
+    question: Configure HSRP version 2 group 10 on SW1's SVI for VLAN 10 (10.10.10.2/24) with virtual IP 10.10.10.1. SW1 must be active whenever it is available. Verify.
+    model_answer: |
+      interface Vlan10
+       ip address 10.10.10.2 255.255.255.0
+       standby version 2
+       standby 10 ip 10.10.10.1
+       standby 10 priority 110
+       standby 10 preempt
+      end
+      show standby brief
+    explanation: A priority above the default 100 makes SW1 preferred, and 'preempt' lets it reclaim the active role after recovering. Both routers must use the same HSRP version and group number and the same virtual IP.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0008
+    difficulty: medium
+    type: single
+    question: Which virtual MAC address does HSRP version 1 use for group 5?
+    choices:
+      - {id: A, text: "0000.0c07.ac05", explanation: "Correct. HSRPv1 uses 0000.0c07.acXX where XX is the group number in hex."}
+      - {id: B, text: "0007.b400.0501", explanation: "Incorrect. This resembles GLBP's format."}
+      - {id: C, text: "0000.0c9f.f005", explanation: "Incorrect. This is the HSRPv2 format."}
+      - {id: D, text: "0000.5e00.0105", explanation: "Incorrect. This is the VRRP format."}
+    answer: [A]
+    explanation: HSRPv2 uses 0000.0c9f.fXXX (groups 0 - 4095), VRRP uses 0000.5e00.01XX and GLBP uses 0007.b400.XXYY.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0009
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about VRRP are correct? (Choose two.)
+    choices:
+      - {id: A, text: "The virtual IP address can be the real IP address of one of the routers (the IP address owner)", explanation: "Correct. The owner takes priority 255."}
+      - {id: B, text: "It uses the virtual MAC 0000.0c07.acXX", explanation: "Incorrect. That is HSRPv1; VRRP uses 0000.5e00.01XX."}
+      - {id: C, text: "It is Cisco proprietary", explanation: "Incorrect. VRRP is an IETF standard."}
+      - {id: D, text: "Preemption is disabled by default", explanation: "Incorrect. VRRP preempts by default."}
+      - {id: E, text: "The router forwarding traffic is called the master and the others backups", explanation: "Correct. VRRP terminology."}
+    answer: [A, E]
+    explanation: VRRPv3 (RFC 5798) supports IPv4 and IPv6. Advertisements go to 224.0.0.18 (IP protocol 112).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0010
+    difficulty: medium
+    type: single
+    question: Which feature distinguishes GLBP from HSRP and VRRP?
+    choices:
+      - {id: A, text: "GLBP does not use a virtual IP", explanation: "Incorrect. GLBP uses one virtual IP."}
+      - {id: B, text: "GLBP load-balances traffic from one host subnet across multiple routers using one virtual IP and several virtual MACs", explanation: "Correct. The AVG hands out different AVF virtual MACs in ARP replies."}
+      - {id: C, text: "GLBP is an open standard", explanation: "Incorrect. GLBP is Cisco proprietary."}
+      - {id: D, text: "GLBP works only with IPv6", explanation: "Incorrect. GLBP supports IPv4 (and IPv6 on some platforms)."}
+    answer: [B]
+    explanation: With HSRP or VRRP, only one router forwards for a group at a time; load sharing needs multiple groups with different gateways.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0011
+    difficulty: hard
+    type: scenario
+    question: R1 (HSRP priority 120, preempt) is active and R2 (priority 100) is standby. R1 reloads and comes back. What happens and what do hosts notice?
+    choices:
+      - {id: A, text: "R2 stays active permanently after R1 returns", explanation: "Incorrect. That would happen without preempt on R1."}
+      - {id: B, text: "Both routers are active after R1 returns", explanation: "Incorrect. Only one router is active per group."}
+      - {id: C, text: "Hosts must renew DHCP to learn R2's address", explanation: "Incorrect. Hosts never see the routers' real addresses as gateways."}
+      - {id: D, text: "R2 becomes active during the reload, and R1 takes the active role back when it returns; hosts keep using the same virtual IP and MAC", explanation: "Correct. Preemption lets R1 reclaim the role; the virtual MAC moves with it."}
+    answer: [D]
+    explanation: The new active router sends gratuitous ARPs for the virtual IP so switches update their MAC tables quickly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0012
+    difficulty: easy
+    type: single
+    question: What do hosts configure as their default gateway when an FHRP is in use?
+    choices:
+      - {id: A, text: "The multicast address of the FHRP", explanation: "Incorrect. Multicast addresses are used for FHRP messages, not as gateways."}
+      - {id: B, text: "The FHRP virtual IP address", explanation: "Correct. This address stays available regardless of which router is active."}
+      - {id: C, text: "The real IP address of the active router", explanation: "Incorrect. That would fail when the active router fails."}
+      - {id: D, text: "The IP addresses of both routers", explanation: "Incorrect. Most hosts support one default gateway."}
+    answer: [B]
+    explanation: DHCP scopes should hand out the virtual IP as the default router.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0013
+    difficulty: medium
+    type: single
+    question: What are the default HSRP hello and hold timers?
+    choices:
+      - {id: A, text: "3 seconds hello, 10 seconds hold", explanation: "Correct. If the standby misses hellos for the hold time, it takes over."}
+      - {id: B, text: "1 second hello, 3 seconds hold", explanation: "Incorrect. These are faster than the default and must be configured."}
+      - {id: C, text: "30 seconds hello, 90 seconds hold", explanation: "Incorrect. These are not HSRP defaults."}
+      - {id: D, text: "10 seconds hello, 40 seconds hold", explanation: "Incorrect. These are OSPF defaults."}
+    answer: [A]
+    explanation: Timers can be tuned (even to milliseconds) for faster failover.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: Two switches are configured for HSRP on VLAN 20, but both show the 'Active' state. What is the most likely cause?
+    choices:
+      - {id: A, text: "Both have priority 100", explanation: "Incorrect. Equal priority is resolved by the highest IP address."}
+      - {id: B, text: "Preemption is enabled on both", explanation: "Incorrect. Preemption does not create two active routers when hellos are exchanged."}
+      - {id: C, text: "The virtual IP is in the same subnet as the SVIs", explanation: "Incorrect. It must be in the same subnet."}
+      - {id: D, text: "The switches cannot hear each other's hellos, for example because VLAN 20 is not allowed on the trunk between them or the group numbers differ", explanation: "Correct. Each switch believes it is alone and becomes active."}
+    answer: [D]
+    explanation: Check that the group number, version, virtual IP and authentication match, and that the VLAN is carried between the switches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0015
+    difficulty: medium
+    type: multiple
+    question: Which TWO HSRP states can a router be in when the group is stable? (Choose two.)
+    choices:
+      - {id: A, text: "Designated", explanation: "Incorrect. That is an STP/OSPF term."}
+      - {id: B, text: "Standby", explanation: "Correct. Ready to take over."}
+      - {id: C, text: "Master", explanation: "Incorrect. That is a VRRP term."}
+      - {id: D, text: "AVG", explanation: "Incorrect. That is a GLBP role."}
+      - {id: E, text: "Active", explanation: "Correct. Forwards traffic for the virtual IP."}
+    answer: [B, E]
+    explanation: Routers other than the active and standby remain in the Listen state.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0016
+    difficulty: easy
+    type: true-false
+    question: "True or false: GLBP is a Cisco proprietary FHRP that can load balance across up to four forwarding routers in one group."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A GLBP group has one AVG and up to four AVFs."}
+      - {id: B, text: "False", explanation: "Incorrect. GLBP supports up to four AVFs per group."}
+    answer: [A]
+    explanation: Each AVF owns one virtual MAC, and the AVG distributes them to hosts in ARP replies.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0017
+    difficulty: medium
+    type: single
+    question: Which multicast address does VRRP use to send advertisements?
+    choices:
+      - {id: A, text: "224.0.0.2", explanation: "Incorrect. HSRPv1 uses 224.0.0.2."}
+      - {id: B, text: "224.0.0.102", explanation: "Incorrect. HSRPv2 and GLBP use 224.0.0.102."}
+      - {id: C, text: "224.0.0.18", explanation: "Correct. VRRP uses IP protocol 112 to 224.0.0.18."}
+      - {id: D, text: "224.0.0.5", explanation: "Incorrect. OSPF uses 224.0.0.5."}
+    answer: [C]
+    explanation: Knowing these addresses helps when writing ACLs or reading captures.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0018
+    difficulty: hard
+    type: design
+    question: A site has two distribution switches and VLANs 10 and 20. The design goal is to use both switches for forwarding with HSRP while keeping redundancy. What is the usual approach?
+    choices:
+      - {id: A, text: "Make SW1 active for VLAN 10 and standby for VLAN 20, and SW2 the opposite, with preemption on both", explanation: "Correct. Separate HSRP groups per VLAN with different active routers spread the load."}
+      - {id: B, text: "Set equal priorities so both become active", explanation: "Incorrect. Only one router per group is active."}
+      - {id: C, text: "Disable HSRP on one switch per VLAN", explanation: "Incorrect. That removes redundancy."}
+      - {id: D, text: "Configure two virtual IPs in the same HSRP group", explanation: "Incorrect. One HSRP group has one virtual IP (secondary virtual IPs do not load balance)."}
+    answer: [A]
+    explanation: Aligning the HSRP active router with the STP root bridge for each VLAN avoids suboptimal Layer 2 paths.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0019
+    difficulty: medium
+    type: single
+    question: What does the active HSRP router send after it takes over so that switches update their MAC address tables?
+    choices:
+      - {id: A, text: "OSPF LSAs", explanation: "Incorrect. OSPF is unrelated to the gateway takeover."}
+      - {id: B, text: "DHCP offers", explanation: "Incorrect. DHCP is unrelated."}
+      - {id: C, text: "BPDUs", explanation: "Incorrect. BPDUs are STP messages."}
+      - {id: D, text: "Gratuitous ARP messages for the virtual IP using the virtual MAC", explanation: "Correct. These refresh switch MAC tables and host ARP caches."}
+    answer: [D]
+    explanation: Because the virtual MAC moves to a different switch port, gratuitous ARP helps switches learn the new location quickly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0020
+    difficulty: medium
+    type: true-false
+    question: "True or false: in VRRP, a router whose real interface address equals the virtual IP address automatically has priority 255 and becomes master."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The IP address owner uses priority 255 and preempts."}
+      - {id: B, text: "False", explanation: "Incorrect. VRRP defines the owner with priority 255."}
+    answer: [A]
+    explanation: HSRP does not allow the virtual IP to equal a router's real address.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0021
+    difficulty: hard
+    type: cli-output
+    question: "Refer to the exhibit. HSRP for VLAN 30 does not work as a redundant pair: both switches report Active and neither has a standby peer. What is the cause?"
+    exhibit: |
+      SW1# show standby brief
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Vl30        30   110 P Active  local           unknown         10.30.0.1
+      SW2# show standby brief
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Vl30        31   100   Active  local           unknown         10.30.0.1
+    choices:
+      - {id: A, text: "SW2 has a lower priority", explanation: "Incorrect. Lower priority is fine for a standby router."}
+      - {id: B, text: "The two switches use different HSRP group numbers (30 and 31), so they are not in the same group", explanation: "Correct. Each switch is alone in its group; SW2's group has a different virtual MAC."}
+      - {id: C, text: "The virtual IPs are different", explanation: "Incorrect. Both show 10.30.0.1."}
+      - {id: D, text: "SW2 does not have preempt configured", explanation: "Incorrect. Preempt is not needed for SW2 to take over when SW1 fails."}
+    answer: [B]
+    explanation: Group number, version and virtual IP must match on all members of an HSRP group.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.5-q0022
+    difficulty: easy
+    type: single
+    question: Which term does GLBP use for the router that assigns virtual MAC addresses to hosts?
+    choices:
+      - {id: A, text: "Active Virtual Gateway (AVG)", explanation: "Correct. The AVG answers ARP requests for the virtual IP with different AVF MACs."}
+      - {id: B, text: "Master", explanation: "Incorrect. VRRP term."}
+      - {id: C, text: "Designated router", explanation: "Incorrect. OSPF term."}
+      - {id: D, text: "Active Virtual Forwarder (AVF)", explanation: "Incorrect. AVFs forward traffic for their assigned virtual MAC."}
+    answer: [A]
+    explanation: One router per GLBP group is AVG; every member, including the AVG, can be an AVF.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

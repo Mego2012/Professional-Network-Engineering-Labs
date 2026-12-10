@@ -1,0 +1,293 @@
+certification: ccna-200-301-v1.1
+topic: "5.8"
+questions:
+  - id: ccna-200-301-v1.1-5.8-q0001
+    difficulty: easy
+    type: single
+    question: "Which AAA function determines WHAT an authenticated user is allowed to do, such as which commands they may run?"
+    choices:
+      - {id: A, text: "Accounting", explanation: "Incorrect. Records what the user did."}
+      - {id: B, text: "Auditing", explanation: "Incorrect. Reviews records; not one of the three AAA functions."}
+      - {id: C, text: "Authorization", explanation: "Correct. Defines permitted actions and resources."}
+      - {id: D, text: "Authentication", explanation: "Incorrect. Verifies who the user is."}
+    answer: [C]
+    explanation: "Authentication = who are you; authorization = what may you do; accounting = what did you do (and when)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0002
+    difficulty: easy
+    type: single
+    question: "Which AAA function records the commands an administrator entered and the duration of the session?"
+    choices:
+      - {id: A, text: "Authorization", explanation: "Incorrect. Grants permissions."}
+      - {id: B, text: "Encryption", explanation: "Incorrect. Not an AAA function."}
+      - {id: C, text: "Accounting", explanation: "Correct. Accounting collects usage and activity records."}
+      - {id: D, text: "Authentication", explanation: "Incorrect. Proves identity."}
+    answer: [C]
+    explanation: "Accounting records support auditing, troubleshooting and billing. TACACS+ can record every command an administrator enters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2866"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about TACACS+ are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It is an open IETF standards-track protocol designed mainly for 802.1X network access", explanation: "Incorrect. RFC 8907 is informational; RADIUS is the usual choice for network access."}
+      - {id: B, text: "It encrypts only the password field", explanation: "Incorrect. That describes RADIUS."}
+      - {id: C, text: "It uses TCP port 49", explanation: "Correct. TACACS+ is TCP-based."}
+      - {id: D, text: "It uses UDP 1812 and 1813", explanation: "Incorrect. Those are RADIUS ports."}
+      - {id: E, text: "It encrypts the entire packet body and separates authentication, authorization and accounting", explanation: "Correct. Good for device administration with command authorization."}
+    answer: [C, E]
+    explanation: "TACACS+ (RFC 8907) is preferred for administering network devices because it supports per-command authorization and encrypts the whole payload."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about RADIUS are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It combines authentication and authorization in the same response", explanation: "Correct. Access-Accept includes authorization attributes."}
+      - {id: B, text: "It uses TCP 49", explanation: "Incorrect. That is TACACS+."}
+      - {id: C, text: "It cannot be used for 802.1X", explanation: "Incorrect. RADIUS is the standard back end for 802.1X."}
+      - {id: D, text: "It uses UDP 1812 for authentication and UDP 1813 for accounting", explanation: "Correct. Older implementations use 1645/1646."}
+      - {id: E, text: "It encrypts the entire packet payload", explanation: "Incorrect. Only the user password attribute is hidden."}
+    answer: [A, D]
+    explanation: "RADIUS (RFC 2865/2866) is widely used for network access (802.1X, VPN, Wi-Fi). TACACS+ is typically used for device administration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865", "https://www.rfc-editor.org/rfc/rfc2866"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0005
+    difficulty: easy
+    type: single
+    question: "Which command enables the AAA framework on a Cisco IOS device?"
+    choices:
+      - {id: A, text: "aaa new-model", explanation: "Correct. All other aaa commands depend on it."}
+      - {id: B, text: "aaa enable", explanation: "Incorrect. Not a valid command."}
+      - {id: C, text: "login aaa", explanation: "Incorrect. Not a valid command."}
+      - {id: D, text: "service aaa", explanation: "Incorrect. Not a valid command."}
+    answer: [A]
+    explanation: "After 'aaa new-model', line authentication is controlled by AAA method lists (the default list applies to all lines unless another list is assigned)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0006
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 so that logins on all lines authenticate against TACACS+ server ISE-1 (10.0.0.50, key CHANGE_ME_LAB_ONLY) and fall back to the local database only if the server is unreachable. Authorize EXEC sessions the same way and record start/stop accounting for EXEC sessions. Keep a local emergency user 'breakglass' (secret CHANGE_ME_LAB_ONLY)."
+    model_answer: |
+      username breakglass privilege 15 secret CHANGE_ME_LAB_ONLY
+      aaa new-model
+      tacacs server ISE-1
+       address ipv4 10.0.0.50
+       key CHANGE_ME_LAB_ONLY
+      aaa authentication login default group tacacs+ local
+      aaa authorization exec default group tacacs+ local
+      aaa accounting exec default start-stop group tacacs+
+      end
+      show aaa servers
+      test aaa group tacacs+ breakglass CHANGE_ME_LAB_ONLY legacy
+    explanation: "Create the local account before enabling AAA to avoid lockout. The method list 'group tacacs+ local' tries TACACS+ first and uses local only when the server does not respond. Accounting provides an audit trail."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0007
+    difficulty: hard
+    type: single
+    question: "R1 uses 'aaa authentication login default group tacacs+ local'. The TACACS+ server is reachable and REJECTS a user's password. What happens?"
+    choices:
+      - {id: A, text: "R1 grants access with privilege level 1", explanation: "Incorrect. A rejection denies access."}
+      - {id: B, text: "The login fails; the local database is not consulted because the server gave a definitive answer", explanation: "Correct. Fallback only happens when the server is unavailable (error)."}
+      - {id: C, text: "R1 tries the local database next", explanation: "Incorrect. Only on error or no response."}
+      - {id: D, text: "R1 asks the user for the enable secret instead", explanation: "Incorrect. Not how method lists work."}
+    answer: [B]
+    explanation: "Method lists move to the next method only when the current one returns an error (for example timeout). A FAIL (reject) response ends the process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0008
+    difficulty: medium
+    type: single
+    question: "Which protocol is generally preferred for authenticating administrators who log in to routers and switches when per-command authorization is required?"
+    choices:
+      - {id: A, text: "SNMPv2c", explanation: "Incorrect. A monitoring protocol."}
+      - {id: B, text: "RADIUS", explanation: "Incorrect. Lacks native per-command authorization and is mainly used for network access."}
+      - {id: C, text: "TFTP", explanation: "Incorrect. A file transfer protocol."}
+      - {id: D, text: "TACACS+", explanation: "Correct. Supports separate command authorization and full payload encryption."}
+    answer: [D]
+    explanation: "Command authorization lets a server decide per command whether a user may run it, for example allowing 'show' commands but not 'configure terminal'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0009
+    difficulty: medium
+    type: single
+    question: "In an 802.1X deployment, which device acts as the authenticator?"
+    choices:
+      - {id: A, text: "The RADIUS server (for example Cisco ISE)", explanation: "Incorrect. That is the authentication server."}
+      - {id: B, text: "The access switch or wireless controller/AP that controls the port and relays EAP to the server", explanation: "Correct. The network access device enforces the result."}
+      - {id: C, text: "The DHCP server", explanation: "Incorrect. Not part of the 802.1X roles."}
+      - {id: D, text: "The user's laptop", explanation: "Incorrect. That is the supplicant."}
+    answer: [B]
+    explanation: "802.1X roles: supplicant (client), authenticator (switch/WLC/AP) and authentication server (RADIUS). The authenticator passes EAP between the supplicant and RADIUS server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865", "https://www.rfc-editor.org/rfc/rfc3748"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: authentication must happen before authorization for a user logging in to a device."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Authorization is based on the verified identity."}
+      - {id: B, text: "False", explanation: "Incorrect. The device must know who the user is before deciding what they may do."}
+    answer: [A]
+    explanation: "Typical flow: authenticate the user, authorize the session (privilege level, commands), and account for the actions taken."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0011
+    difficulty: medium
+    type: scenario
+    question: "A company needs employees to authenticate on wired and wireless networks with their directory credentials, and to be placed in a VLAN based on their department. Which AAA approach fits best?"
+    choices:
+      - {id: A, text: "Local usernames on each switch", explanation: "Incorrect. Does not scale and lacks directory integration."}
+      - {id: B, text: "TACACS+ command authorization", explanation: "Incorrect. Designed for device administration."}
+      - {id: C, text: "Port security sticky MACs", explanation: "Incorrect. Identifies devices, not users."}
+      - {id: D, text: "802.1X with RADIUS, returning VLAN assignment attributes in the Access-Accept", explanation: "Correct. RADIUS carries authorization attributes for network access."}
+    answer: [D]
+    explanation: "RADIUS authorization attributes (such as Tunnel-Private-Group-ID) can assign VLANs or downloadable ACLs dynamically after authentication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0012
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, what will R1 do when the user logs in on vty lines and the TACACS+ server times out?"
+    exhibit: |
+      R1# show running-config | include aaa
+      aaa new-model
+      aaa authentication login default group tacacs+ local
+      aaa authorization exec default group tacacs+ local
+      aaa accounting exec default start-stop group tacacs+
+    choices:
+      - {id: A, text: "Authenticate the user against the local username database", explanation: "Correct. 'local' is the second method in the list."}
+      - {id: B, text: "Allow the login without a password", explanation: "Incorrect. 'none' is not configured."}
+      - {id: C, text: "Deny the login immediately", explanation: "Incorrect. The next method is tried on error."}
+      - {id: D, text: "Use the enable secret as the login password", explanation: "Incorrect. 'enable' is not in the list."}
+    answer: [A]
+    explanation: "Method lists are tried in order. A timeout is an error, so R1 continues with the next method, the local database."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0013
+    difficulty: medium
+    type: single
+    question: "What is the main advantage of centralized AAA servers over local accounts on every device?"
+    choices:
+      - {id: A, text: "Accounts and policies are managed in one place, with consistent authorization and central accounting logs", explanation: "Correct. Scales and simplifies audits."}
+      - {id: B, text: "It removes the need for passwords", explanation: "Incorrect. Credentials are still required."}
+      - {id: C, text: "Network traffic is encrypted end to end", explanation: "Incorrect. AAA does not encrypt user traffic."}
+      - {id: D, text: "Devices no longer need any configuration", explanation: "Incorrect. They still need AAA configuration."}
+    answer: [A]
+    explanation: "Central AAA allows immediate revocation of access across all devices, role-based authorization and a single audit trail."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which TWO practices prevent administrators from being locked out of devices when deploying AAA? (Choose two.)"
+    choices:
+      - {id: A, text: "Configure a local fallback method in the login method list", explanation: "Correct. Allows access when the AAA servers are unreachable."}
+      - {id: B, text: "Use 'aaa authentication login default none' permanently", explanation: "Incorrect. Disables authentication."}
+      - {id: C, text: "Configure only one AAA server with no fallback", explanation: "Incorrect. Single point of failure."}
+      - {id: D, text: "Keep an existing session open and test logins in a second session before saving the configuration", explanation: "Correct. Allows rollback if something fails."}
+      - {id: E, text: "Remove all local usernames before enabling AAA", explanation: "Incorrect. Leaves no fallback."}
+    answer: [A, D]
+    explanation: "Use redundant servers, a local fallback with a strong emergency account, and test before committing changes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0015
+    difficulty: medium
+    type: single
+    question: "Which AAA accounting record type sends a notice when a session starts and another when it ends?"
+    choices:
+      - {id: A, text: "wait-start", explanation: "Incorrect. Not a common record type for this purpose (it waits for acknowledgment before starting)."}
+      - {id: B, text: "none", explanation: "Incorrect. No accounting."}
+      - {id: C, text: "start-stop", explanation: "Correct. Records the beginning and the end of the session."}
+      - {id: D, text: "stop-only", explanation: "Incorrect. Only the end is recorded."}
+    answer: [C]
+    explanation: "start-stop is the common choice because it shows active sessions and their duration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2866", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0016
+    difficulty: easy
+    type: single
+    question: "Which RADIUS message does the server send when it accepts a user's credentials?"
+    choices:
+      - {id: A, text: "Access-Reject", explanation: "Incorrect. Indicates failure."}
+      - {id: B, text: "Access-Request", explanation: "Incorrect. Sent by the client (network access device)."}
+      - {id: C, text: "Access-Accept", explanation: "Correct. Includes authorization attributes."}
+      - {id: D, text: "Accounting-Request", explanation: "Incorrect. Used for accounting."}
+    answer: [C]
+    explanation: "RADIUS exchanges: Access-Request, then Access-Accept, Access-Reject or Access-Challenge (for multi-step authentication such as EAP)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0017
+    difficulty: hard
+    type: single
+    question: "Why is TACACS+ described as separating the three AAA functions while RADIUS combines authentication and authorization?"
+    choices:
+      - {id: A, text: "TACACS+ does not support authentication", explanation: "Incorrect. It does."}
+      - {id: B, text: "RADIUS does not support accounting", explanation: "Incorrect. It does, on UDP 1813."}
+      - {id: C, text: "TACACS+ uses distinct message exchanges for authentication, authorization and accounting, so each can be handled independently; RADIUS returns authorization attributes in the authentication reply", explanation: "Correct. This enables per-command authorization in TACACS+."}
+      - {id: D, text: "They are identical protocols with different ports", explanation: "Incorrect. Their designs differ."}
+    answer: [C]
+    explanation: "Separation lets organizations, for example, authenticate with one method and authorize each command with TACACS+."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0018
+    difficulty: medium
+    type: true-false
+    question: "True or false: RADIUS encrypts the entire packet, including usernames and accounting information."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Only the password attribute is obfuscated."}
+      - {id: B, text: "False", explanation: "Correct. RADIUS protects only the User-Password attribute; other attributes are in clear text."}
+    answer: [B]
+    explanation: "This is one reason TACACS+ is preferred for device administration, and why RADIUS should cross trusted networks or be protected (for example with RADIUS over TLS / IPsec)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0019
+    difficulty: medium
+    type: single
+    question: "Which Cisco product is commonly used as a policy server providing both RADIUS and TACACS+ services?"
+    choices:
+      - {id: A, text: "Cisco Secure Client", explanation: "Incorrect. A VPN and endpoint client."}
+      - {id: B, text: "Cisco Meraki MX", explanation: "Incorrect. A security appliance."}
+      - {id: C, text: "Cisco Identity Services Engine (ISE)", explanation: "Correct. ISE provides network access control (RADIUS) and device administration (TACACS+)."}
+      - {id: D, text: "Cisco Catalyst Center", explanation: "Incorrect. A network controller and management platform."}
+    answer: [C]
+    explanation: "ISE acts as the AAA server in many Cisco networks, for 802.1X, guest access, profiling and device administration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.8-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: "After 'aaa new-model' and 'aaa authentication login default group tacacs+' (no other method) were configured, the TACACS+ server failed and nobody can log in. Which method list would have prevented this?"
+    choices:
+      - {id: A, text: "aaa authorization exec default none", explanation: "Incorrect. Authorization does not fix authentication failures."}
+      - {id: B, text: "aaa authentication login default none", explanation: "Incorrect. This removes authentication."}
+      - {id: C, text: "aaa authentication login default local group tacacs+", explanation: "Incorrect. This would always use local first and never reach TACACS+ for users that exist locally; it also bypasses central control."}
+      - {id: D, text: "aaa authentication login default group tacacs+ local", explanation: "Correct. Local accounts are used if the TACACS+ servers do not respond."}
+    answer: [D]
+    explanation: "Always include a fallback method that does not depend on the network, typically 'local', with a strong emergency account."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original

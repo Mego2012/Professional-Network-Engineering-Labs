@@ -1,0 +1,317 @@
+certification: ccna-200-301-v1.1
+topic: "2.1.c"
+questions:
+  - id: ccna-200-301-v1.1-2.1.c-q0001
+    difficulty: easy
+    type: single
+    question: What is required for hosts in VLAN 10 to communicate with hosts in VLAN 20?
+    choices:
+      - {id: A, text: "STP enabled on both VLANs", explanation: "Incorrect. STP prevents loops, it does not route."}
+      - {id: B, text: "A trunk between the hosts", explanation: "Incorrect. Trunks carry VLANs but do not route between them."}
+      - {id: C, text: "A Layer 3 device that routes between the VLANs", explanation: "Correct. VLANs are separate broadcast domains and IP subnets."}
+      - {id: D, text: "The same native VLAN on all trunks", explanation: "Incorrect. Native VLAN does not provide routing."}
+    answer: [C]
+    explanation: "Options: router-on-a-stick (subinterfaces), Layer 3 switch SVIs or routed ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0002
+    difficulty: medium
+    type: config-task
+    question: Configure router-on-a-stick on R1 Gi0/0 for VLAN 10 (192.168.10.1/24) and VLAN 20 (192.168.20.1/24). The switch port to R1 is a trunk.
+    model_answer: |
+      interface GigabitEthernet0/0
+       no ip address
+       no shutdown
+      interface GigabitEthernet0/0.10
+       encapsulation dot1Q 10
+       ip address 192.168.10.1 255.255.255.0
+      interface GigabitEthernet0/0.20
+       encapsulation dot1Q 20
+       ip address 192.168.20.1 255.255.255.0
+      end
+      show ip interface brief
+      show interfaces GigabitEthernet0/0.10
+    explanation: Each subinterface is bound to a VLAN with 'encapsulation dot1Q' and acts as the default gateway for that VLAN. The physical interface must be up. The switch side must be a trunk allowing VLANs 10 and 20.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0003
+    difficulty: medium
+    type: config-task
+    question: Enable routing between VLAN 10 (10.1.10.1/24) and VLAN 20 (10.1.20.1/24) on a Catalyst Layer 3 switch using SVIs. Both VLANs already exist with active ports.
+    model_answer: |
+      ip routing
+      interface Vlan10
+       ip address 10.1.10.1 255.255.255.0
+       no shutdown
+      interface Vlan20
+       ip address 10.1.20.1 255.255.255.0
+       no shutdown
+      end
+      show ip route connected
+      show ip interface brief | include Vlan
+    explanation: "'ip routing' enables Layer 3 forwarding. Each SVI becomes the default gateway for its VLAN. Connected routes for both subnets confirm that routing between them works."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0004
+    difficulty: medium
+    type: multiple
+    question: Which THREE conditions must be met for an SVI to be up/up? (Choose three.)
+    choices:
+      - {id: A, text: "The VLAN is the native VLAN on a trunk", explanation: "Incorrect. Any VLAN can have an SVI."}
+      - {id: B, text: "The SVI is not administratively shut down", explanation: "Correct. SVIs are often shut by default when created on some platforms."}
+      - {id: C, text: "IP routing is enabled", explanation: "Incorrect. An SVI can be up/up without 'ip routing'; routing affects forwarding between SVIs."}
+      - {id: D, text: "The SVI has a MAC address configured manually", explanation: "Incorrect. SVIs use automatically assigned MAC addresses."}
+      - {id: E, text: "At least one port in the VLAN is up and forwarding (access port or trunk carrying the VLAN)", explanation: "Correct. The autostate feature keeps the SVI down until a port is active in the VLAN."}
+      - {id: F, text: "The VLAN exists in the VLAN database", explanation: "Correct. An SVI for a non-existent VLAN stays down."}
+    answer: [B, E, F]
+    explanation: Use 'show ip interface brief' to check the status, and 'show vlan brief' and 'show interfaces trunk' to check the underlying VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Hosts in VLAN 30 cannot reach their gateway 10.30.0.1 on SW1. What is the cause?
+    exhibit: |
+      SW1# show ip interface brief | include Vlan
+      Vlan1                  unassigned      YES unset  administratively down down
+      Vlan10                 10.10.0.1       YES manual up                    up
+      Vlan30                 10.30.0.1       YES manual administratively down down
+    choices:
+      - {id: A, text: "IP routing is disabled", explanation: "Incorrect. Routing does not affect a host's ability to ping its own gateway."}
+      - {id: B, text: "VLAN 30 does not exist", explanation: "Incorrect. That would show as down/down, not administratively down."}
+      - {id: C, text: "The SVI has the wrong mask", explanation: "Incorrect. The output does not indicate a mask problem."}
+      - {id: D, text: "The SVI is administratively down", explanation: "Correct. Status 'administratively down' means it needs 'no shutdown'."}
+    answer: [D]
+    explanation: Configure 'interface vlan 30' and 'no shutdown'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0006
+    difficulty: hard
+    type: troubleshooting
+    question: "Router-on-a-stick: hosts in VLAN 20 cannot reach their gateway, while VLAN 10 works. R1 has 'interface Gi0/0.20', 'encapsulation dot1Q 20', 'ip address 192.168.20.1 255.255.255.0'. The switch trunk shows 'Vlans allowed on trunk: 1,10'. What is the fix?"
+    choices:
+      - {id: A, text: "Configure 'ip routing' on R1", explanation: "Incorrect. Routers route IPv4 by default."}
+      - {id: B, text: "Change the encapsulation to ISL", explanation: "Incorrect. ISL is legacy and not required."}
+      - {id: C, text: "Assign VLAN 20 as native on the router", explanation: "Incorrect. The native VLAN is unrelated to the missing allowed VLAN."}
+      - {id: D, text: "Allow VLAN 20 on the switch trunk toward R1", explanation: "Correct. VLAN 20 frames never reach the router because the trunk filters them."}
+    answer: [D]
+    explanation: Use 'switchport trunk allowed vlan add 20' to avoid replacing the existing list.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0007
+    difficulty: medium
+    type: single
+    question: What is a disadvantage of router-on-a-stick compared with SVIs on a Layer 3 switch?
+    choices:
+      - {id: A, text: "Router-on-a-stick requires one physical interface per VLAN", explanation: "Incorrect. That is the legacy 'one interface per VLAN' design."}
+      - {id: B, text: "Router-on-a-stick cannot route IPv6", explanation: "Incorrect. Subinterfaces support IPv6."}
+      - {id: C, text: "Router-on-a-stick requires the native VLAN to be 1", explanation: "Incorrect. Any native VLAN can be configured."}
+      - {id: D, text: "All inter-VLAN traffic shares a single physical link to the router, which can become a bottleneck", explanation: "Correct. Traffic goes up and back down the same trunk."}
+    answer: [D]
+    explanation: Layer 3 switches route in hardware between SVIs at wire speed.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: a multilayer switch needs the global 'ip routing' command to route between SVIs."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Without 'ip routing', the switch does not forward packets between subnets."}
+      - {id: B, text: "False", explanation: "Incorrect. Many Catalyst models have IP routing disabled by default."}
+    answer: [A]
+    explanation: "Verify with 'show ip route': without routing enabled, the switch reports that IP routing is not enabled or lists only a default gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0009
+    difficulty: medium
+    type: single
+    question: Which command converts a Catalyst switch port into a Layer 3 routed port?
+    choices:
+      - {id: A, text: "switchport mode routed", explanation: "Incorrect. Not valid syntax."}
+      - {id: B, text: "no switchport", explanation: "Correct. The port then accepts an IP address and no longer belongs to a VLAN."}
+      - {id: C, text: "switchport mode access", explanation: "Incorrect. This keeps it a Layer 2 port."}
+      - {id: D, text: "ip routing", explanation: "Incorrect. This is global and enables routing; it does not convert ports."}
+    answer: [B]
+    explanation: Routed ports are common for point-to-point links between Layer 3 switches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0010
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. PC-A (VLAN 10) cannot ping PC-B (VLAN 20). Both PCs can ping their own gateways. What is the cause?
+    exhibit: |
+      SW1# show running-config | include ^ip routing|^interface Vlan|ip address
+      interface Vlan10
+       ip address 10.1.10.1 255.255.255.0
+      interface Vlan20
+       ip address 10.1.20.1 255.255.255.0
+      SW1# show ip route
+      Default gateway is not set
+
+      Host               Gateway           Last Use    Total Uses  Interface
+      ICMP redirect cache is empty
+    choices:
+      - {id: A, text: "The PCs have the wrong gateway", explanation: "Incorrect. Both reach their gateways."}
+      - {id: B, text: "The SVIs are in the same subnet", explanation: "Incorrect. They are 10.1.10.0/24 and 10.1.20.0/24."}
+      - {id: C, text: "IP routing is not enabled on the Layer 3 switch", explanation: "Correct. The SVIs answer pings, but without 'ip routing' the switch does not forward between them."}
+      - {id: D, text: "The trunk does not carry VLAN 20", explanation: "Incorrect. Both PCs reach their gateways, so VLANs are fine."}
+    answer: [C]
+    explanation: The output 'Default gateway is not set' instead of a routing table shows that IP routing is disabled. Enable it with 'ip routing'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0011
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about router subinterfaces for inter-VLAN routing are correct? (Choose two.)
+    choices:
+      - {id: A, text: "The subinterface IP is used as the default gateway by hosts in that VLAN", explanation: "Correct. Each VLAN's gateway is its subinterface address."}
+      - {id: B, text: "The switch port toward the router must be an access port", explanation: "Incorrect. It must be a trunk."}
+      - {id: C, text: "Each subinterface requires a separate physical cable", explanation: "Incorrect. All subinterfaces share one link."}
+      - {id: D, text: "Subinterfaces must be numbered the same as their VLAN", explanation: "Incorrect. Matching numbers is a convention, not a requirement."}
+      - {id: E, text: "Each subinterface needs 'encapsulation dot1Q <vlan-id>' before an IP address can be assigned", explanation: "Correct. IOS requires the encapsulation first."}
+    answer: [A, E]
+    explanation: The native VLAN can be handled with 'encapsulation dot1Q <vlan> native' on a subinterface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0012
+    difficulty: medium
+    type: single
+    question: How should the native VLAN be configured on a router-on-a-stick subinterface?
+    choices:
+      - {id: A, text: "switchport trunk native vlan 99", explanation: "Incorrect. This is a switch command."}
+      - {id: B, text: "encapsulation dot1Q 99 native", explanation: "Correct. The 'native' keyword makes the subinterface handle untagged frames for VLAN 99."}
+      - {id: C, text: "native vlan 99", explanation: "Incorrect. Not valid on a router interface."}
+      - {id: D, text: "encapsulation untagged 99", explanation: "Incorrect. Not valid syntax."}
+    answer: [B]
+    explanation: Alternatively, the native VLAN IP can be configured on the physical interface itself.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0013
+    difficulty: hard
+    type: scenario
+    question: A Layer 3 switch has SVIs for VLANs 10 and 20 and a routed uplink to a firewall. Hosts can reach each other but not the Internet. The firewall has a default route to the ISP and routes back to 10.1.0.0/16. What is most likely missing on the switch?
+    choices:
+      - {id: A, text: "A trunk to the firewall", explanation: "Incorrect. A routed port works fine."}
+      - {id: B, text: "ip default-gateway on the switch", explanation: "Incorrect. This is ignored when IP routing is enabled."}
+      - {id: C, text: "A default route pointing to the firewall's address on the routed uplink", explanation: "Correct. Without it, the switch has no route for Internet destinations."}
+      - {id: D, text: "An SVI for VLAN 1", explanation: "Incorrect. VLAN 1 is not needed."}
+    answer: [C]
+    explanation: With 'ip routing' on, use 'ip route 0.0.0.0 0.0.0.0 <firewall-IP>'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0014
+    difficulty: easy
+    type: single
+    question: What is an SVI?
+    choices:
+      - {id: A, text: "A virtual Layer 3 interface on a switch that represents a VLAN", explanation: "Correct. Configured with 'interface vlan <id>'."}
+      - {id: B, text: "A type of EtherChannel", explanation: "Incorrect. EtherChannel uses port-channel interfaces."}
+      - {id: C, text: "A physical routed port", explanation: "Incorrect. That is 'no switchport'."}
+      - {id: D, text: "A trunk subinterface on a router", explanation: "Incorrect. That is a router subinterface."}
+    answer: [A]
+    explanation: SVIs provide default gateways for VLANs on multilayer switches and management addresses on Layer 2 switches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0015
+    difficulty: medium
+    type: troubleshooting
+    question: A Layer 3 switch has 'interface Vlan50' with an IP address and 'no shutdown', but the SVI stays down/down. VLAN 50 exists. What is a likely cause?
+    choices:
+      - {id: A, text: "No port is active in VLAN 50 (no up access port in VLAN 50 and no forwarding trunk carrying it)", explanation: "Correct. SVI autostate keeps the interface down until a Layer 2 port in the VLAN is up."}
+      - {id: B, text: "VLAN 50 is not the native VLAN", explanation: "Incorrect. Native VLAN status is irrelevant."}
+      - {id: C, text: "IP routing is disabled", explanation: "Incorrect. IP routing does not affect SVI line status."}
+      - {id: D, text: "The SVI needs a MAC address", explanation: "Incorrect. MAC addresses are automatic."}
+    answer: [A]
+    explanation: Connect a device in VLAN 50 or allow VLAN 50 on an active trunk.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0016
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What does the output confirm about routing between VLANs on SW1?
+    exhibit: |
+      SW1# show ip route connected
+            10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+      C        10.1.10.0/24 is directly connected, Vlan10
+      L        10.1.10.1/32 is directly connected, Vlan10
+      C        10.1.20.0/24 is directly connected, Vlan20
+      L        10.1.20.1/32 is directly connected, Vlan20
+    choices:
+      - {id: A, text: "SW1 has connected routes for both VLAN subnets via their SVIs and can route between them", explanation: "Correct. C entries for 10.1.10.0/24 and 10.1.20.0/24 via Vlan10 and Vlan20."}
+      - {id: B, text: "SW1 learned the VLAN subnets from OSPF", explanation: "Incorrect. The code is C (connected)."}
+      - {id: C, text: "VLAN 20 is down", explanation: "Incorrect. The connected route exists, so the SVI is up."}
+      - {id: D, text: "SW1 is a Layer 2 switch only", explanation: "Incorrect. A Layer 2-only switch would not show a routing table."}
+    answer: [A]
+    explanation: Connected routes appear only for SVIs that are up/up.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: hosts in different VLANs need their default gateway configured to the IP address of the SVI or subinterface for their own VLAN."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Each VLAN's hosts use the gateway address in their own subnet."}
+      - {id: B, text: "False", explanation: "Incorrect. A host can only reach a gateway in its own subnet."}
+    answer: [A]
+    explanation: DHCP usually hands out this gateway (option 3, default router).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0018
+    difficulty: hard
+    type: multiple
+    question: Which TWO designs provide inter-VLAN routing? (Choose two.)
+    choices:
+      - {id: A, text: "A router with 802.1Q subinterfaces connected to a switch trunk", explanation: "Correct. Router-on-a-stick."}
+      - {id: B, text: "A Layer 3 switch with SVIs and 'ip routing' enabled", explanation: "Correct. SVI-based routing."}
+      - {id: C, text: "Configuring all hosts with the same native VLAN", explanation: "Incorrect. This does not route."}
+      - {id: D, text: "A Layer 2 switch with trunks between all switches", explanation: "Incorrect. Trunks do not route."}
+      - {id: E, text: "A hub connecting all VLANs", explanation: "Incorrect. Hubs have no VLAN awareness."}
+    answer: [A, B]
+    explanation: A third design uses a separate physical router interface per VLAN, which does not scale.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0019
+    difficulty: easy
+    type: single
+    question: Which IOS command creates a router subinterface for VLAN 30 on Gi0/1?
+    choices:
+      - {id: A, text: "interface GigabitEthernet0/1.30", explanation: "Correct. The number after the dot identifies the subinterface."}
+      - {id: B, text: "interface GigabitEthernet0/1 vlan 30", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "interface vlan 30", explanation: "Incorrect. This creates an SVI on a switch."}
+      - {id: D, text: "subinterface GigabitEthernet0/1 30", explanation: "Incorrect. Not valid."}
+    answer: [A]
+    explanation: Then configure 'encapsulation dot1Q 30' and an IP address.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.c-q0020
+    difficulty: medium
+    type: single
+    question: Which type of switch port connects a Layer 3 switch to a router in a design where only one subnet is used on that link?
+    choices:
+      - {id: A, text: "A trunk with all VLANs allowed", explanation: "Incorrect. Not needed for a single routed subnet."}
+      - {id: B, text: "A routed port ('no switchport') with an IP address", explanation: "Correct. A routed port acts like a router interface."}
+      - {id: C, text: "A port-channel in PAgP mode", explanation: "Incorrect. EtherChannel is not required."}
+      - {id: D, text: "An access port with an SVI in a unique VLAN", explanation: "Incorrect. This also works but uses an extra VLAN and SVI; a routed port is simpler."}
+    answer: [B]
+    explanation: Routed ports avoid STP on the link and give a clean Layer 3 point-to-point connection.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

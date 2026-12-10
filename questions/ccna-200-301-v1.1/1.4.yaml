@@ -1,0 +1,347 @@
+certification: ccna-200-301-v1.1
+topic: "1.4"
+questions:
+  - id: ccna-200-301-v1.1-1.4-q0001
+    difficulty: medium
+    type: cli-output
+    question: "Users on Gi1/0/10 report slow performance. Based on the exhibit from the switch (the PC side is hard-coded to 100 Mbps half duplex), what is the problem?"
+    exhibit: |
+      SW1# show interfaces GigabitEthernet1/0/10
+      GigabitEthernet1/0/10 is up, line protocol is up (connected)
+        Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+      <output omitted>
+           88231 packets input, 7726110 bytes, 0 no buffer
+           412 runts, 0 giants, 0 throttles
+           1544 input errors, 1132 CRC, 0 frame, 0 overrun, 0 ignored
+           60112 packets output, 5531092 bytes, 0 underruns
+           0 output errors, 0 collisions, 1 interface resets
+           0 babbles, 0 late collision, 0 deferred
+    choices:
+      - {id: A, text: "A duplex mismatch: the switch is full duplex while the PC is half duplex", explanation: "Correct. The full-duplex side sees CRC errors and runts caused by the half-duplex side aborting frames when it detects collisions."}
+      - {id: B, text: "A speed mismatch", explanation: "Incorrect. A speed mismatch on copper prevents the link from coming up; here the link is up at 100 Mb/s."}
+      - {id: C, text: "The MTU is too small", explanation: "Incorrect. MTU problems show as giants or drops, not CRC errors and runts."}
+      - {id: D, text: "The interface is err-disabled", explanation: "Incorrect. The interface is up/up (connected)."}
+    answer: [A]
+    explanation: "In a duplex mismatch, the half-duplex side detects collisions (including late collisions) when the full-duplex side transmits, and aborts its own frames. The full-duplex side receives those fragments as runts and CRC errors. Fix by configuring both sides to autonegotiate or to the same duplex."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0002
+    difficulty: medium
+    type: single
+    question: "On the half-duplex side of a duplex mismatch, which counter typically increases?"
+    choices:
+      - {id: A, text: "Late collisions", explanation: "Correct. The half-duplex side detects collisions after the first 64 bytes because the other side transmits without listening."}
+      - {id: B, text: "Giants", explanation: "Incorrect. Giants are oversized frames, not a duplex symptom."}
+      - {id: C, text: "Input queue drops only", explanation: "Incorrect. Queue drops indicate congestion, not duplex issues."}
+      - {id: D, text: "Interface resets only", explanation: "Incorrect. Resets can occur for many reasons; late collisions are the duplex signature."}
+    answer: [A]
+    explanation: "Typical duplex-mismatch signature: half-duplex side shows collisions and late collisions; full-duplex side shows CRC errors and runts. Both see poor throughput, especially under load."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0003
+    difficulty: easy
+    type: single
+    question: "What does a 'runt' counter in 'show interfaces' output represent?"
+    choices:
+      - {id: A, text: "Frames smaller than the 64-byte Ethernet minimum", explanation: "Correct. Runts are undersized frames, often fragments from collisions."}
+      - {id: B, text: "Frames larger than the maximum allowed size", explanation: "Incorrect. Those are giants."}
+      - {id: C, text: "Frames dropped because of a full output queue", explanation: "Incorrect. Those are output drops."}
+      - {id: D, text: "Frames with a valid FCS", explanation: "Incorrect. Runts are errors."}
+    answer: [A]
+    explanation: "Ethernet frames must be at least 64 bytes. Runts usually result from collisions (including duplex mismatch) or faulty NICs. Giants exceed the maximum size (1518 bytes untagged by default) and often indicate MTU mismatches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0004
+    difficulty: easy
+    type: single
+    question: "What does a steadily increasing CRC counter on a full-duplex link with no collisions most commonly indicate?"
+    choices:
+      - {id: A, text: "Physical-layer problems such as a damaged cable, bad connector, EMI, or a duplex mismatch", explanation: "Correct. CRC errors mean the received frame check sequence did not match the data."}
+      - {id: B, text: "An incorrect IP address", explanation: "Incorrect. IP configuration does not affect frame checksums."}
+      - {id: C, text: "A missing default route", explanation: "Incorrect. Routing is a Layer 3 issue and does not corrupt frames."}
+      - {id: D, text: "Normal operation", explanation: "Incorrect. A healthy link should show few or no CRC errors."}
+    answer: [A]
+    explanation: "A CRC error means bits changed in transit. Common causes are bad cabling or patch cords, connectors, electrical interference, out-of-spec cable length, faulty optics and duplex mismatches. Replace components methodically while watching the counter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0005
+    difficulty: medium
+    type: scenario
+    question: "Switch port Gi1/0/5 is hard-coded with 'speed 100' and 'duplex full'. The connected PC NIC is left at autonegotiation. What is the most likely result?"
+    choices:
+      - {id: A, text: "The PC detects 100 Mbps but, receiving no duplex negotiation, falls back to half duplex, creating a duplex mismatch", explanation: "Correct. Parallel detection finds the speed but duplex defaults to half at 10/100 Mbps."}
+      - {id: B, text: "Both sides operate at 100 Mbps full duplex", explanation: "Incorrect. The switch does not send negotiation information once speed and duplex are hard-coded."}
+      - {id: C, text: "The link does not come up at all", explanation: "Incorrect. The autonegotiating side can still sense the speed."}
+      - {id: D, text: "Both sides run at 1 Gbps", explanation: "Incorrect. The switch is fixed at 100 Mbps."}
+    answer: [A]
+    explanation: "When one side disables autonegotiation, the other side can detect speed but not duplex. IEEE rules make it assume half duplex at 10 or 100 Mbps. Best practice: autonegotiate on both ends, or hard-code both ends identically."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0006
+    difficulty: medium
+    type: cli-output
+    question: "Switches SW1 and SW2 are connected with a copper cable between their Gi1/0/24 ports. Based on the exhibit, why is the link down?"
+    exhibit: |
+      SW1# show running-config interface GigabitEthernet1/0/24
+      interface GigabitEthernet1/0/24
+       speed 100
+       duplex full
+      SW2# show running-config interface GigabitEthernet1/0/24
+      interface GigabitEthernet1/0/24
+       speed 1000
+       duplex full
+      SW1# show interfaces GigabitEthernet1/0/24 status
+      Port      Name   Status       Vlan  Duplex  Speed Type
+      Gi1/0/24         notconnect   1       full    100 10/100/1000BaseTX
+    choices:
+      - {id: A, text: "Speed mismatch: one side is fixed at 100 Mbps and the other at 1000 Mbps", explanation: "Correct. Copper Ethernet cannot establish a link when the two ends use different fixed speeds."}
+      - {id: B, text: "Duplex mismatch", explanation: "Incorrect. Both sides are set to full duplex, and a duplex mismatch typically lets the link come up but with errors."}
+      - {id: C, text: "The switch port is in VLAN 1", explanation: "Incorrect. VLAN membership does not prevent the physical link."}
+      - {id: D, text: "SW2 needs an IP address on the interface", explanation: "Incorrect. IP addressing does not affect Layer 1 link state."}
+    answer: [A]
+    explanation: "Speed mismatches leave copper interfaces down (notconnect / down-down) because the two sides use incompatible signalling. Set both to autonegotiate or to the same speed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0007
+    difficulty: easy
+    type: single
+    question: "An interface shows 'GigabitEthernet0/1 is down, line protocol is down'. The interface is not shut down. What is the most likely category of problem?"
+    choices:
+      - {id: A, text: "A Layer 1 problem such as an unplugged or faulty cable, a speed mismatch, or a powered-off neighbour", explanation: "Correct. down/down (not administratively down) points to the physical layer."}
+      - {id: B, text: "A wrong IP address", explanation: "Incorrect. IP addressing does not affect interface status."}
+      - {id: C, text: "A routing protocol misconfiguration", explanation: "Incorrect. Routing issues do not bring the interface down."}
+      - {id: D, text: "The interface is shut in the configuration", explanation: "Incorrect. That would read 'administratively down'."}
+    answer: [A]
+    explanation: "Status reflects Layer 1 and line protocol reflects Layer 2. 'administratively down' = shutdown; 'down/down' = physical issue; 'up/down' = Layer 2 issue (for example encapsulation mismatch or keepalive failure on serial links)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which TWO symptoms together point to a duplex mismatch rather than a bad cable? (Choose two.)"
+    choices:
+      - {id: A, text: "Late collisions increase on one side of the link", explanation: "Correct. Late collisions appear on the half-duplex side."}
+      - {id: B, text: "The other side shows CRC errors and runts and is running full duplex", explanation: "Correct. The full-duplex side receives fragments from aborted frames."}
+      - {id: C, text: "Both sides show only CRC errors and both run full duplex", explanation: "Incorrect. With both sides full duplex, CRC errors suggest a physical fault."}
+      - {id: D, text: "The interface is administratively down", explanation: "Incorrect. That is a configuration state."}
+    answer: [A, B]
+    explanation: "Check both ends: one side half duplex with (late) collisions and the other full duplex with CRC errors/runts is the classic duplex-mismatch pattern. CRC errors on both full-duplex ends without collisions suggest cabling, connectors or EMI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0009
+    difficulty: medium
+    type: config-task
+    question: "Switch SW1 port Gi1/0/15 is hard-coded to 100/full and connects to a PC set to autonegotiate, causing errors. Return the switch port to autonegotiation of both speed and duplex, clear its counters, and verify the negotiated result."
+    model_answer: |
+      configure terminal
+      interface GigabitEthernet1/0/15
+       speed auto
+       duplex auto
+      end
+      clear counters GigabitEthernet1/0/15
+      show interfaces GigabitEthernet1/0/15 status
+      show interfaces GigabitEthernet1/0/15 | include duplex|errors|collision
+    explanation: "With both ends autonegotiating, they agree on the highest common speed and full duplex. In 'show interfaces status', negotiated values are prefixed with 'a-' (for example a-full, a-1000). Clearing counters makes it easy to confirm that CRC errors and collisions stop increasing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0010
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit, which statement about Gi1/0/2 and Gi1/0/3 is correct?"
+    exhibit: |
+      SW1# show interfaces status
+      Port      Name   Status       Vlan  Duplex  Speed Type
+      Gi1/0/1          connected    10    a-full a-1000 10/100/1000BaseTX
+      Gi1/0/2          connected    10    a-half  a-100 10/100/1000BaseTX
+      Gi1/0/3          err-disabled 10      auto   auto 10/100/1000BaseTX
+      Gi1/0/4          disabled     10      auto   auto 10/100/1000BaseTX
+    choices:
+      - {id: A, text: "Gi1/0/2 negotiated half duplex, which suggests the far end is fixed or limited to half duplex; Gi1/0/3 was shut by an error-detection feature", explanation: "Correct. 'a-half' is an autonegotiated or parallel-detected half duplex result, and err-disabled indicates a protective shutdown."}
+      - {id: B, text: "Gi1/0/2 is administratively down", explanation: "Incorrect. It is connected; 'disabled' would indicate shutdown, as on Gi1/0/4."}
+      - {id: C, text: "Gi1/0/3 has a speed mismatch", explanation: "Incorrect. A speed mismatch shows notconnect, not err-disabled."}
+      - {id: D, text: "Gi1/0/1 has a duplex mismatch", explanation: "Incorrect. Gi1/0/1 negotiated 1000 Mbps full duplex normally."}
+    answer: [A]
+    explanation: "'a-' means the value was autonegotiated. Half duplex at 100 Mbps on a modern switch usually means the device is hard-coded and the switch fell back to half; confirm the far end. err-disabled ports were shut by features such as port security or BPDU guard; check 'show interfaces status err-disabled' for the reason."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: on a correctly working full-duplex Ethernet link, the collision counters should not increase."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Full duplex disables CSMA/CD, so collisions do not occur."}
+      - {id: B, text: "False", explanation: "Incorrect. Collisions on a full-duplex interface would be abnormal."}
+    answer: [A]
+    explanation: "Collision counters are meaningful only on half-duplex interfaces. If an interface claims full duplex yet the far end counts collisions, suspect a duplex mismatch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0012
+    difficulty: medium
+    type: single
+    question: "An interface on a trunk between two switches shows an increasing 'giants' counter after jumbo frames were enabled on only one switch. What is the cause?"
+    choices:
+      - {id: A, text: "MTU mismatch: one side sends frames larger than the other side accepts", explanation: "Correct. Frames exceeding the receiver's maximum size are counted as giants and dropped."}
+      - {id: B, text: "A duplex mismatch", explanation: "Incorrect. Duplex mismatch produces CRC errors, runts and late collisions."}
+      - {id: C, text: "A speed mismatch", explanation: "Incorrect. A speed mismatch keeps copper links down."}
+      - {id: D, text: "A faulty power supply", explanation: "Incorrect. Power issues do not cause giant frames."}
+    answer: [A]
+    explanation: "Giants are frames larger than the interface's configured maximum. Enabling jumbo MTU consistently on all devices along the path resolves the problem."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0013
+    difficulty: hard
+    type: troubleshooting
+    question: "A server link shows a rising CRC counter on the switch port while both sides are 1 Gbps full duplex (autonegotiated) and no collisions are reported anywhere. The patch cord was already replaced. What should be checked next?"
+    choices:
+      - {id: A, text: "The horizontal cabling, jacks and patch panel (or the NIC), for example with a cable tester or by moving to a different port and run", explanation: "Correct. With duplex ruled out, CRC errors point to remaining physical components."}
+      - {id: B, text: "Change both sides to half duplex", explanation: "Incorrect. Half duplex at 1 Gbps is not used and would create new problems."}
+      - {id: C, text: "Change the server's IP address", explanation: "Incorrect. IP configuration cannot corrupt frames."}
+      - {id: D, text: "Increase the switch's MAC aging time", explanation: "Incorrect. MAC aging has no relation to CRC errors."}
+    answer: [A]
+    explanation: "When both ends agree on speed and duplex, CRC errors come from the physical path or hardware: in-wall cabling, punch-downs, jacks, EMI sources, excessive length, or a faulty NIC/switch port. Isolate by swapping components one at a time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0014
+    difficulty: medium
+    type: single
+    question: "What is the recommended practice for speed and duplex on access ports connected to user PCs?"
+    choices:
+      - {id: A, text: "Leave both the switch port and the PC NIC set to autonegotiation", explanation: "Correct. Both ends negotiating avoids mismatches and selects the best common mode."}
+      - {id: B, text: "Hard-code the switch port and leave the PC on auto", explanation: "Incorrect. This causes the autonegotiating PC to fall back to half duplex at 10/100."}
+      - {id: C, text: "Always set half duplex for compatibility", explanation: "Incorrect. Half duplex wastes capacity and is unnecessary on switched links."}
+      - {id: D, text: "Disable the port when not negotiating", explanation: "Incorrect. Disabling has nothing to do with speed/duplex best practice."}
+    answer: [A]
+    explanation: "Autonegotiation on both ends is the standard practice. If a device requires fixed settings, configure both ends identically to prevent duplex mismatches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0015
+    difficulty: hard
+    type: multiple
+    question: "A half-duplex interface reports many late collisions while its link partner is also confirmed to be half duplex. Which TWO causes are most likely? (Choose two.)"
+    choices:
+      - {id: A, text: "The cable run exceeds the maximum segment length", explanation: "Correct. Excessive length delays collision detection beyond the first 64 bytes."}
+      - {id: B, text: "Too many cascaded hubs/repeaters extend the collision domain beyond its specified diameter", explanation: "Correct. Overextended shared segments produce late collisions."}
+      - {id: C, text: "An incorrect VLAN assignment", explanation: "Incorrect. VLANs do not influence collision timing."}
+      - {id: D, text: "A missing default gateway", explanation: "Incorrect. Layer 3 settings have no effect on collisions."}
+    answer: [A, B]
+    explanation: "Collisions must be detected within the slot time (the first 64 bytes). If both sides are half duplex, late collisions mean the collision domain is physically too large (long cables, too many repeaters) or a device is faulty."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0016
+    difficulty: easy
+    type: single
+    question: "Which command quickly shows the status, VLAN, duplex and speed of all switch ports in one table?"
+    choices:
+      - {id: A, text: "show interfaces status", explanation: "Correct. It summarizes connected/notconnect/err-disabled state with duplex and speed."}
+      - {id: B, text: "show ip route", explanation: "Incorrect. It shows the routing table."}
+      - {id: C, text: "show vlan brief", explanation: "Incorrect. It shows VLAN membership but not duplex or speed."}
+      - {id: D, text: "show version", explanation: "Incorrect. It shows software and hardware information."}
+    answer: [A]
+    explanation: "'show interfaces status' is the fastest way to spot ports that are notconnect, err-disabled, or negotiated unexpected speed/duplex values. 'show interfaces <int>' then gives detailed counters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0017
+    difficulty: medium
+    type: cli-output
+    question: "A WAN-facing router interface shows the counters in the exhibit during business hours. What do they indicate?"
+    exhibit: |
+      R1# show interfaces GigabitEthernet0/0/0
+      GigabitEthernet0/0/0 is up, line protocol is up
+        Full-duplex, 1000Mbps, link type is auto, media type is RJ45
+        Input queue: 0/375/0/0 (size/max/drops/flushes); Total output drops: 48211
+      <output omitted>
+           0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+           0 output errors, 0 collisions, 0 interface resets
+    choices:
+      - {id: A, text: "Congestion: packets are dropped because the output queue is full, not because of a cabling or duplex fault", explanation: "Correct. Output drops with zero errors point to more traffic than the interface or downstream shaping can send."}
+      - {id: B, text: "A duplex mismatch", explanation: "Incorrect. There are no CRC errors, runts or collisions."}
+      - {id: C, text: "A bad cable", explanation: "Incorrect. Input errors and CRC are zero."}
+      - {id: D, text: "A speed mismatch", explanation: "Incorrect. The interface is up at 1000 Mbps."}
+    answer: [A]
+    explanation: "Distinguish drops from errors: errors (CRC, runts, collisions) point to physical or duplex issues; output drops indicate congestion. Solutions include more bandwidth, QoS to protect critical traffic, or traffic engineering."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0018
+    difficulty: medium
+    type: true-false
+    question: "True or false: if two copper Ethernet interfaces are hard-coded to different speeds (10 Mbps and 100 Mbps), the link will come up but with many CRC errors."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A speed mismatch normally prevents the copper link from coming up at all."}
+      - {id: B, text: "False", explanation: "Correct. Mismatched fixed speeds leave the link down (notconnect)."}
+    answer: [B]
+    explanation: "Speed mismatches cause no link, while duplex mismatches cause an up link with errors. This difference helps narrow troubleshooting quickly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0019
+    difficulty: hard
+    type: troubleshooting
+    question: "Two switches connect over a copper link. SW1 Gi1/0/48 shows 'a-full a-1000' and is error-free. SW2 Gi1/0/48 shows 'full 1000' (hard-coded) and an increasing 'interface resets' counter with the link flapping every few minutes. Both ends were recently re-cabled with a long run through a ceiling near fluorescent lighting. Which is the best next step?"
+    choices:
+      - {id: A, text: "Check the cable run for length and interference (test or replace it), and set both ends consistently, preferably autonegotiation", explanation: "Correct. Flaps and resets after re-cabling near EMI sources point to the physical path; consistent settings remove a second variable."}
+      - {id: B, text: "Change the trunk's native VLAN", explanation: "Incorrect. A native VLAN mismatch does not cause link flaps."}
+      - {id: C, text: "Enable PortFast on both ends", explanation: "Incorrect. PortFast is not appropriate on switch-to-switch links and does not fix flapping."}
+      - {id: D, text: "Increase the MAC address table size", explanation: "Incorrect. MAC table size does not affect link stability."}
+    answer: [A]
+    explanation: "Link flaps and interface resets usually come from physical issues: marginal cabling, excessive length, EMI, bad connectors or failing hardware. Validate the run with a cable tester, re-route away from interference or use fiber, and keep speed/duplex settings consistent on both ends."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0020
+    difficulty: easy
+    type: single
+    question: "An interface is listed as 'administratively down'. What is the fix?"
+    choices:
+      - {id: A, text: "Enter 'no shutdown' in interface configuration mode", explanation: "Correct. Administrative down means the interface is shut in the configuration."}
+      - {id: B, text: "Replace the cable", explanation: "Incorrect. Cables do not cause the administratively down state."}
+      - {id: C, text: "Set duplex to half", explanation: "Incorrect. Duplex settings do not enable an interface."}
+      - {id: D, text: "Reload the device", explanation: "Incorrect. The interface stays shut after reload because the configuration is saved that way."}
+    answer: [A]
+    explanation: "'administratively down' is caused by the 'shutdown' command. 'no shutdown' enables the interface, after which status reflects the actual physical link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0021
+    difficulty: hard
+    type: scenario
+    question: "After a power event, a switch port connected to a PC negotiated 10 Mbps half duplex instead of 1000 Mbps full duplex. The PC NIC is set to auto and supports 1 Gbps, and the cable is a short Cat 5e patch cord. Which is the most likely cause?"
+    choices:
+      - {id: A, text: "A damaged pair in the cable or jack, preventing gigabit negotiation and causing fallback to a lower speed", explanation: "Correct. 1000BASE-T needs all four pairs; a fault on one pair can cause lower-speed negotiation."}
+      - {id: B, text: "The VLAN is wrong", explanation: "Incorrect. VLANs do not affect negotiated speed."}
+      - {id: C, text: "Cat 5e cannot support 1 Gbps", explanation: "Incorrect. Cat 5e is specified for 1000BASE-T."}
+      - {id: D, text: "The PC's IP address is duplicated", explanation: "Incorrect. Layer 3 conflicts do not change negotiated speed."}
+    answer: [A]
+    explanation: "Gigabit copper uses all four pairs, while 10/100 needs only two. If a pair is broken or miswired, autonegotiation can settle on a lower speed (sometimes half duplex). Test or replace the cable and jack."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.4-q0022
+    difficulty: medium
+    type: single
+    question: "Which counter in 'show interfaces' is the total that includes runts, giants, CRC errors, frame errors and overruns?"
+    choices:
+      - {id: A, text: "Input errors", explanation: "Correct. Input errors is the aggregate of the various receive-side error counters."}
+      - {id: B, text: "Output drops", explanation: "Incorrect. Output drops count packets discarded due to full output queues."}
+      - {id: C, text: "Interface resets", explanation: "Incorrect. Resets count how often the interface was reset."}
+      - {id: D, text: "Packets output", explanation: "Incorrect. This counts successfully transmitted packets."}
+    answer: [A]
+    explanation: "Input errors summarizes receive-side problems. Look at the components (CRC, runts, giants, frame, overrun, ignored) to determine whether the cause is physical, duplex, MTU or resource related."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

@@ -1,0 +1,296 @@
+certification: ccna-200-301-v1.1
+topic: "3.4.d"
+questions:
+  - id: ccna-200-301-v1.1-3.4.d-q0001
+    difficulty: easy
+    type: single
+    question: What is the OSPF router ID?
+    choices:
+      - {id: A, text: "The area number the router belongs to", explanation: "Incorrect. Areas are separate identifiers."}
+      - {id: B, text: "A 32-bit value written in dotted-decimal notation that uniquely identifies the router in the OSPF domain", explanation: "Correct. It identifies the router in hellos and LSAs."}
+      - {id: C, text: "The MAC address of the first interface", explanation: "Incorrect. MAC addresses are not used."}
+      - {id: D, text: "The OSPF process number", explanation: "Incorrect. The process ID is local and not advertised."}
+    answer: [B]
+    explanation: The router ID does not have to be a reachable or configured IP address, but it must be unique.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0002
+    difficulty: medium
+    type: single
+    question: In which order does IOS choose the OSPF router ID when the process starts?
+    choices:
+      - {id: A, text: "Manually configured router-id, then highest IPv4 address on an up loopback, then highest IPv4 address on an up non-loopback interface", explanation: "Correct. This is the standard IOS selection order."}
+      - {id: B, text: "The address of the interface where the first neighbour is found", explanation: "Incorrect. Neighbours do not influence the router ID."}
+      - {id: C, text: "Lowest loopback address, then lowest physical address", explanation: "Incorrect. IOS selects the highest addresses."}
+      - {id: D, text: "Highest physical interface address, then loopback, then manual", explanation: "Incorrect. Manual configuration always takes priority."}
+    answer: [A]
+    explanation: Configuring 'router-id' explicitly is best practice, because it keeps the ID stable regardless of interface changes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0003
+    difficulty: medium
+    type: scenario
+    question: R1 has no router-id command. Loopback0 is 10.255.0.1, Loopback1 is 10.255.0.9, Gi0/0 is 192.168.1.1 and Gi0/1 is 172.16.0.1. All are up. Which router ID does OSPF choose?
+    choices:
+      - {id: A, text: "192.168.1.1", explanation: "Incorrect. Physical interfaces are considered only if no loopback is up."}
+      - {id: B, text: "10.255.0.9", explanation: "Correct. Loopbacks are preferred over physical interfaces, and the highest loopback address wins."}
+      - {id: C, text: "10.255.0.1", explanation: "Incorrect. The higher loopback address is chosen."}
+      - {id: D, text: "172.16.0.1", explanation: "Incorrect. This is neither the highest loopback nor the highest physical address."}
+    answer: [B]
+    explanation: Even though 192.168.1.1 is numerically higher, any up loopback takes precedence over physical interfaces.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0004
+    difficulty: medium
+    type: config-task
+    question: Set R1's OSPF router ID to 1.1.1.1 for process 10, apply the change without reloading, and verify it.
+    model_answer: |
+      router ospf 10
+       router-id 1.1.1.1
+      end
+      clear ip ospf process
+      ! answer 'yes' to the reset prompt
+      show ip protocols | include Router ID
+      show ip ospf | include ID
+    explanation: If OSPF is already running, IOS warns that the new router ID takes effect after a reload or 'clear ip ospf process'. Clearing the process resets all adjacencies. 'show ip protocols' and 'show ip ospf' display the active router ID.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0005
+    difficulty: easy
+    type: true-false
+    question: "True or false: an OSPF router ID must be an IP address that is configured on one of the router's interfaces."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A manually configured router ID can be any unique 32-bit dotted value, such as 1.1.1.1."}
+      - {id: B, text: "False", explanation: "Correct. The router ID only needs to be unique; it does not have to exist on an interface or be routable."}
+    answer: [B]
+    explanation: Many designs use router IDs that match a loopback address, which makes troubleshooting easier, but it is not required.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0006
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. The engineer configured 'router-id 2.2.2.2', but the old ID is still in use. What must be done?
+    exhibit: |
+      R2(config)# router ospf 1
+      R2(config-router)# router-id 2.2.2.2
+      % OSPF: Reload or use "clear ip ospf process" command, for this to take effect
+      R2(config-router)# do show ip protocols | include Router ID
+        Router ID 10.0.12.2
+    choices:
+      - {id: A, text: "Run 'clear ip ospf process' (or reload) so the new router ID takes effect", explanation: "Correct. IOS does not change the router ID of a running process automatically."}
+      - {id: B, text: "Configure a loopback with 2.2.2.2", explanation: "Incorrect. The manual router ID is already configured; it just needs a process reset."}
+      - {id: C, text: "Remove and re-add all network statements", explanation: "Incorrect. Not necessary."}
+      - {id: D, text: "Change the OSPF process ID", explanation: "Incorrect. Not necessary."}
+    answer: [A]
+    explanation: The message in the exhibit tells you exactly what to do.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0007
+    difficulty: hard
+    type: troubleshooting
+    question: Two routers in different parts of a single-area OSPF network are both configured with router ID 3.3.3.3. They are not neighbours. What symptom is most likely?
+    choices:
+      - {id: A, text: "No impact because they are not directly connected", explanation: "Incorrect. Duplicate IDs anywhere in an area corrupt the LSDB view."}
+      - {id: B, text: "Routing instability: routers see conflicting router LSAs and the routers log duplicate router ID messages, so some routes flap or go missing", explanation: "Correct. LSAs from both routers have the same advertising router ID and keep overwriting each other."}
+      - {id: C, text: "Only the DR election on their segments is affected", explanation: "Incorrect. The problem affects the whole area's SPF."}
+      - {id: D, text: "They automatically renumber their router IDs", explanation: "Incorrect. IOS does not change router IDs on its own."}
+    answer: [B]
+    explanation: Ensure router IDs are unique across the OSPF domain, ideally documented and set manually.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0008
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands display the OSPF router ID of the local router? (Choose two.)
+    choices:
+      - {id: A, text: "show ip ospf", explanation: "Correct. Its first line includes 'Routing Process \"ospf 1\" with ID x.x.x.x'."}
+      - {id: B, text: "show ip protocols", explanation: "Correct. It shows 'Router ID x.x.x.x' under the OSPF process."}
+      - {id: C, text: "show ip ospf neighbor", explanation: "Incorrect. It shows the neighbours' IDs, not the local one."}
+      - {id: D, text: "show version", explanation: "Incorrect. It does not show OSPF parameters."}
+      - {id: E, text: "show ip interface brief", explanation: "Incorrect. It shows interface addresses, not the router ID."}
+    answer: [A, B]
+    explanation: "'show ip ospf interface' also shows the router ID on each interface line."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0009
+    difficulty: medium
+    type: single
+    question: Why is it recommended to use a loopback interface or the router-id command rather than relying on a physical interface for the OSPF router ID?
+    choices:
+      - {id: A, text: "Loopbacks never go down due to link failures, and a manual router ID never changes unexpectedly", explanation: "Correct. A stable router ID avoids unnecessary LSDB changes after reloads."}
+      - {id: B, text: "It allows the router to use multiple router IDs", explanation: "Incorrect. One router ID per OSPF process."}
+      - {id: C, text: "Physical interfaces cannot be used for router IDs", explanation: "Incorrect. They can, as a last resort."}
+      - {id: D, text: "Loopback router IDs make OSPF converge faster", explanation: "Incorrect. Convergence speed is not affected."}
+    answer: [A]
+    explanation: If a physical interface used as the router ID is removed, the router ID changes at the next reload or process reset, confusing troubleshooting.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0010
+    difficulty: easy
+    type: single
+    question: Which command manually sets the OSPF router ID?
+    choices:
+      - {id: A, text: "hostname 4.4.4.4", explanation: "Incorrect. The hostname is unrelated."}
+      - {id: B, text: "ospf id 4.4.4.4", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "router-id 4.4.4.4 (under router ospf)", explanation: "Correct. Configured in router configuration mode."}
+      - {id: D, text: "ip ospf router-id 4.4.4.4 (under an interface)", explanation: "Incorrect. The router ID is per process, not per interface."}
+    answer: [C]
+    explanation: After changing the ID on a running process, reset OSPF for it to take effect.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0011
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which router has the highest router ID among R1's neighbours, and where is it shown?
+    exhibit: |
+      R1# show ip ospf neighbor
+
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      10.0.0.9          1   FULL/BDR        00:00:34    10.1.1.2        GigabitEthernet0/0
+      10.0.0.99         1   FULL/DR         00:00:39    10.1.1.4        GigabitEthernet0/0
+      10.0.0.12         1   2WAY/DROTHER    00:00:37    10.1.1.3        GigabitEthernet0/0
+    choices:
+      - {id: A, text: "10.0.0.12, because 12 is larger than 9", explanation: "Incorrect. Compare full values: 10.0.0.99 is the highest."}
+      - {id: B, text: "10.1.1.4, in the Address column", explanation: "Incorrect. The Address column shows the neighbour's interface IP, not its router ID."}
+      - {id: C, text: "R1 cannot tell router IDs from this output", explanation: "Incorrect. Neighbor ID is the router ID."}
+      - {id: D, text: "10.0.0.99, in the Neighbor ID column", explanation: "Correct. The Neighbor ID column lists router IDs; 10.0.0.99 is higher than 10.0.0.9 and 10.0.0.12."}
+    answer: [D]
+    explanation: Don't confuse 'Neighbor ID' (router ID) and 'Address' (interface IP on the shared subnet).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0012
+    difficulty: hard
+    type: scenario
+    question: R1 has no loopbacks and no router-id command. It boots with Gi0/0 = 10.1.1.1 (up), Gi0/1 = 10.9.9.9 (administratively down) and Gi0/2 = 10.5.5.5 (up). Which router ID is selected?
+    choices:
+      - {id: A, text: "10.1.1.1", explanation: "Incorrect. It is lower than 10.5.5.5."}
+      - {id: B, text: "10.9.9.9", explanation: "Incorrect. Gi0/1 is down at selection time."}
+      - {id: C, text: "0.0.0.0", explanation: "Incorrect. A router ID is selected as long as an interface with an IPv4 address is up."}
+      - {id: D, text: "10.5.5.5", explanation: "Correct. Only interfaces that are up are considered; 10.5.5.5 is the highest among them."}
+    answer: [D]
+    explanation: If Gi0/1 is later enabled, the router ID does not change until the OSPF process restarts.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: the OSPF router ID influences DR election on a broadcast segment when interface priorities are equal."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The highest router ID wins a tie in priority."}
+      - {id: B, text: "False", explanation: "Incorrect. Router ID is the DR election tie-breaker."}
+    answer: [A]
+    explanation: Choosing router IDs deliberately (for example higher values for core routers) can help predict DR elections.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0014
+    difficulty: medium
+    type: single
+    question: What happens if OSPF cannot find any up interface with an IPv4 address and no router ID is configured?
+    choices:
+      - {id: A, text: "OSPF uses 0.0.0.0 as its router ID", explanation: "Incorrect. 0.0.0.0 is not a valid router ID."}
+      - {id: B, text: "The OSPF process cannot start, and IOS reports that it could not allocate a router ID", explanation: "Correct. A router ID is required."}
+      - {id: C, text: "OSPF borrows the neighbour's router ID", explanation: "Incorrect. Router IDs are never borrowed."}
+      - {id: D, text: "OSPF uses the process ID as the router ID", explanation: "Incorrect. The process ID is not used."}
+    answer: [B]
+    explanation: "IOS logs '%OSPF-4-NORTRID: OSPF process 1 failed to allocate unique router-id and cannot start'. Configure a router ID or address an interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0015
+    difficulty: hard
+    type: multiple
+    question: An engineer adds Loopback0 with 10.255.255.1 to R1, which already runs OSPF with router ID 10.0.12.1 (from Gi0/0). Which TWO statements are correct? (Choose two.)
+    choices:
+      - {id: A, text: "The router ID becomes 10.255.255.1 only if Loopback0 is added to OSPF", explanation: "Incorrect. The loopback need not be advertised in OSPF to be used as the router ID."}
+      - {id: B, text: "Two router IDs are used, one per interface", explanation: "Incorrect. There is one router ID per process."}
+      - {id: C, text: "The router ID changes immediately to 10.255.255.1", explanation: "Incorrect. IOS does not change it on the fly."}
+      - {id: D, text: "The router ID stays 10.0.12.1 until the OSPF process is reset or the router reloads", explanation: "Correct. Router IDs are selected only when the process starts."}
+      - {id: E, text: "After 'clear ip ospf process', the router ID becomes 10.255.255.1 (if no router-id is configured)", explanation: "Correct. Loopbacks are preferred over physical interfaces."}
+    answer: [D, E]
+    explanation: Router ID selection uses any up loopback, regardless of whether it is included in OSPF network statements.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0016
+    difficulty: easy
+    type: single
+    question: Where is the OSPF router ID carried?
+    choices:
+      - {id: A, text: "Only in the router's running configuration", explanation: "Incorrect. It is advertised in every OSPF packet."}
+      - {id: B, text: "In OSPF packet headers, including hellos, and in the LSAs the router originates", explanation: "Correct. Neighbours and SPF use it to identify the router."}
+      - {id: C, text: "In the IP source address of OSPF packets", explanation: "Incorrect. The source address is the interface address, not the router ID."}
+      - {id: D, text: "In the Ethernet header", explanation: "Incorrect. Layer 2 headers carry MAC addresses."}
+    answer: [B]
+    explanation: That is why a neighbour's router ID and its interface address can differ in 'show ip ospf neighbor'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0017
+    difficulty: medium
+    type: single
+    question: Which IPv4-looking value is a valid OSPF router ID even though it is not configured anywhere on the router?
+    choices:
+      - {id: A, text: "5.5.5.5", explanation: "Correct. Any non-zero dotted 32-bit value may be configured as a router ID."}
+      - {id: B, text: "5.5.5", explanation: "Incorrect. Not a 32-bit dotted-decimal value."}
+      - {id: C, text: "0.0.0.0", explanation: "Incorrect. 0.0.0.0 is not allowed as a router ID."}
+      - {id: D, text: "5.5.5.5/32", explanation: "Incorrect. A router ID has no prefix length."}
+    answer: [A]
+    explanation: Simple schemes like 1.1.1.1, 2.2.2.2 make lab and small network troubleshooting easy.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0018
+    difficulty: hard
+    type: troubleshooting
+    question: After replacing R3, adjacencies form but the LSDB shows two different router LSAs claiming to be from 3.3.3.3, and routes flap. The new R3 was loaded with the old R3's backup configuration while the old R3 is still connected elsewhere for testing. What should be done?
+    choices:
+      - {id: A, text: "Change the OSPF process ID on the new R3", explanation: "Incorrect. Process ID does not affect the router ID conflict."}
+      - {id: B, text: "Lower the priority of the new R3 to 0", explanation: "Incorrect. Priority does not resolve duplicate router IDs."}
+      - {id: C, text: "Increase the SPF timers", explanation: "Incorrect. This hides the symptom only."}
+      - {id: D, text: "Disconnect the old router or change one router's router-id and reset OSPF", explanation: "Correct. Duplicate router IDs in the same area cause LSA conflicts."}
+    answer: [D]
+    explanation: Copying configurations between devices is a common source of duplicate router IDs; always check 'router-id' lines.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0019
+    difficulty: medium
+    type: multiple
+    question: Which TWO situations cause a router to select a new OSPF router ID automatically (with no router-id command)? (Choose two.)
+    choices:
+      - {id: A, text: "The administrator runs 'clear ip ospf process'", explanation: "Correct. The process restarts and the router ID is reselected."}
+      - {id: B, text: "The DR fails", explanation: "Incorrect. DR failure does not change router IDs."}
+      - {id: C, text: "A neighbour with a higher router ID joins", explanation: "Incorrect. Neighbours do not affect local selection."}
+      - {id: D, text: "An interface's OSPF cost changes", explanation: "Incorrect. Costs do not affect router IDs."}
+      - {id: E, text: "The router reloads after a higher loopback address was added", explanation: "Correct. Selection runs again at startup."}
+    answer: [A, E]
+    explanation: Because changes take effect only at process restart, the router ID can be out of step with the current interface configuration.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.d-q0020
+    difficulty: easy
+    type: single
+    question: R2 has 'router-id 2.2.2.2' configured and Loopback0 with 10.255.0.2. Which router ID does OSPF use?
+    choices:
+      - {id: A, text: "10.255.0.2", explanation: "Incorrect. Loopback addresses are used only when no router-id is configured."}
+      - {id: B, text: "2.2.2.2", explanation: "Correct. A manually configured router ID always takes precedence."}
+      - {id: C, text: "The highest physical interface address", explanation: "Incorrect. Physical interfaces are the last option."}
+      - {id: D, text: "Both, one per area", explanation: "Incorrect. A process has a single router ID."}
+    answer: [B]
+    explanation: "Selection order: router-id command, then highest up loopback, then highest up physical interface address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original

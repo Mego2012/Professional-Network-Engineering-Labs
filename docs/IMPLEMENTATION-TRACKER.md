@@ -77,4 +77,6 @@ Items found in review that must be fixed before the related topic can count as c
 | AZ-802 3.1.f/g need physical hardware | Requirements recorded in the labs | Documented limitation |
 | OSConfig scenario names and drift control, SMB over QUIC settings, ntdsutil snapshot GUID parsing, event IDs (auth policy, PLA 2031, Security-Mitigations) are unverified | windows-server/05-security-and-troubleshooting | Open: needs hands-on run on Windows Server 2025 |
 | DNSSEC trust-anchor cmdlets, Set-VpnServerConfiguration parameters, 802.1X enforcement on IOSvL2, NPS reason codes, FSRM content and ordered-list rules, Set-DfsrGroupSchedule bandwidth string, SMB over QUIC client checks, event-ID wording are unverified | windows-server/03-network-services, 04-infrastructure-services/01–02 | Open: needs hands-on run |
+| CCNA 1.7–1.13 questions that rely on IOS output details: `[ANY]`/`[DUP]` flags in show ipv6 interface, show vrf columns, %SW_MATM-4-MACFLAP_NOTIF wording, addresses removed when enabling VRF | questions/ccna-200-301-v1.1 | Open: check on IOS XE |
+| CCNA 1.7–1.13 difficulty mix is 21/59/20 against the 30/45/25 target | questions/ccna-200-301-v1.1 | Open: rebalance |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |

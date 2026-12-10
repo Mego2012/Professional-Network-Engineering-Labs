@@ -1,0 +1,278 @@
+certification: ccna-200-301-v1.1
+topic: 1.2.c
+questions:
+  - id: ccna-200-301-v1.1-1.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "In a spine-leaf topology, how are leaf switches connected to spine switches?"
+    choices:
+      - {id: A, text: "Every leaf connects to every spine", explanation: "Correct. Full leaf-to-spine connectivity gives equal paths between any two leaves."}
+      - {id: B, text: "Each leaf connects to exactly one spine", explanation: "Incorrect. That removes redundancy and equal-cost paths."}
+      - {id: C, text: "Leaves connect to each other in a ring and one leaf connects to the spines", explanation: "Incorrect. Leaves do not interconnect in a ring in spine-leaf designs."}
+      - {id: D, text: "Spines connect to each other in a full mesh and leaves connect to one spine", explanation: "Incorrect. Spines do not connect to one another."}
+    answer: [A]
+    explanation: "Spine-leaf (a Clos fabric) connects each leaf to all spines. Spines do not connect to other spines, and leaves do not connect to other leaves (for fabric forwarding), so any leaf reaches any other leaf through exactly one spine."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Where do servers and other endpoints attach in a spine-leaf data center fabric?"
+    choices:
+      - {id: A, text: "To leaf switches", explanation: "Correct. Leaves are the access layer of the fabric."}
+      - {id: B, text: "To spine switches", explanation: "Incorrect. Spines only interconnect leaves."}
+      - {id: C, text: "Directly to the WAN router", explanation: "Incorrect. Servers connect into the fabric through leaves."}
+      - {id: D, text: "To any switch, including spines, as convenient", explanation: "Incorrect. Attaching endpoints to spines breaks the uniform design."}
+    answer: [A]
+    explanation: "Servers, storage, firewalls, load balancers and external connections (via border leaves) attach to leaves. Spines provide only leaf-to-leaf transport."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0003
+    difficulty: medium
+    type: single
+    question: "Why does a spine-leaf fabric provide predictable latency between servers on different leaves?"
+    choices:
+      - {id: A, text: "Any leaf-to-leaf path crosses exactly one spine, so the hop count is always the same", explanation: "Correct. Every inter-leaf path is leaf, spine, leaf."}
+      - {id: B, text: "All traffic passes through a single central firewall", explanation: "Incorrect. That would add a bottleneck, not predictability."}
+      - {id: C, text: "Spanning tree blocks all but one path", explanation: "Incorrect. Spine-leaf fabrics use routing/ECMP so all paths are active."}
+      - {id: D, text: "Servers are attached to spines", explanation: "Incorrect. Servers attach to leaves."}
+    answer: [A]
+    explanation: "Because of the uniform two-stage structure, traffic between servers on different leaves always traverses leaf-spine-leaf. This consistent path length suits the heavy east-west traffic of modern applications."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0004
+    difficulty: medium
+    type: calculation
+    question: "A fabric has 4 spine switches and 20 leaf switches, with one link from each leaf to each spine. How many leaf-to-spine links are there?"
+    choices:
+      - {id: A, text: "80", explanation: "Correct. 4 spines x 20 leaves = 80 links."}
+      - {id: B, text: "24", explanation: "Incorrect. This adds the device counts instead of multiplying."}
+      - {id: C, text: "190", explanation: "Incorrect. That is a full mesh of 20 leaves, which spine-leaf does not use."}
+      - {id: D, text: "40", explanation: "Incorrect. Each leaf needs 4 uplinks, not 2."}
+    answer: [A]
+    explanation: "Each leaf has one uplink per spine. Links = spines x leaves = 4 x 20 = 80. Each leaf uses 4 uplink ports and each spine uses 20 downlink ports."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0005
+    difficulty: hard
+    type: calculation
+    question: "A leaf switch has 48 server-facing ports at 25 Gbps and 6 uplinks at 100 Gbps to the spines. What is the leaf's oversubscription ratio?"
+    choices:
+      - {id: A, text: "2:1", explanation: "Correct. 48 x 25 = 1200 Gbps down versus 6 x 100 = 600 Gbps up."}
+      - {id: B, text: "1:1", explanation: "Incorrect. Uplink capacity is only half the downlink capacity."}
+      - {id: C, text: "4:1", explanation: "Incorrect. That would need just 300 Gbps of uplink."}
+      - {id: D, text: "8:1", explanation: "Incorrect. This divides 48 ports by 6 uplinks without accounting for speeds."}
+    answer: [A]
+    explanation: "Oversubscription = total downlink bandwidth / total uplink bandwidth = 1200 / 600 = 2:1. Adding spines (and uplinks) lowers the ratio."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0006
+    difficulty: medium
+    type: true-false
+    question: "True or false: in a standard spine-leaf fabric, spine switches connect directly to one another to provide redundancy."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Spines are not interconnected; redundancy comes from every leaf connecting to every spine."}
+      - {id: B, text: "False", explanation: "Correct. Spine-to-spine links are not part of the design."}
+    answer: [B]
+    explanation: "Leaves provide the connections between spines indirectly. If a spine fails, every leaf still reaches every other leaf through the remaining spines, with reduced capacity."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements explain why spine-leaf fabrics suit modern data centers? (Choose two.)"
+    choices:
+      - {id: A, text: "They handle large volumes of east-west (server-to-server) traffic efficiently", explanation: "Correct. Equal-cost paths between all leaves serve server-to-server flows well."}
+      - {id: B, text: "They scale out by adding leaves for ports or spines for bandwidth", explanation: "Correct. Growth is horizontal and predictable."}
+      - {id: C, text: "They rely on STP to block redundant links", explanation: "Incorrect. Fabrics use routing or fabric protocols with ECMP so all links are active."}
+      - {id: D, text: "They require all servers to be in one VLAN", explanation: "Incorrect. Fabrics support many segments, often with overlays like VXLAN."}
+    answer: [A, B]
+    explanation: "Virtualized and distributed applications create heavy east-west traffic. Spine-leaf gives uniform, high-bandwidth paths and scales horizontally, unlike traditional three-tier designs optimized for north-south traffic."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0008
+    difficulty: medium
+    type: single
+    question: "A data center fabric needs more server ports, but bandwidth between leaves is sufficient. What is added?"
+    choices:
+      - {id: A, text: "More leaf switches, each connected to every spine", explanation: "Correct. Leaves add access ports."}
+      - {id: B, text: "More spine switches only", explanation: "Incorrect. Spines add inter-leaf bandwidth, not server ports."}
+      - {id: C, text: "A third tier of switches above the spines", explanation: "Incorrect. That is not needed to add server ports."}
+      - {id: D, text: "Links between the existing leaves", explanation: "Incorrect. Leaf-to-leaf links are not used for fabric scaling."}
+    answer: [A]
+    explanation: "Scale ports by adding leaves (limited by spine port count) and scale bandwidth by adding spines (limited by leaf uplink ports). Each new leaf connects to all spines."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0009
+    difficulty: hard
+    type: scenario
+    question: "Each spine in a fabric has 32 ports, and each leaf has 8 uplink ports. One uplink goes to each spine. What limits the maximum number of spines and the maximum number of leaves?"
+    choices:
+      - {id: A, text: "Up to 8 spines (leaf uplink ports) and up to 32 leaves (spine ports)", explanation: "Correct. Each leaf needs one port per spine, and each spine needs one port per leaf."}
+      - {id: B, text: "Up to 32 spines and up to 8 leaves", explanation: "Incorrect. This reverses the constraints."}
+      - {id: C, text: "Up to 40 total switches regardless of role", explanation: "Incorrect. The limits depend on per-role port counts, not total devices."}
+      - {id: D, text: "Unlimited spines and leaves", explanation: "Incorrect. Port counts cap the fabric size in a two-stage design."}
+    answer: [A]
+    explanation: "Leaf uplink count caps the number of spines; spine port count caps the number of leaves. Larger fabrics use higher-density spines or add a super-spine stage."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0010
+    difficulty: easy
+    type: single
+    question: "Which Cisco technology uses a spine-leaf fabric managed by APIC controllers?"
+    choices:
+      - {id: A, text: "Cisco Application Centric Infrastructure (ACI)", explanation: "Correct. ACI builds a spine-leaf fabric of Nexus switches controlled by APIC."}
+      - {id: B, text: "Cisco SD-Access", explanation: "Incorrect. SD-Access is a campus fabric managed by Catalyst Center."}
+      - {id: C, text: "Cisco Meraki MX", explanation: "Incorrect. MX appliances are security and SD-WAN devices."}
+      - {id: D, text: "Cisco IOS XE HSRP", explanation: "Incorrect. HSRP is a gateway redundancy protocol."}
+    answer: [A]
+    explanation: "ACI defines application policy centrally on APIC and programs Nexus 9000 spines and leaves. The fabric uses a spine-leaf physical topology with VXLAN-based forwarding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "How does a Layer 3 spine-leaf fabric use multiple spine uplinks simultaneously?"
+    choices:
+      - {id: A, text: "Equal-cost multipath (ECMP) routing spreads flows across all spines", explanation: "Correct. Each leaf sees equal-cost paths through every spine."}
+      - {id: B, text: "STP places all but one uplink in blocking state", explanation: "Incorrect. That would waste most fabric bandwidth."}
+      - {id: C, text: "Hosts choose a spine by setting their default gateway", explanation: "Incorrect. Hosts use the leaf; path selection happens in the fabric."}
+      - {id: D, text: "Each VLAN is pinned to a single spine manually", explanation: "Incorrect. ECMP distributes flows automatically."}
+    answer: [A]
+    explanation: "Routing protocols (for example BGP or OSPF in the underlay) install equal-cost routes via all spines. Per-flow hashing distributes traffic, and a spine failure simply removes one of the paths."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0012
+    difficulty: hard
+    type: troubleshooting
+    question: "A fabric has 4 spines. Leaf L7 shows only 3 equal-cost routes to other leaves' loopbacks, while every other leaf shows 4. What is the most likely cause?"
+    choices:
+      - {id: A, text: "One of L7's uplinks to a spine is down or not running the routing protocol", explanation: "Correct. Each spine should provide one equal-cost path; one is missing on L7 only."}
+      - {id: B, text: "One spine has failed completely", explanation: "Incorrect. Then all leaves would show only 3 paths."}
+      - {id: C, text: "L7 needs a link to another leaf", explanation: "Incorrect. Leaf-to-leaf links are not used for fabric paths."}
+      - {id: D, text: "The servers on L7 use the wrong default gateway", explanation: "Incorrect. Host gateways do not affect the fabric's routing table on L7."}
+    answer: [A]
+    explanation: "A healthy leaf has one ECMP next hop per spine. If only one leaf is missing a path, the problem is local to that leaf's uplink (interface down, misaddressed, or routing adjacency down). Check the interface and neighbor status on L7."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0013
+    difficulty: medium
+    type: single
+    question: "What is the role of a border leaf in a spine-leaf fabric?"
+    choices:
+      - {id: A, text: "It connects the fabric to external networks such as the WAN, Internet or campus", explanation: "Correct. External connectivity is attached through leaves, not spines."}
+      - {id: B, text: "It replaces the spines in small fabrics", explanation: "Incorrect. Border leaves are leaves with a specific purpose."}
+      - {id: C, text: "It only provides PoE to APs", explanation: "Incorrect. Data center leaves do not focus on PoE."}
+      - {id: D, text: "It interconnects all spines", explanation: "Incorrect. Spines are not interconnected."}
+    answer: [A]
+    explanation: "Keeping the rule that everything attaches to leaves, the fabric uses border leaves to peer with routers, firewalls or other networks outside the data center."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which TWO effects does adding a fifth spine to a four-spine fabric (with available leaf uplink ports) have? (Choose two.)"
+    choices:
+      - {id: A, text: "Increases available leaf-to-leaf bandwidth", explanation: "Correct. Each leaf gains another uplink and another equal-cost path."}
+      - {id: B, text: "Reduces the impact of a single spine failure", explanation: "Correct. Losing one of five spines removes 20 percent of capacity instead of 25 percent."}
+      - {id: C, text: "Increases the hop count between leaves to three", explanation: "Incorrect. Leaf-to-leaf paths still cross exactly one spine."}
+      - {id: D, text: "Requires connecting the new spine to the existing spines", explanation: "Incorrect. Spines are never interconnected."}
+    answer: [A, B]
+    explanation: "Spines are the fabric's bandwidth tier. Adding one adds an ECMP path for every leaf, lowers oversubscription and makes a single spine failure less significant, all without changing path length."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0015
+    difficulty: easy
+    type: true-false
+    question: "True or false: spine-leaf topology is primarily a data center design, while three-tier and two-tier designs are typical for enterprise campuses."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Spine-leaf targets data center east-west traffic; hierarchical tiers are the classic campus model."}
+      - {id: B, text: "False", explanation: "Incorrect. Spine-leaf is the prevailing modern data center topology."}
+    answer: [A]
+    explanation: "Data centers adopted spine-leaf because of server-to-server traffic and the need to scale out. Campuses mostly use hierarchical access/distribution/core designs, though fabric concepts also appear there (for example SD-Access)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0016
+    difficulty: medium
+    type: scenario
+    question: "A traditional three-tier data center experiences congestion and STP-blocked links as virtualized workloads generate heavy server-to-server traffic. What redesign addresses this best?"
+    choices:
+      - {id: A, text: "Migrate to a spine-leaf fabric with all links active using ECMP", explanation: "Correct. It provides uniform, non-blocking-style paths for east-west traffic."}
+      - {id: B, text: "Add more VLANs to the existing core", explanation: "Incorrect. More VLANs do not add bandwidth or unblock links."}
+      - {id: C, text: "Increase STP timers", explanation: "Incorrect. This slows convergence and leaves links blocked."}
+      - {id: D, text: "Connect all servers to one large switch", explanation: "Incorrect. This creates a single point of failure and does not scale."}
+    answer: [A]
+    explanation: "Three-tier designs with Layer 2 aggregation often block links with STP and are optimized for north-south flows. Spine-leaf uses every link, gives consistent latency and scales horizontally."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0017
+    difficulty: hard
+    type: calculation
+    question: "Leaf switches have 48 x 10 Gbps server ports. The design target is an oversubscription of 3:1. How much total uplink bandwidth does each leaf need?"
+    choices:
+      - {id: A, text: "160 Gbps (for example, 4 x 40 Gbps)", explanation: "Correct. 480 Gbps / 3 = 160 Gbps."}
+      - {id: B, text: "480 Gbps", explanation: "Incorrect. That would be 1:1, non-oversubscribed."}
+      - {id: C, text: "120 Gbps", explanation: "Incorrect. That gives 4:1."}
+      - {id: D, text: "240 Gbps", explanation: "Incorrect. That gives 2:1."}
+    answer: [A]
+    explanation: "Downlink capacity = 48 x 10 = 480 Gbps. Uplink capacity = downlink / ratio = 480 / 3 = 160 Gbps, such as four 40 Gbps uplinks (one to each of four spines)."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0018
+    difficulty: medium
+    type: single
+    question: "In many spine-leaf fabrics, how are Layer 2 segments extended between servers on different leaves?"
+    choices:
+      - {id: A, text: "With an overlay such as VXLAN running over the routed underlay", explanation: "Correct. VXLAN tunnels Layer 2 frames across the Layer 3 fabric."}
+      - {id: B, text: "By connecting leaves to each other with trunks", explanation: "Incorrect. Leaf-to-leaf trunks would reintroduce loops and STP."}
+      - {id: C, text: "By attaching all servers to the spines", explanation: "Incorrect. Servers attach to leaves."}
+      - {id: D, text: "Layer 2 cannot be extended in a fabric", explanation: "Incorrect. Overlays make this possible."}
+    answer: [A]
+    explanation: "A routed underlay provides ECMP between leaves; an overlay like VXLAN (often with a BGP EVPN control plane) encapsulates Layer 2 frames in UDP so segments can span leaves without STP."
+    references: ["https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0019
+    difficulty: easy
+    type: single
+    question: "How many spine switches does traffic cross when going from a server on Leaf1 to a server on Leaf9?"
+    choices:
+      - {id: A, text: "Exactly one", explanation: "Correct. Leaf-to-leaf traffic always goes leaf, spine, leaf."}
+      - {id: B, text: "None", explanation: "Incorrect. Leaves do not connect directly to each other for fabric forwarding."}
+      - {id: C, text: "Two", explanation: "Incorrect. Spines are not interconnected, so traffic cannot cross two spines."}
+      - {id: D, text: "It depends on the number of leaves between them", explanation: "Incorrect. There is no chain of leaves; all leaves are equidistant."}
+    answer: [A]
+    explanation: "The uniform design means every pair of leaves is the same distance apart: one spine hop. Servers on the same leaf communicate through that leaf alone."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.c-q0020
+    difficulty: medium
+    type: single
+    question: "What happens to traffic between two leaves when one of four spines fails?"
+    choices:
+      - {id: A, text: "Traffic continues over the remaining three spines with reduced total capacity", explanation: "Correct. The failed spine's paths are removed from ECMP."}
+      - {id: B, text: "All traffic between the leaves stops", explanation: "Incorrect. Every leaf still connects to three spines."}
+      - {id: C, text: "STP must reconverge for 30 to 50 seconds", explanation: "Incorrect. Routed fabrics reconverge through the routing protocol, typically much faster."}
+      - {id: D, text: "Hosts must change their gateway", explanation: "Incorrect. Hosts still use their local leaf as gateway."}
+    answer: [A]
+    explanation: "Spine-leaf degrades gracefully: losing one of N spines removes 1/N of the fabric bandwidth while connectivity remains, because all leaves still share the other spines."
+    references: ["https://www.rfc-editor.org/rfc/rfc7938"]
+    source: original

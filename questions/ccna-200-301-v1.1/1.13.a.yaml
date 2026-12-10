@@ -1,0 +1,284 @@
+certification: ccna-200-301-v1.1
+topic: "1.13.a"
+questions:
+  - id: ccna-200-301-v1.1-1.13.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which field of an incoming Ethernet frame does a switch use to learn MAC addresses?"
+    choices:
+      - {id: A, text: "The source MAC address", explanation: "Correct. The switch records the source MAC with the ingress port and VLAN."}
+      - {id: B, text: "The destination MAC address", explanation: "Incorrect. The destination is used for the forwarding decision, not for learning."}
+      - {id: C, text: "The source IP address", explanation: "Incorrect. Layer 2 switches learn MAC addresses, not IP addresses."}
+      - {id: D, text: "The EtherType", explanation: "Incorrect. EtherType identifies the payload protocol."}
+    answer: [A]
+    explanation: "A frame's source MAC proves that the sender is reachable through the port where the frame arrived, so the switch adds or refreshes that entry."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default aging time for dynamically learned MAC addresses on Cisco Catalyst switches?"
+    choices:
+      - {id: A, text: "300 seconds", explanation: "Correct. Dynamic entries are removed after 5 minutes without a frame from that source."}
+      - {id: B, text: "30 seconds", explanation: "Incorrect. The default is ten times longer."}
+      - {id: C, text: "4 hours", explanation: "Incorrect. 4 hours is the default IOS ARP cache timeout, not the MAC aging time."}
+      - {id: D, text: "Entries never age by default", explanation: "Incorrect. Only static entries never age."}
+    answer: [A]
+    explanation: "Aging removes stale entries for devices that have moved or disconnected, keeping the table accurate and freeing space."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0003
+    difficulty: medium
+    type: single
+    question: "Which global configuration command changes the MAC address aging time to 600 seconds on a Catalyst switch?"
+    choices:
+      - {id: A, text: "mac address-table aging-time 600", explanation: "Correct. This sets the global dynamic-entry aging time."}
+      - {id: B, text: "mac-address-table timeout 600", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "arp timeout 600", explanation: "Incorrect. This changes the ARP cache timeout on an interface."}
+      - {id: D, text: "spanning-tree max-age 600", explanation: "Incorrect. STP max-age is a spanning-tree timer and does not control MAC address aging."}
+    answer: [A]
+    explanation: "The aging time can also be set per VLAN with 'mac address-table aging-time <seconds> vlan <id>'. Verify with 'show mac address-table aging-time'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0004
+    difficulty: medium
+    type: scenario
+    question: "A laptop is unplugged from Gi1/0/5 and plugged into Gi1/0/12 on the same switch and VLAN. When is its MAC table entry updated to Gi1/0/12?"
+    choices:
+      - {id: A, text: "As soon as the switch receives a frame from the laptop on Gi1/0/12", explanation: "Correct. Learning a known MAC on a new port overwrites the old entry immediately."}
+      - {id: B, text: "Only after the 300-second aging timer expires", explanation: "Incorrect. A new source on a different port updates the entry without waiting for aging (and link-down on Gi1/0/5 already flushed it)."}
+      - {id: C, text: "Only after an administrator clears the table", explanation: "Incorrect. Learning is automatic."}
+      - {id: D, text: "Never; the entry must be configured statically", explanation: "Incorrect. Dynamic learning handles moves."}
+    answer: [A]
+    explanation: "Switches continuously learn from source addresses, so moves are reflected as soon as the device transmits from its new location."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: a switch learns the destination MAC address of a frame when it floods that frame."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Flooding happens precisely because the destination is unknown; the switch learns it only when that device sends a frame."}
+      - {id: B, text: "False", explanation: "Correct. Learning is based only on source addresses."}
+    answer: [B]
+    explanation: "When the destination host replies, its frame's source MAC teaches the switch where it is, and later frames to it are forwarded rather than flooded."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0006
+    difficulty: medium
+    type: single
+    question: "Which statement about a static MAC address entry such as 'mac address-table static 0011.2233.4455 vlan 10 interface GigabitEthernet1/0/3' is correct?"
+    choices:
+      - {id: A, text: "It never ages out and stays in the table until removed from the configuration.", explanation: "Correct. Static entries are not subject to aging."}
+      - {id: B, text: "It ages out after 300 seconds like dynamic entries.", explanation: "Incorrect. Only dynamic entries age."}
+      - {id: C, text: "It applies to all VLANs.", explanation: "Incorrect. The entry is tied to VLAN 10."}
+      - {id: D, text: "It is learned from the destination MAC of frames.", explanation: "Incorrect. Static entries are configured manually, not learned."}
+    answer: [A]
+    explanation: "Static entries appear as STATIC in 'show mac address-table'. They are useful for devices that rarely transmit, but they require manual maintenance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0007
+    difficulty: hard
+    type: scenario
+    question: "A network printer only sends traffic when it receives a job. Its MAC entry has aged out. What happens to the next frame sent to the printer's MAC address?"
+    choices:
+      - {id: A, text: "The switch floods it as an unknown unicast within the VLAN, and relearns the printer's location when the printer replies.", explanation: "Correct. Without an entry the switch has no specific port to use."}
+      - {id: B, text: "The switch drops it because the entry expired.", explanation: "Incorrect. Switches flood unknown unicast frames instead of dropping them."}
+      - {id: C, text: "The switch sends an ARP request on behalf of the sender.", explanation: "Incorrect. Layer 2 switches do not originate ARP for forwarding."}
+      - {id: D, text: "The switch forwards it to the port where the printer was last seen.", explanation: "Incorrect. Once aged out, the old port information is gone."}
+    answer: [A]
+    explanation: "Aging trades table accuracy for occasional flooding. Quiet devices cause periodic unknown-unicast flooding, which is usually harmless in small VLANs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0008
+    difficulty: medium
+    type: single
+    question: "PC1 on Fa0/1 sends an ARP request (a broadcast) into an empty MAC table. What does the switch learn from this frame?"
+    choices:
+      - {id: A, text: "PC1's MAC address on Fa0/1 in PC1's VLAN", explanation: "Correct. The source MAC is learned regardless of whether the destination is broadcast."}
+      - {id: B, text: "Nothing, because broadcast frames are not used for learning", explanation: "Incorrect. Learning uses the source address of every valid frame."}
+      - {id: C, text: "The broadcast address ffff.ffff.ffff on Fa0/1", explanation: "Incorrect. Broadcast addresses are never learned as sources."}
+      - {id: D, text: "The MAC address of the host PC1 is trying to reach", explanation: "Incorrect. That host has not sent anything yet."}
+    answer: [A]
+    explanation: "The broadcast is flooded to all other ports in the VLAN. When the target replies with a unicast ARP reply, the switch learns the target's MAC too."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0009
+    difficulty: medium
+    type: single
+    question: "Which command removes all dynamically learned MAC addresses from a Catalyst switch table?"
+    choices:
+      - {id: A, text: "clear mac address-table dynamic", explanation: "Correct. It removes dynamic entries; static entries remain."}
+      - {id: B, text: "no mac address-table", explanation: "Incorrect. This is not valid syntax for clearing the table."}
+      - {id: C, text: "clear arp-cache", explanation: "Incorrect. This clears the ARP cache, not the MAC table."}
+      - {id: D, text: "reload mac", explanation: "Incorrect. This is not an IOS command."}
+    answer: [A]
+    explanation: "The command can be narrowed with 'address', 'interface' or 'vlan' keywords. Cleared entries are relearned as soon as hosts transmit again."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0010
+    difficulty: hard
+    type: single
+    question: "A host with MAC 0011.2233.4455 is a virtualization server that sends frames in both VLAN 10 and VLAN 20 over a trunk to Gi1/0/1. How does the switch record this MAC?"
+    choices:
+      - {id: A, text: "As two separate entries: VLAN 10 on Gi1/0/1 and VLAN 20 on Gi1/0/1", explanation: "Correct. MAC tables are maintained per VLAN, so the same MAC can appear in multiple VLANs."}
+      - {id: B, text: "As one entry for whichever VLAN was learned last", explanation: "Incorrect. Entries in different VLANs do not overwrite each other."}
+      - {id: C, text: "It refuses to learn the MAC in the second VLAN", explanation: "Incorrect. Using the same MAC in different VLANs is allowed."}
+      - {id: D, text: "As an entry without a VLAN", explanation: "Incorrect. Every dynamic entry includes the VLAN."}
+    answer: [A]
+    explanation: "The lookup key is VLAN plus MAC. This is why forwarding decisions only consider entries in the frame's own VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0011
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, how long will a dynamic MAC entry in VLAN 20 remain if the host stops sending frames?"
+    exhibit: |
+      SW1# show mac address-table aging-time
+      Global Aging Time:  300
+      Vlan    Aging Time
+      ----    ----------
+        20     120
+    choices:
+      - {id: A, text: "120 seconds", explanation: "Correct. VLAN 20 has a per-VLAN aging time that overrides the global value."}
+      - {id: B, text: "300 seconds", explanation: "Incorrect. 300 seconds applies to VLANs without a specific setting."}
+      - {id: C, text: "420 seconds", explanation: "Incorrect. The values are not added together."}
+      - {id: D, text: "It never ages out", explanation: "Incorrect. A non-zero aging time is configured."}
+    answer: [A]
+    explanation: "Per-VLAN aging ('mac address-table aging-time 120 vlan 20') overrides the global setting for that VLAN only."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0012
+    difficulty: hard
+    type: single
+    question: "When is the aging timer of an existing dynamic MAC entry reset?"
+    choices:
+      - {id: A, text: "Each time the switch receives a frame with that MAC as the source address", explanation: "Correct. Every received frame from the host refreshes the entry."}
+      - {id: B, text: "Each time a frame is sent to that MAC", explanation: "Incorrect. Frames destined to the host do not prove it is still there."}
+      - {id: C, text: "Only when the switch reloads", explanation: "Incorrect. Reloading clears dynamic entries entirely."}
+      - {id: D, text: "Every 300 seconds regardless of traffic", explanation: "Incorrect. The timer depends on traffic from the source."}
+    answer: [A]
+    explanation: "Active hosts therefore never age out; only devices silent for longer than the aging time are removed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: when an access port goes down, the switch removes the dynamic MAC entries learned on that port."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Entries pointing to a down interface are flushed because the hosts can no longer be reached through it."}
+      - {id: B, text: "False", explanation: "Incorrect. The switch does not wait for aging when the port goes down."}
+    answer: [A]
+    explanation: "Flushing on link-down prevents the switch from sending frames into a dead port and speeds up relearning when the device reconnects elsewhere."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0014
+    difficulty: hard
+    type: single
+    question: "In classic 802.1D Spanning Tree, what happens to MAC address aging when a topology change is signalled?"
+    choices:
+      - {id: A, text: "The aging time is temporarily reduced to the forward delay (15 seconds by default) so stale entries are removed quickly.", explanation: "Correct. Short aging lets the switch relearn paths that changed with the topology."}
+      - {id: B, text: "Aging is disabled until the topology is stable.", explanation: "Incorrect. Aging is shortened, not disabled."}
+      - {id: C, text: "All static entries are deleted.", explanation: "Incorrect. Static entries are not affected."}
+      - {id: D, text: "The aging time is increased to 4 hours.", explanation: "Incorrect. Longer aging would keep stale entries and black-hole traffic."}
+    answer: [A]
+    explanation: "After a topology change, hosts may be reachable through different ports. Rapid STP instead flushes affected entries immediately."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0015
+    difficulty: medium
+    type: troubleshooting
+    question: "SW1 logs the following message repeatedly. What does it most likely indicate?"
+    exhibit: |
+      %SW_MATM-4-MACFLAP_NOTIF: Host 0011.2233.4455 in vlan 10 is flapping between port Gi1/0/1 and port Gi1/0/2
+    choices:
+      - {id: A, text: "Frames from the same source MAC keep arriving on two ports, which often indicates a Layer 2 loop or a misconfigured redundant link.", explanation: "Correct. The switch keeps relearning the MAC on alternating ports."}
+      - {id: B, text: "The host's MAC address is aging out too quickly.", explanation: "Incorrect. Aging removes entries; it does not move them between ports."}
+      - {id: C, text: "The MAC address table is full.", explanation: "Incorrect. A full table produces different symptoms, not flapping messages."}
+      - {id: D, text: "Port security has shut down both ports.", explanation: "Incorrect. Port security violations generate their own messages."}
+    answer: [A]
+    explanation: "Check STP status on the two ports, look for unmanaged switches or bridged NICs creating loops, and verify EtherChannel configuration on both ends."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0016
+    difficulty: medium
+    type: single
+    question: "What is the effect of 'mac address-table aging-time 0' on a Catalyst switch?"
+    choices:
+      - {id: A, text: "It disables aging, so dynamic entries are kept until the port goes down or the table is cleared.", explanation: "Correct. A value of 0 turns aging off."}
+      - {id: B, text: "It removes every entry immediately after it is learned.", explanation: "Incorrect. 0 disables aging rather than aging instantly."}
+      - {id: C, text: "It sets aging to the default 300 seconds.", explanation: "Incorrect. The default is restored with the no form of the command."}
+      - {id: D, text: "It disables MAC learning.", explanation: "Incorrect. Learning still happens; entries simply do not age out."}
+    answer: [A]
+    explanation: "Disabling aging can leave stale entries after silent moves, so it is rarely used. The normal range is 10 - 1000000 seconds."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0017
+    difficulty: easy
+    type: single
+    question: "On Cisco switches, the MAC address table is often called by which other name?"
+    choices:
+      - {id: A, text: "CAM table", explanation: "Correct. Content Addressable Memory provides fast lookups of MAC addresses."}
+      - {id: B, text: "RIB", explanation: "Incorrect. The RIB is the routing information base."}
+      - {id: C, text: "ARP table", explanation: "Incorrect. The ARP table maps IP addresses to MAC addresses."}
+      - {id: D, text: "FIB", explanation: "Incorrect. The FIB is the Layer 3 forwarding table used by CEF."}
+    answer: [A]
+    explanation: "CAM hardware lets switches look up a destination MAC in a single operation, enabling wire-speed forwarding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which TWO events cause a switch to add or update a dynamic MAC address entry? (Choose two.)"
+    choices:
+      - {id: A, text: "A frame arrives with a source MAC that is not yet in the table.", explanation: "Correct. The new source is learned with its ingress port and VLAN."}
+      - {id: B, text: "A frame arrives with a known source MAC on a different port than recorded.", explanation: "Correct. The entry is updated to the new port."}
+      - {id: C, text: "A frame is flooded to an unknown destination.", explanation: "Incorrect. Flooding does not teach the switch anything about the destination."}
+      - {id: D, text: "The aging timer expires.", explanation: "Incorrect. Expiry removes an entry rather than adding one."}
+    answer: [A, B]
+    explanation: "Learning and updating both rely solely on the source MAC of received frames."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0019
+    difficulty: medium
+    type: single
+    question: "On which kinds of ports does a switch learn source MAC addresses?"
+    choices:
+      - {id: A, text: "On both access and trunk ports, recording the frame's VLAN", explanation: "Correct. Learning happens on every forwarding port; on trunks the VLAN comes from the 802.1Q tag or the native VLAN."}
+      - {id: B, text: "Only on access ports", explanation: "Incorrect. Uplink trunks often have many MACs learned from other switches."}
+      - {id: C, text: "Only on trunk ports", explanation: "Incorrect. Access ports learn the MACs of directly connected hosts."}
+      - {id: D, text: "Only on ports in the blocking STP state", explanation: "Incorrect. Blocking ports do not learn; learning starts in the learning and forwarding states."}
+    answer: [A]
+    explanation: "A trunk to another switch typically shows many MAC addresses, all of the hosts reachable behind that switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.13.a-q0020
+    difficulty: easy
+    type: true-false
+    question: "True or false: a newly powered-on switch starts with an empty dynamic MAC address table and builds it as hosts send frames."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Dynamic entries are not saved across reloads; the switch relearns them from traffic."}
+      - {id: B, text: "False", explanation: "Incorrect. Only static entries (from the configuration) exist after boot; dynamic ones must be learned."}
+    answer: [A]
+    explanation: "Until hosts transmit, frames to them are flooded. Learning fills the table quickly in a normal network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

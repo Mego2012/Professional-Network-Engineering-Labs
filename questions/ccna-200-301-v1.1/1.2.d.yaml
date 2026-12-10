@@ -1,0 +1,286 @@
+certification: ccna-200-301-v1.1
+topic: 1.2.d
+questions:
+  - id: ccna-200-301-v1.1-1.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "What is the primary purpose of a WAN?"
+    choices:
+      - {id: A, text: "To connect sites that are geographically separated, such as branches and headquarters", explanation: "Correct. WANs span large distances, usually using service provider infrastructure."}
+      - {id: B, text: "To connect devices within a single floor", explanation: "Incorrect. That is a LAN."}
+      - {id: C, text: "To power endpoints over Ethernet", explanation: "Incorrect. That is PoE."}
+      - {id: D, text: "To provide wireless access within a building", explanation: "Incorrect. That is a WLAN."}
+    answer: [A]
+    explanation: "A wide area network connects LANs across cities, countries or continents. Enterprises typically lease WAN services (MPLS, Metro Ethernet, broadband, cellular) or build VPNs over the Internet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0002
+    difficulty: medium
+    type: calculation
+    question: "A company has 6 sites. How many point-to-point circuits does a full mesh require, compared with a hub-and-spoke design using one site as the hub?"
+    choices:
+      - {id: A, text: "15 for full mesh; 5 for hub-and-spoke", explanation: "Correct. Full mesh = 6 x 5 / 2 = 15; hub-and-spoke = 6 - 1 = 5."}
+      - {id: B, text: "30 for full mesh; 6 for hub-and-spoke", explanation: "Incorrect. 30 counts each circuit twice, and the hub does not need a circuit to itself."}
+      - {id: C, text: "6 for full mesh; 15 for hub-and-spoke", explanation: "Incorrect. The values are reversed."}
+      - {id: D, text: "15 for full mesh; 6 for hub-and-spoke", explanation: "Incorrect. With one hub, only the 5 other sites need circuits."}
+    answer: [A]
+    explanation: "Full mesh links = n(n-1)/2; hub-and-spoke links = n - 1. Full mesh gives direct site-to-site paths and resilience but grows quickly in cost; hub-and-spoke is cheaper but spoke-to-spoke traffic transits the hub."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0003
+    difficulty: medium
+    type: single
+    question: "In a hub-and-spoke WAN, how does traffic between two branch (spoke) sites normally flow?"
+    choices:
+      - {id: A, text: "Through the hub site", explanation: "Correct. Spokes connect only to the hub, so spoke-to-spoke traffic transits it."}
+      - {id: B, text: "Directly between the spokes over a dedicated circuit", explanation: "Incorrect. There are no spoke-to-spoke circuits in pure hub-and-spoke."}
+      - {id: C, text: "Over the LAN", explanation: "Incorrect. The sites are geographically separate."}
+      - {id: D, text: "It cannot flow at all", explanation: "Incorrect. The hub routes between spokes."}
+    answer: [A]
+    explanation: "Hub-and-spoke minimizes circuits and centralizes services, but the hub becomes a potential bottleneck and single point of failure, and spoke-to-spoke traffic sees extra latency. Dynamic VPNs such as DMVPN can build spoke-to-spoke tunnels on demand."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about MPLS Layer 3 VPN WAN services are true? (Choose two.)"
+    choices:
+      - {id: A, text: "The customer edge (CE) router exchanges routes with the provider edge (PE) router", explanation: "Correct. CE-PE routing (static, OSPF, BGP, etc.) is how the provider learns customer prefixes."}
+      - {id: B, text: "The provider keeps each customer's routes separate, so overlapping private addressing between different customers is possible", explanation: "Correct. VRFs and route distinguishers isolate customers."}
+      - {id: C, text: "All customer sites must be in the same IP subnet", explanation: "Incorrect. That describes a Layer 2 service such as an E-LAN; L3VPN routes between site subnets."}
+      - {id: D, text: "The customer must run MPLS on its CE routers", explanation: "Incorrect. Label switching happens inside the provider network; CE routers run normal IP."}
+    answer: [A, B]
+    explanation: "With MPLS L3VPN, the provider participates in customer routing at the PE, places each customer in a VRF and label-switches traffic across its core (P routers). The customer sees a private any-to-any routed WAN."
+    references: ["https://www.rfc-editor.org/rfc/rfc4364", "https://www.rfc-editor.org/rfc/rfc3031"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which WAN option uses the public Internet to connect sites securely?"
+    choices:
+      - {id: A, text: "Site-to-site IPsec VPN", explanation: "Correct. IPsec encrypts traffic between sites over the Internet."}
+      - {id: B, text: "A leased line", explanation: "Incorrect. A leased line is a private dedicated circuit."}
+      - {id: C, text: "A Metro Ethernet E-Line", explanation: "Incorrect. This is a private provider Layer 2 service."}
+      - {id: D, text: "A crossover cable", explanation: "Incorrect. Crossover cables connect devices locally."}
+    answer: [A]
+    explanation: "Internet VPNs are inexpensive and widely available. IPsec provides confidentiality, integrity and authentication, compensating for the untrusted shared Internet. Performance is best effort compared with private WANs."
+    references: ["https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0006
+    difficulty: medium
+    type: single
+    question: "A Metro Ethernet E-LAN service connects four sites. How do the customer routers at those sites appear to each other?"
+    choices:
+      - {id: A, text: "As if connected to the same Ethernet switch, in the same subnet", explanation: "Correct. E-LAN is a multipoint Layer 2 service."}
+      - {id: B, text: "As separate routed hops through provider routers", explanation: "Incorrect. That describes an MPLS Layer 3 VPN."}
+      - {id: C, text: "Only through a single hub site", explanation: "Incorrect. E-LAN is any-to-any; E-Tree restricts leaves to a root."}
+      - {id: D, text: "As serial point-to-point links using PPP", explanation: "Incorrect. Metro Ethernet uses Ethernet handoffs."}
+    answer: [A]
+    explanation: "MEF service types: E-Line (point-to-point), E-LAN (multipoint any-to-any, like a switch) and E-Tree (rooted multipoint, hub-and-spoke). With E-LAN the routers share a subnet and can form routing adjacencies directly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0007
+    difficulty: easy
+    type: true-false
+    question: "True or false: a dual-homed branch connects to a single service provider using two connections, often on two routers or two links."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Dual-homed means two connections to the same provider."}
+      - {id: B, text: "False", explanation: "Incorrect. That is the definition of dual-homed."}
+    answer: [A]
+    explanation: "WAN connectivity options: single-homed (one link, one ISP), dual-homed (two links, one ISP), multihomed (links to two or more ISPs) and dual-multihomed (two links to each of two or more ISPs)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0008
+    difficulty: hard
+    type: scenario
+    question: "A company's branches have an MPLS circuit and a broadband Internet circuit. It wants to use both actively, choose paths per application based on measured loss and latency, and manage policy centrally. Which solution fits?"
+    choices:
+      - {id: A, text: "SD-WAN", explanation: "Correct. SD-WAN builds overlays across multiple transports and steers applications based on policy and path performance."}
+      - {id: B, text: "A single static default route over MPLS", explanation: "Incorrect. This ignores the broadband link and has no application awareness."}
+      - {id: C, text: "Spanning tree across the WAN", explanation: "Incorrect. STP is a LAN loop-prevention protocol."}
+      - {id: D, text: "A hub-and-spoke leased line network only", explanation: "Incorrect. This adds circuits but no application-aware path selection or centralized policy."}
+    answer: [A]
+    explanation: "SD-WAN abstracts transports (MPLS, broadband, LTE/5G) into a secure overlay, monitors each path, and applies centrally defined policies so applications use the best path, with failover if a transport degrades."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "Which WAN connectivity option is best described as multihomed?"
+    choices:
+      - {id: A, text: "One connection each to two different ISPs", explanation: "Correct. Multihomed means connections to more than one provider."}
+      - {id: B, text: "Two connections to the same ISP", explanation: "Incorrect. That is dual-homed."}
+      - {id: C, text: "One connection to one ISP", explanation: "Incorrect. That is single-homed."}
+      - {id: D, text: "Two connections to each of two ISPs", explanation: "Incorrect. That is dual-multihomed."}
+    answer: [A]
+    explanation: "Multihoming protects against the failure of an entire provider. Dual-multihoming adds link redundancy to each provider as well, at higher cost."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: "In a hub-and-spoke WAN, branches can reach headquarters servers but cannot reach each other. Each branch router has only a route to the headquarters subnet. What is the most likely fix?"
+    choices:
+      - {id: A, text: "Give branches routes to the other branch subnets (or a default/summary route) via the hub, and ensure the hub routes between spokes", explanation: "Correct. Spoke-to-spoke traffic must be routed through the hub, so spokes need routes covering the other spokes."}
+      - {id: B, text: "Install a direct circuit between every pair of branches", explanation: "Incorrect. That changes the topology to full mesh rather than fixing routing."}
+      - {id: C, text: "Configure the branches in one VLAN", explanation: "Incorrect. VLANs do not span routed WAN links this way."}
+      - {id: D, text: "Disable routing on the hub", explanation: "Incorrect. The hub must route between spokes."}
+    answer: [A]
+    explanation: "In hub-and-spoke, spokes reach each other only through the hub. Each spoke needs routes for other spokes (often a summary or default toward the hub), and the hub must have routes for all spoke subnets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are characteristics of a dedicated leased line WAN connection? (Choose two.)"
+    choices:
+      - {id: A, text: "It provides a private point-to-point link with fixed bandwidth", explanation: "Correct. The capacity is reserved for the customer."}
+      - {id: B, text: "It is typically more expensive than broadband Internet for the same bandwidth", explanation: "Correct. Dedicated capacity and SLAs come at a premium."}
+      - {id: C, text: "It always connects more than two sites in one circuit", explanation: "Incorrect. A leased line is point-to-point."}
+      - {id: D, text: "It requires the Internet to function", explanation: "Incorrect. Leased lines are private provider circuits."}
+    answer: [A, B]
+    explanation: "Leased lines offer predictable, private bandwidth between two locations, historically using serial links with HDLC or PPP, now often delivered as Ethernet. They lack the any-to-any flexibility of MPLS and cost more than broadband."
+    references: ["https://www.rfc-editor.org/rfc/rfc1661"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0012
+    difficulty: easy
+    type: single
+    question: "Which WAN access technology delivers connectivity over the cellular network and is often used as a backup link?"
+    choices:
+      - {id: A, text: "4G LTE / 5G", explanation: "Correct. Cellular WAN access is fast to deploy and independent of wired infrastructure."}
+      - {id: B, text: "Ethernet crossover", explanation: "Incorrect. This is a local cabling option."}
+      - {id: C, text: "802.3af", explanation: "Incorrect. This is a PoE standard."}
+      - {id: D, text: "STP", explanation: "Incorrect. STP is a loop-prevention protocol."}
+    answer: [A]
+    explanation: "Cellular connections are popular for backup, temporary sites and mobile deployments. Many branch routers include LTE/5G modules for diverse-path failover."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0013
+    difficulty: hard
+    type: single
+    question: "Which statement correctly contrasts a partial mesh WAN with a full mesh WAN?"
+    choices:
+      - {id: A, text: "A partial mesh connects only some site pairs directly, balancing cost and redundancy; a full mesh connects every site to every other site", explanation: "Correct. Partial mesh adds direct links only where traffic or resilience justifies them."}
+      - {id: B, text: "A partial mesh has no redundancy at all", explanation: "Incorrect. Important sites typically have multiple paths."}
+      - {id: C, text: "A full mesh always uses fewer links than a partial mesh", explanation: "Incorrect. A full mesh uses the maximum number of links."}
+      - {id: D, text: "A partial mesh requires all traffic to go through one hub", explanation: "Incorrect. That is hub-and-spoke."}
+    answer: [A]
+    explanation: "Designers often build a partial mesh: core sites interconnected directly, smaller sites dual-homed to regional hubs. This avoids the n(n-1)/2 cost of a full mesh while keeping critical paths redundant."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0014
+    difficulty: medium
+    type: scenario
+    question: "An organization wants a private WAN where the provider handles routing between 30 sites so that any site can reach any other directly, without the organization building tunnels. Which service fits?"
+    choices:
+      - {id: A, text: "MPLS Layer 3 VPN", explanation: "Correct. The provider routes between sites, giving any-to-any connectivity."}
+      - {id: B, text: "Thirty independent Internet connections without VPN", explanation: "Incorrect. This provides neither privacy nor site-to-site routing."}
+      - {id: C, text: "Point-to-point leased lines in a full mesh", explanation: "Incorrect. 435 circuits would be required, which is impractical."}
+      - {id: D, text: "Hub-and-spoke IPsec tunnels built by the customer", explanation: "Incorrect. The customer would build and maintain the tunnels, and spoke-to-spoke traffic would transit the hub."}
+    answer: [A]
+    explanation: "MPLS L3VPN offers private any-to-any connectivity where each CE peers only with its PE. Adding a site requires only one new access circuit. A full mesh of 30 sites would need 30 x 29 / 2 = 435 links."
+    references: ["https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: traffic sent across a site-to-site IPsec VPN over the Internet benefits from the same guaranteed bandwidth and latency SLAs as a private MPLS service."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The Internet is best effort; IPsec adds security, not performance guarantees."}
+      - {id: B, text: "False", explanation: "Correct. Internet VPNs depend on best-effort Internet paths without end-to-end SLAs."}
+    answer: [B]
+    explanation: "IPsec protects confidentiality and integrity, but the underlying Internet path is shared and not under the enterprise's control. Private WAN services can offer SLAs for availability, latency and QoS."
+    references: ["https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0016
+    difficulty: hard
+    type: cli-output
+    question: "A branch router connects to the Internet and builds a GRE over IPsec tunnel to headquarters. Based on the exhibit, why is the tunnel unusable?"
+    exhibit: |
+      BR1# show ip interface brief
+      Interface              IP-Address      OK? Method Status                Protocol
+      GigabitEthernet0/0/0   203.0.113.10    YES DHCP   up                    up
+      GigabitEthernet0/0/1   10.40.1.1       YES manual up                    up
+      Tunnel0                172.31.0.2      YES manual up                    down
+      BR1# show ip route 198.51.100.1
+      % Network not in table
+    choices:
+      - {id: A, text: "The tunnel destination 198.51.100.1 is not reachable because BR1 has no route (such as a default route) toward it", explanation: "Correct. A GRE tunnel interface stays line-protocol down when its destination is not routable."}
+      - {id: B, text: "The tunnel interface lacks an IP address", explanation: "Incorrect. Tunnel0 has 172.31.0.2."}
+      - {id: C, text: "The LAN interface is down", explanation: "Incorrect. Gi0/0/1 is up/up."}
+      - {id: D, text: "The Internet interface has no address", explanation: "Incorrect. Gi0/0/0 has a DHCP-assigned address."}
+    answer: [A]
+    explanation: "A GRE tunnel's line protocol depends on reachability of the tunnel destination. With no route to the headquarters public address (198.51.100.1), Tunnel0 stays down. A default route toward the ISP (often installed from DHCP or configured statically) fixes it."
+    references: ["https://www.rfc-editor.org/rfc/rfc2784", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which WAN topology connects exactly two sites with a single dedicated link?"
+    choices:
+      - {id: A, text: "Point-to-point", explanation: "Correct. It links two endpoints directly."}
+      - {id: B, text: "Hub-and-spoke", explanation: "Incorrect. Hub-and-spoke connects many spokes to a central hub."}
+      - {id: C, text: "Full mesh", explanation: "Incorrect. Full mesh links every site to every other site."}
+      - {id: D, text: "Partial mesh", explanation: "Incorrect. Partial mesh involves multiple sites and selective links."}
+    answer: [A]
+    explanation: "Point-to-point is the simplest WAN topology, used for leased lines, E-Line services or single VPN tunnels between two locations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0018
+    difficulty: medium
+    type: single
+    question: "In MPLS terminology, which router is located inside the provider's core and does not connect to customers?"
+    choices:
+      - {id: A, text: "P (provider) router", explanation: "Correct. P routers label-switch traffic in the provider core."}
+      - {id: B, text: "PE (provider edge) router", explanation: "Incorrect. PE routers connect to customer CE routers."}
+      - {id: C, text: "CE (customer edge) router", explanation: "Incorrect. CE routers belong to the customer."}
+      - {id: D, text: "Default gateway router", explanation: "Incorrect. This is a host-level term, not MPLS terminology."}
+    answer: [A]
+    explanation: "CE routers connect to PE routers at the provider edge. PE routers hold customer VRFs and push/pop labels; P routers forward labeled packets in the core without customer routing knowledge."
+    references: ["https://www.rfc-editor.org/rfc/rfc4364", "https://www.rfc-editor.org/rfc/rfc3031"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0019
+    difficulty: hard
+    type: multiple
+    question: "A retailer's 200 stores each need WAN connectivity to a data center. Which TWO choices reduce cost while keeping traffic secure? (Choose two.)"
+    choices:
+      - {id: A, text: "Broadband Internet at each store with IPsec VPN to the data center", explanation: "Correct. Broadband is inexpensive and IPsec secures the traffic."}
+      - {id: B, text: "An SD-WAN overlay over broadband and LTE transports", explanation: "Correct. SD-WAN uses cheaper transports with encryption and central policy."}
+      - {id: C, text: "A full mesh of leased lines between all stores", explanation: "Incorrect. 19,900 circuits would be extremely expensive."}
+      - {id: D, text: "Unencrypted Internet connections with port forwarding", explanation: "Incorrect. This exposes traffic and services."}
+    answer: [A, B]
+    explanation: "Store traffic is mainly store-to-data center, so hub-and-spoke VPNs or SD-WAN over commodity transports are cost-effective and secure. A full mesh of 200 sites would require 200 x 199 / 2 = 19,900 links."
+    references: ["https://www.rfc-editor.org/rfc/rfc4301", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.d-q0020
+    difficulty: medium
+    type: single
+    question: "Which Layer 2 protocol is commonly used on point-to-point serial WAN links and supports authentication with CHAP?"
+    choices:
+      - {id: A, text: "PPP", explanation: "Correct. PPP supports PAP/CHAP authentication and works across vendors."}
+      - {id: B, text: "HDLC (Cisco)", explanation: "Incorrect. Cisco HDLC is the IOS default on serial links but has no authentication."}
+      - {id: C, text: "802.1Q", explanation: "Incorrect. 802.1Q tags VLANs on Ethernet trunks."}
+      - {id: D, text: "CSMA/CD", explanation: "Incorrect. This is a media access method."}
+    answer: [A]
+    explanation: "PPP is a standards-based point-to-point protocol with LCP negotiation, optional authentication (PAP, CHAP) and support for multiple network protocols. Cisco HDLC is proprietary and lacks authentication."
+    references: ["https://www.rfc-editor.org/rfc/rfc1661", "https://www.rfc-editor.org/rfc/rfc1994"]
+    source: original

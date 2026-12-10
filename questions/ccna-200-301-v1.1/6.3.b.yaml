@@ -1,0 +1,281 @@
+certification: ccna-200-301-v1.1
+topic: "6.3.b"
+questions:
+  - id: ccna-200-301-v1.1-6.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which interface does an application or script use to communicate with an SDN controller?"
+    choices:
+      - {id: A, text: "Console port", explanation: "Incorrect. A physical management interface on devices."}
+      - {id: B, text: "Eastbound API", explanation: "Incorrect. Typically refers to controller-to-controller communication, not applications."}
+      - {id: C, text: "Southbound API", explanation: "Incorrect. Between the controller and network devices."}
+      - {id: D, text: "Northbound API", explanation: "Correct. Between applications and the controller."}
+    answer: [D]
+    explanation: "Northbound interfaces (often REST APIs with JSON) expose the controller's abstracted view of the network to applications."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which interface does a controller use to program network devices?"
+    choices:
+      - {id: A, text: "The data plane", explanation: "Incorrect. The data plane forwards traffic."}
+      - {id: B, text: "Syslog", explanation: "Incorrect. Devices send logs, but syslog is not used to program them."}
+      - {id: C, text: "Southbound API/protocols", explanation: "Correct. Such as NETCONF, RESTCONF, OpenFlow or CLI over SSH."}
+      - {id: D, text: "Northbound API", explanation: "Incorrect. Used by applications toward the controller."}
+    answer: [C]
+    explanation: "Southbound interfaces connect the controller with the infrastructure it manages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which TWO protocols are examples of southbound interfaces? (Choose two.)"
+    choices:
+      - {id: A, text: "Python", explanation: "Incorrect. A programming language, not an interface protocol."}
+      - {id: B, text: "HTML pages viewed by an administrator", explanation: "Incorrect. A user interface, not a southbound protocol."}
+      - {id: C, text: "A REST API used by an ITSM tool to request a change from the controller", explanation: "Incorrect. That is northbound."}
+      - {id: D, text: "NETCONF", explanation: "Correct. Model-driven configuration over SSH."}
+      - {id: E, text: "OpenFlow", explanation: "Correct. Programs flow tables on switches."}
+    answer: [D, E]
+    explanation: "Other southbound options include RESTCONF, gNMI, SNMP and CLI over SSH, depending on the controller and device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0004
+    difficulty: medium
+    type: single
+    question: "Cisco Catalyst Center exposes the Intent API to external applications. What type of interface is this?"
+    choices:
+      - {id: A, text: "A northbound REST API", explanation: "Correct. Applications use it to query and change the network through the controller."}
+      - {id: B, text: "An east-west clustering protocol", explanation: "Incorrect. Not the Intent API's purpose."}
+      - {id: C, text: "A southbound device protocol", explanation: "Incorrect. It faces applications, not devices."}
+      - {id: D, text: "A data plane encapsulation", explanation: "Incorrect. Not an API."}
+    answer: [A]
+    explanation: "Catalyst Center's Intent API uses HTTPS and JSON, allowing integration with ticketing, IPAM or custom scripts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0005
+    difficulty: medium
+    type: single
+    question: "Which data encoding is most commonly used by modern controller northbound REST APIs?"
+    choices:
+      - {id: A, text: "Plain CLI text", explanation: "Incorrect. Not structured for APIs."}
+      - {id: B, text: "Binary BPDU format", explanation: "Incorrect. Used by STP."}
+      - {id: C, text: "ASN.1 BER only", explanation: "Incorrect. Used by SNMP."}
+      - {id: D, text: "JSON", explanation: "Correct. Lightweight and easy to parse in most languages."}
+    answer: [D]
+    explanation: "Northbound REST APIs normally exchange JSON over HTTPS; XML is also supported by some."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: in SDN terminology, the northbound API sits between the controller and the network devices."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. That describes the southbound interface."}
+      - {id: B, text: "False", explanation: "Correct. Northbound faces applications; southbound faces devices."}
+    answer: [B]
+    explanation: "Picture the controller in the middle: applications above (north), devices below (south)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0007
+    difficulty: medium
+    type: scenario
+    question: "A ticketing system must automatically create a VLAN on the campus when a change request is approved. Which integration is appropriate?"
+    choices:
+      - {id: A, text: "The switches poll the ticketing system via SNMP", explanation: "Incorrect. Not how this works."}
+      - {id: B, text: "The ticketing system calls the controller's northbound REST API, and the controller uses southbound protocols to configure the switches", explanation: "Correct. Clean separation of roles."}
+      - {id: C, text: "The ticketing system telnets to each switch", explanation: "Incorrect. Bypasses the controller and is insecure."}
+      - {id: D, text: "The controller sends syslog messages to create the VLAN", explanation: "Incorrect. Syslog does not configure devices."}
+    answer: [B]
+    explanation: "Applications work at the level of intent through northbound APIs and do not need to know device-specific details."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which transport and default port does NETCONF use?"
+    choices:
+      - {id: A, text: "UDP 161", explanation: "Incorrect. SNMP."}
+      - {id: B, text: "SSH, TCP port 830", explanation: "Correct. NETCONF over SSH uses 830."}
+      - {id: C, text: "HTTP, TCP port 80", explanation: "Incorrect. RESTCONF uses HTTP(S)."}
+      - {id: D, text: "TCP 23", explanation: "Incorrect. Telnet."}
+    answer: [B]
+    explanation: "NETCONF (RFC 6241) uses XML-encoded RPCs over SSH and operates on YANG-modeled data."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc6242"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which protocol provides a REST-like HTTP interface to YANG-modeled data and supports JSON or XML encoding?"
+    choices:
+      - {id: A, text: "OpenFlow", explanation: "Incorrect. Not HTTP-based."}
+      - {id: B, text: "Syslog", explanation: "Incorrect. A logging protocol."}
+      - {id: C, text: "RESTCONF", explanation: "Correct. RFC 8040."}
+      - {id: D, text: "SNMPv3", explanation: "Incorrect. Uses UDP and BER encoding."}
+    answer: [C]
+    explanation: "RESTCONF maps HTTP methods (GET, POST, PUT, PATCH, DELETE) to operations on YANG data, using HTTPS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0010
+    difficulty: hard
+    type: multiple
+    question: "Which TWO statements about northbound and southbound APIs are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Southbound interfaces must handle device-specific details, possibly using different protocols for different device types", explanation: "Correct. The controller translates intent."}
+      - {id: B, text: "A controller can only support one southbound protocol", explanation: "Incorrect. Many support several."}
+      - {id: C, text: "Northbound APIs present an abstracted, network-wide view, so applications need not know device-specific syntax", explanation: "Correct. Abstraction is a key benefit."}
+      - {id: D, text: "Northbound APIs must use OpenFlow", explanation: "Incorrect. OpenFlow is southbound."}
+      - {id: E, text: "Southbound interfaces are only used for monitoring, never configuration", explanation: "Incorrect. They configure devices."}
+    answer: [A, C]
+    explanation: "The controller sits between abstraction (north) and implementation (south), translating intent into device configurations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0011
+    difficulty: medium
+    type: single
+    question: "What is the YANG language used for in programmable networks?"
+    choices:
+      - {id: A, text: "Modeling configuration and operational data so that APIs such as NETCONF and RESTCONF know the structure of the data", explanation: "Correct. Data modeling."}
+      - {id: B, text: "Encrypting API calls", explanation: "Incorrect. Encryption is provided by SSH/TLS."}
+      - {id: C, text: "Routing between data centers", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Encapsulating overlay traffic", explanation: "Incorrect. That is VXLAN or similar."}
+    answer: [A]
+    explanation: "YANG (RFC 7950) defines containers, lists and leaves with types; NETCONF/RESTCONF carry data that conforms to those models."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7950", "https://www.rfc-editor.org/rfc/rfc6241"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0012
+    difficulty: easy
+    type: single
+    question: "Which interface direction is used when a controller pushes a configuration template to 200 switches?"
+    choices:
+      - {id: A, text: "Eastbound", explanation: "Incorrect. Not the device-facing direction."}
+      - {id: B, text: "Inbound ACL", explanation: "Incorrect. Not an API direction."}
+      - {id: C, text: "Northbound", explanation: "Incorrect. Applications to controller."}
+      - {id: D, text: "Southbound", explanation: "Correct. Controller to devices."}
+    answer: [D]
+    explanation: "If a script triggered the template deployment, the script used the northbound API, and the controller then used southbound protocols."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0013
+    difficulty: medium
+    type: single
+    question: "Why is it useful that a controller offers a northbound API in addition to its GUI?"
+    choices:
+      - {id: A, text: "It allows automation and integration with other systems, so tasks can be performed programmatically and at scale", explanation: "Correct. Scripts and tools can use the same functions as the GUI."}
+      - {id: B, text: "It speeds up packet forwarding", explanation: "Incorrect. APIs do not change forwarding speed."}
+      - {id: C, text: "It eliminates the need for authentication", explanation: "Incorrect. APIs require authentication."}
+      - {id: D, text: "It replaces the network devices", explanation: "Incorrect. Devices are still needed."}
+    answer: [A]
+    explanation: "APIs make controllers part of larger automation workflows, such as CI/CD pipelines and IT service management."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "A script calls a controller's northbound REST API and receives HTTP 401 Unauthorized for every request. The URL and JSON body are correct. What should be checked first?"
+    choices:
+      - {id: A, text: "The JSON key order", explanation: "Incorrect. Key order does not matter in JSON objects."}
+      - {id: B, text: "The southbound NETCONF port on the switches", explanation: "Incorrect. The error comes from the controller's API, before any device is contacted."}
+      - {id: C, text: "The VLAN configuration on the switches", explanation: "Incorrect. Unrelated to HTTP authentication."}
+      - {id: D, text: "The authentication token or credentials sent in the request headers (missing, expired or invalid)", explanation: "Correct. 401 indicates missing or invalid authentication."}
+    answer: [D]
+    explanation: "Many controller APIs require a token obtained from an authentication endpoint and sent in a header with each request; tokens expire and must be refreshed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: a controller may use different southbound protocols for different types of devices it manages."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Controllers commonly support several southbound methods."}
+      - {id: B, text: "False", explanation: "Incorrect. For example NETCONF for newer devices and CLI over SSH for older ones."}
+    answer: [A]
+    explanation: "This flexibility lets controllers manage mixed environments while presenting one northbound API."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which statement about the 'east-west' interface of SDN controllers is correct?"
+    choices:
+      - {id: A, text: "It is the interface to applications", explanation: "Incorrect. That is northbound."}
+      - {id: B, text: "It is the interface to switches", explanation: "Incorrect. That is southbound."}
+      - {id: C, text: "It is the data plane path between servers", explanation: "Incorrect. Sometimes 'east-west traffic' describes server traffic, but not the controller interface."}
+      - {id: D, text: "It refers to communication between controllers, for example for clustering or federation", explanation: "Correct. Not toward applications or devices."}
+    answer: [D]
+    explanation: "East-west interfaces synchronize state between controller instances for high availability or between domains."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0017
+    difficulty: hard
+    type: scenario
+    question: "A team wants to retrieve the operational state of interfaces directly from IOS XE devices in a structured format, without a controller. Which option is appropriate?"
+    choices:
+      - {id: A, text: "RESTCONF or NETCONF on the devices, using YANG models, returning JSON or XML", explanation: "Correct. Device-level programmable interfaces."}
+      - {id: B, text: "Parsing syslog messages only", explanation: "Incorrect. Incomplete and unstructured."}
+      - {id: C, text: "A northbound controller API", explanation: "Incorrect. There is no controller in this scenario."}
+      - {id: D, text: "TFTP downloads of the running configuration", explanation: "Incorrect. Configuration is not operational state."}
+    answer: [A]
+    explanation: "Devices themselves expose model-driven APIs. A controller is not required to use programmability, but it adds network-wide abstraction."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8040", "https://www.rfc-editor.org/rfc/rfc6241"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which is the best description of an API?"
+    choices:
+      - {id: A, text: "A physical network port", explanation: "Incorrect. Not an API."}
+      - {id: B, text: "A cable standard", explanation: "Incorrect. Not an API."}
+      - {id: C, text: "A defined set of rules and formats that lets one piece of software request services or data from another", explanation: "Correct. An application programming interface."}
+      - {id: D, text: "A type of routing protocol", explanation: "Incorrect. Not an API."}
+    answer: [C]
+    explanation: "APIs define the operations, inputs and outputs available. REST APIs use HTTP methods and URIs to expose resources."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which TWO tasks would an application typically perform through a controller's northbound API? (Choose two.)"
+    choices:
+      - {id: A, text: "Request deployment of a configuration template to a site", explanation: "Correct. Provisioning."}
+      - {id: B, text: "Program TCAM entries directly in a switch ASIC", explanation: "Incorrect. Device-level detail handled by the device."}
+      - {id: C, text: "Exchange OSPF LSAs with routers", explanation: "Incorrect. Control plane between routers."}
+      - {id: D, text: "Retrieve a list of managed devices and their health", explanation: "Correct. Inventory and assurance data."}
+      - {id: E, text: "Forward user traffic between VLANs", explanation: "Incorrect. Data plane."}
+    answer: [A, D]
+    explanation: "Northbound calls work at the level of network objects and intent; the controller handles device-specific implementation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-6.3.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which protocol is used by Cisco SD-WAN Manager (vManage) applications or scripts to automate SD-WAN tasks such as retrieving device lists and alarms?"
+    choices:
+      - {id: A, text: "TFTP", explanation: "Incorrect. A file transfer protocol."}
+      - {id: B, text: "OpenFlow", explanation: "Incorrect. A southbound switch protocol."}
+      - {id: C, text: "The SD-WAN Manager northbound REST API over HTTPS", explanation: "Correct. Applications use it for monitoring and configuration."}
+      - {id: D, text: "OSPF", explanation: "Incorrect. A routing protocol."}
+    answer: [C]
+    explanation: "Controllers in every domain (campus, WAN, data center, cloud dashboards) expose northbound REST APIs for automation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original

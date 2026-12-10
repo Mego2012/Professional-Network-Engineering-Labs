@@ -1,0 +1,314 @@
+certification: ccna-200-301-v1.1
+topic: "5.7"
+questions:
+  - id: ccna-200-301-v1.1-5.7-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default port security violation mode on a Cisco Catalyst switch?"
+    choices:
+      - {id: A, text: "Log-only", explanation: "Incorrect. Not a port security mode."}
+      - {id: B, text: "Protect", explanation: "Incorrect. Protect must be configured explicitly."}
+      - {id: C, text: "Shutdown", explanation: "Correct. The port is placed in the err-disabled state."}
+      - {id: D, text: "Restrict", explanation: "Incorrect. Restrict must be configured explicitly."}
+    answer: [C]
+    explanation: "Defaults: maximum 1 MAC address, violation mode shutdown. Shutdown err-disables the port; restrict drops and logs; protect drops silently."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0002
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, what happened on Gi1/0/5?"
+    exhibit: |
+      SW1# show port-security interface GigabitEthernet1/0/5
+      Port Security              : Enabled
+      Port Status                : Secure-shutdown
+      Violation Mode             : Shutdown
+      Aging Time                 : 0 mins
+      Aging Type                 : Absolute
+      SecureStatic Address Aging : Disabled
+      Maximum MAC Addresses      : 1
+      Total MAC Addresses        : 1
+      Configured MAC Addresses   : 0
+      Sticky MAC Addresses       : 1
+      Last Source Address:Vlan   : 0050.7966.6802:10
+      Security Violation Count   : 1
+    choices:
+      - {id: A, text: "The port is in protect mode and silently dropping frames", explanation: "Incorrect. The violation mode is shutdown."}
+      - {id: B, text: "Port security is disabled", explanation: "Incorrect. It is enabled."}
+      - {id: C, text: "The port is working normally", explanation: "Incorrect. Secure-shutdown means it is disabled."}
+      - {id: D, text: "A second MAC address (0050.7966.6802) appeared on the port, exceeding the maximum of 1, and the port was err-disabled", explanation: "Correct. Secure-shutdown with a violation count of 1."}
+    answer: [D]
+    explanation: "With the default shutdown mode, the first violation err-disables the port. Recover with 'shutdown' / 'no shutdown' after fixing the cause, or configure errdisable recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0003
+    difficulty: medium
+    type: single
+    question: "Which port security violation mode drops frames from unknown MAC addresses, sends a syslog message and increments the violation counter, but keeps the port up?"
+    choices:
+      - {id: A, text: "restrict", explanation: "Correct. Drops, logs and counts."}
+      - {id: B, text: "protect", explanation: "Incorrect. Drops silently without logging or counting."}
+      - {id: C, text: "shutdown vlan", explanation: "Incorrect. Disables only the VLAN on the port, and it is not the described behavior."}
+      - {id: D, text: "shutdown", explanation: "Incorrect. Err-disables the port."}
+    answer: [A]
+    explanation: "Choose restrict when you want visibility without taking the port down; protect is quiet and makes troubleshooting harder."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0004
+    difficulty: medium
+    type: config-task
+    question: "Configure access port Gi1/0/10 on SW1 (VLAN 20) so that at most two MAC addresses (a phone-less PC plus a docking station) are learned dynamically and saved to the running configuration, and violations drop traffic and generate a log message without disabling the port. Include verification."
+    model_answer: |
+      interface GigabitEthernet1/0/10
+       switchport mode access
+       switchport access vlan 20
+       switchport port-security
+       switchport port-security maximum 2
+       switchport port-security mac-address sticky
+       switchport port-security violation restrict
+      end
+      show port-security interface GigabitEthernet1/0/10
+      show port-security address
+    explanation: "Port security needs a static access port. 'mac-address sticky' converts learned addresses into configuration entries; 'violation restrict' keeps the port up while logging."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0005
+    difficulty: medium
+    type: troubleshooting
+    question: "An engineer enters 'switchport port-security' on Gi1/0/5 and receives the message in the exhibit. What must be done?"
+    exhibit: |
+      SW1(config-if)# switchport port-security
+      Command rejected: GigabitEthernet1/0/5 is a dynamic port.
+    choices:
+      - {id: A, text: "Configure the port as a static access port with 'switchport mode access' first", explanation: "Correct. Port security cannot be enabled on a dynamic (DTP) port."}
+      - {id: B, text: "Set the maximum to 0", explanation: "Incorrect. Not valid and not the issue."}
+      - {id: C, text: "Enable DHCP snooping globally first", explanation: "Incorrect. Not a prerequisite for port security."}
+      - {id: D, text: "Use 'switchport port-security enable'", explanation: "Incorrect. The command itself is correct."}
+    answer: [A]
+    explanation: "Port security works on statically configured access (or trunk) ports. Ports left in dynamic auto/desirable mode reject the command."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0006
+    difficulty: easy
+    type: single
+    question: "Which attack does DHCP snooping primarily prevent?"
+    choices:
+      - {id: A, text: "Routing protocol spoofing", explanation: "Incorrect. Mitigated by routing authentication."}
+      - {id: B, text: "Brute-force password attacks", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "A rogue DHCP server handing out a malicious default gateway or DNS server", explanation: "Correct. Server messages are dropped on untrusted ports."}
+      - {id: D, text: "MAC flooding", explanation: "Incorrect. That is mitigated by port security."}
+    answer: [C]
+    explanation: "DHCP snooping classifies ports as trusted (toward legitimate servers) or untrusted (clients). DHCPOFFER and DHCPACK arriving on untrusted ports are dropped."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0007
+    difficulty: medium
+    type: config-task
+    question: "Enable DHCP snooping on SW1 for VLANs 10 and 20. The legitimate DHCP server is reached through uplink Gi1/0/48. Limit client ports Gi1/0/1-24 to 15 DHCP packets per second. Include verification commands."
+    model_answer: |
+      ip dhcp snooping
+      ip dhcp snooping vlan 10,20
+      interface GigabitEthernet1/0/48
+       ip dhcp snooping trust
+      interface range GigabitEthernet1/0/1 - 24
+       ip dhcp snooping limit rate 15
+      end
+      show ip dhcp snooping
+      show ip dhcp snooping binding
+    explanation: "DHCP snooping must be enabled globally and per VLAN. All ports are untrusted by default, so the uplink toward the server must be trusted. Rate limiting protects the switch CPU and limits starvation attacks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0008
+    difficulty: medium
+    type: troubleshooting
+    question: "After DHCP snooping was enabled for VLAN 10 on access switch SW2, no client in VLAN 10 receives an address. The DHCP server is reachable through trunk Gi1/0/48, and 'show ip dhcp snooping' lists no trusted interfaces. What is the cause?"
+    choices:
+      - {id: A, text: "The uplink toward the DHCP server is untrusted, so offers and acknowledgments from the server are dropped", explanation: "Correct. Add 'ip dhcp snooping trust' on Gi1/0/48."}
+      - {id: B, text: "The DHCP server must be on the same switch", explanation: "Incorrect. Not required."}
+      - {id: C, text: "DHCP snooping must be disabled on trunks", explanation: "Incorrect. Trunks can be trusted or untrusted."}
+      - {id: D, text: "Clients must be configured as trusted", explanation: "Incorrect. Client ports should stay untrusted."}
+    answer: [A]
+    explanation: "All ports default to untrusted. Server messages are only accepted on trusted ports, so trust the path toward legitimate servers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0009
+    difficulty: medium
+    type: single
+    question: "What information does the DHCP snooping binding table contain?"
+    choices:
+      - {id: A, text: "Client MAC address, leased IP address, lease time, VLAN and interface", explanation: "Correct. Used by DAI and IP Source Guard."}
+      - {id: B, text: "SNMP community strings", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "The routing table of the switch", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Only the DHCP server's IP address", explanation: "Incorrect. The table is built per client."}
+    answer: [A]
+    explanation: "The binding table is built from snooped DHCPACKs. Other features use it to validate that a MAC/IP pair belongs on a particular port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0010
+    difficulty: easy
+    type: single
+    question: "What does Dynamic ARP Inspection (DAI) validate?"
+    choices:
+      - {id: A, text: "That ARP packets on untrusted ports have MAC-to-IP bindings that match the DHCP snooping binding table (or ARP ACLs)", explanation: "Correct. Invalid ARP packets are dropped."}
+      - {id: B, text: "That frames have a valid VLAN tag", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "That interfaces have the correct speed", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "That DHCP offers come from trusted ports", explanation: "Incorrect. That is DHCP snooping."}
+    answer: [A]
+    explanation: "DAI stops ARP spoofing/poisoning by checking ARP messages against trusted binding information."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0011
+    difficulty: medium
+    type: config-task
+    question: "Enable Dynamic ARP Inspection for VLAN 10 on SW1, where DHCP snooping is already enabled for VLAN 10 and Gi1/0/48 is the uplink to the distribution switch. Verify DAI."
+    model_answer: |
+      ip arp inspection vlan 10
+      interface GigabitEthernet1/0/48
+       ip arp inspection trust
+      end
+      show ip arp inspection vlan 10
+      show ip arp inspection interfaces
+      show ip arp inspection statistics vlan 10
+    explanation: "DAI relies on the DHCP snooping binding table on untrusted ports. Uplinks to other infrastructure devices are trusted so that ARP from routers and other switches is not dropped."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0012
+    difficulty: hard
+    type: troubleshooting
+    question: "After enabling DAI on VLAN 30, a printer with a manually configured static IP address can no longer communicate, while DHCP clients work. What is the best fix?"
+    choices:
+      - {id: A, text: "Change the printer's port to a trunk", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Trust all access ports for DAI", explanation: "Incorrect. This removes protection from the whole VLAN."}
+      - {id: C, text: "Disable DHCP snooping", explanation: "Incorrect. DAI would then have no bindings for anyone."}
+      - {id: D, text: "Create an ARP ACL permitting the printer's IP/MAC pair and apply it with 'ip arp inspection filter' for VLAN 30", explanation: "Correct. Statically addressed hosts have no DHCP snooping binding."}
+    answer: [D]
+    explanation: "DAI drops ARP packets that do not match a binding. Static hosts need a static binding: an ARP ACL (or a static DHCP snooping binding entry)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: by default, DAI limits ARP packets on untrusted interfaces to 15 packets per second and err-disables a port that exceeds the limit."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is the Catalyst default rate limit for untrusted ports."}
+      - {id: B, text: "False", explanation: "Incorrect. The default protects the CPU from ARP floods."}
+    answer: [A]
+    explanation: "Adjust with 'ip arp inspection limit rate <pps>' on ports that legitimately send many ARPs; trusted ports are not limited by default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which TWO statements describe how DHCP snooping mitigates DHCP starvation attacks? (Choose two.)"
+    choices:
+      - {id: A, text: "It disables DHCP on the network", explanation: "Incorrect. It filters, it does not disable."}
+      - {id: B, text: "Verifying that the source MAC matches the client hardware address (chaddr) blocks requests with spoofed client MACs", explanation: "Correct. The default MAC verification check."}
+      - {id: C, text: "Rate limiting on untrusted ports limits how many DHCP messages an attacker can send", explanation: "Correct. Excess traffic err-disables the port."}
+      - {id: D, text: "It encrypts DHCP messages", explanation: "Incorrect. DHCP snooping does not encrypt."}
+      - {id: E, text: "It assigns static addresses to all clients", explanation: "Incorrect. It does not assign addresses."}
+    answer: [B, C]
+    explanation: "Starvation tools send many requests with different chaddr values. Rate limits and MAC verification (ip dhcp snooping verify mac-address, enabled by default) limit this; port security also helps."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0015
+    difficulty: medium
+    type: single
+    question: "Which command shows the MAC addresses secured by port security on all interfaces?"
+    choices:
+      - {id: A, text: "show mac address-table dynamic", explanation: "Incorrect. Does not distinguish secure addresses from others."}
+      - {id: B, text: "show port-security address", explanation: "Correct. Lists secure MAC addresses with VLAN, type and port."}
+      - {id: C, text: "show ip dhcp snooping binding", explanation: "Incorrect. Lists DHCP bindings."}
+      - {id: D, text: "show interfaces status err-disabled", explanation: "Incorrect. Lists err-disabled ports only."}
+    answer: [B]
+    explanation: "'show port-security' gives a summary per interface, 'show port-security interface' gives details, and 'show port-security address' lists the secure addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0016
+    difficulty: medium
+    type: single
+    question: "Which order of enablement is correct when deploying DAI in a DHCP environment?"
+    choices:
+      - {id: A, text: "Enable port security first; DAI uses its table", explanation: "Incorrect. DAI does not use port security data."}
+      - {id: B, text: "Enable DAI only on trunk ports", explanation: "Incorrect. DAI is enabled per VLAN and validates on untrusted ports."}
+      - {id: C, text: "Enable DHCP snooping on the VLAN first so that the binding table is populated, then enable DAI", explanation: "Correct. DAI uses the snooping bindings."}
+      - {id: D, text: "Enable DAI first; DHCP snooping is optional", explanation: "Incorrect. DHCP clients would have no bindings and would be dropped."}
+    answer: [C]
+    explanation: "Without DHCP snooping bindings, DAI drops ARP from DHCP clients on untrusted ports. Clients may need to renew their leases after snooping is enabled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0017
+    difficulty: easy
+    type: true-false
+    question: "True or false: port security can restrict the number of MAC addresses learned on an access port and can specify which MAC addresses are allowed."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Both limiting and static allow-listing are supported."}
+      - {id: B, text: "False", explanation: "Incorrect. Port security does both."}
+    answer: [A]
+    explanation: "Use 'maximum' to limit the count and 'mac-address' (static or sticky) to define allowed addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0018
+    difficulty: hard
+    type: scenario
+    question: "A port connected to an IP phone with a PC behind it is configured with port security maximum 1 and goes err-disabled as soon as both devices are connected. The voice VLAN is configured. What is the best adjustment?"
+    choices:
+      - {id: A, text: "Change the violation mode to protect and leave the maximum at 1", explanation: "Incorrect. One device would be silently blocked."}
+      - {id: B, text: "Increase the maximum to account for the PC and the phone (for example 'switchport port-security maximum 2', or per-VLAN maximums)", explanation: "Correct. The phone's MAC in the voice VLAN also counts."}
+      - {id: C, text: "Configure the port as a trunk without port security", explanation: "Incorrect. Removes the protection."}
+      - {id: D, text: "Disable the voice VLAN", explanation: "Incorrect. That breaks voice QoS and separation."}
+    answer: [B]
+    explanation: "With a phone and PC on one port, at least two MAC addresses are needed (some designs use 3 to allow for the phone's MAC appearing in both VLANs). Per-VLAN maximums can be set with the 'vlan' keyword."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0019
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement is correct?"
+    exhibit: |
+      SW1# show ip dhcp snooping binding
+      MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+      ------------------  ---------------  ----------  -------------  ----  --------------------
+      00:50:79:66:68:10   10.10.10.21      84112       dhcp-snooping   10    GigabitEthernet1/0/3
+      00:50:79:66:68:11   10.10.10.22      85977       dhcp-snooping   10    GigabitEthernet1/0/4
+      Total number of bindings: 2
+    choices:
+      - {id: A, text: "The DHCP server is connected to Gi1/0/3", explanation: "Incorrect. The table lists clients, not servers."}
+      - {id: B, text: "Host 0050.7966.6810 leased 10.10.10.21 in VLAN 10 on Gi1/0/3, so DAI will accept ARP from it with that IP/MAC pair on that port", explanation: "Correct. The binding table is the DAI reference."}
+      - {id: C, text: "Gi1/0/4 is a trusted port", explanation: "Incorrect. The binding table does not show trust state."}
+      - {id: D, text: "Both hosts have static IP addresses", explanation: "Incorrect. Type dhcp-snooping shows they used DHCP."}
+    answer: [B]
+    explanation: "Each binding ties MAC, IP, VLAN and interface. ARP from Gi1/0/3 claiming another IP would be dropped by DAI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.7-q0020
+    difficulty: medium
+    type: single
+    question: "How can an err-disabled port caused by a port security violation be recovered automatically after 5 minutes?"
+    choices:
+      - {id: A, text: "errdisable recovery cause psecure-violation and errdisable recovery interval 300", explanation: "Correct. Re-enables ports after the interval."}
+      - {id: B, text: "no shutdown under the interface every 5 minutes", explanation: "Incorrect. That is manual."}
+      - {id: C, text: "spanning-tree portfast", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "switchport port-security aging time 5", explanation: "Incorrect. Aging removes secure addresses; it does not re-enable ports."}
+    answer: [A]
+    explanation: "Automatic recovery is convenient, but if the cause remains, the port will be disabled again. Investigate the violation first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

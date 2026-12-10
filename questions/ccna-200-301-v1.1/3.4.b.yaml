@@ -1,0 +1,303 @@
+certification: ccna-200-301-v1.1
+topic: "3.4.b"
+questions:
+  - id: ccna-200-301-v1.1-3.4.b-q0001
+    difficulty: easy
+    type: single
+    question: Which command changes the OSPF network type of an Ethernet interface to point-to-point?
+    choices:
+      - {id: A, text: "ospf network p2p", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: B, text: "network point-to-point area 0", explanation: "Incorrect. This is not valid under router ospf."}
+      - {id: C, text: "ip ospf network point-to-point", explanation: "Correct. Configured in interface mode."}
+      - {id: D, text: "encapsulation ppp", explanation: "Incorrect. This changes the Layer 2 encapsulation on serial links, not Ethernet."}
+    answer: [C]
+    explanation: Using point-to-point on two-router Ethernet links removes the DR/BDR election and speeds adjacency formation.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0002
+    difficulty: medium
+    type: single
+    question: What is the main benefit of configuring 'ip ospf network point-to-point' on an Ethernet link that connects only two routers?
+    choices:
+      - {id: A, text: "It increases the bandwidth of the link", explanation: "Incorrect. Network type does not change bandwidth."}
+      - {id: B, text: "It lowers the administrative distance", explanation: "Incorrect. AD is unchanged."}
+      - {id: C, text: "It allows more than two neighbours on the link", explanation: "Incorrect. Point-to-point supports only one neighbour."}
+      - {id: D, text: "No DR/BDR election occurs, so adjacencies form faster and no network (Type 2) LSA is generated for the link", explanation: "Correct. Point-to-point networks skip the wait timer and DR election."}
+    answer: [D]
+    explanation: On broadcast networks a router waits up to the wait timer (equal to the dead interval) to elect a DR. Point-to-point avoids that delay.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0003
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What does 'FULL/  -' indicate?
+    exhibit: |
+      R1# show ip ospf neighbor
+
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      2.2.2.2           0   FULL/  -        00:00:37    10.0.12.2       GigabitEthernet0/0
+    choices:
+      - {id: A, text: "The adjacency is still being negotiated", explanation: "Incorrect. FULL means synchronised."}
+      - {id: B, text: "The neighbour is in an error state", explanation: "Incorrect. FULL is the normal final state."}
+      - {id: C, text: "The adjacency is complete on a point-to-point network, so there is no DR or BDR role", explanation: "Correct. The dash replaces the DR/BDR/DROTHER role."}
+      - {id: D, text: "The neighbour has priority 0 on a broadcast network", explanation: "Incorrect. On broadcast networks a priority-0 neighbour would show FULL/DROTHER or 2WAY/DROTHER."}
+    answer: [C]
+    explanation: Point-to-point neighbours also show a priority of 0 in this output, because priority is irrelevant.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0004
+    difficulty: easy
+    type: single
+    question: What is the default OSPF network type on a serial interface using HDLC or PPP encapsulation?
+    choices:
+      - {id: A, text: "Loopback", explanation: "Incorrect. Loopback is the default for loopback interfaces."}
+      - {id: B, text: "Point-to-point", explanation: "Correct. Serial HDLC/PPP links are point-to-point by default."}
+      - {id: C, text: "Broadcast", explanation: "Incorrect. Broadcast is the default for Ethernet."}
+      - {id: D, text: "Non-broadcast", explanation: "Incorrect. NBMA is the default for some Frame Relay interfaces."}
+    answer: [B]
+    explanation: No DR/BDR is elected on serial point-to-point links.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0005
+    difficulty: medium
+    type: config-task
+    question: R1 Gi0/0 (10.0.12.1/30) connects only to R2 Gi0/0 (10.0.12.2/30). Configure R1 so the link runs OSPF process 1 in area 0 as a point-to-point network, using interface-level OSPF configuration, and verify. (R2 is configured the same way.)
+    model_answer: |
+      interface GigabitEthernet0/0
+       ip ospf network point-to-point
+       ip ospf 1 area 0
+      end
+      show ip ospf interface GigabitEthernet0/0
+      show ip ospf neighbor
+    explanation: "'show ip ospf interface' should show 'Network Type POINT_TO_POINT' and 'State POINT_TO_POINT'. 'show ip ospf neighbor' should show the neighbour as 'FULL/  -'. Both ends should use the same network type for consistent operation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0006
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about OSPF point-to-point network types are correct? (Choose two.)
+    choices:
+      - {id: A, text: "Up to four neighbours are supported", explanation: "Incorrect. Exactly one neighbour is expected."}
+      - {id: B, text: "The interface priority determines which router floods LSAs", explanation: "Incorrect. Priority is irrelevant on point-to-point."}
+      - {id: C, text: "A DR and a BDR are elected", explanation: "Incorrect. No election on point-to-point networks."}
+      - {id: D, text: "Hellos are sent to 224.0.0.5", explanation: "Correct. All OSPF routers on the link receive them."}
+      - {id: E, text: "The default hello and dead intervals are 10 and 40 seconds", explanation: "Correct. Same as broadcast networks."}
+    answer: [D, E]
+    explanation: Point-to-point and broadcast share the same default timers, so changing the network type on one side does not cause a timer mismatch.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0007
+    difficulty: hard
+    type: troubleshooting
+    question: R1's Gi0/0 is set to 'ip ospf network point-to-point'; R2's Gi0/0 is still broadcast. The neighbour shows FULL, but routes from R2's LANs are missing on R1. What is the best fix?
+    choices:
+      - {id: A, text: "Change the router IDs", explanation: "Incorrect. Router IDs are not the problem."}
+      - {id: B, text: "Configure a static route on R1 for every R2 LAN", explanation: "Incorrect. This hides the misconfiguration instead of fixing it."}
+      - {id: C, text: "Configure the same network type on both ends", explanation: "Correct. The timers match so the adjacency can form, but the two routers describe the link differently in their LSAs, so SPF cannot use it consistently."}
+      - {id: D, text: "Increase the hello timer on R2", explanation: "Incorrect. Timers already match."}
+    answer: [C]
+    explanation: "A point-to-point/broadcast mismatch is a classic subtle problem: adjacency forms but routing is broken because one router expects a DR-based transit network and the other a point-to-point link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0008
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which statement is correct about this interface?
+    exhibit: |
+      R1# show ip ospf interface GigabitEthernet0/0
+      GigabitEthernet0/0 is up, line protocol is up
+        Internet Address 10.0.12.1/30, Area 0, Attached via Interface Enable
+        Process ID 1, Router ID 1.1.1.1, Network Type POINT_TO_POINT, Cost: 1
+        Transmit Delay is 1 sec, State POINT_TO_POINT
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+        Neighbor Count is 1, Adjacent neighbor count is 1
+          Adjacent with neighbor 2.2.2.2
+    choices:
+      - {id: A, text: "It uses the point-to-point network type, so no DR/BDR election occurs", explanation: "Correct. 'Network Type POINT_TO_POINT' and 'State POINT_TO_POINT' confirm it."}
+      - {id: B, text: "R1 is the DR on this link", explanation: "Incorrect. There is no DR on a point-to-point network."}
+      - {id: C, text: "The interface is passive", explanation: "Incorrect. No passive indication is shown and it has one adjacent neighbour."}
+      - {id: D, text: "Its hello timer is 30 seconds", explanation: "Incorrect. Hello is 10."}
+    answer: [A]
+    explanation: Compare with broadcast interfaces, which show 'State DR', 'State BDR' or 'State DROTHER' and list the DR and BDR.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: on an OSPF point-to-point network, a DR and BDR are elected."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Point-to-point networks have only two routers, so a DR adds no value."}
+      - {id: B, text: "False", explanation: "Correct. DR/BDR election occurs only on broadcast and NBMA network types."}
+    answer: [B]
+    explanation: This is why point-to-point neighbours show 'FULL/  -' in 'show ip ospf neighbor'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0010
+    difficulty: medium
+    type: single
+    question: What is the default OSPF network type on an Ethernet interface?
+    choices:
+      - {id: A, text: "Point-to-point", explanation: "Incorrect. Must be configured explicitly on Ethernet."}
+      - {id: B, text: "Non-broadcast", explanation: "Incorrect. Used for NBMA media."}
+      - {id: C, text: "Point-to-multipoint", explanation: "Incorrect. Must be configured explicitly."}
+      - {id: D, text: "Broadcast", explanation: "Correct. Ethernet is a multi-access medium."}
+    answer: [D]
+    explanation: Even a back-to-back Ethernet link between two routers is broadcast by default and elects a DR/BDR.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0011
+    difficulty: hard
+    type: scenario
+    question: A campus uses many routed /30 Ethernet links between distribution and core switches. Each adjacency takes about 40 seconds to form after a link comes up. What change reduces this delay?
+    choices:
+      - {id: A, text: "Increase the hello interval to 60 seconds", explanation: "Incorrect. Longer timers slow convergence."}
+      - {id: B, text: "Set OSPF priority to 255 on the core", explanation: "Incorrect. An election still occurs, and a new segment still waits before electing a DR."}
+      - {id: C, text: "Use a different OSPF process ID per link", explanation: "Incorrect. Process ID does not influence timing."}
+      - {id: D, text: "Configure 'ip ospf network point-to-point' on both ends of each link", explanation: "Correct. Point-to-point skips the DR wait timer, so adjacencies form within seconds."}
+    answer: [D]
+    explanation: On broadcast networks, a router that comes up waits the wait interval (default 40 s) to learn of an existing DR/BDR before electing one.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0012
+    difficulty: medium
+    type: single
+    question: How many neighbours can an OSPF interface configured as point-to-point have?
+    choices:
+      - {id: A, text: "Two", explanation: "Incorrect. Only one other router is expected."}
+      - {id: B, text: "Unlimited", explanation: "Incorrect. That would be a multi-access network."}
+      - {id: C, text: "Up to four", explanation: "Incorrect. Four is the default OSPF maximum-paths, not a neighbour limit."}
+      - {id: D, text: "One", explanation: "Correct. Point-to-point implies exactly one neighbour."}
+    answer: [D]
+    explanation: If more than two routers share the segment, keep the broadcast network type.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0013
+    difficulty: medium
+    type: multiple
+    question: Which TWO outputs indicate that an OSPF interface is using the point-to-point network type? (Choose two.)
+    choices:
+      - {id: A, text: "'2WAY/DROTHER' in 'show ip ospf neighbor'", explanation: "Incorrect. This indicates a broadcast network."}
+      - {id: B, text: "'Designated Router (ID)' lines in 'show ip ospf interface'", explanation: "Incorrect. These appear on broadcast networks."}
+      - {id: C, text: "'Network Type POINT_TO_POINT' in 'show ip ospf interface'", explanation: "Correct. Directly shows the type."}
+      - {id: D, text: "'FULL/DR' in 'show ip ospf neighbor'", explanation: "Incorrect. This indicates a broadcast network."}
+      - {id: E, text: "'P2P' in the State column of 'show ip ospf interface brief'", explanation: "Correct. The brief output uses P2P for the state."}
+    answer: [C, E]
+    explanation: Point-to-point neighbours appear as 'FULL/  -'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0014
+    difficulty: easy
+    type: single
+    question: Which kind of link is the most natural fit for the OSPF point-to-point network type?
+    choices:
+      - {id: A, text: "A link that connects exactly two routers", explanation: "Correct. Point-to-point assumes a single neighbour."}
+      - {id: B, text: "A LAN with ten routers", explanation: "Incorrect. That needs a DR."}
+      - {id: C, text: "A loopback interface", explanation: "Incorrect. Loopbacks have their own default network type."}
+      - {id: D, text: "A user access VLAN without routers", explanation: "Incorrect. Usually passive, not point-to-point."}
+    answer: [A]
+    explanation: "Examples: serial WAN links, routed Ethernet /30 or /31 links between switches, and some tunnel interfaces."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0015
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. R1 and R2 are connected over a /31 link and both use the point-to-point network type. What can you conclude?
+    exhibit: |
+      R1# show ip interface brief | include 0/0
+      GigabitEthernet0/0     10.0.0.0        YES manual up                    up
+      R1# show ip ospf neighbor
+
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      2.2.2.2           0   FULL/  -        00:00:39    10.0.0.1        GigabitEthernet0/0
+    choices:
+      - {id: A, text: "The adjacency failed because the priority is 0", explanation: "Incorrect. Priority is shown as 0 on point-to-point links."}
+      - {id: B, text: "The adjacency is full and no DR/BDR exists on the link, which is expected", explanation: "Correct. FULL/  - on Gi0/0 confirms a complete point-to-point adjacency."}
+      - {id: C, text: "/31 links cannot run OSPF", explanation: "Incorrect. OSPF works over /31 links, especially with point-to-point network type."}
+      - {id: D, text: "R2 is the BDR", explanation: "Incorrect. There is no BDR on point-to-point networks."}
+    answer: [B]
+    explanation: RFC 3021 /31 subnets conserve addresses on point-to-point links; IOS supports them on Ethernet.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc3021"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: changing an Ethernet interface from broadcast to point-to-point network type changes its default OSPF hello interval."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Both use 10-second hellos and 40-second dead intervals."}
+      - {id: B, text: "False", explanation: "Correct. The timers are the same; only DR/BDR behaviour and LSA representation change."}
+    answer: [B]
+    explanation: Because the timers stay the same, a network type mismatch between broadcast and point-to-point is not detected by the hello timer check.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0017
+    difficulty: medium
+    type: single
+    question: With the point-to-point network type, what OSPF state does 'show ip ospf interface brief' show for the interface?
+    choices:
+      - {id: A, text: "LOOP", explanation: "Incorrect. LOOP is shown for loopback interfaces."}
+      - {id: B, text: "P2P", explanation: "Correct. The brief output abbreviates POINT_TO_POINT as P2P."}
+      - {id: C, text: "DR", explanation: "Incorrect. No DR exists on P2P links."}
+      - {id: D, text: "DROTHER", explanation: "Incorrect. Only on broadcast/NBMA networks."}
+    answer: [B]
+    explanation: On broadcast networks the state column shows DR, BDR or DROTHER.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0018
+    difficulty: hard
+    type: single
+    question: Why does OSPF not generate a network LSA (Type 2) for a point-to-point link?
+    choices:
+      - {id: A, text: "Because point-to-point links use Type 5 LSAs instead", explanation: "Incorrect. Type 5 LSAs describe external routes."}
+      - {id: B, text: "Because point-to-point links are not advertised at all", explanation: "Incorrect. The link and its subnet are described in the router LSAs."}
+      - {id: C, text: "Type 2 LSAs are originated by a DR to describe a multi-access transit network; a point-to-point link has no DR", explanation: "Correct. Each router simply lists the link and neighbour in its own router LSA (Type 1)."}
+      - {id: D, text: "Because Type 2 LSAs are only used in area 0", explanation: "Incorrect. Type 2 LSAs exist in any area with multi-access networks."}
+    answer: [C]
+    explanation: Fewer LSAs and no DR election make point-to-point networks simpler for SPF.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0019
+    difficulty: medium
+    type: multiple
+    question: Which TWO OSPF network types elect a DR and BDR? (Choose two.)
+    choices:
+      - {id: A, text: "Non-broadcast (NBMA)", explanation: "Correct. Used on some NBMA WANs; neighbours are configured manually."}
+      - {id: B, text: "Loopback", explanation: "Incorrect. Loopbacks have no neighbours."}
+      - {id: C, text: "Point-to-point", explanation: "Incorrect. No election."}
+      - {id: D, text: "Broadcast", explanation: "Correct. Used on Ethernet by default."}
+      - {id: E, text: "Point-to-multipoint", explanation: "Incorrect. No election; each neighbour is treated as a point-to-point link."}
+    answer: [A, D]
+    explanation: CCNA v1.1 focuses on broadcast and point-to-point network types.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.4.b-q0020
+    difficulty: medium
+    type: troubleshooting
+    question: An engineer set 'ip ospf network point-to-point' on R1's Gi0/1, which connects to a switch with three other OSPF routers. What happens?
+    choices:
+      - {id: A, text: "R1 becomes the DR for the segment", explanation: "Incorrect. Point-to-point interfaces do not participate in DR election."}
+      - {id: B, text: "All four routers form FULL adjacencies normally", explanation: "Incorrect. The broadcast routers expect a DR and the network types are inconsistent."}
+      - {id: C, text: "Nothing changes because the network type is ignored on Ethernet", explanation: "Incorrect. The network type is applied."}
+      - {id: D, text: "R1 can only form a working adjacency with one router on the segment; the design is invalid for a multi-access LAN", explanation: "Correct. Point-to-point assumes a single neighbour."}
+    answer: [D]
+    explanation: Use point-to-point only where exactly two routers share the link; keep broadcast on shared LAN segments.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original

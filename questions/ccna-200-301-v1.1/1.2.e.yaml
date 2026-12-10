@@ -1,0 +1,300 @@
+certification: ccna-200-301-v1.1
+topic: 1.2.e
+questions:
+  - id: ccna-200-301-v1.1-1.2.e-q0001
+    difficulty: easy
+    type: single
+    question: "What is a characteristic of a typical small office/home office (SOHO) network?"
+    choices:
+      - {id: A, text: "One integrated device often combines router, switch, wireless AP, firewall and DHCP server functions", explanation: "Correct. SOHO routers bundle many functions into a single box."}
+      - {id: B, text: "It uses a dedicated three-tier hierarchy", explanation: "Incorrect. Hierarchical tiers are for larger campuses."}
+      - {id: C, text: "It requires a wireless LAN controller", explanation: "Incorrect. SOHO wireless is usually built into the router."}
+      - {id: D, text: "It always uses a private MPLS WAN", explanation: "Incorrect. SOHO sites usually use broadband Internet."}
+    answer: [A]
+    explanation: "SOHO networks serve a few users. A single consumer-grade or small-business device typically provides Internet routing, NAT/PAT, a small switch, Wi-Fi, a firewall and DHCP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "How do multiple devices in a SOHO network typically share the single public IPv4 address provided by the ISP?"
+    choices:
+      - {id: A, text: "Port Address Translation (PAT, NAT overload)", explanation: "Correct. PAT maps many private addresses to one public address using unique port numbers."}
+      - {id: B, text: "Static NAT for each device", explanation: "Incorrect. Static one-to-one NAT needs one public address per device."}
+      - {id: C, text: "Each device gets its own public address from the ISP", explanation: "Incorrect. Residential services usually provide a single public IPv4 address."}
+      - {id: D, text: "ARP proxying", explanation: "Incorrect. Proxy ARP does not share addresses toward the Internet."}
+    answer: [A]
+    explanation: "Internal devices use RFC 1918 private addresses. The SOHO router translates them to its public WAN address, tracking sessions by source port so return traffic reaches the correct inside host."
+    references: ["https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which TWO WAN access technologies are commonly used to connect a SOHO site to the Internet? (Choose two.)"
+    choices:
+      - {id: A, text: "Cable (DOCSIS)", explanation: "Correct. Cable broadband is a common SOHO Internet service."}
+      - {id: B, text: "DSL or fiber-to-the-home", explanation: "Correct. Telephone-line DSL and residential fiber are common broadband options."}
+      - {id: C, text: "A spine-leaf fabric", explanation: "Incorrect. This is a data center topology."}
+      - {id: D, text: "MPLS P router", explanation: "Incorrect. P routers are inside a provider core, not access options."}
+    answer: [A, B]
+    explanation: "SOHO sites typically use consumer broadband: cable, DSL, fiber (FTTH/GPON), fixed wireless or cellular. A modem or ONT terminates the provider link and hands off Ethernet to the SOHO router (or is integrated in it)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0004
+    difficulty: medium
+    type: scenario
+    question: "A home office router obtains its WAN address from the ISP and serves addresses on 192.168.1.0/24 to the LAN. A laptop receives 192.168.1.23. Which device provides the laptop's default gateway?"
+    choices:
+      - {id: A, text: "The SOHO router's LAN interface, for example 192.168.1.1", explanation: "Correct. The integrated router is both DHCP server and default gateway for the LAN."}
+      - {id: B, text: "The ISP's DNS server", explanation: "Incorrect. DNS resolves names; it is not a gateway."}
+      - {id: C, text: "The laptop itself", explanation: "Incorrect. A host cannot be its own gateway to the Internet."}
+      - {id: D, text: "Another laptop on the network", explanation: "Incorrect. Ordinary hosts do not route."}
+    answer: [A]
+    explanation: "The SOHO router's LAN address is handed out as default gateway by its own DHCP server. The router then translates and forwards traffic to the ISP."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0005
+    difficulty: easy
+    type: true-false
+    question: "True or false: devices inside a typical SOHO network use private IPv4 addresses such as 192.168.0.0/16."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. SOHO LANs use RFC 1918 space and rely on PAT for Internet access."}
+      - {id: B, text: "False", explanation: "Incorrect. Private addressing with PAT is standard for SOHO IPv4."}
+    answer: [A]
+    explanation: "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use. SOHO routers commonly default to a 192.168.x.0/24 LAN."
+    references: ["https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0006
+    difficulty: medium
+    type: config-task
+    question: "Configure a small Cisco ISR for a SOHO: Gi0/0/0 gets its address from the ISP by DHCP, Gi0/0/1 is 192.168.1.1/24 for the LAN, the router serves DHCP for the LAN (excluding .1 to .10, DNS 198.51.100.53), and LAN hosts reach the Internet with PAT using the WAN interface address."
+    model_answer: |
+      configure terminal
+      interface GigabitEthernet0/0/0
+       ip address dhcp
+       ip nat outside
+       no shutdown
+      interface GigabitEthernet0/0/1
+       ip address 192.168.1.1 255.255.255.0
+       ip nat inside
+       no shutdown
+      exit
+      ip dhcp excluded-address 192.168.1.1 192.168.1.10
+      ip dhcp pool LAN
+       network 192.168.1.0 255.255.255.0
+       default-router 192.168.1.1
+       dns-server 198.51.100.53
+      exit
+      access-list 1 permit 192.168.1.0 0.0.0.255
+      ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
+      end
+      show ip nat translations
+      show ip dhcp binding
+    explanation: "'ip address dhcp' learns the WAN address (and typically a default route) from the ISP. The DHCP pool serves LAN hosts. ACL 1 identifies inside addresses, and 'ip nat inside source list 1 interface ... overload' performs PAT to the WAN interface address."
+    references: ["https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "Why does a SOHO router's built-in firewall typically block unsolicited inbound connections from the Internet even without explicit rules?"
+    choices:
+      - {id: A, text: "Its NAT/stateful inspection only permits inbound traffic that matches sessions started from inside, unless port forwarding is configured", explanation: "Correct. Without an existing translation or forwarding rule, the router does not know where to send unsolicited traffic, and the firewall denies it."}
+      - {id: B, text: "Because ISPs block all inbound traffic", explanation: "Incorrect. The SOHO device's own policy is what blocks it."}
+      - {id: C, text: "Because private addresses cannot receive any traffic", explanation: "Incorrect. They receive return traffic through PAT."}
+      - {id: D, text: "Because Wi-Fi encryption blocks Internet traffic", explanation: "Incorrect. Wi-Fi encryption protects the local radio link only."}
+    answer: [A]
+    explanation: "PAT creates translations only for outbound sessions, and the stateful firewall allows replies to them. Unsolicited inbound traffic has no matching entry, so it is dropped unless a static mapping or port forward exists."
+    references: ["https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0008
+    difficulty: hard
+    type: troubleshooting
+    question: "A SOHO user can reach websites by IP address but not by name. The router's DHCP server hands out gateway 192.168.1.1 and DNS 192.168.1.1, but the router's DNS proxy feature is disabled. What is the best fix?"
+    choices:
+      - {id: A, text: "Enable DNS proxy on the router or hand out a reachable DNS server address via DHCP", explanation: "Correct. Clients query 192.168.1.1, which is not answering DNS."}
+      - {id: B, text: "Change the gateway to 192.168.1.254", explanation: "Incorrect. Routing works because IP access succeeds."}
+      - {id: C, text: "Disable PAT", explanation: "Incorrect. Without PAT the private hosts would lose Internet access entirely."}
+      - {id: D, text: "Reduce the Wi-Fi channel width", explanation: "Incorrect. RF settings have nothing to do with name resolution."}
+    answer: [A]
+    explanation: "Because IP connectivity works, the failure is DNS. The clients' configured DNS server (the router) does not resolve names, so either enable its DNS forwarding/proxy or distribute the ISP or another resolver in the DHCP options."
+    references: ["https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0009
+    difficulty: medium
+    type: single
+    question: "A home user wants to host a game server on 192.168.1.50 reachable from the Internet on TCP port 25565. What must be configured on the SOHO router?"
+    choices:
+      - {id: A, text: "Port forwarding (static PAT) from the WAN address port 25565 to 192.168.1.50:25565", explanation: "Correct. It creates a permanent translation so inbound connections reach the inside host."}
+      - {id: B, text: "A larger DHCP pool", explanation: "Incorrect. Pool size does not enable inbound access."}
+      - {id: C, text: "A new SSID", explanation: "Incorrect. SSIDs affect wireless access, not Internet reachability."}
+      - {id: D, text: "Disable the LAN switch", explanation: "Incorrect. The server still needs LAN connectivity."}
+    answer: [A]
+    explanation: "With PAT, inside hosts are reachable only through translations. Port forwarding defines a static translation for a specific port so unsolicited inbound connections are directed to the server. The server should then use a fixed or reserved address."
+    references: ["https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0010
+    difficulty: hard
+    type: scenario
+    question: "A small dental office with six employees processes patient data, works over broadband, and must reach a cloud practice-management system securely. Which design fits a SOHO budget while meeting security needs?"
+    choices:
+      - {id: A, text: "A small-business router/firewall with PAT, WPA3 Wi-Fi, separate guest SSID/VLAN, and HTTPS/VPN access to the cloud service", explanation: "Correct. It provides segmentation, encryption and secure access at SOHO scale."}
+      - {id: B, text: "A three-tier campus with core switches", explanation: "Incorrect. Massively oversized for six users."}
+      - {id: C, text: "Open Wi-Fi shared by staff and visitors", explanation: "Incorrect. It exposes patient data traffic and devices."}
+      - {id: D, text: "Public IPv4 addresses on all PCs with no firewall", explanation: "Incorrect. This exposes every device to the Internet."}
+    answer: [A]
+    explanation: "SOHO design still requires security fundamentals: a stateful firewall/NAT edge, strong Wi-Fi encryption, guest isolation, updated firmware and encrypted access to sensitive cloud applications."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0011
+    difficulty: easy
+    type: single
+    question: "In a SOHO router that includes several LAN Ethernet ports, what function do those ports provide?"
+    choices:
+      - {id: A, text: "A small built-in switch connecting local wired devices in the same LAN", explanation: "Correct. The LAN ports act as an integrated Ethernet switch."}
+      - {id: B, text: "Separate WAN connections to different ISPs", explanation: "Incorrect. LAN ports are for local devices; the WAN port connects to the ISP."}
+      - {id: C, text: "PoE injectors for every device", explanation: "Incorrect. Most SOHO routers do not provide PoE."}
+      - {id: D, text: "Fiber uplinks to a data center", explanation: "Incorrect. These are copper Ethernet LAN ports."}
+    answer: [A]
+    explanation: "The LAN ports are switched together (often bridged with the Wi-Fi interface) into one LAN subnet served by the router's DHCP and gateway function."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0012
+    difficulty: medium
+    type: cli-output
+    question: "A SOHO ISR uses PAT. Based on the exhibit, which statement is true?"
+    exhibit: |
+      R1# show ip nat translations
+      Pro  Inside global         Inside local          Outside local         Outside global
+      tcp  203.0.113.10:51001    192.168.1.23:51001    198.51.100.80:443     198.51.100.80:443
+      tcp  203.0.113.10:51002    192.168.1.24:51001    198.51.100.80:443     198.51.100.80:443
+      udp  203.0.113.10:62010    192.168.1.23:62010    198.51.100.53:53      198.51.100.53:53
+    choices:
+      - {id: A, text: "Two inside hosts share the public address 203.0.113.10, distinguished by different inside global ports", explanation: "Correct. Both .23 and .24 map to 203.0.113.10 with unique ports 51001 and 51002."}
+      - {id: B, text: "Each inside host has its own public address", explanation: "Incorrect. All entries use the same inside global address."}
+      - {id: C, text: "The router is performing static NAT", explanation: "Incorrect. Port-based many-to-one mappings indicate PAT (overload)."}
+      - {id: D, text: "198.51.100.80 is an inside local address", explanation: "Incorrect. It is an outside server address."}
+    answer: [A]
+    explanation: "With PAT, the router keeps the original source port when possible (as for .23) and assigns another port when it is already in use (.24 also used 51001, so it was translated to 51002). Return traffic is matched by the public port."
+    references: ["https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which TWO steps improve the security of a SOHO wireless router? (Choose two.)"
+    choices:
+      - {id: A, text: "Change the default administrator credentials and keep firmware updated", explanation: "Correct. Default credentials and old firmware are common attack vectors."}
+      - {id: B, text: "Use WPA3 (or WPA2 with AES) and a strong passphrase", explanation: "Correct. Strong encryption protects the wireless link."}
+      - {id: C, text: "Enable remote management from the Internet with the default password", explanation: "Incorrect. This invites unauthorized access."}
+      - {id: D, text: "Use WEP for compatibility", explanation: "Incorrect. WEP is broken and should not be used."}
+    answer: [A, B]
+    explanation: "Basic SOHO hardening: unique admin credentials, current firmware, WPA3/WPA2-AES, disabled WPS and remote administration unless needed, and a separate guest network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "A SOHO router's WAN interface shows 'ip address dhcp' and status up/up, but no address is assigned and LAN users have no Internet. The cable modem was just replaced. What is a likely cause and fix?"
+    choices:
+      - {id: A, text: "The ISP or modem still has the old router's MAC binding; power-cycle the modem (or have the ISP clear the binding) so the router can obtain a lease", explanation: "Correct. Many broadband services bind a lease to the first MAC seen; resetting allows the new device to get an address."}
+      - {id: B, text: "Configure 'ip nat inside' on the WAN interface", explanation: "Incorrect. The WAN is the NAT outside interface, and NAT does not affect address acquisition."}
+      - {id: C, text: "Change the LAN subnet to 10.0.0.0/8", explanation: "Incorrect. The LAN subnet does not affect the WAN DHCP lease."}
+      - {id: D, text: "Increase the Wi-Fi transmit power", explanation: "Incorrect. Wireless settings do not affect the WAN lease."}
+    answer: [A]
+    explanation: "A WAN interface that is up but has no DHCP lease points to the provider side. Cable services often learn the CPE MAC and must be reset after hardware changes. Verify with 'show ip interface brief' and 'show dhcp lease'."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0015
+    difficulty: easy
+    type: single
+    question: "Which statement best compares a SOHO network with an enterprise campus network?"
+    choices:
+      - {id: A, text: "SOHO networks consolidate functions into one or few devices; campuses separate functions across dedicated, redundant devices", explanation: "Correct. Scale and availability requirements drive the difference."}
+      - {id: B, text: "SOHO networks always have more redundancy than campuses", explanation: "Incorrect. SOHO networks usually have little or no redundancy."}
+      - {id: C, text: "Campuses never use NAT", explanation: "Incorrect. Enterprises commonly use NAT at the Internet edge."}
+      - {id: D, text: "SOHO networks cannot use Wi-Fi", explanation: "Incorrect. Built-in Wi-Fi is standard in SOHO routers."}
+    answer: [A]
+    explanation: "SOHO designs optimize for simplicity and cost, typically with a single integrated device and one Internet link. Campuses use hierarchical, redundant designs with specialized devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: a SOHO router's WAN interface usually receives its public IPv4 address from the ISP dynamically, through DHCP or PPPoE."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Broadband providers typically assign WAN addresses dynamically."}
+      - {id: B, text: "False", explanation: "Incorrect. Static public addresses are possible but less common for SOHO services."}
+    answer: [A]
+    explanation: "Cable and fiber services commonly use DHCP; many DSL services use PPPoE. Businesses can often purchase static addresses if they host services."
+    references: ["https://www.rfc-editor.org/rfc/rfc2516", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0017
+    difficulty: hard
+    type: scenario
+    question: "A teleworker needs secure access to corporate applications from home, and the corporate IT team wants corporate policy applied to that traffic. Which solution is most appropriate?"
+    choices:
+      - {id: A, text: "A VPN from the home site (router or client software) to the corporate VPN gateway", explanation: "Correct. A VPN encrypts traffic over the home broadband link and brings it under corporate policy."}
+      - {id: B, text: "Port forwarding on the home router to the corporate servers", explanation: "Incorrect. Port forwarding allows inbound traffic to the home LAN, not secure access to corporate resources."}
+      - {id: C, text: "A static route on the home router to the corporate private subnets", explanation: "Incorrect. Private corporate subnets are not reachable across the Internet without a tunnel."}
+      - {id: D, text: "Disabling the home firewall", explanation: "Incorrect. This only increases risk."}
+    answer: [A]
+    explanation: "Teleworkers use remote-access VPN clients or a small corporate-managed router that builds a site-to-site tunnel. Either way, traffic to corporate resources is encrypted across the Internet and subject to corporate security controls."
+    references: ["https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0018
+    difficulty: medium
+    type: single
+    question: "A SOHO router provides a guest Wi-Fi network. What is the most important property of that guest network?"
+    choices:
+      - {id: A, text: "Guests are isolated from the internal LAN while still reaching the Internet", explanation: "Correct. Guest isolation protects internal devices."}
+      - {id: B, text: "Guests share the same subnet and file shares as employees", explanation: "Incorrect. That defeats the purpose of a guest network."}
+      - {id: C, text: "Guests bypass NAT", explanation: "Incorrect. Guests still use PAT for Internet access."}
+      - {id: D, text: "Guests must use wired ports only", explanation: "Incorrect. Guest networks are typically wireless."}
+    answer: [A]
+    explanation: "A guest SSID mapped to a separate subnet/VLAN with firewall rules blocking access to internal addresses keeps visitors' devices away from business systems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0019
+    difficulty: hard
+    type: calculation
+    question: "A SOHO router serves 192.168.1.0/24 and excludes 192.168.1.1 through 192.168.1.20 from its DHCP pool. How many addresses remain available for DHCP leases?"
+    choices:
+      - {id: A, text: "234", explanation: "Correct. 254 usable hosts minus 20 excluded = 234."}
+      - {id: B, text: "236", explanation: "Incorrect. This subtracts 20 from 256 and ignores the network and broadcast addresses."}
+      - {id: C, text: "254", explanation: "Incorrect. This ignores the excluded range."}
+      - {id: D, text: "235", explanation: "Incorrect. The range .1 - .20 contains 20 addresses, not 19."}
+    answer: [A]
+    explanation: "A /24 has 254 usable host addresses (.1 - .254). Excluding .1 - .20 (20 addresses) leaves .21 - .254, which is 234 leasable addresses."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.e-q0020
+    difficulty: medium
+    type: single
+    question: "What device usually sits between the ISP's cable or fiber plant and the SOHO router when the router has only an Ethernet WAN port?"
+    choices:
+      - {id: A, text: "A cable modem or optical network terminal (ONT)", explanation: "Correct. It converts the provider's medium into an Ethernet handoff."}
+      - {id: B, text: "A wireless LAN controller", explanation: "Incorrect. A WLC manages APs."}
+      - {id: C, text: "A spine switch", explanation: "Incorrect. Spine switches are data center devices."}
+      - {id: D, text: "A PoE injector", explanation: "Incorrect. Injectors provide power to devices."}
+    answer: [A]
+    explanation: "Broadband media (coax, telephone pair, fiber) terminates on a modem or ONT that hands off Ethernet. Some SOHO devices integrate the modem; otherwise the router's Ethernet WAN port connects to it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

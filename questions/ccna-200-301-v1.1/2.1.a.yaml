@@ -1,0 +1,317 @@
+certification: ccna-200-301-v1.1
+topic: "2.1.a"
+questions:
+  - id: ccna-200-301-v1.1-2.1.a-q0001
+    difficulty: easy
+    type: single
+    question: Which commands place switch port Gi1/0/5 into VLAN 20 as a static access port?
+    choices:
+      - {id: A, text: "switchport access vlan 20 / switchport nonegotiate trunk", explanation: "Incorrect. 'nonegotiate trunk' is not valid syntax."}
+      - {id: B, text: "switchport mode trunk / switchport trunk native vlan 20", explanation: "Incorrect. This creates a trunk."}
+      - {id: C, text: "switchport mode access / switchport access vlan 20", explanation: "Correct. The port is forced to access mode and assigned to VLAN 20."}
+      - {id: D, text: "vlan 20 / interface Gi1/0/5", explanation: "Incorrect. Creating a VLAN does not assign a port to it."}
+    answer: [C]
+    explanation: Setting 'switchport mode access' explicitly disables DTP trunk negotiation, which is best practice on end-user ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0002
+    difficulty: easy
+    type: single
+    question: How many data VLANs can a single access port carry (ignoring the voice VLAN)?
+    choices:
+      - {id: A, text: "One", explanation: "Correct. An access port belongs to exactly one data VLAN and sends frames untagged."}
+      - {id: B, text: "None; access ports carry only voice", explanation: "Incorrect. Access ports carry data traffic."}
+      - {id: C, text: "Two", explanation: "Incorrect. Two VLANs on one port (data and voice) is a special voice VLAN case."}
+      - {id: D, text: "Up to 4094", explanation: "Incorrect. That applies to trunks."}
+    answer: [A]
+    explanation: To carry several data VLANs on one link, configure a trunk.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0003
+    difficulty: medium
+    type: config-task
+    question: Configure Gi1/0/10 for a desktop PC behind a Cisco IP phone. The PC uses VLAN 10 (Users), the phone uses VLAN 110 (Voice). Both VLANs must exist. Verify the port.
+    model_answer: |
+      vlan 10
+       name Users
+      vlan 110
+       name Voice
+      interface GigabitEthernet1/0/10
+       switchport mode access
+       switchport access vlan 10
+       switchport voice vlan 110
+       spanning-tree portfast
+      end
+      show interfaces GigabitEthernet1/0/10 switchport
+    explanation: "The PC's traffic is untagged in access VLAN 10. The switch tells the phone (via CDP or LLDP-MED) to tag voice traffic with VLAN 110. 'show interfaces switchport' shows 'Access Mode VLAN: 10' and 'Voice VLAN: 110'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0004
+    difficulty: medium
+    type: single
+    question: How does a Cisco IP phone typically learn which voice VLAN to use on a switch port configured with 'switchport voice vlan 110'?
+    choices:
+      - {id: A, text: "The phone uses DTP to negotiate a trunk", explanation: "Incorrect. Voice VLAN does not need DTP."}
+      - {id: B, text: "The phone guesses it from the native VLAN", explanation: "Incorrect. The phone needs explicit information."}
+      - {id: C, text: "The phone receives it from the DHCP server in VLAN 1", explanation: "Incorrect. DHCP can provide it in some designs, but the standard Cisco mechanism is CDP/LLDP-MED."}
+      - {id: D, text: "The switch advertises the voice VLAN to the phone using CDP (or LLDP-MED)", explanation: "Correct. Discovery protocols carry the voice VLAN ID to the phone."}
+    answer: [D]
+    explanation: After learning the voice VLAN, the phone tags its own traffic with 802.1Q and passes the PC's traffic untagged.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which statement about Gi1/0/7 is correct?
+    exhibit: |
+      SW1# show interfaces GigabitEthernet1/0/7 switchport
+      Name: Gi1/0/7
+      Switchport: Enabled
+      Administrative Mode: static access
+      Operational Mode: static access
+      Administrative Trunking Encapsulation: dot1q
+      Operational Trunking Encapsulation: native
+      Negotiation of Trunking: Off
+      Access Mode VLAN: 30 (Sales)
+      Trunking Native Mode VLAN: 1 (default)
+      Administrative Native VLAN tagging: enabled
+      Voice VLAN: 130 (Voice)
+    choices:
+      - {id: A, text: "Voice traffic is sent untagged in VLAN 1", explanation: "Incorrect. Voice VLAN 130 is configured."}
+      - {id: B, text: "The port is a trunk carrying all VLANs", explanation: "Incorrect. Administrative and operational mode are static access."}
+      - {id: C, text: "The PC must tag its frames with VLAN 30", explanation: "Incorrect. The PC sends untagged frames."}
+      - {id: D, text: "Data traffic uses VLAN 30 untagged and voice traffic uses VLAN 130 tagged", explanation: "Correct. Access mode VLAN 30, voice VLAN 130."}
+    answer: [D]
+    explanation: "'show interfaces <if> switchport' is the main verification command for access and voice VLAN settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0006
+    difficulty: medium
+    type: troubleshooting
+    question: A port is configured with 'switchport access vlan 50', but 'show vlan brief' does not list VLAN 50 and the attached PC has no connectivity. What is the problem?
+    choices:
+      - {id: A, text: "VLAN 50 is in the extended range", explanation: "Incorrect. 50 is a normal-range VLAN."}
+      - {id: B, text: "The port must be a trunk to use VLAN 50", explanation: "Incorrect. Access ports can use any existing VLAN."}
+      - {id: C, text: "VLAN 50 does not exist in the VLAN database, so the port is inactive", explanation: "Correct. On Catalyst switches, an access port assigned to a non-existent VLAN stops forwarding until the VLAN is created."}
+      - {id: D, text: "The PC must be configured with VLAN 50", explanation: "Incorrect. PCs normally send untagged frames."}
+    answer: [C]
+    explanation: Create the VLAN with 'vlan 50'. Note that on many IOS versions the switch creates the VLAN automatically when you assign it to an access port in configuration mode; if it was deleted later, the port becomes inactive.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0007
+    difficulty: easy
+    type: true-false
+    question: "True or false: on an access port, frames for the access VLAN are sent without an 802.1Q tag."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. End devices normally do not understand VLAN tags, so access ports send and receive untagged frames."}
+      - {id: B, text: "False", explanation: "Incorrect. Access VLAN traffic is untagged; only voice VLAN traffic is tagged by the phone."}
+    answer: [A]
+    explanation: Tagging is used on trunks and for voice VLAN traffic from IP phones.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0008
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands display the VLAN membership of access ports? (Choose two.)
+    choices:
+      - {id: A, text: "show vlan brief", explanation: "Correct. Lists each VLAN and its access ports."}
+      - {id: B, text: "show ip route", explanation: "Incorrect. Shows the routing table."}
+      - {id: C, text: "show ip interface brief", explanation: "Incorrect. Shows Layer 3 interface status."}
+      - {id: D, text: "show interfaces trunk", explanation: "Incorrect. Shows trunk ports only."}
+      - {id: E, text: "show interfaces GigabitEthernet1/0/3 switchport", explanation: "Correct. Shows the access VLAN of the specific port."}
+    answer: [A, E]
+    explanation: Trunk ports are not listed under VLANs in 'show vlan brief'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0009
+    difficulty: medium
+    type: single
+    question: What happens to a port's VLAN membership when the access VLAN is deleted with 'no vlan 20'?
+    choices:
+      - {id: A, text: "The port is moved to VLAN 1 automatically", explanation: "Incorrect. IOS keeps the assignment."}
+      - {id: B, text: "The port is shut down administratively", explanation: "Incorrect. It is not shutdown, just inactive."}
+      - {id: C, text: "The port becomes a trunk", explanation: "Incorrect. Deleting a VLAN does not change the mode."}
+      - {id: D, text: "The port remains assigned to VLAN 20 in its configuration but becomes inactive until VLAN 20 is recreated", explanation: "Correct. Ports do not move automatically to VLAN 1."}
+    answer: [D]
+    explanation: "'show interfaces status' shows such ports as 'inactive'. Recreating the VLAN restores them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0010
+    difficulty: hard
+    type: scenario
+    question: A user plugs a small unmanaged switch with two PCs into an access port in VLAN 10. What happens?
+    choices:
+      - {id: A, text: "The port automatically becomes a trunk", explanation: "Incorrect. With 'switchport mode access' DTP is off."}
+      - {id: B, text: "Only the first PC works because an access port allows one MAC address", explanation: "Incorrect. Without port security, multiple MACs are allowed."}
+      - {id: C, text: "The second PC is placed in VLAN 1", explanation: "Incorrect. All untagged frames on the port belong to VLAN 10."}
+      - {id: D, text: "Both PCs are placed in VLAN 10 and can communicate, because the access port treats all untagged frames as VLAN 10", explanation: "Correct. An unmanaged switch simply extends the access segment."}
+    answer: [D]
+    explanation: Port security or 802.1X can limit the number of devices; BPDU guard catches managed switches that send BPDUs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0011
+    difficulty: medium
+    type: single
+    question: Which statement describes the voice VLAN feature on a Cisco access port?
+    choices:
+      - {id: A, text: "The port becomes a full trunk carrying all VLANs", explanation: "Incorrect. Only the data and voice VLANs are carried."}
+      - {id: B, text: "Voice traffic is untagged and data traffic is tagged", explanation: "Incorrect. It is the other way round."}
+      - {id: C, text: "The port carries untagged data in the access VLAN and 802.1Q-tagged voice frames in the voice VLAN", explanation: "Correct. It is still treated as an access port, not a trunk."}
+      - {id: D, text: "Voice and data share one VLAN with different MAC prefixes", explanation: "Incorrect. Separate VLANs are used."}
+    answer: [C]
+    explanation: Separating voice into its own VLAN simplifies QoS and security.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0012
+    difficulty: easy
+    type: single
+    question: What is the range of normal-range VLAN IDs on Cisco switches?
+    choices:
+      - {id: A, text: "1 - 1005", explanation: "Correct. Normal-range VLANs; 1002 - 1005 are reserved for legacy Token Ring/FDDI."}
+      - {id: B, text: "1 - 4094", explanation: "Incorrect. This includes the extended range."}
+      - {id: C, text: "0 - 4095", explanation: "Incorrect. 0 and 4095 are reserved by 802.1Q."}
+      - {id: D, text: "2 - 1001", explanation: "Incorrect. VLAN 1 is also a normal-range VLAN."}
+    answer: [A]
+    explanation: Extended-range VLANs are 1006 - 4094. CCNA v1.1 focuses on configuring normal-range VLANs across multiple switches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0013
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. A PC on Gi1/0/4 cannot reach other hosts in VLAN 20. What is the cause?
+    exhibit: |
+      SW2# show vlan brief
+
+      VLAN Name                             Status    Ports
+      ---- -------------------------------- --------- -------------------------------
+      1    default                          active    Gi1/0/1, Gi1/0/2
+      2    Lab                              active    Gi1/0/4
+      20   Engineering                      active    Gi1/0/3, Gi1/0/5, Gi1/0/6
+      1002 fddi-default                     act/unsup
+      1003 token-ring-default               act/unsup
+      1004 fddinet-default                  act/unsup
+      1005 trnet-default                    act/unsup
+    choices:
+      - {id: A, text: "Gi1/0/4 is in VLAN 2 instead of VLAN 20", explanation: "Correct. The port appears under VLAN 2 (Lab)."}
+      - {id: B, text: "VLAN 20 is shut down", explanation: "Incorrect. VLAN 20 is active."}
+      - {id: C, text: "VLAN 20 has too many ports", explanation: "Incorrect. There is no such limit."}
+      - {id: D, text: "Gi1/0/4 is a trunk", explanation: "Incorrect. Trunks do not appear in this list; Gi1/0/4 is listed as an access port."}
+    answer: [A]
+    explanation: Correct with 'interface Gi1/0/4' then 'switchport access vlan 20'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0014
+    difficulty: medium
+    type: multiple
+    question: Which TWO benefits come from placing IP phones in a separate voice VLAN? (Choose two.)
+    choices:
+      - {id: A, text: "Phones no longer need PoE", explanation: "Incorrect. PoE is independent of VLANs."}
+      - {id: B, text: "Voice traffic no longer needs Layer 3 addressing", explanation: "Incorrect. Phones still need IP addresses."}
+      - {id: C, text: "Voice devices are isolated from user data broadcasts and can use their own addressing", explanation: "Correct. Separate subnets improve manageability and security."}
+      - {id: D, text: "No router is needed between voice and data", explanation: "Incorrect. Inter-VLAN routing is still required."}
+      - {id: E, text: "Voice traffic can be prioritised more easily with QoS", explanation: "Correct. A dedicated VLAN simplifies classification and trust."}
+    answer: [C, E]
+    explanation: The voice VLAN feature lets one cable carry both VLANs to a phone with a PC behind it.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0015
+    difficulty: easy
+    type: single
+    question: Which command shows the status, VLAN, duplex and speed of every switch port?
+    choices:
+      - {id: A, text: "show vlan brief", explanation: "Incorrect. Does not show duplex and speed."}
+      - {id: B, text: "show interfaces status", explanation: "Correct. One line per port with VLAN, duplex and speed."}
+      - {id: C, text: "show cdp neighbors", explanation: "Incorrect. Neighbour discovery."}
+      - {id: D, text: "show ip interface brief", explanation: "Incorrect. Layer 3 focused."}
+    answer: [B]
+    explanation: Trunk ports show 'trunk' in the Vlan column of 'show interfaces status'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0016
+    difficulty: hard
+    type: troubleshooting
+    question: An IP phone on Gi1/0/12 powers up but registers in the data VLAN instead of the voice VLAN 110. 'switchport voice vlan 110' is configured. CDP is globally disabled with 'no cdp run' and LLDP is not enabled. What is the most likely cause?
+    choices:
+      - {id: A, text: "Voice VLAN requires a trunk port", explanation: "Incorrect. Voice VLAN works on access ports."}
+      - {id: B, text: "PoE is not working", explanation: "Incorrect. The phone powers up."}
+      - {id: C, text: "VLAN 110 is in the extended range", explanation: "Incorrect. 110 is a normal-range VLAN."}
+      - {id: D, text: "The phone never learns the voice VLAN because no discovery protocol advertises it", explanation: "Correct. Cisco phones learn the voice VLAN from CDP or LLDP-MED."}
+    answer: [D]
+    explanation: Re-enable CDP ('cdp run') or enable LLDP ('lldp run') so the switch can tell the phone which VLAN to use.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: 'switchport mode access' disables DTP negotiation on the port, so it will not form a trunk."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A static access port does not become a trunk."}
+      - {id: B, text: "False", explanation: "Incorrect. Static access mode prevents trunk formation."}
+    answer: [A]
+    explanation: Leaving ports in a dynamic mode lets an attacker try to negotiate a trunk (switch spoofing).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0018
+    difficulty: medium
+    type: single
+    question: Which interface range command assigns Gi1/0/1 through Gi1/0/24 to VLAN 10 at once?
+    choices:
+      - {id: A, text: "interface GigabitEthernet1/0/1-24", explanation: "Incorrect. Without 'range' IOS expects one interface."}
+      - {id: B, text: "vlan 10 ports 1-24", explanation: "Incorrect. Not valid IOS syntax."}
+      - {id: C, text: "interface range GigabitEthernet1/0/1 - 24", explanation: "Correct. Then 'switchport mode access' and 'switchport access vlan 10'."}
+      - {id: D, text: "interface all", explanation: "Incorrect. Not valid syntax."}
+    answer: [C]
+    explanation: Interface ranges save time and reduce errors when configuring many access ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0019
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Users on Gi1/0/9 report no connectivity. What is the problem?
+    exhibit: |
+      SW1# show interfaces status | include Gi1/0/8|Gi1/0/9
+      Gi1/0/8   Office-PC-8        connected    10           a-full a-1000 10/100/1000BaseTX
+      Gi1/0/9   Office-PC-9        inactive     99           auto   auto 10/100/1000BaseTX
+      SW1# show vlan id 99
+      VLAN id 99 not found in current VLAN database
+    choices:
+      - {id: A, text: "Gi1/0/9 is assigned to VLAN 99, which has been deleted, so the port is inactive", explanation: "Correct. The status 'inactive' with VLAN 99 indicates a missing VLAN."}
+      - {id: B, text: "Gi1/0/9 has a duplex mismatch", explanation: "Incorrect. Duplex is auto/a-full."}
+      - {id: C, text: "Gi1/0/9 is err-disabled", explanation: "Incorrect. The status is inactive, not err-disabled."}
+      - {id: D, text: "Gi1/0/9 is a trunk", explanation: "Incorrect. The VLAN column shows 99, not trunk."}
+    answer: [A]
+    explanation: Recreate VLAN 99 or move the port to an existing VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.1.a-q0020
+    difficulty: medium
+    type: single
+    question: Which configuration is recommended for an access port connected to a single PC?
+    choices:
+      - {id: A, text: "switchport mode trunk with native VLAN 1", explanation: "Incorrect. PCs should not be on trunks."}
+      - {id: B, text: "no switchport", explanation: "Incorrect. That makes it a routed port."}
+      - {id: C, text: "switchport mode dynamic desirable", explanation: "Incorrect. The port could form a trunk with a malicious device."}
+      - {id: D, text: "switchport mode access, an access VLAN, and spanning-tree portfast", explanation: "Correct. Static access avoids DTP and PortFast lets the PC get an address quickly."}
+    answer: [D]
+    explanation: BPDU guard is often added as well, so a rogue switch connected to the port is disabled.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
