@@ -3,6 +3,11 @@
 A structured route from zero to enterprise-ready engineer. Each stage lists what
 to study, what to build, and how to know you are ready to move on.
 
+> **Networking order:** within the networking stages, study routers and routing before switching.
+> The phase-by-phase order, with Official / Additional / Advanced labels, is in
+> [Networking path: routing before switching](docs/learning-path/NETWORKING-ROUTING-FIRST.md).
+> Progress against the plan is in the [implementation tracker](docs/IMPLEMENTATION-TRACKER.md).
+
 ```mermaid
 flowchart TB
     S0["Stage 0 — Lab setup<br/>docs/lab-platforms"] --> S1
