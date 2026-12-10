@@ -47,7 +47,7 @@ Status words: **Done** · **In progress** · **Not started**.
 | 9 | Switching | In progress | CCNA 03, 06, 07, 08 meet the 3-lab rule |
 | 10 | Remaining CCNA | In progress | All 17 CCNA modules meet the 3-lab rule; questions pending |
 | 11 | ENCOR / ENARSI | Not started | 1 lab per module; need 2 more each plus objectives |
-| 12 | Windows Server / AZ-802 | In progress | Wave 2 running; infrastructure 03–06 meet the strict 3-lab rule |
+| 12 | Windows Server / AZ-802 | In progress | All 22 Windows modules meet the strict 3-lab rule; 33 AZ-802 topics (mostly Azure hybrid) still have no module; questions pending |
 | 13 | Fortinet / Sophos | Not started | Registries exist; no modules yet |
 | 14 | Kaspersky | In progress | 6 modules with theory, 1 lab each |
 | 15 | Veeam | In progress | 6 modules with theory, 1 lab each |
@@ -62,6 +62,7 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
+| 2026-12-10 | `bb9810e` | All Windows Server modules meet the strict 3-lab rule (wave 2 complete) |
 | 2026-12-10 | `ec2e487` | Windows security and troubleshooting modules meet the strict 3-lab rule |
 | 2026-12-10 | `bcb096b` | Question-bank schema and validator, offline exam simulator, question-aware coverage, CI step; Windows infra 03–06 strict |
 
@@ -75,4 +76,5 @@ Items found in review that must be fixed before the related topic can count as c
 | WSUS API calls, `Get-StorageQosFlow` fields and nested SET are unverified on a live host | windows-server/04-infrastructure-services | Open: needs hands-on run |
 | AZ-802 3.1.f/g need physical hardware | Requirements recorded in the labs | Documented limitation |
 | OSConfig scenario names and drift control, SMB over QUIC settings, ntdsutil snapshot GUID parsing, event IDs (auth policy, PLA 2031, Security-Mitigations) are unverified | windows-server/05-security-and-troubleshooting | Open: needs hands-on run on Windows Server 2025 |
+| DNSSEC trust-anchor cmdlets, Set-VpnServerConfiguration parameters, 802.1X enforcement on IOSvL2, NPS reason codes, FSRM content and ordered-list rules, Set-DfsrGroupSchedule bandwidth string, SMB over QUIC client checks, event-ID wording are unverified | windows-server/03-network-services, 04-infrastructure-services/01–02 | Open: needs hands-on run |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |
