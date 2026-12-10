@@ -1,0 +1,66 @@
+id: win-lab-02-04-03-replication-failure-recovery
+title: Replication Failure Recovery - DNS CNAME Loss, Disabled Inbound Replication, Lingering Objects and USN Rollback
+track: windows-server
+module: 02-active-directory/04-fsmo-and-replication
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "AZ-802: Monitor and troubleshoot Windows Server environments - troubleshoot AD replication, on-premises AD, name resolution (confirm on learn.microsoft.com)"
+  - "AZ-802: Deploy and manage AD DS - configure and manage AD DS replication"
+  - "Legacy MCSA 70-742: Monitor and maintain AD DS - replication troubleshooting (retired 2021-01-31)"
+objectives:
+  - "az-802:7.3.d"
+  - "az-802:7.3.e"
+  - "az-802:7.2.b"
+  - "az-802:1.2.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02, BR1-DC01 and RTR01"
+  - "Two-site topology from win-lab-02-04-sites-fsmo-replication"
+  - "Hyper-V recommended (checkpoints and VM-GenerationID behaviour in Task 5); VMware/VirtualBox or GNS3 QEMU templates work for Tasks 1-4"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  repadmin-driven recovery of a broken multi-site forest: a deleted _msdcs CNAME (error 8524), inbound replication
+  left disabled after maintenance, a DC isolated past the tombstone lifetime with lingering objects (2042 / 8614,
+  removal in advisory mode first) and a checkpoint revert of a DC to show USN-rollback protection, plus strict
+  replication consistency.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "HQ DC, reference DC for lingering-object cleanup - 10.0.100.10"
+    config: scripts/Get-LabReplicationReport.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC"
+    os: "Windows Server 2025"
+    role: "HQ DC, checkpoint-revert target - 10.0.100.11"
+  - name: BR1-DC01
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-04"
+    os: "Windows Server 2025"
+    role: "Branch DC with injected faults - 10.1.100.10"
+    config: scripts/Invoke-LabReplicationFault.ps1
+  - name: RTR01
+    type: server
+    image: "Windows Server 2025 Server Core with two NICs and IP forwarding"
+    os: "Windows Server 2025"
+    role: "Router HQ 10.0.100.1 / BR1 10.1.100.1 (isolation point)"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (HQ segment)"
+    role: "HQ 10.0.100.0/24"
+  - name: BR1-SW
+    type: switch
+    image: "Hyper-V private virtual switch (BR1 segment)"
+    role: "BR1 10.1.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:HQ", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:BR1", b: "BR1-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "BR1-DC01:Ethernet", b: "BR1-SW:port2", subnet: "10.1.100.0/24"}
