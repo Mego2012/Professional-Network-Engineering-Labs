@@ -62,6 +62,7 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
+| 2026-12-10 | `ec2e487` | Windows security and troubleshooting modules meet the strict 3-lab rule |
 | 2026-12-10 | `bcb096b` | Question-bank schema and validator, offline exam simulator, question-aware coverage, CI step; Windows infra 03–06 strict |
 
 ## Needs technical correction
@@ -73,3 +74,5 @@ Items found in review that must be fixed before the related topic can count as c
 | Earlier notes claimed EEM and agent vs agentless were new in ENCOR v1.2; they were already in v1.1 | Release notes and reports, not the registry | Open: correct wherever repeated |
 | WSUS API calls, `Get-StorageQosFlow` fields and nested SET are unverified on a live host | windows-server/04-infrastructure-services | Open: needs hands-on run |
 | AZ-802 3.1.f/g need physical hardware | Requirements recorded in the labs | Documented limitation |
+| OSConfig scenario names and drift control, SMB over QUIC settings, ntdsutil snapshot GUID parsing, event IDs (auth policy, PLA 2031, Security-Mitigations) are unverified | windows-server/05-security-and-troubleshooting | Open: needs hands-on run on Windows Server 2025 |
+| PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |
