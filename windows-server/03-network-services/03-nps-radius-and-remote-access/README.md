@@ -268,9 +268,11 @@ Register NPS in Active Directory (`netsh ras add registeredserver` or the NPS co
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-03-03-nps-8021x-radius](labs/win-lab-03-03-nps-8021x-radius/README.md) | NPS as RADIUS server for Cisco 802.1X (PEAP-MSCHAPv2, dynamic VLAN, guest fallback) and RADIUS-based switch device administration |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-03-03-nps-8021x-radius](labs/win-lab-03-03-nps-8021x-radius/README.md) | Fundamentals | First NPS deployment: RADIUS client, wired 802.1X (PEAP-MSCHAPv2) with dynamic VLAN and guest fallback, RADIUS-based switch device administration |
+| [win-lab-03-03-02-rras-ikev2-sstp-vpn-nps](labs/win-lab-03-03-02-rras-ikev2-sstp-vpn-nps/README.md) | Intermediate | RRAS remote-access VPN (IKEv2 with custom IPsec policy, SSTP fallback) authenticated by NPS policies per group, AD CS certificates with an Internet-reachable CRL, IOSv edge ACL |
+| [win-lab-03-03-03-radius-8021x-fault-hunt](labs/win-lab-03-03-03-radius-8021x-fault-hunt/README.md) | Advanced | Redundant NPS pair and a six-fault hunt: RADIUS source address, backup server address, secret mismatch, friendly-name condition, supplicant certificate trust, VLAN attribute |
 
 Related: [Windows Firewall](../04-windows-firewall/README.md), [PKI and certificates](../../05-security-and-troubleshooting/03-pki-and-certificates/README.md), ENCOR [network security](../../../ccnp-enterprise/encor/14-network-security/README.md).
 

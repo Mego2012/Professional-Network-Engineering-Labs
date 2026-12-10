@@ -1,0 +1,59 @@
+id: win-lab-02-02-03-privileged-access-audit
+title: Privileged Access Audit - Delegation Review, Fine-Grained Password Policies, Protected Users and AdminSDHolder
+track: windows-server
+module: 02-active-directory/02-ous-users-and-groups
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Secure Windows Server - password policies, protected users, admin groups, AD delegation (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Configure account policies, FGPP, delegation (retired 2021-01-31)"
+objectives:
+  - "az-802:6.2.a"
+  - "az-802:6.2.c"
+  - "az-802:6.2.g"
+  - "az-802:6.2.h"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02, SRV01 and MGMT01; 2022 also works"
+  - "OU tree, groups, users and HelpDesk delegation from win-lab-02-02-ou-delegation-gmsa; domain functional level 2012 R2 or later"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Audit and repair privileged access in corp.example.com: find excessive and orphaned delegations, fix users stuck
+  with adminCount=1 after leaving admin groups, deploy fine-grained password policies with correct precedence and
+  targets, and add admins to Protected Users while diagnosing what that breaks (NTLM by IP, delegation, caching).
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC (PDC emulator) of corp.example.com"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC, PDC (runs SDProp) - 10.0.100.10"
+    config: scripts/Invoke-LabPrivilegeFault.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC - 10.0.100.11"
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, domain member"
+    os: "Windows Server 2025"
+    role: "Member server for Protected Users tests - 10.0.100.20"
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience with RSAT AD tools"
+    os: "Windows Server 2025"
+    role: "Audit host - 10.0.100.40"
+    config: scripts/Get-LabDelegationAudit.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

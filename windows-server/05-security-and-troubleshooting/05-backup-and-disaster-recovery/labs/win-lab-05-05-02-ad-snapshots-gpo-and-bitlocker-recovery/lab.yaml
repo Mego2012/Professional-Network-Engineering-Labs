@@ -1,0 +1,41 @@
+id: win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery
+title: "AD Snapshots and Attribute Restore, GPO Backup, DSRM Password Sync and BitLocker-Protected Backups"
+track: windows-server
+module: 05-security-and-troubleshooting/05-backup-and-disaster-recovery
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Implement Group Policy (backup and restore of GPOs)"
+  - "AZ-802: Manage BitLocker Drive Encryption; manage and recover encrypted volumes"
+  - "AZ-802: Recover AD database by using Directory Services Restore Mode (DSRM password management)"
+objectives:
+  - "az-802:1.4.a"
+  - "az-802:5.3.j"
+  - "az-802:5.3.k"
+  - "az-802:7.3.b"
+level: intermediate
+requirements:
+  - "Windows Server 2025 or 2022 evaluation ISO (180-day evaluation from the Microsoft Evaluation Center)"
+  - "Extra 40 GB VHDX on DC02 as backup volume E: (BitLocker feature included in Windows Server; no TPM needed for a data volume)"
+  - "Lab state of win-lab-05-05-ad-backup-and-restore (two DCs, Windows Server Backup)"
+  - "Hypervisor: Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 with QEMU Windows templates"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images (bring-your-own QEMU images only)"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Schedule AD snapshots and restore overwritten attributes and memberships from a dsamain-mounted snapshot, back up
+  and restore GPOs, synchronise DSRM passwords from a vaulted account, and BitLocker-encrypt the DC backup volume
+  with AD DS escrow and recovery.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025/2022 Datacenter", role: "AD DS, DNS, FSMO, AD snapshots",
+     config: scripts/New-LabAdSnapshot.ps1}
+  - {name: DC02, type: server, image: "Windows Server 2025/2022 Datacenter", role: "AD DS, DNS, backup volume E: (BitLocker)",
+     config: scripts/Enable-LabBackupVolumeEncryption.ps1}
+  - {name: SRV02, type: server, image: "Windows Server 2025/2022 Standard", role: "Management host (RSAT, GPMC)",
+     config: scripts/Restore-LabAttributeFromSnapshot.ps1}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

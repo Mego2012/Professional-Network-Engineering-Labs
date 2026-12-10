@@ -292,9 +292,11 @@ The root CA's CRL has expired. The issuing CA cannot verify revocation of its ow
 
 ## Labs
 
-| Lab | Title | Difficulty | Time |
+| Lab | Level | Purpose | Time |
 |---|---|---|---|
-| [win-lab-05-03-two-tier-pki](labs/win-lab-05-03-two-tier-pki/README.md) | Two-tier AD CS hierarchy, HTTP CDP/AIA, templates and auto-enrollment | Advanced | 180 min |
+| [win-lab-05-03-two-tier-pki](labs/win-lab-05-03-two-tier-pki/README.md) | Fundamentals | Build an offline root and enterprise issuing CA, HTTP CDP/AIA, a computer template and auto-enrollment | 180 min |
+| [win-lab-05-03-02-service-certificates-ldaps-smb-quic](labs/win-lab-05-03-02-service-certificates-ldaps-smb-quic/README.md) | Intermediate | SAN certificates with certreq for HTTPS, LDAPS with LDAP signing/channel binding, SMB over QUIC on Windows Server 2025 | 180 min |
+| [win-lab-05-03-03-pki-outage-recovery](labs/win-lab-05-03-03-pki-outage-recovery/README.md) | Advanced | CA backup, then recover a layered outage: sub-CA on hold, expired CRL, broken AIA; PKI runbook | 180 min |
 
 ### References
 

@@ -1,0 +1,57 @@
+id: win-lab-02-03-03-gpo-troubleshooting
+title: Group Policy Troubleshooting - SYSVOL Version Mismatch, WMI and Status Filtering, Loopback and Slow Link
+track: windows-server
+module: 02-active-directory/03-group-policy
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - implement Group Policy (confirm on learn.microsoft.com)"
+  - "AZ-802: Monitor and troubleshoot Windows Server environments - troubleshoot on-premises AD, SYSVOL, event logs"
+  - "Legacy MCSA 70-742: Troubleshoot Group Policy application (retired 2021-01-31)"
+objectives:
+  - "az-802:1.4.a"
+  - "az-802:7.3.c"
+  - "az-802:7.3.e"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01 and DC02; 2022 also works"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01"
+  - "GPO design from win-lab-02-03-gpo-design-and-filtering (CORP-* GPOs, WMI filter, Kiosks OU)"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Five Group Policy faults injected at once: SYSVOL (DFSR) replication stopped on DC02 so GPC and GPT versions
+  diverge, a WMI filter that never matches Windows 11, a GPO with its user half disabled, an unintended loopback
+  Replace on all workstations and a slow-link threshold that skips processing - diagnosed with gpresult, RSoP,
+  Group Policy operational events and a GPC/GPT consistency script.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Desktop Experience (GPMC) - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC, PDC - 10.0.100.10"
+    config: scripts/Invoke-LabGpoFault.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC with SYSVOL replication stopped - 10.0.100.11"
+    config: scripts/Test-LabGpoConsistency.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    os: "Windows 11"
+    role: "Affected client in OU=Workstations - 10.0.100.50"
+    config: scripts/Get-LabGpoProcessingLog.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

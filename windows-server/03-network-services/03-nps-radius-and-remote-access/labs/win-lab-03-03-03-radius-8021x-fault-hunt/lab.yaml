@@ -1,0 +1,48 @@
+id: win-lab-03-03-03-radius-8021x-fault-hunt
+title: RADIUS and 802.1X Fault Hunt - Secrets, Source Address, Policy Conditions, Certificates and VLAN Attributes
+track: windows-server
+module: 03-network-services/03-nps-radius-and-remote-access
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: troubleshoot connectivity issues (network access failures) - NPS itself is not in AZ-802 (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement Network Policy Server; troubleshoot NPS"
+objectives:
+  - "az-802:7.2.a"
+scope: supplementary
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs (DC01 runs AD CS)"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Cisco IOSvL2 15.2 (CML reference platform image or own image; CML-Free substitutes IOL-L2) for RADIUS/AAA tests"
+  - "Optional: Catalyst 9000v or a physical Catalyst for reliable 802.1X port enforcement (own licence)"
+  - "Emulator or hypervisor: GNS3 2.2 (free), EVE-NG Community (free), CML 2.x, Hyper-V or VMware Workstation"
+summary: >-
+  Two NPS servers back SW1 for 802.1X and device administration. Six faults across switch, NPS and client (source
+  interface, wrong backup server address, secret mismatch on the secondary, renamed RADIUS client breaking a policy
+  condition, untrusted server certificate on the supplicant, wrong VLAN attribute) are diagnosed from RADIUS evidence.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, Enterprise Root CA, 10.0.100.10"}
+  - name: SRV-NPS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Primary NPS, 10.0.100.30"
+    config: scripts/Get-RadiusLabEvidence.ps1
+  - name: SRV-NPS02
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Secondary NPS (imported configuration), 10.0.100.32"
+    config: scripts/Copy-NpsLabConfiguration.ps1
+  - name: SW1
+    type: multilayer-switch
+    image: "Cisco IOSvL2 15.2"
+    role: "802.1X authenticator, SVIs 10/30/100, RADIUS client"
+    config: configs/final/SW1.cfg
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "802.1X supplicant (PEAP-MSCHAPv2)"}
+links:
+  - {a: "DC01:Ethernet", b: "SW1:GigabitEthernet0/1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-NPS01:Ethernet", b: "SW1:GigabitEthernet0/2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-NPS02:Ethernet", b: "SW1:GigabitEthernet0/3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "SW1:GigabitEthernet1/0", subnet: "10.0.10.0/24", note: "802.1X, dynamic VLAN 10, guest VLAN 30"}

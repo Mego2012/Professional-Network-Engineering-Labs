@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-03-04-firewall-gpo-ipsec` |
 | Track / Module | Windows Server — [03-04 Windows Firewall](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — GPO firewall baseline, one IPsec-protected application rule, logging |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x2; Windows 11 Enterprise evaluation (90-day, free) x2; any hypervisor — 4 VMs + 1 switch, details in section 3 |
 | Exam mapping | Modern: AZ-802 secure Windows Server (firewall, connection security) — confirm on learn.microsoft.com; Legacy: MCSA 70-740/70-741 firewall and IPsec objectives |
 | Scope | Modern — Windows Server 2022/2025, Windows 11 |
 | Validation status | Static review — scripts not executed |
@@ -37,6 +39,12 @@ refused.
 | CL02 | Standard workstation (not a member) | Windows 11 Enterprise | 1 |
 
 All are joined to `corp.example.com`. OUs: `OU=App Servers`, `OU=Workstations` under `DC=corp,DC=example,DC=com`.
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence, 2 VMs
+- Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images
 
 ## 4. Topology
 
@@ -193,3 +201,15 @@ TcpTestSucceeded : False
 - Group-based machine authorization depends on the computer's Kerberos ticket — membership changes need a ticket purge or reboot.
 
 > **ملاحظة:** قاعدة "Allow if secure" لا تُنشئ IPsec بنفسها؛ يجب وجود connection security rule على الطرفين حتى يتكوّن الـ SA.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (profile, merge setting, client IPsec rule, group membership).
+2. **GPOs (DC01).** `Remove-GPO -Name 'SEC-Firewall-AppServers'` and `Remove-GPO -Name 'SEC-Firewall-Workstations'` (removing a GPO also removes its links);
+   `Remove-ADGroup -Identity 'APP-Clients'` if no other lab uses it. Then on SRV-APP01, CL01 and CL02 run `gpupdate /force` and check
+   `Get-NetFirewallRule -PolicyStore RSOP` is empty of `Corp App`/`Lab Management` rules and `Get-NetIPsecRule -PolicyStore ActiveStore` shows no lab rules.
+3. **SRV-APP01.** Remove the 8443 binding (`Remove-WebBinding -Name 'Default Web Site' -Protocol http -Port 8443`) or revert checkpoint `pre-lab-03-04`.
+   Delete or archive `%systemroot%\system32\LogFiles\Firewall\pfirewall.log` if you enlarged it.
+4. **Checkpoints (fastest).** `Restore-VMCheckpoint -VMName <vm> -Name 'pre-lab-03-04' -Confirm:$false` for SRV-APP01, CL01 and CL02; clean DC01 with step 2.
+5. **Emulator project.** GNS3: delete the project in `python3 tools/gns3_launcher.py` or rebuild with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and delete the lab.

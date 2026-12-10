@@ -1,0 +1,57 @@
+id: win-lab-03-04-02-role-based-firewall-policy
+title: Role-Based Firewall Policy by GPO - Tiered Rules, Management Plane, Outbound Filtering and Logging
+track: windows-server
+module: 03-network-services/04-windows-firewall
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: manage Windows Firewall; OS security by Group Policy; manage event logs (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Windows Firewall with Advanced Security"
+objectives:
+  - "az-802:6.1.i"
+  - "az-802:6.1.e"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence, 2 VMs"
+  - "Cisco IOSv 15.9 (CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)"
+  - "Emulator: GNS3 2.2 (free), EVE-NG Community (free) or CML 2.x - 7 nodes exceed the CML-Free 5-node limit"
+summary: >-
+  Three layered GPOs (server baseline, file-server role, web-server role) enforce inbound default-deny, management only from
+  the MGMT subnet, SMB only from users and web servers, outbound default-deny on the web tier, and centralised dropped-packet
+  logging plus WFP audit events; R1 routes USERS, MGMT and SERVERS so rules can be scoped by subnet.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, GPO management, 10.0.100.10"
+    config: scripts/New-LabRoleFirewallGpo.ps1
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "File server role, 10.0.100.40"
+    config: scripts/Get-LabFirewallLogSummary.ps1
+  - {name: SRV-WEB01, type: server, image: "Windows Server 2022/2025", role: "IIS web server role, 10.0.100.80"}
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes VLAN 10, 99, 100"
+    config: configs/final/R1.cfg
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "User client, 10.0.10.50"
+    config: scripts/Test-LabRoleAccess.ps1
+  - {name: ADM01, type: workstation, image: "Windows 11 Enterprise", role: "Admin jump host, 10.0.99.10"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "SERVERS 10.0.100.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-WEB01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "CL01:Ethernet", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "ADM01:Ethernet", subnet: "10.0.99.0/24"}

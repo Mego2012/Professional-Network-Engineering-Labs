@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-02-02-ou-delegation-gmsa` |
 | Track / Module | Windows Server — [02-02 OUs, Users and Groups](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), forest from Lab 02-01, Hyper-V/VMware/VirtualBox or GNS3 Windows templates; not CML-Free compatible |
 | Exam mapping | AZ-802 — security principals, OUs, delegation, gMSA, Recycle Bin; legacy 70-742 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -279,3 +281,34 @@ Scripts: [New-LabOUStructure.ps1](scripts/New-LabOUStructure.ps1) ·
 - Enable the Recycle Bin on day one — it does nothing for objects deleted before it was enabled.
 
 > **ملاحظة:** في نموذج AGDLP لا تُمنح الصلاحيات للمستخدمين مباشرة أبداً؛ بل للمجموعة المحلية للمجال التي تضم مجموعات الأدوار العامة.
+
+## 14. Cleanup and Reset
+
+Labs 02-02-02 and 02-02-03 build on the OU tree, groups and users of this lab — clean up only when you are done
+with the module, or take a checkpoint of **all** DCs together first.
+
+**Option A — remove the objects (DC01, Domain Admin).** The Recycle Bin cannot be disabled once enabled; that is expected.
+
+```powershell
+# SRV01: gMSA and app pool
+Remove-WebAppPool -Name Intranet
+Uninstall-ADServiceAccount -Identity gmsaWeb
+# DC01
+Remove-ADServiceAccount -Identity gmsaWeb -Confirm:$false
+Remove-ADGroupMember 'Domain Admins' -Members ffischer -Confirm:$false -ErrorAction SilentlyContinue
+# Move SRV01/MGMT01 back to CN=Computers, undo redircmp/redirusr if -RedirectDefaults was used
+Get-ADComputer -SearchBase 'OU=Corp,DC=corp,DC=example,DC=com' -Filter * | Move-ADObject -TargetPath 'CN=Computers,DC=corp,DC=example,DC=com'
+redircmp 'CN=Computers,DC=corp,DC=example,DC=com'
+redirusr 'CN=Users,DC=corp,DC=example,DC=com'
+# Delete the OU trees (removes users, groups and the delegated ACEs with them)
+foreach ($ou in 'OU=Corp,DC=corp,DC=example,DC=com', 'OU=Admin,DC=corp,DC=example,DC=com') {
+    Get-ADOrganizationalUnit -SearchBase $ou -Filter * | Set-ADObject -ProtectedFromAccidentalDeletion $false
+    Remove-ADOrganizationalUnit -Identity $ou -Recursive -Confirm:$false -WhatIf
+}
+```
+
+Remove `-WhatIf` from the last command after checking the output. Deleted objects stay in the Recycle Bin for the
+deleted-object lifetime (180 days by default).
+
+**Option B — revert checkpoints** of DC01, DC02, SRV01 and MGMT01 taken before Task 1 — always all DCs together.
+In GNS3 delete the project.

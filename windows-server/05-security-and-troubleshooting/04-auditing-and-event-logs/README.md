@@ -290,9 +290,11 @@ Grant the NETWORK SERVICE account read access to the Security log, normally by a
 
 ## Labs
 
-| Lab | Title | Difficulty | Time |
+| Lab | Level | Purpose | Time |
 |---|---|---|---|
-| [win-lab-05-04-advanced-audit-and-wef](labs/win-lab-05-04-advanced-audit-and-wef/README.md) | Advanced audit policy, lockout investigation and Windows Event Forwarding | Intermediate | 120 min |
+| [win-lab-05-04-advanced-audit-and-wef](labs/win-lab-05-04-advanced-audit-and-wef/README.md) | Fundamentals | Advanced audit policy by GPO, lockout and group-change investigation, source-initiated Windows Event Forwarding | 120 min |
+| [win-lab-05-04-02-perfmon-dcs-and-powershell-logging](labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) | Intermediate | PerfMon baseline, data collector set alert forwarded as an event, System Insights, PowerShell logging and log sizing | 150 min |
+| [win-lab-05-04-03-incident-timeline-investigation](labs/win-lab-05-04-03-incident-timeline-investigation/README.md) | Advanced | Reconstruct a replayed intrusion and its CPU incident from local and forwarded events; contain and report | 180 min |
 
 Reusable tooling: [Get-AcademyEventLogSummary.ps1](../../scripts/Get-AcademyEventLogSummary.ps1) in the [scripts library](../../scripts/README.md).
 

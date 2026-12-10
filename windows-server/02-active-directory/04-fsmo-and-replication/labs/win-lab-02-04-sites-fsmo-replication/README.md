@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-02-04-sites-fsmo-replication` |
 | Track / Module | Windows Server — [02-04 FSMO and Replication](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), forest from Lab 02-01, two private vSwitches (Hyper-V/VMware/VirtualBox or GNS3); not CML-Free compatible |
 | Exam mapping | AZ-802 — FSMO roles, multi-site AD DS, replication troubleshooting; legacy 70-742 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -264,3 +266,27 @@ healthy. Scripts:
 - Never restore DCs from snapshots on platforms without VM-GenerationID (USN rollback).
 
 > **ملاحظة:** نقل الدور (Transfer) آمن والخادم متصل، أما الاستيلاء (Seize) فيُستخدم فقط عند فقدان الخادم نهائياً، ولا يجوز إعادة الخادم القديم بعده.
+
+## 14. Cleanup and Reset
+
+Labs 02-04-02 and 02-04-03 extend this topology (site HQ, site BR1, RTR01, BR1-DC01). Clean up only when the
+module is finished, or take a checkpoint of **all** DCs together.
+
+**Demote and remove the branch (keeps the HQ forest):**
+
+```powershell
+# BR1-DC01
+Uninstall-ADDSDomainController -LocalAdministratorPassword (Read-Host -AsSecureString 'Local admin password') -WhatIf
+Uninstall-ADDSDomainController -LocalAdministratorPassword (Read-Host -AsSecureString 'Local admin password')
+# DC01 - put the roles back on DC01 (transfer, DC02 must be online) and remove site objects
+Move-ADDirectoryServerOperationMasterRole -Identity DC01 -OperationMasterRole 0,1,2,3,4 -Confirm:$false
+Remove-ADReplicationSiteLink HQ-BR1 -Confirm:$false
+Remove-ADReplicationSubnet '10.1.100.0/24' -Confirm:$false
+Remove-ADReplicationSite BR1 -Confirm:$false
+```
+
+If DC02's roles were seized in Task 5, DC02 must be rebuilt (see [Lab 02-01-03](../../../01-adds-deployment/labs/win-lab-02-01-03-dc-failure-metadata-cleanup/README.md)),
+not simply restarted. Revert the PDC time configuration with `w32tm /config /syncfromflags:domhier /update` on any
+DC that is no longer PDC. Remove the firewall rule from Fault A if still present. Shut down RTR01 and restore the
+host NAT as gateway 10.0.100.1. Alternatively revert **all** DCs together to the checkpoint taken before Task 1.
+In GNS3 delete the project.

@@ -1,0 +1,53 @@
+id: win-lab-03-03-02-rras-ikev2-sstp-vpn-nps
+title: Remote Access VPN with RRAS (IKEv2 and SSTP), NPS Policies and Certificates
+track: windows-server
+module: 03-network-services/03-nps-radius-and-remote-access
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Not in AZ-802 (RRAS/NPS were AZ-800 4.3, retired 2026-09-30) - supplementary enterprise skill"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement VPN and NPS"
+scope: supplementary
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs (DC01 runs AD CS)"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Cisco IOSv 15.9 (CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)"
+  - "Emulator or hypervisor: GNS3 2.2 (free), EVE-NG Community (free), CML 2.x, Hyper-V or VMware Workstation"
+summary: >-
+  SRV-VPN01 (RRAS) terminates IKEv2 and SSTP user tunnels on 203.0.113.10, authenticates them against SRV-NPS01 over
+  RADIUS with PEAP-MSCHAPv2, and NPS network policies differentiate staff and contractors (time of day, idle timeout,
+  IP filters). R1 is the Internet edge that only admits VPN protocols.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, Enterprise Root CA CORP-ROOT-CA, CRL on HTTP, 10.0.100.10"}
+  - name: SRV-NPS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "NPS RADIUS server, 10.0.100.30"
+    config: scripts/Add-LabVpnRadiusClient.ps1
+  - name: SRV-VPN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "RRAS VPN server, Internal 10.0.100.31, External 203.0.113.10"
+    config: scripts/Install-LabVpnServer.ps1
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Simulated Internet edge, ACL TO-VPN-SERVER"
+    config: configs/final/R1.cfg
+  - name: CL-REMOTE
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain-joined laptop at home, 198.51.100.50"
+    config: scripts/Add-LabVpnClientProfile.ps1
+  - {name: LAB-INT, type: switch, image: "Hyper-V private virtual switch", role: "Internal 10.0.100.0/24"}
+  - {name: LAB-DMZ, type: switch, image: "Hyper-V private virtual switch", role: "DMZ 203.0.113.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-INT:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-NPS01:Ethernet", b: "LAB-INT:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-VPN01:Internal", b: "LAB-INT:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-VPN01:External", b: "LAB-DMZ:port1", subnet: "203.0.113.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-DMZ:port2", subnet: "203.0.113.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "CL-REMOTE:Ethernet", subnet: "198.51.100.0/24"}

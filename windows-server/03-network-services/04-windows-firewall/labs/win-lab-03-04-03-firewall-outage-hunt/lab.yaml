@@ -1,0 +1,53 @@
+id: win-lab-03-04-03-firewall-outage-hunt
+title: Windows Firewall Outage Hunt - Network Profiles, Rule Scope, Block Precedence, IPsec Requirements and Outbound Filtering
+track: windows-server
+module: 03-network-services/04-windows-firewall
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: manage Windows Firewall; manage connection security rules; troubleshoot connectivity issues (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Windows Firewall with Advanced Security, connection security rules"
+objectives:
+  - "az-802:6.1.i"
+  - "az-802:7.2.a"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Emulator or hypervisor: GNS3 2.2 (free), EVE-NG Community (free), CML 2.x (5 nodes, fits CML-Free), Hyper-V or VMware Workstation"
+summary: >-
+  An intranet web application on SRV-WEB01 (TCP 8080) and a file share on SRV-FS01 stop working after a hardening change.
+  Six independent faults (wrong network profile from a bad DNS server, mis-scoped allow rule, block rule from a hardening
+  GPO, connection security rule requiring IPsec without a peer rule, outbound default block, disabled logging) are
+  diagnosed from the effective policy, firewall log, WFP audit events and IPsec security associations.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, GPO management, 10.0.100.10"
+    config: scripts/Initialize-FirewallHuntBaseline.ps1
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "File server, share AppData, 10.0.100.40"
+    config: scripts/Initialize-FirewallHuntBaseline.ps1
+  - name: SRV-WEB01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "IIS intranet site on TCP 8080, 10.0.100.80"
+    config: scripts/Initialize-FirewallHuntBaseline.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client, 10.0.100.50"
+    config: scripts/Get-FirewallHuntDiagnostics.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-WEB01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

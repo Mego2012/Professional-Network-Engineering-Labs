@@ -1,0 +1,60 @@
+id: win-lab-02-03-02-baseline-preferences-targeting
+title: Security Baseline Import, Group Policy Preferences and Item-Level Targeting
+track: windows-server
+module: 02-active-directory/03-group-policy
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - implement Group Policy and Group Policy preferences (confirm on learn.microsoft.com)"
+  - "AZ-802: Secure Windows Server infrastructure - implement operating system security by using Group Policies"
+  - "Legacy MCSA 70-742: Configure Group Policy preferences (retired 2021-01-31)"
+objectives:
+  - "az-802:1.4.a"
+  - "az-802:1.4.b"
+  - "az-802:6.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02 and SRV01; 2022 also works"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01"
+  - "Microsoft Security Compliance Toolkit baselines for Windows Server 2025 and Windows 11 (free download from Microsoft)"
+  - "Central Store, OU tree and groups from win-lab-02-03 and win-lab-02-02"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Import the Microsoft security baselines as GPOs with a documented exceptions GPO, then deliver drive maps,
+  a registry setting and local-administrator membership with Group Policy Preferences using item-level targeting
+  instead of extra GPOs, and verify the result with RSoP reports and a preference/targeting inventory script.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Desktop Experience (GPMC) - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC, GPO authoring - 10.0.100.10"
+    config: scripts/Import-LabSecurityBaseline.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC - 10.0.100.11"
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, domain member, File Server role"
+    os: "Windows Server 2025"
+    role: "File server with shares Finance, Sales, Public - 10.0.100.20"
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    os: "Windows 11"
+    role: "Client in OU=Workstations - 10.0.100.50"
+    config: scripts/Get-LabGppInventory.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

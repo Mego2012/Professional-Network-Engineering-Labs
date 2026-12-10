@@ -291,9 +291,11 @@ A delegated Managed Service Account, introduced with Windows Server 2025: it can
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-02-02-ou-delegation-gmsa](labs/win-lab-02-02-ou-delegation-gmsa/README.md) | Build the Corp OU tree, bulk-import users from CSV, AGDLP groups, HelpDesk password-reset delegation, a gMSA for a web server, and Recycle Bin recovery |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-02-02-ou-delegation-gmsa](labs/win-lab-02-02-ou-delegation-gmsa/README.md) | 1 Fundamentals | Build the Corp OU tree, bulk-import users from CSV, AGDLP groups, HelpDesk password-reset delegation, a gMSA for a web server, and Recycle Bin recovery |
+| [win-lab-02-02-02-identity-lifecycle-automation](labs/win-lab-02-02-02-identity-lifecycle-automation/README.md) | 2 Intermediate | Joiner/mover/leaver reconciliation from an HR CSV feed with AGDLP role groups, contractor expiry, change log and stale-account hygiene |
+| [win-lab-02-02-03-privileged-access-audit](labs/win-lab-02-02-03-privileged-access-audit/README.md) | 3 Advanced | Privileged access audit: excessive delegation, operator groups, orphaned adminCount (AdminSDHolder), fine-grained password policy targeting/precedence and Protected Users side effects |
 
 Previous: [Module 02-01](../01-adds-deployment/README.md) · Next: [Module 02-03 — Group Policy](../03-group-policy/README.md).
 

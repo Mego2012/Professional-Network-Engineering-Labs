@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-03-03-nps-8021x-radius` |
 | Track / Module | Windows Server — [03-03 NPS, RADIUS and Remote Access](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — first NPS deployment: RADIUS client, 802.1X policies, device administration |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | Hyper-V / VMware Workstation for Windows VMs; Cisco switch as physical Catalyst, or Catalyst 9000v / IOSvL2 in EVE-NG or GNS3 bridged to the hypervisor |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x2 with AD CS; Windows 11 Enterprise evaluation (90-day, free); Cisco Catalyst 9000v 17.x or physical Catalyst (own licence) — IOSvL2 only for CLI practice; VPCS (free) — details in section 3 |
 | Exam mapping | Modern: AZ-802 networking (NPS, remote access) — confirm on learn.microsoft.com; Legacy: MCSA 70-741 "Implement NPS" |
 | Scope | Modern — Windows Server 2022/2025, Cisco IOS 15.2 / IOS-XE 17.x |
 | Validation status | Static review — scripts and switch config checked by repository linters, not executed |
@@ -44,6 +46,14 @@ SRV-NPS01 enrolled for a *RAS and IAS Server* template certificate
 (Server Authentication EKU, subject `srv-nps01.corp.example.com`).
 IOSvL2 implements the 802.1X CLI but its data-plane enforcement is incomplete —
 use a physical switch or Cat9000v for reliable results.
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs (DC01 also runs AD CS)
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence
+- Cisco Catalyst 9000v 17.x (own licensed image or CML) or a physical Catalyst 9200/3650/3560-CX; CML-Free substitutes IOL-L2 (802.1X data plane limited)
+- VPCS (free, built into GNS3) as the guest device; CML uses an Alpine Linux node
+- Hypervisor for the Windows VMs (Hyper-V, VMware Workstation) bridged to EVE-NG, GNS3 or CML
 
 ## 4. Topology
 
@@ -245,3 +255,18 @@ TimeCreated          EventId Result  User                       Client Policy   
 - Keep a local emergency account and `local` fallback in the method list so a RADIUS outage does not lock out administrators.
 
 > **ملاحظة:** السمة Tunnel-Pvt-Group-ID وحدها لا تكفي؛ يجب إرسال Tunnel-Type وTunnel-Medium-Type أيضاً، وتفعيل `aaa authorization network` على المحوّل.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (shared secret, `aaa authorization network`, policy order, AD registration).
+2. **Windows VMs.** Revert checkpoint `pre-lab-03-03` on SRV-NPS01 and CL01 (`Restore-VMCheckpoint -VMName <vm> -Name 'pre-lab-03-03' -Confirm:$false`).
+   Without checkpoints: on SRV-NPS01 back up with `Export-NpsConfiguration -Path C:\NPS\before-reset.xml`, delete the three network policies in the
+   NPS console, run `Remove-NpsRadiusClient -Name SW1`, and `netsh ras delete registeredserver domain=corp.example.com server=SRV-NPS01`;
+   on DC01 delete the groups `NPS-Wired-Access` and `NPS-Network-Admins` if no other lab uses them.
+   On CL01 remove the wired profile (`netsh lan delete profilename="<profile>"`) and stop the dot3svc service if it was not running before.
+3. **Switch.** `write erase` and `reload` on SW1 (answer *no* to save); on a physical switch also `delete flash:vlan.dat`.
+   Remove the RADIUS key from your password manager entry for the lab.
+4. **Emulator project.** GNS3: delete the project in `python3 tools/gns3_launcher.py` or rebuild with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML/EVE-NG: stop, wipe and delete the lab.
+
+> Lab 03-03-03 starts from this lab's final state; keep it if you continue immediately.

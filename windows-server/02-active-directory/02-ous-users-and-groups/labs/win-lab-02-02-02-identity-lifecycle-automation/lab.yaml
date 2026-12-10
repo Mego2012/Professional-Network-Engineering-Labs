@@ -1,0 +1,51 @@
+id: win-lab-02-02-02-identity-lifecycle-automation
+title: Joiner/Mover/Leaver Automation from an HR Feed with AGDLP and Stale-Account Hygiene
+track: windows-server
+module: 02-active-directory/02-ous-users-and-groups
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - create and manage AD DS users and groups (confirm on learn.microsoft.com)"
+  - "AZ-802: Secure Windows Server infrastructure - configure security options for user accounts"
+  - "Legacy MCSA 70-742: Create and manage AD users and groups; automate account management (retired 2021-01-31)"
+objectives:
+  - "az-802:1.3.a"
+  - "az-802:6.2.f"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02 and MGMT01; 2022 also works"
+  - "OU tree, AGDLP groups and users from win-lab-02-02-ou-delegation-gmsa"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Reconcile an HR CSV feed with Active Directory: create joiners (with manager, role group and contractor expiry),
+  move movers between department OUs and role groups, and process leavers (disable, scramble password, strip and
+  record groups, move to a Disabled OU); then report and remediate stale, never-used and non-expiring accounts.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC of corp.example.com from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC - 10.0.100.10"
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC - 10.0.100.11"
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience with RSAT AD tools"
+    os: "Windows Server 2025"
+    role: "Automation host - 10.0.100.40"
+    config: scripts/Invoke-LabIdentityLifecycle.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

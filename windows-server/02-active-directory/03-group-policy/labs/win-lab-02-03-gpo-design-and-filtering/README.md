@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-02-03-gpo-design-and-filtering` |
 | Track / Module | Windows Server — [02-03 Group Policy](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), Windows 11 Enterprise evaluation (90 days), ADMX package (free); not CML-Free compatible |
 | Exam mapping | AZ-802 — create and manage GPOs; legacy 70-742 — create and manage Group Policy |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -274,3 +276,27 @@ Block Inheritance on `OU=Admin`; dated backup with link inventory. Scripts:
 - GPO backups don't include links: export them every time.
 
 > **ملاحظة:** عند تطبيق التصفية الأمنية لا تحذف Authenticated Users بالكامل؛ أزل صلاحية Apply فقط واترك Read، وإلا لن تُطبق إعدادات المستخدم بسبب تحديث MS16-072.
+
+## 14. Cleanup and Reset
+
+Labs 02-03-02 and 02-03-03 reuse the Central Store and CL01; keep them, remove only the lab GPOs if you continue.
+
+**Option A — remove the lab GPOs (DC01).** Back up first so the design can be restored with `Import-GPO`/`Restore-GPO`.
+
+```powershell
+.\Backup-LabGpo.ps1 -Path C:\GPOBackups
+$gpos = 'CORP-C-Baseline', 'CORP-U-Finance-Desktop', 'CORP-C-Win11-Workstations', 'CORP-C-Kiosk-Loopback'
+foreach ($g in $gpos) { Remove-GPO -Name $g -WhatIf }
+foreach ($g in $gpos) { Remove-GPO -Name $g }            # also removes every link to the GPO
+# WMI filter object (no GroupPolicy cmdlet exists for WMI filters)
+Get-ADObject -SearchBase 'CN=SOM,CN=WMIPolicy,CN=System,DC=corp,DC=example,DC=com' -LDAPFilter '(msWMI-Name=Windows 11 workstations)' |
+    Remove-ADObject -Confirm:$false
+# Move CL01 back from OU=Kiosks if it was moved there
+Get-ADComputer CL01 | Move-ADObject -TargetPath 'OU=Workstations,OU=Computers,OU=Corp,DC=corp,DC=example,DC=com'
+```
+
+On CL01 run `gpupdate /force` and restart; settings applied as policy (registry *Policies* keys) are removed,
+while preference items without *Remove this item when it is no longer applied* stay ("tattooed") and must be
+deleted by hand, e.g. `Remove-Item HKCU:\Software\Corp`. Keep the Central Store (`\\corp.example.com\SYSVOL\corp.example.com\Policies\PolicyDefinitions`).
+
+**Option B — revert checkpoints** of DC01, DC02 and CL01 taken before Task 1 (all DCs together). In GNS3 delete the project.

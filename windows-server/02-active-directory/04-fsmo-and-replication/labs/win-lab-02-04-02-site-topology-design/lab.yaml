@@ -1,0 +1,74 @@
+id: win-lab-02-04-02-site-topology-design
+title: Hub-and-Spoke Site Topology - Link Costs, Schedules, Change Notification, Bridgeheads and KCC
+track: windows-server
+module: 02-active-directory/04-fsmo-and-replication
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - configure and manage AD DS sites and replication (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Configure sites, site links, bridgehead servers and replication (retired 2021-01-31)"
+objectives:
+  - "az-802:1.1.a"
+  - "az-802:1.2.b"
+  - "az-802:1.2.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02, BR1-DC01, BR2-DC01 and RTR01"
+  - "Two-site topology from win-lab-02-04-sites-fsmo-replication (HQ, BR1, RTR01)"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free) with three isolated segments; or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images (8 nodes)"
+summary: >-
+  Extend corp.example.com to a hub-and-spoke design with sites HQ, BR1 and BR2: site links with costs and a backup
+  spoke-to-spoke link, a business-hours replication schedule, change notification on the fast link, preferred
+  bridgeheads, Bridge-all-site-links disabled, and verification of the KCC/ISTG-generated connection objects.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "HQ DC, preferred bridgehead - 10.0.100.10"
+    config: scripts/Set-LabSiteTopologyDesign.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC"
+    os: "Windows Server 2025"
+    role: "HQ DC - 10.0.100.11"
+  - name: BR1-DC01
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-04"
+    os: "Windows Server 2025"
+    role: "BR1 DC/DNS/GC - 10.1.100.10"
+  - name: BR2-DC01
+    type: server
+    image: "Windows Server 2025 Server Core"
+    os: "Windows Server 2025"
+    role: "BR2 writable DC/DNS/GC - 10.2.100.11"
+    config: scripts/Get-LabReplicationTopology.ps1
+  - name: RTR01
+    type: server
+    image: "Windows Server 2025 Server Core with three NICs and IP forwarding"
+    os: "Windows Server 2025"
+    role: "Router HQ 10.0.100.1 / BR1 10.1.100.1 / BR2 10.2.100.1"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (HQ segment)"
+    role: "HQ 10.0.100.0/24"
+  - name: BR1-SW
+    type: switch
+    image: "Hyper-V private virtual switch (BR1 segment)"
+    role: "BR1 10.1.100.0/24"
+  - name: BR2-SW
+    type: switch
+    image: "Hyper-V private virtual switch (BR2 segment)"
+    role: "BR2 10.2.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:HQ", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:BR1", b: "BR1-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "BR1-DC01:Ethernet", b: "BR1-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "RTR01:BR2", b: "BR2-SW:port1", subnet: "10.2.100.0/24"}
+  - {a: "BR2-DC01:Ethernet", b: "BR2-SW:port2", subnet: "10.2.100.0/24"}
