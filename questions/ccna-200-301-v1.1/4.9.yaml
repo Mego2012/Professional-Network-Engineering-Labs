@@ -1,0 +1,293 @@
+certification: ccna-200-301-v1.1
+topic: "4.9"
+questions:
+  - id: ccna-200-301-v1.1-4.9-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport protocol and well-known port does TFTP use?"
+    choices:
+      - {id: A, text: "UDP 21", explanation: "Incorrect. FTP does not use UDP."}
+      - {id: B, text: "TCP 21", explanation: "Incorrect. TCP 21 is the FTP control connection."}
+      - {id: C, text: "TCP 69", explanation: "Incorrect. TFTP does not use TCP."}
+      - {id: D, text: "UDP 69", explanation: "Correct. TFTP requests are sent to UDP port 69."}
+    answer: [D]
+    explanation: "TFTP (RFC 1350) is a minimal protocol over UDP 69 with its own acknowledgments and retransmissions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0002
+    difficulty: easy
+    type: single
+    question: "Which TCP port does FTP use for its control connection?"
+    choices:
+      - {id: A, text: "69", explanation: "Incorrect. UDP 69 is TFTP."}
+      - {id: B, text: "22", explanation: "Incorrect. TCP 22 is SSH (and SFTP/SCP)."}
+      - {id: C, text: "20", explanation: "Incorrect. TCP 20 is the data port in active mode."}
+      - {id: D, text: "21", explanation: "Correct. Commands and replies use TCP 21."}
+    answer: [D]
+    explanation: "FTP (RFC 959) uses two connections: a control connection on TCP 21 and separate data connections for listings and file transfers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0003
+    difficulty: easy
+    type: multiple
+    question: "Which TWO capabilities does FTP provide that TFTP does not? (Choose two.)"
+    choices:
+      - {id: A, text: "Directory listing and navigation on the server", explanation: "Correct. TFTP can only read or write a named file."}
+      - {id: B, text: "Use of UDP for faster transfers", explanation: "Incorrect. FTP uses TCP."}
+      - {id: C, text: "Multicast delivery to many clients at once", explanation: "Incorrect. Neither protocol is used for multicast file distribution in CCNA scope."}
+      - {id: D, text: "Encryption of file contents", explanation: "Incorrect. Plain FTP does not encrypt data."}
+      - {id: E, text: "User authentication with a username and password", explanation: "Correct. TFTP has no authentication."}
+    answer: [A, E]
+    explanation: "TFTP is deliberately simple: no login, no listing, read/write requests only. FTP adds authentication, directory operations and TCP reliability, but still sends credentials in clear text."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0004
+    difficulty: medium
+    type: true-false
+    question: "True or false: TFTP is a secure choice for transferring device configurations across an untrusted network because it uses UDP acknowledgments."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Acknowledgments provide reliability, not security."}
+      - {id: B, text: "False", explanation: "Correct. TFTP has no authentication or encryption; configurations travel in clear text."}
+    answer: [B]
+    explanation: "TFTP should only be used on trusted, isolated management networks. Use SCP or SFTP (over SSH) when confidentiality and authentication are needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0005
+    difficulty: medium
+    type: single
+    question: "An engineer needs to back up R1's running configuration to TFTP server 10.50.0.20. Which command is used?"
+    choices:
+      - {id: A, text: "write tftp 10.50.0.20", explanation: "Incorrect. This is not a valid IOS command."}
+      - {id: B, text: "copy running-config tftp:", explanation: "Correct. IOS then prompts for the server address and file name."}
+      - {id: C, text: "copy tftp: running-config", explanation: "Incorrect. This copies a file from the server into the running configuration."}
+      - {id: D, text: "backup running-config 10.50.0.20", explanation: "Incorrect. This is not a valid IOS command."}
+    answer: [B]
+    explanation: "In 'copy <source> <destination>', the first argument is the source. Use 'copy running-config tftp:' (or a URL such as tftp://10.50.0.20/R1-confg)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0006
+    difficulty: medium
+    type: single
+    question: "What is the effect of 'copy tftp: running-config'?"
+    choices:
+      - {id: A, text: "The downloaded commands are merged into the current running configuration", explanation: "Correct. Existing commands that are not overwritten remain."}
+      - {id: B, text: "The running configuration is completely replaced by the file", explanation: "Incorrect. Copying into running-config merges; replacement needs 'configure replace'."}
+      - {id: C, text: "The running configuration is uploaded to the server", explanation: "Incorrect. The direction is from the server to the device."}
+      - {id: D, text: "The file is saved to NVRAM as the startup configuration", explanation: "Incorrect. That would be 'copy tftp: startup-config'."}
+    answer: [A]
+    explanation: "Copying into the running configuration behaves like typing the commands: it merges. To replace the configuration atomically, use 'configure replace'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0007
+    difficulty: medium
+    type: config-task
+    question: "Upgrade preparation: copy the image file c8000v-universalk9.17.09.04a.SPA.bin from TFTP server 10.50.0.20 to bootflash on R1, verify its integrity, and configure R1 to boot from it. Source TFTP traffic from Loopback0."
+    model_answer: |
+      configure terminal
+       ip tftp source-interface Loopback0
+      end
+      dir bootflash:
+      copy tftp://10.50.0.20/c8000v-universalk9.17.09.04a.SPA.bin bootflash:
+      verify /md5 bootflash:c8000v-universalk9.17.09.04a.SPA.bin
+      configure terminal
+       boot system bootflash:c8000v-universalk9.17.09.04a.SPA.bin
+      end
+      copy running-config startup-config
+      show boot
+    explanation: "Set the TFTP source interface so server ACLs match, copy the image, verify its hash against the value published by the vendor, then set the boot variable and save. Check free space with 'dir bootflash:' first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0008
+    difficulty: hard
+    type: calculation
+    question: "A TFTP client downloads a 1,000,000-byte file using the default block size. How many DATA packets does the server send (ignoring retransmissions)?"
+    choices:
+      - {id: A, text: "1954", explanation: "Correct. 1,000,000 / 512 = 1953 full blocks plus one final 64-byte block."}
+      - {id: B, text: "1953", explanation: "Incorrect. The remaining 64 bytes still need a final DATA packet."}
+      - {id: C, text: "1000", explanation: "Incorrect. That would be 1000-byte blocks."}
+      - {id: D, text: "977", explanation: "Incorrect. That would be about 1024-byte blocks."}
+    answer: [A]
+    explanation: "TFTP sends 512-byte blocks by default; a block shorter than 512 bytes signals the end of the file. 1953 x 512 = 999,936 bytes, leaving 64 bytes for block 1954."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0009
+    difficulty: hard
+    type: single
+    question: "Why is TFTP slow on high-latency links compared with FTP?"
+    choices:
+      - {id: A, text: "TFTP encrypts each block", explanation: "Incorrect. TFTP has no encryption."}
+      - {id: B, text: "TFTP transfers files in ASCII mode only", explanation: "Incorrect. TFTP supports octet (binary) mode."}
+      - {id: C, text: "TFTP opens a new TCP connection for each block", explanation: "Incorrect. TFTP uses UDP."}
+      - {id: D, text: "TFTP uses lock-step transfer: each data block must be acknowledged before the next is sent", explanation: "Correct. Throughput is limited to one block per round trip."}
+    answer: [D]
+    explanation: "With a 512-byte block and a 100 ms round-trip time, TFTP moves only about 5 KB per second. FTP uses TCP windows, allowing many segments in flight."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0010
+    difficulty: medium
+    type: single
+    question: "In active-mode FTP, which side opens the data connection?"
+    choices:
+      - {id: A, text: "The client, to a server port announced in the PASV reply", explanation: "Incorrect. That describes passive mode."}
+      - {id: B, text: "Neither; FTP uses only one connection", explanation: "Incorrect. FTP uses separate control and data connections."}
+      - {id: C, text: "The client, to server port 21", explanation: "Incorrect. Port 21 is the control connection."}
+      - {id: D, text: "The server, from TCP port 20 to a port the client announced with the PORT command", explanation: "Correct. Firewalls and NAT often block this inbound connection."}
+    answer: [D]
+    explanation: "Active mode: server connects back to the client. Passive mode: the client opens the data connection to a port provided by the server, which works better through client-side NAT and firewalls."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which TWO protocols can securely transfer files to and from Cisco devices? (Choose two.)"
+    choices:
+      - {id: A, text: "TFTP", explanation: "Incorrect. No authentication or encryption."}
+      - {id: B, text: "SFTP", explanation: "Correct. SSH File Transfer Protocol runs over SSH."}
+      - {id: C, text: "Telnet", explanation: "Incorrect. Telnet is not a file transfer protocol and is insecure."}
+      - {id: D, text: "FTP", explanation: "Incorrect. Credentials and data are in clear text."}
+      - {id: E, text: "SCP", explanation: "Correct. Secure Copy runs over SSH."}
+    answer: [B, E]
+    explanation: "SCP and SFTP use the SSH transport for authentication and encryption. On IOS, 'ip scp server enable' lets clients copy files to the device with SCP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0012
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 so that 'copy' commands to and from FTP server 10.50.0.30 use the username 'backup' (with secret value CHANGE_ME_LAB_ONLY) without putting credentials in the URL, then back up the startup configuration."
+    model_answer: |
+      configure terminal
+       ip ftp username backup
+       ip ftp password CHANGE_ME_LAB_ONLY
+      end
+      copy startup-config ftp://10.50.0.30/R1-startup.cfg
+    explanation: "'ip ftp username' and 'ip ftp password' supply default FTP credentials for copy operations. Remember that FTP still sends these in clear text; prefer SCP/SFTP on untrusted networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0013
+    difficulty: easy
+    type: single
+    question: "Which is a typical use of TFTP in enterprise networks?"
+    choices:
+      - {id: A, text: "Browsing a server's file system", explanation: "Incorrect. TFTP cannot list directories."}
+      - {id: B, text: "Streaming video to users", explanation: "Incorrect. TFTP is not a streaming protocol."}
+      - {id: C, text: "Transferring confidential HR documents to the Internet", explanation: "Incorrect. TFTP offers no security."}
+      - {id: D, text: "Loading configurations or firmware onto devices such as IP phones and network devices during provisioning", explanation: "Correct. Its simplicity fits boot loaders and embedded clients."}
+    answer: [D]
+    explanation: "TFTP's small code size makes it common in ROMMON, PXE boot, and IP phone provisioning, usually on trusted internal networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0014
+    difficulty: medium
+    type: troubleshooting
+    question: "'copy running-config tftp://10.50.0.20/R1.cfg' fails with a timeout. The server is reachable by ping, and an ACL on the server-side router is shown. What is the cause?"
+    exhibit: |
+      R5# show access-lists TO-SERVERS
+      Extended IP access list TO-SERVERS
+          10 permit tcp any host 10.50.0.20 eq 22 (31 matches)
+          20 permit icmp any host 10.50.0.20 (12 matches)
+          30 deny ip any any (48 matches)
+    choices:
+      - {id: A, text: "The ACL permits only TCP to the server and denies UDP 69", explanation: "Correct. TFTP needs UDP 69 (and the follow-on UDP ports)."}
+      - {id: B, text: "TFTP needs a username", explanation: "Incorrect. TFTP has no authentication."}
+      - {id: C, text: "The file name is too long", explanation: "Incorrect. A long name would produce an error, not a timeout."}
+      - {id: D, text: "TFTP requires TCP 21", explanation: "Incorrect. That is FTP."}
+    answer: [A]
+    explanation: "TFTP runs over UDP. The initial request goes to UDP 69, and the transfer continues between ephemeral UDP ports, so stateful filtering or broad UDP permits between the device and server are needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0015
+    difficulty: medium
+    type: single
+    question: "Which command shows the files and free space in a router's flash before an image is copied to it?"
+    choices:
+      - {id: A, text: "copy flash: null:", explanation: "Incorrect. This is not used to view free space."}
+      - {id: B, text: "show ip interface brief", explanation: "Incorrect. This shows interfaces."}
+      - {id: C, text: "show running-config", explanation: "Incorrect. The configuration does not show storage."}
+      - {id: D, text: "dir flash:", explanation: "Correct. Lists files and the bytes available."}
+    answer: [D]
+    explanation: "Always verify there is enough free space before copying an image. On many IOS XE platforms the file system is bootflash:."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: after a TFTP transfer completes, the file is guaranteed to be identical to the original because UDP checksums protect it."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. UDP checksums detect only some corruption per packet and do not prove that the whole file is the expected file."}
+      - {id: B, text: "False", explanation: "Correct. Verify images with a hash (for example 'verify /md5' or '/sha512') against the vendor value."}
+    answer: [B]
+    explanation: "A hash check confirms both integrity and that the expected image was transferred. It is a standard step before reloading with a new image."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0017
+    difficulty: hard
+    type: scenario
+    question: "A team must collect configuration backups from 300 routers across a WAN that includes Internet VPN segments. Credentials and configurations must not be exposed in transit. Which method is the best fit?"
+    choices:
+      - {id: A, text: "FTP in passive mode", explanation: "Incorrect. Passive mode fixes firewall problems but not the lack of encryption."}
+      - {id: B, text: "Telnet sessions with screen captures", explanation: "Incorrect. Telnet is unencrypted and not scalable."}
+      - {id: C, text: "SCP or SFTP from each device (or pulled by an automation server) over SSH", explanation: "Correct. Encrypted and authenticated."}
+      - {id: D, text: "TFTP, because it is simpler and uses fewer resources", explanation: "Incorrect. Configurations would travel in clear text with no authentication."}
+    answer: [C]
+    explanation: "Configurations often contain sensitive data such as hashes and keys. Use SSH-based transfers, ideally automated, and store backups securely."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0018
+    difficulty: medium
+    type: single
+    question: "What does the TFTP server send after it receives a write request (WRQ) for a new file?"
+    choices:
+      - {id: A, text: "DATA block 1", explanation: "Incorrect. In a write, the client sends data."}
+      - {id: B, text: "A directory listing", explanation: "Incorrect. TFTP has no listing capability."}
+      - {id: C, text: "An ACK with block number 0, after which the client sends DATA block 1", explanation: "Correct. Each DATA block is then acknowledged."}
+      - {id: D, text: "A login prompt", explanation: "Incorrect. TFTP has no authentication."}
+    answer: [C]
+    explanation: "In RFC 1350, a WRQ is acknowledged with ACK 0. A RRQ (read) is answered directly with DATA block 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which TWO statements about FTP through NAT and firewalls are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Passive mode is usually preferred for clients behind NAT because the client opens both connections", explanation: "Correct. Outbound connections pass NAT easily."}
+      - {id: B, text: "FTP uses UDP 69 for data", explanation: "Incorrect. That is TFTP."}
+      - {id: C, text: "Firewalls and NAT devices often need FTP inspection (ALG) because addresses and ports are carried inside the control channel", explanation: "Correct. The PORT/PASV payload must be understood or rewritten."}
+      - {id: D, text: "FTP uses a single TCP connection, so NAT does not affect it", explanation: "Incorrect. Data connections are separate."}
+      - {id: E, text: "Active mode makes the client open the data connection", explanation: "Incorrect. In active mode the server connects back."}
+    answer: [A, C]
+    explanation: "FTP embeds IP addresses and ports in control-channel messages. NAT devices need an application layer gateway to rewrite them, and passive mode avoids inbound connections to the client."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc959", "https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.9-q0020
+    difficulty: medium
+    type: single
+    question: "Which statement about TFTP reliability is correct?"
+    choices:
+      - {id: A, text: "TFTP retransmits only when the server sends a NACK", explanation: "Incorrect. There are no NACKs; retransmission is timeout-based."}
+      - {id: B, text: "TFTP has no reliability mechanism at all", explanation: "Incorrect. It uses ACKs and timeouts."}
+      - {id: C, text: "TFTP relies on TCP for reliability", explanation: "Incorrect. TFTP uses UDP."}
+      - {id: D, text: "TFTP implements its own acknowledgments and retransmission timeouts on top of UDP", explanation: "Correct. Each block is acknowledged."}
+    answer: [D]
+    explanation: "Because UDP is unreliable, TFTP adds simple stop-and-wait reliability: block numbers, acknowledgments and retransmission timers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original

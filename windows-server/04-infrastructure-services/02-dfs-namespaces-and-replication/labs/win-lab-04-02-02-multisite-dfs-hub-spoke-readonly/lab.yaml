@@ -1,0 +1,63 @@
+id: win-lab-04-02-02-multisite-dfs-hub-spoke-readonly
+title: Multi-Site DFS - Site Costing, Branch Namespace Servers, Hub-and-Spoke Replication, Bandwidth Schedules and Read-Only Replicas
+track: windows-server
+module: 04-infrastructure-services/02-dfs-namespaces-and-replication
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: implement and configure DFS (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Implement Distributed File System"
+objectives:
+  - "az-802:5.2.c"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 4 VMs (file servers each need a 20 GB data disk)"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Cisco IOSv 15.9 (CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)"
+  - "Emulator: GNS3 2.2 (free), EVE-NG Community (free) or CML 2.x; check the CML-Free node limit with tools/cml_lab.py plan"
+summary: >-
+  Three AD sites (HQ, BR1, BR2) joined by IOSv R1. The namespace \\corp.example.com\Corp gets a branch namespace server
+  and site costing; DFSR runs hub-and-spoke from SRV-FS01 with a business-hours bandwidth limit; BR2 holds a read-only
+  replica of policy documents; file filters and referral priorities are tuned and verified from a branch client.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, namespace server (HQ), 10.0.100.10"
+    config: scripts/New-LabMultiSiteNamespace.ps1
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025 + 20 GB data disk"
+    role: "Hub file server (HQ), DFSR primary, 10.0.100.40"
+    config: scripts/New-LabHubSpokeReplication.ps1
+  - name: SRV-BR1-FS
+    type: server
+    image: "Windows Server 2022/2025 + 20 GB data disk"
+    role: "Branch file and namespace server (BR1), 10.1.100.41"
+  - name: SRV-BR2-FS
+    type: server
+    image: "Windows Server 2022/2025 + 20 GB data disk"
+    role: "Branch file server, read-only replica (BR2), 10.2.100.41"
+  - name: CL-BR1
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Branch client (BR1), 10.1.100.50"
+    config: scripts/Test-LabDfsReferral.ps1
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "WAN core routing HQ, BR1, BR2"
+    config: configs/final/R1.cfg
+  - {name: HQ-SW, type: switch, image: "Hyper-V private virtual switch", role: "HQ 10.0.100.0/24"}
+  - {name: BR1-SW, type: switch, image: "Hyper-V private virtual switch", role: "BR1 10.1.100.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "HQ-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "HQ-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "HQ-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "BR1-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "SRV-BR1-FS:Ethernet", b: "BR1-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "CL-BR1:Ethernet", b: "BR1-SW:port3", subnet: "10.1.100.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "SRV-BR2-FS:Ethernet", subnet: "10.2.100.0/24"}

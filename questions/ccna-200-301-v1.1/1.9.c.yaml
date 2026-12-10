@@ -1,0 +1,298 @@
+certification: ccna-200-301-v1.1
+topic: "1.9.c"
+questions:
+  - id: ccna-200-301-v1.1-1.9.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which prefix contains all IPv6 multicast addresses?"
+    choices:
+      - {id: A, text: "ff00::/8", explanation: "Correct. Every IPv6 multicast address begins with the byte ff."}
+      - {id: B, text: "fe80::/10", explanation: "Incorrect. fe80::/10 is link-local unicast."}
+      - {id: C, text: "fc00::/7", explanation: "Incorrect. fc00::/7 is unique local unicast."}
+      - {id: D, text: "224.0.0.0/4", explanation: "Incorrect. 224.0.0.0/4 is the IPv4 multicast range."}
+    answer: [A]
+    explanation: "An IPv6 multicast address is ff followed by a 4-bit flags field, a 4-bit scope field and a 112-bit group ID (RFC 4291)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which IPv6 multicast group is joined by every IPv6 node on a link?"
+    choices:
+      - {id: A, text: "ff02::1", explanation: "Correct. ff02::1 is the link-local scope all-nodes group."}
+      - {id: B, text: "ff02::2", explanation: "Incorrect. ff02::2 is the all-routers group, joined only by routers."}
+      - {id: C, text: "ff02::5", explanation: "Incorrect. ff02::5 is the OSPFv3 all-SPF-routers group."}
+      - {id: D, text: "ff05::1:3", explanation: "Incorrect. ff05::1:3 is the site-scope all-DHCP-servers group."}
+    answer: [A]
+    explanation: "Because IPv6 has no broadcast, packets that every node on a link must receive, such as periodic Router Advertisements, are sent to ff02::1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0003
+    difficulty: easy
+    type: single
+    question: "To which destination does an IPv6 host send a Router Solicitation when it boots?"
+    choices:
+      - {id: A, text: "ff02::2 (all-routers)", explanation: "Correct. Router Solicitations ask every router on the link to send a Router Advertisement."}
+      - {id: B, text: "ff02::1 (all-nodes)", explanation: "Incorrect. Routers send unsolicited Router Advertisements to ff02::1; hosts solicit routers via ff02::2."}
+      - {id: C, text: "ff02::1:2 (all DHCP agents)", explanation: "Incorrect. That group is used by DHCPv6 clients, not for router discovery."}
+      - {id: D, text: "The router's global unicast address", explanation: "Incorrect. The host does not yet know which routers exist, so it uses multicast."}
+    answer: [A]
+    explanation: "Router discovery: hosts send RS to ff02::2; routers reply with RA, and also send periodic RAs to ff02::1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0004
+    difficulty: medium
+    type: calculation
+    question: "What is the solicited-node multicast address for 2001:db8:acad:1::1a:2b3c?"
+    choices:
+      - {id: A, text: "ff02::1:ff1a:2b3c", explanation: "Correct. The prefix ff02::1:ff00:0/104 is followed by the low-order 24 bits of the unicast address (1a:2b3c)."}
+      - {id: B, text: "ff02::1:ff00:2b3c", explanation: "Incorrect. Only 16 bits were copied; the solicited-node address uses the last 24 bits."}
+      - {id: C, text: "ff02::1a:2b3c", explanation: "Incorrect. The fixed ff02::1:ff part of the prefix is missing."}
+      - {id: D, text: "ff05::1:ff1a:2b3c", explanation: "Incorrect. Solicited-node groups have link-local scope (ff02), not site scope."}
+    answer: [A]
+    explanation: "Take the last six hex digits of the address (1a2b3c) and append them to ff02::1:ff, giving ff02::1:ff1a:2b3c."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0005
+    difficulty: medium
+    type: calculation
+    question: "What is the solicited-node multicast address for 2001:db8::abcd:1234:5678?"
+    choices:
+      - {id: A, text: "ff02::1:ff34:5678", explanation: "Correct. The last 24 bits are 34:5678, appended to ff02::1:ff."}
+      - {id: B, text: "ff02::1:ff12:3456", explanation: "Incorrect. These are not the last 24 bits of the address."}
+      - {id: C, text: "ff02::1:ffcd:1234", explanation: "Incorrect. The bits must come from the very end of the address."}
+      - {id: D, text: "ff02::1:ff00:5678", explanation: "Incorrect. The 0x34 byte of the low-order 24 bits is missing."}
+    answer: [A]
+    explanation: "Last six hex digits: 34 5678. Solicited-node = ff02::1:ff34:5678."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0006
+    difficulty: medium
+    type: single
+    question: "What is the main purpose of solicited-node multicast addresses?"
+    choices:
+      - {id: A, text: "They let Neighbor Solicitations for address resolution and DAD reach only the few nodes whose addresses end in the same 24 bits.", explanation: "Correct. This replaces the IPv4 ARP broadcast with a narrowly targeted multicast."}
+      - {id: B, text: "They identify all routers in a site.", explanation: "Incorrect. Site-scope router groups are different; solicited-node groups are link-local and per address."}
+      - {id: C, text: "They are used to send routing updates between OSPFv3 neighbours.", explanation: "Incorrect. OSPFv3 uses ff02::5 and ff02::6."}
+      - {id: D, text: "They replace the default gateway.", explanation: "Incorrect. They are only a destination for Neighbor Solicitations."}
+    answer: [A]
+    explanation: "Each unicast or anycast address makes its node join the matching solicited-node group. Other hosts' NICs can filter the frame in hardware, so they are not interrupted as with a broadcast."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0007
+    difficulty: medium
+    type: single
+    question: "What scope does the multicast address ff05::1:3 have?"
+    choices:
+      - {id: A, text: "Site-local scope", explanation: "Correct. The scope nibble 5 means site-local."}
+      - {id: B, text: "Link-local scope", explanation: "Incorrect. Link-local scope is 2 (ff02)."}
+      - {id: C, text: "Interface-local scope", explanation: "Incorrect. Interface-local scope is 1 (ff01)."}
+      - {id: D, text: "Global scope", explanation: "Incorrect. Global scope is e (ff0e)."}
+    answer: [A]
+    explanation: "The fourth hex digit of a multicast address is the scope: 1 interface-local, 2 link-local, 4 admin-local, 5 site-local, 8 organisation-local, e global. ff05::1:3 is the site-scope all-DHCP-servers group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc7346"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0008
+    difficulty: hard
+    type: single
+    question: "A DHCPv6 client sends its Solicit message to which multicast group?"
+    choices:
+      - {id: A, text: "ff02::1:2 (All_DHCP_Relay_Agents_and_Servers)", explanation: "Correct. Clients use this link-scope group to reach servers or relay agents on the link."}
+      - {id: B, text: "ff02::2 (all-routers)", explanation: "Incorrect. ff02::2 is used for Router Solicitations."}
+      - {id: C, text: "ff02::1 (all-nodes)", explanation: "Incorrect. Sending to all nodes would disturb every host on the link."}
+      - {id: D, text: "ff02::1:ff00:2", explanation: "Incorrect. This is a solicited-node group for an address ending in 00:0002."}
+    answer: [A]
+    explanation: "DHCPv6 uses ff02::1:2 on the link; a relay agent can forward the request to servers elsewhere, which may also be reached via ff05::1:3."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0009
+    difficulty: medium
+    type: single
+    question: "Which multicast address do OSPFv3 routers use to send Hello packets to all OSPF routers on a link?"
+    choices:
+      - {id: A, text: "ff02::5", explanation: "Correct. ff02::5 is AllSPFRouters for OSPFv3."}
+      - {id: B, text: "ff02::6", explanation: "Incorrect. ff02::6 is AllDRouters, used to reach the DR and BDR."}
+      - {id: C, text: "ff02::a", explanation: "Incorrect. ff02::a is used by EIGRP for IPv6."}
+      - {id: D, text: "ff02::9", explanation: "Incorrect. ff02::9 is used by RIPng."}
+    answer: [A]
+    explanation: "OSPFv3 maps the IPv4 groups 224.0.0.5 and 224.0.0.6 to ff02::5 and ff02::6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0010
+    difficulty: hard
+    type: calculation
+    question: "Which destination Ethernet MAC address carries a packet sent to ff02::1:ff1a:2b3c?"
+    choices:
+      - {id: A, text: "3333.ff1a.2b3c", explanation: "Correct. IPv6 multicast maps to 33:33 followed by the low-order 32 bits of the group (ff1a:2b3c)."}
+      - {id: B, text: "0100.5e1a.2b3c", explanation: "Incorrect. 01:00:5e is the prefix used for IPv4 multicast MAC addresses."}
+      - {id: C, text: "ffff.ffff.ffff", explanation: "Incorrect. That is the broadcast MAC, which IPv6 does not use."}
+      - {id: D, text: "3333.0000.0001", explanation: "Incorrect. That is the MAC for ff02::1, the all-nodes group."}
+    answer: [A]
+    explanation: "RFC 2464 maps an IPv6 multicast address to the MAC 33:33:xx:xx:xx:xx, where xx are the last four bytes of the address. For ff02::1:ff1a:2b3c those bytes are ff 1a 2b 3c."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2464"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: IPv6 replaces broadcasts with multicast, such as the all-nodes group ff02::1."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IPv6 has no broadcast address; multicast groups take over those functions."}
+      - {id: B, text: "False", explanation: "Incorrect. IPv6 defines only unicast, anycast and multicast addresses."}
+    answer: [A]
+    explanation: "Functions that used broadcast in IPv4 (ARP, DHCP discovery) use targeted multicast groups in IPv6 (solicited-node, ff02::1:2), which reduces load on uninterested hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0012
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, why has GigabitEthernet0/0 joined FF02::2?"
+    exhibit: |
+      R1# show ipv6 interface GigabitEthernet0/0 | begin Joined
+        Joined group address(es):
+          FF02::1
+          FF02::2
+          FF02::1:FF00:1
+    choices:
+      - {id: A, text: "IPv6 unicast routing is enabled, so the device acts as a router and joins the all-routers group.", explanation: "Correct. FF02::2 is joined by IPv6 routers, which is why R1 can receive Router Solicitations."}
+      - {id: B, text: "Every IPv6 node joins FF02::2.", explanation: "Incorrect. Every node joins FF02::1; only routers join FF02::2."}
+      - {id: C, text: "FF02::2 is the solicited-node group for the address ::2.", explanation: "Incorrect. Solicited-node groups have the form FF02::1:FFxx:xxxx."}
+      - {id: D, text: "An OSPFv3 process is running on the interface.", explanation: "Incorrect. OSPFv3 would add FF02::5 (and FF02::6 on DR/BDR)."}
+    answer: [A]
+    explanation: "FF02::1 = all nodes, FF02::2 = all routers, FF02::1:FF00:1 = solicited-node group for addresses ending in ::1 (for example FE80::1 and 2001:DB8:ACAD:1::1 share it)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: an IPv6 multicast address can be used as the source address of a packet."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A multicast address identifies a group of receivers and is never a valid source."}
+      - {id: B, text: "False", explanation: "Correct. RFC 4291 states that multicast addresses must not be used as source addresses."}
+    answer: [B]
+    explanation: "Packets are sent from a unicast (or, in specific cases, the unspecified) address to a multicast group. Replies go back to the sender's unicast address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0014
+    difficulty: medium
+    type: single
+    question: "Which protocol do IPv6 hosts use to tell local routers which multicast groups they want to receive?"
+    choices:
+      - {id: A, text: "Multicast Listener Discovery (MLD)", explanation: "Correct. MLD, carried in ICMPv6, is the IPv6 counterpart of IGMP."}
+      - {id: B, text: "IGMP version 3", explanation: "Incorrect. IGMP is used with IPv4 only."}
+      - {id: C, text: "Neighbor Discovery Protocol", explanation: "Incorrect. NDP handles address resolution and router discovery, not group membership."}
+      - {id: D, text: "PIM", explanation: "Incorrect. PIM runs between routers to build multicast distribution trees."}
+    answer: [A]
+    explanation: "Hosts send MLD reports for groups they join, including solicited-node groups. Switches can use MLD snooping to limit multicast flooding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3810"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0015
+    difficulty: hard
+    type: calculation
+    question: "A host has link-local address fe80::21a:2bff:fe3c:4d5e and global address 2001:db8:acad:1:21a:2bff:fe3c:4d5e. How many solicited-node multicast groups does it join for these two addresses?"
+    choices:
+      - {id: A, text: "One, ff02::1:ff3c:4d5e, because both addresses end in the same 24 bits", explanation: "Correct. The solicited-node group depends only on the last 24 bits, which are identical (3c:4d5e)."}
+      - {id: B, text: "Two, one per address", explanation: "Incorrect. Identical low-order 24 bits produce the same group, so only one is needed."}
+      - {id: C, text: "None, because link-local addresses do not use solicited-node groups", explanation: "Incorrect. Every unicast address, including link-local, maps to a solicited-node group."}
+      - {id: D, text: "One, ff02::1:ff2b:ff3c", explanation: "Incorrect. The group uses the final 24 bits (3c:4d5e), not bits from the middle of the interface ID."}
+    answer: [A]
+    explanation: "Addresses that share an interface ID (as with EUI-64) share a solicited-node group. This makes address resolution and DAD efficient."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0016
+    difficulty: easy
+    type: single
+    question: "Which statement describes multicast delivery?"
+    choices:
+      - {id: A, text: "One sender, delivered to every receiver that has joined the group", explanation: "Correct. Multicast is one-to-many to interested receivers."}
+      - {id: B, text: "One sender, delivered to the single nearest receiver", explanation: "Incorrect. That describes anycast."}
+      - {id: C, text: "One sender, delivered to every device on the network whether interested or not", explanation: "Incorrect. That describes broadcast."}
+      - {id: D, text: "One sender to one receiver", explanation: "Incorrect. That describes unicast."}
+    answer: [A]
+    explanation: "Multicast sends one stream that the network replicates only where receivers exist, saving bandwidth compared with many unicast streams."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0017
+    difficulty: hard
+    type: single
+    question: "In the multicast address ff02::1, what does the flags nibble value 0 (the third hex digit) indicate?"
+    choices:
+      - {id: A, text: "The address is a permanently assigned, well-known multicast address.", explanation: "Correct. T = 0 means a well-known address assigned by IANA; T = 1 would mean a transient (dynamically assigned) address."}
+      - {id: B, text: "The address has link-local scope.", explanation: "Incorrect. Scope is the fourth hex digit (2), not the flags."}
+      - {id: C, text: "The group has no members.", explanation: "Incorrect. The flags say nothing about membership."}
+      - {id: D, text: "The address is an anycast address.", explanation: "Incorrect. Multicast and anycast are different address types."}
+    answer: [A]
+    explanation: "Format: ff | flags (4 bits) | scope (4 bits) | group ID. In ff02::1 the flags are 0 (well-known) and the scope is 2 (link-local)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which TWO multicast addresses have link-local scope? (Choose two.)"
+    choices:
+      - {id: A, text: "ff02::1:ff00:10", explanation: "Correct. Solicited-node groups use scope 2, link-local."}
+      - {id: B, text: "ff02::2", explanation: "Correct. The all-routers group has scope 2."}
+      - {id: C, text: "ff05::2", explanation: "Incorrect. Scope 5 is site-local."}
+      - {id: D, text: "fe80::2", explanation: "Incorrect. This is a link-local unicast address, not a multicast address."}
+    answer: [A, B]
+    explanation: "Look at the fourth hex digit of an ff address for the scope. Link-local scope groups never leave the link, regardless of routing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0019
+    difficulty: medium
+    type: single
+    question: "Which Ethernet destination MAC address is used for an IPv6 packet sent to ff02::1?"
+    choices:
+      - {id: A, text: "3333.0000.0001", explanation: "Correct. 33:33 followed by the last 32 bits of ff02::1 (00 00 00 01)."}
+      - {id: B, text: "ffff.ffff.ffff", explanation: "Incorrect. IPv6 does not use the Ethernet broadcast address."}
+      - {id: C, text: "0100.5e00.0001", explanation: "Incorrect. This is the IPv4 multicast MAC for 224.0.0.1."}
+      - {id: D, text: "3333.ff00.0001", explanation: "Incorrect. This is the MAC of the solicited-node group ff02::1:ff00:1."}
+    answer: [A]
+    explanation: "All IPv6 multicast MAC addresses begin with 33:33. Because only 32 bits are copied, different groups can share a MAC; the IPv6 layer filters the rest."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2464"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which multicast address is used to reach all nodes on the same interface only (loopback-style transmission within the node)?"
+    choices:
+      - {id: A, text: "ff01::1", explanation: "Correct. Scope 1 is interface-local, so the packet never leaves the node."}
+      - {id: B, text: "ff02::1", explanation: "Incorrect. Scope 2 reaches every node on the link."}
+      - {id: C, text: "ff05::1", explanation: "Incorrect. ff05 is site-local scope."}
+      - {id: D, text: "ff0e::1", explanation: "Incorrect. ff0e is global scope."}
+    answer: [A]
+    explanation: "Interface-local scope (1) is used only for loopback delivery of multicast within a node. Scope controls how far routers will forward a multicast packet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.c-q0021
+    difficulty: hard
+    type: scenario
+    question: "PC1 wants to send its first packet to PC2 at 2001:db8:1::10 on the same link and has no neighbor cache entry for it. To which destination IPv6 address does PC1 send the Neighbor Solicitation?"
+    choices:
+      - {id: A, text: "ff02::1:ff00:10", explanation: "Correct. The NS goes to the solicited-node group built from the last 24 bits of the target (00:0010)."}
+      - {id: B, text: "ff02::1", explanation: "Incorrect. Sending to all nodes would act like an ARP broadcast, which IPv6 avoids."}
+      - {id: C, text: "2001:db8:1::10", explanation: "Incorrect. Unicast NS is used to re-verify a known neighbor; for initial resolution PC1 does not yet know the MAC to put in the frame."}
+      - {id: D, text: "ff02::1:ff01:10", explanation: "Incorrect. The last 24 bits of 2001:db8:1::10 are 00:0010; the 1 belongs to a much earlier hextet."}
+    answer: [A]
+    explanation: "Expand the low-order part: ...:0000:0010, so the last 24 bits are 00 0010 and the group is ff02::1:ff00:10. Only nodes with addresses ending in those 24 bits process the NS, and PC2 replies with a unicast Neighbor Advertisement."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4861", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original

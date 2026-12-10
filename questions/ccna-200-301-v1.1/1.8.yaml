@@ -37,7 +37,7 @@ questions:
       - {id: A, text: "2001:db8:a00::ff", explanation: "Correct. Leading zeros removed (0a00 -> a00, 00ff -> ff) and the five zero hextets compressed to ::."}
       - {id: B, text: "2001:db8:a00:0:0:0:0:ff", explanation: "Correct. Writing each zero hextet as a single 0 is valid, just not the shortest form."}
       - {id: C, text: "2001:db8:a::ff", explanation: "Incorrect. Only leading zeros may be removed; a00 shortened to a would mean 0x000a."}
-      - {id: D, text: "2001:db8:a00::ff::", explanation: "Incorrect. :: may appear only once in an address."}
+      - {id: D, text: "2001:db8::a00:0:ff", explanation: "Incorrect. This expands to 2001:0db8:0000:0000:0000:0a00:0000:00ff, which puts a00 in the sixth hextet, so it is a different address."}
     answer: [A, B]
     explanation: "Leading zeros can be omitted, trailing zeros cannot. The double colon replaces one or more consecutive zero hextets and may be used only once."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
@@ -79,7 +79,7 @@ questions:
       - {id: A, text: "ipv6 address 2001:db8:acad:10::1/64", explanation: "Correct. IPv6 interface addresses are entered with prefix-length notation."}
       - {id: B, text: "ipv6 address 2001:db8:acad:10::1 ffff:ffff:ffff:ffff::", explanation: "Incorrect. IOS does not accept a dotted or hex mask for IPv6; it uses /prefix-length."}
       - {id: C, text: "ip address 2001:db8:acad:10::1/64", explanation: "Incorrect. 'ip address' configures IPv4 only."}
-      - {id: D, text: "ipv6 address 2001:db8:acad:10::1 64", explanation: "Incorrect. The prefix length must follow a slash directly after the address."}
+      - {id: D, text: "ipv6 address 2001:db8:acad:10::1 prefix-length 64", explanation: "Incorrect. There is no prefix-length keyword; the length follows a slash directly after the address."}
     answer: [A]
     explanation: "Syntax: 'ipv6 address <ipv6-address>/<prefix-length>'. Unlike IPv4 there is no subnet mask, and several IPv6 addresses can be added to the same interface."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]

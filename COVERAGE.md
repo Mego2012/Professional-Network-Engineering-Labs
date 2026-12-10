@@ -8,8 +8,8 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 18 | 0 | 0 | 33 | 56 | 0 | **0.0%** | 0 of 56 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 1 | 1 | 2 | 51 | 22 | **1.0%** | 0 of 51 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 21 | 0 | 0 | 33 | 61 | 0 | **0.0%** | 0 of 61 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 28 | 11 | 1 | 51 | 577 | **11.3%** | 0 of 51 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 44 | 24 | 0 | 0 | 7 | 50 | 0 | **0.0%** | 0 of 50 labs emulator-tested |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
@@ -316,11 +316,11 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **1.1.c (1.1)** Deploy Read-Only Domain Controllers (RODCs) | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
 | **1.1.d (1.1)** Manage account security on an RODC | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
 | **1.1.e (1.1)** Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
-| **1.2.a (1.2)** Configure domain and forest trust relationships | [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.2.a (1.2)** Configure domain and forest trust relationships | [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
 | **1.2.b (1.2)** Configure and manage AD DS sites | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
 | **1.2.c (1.2)** Configure and manage AD DS replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **1.3.a (1.3)** Create and manage AD DS users and groups | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **1.3.b (1.3)** Manage users and groups in multi-domain or multi-forest environments | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.3.b (1.3)** Manage users and groups in multi-domain or multi-forest environments | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
 | **1.3.c (1.3)** Select and manage service accounts | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **1.4.a (1.4)** Implement Group Policy | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **1.4.b (1.4)** Implement Group Policy preferences | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
@@ -367,9 +367,9 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1.a (4.1)** Integrate domain name system (DNS) with AD DS | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 4 (FI) | 0 | 🟡 needs labs, questions |
-| **4.1.b (4.1)** Create and manage DNS zones and records | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.1.c (4.1)** Configure DNS forwarding and conditional forwarding | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **4.1.a (4.1)** Integrate domain name system (DNS) with AD DS | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
+| **4.1.b (4.1)** Create and manage DNS zones and records | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.1.c (4.1)** Configure DNS forwarding and conditional forwarding | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
 | **4.1.d (4.1)** Configure DNS name resolution in a hybrid environment | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **4.1.e (4.1)** Implement DNS policies | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **4.1.f (4.1)** Implement DNS security extensions (DNSSEC) | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
@@ -389,16 +389,16 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **5.1.d (5.1)** Monitor Azure File Sync | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
-| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (F) | 0 | 🟡 needs labs, questions |
-| **5.3.a (5.3)** Configure disks and volumes | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
+| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 2 (I) | 0 | 🟡 needs theory, labs, questions |
+| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **5.3.a (5.3)** Configure disks and volumes | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
+| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
 | **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.3.d (5.3)** Configure and manage Storage Replica | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
 | **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.3.g (5.3)** Configure Storage QoS | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
@@ -437,25 +437,25 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **7.1.b (7.1)** Create and configure data collector sets | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 12 (FIA) | 0 | 🟡 needs questions |
+| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 13 (FIA) | 0 | 🟡 needs questions |
 | **7.1.f (7.1)** Configure data collection rules for Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.1.g (7.1)** Create alerts | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 8 (FA) | 0 | 🟡 needs labs, questions |
-| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
+| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
 | **7.2.c (7.2)** Troubleshoot Windows Update | [06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
 | **7.2.e (7.2)** Troubleshoot performance issues | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
 | **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (IA) | 0 | 🟡 needs labs, questions |
+| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 4 (IA) | 0 | 🟡 needs labs, questions |
 | **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
 | **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
 | **7.3.d (7.3)** Troubleshoot AD replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
 | **7.3.e (7.3)** Troubleshoot on-premises AD | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md), [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
-| **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | — | 2 (A) | 0 | 🟡 needs theory, labs, questions |
+| **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | — | 3 (A) | 0 | 🟡 needs theory, labs, questions |
 
 <a id="ccna-200-301-v11"></a>
 
@@ -468,12 +468,12 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** Routers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.b (1.1)** Layer 2 and Layer 3 switches | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
-| **1.1.c (1.1)** Next-generation firewalls and IPS | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.d (1.1)** Access points | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.e (1.1)** Controllers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.f (1.1)** Endpoints | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.a (1.1)** Routers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 21 | 🟡 needs labs |
+| **1.1.b (1.1)** Layer 2 and Layer 3 switches | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 1 (I) | 21 | 🟡 needs labs |
+| **1.1.c (1.1)** Next-generation firewalls and IPS | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.1.d (1.1)** Access points | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.1.e (1.1)** Controllers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.1.f (1.1)** Endpoints | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.1.g (1.1)** Servers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.1.h (1.1)** PoE | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.2.a (1.2)** Two-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
@@ -487,11 +487,11 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.4** Identify interface and cable issues (collisions, errors, mismatch duplex, and/or speed) | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md), [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **1.5** Compare TCP to UDP | [02-osi-and-tcpip-models](ccna/02-osi-and-tcpip-models/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **1.6** Configure and verify IPv4 addressing and subnetting | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 9 (FIA) | 22 | ✅ |
-| **1.7** Describe private IPv4 addressing | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (A) | 0 | 🟡 needs labs, questions |
-| **1.8** Configure and verify IPv6 addressing and prefix | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **1.9.a (1.9)** Unicast (global, unique local, and link local) | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.9.b (1.9)** Anycast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.9.c (1.9)** Multicast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
+| **1.7** Describe private IPv4 addressing | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (A) | 21 | 🟡 needs labs |
+| **1.8** Configure and verify IPv6 addressing and prefix | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.9.a (1.9)** Unicast (global, unique local, and link local) | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 3 (FIA) | 21 | ✅ |
+| **1.9.b (1.9)** Anycast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.9.c (1.9)** Multicast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 21 | 🟡 needs labs |
 | **1.9.d (1.9)** Modified EUI 64 | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
 | **1.10** Verify IP parameters for Client OS (Windows, Mac OS, Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 9 (FIA) | 0 | 🟡 needs questions |
 | **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
@@ -529,13 +529,13 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Routing protocol code | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **3.1.b (3.1)** Prefix | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 0 | 🟡 needs labs, questions |
-| **3.1.c (3.1)** Network mask | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 0 | 🟡 needs labs, questions |
-| **3.1.d (3.1)** Next hop | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (A) | 0 | 🟡 needs labs, questions |
-| **3.1.e (3.1)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.1.f (3.1)** Metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **3.1.g (3.1)** Gateway of last resort | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **3.1.a (3.1)** Routing protocol code | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (F) | 21 | 🟡 needs labs |
+| **3.1.b (3.1)** Prefix | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 21 | 🟡 needs labs |
+| **3.1.c (3.1)** Network mask | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 21 | 🟡 needs labs |
+| **3.1.d (3.1)** Next hop | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (A) | 20 | 🟡 needs labs |
+| **3.1.e (3.1)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 20 | ✅ |
+| **3.1.f (3.1)** Metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **3.1.g (3.1)** Gateway of last resort | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 21 | ✅ |
 | **3.2.a (3.2)** Longest prefix match | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FI) | 0 | 🟡 needs labs, questions |
 | **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **3.2.c (3.2)** Routing protocol metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
@@ -553,15 +553,15 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Configure and verify inside source NAT using static and pools | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.2** Configure and verify NTP operating in a client and server mode | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md), [15-device-management](ccna/15-device-management/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
-| **4.3** Explain the role of DHCP and DNS within the network | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **4.4** Explain the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **4.5** Describe the use of syslog features, including facilities and severity levels | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.6** Configure and verify DHCP client and relay | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.7** Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8** Configure network devices for remote access using SSH | [15-device-management](ccna/15-device-management/README.md), [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 10 (FIA) | 0 | 🟡 needs questions |
-| **4.9** Describe the capabilities and functions of TFTP/FTP in the network | [15-device-management](ccna/15-device-management/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **4.1** Configure and verify inside source NAT using static and pools | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2** Configure and verify NTP operating in a client and server mode | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md), [15-device-management](ccna/15-device-management/README.md) | 6 (FIA) | 21 | ✅ |
+| **4.3** Explain the role of DHCP and DNS within the network | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 5 (FIA) | 21 | ✅ |
+| **4.4** Explain the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **4.5** Describe the use of syslog features, including facilities and severity levels | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
+| **4.6** Configure and verify DHCP client and relay | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 20 | ✅ |
+| **4.7** Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping | — | 0 | 20 | 🟡 needs theory, labs |
+| **4.8** Configure network devices for remote access using SSH | [15-device-management](ccna/15-device-management/README.md), [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 10 (FIA) | 20 | ✅ |
+| **4.9** Describe the capabilities and functions of TFTP/FTP in the network | [15-device-management](ccna/15-device-management/README.md) | 2 (FI) | 20 | 🟡 needs labs |
 
 ### 5.0 Security Fundamentals
 

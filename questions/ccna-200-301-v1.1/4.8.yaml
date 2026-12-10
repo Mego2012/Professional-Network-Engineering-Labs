@@ -1,0 +1,315 @@
+certification: ccna-200-301-v1.1
+topic: "4.8"
+questions:
+  - id: ccna-200-301-v1.1-4.8-q0001
+    difficulty: easy
+    type: single
+    question: "Which TCP port does an SSH server listen on by default?"
+    choices:
+      - {id: A, text: "21", explanation: "Incorrect. TCP 21 is the FTP control connection."}
+      - {id: B, text: "443", explanation: "Incorrect. TCP 443 is HTTPS."}
+      - {id: C, text: "23", explanation: "Incorrect. TCP 23 is Telnet."}
+      - {id: D, text: "22", explanation: "Correct. SSH uses TCP 22."}
+    answer: [D]
+    explanation: "SSH (RFC 4251-4254) provides an encrypted, authenticated remote shell over TCP port 22, replacing clear-text Telnet on TCP 23."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0002
+    difficulty: easy
+    type: single
+    question: "Why should SSH be used instead of Telnet for remote management of network devices?"
+    choices:
+      - {id: A, text: "Telnet cannot be used on Cisco IOS XE", explanation: "Incorrect. IOS XE still supports Telnet, although it should be disabled."}
+      - {id: B, text: "SSH encrypts the session, including usernames and passwords; Telnet sends everything in clear text", explanation: "Correct. Captured Telnet traffic reveals credentials."}
+      - {id: C, text: "SSH does not require authentication", explanation: "Incorrect. SSH requires user authentication."}
+      - {id: D, text: "SSH is faster than Telnet", explanation: "Incorrect. Speed is not the reason; security is."}
+    answer: [B]
+    explanation: "Telnet offers no confidentiality or integrity. SSHv2 provides encryption, integrity protection and server authentication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which THREE items are required before a Cisco router can generate RSA keys and accept SSH connections? (Choose three.)"
+    choices:
+      - {id: A, text: "A hostname other than the default 'Router'", explanation: "Correct. The key label is built from the hostname and domain name."}
+      - {id: B, text: "An RSA key pair generated with 'crypto key generate rsa'", explanation: "Correct. The SSH server needs host keys."}
+      - {id: C, text: "An IP domain name configured with 'ip domain name'", explanation: "Correct. Also used to build the key label."}
+      - {id: D, text: "An SNMPv3 user", explanation: "Incorrect. SNMP is unrelated to SSH."}
+      - {id: E, text: "A DHCP pool", explanation: "Incorrect. DHCP is unrelated to SSH."}
+      - {id: F, text: "An enabled HTTP server", explanation: "Incorrect. HTTP is unrelated to SSH."}
+    answer: [A, B, C]
+    explanation: "IOS builds the RSA key name as hostname.domain-name, so both must be set first. Generating the key pair automatically enables the SSH server. Users and vty settings are needed to log in."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0004
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 (domain example.com) for SSH version 2 only remote access on vty lines 0-4, using a local user 'netadmin' with privilege 15 (use CHANGE_ME_LAB_ONLY as the secret) and a 2048-bit RSA key. Telnet must not be allowed. Include verification commands."
+    model_answer: |
+      hostname R1
+      ip domain name example.com
+      username netadmin privilege 15 secret CHANGE_ME_LAB_ONLY
+      crypto key generate rsa modulus 2048
+      ip ssh version 2
+      line vty 0 4
+       login local
+       transport input ssh
+      end
+      show ip ssh
+      show ssh
+      show crypto key mypubkey rsa
+    explanation: "The hostname and domain name are needed for key generation, the local user and 'login local' provide authentication, 'transport input ssh' blocks Telnet, and 'ip ssh version 2' disables SSHv1. 'show ip ssh' confirms 'SSH Enabled - version 2.0'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0005
+    difficulty: medium
+    type: troubleshooting
+    question: "An engineer enters the commands in the exhibit on a new router. What must be done to fix the error?"
+    exhibit: |
+      Router(config)# ip domain name example.com
+      Router(config)# crypto key generate rsa modulus 2048
+      % Please define a hostname other than Router.
+    choices:
+      - {id: A, text: "Enable 'ip ssh version 2' first", explanation: "Incorrect. The version does not affect key naming."}
+      - {id: B, text: "Configure a hostname other than Router, then generate the keys again", explanation: "Correct. IOS requires a non-default hostname to name the key pair."}
+      - {id: C, text: "Use a smaller modulus", explanation: "Incorrect. The modulus is not the issue."}
+      - {id: D, text: "Configure 'transport input ssh' first", explanation: "Incorrect. vty settings are not checked during key generation."}
+    answer: [B]
+    explanation: "The RSA key label is hostname.domain. With the default hostname IOS refuses to generate the key. Set 'hostname' and 'ip domain name' first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0006
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement is correct?"
+    exhibit: |
+      R1# show ip ssh
+      SSH Enabled - version 1.99
+      Authentication methods:publickey,keyboard-interactive,password
+      Authentication timeout: 120 secs; Authentication retries: 3
+      Minimum expected Diffie Hellman key size : 2048 bits
+      IOS Keys in SECSH format(ssh-rsa, base64 encoded): R1.example.com
+    choices:
+      - {id: A, text: "SSH is disabled", explanation: "Incorrect. The output states that SSH is enabled."}
+      - {id: B, text: "The RSA key is too small for SSHv2", explanation: "Incorrect. A 2048-bit key supports SSHv2."}
+      - {id: C, text: "SSH is enabled but the router still accepts SSHv1 clients; 'ip ssh version 2' should be configured", explanation: "Correct. Version 1.99 means both v1 and v2 are accepted."}
+      - {id: D, text: "Only SSHv2 is accepted", explanation: "Incorrect. 1.99 indicates compatibility mode with v1."}
+    answer: [C]
+    explanation: "'SSH Enabled - version 1.99' means the server accepts both SSHv1 and SSHv2. SSHv1 has known weaknesses, so force version 2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0007
+    difficulty: easy
+    type: single
+    question: "Which line configuration command allows only SSH (not Telnet) on vty lines?"
+    choices:
+      - {id: A, text: "transport output ssh", explanation: "Incorrect. This controls outgoing connections from the line."}
+      - {id: B, text: "transport input all", explanation: "Incorrect. This allows Telnet as well."}
+      - {id: C, text: "transport input ssh", explanation: "Correct. Only SSH connections are accepted."}
+      - {id: D, text: "login ssh", explanation: "Incorrect. This is not a valid command."}
+    answer: [C]
+    explanation: "'transport input' controls which protocols can be used to connect to the lines. 'transport input ssh' is the hardened setting."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0008
+    difficulty: medium
+    type: troubleshooting
+    question: "SSH to R1 is accepted but every login fails with 'Access denied', although the username and password are correct. The vty configuration is shown. What is wrong?"
+    exhibit: |
+      line vty 0 4
+       password CHANGE_ME_LAB_ONLY
+       login
+       transport input ssh
+       exec-timeout 5 0
+    choices:
+      - {id: A, text: "exec-timeout 5 0 blocks logins", explanation: "Incorrect. The timeout only closes idle sessions."}
+      - {id: B, text: "transport input must be 'all'", explanation: "Incorrect. SSH is already allowed."}
+      - {id: C, text: "The RSA key is missing", explanation: "Incorrect. Without a key the SSH connection would not be accepted at all."}
+      - {id: D, text: "The vty lines use 'login' (line password) instead of 'login local', so the local username database is not consulted", explanation: "Correct. Use 'login local' (or AAA)."}
+    answer: [D]
+    explanation: "SSH requires a username. With plain 'login' the line password is used and there is no username database; with 'login local' the router authenticates against 'username' entries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0009
+    difficulty: medium
+    type: config-task
+    question: "Restrict SSH access to R1's vty lines so that only the management subnet 10.50.0.0/24 can connect. Give the configuration and a way to verify it is working."
+    model_answer: |
+      ip access-list standard MGMT-SSH
+       permit 10.50.0.0 0.0.0.255
+       deny any log
+      line vty 0 4
+       access-class MGMT-SSH in
+      end
+      show access-lists MGMT-SSH
+      show running-config | section line vty
+    explanation: "A standard ACL applied with 'access-class ... in' under the vty lines filters who can open sessions to the device itself, independent of interface ACLs. Hit counts in 'show access-lists' show allowed and denied attempts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0010
+    difficulty: medium
+    type: single
+    question: "Which command shows the active SSH sessions to the router, including version, encryption and username?"
+    choices:
+      - {id: A, text: "show ip ssh", explanation: "Incorrect. This shows the global SSH configuration, not the sessions."}
+      - {id: B, text: "show line ssh", explanation: "Incorrect. This is not a valid command."}
+      - {id: C, text: "show sessions", explanation: "Incorrect. This lists outgoing Telnet/SSH sessions from the current line."}
+      - {id: D, text: "show ssh", explanation: "Correct. It lists connections with version, cipher, HMAC, state and username."}
+    answer: [D]
+    explanation: "Use 'show ip ssh' for the server settings and 'show ssh' for active sessions. 'show users' also lists who is logged in on each line."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0011
+    difficulty: hard
+    type: single
+    question: "A switch was configured with 'crypto key generate rsa modulus 512'. What is the consequence for SSH?"
+    choices:
+      - {id: A, text: "The switch cannot run Telnet anymore", explanation: "Incorrect. Telnet does not use RSA keys."}
+      - {id: B, text: "The key length only affects HTTPS", explanation: "Incorrect. The same keys are used by the SSH server."}
+      - {id: C, text: "SSH version 2 cannot be used, because SSHv2 on IOS requires a modulus of at least 768 bits", explanation: "Correct. Generate a new key of 2048 bits or more."}
+      - {id: D, text: "SSH works normally with all versions", explanation: "Incorrect. Small keys are too weak and block SSHv2."}
+    answer: [C]
+    explanation: "IOS requires a modulus of at least 768 bits for SSHv2; modern guidance is 2048 bits or more. Regenerate with 'crypto key generate rsa modulus 2048' (old keys are replaced)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: generating an RSA key pair with 'crypto key generate rsa' on Cisco IOS automatically enables the SSH server."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Once host keys exist, the SSH server is enabled."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS enables the SSH server when the keys are generated; removing them with 'crypto key zeroize rsa' disables it."}
+    answer: [A]
+    explanation: "No separate 'enable SSH' command is required. 'show ip ssh' changes from 'SSH Disabled' to 'SSH Enabled' after key generation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0013
+    difficulty: medium
+    type: scenario
+    question: "A Layer 2 access switch is configured for SSH, and SSH works from hosts in the management VLAN, but not from the NOC in another subnet. The SVI is up with address 10.99.0.20/24. What is the most likely missing command?"
+    choices:
+      - {id: A, text: "ip default-gateway 10.99.0.1", explanation: "Correct. A Layer 2 switch needs a default gateway to reply to remote subnets."}
+      - {id: B, text: "ip ssh version 1", explanation: "Incorrect. Downgrading SSH does not fix reachability."}
+      - {id: C, text: "transport input telnet", explanation: "Incorrect. Telnet is not wanted."}
+      - {id: D, text: "ip routing", explanation: "Incorrect. A Layer 2 access switch is not expected to route; it only needs a gateway for its own traffic."}
+    answer: [A]
+    explanation: "When IP routing is disabled, a switch uses 'ip default-gateway' to reach other subnets. Without it, replies to remote management stations cannot be sent."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0014
+    difficulty: easy
+    type: single
+    question: "Which command forces the router's SSH server to accept only protocol version 2?"
+    choices:
+      - {id: A, text: "crypto ssh v2", explanation: "Incorrect. This is not a valid command."}
+      - {id: B, text: "ssh version 2", explanation: "Incorrect. This is not the IOS global configuration command."}
+      - {id: C, text: "transport input sshv2", explanation: "Incorrect. transport input does not take a version."}
+      - {id: D, text: "ip ssh version 2", explanation: "Correct. Disables SSHv1 compatibility."}
+    answer: [D]
+    explanation: "'ip ssh version 2' makes 'show ip ssh' display version 2.0 instead of 1.99."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0015
+    difficulty: hard
+    type: multiple
+    question: "Which TWO additional settings reduce the risk of brute-force attacks against SSH on a Cisco router? (Choose two.)"
+    choices:
+      - {id: A, text: "ip ssh version 1", explanation: "Incorrect. SSHv1 is weaker."}
+      - {id: B, text: "ip ssh authentication-retries 3", explanation: "Correct. Limits the number of password attempts per connection."}
+      - {id: C, text: "transport input all", explanation: "Incorrect. This enables Telnet and increases risk."}
+      - {id: D, text: "login block-for 120 attempts 5 within 60", explanation: "Correct. Login is blocked for 120 s after 5 failures in 60 s."}
+      - {id: E, text: "no service password-encryption", explanation: "Incorrect. This weakens configuration security."}
+    answer: [B, D]
+    explanation: "Combine rate limiting (login block-for), retry limits, timeouts (ip ssh time-out, exec-timeout), vty ACLs and strong secrets or key-based authentication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0016
+    difficulty: medium
+    type: single
+    question: "Which client command opens an SSH connection from a Cisco router to 10.1.1.2 as user netadmin?"
+    choices:
+      - {id: A, text: "telnet 10.1.1.2 /ssh netadmin", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "ssh 10.1.1.2 user netadmin", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: C, text: "ssh -l netadmin 10.1.1.2", explanation: "Correct. '-l' specifies the login username."}
+      - {id: D, text: "connect ssh netadmin@10.1.1.2", explanation: "Incorrect. This is not IOS syntax."}
+    answer: [C]
+    explanation: "IOS includes an SSH client. 'ssh -l <user> <host>' is the standard form; '-v 2' can select the version."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0017
+    difficulty: hard
+    type: troubleshooting
+    question: "SSH from 10.50.0.15 to R1 times out, while SSH from 10.60.0.8 works. The configuration is shown. What is the cause?"
+    exhibit: |
+      access-list 5 permit 10.60.0.0 0.0.0.255
+      line vty 0 15
+       access-class 5 in
+       login local
+       transport input ssh
+    choices:
+      - {id: A, text: "The vty access-class permits only 10.60.0.0/24, so 10.50.0.15 is denied by the implicit deny", explanation: "Correct. Add 10.50.0.0 0.0.0.255 to ACL 5."}
+      - {id: B, text: "transport input ssh blocks the 10.50.0.0/24 subnet", explanation: "Incorrect. transport input does not filter by address."}
+      - {id: C, text: "The RSA key is too short", explanation: "Incorrect. Other users connect successfully, so keys work."}
+      - {id: D, text: "login local only works for hosts in 10.60.0.0/24", explanation: "Incorrect. login local is not address-based."}
+    answer: [A]
+    explanation: "access-class applies to vty sessions. The standard ACL ends with an implicit deny, so any unlisted source is rejected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements describe how SSH protects a management session? (Choose two.)"
+    choices:
+      - {id: A, text: "Session data is encrypted with keys derived from a Diffie-Hellman key exchange", explanation: "Correct. Keys are negotiated per session."}
+      - {id: B, text: "SSH requires a certificate authority for every device", explanation: "Incorrect. Host keys can be verified without a CA."}
+      - {id: C, text: "The server presents a host key so the client can verify it is talking to the right device", explanation: "Correct. Clients warn when a host key changes."}
+      - {id: D, text: "SSH uses UDP to reduce latency", explanation: "Incorrect. SSH runs over TCP."}
+      - {id: E, text: "SSH sends the user's password in clear text before encryption starts", explanation: "Incorrect. Authentication happens inside the encrypted channel."}
+    answer: [A, C]
+    explanation: "The SSH transport layer (RFC 4253) performs key exchange and server authentication, then user authentication occurs within the encrypted tunnel."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0019
+    difficulty: medium
+    type: single
+    question: "What does 'exec-timeout 10 0' under 'line vty 0 4' do?"
+    choices:
+      - {id: A, text: "Blocks logins for 10 seconds after a failure", explanation: "Incorrect. That is login block-for."}
+      - {id: B, text: "Allows only 10 concurrent sessions", explanation: "Incorrect. The number of sessions depends on the vty lines."}
+      - {id: C, text: "Sets the SSH negotiation timeout to 10 seconds", explanation: "Incorrect. That is ip ssh time-out."}
+      - {id: D, text: "Disconnects an idle SSH/Telnet session after 10 minutes", explanation: "Correct. The arguments are minutes and seconds."}
+    answer: [D]
+    explanation: "Idle timeouts reduce the risk of unattended sessions. 'exec-timeout 0 0' disables the timeout, which is not recommended."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.8-q0020
+    difficulty: easy
+    type: true-false
+    question: "True or false: SSH requires a username during login, which is why local user accounts (or AAA) are configured for SSH access."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. SSH user authentication is always based on a username."}
+      - {id: B, text: "False", explanation: "Incorrect. SSH authenticates a user name with a password or key."}
+    answer: [A]
+    explanation: "Configure 'username ... secret ...' with 'login local', or AAA with a RADIUS/TACACS+ server, for SSH access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original

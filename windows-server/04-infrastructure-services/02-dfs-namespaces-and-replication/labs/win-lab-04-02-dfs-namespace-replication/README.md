@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-04-02-dfs-namespace-replication` |
 | Track / Module | Windows Server — [04-02 DFS Namespaces and Replication](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — first domain-based namespace, two targets, two-member DFSR, staging sizing |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x3 (+1 optional for RRAS routing); Windows 11 Enterprise evaluation (90-day, free); any hypervisor — details in section 3 |
 | Exam mapping | Modern: AZ-802 manage storage and file services (DFS) — confirm on learn.microsoft.com; Legacy: MCSA 70-740/70-741 "Implement DFS" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |
@@ -34,6 +36,13 @@ working if the branch server fails (and vice versa).
 | SRV-FS01 | File server, DFSR member (primary), site HQ | Windows Server 2022/2025 + 40 GB data disk (E:) | 1 |
 | SRV-FS02 | File server, DFSR member, namespace server 2, site BR1 | Windows Server 2022/2025 + 40 GB data disk (E:) | 1 |
 | CL01 | Client in site HQ | Windows 11 | 1 |
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs; SRV-FS01/02 each need a 40 GB data disk
+- R1: a 4th Windows Server evaluation VM with RRAS LAN routing, or Cisco CSR1000v/IOSv (own licensed image or CML reference platform)
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence
+- Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3 with self-built Windows QEMU images
 
 ## 4. Topology
 
@@ -193,3 +202,12 @@ Message:   The DFS Replication service successfully finished initial replication
 - DFSR is not a lock-aware collaboration system; use a single active target per dataset or a collaboration platform.
 
 > **ملاحظة:** ظهور الحدثين 4202 و4204 بشكل متكرر يعني أن منطقة الـ staging صغيرة جداً — زِد قيمة `StagingPathQuotaInMB` على جميع الأعضاء.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (staging quota, Server service, AD subnet, primary member).
+2. **Checkpoints (fastest).** `Restore-VMCheckpoint -VMName <vm> -Name 'pre-lab-04-02' -Confirm:$false` for DC01, SRV-FS01, SRV-FS02 and CL01 (AD objects created on DC01 are reverted with it only if no other lab ran in between).
+3. **Without checkpoints.** `Remove-DfsReplicationGroup -GroupName RG-Projects -RemoveReplicatedFolders -Force`; `Remove-DfsnRoot -Path \\corp.example.com\Files -Force`;
+   `Remove-SmbShare -Name Files -Force` on DC01 and SRV-FS02, `Remove-SmbShare -Name Projects -Force` on both file servers; delete `E:\Projects\DfsrPrivate` only after the group is gone.
+4. **AD sites.** Remove subnet `10.0.101.0/24`, the site link and site `BR1` if no other lab uses them (`Remove-ADReplicationSubnet`, `Remove-ADReplicationSiteLink`, `Remove-ADReplicationSite`).
+5. **Host.** Detach and delete the data VHDX files; delete the GNS3 project if used.

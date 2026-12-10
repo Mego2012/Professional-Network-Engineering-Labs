@@ -299,3 +299,31 @@ questions:
     explanation: "'show ip route 0.0.0.0' shows 'Routing entry for 0.0.0.0/0, supernet' with its source, AD and next hops."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
     source: original
+
+  - id: ccna-200-301-v1.1-3.1.g-q0020
+    difficulty: medium
+    type: single
+    question: R1's primary default route is 'ip route 0.0.0.0 0.0.0.0 203.0.113.1'. Which command adds a backup default via 198.51.100.1 that is used only when the primary route is withdrawn?
+    choices:
+      - {id: A, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1", explanation: "Incorrect. With the same AD of 1 both routes are installed and traffic is load-shared."}
+      - {id: B, text: "ip default-gateway 198.51.100.1", explanation: "Incorrect. This command is ignored on a router with IP routing enabled."}
+      - {id: C, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1 5", explanation: "Correct. An AD of 5 is higher than the primary's AD of 1, so this route floats until the primary disappears."}
+      - {id: D, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1 0", explanation: "Incorrect. AD 0 is not valid for static routes; the range is 1 - 255."}
+    answer: [C]
+    explanation: A floating default route keeps the gateway of last resort available when the primary path fails. Remember that the primary is withdrawn only if its next hop becomes unreachable or its interface goes down.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.g-q0021
+    difficulty: hard
+    type: scenario
+    question: R1 has a gateway of last resort set to 203.0.113.1 and also 'ip route 10.0.0.0 255.0.0.0 Null0'. A packet arrives for 10.250.1.1, which is not used anywhere in the network. What does R1 do?
+    choices:
+      - {id: A, text: "Floods it out all interfaces", explanation: "Incorrect. Routers never flood unknown unicast packets."}
+      - {id: B, text: "Drops the packet, because 10.0.0.0/8 to Null0 is a longer match than the default route", explanation: "Correct. The /8 discard route wins over /0 for any 10.x destination without a more specific route."}
+      - {id: C, text: "Forwards it to 203.0.113.1 because the gateway of last resort always handles unknown destinations", explanation: "Incorrect. The default is used only when nothing more specific matches."}
+      - {id: D, text: "Sends it to 203.0.113.1 because Null0 is not a real interface", explanation: "Incorrect. Null0 is a valid discard destination and the route is installed."}
+    answer: [B]
+    explanation: Null0 routes are commonly used to stop private or summarised address space from leaking to the Internet via the default route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original

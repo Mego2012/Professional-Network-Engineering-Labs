@@ -284,9 +284,11 @@ A realm trust (`netdom trust … /realm` or the New Trust Wizard), configurable 
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-02-05-forest-trust-dns](labs/win-lab-02-05-forest-trust-dns/README.md) | Second forest `lab.example.net`, forest-replicated conditional forwarders, a two-way forest trust with selective authentication, SRV verification and DNS aging/scavenging |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-02-05-02-ad-integrated-dns-zones](labs/win-lab-02-05-02-ad-integrated-dns-zones/README.md) | Fundamentals | AD-integrated zones and replication scopes, reverse zone with secure updates, custom application partition, static records, delegation of `apps` and a stub zone |
+| [win-lab-02-05-forest-trust-dns](labs/win-lab-02-05-forest-trust-dns/README.md) | Intermediate | Second forest `lab.example.net`, forest-replicated conditional forwarders, two-way forest trust with selective authentication, SRV verification and DNS aging/scavenging |
+| [win-lab-02-05-03-trust-troubleshooting](labs/win-lab-02-05-03-trust-troubleshooting/README.md) | Advanced | Multi-fault trust exercise: unrouted UPN suffix (name suffix routing), Kerberos time skew, one-sided trust password reset and a broken SRV01 secure channel |
 
 Previous: [Module 02-04](../04-fsmo-and-replication/README.md).
 
