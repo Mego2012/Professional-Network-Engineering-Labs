@@ -1,0 +1,294 @@
+certification: ccna-200-301-v1.1
+topic: "3.2.b"
+questions:
+  - id: ccna-200-301-v1.1-3.2.b-q0001
+    difficulty: easy
+    type: single
+    question: R1 learns 10.5.0.0/16 from both OSPF and RIP. Which route is installed?
+    choices:
+      - {id: A, text: "The RIP route", explanation: "Incorrect. RIP has the higher AD of 120."}
+      - {id: B, text: "The OSPF route", explanation: "Correct. OSPF (AD 110) is preferred over RIP (AD 120) for the identical prefix."}
+      - {id: C, text: "Both, load balanced", explanation: "Incorrect. Routes from different sources are not load balanced."}
+      - {id: D, text: "The one with the lowest metric", explanation: "Incorrect. Metrics of different protocols are not compared."}
+    answer: [B]
+    explanation: AD is the tie-breaker between route sources for exactly the same prefix and length.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0002
+    difficulty: medium
+    type: scenario
+    question: A router has a static route to 10.8.0.0/16 with default AD and also learns 10.8.0.0/16 via OSPF. The static route's next hop becomes unreachable. What happens?
+    choices:
+      - {id: A, text: "The static route is withdrawn and the OSPF route is installed", explanation: "Correct. With the AD 1 route gone, the next best source (OSPF, AD 110) is installed."}
+      - {id: B, text: "No route to 10.8.0.0/16 remains until the static next hop returns", explanation: "Incorrect. The OSPF route is held in the OSPF database and is installed immediately."}
+      - {id: C, text: "The static route remains installed with AD 255", explanation: "Incorrect. IOS does not change the AD; it withdraws the route."}
+      - {id: D, text: "The router reloads OSPF", explanation: "Incorrect. No reload occurs."}
+    answer: [A]
+    explanation: The RIB keeps track of alternative sources. When the best source disappears, the next best is promoted.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0003
+    difficulty: medium
+    type: multiple
+    question: Which TWO situations involve administrative distance in the router's decision? (Choose two.)
+    choices:
+      - {id: A, text: "OSPF offers two equal-cost paths to 172.20.0.0/16", explanation: "Incorrect. Same source: metric decides (and both are used)."}
+      - {id: B, text: "A packet's destination matches only the default route", explanation: "Incorrect. Only one route matches; no AD comparison is needed."}
+      - {id: C, text: "OSPF offers 172.20.0.0/16 and a static route offers 172.20.1.0/24", explanation: "Incorrect. Different prefixes: both are installed and longest match decides per packet."}
+      - {id: D, text: "A static route and OSPF both offer 0.0.0.0/0", explanation: "Correct. Same prefix from two sources: AD decides."}
+      - {id: E, text: "OSPF and EIGRP both advertise 172.20.0.0/16", explanation: "Correct. Same prefix from two sources: AD decides."}
+    answer: [D, E]
+    explanation: AD is relevant only when multiple routing sources provide the same prefix/length.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0004
+    difficulty: medium
+    type: config-task
+    question: R1 runs OSPF and must use a backup static route to 10.50.0.0/24 via 192.0.2.66 only when the OSPF route is missing. Configure it and name a command to confirm which source is in use.
+    model_answer: |
+      ip route 10.50.0.0 255.255.255.0 192.0.2.66 115
+      !
+      show ip route 10.50.0.0
+    explanation: Any AD between 111 and 254 makes the static route float behind OSPF (AD 110). 'show ip route 10.50.0.0' shows 'Known via "ospf 1", distance 110' while OSPF is active and 'Known via "static", distance 115' after a failure.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0005
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. R2 receives 10.60.0.0/16 from EIGRP and OSPF. Which statement explains the output?
+    exhibit: |
+      R2# show ip route 10.60.0.0
+      Routing entry for 10.60.0.0/16
+        Known via "eigrp 100", distance 90, metric 28416, type internal
+        Routing Descriptor Blocks:
+        * 10.0.24.4, from 10.0.24.4, 00:15:41 ago, via GigabitEthernet0/2
+            Route metric is 28416, traffic share count is 1
+    choices:
+      - {id: A, text: "OSPF is broken because its route is not installed", explanation: "Incorrect. OSPF still knows the route; it just loses the AD comparison."}
+      - {id: B, text: "The EIGRP route is installed because 28416 is lower than OSPF's metric", explanation: "Incorrect. Metric comparison across protocols does not happen."}
+      - {id: C, text: "Both routes are installed but only one is shown", explanation: "Incorrect. Only one source is installed."}
+      - {id: D, text: "The EIGRP route is installed because its AD (90) is lower than OSPF's (110), regardless of the metrics", explanation: "Correct. The table shows code D with [90/...]."}
+    answer: [D]
+    explanation: To make OSPF win, the AD would have to be changed (for example with the 'distance' command), which is a design decision rarely needed at CCNA level.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: a static route with default settings is preferred over an OSPF route for the same prefix."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Static AD 1 beats OSPF AD 110."}
+      - {id: B, text: "False", explanation: "Incorrect. Lower AD wins; static routes default to 1."}
+    answer: [A]
+    explanation: This is why a floating static route must be configured with an AD higher than the dynamic protocol's.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0007
+    difficulty: medium
+    type: single
+    question: A floating static route to 0.0.0.0/0 is configured with AD 100 as a backup to an OSPF-learned default. What happens while OSPF supplies the default?
+    choices:
+      - {id: A, text: "Both are installed and load balanced", explanation: "Incorrect. Different sources are not load balanced."}
+      - {id: B, text: "The static route stays inactive because it is a backup", explanation: "Incorrect. IOS has no concept of 'backup'; the lowest AD wins."}
+      - {id: C, text: "The router rejects the static route", explanation: "Incorrect. IOS accepts it."}
+      - {id: D, text: "The static route is installed instead of OSPF's, because 100 is lower than 110", explanation: "Correct. AD 100 beats OSPF's 110, so the 'backup' is actually used as primary."}
+    answer: [D]
+    explanation: A floating static route must have an AD higher than the primary source. For OSPF, use 111 or higher.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0008
+    difficulty: medium
+    type: single
+    question: What is the effect of 'ip route 10.1.0.0 255.255.0.0 192.0.2.1 255'?
+    choices:
+      - {id: A, text: "The route is installed with metric 255", explanation: "Incorrect. The value is the AD, not the metric."}
+      - {id: B, text: "The route is advertised into OSPF automatically", explanation: "Incorrect. Static routes are not advertised unless redistributed."}
+      - {id: C, text: "The route becomes the most preferred route", explanation: "Incorrect. Higher AD is less preferred; 255 is never installed."}
+      - {id: D, text: "The route is configured but never installed in the routing table", explanation: "Correct. AD 255 means unusable/untrusted."}
+    answer: [D]
+    explanation: AD 255 is treated as 'unknown' and the route is never placed in the RIB.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0009
+    difficulty: hard
+    type: scenario
+    question: R1 runs OSPF and has 'ip route 10.2.0.0 255.255.0.0 10.0.0.2 130'. OSPF advertises 10.2.0.0/16 and also 10.2.5.0/24. The OSPF route to 10.2.0.0/16 disappears, but 10.2.5.0/24 stays. Where is traffic to 10.2.5.9 and 10.2.9.9 sent?
+    choices:
+      - {id: A, text: "10.2.5.9 uses the OSPF /24; 10.2.9.9 uses the floating static /16", explanation: "Correct. The static route now fills in for the missing /16, while the /24 is still the longest match for its own range."}
+      - {id: B, text: "Both use OSPF /24", explanation: "Incorrect. 10.2.9.9 is outside 10.2.5.0/24."}
+      - {id: C, text: "Both use the static /16 because it is now installed", explanation: "Incorrect. 10.2.5.9 still matches the more specific /24."}
+      - {id: D, text: "Both are dropped until OSPF recovers", explanation: "Incorrect. The floating static route takes over for the /16."}
+    answer: [A]
+    explanation: AD decides that the static route replaces the missing OSPF /16; longest prefix match then decides per packet.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0010
+    difficulty: easy
+    type: single
+    question: Which route source has a lower (more preferred) administrative distance than OSPF?
+    choices:
+      - {id: A, text: "iBGP", explanation: "Incorrect. AD 200 is higher than 110."}
+      - {id: B, text: "RIP", explanation: "Incorrect. AD 120 is higher than 110."}
+      - {id: C, text: "EIGRP external", explanation: "Incorrect. AD 170 is higher than 110."}
+      - {id: D, text: "EIGRP internal", explanation: "Correct. AD 90 is lower than 110."}
+    answer: [D]
+    explanation: "Order of common defaults: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, EIGRP external 170, iBGP 200."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0011
+    difficulty: medium
+    type: troubleshooting
+    question: An engineer configured a floating static default 'ip route 0.0.0.0 0.0.0.0 198.51.100.1 110' as backup to an OSPF default (O*E2). Sometimes the static route is installed even when the OSPF default exists. Why?
+    choices:
+      - {id: A, text: "Both routes have AD 110; the tie means IOS may keep the route it installed first, so the backup is not reliably a backup", explanation: "Correct. Floating routes must have a strictly higher AD than the primary."}
+      - {id: B, text: "Static default routes cannot float", explanation: "Incorrect. Any static route can float with a suitable AD."}
+      - {id: C, text: "OSPF external routes always have AD 170", explanation: "Incorrect. OSPF routes, including externals, use AD 110 by default."}
+      - {id: D, text: "The OSPF metric of 1 is too low", explanation: "Incorrect. Metric is not compared with a static route."}
+    answer: [A]
+    explanation: Set the AD to 111 or higher (commonly 200 or 250) to ensure the static route is used only when OSPF has no default.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0012
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about AD are correct? (Choose two.)
+    choices:
+      - {id: A, text: "A route with a lower AD always overrides a more specific route", explanation: "Incorrect. Longest prefix match is independent of AD."}
+      - {id: B, text: "It is compared before the metric when routes for the same prefix come from different sources", explanation: "Correct. AD picks the source first; then the metric chooses among that source's paths."}
+      - {id: C, text: "An administrator can change the AD of a static route on a per-route basis", explanation: "Correct. The optional AD value at the end of 'ip route' does this."}
+      - {id: D, text: "AD values are exchanged in OSPF hello packets", explanation: "Incorrect. AD is local and never advertised."}
+      - {id: E, text: "Connected routes can be given a higher AD to make static routes preferred", explanation: "Incorrect. Connected routes always have AD 0 and cannot be changed."}
+    answer: [B, C]
+    explanation: AD is local, per router, and only influences which source populates the RIB for an identical prefix.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0013
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. R3 has two default routes configured. Which is installed and why?
+    exhibit: |
+      R3# show running-config | include ip route
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 10
+      R3# show ip route static | begin Gateway
+      Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 203.0.113.1
+    choices:
+      - {id: A, text: "The route via 203.0.113.1, because its AD (1) is lower than 10", explanation: "Correct. The floating route with AD 10 is shown in the configuration but not in the RIB."}
+      - {id: B, text: "Neither, because two default routes conflict", explanation: "Incorrect. IOS installs the best one."}
+      - {id: C, text: "Both, because they are both static", explanation: "Incorrect. They have different ADs, so only the lower one is installed."}
+      - {id: D, text: "The route via 198.51.100.1, because it was configured later", explanation: "Incorrect. Configuration order is irrelevant."}
+    answer: [A]
+    explanation: If Gi0/0 (toward 203.0.113.1) goes down, the AD 1 route is removed and the AD 10 route appears as 'S* 0.0.0.0/0 [10/0] via 198.51.100.1'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0014
+    difficulty: medium
+    type: single
+    question: A router learns 172.16.0.0/16 from eBGP and from OSPF. Which route is installed by default?
+    choices:
+      - {id: A, text: "Neither, because they conflict", explanation: "Incorrect. The lower-AD route is installed."}
+      - {id: B, text: "The eBGP route", explanation: "Correct. eBGP AD 20 is lower than OSPF AD 110."}
+      - {id: C, text: "Whichever has the lower metric", explanation: "Incorrect. Metrics across protocols are not compared."}
+      - {id: D, text: "The OSPF route", explanation: "Incorrect. OSPF's AD of 110 is higher."}
+    answer: [B]
+    explanation: eBGP routes are trusted more than IGP routes; iBGP routes (AD 200) are trusted less.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0015
+    difficulty: easy
+    type: single
+    question: What is the AD of a route to a directly connected network?
+    choices:
+      - {id: A, text: "1", explanation: "Incorrect. 1 is static."}
+      - {id: B, text: "255", explanation: "Incorrect. 255 means unusable."}
+      - {id: C, text: "110", explanation: "Incorrect. 110 is OSPF."}
+      - {id: D, text: "0", explanation: "Correct. Connected routes are the most trusted."}
+    answer: [D]
+    explanation: No other source can override a connected route for the same prefix.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: if OSPF and a static route with AD 200 both provide 10.0.0.0/8, the static route is still used for packets to 10.1.1.1 if it has fewer hops."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Static routes have no hop count, and AD 200 loses to OSPF's 110 for the identical prefix."}
+      - {id: B, text: "False", explanation: "Correct. The OSPF route is installed; hop count plays no role."}
+    answer: [B]
+    explanation: When both offer the identical prefix, only the source with the lower AD (OSPF) is in the RIB.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0017
+    difficulty: hard
+    type: single
+    question: A router runs OSPF and EIGRP. EIGRP learns 10.9.0.0/16 as an external route (D EX). OSPF learns the same prefix as intra-area. Which is installed?
+    choices:
+      - {id: A, text: "Both, load balanced", explanation: "Incorrect. Different sources are not load balanced."}
+      - {id: B, text: "The EIGRP route, because EIGRP always beats OSPF", explanation: "Incorrect. Only internal EIGRP (90) beats OSPF; external EIGRP is 170."}
+      - {id: C, text: "Neither, because external routes cannot coexist with intra-area routes", explanation: "Incorrect. They coexist in their databases; the RIB picks one."}
+      - {id: D, text: "The OSPF route, because 110 is lower than EIGRP external's 170", explanation: "Correct. External EIGRP routes have AD 170."}
+    answer: [D]
+    explanation: "Always use the specific AD for the route type: EIGRP internal 90, EIGRP external 170."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0018
+    difficulty: medium
+    type: multiple
+    question: Which TWO actions would make a static route to 10.40.0.0/24 act as a backup to an OSPF route for the same prefix? (Choose two.)
+    choices:
+      - {id: A, text: "Configure it as 'ip route 10.40.0.0 255.255.255.0 192.0.2.1 150'", explanation: "Correct. AD 150 is above OSPF's 110."}
+      - {id: B, text: "Configure it with AD 255", explanation: "Incorrect. AD 255 is never installed, even as a backup."}
+      - {id: C, text: "Configure it with AD 110", explanation: "Incorrect. Equal AD gives no deterministic preference."}
+      - {id: D, text: "Configure it as 'ip route 10.40.0.0 255.255.255.0 192.0.2.1 254'", explanation: "Correct. Any value from 111 to 254 floats behind OSPF."}
+      - {id: E, text: "Configure it with AD 90", explanation: "Incorrect. It would override OSPF."}
+    answer: [A, D]
+    explanation: Floating static route AD must be strictly between the primary source's AD and 255.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0019
+    difficulty: medium
+    type: single
+    question: Which IOS command displays the administrative distance of the route used for 10.77.0.1?
+    choices:
+      - {id: A, text: "show ip ospf neighbor", explanation: "Incorrect. Neighbour state only."}
+      - {id: B, text: "show ip protocols", explanation: "Incorrect. It shows the default distance per protocol, not which route is used for a destination."}
+      - {id: C, text: "show ip route 10.77.0.1", explanation: "Correct. The output includes 'Known via ..., distance N, metric M'."}
+      - {id: D, text: "show interfaces", explanation: "Incorrect. Interface statistics only."}
+    answer: [C]
+    explanation: In the full 'show ip route' listing the AD is the first number in brackets.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.2.b-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: R1 must prefer the OSPF route to 10.70.0.0/16 and use a static route only as backup. The engineer configured 'ip route 10.70.0.0 255.255.0.0 192.0.2.9 100'. During normal operation 'show ip route 10.70.0.0' shows 'Known via "static", distance 100'. What is wrong?
+    choices:
+      - {id: A, text: "OSPF is not running on R1", explanation: "Incorrect. The question concerns AD; OSPF can still be advertising the route, it simply loses the comparison."}
+      - {id: B, text: "Static routes cannot have an AD other than 1", explanation: "Incorrect. Any value from 1 to 255 can be configured."}
+      - {id: C, text: "The static route needs the 'permanent' keyword", explanation: "Incorrect. 'permanent' keeps a route installed even when its interface is down, the opposite of what a backup needs."}
+      - {id: D, text: "The static route's AD of 100 is lower than OSPF's 110, so the static route wins; it should be set above 110", explanation: "Correct. A floating static must have a higher AD than the primary source."}
+    answer: [D]
+    explanation: "Replace the route with an AD such as 120 or 200: 'no ip route 10.70.0.0 255.255.0.0 192.0.2.9 100' followed by 'ip route 10.70.0.0 255.255.0.0 192.0.2.9 200'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original

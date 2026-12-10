@@ -1,0 +1,308 @@
+certification: ccna-200-301-v1.1
+topic: "3.3.a"
+questions:
+  - id: ccna-200-301-v1.1-3.3.a-q0001
+    difficulty: easy
+    type: single
+    question: Which command configures an IPv4 static default route on R1 pointing to the ISP router 198.51.100.1?
+    choices:
+      - {id: A, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1", explanation: "Correct. All-zero prefix and mask form the default route."}
+      - {id: B, text: "ip route default 198.51.100.1", explanation: "Incorrect. IOS does not accept 'default' as a prefix keyword here."}
+      - {id: C, text: "ip default-gateway 198.51.100.1", explanation: "Incorrect. This is for devices with routing disabled."}
+      - {id: D, text: "ip route 0.0.0.0 255.255.255.255 198.51.100.1", explanation: "Incorrect. A /32 mask would create a host route to 0.0.0.0, not a default route."}
+    answer: [A]
+    explanation: The route appears as 'S* 0.0.0.0/0 [1/0] via 198.51.100.1' and sets the gateway of last resort.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0002
+    difficulty: easy
+    type: single
+    question: Which command configures an IPv6 static default route toward 2001:db8:acad::1?
+    choices:
+      - {id: A, text: "ipv6 route 0::0 0::0 2001:db8:acad::1", explanation: "Incorrect. IPv6 routes use prefix-length notation."}
+      - {id: B, text: "ipv6 route ::/0 2001:db8:acad::1", explanation: "Correct. ::/0 is the IPv6 default prefix."}
+      - {id: C, text: "ipv6 default-gateway 2001:db8:acad::1", explanation: "Incorrect. This is not an IOS router command."}
+      - {id: D, text: "ip route ::/0 2001:db8:acad::1", explanation: "Incorrect. IPv6 static routes use the 'ipv6 route' command."}
+    answer: [B]
+    explanation: IPv6 forwarding must also be enabled with 'ipv6 unicast-routing'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0003
+    difficulty: medium
+    type: config-task
+    question: R1 is a stub branch router with a single uplink, GigabitEthernet0/0, to HQ router 10.255.0.1. Configure IPv4 and IPv6 (HQ address 2001:db8:ff::1) default routes and verify both.
+    model_answer: |
+      ip route 0.0.0.0 0.0.0.0 10.255.0.1
+      ipv6 unicast-routing
+      ipv6 route ::/0 2001:db8:ff::1
+      !
+      show ip route static
+      show ipv6 route static
+    explanation: A stub network with one exit needs only a default route; all non-local traffic goes to HQ. 'show ip route static' shows S* 0.0.0.0/0 and the gateway of last resort; 'show ipv6 route static' shows S ::/0.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0004
+    difficulty: medium
+    type: single
+    question: Why is a default route a good fit for a stub branch router with one WAN link?
+    choices:
+      - {id: A, text: "Default routes have lower AD than connected routes", explanation: "Incorrect. Static AD is 1; connected is 0."}
+      - {id: B, text: "All non-local destinations leave through the same next hop, so one route replaces many specific routes", explanation: "Correct. A stub network has only one way out."}
+      - {id: C, text: "Default routes provide automatic failover between links", explanation: "Incorrect. With a single link there is no alternative path."}
+      - {id: D, text: "Default routes are required for OSPF adjacencies", explanation: "Incorrect. OSPF does not need a default route to form adjacencies."}
+    answer: [B]
+    explanation: Default routes reduce routing table size and configuration on stub routers. HQ still needs routes back to the branch LAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Users behind R1 cannot reach the Internet. What is the cause?
+    exhibit: |
+      R1# show running-config | include ip route
+      ip route 0.0.0.0 0.0.0.0 203.0.113.9
+      R1# show ip interface brief | exclude unassigned
+      Interface              IP-Address      OK? Method Status                Protocol
+      GigabitEthernet0/0     203.0.113.2     YES manual up                    up
+      GigabitEthernet0/1     10.1.0.1        YES manual up                    up
+      R1# show ip route | include Gateway|0.0.0.0/0
+      Gateway of last resort is not set
+      R1# show ip interface GigabitEthernet0/0 | include Internet
+        Internet address is 203.0.113.2/29
+    choices:
+      - {id: A, text: "R1 needs 'ip default-network'", explanation: "Incorrect. That legacy command is not needed."}
+      - {id: B, text: "The default route points to 203.0.113.9, which is not on any connected subnet and has no other route, so it is not installed", explanation: "Correct. The next hop is unresolvable and the gateway of last resort is not set."}
+      - {id: C, text: "Default routes must use an exit interface on routers", explanation: "Incorrect. Next-hop defaults are normal and preferred on Ethernet."}
+      - {id: D, text: "The mask 0.0.0.0 is invalid", explanation: "Incorrect. 0.0.0.0 0.0.0.0 is the correct default."}
+    answer: [B]
+    explanation: The ISP-facing interface is 203.0.113.0/29 (.1 - .6). The next hop .9 is outside that subnet. Correct the next hop to the ISP's address within 203.0.113.0/29.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: a default route is used only when the destination does not match any more specific route."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. As a /0, it is always the least specific match."}
+      - {id: B, text: "False", explanation: "Incorrect. More specific routes always win by longest prefix match."}
+    answer: [A]
+    explanation: This makes default routes safe to combine with specific routes for internal networks.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO default route commands are valid on Cisco IOS? (Choose two.)
+    choices:
+      - {id: A, text: "ipv6 route ::/0 fe80::1", explanation: "Incorrect. A link-local next hop without an exit interface is ambiguous; IOS requires the interface."}
+      - {id: B, text: "ip route 0.0.0.0/0 192.0.2.1", explanation: "Incorrect. IPv4 static routes need a dotted mask in IOS."}
+      - {id: C, text: "ipv6 route ::/0 GigabitEthernet0/0 fe80::1", explanation: "Correct. A link-local next hop requires the exit interface, which is given."}
+      - {id: D, text: "ip route 0.0.0.0 0.0.0.0 via 192.0.2.1", explanation: "Incorrect. 'via' is not valid syntax."}
+      - {id: E, text: "ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0 192.0.2.1", explanation: "Correct. Fully specified default route."}
+    answer: [C, E]
+    explanation: Use fully specified routes for link-local IPv6 next hops and whenever you want to avoid recursive lookups.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0008
+    difficulty: hard
+    type: scenario
+    question: An enterprise edge router has a static default to the ISP and runs OSPF internally. Internal routers have no default route and cannot reach the Internet. What is the best fix?
+    choices:
+      - {id: A, text: "Configure 'default-information originate' under router ospf on the edge router", explanation: "Correct. The edge router advertises its default route into OSPF, so internal routers learn O*E2 0.0.0.0/0."}
+      - {id: B, text: "Configure 'ip default-gateway' on every internal router", explanation: "Incorrect. Routers with IP routing enabled ignore ip default-gateway."}
+      - {id: C, text: "Redistribute connected routes into OSPF", explanation: "Incorrect. This advertises connected subnets, not a default route."}
+      - {id: D, text: "Add 'network 0.0.0.0 255.255.255.255 area 0' on the edge router", explanation: "Incorrect. This enables OSPF on all interfaces; it does not advertise a default route."}
+    answer: [A]
+    explanation: default-information originate advertises the default only while the edge router has one, so internal routers stop sending Internet traffic to it if its own default fails.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0009
+    difficulty: medium
+    type: single
+    question: On a Layer 3 switch with 'ip routing' enabled, which command gives the switch a default route to 10.0.0.1?
+    choices:
+      - {id: A, text: "ip default-gateway 10.0.0.1", explanation: "Incorrect. Ignored when 'ip routing' is enabled."}
+      - {id: B, text: "ip route 0.0.0.0 0.0.0.0 10.0.0.1", explanation: "Correct. With routing enabled, the switch uses its routing table."}
+      - {id: C, text: "spanning-tree default 10.0.0.1", explanation: "Incorrect. Spanning tree has nothing to do with IP routing."}
+      - {id: D, text: "switchport default-gateway 10.0.0.1", explanation: "Incorrect. This is not an IOS command."}
+    answer: [B]
+    explanation: A common mistake when converting an access switch into a routed distribution switch is leaving only ip default-gateway.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: R2 has 'ipv6 route ::/0 2001:db8:100::1', but 'show ipv6 route' shows no default route and the next hop is on a connected /64. Which missing command is the most likely cause?
+    choices:
+      - {id: A, text: "ip routing", explanation: "Incorrect. This enables IPv4 routing only."}
+      - {id: B, text: "ipv6 default-gateway", explanation: "Incorrect. This is not a router command."}
+      - {id: C, text: "ipv6 enable on the loopback", explanation: "Incorrect. A loopback is not needed for the default route."}
+      - {id: D, text: "ipv6 unicast-routing", explanation: "Correct. Without it, IOS does not route IPv6 and acts like an IPv6 host."}
+    answer: [D]
+    explanation: IPv6 routing is disabled by default on many IOS platforms; enable it globally with 'ipv6 unicast-routing'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0011
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What happens to Internet traffic if GigabitEthernet0/0 fails?
+    exhibit: |
+      R1# show running-config | include ip route
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 5
+      R1# show ip interface brief | include Gigabit
+      GigabitEthernet0/0     203.0.113.2     YES manual up                    up
+      GigabitEthernet0/1     198.51.100.2    YES manual up                    up
+    choices:
+      - {id: A, text: "The floating default via 198.51.100.1 (AD 5) is installed and traffic moves to Gi0/1", explanation: "Correct. The primary default via 203.0.113.1 is withdrawn when Gi0/0 goes down."}
+      - {id: B, text: "Traffic continues to 203.0.113.1 through Gi0/1", explanation: "Incorrect. 203.0.113.1 is only reachable via Gi0/0."}
+      - {id: C, text: "Traffic is load balanced across both ISPs", explanation: "Incorrect. The ADs differ, so only one route is installed at a time."}
+      - {id: D, text: "Traffic is dropped because the gateway of last resort is fixed to 203.0.113.1", explanation: "Incorrect. The gateway of last resort changes when the routing table changes."}
+    answer: [A]
+    explanation: A floating static default with a higher AD provides simple ISP failover, as long as the primary failure is visible as an interface or next-hop loss.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0012
+    difficulty: easy
+    type: single
+    question: What prefix and mask make up an IPv4 default route?
+    choices:
+      - {id: A, text: "0.0.0.0 with mask 0.0.0.0", explanation: "Correct. Zero network bits match any destination."}
+      - {id: B, text: "0.0.0.0 with mask 255.0.0.0", explanation: "Incorrect. This would describe 0.0.0.0/8."}
+      - {id: C, text: "127.0.0.0 with mask 255.0.0.0", explanation: "Incorrect. This is the loopback block."}
+      - {id: D, text: "255.255.255.255 with mask 255.255.255.255", explanation: "Incorrect. This is a host route to the limited broadcast address."}
+    answer: [A]
+    explanation: The default route is often called the 'quad-zero' route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0013
+    difficulty: medium
+    type: single
+    question: Which IPv6 mechanism can give a router interface a default route automatically, without a static route?
+    choices:
+      - {id: A, text: "IPv6 ACLs", explanation: "Incorrect. ACLs filter traffic."}
+      - {id: B, text: "Router Advertisements received on an interface configured with 'ipv6 address autoconfig default'", explanation: "Correct. The 'default' keyword installs a default route toward the advertising router."}
+      - {id: C, text: "DHCPv6 relay", explanation: "Incorrect. A relay forwards DHCPv6 messages; it does not install defaults."}
+      - {id: D, text: "ARP", explanation: "Incorrect. IPv6 does not use ARP."}
+    answer: [B]
+    explanation: Hosts normally learn their default router from RAs; routers can do the same on an uplink, which is useful with some ISPs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: a router can have a default route and still drop traffic for some destinations because a more specific route points to Null0."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A more specific Null0 route wins over the default by longest prefix match."}
+      - {id: B, text: "False", explanation: "Incorrect. Longest prefix match always prefers the more specific entry, even a discard route."}
+    answer: [A]
+    explanation: Null0 routes are used deliberately to drop traffic for unused internal or summarised address space.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0015
+    difficulty: hard
+    type: single
+    question: An edge router has a default route to the ISP and the internal network uses 10.0.0.0/8. Why might the engineer also configure 'ip route 10.0.0.0 255.0.0.0 Null0'?
+    choices:
+      - {id: A, text: "To advertise 10.0.0.0/8 to the ISP", explanation: "Incorrect. A static route alone does not advertise anything."}
+      - {id: B, text: "To make the default route float", explanation: "Incorrect. Floating routes depend on AD."}
+      - {id: C, text: "To drop traffic to unused 10.x destinations locally instead of sending it to the ISP via the default route", explanation: "Correct. The /8 Null0 route is more specific than the default; real internal subnets are more specific still."}
+      - {id: D, text: "To enable NAT for 10.0.0.0/8", explanation: "Incorrect. NAT configuration is separate."}
+    answer: [C]
+    explanation: Without the discard route, packets to unassigned private addresses would leak toward the ISP and could loop or be dropped there.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0016
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands verify a static default route on R1? (Choose two.)
+    choices:
+      - {id: A, text: "show ip route static", explanation: "Correct. Shows S* 0.0.0.0/0 and the gateway of last resort."}
+      - {id: B, text: "show vlan brief", explanation: "Incorrect. Shows VLANs."}
+      - {id: C, text: "show ip route 0.0.0.0", explanation: "Correct. Shows the default route entry with its next hop."}
+      - {id: D, text: "show ip interface brief", explanation: "Incorrect. This shows interface status and addresses, not routes."}
+      - {id: E, text: "show ip ospf database", explanation: "Incorrect. Shows LSAs, not static routes."}
+    answer: [A, C]
+    explanation: Also test reachability with ping and traceroute toward an external address.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0017
+    difficulty: medium
+    type: scenario
+    question: A small office router uses DHCP on its ISP interface (ip address dhcp). How does it usually obtain its default route?
+    choices:
+      - {id: A, text: "It uses CDP to discover the ISP router", explanation: "Incorrect. CDP does not install routes."}
+      - {id: B, text: "It needs an OSPF adjacency with the ISP", explanation: "Incorrect. ISPs rarely run OSPF with customers; DHCP provides the gateway."}
+      - {id: C, text: "It cannot get a default route and must use NAT instead", explanation: "Incorrect. NAT translates addresses; it does not provide routes."}
+      - {id: D, text: "IOS installs a static default route toward the default gateway learned from the DHCP server", explanation: "Correct. With 'ip address dhcp', IOS installs a default route (AD 254) via the DHCP-provided gateway."}
+    answer: [D]
+    explanation: The DHCP-learned default has AD 254 so that any manually configured default route takes priority.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0018
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement is correct?
+    exhibit: |
+      R4# show ip route 0.0.0.0
+      Routing entry for 0.0.0.0/0, supernet
+        Known via "ospf 1", distance 110, metric 1, candidate default path
+        Tag 1, type extern 2, forward metric 1
+        Last update from 10.0.14.1 on GigabitEthernet0/0, 00:31:02 ago
+        Routing Descriptor Blocks:
+        * 10.0.14.1, from 1.1.1.1, 00:31:02 ago, via GigabitEthernet0/0
+            Route metric is 1, traffic share count is 1
+    choices:
+      - {id: A, text: "R4 has a static default route with AD 110", explanation: "Incorrect. The source is OSPF, not static."}
+      - {id: B, text: "R4 learned its default route via OSPF from the router with ID 1.1.1.1, which runs default-information originate", explanation: "Correct. O*E2 with 'from 1.1.1.1' identifies the advertising ASBR."}
+      - {id: C, text: "The default route is an intra-area route", explanation: "Incorrect. It is an external type 2 route."}
+      - {id: D, text: "1.1.1.1 is the next hop that R4 forwards packets to", explanation: "Incorrect. The next hop is 10.0.14.1; 1.1.1.1 is the originating router ID."}
+    answer: [B]
+    explanation: "'from' identifies the originator; the first address in the descriptor block is the actual next hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0019
+    difficulty: easy
+    type: single
+    question: Which network type typically needs only a default route rather than specific routes to every remote network?
+    choices:
+      - {id: A, text: "The OSPF backbone with multiple paths", explanation: "Incorrect. Multiple paths need specific routes and metrics."}
+      - {id: B, text: "A transit network between multiple ISPs", explanation: "Incorrect. Transit networks need full routing information."}
+      - {id: C, text: "A data centre core with many exits", explanation: "Incorrect. Many exits require specific routing decisions."}
+      - {id: D, text: "A stub network with a single connection to the rest of the network", explanation: "Correct. There is only one way out."}
+    answer: [D]
+    explanation: Stub networks are classic default route use cases.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.a-q0020
+    difficulty: medium
+    type: single
+    question: Two ISP links connect to R1. Both static default routes are configured with AD 1. What is the result?
+    choices:
+      - {id: A, text: "One becomes a floating route automatically", explanation: "Incorrect. Only a higher AD makes a floating route."}
+      - {id: B, text: "Only the first route is used", explanation: "Incorrect. Both are installed."}
+      - {id: C, text: "Both default routes are installed and outbound traffic is load-shared across the ISPs", explanation: "Correct. Equal AD and metric means both paths are installed."}
+      - {id: D, text: "IOS rejects the second default route", explanation: "Incorrect. Multiple static routes to one prefix are allowed."}
+    answer: [C]
+    explanation: Load-sharing across two ISPs can cause issues with NAT and return traffic; many designs use a floating default instead.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original

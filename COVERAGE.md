@@ -8,8 +8,8 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 21 | 0 | 0 | 33 | 61 | 0 | **0.0%** | 0 of 61 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 28 | 11 | 1 | 51 | 577 | **11.3%** | 0 of 51 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 0 | 0 | 33 | 62 | 0 | **0.0%** | 0 of 62 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 47 | 17 | 1 | 51 | 977 | **17.5%** | 0 of 51 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 44 | 24 | 0 | 0 | 7 | 50 | 0 | **0.0%** | 0 of 50 labs emulator-tested |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
@@ -391,7 +391,7 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
 | **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 2 (I) | 0 | 🟡 needs theory, labs, questions |
 | **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
 | **5.3.a (5.3)** Configure disks and volumes | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
@@ -448,7 +448,7 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **7.2.e (7.2)** Troubleshoot performance issues | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
 | **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 4 (IA) | 0 | 🟡 needs labs, questions |
+| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 5 (IA) | 0 | 🟡 needs labs, questions |
 | **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
 | **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
@@ -474,10 +474,10 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.1.d (1.1)** Access points | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.1.e (1.1)** Controllers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.1.f (1.1)** Endpoints | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
-| **1.1.g (1.1)** Servers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.h (1.1)** PoE | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.a (1.2)** Two-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.b (1.2)** Three-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.g (1.1)** Servers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.1.h (1.1)** PoE | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.2.a (1.2)** Two-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.2.b (1.2)** Three-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.2.c (1.2)** Spine-leaf | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.2.d (1.2)** WAN | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.2.e (1.2)** Small office/home office (SOHO) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
@@ -492,9 +492,9 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.9.a (1.9)** Unicast (global, unique local, and link local) | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 3 (FIA) | 21 | ✅ |
 | **1.9.b (1.9)** Anycast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.9.c (1.9)** Multicast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 21 | 🟡 needs labs |
-| **1.9.d (1.9)** Modified EUI 64 | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.10** Verify IP parameters for Client OS (Windows, Mac OS, Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 9 (FIA) | 0 | 🟡 needs questions |
-| **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.9.d (1.9)** Modified EUI 64 | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 20 | 🟡 needs labs |
+| **1.10** Verify IP parameters for Client OS (Windows, Mac OS, Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 9 (FIA) | 21 | ✅ |
+| **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
 | **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
@@ -536,13 +536,13 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **3.1.e (3.1)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 20 | ✅ |
 | **3.1.f (3.1)** Metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 20 | 🟡 needs labs |
 | **3.1.g (3.1)** Gateway of last resort | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 21 | ✅ |
-| **3.2.a (3.2)** Longest prefix match | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FI) | 0 | 🟡 needs labs, questions |
-| **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **3.2.c (3.2)** Routing protocol metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **3.3.a (3.3)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 0 | 🟡 needs questions |
-| **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 10 (FIA) | 0 | 🟡 needs questions |
-| **3.3.c (3.3)** Host route | [09-static-routing](ccna/09-static-routing/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
-| **3.3.d (3.3)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
+| **3.2.a (3.2)** Longest prefix match | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FI) | 20 | 🟡 needs labs |
+| **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 20 | ✅ |
+| **3.2.c (3.2)** Routing protocol metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **3.3.a (3.3)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 20 | ✅ |
+| **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 10 (FIA) | 20 | ✅ |
+| **3.3.c (3.3)** Host route | [09-static-routing](ccna/09-static-routing/README.md) | 3 (FI) | 20 | 🟡 needs labs |
+| **3.3.d (3.3)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 2 (FA) | 19 | 🟡 needs labs, questions |
 | **3.4.a (3.4)** Neighbor adjacencies | [10-ospf](ccna/10-ospf/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
 | **3.4.b (3.4)** Point-to-point | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **3.4.c (3.4)** Broadcast (DR/BDR selection) | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -567,12 +567,12 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1** Define key security concepts (threats, vulnerabilities, exploits, and mitigation techniques) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (A) | 0 | 🟡 needs labs, questions |
-| **5.2** Describe security program elements (user awareness, training, and physical access control) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.3** Configure and verify device access control using local passwords | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **5.4** Describe security password policy elements, such as management, complexity, and password alternatives (multifactor authentication, certificates, and biometrics) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **5.5** Describe IPsec remote access and site-to-site VPNs | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.6** Configure and verify access control lists | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
+| **5.1** Define key security concepts (threats, vulnerabilities, exploits, and mitigation techniques) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (A) | 20 | 🟡 needs labs |
+| **5.2** Describe security program elements (user awareness, training, and physical access control) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **5.3** Configure and verify device access control using local passwords | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 4 (FIA) | 20 | ✅ |
+| **5.4** Describe security password policy elements, such as management, complexity, and password alternatives (multifactor authentication, certificates, and biometrics) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (F) | 20 | 🟡 needs labs |
+| **5.5** Describe IPsec remote access and site-to-site VPNs | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **5.6** Configure and verify access control lists | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 6 (FIA) | 20 | ✅ |
 | **5.7** Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
 | **5.8** Compare authentication, authorization, and accounting concepts | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
 | **5.9** Describe wireless security protocols (WPA, WPA2, and WPA3) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |

@@ -1,0 +1,287 @@
+certification: ccna-200-301-v1.1
+topic: "5.5"
+questions:
+  - id: ccna-200-301-v1.1-5.5-q0001
+    difficulty: easy
+    type: single
+    question: "Which type of VPN permanently connects a branch office network to headquarters through VPN gateways, without software on the users' PCs?"
+    choices:
+      - {id: A, text: "GRE without encryption", explanation: "Incorrect. GRE alone provides no confidentiality."}
+      - {id: B, text: "Clientless SSL VPN", explanation: "Incorrect. This is a type of remote access VPN for individual users."}
+      - {id: C, text: "Remote access VPN", explanation: "Incorrect. Remote access VPNs connect individual users with client software or a browser."}
+      - {id: D, text: "Site-to-site VPN", explanation: "Correct. Gateways at each site build the tunnel for all hosts behind them."}
+    answer: [D]
+    explanation: "Site-to-site VPNs are transparent to end hosts: routers or firewalls encrypt traffic between networks. Remote access VPNs are initiated by individual users."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0002
+    difficulty: easy
+    type: single
+    question: "Which IPsec protocol provides confidentiality (encryption) of the payload?"
+    choices:
+      - {id: A, text: "ESP", explanation: "Correct. Encapsulating Security Payload provides encryption, integrity and authentication."}
+      - {id: B, text: "IKE", explanation: "Incorrect. IKE negotiates keys and security associations; it does not carry user data."}
+      - {id: C, text: "GRE", explanation: "Incorrect. GRE is a tunneling protocol without encryption."}
+      - {id: D, text: "AH", explanation: "Incorrect. Authentication Header provides integrity and authentication but no encryption."}
+    answer: [A]
+    explanation: "ESP (IP protocol 50) is used in almost all IPsec VPNs. AH (IP protocol 51) cannot encrypt and breaks through NAT because it authenticates the outer IP header."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4303", "https://www.rfc-editor.org/rfc/rfc4302"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0003
+    difficulty: medium
+    type: single
+    question: "Which protocol and port does IKE use to negotiate IPsec security associations when no NAT is present?"
+    choices:
+      - {id: A, text: "IP protocol 50", explanation: "Incorrect. That is ESP."}
+      - {id: B, text: "TCP 443", explanation: "Incorrect. This is used by SSL/TLS VPNs."}
+      - {id: C, text: "UDP 500", explanation: "Correct. IKE uses UDP 500; with NAT traversal it moves to UDP 4500."}
+      - {id: D, text: "UDP 1701", explanation: "Incorrect. This is L2TP."}
+    answer: [C]
+    explanation: "IKE (IKEv1 or IKEv2, RFC 7296) authenticates the peers and negotiates keys over UDP 500. When NAT is detected, IKE and ESP are encapsulated in UDP 4500."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7296", "https://www.rfc-editor.org/rfc/rfc3948"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are typical characteristics of a remote access VPN? (Choose two.)"
+    choices:
+      - {id: A, text: "It always requires AH for encryption", explanation: "Incorrect. AH does not encrypt."}
+      - {id: B, text: "Each user's device runs a VPN client (or uses a browser for clientless access)", explanation: "Correct. The tunnel terminates on the user's device."}
+      - {id: C, text: "Two routers build a permanent tunnel between networks", explanation: "Incorrect. That is site-to-site."}
+      - {id: D, text: "Hosts behind the gateway are unaware of the VPN", explanation: "Incorrect. Remote access users actively connect."}
+      - {id: E, text: "Users authenticate individually, often with MFA", explanation: "Correct. Access is tied to user identity."}
+    answer: [B, E]
+    explanation: "Remote access VPNs (IPsec or TLS-based, such as Cisco Secure Client) connect individual users to the enterprise from anywhere."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0005
+    difficulty: medium
+    type: single
+    question: "What does IPsec tunnel mode do to the original packet?"
+    choices:
+      - {id: A, text: "Encapsulates the entire original IP packet, including its header, inside a new IP header", explanation: "Correct. Private addresses are hidden inside the tunnel."}
+      - {id: B, text: "Removes the IP header completely", explanation: "Incorrect. A packet always needs an IP header to be routed."}
+      - {id: C, text: "Converts the packet into a TCP stream", explanation: "Incorrect. IPsec does not change packets into TCP."}
+      - {id: D, text: "Encrypts only the payload and keeps the original header as the outer header", explanation: "Incorrect. That describes transport mode."}
+    answer: [A]
+    explanation: "Tunnel mode is used between gateways: the new outer header carries the public gateway addresses, while the original header (often with private addresses) is protected inside ESP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301", "https://www.rfc-editor.org/rfc/rfc4303"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which THREE security services does IPsec with ESP provide? (Choose three.)"
+    choices:
+      - {id: A, text: "Load balancing of web servers", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Confidentiality through encryption, for example AES", explanation: "Correct. Prevents eavesdropping."}
+      - {id: C, text: "Data integrity through an HMAC such as SHA-256", explanation: "Correct. Detects modification."}
+      - {id: D, text: "Dynamic IP address assignment to all hosts", explanation: "Incorrect. Not an IPsec security service."}
+      - {id: E, text: "Guaranteed bandwidth", explanation: "Incorrect. IPsec does not reserve bandwidth."}
+      - {id: F, text: "Anti-replay protection with sequence numbers", explanation: "Correct. Rejects replayed packets."}
+    answer: [B, C, F]
+    explanation: "IPsec provides confidentiality, integrity, data origin authentication and anti-replay. Peer authentication is done by IKE with pre-shared keys or certificates."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4303"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0007
+    difficulty: medium
+    type: single
+    question: "Which mechanism do two IPsec peers use to agree on a shared secret key over an untrusted network without sending the key itself?"
+    choices:
+      - {id: A, text: "TFTP", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Diffie-Hellman key exchange", explanation: "Correct. DH lets both sides compute the same secret."}
+      - {id: C, text: "AES encryption", explanation: "Incorrect. AES uses the key after it has been agreed."}
+      - {id: D, text: "MD5 hashing", explanation: "Incorrect. A hash does not create a shared key."}
+    answer: [B]
+    explanation: "IKE uses Diffie-Hellman (or ECDH) groups to derive session keys. Larger groups provide more security at more CPU cost."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: a GRE tunnel without IPsec encrypts the traffic that it carries."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. GRE only encapsulates."}
+      - {id: B, text: "False", explanation: "Correct. GRE adds a header but no encryption; IPsec is added for confidentiality."}
+    answer: [B]
+    explanation: "GRE over IPsec combines GRE's ability to carry multicast and routing protocols with IPsec encryption."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0009
+    difficulty: hard
+    type: single
+    question: "Why is GRE over IPsec often used for site-to-site VPNs that need to run OSPF between sites?"
+    choices:
+      - {id: A, text: "IPsec cannot be used between routers", explanation: "Incorrect. IPsec is widely used between routers."}
+      - {id: B, text: "GRE provides stronger encryption than IPsec", explanation: "Incorrect. GRE has no encryption."}
+      - {id: C, text: "OSPF requires TCP, which only GRE supports", explanation: "Incorrect. OSPF runs directly over IP (protocol 89)."}
+      - {id: D, text: "A pure policy-based IPsec tunnel does not carry multicast routing protocol traffic, while GRE can, and IPsec then encrypts the GRE packets", explanation: "Correct. The combination gives routing plus encryption."}
+    answer: [D]
+    explanation: "Classic crypto-map IPsec only protects unicast traffic matched by an ACL. GRE (or a virtual tunnel interface) presents a routable interface that carries multicast, allowing dynamic routing over the VPN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0010
+    difficulty: medium
+    type: single
+    question: "Which IPsec peer authentication method scales best for a large number of sites?"
+    choices:
+      - {id: A, text: "No authentication", explanation: "Incorrect. Never acceptable."}
+      - {id: B, text: "Digital certificates issued by a PKI", explanation: "Correct. Each device has its own identity; no shared secret per pair."}
+      - {id: C, text: "A single pre-shared key used on every site", explanation: "Incorrect. A compromise of one site exposes all."}
+      - {id: D, text: "Unique pre-shared keys per pair, managed manually", explanation: "Incorrect. Difficult to manage as the network grows."}
+    answer: [B]
+    explanation: "Pre-shared keys are simple for few peers; certificates (RSA or ECDSA signatures) scale and allow revocation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7296", "https://www.rfc-editor.org/rfc/rfc5280"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0011
+    difficulty: hard
+    type: cli-output
+    question: "The exhibit shows the IPsec SA on branch router R2 while users report the VPN does not work. What is the most likely interpretation?"
+    exhibit: |
+      R2# show crypto ipsec sa | include local|remote|pkts
+          local  ident (addr/mask/prot/port): (10.2.0.0/255.255.255.0/0/0)
+          remote ident (addr/mask/prot/port): (10.1.0.0/255.255.255.0/0/0)
+          #pkts encaps: 1250, #pkts encrypt: 1250, #pkts digest: 1250
+          #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+           local crypto endpt.: 198.51.100.2, remote crypto endpt.: 203.0.113.1
+    choices:
+      - {id: A, text: "R2 encrypts and sends traffic, but nothing is received back from the peer, so the problem is on the return path or the remote side", explanation: "Correct. Encaps grows while decaps stays at zero."}
+      - {id: B, text: "The tunnel works perfectly", explanation: "Incorrect. Zero decaps means no traffic is coming back."}
+      - {id: C, text: "The IKE phase has failed, so no SA exists", explanation: "Incorrect. An IPsec SA with counters exists, so negotiation succeeded."}
+      - {id: D, text: "R2 is not sending any traffic into the tunnel", explanation: "Incorrect. Encaps is 1,250."}
+    answer: [A]
+    explanation: "Comparing encaps and decaps counters on both peers isolates one-way problems: for example the peer's crypto ACL does not mirror R2's, a missing route on the remote LAN, or a filter blocking ESP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4303"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0012
+    difficulty: medium
+    type: single
+    question: "What is split tunneling on a remote access VPN?"
+    choices:
+      - {id: A, text: "Each packet is encrypted twice", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Only traffic for corporate networks goes through the tunnel; other traffic goes directly to the Internet", explanation: "Correct. Reduces load on the VPN concentrator."}
+      - {id: C, text: "Traffic is split between ESP and AH", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "The tunnel is split across two physical links for redundancy", explanation: "Incorrect. That is not split tunneling."}
+    answer: [B]
+    explanation: "Split tunneling saves bandwidth but means Internet traffic is not inspected by corporate security controls; full tunneling sends everything through the VPN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: AH works through NAT devices without problems because it does not encrypt the payload."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. AH protects fields of the outer IP header that NAT changes."}
+      - {id: B, text: "False", explanation: "Correct. NAT rewrites the IP addresses that AH authenticates, so integrity checks fail."}
+    answer: [B]
+    explanation: "ESP with NAT traversal (UDP 4500) is used instead when NAT is in the path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4302", "https://www.rfc-editor.org/rfc/rfc3948"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0014
+    difficulty: hard
+    type: scenario
+    question: "A remote user's home router performs NAT. Which mechanism allows the user's IPsec client to build a tunnel to the corporate VPN gateway?"
+    choices:
+      - {id: A, text: "Using IKE over TCP 23", explanation: "Incorrect. Telnet's port is not used by IKE."}
+      - {id: B, text: "NAT traversal, which encapsulates ESP in UDP 4500 after both sides detect NAT", explanation: "Correct. UDP can be translated by PAT, while raw ESP has no ports."}
+      - {id: C, text: "Disabling encryption", explanation: "Incorrect. Not acceptable and not needed."}
+      - {id: D, text: "Switching from ESP to AH", explanation: "Incorrect. AH fails with NAT."}
+    answer: [B]
+    explanation: "ESP has no port numbers, so PAT cannot multiplex it. NAT-T (RFC 3948) wraps ESP in UDP, allowing PAT devices to translate it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3948", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0015
+    difficulty: medium
+    type: single
+    question: "Which algorithm is a strong choice for IPsec encryption today?"
+    choices:
+      - {id: A, text: "DES", explanation: "Incorrect. DES's 56-bit key is too weak."}
+      - {id: B, text: "Diffie-Hellman group 1", explanation: "Incorrect. DH group 1 is a key exchange group and is considered weak."}
+      - {id: C, text: "AES (for example AES-256 or AES-GCM)", explanation: "Correct. Widely recommended symmetric cipher."}
+      - {id: D, text: "MD5", explanation: "Incorrect. MD5 is a hash and is considered weak."}
+    answer: [C]
+    explanation: "Modern IPsec deployments use AES (often GCM, which also provides integrity), SHA-2 for integrity and strong DH groups."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4303"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0016
+    difficulty: easy
+    type: single
+    question: "Which benefit does a site-to-site IPsec VPN over the Internet offer compared with a private leased line?"
+    choices:
+      - {id: A, text: "Lower cost while still protecting confidentiality and integrity of traffic between sites", explanation: "Correct. Uses inexpensive Internet connections."}
+      - {id: B, text: "No need for any encryption", explanation: "Incorrect. IPsec is the encryption."}
+      - {id: C, text: "Guaranteed latency and bandwidth", explanation: "Incorrect. The Internet does not guarantee service levels."}
+      - {id: D, text: "It removes the need for routing", explanation: "Incorrect. Routing is still needed."}
+    answer: [A]
+    explanation: "VPNs provide secure connectivity over shared infrastructure. They do not provide the service-level guarantees of dedicated circuits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which TWO statements about the IKE and IPsec security associations (SAs) are true? (Choose two.)"
+    choices:
+      - {id: A, text: "IPsec SAs are unidirectional, so a working tunnel has at least one inbound and one outbound SA", explanation: "Correct. Each direction has its own SPI and keys."}
+      - {id: B, text: "A single SA protects both directions of user traffic", explanation: "Incorrect. IPsec SAs are one-way."}
+      - {id: C, text: "IKE SAs carry encrypted user traffic", explanation: "Incorrect. User traffic is carried in ESP."}
+      - {id: D, text: "SAs never expire", explanation: "Incorrect. SAs have lifetimes and are rekeyed."}
+      - {id: E, text: "The IKE SA protects the negotiation; separate IPsec (child) SAs protect user data", explanation: "Correct. Control and data SAs are distinct."}
+    answer: [A, E]
+    explanation: "IKE establishes an authenticated secure channel and negotiates the IPsec SAs. Each IPsec SA has a security parameter index (SPI) and lifetime, after which it is rekeyed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7296", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0018
+    difficulty: medium
+    type: single
+    question: "Which remote access VPN option lets a user access selected web applications through a browser without installing a full VPN client?"
+    choices:
+      - {id: A, text: "GRE tunnel", explanation: "Incorrect. GRE needs configuration on both ends and provides no encryption."}
+      - {id: B, text: "Clientless SSL/TLS VPN (web portal)", explanation: "Correct. The gateway proxies web applications over HTTPS."}
+      - {id: C, text: "Site-to-site IPsec", explanation: "Incorrect. Requires gateways, not browsers."}
+      - {id: D, text: "SNMPv3", explanation: "Incorrect. A management protocol, not a VPN."}
+    answer: [B]
+    explanation: "Clientless access is convenient for limited applications. Full-tunnel clients (IPsec or TLS/DTLS) give broader network-level access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0019
+    difficulty: medium
+    type: single
+    question: "An organization connects 50 branches to headquarters with IPsec and wants branches to build direct tunnels to each other on demand. Which Cisco solution is designed for this?"
+    choices:
+      - {id: A, text: "Static NAT", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "HSRP", explanation: "Incorrect. A first-hop redundancy protocol."}
+      - {id: C, text: "DMVPN (Dynamic Multipoint VPN)", explanation: "Correct. Uses mGRE, NHRP and IPsec to build spoke-to-spoke tunnels dynamically."}
+      - {id: D, text: "Clientless SSL VPN", explanation: "Incorrect. For individual users."}
+    answer: [C]
+    explanation: "DMVPN reduces configuration (one tunnel interface per spoke) and supports dynamic spoke-to-spoke tunnels."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.5-q0020
+    difficulty: easy
+    type: true-false
+    question: "True or false: IPsec operates at the network layer, so it can protect traffic from any application without changing the applications."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IPsec protects IP packets regardless of upper-layer protocol."}
+      - {id: B, text: "False", explanation: "Incorrect. This is one of IPsec's main advantages."}
+    answer: [A]
+    explanation: "Because IPsec works at Layer 3, applications need no changes, unlike TLS, which must be supported by each application."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original

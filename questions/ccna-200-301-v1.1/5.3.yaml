@@ -1,0 +1,300 @@
+certification: ccna-200-301-v1.1
+topic: "5.3"
+questions:
+  - id: ccna-200-301-v1.1-5.3-q0001
+    difficulty: easy
+    type: single
+    question: "Which command protects privileged EXEC mode with a hashed (non-reversible) password?"
+    choices:
+      - {id: A, text: "enable password", explanation: "Incorrect. Stored in clear text (or weak type 7 with service password-encryption)."}
+      - {id: B, text: "line password", explanation: "Incorrect. Line passwords protect console/vty access, not privileged EXEC."}
+      - {id: C, text: "enable secret", explanation: "Correct. The secret is stored as a hash."}
+      - {id: D, text: "service password-encryption", explanation: "Incorrect. This only obfuscates clear-text passwords with reversible type 7."}
+    answer: [C]
+    explanation: "Always use 'enable secret'. If both enable password and enable secret are configured, the secret takes precedence."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0002
+    difficulty: easy
+    type: single
+    question: "Which commands require a password for console access using a line password?"
+    choices:
+      - {id: A, text: "line con 0 / password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Without 'login', the password is not checked."}
+      - {id: B, text: "line con 0 / login local", explanation: "Incorrect. This uses local usernames, not a line password."}
+      - {id: C, text: "line con 0 / password CHANGE_ME_LAB_ONLY / login", explanation: "Correct. 'login' enforces the line password."}
+      - {id: D, text: "enable secret CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This protects privileged EXEC, not the console line."}
+    answer: [C]
+    explanation: "A line password only takes effect with 'login'. For individual accountability, use 'login local' with username accounts or AAA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0003
+    difficulty: medium
+    type: true-false
+    question: "True or false: if both 'enable password' and 'enable secret' are configured, IOS uses the enable password."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The secret takes precedence."}
+      - {id: B, text: "False", explanation: "Correct. IOS uses 'enable secret' when both exist."}
+    answer: [B]
+    explanation: "The enable password is ignored when an enable secret exists. Remove the enable password to avoid confusion and clear-text exposure."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0004
+    difficulty: medium
+    type: single
+    question: "What does 'service password-encryption' do?"
+    choices:
+      - {id: A, text: "It converts clear-text passwords in the configuration into type 7, which is weak and reversible", explanation: "Correct. It only protects against casual viewing."}
+      - {id: B, text: "It encrypts SSH sessions", explanation: "Incorrect. SSH encryption is separate."}
+      - {id: C, text: "It encrypts the enable secret a second time", explanation: "Incorrect. Secrets are already hashed and are not changed."}
+      - {id: D, text: "It hashes all passwords with SHA-256", explanation: "Incorrect. Type 7 is a reversible encoding."}
+    answer: [A]
+    explanation: "Type 7 can be decoded with freely available tools. Use secret (hashed) forms for users and enable; treat service password-encryption only as extra protection against shoulder surfing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0005
+    difficulty: medium
+    type: config-task
+    question: "Harden local access on R1: hashed enable secret, a local user 'ops' with privilege 15 and hashed secret, console and vty 0-4 using local authentication, 10-minute idle timeout, minimum password length 10, and encryption of any remaining clear-text line passwords. Use CHANGE_ME_LAB_ONLY for every secret."
+    model_answer: |
+      security passwords min-length 10
+      enable secret CHANGE_ME_LAB_ONLY
+      username ops privilege 15 secret CHANGE_ME_LAB_ONLY
+      service password-encryption
+      line con 0
+       login local
+       exec-timeout 10 0
+      line vty 0 4
+       login local
+       exec-timeout 10 0
+       transport input ssh
+      end
+      show running-config | include username|enable|security
+      show running-config | section line
+    explanation: "'enable secret' and 'username ... secret' store hashes. 'login local' makes lines use the local database. 'security passwords min-length' enforces a minimum length for new passwords, and 'service password-encryption' hides any remaining clear-text passwords (type 7)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0006
+    difficulty: medium
+    type: troubleshooting
+    question: "A user tries to Telnet to R1 from the lab network and receives the message in the exhibit. What is the cause?"
+    exhibit: |
+      C:\> telnet 10.10.10.1
+      Password required, but none set
+
+      Connection to host lost.
+    choices:
+      - {id: A, text: "The vty lines have 'login' configured but no password is set", explanation: "Correct. IOS refuses vty logins when no password exists."}
+      - {id: B, text: "The enable secret is missing", explanation: "Incorrect. That would block privileged EXEC, not the vty login message shown."}
+      - {id: C, text: "The user typed the wrong password", explanation: "Incorrect. A wrong password produces a password prompt retry, not this message."}
+      - {id: D, text: "SSH is required for all vty access", explanation: "Incorrect. The message is about a missing password."}
+    answer: [A]
+    explanation: "With 'login' and no 'password' on vty lines, IOS refuses connections with 'Password required, but none set'. Configure a password or use 'login local'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0007
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which password is stored in the most easily reversible form?"
+    exhibit: |
+      R1# show running-config | include secret|password
+      enable secret 9 $9$CHANGE_ME_LAB_ONLY
+      username ops privilege 15 secret 8 $8$CHANGE_ME_LAB_ONLY
+      service password-encryption
+       password 7 CHANGE_ME_LAB_ONLY
+    choices:
+      - {id: A, text: "The enable secret, stored as type 9", explanation: "Incorrect. Type 9 (scrypt) is a strong hash."}
+      - {id: B, text: "The console line password, stored as type 7", explanation: "Correct. Type 7 is reversible encoding."}
+      - {id: C, text: "All are equally strong", explanation: "Incorrect. Type 7 is much weaker than types 8 and 9."}
+      - {id: D, text: "The username secret, stored as type 8", explanation: "Incorrect. Type 8 (PBKDF2-SHA-256) is a strong hash."}
+    answer: [B]
+    explanation: "Type 0 = clear text, type 7 = reversible Cisco encoding, type 5 = MD5 hash, type 8 = PBKDF2-SHA-256, type 9 = scrypt. Prefer types 8 or 9."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0008
+    difficulty: hard
+    type: single
+    question: "Which command creates a local user whose secret is hashed with scrypt (type 9)?"
+    choices:
+      - {id: A, text: "username admin scrypt CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "username admin password 9 CHANGE_ME_LAB_ONLY", explanation: "Incorrect. The '9' type indicates that the following string is already a type 9 hash; it does not hash a clear-text value."}
+      - {id: C, text: "username admin algorithm-type scrypt secret CHANGE_ME_LAB_ONLY", explanation: "Correct. algorithm-type selects the hashing method."}
+      - {id: D, text: "username admin secret 7 CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Type 7 is a reversible encoding."}
+    answer: [C]
+    explanation: "'algorithm-type' accepts md5, sha256 (type 8) and scrypt (type 9). A number after 'secret' means a pre-hashed value is being pasted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which TWO benefits does 'login local' with individual username accounts provide compared with a shared line password? (Choose two.)"
+    choices:
+      - {id: A, text: "Each administrator is identified individually, improving accountability", explanation: "Correct. Logs show which user did what."}
+      - {id: B, text: "It removes the need for SSH", explanation: "Incorrect. SSH is still needed for secure transport."}
+      - {id: C, text: "It prevents password recovery", explanation: "Incorrect. Physical access still allows recovery."}
+      - {id: D, text: "It encrypts the configuration file", explanation: "Incorrect. It does not."}
+      - {id: E, text: "Access can be removed for one person without changing everyone's password", explanation: "Correct. Delete one username."}
+    answer: [A, E]
+    explanation: "Usernames enable accountability and individual lifecycle management. For larger networks, AAA with a central server extends these benefits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0010
+    difficulty: medium
+    type: single
+    question: "Which command enforces a minimum length of 12 characters for passwords configured afterward on the router?"
+    choices:
+      - {id: A, text: "login block-for 12", explanation: "Incorrect. This configures login blocking."}
+      - {id: B, text: "password min-length 12", explanation: "Incorrect. Not valid IOS syntax."}
+      - {id: C, text: "enable secret length 12", explanation: "Incorrect. Not valid syntax."}
+      - {id: D, text: "security passwords min-length 12", explanation: "Correct. New passwords shorter than 12 characters are rejected."}
+    answer: [D]
+    explanation: "'security passwords min-length' applies to user, enable and line passwords configured after the command."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0011
+    difficulty: medium
+    type: single
+    question: "Which command limits login attempts by blocking logins for 300 seconds when 4 failures occur within 60 seconds?"
+    choices:
+      - {id: A, text: "login block-for 300 attempts 4 within 60", explanation: "Correct. The syntax is block time, attempts and the window."}
+      - {id: B, text: "login block-for 60 attempts 4 within 300", explanation: "Incorrect. The values are swapped."}
+      - {id: C, text: "ip ssh authentication-retries 4", explanation: "Incorrect. This limits retries per SSH connection only."}
+      - {id: D, text: "exec-timeout 300 4", explanation: "Incorrect. This is an idle timeout."}
+    answer: [A]
+    explanation: "Login blocking slows brute-force attempts against vty lines. 'login quiet-mode access-class' can exempt trusted management hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0012
+    difficulty: easy
+    type: single
+    question: "Which privilege level does a user enter directly when the local username is configured with 'privilege 15' and the line uses 'login local'?"
+    choices:
+      - {id: A, text: "User EXEC mode", explanation: "Incorrect. User EXEC is level 1."}
+      - {id: B, text: "Privileged EXEC mode", explanation: "Correct. Level 15 is full privilege."}
+      - {id: C, text: "Global configuration mode", explanation: "Incorrect. Users always start in an EXEC mode."}
+      - {id: D, text: "ROMMON", explanation: "Incorrect. ROMMON is a boot environment."}
+    answer: [B]
+    explanation: "Level 1 = user EXEC; level 15 = privileged EXEC. Users with privilege 15 see the '#' prompt immediately after login."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0013
+    difficulty: hard
+    type: troubleshooting
+    question: "After configuring 'login local' on the console, an engineer was locked out because no usernames existed. Which statement describes how to prevent this in the future?"
+    choices:
+      - {id: A, text: "Use 'transport input none' first", explanation: "Incorrect. This controls vty protocols, not console authentication."}
+      - {id: B, text: "Configure 'service password-encryption' first", explanation: "Incorrect. This does not create accounts."}
+      - {id: C, text: "Use 'exec-timeout 0 0'", explanation: "Incorrect. Timeouts do not affect authentication."}
+      - {id: D, text: "Create at least one local username before applying 'login local' (or AAA with a local fallback)", explanation: "Correct. Without users, local authentication can never succeed."}
+    answer: [D]
+    explanation: "Order matters: create accounts, test them in a second session, then apply 'login local'. Otherwise, recovery requires console password recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: a password configured with 'enable secret' can be displayed in clear text using 'show running-config'."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Only the hash is stored."}
+      - {id: B, text: "False", explanation: "Correct. The configuration shows the hash type and value, not the clear text."}
+    answer: [B]
+    explanation: "Hashing is one-way. This is why secret forms are preferred over 'password' forms."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0015
+    difficulty: medium
+    type: single
+    question: "An administrator wants vty lines to authenticate with a single shared password rather than usernames. Which configuration accomplishes this?"
+    choices:
+      - {id: A, text: "line vty 0 4 / login local", explanation: "Incorrect. Requires usernames."}
+      - {id: B, text: "line vty 0 4 / no login", explanation: "Incorrect. No authentication at all."}
+      - {id: C, text: "line vty 0 4 / password CHANGE_ME_LAB_ONLY / login", explanation: "Correct. Line password authentication."}
+      - {id: D, text: "line vty 0 4 / transport input none", explanation: "Incorrect. No remote access at all."}
+    answer: [C]
+    explanation: "Line passwords are simple but give no individual accountability and cannot be used with SSH (which requires usernames). Prefer 'login local' or AAA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which TWO configuration lines leave a router accessible WITHOUT any authentication? (Choose two.)"
+    choices:
+      - {id: A, text: "line vty 0 4 / no login", explanation: "Correct. Remote sessions are accepted without a password."}
+      - {id: B, text: "line con 0 / no login (no password required)", explanation: "Correct. Anyone at the console gets access."}
+      - {id: C, text: "line vty 0 4 / login / password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Requires the line password."}
+      - {id: D, text: "line con 0 / login local", explanation: "Incorrect. Requires a username and password."}
+      - {id: E, text: "line vty 0 4 / login local", explanation: "Incorrect. Requires a username and password."}
+    answer: [A, B]
+    explanation: "'no login' disables authentication on a line. Always require authentication on console and vty lines and add an enable secret."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0017
+    difficulty: medium
+    type: single
+    question: "Why should exec-timeout be configured on the console line?"
+    choices:
+      - {id: A, text: "To log out an unattended console session automatically", explanation: "Correct. Prevents someone from using an open session."}
+      - {id: B, text: "To speed up the console baud rate", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "To allow more failed logins", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "To encrypt console traffic", explanation: "Incorrect. The console is not encrypted by exec-timeout."}
+    answer: [A]
+    explanation: "Unattended sessions allow anyone nearby to use the device with the logged-in user's privileges."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0018
+    difficulty: easy
+    type: single
+    question: "Which mode can a user reach with only the console line password, before entering the enable secret?"
+    choices:
+      - {id: A, text: "Privileged EXEC mode", explanation: "Incorrect. The enable secret is required next."}
+      - {id: B, text: "Interface configuration mode", explanation: "Incorrect. Requires global configuration first."}
+      - {id: C, text: "Global configuration mode", explanation: "Incorrect. Requires privileged EXEC first."}
+      - {id: D, text: "User EXEC mode", explanation: "Correct. The line password grants basic access."}
+    answer: [D]
+    explanation: "The prompt changes from 'R1>' (user EXEC) to 'R1#' (privileged EXEC) after 'enable' and the enable secret."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0019
+    difficulty: hard
+    type: scenario
+    question: "An auditor finds 'enable password 7 ...' and 'username admin password 7 ...' in several router configurations. What is the best remediation?"
+    choices:
+      - {id: A, text: "Copy the configuration to TFTP for safekeeping", explanation: "Incorrect. That spreads reversible passwords further."}
+      - {id: B, text: "Run 'service password-encryption' again", explanation: "Incorrect. The lines are already type 7."}
+      - {id: C, text: "Remove 'service password-encryption'", explanation: "Incorrect. That would show the passwords in clear text."}
+      - {id: D, text: "Replace them with 'enable secret' and 'username admin secret' using a strong algorithm such as scrypt, then remove the old password lines", explanation: "Correct. Type 7 is reversible."}
+    answer: [D]
+    explanation: "Hashed secrets (types 8/9) are the standard. Assume type 7 passwords already exposed in backups are compromised and change their values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.3-q0020
+    difficulty: medium
+    type: single
+    question: "Which command shows the local usernames and their privilege levels configured on a router?"
+    choices:
+      - {id: A, text: "show ip ssh", explanation: "Incorrect. This shows SSH settings."}
+      - {id: B, text: "show users", explanation: "Incorrect. This lists currently logged-in sessions, not all configured accounts."}
+      - {id: C, text: "show running-config | include username", explanation: "Correct. Displays username lines with privilege and secret type."}
+      - {id: D, text: "show privilege", explanation: "Incorrect. This shows the current session's privilege level only."}
+    answer: [C]
+    explanation: "'show users' and 'show privilege' are useful for current sessions; the configuration shows all defined accounts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
+    source: original

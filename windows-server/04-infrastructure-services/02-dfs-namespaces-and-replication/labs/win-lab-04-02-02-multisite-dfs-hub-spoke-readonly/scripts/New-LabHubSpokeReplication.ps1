@@ -18,6 +18,12 @@
 .PARAMETER Hub
     Hub server (default SRV-FS01).
 
+.PARAMETER Branch1
+    Branch server hosting Projects and Policies (default SRV-BR1-FS).
+
+.PARAMETER Branch2
+    Depot server with the read-only Policies replica (default SRV-BR2-FS).
+
 .PARAMETER BusinessHoursLevel
     One hexadecimal bandwidth level (0-f) for business hours; 0 stops replication, f is full. See the help of
     Set-DfsrGroupSchedule for the level-to-rate table (default 6).
@@ -31,15 +37,17 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string]$Hub = 'SRV-FS01',
+    [string]$Branch1 = 'SRV-BR1-FS',
+    [string]$Branch2 = 'SRV-BR2-FS',
     [ValidatePattern('^[0-9a-fA-F]$')]
     [string]$BusinessHoursLevel = '6'
 )
 
 $ErrorActionPreference = 'Stop'
 $group = 'RG-Branches'
-$spokes = 'SRV-BR1-FS', 'SRV-BR2-FS'
+$spokes = $Branch1, $Branch2
 $all = @($Hub) + $spokes
-$hosting = @{ 'Projects' = @($Hub, 'SRV-BR1-FS'); 'Policies' = $all }
+$hosting = @{ 'Projects' = @($Hub, $Branch1); 'Policies' = $all }
 
 # 1. Content folders and shares ------------------------------------------------------------
 foreach ($f in $hosting.Keys) {
@@ -70,11 +78,11 @@ if ($PSCmdlet.ShouldProcess($group, 'Set memberships (primary, read-only, stagin
         Set-DfsrMembership -GroupName $group -FolderName $f -ComputerName $Hub -ContentPath "E:\$f" -PrimaryMember $true `
             -StagingPathQuotaInMB 4096 -Force | Out-Null
     }
-    Set-DfsrMembership -GroupName $group -FolderName 'Projects' -ComputerName 'SRV-BR1-FS' -ContentPath 'E:\Projects' -StagingPathQuotaInMB 4096 -Force | Out-Null
-    Set-DfsrMembership -GroupName $group -FolderName 'Policies' -ComputerName 'SRV-BR1-FS' -ContentPath 'E:\Policies' -StagingPathQuotaInMB 4096 -Force | Out-Null
-    Set-DfsrMembership -GroupName $group -FolderName 'Policies' -ComputerName 'SRV-BR2-FS' -ContentPath 'E:\Policies' -ReadOnly $true `
+    Set-DfsrMembership -GroupName $group -FolderName 'Projects' -ComputerName $Branch1 -ContentPath 'E:\Projects' -StagingPathQuotaInMB 4096 -Force | Out-Null
+    Set-DfsrMembership -GroupName $group -FolderName 'Policies' -ComputerName $Branch1 -ContentPath 'E:\Policies' -StagingPathQuotaInMB 4096 -Force | Out-Null
+    Set-DfsrMembership -GroupName $group -FolderName 'Policies' -ComputerName $Branch2 -ContentPath 'E:\Policies' -ReadOnly $true `
         -StagingPathQuotaInMB 4096 -Force | Out-Null
-    Set-DfsrMembership -GroupName $group -FolderName 'Projects' -ComputerName 'SRV-BR2-FS' -DisableMembership $true -Force | Out-Null
+    Set-DfsrMembership -GroupName $group -FolderName 'Projects' -ComputerName $Branch2 -DisableMembership $true -Force | Out-Null
 }
 
 # 4. Filters -------------------------------------------------------------------------------

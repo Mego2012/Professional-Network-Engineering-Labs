@@ -1,0 +1,290 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.g
+questions:
+  - id: ccna-200-301-v1.1-1.1.g-q0001
+    difficulty: easy
+    type: single
+    question: "What is the role of a server in a client-server model?"
+    choices:
+      - {id: A, text: "It provides a service or resources that clients request", explanation: "Correct. Servers listen for client requests and respond with data or services."}
+      - {id: B, text: "It forwards packets between subnets", explanation: "Incorrect. That is a router's role."}
+      - {id: C, text: "It only initiates connections to clients", explanation: "Incorrect. Clients normally initiate; servers listen on well-known ports."}
+      - {id: D, text: "It separates collision domains", explanation: "Incorrect. That is a switch function."}
+    answer: [A]
+    explanation: "In client-server communication, the server runs a service (web, DNS, DHCP, file, email, authentication) listening on a known port, and clients initiate requests to it. The same physical machine can host several services."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0002
+    difficulty: easy
+    type: single
+    question: "Which server type automatically assigns IP addresses, masks, default gateways and DNS servers to clients?"
+    choices:
+      - {id: A, text: "DHCP server", explanation: "Correct. DHCP leases addressing parameters to clients."}
+      - {id: B, text: "DNS server", explanation: "Incorrect. DNS resolves names; it does not lease addresses."}
+      - {id: C, text: "NTP server", explanation: "Incorrect. NTP synchronizes clocks."}
+      - {id: D, text: "Syslog server", explanation: "Incorrect. Syslog collects log messages."}
+    answer: [A]
+    explanation: "DHCP servers maintain address pools (scopes) and lease addresses plus options such as default router (option 3) and DNS servers (option 6). Clients use UDP 68 and servers UDP 67."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0003
+    difficulty: medium
+    type: multiple
+    question: "Match services with their default transport and port. Which THREE pairs are correct? (Choose three.)"
+    choices:
+      - {id: A, text: "DNS queries: UDP 53", explanation: "Correct. Standard DNS queries use UDP 53 (TCP 53 is used for zone transfers and large responses)."}
+      - {id: B, text: "NTP: UDP 123", explanation: "Correct. NTP uses UDP port 123."}
+      - {id: C, text: "Syslog: UDP 514", explanation: "Correct. Traditional syslog uses UDP 514."}
+      - {id: D, text: "SNMP agent polling: TCP 161", explanation: "Incorrect. SNMP uses UDP 161 for polling and UDP 162 for traps."}
+      - {id: E, text: "HTTPS: UDP 80", explanation: "Incorrect. HTTPS uses TCP 443; port 80 is plain HTTP."}
+    answer: [A, B, C]
+    explanation: "Knowing default ports helps when writing ACLs and firewall rules for server traffic. Common pairs: DNS 53, DHCP 67/68 UDP, TFTP 69 UDP, NTP 123 UDP, SNMP 161/162 UDP, syslog 514 UDP, SSH 22 TCP, HTTP 80 TCP, HTTPS 443 TCP."
+    references: ["https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc5905", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0004
+    difficulty: medium
+    type: scenario
+    question: "Clients across 12 VLANs must get addresses from one central DHCP server in the data center. What must be configured on each VLAN's gateway interface?"
+    choices:
+      - {id: A, text: "A DHCP relay (ip helper-address) pointing to the DHCP server", explanation: "Correct. The relay forwards client broadcasts to the remote server as unicast."}
+      - {id: B, text: "A static ARP entry for the DHCP server", explanation: "Incorrect. ARP entries do not move DHCP broadcasts across subnets."}
+      - {id: C, text: "The DHCP server's address as the default gateway", explanation: "Incorrect. The gateway must be a router address in the client subnet."}
+      - {id: D, text: "Nothing; DHCP broadcasts cross routers by default", explanation: "Incorrect. Routers do not forward broadcasts by default."}
+    answer: [A]
+    explanation: "A centralized server needs relay agents. Each gateway SVI or router interface uses 'ip helper-address <server>' so DHCP Discover and Request messages reach the server, which picks the scope from the relay's giaddr."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0005
+    difficulty: medium
+    type: single
+    question: "Why are servers usually configured with static IP addresses (or DHCP reservations) rather than random dynamic leases?"
+    choices:
+      - {id: A, text: "Clients, DNS records and firewall rules must reference a stable address", explanation: "Correct. Services must be reachable at a predictable address."}
+      - {id: B, text: "Servers cannot run DHCP clients", explanation: "Incorrect. Servers can use DHCP; stable addressing is a design choice."}
+      - {id: C, text: "Static addresses make servers faster", explanation: "Incorrect. Addressing method does not change server performance."}
+      - {id: D, text: "Static addresses do not need a subnet mask", explanation: "Incorrect. Every IPv4 address needs a mask."}
+    answer: [A]
+    explanation: "If a server's address changed, DNS entries, application configurations, ACLs and NAT rules would break. Static configuration or a DHCP reservation keeps the address constant."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: one physical server running a hypervisor can host many virtual servers, each with its own operating system and virtual NIC."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Server virtualization runs multiple VMs on one physical host."}
+      - {id: B, text: "False", explanation: "Incorrect. Hypervisors exist precisely to run multiple isolated VMs on shared hardware."}
+    answer: [A]
+    explanation: "A hypervisor allocates CPU, memory, storage and virtual NICs to each VM. A virtual switch inside the host connects VMs to each other and to the physical NICs, which uplink to the data center switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0007
+    difficulty: medium
+    type: single
+    question: "Which server provides centralized authentication, authorization and accounting for network device administrators, commonly using TACACS+ over TCP 49?"
+    choices:
+      - {id: A, text: "AAA server such as Cisco ISE", explanation: "Correct. AAA servers authenticate users and log their actions."}
+      - {id: B, text: "DNS server", explanation: "Incorrect. DNS resolves names."}
+      - {id: C, text: "TFTP server", explanation: "Incorrect. TFTP transfers files such as images and configurations."}
+      - {id: D, text: "NTP server", explanation: "Incorrect. NTP synchronizes time."}
+    answer: [A]
+    explanation: "AAA servers centralize credentials and policy. TACACS+ (TCP 49) is favoured for device administration because it separates authorization and supports per-command authorization; RADIUS (UDP 1812/1813) is common for network access."
+    references: ["https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0008
+    difficulty: hard
+    type: scenario
+    question: "A public web server must be reachable from the Internet, while the database server it uses must not be. Which placement is most appropriate?"
+    choices:
+      - {id: A, text: "Web server in a DMZ; database server on an internal segment reachable only from the web server on the database port", explanation: "Correct. This exposes only the web tier and tightly restricts access to the database."}
+      - {id: B, text: "Both servers in the DMZ with all ports open", explanation: "Incorrect. This exposes the database unnecessarily."}
+      - {id: C, text: "Both servers on the user VLAN", explanation: "Incorrect. Internet access to the web server would then require holes into the user network."}
+      - {id: D, text: "Database in the DMZ and web server inside", explanation: "Incorrect. That reverses the exposure the design requires."}
+    answer: [A]
+    explanation: "Multi-tier designs place only Internet-facing services in the DMZ. Firewall rules permit Internet-to-web on HTTPS and web-to-database on the specific database port, blocking everything else."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0009
+    difficulty: medium
+    type: multiple
+    question: "A critical server needs to survive the failure of a single NIC or access switch. Which TWO design choices help? (Choose two.)"
+    choices:
+      - {id: A, text: "Dual NICs connected to two different access switches with NIC teaming", explanation: "Correct. Teaming across switches removes the NIC and switch as single points of failure."}
+      - {id: B, text: "Running the server application on a cluster or load-balanced group of servers", explanation: "Correct. Multiple servers behind a load balancer keep the service available if one fails."}
+      - {id: C, text: "Assigning two IP addresses on the same NIC", explanation: "Incorrect. A single NIC is still a single point of failure."}
+      - {id: D, text: "Using a longer DHCP lease", explanation: "Incorrect. Lease time does not provide redundancy."}
+    answer: [A, B]
+    explanation: "Server availability depends on redundant connectivity (dual-homed NICs, often to a switch pair) and redundant service instances (clusters, load balancers, virtualization high availability)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0010
+    difficulty: medium
+    type: single
+    question: "Why should all routers and switches synchronize their clocks with an NTP server?"
+    choices:
+      - {id: A, text: "So that log and debug timestamps can be correlated across devices and certificates validate correctly", explanation: "Correct. Accurate time is essential for troubleshooting, security logging and certificate checks."}
+      - {id: B, text: "So that routing protocols converge faster", explanation: "Incorrect. Routing protocol timers do not depend on synchronized wall-clock time."}
+      - {id: C, text: "So that DHCP leases never expire", explanation: "Incorrect. Leases expire according to their duration regardless of NTP."}
+      - {id: D, text: "So that the switch can forward frames faster", explanation: "Incorrect. Forwarding speed is unrelated to clock accuracy."}
+    answer: [A]
+    explanation: "An NTP server provides consistent time. When syslog events from many devices carry accurate timestamps, incidents can be reconstructed; certificate-based authentication also needs a correct clock."
+    references: ["https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0011
+    difficulty: easy
+    type: single
+    question: "Which server resolves www.example.com to an IP address for clients?"
+    choices:
+      - {id: A, text: "DNS server", explanation: "Correct. DNS maps names to addresses."}
+      - {id: B, text: "DHCP server", explanation: "Incorrect. DHCP assigns addressing parameters."}
+      - {id: C, text: "Syslog server", explanation: "Incorrect. Syslog stores log messages."}
+      - {id: D, text: "RADIUS server", explanation: "Incorrect. RADIUS authenticates users and devices."}
+    answer: [A]
+    explanation: "DNS servers answer queries for records such as A (IPv4) and AAAA (IPv6). Clients learn their DNS server from DHCP or static configuration."
+    references: ["https://www.rfc-editor.org/rfc/rfc1034"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0012
+    difficulty: hard
+    type: troubleshooting
+    question: "After a firewall policy change, routers can still ping the syslog server 10.50.0.20, but no new log messages arrive there. Which rule was most likely removed?"
+    choices:
+      - {id: A, text: "Permit UDP 514 from the routers to 10.50.0.20", explanation: "Correct. Syslog uses UDP 514; ICMP still works, so only the syslog traffic is blocked."}
+      - {id: B, text: "Permit TCP 22 to 10.50.0.20", explanation: "Incorrect. SSH is not used to deliver standard syslog messages."}
+      - {id: C, text: "Permit ICMP echo to 10.50.0.20", explanation: "Incorrect. Pings still work, so ICMP is permitted."}
+      - {id: D, text: "Permit UDP 69 to 10.50.0.20", explanation: "Incorrect. UDP 69 is TFTP."}
+    answer: [A]
+    explanation: "Reachability tests with ping only prove ICMP is permitted. Each service needs its own port allowed. Default syslog from Cisco devices is sent over UDP 514, so that rule must exist on the path."
+    references: ["https://www.rfc-editor.org/rfc/rfc5424", "https://www.rfc-editor.org/rfc/rfc5426"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: in a peer-to-peer model, a device can act as both client and server, unlike the dedicated server role in the client-server model."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Peers both request and provide resources."}
+      - {id: B, text: "False", explanation: "Incorrect. Peer-to-peer means each node can play both roles."}
+    answer: [A]
+    explanation: "Client-server centralizes services on dedicated servers, which simplifies security, backups and scaling. Peer-to-peer shares resources directly between hosts and suits small or decentralized scenarios."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0014
+    difficulty: medium
+    type: single
+    question: "An administrator copies a new IOS XE image to a router from a lightweight server that uses UDP 69 and has no authentication. Which server is this?"
+    choices:
+      - {id: A, text: "TFTP server", explanation: "Correct. TFTP uses UDP 69 and provides simple, unauthenticated file transfer."}
+      - {id: B, text: "FTP server", explanation: "Incorrect. FTP uses TCP 20/21 and supports authentication."}
+      - {id: C, text: "SCP server", explanation: "Incorrect. SCP runs over SSH (TCP 22) and is authenticated and encrypted."}
+      - {id: D, text: "HTTP server", explanation: "Incorrect. HTTP uses TCP 80."}
+    answer: [A]
+    explanation: "TFTP is common for lab and bootstrap file transfers but lacks security. For production, SCP or SFTP over SSH, or HTTPS, are preferred because they authenticate and encrypt."
+    references: ["https://www.rfc-editor.org/rfc/rfc1350"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0015
+    difficulty: hard
+    type: scenario
+    question: "Three web servers host the same application. Users must reach it at one address, and traffic should be spread across healthy servers only. Which component provides this?"
+    choices:
+      - {id: A, text: "A load balancer with a virtual IP and health checks", explanation: "Correct. It presents one address and distributes connections to servers that pass health checks."}
+      - {id: B, text: "A DHCP server with three scopes", explanation: "Incorrect. DHCP scopes assign client addresses; they do not distribute application traffic."}
+      - {id: C, text: "Three default gateways on each client", explanation: "Incorrect. Hosts use one default gateway, and gateways do not choose application servers."}
+      - {id: D, text: "Port security on the server switch ports", explanation: "Incorrect. Port security restricts MAC addresses; it does not balance load."}
+    answer: [A]
+    explanation: "Load balancers publish a virtual IP (often in DNS), probe each server's health, and forward client sessions to available servers. This adds both scalability and availability to server farms."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0016
+    difficulty: easy
+    type: single
+    question: "Where are most enterprise application servers physically located?"
+    choices:
+      - {id: A, text: "In a data center or server room, or hosted in the cloud", explanation: "Correct. Centralized locations provide power, cooling, security and high-speed connectivity."}
+      - {id: B, text: "Connected to wireless access points on the office floor", explanation: "Incorrect. Servers need reliable wired, high-bandwidth connections."}
+      - {id: C, text: "Inside IP phones", explanation: "Incorrect. Phones are endpoints, not servers."}
+      - {id: D, text: "On the WAN provider's routers", explanation: "Incorrect. Provider routers carry traffic; they do not host enterprise applications."}
+    answer: [A]
+    explanation: "Servers are consolidated in data centers (on premises, colocated or cloud) connected to high-speed switching fabrics, with redundant power and controlled physical access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0017
+    difficulty: medium
+    type: cli-output
+    question: "A Cisco router is the DHCP server for the 192.168.30.0/24 LAN. Based on the exhibit, what address will a client receive as its default gateway?"
+    exhibit: |
+      R1# show running-config | section dhcp
+      ip dhcp excluded-address 192.168.30.1 192.168.30.20
+      ip dhcp pool USERS
+       network 192.168.30.0 255.255.255.0
+       default-router 192.168.30.1
+       dns-server 192.168.30.5
+    choices:
+      - {id: A, text: "192.168.30.1", explanation: "Correct. The 'default-router' option supplies the gateway address."}
+      - {id: B, text: "192.168.30.5", explanation: "Incorrect. That is the DNS server option."}
+      - {id: C, text: "192.168.30.21", explanation: "Incorrect. That is the first address the pool can lease to a client, not the gateway."}
+      - {id: D, text: "No gateway is provided", explanation: "Incorrect. 'default-router' is configured."}
+    answer: [A]
+    explanation: "In an IOS DHCP pool, 'network' defines the leasable range, 'default-router' sets option 3 (gateway) and 'dns-server' sets option 6. Excluded addresses (.1 - .20 here) are reserved for static devices such as the router and servers."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0018
+    difficulty: hard
+    type: troubleshooting
+    question: "Users report that https://intranet.example.com fails, while https://192.0.2.40 (the intranet server) loads, except for a certificate name warning. Other Internet sites by name also fail. Which server should be investigated first?"
+    choices:
+      - {id: A, text: "The DNS server used by the clients", explanation: "Correct. Access by IP works but all name-based access fails, which points to name resolution."}
+      - {id: B, text: "The intranet web server", explanation: "Incorrect. The server responds when reached by IP address."}
+      - {id: C, text: "The DHCP server", explanation: "Incorrect. Clients have working addresses and routing because IP access works (though DHCP may hand out DNS settings, the failing service is DNS)."}
+      - {id: D, text: "The NTP server", explanation: "Incorrect. Time problems would cause certificate validity errors, not name resolution failures."}
+    answer: [A]
+    explanation: "When connections by IP succeed but names fail across many sites, DNS resolution is broken (server down, unreachable, or wrong DNS server configured). The certificate warning appears only because the URL uses an IP address rather than the certificate's name."
+    references: ["https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0019
+    difficulty: medium
+    type: single
+    question: "A network monitoring server polls routers for interface counters and receives traps from them. Which protocol is it using?"
+    choices:
+      - {id: A, text: "SNMP", explanation: "Correct. SNMP managers poll agents (UDP 161) and receive traps (UDP 162)."}
+      - {id: B, text: "NTP", explanation: "Incorrect. NTP synchronizes time."}
+      - {id: C, text: "DHCP", explanation: "Incorrect. DHCP assigns addresses."}
+      - {id: D, text: "ARP", explanation: "Incorrect. ARP resolves IP addresses to MAC addresses on the local link."}
+    answer: [A]
+    explanation: "An SNMP manager (the monitoring server) reads MIB variables from device agents and receives unsolicited trap or inform notifications. SNMPv3 adds authentication and encryption."
+    references: ["https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.g-q0020
+    difficulty: medium
+    type: config-task
+    question: "Configure router R1 as the DHCP server for VLAN users on 10.60.10.0/24. Reserve 10.60.10.1 through 10.60.10.30 for infrastructure, hand out gateway 10.60.10.1 and DNS server 10.60.0.53, and use a pool named STAFF. Include verification commands."
+    model_answer: |
+      configure terminal
+      ip dhcp excluded-address 10.60.10.1 10.60.10.30
+      ip dhcp pool STAFF
+       network 10.60.10.0 255.255.255.0
+       default-router 10.60.10.1
+       dns-server 10.60.0.53
+      end
+      show ip dhcp pool STAFF
+      show ip dhcp binding
+    explanation: "Excluded addresses are configured globally so the pool never leases them. Inside the pool, 'network' defines the subnet, 'default-router' sets the gateway and 'dns-server' sets DNS. 'show ip dhcp binding' lists active leases."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original

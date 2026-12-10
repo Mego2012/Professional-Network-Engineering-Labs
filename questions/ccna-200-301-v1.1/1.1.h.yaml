@@ -1,0 +1,292 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.h
+questions:
+  - id: ccna-200-301-v1.1-1.1.h-q0001
+    difficulty: easy
+    type: single
+    question: "What does Power over Ethernet (PoE) provide?"
+    choices:
+      - {id: A, text: "Electrical power delivered to a device over the same twisted-pair cable that carries Ethernet data", explanation: "Correct. PoE removes the need for a separate power supply at the device."}
+      - {id: B, text: "Higher data rates on long fiber links", explanation: "Incorrect. PoE runs over copper twisted pair and does not change data rates."}
+      - {id: C, text: "Wireless power to clients", explanation: "Incorrect. PoE is wired power delivery."}
+      - {id: D, text: "Encryption of Ethernet frames", explanation: "Incorrect. PoE has nothing to do with encryption."}
+    answer: [A]
+    explanation: "With PoE, power sourcing equipment (usually a switch) supplies DC power over the Ethernet cable to powered devices such as IP phones, APs and cameras."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0002
+    difficulty: easy
+    type: single
+    question: "In PoE terminology, what is the switch that supplies power called?"
+    choices:
+      - {id: A, text: "Power sourcing equipment (PSE)", explanation: "Correct. The PSE provides power to connected devices."}
+      - {id: B, text: "Powered device (PD)", explanation: "Incorrect. The PD is the device receiving power, such as an AP."}
+      - {id: C, text: "Uninterruptible power supply (UPS)", explanation: "Incorrect. A UPS provides backup mains power, not PoE."}
+      - {id: D, text: "Power distribution unit (PDU)", explanation: "Incorrect. A PDU distributes AC power in a rack."}
+    answer: [A]
+    explanation: "PoE defines PSE (endspan switches or midspan injectors) and PD (the endpoint consuming power). The PSE detects a valid PD before applying power."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0003
+    difficulty: medium
+    type: single
+    question: "Which standard is commonly called PoE+ and provides up to 30 W per port at the switch?"
+    choices:
+      - {id: A, text: "IEEE 802.3at", explanation: "Correct. 802.3at (Type 2) provides up to 30 W at the PSE port."}
+      - {id: B, text: "IEEE 802.3af", explanation: "Incorrect. 802.3af (Type 1) provides up to 15.4 W at the PSE."}
+      - {id: C, text: "IEEE 802.3bt Type 4", explanation: "Incorrect. Type 4 provides up to 90 W at the PSE."}
+      - {id: D, text: "IEEE 802.1Q", explanation: "Incorrect. 802.1Q is VLAN tagging."}
+    answer: [A]
+    explanation: "802.3af: 15.4 W at the PSE (about 12.95 W at the PD). 802.3at/PoE+: 30 W (25.5 W at the PD). 802.3bt: Type 3 up to 60 W and Type 4 up to 90 W at the PSE, using all four pairs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0004
+    difficulty: medium
+    type: true-false
+    question: "True or false: a PoE switch applies full power to a port as soon as any cable is plugged in, even if the attached device is a non-PoE laptop."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Standards-based PSEs first detect a valid PD signature before supplying power."}
+      - {id: B, text: "False", explanation: "Correct. Detection protects non-PoE devices; power is applied only after a valid PD is detected."}
+    answer: [B]
+    explanation: "The PSE probes the port with a low voltage looking for the PD's detection signature (a specific resistance). Only after detection (and optional classification) does it apply operating power, so ordinary Ethernet devices are not harmed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0005
+    difficulty: medium
+    type: calculation
+    question: "A switch has a PoE budget of 370 W. Each AP is allocated 30 W. Ignoring other devices, how many APs can be powered at full allocation?"
+    choices:
+      - {id: A, text: "12", explanation: "Correct. 370 / 30 = 12.33, so 12 APs fit (360 W) and a 13th would need 390 W."}
+      - {id: B, text: "13", explanation: "Incorrect. 13 x 30 W = 390 W, which exceeds the 370 W budget."}
+      - {id: C, text: "24", explanation: "Incorrect. 24 APs would need 720 W."}
+      - {id: D, text: "11", explanation: "Incorrect. 11 APs use only 330 W; a 12th still fits."}
+    answer: [A]
+    explanation: "Divide the budget by the per-device allocation and round down: floor(370 / 30) = 12, consuming 360 W and leaving 10 W. Additional APs would be denied power (power-deny) once the budget is exhausted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0006
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, why is the camera on Gi1/0/8 not powered?"
+    exhibit: |
+      SW1# show power inline
+      Module   Available     Used     Remaining
+                (Watts)     (Watts)    (Watts)
+      ------   ---------   --------   ---------
+      1           370.0      361.6        8.4
+      Interface Admin  Oper       Power   Device              Class Max
+                                  (Watts)
+      --------- ------ ---------- ------- ------------------- ----- ----
+      Gi1/0/7   auto   on         30.0    AIR-AP              4     30.0
+      Gi1/0/8   auto   power-deny 0.0     n/a                 4     30.0
+    choices:
+      - {id: A, text: "The switch does not have enough remaining PoE budget for a class 4 device", explanation: "Correct. Only 8.4 W remain, and the class 4 camera needs up to 30 W."}
+      - {id: B, text: "PoE is disabled on Gi1/0/8", explanation: "Incorrect. The Admin column is 'auto', so PoE is enabled."}
+      - {id: C, text: "The camera is not a PoE device", explanation: "Incorrect. The switch classified it as class 4, so it is a PD."}
+      - {id: D, text: "The cable is faulty", explanation: "Incorrect. A cabling fault would typically show 'faulty' or 'off', not 'power-deny'."}
+    answer: [A]
+    explanation: "'power-deny' means the PD was detected and classified but the PSE cannot allocate the requested power. Options: reduce other allocations, add a power supply, move the device to another switch, or limit per-port maximums where appropriate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0007
+    difficulty: easy
+    type: multiple
+    question: "Which TWO are common benefits of using PoE? (Choose two.)"
+    choices:
+      - {id: A, text: "Devices can be installed where no electrical outlet exists, such as ceilings", explanation: "Correct. Power travels over the data cable."}
+      - {id: B, text: "Power for many endpoints can be centrally backed up with a UPS at the switch", explanation: "Correct. Protecting the switch's power protects all PoE devices it feeds."}
+      - {id: C, text: "It doubles the Ethernet data rate", explanation: "Incorrect. PoE has no effect on data rate."}
+      - {id: D, text: "It removes the 100 m copper distance limit", explanation: "Incorrect. PoE runs over standard twisted pair with the usual 100 m limit."}
+    answer: [A, B]
+    explanation: "PoE simplifies installation (one cable for data and power), centralizes power management and backup, and lets administrators power-cycle devices remotely by toggling PoE on the switch port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0008
+    difficulty: medium
+    type: config-task
+    question: "On Catalyst switch SW1, disable PoE on GigabitEthernet1/0/20 (a PC port), keep automatic PoE on GigabitEthernet1/0/21 for an AP but cap it at 30 W, and verify both ports."
+    model_answer: |
+      configure terminal
+      interface GigabitEthernet1/0/20
+       power inline never
+      interface GigabitEthernet1/0/21
+       power inline auto max 30000
+      end
+      show power inline GigabitEthernet1/0/20
+      show power inline GigabitEthernet1/0/21
+    explanation: "'power inline never' disables detection and power on a port. 'power inline auto' (the default) enables detection; the optional 'max' value in milliwatts caps the power the port may deliver. 'show power inline' shows admin/oper state, power drawn and class."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0009
+    difficulty: medium
+    type: single
+    question: "A site uses non-PoE switches but needs to power one new AP. Which device can provide power without replacing the switch?"
+    choices:
+      - {id: A, text: "A midspan PoE injector placed between the switch and the AP", explanation: "Correct. A midspan injector adds power to the cable while passing data through."}
+      - {id: B, text: "A media converter from copper to fiber", explanation: "Incorrect. It changes the physical medium but does not add power."}
+      - {id: C, text: "A Layer 3 switch configuration change on the existing switch", explanation: "Incorrect. Software cannot add PoE hardware to a non-PoE switch."}
+      - {id: D, text: "A crossover cable", explanation: "Incorrect. Cable pinout does not supply power."}
+    answer: [A]
+    explanation: "PSEs come in two forms: endspan (PoE built into the switch port) and midspan (an injector or PoE patch panel inserted into the link). Midspan injectors are a common fix for a few devices on non-PoE switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0010
+    difficulty: hard
+    type: scenario
+    question: "A new Wi-Fi 6E AP needs about 40 W for all radios to operate. The access switch supports 802.3at only. What will most likely happen?"
+    choices:
+      - {id: A, text: "The AP may boot in a reduced-power mode with some radios or features disabled, because 802.3at offers at most 30 W", explanation: "Correct. The AP receives less than it needs and limits functionality, or the PoE upgrade must be addressed."}
+      - {id: B, text: "The switch will deliver 40 W anyway", explanation: "Incorrect. An 802.3at PSE cannot exceed its 30 W per-port limit."}
+      - {id: C, text: "The AP will draw power from wireless clients", explanation: "Incorrect. Clients cannot power APs."}
+      - {id: D, text: "The switch will convert the port to 802.3bt via software", explanation: "Incorrect. 802.3bt requires hardware support, including four-pair delivery."}
+    answer: [A]
+    explanation: "Power needs beyond 30 W require 802.3bt (Type 3 up to 60 W, Type 4 up to 90 W at the PSE) or Cisco UPOE/UPOE+. Many APs operate with reduced capabilities on lower power, so the PoE budget must be planned with the AP's datasheet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0011
+    difficulty: hard
+    type: single
+    question: "How many twisted pairs are used to deliver power by an 802.3bt Type 3 or Type 4 PSE, compared with 802.3af/at?"
+    choices:
+      - {id: A, text: "802.3bt can use all four pairs; 802.3af/at use two pairs", explanation: "Correct. Four-pair delivery is how 802.3bt reaches 60 W and 90 W."}
+      - {id: B, text: "All PoE standards use only one pair", explanation: "Incorrect. Power needs a circuit across at least two pairs."}
+      - {id: C, text: "802.3bt uses two pairs; 802.3af uses four pairs", explanation: "Incorrect. This reverses the standards."}
+      - {id: D, text: "PoE uses the cable shield instead of pairs", explanation: "Incorrect. Power is carried on the twisted pairs."}
+    answer: [A]
+    explanation: "802.3af and 802.3at deliver power over two of the four pairs (Alternative A or B). 802.3bt (and Cisco UPOE) energize all four pairs, which supports higher power with acceptable current per conductor."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0012
+    difficulty: easy
+    type: single
+    question: "Which group of devices commonly uses PoE?"
+    choices:
+      - {id: A, text: "IP phones, wireless access points and IP cameras", explanation: "Correct. These are the classic PoE-powered devices."}
+      - {id: B, text: "Core routers and data center switches", explanation: "Incorrect. These use their own power supplies and are not powered over Ethernet."}
+      - {id: C, text: "Rack servers", explanation: "Incorrect. Servers draw far more than PoE can supply."}
+      - {id: D, text: "Fiber transceivers on WAN links", explanation: "Incorrect. Transceivers are powered by the device they plug into."}
+    answer: [A]
+    explanation: "PoE suits low to moderate power endpoints placed away from outlets: phones, APs, cameras, badge readers, IoT sensors and some lighting or thin clients with higher-power PoE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0013
+    difficulty: medium
+    type: single
+    question: "What is the purpose of PoE classification after a PD has been detected?"
+    choices:
+      - {id: A, text: "To let the PSE learn the PD's power class so it can allocate an appropriate amount from its budget", explanation: "Correct. Classification tells the PSE how much power to reserve."}
+      - {id: B, text: "To assign the PD to a VLAN", explanation: "Incorrect. VLANs are assigned by switch configuration or protocols like CDP/LLDP-MED."}
+      - {id: C, text: "To negotiate duplex", explanation: "Incorrect. Duplex is negotiated by Ethernet autonegotiation."}
+      - {id: D, text: "To encrypt the power signal", explanation: "Incorrect. Power is not encrypted."}
+    answer: [A]
+    explanation: "Classes (0 - 4 for af/at, up to 8 for bt) indicate the maximum power the PD needs. Class 0 is the default when no class is signalled. CDP or LLDP can further refine the allocation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "An IP phone on Gi1/0/3 reboots repeatedly. 'show power inline' shows the port cycling between 'on' and 'off', and the log shows the port was shut by power policing. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The phone draws more power than the maximum configured for the port", explanation: "Correct. Power policing removes power when a PD exceeds its allowed consumption."}
+      - {id: B, text: "The phone's VLAN is wrong", explanation: "Incorrect. A wrong VLAN affects connectivity, not power delivery."}
+      - {id: C, text: "The phone has a duplicate IP address", explanation: "Incorrect. IP conflicts do not cause PoE shutdowns."}
+      - {id: D, text: "The switch's MAC address table is full", explanation: "Incorrect. MAC table size has no effect on PoE."}
+    answer: [A]
+    explanation: "When PoE policing is enabled ('power inline police'), the switch compares real-time consumption with the port's cutoff. Exceeding it removes power (or logs, depending on the action). Check the configured maximum ('power inline auto max' or 'static max') against the device's needs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about 'power inline static' on a Catalyst switch port are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Power is pre-allocated (reserved) for the port even before a device is connected", explanation: "Correct. Static mode guarantees the reservation."}
+      - {id: B, text: "It is useful for critical devices that must always get power", explanation: "Correct. Reserving power avoids power-deny for that device."}
+      - {id: C, text: "It disables PoE on the port", explanation: "Incorrect. That is 'power inline never'."}
+      - {id: D, text: "It changes the port into a trunk", explanation: "Incorrect. PoE mode is unrelated to trunking."}
+    answer: [A, B]
+    explanation: "In auto mode the switch allocates power on demand, first come, first served. Static mode reserves the configured (or default maximum) power for the port at configuration time, protecting critical PDs at the cost of budget efficiency."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0016
+    difficulty: easy
+    type: true-false
+    question: "True or false: PoE is delivered over copper twisted-pair cabling, not over standard optical fiber."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Fiber carries light and cannot deliver electrical power."}
+      - {id: B, text: "False", explanation: "Incorrect. Standard PoE requires copper conductors."}
+    answer: [A]
+    explanation: "PoE uses the copper conductors of twisted-pair Ethernet cabling. Devices connected by fiber need local power or a separate power source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0017
+    difficulty: hard
+    type: calculation
+    question: "A 48-port switch has a 740 W PoE budget. It powers 20 IP phones allocated 7 W each and 16 APs allocated 30 W each. How many watts remain?"
+    choices:
+      - {id: A, text: "120 W", explanation: "Correct. 20 x 7 = 140 W and 16 x 30 = 480 W; 740 - 620 = 120 W."}
+      - {id: B, text: "260 W", explanation: "Incorrect. This subtracts only the AP allocation."}
+      - {id: C, text: "600 W", explanation: "Incorrect. This subtracts only the phone allocation."}
+      - {id: D, text: "0 W", explanation: "Incorrect. The total allocation of 620 W is below the 740 W budget."}
+    answer: [A]
+    explanation: "Total allocation = (20 x 7) + (16 x 30) = 140 + 480 = 620 W. Remaining = 740 - 620 = 120 W, enough for four more 30 W devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0018
+    difficulty: medium
+    type: single
+    question: "Which command displays the PoE budget and per-port power usage on a Catalyst switch?"
+    choices:
+      - {id: A, text: "show power inline", explanation: "Correct. It shows available, used and remaining power and per-port status."}
+      - {id: B, text: "show environment temperature", explanation: "Incorrect. It shows temperature readings."}
+      - {id: C, text: "show interfaces status", explanation: "Incorrect. It shows link, VLAN, duplex and speed, not PoE."}
+      - {id: D, text: "show cdp neighbors", explanation: "Incorrect. It lists neighbouring Cisco devices."}
+    answer: [A]
+    explanation: "'show power inline' (optionally with an interface or 'detail') reports the budget per module and, per port, admin mode, operational state, power drawn, device and class."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0019
+    difficulty: hard
+    type: scenario
+    question: "During a power supply failure the switch's PoE budget drops by half. Which planning practice limits the impact on the most important devices?"
+    choices:
+      - {id: A, text: "Configure PoE port priorities and redundant power supplies so critical devices keep power when the budget shrinks", explanation: "Correct. Priority and power redundancy determine who keeps power during shortages."}
+      - {id: B, text: "Disable CDP on all ports", explanation: "Incorrect. CDP does not control which ports lose power."}
+      - {id: C, text: "Change all ports to trunks", explanation: "Incorrect. Port mode does not affect PoE allocation."}
+      - {id: D, text: "Use crossover cables for PDs", explanation: "Incorrect. Cable type does not influence power priority."}
+    answer: [A]
+    explanation: "When available power drops, switches shed load starting with low-priority ports. Assigning high priority to critical ports (for example emergency phones and APs) and deploying redundant power supplies keeps essential services running."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.h-q0020
+    difficulty: medium
+    type: single
+    question: "Which Cisco technology extends PoE to 60 W per port by delivering power over all four pairs, predating and aligning with 802.3bt Type 3?"
+    choices:
+      - {id: A, text: "Cisco UPOE", explanation: "Correct. Universal PoE delivers up to 60 W per port over four pairs."}
+      - {id: B, text: "Cisco StackWise", explanation: "Incorrect. StackWise stacks switches into one logical unit."}
+      - {id: C, text: "Cisco EtherChannel", explanation: "Incorrect. EtherChannel bundles links for bandwidth and redundancy."}
+      - {id: D, text: "Cisco HSRP", explanation: "Incorrect. HSRP provides gateway redundancy."}
+    answer: [A]
+    explanation: "UPOE provides up to 60 W per port and UPOE+ up to 90 W, aligning with 802.3bt Type 3 and Type 4. They support high-power devices like Wi-Fi 6/6E APs, PTZ cameras and thin clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

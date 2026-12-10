@@ -1,0 +1,288 @@
+certification: ccna-200-301-v1.1
+topic: 1.2.b
+questions:
+  - id: ccna-200-301-v1.1-1.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "What are the three layers of the traditional three-tier campus design?"
+    choices:
+      - {id: A, text: "Access, distribution and core", explanation: "Correct. These are the three hierarchical campus layers."}
+      - {id: B, text: "Spine, leaf and border", explanation: "Incorrect. These are data center fabric roles."}
+      - {id: C, text: "Physical, network and application", explanation: "Incorrect. These are protocol model layers, not campus tiers."}
+      - {id: D, text: "Edge, cloud and fog", explanation: "Incorrect. These are computing deployment terms."}
+    answer: [A]
+    explanation: "The access layer connects endpoints, the distribution layer aggregates access switches and applies policy, and the core layer provides fast, resilient transport between distribution blocks and to the edge and data center."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0002
+    difficulty: medium
+    type: single
+    question: "Which design goal best describes the core layer in a three-tier campus?"
+    choices:
+      - {id: A, text: "Fast, highly available transport with minimal policy processing", explanation: "Correct. The core should switch traffic quickly and reliably, leaving policy to distribution."}
+      - {id: B, text: "Connecting end-user devices and supplying PoE", explanation: "Incorrect. That is the access layer role."}
+      - {id: C, text: "Applying detailed ACLs and QoS classification for each user", explanation: "Incorrect. Heavy policy is applied at distribution and access, not in the core."}
+      - {id: D, text: "Running port security on every port", explanation: "Incorrect. Port security is an access layer feature."}
+    answer: [A]
+    explanation: "The core is the backbone. It must be fast, redundant and simple, avoiding CPU-intensive features that could slow forwarding or reduce stability."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which THREE functions are typically performed at the distribution layer of a three-tier campus? (Choose three.)"
+    choices:
+      - {id: A, text: "Aggregating uplinks from access switches", explanation: "Correct. Distribution switches aggregate access layer connections."}
+      - {id: B, text: "Providing the Layer 3 boundary and first-hop gateway redundancy for access VLANs", explanation: "Correct. SVIs with HSRP/VRRP commonly live at distribution."}
+      - {id: C, text: "Route summarization and policy (ACLs) between the access and core", explanation: "Correct. Distribution is the policy and summarization boundary."}
+      - {id: D, text: "Supplying PoE to APs", explanation: "Incorrect. APs connect to access switches."}
+      - {id: E, text: "Connecting individual user PCs", explanation: "Incorrect. PCs connect at the access layer."}
+    answer: [A, B, C]
+    explanation: "Distribution switches sit between access and core: they aggregate, route between VLANs, provide gateway redundancy, apply policy and summarize routes toward the core, limiting the impact of changes in one block."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0004
+    difficulty: easy
+    type: single
+    question: "At which layer of the three-tier model do end devices such as PCs, phones and APs connect?"
+    choices:
+      - {id: A, text: "Access", explanation: "Correct. The access layer provides endpoint ports."}
+      - {id: B, text: "Distribution", explanation: "Incorrect. Distribution aggregates access switches."}
+      - {id: C, text: "Core", explanation: "Incorrect. The core interconnects distribution blocks."}
+      - {id: D, text: "None; end devices connect directly to routers", explanation: "Incorrect. Campus endpoints connect to access switches or APs."}
+    answer: [A]
+    explanation: "Access switches offer high port density, PoE, VLAN assignment and edge security features such as port security, 802.1X and DHCP snooping."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0005
+    difficulty: hard
+    type: calculation
+    question: "A campus has 8 distribution switches. How many links are needed to connect them in a full mesh without a core, and how many if each is instead connected with one link to each switch of a two-switch core?"
+    choices:
+      - {id: A, text: "28 links for the full mesh; 16 links with the core", explanation: "Correct. 8 x 7 / 2 = 28; 8 x 2 = 16."}
+      - {id: B, text: "56 links for the full mesh; 8 links with the core", explanation: "Incorrect. 56 double-counts each link, and two core switches need 2 links per distribution switch."}
+      - {id: C, text: "16 links for the full mesh; 28 links with the core", explanation: "Incorrect. The values are reversed."}
+      - {id: D, text: "28 links for the full mesh; 8 links with the core", explanation: "Incorrect. Connecting each distribution switch to both core switches needs 16 links."}
+    answer: [A]
+    explanation: "Full mesh links = n(n-1)/2 = 8 x 7 / 2 = 28, and every new block adds n more links. With a two-switch core, each distribution switch needs only 2 links (16 total, plus core interconnects), and adding a block adds just 2. This is why large campuses add a core."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0006
+    difficulty: medium
+    type: scenario
+    question: "A university has 10 buildings, each with its own distribution switch pair, plus a data center and Internet edge. Which campus design is most appropriate?"
+    choices:
+      - {id: A, text: "Three-tier with a dedicated core interconnecting the building distribution blocks, data center and edge", explanation: "Correct. A core simplifies connectivity between many distribution blocks."}
+      - {id: B, text: "Two-tier with all 10 distribution pairs fully meshed", explanation: "Incorrect. Meshing 20 switches would need many links and complex configuration."}
+      - {id: C, text: "A single SOHO router per building", explanation: "Incorrect. This lacks the scale and redundancy required."}
+      - {id: D, text: "One flat VLAN across all buildings", explanation: "Incorrect. A flat network creates a huge broadcast domain and fragile STP."}
+    answer: [A]
+    explanation: "When multiple distribution blocks must interconnect, a core layer gives each block a simple, redundant connection to a high-speed backbone, improving scalability and fault isolation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0007
+    difficulty: medium
+    type: true-false
+    question: "True or false: in a three-tier campus, links between the distribution and core layers are commonly Layer 3 routed links."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Routed distribution-to-core links avoid spanning Layer 2 across the core and allow ECMP and fast convergence."}
+      - {id: B, text: "False", explanation: "Incorrect. Best practice is to route between distribution and core."}
+    answer: [A]
+    explanation: "Routing at the distribution-core boundary keeps broadcast domains and STP contained within each distribution block. Routing protocols such as OSPF provide equal-cost load sharing and fast failover across redundant core links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0008
+    difficulty: hard
+    type: scenario
+    question: "An engineer proposes adding detailed per-user ACLs and deep packet inspection on the core switches of a three-tier campus. What is the best response?"
+    choices:
+      - {id: A, text: "Apply such policy at the access or distribution layer (or a dedicated security device) and keep the core focused on fast, reliable forwarding", explanation: "Correct. Placing complex policy in the core risks performance and stability for the entire campus."}
+      - {id: B, text: "Apply it in the core because all traffic passes there", explanation: "Incorrect. Not all traffic passes the core, and complex processing there affects everyone."}
+      - {id: C, text: "Remove the distribution layer so the core can do all policy", explanation: "Incorrect. That eliminates the policy boundary rather than placing policy correctly."}
+      - {id: D, text: "Disable routing in the core", explanation: "Incorrect. The core must route between blocks."}
+    answer: [A]
+    explanation: "Hierarchical design assigns policy to the distribution/access layers and keeps the core simple. Traffic between hosts in the same distribution block may never touch the core, so core policy would also be incomplete."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "Why is route summarization commonly configured at the distribution layer toward the core?"
+    choices:
+      - {id: A, text: "It reduces routing table size in the core and hides instability inside one block from the rest of the network", explanation: "Correct. Summaries shrink tables and limit the scope of route changes."}
+      - {id: B, text: "It increases the number of broadcast domains", explanation: "Incorrect. Summarization affects routing, not broadcast domains."}
+      - {id: C, text: "It is required for PoE", explanation: "Incorrect. PoE is unrelated to routing."}
+      - {id: D, text: "It disables STP", explanation: "Incorrect. Summarization has no effect on STP."}
+    answer: [A]
+    explanation: "Each distribution block typically uses a contiguous address range. Advertising a single summary to the core reduces routes and prevents subnet flaps within the block from triggering recalculation across the whole campus."
+    references: ["https://www.rfc-editor.org/rfc/rfc4632", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are benefits of a hierarchical three-tier design? (Choose two.)"
+    choices:
+      - {id: A, text: "Modularity: new distribution blocks can be added without redesigning the rest", explanation: "Correct. Each block connects to the core in the same way."}
+      - {id: B, text: "Fault isolation: problems in one block are contained", explanation: "Correct. Layer 3 boundaries and summarization limit the failure domain."}
+      - {id: C, text: "No need for redundant devices", explanation: "Incorrect. Redundancy is still designed into each layer."}
+      - {id: D, text: "All VLANs span the entire campus", explanation: "Incorrect. Good hierarchical design keeps VLANs local to a block."}
+    answer: [A, B]
+    explanation: "Hierarchy brings scalability (add blocks), predictability (deterministic paths), fault isolation and easier troubleshooting, because each layer has a clear role."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0011
+    difficulty: easy
+    type: single
+    question: "Which layer of a three-tier design typically connects to the data center, WAN edge and Internet edge blocks?"
+    choices:
+      - {id: A, text: "Core", explanation: "Correct. The core interconnects all major blocks of the enterprise network."}
+      - {id: B, text: "Access", explanation: "Incorrect. The access layer connects endpoints."}
+      - {id: C, text: "Each user's PC", explanation: "Incorrect. Endpoints do not interconnect network blocks."}
+      - {id: D, text: "The wireless controller", explanation: "Incorrect. A WLC manages APs; it is not the campus backbone."}
+    answer: [A]
+    explanation: "The core is the central hub joining campus distribution blocks, the data center, and WAN and Internet edge modules."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0012
+    difficulty: hard
+    type: troubleshooting
+    question: "In a three-tier campus, a VLAN was stretched at Layer 2 across the core to two buildings. A loop in one building now causes a broadcast storm that affects both buildings. What design change prevents this?"
+    choices:
+      - {id: A, text: "Keep VLANs local to each distribution block and route between blocks across the core", explanation: "Correct. Layer 3 boundaries contain broadcast storms and STP problems within one block."}
+      - {id: B, text: "Increase the STP hello timer", explanation: "Incorrect. Slower timers do not contain storms and can slow convergence."}
+      - {id: C, text: "Add more VLANs to the same trunk across the core", explanation: "Incorrect. Extending more VLANs widens the failure domain."}
+      - {id: D, text: "Disable STP on the core switches", explanation: "Incorrect. Disabling STP with Layer 2 loops present makes things worse."}
+    answer: [A]
+    explanation: "Stretching VLANs across the core joins failure domains. Best practice is to terminate VLANs at the distribution layer and route between distribution and core, so a Layer 2 failure stays inside one block."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which feature belongs at the access layer of a three-tier campus?"
+    choices:
+      - {id: A, text: "DHCP snooping and port security on user ports", explanation: "Correct. These protect the network where endpoints connect."}
+      - {id: B, text: "Interconnecting distribution blocks", explanation: "Incorrect. This is a core function."}
+      - {id: C, text: "Summarizing routes for each building", explanation: "Incorrect. This is a distribution function."}
+      - {id: D, text: "Peering with the Internet service provider", explanation: "Incorrect. This belongs at the Internet edge."}
+    answer: [A]
+    explanation: "Access switches enforce edge security (port security, 802.1X, DHCP snooping, dynamic ARP inspection), assign VLANs, supply PoE and mark or trust QoS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0014
+    difficulty: hard
+    type: single
+    question: "A three-tier campus core consists of two switches. Each distribution switch has a routed link to both core switches, and OSPF runs everywhere. What happens to traffic from a distribution switch when one core switch fails?"
+    choices:
+      - {id: A, text: "OSPF removes the paths through the failed switch and traffic continues over the remaining core switch", explanation: "Correct. Redundant routed links let the routing protocol reconverge onto the surviving path."}
+      - {id: B, text: "STP must unblock a port before traffic can flow", explanation: "Incorrect. Routed links do not rely on STP for path selection."}
+      - {id: C, text: "All campus traffic stops until the switch is replaced", explanation: "Incorrect. The design is redundant."}
+      - {id: D, text: "Hosts must change their default gateway manually", explanation: "Incorrect. Host gateways are at distribution, not in the core."}
+    answer: [A]
+    explanation: "With equal-cost routed links to both core switches, both paths are used normally (ECMP). After a failure, the routing protocol withdraws the affected routes and traffic uses the remaining switch."
+    references: ["https://www.rfc-editor.org/rfc/rfc2328", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0015
+    difficulty: medium
+    type: cli-output
+    question: "DS1 is a distribution switch in a three-tier campus with routed uplinks to core switches CORE1 and CORE2. Based on the exhibit, how does DS1 forward traffic to 10.200.0.0/16 in the data center?"
+    exhibit: |
+      DS1# show ip route 10.200.0.0
+      Routing entry for 10.200.0.0/16
+        Known via "ospf 1", distance 110, metric 3, type intra area
+        Routing Descriptor Blocks:
+          10.0.1.1, from 10.255.0.1, 00:42:10 ago, via TenGigabitEthernet1/1/1
+            Route metric is 3, traffic share count is 1
+        * 10.0.2.1, from 10.255.0.2, 00:42:10 ago, via TenGigabitEthernet1/1/2
+            Route metric is 3, traffic share count is 1
+    choices:
+      - {id: A, text: "It load-shares across both core uplinks because there are two equal-cost paths", explanation: "Correct. Two next hops with the same metric are installed, so traffic is shared."}
+      - {id: B, text: "It uses only Te1/1/2 because it is marked with an asterisk", explanation: "Incorrect. The asterisk marks the path used for the next process-switched packet; both paths are installed for forwarding."}
+      - {id: C, text: "It uses only Te1/1/1 because it is listed first", explanation: "Incorrect. List order does not exclude the second equal-cost path."}
+      - {id: D, text: "It floods the traffic to both cores", explanation: "Incorrect. Routing does not flood unicast traffic."}
+    answer: [A]
+    explanation: "OSPF installs up to its maximum-paths value of equal-cost routes. With CEF, flows are distributed across both uplinks, using the redundant core links actively rather than leaving one idle."
+    references: ["https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0016
+    difficulty: easy
+    type: true-false
+    question: "True or false: a three-tier design is generally recommended for large campuses where several distribution blocks must be interconnected."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The core layer scales the interconnection of many blocks."}
+      - {id: B, text: "False", explanation: "Incorrect. That is precisely the case where three-tier is recommended."}
+    answer: [A]
+    explanation: "Three-tier adds a core to tie many distribution blocks together efficiently; smaller sites with one block often use a two-tier collapsed core instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which statement about redundancy in a three-tier campus is correct?"
+    choices:
+      - {id: A, text: "Distribution and core switches are deployed in pairs with redundant links between layers", explanation: "Correct. Pairs and dual links remove single points of failure."}
+      - {id: B, text: "Redundancy is only needed at the access layer", explanation: "Incorrect. Failure of an unprotected distribution or core switch would affect many users."}
+      - {id: C, text: "Core switches should connect to every access switch", explanation: "Incorrect. Access switches connect to distribution switches, not the core."}
+      - {id: D, text: "Redundant links are not used because they cause loops", explanation: "Incorrect. Loops are prevented by STP or by routing; redundancy is still essential."}
+    answer: [A]
+    explanation: "Typical designs dual-home each access switch to two distribution switches and each distribution switch to two core switches. Combined with FHRPs and routing protocols, this provides fast recovery from link or device failures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0018
+    difficulty: hard
+    type: multiple
+    question: "A network architect is deciding between two-tier and three-tier for a new headquarters. Which TWO factors favour adding a dedicated core layer? (Choose two.)"
+    choices:
+      - {id: A, text: "Several buildings, each needing its own distribution block", explanation: "Correct. Multiple blocks are the main driver for a core."}
+      - {id: B, text: "Expected growth requiring new blocks to be added without re-cabling existing ones", explanation: "Correct. A core lets new blocks attach in a consistent way."}
+      - {id: C, text: "A single floor with 4 access switches", explanation: "Incorrect. This is ideal for two-tier."}
+      - {id: D, text: "A requirement to minimize the number of switches purchased", explanation: "Incorrect. A dedicated core increases device count."}
+    answer: [A, B]
+    explanation: "Choose three-tier when scale (number of blocks, physical spread) and growth justify a backbone. Choose two-tier when one aggregation block meets current and planned needs and cost matters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0019
+    difficulty: medium
+    type: single
+    question: "In a three-tier campus with Layer 2 access switches, where do hosts' default gateways usually reside?"
+    choices:
+      - {id: A, text: "On SVIs at the distribution layer, protected by an FHRP", explanation: "Correct. The distribution layer is the Layer 3 boundary for access VLANs."}
+      - {id: B, text: "On the core switches", explanation: "Incorrect. The core should not carry access VLANs at Layer 2."}
+      - {id: C, text: "On the Internet edge router", explanation: "Incorrect. Users would then cross the entire campus at Layer 2."}
+      - {id: D, text: "On the access switch management VLAN", explanation: "Incorrect. A Layer 2 access switch does not route user traffic."}
+    answer: [A]
+    explanation: "Distribution switches host SVIs for the access VLANs in their block and run HSRP, VRRP or GLBP so that a gateway remains available if one distribution switch fails."
+    references: ["https://www.rfc-editor.org/rfc/rfc5798", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.2.b-q0020
+    difficulty: hard
+    type: scenario
+    question: "A three-tier campus core link is congested during backups between buildings, while user traffic within each building is fine. Which change is most consistent with the core's role?"
+    choices:
+      - {id: A, text: "Increase core link capacity (for example, faster links or additional equal-cost links)", explanation: "Correct. The core's job is high-capacity transport; adding bandwidth or ECMP paths addresses the bottleneck."}
+      - {id: B, text: "Add per-user ACLs on the core to block backups", explanation: "Incorrect. Complex policy in the core is discouraged and would break a legitimate service."}
+      - {id: C, text: "Move users' default gateways to the core", explanation: "Incorrect. This does not add capacity and breaks the hierarchical boundary."}
+      - {id: D, text: "Merge all buildings into one VLAN", explanation: "Incorrect. This enlarges the failure domain and does not add bandwidth."}
+    answer: [A]
+    explanation: "Inter-building traffic crosses the core, which should be sized for aggregate demand. Upgrading links or adding parallel routed links (used with ECMP) increases capacity without compromising design principles. QoS can additionally protect priority traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

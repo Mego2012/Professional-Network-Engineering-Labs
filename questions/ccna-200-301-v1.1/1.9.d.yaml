@@ -1,0 +1,284 @@
+certification: ccna-200-301-v1.1
+topic: "1.9.d"
+questions:
+  - id: ccna-200-301-v1.1-1.9.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which sequence correctly describes how a modified EUI-64 interface ID is built from a 48-bit MAC address?"
+    choices:
+      - {id: A, text: "Split the MAC into two 24-bit halves, insert FFFE between them, and invert the seventh bit (U/L bit) of the first byte.", explanation: "Correct. These are the three steps of modified EUI-64."}
+      - {id: B, text: "Append FFFF to the end of the MAC and keep all bits unchanged.", explanation: "Incorrect. FFFE is inserted in the middle, and the U/L bit is inverted."}
+      - {id: C, text: "Insert FFFE between the halves and set the first bit of the first byte to 1.", explanation: "Incorrect. The bit that changes is the seventh (U/L) bit, and it is inverted, not set."}
+      - {id: D, text: "Prepend 0000 to the MAC to reach 64 bits.", explanation: "Incorrect. Padding with zeros is not how EUI-64 works."}
+    answer: [A]
+    explanation: "48-bit MAC = OUI (24 bits) + device part (24 bits). Inserting the 16-bit FFFE gives 64 bits, and inverting the universal/local bit produces the modified EUI-64 interface ID defined in RFC 4291 Appendix A."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which 16-bit value is inserted into the middle of a MAC address to form a modified EUI-64 interface ID?"
+    choices:
+      - {id: A, text: "FFFE", explanation: "Correct. FFFE goes between the third and fourth bytes of the MAC."}
+      - {id: B, text: "FFFF", explanation: "Incorrect. The inserted value is FFFE."}
+      - {id: C, text: "FE80", explanation: "Incorrect. FE80 is the start of the link-local prefix, not part of the interface ID."}
+      - {id: D, text: "0000", explanation: "Incorrect. Zeros are not inserted."}
+    answer: [A]
+    explanation: "The FFFE in the middle of an interface ID (shown as xxff:fexx) is the easiest way to recognise an EUI-64-derived address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0003
+    difficulty: medium
+    type: calculation
+    question: "An interface with MAC address 001a.2b3c.4d5e uses EUI-64 with the prefix 2001:db8:acad:1::/64. What is its global unicast address?"
+    choices:
+      - {id: A, text: "2001:db8:acad:1:21a:2bff:fe3c:4d5e", explanation: "Correct. 00 becomes 02 after inverting the U/L bit, FFFE is inserted: 021a:2bff:fe3c:4d5e."}
+      - {id: B, text: "2001:db8:acad:1:1a:2bff:fe3c:4d5e", explanation: "Incorrect. The U/L bit was not inverted (the first byte stayed 00)."}
+      - {id: C, text: "2001:db8:acad:1:21a:2bff:ff3c:4d5e", explanation: "Incorrect. The inserted value is FFFE, not FFFF."}
+      - {id: D, text: "2001:db8:acad:1:21a:2b3c:fffe:4d5e", explanation: "Incorrect. FFFE belongs between the third and fourth bytes of the MAC, not after the fourth byte."}
+    answer: [A]
+    explanation: "MAC 00 1a 2b | 3c 4d 5e -> 00 1a 2b ff fe 3c 4d 5e -> invert bit 7 of 00 -> 02. Interface ID 021a:2bff:fe3c:4d5e, written 21a:2bff:fe3c:4d5e."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0004
+    difficulty: medium
+    type: calculation
+    question: "What is the modified EUI-64 interface ID for MAC address 5ca4.8a12.3456?"
+    choices:
+      - {id: A, text: "5ea4:8aff:fe12:3456", explanation: "Correct. 5c = 0101 1100; inverting the seventh bit gives 0101 1110 = 5e."}
+      - {id: B, text: "5ca4:8aff:fe12:3456", explanation: "Incorrect. The U/L bit was not inverted."}
+      - {id: C, text: "dca4:8aff:fe12:3456", explanation: "Incorrect. This inverted the first (most significant) bit instead of the seventh."}
+      - {id: D, text: "5ea4:8a12:fffe:3456", explanation: "Incorrect. FFFE was inserted in the wrong place."}
+    answer: [A]
+    explanation: "The seventh bit of the first byte has the value 2 (0x02). Inverting it adds or subtracts 2 from the first byte: 5c + 2 = 5e."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0005
+    difficulty: hard
+    type: calculation
+    question: "An interface has the locally administered MAC address 0200.5e10.2030 and uses EUI-64 with prefix 2001:db8:1:1::/64. Which address results?"
+    choices:
+      - {id: A, text: "2001:db8:1:1:0:5eff:fe10:2030", explanation: "Correct. 02 has the U/L bit set; inverting it gives 00, so the first hextet of the interface ID is 0000."}
+      - {id: B, text: "2001:db8:1:1:200:5eff:fe10:2030", explanation: "Incorrect. The bit is inverted, not always set to 1, so 02 becomes 00."}
+      - {id: C, text: "2001:db8:1:1:400:5eff:fe10:2030", explanation: "Incorrect. Adding 2 to 02 is wrong; the bit is already 1 and inverting clears it."}
+      - {id: D, text: "2001:db8:1:1::5e10:2030", explanation: "Incorrect. FFFE must be inserted between the two halves of the MAC."}
+    answer: [A]
+    explanation: "Interface ID: 02 00 5e ff fe 10 20 30 -> invert U/L -> 00 00 5e ff fe 10 20 30 = 0000:5eff:fe10:2030, compressed in the full address to 2001:db8:1:1:0:5eff:fe10:2030."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0006
+    difficulty: medium
+    type: calculation
+    question: "A router interface has MAC address 0c11.2233.4455 and no manually configured link-local address. What link-local address does IOS generate?"
+    choices:
+      - {id: A, text: "fe80::e11:22ff:fe33:4455", explanation: "Correct. 0c becomes 0e after inverting the U/L bit, giving the interface ID 0e11:22ff:fe33:4455."}
+      - {id: B, text: "fe80::c11:22ff:fe33:4455", explanation: "Incorrect. The U/L bit was not inverted."}
+      - {id: C, text: "fe80::e11:2233:4455", explanation: "Incorrect. FFFE was not inserted."}
+      - {id: D, text: "fe80::1", explanation: "Incorrect. fe80::1 must be configured manually; IOS does not generate it."}
+    answer: [A]
+    explanation: "Link-local = fe80::/64 + modified EUI-64 interface ID. 0c (0000 1100) with bit 7 inverted is 0e (0000 1110)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0007
+    difficulty: hard
+    type: calculation
+    question: "A packet capture shows the source address 2001:db8:cafe:100:aab1:c2ff:fed3:e4f5, which was built with EUI-64. What is the sender's MAC address?"
+    choices:
+      - {id: A, text: "a8b1.c2d3.e4f5", explanation: "Correct. Remove FFFE (b1:c2 | d3:e4:f5) and invert the U/L bit of aa back to a8."}
+      - {id: B, text: "aab1.c2d3.e4f5", explanation: "Incorrect. The U/L bit must be inverted back when reversing EUI-64."}
+      - {id: C, text: "b1c2.ffd3.e4f5", explanation: "Incorrect. The first byte was dropped and the FFFE was not removed correctly."}
+      - {id: D, text: "a8b1.c2ff.fed3", explanation: "Incorrect. The inserted FFFE bytes are not part of the MAC address."}
+    answer: [A]
+    explanation: "Interface ID aa b1 c2 ff fe d3 e4 f5 -> remove ff fe -> aa b1 c2 d3 e4 f5 -> invert bit 7 of aa (1010 1010 -> 1010 1000) = a8. MAC = a8b1.c2d3.e4f5. This is why EUI-64 raises privacy concerns."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0008
+    difficulty: easy
+    type: single
+    question: "Which bit of the MAC address does modified EUI-64 invert?"
+    choices:
+      - {id: A, text: "The seventh bit of the first byte, the universal/local (U/L) bit", explanation: "Correct. This is the bit with value 0x02 in the first byte."}
+      - {id: B, text: "The first bit of the first byte", explanation: "Incorrect. That bit (value 0x80) is not changed."}
+      - {id: C, text: "The eighth bit of the first byte, the individual/group (I/G) bit", explanation: "Incorrect. The I/G bit (0x01) is not modified."}
+      - {id: D, text: "The last bit of the last byte", explanation: "Incorrect. Only the U/L bit in the first byte is changed."}
+    answer: [A]
+    explanation: "In the modified EUI-64 format a 1 in this position means universally administered, so a normal vendor MAC (U/L = 0) results in an interface ID with this bit set to 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0009
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which global unicast address does GigabitEthernet0/0 use?"
+    exhibit: |
+      R1# show running-config interface GigabitEthernet0/0
+      interface GigabitEthernet0/0
+       ipv6 address 2001:db8:0:5::/64 eui-64
+      R1# show interfaces GigabitEthernet0/0 | include address
+        Hardware is iGbE, address is 0050.7966.6801 (bia 0050.7966.6801)
+    choices:
+      - {id: A, text: "2001:DB8:0:5:250:79FF:FE66:6801", explanation: "Correct. 00 becomes 02, FFFE is inserted: 0250:79ff:fe66:6801."}
+      - {id: B, text: "2001:DB8:0:5:50:79FF:FE66:6801", explanation: "Incorrect. The U/L bit was not inverted."}
+      - {id: C, text: "2001:DB8:0:5::", explanation: "Incorrect. The eui-64 keyword fills in the interface ID; :: would be the Subnet-Router anycast address."}
+      - {id: D, text: "2001:DB8:0:5:250:7966:6801:FFFE", explanation: "Incorrect. FFFE goes in the middle of the interface ID, not at the end."}
+    answer: [A]
+    explanation: "With 'ipv6 address <prefix>/64 eui-64' IOS supplies only the prefix from the configuration and builds the lower 64 bits from the interface MAC address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0010
+    difficulty: medium
+    type: single
+    question: "Why do current Windows and macOS versions not use plain EUI-64 interface IDs for their SLAAC global addresses by default?"
+    choices:
+      - {id: A, text: "An interface ID derived from the MAC address stays the same on every network, which allows a device to be tracked.", explanation: "Correct. Modern hosts use randomised stable IDs (RFC 7217 style) and temporary addresses (RFC 8981) instead."}
+      - {id: B, text: "EUI-64 does not work with /64 prefixes.", explanation: "Incorrect. EUI-64 is designed for /64 prefixes."}
+      - {id: C, text: "EUI-64 produces addresses that are not globally routable.", explanation: "Incorrect. EUI-64 GUAs are fully routable."}
+      - {id: D, text: "EUI-64 requires a DHCPv6 server.", explanation: "Incorrect. EUI-64 is a local calculation and needs no server."}
+    answer: [A]
+    explanation: "RFC 8064 recommends stable, opaque interface IDs instead of EUI-64 for SLAAC. Network devices such as Cisco routers still use EUI-64 when configured with the eui-64 keyword and for automatic link-local addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8064", "https://www.rfc-editor.org/rfc/rfc7217", "https://www.rfc-editor.org/rfc/rfc8981"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0011
+    difficulty: easy
+    type: single
+    question: "Which interface command configures an IPv6 address whose interface ID is generated using EUI-64?"
+    choices:
+      - {id: A, text: "ipv6 address 2001:db8:acad:1::/64 eui-64", explanation: "Correct. The prefix is entered and the eui-64 keyword builds the interface ID from the MAC."}
+      - {id: B, text: "ipv6 address eui-64 2001:db8:acad:1::/64", explanation: "Incorrect. The keyword comes after the prefix."}
+      - {id: C, text: "ipv6 eui-64 enable", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: D, text: "ipv6 address autoconfig eui-64", explanation: "Incorrect. This is not valid IOS syntax; 'autoconfig' uses SLAAC from received RAs."}
+    answer: [A]
+    explanation: "The eui-64 keyword is handy on router LAN interfaces, but many engineers prefer simple static interface IDs such as ::1 for gateways."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: modified EUI-64 always sets the U/L bit to 1."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The bit is inverted: a 0 becomes 1, and a 1 (locally administered MAC) becomes 0."}
+      - {id: B, text: "False", explanation: "Correct. The bit is flipped, so its result depends on its original value."}
+    answer: [B]
+    explanation: "Most vendor MACs have the U/L bit at 0, so the result usually has it at 1, which is why people often remember it as setting the bit. For a locally administered MAC such as 02xx..., the result is 00xx..."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0013
+    difficulty: hard
+    type: calculation
+    question: "A router interface with MAC address aabb.cc00.0110 has no manual link-local address. Which link-local address does it generate?"
+    choices:
+      - {id: A, text: "fe80::a8bb:ccff:fe00:110", explanation: "Correct. aa (1010 1010) with bit 7 inverted is a8 (1010 1000); FFFE is inserted after cc."}
+      - {id: B, text: "fe80::aabb:ccff:fe00:110", explanation: "Incorrect. The U/L bit was not inverted."}
+      - {id: C, text: "fe80::acbb:ccff:fe00:110", explanation: "Incorrect. aa already has the U/L bit set, so inverting it gives a8, not ac."}
+      - {id: D, text: "fe80::a8bb:cc00:fffe:110", explanation: "Incorrect. FFFE must be inserted between the third and fourth bytes."}
+    answer: [A]
+    explanation: "The first byte aa already has the 0x02 bit set, so inverting subtracts 2: aa - 2 = a8. Interface ID a8bb:ccff:fe00:0110, written fe80::a8bb:ccff:fe00:110."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0014
+    difficulty: hard
+    type: calculation
+    question: "An address has the EUI-64 interface ID 0200:0cff:fe12:3456. What MAC address was it derived from?"
+    choices:
+      - {id: A, text: "0000.0c12.3456", explanation: "Correct. Remove FFFE and invert the U/L bit of 02 back to 00."}
+      - {id: B, text: "0200.0c12.3456", explanation: "Incorrect. The U/L bit must be inverted back."}
+      - {id: C, text: "0000.0cff.fe12", explanation: "Incorrect. The FFFE bytes are not part of the MAC address."}
+      - {id: D, text: "000c.1234.5600", explanation: "Incorrect. The byte order is changed; reversing EUI-64 keeps the original order."}
+    answer: [A]
+    explanation: "02 00 0c ff fe 12 34 56 -> remove ff fe -> 02 00 0c 12 34 56 -> invert bit 7 -> 00 00 0c 12 34 56."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0015
+    difficulty: medium
+    type: troubleshooting
+    question: "An engineer expects R1's LAN gateway to be 2001:db8:acad:1::1, but 'show ipv6 interface brief' shows 2001:DB8:ACAD:1:21A:2BFF:FE3C:4D5E instead. Which configuration explains this?"
+    choices:
+      - {id: A, text: "ipv6 address 2001:db8:acad:1::/64 eui-64", explanation: "Correct. The eui-64 keyword makes IOS build the interface ID from the MAC address instead of using ::1."}
+      - {id: B, text: "ipv6 address 2001:db8:acad:1::1/64", explanation: "Incorrect. This would produce exactly 2001:db8:acad:1::1."}
+      - {id: C, text: "ipv6 address fe80::1 link-local", explanation: "Incorrect. This changes only the link-local address."}
+      - {id: D, text: "ipv6 enable", explanation: "Incorrect. ipv6 enable creates only a link-local address, not a global one."}
+    answer: [A]
+    explanation: "Replace the EUI-64 line with 'ipv6 address 2001:db8:acad:1::1/64' (and remove the old line with 'no ipv6 address 2001:db8:acad:1::/64 eui-64') so hosts and DHCP options can use the expected gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which TWO addresses have interface IDs that were most likely generated with modified EUI-64? (Choose two.)"
+    choices:
+      - {id: A, text: "2001:db8::21a:2bff:fe3c:4d5e", explanation: "Correct. The interface ID 021a:2bff:fe3c:4d5e has ff:fe in bytes 4 and 5."}
+      - {id: B, text: "fe80::e11:22ff:fe33:4455", explanation: "Correct. 0e11:22ff:fe33:4455 also has ff:fe in the middle of the interface ID."}
+      - {id: C, text: "2001:db8::1", explanation: "Incorrect. ::1 is a typical manually assigned interface ID."}
+      - {id: D, text: "2001:db8::abcd:12ff:12fe:3456", explanation: "Incorrect. ff and fe are present but not adjacent in bytes 4 and 5 of the interface ID, so this is not the EUI-64 pattern."}
+    answer: [A, B]
+    explanation: "EUI-64 interface IDs have the form xxxx:xxff:fexx:xxxx. Seeing 'ff:fe' in that exact position is a strong hint that the address was derived from a MAC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0017
+    difficulty: medium
+    type: single
+    question: "R1's Gi0/0 has an automatically generated link-local address and an EUI-64 global address. What do the two addresses have in common?"
+    choices:
+      - {id: A, text: "The same 64-bit interface ID derived from the interface MAC", explanation: "Correct. Both use the same MAC-based interface ID; only the prefix differs."}
+      - {id: B, text: "The same 64-bit prefix", explanation: "Incorrect. The link-local uses fe80::/64 while the global uses the configured prefix."}
+      - {id: C, text: "Nothing; IOS uses a random interface ID for the link-local address", explanation: "Incorrect. IOS uses EUI-64 for automatically generated link-local addresses."}
+      - {id: D, text: "Both are learned from Router Advertisements", explanation: "Incorrect. Link-local addresses are self-generated, and a manually configured eui-64 address does not depend on RAs."}
+    answer: [A]
+    explanation: "Because the interface IDs match, both addresses also map to the same solicited-node multicast group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0018
+    difficulty: easy
+    type: single
+    question: "How long is the interface ID produced by modified EUI-64?"
+    choices:
+      - {id: A, text: "64 bits", explanation: "Correct. 48 MAC bits + 16 inserted bits (FFFE) = 64 bits."}
+      - {id: B, text: "48 bits", explanation: "Incorrect. 48 bits is the MAC address length before expansion."}
+      - {id: C, text: "128 bits", explanation: "Incorrect. 128 bits is the entire IPv6 address."}
+      - {id: D, text: "32 bits", explanation: "Incorrect. 32 bits is an IPv4 address length."}
+    answer: [A]
+    explanation: "The 64-bit interface ID fills the host half of an address with a /64 prefix, which is why EUI-64 and SLAAC assume /64 subnets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0019
+    difficulty: medium
+    type: true-false
+    question: "True or false: two different Ethernet interfaces with different burned-in MAC addresses on the same subnet will produce different EUI-64 global addresses."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The interface ID is derived from the MAC, so unique MACs give unique interface IDs."}
+      - {id: B, text: "False", explanation: "Incorrect. Different MAC addresses always produce different modified EUI-64 interface IDs because the mapping is one-to-one."}
+    answer: [A]
+    explanation: "EUI-64 relies on MAC uniqueness to give unique interface IDs without coordination. DAD still runs as a safety check."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.d-q0020
+    difficulty: medium
+    type: scenario
+    question: "A Layer 3 switch SVI with MAC address 3c08.f6a1.b2c3 is configured with 'ipv6 address 2001:db8:10:20::/64 eui-64'. Which global address does the SVI use?"
+    choices:
+      - {id: A, text: "2001:db8:10:20:3e08:f6ff:fea1:b2c3", explanation: "Correct. 3c becomes 3e after inverting the U/L bit, and FFFE is inserted between f6 and a1."}
+      - {id: B, text: "2001:db8:10:20:3c08:f6ff:fea1:b2c3", explanation: "Incorrect. The U/L bit was not inverted."}
+      - {id: C, text: "2001:db8:10:20::3c08:f6a1:b2c3", explanation: "Incorrect. The MAC was copied without inserting FFFE or inverting the U/L bit."}
+      - {id: D, text: "2001:db8:10:20::1", explanation: "Incorrect. ::1 would have to be configured statically."}
+    answer: [A]
+    explanation: "The prefix comes from the command and the 64-bit interface ID from the MAC: 3c08.f6a1.b2c3 -> 3e08:f6ff:fea1:b2c3."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original

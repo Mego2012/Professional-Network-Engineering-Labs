@@ -1,0 +1,326 @@
+certification: ccna-200-301-v1.1
+topic: "1.10"
+questions:
+  - id: ccna-200-301-v1.1-1.10-q0001
+    difficulty: easy
+    type: single
+    question: "Which Windows command shows the IP address, subnet mask, default gateway, DNS servers, MAC address and DHCP lease details of every adapter?"
+    choices:
+      - {id: A, text: "ipconfig /all", explanation: "Correct. The /all switch adds the physical address, DHCP and DNS details to the basic output."}
+      - {id: B, text: "ipconfig", explanation: "Incorrect. Plain ipconfig shows only the addresses, mask and default gateway, without DNS servers, MAC or lease details."}
+      - {id: C, text: "ifconfig -a", explanation: "Incorrect. ifconfig is a Unix-style command (macOS and older Linux), not a Windows command."}
+      - {id: D, text: "netstat -an", explanation: "Incorrect. netstat -an lists connections and listening ports, not adapter configuration."}
+    answer: [A]
+    explanation: "'ipconfig /all' is the first verification step on a Windows client: it confirms the address, mask, gateway, DNS servers, DHCP status and the adapter's MAC address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0002
+    difficulty: easy
+    type: single
+    question: "On a current Linux distribution, which command displays the IPv4 and IPv6 addresses assigned to each interface?"
+    choices:
+      - {id: A, text: "ip address show", explanation: "Correct. 'ip address show' (short form 'ip a') from the iproute2 suite lists all addresses with their prefix lengths."}
+      - {id: B, text: "ipconfig /all", explanation: "Incorrect. This is a Windows command."}
+      - {id: C, text: "ip route show", explanation: "Incorrect. This lists the routing table, including the default gateway, but not interface addresses."}
+      - {id: D, text: "show ip interface brief", explanation: "Incorrect. This is a Cisco IOS command."}
+    answer: [A]
+    explanation: "iproute2 ('ip') replaces the older net-tools commands such as ifconfig, which may not be installed on modern distributions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0003
+    difficulty: medium
+    type: single
+    question: "Which Linux command shows the host's default gateway?"
+    choices:
+      - {id: A, text: "ip route show", explanation: "Correct. The gateway appears in the line beginning 'default via'."}
+      - {id: B, text: "ip link show", explanation: "Incorrect. 'ip link' shows interface state and MAC addresses, not routes."}
+      - {id: C, text: "ip neigh show", explanation: "Incorrect. This shows the neighbour (ARP/ND) cache."}
+      - {id: D, text: "hostname -I", explanation: "Incorrect. This prints the host's IP addresses only."}
+    answer: [A]
+    explanation: "A typical line is 'default via 192.168.10.1 dev eth0 proto dhcp'. 'ip -6 route show' shows the IPv6 default route, usually via a link-local address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-route.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0004
+    difficulty: medium
+    type: cli-output
+    question: "A user reports no network access. Based on the exhibit from the Windows PC, what is the most likely problem?"
+    exhibit: |
+      C:\> ipconfig /all
+      Ethernet adapter Ethernet:
+         Physical Address. . . . . . . . . : 00-1A-2B-3C-4D-5E
+         DHCP Enabled. . . . . . . . . . . : Yes
+         Autoconfiguration Enabled . . . . : Yes
+         Link-local IPv6 Address . . . . . : fe80::4c1d:9a2e:51b7:23f0%12(Preferred)
+         Autoconfiguration IPv4 Address. . : 169.254.77.12(Preferred)
+         Subnet Mask . . . . . . . . . . . : 255.255.0.0
+         Default Gateway . . . . . . . . . :
+    choices:
+      - {id: A, text: "The PC did not receive a reply from a DHCP server and assigned itself an APIPA address.", explanation: "Correct. DHCP is enabled, but the address is from 169.254.0.0/16 and there is no gateway, which is the APIPA fallback."}
+      - {id: B, text: "The PC has a duplicate static IPv4 address.", explanation: "Incorrect. DHCP is enabled, so no static address is configured; a duplicate would show a different status."}
+      - {id: C, text: "The DNS server address is wrong.", explanation: "Incorrect. DNS cannot be the root cause when the host does not even have a usable address or gateway."}
+      - {id: D, text: "The network adapter is disabled.", explanation: "Incorrect. A disabled adapter would not show addresses in the Preferred state."}
+    answer: [A]
+    explanation: "Check the switch port VLAN, the cable, DHCP server scope and any 'ip helper-address' on the gateway. Then run 'ipconfig /renew' to request a new lease."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig", "https://www.rfc-editor.org/rfc/rfc3927"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0005
+    difficulty: easy
+    type: single
+    question: "After fixing a DHCP problem, which pair of Windows commands makes the PC drop its current IPv4 lease and request a new one?"
+    choices:
+      - {id: A, text: "ipconfig /release then ipconfig /renew", explanation: "Correct. /release gives up the current lease and /renew starts a new DHCP exchange."}
+      - {id: B, text: "ipconfig /flushdns then ipconfig /registerdns", explanation: "Incorrect. These clear the DNS resolver cache and re-register DNS names; they do not touch the DHCP lease."}
+      - {id: C, text: "route print then route add", explanation: "Incorrect. These display and change the routing table."}
+      - {id: D, text: "arp -a then arp -d", explanation: "Incorrect. These display and clear the ARP cache."}
+    answer: [A]
+    explanation: "For IPv6 DHCP leases the equivalents are 'ipconfig /release6' and 'ipconfig /renew6'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0006
+    difficulty: medium
+    type: troubleshooting
+    question: "A Linux server cannot reach anything outside its subnet. Based on the exhibit, what is wrong?"
+    exhibit: |
+      $ ip -4 address show dev eth0
+      2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+          inet 192.168.10.25/26 brd 192.168.10.63 scope global eth0
+      $ ip route show
+      default via 192.168.10.65 dev eth0
+      192.168.10.0/26 dev eth0 proto kernel scope link src 192.168.10.25
+    choices:
+      - {id: A, text: "The default gateway 192.168.10.65 is outside the server's subnet 192.168.10.0/26.", explanation: "Correct. The /26 subnet ends at .63, so the server cannot ARP for a gateway at .65."}
+      - {id: B, text: "The broadcast address should be 192.168.10.255.", explanation: "Incorrect. .63 is the correct broadcast for 192.168.10.0/26."}
+      - {id: C, text: "The interface is down.", explanation: "Incorrect. The flags show UP and LOWER_UP."}
+      - {id: D, text: "The server needs a /24 route for 192.168.10.0.", explanation: "Incorrect. The connected /26 route is correct; the problem is the gateway address."}
+    answer: [A]
+    explanation: "192.168.10.25/26 belongs to 192.168.10.0 - 192.168.10.63. The gateway must be a router address inside that range, for example 192.168.10.1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html", "https://man7.org/linux/man-pages/man8/ip-route.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0007
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit from a macOS laptop, what is the subnet mask of en0 in dotted-decimal notation?"
+    exhibit: |
+      % ifconfig en0
+      en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+              ether 3c:08:f6:a1:b2:c3
+              inet 192.168.1.20 netmask 0xffffff00 broadcast 192.168.1.255
+              status: active
+    choices:
+      - {id: A, text: "255.255.255.0", explanation: "Correct. 0xffffff00 is ff.ff.ff.00 in hex, which is 255.255.255.0 (/24)."}
+      - {id: B, text: "255.255.0.0", explanation: "Incorrect. That would be 0xffff0000."}
+      - {id: C, text: "255.255.255.255", explanation: "Incorrect. That would be 0xffffffff, a host mask."}
+      - {id: D, text: "The mask cannot be determined from this output.", explanation: "Incorrect. macOS ifconfig shows the mask in hexadecimal on the inet line."}
+    answer: [A]
+    explanation: "macOS ifconfig prints the netmask in hex. Convert each pair of hex digits to decimal: ff = 255, 00 = 0. The broadcast .255 confirms a /24."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0008
+    difficulty: medium
+    type: single
+    question: "Which macOS command prints only the IPv4 address assigned to interface en0?"
+    choices:
+      - {id: A, text: "ipconfig getifaddr en0", explanation: "Correct. macOS includes an ipconfig utility whose getifaddr option returns the interface's IPv4 address."}
+      - {id: B, text: "ipconfig /all en0", explanation: "Incorrect. The /all syntax belongs to the Windows ipconfig command."}
+      - {id: C, text: "ip address show en0", explanation: "Incorrect. iproute2 is a Linux tool and is not part of macOS by default."}
+      - {id: D, text: "show interface en0", explanation: "Incorrect. This resembles network device CLI syntax, not a macOS command."}
+    answer: [A]
+    explanation: "macOS shares the name ipconfig with Windows but uses different syntax. For full details use 'ifconfig en0' or 'networksetup -getinfo Wi-Fi'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0009
+    difficulty: medium
+    type: single
+    question: "On a macOS host, which command displays the IPv4 default gateway?"
+    choices:
+      - {id: A, text: "route -n get default", explanation: "Correct. The output includes a 'gateway:' line with the default router's address."}
+      - {id: B, text: "ip route show", explanation: "Incorrect. This is a Linux iproute2 command."}
+      - {id: C, text: "route print", explanation: "Incorrect. 'route print' is the Windows syntax."}
+      - {id: D, text: "arp -d default", explanation: "Incorrect. This would try to delete an ARP entry."}
+    answer: [A]
+    explanation: "'netstat -rn' also shows the default route on macOS (and on Linux and Windows), which makes it a useful cross-platform check."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0010
+    difficulty: medium
+    type: single
+    question: "On a Linux host that uses systemd-resolved, which command shows the DNS servers configured for each interface?"
+    choices:
+      - {id: A, text: "resolvectl status", explanation: "Correct. It lists global and per-link DNS servers and search domains."}
+      - {id: B, text: "ip address show", explanation: "Incorrect. It shows addresses but not DNS servers."}
+      - {id: C, text: "ipconfig /displaydns", explanation: "Incorrect. This is a Windows command that shows the DNS resolver cache."}
+      - {id: D, text: "ip neigh show", explanation: "Incorrect. It shows the neighbour cache."}
+    answer: [A]
+    explanation: "With systemd-resolved, /etc/resolv.conf often points only at the local stub resolver 127.0.0.53, so 'resolvectl status' is the reliable way to see the real upstream DNS servers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man1/resolvectl.1.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0011
+    difficulty: medium
+    type: single
+    question: "In Windows ipconfig output, a link-local address is shown as fe80::4c1d:9a2e:51b7:23f0%12. What does %12 represent?"
+    choices:
+      - {id: A, text: "The zone (interface) index that identifies which interface the link-local address belongs to", explanation: "Correct. Because every interface has an fe80::/64, the zone index disambiguates them."}
+      - {id: B, text: "The prefix length of the address", explanation: "Incorrect. Prefix lengths are written with a slash, for example /64."}
+      - {id: C, text: "The number of hops to the default gateway", explanation: "Incorrect. Addresses carry no hop counts."}
+      - {id: D, text: "The DHCPv6 lease time in hours", explanation: "Incorrect. Lease information is shown on separate lines."}
+    answer: [A]
+    explanation: "The %zone syntax (RFC 4007) is needed when using link-local addresses on multi-interface hosts, for example 'ping fe80::1%12'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4007"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0012
+    difficulty: hard
+    type: single
+    question: "Windows 'ipconfig' shows both an 'IPv6 Address' and a 'Temporary IPv6 Address' in the same global prefix. What is the purpose of the temporary address?"
+    choices:
+      - {id: A, text: "It is a randomised, short-lived address used as the source for outgoing connections to improve privacy.", explanation: "Correct. Temporary addresses (RFC 8981) change regularly so a host cannot be tracked by a stable interface ID."}
+      - {id: B, text: "It is a tentative address that has not finished Duplicate Address Detection.", explanation: "Incorrect. Tentative addresses are a different state; temporary addresses are fully usable."}
+      - {id: C, text: "It is the address of the default gateway.", explanation: "Incorrect. The gateway appears under 'Default Gateway', usually as a link-local address."}
+      - {id: D, text: "It is a link-local address.", explanation: "Incorrect. Link-local addresses are listed separately and begin with fe80."}
+    answer: [A]
+    explanation: "Hosts keep a stable address for inbound connections and use temporary addresses for outbound traffic. Both are formed with SLAAC from the same prefix."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8981"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which TWO commands display the IPv4 addresses of a Linux host? (Choose two.)"
+    choices:
+      - {id: A, text: "ip address show", explanation: "Correct. It lists every address with its prefix length and interface."}
+      - {id: B, text: "hostname -I", explanation: "Correct. It prints all configured addresses of the host (without loopback) on one line."}
+      - {id: C, text: "ipconfig /all", explanation: "Incorrect. This is a Windows command."}
+      - {id: D, text: "ip link show", explanation: "Incorrect. 'ip link' shows interface state and MAC addresses, not IP addresses."}
+    answer: [A, B]
+    explanation: "'ip address show' is the detailed tool; 'hostname -I' is a quick check in scripts. Neither shows the default gateway, which needs 'ip route'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "A Windows PC can ping 198.51.100.80 by address but cannot open https://www.example.com. 'ipconfig /all' shows a correct address, mask and gateway, and 'nslookup www.example.com' times out. What should be checked next?"
+    choices:
+      - {id: A, text: "The DNS server addresses configured on the PC and whether those servers are reachable", explanation: "Correct. Working IP connectivity with failing name lookups points to the DNS configuration or DNS server."}
+      - {id: B, text: "The subnet mask, because a wrong mask always blocks name resolution", explanation: "Incorrect. The mask is reported correct and IP reachability works."}
+      - {id: C, text: "The default gateway, because remote addresses are unreachable", explanation: "Incorrect. A remote address was pinged successfully, so the gateway works."}
+      - {id: D, text: "The MAC address of the network adapter", explanation: "Incorrect. Layer 2 is clearly working if remote pings succeed."}
+    answer: [A]
+    explanation: "Work up the layers: address, mask, gateway, then DNS. Use 'ipconfig /all' to read the DNS servers, ping them, and try 'nslookup www.example.com <other-server>' to isolate the problem."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0015
+    difficulty: medium
+    type: calculation
+    question: "A Linux host shows 'inet 10.1.20.37/21 brd 10.1.23.255 scope global eth0'. What subnet mask and network address does the host use?"
+    choices:
+      - {id: A, text: "255.255.248.0, network 10.1.16.0", explanation: "Correct. /21 = 255.255.248.0, block size 8 in the third octet; 20 falls in the 16 - 23 block."}
+      - {id: B, text: "255.255.240.0, network 10.1.16.0", explanation: "Incorrect. 255.255.240.0 is /20."}
+      - {id: C, text: "255.255.248.0, network 10.1.20.0", explanation: "Incorrect. 20 is not a multiple of the block size 8."}
+      - {id: D, text: "255.255.252.0, network 10.1.20.0", explanation: "Incorrect. 255.255.252.0 is /22."}
+    answer: [A]
+    explanation: "Linux shows prefix-length notation, so convert to a mask when comparing with Windows or IOS. The broadcast 10.1.23.255 confirms the range 10.1.16.0 - 10.1.23.255."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0016
+    difficulty: medium
+    type: powershell
+    question: "Which PowerShell cmdlet shows, per interface, the IPv4 address, IPv4 default gateway and DNS servers in one summary view?"
+    choices:
+      - {id: A, text: "Get-NetIPConfiguration", explanation: "Correct. It summarises the IP address, default gateways and DNS servers for each interface."}
+      - {id: B, text: "Get-NetAdapter", explanation: "Incorrect. It lists adapters with status, link speed and MAC address, but not IP settings."}
+      - {id: C, text: "Get-NetRoute", explanation: "Incorrect. It lists the routing table, including the default route, but not the DNS servers or a per-interface summary."}
+      - {id: D, text: "Test-NetConnection", explanation: "Incorrect. It tests reachability; it does not summarise interface configuration."}
+    answer: [A]
+    explanation: "Get-NetIPConfiguration is the PowerShell counterpart of 'ipconfig'. Get-NetIPAddress lists individual addresses with their prefix lengths."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipconfiguration"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0017
+    difficulty: medium
+    type: single
+    question: "Which command displays the IPv4 ARP cache on a Windows PC?"
+    choices:
+      - {id: A, text: "arp -a", explanation: "Correct. It lists IP-to-MAC mappings per interface."}
+      - {id: B, text: "ip neigh show", explanation: "Incorrect. This is the Linux equivalent."}
+      - {id: C, text: "ipconfig /displaydns", explanation: "Incorrect. This shows the DNS resolver cache."}
+      - {id: D, text: "show arp", explanation: "Incorrect. This is the Cisco IOS command."}
+    answer: [A]
+    explanation: "Checking that the gateway's IP maps to the expected MAC is a quick Layer 2/3 test. 'arp -a' is available on Windows, macOS and many Linux systems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0018
+    difficulty: easy
+    type: true-false
+    question: "True or false: Linux 'ip address show' displays the subnet mask as a prefix length, such as 192.168.1.20/24, rather than as 255.255.255.0."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. iproute2 uses CIDR prefix-length notation."}
+      - {id: B, text: "False", explanation: "Incorrect. Dotted-decimal masks appear in Windows ipconfig output, not in 'ip address show'."}
+    answer: [A]
+    explanation: "Each OS shows masks differently: Windows in dotted decimal, Linux as /prefix, macOS ifconfig in hexadecimal. Being able to convert between them is part of verifying client IP parameters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0019
+    difficulty: medium
+    type: single
+    question: "Which Windows command displays the local routing table, including the default route 0.0.0.0/0?"
+    choices:
+      - {id: A, text: "route print", explanation: "Correct. It shows the IPv4 and IPv6 route tables and the interface list."}
+      - {id: B, text: "tracert 0.0.0.0", explanation: "Incorrect. tracert traces the path to a destination; it does not display the local routing table."}
+      - {id: C, text: "ipconfig /renew", explanation: "Incorrect. This renews a DHCP lease."}
+      - {id: D, text: "nslookup default", explanation: "Incorrect. nslookup queries DNS."}
+    answer: [A]
+    explanation: "'route print' (or 'netstat -r') reveals multiple default routes, for example when a VPN adapter adds its own, which is a common cause of unexpected traffic paths."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0020
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit from a Linux host, which statement is correct?"
+    exhibit: |
+      $ ip -6 address show dev eth0
+      2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000
+          inet6 2001:db8:acad:1:9c3e:41ff:fe7a:22b1/64 scope global dynamic
+             valid_lft 2591998sec preferred_lft 604798sec
+          inet6 fe80::9c3e:41ff:fe7a:22b1/64 scope link
+             valid_lft forever preferred_lft forever
+      $ ip -6 route show default
+      default via fe80::1 dev eth0 proto ra metric 1024
+    choices:
+      - {id: A, text: "The host learned its global prefix and default router from a Router Advertisement, and the router's link-local address is the gateway.", explanation: "Correct. 'dynamic' with lifetimes shows an autoconfigured address, and 'proto ra' shows the default route came from an RA."}
+      - {id: B, text: "The global address was configured statically.", explanation: "Incorrect. Static addresses show valid_lft forever and no 'dynamic' flag."}
+      - {id: C, text: "The default gateway is unreachable because it is a link-local address.", explanation: "Incorrect. Link-local next hops are normal for IPv6 default routes."}
+      - {id: D, text: "The host has no link-local address.", explanation: "Incorrect. The fe80:: address with 'scope link' is the link-local address."}
+    answer: [A]
+    explanation: "SLAAC gives the host a /64 global address with finite lifetimes. The interface ID contains ff:fe, so this host uses EUI-64; the gateway is the router's link-local address learned from the RA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://man7.org/linux/man-pages/man8/ip-address.8.html", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.10-q0021
+    difficulty: medium
+    type: single
+    question: "A Windows user can browse websites by IP address, but recently changed DNS records still resolve to the old address. Which command clears the client's cached DNS answers?"
+    choices:
+      - {id: A, text: "ipconfig /flushdns", explanation: "Correct. It empties the DNS resolver cache so the next lookup queries the DNS server."}
+      - {id: B, text: "ipconfig /release", explanation: "Incorrect. This releases the DHCP lease and removes the IPv4 address."}
+      - {id: C, text: "arp -d *", explanation: "Incorrect. This clears the ARP cache, not DNS."}
+      - {id: D, text: "netsh interface ip reset", explanation: "Incorrect. This resets the TCP/IP stack configuration, a far more drastic step that does not target the DNS cache."}
+    answer: [A]
+    explanation: "'ipconfig /displaydns' shows cached entries and '/flushdns' clears them. On macOS and Linux the cache handling differs by OS version and resolver."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"]
+    source: original

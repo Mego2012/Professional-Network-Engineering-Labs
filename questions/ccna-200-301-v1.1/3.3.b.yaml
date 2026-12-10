@@ -1,0 +1,304 @@
+certification: ccna-200-301-v1.1
+topic: "3.3.b"
+questions:
+  - id: ccna-200-301-v1.1-3.3.b-q0001
+    difficulty: easy
+    type: single
+    question: Which command creates a static network route to 172.18.0.0/16 via next hop 10.0.0.2?
+    choices:
+      - {id: A, text: "ip route 10.0.0.2 255.255.0.0 172.18.0.0", explanation: "Incorrect. Destination and next hop are reversed."}
+      - {id: B, text: "ip route 172.18.0.0 255.255.0.0 10.0.0.2", explanation: "Correct. Prefix, dotted mask and next hop."}
+      - {id: C, text: "ip route 172.18.0.0 0.0.255.255 10.0.0.2", explanation: "Incorrect. Static routes use subnet masks, not wildcard masks."}
+      - {id: D, text: "ip route 172.18.0.0 /16 10.0.0.2", explanation: "Incorrect. IOS requires a dotted mask for IPv4 static routes."}
+    answer: [B]
+    explanation: A network route covers a whole subnet or block of addresses, as opposed to a single host or the default.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0002
+    difficulty: easy
+    type: single
+    question: Which command creates a static IPv6 network route to 2001:db8:50::/48 via 2001:db8:ff::2?
+    choices:
+      - {id: A, text: "ip route 2001:db8:50::/48 2001:db8:ff::2", explanation: "Incorrect. IPv6 static routes use 'ipv6 route'."}
+      - {id: B, text: "ipv6 route 2001:db8:ff::2 2001:db8:50::/48", explanation: "Incorrect. Destination must come first."}
+      - {id: C, text: "ipv6 route 2001:db8:50::/48 2001:db8:ff::2", explanation: "Correct. IPv6 uses prefix/length followed by the next hop."}
+      - {id: D, text: "ipv6 route 2001:db8:50:: ffff:ffff:ffff:: 2001:db8:ff::2", explanation: "Incorrect. IPv6 does not use dotted or hex masks."}
+    answer: [C]
+    explanation: IPv6 static routes always use prefix-length notation. Verify with 'show ipv6 route static', where the route appears as 'S 2001:DB8:50::/48 [1/0]'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0003
+    difficulty: medium
+    type: config-task
+    question: "Topology: R1 Gi0/0 (10.0.12.1/30) connects to R2 Gi0/0 (10.0.12.2/30). R1's LAN is 192.168.1.0/24; R2's LAN is 192.168.2.0/24. Configure static network routes so the two LANs can communicate, using next-hop addresses."
+    model_answer: |
+      ! R1
+      ip route 192.168.2.0 255.255.255.0 10.0.12.2
+      ! R2
+      ip route 192.168.1.0 255.255.255.0 10.0.12.1
+      !
+      ! verify on each router
+      show ip route static
+      ping 192.168.2.1 source 192.168.1.1
+    explanation: Each router needs a route to the remote LAN. A one-sided configuration lets packets reach the destination but replies are lost because the other router has no return route. Sourcing the ping from the LAN interface tests both directions.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0004
+    difficulty: medium
+    type: troubleshooting
+    question: R1 has 'ip route 192.168.20.0 255.255.255.0 10.0.12.2'. PC1 (192.168.10.10) behind R1 pings PC2 (192.168.20.20) behind R2 and gets 'Request timed out'. R2 has only connected routes. What is missing?
+    choices:
+      - {id: A, text: "A default route on PC2", explanation: "Incorrect. PC2 sends the reply to its gateway, R2; the problem is R2's routing."}
+      - {id: B, text: "A return route on R2 to 192.168.10.0/24 via 10.0.12.1", explanation: "Correct. The echo request reaches PC2, but R2 cannot route the echo reply back."}
+      - {id: C, text: "A static route on R1 to 10.0.12.0/30", explanation: "Incorrect. This is a connected subnet on R1."}
+      - {id: D, text: "A higher AD on R1's static route", explanation: "Incorrect. AD does not affect this."}
+    answer: [B]
+    explanation: Routing must work in both directions. Always configure and verify the return path.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which statement about the static route is correct?
+    exhibit: |
+      R2# show running-config | include ip route
+      ip route 10.40.0.0 255.255.252.0 10.0.23.3
+      R2# show ip route static | include 10.40
+      S        10.40.0.0/22 [1/0] via 10.0.23.3
+      R2# show ip route connected | include 10.0.23
+      C        10.0.23.0/30 is directly connected, GigabitEthernet0/1
+    choices:
+      - {id: A, text: "It will be removed because the mask is invalid", explanation: "Incorrect. 255.255.252.0 is a valid /22 mask and 10.40.0.0 is a /22 boundary."}
+      - {id: B, text: "It is a default route", explanation: "Incorrect. The prefix is 10.40.0.0/22."}
+      - {id: C, text: "It is a host route", explanation: "Incorrect. A host route is /32; this is a /22."}
+      - {id: D, text: "It is a recursive static route that resolves 10.0.23.3 through the connected route on GigabitEthernet0/1", explanation: "Correct. The next hop is on R2's connected 10.0.23.0/30 subnet."}
+    answer: [D]
+    explanation: Network routes can describe any block size. Here the /22 covers 10.40.0.0 - 10.40.3.255.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0006
+    difficulty: hard
+    type: calculation
+    question: R1 must reach four branch LANs, 10.16.0.0/24, 10.16.1.0/24, 10.16.2.0/24 and 10.16.3.0/24, all through 192.0.2.2. Which single static network route covers exactly these LANs?
+    choices:
+      - {id: A, text: "ip route 10.16.0.0 255.255.0.0 192.0.2.2", explanation: "Incorrect. /16 covers 256 /24s."}
+      - {id: B, text: "ip route 10.16.0.0 255.255.252.0 192.0.2.2", explanation: "Correct. 10.16.0.0/22 covers exactly 10.16.0.0 - 10.16.3.255."}
+      - {id: C, text: "ip route 10.16.0.0 255.255.248.0 192.0.2.2", explanation: "Incorrect. /21 covers 10.16.0.0 - 10.16.7.255, including four extra /24s."}
+      - {id: D, text: "ip route 10.16.0.0 255.255.254.0 192.0.2.2", explanation: "Incorrect. /23 covers only the first two LANs."}
+    answer: [B]
+    explanation: Summarising contiguous networks into one static route reduces configuration and table size. Four /24s that start on a multiple of 4 form a /22.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO conditions must be met for a next-hop static network route to be installed? (Choose two.)
+    choices:
+      - {id: A, text: "The destination prefix and mask must be consistent (no host bits set)", explanation: "Correct. IOS rejects inconsistent address/mask pairs."}
+      - {id: B, text: "The next-hop router must run OSPF", explanation: "Incorrect. Static routes need no routing protocol."}
+      - {id: C, text: "The next-hop address must be resolvable through another route (for example a connected route)", explanation: "Correct. IOS performs a recursive lookup."}
+      - {id: D, text: "The route must have an AD of 0", explanation: "Incorrect. Static routes default to AD 1."}
+      - {id: E, text: "The next hop must answer ping", explanation: "Incorrect. No reachability test is performed."}
+    answer: [A, C]
+    explanation: Once installed, a static route stays until its next hop or exit interface becomes unavailable.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0008
+    difficulty: medium
+    type: single
+    question: What is a disadvantage of static network routes compared with OSPF?
+    choices:
+      - {id: A, text: "They cannot be used with IPv6", explanation: "Incorrect. IPv6 static routes are supported."}
+      - {id: B, text: "They do not adapt automatically to topology changes that do not take down an interface or next-hop route", explanation: "Correct. Static routes have no keepalive or path recalculation."}
+      - {id: C, text: "They consume more CPU than OSPF", explanation: "Incorrect. Static routes use almost no CPU."}
+      - {id: D, text: "They always have a higher AD than OSPF", explanation: "Incorrect. Static AD (1) is lower than OSPF's 110."}
+    answer: [B]
+    explanation: Static routes are predictable and lightweight but scale poorly and need manual changes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: a static route must be configured on each router that needs to reach the remote network; it is not shared with other routers automatically."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Static routes are local unless redistributed into a routing protocol."}
+      - {id: B, text: "False", explanation: "Incorrect. Static routes are not advertised by default."}
+    answer: [A]
+    explanation: This is a key operational difference from dynamic routing protocols.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0010
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. An engineer configured an IPv6 static route but traffic to 2001:db8:77::/64 fails. What is wrong?
+    exhibit: |
+      R3(config)# ipv6 route 2001:db8:77::/64 fe80::77
+      % Interface has to be specified for a link-local nexthop
+      R3(config)# end
+      R3# show ipv6 route static
+      IPv6 Routing Table - default - 5 entries
+    choices:
+      - {id: A, text: "IPv6 static routes require an AD of 1 explicitly", explanation: "Incorrect. AD is optional."}
+      - {id: B, text: "The next hop must be the router's own link-local address", explanation: "Incorrect. The next hop is the neighbour's address."}
+      - {id: C, text: "IPv6 static routes cannot use /64 prefixes", explanation: "Incorrect. /64 is a common prefix length."}
+      - {id: D, text: "The next hop is a link-local address, so the exit interface must be specified", explanation: "Correct. Use 'ipv6 route 2001:db8:77::/64 GigabitEthernet0/1 fe80::77'."}
+    answer: [D]
+    explanation: IOS rejects a link-local next hop without an interface (it reports that an interface must be specified). Global unicast next hops can be used alone.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0011
+    difficulty: medium
+    type: single
+    question: A static network route is configured with only an exit interface on a point-to-point serial link. Why is this acceptable here but discouraged on Ethernet?
+    choices:
+      - {id: A, text: "Interface-only routes have a higher AD on Ethernet", explanation: "Incorrect. AD is 1 in both cases."}
+      - {id: B, text: "Serial links do not use IP addresses", explanation: "Incorrect. Serial links normally have IP addresses."}
+      - {id: C, text: "On a point-to-point link there is only one possible neighbour, so no next-hop address resolution is needed", explanation: "Correct. On Ethernet the router would ARP for every destination and depend on proxy ARP."}
+      - {id: D, text: "Ethernet interfaces cannot be used in static routes", explanation: "Incorrect. They can, preferably with a next hop."}
+    answer: [C]
+    explanation: Use 'ip route <net> <mask> <interface> <next-hop>' on multi-access links.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0012
+    difficulty: hard
+    type: scenario
+    question: R1 reaches 10.50.0.0/16 by a static route via R2 (10.0.12.2). R2 reaches it via R3. R3 has a static route to 10.50.0.0/16 back via R2 by mistake. What happens to traffic for 10.50.1.1?
+    choices:
+      - {id: A, text: "OSPF automatically overrides the wrong route", explanation: "Incorrect. No dynamic protocol is mentioned; static routes do not self-correct."}
+      - {id: B, text: "It is delivered because R2 has a correct route", explanation: "Incorrect. R2 forwards to R3, which sends it back."}
+      - {id: C, text: "It loops between R2 and R3 until the TTL expires", explanation: "Correct. Each router forwards it to the other, and the TTL decrements to zero."}
+      - {id: D, text: "R3 detects the loop and drops the route", explanation: "Incorrect. Static routes have no loop detection."}
+    answer: [C]
+    explanation: Routing loops with static routes are a classic error. Traceroute shows the repeating hops; fix the route on R3.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0013
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands display static network routes? (Choose two.)
+    choices:
+      - {id: A, text: "show static-routes", explanation: "Incorrect. Not a valid IOS command."}
+      - {id: B, text: "show ip static", explanation: "Incorrect. Not a valid IOS command."}
+      - {id: C, text: "show ipv6 route static", explanation: "Correct. Lists IPv6 static routes."}
+      - {id: D, text: "show ip route static", explanation: "Correct. Lists IPv4 static routes."}
+      - {id: E, text: "show ip ospf route", explanation: "Incorrect. Shows OSPF's computed routes."}
+    answer: [C, D]
+    explanation: "'show running-config | include ip route' shows the configured static routes, including those not currently installed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0014
+    difficulty: easy
+    type: single
+    question: What is a static network route?
+    choices:
+      - {id: A, text: "A route learned from a neighbour", explanation: "Incorrect. That is a dynamic route."}
+      - {id: B, text: "A manually configured route to a subnet or address block", explanation: "Correct. It covers a range of addresses, such as a /24."}
+      - {id: C, text: "A route to exactly one host", explanation: "Incorrect. That is a host route."}
+      - {id: D, text: "A route that matches every destination", explanation: "Incorrect. That is a default route."}
+    answer: [B]
+    explanation: CCNA v1.1 distinguishes default, network, host and floating static routes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0015
+    difficulty: hard
+    type: troubleshooting
+    question: R1 has 'ip route 10.9.0.0 255.255.0.0 GigabitEthernet0/2' and Gi0/2 is up/up. Pings to hosts in 10.9.0.0/16 fail. The next router (10.0.2.2) has proxy ARP disabled. Why?
+    choices:
+      - {id: A, text: "The route has the wrong AD", explanation: "Incorrect. AD does not affect ARP."}
+      - {id: B, text: "10.9.0.0/16 is not a valid network", explanation: "Incorrect. It is a valid /16."}
+      - {id: C, text: "Gi0/2 must be configured as a trunk", explanation: "Incorrect. Trunking is unrelated."}
+      - {id: D, text: "R1 ARPs for each destination directly, and with proxy ARP disabled nobody answers, so frames cannot be built", explanation: "Correct. An interface-only route on Ethernet treats all destinations as on-link."}
+    answer: [D]
+    explanation: "Fix by adding the next hop: 'ip route 10.9.0.0 255.255.0.0 GigabitEthernet0/2 10.0.2.2'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0016
+    difficulty: medium
+    type: single
+    question: What AD does a static network route have if none is specified?
+    choices:
+      - {id: A, text: "20", explanation: "Incorrect. 20 is eBGP."}
+      - {id: B, text: "0", explanation: "Incorrect. Connected only."}
+      - {id: C, text: "5", explanation: "Incorrect. 5 is EIGRP summary."}
+      - {id: D, text: "1", explanation: "Correct. Default static AD."}
+    answer: [D]
+    explanation: Even interface-only static routes have AD 1; IOS just shows them as 'directly connected' without brackets.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: removing a static route requires repeating the command with 'no' in front of it."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. For example 'no ip route 10.1.0.0 255.255.0.0 192.0.2.1'."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS removes configuration lines by negating them with 'no'."}
+    answer: [A]
+    explanation: If multiple static routes exist for the same prefix with different next hops, include the next hop to remove the correct one.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0018
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement explains why only one route is shown?
+    exhibit: |
+      R1# show running-config | include ip route
+      ip route 10.30.0.0 255.255.0.0 10.0.12.2
+      ip route 10.30.0.0 255.255.0.0 10.0.13.3
+      R1# show ip route static | include 10.30
+      S        10.30.0.0/16 [1/0] via 10.0.12.2
+      R1# show ip route 10.0.13.3
+      % Network not in table
+    choices:
+      - {id: A, text: "The second route is a floating static", explanation: "Incorrect. Both have AD 1."}
+      - {id: B, text: "The routes conflict and IOS picks the first configured", explanation: "Incorrect. If both were resolvable, both would be installed."}
+      - {id: C, text: "IOS allows only one static route per prefix", explanation: "Incorrect. Multiple next hops are allowed."}
+      - {id: D, text: "The route via 10.0.13.3 is not installed because no route exists for its next hop", explanation: "Correct. R1 has no connected or other route to 10.0.13.0, so the second static route cannot be resolved."}
+    answer: [D]
+    explanation: Check next-hop reachability with 'show ip route 10.0.13.3'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0019
+    difficulty: medium
+    type: single
+    question: Which keyword keeps a static route in the routing table even if its exit interface goes down?
+    choices:
+      - {id: A, text: "permanent", explanation: "Correct. 'ip route ... permanent' keeps the route installed regardless of interface state."}
+      - {id: B, text: "name", explanation: "Incorrect. 'name' only attaches a description."}
+      - {id: C, text: "tag", explanation: "Incorrect. 'tag' sets a route tag for policy use."}
+      - {id: D, text: "track", explanation: "Incorrect. Tracking is used to remove routes based on an object state."}
+    answer: [A]
+    explanation: "'permanent' is rarely appropriate because traffic is black-holed when the interface is down; it also prevents floating static backups from taking over."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.3.b-q0020
+    difficulty: medium
+    type: single
+    question: Which IOS option attaches a description to a static route for documentation?
+    choices:
+      - {id: A, text: "ip route 10.5.0.0 255.255.0.0 192.0.2.1 name BRANCH-5", explanation: "Correct. The 'name' keyword stores a text label with the route."}
+      - {id: B, text: "description ip route BRANCH-5", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "ip route remark BRANCH-5", explanation: "Incorrect. Remarks are used in ACLs, not static routes."}
+      - {id: D, text: "ip route 10.5.0.0 255.255.0.0 192.0.2.1 description BRANCH-5", explanation: "Incorrect. The keyword is 'name', not 'description'."}
+    answer: [A]
+    explanation: Naming static routes helps others understand why they exist, which reduces stale routes over time.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original

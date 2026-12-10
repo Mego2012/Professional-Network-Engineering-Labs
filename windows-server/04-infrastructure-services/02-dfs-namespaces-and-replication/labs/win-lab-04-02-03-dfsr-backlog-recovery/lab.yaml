@@ -1,0 +1,46 @@
+id: win-lab-04-02-03-dfsr-backlog-recovery
+title: DFSR Backlog and Recovery Hunt - Dirty Shutdown, Conflicts and Preserved Files, Filters, Temporary Attribute, Read-Only Drift and Resync
+track: windows-server
+module: 04-infrastructure-services/02-dfs-namespaces-and-replication
+difficulty: expert
+estimated_time_minutes: 200
+exam_mapping:
+  - "Modern AZ-802: implement and configure DFS; troubleshoot storage and file services (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-741 (retired 2021-01-31): Implement Distributed File System; troubleshoot DFSR"
+objectives:
+  - "az-802:5.2.c"
+  - "az-802:7.2.h"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs"
+  - "SRV-FS01 and SRV-FS02 each need a 20 GB data disk (E:)"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Hypervisor with checkpoints and hard power-off (Hyper-V or VMware Workstation) for the dirty-shutdown fault"
+  - "Emulator or hypervisor: GNS3 2.2 (free), EVE-NG Community (free), CML 2.x (5 nodes, fits CML-Free), Hyper-V or VMware Workstation"
+summary: >-
+  RG-Hunt replicates E:\Data between SRV-FS01 and SRV-FS02. Six faults (dirty shutdown with auto-recovery disabled,
+  disabled one-way connection, files with the temporary attribute, an over-broad file filter, an accidental read-only
+  flag, and edit conflicts) are diagnosed from backlog, DFSR events and the ConflictAndDeleted manifest, then fixed with
+  ResumeReplication, preserved-file restore and a non-authoritative resynchronisation.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025 + 20 GB data disk"
+    role: "DFSR primary member, 10.0.100.40"
+    config: scripts/Initialize-DfsrHuntBaseline.ps1
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2022/2025 + 20 GB data disk"
+    role: "DFSR member, 10.0.100.41"
+    config: scripts/Get-DfsrHuntEvidence.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "Client with RSAT DFS tools, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

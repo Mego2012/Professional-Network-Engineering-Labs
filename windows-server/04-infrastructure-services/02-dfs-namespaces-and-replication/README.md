@@ -225,9 +225,11 @@ Set the target state to Offline (`Set-DfsnFolderTarget -State Offline`); new ref
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-02-dfs-namespace-replication](labs/win-lab-04-02-dfs-namespace-replication/README.md) | Domain-based namespace with two namespace servers, two folder targets, DFSR full mesh, staging sizing, health report and backlog analysis |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-02-dfs-namespace-replication](labs/win-lab-04-02-dfs-namespace-replication/README.md) | Fundamentals | Domain-based namespace with two namespace servers, two folder targets, two-member DFSR, staging sizing, health report and backlog |
+| [win-lab-04-02-02-multisite-dfs-hub-spoke-readonly](labs/win-lab-04-02-02-multisite-dfs-hub-spoke-readonly/README.md) | Intermediate | Three AD sites over IOSv, site-costed namespace with a branch namespace server, hub-and-spoke DFSR, bandwidth schedule, filters, read-only replica |
+| [win-lab-04-02-03-dfsr-backlog-recovery](labs/win-lab-04-02-03-dfsr-backlog-recovery/README.md) | Advanced | Six-fault DFSR hunt: dirty shutdown resume, one-way connection, Temporary attribute, filter, read-only drift, conflict recovery and non-authoritative resync |
 
 Related: [File storage and permissions](../01-file-storage-and-permissions/README.md), [FSMO and replication (SYSVOL DFSR)](../../02-active-directory/04-fsmo-and-replication/README.md).
 

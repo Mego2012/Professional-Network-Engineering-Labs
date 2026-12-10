@@ -1,0 +1,298 @@
+certification: ccna-200-301-v1.1
+topic: "5.6"
+questions:
+  - id: ccna-200-301-v1.1-5.6-q0001
+    difficulty: easy
+    type: single
+    question: "What happens to a packet that does not match any entry in an IPv4 ACL applied to an interface?"
+    choices:
+      - {id: A, text: "It is permitted by default", explanation: "Incorrect. The implicit entry denies."}
+      - {id: B, text: "It is denied by the implicit 'deny any' at the end of the ACL", explanation: "Correct. Every IOS ACL ends with an invisible deny."}
+      - {id: C, text: "It is forwarded to the CPU for inspection", explanation: "Incorrect. Unmatched packets are simply dropped."}
+      - {id: D, text: "It is logged and permitted", explanation: "Incorrect. There is no implicit logging or permit."}
+    answer: [B]
+    explanation: "ACLs are processed top-down; the first match wins. If nothing matches, the implicit deny drops the packet. This is why an ACL with only deny entries blocks everything."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0002
+    difficulty: easy
+    type: single
+    question: "Which wildcard mask matches exactly the 256 addresses of 10.20.30.0/24?"
+    choices:
+      - {id: A, text: "0.0.0.0", explanation: "Incorrect. 0.0.0.0 matches a single host."}
+      - {id: B, text: "0.0.0.255", explanation: "Correct. A wildcard is the inverse of the subnet mask 255.255.255.0."}
+      - {id: C, text: "0.0.255.255", explanation: "Incorrect. That matches a /16."}
+      - {id: D, text: "255.255.255.0", explanation: "Incorrect. That is the subnet mask, not the wildcard."}
+    answer: [B]
+    explanation: "In a wildcard mask, 0 bits must match and 1 bits are ignored. For contiguous masks, wildcard = 255.255.255.255 - subnet mask."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0003
+    difficulty: medium
+    type: calculation
+    question: "Which range of addresses is matched by 'permit 192.168.16.0 0.0.15.255'?"
+    choices:
+      - {id: A, text: "192.168.16.0 - 192.168.31.255", explanation: "Correct. The wildcard ignores the low 4 bits of the third octet, so 16 third-octet values are matched starting at 16."}
+      - {id: B, text: "192.168.0.0 - 192.168.15.255", explanation: "Incorrect. The base address is 16, not 0."}
+      - {id: C, text: "192.168.16.0 - 192.168.16.255", explanation: "Incorrect. That would be 0.0.0.255."}
+      - {id: D, text: "192.168.16.0 - 192.168.32.255", explanation: "Incorrect. 32 is outside the block of 16."}
+    answer: [A]
+    explanation: "0.0.15.255 corresponds to a /20 mask (255.255.240.0). 192.168.16.0/20 spans 192.168.16.0 to 192.168.31.255."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0004
+    difficulty: medium
+    type: calculation
+    question: "Which address is matched by the ACL entry 'permit ip 10.10.8.0 0.0.3.255 any'?"
+    choices:
+      - {id: A, text: "10.10.7.255", explanation: "Incorrect. 7 is below the start of the block."}
+      - {id: B, text: "10.10.11.200", explanation: "Correct. 10.10.8.0 0.0.3.255 = 10.10.8.0/22 = 10.10.8.0 - 10.10.11.255."}
+      - {id: C, text: "10.10.12.1", explanation: "Incorrect. 12 is outside the 8-11 block."}
+      - {id: D, text: "10.10.88.1", explanation: "Incorrect. The third octet must be 8 to 11."}
+    answer: [B]
+    explanation: "Wildcard 0.0.3.255 ignores the lowest two bits of the third octet, so the third octet can be 8, 9, 10 or 11."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0005
+    difficulty: medium
+    type: calculation
+    question: "What wildcard mask matches all addresses in 172.16.32.0/21 with a single ACL entry?"
+    choices:
+      - {id: A, text: "0.0.3.255", explanation: "Incorrect. That is a /22."}
+      - {id: B, text: "255.255.248.0", explanation: "Incorrect. That is the subnet mask."}
+      - {id: C, text: "0.0.7.255", explanation: "Correct. /21 = 255.255.248.0; 255.255.255.255 - 255.255.248.0 = 0.0.7.255."}
+      - {id: D, text: "0.0.8.255", explanation: "Incorrect. 8 is not a valid contiguous wildcard value (it would need to be 2^n - 1)."}
+    answer: [C]
+    explanation: "172.16.32.0/21 covers 172.16.32.0 - 172.16.39.255, which 172.16.32.0 0.0.7.255 matches exactly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0006
+    difficulty: hard
+    type: calculation
+    question: "Which hosts in 192.168.1.0/24 are matched by 'permit 192.168.1.1 0.0.0.254'?"
+    choices:
+      - {id: A, text: "All odd-numbered addresses (.1, .3, .5 ... .255)", explanation: "Correct. The last bit must be 1 and all other host bits are ignored."}
+      - {id: B, text: "Only 192.168.1.1", explanation: "Incorrect. Many wildcard bits are 1, so many addresses match."}
+      - {id: C, text: "192.168.1.1 - 192.168.1.254", explanation: "Incorrect. The wildcard is not contiguous, so it does not match a simple range."}
+      - {id: D, text: "All even-numbered addresses", explanation: "Incorrect. The base address has the last bit set to 1."}
+    answer: [A]
+    explanation: "Wildcard masks need not be contiguous. 0.0.0.254 = 11111110 in the last octet: only the lowest bit is checked, and it must equal 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0007
+    difficulty: easy
+    type: single
+    question: "Which ACL type can filter only on the source IPv4 address?"
+    choices:
+      - {id: A, text: "MAC ACL", explanation: "Incorrect. MAC ACLs filter by MAC address at Layer 2."}
+      - {id: B, text: "Reflexive ACL", explanation: "Incorrect. Reflexive ACLs are session-based extended ACLs."}
+      - {id: C, text: "Standard ACL (numbers 1-99 and 1300-1999, or named standard)", explanation: "Correct. Standard ACLs check only the source."}
+      - {id: D, text: "Extended ACL", explanation: "Incorrect. Extended ACLs match source, destination, protocol and ports."}
+    answer: [C]
+    explanation: "Standard ACLs are simple but imprecise; extended ACLs (100-199, 2000-2699, or named extended) give fine-grained control."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0008
+    difficulty: medium
+    type: single
+    question: "Where should a standard ACL that blocks one subnet from reaching one server generally be placed?"
+    choices:
+      - {id: A, text: "Only on the Internet edge", explanation: "Incorrect. Internal traffic would not be filtered."}
+      - {id: B, text: "As close to the destination as possible", explanation: "Correct. Because it only matches the source, placing it near the source would block that subnet from everything."}
+      - {id: C, text: "As close to the source as possible", explanation: "Incorrect. That is the guideline for extended ACLs."}
+      - {id: D, text: "On every interface in the network", explanation: "Incorrect. Unnecessary and error-prone."}
+    answer: [B]
+    explanation: "Guideline: extended ACLs near the source (drop unwanted traffic early), standard ACLs near the destination (avoid blocking unrelated traffic)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0009
+    difficulty: medium
+    type: config-task
+    question: "Create a named extended ACL WEB-ONLY that allows hosts in 10.1.1.0/24 to reach web server 192.0.2.10 using HTTPS only, allows the same hosts to ping any destination, denies all other IP traffic from that subnet with logging, and permits all other traffic. Apply it where it filters traffic as close to the source as possible (hosts connect to R1 Gi0/0)."
+    model_answer: |
+      ip access-list extended WEB-ONLY
+       10 permit tcp 10.1.1.0 0.0.0.255 host 192.0.2.10 eq 443
+       20 permit icmp 10.1.1.0 0.0.0.255 any echo
+       30 deny ip 10.1.1.0 0.0.0.255 any log
+       40 permit ip any any
+      interface GigabitEthernet0/0
+       ip access-group WEB-ONLY in
+      end
+      show access-lists WEB-ONLY
+      show ip interface GigabitEthernet0/0 | include access list
+    explanation: "Extended ACLs are placed close to the source, here inbound on Gi0/0. Specific permits come first, then the deny for the subnet, then a final permit so other traffic is not hit by the implicit deny."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0010
+    difficulty: medium
+    type: cli-output
+    question: "Users in 10.1.1.0/24 report that they cannot reach the HTTPS server 192.0.2.10. Based on the exhibit, why?"
+    exhibit: |
+      R1# show access-lists
+      Extended IP access list FILTER-IN
+          10 deny ip 10.1.1.0 0.0.0.255 any (1543 matches)
+          20 permit tcp 10.1.1.0 0.0.0.255 host 192.0.2.10 eq 443
+          30 permit ip any any (98211 matches)
+    choices:
+      - {id: A, text: "HTTPS uses UDP", explanation: "Incorrect. HTTPS uses TCP 443."}
+      - {id: B, text: "The ACL must be applied outbound", explanation: "Incorrect. The direction is not the issue; the entry order is."}
+      - {id: C, text: "Entry 30 denies the traffic", explanation: "Incorrect. Entry 30 is never reached by these packets."}
+      - {id: D, text: "Entry 10 denies all traffic from 10.1.1.0/24 before entry 20 can permit HTTPS", explanation: "Correct. ACLs stop at the first match, and the hit counts show entry 20 is never used."}
+    answer: [D]
+    explanation: "Order matters: place specific permits before broader denies. Fix by resequencing or by deleting entry 10 and re-adding it after entry 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0011
+    difficulty: medium
+    type: config-task
+    question: "The named ACL FILTER-IN from the previous scenario has entries 10 (deny ip 10.1.1.0 0.0.0.255 any), 20 and 30. Without removing the whole ACL, insert a permit for HTTPS from 10.1.1.0/24 to host 192.0.2.10 so that it is evaluated before entry 10, then verify."
+    model_answer: |
+      ip access-list extended FILTER-IN
+       5 permit tcp 10.1.1.0 0.0.0.255 host 192.0.2.10 eq 443
+      end
+      show access-lists FILTER-IN
+    explanation: "Named (and numbered, in configuration mode with 'ip access-list') ACLs support sequence numbers, so a new entry can be inserted between existing ones without rebuilding the list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: only one IPv4 ACL can be applied per interface, per direction."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A second 'ip access-group' in the same direction replaces the first."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS allows one IPv4 ACL in and one out on each interface."}
+    answer: [A]
+    explanation: "Plan ACLs so that one list per direction contains all required entries. IPv6 ACLs are applied separately with 'ipv6 traffic-filter'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0013
+    difficulty: medium
+    type: single
+    question: "Which keyword is equivalent to the wildcard pair '0.0.0.0 255.255.255.255'?"
+    choices:
+      - {id: A, text: "any", explanation: "Correct. Matches every address."}
+      - {id: B, text: "all", explanation: "Incorrect. Not an IOS ACL keyword."}
+      - {id: C, text: "host", explanation: "Incorrect. 'host x.x.x.x' equals 'x.x.x.x 0.0.0.0'."}
+      - {id: D, text: "default", explanation: "Incorrect. Not an ACL address keyword."}
+    answer: [A]
+    explanation: "'any' ignores all 32 bits. 'host a.b.c.d' checks all 32 bits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "After applying the ACL in the exhibit outbound on R1's GigabitEthernet0/1 (toward the server farm), all traffic from 10.2.2.0/24 to the server farm stops, not only Telnet. What is wrong?"
+    exhibit: |
+      ip access-list extended NO-TELNET
+       10 deny tcp 10.2.2.0 0.0.0.255 any eq 23
+    choices:
+      - {id: A, text: "Outbound ACLs cannot be extended ACLs", explanation: "Incorrect. Extended ACLs work in both directions."}
+      - {id: B, text: "The wildcard mask is invalid", explanation: "Incorrect. 0.0.0.255 is valid."}
+      - {id: C, text: "There is no permit entry, so the implicit deny drops everything else", explanation: "Correct. Add 'permit ip any any' (or specific permits) at the end."}
+      - {id: D, text: "Telnet uses UDP", explanation: "Incorrect. Telnet uses TCP 23."}
+    answer: [C]
+    explanation: "An ACL that contains only deny statements denies everything, because of the implicit deny at the end."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0015
+    difficulty: medium
+    type: single
+    question: "Which command applies ACL 120 to filter packets arriving on GigabitEthernet0/2?"
+    choices:
+      - {id: A, text: "ip access-group 120 out", explanation: "Incorrect. That filters packets leaving the interface."}
+      - {id: B, text: "ip access-group 120 in (interface configuration mode)", explanation: "Correct. Applies the ACL inbound on the interface."}
+      - {id: C, text: "access-class 120 in", explanation: "Incorrect. access-class applies to vty lines."}
+      - {id: D, text: "ip access-list 120 in", explanation: "Incorrect. This enters ACL configuration, it does not apply it."}
+    answer: [B]
+    explanation: "Interfaces use 'ip access-group'; lines use 'access-class'. Verify with 'show ip interface <name>'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which TWO entries match ONLY traffic from host 10.5.5.5 to TCP port 22 on any 192.168.10.0/24 address? (Choose two.)"
+    choices:
+      - {id: A, text: "permit udp host 10.5.5.5 192.168.10.0 0.0.0.255 eq 22", explanation: "Incorrect. SSH uses TCP."}
+      - {id: B, text: "permit tcp 10.5.5.5 0.0.0.0 192.168.10.0 0.0.0.255 eq 22", explanation: "Correct. 0.0.0.0 wildcard is the same as 'host'."}
+      - {id: C, text: "permit tcp host 10.5.5.5 192.168.10.0 0.0.0.255 eq 22", explanation: "Correct. Source host, destination subnet, destination port 22."}
+      - {id: D, text: "permit tcp host 10.5.5.5 eq 22 192.168.10.0 0.0.0.255", explanation: "Incorrect. This matches source port 22, not destination port 22."}
+      - {id: E, text: "permit ip host 10.5.5.5 192.168.10.0 0.0.0.255", explanation: "Incorrect. Matches all IP traffic, not only SSH."}
+    answer: [B, C]
+    explanation: "The port operator applies to the address that precedes it. Port numbers placed after the destination match destination ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: an outbound ACL on a router interface also filters packets generated by the router itself, such as its own OSPF hellos or pings."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Outbound ACLs do not filter locally originated traffic on IOS."}
+      - {id: B, text: "False", explanation: "Correct. Packets originated by the router are not filtered by outbound interface ACLs."}
+    answer: [B]
+    explanation: "Inbound ACLs do affect traffic to the router (for example routing protocol packets), so permit those explicitly when needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0018
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, what can be concluded?"
+    exhibit: |
+      R1# show access-lists 150
+      Extended IP access list 150
+          10 permit tcp 192.168.50.0 0.0.0.255 host 10.0.0.25 eq 22 (215 matches)
+          20 deny tcp 192.168.50.0 0.0.0.255 any eq telnet log (37 matches)
+          30 permit ip any any (9214 matches)
+    choices:
+      - {id: A, text: "Entry 30 has never been used", explanation: "Incorrect. It has 9,214 matches."}
+      - {id: B, text: "Entry 20 has matched 37 packets, which were denied and logged", explanation: "Correct. The counters show how often each entry was hit."}
+      - {id: C, text: "The ACL is not applied to any interface", explanation: "Incorrect. Hit counts increase only when packets are evaluated, so it is applied somewhere."}
+      - {id: D, text: "All traffic from 192.168.50.0/24 is permitted", explanation: "Incorrect. Telnet from that subnet is denied by entry 20."}
+    answer: [B]
+    explanation: "Hit counts confirm that an ACL is applied and which entries are working. 'clear access-list counters' resets them for testing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0019
+    difficulty: hard
+    type: single
+    question: "An engineer needs one ACL entry matching subnets 10.1.0.0/24 and 10.1.1.0/24 but not 10.1.2.0/24. Which entry works?"
+    choices:
+      - {id: A, text: "permit ip 10.1.1.0 0.0.0.255 any", explanation: "Incorrect. This only matches 10.1.1.0/24."}
+      - {id: B, text: "permit ip 10.1.0.0 0.0.1.255 any", explanation: "Correct. This matches 10.1.0.0 - 10.1.1.255."}
+      - {id: C, text: "permit ip 10.1.0.0 0.0.2.255 any", explanation: "Incorrect. The wildcard 2 checks bit 0 of the third octet but ignores bit 1, so it matches .0 and .2, not .1."}
+      - {id: D, text: "permit ip 10.1.0.0 0.0.3.255 any", explanation: "Incorrect. This also matches 10.1.2.0/24 and 10.1.3.0/24."}
+    answer: [B]
+    explanation: "10.1.0.0/23 combines the two /24s; its wildcard is 0.0.1.255. Always check summarization boundaries: the block must start at a multiple of its size."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-5.6-q0020
+    difficulty: medium
+    type: single
+    question: "Which IPv6 ACL behavior differs from IPv4 ACLs?"
+    choices:
+      - {id: A, text: "IPv6 ACLs have no implicit deny", explanation: "Incorrect. They do have an implicit deny."}
+      - {id: B, text: "IPv6 ACLs use wildcard masks", explanation: "Incorrect. IPv6 ACLs use prefix lengths."}
+      - {id: C, text: "IPv6 ACLs include implicit permits for neighbor discovery (NS/NA) before the implicit deny", explanation: "Correct. This keeps address resolution working."}
+      - {id: D, text: "IPv6 ACLs are applied with 'ip access-group'", explanation: "Incorrect. They are applied with 'ipv6 traffic-filter'."}
+    answer: [C]
+    explanation: "IPv6 ACLs end with implicit 'permit icmp any any nd-na', 'permit icmp any any nd-ns' and 'deny ipv6 any any'. An explicit 'deny ipv6 any any log' would also block neighbor discovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
