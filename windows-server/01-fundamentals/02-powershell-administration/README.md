@@ -325,9 +325,11 @@ Both apply the configuration once; `ApplyAndMonitor` then only reports drift, wh
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-01-02-powershell-remoting-jea](labs/win-lab-01-02-powershell-remoting-jea/README.md) | Fan-out remoting, a constrained HelpDesk JEA endpoint with transcripts, and PowerShell script-block logging |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-01-02-powershell-remoting-jea](labs/win-lab-01-02-powershell-remoting-jea/README.md) | 1 Fundamentals | Fan-out remoting, a constrained HelpDesk JEA endpoint with transcripts, and PowerShell script-block logging |
+| [win-lab-01-02-02-cim-inventory-reporting](labs/win-lab-01-02-02-cim-inventory-reporting/README.md) | 2 Intermediate | Package a CIM inventory module (WSMan with DCOM fallback), discover servers from AD, publish CSV/HTML reports with event-log alerts and schedule it under a gMSA |
+| [win-lab-01-02-03-remoting-security-troubleshooting](labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) | 3 Advanced | Multi-fault remoting security: Kerberos double hop with RBCD instead of CredSSP, misplaced HTTP SPN, NTLM fallback by IP, JEA with a gMSA and 4104 log forensics |
 
 Previous: [Module 01-01 — Installation and Deployment](../01-installation-and-deployment/README.md) · Next: [Module 02-01 — AD DS Deployment](../../02-active-directory/01-adds-deployment/README.md).
 

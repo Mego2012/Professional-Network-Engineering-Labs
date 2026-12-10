@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-03-01-dns-zones-dnssec` |
 | Track / Module | Windows Server — [03-01 DNS Server](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core zone, transfer, forwarding and DNSSEC build |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x2; Windows 11 Enterprise evaluation (90-day, free); any hypervisor (Hyper-V, VMware Workstation, VirtualBox) or GNS3/CML with self-built Windows images — 3 VMs + 1 vSwitch fit CML-Free |
 | Exam mapping | Modern: AZ-802 networking (DNS) — confirm on learn.microsoft.com; Legacy: MCSA 70-741 "Implement DNS" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts checked for syntax conventions, not executed on a hypervisor |
@@ -43,6 +45,12 @@ Prerequisite: DC01 is already a domain controller for `corp.example.com`
 (see [AD DS deployment](../../../../02-active-directory/01-adds-deployment/README.md)).
 CL01 is joined to the domain. SRV-DNS01 stays in a workgroup on purpose, so the
 transfer must work over the classic AXFR/IXFR mechanism rather than AD replication.
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence
+- Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images
 
 ## 4. Topology
 
@@ -286,3 +294,28 @@ The finished lab consists of:
 - DNS policies give split answers without a second server, but they are evaluated per server: every DC that hosts the zone needs the same client subnets, scopes and policies (or answers will differ by DC).
 
 > **ملاحظة:** الـ conditional forwarder يُفحص قبل الـ forwarders العامة، لذلك إذا كانت إجابة نطاق الشريك خاطئة فابدأ بفحص `Get-DnsServerZone -Name partner.example.org` قبل فحص `Get-DnsServerForwarder`.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (forwarder, transfer ACL, aging intervals, trust anchor) or revert as below.
+2. **Revert checkpoints (fastest).** Take a checkpoint named `pre-lab-03-01` on DC01, SRV-DNS01 and CL01 before Task 1;
+   to reset run on the Hyper-V host
+   `'DC01','SRV-DNS01','CL01' | ForEach-Object { Restore-VMCheckpoint -VMName $_ -Name 'pre-lab-03-01' -Confirm:$false }`.
+   Revert DC01 only together with every other DC of the lab forest, otherwise you create a USN rollback.
+3. **Remove the objects instead (no checkpoint).** On DC01:
+   `Invoke-DnsServerZoneUnsign -ZoneName corp.example.com -Force`,
+   `Remove-DnsServerQueryResolutionPolicy -Name LabIntranet -ZoneName corp.example.com -Force`,
+   `Remove-DnsServerZoneScope -ZoneName corp.example.com -Name LabScope -Force`,
+   `Remove-DnsServerClientSubnet -Name LabClients -Force`,
+   `Remove-DnsServerZone -Name lab.example.net -Force`, `Remove-DnsServerZone -Name partner.example.org -Force`,
+   `Remove-DnsServerForwarder -IPAddress 192.0.2.53,198.51.100.53 -Force` (then re-add your original forwarders) and `Set-DnsServerScavenging -ScavengingState $false`.
+   Remove the lab records (`intranet`, `www`, `srv-dns01`) with `Remove-DnsServerResourceRecord`.
+   On SRV-DNS01: `Remove-DnsServerZone -Name lab.example.net -Force` and `Remove-DnsServerZone -Name partner.example.org -Force`.
+   On CL01: `Get-DnsClientNrptRule | Where-Object Namespace -eq '.corp.example.com' | Remove-DnsClientNrptRule -Force`
+   and `Clear-DnsClientCache`.
+4. **Emulator project.** GNS3: delete the project in `python3 tools/gns3_launcher.py` or rebuild it with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and delete the lab.
+   Hyper-V: remove the `LAB-PRIVATE` switch only if no other lab uses it.
+
+> Labs 03-01-02 and 03-01-03 reuse DC01 and SRV-DNS01. Keep the final state if you continue immediately;
+> they document the extra objects they add.

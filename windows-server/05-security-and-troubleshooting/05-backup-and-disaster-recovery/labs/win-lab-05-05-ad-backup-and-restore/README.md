@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-05-05-ad-backup-and-restore` |
 | Track / Module | Windows Server — [05-05 Backup and Disaster Recovery](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), extra 40 GB VHDX for the backup target; not CML-Free compatible |
 | Exam mapping | AZ-802 — back up and recover Windows Server and AD DS (modern); 70-742 / 70-740 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 
@@ -275,3 +277,34 @@ and measured RTOs. Scripts: [Start-LabSystemStateBackup.ps1](scripts/Start-LabSy
 - Know (and rotate) DSRM passwords; Windows LAPS can back them up to AD.
 
 > **ملاحظة:** الاستعادة غير الرسمية وحدها لا تعيد الكائنات المحذوفة لأن الحذف يتكرر من الـ DCs الأخرى؛ يجب استخدام `ntdsutil authoritative restore` قبل إعادة التشغيل، أو استخدام Recycle Bin.
+
+## 14. Cleanup and Reset
+
+Labs 05-05-02 and 05-05-03 reuse DC01, DC02 and SRV02. Checkpoint them as `05-05-done` if you continue.
+
+**Option A — revert checkpoints** (Hyper-V host). Revert **all** domain controllers to checkpoints taken at the same
+time, with every DC shut down first. Reverting a single DC of a running forest is a USN-rollback scenario; Windows
+Server 2012 and later detect it through the VM-Generation ID, but the safe lab habit is to revert the whole set.
+
+```powershell
+Stop-VM -Name DC01, DC02, SRV02 -Force
+foreach ($vm in 'DC01', 'DC02', 'SRV02') { Restore-VMSnapshot -VMName $vm -Name 'pre-05-05' -Confirm:$false }
+Start-VM -Name DC01, DC02, SRV02
+```
+
+**Option B — remove what the lab created.**
+
+```powershell
+# DC02
+Remove-WBPolicy -All -Force                     # delete the scheduled backup policy
+wbadmin delete systemstatebackup -backupTarget:E: -deleteOldest -quiet   # repeat until none remain
+bcdedit /deletevalue {default} safeboot         # only if DC02 is still set to boot into DSRM
+# SRV02 / DC01 (Domain Admin) - remove the restored test OUs when you are done
+Get-ADOrganizationalUnit -SearchBase 'OU=Staff,DC=corp,DC=example,DC=com' -Filter "Name -eq 'Sales' -or Name -eq 'Marketing'" |
+    Set-ADOrganizationalUnit -ProtectedFromAccidentalDeletion $false -PassThru |
+    Remove-ADOrganizationalUnit -Recursive -WhatIf
+```
+
+The AD Recycle Bin cannot be disabled once enabled; that is expected and desired.
+
+**Option C — tear down.** Delete the VMs (including the E: backup disk) or the GNS3 project.

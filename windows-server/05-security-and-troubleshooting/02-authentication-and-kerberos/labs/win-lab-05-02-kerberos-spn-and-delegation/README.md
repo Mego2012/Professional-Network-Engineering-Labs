@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-05-02-kerberos-spn-and-delegation` |
 | Track / Module | Windows Server — [05-02 Authentication and Kerberos](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 + Windows 11 Enterprise evaluations; not CML-Free compatible |
 | Exam mapping | AZ-802 — secure and troubleshoot AD DS authentication (modern); 70-742 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 
@@ -276,3 +278,34 @@ Scripts: [Set-LabServiceAccountSpn.ps1](scripts/Set-LabServiceAccountSpn.ps1) ·
 - Keep the time hierarchy intact; most "random" Kerberos outages after VM moves are clock skew.
 
 > **ملاحظة:** مشكلة الـ double hop ليست خللاً في PowerShell؛ الخادم الأول لا يملك بيانات اعتماد المستخدم، والحل الآمن هو RBCD وليس CredSSP أو التفويض غير المقيّد.
+
+## 14. Cleanup and Reset
+
+Labs 05-02-02 and 05-02-03 reuse DC01, SRV01, SRV02 and CL01. Checkpoint them as `05-02-done` if you continue.
+
+**Option A — revert checkpoints** (Hyper-V host): `Restore-VMSnapshot -VMName <VM> -Name 'pre-05-02' -Confirm:$false`
+for DC01, SRV01, SRV02 and CL01. Revert all four together — reverting only the DC can leave a member with a
+machine password the DC no longer knows (secure-channel failure, see Lab 05-02-03).
+
+**Option B — remove what the lab created (DC01, Domain Admin).**
+
+```powershell
+Set-ADComputer -Identity SRV02 -PrincipalsAllowedToDelegateToAccount $null       # remove RBCD
+Remove-ADGroupMember -Identity 'Protected Users' -Members adm0-alice -Confirm:$false
+Set-ADServiceAccount -Identity gmsa-web -ServicePrincipalNames @{ Remove = 'HTTP/web.corp.example.com', 'HTTP/web' }
+Remove-DnsServerResourceRecord -ZoneName corp.example.com -Name web -RRType A -Force
+Invoke-Command -ComputerName SRV01 -ScriptBlock {
+    Remove-Website -Name Reports
+    Remove-WebAppPool -Name WebPool
+    Uninstall-ADServiceAccount -Identity gmsa-web
+}
+Invoke-Command -ComputerName SRV02 -ScriptBlock { Remove-SmbShare -Name Reports -Force }
+Remove-ADServiceAccount -Identity gmsa-web -WhatIf
+Remove-ADServiceAccount -Identity gmsa-web
+```
+
+If you skewed a clock in Fault C, re-sync it: `w32tm /resync /force` on the member. Purge tickets on CL01
+(`klist purge`) so cached tickets do not hide the reset.
+
+**Option C — tear down.** Delete the VMs or the GNS3 project (`python3 tools/gns3_lab.py` / `tools/gns3_launcher.py`
+rebuild it from lab.yaml).

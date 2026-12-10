@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-02-01-first-domain-controller` |
 | Track / Module | Windows Server — [02-01 AD DS Deployment](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), Hyper-V/VMware/VirtualBox or GNS3 Windows templates; not CML-Free compatible |
 | Exam mapping | AZ-802 — deploy and manage AD DS domain controllers; legacy 70-742 — install and configure AD DS |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -257,3 +259,34 @@ and shared SYSVOL/NETLOGON. Scripts:
 - Keep the DSRM password in your privileged password vault; you need it exactly when AD is down.
 
 > **ملاحظة:** وحدة التحكم بالمجال يجب ألا تستخدم DNS عاماً في إعدادات بطاقة الشبكة؛ ضع خوادم DNS الخارجية في Forwarders فقط.
+
+## 14. Cleanup and Reset
+
+Every later Active Directory lab builds on this forest. Take checkpoints `02-01-forest-ready` of DC01 and DC02
+together (both DCs, same moment) before you clean up, and only revert **both** DCs together.
+
+**Option A — revert checkpoints (recommended).**
+
+```powershell
+# Hyper-V host: revert BOTH DCs to the checkpoint taken before promotion (Task 1)
+Stop-VM -Name DC01, DC02 -Force
+Restore-VMSnapshot -VMName DC01 -Name 'pre-promotion' -Confirm:$false
+Restore-VMSnapshot -VMName DC02 -Name 'pre-promotion' -Confirm:$false
+```
+
+Reverting only one DC of a running domain causes a USN rollback (see Module 02-04); Windows Server 2012+
+VM-GenerationID protection mitigates this on supported hypervisors, but do not rely on it.
+
+**Option B — demote and remove the forest.**
+
+```powershell
+# DC02 first (additional DC), then DC01 (last DC removes the domain)
+Uninstall-ADDSDomainController -LocalAdministratorPassword (Read-Host -AsSecureString 'New local admin password') -WhatIf
+Uninstall-ADDSDomainController -LocalAdministratorPassword (Read-Host -AsSecureString 'New local admin password') -DemoteOperationMasterRole:$false
+# DC01 (last DC in the forest)
+Uninstall-ADDSDomainController -LastDomainControllerInDomain -RemoveApplicationPartitions -LocalAdministratorPassword (Read-Host -AsSecureString 'New local admin password')
+Uninstall-WindowsFeature AD-Domain-Services, DNS -IncludeManagementTools -Restart
+```
+
+Remove the DNS forwarder and restore the original DNS client settings from the IP table if the servers are reused.
+In GNS3 delete the project (rebuild with `python3 tools/gns3_lab.py build <lab-dir>`).

@@ -1,0 +1,68 @@
+id: win-lab-01-01-03-deployment-fault-recovery
+title: Deployment Fault Recovery - Cloned Identity, Missing Payload, WinRM HTTPS Trust and Failed Specialize
+track: windows-server
+module: 01-fundamentals/01-installation-and-deployment
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Manage Windows Servers and workloads in a hybrid environment - remote management, PowerShell Direct (confirm on learn.microsoft.com)"
+  - "AZ-802: Monitor and troubleshoot Windows Server environments - troubleshoot connectivity"
+  - "Legacy MCSA 70-740: Install Windows Servers in host and compute environments (retired 2021-01-31)"
+objectives:
+  - "az-802:2.1.b"
+  - "az-802:3.1.b"
+  - "az-802:3.1.h"
+  - "az-802:7.2.a"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation ISO (180 days, Microsoft Evaluation Center) of the same build as the golden image, for the payload repair"
+  - "Hyper-V host (Windows 11 Pro/Enterprise or Windows Server) for PowerShell Direct, checkpoints and Mount-VHD; VMware: console + snapshots"
+  - "Golden VHDX and SRV02-SRV04 from win-lab-01-01-02-golden-image-unattend"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images (bring-your-own QEMU images only)"
+summary: >-
+  Multi-fault recovery exercise on the fleet built in lab 01-01-02: an un-generalized clone with a duplicate
+  identity and IP, a feature payload removed from the component store, a WinRM HTTPS listener with the wrong
+  certificate, a server whose WinRM is disabled (recovered with PowerShell Direct) and a VM stuck in a failed
+  specialize pass (recovered from a checkpoint and an offline answer-file fix).
+nodes:
+  - name: MGMT01
+    type: server
+    image: "Windows Server 2025 Desktop Experience (from win-lab-01-01)"
+    os: "Windows Server 2025"
+    role: "Management host and health checks - 10.0.100.40"
+    config: scripts/Test-LabFleetHealth.ps1
+  - name: SRV02
+    type: server
+    image: "Windows Server 2025 Server Core (child of golden VHDX)"
+    role: "Fault B: payload removed - 10.0.100.21"
+    config: scripts/Invoke-LabDeploymentFault.ps1
+  - name: SRV03
+    type: server
+    image: "Windows Server 2025 Server Core (child of golden VHDX)"
+    role: "Fault C: WinRM HTTPS certificate - 10.0.100.22"
+  - name: SRV04
+    type: server
+    image: "Windows Server 2025 Server Core (child of golden VHDX)"
+    role: "Fault D: WinRM disabled - 10.0.100.23"
+  - name: SRV05
+    type: server
+    image: "Windows Server 2025 Server Core - full copy of SRV03 (NOT generalized)"
+    role: "Fault A: cloned identity, claims 10.0.100.22"
+  - name: SRV06
+    type: server
+    image: "Windows Server 2025 Server Core (child of golden VHDX, broken answer file)"
+    role: "Fault E: failed specialize pass, intended 10.0.100.24"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV03:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV04:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "SRV05:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24"}
+  - {a: "SRV06:Ethernet", b: "LAB-SW:port6", subnet: "10.0.100.0/24"}

@@ -208,9 +208,11 @@ The target no longer listens on that address, so initiators cannot discover or l
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-03-iscsi-mpio](labs/win-lab-04-03-iscsi-mpio/README.md) | iSCSI Target Server with two storage VLANs, CHAP via secure prompt, MPIO Round Robin initiator, path-failure and CHAP faults |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-03-02-iscsi-target-basics](labs/win-lab-04-03-02-iscsi-target-basics/README.md) | Fundamentals | Single-path target and initiator, IQN ACL, persistent login, GPT disk with NTFS/ReFS volume and mount point, online LUN expansion |
+| [win-lab-04-03-iscsi-mpio](labs/win-lab-04-03-iscsi-mpio/README.md) | Intermediate | iSCSI Target Server with two storage VLANs, CHAP via secure prompt, MPIO Round Robin initiator, data and witness LUNs for a cluster |
+| [win-lab-04-03-03-iscsi-path-troubleshooting](labs/win-lab-04-03-03-iscsi-path-troubleshooting/README.md) | Advanced | Five simultaneous faults (IQN ACL, listener, firewall, LUN mapping, MPIO policy) isolated per path and node |
 
 Next: shared storage is consumed by [failover clustering](../05-failover-clustering/README.md).
 

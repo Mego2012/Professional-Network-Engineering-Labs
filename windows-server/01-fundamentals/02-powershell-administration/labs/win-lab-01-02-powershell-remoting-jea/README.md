@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-01-02-powershell-remoting-jea` |
 | Track / Module | Windows Server — [01-02 PowerShell Administration](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), domain from Lab 02-01, Hyper-V/VMware/VirtualBox or GNS3 Windows templates; not CML-Free compatible |
 | Exam mapping | AZ-802 — PowerShell remoting, JEA, restrict administrative access; legacy 70-740/70-742 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -255,3 +257,28 @@ transcription are on. Scripts:
 - Script block logging (4104) is one of the most valuable detection sources on Windows — forward it centrally.
 
 > **ملاحظة:** في JEA يتصل المستخدم بحسابه العادي، لكن الأوامر تُنفّذ بحساب افتراضي له صلاحيات مدير محلي، لذلك أي أمر غير مقيّد قد يؤدي إلى رفع الصلاحيات.
+
+## 14. Cleanup and Reset
+
+Lab 01-02-03 reuses the JEA endpoint, so take a checkpoint `01-02-done` of DC01, SRV01 and MGMT01 first if you continue.
+
+**Option A — revert checkpoints.** `Restore-VMSnapshot -VMName DC01, SRV01, MGMT01 -Name '<checkpoint before Task 1>' -Confirm:$false`
+on the Hyper-V host. Reverting a DC is safe here only because every DC of the lab domain is reverted to the same
+point; never revert a single DC in a multi-DC domain (USN rollback, see Module 02-04).
+
+**Option B — remove what the lab created.**
+
+```powershell
+# SRV01 (elevated): endpoint, role capability module, transcripts, logging policy values
+Unregister-PSSessionConfiguration -Name HelpDesk -Force -WhatIf
+Unregister-PSSessionConfiguration -Name HelpDesk -Force
+Remove-Item 'C:\Program Files\WindowsPowerShell\Modules\LabJEA' -Recurse -Force
+Remove-Item C:\ProgramData\JEA, C:\ProgramData\PSTranscripts -Recurse -Force
+Remove-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell' -Recurse -Force   # only if no GPO manages it
+
+# DC01: test identity
+Remove-ADUser -Identity helpdesk1 -Confirm:$false
+Remove-ADGroup -Identity GG-SRV-Helpdesk -Confirm:$false
+```
+
+Delete exported inventory CSVs from MGMT01. In GNS3 delete the project (rebuild with `python3 tools/gns3_lab.py build <lab-dir>`).

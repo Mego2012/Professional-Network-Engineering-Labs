@@ -1,0 +1,57 @@
+id: win-lab-04-05-02-cluster-hyperv-csv
+title: "Highly Available Hyper-V VMs on CSV with Storage QoS"
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: implement high availability for Hyper-V VMs; nested virtualization; Storage QoS; NTFS/ReFS selection (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement failover clustering - CSV, VM resiliency, Storage QoS"
+objectives:
+  - "az-802:3.1.i"
+  - "az-802:3.1.c"
+  - "az-802:5.3.g"
+  - "az-802:5.3.h"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 Datacenter evaluation (180-day, free) for DC01, SRV-ISCSI01, SRV-CLN01, SRV-CLN02 and the guest VM-APP01"
+  - "Starting state = cluster CLU01 from win-lab-04-05-failover-cluster-fs (iSCSI target from win-lab-04-03-iscsi-mpio)"
+  - "Physical lab host with VT-x/EPT or AMD-V/RVI, 8+ cores, 40+ GB RAM, Hyper-V on Windows Server or Windows 11 Pro/Enterprise"
+  - "Nested virtualization on SRV-CLN01/SRV-CLN02 (exposed extensions, static 8 GB memory, MAC spoofing on the Converged NIC)"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  CLU01 nodes become nested Hyper-V hosts with identical VM-EXT switches and a dedicated live-migration network; a new
+  iSCSI LUN becomes a CSV hosting the highly available VM-APP01 with preferred owners, priority, anti-affinity and
+  cluster Storage QoS policies.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - {name: SRV-ISCSI01, type: server, image: "Windows Server 2022/2025", role: "iSCSI target, new LUN CSV1 60 GB"}
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025 Datacenter (nested Hyper-V)"
+    role: "Cluster node 1 / Hyper-V host, 10.0.100.71, LM 10.0.120.71"
+    config: scripts/New-LabClusteredVM.ps1
+  - name: SRV-CLN02
+    type: server
+    image: "Windows Server 2022/2025 Datacenter (nested Hyper-V)"
+    role: "Cluster node 2 / Hyper-V host, 10.0.100.72, LM 10.0.120.72"
+    config: scripts/Set-LabStorageQosPolicy.ps1
+  - {name: VM-APP01, type: vm, image: "Windows Server 2022/2025 generation 2", role: "Highly available guest on CSV, VLAN 10, 10.0.10.81"}
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLANs 10, 100, 110, 111, 120"}
+links:
+  - {a: "DC01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-CLN01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN01:Converged", b: "LAB-TRUNK:trunk1", note: "VM-EXT switch, VLANs 10 and 120, MAC spoofing"}
+  - {a: "SRV-CLN02:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN02:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-CLN02:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN02:Converged", b: "LAB-TRUNK:trunk2", note: "VM-EXT switch, VLANs 10 and 120, MAC spoofing"}
+  - {a: "VM-APP01:Ethernet", b: "SRV-CLN01:VM-EXT", subnet: "10.0.10.0/24", note: "access VLAN 10, moves with the VM"}

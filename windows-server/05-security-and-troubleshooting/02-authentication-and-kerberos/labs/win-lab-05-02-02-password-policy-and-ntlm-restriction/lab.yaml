@@ -1,0 +1,39 @@
+id: win-lab-05-02-02-password-policy-and-ntlm-restriction
+title: "Password Policies, Account Security Options, NTLM Restriction and AES-Only Kerberos"
+track: windows-server
+module: 05-security-and-troubleshooting/02-authentication-and-kerberos
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Secure AD DS - password policies, security options for user accounts, authentication protocols"
+  - "AZ-802: Troubleshoot Kerberos and authentication issues"
+  - "Legacy MCSA 70-742: Configure fine-grained password policies; configure account policies"
+objectives:
+  - "az-802:6.2.a"
+  - "az-802:6.2.f"
+  - "az-802:6.2.i"
+  - "az-802:7.3.f"
+level: intermediate
+requirements:
+  - "Windows Server 2025 or 2022 evaluation ISO (180-day evaluation from the Microsoft Evaluation Center)"
+  - "Windows 11 Enterprise evaluation ISO (90-day evaluation) for CL01; RSAT optional feature (free)"
+  - "Hypervisor: Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 with QEMU Windows templates"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images (bring-your-own QEMU images only)"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+summary: >-
+  Create fine-grained password policies for admins and service accounts, fix risky account flags, audit NTLM
+  domain-wide, deny incoming NTLM on a server after removing the IP-based dependency, and move a service
+  account to AES-only Kerberos.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025/2022 Datacenter", role: "AD DS, DNS, KDC", config: scripts/Set-LabFineGrainedPasswordPolicy.ps1}
+  - {name: SRV01, type: server, image: "Windows Server 2025/2022 Standard", role: "Reports share, NTLM denied"}
+  - {name: SRV02, type: server, image: "Windows Server 2025/2022 Standard", role: "Legacy app server, NTLM client"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise 24H2", role: "Client with RSAT", config: scripts/Get-LabAccountSecurityReport.ps1}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment VLAN 100"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

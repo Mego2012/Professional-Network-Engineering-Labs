@@ -254,9 +254,11 @@ LBFO-based Hyper-V switches are deprecated; SET is integrated in the virtual swi
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-04-hyperv-vswitch-replica](labs/win-lab-04-04-hyperv-vswitch-replica/README.md) | Nested two-host Hyper-V lab: trunked vNICs, VLAN-tagged switches, gen 2 VM, production checkpoints, Kerberos live migration and Hyper-V Replica failover |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-04-02-hyperv-vm-management-basics](labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) | Fundamentals | Nested host, external/internal/private switches, differencing VHDX, dynamic memory, integration services, Enhanced Session, PowerShell Direct, checkpoints, export/import |
+| [win-lab-04-04-03-hyperv-set-teaming-and-qos](labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) | Intermediate | Converged SET switch with tagged host vNICs, bandwidth weights and affinity; VM adapter policy (VLAN, guards, ACLs, caps), in-guest NIC teaming, metering and IOPS limits |
+| [win-lab-04-04-hyperv-vswitch-replica](labs/win-lab-04-04-hyperv-vswitch-replica/README.md) | Advanced | Two nested hosts: trunked vNICs, Kerberos shared-nothing live migration, Hyper-V Replica test/planned/reverse failover and multi-fault troubleshooting |
 
 Related: [Failover clustering](../05-failover-clustering/README.md), [backup and DR](../../05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 

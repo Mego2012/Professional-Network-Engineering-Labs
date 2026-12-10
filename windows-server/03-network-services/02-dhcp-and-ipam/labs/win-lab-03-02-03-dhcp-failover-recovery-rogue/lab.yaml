@@ -1,0 +1,63 @@
+id: win-lab-03-02-03-dhcp-failover-recovery-rogue
+title: DHCP Failover State Recovery, Partner Rebuild and Rogue DHCP Containment
+track: windows-server
+module: 03-network-services/02-dhcp-and-ipam
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: implement high availability for DHCP; troubleshoot connectivity (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement DHCP failover; manage and troubleshoot DHCP"
+objectives:
+  - "az-802:4.2.a"
+  - "az-802:4.2.d"
+  - "az-802:4.2.e"
+  - "az-802:7.2.a"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Cisco IOSv 15.9 x2 (R1 and the rogue device; CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)"
+  - "Cisco IOSvL2 15.2 (CML reference platform image or own image; CML-Free substitutes IOL-L2) for DHCP snooping"
+  - "Emulator: GNS3 2.2 (free), EVE-NG Community (free) or CML 2.x - 7 nodes exceed the CML-Free 5-node limit"
+summary: >-
+  A load-balance failover pair loses a partner, is moved to PARTNER-DOWN and recovered, a partner is rebuilt from an export,
+  time skew and reservation drift between partners are fixed, and a rogue IOS DHCP server on a desk port is found and
+  contained with DHCP snooping on SW1.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, NTP source, 10.0.100.10"}
+  - name: SRV-DHCP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP failover partner A, 10.0.100.21"
+    config: scripts/Restore-DhcpFailoverPartner.ps1
+  - name: SRV-DHCP02
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP failover partner B, 10.0.100.22"
+    config: scripts/Get-DhcpFailoverHealth.ps1
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Router-on-a-stick, relay to both partners"
+    config: configs/final/R1.cfg
+  - name: SW1
+    type: switch
+    image: "Cisco IOSvL2 15.2"
+    role: "Access switch, DHCP snooping"
+    config: configs/final/SW1.cfg
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "DHCP client in VLAN 10"}
+  - name: ROGUE
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Unauthorized DHCP server on a desk port (fault)"
+    config: configs/final/ROGUE.cfg
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", subnet: "trunk VLAN 10,100 (native 999)"}
+  - {a: "DC01:Ethernet", b: "SW1:GigabitEthernet0/1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DHCP01:Ethernet", b: "SW1:GigabitEthernet0/2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DHCP02:Ethernet", b: "SW1:GigabitEthernet0/3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "SW1:GigabitEthernet1/0", subnet: "10.0.10.0/24"}
+  - {a: "ROGUE:GigabitEthernet0/0", b: "SW1:GigabitEthernet1/1", subnet: "10.0.10.0/24"}

@@ -332,9 +332,11 @@ Event ID 6522 (zone expired/transfer failure from master) and 6525/6527-class ev
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-03-01-dns-zones-dnssec](labs/win-lab-03-01-dns-zones-dnssec/README.md) | AD-integrated and file-backed zones, secure zone transfer, conditional forwarder, scavenging, DNSSEC signing and a split-brain DNS policy |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-03-01-dns-zones-dnssec](labs/win-lab-03-01-dns-zones-dnssec/README.md) | Fundamentals | Build AD-integrated and file-backed zones, secure zone transfer, conditional forwarder, scavenging, DNSSEC signing and a first DNS policy |
+| [win-lab-03-01-02-dns-split-brain-delegation](labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) | Intermediate | Dual-homed edge DNS with split-brain zone scopes, recursion scopes, block/zone-transfer policies and RRL; child-zone delegation with a secured secondary |
+| [win-lab-03-01-03-dns-resolution-failure-hunt](labs/win-lab-03-01-03-dns-resolution-failure-hunt/README.md) | Advanced | Multi-fault hunt: stale static record, scavenging bound to a retired DC, forwarder loop, DNSSEC rollover vs trust anchor, non-replicated conditional forwarder, NRPT redirect |
 
 Related modules: [AD DS deployment](../../02-active-directory/01-adds-deployment/README.md), [trusts and DNS integration](../../02-active-directory/05-trusts-and-dns-integration/README.md), [DHCP and IPAM](../02-dhcp-and-ipam/README.md), CCNA [IP services](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md).
 

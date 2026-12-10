@@ -1,0 +1,51 @@
+id: win-lab-04-03-03-iscsi-path-troubleshooting
+title: "iSCSI Multi-Fault Troubleshooting: Missing LUNs and Failed Paths"
+track: windows-server
+module: 04-infrastructure-services/03-iscsi-storage
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802: configure and manage iSCSI; troubleshoot storage and connectivity issues (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement server storage - iSCSI, MPIO"
+objectives:
+  - "az-802:5.3.i"
+  - "az-802:7.2.h"
+  - "az-802:7.2.a"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) for all four server VMs"
+  - "Hypervisor: Hyper-V (Windows Server or Windows 11 Pro), VMware Workstation Pro or VirtualBox (all free); GNS3 needs a self-built Windows Server QEMU image"
+  - "Starting state = final state of win-lab-04-03-iscsi-mpio with SRV-CLN02 also connected (checkpoint Multipath-OK)"
+  - "In-box iSCSI Target Server and Multipath I/O (no extra licence); no nested virtualization needed"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  Starting from a working two-path MPIO deployment, five injected faults (initiator ACL, listener binding, firewall,
+  LUN mapping, MPIO policy) must be isolated per path and per node with iSCSI, MPIO and event-log evidence.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-ISCSI01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "iSCSI target (faults injected here), 10.0.100.50 / 10.0.110.50 / 10.0.111.50"
+    config: scripts/Invoke-LabIscsiFault.ps1
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Initiator with MPIO, 10.0.100.71 / 10.0.110.71 / 10.0.111.71"
+    config: scripts/Get-LabIscsiDiagnostics.ps1
+  - {name: SRV-CLN02, type: server, image: "Windows Server 2022/2025", role: "Initiator with MPIO, 10.0.100.72 / 10.0.110.72 / 10.0.111.72"}
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "VLANs 100, 110, 111"}
+links:
+  - {a: "DC01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24", note: "MPIO path A"}
+  - {a: "SRV-CLN01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24", note: "MPIO path B"}
+  - {a: "SRV-CLN02:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN02:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24", note: "MPIO path A"}
+  - {a: "SRV-CLN02:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24", note: "MPIO path B"}

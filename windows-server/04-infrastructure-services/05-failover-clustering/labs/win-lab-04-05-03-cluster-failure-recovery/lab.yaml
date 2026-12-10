@@ -1,0 +1,56 @@
+id: win-lab-04-05-03-cluster-failure-recovery
+title: "Cluster Failure Scenarios: Partition, Quorum Loss, Eviction and Witness Recovery"
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: manage event logs; troubleshoot connectivity and storage issues in a failover cluster (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement failover clustering - quorum, node and network failures"
+objectives:
+  - "az-802:7.1.e"
+  - "az-802:7.2.a"
+  - "az-802:7.2.h"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, SRV-ISCSI01, SRV-CLN01 and SRV-CLN02"
+  - "Windows 11 Enterprise evaluation (90-day, free) for the SMB client CL01"
+  - "Starting state = cluster CLU01 with FS-CLU01 from win-lab-04-05-failover-cluster-fs plus a Heartbeat vNIC (VLAN 130)"
+  - "Lab host with Hyper-V (Windows Server or Windows 11 Pro/Enterprise) - the failure script uses Hyper-V cmdlets; no nested virtualization"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  Starting from a healthy two-node file-server cluster, the learner triggers network loss, a full partition, witness
+  loss, quorum loss with forced quorum and an accidental node eviction, reads the cluster log and events, and recovers
+  each case without split brain, finally moving to a file share witness.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, file share witness host, 10.0.100.10"}
+  - {name: SRV-ISCSI01, type: server, image: "Windows Server 2022/2025", role: "iSCSI target (Data1, Witness)"}
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Cluster node 1, 10.0.100.71, heartbeat 10.0.130.71"
+    config: scripts/Export-LabClusterEvidence.ps1
+  - {name: SRV-CLN02, type: server, image: "Windows Server 2022/2025", role: "Cluster node 2, 10.0.100.72, heartbeat 10.0.130.72"}
+  - {name: CL01, type: workstation, image: "Windows 11", role: "SMB client, 10.0.100.101"}
+  - name: LAB-TRUNK
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "VLANs 100, 110, 111, 130"
+    config: scripts/Invoke-LabClusterFailure.ps1
+links:
+  - {a: "DC01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN01:Heartbeat", b: "LAB-TRUNK:vlan130", subnet: "10.0.130.0/24", note: "cluster only"}
+  - {a: "SRV-CLN01:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-CLN01:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}
+  - {a: "SRV-CLN02:Mgmt", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24", note: "cluster and client"}
+  - {a: "SRV-CLN02:Heartbeat", b: "LAB-TRUNK:vlan130", subnet: "10.0.130.0/24", note: "cluster only"}
+  - {a: "SRV-CLN02:iSCSI-A", b: "LAB-TRUNK:vlan110", subnet: "10.0.110.0/24"}
+  - {a: "SRV-CLN02:iSCSI-B", b: "LAB-TRUNK:vlan111", subnet: "10.0.111.0/24"}

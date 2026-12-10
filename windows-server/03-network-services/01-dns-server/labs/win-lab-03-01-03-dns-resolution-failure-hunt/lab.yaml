@@ -1,0 +1,53 @@
+id: win-lab-03-01-03-dns-resolution-failure-hunt
+title: DNS Resolution Failure Hunt - Stale Records, Scavenging, Forwarder Loop and DNSSEC
+track: windows-server
+module: 03-network-services/01-dns-server
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: troubleshoot name resolution; DNS forwarding and DNSSEC (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement DNS; troubleshoot name resolution"
+objectives:
+  - "az-802:4.1.b"
+  - "az-802:4.1.c"
+  - "az-802:4.1.f"
+  - "az-802:7.2.b"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 3 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  Six simultaneous faults (stale static record, scavenging bound to a retired DC, forwarder loop, DNSSEC key
+  rollover without trust-anchor update, non-replicated conditional forwarder, NRPT redirect on the client) are
+  injected into a healthy two-DC forest and hunted down with a per-server query matrix.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, AD-integrated DNS, 10.0.100.10"
+    config: scripts/Initialize-DnsHuntBaseline.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Additional DC and DNS, 10.0.100.11"
+    config: scripts/Initialize-DnsHuntBaseline.ps1
+  - name: SRV-DNS01
+    type: server
+    image: "Windows Server 2022/2025 (Server Core)"
+    role: "Workgroup DNS: partner.example.org, signed secure.example.net, 10.0.100.12"
+    config: scripts/Initialize-DnsHuntBaseline.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client, DNS 10.0.100.10 and 10.0.100.11, 10.0.100.50"
+    config: scripts/Get-DnsHealthReport.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

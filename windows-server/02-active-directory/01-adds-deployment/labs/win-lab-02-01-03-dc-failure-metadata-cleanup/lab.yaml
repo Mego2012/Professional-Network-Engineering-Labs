@@ -1,0 +1,54 @@
+id: win-lab-02-01-03-dc-failure-metadata-cleanup
+title: Permanent DC Failure - Role Seizure, Metadata and DNS Cleanup, and DC Rebuild from IFM
+track: windows-server
+module: 02-active-directory/01-adds-deployment
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - deploy and manage domain controllers, manage and troubleshoot FSMO roles (confirm on learn.microsoft.com)"
+  - "AZ-802: Monitor and troubleshoot Windows Server environments - troubleshoot on-premises AD, name resolution"
+  - "Legacy MCSA 70-742: Maintain AD DS - metadata cleanup, IFM (retired 2021-01-31)"
+objectives:
+  - "az-802:1.1.a"
+  - "az-802:1.1.e"
+  - "az-802:7.3.e"
+  - "az-802:7.2.b"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, the rebuilt DC02 and SRV01; 2022 also works"
+  - "Forest corp.example.com with DC01 and DC02 from win-lab-02-01-first-domain-controller"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  DC02, holding the PDC emulator and RID master, fails permanently. Assess the forest, seize the roles to DC01,
+  remove DC02's metadata, DNS and SYSVOL membership, create Install From Media on DC01 and rebuild DC02 with the
+  same name and IP, then work through the faults that a sloppy recovery leaves behind.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - forest root DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "Surviving DC, seizes PDC/RID, IFM source - 10.0.100.10"
+    config: scripts/Remove-LabDeadDomainController.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - new VM rebuilt with the same name"
+    os: "Windows Server 2025"
+    role: "Failed DC, rebuilt from IFM - 10.0.100.11"
+    config: scripts/New-LabIfmMedia.ps1
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, domain member"
+    os: "Windows Server 2025"
+    role: "Member server used to test DC locator and logons - 10.0.100.20"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (internal switch LAB-SW with host NAT 10.0.100.1)"
+    role: "Lab segment 10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

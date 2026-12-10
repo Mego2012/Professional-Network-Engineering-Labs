@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-05-03-two-tier-pki` |
 | Track / Module | Windows Server — [05-03 PKI and Certificates](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days); not CML-Free compatible |
 | Exam mapping | AZ-802 — certificates for Windows Server workloads (modern); 70-742 AD CS (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 
@@ -251,3 +253,27 @@ Scripts: [Install-LabRootCA.ps1](scripts/Install-LabRootCA.ps1) ·
 - `certutil -verify -urlfetch` and `pkiview.msc` answer 90% of PKI questions.
 
 > **ملاحظة:** سلطة الجذر المطفأة لا تعني أنها منسية؛ يجب تشغيلها دورياً لإصدار CRL جديد قبل انتهاء صلاحيته، وإلا ستتوقف سلطة الإصدار عن العمل.
+
+## 14. Cleanup and Reset
+
+Labs 05-03-02 and 05-03-03 **reuse this PKI**. Checkpoint DC01, CA-ROOT01, CA-ISS01 and SRV01 as `05-03-done`
+and shut down CA-ROOT01 (it is an offline root) instead of cleaning up.
+
+**Option A — revert checkpoints** (Hyper-V host): `Restore-VMSnapshot -VMName <VM> -Name 'pre-05-03' -Confirm:$false`
+for all four VMs. A PKI is the one place where a partial cleanup is worse than none: revert or tear down.
+
+**Option B — decommission the PKI cleanly** (in this order, documented in
+<https://learn.microsoft.com/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/decommission-enterprise-certification-authority-and-remove-objects>):
+
+1. On SRV01 delete the issued certificate: `Get-ChildItem Cert:\LocalMachine\My | Where-Object Issuer -like '*CORP-ISSUING-CA01*' | Remove-Item`.
+2. On DC01 remove the GPO and group: `Remove-GPO -Name 'PKI-AutoEnrollment-Computers'`; `Remove-ADGroup -Identity GG-PKI-Servers`.
+3. On CA-ISS01 remove the template from the CA (`Remove-CATemplate -Name CorpComputer -Force`), then
+   `Uninstall-AdcsCertificationAuthority -Force`, `Remove-WebVirtualDirectory -Site 'Default Web Site' -Name CertEnroll -Application '/'`
+   and `Uninstall-WindowsFeature ADCS-Cert-Authority, Web-Server`.
+4. As Enterprise Admin, delete the AD CS objects under
+   `CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=example,DC=com` (pkiview.msc > *Manage AD Containers*),
+   including the `CorpComputer` template; `pkiview.msc` should then show no enterprise CA.
+5. Remove the DNS alias: `Remove-DnsServerResourceRecord -ZoneName corp.example.com -Name pki -RRType CName -Force`.
+6. On CA-ROOT01 `Uninstall-AdcsCertificationAuthority -Force` and delete `C:\Windows\System32\CertSrv\CertEnroll` and the transfer media `E:\PKI-Transfer`.
+
+**Option C — tear down.** Delete the VMs or the GNS3 project.

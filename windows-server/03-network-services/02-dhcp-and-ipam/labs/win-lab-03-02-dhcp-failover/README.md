@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-03-02-dhcp-failover` |
 | Track / Module | Windows Server — [03-02 DHCP and IPAM](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — install, authorize, first scope, failover pair, relay and IPAM |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox (Cisco CSR1000v or IOSv as the relay router) |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x4; Windows 11 Enterprise evaluation (90-day, free); Cisco CSR1000v/Catalyst 8000v 17.x or IOSv 15.9 (CML licence or own image); 7 nodes exceed CML-Free — details in section 3 |
 | Exam mapping | Modern: AZ-802 networking (DHCP, IPAM) — confirm on learn.microsoft.com; Legacy: MCSA 70-741 "Implement DHCP", "Implement IPAM" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts and router config checked by repository linters, not executed |
@@ -38,6 +40,15 @@ visibility of address utilisation through IPAM.
 | SRV-IPAM01 | IPAM server (member server, not a DC) | Windows Server 2022/2025 Desktop Experience | 2 / 4 GB | 1 |
 | R1 | Inter-VLAN router and DHCP relay | Cisco CSR1000v 17.x (supported on Hyper-V/VMware) or IOSv 15.9 in GNS3/EVE-NG bridged to the host | 1 / 4 GB | 1 |
 | CL01 | DHCP client, VLAN 10 | Windows 11 | 2 / 4 GB | 1 |
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 4 VMs (IPAM needs Desktop Experience)
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence
+- Cisco CSR1000v / Catalyst 8000v 17.x or IOSv 15.9 as relay router (CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)
+- Hypervisor or emulator: Hyper-V, VMware Workstation, VirtualBox, GNS3 2.2 (free) or CML 2.x (7 nodes exceed the CML-Free 5-node limit)
+
+This topology has 7 nodes and therefore needs CML (paid tier), GNS3, EVE-NG or a plain hypervisor; it does not fit CML-Free.
 
 ## 4. Topology
 
@@ -238,3 +249,21 @@ C:\> ipconfig /all   (CL01, abbreviated)
 - IPAM's GPO provisioning only grants access; servers become manageable after they are marked *Managed* and the GPOs have applied.
 
 > **ملاحظة:** الخيار 003 يُضبط على مستوى الـ scope لأن لكل شبكة فرعية بوابة مختلفة، بينما الخياران 006 و015 يمكن ضبطهما على مستوى الخادم لكن يجب تكرارهما يدوياً على الشريكين.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (authorization, option 003, relay list, TCP 647) or revert as below.
+2. **Revert checkpoints.** Take `pre-lab-03-02` on SRV-DHCP01, SRV-DHCP02, SRV-IPAM01 and CL01 before Task 1 and restore them with
+   `Restore-VMCheckpoint -VMName <vm> -Name 'pre-lab-03-02' -Confirm:$false`. DC01 holds AD objects created by the lab, so clean it
+   with the commands below instead of reverting it alone.
+3. **Remove the objects without checkpoints.** On SRV-DHCP01: `Remove-DhcpServerv4Failover -Name DHCP01-DHCP02 -Force`, then
+   `Remove-DhcpServerv4Scope -ScopeId 10.0.10.0 -Force` on both servers. Unauthorize both servers in AD:
+   `Remove-DhcpServerInDC -DnsName srv-dhcp01.corp.example.com -IPAddress 10.0.100.21` (and `srv-dhcp02` / 10.0.100.22).
+   On DC01 remove the IPAM GPOs (`Get-GPO -All | Where-Object DisplayName -like 'IPAM_*' | Remove-GPO`) and the DNS update account
+   created for DHCP if you no longer need it. Uninstall IPAM with `Uninstall-WindowsFeature IPAM` and drop its WID database by reverting SRV-IPAM01.
+4. **Router.** On R1 `write erase` and `reload` (answer *no* to save), or paste a blank configuration for the next attempt.
+5. **Client.** `ipconfig /release`; `ipconfig /flushdns`.
+6. **Emulator project.** GNS3: delete the project in `python3 tools/gns3_launcher.py` or rebuild it with
+   `python3 tools/gns3_lab.py build <lab-dir> --server http://<gns3>:80 --replace`. CML: stop, wipe and delete the lab.
+
+> Labs 03-02-02 and 03-02-03 reuse DC01, SRV-DHCP01/02 and CL01; keep the AD authorization if you continue directly.

@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-05-01-baseline-hardening-and-laps` |
 | Track / Module | Windows Server — [05-01 Hardening and Security Policies](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), Microsoft Security Compliance Toolkit (free); not CML-Free compatible |
 | Exam mapping | AZ-802 — secure Windows Server OS (modern); 70-742 / 70-740 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 
@@ -262,3 +264,38 @@ Scripts: [Get-LabHardeningState.ps1](scripts/Get-LabHardeningState.ps1) ·
 - Prefer GPP *Update* over Restricted Groups for local admin control, and audit regularly because drift is inevitable.
 
 > **ملاحظة:** لا تُعِد تفعيل SMBv1 على مستوى الخادم لحل مشكلة جهاز قديم؛ استبدل الجهاز أو حدّثه، لأن SMBv1 كان أساس هجمات مثل WannaCry.
+
+## 14. Cleanup and Reset
+
+Lab 05-01-02 and Lab 05-01-03 build on the domain from this lab. If you continue, take a checkpoint named
+`05-01-done` on DC01, SRV01 and SRV02 instead of cleaning up.
+
+**Option A — revert checkpoints (fastest, Hyper-V host, elevated).**
+
+```powershell
+Get-VMSnapshot -VMName DC01, SRV01, SRV02 | Format-Table VMName, Name, CreationTime
+foreach ($vm in 'DC01', 'SRV01', 'SRV02') { Restore-VMSnapshot -VMName $vm -Name 'pre-05-01' -Confirm:$false }
+```
+
+**Option B — remove what the lab created (SRV02 with RSAT, as Domain Admin).**
+
+```powershell
+Remove-GPLink -Name 'SEC-Baseline-MemberServer' -Target 'OU=Pilot,OU=Servers,DC=corp,DC=example,DC=com'
+Remove-GPO -Name 'SEC-Baseline-MemberServer' -WhatIf
+Remove-GPO -Name 'SEC-Baseline-MemberServer'
+Remove-GPO -Name 'SEC-WindowsLAPS-Servers'
+Get-ADComputer SRV01 | Move-ADObject -TargetPath 'OU=Servers,DC=corp,DC=example,DC=com'
+Invoke-Command -ComputerName SRV01 -ScriptBlock {
+    Remove-SmbShare -Name Finance -Force
+    Set-SmbServerConfiguration -RequireSecuritySignature $false -Force   # only to repeat the "before" measurement
+}
+Remove-Item C:\LabReports -Recurse -Force
+```
+
+Run `gpupdate /force` on SRV01 and SRV02. The Windows LAPS schema extension (`Update-LapsADSchema`) and the
+OU permissions cannot be removed; they are harmless when no LAPS policy applies. Do **not** reinstall
+SMBv1 — re-run the lab from a checkpoint if you need the vulnerable starting point.
+
+**Option C — tear down.** Stop and delete the VMs (`Remove-VM -Name DC01, SRV01, SRV02 -Force`, then the
+VHDX files) or, in GNS3, stop all nodes and delete the project; rebuild it with
+`python3 tools/gns3_lab.py build <lab-dir>` or `tools/gns3_launcher.py`.

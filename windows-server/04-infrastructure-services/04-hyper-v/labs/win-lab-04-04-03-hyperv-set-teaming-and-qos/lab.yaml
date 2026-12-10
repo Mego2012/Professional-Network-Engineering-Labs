@@ -1,0 +1,46 @@
+id: win-lab-04-04-03-hyperv-set-teaming-and-qos
+title: "Hyper-V Host Networking: SET Teaming, Tagged vNICs, Bandwidth and Adapter Policy"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: configure NIC teaming on the Hyper-V host and VM, Hyper-V network adapter, Hyper-V virtual switch (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Configure Hyper-V networking - SET, VMQ, bandwidth management"
+objectives:
+  - "az-802:3.1.k"
+  - "az-802:3.1.l"
+  - "az-802:3.1.m"
+  - "az-802:3.1.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, HV01 and the guest VM-WEB01"
+  - "Physical lab host LABHOST with VT-x/EPT or AMD-V/RVI, 4+ cores, 24+ GB RAM, Hyper-V on Windows Server or Windows 11 Pro/Enterprise"
+  - "Nested virtualization on HV01 with two trunked vNICs and MAC address spoofing (SET on virtual NICs is a lab-only technique)"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  HV01's two NICs become a Switch Embedded Teaming switch with tagged Mgmt and LM host vNICs, weight-based QoS and vNIC
+  affinity; VM-WEB01 gets VLAN, guards, bandwidth caps, port ACLs, in-guest NIC teaming, metering and an IOPS limit.
+nodes:
+  - {name: LABHOST, type: server, image: "Windows Server 2025 or Windows 11 Pro (physical)", role: "Outer Hyper-V host, private switch LAB-TRUNK"}
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, VLAN 100, 10.0.100.10"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2022/2025 (nested Hyper-V)"
+    role: "SET host, Mgmt 10.0.100.61 (VLAN 100), LM 10.0.120.61 (VLAN 120)"
+    config: scripts/New-LabSetSwitch.ps1
+  - name: VM-WEB01
+    type: vm
+    image: "Windows Server 2022/2025 generation 2"
+    role: "Guest with two NICs teamed in the guest, VLAN 10, 10.0.10.80"
+    config: scripts/Set-LabVMNetworkPolicy.ps1
+  - {name: LAB-TRUNK, type: switch, image: "Hyper-V private virtual switch", role: "Trunk 10/100/120 to both HV01 NICs"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-TRUNK:vlan100", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-TRUNK:trunk1", note: "SET member 1, VLANs 10,100,120, MAC spoofing on"}
+  - {a: "HV01:Ethernet 2", b: "LAB-TRUNK:trunk2", note: "SET member 2, VLANs 10,100,120, MAC spoofing on"}
+  - {a: "VM-WEB01:NIC1", b: "HV01:SETswitch", subnet: "10.0.10.0/24", note: "access VLAN 10"}
+  - {a: "VM-WEB01:NIC2", b: "HV01:SETswitch", subnet: "10.0.10.0/24", note: "access VLAN 10"}

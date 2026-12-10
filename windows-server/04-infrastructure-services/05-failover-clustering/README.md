@@ -237,9 +237,11 @@ Role 0 (*None*) excludes the network from cluster heartbeats and client access, 
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-05-failover-cluster-fs](labs/win-lab-04-05-failover-cluster-fs/README.md) | Two-node iSCSI cluster with disk witness, continuously available general-use file server, drain/failover tests, quorum-loss recovery and CAU |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-05-failover-cluster-fs](labs/win-lab-04-05-failover-cluster-fs/README.md) | Fundamentals | Build a validated two-node iSCSI cluster with disk witness, a continuously available file server role, planned/unplanned failover and CAU |
+| [win-lab-04-05-02-cluster-hyperv-csv](labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) | Intermediate | Nested Hyper-V on the nodes, CSV, dedicated live-migration network, highly available VM with placement rules and Storage QoS policies |
+| [win-lab-04-05-03-cluster-failure-recovery](labs/win-lab-04-05-03-cluster-failure-recovery/README.md) | Advanced | Network loss, partition, quorum loss with forced quorum, accidental eviction and witness redesign, diagnosed with Get-ClusterLog and events |
 
 Prerequisite: [iSCSI storage lab](../03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md). Related: [Hyper-V](../04-hyper-v/README.md), [Backup and WSUS](../06-backup-and-wsus/README.md).
 

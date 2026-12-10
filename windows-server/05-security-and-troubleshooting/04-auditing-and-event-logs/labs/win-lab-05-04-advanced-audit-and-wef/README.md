@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-05-04-advanced-audit-and-wef` |
 | Track / Module | Windows Server — [05-04 Auditing and Event Logs](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 + Windows 11 Enterprise evaluations; not CML-Free compatible |
 | Exam mapping | AZ-802 — monitor and troubleshoot, auditing (modern); 70-742 / 70-740 (legacy MCSA) |
 | Validation status | Static review — scripts and steps not executed in a live lab |
 
@@ -239,3 +241,31 @@ points them to WEC01 and lets NETWORK SERVICE read the Security log. WEC01 runs 
 - Alert on 1102 and privileged group changes first — high value, low volume.
 
 > **ملاحظة:** حدث القفل 4740 يُسجَّل على الـ PDC Emulator، وحقل Caller Computer Name يخبرك بالجهاز الذي يرسل كلمات مرور خاطئة (غالباً خدمة أو محرك أقراص مُعيَّن ببيانات قديمة).
+
+## 14. Cleanup and Reset
+
+Labs 05-04-02 and 05-04-03 reuse DC01, SRV01, WEC01 and CL01 and **need the audit policy and the WEF
+subscription from this lab**. Checkpoint the four VMs as `05-04-done` if you continue.
+
+**Option A — revert checkpoints** (Hyper-V host): `Restore-VMSnapshot -VMName <VM> -Name 'pre-05-04' -Confirm:$false`.
+
+**Option B — remove what the lab created.**
+
+```powershell
+# WEC01
+wecutil ds Academy-Security
+Clear-EventLog -LogName ForwardedEvents        # or: wevtutil cl ForwardedEvents
+# DC01 (Domain Admin)
+Remove-ADGroupMember -Identity 'Domain Admins' -Members jdoe -Confirm:$false   # if still present
+Remove-GPO -Name 'SEC-WEF-Sources'
+Remove-GPO -Name 'SEC-Audit-DomainControllers'
+Remove-GPO -Name 'SEC-Audit-MemberServers'
+Remove-ADGroup -Identity GG-WEF-Sources -Confirm:$false
+Unlock-ADAccount -Identity jdoe
+```
+
+Run `gpupdate /force` and `auditpol /clear /y` (then `gpupdate /force` again) on DC01 and SRV01 to drop the
+locally cached advanced audit settings, and remove the custom view XML from
+`C:\ProgramData\Microsoft\Event Viewer\Views` on WEC01.
+
+**Option C — tear down.** Delete the VMs or the GNS3 project.

@@ -1,0 +1,71 @@
+id: win-lab-02-01-02-branch-rodc-prp
+title: Branch Site with a Staged RODC, Password Replication Policy and Delegated RODC Administration
+track: windows-server
+module: 02-active-directory/01-adds-deployment
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - deploy RODCs, manage account security on an RODC, AD DS sites (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Install and configure domain controllers - RODC, password replication policy (retired 2021-01-31)"
+objectives:
+  - "az-802:1.1.a"
+  - "az-802:1.1.c"
+  - "az-802:1.1.d"
+  - "az-802:1.2.b"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02, RTR01 and BR2-RODC01; 2022 also works"
+  - "Windows 11 Enterprise evaluation (90 days) for BR2-CL01"
+  - "Forest corp.example.com from win-lab-02-01-first-domain-controller"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free) with two isolated segments; or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images (7 nodes)"
+summary: >-
+  Add branch site BR2 (10.2.100.0/24) behind RTR01, stage an RODC account with a password replication policy and a
+  delegated local administrator group, attach BR2-RODC01, prepopulate branch passwords, and prove branch logons
+  keep working when the WAN link to HQ fails while non-cached accounts do not.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - forest root DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "HQ DC/DNS/GC, all FSMO roles - 10.0.100.10"
+    config: scripts/New-LabBranchRodcAccount.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "HQ DC/DNS/GC - 10.0.100.11"
+  - name: RTR01
+    type: server
+    image: "Windows Server 2025 Server Core with two NICs and IP forwarding"
+    os: "Windows Server 2025"
+    role: "Router HQ 10.0.100.1 / BR2 10.2.100.1 (WAN failure point)"
+  - name: BR2-RODC01
+    type: server
+    image: "Windows Server 2025 Server Core"
+    os: "Windows Server 2025"
+    role: "Read-only DC, read-only DNS, GC in site BR2 - 10.2.100.10"
+    config: scripts/Install-LabRodc.ps1
+  - name: BR2-CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    os: "Windows 11"
+    role: "Branch client - 10.2.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch (HQ segment)"
+    role: "HQ 10.0.100.0/24"
+  - name: BR2-SW
+    type: switch
+    image: "Hyper-V private virtual switch (BR2 segment)"
+    role: "BR2 10.2.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:HQ", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:BR2", b: "BR2-SW:port1", subnet: "10.2.100.0/24"}
+  - {a: "BR2-RODC01:Ethernet", b: "BR2-SW:port2", subnet: "10.2.100.0/24"}
+  - {a: "BR2-CL01:Ethernet", b: "BR2-SW:port3", subnet: "10.2.100.0/24"}

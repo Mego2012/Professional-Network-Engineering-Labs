@@ -1,0 +1,50 @@
+id: win-lab-04-04-02-hyperv-vm-management-basics
+title: "Hyper-V Fundamentals: Switches, VHDX, Memory, Integration Services and Checkpoints"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802: manage Hyper-V and guest VMs - Enhanced Session, PowerShell Direct, nested virtualization, memory (confirm on learn.microsoft.com)"
+  - "Modern AZ-802: integration services, checkpoints, virtual hard disks, virtual switch"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement Hyper-V"
+objectives:
+  - "az-802:3.1.a"
+  - "az-802:3.1.b"
+  - "az-802:3.1.c"
+  - "az-802:3.1.d"
+  - "az-802:3.1.e"
+  - "az-802:3.1.h"
+  - "az-802:3.1.j"
+  - "az-802:3.1.m"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for HV01 and the guest VM-APP01 (sysprepped parent VHDX)"
+  - "Ubuntu Server 24.04 LTS (free) for the Linux guest VM-LNX01"
+  - "Physical lab host LABHOST with VT-x/EPT or AMD-V/RVI, 4+ cores, 16+ GB RAM, Hyper-V on Windows Server or Windows 11 Pro/Enterprise"
+  - "Nested virtualization on HV01 (Set-VMProcessor -ExposeVirtualizationExtensions $true, static memory, MAC address spoofing)"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  A single nested Hyper-V host builds external, internal and private switches, generation 2 VMs on differencing disks,
+  dynamic memory, integration services, Enhanced Session, PowerShell Direct and production vs standard checkpoints.
+nodes:
+  - {name: LABHOST, type: server, image: "Windows Server 2025 or Windows 11 Pro (physical)", role: "Outer Hyper-V host, private switch LAB-SW (VLAN 100)"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2022/2025 (nested Hyper-V)"
+    role: "Nested Hyper-V host, 10.0.100.61 on LAB-EXT, 10.0.150.1 on LAB-INT"
+    config: scripts/Set-LabHyperVHostBasics.ps1
+  - name: VM-APP01
+    type: vm
+    image: "Windows Server 2022/2025 generation 2 (differencing disk)"
+    role: "Guest on LAB-INT, 10.0.150.11"
+    config: scripts/New-LabDifferencingVM.ps1
+  - {name: VM-LNX01, type: vm, image: "Ubuntu Server 24.04 LTS generation 2", role: "Linux guest on LAB-INT, 10.0.150.21"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "LABHOST switch, access VLAN 100"}
+links:
+  - {a: "HV01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24", note: "LAB-EXT external switch, MAC spoofing on"}
+  - {a: "VM-APP01:Ethernet", b: "HV01:LAB-INT", subnet: "10.0.150.0/24", note: "internal switch inside HV01"}
+  - {a: "VM-LNX01:Ethernet", b: "HV01:LAB-INT", subnet: "10.0.150.0/24", note: "internal switch inside HV01"}

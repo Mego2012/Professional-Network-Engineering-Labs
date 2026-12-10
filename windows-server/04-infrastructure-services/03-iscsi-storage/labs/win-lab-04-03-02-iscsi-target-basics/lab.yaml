@@ -1,0 +1,44 @@
+id: win-lab-04-03-02-iscsi-target-basics
+title: "iSCSI Fundamentals: Target, Initiator, Disks and Volumes"
+track: windows-server
+module: 04-infrastructure-services/03-iscsi-storage
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "Modern AZ-802: configure and manage iSCSI; configure disks and volumes; NTFS and ReFS (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement server storage - iSCSI target and initiator"
+objectives:
+  - "az-802:5.3.i"
+  - "az-802:5.3.a"
+  - "az-802:5.3.h"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) for DC01, SRV-ISCSI01 and SRV-APP01"
+  - "Hypervisor: Hyper-V (Windows Server or Windows 11 Pro), VMware Workstation Pro or VirtualBox (all free); GNS3 needs a self-built Windows Server QEMU image"
+  - "In-box iSCSI Target Server role service and Microsoft iSCSI Initiator (no extra licence); no nested virtualization needed"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  SRV-ISCSI01 publishes one VHDX LUN to SRV-APP01 over a single storage VLAN; the initiator logs in persistently,
+  creates a ReFS or NTFS volume with a mount point, and the LUN is expanded online.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-ISCSI01
+    type: server
+    image: "Windows Server 2022/2025 + 60 GB data VHDX (E:)"
+    role: "iSCSI Target Server, 10.0.100.50 / 10.0.110.50"
+    config: scripts/New-LabBasicIscsiTarget.ps1
+  - name: SRV-APP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "iSCSI initiator (application server), 10.0.100.73 / 10.0.110.73"
+    config: scripts/Connect-LabBasicIscsiDisk.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "VLANs 100 (management) and 110 (storage)"}
+links:
+  - {a: "DC01:Mgmt", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:Mgmt", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ISCSI01:iSCSI-A", b: "LAB-SW:port3", subnet: "10.0.110.0/24", note: "access VLAN 110"}
+  - {a: "SRV-APP01:Mgmt", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP01:iSCSI-A", b: "LAB-SW:port5", subnet: "10.0.110.0/24", note: "access VLAN 110"}

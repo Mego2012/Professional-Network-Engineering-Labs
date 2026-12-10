@@ -1,0 +1,56 @@
+id: win-lab-03-01-02-dns-split-brain-delegation
+title: Split-Brain DNS with Policies, Child-Zone Delegation and Transfer Security
+track: windows-server
+module: 03-network-services/01-dns-server
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: Windows Server networking - DNS zones, forwarding and DNS policies (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-741 (retired 2021-01-31): Implement advanced DNS solutions (DNS policies, RRL)"
+objectives:
+  - "az-802:4.1.a"
+  - "az-802:4.1.b"
+  - "az-802:4.1.c"
+  - "az-802:4.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Ubuntu Server 24.04 LTS (free) with the bind9-dnsutils package (dig) as the Internet test client"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  Dual-homed edge DNS server SRV-DNS02 answers portal.example.net with internal addresses on its LAN interface and
+  public addresses on its DMZ interface (zone scopes + recursion scopes), hosts the delegated child zone
+  branch.corp.example.com and transfers it only to DC01.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Forest root DC, AD-integrated corp.example.com, delegation + secondary of branch, 10.0.100.10"
+    config: scripts/Set-CorpDnsDelegation.ps1
+  - name: SRV-DNS02
+    type: server
+    image: "Windows Server 2022/2025 (Server Core)"
+    role: "Workgroup edge DNS, Internal 10.0.100.13, DMZ 203.0.113.53"
+    config: scripts/Initialize-EdgeDnsServer.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client, 10.0.100.50"
+    config: scripts/Test-SplitBrainDns.ps1
+  - name: EXT01
+    type: vm
+    image: "Ubuntu Server 24.04 LTS"
+    role: "Simulated Internet client with dig, 203.0.113.50"
+    config: scripts/test-external-view.sh
+  - {name: LAB-INT, type: switch, image: "Hyper-V private virtual switch", role: "Internal LAN 10.0.100.0/24"}
+  - {name: LAB-DMZ, type: switch, image: "Hyper-V private virtual switch", role: "Simulated Internet/DMZ 203.0.113.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-INT:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS02:Internal", b: "LAB-INT:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-INT:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS02:DMZ", b: "LAB-DMZ:port1", subnet: "203.0.113.0/24"}
+  - {a: "EXT01:eth0", b: "LAB-DMZ:port2", subnet: "203.0.113.0/24"}

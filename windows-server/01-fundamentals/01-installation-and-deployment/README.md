@@ -312,9 +312,11 @@ It removes machine-specific information (machine SID, unique IDs, hardware state
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-01-01-server-core-deployment](labs/win-lab-01-01-server-core-deployment/README.md) | Build and baseline a Server Core node and a Desktop Experience management server with PowerShell, install roles, enable remote management and verify licensing |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-01-01-server-core-deployment](labs/win-lab-01-01-server-core-deployment/README.md) | 1 Fundamentals | Build and baseline a Server Core node and a Desktop Experience management server with PowerShell, install roles, enable remote management and verify licensing |
+| [win-lab-01-01-02-golden-image-unattend](labs/win-lab-01-01-02-golden-image-unattend/README.md) | 2 Intermediate | Sysprep a golden VHDX, deploy three Server Core nodes with unattend.xml and SetupComplete.cmd, roll out roles in parallel from a CSV and manage the fleet in WAC |
+| [win-lab-01-01-03-deployment-fault-recovery](labs/win-lab-01-01-03-deployment-fault-recovery/README.md) | 3 Advanced | Multi-fault recovery: un-generalized clone, removed feature payload, WinRM HTTPS certificate, WinRM disabled (PowerShell Direct) and a failed specialize pass |
 
 Next: [Module 01-02 — PowerShell Administration](../02-powershell-administration/README.md).
 

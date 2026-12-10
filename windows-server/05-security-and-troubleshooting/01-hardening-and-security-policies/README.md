@@ -324,9 +324,11 @@ entry not listed. GPP Local Users and Groups with *Update* can add/remove specif
 
 ## Labs
 
-| Lab | Title | Difficulty | Time |
+| Lab | Level | Purpose | Time |
 |---|---|---|---|
-| [win-lab-05-01-baseline-hardening-and-laps](labs/win-lab-05-01-baseline-hardening-and-laps/README.md) | Security baseline, SMB hardening, Windows LAPS and local admin audit | Intermediate | 120 min |
+| [win-lab-05-01-baseline-hardening-and-laps](labs/win-lab-05-01-baseline-hardening-and-laps/README.md) | Fundamentals | Import a security baseline, remove SMBv1/require signing, deploy Windows LAPS and audit local Administrators | 120 min |
+| [win-lab-05-01-02-tier0-silo-and-credential-guard](labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) | Intermediate | Tier 0 isolation: Deny-logon rights, built-in group clean-up, Kerberos armoring, authentication policy silo for admins/DCs/PAW, Credential Guard | 150 min |
+| [win-lab-05-01-03-baseline-drift-and-exploit-protection](labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) | Advanced | OSConfig baseline and exploit protection by GPO, then hunt five injected drifts and remediate with a rollback file | 180 min |
 
 Reusable tooling: [windows-server/scripts](../../scripts/README.md) (for example `Get-AcademyServerHealth.ps1`).
 

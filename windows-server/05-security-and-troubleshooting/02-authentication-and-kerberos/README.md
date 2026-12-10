@@ -319,9 +319,11 @@ Duplicate or misplaced SPNs (`setspn -X -F`, `setspn -Q`): the KDC encrypted the
 
 ## Labs
 
-| Lab | Title | Difficulty | Time |
+| Lab | Level | Purpose | Time |
 |---|---|---|---|
-| [win-lab-05-02-kerberos-spn-and-delegation](labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) | SPNs, klist, RBCD, Protected Users and time-skew troubleshooting | Advanced | 120 min |
+| [win-lab-05-02-kerberos-spn-and-delegation](labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) | Fundamentals | gMSA web site with SPNs, klist, RBCD for the double hop, Protected Users, basic SPN/time faults | 120 min |
+| [win-lab-05-02-02-password-policy-and-ntlm-restriction](labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) | Intermediate | Fine-grained password policies, account security options, NTLM audit then deny on a server, AES-only Kerberos | 150 min |
+| [win-lab-05-02-03-authentication-failure-hunt](labs/win-lab-05-02-03-authentication-failure-hunt/README.md) | Advanced | Layered incident: misplaced SPN, clock skew, encryption-type mismatch, non-delegable user and broken secure channel | 180 min |
 
 Related: [Module 02-04 FSMO and replication](../../02-active-directory/04-fsmo-and-replication/README.md) (PDC emulator time role).
 
