@@ -1,0 +1,315 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.b
+questions:
+  - id: ccna-200-301-v1.1-1.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "How does a Layer 2 switch learn which port leads to a given MAC address?"
+    choices:
+      - {id: A, text: "It records the source MAC address of each received frame together with the ingress port", explanation: "Correct. Switches learn by examining source MAC addresses as frames arrive."}
+      - {id: B, text: "It records the destination MAC address of each received frame", explanation: "Incorrect. The destination tells the switch where to send the frame, not where that address lives."}
+      - {id: C, text: "It sends ARP requests for every MAC address", explanation: "Incorrect. ARP resolves IP addresses to MACs; a Layer 2 switch does not need it to forward frames."}
+      - {id: D, text: "It receives the table from the default gateway", explanation: "Incorrect. Each switch builds its own MAC address table."}
+    answer: [A]
+    explanation: "Transparent bridging: for every incoming frame the switch adds or refreshes an entry mapping the source MAC (and VLAN) to the ingress port. Destination lookups then use that table; unknown destinations are flooded."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "A Layer 2 switch receives a unicast frame whose destination MAC address is not in its MAC address table. What does it do?"
+    choices:
+      - {id: A, text: "Floods the frame out all ports in the same VLAN except the ingress port", explanation: "Correct. Unknown unicast frames are flooded within the VLAN."}
+      - {id: B, text: "Drops the frame", explanation: "Incorrect. Dropping would break communication with hosts that have not yet transmitted."}
+      - {id: C, text: "Sends the frame to its default gateway", explanation: "Incorrect. A Layer 2 switch has no forwarding concept of a default gateway for frames."}
+      - {id: D, text: "Floods the frame out all ports in all VLANs", explanation: "Incorrect. Flooding is limited to the frame's VLAN (broadcast domain)."}
+    answer: [A]
+    explanation: "Switches forward known unicast frames out a single port, filter frames destined to the same port they arrived on, and flood unknown unicast, broadcast and (by default) multicast frames to all other ports in the VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0003
+    difficulty: medium
+    type: single
+    question: "What is the key functional difference between a Layer 2 switch and a Layer 3 (multilayer) switch?"
+    choices:
+      - {id: A, text: "A Layer 3 switch can also route packets between VLANs/subnets using IP addresses", explanation: "Correct. A multilayer switch combines Layer 2 switching with hardware-based IP routing."}
+      - {id: B, text: "A Layer 3 switch does not maintain a MAC address table", explanation: "Incorrect. It still switches frames within each VLAN using a MAC address table."}
+      - {id: C, text: "A Layer 2 switch cannot support VLANs", explanation: "Incorrect. VLANs are a Layer 2 feature supported by managed Layer 2 switches."}
+      - {id: D, text: "A Layer 3 switch forwards every frame out every port", explanation: "Incorrect. That describes a hub."}
+    answer: [A]
+    explanation: "Both switch types forward frames within a VLAN by MAC address. A Layer 3 switch additionally has routed interfaces (SVIs or routed ports) and a routing table, so it can forward traffic between VLANs without an external router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0004
+    difficulty: medium
+    type: config-task
+    question: "On a Catalyst Layer 3 switch, VLAN 10 (192.168.10.0/24) and VLAN 20 (192.168.20.0/24) already exist with active access ports. Enable inter-VLAN routing using SVIs with the first usable address in each subnet as the gateway, and verify."
+    model_answer: |
+      configure terminal
+      ip routing
+      interface Vlan10
+       ip address 192.168.10.1 255.255.255.0
+       no shutdown
+      interface Vlan20
+       ip address 192.168.20.1 255.255.255.0
+       no shutdown
+      end
+      show ip interface brief | include Vlan
+      show ip route connected
+    explanation: "'ip routing' enables IPv4 routing on the switch (it is not on by default on Catalyst access switches). Each SVI (interface VlanX) becomes the default gateway for its VLAN. Both SVIs should be up/up and appear as connected routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0005
+    difficulty: medium
+    type: cli-output
+    question: "On a Layer 3 switch, hosts in VLAN 30 cannot reach their gateway. Based on the exhibit, what is the most likely reason the Vlan30 SVI is down?"
+    exhibit: |
+      SW1# show ip interface brief | include Vlan
+      Vlan1                  unassigned      YES unset  administratively down down
+      Vlan10                 10.1.10.1       YES manual up                    up
+      Vlan30                 10.1.30.1       YES manual up                    down
+      SW1# show vlan brief | include 30
+      SW1#
+    choices:
+      - {id: A, text: "VLAN 30 does not exist in the VLAN database", explanation: "Correct. 'show vlan brief' returns nothing for VLAN 30; an SVI stays line-protocol down until its VLAN exists and has an active port (or trunk) forwarding in it."}
+      - {id: B, text: "The SVI is administratively shut down", explanation: "Incorrect. The status column reads 'up', so the SVI is not shut down."}
+      - {id: C, text: "ip routing is disabled", explanation: "Incorrect. Disabling routing does not bring an SVI's line protocol down."}
+      - {id: D, text: "The IP address 10.1.30.1 is invalid", explanation: "Incorrect. The address is valid, and an addressing error would not cause up/down."}
+    answer: [A]
+    explanation: "An SVI is up/up only when it is not shut down, its VLAN exists, and at least one access or trunk port carrying that VLAN is up and in STP forwarding state. Creating VLAN 30 and assigning active ports to it will bring Vlan30 up."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: each access port on a Layer 2 switch is its own collision domain."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Switch ports separate collision domains; with full duplex there are no collisions at all."}
+      - {id: B, text: "False", explanation: "Incorrect. That would describe a hub, where every port shares one collision domain."}
+    answer: [A]
+    explanation: "A switch buffers and forwards frames per port, so devices on different ports never collide with each other. All ports in the same VLAN, however, still share one broadcast domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0007
+    difficulty: medium
+    type: multiple
+    question: "A Layer 2 access switch needs to be managed remotely through SSH from another subnet. Which TWO settings are required? (Choose two.)"
+    choices:
+      - {id: A, text: "An IP address on an SVI in the management VLAN", explanation: "Correct. A Layer 2 switch is reached through an SVI address."}
+      - {id: B, text: "The 'ip default-gateway' command pointing to the management VLAN's router", explanation: "Correct. Without routing enabled, the switch needs a default gateway to reply to remote subnets."}
+      - {id: C, text: "The 'ip routing' command", explanation: "Incorrect. A pure Layer 2 switch does not need routing enabled to be managed; it uses ip default-gateway."}
+      - {id: D, text: "An IP address on every access port", explanation: "Incorrect. Layer 2 access ports do not take IP addresses."}
+    answer: [A, B]
+    explanation: "Layer 2 switches act like a host for management: they need an SVI address and a default gateway (ip default-gateway) to reach other subnets. If 'ip routing' were enabled, the switch would use its routing table instead and need a default route."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which command converts a Catalyst Layer 3 switch port into a routed port so it can take an IP address directly?"
+    choices:
+      - {id: A, text: "no switchport", explanation: "Correct. It removes Layer 2 behaviour from the physical interface, making it a routed port."}
+      - {id: B, text: "switchport mode access", explanation: "Incorrect. That keeps the port at Layer 2 as an access port."}
+      - {id: C, text: "switchport mode trunk", explanation: "Incorrect. That makes the port a Layer 2 trunk."}
+      - {id: D, text: "encapsulation dot1q 10", explanation: "Incorrect. That is a subinterface command on routers, not the way to make a switch port routed."}
+    answer: [A]
+    explanation: "On multilayer switches, 'no switchport' turns a physical interface into a routed port, which behaves like a router interface: it has an IP address, belongs to no VLAN and does not run STP. It is commonly used on uplinks in routed designs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0009
+    difficulty: hard
+    type: troubleshooting
+    question: "A Catalyst switch has SVIs Vlan10 (10.10.10.1/24) and Vlan20 (10.10.20.1/24), both up/up. Hosts use these SVIs as gateways and can ping their own gateway, but hosts in VLAN 10 cannot reach VLAN 20. 'show ip route' returns 'IP routing not enabled'. What fixes the problem?"
+    choices:
+      - {id: A, text: "Enter the global command 'ip routing'", explanation: "Correct. Without it the switch does not route between its SVIs."}
+      - {id: B, text: "Configure 'no switchport' on the SVIs", explanation: "Incorrect. SVIs are already Layer 3 interfaces; 'no switchport' applies to physical ports."}
+      - {id: C, text: "Configure a trunk between VLAN 10 and VLAN 20 access ports", explanation: "Incorrect. Trunks carry VLANs between switches; they do not route between them."}
+      - {id: D, text: "Change the hosts' gateways to the same address", explanation: "Incorrect. Each subnet needs a gateway in that subnet."}
+    answer: [A]
+    explanation: "With routing disabled, the switch treats each SVI like a host interface: local hosts can reach it, but it does not forward packets between subnets. 'ip routing' activates IPv4 routing and installs the connected routes for both SVIs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0010
+    difficulty: medium
+    type: scenario
+    question: "A campus has 30 VLANs and needs high-throughput routing between them at the distribution layer, with many 10 Gbps ports. Which device is the best fit?"
+    choices:
+      - {id: A, text: "A pair of multilayer (Layer 3) switches", explanation: "Correct. They route between many VLANs in hardware at wire speed with high port density."}
+      - {id: B, text: "A single branch router using router-on-a-stick", explanation: "Incorrect. One trunk link to a router becomes a bottleneck and a single point of failure for all inter-VLAN traffic."}
+      - {id: C, text: "Unmanaged Layer 2 switches", explanation: "Incorrect. They cannot route and do not support VLANs."}
+      - {id: D, text: "A hub", explanation: "Incorrect. Hubs are legacy Layer 1 devices with a single shared collision domain."}
+    answer: [A]
+    explanation: "Layer 3 switches perform inter-VLAN routing in ASIC hardware, offer high port density and redundancy features, and are the usual choice for distribution and collapsed-core layers. Router-on-a-stick suits small sites with modest inter-VLAN traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0011
+    difficulty: easy
+    type: single
+    question: "Which switch command displays the MAC addresses the switch has learned and the ports they are associated with?"
+    choices:
+      - {id: A, text: "show mac address-table", explanation: "Correct. It lists VLAN, MAC address, type (dynamic/static) and port."}
+      - {id: B, text: "show ip route", explanation: "Incorrect. It shows the IP routing table."}
+      - {id: C, text: "show vlan brief", explanation: "Incorrect. It shows VLANs and their access port members, not MAC addresses."}
+      - {id: D, text: "show interfaces trunk", explanation: "Incorrect. It shows trunk ports and allowed VLANs."}
+    answer: [A]
+    explanation: "'show mac address-table' (optionally with 'dynamic', 'address' or 'interface' filters) is the main tool for verifying Layer 2 forwarding decisions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0012
+    difficulty: hard
+    type: cli-output
+    question: "Host A (MAC 0011.2233.4401) on Gi1/0/1 sends a frame to host B (MAC 0011.2233.4402). Based on the exhibit, how does SW1 handle the frame?"
+    exhibit: |
+      SW1# show mac address-table dynamic vlan 10
+                Mac Address Table
+      -------------------------------------------
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+        10    0011.2233.4401    DYNAMIC     Gi1/0/1
+        10    0011.2233.4403    DYNAMIC     Gi1/0/3
+      Total Mac Addresses for this criterion: 2
+    choices:
+      - {id: A, text: "Floods it out all VLAN 10 ports except Gi1/0/1", explanation: "Correct. 0011.2233.4402 is not in the table, so the frame is an unknown unicast and is flooded within VLAN 10."}
+      - {id: B, text: "Forwards it only out Gi1/0/3", explanation: "Incorrect. Gi1/0/3 is associated with a different MAC address (4403)."}
+      - {id: C, text: "Drops it because the destination is unknown", explanation: "Incorrect. Switches flood unknown unicast rather than drop it."}
+      - {id: D, text: "Floods it out all ports in all VLANs", explanation: "Incorrect. Flooding stays within VLAN 10."}
+    answer: [A]
+    explanation: "The switch refreshes the entry for the source 4401 on Gi1/0/1, looks up destination 4402, finds no entry and floods within VLAN 10 (but not back out the ingress port). When host B replies, the switch learns its port and later frames are forwarded directly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about broadcast domains on a Layer 2 switch are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Each VLAN is a separate broadcast domain", explanation: "Correct. Broadcasts are flooded only within the VLAN they belong to."}
+      - {id: B, text: "A switch with all ports in VLAN 1 forms a single broadcast domain", explanation: "Correct. Without additional VLANs, every port receives every broadcast."}
+      - {id: C, text: "Each switch port is its own broadcast domain", explanation: "Incorrect. Each port is its own collision domain, not broadcast domain."}
+      - {id: D, text: "A Layer 2 switch forwards broadcasts between VLANs", explanation: "Incorrect. Moving traffic between VLANs requires routing."}
+    answer: [A, B]
+    explanation: "Switches split collision domains per port but forward broadcasts throughout a VLAN. Creating VLANs splits broadcast domains; connecting them requires a router or Layer 3 switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: a Layer 2 switch modifies the source MAC address of frames it forwards so that the frames appear to come from the switch."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Rewriting source MAC addresses is what a router does when it forwards packets."}
+      - {id: B, text: "False", explanation: "Correct. A switch forwards frames transparently with the original source and destination MAC addresses."}
+    answer: [B]
+    explanation: "Layer 2 switching is transparent: frame addresses are unchanged (a VLAN tag may be added or removed on trunks). Only Layer 3 forwarding, as done by routers or the routing function of a Layer 3 switch, rewrites the MAC header."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0015
+    difficulty: hard
+    type: scenario
+    question: "Host 10.1.10.50 in VLAN 10 sends a packet to 10.1.20.60 in VLAN 20. Both hosts connect to the same Layer 3 switch, which routes with SVIs. Which statement describes the frame delivered to 10.1.20.60?"
+    choices:
+      - {id: A, text: "Source MAC is the Vlan20 SVI MAC and destination MAC is the 10.1.20.60 host MAC", explanation: "Correct. The switch routes the packet and builds a new frame in VLAN 20 from its own SVI."}
+      - {id: B, text: "Source MAC is the 10.1.10.50 host MAC and destination MAC is the 10.1.20.60 host MAC", explanation: "Incorrect. That would be Layer 2 switching, which cannot cross VLANs."}
+      - {id: C, text: "Source MAC is the 10.1.10.50 host MAC and destination MAC is the Vlan10 SVI MAC", explanation: "Incorrect. That describes the frame the sender transmits toward its gateway, before routing."}
+      - {id: D, text: "Both MAC addresses are broadcast addresses", explanation: "Incorrect. Routed unicast traffic uses unicast MAC addresses."}
+    answer: [A]
+    explanation: "The sender frames the packet to its gateway (Vlan10 SVI MAC). The switch routes it, then re-encapsulates for VLAN 20 using its SVI MAC as source and the destination host MAC (learned through ARP) as destination. IP addresses are unchanged."
+    references: ["https://www.rfc-editor.org/rfc/rfc826", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0016
+    difficulty: easy
+    type: single
+    question: "Which statement about frame forwarding on a modern Ethernet switch is true?"
+    choices:
+      - {id: A, text: "Forwarding decisions are made in specialized hardware (ASICs) for high performance", explanation: "Correct. Switches perform MAC lookups and forwarding in hardware at wire speed."}
+      - {id: B, text: "Every frame is processed in software by the CPU", explanation: "Incorrect. CPU processing is used mainly for control and management traffic, not normal data frames."}
+      - {id: C, text: "Switches can forward only one frame at a time across all ports", explanation: "Incorrect. Switches forward many frames simultaneously between different port pairs."}
+      - {id: D, text: "Switches require IP addresses on every port to forward frames", explanation: "Incorrect. Layer 2 forwarding uses MAC addresses only."}
+    answer: [A]
+    explanation: "Switch ASICs and memory such as CAM/TCAM let the switch forward frames at line rate on all ports simultaneously. The CPU handles control plane tasks such as STP, CDP and management."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0017
+    difficulty: medium
+    type: single
+    question: "A switch's MAC address table has an entry for 0050.56aa.0001 on Gi1/0/5. A frame arrives on Gi1/0/5 with destination 0050.56aa.0001. What does the switch do?"
+    choices:
+      - {id: A, text: "Filters (discards) the frame because the destination is on the same port it arrived on", explanation: "Correct. Sending it back out the ingress port is unnecessary; the destination already received it on that segment."}
+      - {id: B, text: "Forwards it back out Gi1/0/5", explanation: "Incorrect. Switches never send a frame back out the port it arrived on."}
+      - {id: C, text: "Floods it to all ports", explanation: "Incorrect. The destination is known, so no flooding occurs."}
+      - {id: D, text: "Sends it to the CPU for routing", explanation: "Incorrect. Nothing about the frame requires routing."}
+    answer: [A]
+    explanation: "The three switching actions are forward (known destination on another port), flood (unknown, broadcast or multicast), and filter (destination on the ingress port). The filtering case occurs, for example, when a hub or unmanaged switch hangs off the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which THREE conditions must be met for an SVI on a Catalyst switch to be up/up? (Choose three.)"
+    choices:
+      - {id: A, text: "The VLAN exists in the switch's VLAN database", explanation: "Correct. An SVI for a nonexistent VLAN cannot come up."}
+      - {id: B, text: "At least one port carrying the VLAN is up and in STP forwarding state", explanation: "Correct. An access or trunk port in that VLAN must be active and forwarding."}
+      - {id: C, text: "The SVI is not administratively shut down", explanation: "Correct. 'shutdown' on the SVI keeps it administratively down."}
+      - {id: D, text: "'ip routing' is enabled", explanation: "Incorrect. SVIs come up on Layer 2 switches without routing; routing only controls forwarding between them."}
+      - {id: E, text: "The SVI is a member of a port channel", explanation: "Incorrect. SVIs are logical VLAN interfaces and are not bundled into port channels."}
+    answer: [A, B, C]
+    explanation: "SVI line protocol reflects whether the VLAN is actually usable: the VLAN must exist, have an active forwarding port (access or allowed on a trunk), and the SVI must be 'no shutdown'. Routing state is independent of SVI status."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0019
+    difficulty: medium
+    type: single
+    question: "What happens to a dynamically learned MAC address entry on a Catalyst switch if no frames are received from that address for longer than the aging time (300 seconds by default)?"
+    choices:
+      - {id: A, text: "The entry is removed from the MAC address table", explanation: "Correct. Aging removes stale entries so the table reflects current hosts."}
+      - {id: B, text: "The entry becomes static", explanation: "Incorrect. Static entries are only created by configuration or certain features."}
+      - {id: C, text: "The port is error-disabled", explanation: "Incorrect. Aging does not affect port state."}
+      - {id: D, text: "The switch sends an ARP request to refresh the entry", explanation: "Incorrect. Layer 2 switches do not ARP to maintain MAC entries."}
+    answer: [A]
+    explanation: "Dynamic entries are refreshed each time the switch sees the source address. If the aging timer (default 300 s) expires, the entry is removed; frames to that MAC are then flooded until the host transmits again."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: "A Layer 2 switch SW2 has Vlan99 192.168.99.10/24 up/up. Admins on 192.168.99.0/24 can SSH to it, but admins on 10.0.50.0/24 cannot, although the router 192.168.99.1 routes between the subnets correctly. What is the most likely missing configuration on SW2?"
+    choices:
+      - {id: A, text: "ip default-gateway 192.168.99.1", explanation: "Correct. Without a default gateway, SW2 cannot send replies to remote subnets."}
+      - {id: B, text: "ip routing", explanation: "Incorrect. Enabling routing on SW2 is not needed for management, and without a route it would still fail."}
+      - {id: C, text: "no switchport on Vlan99", explanation: "Incorrect. 'no switchport' is not valid on an SVI."}
+      - {id: D, text: "switchport mode trunk on all access ports", explanation: "Incorrect. Trunking has no bearing on the switch's own return path."}
+    answer: [A]
+    explanation: "Local admins work because the switch can ARP for them directly. For remote admins, a Layer 2 switch (routing disabled) needs 'ip default-gateway' to know where to send traffic destined off its management subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.b-q0021
+    difficulty: easy
+    type: single
+    question: "Which statement best describes how a Layer 2 switch handles a broadcast frame received on an access port in VLAN 5?"
+    choices:
+      - {id: A, text: "It forwards the frame out all other ports that carry VLAN 5, including trunks", explanation: "Correct. Broadcasts are flooded throughout the VLAN, including across trunks that allow that VLAN."}
+      - {id: B, text: "It forwards the frame only to the default gateway port", explanation: "Incorrect. Switches do not single out a gateway port for broadcasts."}
+      - {id: C, text: "It drops the frame", explanation: "Incorrect. Broadcasts such as ARP requests must reach all hosts in the VLAN."}
+      - {id: D, text: "It forwards the frame out every port regardless of VLAN", explanation: "Incorrect. VLANs contain broadcasts."}
+    answer: [A]
+    explanation: "Broadcast frames (destination FFFF.FFFF.FFFF) are flooded to every port in the same VLAN, except the one they arrived on. Trunks that allow VLAN 5 carry the broadcast to neighbouring switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

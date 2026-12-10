@@ -1,0 +1,307 @@
+certification: ccna-200-301-v1.1
+topic: "4.3"
+questions:
+  - id: ccna-200-301-v1.1-4.3-q0001
+    difficulty: easy
+    type: single
+    question: "What is the correct order of the four messages a DHCPv4 client exchanges with a server to obtain its first lease?"
+    choices:
+      - {id: A, text: "Offer, Discover, Acknowledgment, Request", explanation: "Incorrect. The client starts the exchange."}
+      - {id: B, text: "Request, Offer, Discover, Acknowledgment", explanation: "Incorrect. The client must first discover servers."}
+      - {id: C, text: "Discover, Offer, Request, Acknowledgment", explanation: "Correct. This is the DORA sequence."}
+      - {id: D, text: "Discover, Request, Offer, Acknowledgment", explanation: "Incorrect. The server offers before the client requests."}
+    answer: [C]
+    explanation: "DORA: the client broadcasts DHCPDISCOVER, servers reply with DHCPOFFER, the client broadcasts DHCPREQUEST for the chosen offer, and the selected server confirms with DHCPACK."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0002
+    difficulty: easy
+    type: single
+    question: "Which UDP ports are used by DHCPv4 servers and clients?"
+    choices:
+      - {id: A, text: "Server port 69, client port 69", explanation: "Incorrect. Port 69 is TFTP."}
+      - {id: B, text: "Server port 53, client port 53", explanation: "Incorrect. Port 53 is DNS."}
+      - {id: C, text: "Server port 67, client port 68", explanation: "Correct. These are the BOOTP/DHCP ports."}
+      - {id: D, text: "Server port 68, client port 67", explanation: "Incorrect. The ports are reversed."}
+    answer: [C]
+    explanation: "DHCP inherited its ports from BOOTP: servers listen on UDP 67 and clients on UDP 68."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0003
+    difficulty: easy
+    type: single
+    question: "What is the primary role of DNS in an enterprise network?"
+    choices:
+      - {id: A, text: "Translate private addresses to public addresses", explanation: "Incorrect. That is NAT."}
+      - {id: B, text: "Resolve names such as intranet.example.com to IP addresses (and the reverse)", explanation: "Correct. DNS is the distributed naming system."}
+      - {id: C, text: "Assign IP addresses to hosts automatically", explanation: "Incorrect. That is the role of DHCP or SLAAC."}
+      - {id: D, text: "Resolve IPv4 addresses to MAC addresses", explanation: "Incorrect. That is ARP."}
+    answer: [B]
+    explanation: "DNS (RFC 1034/1035) maps names to resource records such as A and AAAA addresses, so users and applications can use names instead of numbers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0004
+    difficulty: easy
+    type: single
+    question: "Which DNS resource record type maps a hostname to an IPv6 address?"
+    choices:
+      - {id: A, text: "A", explanation: "Incorrect. A records hold IPv4 addresses."}
+      - {id: B, text: "MX", explanation: "Incorrect. MX records identify mail exchangers for a domain."}
+      - {id: C, text: "PTR", explanation: "Incorrect. PTR records map an address back to a name (reverse lookup)."}
+      - {id: D, text: "AAAA", explanation: "Correct. The 'quad A' record holds a 128-bit IPv6 address."}
+    answer: [D]
+    explanation: "A = IPv4 address, AAAA = IPv6 address, CNAME = alias, MX = mail exchanger, PTR = reverse mapping, NS = name server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which THREE parameters are commonly delivered to a Windows client by a DHCPv4 server in addition to the IP address and mask? (Choose three.)"
+    choices:
+      - {id: A, text: "The OSPF router ID", explanation: "Incorrect. Routing protocol parameters are not delivered to hosts by DHCP."}
+      - {id: B, text: "The client's MAC address", explanation: "Incorrect. The client already knows its MAC address; the server learns it from the client."}
+      - {id: C, text: "Domain name (option 15)", explanation: "Correct. Supplies the DNS suffix used for unqualified names."}
+      - {id: D, text: "The switchport VLAN ID", explanation: "Incorrect. VLAN membership is configured on the switch, not by DHCP."}
+      - {id: E, text: "DNS server addresses (option 6)", explanation: "Correct. The domain name server option tells the client where to send DNS queries."}
+      - {id: F, text: "Default gateway (option 3)", explanation: "Correct. The router option provides the default gateway."}
+    answer: [C, E, F]
+    explanation: "DHCP options (RFC 2132) carry configuration beyond the address: option 3 router, option 6 DNS servers, option 15 domain name and option 51 lease time are among the most common."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0006
+    difficulty: medium
+    type: single
+    question: "Why does a DHCPv4 client broadcast its DHCPREQUEST instead of sending it unicast to the server that made the offer?"
+    choices:
+      - {id: A, text: "Because DHCP never uses unicast", explanation: "Incorrect. Renewals are sent unicast to the server."}
+      - {id: B, text: "Because the client does not know the server's IP address yet", explanation: "Incorrect. The offer contains the server identifier, so the client knows it."}
+      - {id: C, text: "So that all servers that made offers learn which offer was accepted and can release the addresses they offered", explanation: "Correct. The request carries the server identifier of the chosen server."}
+      - {id: D, text: "To check whether another host already uses the address", explanation: "Incorrect. Duplicate address checks use ARP (or ping by the server), not the DHCPREQUEST."}
+    answer: [C]
+    explanation: "In the initial exchange, the client may receive several offers. Broadcasting the DHCPREQUEST with the selected server identifier informs every server of the decision."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0007
+    difficulty: medium
+    type: single
+    question: "A Windows host shows an address of 169.254.37.12/16 and cannot reach anything outside its own segment. What does this most likely indicate?"
+    choices:
+      - {id: A, text: "DNS resolution has failed.", explanation: "Incorrect. DNS failure does not change the host's IP address."}
+      - {id: B, text: "The DHCP server is handing out the wrong scope.", explanation: "Incorrect. A server would not normally assign link-local addresses."}
+      - {id: C, text: "The host did not receive a reply from any DHCP server and self-assigned an APIPA link-local address.", explanation: "Correct. 169.254.0.0/16 is used when DHCP fails."}
+      - {id: D, text: "The host received a valid address from a DHCP relay agent.", explanation: "Incorrect. A relayed lease would be from the configured scope."}
+    answer: [C]
+    explanation: "IPv4 link-local addressing (RFC 3927) gives a host a 169.254.0.0/16 address when DHCP fails. Check the DHCP server, relay configuration (ip helper-address), VLAN and trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3927"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0008
+    difficulty: medium
+    type: calculation
+    question: "A client received a DHCP lease of 8 hours at 08:00. Assuming default timers, at what time does it first try to renew the lease by unicasting to its server?"
+    choices:
+      - {id: A, text: "08:30", explanation: "Incorrect. There is no renewal attempt after 30 minutes by default."}
+      - {id: B, text: "12:00", explanation: "Correct. T1 is 50% of the lease time: 8 h x 0.5 = 4 h after 08:00."}
+      - {id: C, text: "16:00", explanation: "Incorrect. That is when the lease expires."}
+      - {id: D, text: "15:00", explanation: "Incorrect. That is T2 (87.5%), when the client starts rebinding with broadcasts."}
+    answer: [B]
+    explanation: "By default T1 = 0.5 x lease and T2 = 0.875 x lease. At T1 the client unicasts a DHCPREQUEST to its server; if that fails, at T2 it broadcasts to any server; at lease expiry it must stop using the address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0009
+    difficulty: medium
+    type: single
+    question: "Which DNS transport behavior is correct?"
+    choices:
+      - {id: A, text: "DNS uses only TCP 53", explanation: "Incorrect. UDP is the default transport for typical queries."}
+      - {id: B, text: "Most queries use UDP 53, while zone transfers and responses too large for UDP use TCP 53", explanation: "Correct. DNS supports both transports on port 53."}
+      - {id: C, text: "DNS uses UDP 53 only and can never use TCP", explanation: "Incorrect. TCP is used for zone transfers and truncated responses."}
+      - {id: D, text: "DNS uses UDP 67", explanation: "Incorrect. UDP 67 is DHCP."}
+    answer: [B]
+    explanation: "Standard queries are short and use UDP 53. If a response is truncated, or for zone transfers (AXFR/IXFR), TCP 53 is used. Firewalls must allow both for authoritative servers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc7766"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0010
+    difficulty: medium
+    type: cli-output
+    question: "An engineer mistypes a command on a router and sees the exhibit output, with a delay of several seconds. Which command prevents this behavior?"
+    exhibit: |
+      R1# shwo ip route
+      Translating "shwo"...domain server (255.255.255.255)
+      % Unknown command or computer name, or unable to find computer address
+    choices:
+      - {id: A, text: "no ip domain-lookup", explanation: "Correct. It stops the router from treating unknown words as hostnames to resolve."}
+      - {id: B, text: "no service dhcp", explanation: "Incorrect. This disables the DHCP server and relay features, not DNS lookups."}
+      - {id: C, text: "ip domain-name example.com", explanation: "Incorrect. A domain name does not stop lookups of mistyped commands."}
+      - {id: D, text: "no ip name-server", explanation: "Incorrect. No name server is configured; the router is using the broadcast address."}
+    answer: [A]
+    explanation: "IOS interprets an unknown single word at the EXEC prompt as a hostname for Telnet and tries to resolve it. With no name server configured, it broadcasts to 255.255.255.255 and waits. 'no ip domain-lookup' disables this (at the cost of name resolution on the device)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: a DHCPv4 server must be located on the same subnet as its clients, otherwise the clients can never obtain a lease."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. DHCP broadcasts do not cross routers, but a relay agent solves this."}
+      - {id: B, text: "False", explanation: "Correct. A relay agent (ip helper-address) forwards client broadcasts as unicast to a remote server."}
+    answer: [B]
+    explanation: "Routers do not forward the client's limited broadcasts. A DHCP relay agent on the client's gateway forwards them to a centralized server and inserts its own interface address (giaddr) so the server can select the correct scope."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0012
+    difficulty: medium
+    type: multiple
+    question: "A user can reach www.example.com by IP address but not by name. Which TWO actions are most useful for narrowing down the problem from the user's Windows PC? (Choose two.)"
+    choices:
+      - {id: A, text: "Run 'ipconfig /all' to check which DNS servers the PC received", explanation: "Correct. Wrong or missing DNS servers are a common cause."}
+      - {id: B, text: "Change the default gateway to the DNS server address", explanation: "Incorrect. The DNS server does not need to be the gateway."}
+      - {id: C, text: "Run 'nslookup www.example.com' to test resolution against the configured DNS server", explanation: "Correct. It shows whether the server answers and with which records."}
+      - {id: D, text: "Run 'ipconfig /release' and leave the PC without an address", explanation: "Incorrect. This breaks connectivity entirely."}
+      - {id: E, text: "Run 'arp -d' to clear the ARP cache", explanation: "Incorrect. ARP is not involved in name resolution."}
+    answer: [A, C]
+    explanation: "Reaching hosts by IP but not by name isolates the problem to name resolution. Verify DNS server settings, then test queries directly. 'ipconfig /flushdns' can also clear stale cached entries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0013
+    difficulty: hard
+    type: scenario
+    question: "A DHCPv4 server is about to offer 192.168.30.25. By default, what does a Cisco IOS DHCP server do before offering an address to reduce the chance of a duplicate address?"
+    choices:
+      - {id: A, text: "It asks the client to send a gratuitous ARP before the offer", explanation: "Incorrect. The client can check with ARP after it receives the address, not before the offer."}
+      - {id: B, text: "It does nothing; conflicts can only be detected by clients", explanation: "Incorrect. IOS performs ping-based conflict detection by default."}
+      - {id: C, text: "It sends ICMP echo requests (ping) to the address and does not offer it if a reply is received", explanation: "Correct. Conflicting addresses are logged and visible with 'show ip dhcp conflict'."}
+      - {id: D, text: "It sends a DNS query for the address", explanation: "Incorrect. DNS does not detect address conflicts."}
+    answer: [C]
+    explanation: "Cisco IOS DHCP servers ping a candidate address (two packets by default) before offering it. A reply marks the address as a conflict and it is skipped until the conflict is cleared."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0014
+    difficulty: medium
+    type: single
+    question: "Which DNS record type is used for a reverse lookup, returning the name associated with 203.0.113.10?"
+    choices:
+      - {id: A, text: "PTR", explanation: "Correct. Reverse lookups query PTR records in the in-addr.arpa (IPv4) or ip6.arpa (IPv6) domain."}
+      - {id: B, text: "SOA", explanation: "Incorrect. The SOA record holds zone authority parameters."}
+      - {id: C, text: "NS", explanation: "Incorrect. NS records identify authoritative name servers for a zone."}
+      - {id: D, text: "CNAME", explanation: "Incorrect. A CNAME is an alias for another name."}
+    answer: [A]
+    explanation: "Reverse DNS queries 10.113.0.203.in-addr.arpa for a PTR record. Reverse lookups are useful in logs and troubleshooting tools such as traceroute."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0015
+    difficulty: hard
+    type: single
+    question: "A client sends a recursive query for files.example.com to its configured local resolver, which has nothing in its cache. What does the resolver typically do?"
+    choices:
+      - {id: A, text: "It forwards the query to the DHCP server", explanation: "Incorrect. DHCP servers only tell clients which resolvers to use."}
+      - {id: B, text: "It queries the DNS hierarchy iteratively (root, then the .com servers, then the example.com authoritative servers) and returns the final answer to the client", explanation: "Correct. The resolver does the work and caches the result for the record's TTL."}
+      - {id: C, text: "It broadcasts the query on the local subnet", explanation: "Incorrect. DNS does not use broadcasts."}
+      - {id: D, text: "It returns a referral to the root servers so that the client continues on its own", explanation: "Incorrect. That is iterative behavior, not what a recursive resolver returns to a stub client."}
+    answer: [B]
+    explanation: "Stub resolvers on hosts send recursive queries. The recursive resolver follows referrals from root to TLD to authoritative servers and caches answers for their TTL, which reduces later lookup time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: DNS resolvers cache answers, and the TTL value in a resource record controls how long a record may be cached."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The TTL is set by the zone owner for each record."}
+      - {id: B, text: "False", explanation: "Incorrect. Caching is fundamental to DNS scalability and is controlled by TTLs."}
+    answer: [A]
+    explanation: "Long TTLs reduce query load but slow down changes; before a planned readdressing, administrators often lower TTLs in advance. 'ipconfig /flushdns' clears the Windows client cache."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0017
+    difficulty: easy
+    type: single
+    question: "Which Windows command releases and requests a new DHCP lease, showing whether the DHCP server is reachable?"
+    choices:
+      - {id: A, text: "ipconfig /flushdns", explanation: "Incorrect. This only clears the DNS resolver cache."}
+      - {id: B, text: "ipconfig /release followed by ipconfig /renew", explanation: "Correct. This makes the client go through the DHCP exchange again."}
+      - {id: C, text: "nslookup", explanation: "Incorrect. nslookup tests DNS, not DHCP."}
+      - {id: D, text: "tracert", explanation: "Incorrect. tracert shows the routed path to a destination."}
+    answer: [B]
+    explanation: "Releasing and renewing forces new DHCP messages. If the renew fails and the host falls back to 169.254.x.x, the DHCP server or relay path is not working."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0018
+    difficulty: hard
+    type: multiple
+    question: "IPv6 hosts on VLAN 20 obtain their addresses through SLAAC. Which TWO statements about DNS server information for these hosts are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Router Advertisements can carry DNS server information in the RDNSS option", explanation: "Correct. RFC 8106 defines RDNSS and DNSSL options."}
+      - {id: B, text: "SLAAC automatically uses the default gateway as the DNS server", explanation: "Incorrect. There is no such rule."}
+      - {id: C, text: "IPv6 hosts do not need DNS because addresses are derived from MAC addresses", explanation: "Incorrect. Users still need names; DNS is just as essential."}
+      - {id: D, text: "A stateless DHCPv6 server can provide DNS server addresses while the address itself still comes from SLAAC", explanation: "Correct. The router sets the O (other configuration) flag in RAs."}
+      - {id: E, text: "DHCPv4 option 6 is used by IPv6 hosts", explanation: "Incorrect. DHCPv4 options do not configure IPv6 DNS servers."}
+    answer: [A, D]
+    explanation: "SLAAC alone gives an address and gateway. DNS servers come from stateless DHCPv6 (RA O flag set) or from the RDNSS option in RAs, depending on what hosts support."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8106", "https://www.rfc-editor.org/rfc/rfc8415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0019
+    difficulty: medium
+    type: single
+    question: "Which statement describes how a DHCP server chooses the address scope (pool) for a request that arrives through a relay agent?"
+    choices:
+      - {id: A, text: "It uses the client's MAC address vendor prefix", explanation: "Incorrect. The vendor prefix does not identify a subnet."}
+      - {id: B, text: "It always uses the first pool configured", explanation: "Incorrect. The server must match the client's subnet."}
+      - {id: C, text: "It uses the relay agent's address in the giaddr field to select the pool for that subnet", explanation: "Correct. The relay sets giaddr to the address of the interface that received the client broadcast."}
+      - {id: D, text: "It uses the destination MAC address of the frame", explanation: "Incorrect. The relayed packet is routed, so MAC addresses change hop by hop."}
+    answer: [C]
+    explanation: "The gateway IP address (giaddr) inserted by the relay agent tells the server which subnet the client is on, so it can pick a matching scope and reply to the relay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0020
+    difficulty: medium
+    type: single
+    question: "Which statement about DHCP and DNS on a Cisco router is correct?"
+    choices:
+      - {id: A, text: "'ip name-server' tells the router which DNS servers it uses for its own lookups; it does not configure DNS for DHCP clients", explanation: "Correct. Clients get DNS servers through 'dns-server' in an 'ip dhcp pool'."}
+      - {id: B, text: "A router cannot act as a DHCP server", explanation: "Incorrect. IOS includes a DHCP server."}
+      - {id: C, text: "A router must run DNS to forward DHCP messages", explanation: "Incorrect. DHCP relay does not depend on DNS."}
+      - {id: D, text: "'ip name-server' automatically gives the DNS server to DHCP clients", explanation: "Incorrect. DHCP pools need their own 'dns-server' setting."}
+    answer: [A]
+    explanation: "Device-level resolution (ip name-server, ip domain-name, ip domain-lookup) is separate from the DHCP options the router hands to clients when it acts as a DHCP server (dns-server, default-router, domain-name inside the pool)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.3-q0021
+    difficulty: hard
+    type: troubleshooting
+    question: "Users in a branch get valid DHCP leases and can ping 198.51.100.20 (the intranet server) but 'intranet.example.com' fails. The branch router is the DHCP server; the pool is shown. What is the most likely cause?"
+    exhibit: |
+      ip dhcp excluded-address 10.20.0.1 10.20.0.20
+      ip dhcp pool BRANCH
+       network 10.20.0.0 255.255.255.0
+       default-router 10.20.0.1
+       domain-name example.com
+       lease 1
+    choices:
+      - {id: A, text: "The network statement uses the wrong mask", explanation: "Incorrect. Clients received valid addresses in the correct subnet."}
+      - {id: B, text: "The default-router is wrong", explanation: "Incorrect. The users can reach a remote server, so the gateway works."}
+      - {id: C, text: "The lease time is too short", explanation: "Incorrect. A short lease does not stop name resolution."}
+      - {id: D, text: "The pool does not provide a DNS server, so clients have no resolver to query", explanation: "Correct. Add 'dns-server 192.0.2.53' (the corporate resolver) to the pool."}
+    answer: [D]
+    explanation: "Clients work by IP but not by name, and the pool lacks a 'dns-server' option. Without option 6 the clients have no DNS server configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original

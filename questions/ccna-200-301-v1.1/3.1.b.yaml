@@ -1,0 +1,314 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.b"
+questions:
+  - id: ccna-200-301-v1.1-3.1.b-q0001
+    difficulty: easy
+    type: single
+    question: In the routing table entry 'O 10.20.30.0/24 [110/2] via 10.0.0.2, 00:00:41, GigabitEthernet0/0', which part is the prefix?
+    choices:
+      - {id: A, text: "10.0.0.2", explanation: "Incorrect. 10.0.0.2 is the next-hop address."}
+      - {id: B, text: "GigabitEthernet0/0", explanation: "Incorrect. This is the outgoing interface."}
+      - {id: C, text: "[110/2]", explanation: "Incorrect. These are the administrative distance and metric."}
+      - {id: D, text: "10.20.30.0", explanation: "Correct. The prefix is the network portion that identifies the destination; /24 is its length."}
+    answer: [D]
+    explanation: A route entry lists code, prefix/length, [AD/metric], next hop, age and outgoing interface. The prefix together with its length (mask) defines which destination addresses the route covers.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0002
+    difficulty: easy
+    type: true-false
+    question: "True or false: the routes 172.16.0.0/16 and 172.16.0.0/24 are treated as two different routing table entries."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A route is identified by the prefix and its length; the same network address with different lengths gives different routes."}
+      - {id: B, text: "False", explanation: "Incorrect. The router stores the prefix together with its length, so /16 and /24 are separate entries."}
+    answer: [A]
+    explanation: This is why a summary route and a more specific route can coexist. The router then uses longest prefix match to choose between them for each packet.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0003
+    difficulty: medium
+    type: calculation
+    question: A router receives an update for 192.168.37.77 with a /27 length (an incorrectly written prefix). Which prefix does the route actually describe?
+    choices:
+      - {id: A, text: "192.168.37.77/27", explanation: "Incorrect. A prefix has all host bits set to zero, so .77 is not a valid /27 network address."}
+      - {id: B, text: "192.168.37.0/27", explanation: "Incorrect. .0 - .31 does not contain .77."}
+      - {id: C, text: "192.168.37.64/27", explanation: "Correct. /27 has a block size of 32; 77 falls in the .64 - .95 block."}
+      - {id: D, text: "192.168.37.96/27", explanation: "Incorrect. .96 is the next /27 block after .64 - .95."}
+    answer: [C]
+    explanation: To find a prefix, AND the address with the mask. 77 in binary is 01001101; masking the top 3 bits of the last octet (224) leaves 01000000 = 64. IOS also normalises 'ip route' prefixes this way, or rejects inconsistent ones with an error.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0004
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What does the line '10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks' tell you?
+    exhibit: |
+      R1# show ip route | begin 10.0.0.0
+            10.0.0.0/8 is variably subnetted, 4 subnets, 3 masks
+      C        10.1.0.0/16 is directly connected, GigabitEthernet0/0
+      L        10.1.0.1/32 is directly connected, GigabitEthernet0/0
+      O        10.2.0.0/16 [110/2] via 10.1.0.2, 00:10:02, GigabitEthernet0/0
+      O        10.3.3.0/24 [110/3] via 10.1.0.2, 00:10:02, GigabitEthernet0/0
+    choices:
+      - {id: A, text: "Four routers advertise the 10.0.0.0/8 network", explanation: "Incorrect. The count refers to child subnets, not to advertising routers."}
+      - {id: B, text: "The routing table holds four routes inside the classful network 10.0.0.0/8, and they use three different prefix lengths", explanation: "Correct. This is a parent (header) line that groups child routes from the same classful network."}
+      - {id: C, text: "The router is summarising its networks to 10.0.0.0/8", explanation: "Incorrect. Summarisation would produce an actual route entry with a code."}
+      - {id: D, text: "A route to 10.0.0.0/8 is installed and can be used for forwarding", explanation: "Incorrect. The header is not itself a route; no code is shown in front of it."}
+    answer: [B]
+    explanation: IOS groups child routes under their classful parent network. Only lines with a route code are usable routes; the header simply counts the subnets and distinct masks.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0005
+    difficulty: medium
+    type: single
+    question: Which IPv4 prefix contains all addresses from 172.20.16.0 to 172.20.31.255?
+    choices:
+      - {id: A, text: "172.20.16.0/20", explanation: "Correct. A /20 covers 16 consecutive values in the third octet (16 - 31)."}
+      - {id: B, text: "172.20.16.0/21", explanation: "Incorrect. A /21 covers only 172.20.16.0 - 172.20.23.255."}
+      - {id: C, text: "172.20.0.0/20", explanation: "Incorrect. This covers 172.20.0.0 - 172.20.15.255."}
+      - {id: D, text: "172.20.16.0/24", explanation: "Incorrect. A /24 covers only 172.20.16.0 - 172.20.16.255."}
+    answer: [A]
+    explanation: The range spans 16 x 256 = 4096 addresses (2^12), so the length is 32 - 12 = /20. The start, 16, is a multiple of 16, so it is a valid /20 boundary.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0006
+    difficulty: medium
+    type: calculation
+    question: What is the smallest single prefix that summarises 10.10.4.0/24, 10.10.5.0/24, 10.10.6.0/24 and 10.10.7.0/24 exactly?
+    choices:
+      - {id: A, text: "10.10.0.0/21", explanation: "Incorrect. A /21 covers 10.10.0.0 - 10.10.7.255, which includes four extra /24s."}
+      - {id: B, text: "10.10.4.0/23", explanation: "Incorrect. A /23 covers only 10.10.4.0 and 10.10.5.0."}
+      - {id: C, text: "10.10.4.0/22", explanation: "Correct. Four contiguous /24s starting at a multiple of 4 form one /22 (10.10.4.0 - 10.10.7.255)."}
+      - {id: D, text: "10.10.4.0/24", explanation: "Incorrect. This is only the first of the four networks."}
+    answer: [C]
+    explanation: In binary, the third octets 4 - 7 are 000001xx. The first 22 bits are common, giving 10.10.4.0/22.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0007
+    difficulty: easy
+    type: single
+    question: Which prefix length identifies a host route to a single IPv4 address?
+    choices:
+      - {id: A, text: "/24", explanation: "Incorrect. /24 covers 256 addresses."}
+      - {id: B, text: "/0", explanation: "Incorrect. /0 matches every IPv4 address; it is the default route."}
+      - {id: C, text: "/30", explanation: "Incorrect. /30 covers four addresses, typically a point-to-point link."}
+      - {id: D, text: "/32", explanation: "Correct. All 32 bits are network bits, so the route matches exactly one address."}
+    answer: [D]
+    explanation: Host routes (/32 for IPv4, /128 for IPv6) appear as local (L) routes for interface addresses and can also be configured as static routes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0008
+    difficulty: medium
+    type: multiple
+    question: Which TWO destination addresses are covered by the route 198.51.100.128/26? (Choose two.)
+    choices:
+      - {id: A, text: "198.51.100.190", explanation: "Correct. .190 lies inside .128 - .191."}
+      - {id: B, text: "198.51.100.192", explanation: "Incorrect. .192 starts the next /26 block."}
+      - {id: C, text: "198.51.100.100", explanation: "Incorrect. .100 is in .64 - .127."}
+      - {id: D, text: "198.51.100.130", explanation: "Correct. The /26 spans .128 - .191."}
+      - {id: E, text: "198.51.100.127", explanation: "Incorrect. .127 belongs to the previous /26 block (.64 - .127)."}
+    answer: [A, D]
+    explanation: "A /26 has a block size of 64 in the last octet: .0, .64, .128, .192. A route covers its whole block, including the network and broadcast addresses of the destination subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0009
+    difficulty: medium
+    type: single
+    question: In 'show ipv6 route', what does the entry 'O 2001:DB8:AC10:20::/64 [110/2]' describe?
+    choices:
+      - {id: A, text: "A route to 2001:db8::/32 with 64 hosts", explanation: "Incorrect. The prefix length is /64, not /32, and IPv6 subnets are not sized this way."}
+      - {id: B, text: "An OSPFv3 route to the 64-bit prefix 2001:db8:ac10:20::/64", explanation: "Correct. IPv6 prefixes are written in hexadecimal; :: compresses the trailing zero groups."}
+      - {id: C, text: "A route to the single host 2001:db8:ac10:20::", explanation: "Incorrect. A single host would be a /128."}
+      - {id: D, text: "A static IPv6 route with AD 110", explanation: "Incorrect. The code O and AD 110 indicate OSPF (OSPFv3 for IPv6)."}
+    answer: [B]
+    explanation: "IPv6 route entries follow the same logic as IPv4: prefix, length, [AD/metric], next hop. A /64 is the standard length for IPv6 LAN subnets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0010
+    difficulty: hard
+    type: calculation
+    question: "Two routes exist: 172.16.0.0/14 and 172.18.5.0/24. Which statement about these prefixes is correct?"
+    choices:
+      - {id: A, text: "172.16.0.0/14 is invalid because 172.16.0.0 is a class B network", explanation: "Incorrect. Classless (CIDR) routing allows prefixes shorter than the classful mask."}
+      - {id: B, text: "The two prefixes do not overlap", explanation: "Incorrect. 172.18.5.0 lies inside the /14 range."}
+      - {id: C, text: "172.16.0.0/14 covers 172.16.0.0 - 172.19.255.255, so 172.18.5.0/24 is a more specific subset of it", explanation: "Correct. A /14 spans four /16 networks: 172.16, 172.17, 172.18 and 172.19."}
+      - {id: D, text: "172.16.0.0/14 covers 172.16.0.0 - 172.31.255.255", explanation: "Incorrect. That range is 172.16.0.0/12."}
+    answer: [C]
+    explanation: A /14 has a block size of 4 in the second octet. 16 is a multiple of 4, so the block is 172.16.0.0 - 172.19.255.255. Overlapping routes of different lengths are resolved per packet by longest prefix match.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0011
+    difficulty: medium
+    type: troubleshooting
+    question: An engineer enters 'ip route 10.10.10.5 255.255.255.0 192.0.2.1'. What happens?
+    choices:
+      - {id: A, text: "IOS installs a /32 host route to 10.10.10.5", explanation: "Incorrect. A /32 route requires the mask 255.255.255.255."}
+      - {id: B, text: "IOS installs a default route", explanation: "Incorrect. A default route uses 0.0.0.0 0.0.0.0."}
+      - {id: C, text: "IOS installs the route as 10.10.10.5/24 and uses it as written", explanation: "Incorrect. IOS does not store prefixes with host bits set."}
+      - {id: D, text: "IOS rejects the command because the address has host bits set for the given mask", explanation: "Correct. IOS returns an '%Inconsistent address and mask' error for a destination that is not the network address of the mask."}
+    answer: [D]
+    explanation: The destination in a static route must be the network address for the mask (for example 10.10.10.0 255.255.255.0). Always calculate the prefix before configuring the route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0012
+    difficulty: medium
+    type: single
+    question: Which IPv6 prefix contains the address 2001:db8:a:b12::77?
+    choices:
+      - {id: A, text: "2001:db8:a:b12::/64", explanation: "Correct. The first four hextets (64 bits) match exactly."}
+      - {id: B, text: "2001:db8:a:b12::77/64", explanation: "Incorrect. Written as a prefix, the interface identifier bits must be zero."}
+      - {id: C, text: "2001:db8:a:b13::/64", explanation: "Incorrect. The fourth hextet is b13, not b12."}
+      - {id: D, text: "2001:db8:b::/48", explanation: "Incorrect. The third hextet of the address is 000a, not 000b."}
+    answer: [A]
+    explanation: "For a /64, the prefix is the first four hextets; the remaining 64 bits are the interface identifier. Expand :: carefully when comparing prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0013
+    difficulty: easy
+    type: single
+    question: What is a 'prefix' in the context of a routing table?
+    choices:
+      - {id: A, text: "The MAC address of the next-hop router", explanation: "Incorrect. MAC addresses are resolved by ARP or ND, not stored as route prefixes."}
+      - {id: B, text: "The administrative distance of a route", explanation: "Incorrect. AD is the trustworthiness of the route source."}
+      - {id: C, text: "The network portion of a destination address that a route matches, together with its length", explanation: "Correct. Routes are keyed by prefix/length."}
+      - {id: D, text: "The first hop of a traceroute", explanation: "Incorrect. Traceroute hops are unrelated to how prefixes are stored."}
+    answer: [C]
+    explanation: A prefix such as 10.1.0.0/16 identifies a block of addresses. Every packet whose destination falls in that block matches the route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0014
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. A packet arrives for 10.3.3.200. Which route does the router use?
+    exhibit: |
+      R2# show ip route | begin Gateway
+      Gateway of last resort is 10.0.0.1 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 10.0.0.1
+            10.0.0.0/8 is variably subnetted, 5 subnets, 4 masks
+      C        10.0.0.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.0.2/32 is directly connected, GigabitEthernet0/0
+      O        10.3.0.0/16 [110/4] via 10.0.0.1, 00:05:22, GigabitEthernet0/0
+      O        10.3.3.0/25 [110/3] via 10.0.0.1, 00:05:22, GigabitEthernet0/0
+      O        10.3.3.128/25 [110/3] via 10.0.0.1, 00:05:22, GigabitEthernet0/0
+    choices:
+      - {id: A, text: "O 10.3.3.128/25", explanation: "Correct. 10.3.3.200 falls in .128 - .255, and /25 is the longest matching prefix."}
+      - {id: B, text: "O 10.3.0.0/16", explanation: "Incorrect. This matches, but a longer matching prefix exists."}
+      - {id: C, text: "O 10.3.3.0/25", explanation: "Incorrect. This covers .0 - .127 only."}
+      - {id: D, text: "S* 0.0.0.0/0", explanation: "Incorrect. The default route is used only when no more specific route matches."}
+    answer: [A]
+    explanation: Identify every route whose prefix contains the destination (here /16, /25 and /0) and pick the longest length.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0015
+    difficulty: medium
+    type: single
+    question: What is the prefix length of the default route in IPv4 and IPv6?
+    choices:
+      - {id: A, text: "/32 in IPv4 and /128 in IPv6", explanation: "Incorrect. Those are host routes."}
+      - {id: B, text: "IPv6 has no default route", explanation: "Incorrect. IPv6 uses ::/0 as its default route."}
+      - {id: C, text: "/0 in both (0.0.0.0/0 and ::/0)", explanation: "Correct. A zero-length prefix matches every destination."}
+      - {id: D, text: "/8 in IPv4 and /64 in IPv6", explanation: "Incorrect. These are ordinary prefixes, not defaults."}
+    answer: [C]
+    explanation: Because /0 has no network bits, it matches everything and is always the least specific (last-resort) route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0016
+    difficulty: medium
+    type: calculation
+    question: How many /24 prefixes are contained in 192.168.0.0/21?
+    choices:
+      - {id: A, text: "16", explanation: "Incorrect. 16 /24s fit in a /20."}
+      - {id: B, text: "21", explanation: "Incorrect. The prefix length is not a count of networks."}
+      - {id: C, text: "4", explanation: "Incorrect. 4 /24s fit in a /22."}
+      - {id: D, text: "8", explanation: "Correct. 21 to 24 is 3 bits; 2^3 = 8 (192.168.0.0 - 192.168.7.0)."}
+    answer: [D]
+    explanation: Number of longer prefixes inside a shorter one = 2^(long - short). 2^(24-21) = 8.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0017
+    difficulty: hard
+    type: single
+    question: Which statement best describes how a router stores a prefix learned from OSPF for 10.8.0.0 with a 255.252.0.0 mask?
+    choices:
+      - {id: A, text: "As 10.8.0.0/14, covering 10.8.0.0 - 10.11.255.255", explanation: "Correct. 255.252.0.0 has 14 one-bits; the second octet block size is 4."}
+      - {id: B, text: "As 10.0.0.0/8, because it is a class A address", explanation: "Incorrect. OSPF is classless and keeps the advertised mask."}
+      - {id: C, text: "As 10.8.0.0/16, covering 10.8.0.0 - 10.8.255.255", explanation: "Incorrect. 255.252.0.0 is not a /16 mask."}
+      - {id: D, text: "As 10.8.0.0/12, covering 10.0.0.0 - 10.15.255.255", explanation: "Incorrect. /12 would be 255.240.0.0."}
+    answer: [A]
+    explanation: Classless protocols such as OSPF carry the mask with every prefix, so the RIB stores exactly the advertised prefix and length.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0018
+    difficulty: medium
+    type: multiple
+    question: Which TWO prefixes overlap with 203.0.113.64/27? (Choose two.)
+    choices:
+      - {id: A, text: "203.0.113.96/27", explanation: "Incorrect. .96 - .127 is the adjacent block."}
+      - {id: B, text: "203.0.113.64/26", explanation: "Correct. /26 .64 - .127 contains .64 - .95."}
+      - {id: C, text: "203.0.113.80/28", explanation: "Correct. /28 .80 - .95 lies inside .64 - .95."}
+      - {id: D, text: "203.0.113.0/26", explanation: "Incorrect. .0 - .63 ends just before .64."}
+      - {id: E, text: "203.0.113.32/27", explanation: "Incorrect. .32 - .63 is the previous block."}
+    answer: [B, C]
+    explanation: "Two prefixes overlap when one contains the other. Compute each range: 203.0.113.64/27 spans .64 - .95."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0019
+    difficulty: easy
+    type: single
+    question: Which notation correctly writes the prefix that covers 10.50.0.0 - 10.50.255.255?
+    choices:
+      - {id: A, text: "10.50.0.0/8", explanation: "Incorrect. /8 would cover 10.0.0.0 - 10.255.255.255."}
+      - {id: B, text: "10.50.0.0/16", explanation: "Correct. The first two octets are fixed, so 16 bits are network bits."}
+      - {id: C, text: "10.50.255.255/16", explanation: "Incorrect. A prefix is written with host bits set to zero."}
+      - {id: D, text: "10.50.0.0/24", explanation: "Incorrect. /24 covers only 10.50.0.0 - 10.50.0.255."}
+    answer: [B]
+    explanation: Prefix notation uses the lowest address in the block followed by the number of network bits.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0020
+    difficulty: hard
+    type: scenario
+    question: R1 has routes 10.0.0.0/8 via R2 and 10.1.0.0/16 via R3. An administrator removes 10.1.0.0/16. What happens to traffic for 10.1.5.5?
+    choices:
+      - {id: A, text: "It continues to be sent to R3 until the ARP cache expires", explanation: "Incorrect. Forwarding decisions use the RIB/FIB immediately; ARP only resolves the next hop MAC."}
+      - {id: B, text: "It is load balanced between R2 and R3", explanation: "Incorrect. Load balancing applies only to equal-cost paths for the same prefix."}
+      - {id: C, text: "It is forwarded to R2 using the 10.0.0.0/8 route", explanation: "Correct. With the /16 gone, the /8 is now the longest match for 10.1.5.5."}
+      - {id: D, text: "It is dropped because its specific route was removed", explanation: "Incorrect. A less specific route still matches the destination."}
+    answer: [C]
+    explanation: Less specific prefixes act as a fallback for more specific ones. Understanding which prefixes overlap is essential when adding or removing routes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.b-q0021
+    difficulty: medium
+    type: single
+    question: A router has the route 192.168.16.0/20. What is the last address in the range it covers?
+    choices:
+      - {id: A, text: "192.168.16.255", explanation: "Incorrect. That is the end of 192.168.16.0/24 only."}
+      - {id: B, text: "192.168.31.255", explanation: "Correct. The /20 block size is 16 in the third octet: 16 + 16 - 1 = 31."}
+      - {id: C, text: "192.168.23.255", explanation: "Incorrect. That is the end of 192.168.16.0/21."}
+      - {id: D, text: "192.168.32.255", explanation: "Incorrect. 192.168.32.0 starts the next /20 block."}
+    answer: [B]
+    explanation: The last covered address = prefix + block size - 1 in the interesting octet, with all following octets 255.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original

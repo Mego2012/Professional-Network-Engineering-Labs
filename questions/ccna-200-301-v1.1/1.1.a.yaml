@@ -1,0 +1,331 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.a
+questions:
+  - id: ccna-200-301-v1.1-1.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "What information does a router primarily use to decide where to forward an IPv4 packet?"
+    choices:
+      - {id: A, text: "The destination IPv4 address compared against the routing table", explanation: "Correct. A router looks up the destination IP address in its routing table and selects the most specific matching route."}
+      - {id: B, text: "The destination MAC address compared against the MAC address table", explanation: "Incorrect. That is how a Layer 2 switch forwards frames; a router rewrites the Layer 2 header at every hop."}
+      - {id: C, text: "The source IPv4 address compared against the ARP table", explanation: "Incorrect. Standard destination-based routing ignores the source address, and the ARP table maps IP addresses to MAC addresses rather than choosing paths."}
+      - {id: D, text: "The TCP destination port compared against the NAT table", explanation: "Incorrect. Port numbers are not used for normal routing decisions; NAT translations are an optional service, not the forwarding decision."}
+    answer: [A]
+    explanation: "Routers are Layer 3 devices. For each packet they look up the destination IP address in the routing table (longest prefix match), choose an outgoing interface and next hop, and build a new Layer 2 frame for that link."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0002
+    difficulty: easy
+    type: true-false
+    question: "True or false: by default, a router forwards a Layer 2 broadcast frame received on one interface out of all its other interfaces."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Flooding broadcasts is switch behaviour. Routers terminate broadcast domains."}
+      - {id: B, text: "False", explanation: "Correct. Each router interface is a separate broadcast domain, so broadcasts are not forwarded between interfaces."}
+    answer: [B]
+    explanation: "Routers separate broadcast domains. A broadcast such as a DHCP Discover or ARP request stays on the segment where it was sent. Features like 'ip helper-address' relay specific broadcasts as unicast, but that is an explicit configuration, not default flooding."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0003
+    difficulty: medium
+    type: multiple
+    question: "A router receives an IPv4 packet on GigabitEthernet0/0/0 and forwards it out GigabitEthernet0/0/1 toward the next hop. No NAT is configured. Which TWO fields does the router change? (Choose two.)"
+    choices:
+      - {id: A, text: "The destination MAC address", explanation: "Correct. The new frame is addressed to the next-hop router's (or final host's) MAC address on the outgoing link."}
+      - {id: B, text: "The IPv4 TTL", explanation: "Correct. Routers decrement the TTL by one at every hop (and therefore recompute the IPv4 header checksum)."}
+      - {id: C, text: "The destination IPv4 address", explanation: "Incorrect. Without NAT the destination IP address stays the same end to end."}
+      - {id: D, text: "The source IPv4 address", explanation: "Incorrect. Without NAT the source IP address is not modified by routers."}
+      - {id: E, text: "The TCP sequence number", explanation: "Incorrect. Routers do not touch Layer 4 sequence numbers; they are maintained by the end hosts."}
+    answer: [A, B]
+    explanation: "At each hop the router strips the incoming frame, decrements the TTL, updates the IP header checksum and builds a new frame with its own outgoing interface MAC as the source and the next hop MAC as the destination. IP addresses stay unchanged unless NAT is applied."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc791"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0004
+    difficulty: medium
+    type: cli-output
+    question: "Based on the routing table in the exhibit, which next hop does R1 use for a packet destined to 10.1.4.20?"
+    exhibit: |
+      R1# show ip route
+      Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 203.0.113.1
+            10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks
+      O        10.1.0.0/16 [110/3] via 10.0.12.2, 00:21:40, GigabitEthernet0/0/1
+      S        10.1.4.0/24 [1/0] via 10.0.13.3
+      C        10.0.12.0/30 is directly connected, GigabitEthernet0/0/1
+      L        10.0.12.1/32 is directly connected, GigabitEthernet0/0/1
+      C        10.0.13.0/30 is directly connected, GigabitEthernet0/0/2
+      L        10.0.13.2/32 is directly connected, GigabitEthernet0/0/2
+    choices:
+      - {id: A, text: "10.0.13.3", explanation: "Correct. 10.1.4.0/24 is the longest (most specific) prefix that contains 10.1.4.20."}
+      - {id: B, text: "10.0.12.2", explanation: "Incorrect. 10.1.0.0/16 also matches, but a /24 match is more specific and wins regardless of administrative distance."}
+      - {id: C, text: "203.0.113.1", explanation: "Incorrect. The default route is used only when no more specific route matches."}
+      - {id: D, text: "The packet is dropped", explanation: "Incorrect. Several routes match; the router forwards using the most specific one."}
+    answer: [A]
+    explanation: "Routers choose the route with the longest matching prefix. 10.1.4.20 matches 0.0.0.0/0, 10.1.0.0/16 and 10.1.4.0/24; the /24 wins. Administrative distance only compares routes to the same prefix and length."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0005
+    difficulty: easy
+    type: single
+    question: "A host on 192.168.10.0/24 must reach a server on 192.168.20.0/24. What role does the router play for the host?"
+    choices:
+      - {id: A, text: "It is the host's default gateway that forwards traffic between the two subnets", explanation: "Correct. Traffic to a different subnet is sent to the default gateway, which routes it to the destination network."}
+      - {id: B, text: "It assigns the host's MAC address", explanation: "Incorrect. MAC addresses are burned into (or set on) the host NIC, not assigned by routers."}
+      - {id: C, text: "It extends the 192.168.10.0/24 broadcast domain into 192.168.20.0/24", explanation: "Incorrect. Routers separate broadcast domains; they do not extend them."}
+      - {id: D, text: "It resolves the server's hostname to an IP address", explanation: "Incorrect. Name resolution is a DNS server function."}
+    answer: [A]
+    explanation: "Hosts send packets for remote subnets to their default gateway. The router interface in the host subnet is that gateway, and the router forwards the packet to the interface connected to the destination subnet."
+    references: ["https://www.rfc-editor.org/rfc/rfc1122", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0006
+    difficulty: medium
+    type: scenario
+    question: "A packet arrives at R3 with an IPv4 TTL of 1. The destination is reachable through another router. What does R3 do?"
+    choices:
+      - {id: A, text: "Discards the packet and normally sends an ICMP Time Exceeded message to the source", explanation: "Correct. Decrementing TTL 1 gives 0, so the packet cannot be forwarded; routers report this with ICMP Time Exceeded (the mechanism traceroute relies on)."}
+      - {id: B, text: "Forwards the packet with a TTL of 0", explanation: "Incorrect. A packet must never be forwarded with a TTL of 0."}
+      - {id: C, text: "Resets the TTL to 255 and forwards it", explanation: "Incorrect. Routers only decrement the TTL; resetting it would defeat loop protection."}
+      - {id: D, text: "Sends an ICMP Destination Unreachable message", explanation: "Incorrect. Destination Unreachable is for missing routes or blocked traffic, not TTL expiry."}
+    answer: [A]
+    explanation: "The TTL field prevents packets from looping forever. When a router decrements it to zero, it drops the packet and generates an ICMP Time Exceeded (type 11) message back to the source address."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc792"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which THREE functions are commonly performed by an enterprise branch router? (Choose three.)"
+    choices:
+      - {id: A, text: "Connecting the LAN to a WAN or Internet service", explanation: "Correct. Routers provide WAN and Internet edge connectivity at branch sites."}
+      - {id: B, text: "Translating private addresses with NAT/PAT", explanation: "Correct. Edge routers commonly translate inside private addresses to a public address."}
+      - {id: C, text: "Filtering traffic with access control lists", explanation: "Correct. Routers apply ACLs on interfaces to permit or deny traffic."}
+      - {id: D, text: "Supplying PoE to IP phones", explanation: "Incorrect. PoE is typically supplied by access switches or injectors, not a branch router's WAN role."}
+      - {id: E, text: "Learning source MAC addresses to build a CAM table for forwarding between subnets", explanation: "Incorrect. Forwarding between subnets is based on IP routing, not on a MAC address table."}
+    answer: [A, B, C]
+    explanation: "Besides routing between networks, branch routers commonly terminate WAN/Internet links, perform NAT/PAT, apply ACLs, act as DHCP servers or relays and terminate VPNs. PoE and MAC learning are switch functions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0008
+    difficulty: medium
+    type: single
+    question: "Which statement correctly describes the difference between a router's control plane and data plane?"
+    choices:
+      - {id: A, text: "The control plane builds the routing table (for example with OSPF); the data plane forwards transit packets using that information", explanation: "Correct. Routing protocols and table building are control plane work; per-packet forwarding is data plane work."}
+      - {id: B, text: "The control plane forwards transit packets; the data plane runs SSH and SNMP", explanation: "Incorrect. SSH and SNMP are management plane functions, and transit forwarding belongs to the data plane."}
+      - {id: C, text: "The data plane exchanges OSPF hellos; the control plane encapsulates frames", explanation: "Incorrect. OSPF is control plane; frame encapsulation during forwarding is data plane."}
+      - {id: D, text: "There is no difference; both terms describe the routing table", explanation: "Incorrect. They are distinct logical functions."}
+    answer: [A]
+    explanation: "Control plane: protocols and processes that decide where traffic should go (routing protocols, ARP, STP). Data plane: actually moving packets (lookup, rewrite, queue, transmit), often in hardware with CEF. Management plane: access and monitoring such as SSH, SNMP and syslog."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0009
+    difficulty: hard
+    type: troubleshooting
+    question: "PC1 (10.10.1.10/24, gateway 10.10.1.1) cannot reach the server 10.10.2.20/24. R1 has Gi0/0/0 10.10.1.1/24 and Gi0/0/1 10.10.2.1/24, both up/up, and the server's gateway is set to 10.10.2.254. Pings from R1 to both hosts succeed. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The server cannot return traffic to PC1 because its default gateway is wrong", explanation: "Correct. The server sends replies for the remote 10.10.1.0/24 network to 10.10.2.254, which does not exist, so the replies never reach R1."}
+      - {id: B, text: "R1 needs a static route to 10.10.2.0/24", explanation: "Incorrect. 10.10.2.0/24 is directly connected to R1 and appears as a C route automatically."}
+      - {id: C, text: "PC1 and the server must be in the same VLAN to communicate", explanation: "Incorrect. Routers exist precisely to connect different subnets/VLANs."}
+      - {id: D, text: "R1 must enable 'ip routing' before it forwards packets", explanation: "Incorrect. IPv4 routing is enabled by default on Cisco routers (it must be enabled on Layer 3 switches)."}
+    answer: [A]
+    explanation: "Communication is two-way. R1 can reach both hosts directly because they are on connected subnets, but the server's replies to a remote destination go to its configured gateway. With the wrong gateway, the return path fails even though the forward path works."
+    references: ["https://www.rfc-editor.org/rfc/rfc1122", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0010
+    difficulty: easy
+    type: single
+    question: "Which device, by itself, divides a network into separate broadcast domains?"
+    choices:
+      - {id: A, text: "Router", explanation: "Correct. Every routed interface is its own broadcast domain."}
+      - {id: B, text: "Hub", explanation: "Incorrect. A hub repeats bits out every port; all ports share one collision and broadcast domain."}
+      - {id: C, text: "Layer 2 switch with all ports in VLAN 1", explanation: "Incorrect. All ports in one VLAN form a single broadcast domain."}
+      - {id: D, text: "Repeater", explanation: "Incorrect. A repeater is a Layer 1 device and does not separate any domains."}
+    answer: [A]
+    explanation: "Routers do not forward Layer 2 broadcasts, so each router interface bounds a broadcast domain. Switches can also create separate broadcast domains, but only by configuring multiple VLANs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0011
+    difficulty: medium
+    type: cli-output
+    question: "Users on 10.20.0.0/24 behind Gi0/0/1 cannot reach anything. Based on the exhibit, what must the administrator do on R2?"
+    exhibit: |
+      R2# show ip interface brief
+      Interface              IP-Address      OK? Method Status                Protocol
+      GigabitEthernet0/0/0   198.51.100.2    YES manual up                    up
+      GigabitEthernet0/0/1   10.20.0.1       YES manual administratively down down
+      GigabitEthernet0/0/2   unassigned      YES unset  down                  down
+    choices:
+      - {id: A, text: "Enter 'no shutdown' on GigabitEthernet0/0/1", explanation: "Correct. 'administratively down' means the interface is shut down in the configuration."}
+      - {id: B, text: "Replace the cable on GigabitEthernet0/0/1", explanation: "Incorrect. A cabling problem would show 'down/down', not 'administratively down'."}
+      - {id: C, text: "Configure an IP address on GigabitEthernet0/0/1", explanation: "Incorrect. The interface already has 10.20.0.1 configured."}
+      - {id: D, text: "Enable 'ip routing' globally", explanation: "Incorrect. Routing is enabled by default on routers; the interface is simply shut."}
+    answer: [A]
+    explanation: "Router interfaces on many platforms are shut down by default or were shut manually. Status 'administratively down' is cleared with 'no shutdown'. Until the interface is up/up, its connected route is not installed and the LAN has no gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0012
+    difficulty: hard
+    type: scenario
+    question: "R1 has a static route 'ip route 172.16.0.0 255.255.0.0 10.0.0.2' and learns 172.16.5.0/24 through OSPF via 10.0.0.6. A packet arrives for 172.16.5.9. Which statement is true?"
+    choices:
+      - {id: A, text: "R1 forwards via 10.0.0.6 because the OSPF route is the longer prefix match", explanation: "Correct. Longest prefix match is evaluated first; the /24 is more specific than the /16."}
+      - {id: B, text: "R1 forwards via 10.0.0.2 because static routes have a lower administrative distance", explanation: "Incorrect. Administrative distance only breaks ties between routes to the same prefix length."}
+      - {id: C, text: "R1 load-balances between both next hops", explanation: "Incorrect. Load balancing applies to equal routes for the same prefix, not to different prefixes."}
+      - {id: D, text: "R1 drops the packet because the routes overlap", explanation: "Incorrect. Overlapping routes are normal; the most specific one is used."}
+    answer: [A]
+    explanation: "Both routes are installed because they are different prefixes (172.16.0.0/16 and 172.16.5.0/24). For each packet the router uses the longest matching prefix. AD (static 1, OSPF 110) matters only when two sources offer the same prefix/length."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "A router must forward a packet to next hop 10.0.12.2 on an Ethernet link but has no matching ARP entry. What happens first?"
+    choices:
+      - {id: A, text: "The router sends an ARP request for 10.0.12.2 out the egress interface", explanation: "Correct. The router must learn the next hop MAC address before it can build the outgoing Ethernet frame."}
+      - {id: B, text: "The router sends an ARP request for the packet's final destination IP address", explanation: "Incorrect. For a remote destination the router resolves the next hop, not the final destination."}
+      - {id: C, text: "The router floods the frame to the broadcast MAC address", explanation: "Incorrect. Routers do not flood unicast packets; they resolve the next hop with ARP."}
+      - {id: D, text: "The router forwards the packet using its own MAC as destination", explanation: "Incorrect. That frame would never be accepted by the next hop."}
+    answer: [A]
+    explanation: "Building the Layer 2 header requires the next hop MAC. The router ARPs for the next hop IP from the routing table entry. The final destination IP stays in the IP header, while the MAC addresses change hop by hop."
+    references: ["https://www.rfc-editor.org/rfc/rfc826", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0014
+    difficulty: easy
+    type: single
+    question: "Which output shows the routes a Cisco router is currently using to forward IPv4 packets?"
+    choices:
+      - {id: A, text: "show ip route", explanation: "Correct. It displays the IPv4 routing table with connected, local, static and dynamic routes."}
+      - {id: B, text: "show mac address-table", explanation: "Incorrect. That is a switch command showing learned MAC addresses."}
+      - {id: C, text: "show ip arp", explanation: "Incorrect. It shows IP-to-MAC mappings, not routes."}
+      - {id: D, text: "show running-config | include hostname", explanation: "Incorrect. That only shows the device name."}
+    answer: [A]
+    explanation: "'show ip route' lists the routing table entries with their codes (C, L, S, O ...), administrative distance/metric and next hop or exit interface. The ARP table only maps next hop IPs to MAC addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0015
+    difficulty: hard
+    type: troubleshooting
+    question: "Hosts on a router's LAN can reach each other but not the Internet. The router has a working Internet interface, and 'show ip route' contains only C and L routes. Which change fixes the problem with the least configuration?"
+    choices:
+      - {id: A, text: "Add a default static route toward the ISP next hop", explanation: "Correct. Without a gateway of last resort, packets for unknown Internet destinations are dropped."}
+      - {id: B, text: "Add a static route for every Internet prefix", explanation: "Incorrect. That would technically work for listed prefixes but is impractical compared with one default route."}
+      - {id: C, text: "Configure the router's LAN interface as a trunk", explanation: "Incorrect. Trunking has nothing to do with reaching remote destinations."}
+      - {id: D, text: "Increase the TTL on the LAN hosts", explanation: "Incorrect. TTL is not the problem; there is no route to the destination."}
+    answer: [A]
+    explanation: "A router with only connected and local routes knows nothing about remote networks. 'ip route 0.0.0.0 0.0.0.0 <ISP next hop>' sets a gateway of last resort so any destination without a more specific route is forwarded to the ISP. (Inside hosts with private addresses will also need NAT, but the missing route is the first failure.)"
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: when a Cisco router interface is configured with 10.5.5.1/24 and comes up, the router installs both a connected route for 10.5.5.0/24 and a local /32 route for 10.5.5.1."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IOS adds a C route for the subnet and an L route for the interface's own address."}
+      - {id: B, text: "False", explanation: "Incorrect. Current IOS and IOS XE releases add both route types automatically for an up/up interface."}
+    answer: [A]
+    explanation: "The connected (C) route tells the router which interface reaches the subnet. The local (L) /32 route identifies traffic addressed to the router itself so it is delivered to the router's own processes rather than forwarded."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0017
+    difficulty: medium
+    type: single
+    question: "Why might a company choose a router rather than a Layer 3 switch at a remote branch that connects to an MPLS provider and the Internet?"
+    choices:
+      - {id: A, text: "Routers typically offer WAN interface options and edge services such as NAT, VPN and advanced security", explanation: "Correct. Branch routers are designed for WAN edge features that many Layer 3 switches lack or support only partially."}
+      - {id: B, text: "Routers forward LAN traffic faster than Layer 3 switches", explanation: "Incorrect. Layer 3 switches usually forward LAN traffic at higher rates in hardware with far more ports."}
+      - {id: C, text: "Layer 3 switches cannot route between VLANs", explanation: "Incorrect. Inter-VLAN routing is a core Layer 3 switch function."}
+      - {id: D, text: "Routers do not need IP addresses on their interfaces", explanation: "Incorrect. Routed interfaces require IP addresses."}
+    answer: [A]
+    explanation: "Layer 3 switches excel at high-density LAN routing. Routers are chosen at the WAN edge for interface variety (cellular, serial, broadband, Ethernet handoffs), NAT, VPN termination, firewall services and rich WAN QoS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0018
+    difficulty: hard
+    type: cli-output
+    question: "PC1 at 10.30.1.50 sends traffic to 192.0.2.80. Based on the exhibit, what does R4 do with that traffic?"
+    exhibit: |
+      R4# show ip route
+      Gateway of last resort is not set
+
+            10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+      C        10.30.1.0/24 is directly connected, GigabitEthernet0/0/0
+      L        10.30.1.1/32 is directly connected, GigabitEthernet0/0/0
+      C        10.30.2.0/24 is directly connected, GigabitEthernet0/0/1
+      L        10.30.2.1/32 is directly connected, GigabitEthernet0/0/1
+      S     192.0.2.0/25 [1/0] via 10.30.2.9
+    choices:
+      - {id: A, text: "Drops it, because no gateway of last resort is set", explanation: "Incorrect. 192.0.2.0/25 covers 192.0.2.0 - 192.0.2.127, so 192.0.2.80 matches the static route and no default route is needed."}
+      - {id: B, text: "Forwards it to 10.30.2.9", explanation: "Correct. 192.0.2.0/25 spans 192.0.2.0 - 192.0.2.127, so 192.0.2.80 matches the static route."}
+      - {id: C, text: "Forwards it out GigabitEthernet0/0/0 because the source is on that subnet", explanation: "Incorrect. Routing is based on the destination address, not the source subnet."}
+      - {id: D, text: "Sends it to the gateway of last resort", explanation: "Incorrect. The output shows that no gateway of last resort is set."}
+    answer: [B]
+    explanation: "A /25 mask (255.255.255.128) gives blocks .0 - .127 and .128 - .255. 192.0.2.80 falls in the first block, so the static route matches and the packet goes to next hop 10.30.2.9, which R4 reaches through the connected 10.30.2.0/24 network."
+    references: ["https://www.rfc-editor.org/rfc/rfc1812", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0019
+    difficulty: easy
+    type: single
+    question: "At which OSI layer does a router make its forwarding decisions?"
+    choices:
+      - {id: A, text: "Layer 3 (network)", explanation: "Correct. Routers forward based on network layer (IP) addresses."}
+      - {id: B, text: "Layer 2 (data link)", explanation: "Incorrect. Layer 2 forwarding by MAC address is a switch function."}
+      - {id: C, text: "Layer 1 (physical)", explanation: "Incorrect. Layer 1 devices such as hubs and repeaters only regenerate signals."}
+      - {id: D, text: "Layer 4 (transport)", explanation: "Incorrect. Ports are Layer 4 information and are not used for normal routing."}
+    answer: [A]
+    explanation: "A router de-encapsulates the frame to read the Layer 3 header, decides the path from its routing table, then re-encapsulates the packet into a new Layer 2 frame for the outgoing link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0020
+    difficulty: medium
+    type: config-task
+    question: "Configure branch router BR1 so that GigabitEthernet0/0/1 is the default gateway 192.168.40.1/24 for the LAN, GigabitEthernet0/0/0 uses 203.0.113.2/30 toward the ISP, both interfaces are enabled, and all unknown destinations are sent to the ISP at 203.0.113.1. Include a verification command."
+    model_answer: |
+      configure terminal
+      interface GigabitEthernet0/0/1
+       description LAN
+       ip address 192.168.40.1 255.255.255.0
+       no shutdown
+      interface GigabitEthernet0/0/0
+       description ISP
+       ip address 203.0.113.2 255.255.255.252
+       no shutdown
+      exit
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1
+      end
+      show ip route
+      show ip interface brief
+    explanation: "Each routed interface needs an address in its subnet and 'no shutdown'. The default static route 0.0.0.0/0 provides the gateway of last resort; 'show ip route' should list C and L routes for both interfaces and 'S* 0.0.0.0/0 [1/0] via 203.0.113.1'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.a-q0021
+    difficulty: hard
+    type: multiple
+    question: "A router interface has 'ip helper-address 10.99.0.10' configured on the LAN interface where DHCP clients reside. Which TWO statements are true? (Choose two.)"
+    choices:
+      - {id: A, text: "The router relays client DHCP broadcasts to 10.99.0.10 as unicast", explanation: "Correct. The DHCP relay agent converts the broadcast into a unicast toward the configured server."}
+      - {id: B, text: "The relayed request carries the LAN interface IP as the gateway address so the server picks the correct scope", explanation: "Correct. The relay inserts its receiving interface address in the giaddr field, which the server uses to select the pool."}
+      - {id: C, text: "The router now forwards all broadcasts between its interfaces", explanation: "Incorrect. Only specific UDP broadcasts (DHCP by default and some others) are relayed; the router still separates broadcast domains."}
+      - {id: D, text: "The DHCP server must be on the same subnet as the clients", explanation: "Incorrect. The purpose of the relay is to reach a server on a different subnet."}
+    answer: [A, B]
+    explanation: "Routers block broadcasts, which would prevent DHCP from working across subnets. 'ip helper-address' makes the router act as a DHCP relay agent: it unicasts the request to the server and sets giaddr to the receiving interface address so the server allocates from the matching scope."
+    references: ["https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original

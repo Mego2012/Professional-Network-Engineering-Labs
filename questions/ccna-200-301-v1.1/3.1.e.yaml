@@ -1,0 +1,294 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.e"
+questions:
+  - id: ccna-200-301-v1.1-3.1.e-q0001
+    difficulty: easy
+    type: single
+    question: What is the default administrative distance of an OSPF route on Cisco IOS?
+    choices:
+      - {id: A, text: "110", explanation: "Correct. OSPF routes are installed with AD 110 by default."}
+      - {id: B, text: "120", explanation: "Incorrect. 120 is RIP."}
+      - {id: C, text: "90", explanation: "Incorrect. 90 is EIGRP internal."}
+      - {id: D, text: "1", explanation: "Incorrect. 1 is static."}
+    answer: [A]
+    explanation: The AD appears as the first value in brackets, for example [110/2].
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0002
+    difficulty: easy
+    type: single
+    question: In 'S 10.20.0.0/16 [1/0] via 192.0.2.1', what does the value 1 represent?
+    choices:
+      - {id: A, text: "Administrative distance", explanation: "Correct. The first number in [AD/metric] is the administrative distance; 1 is the default for static routes."}
+      - {id: B, text: "Metric", explanation: "Incorrect. The metric is the second number, 0."}
+      - {id: C, text: "Hop count", explanation: "Incorrect. Hop count is the RIP metric and is not shown for static routes."}
+      - {id: D, text: "Number of equal-cost paths", explanation: "Incorrect. Paths are shown as separate 'via' lines."}
+    answer: [A]
+    explanation: The bracket pair always reads [administrative distance/metric].
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0003
+    difficulty: medium
+    type: multiple
+    question: Which THREE default administrative distance values are correct? (Choose three.)
+    choices:
+      - {id: A, text: "eBGP = 20", explanation: "Correct. External BGP has AD 20."}
+      - {id: B, text: "Connected = 0", explanation: "Correct. Connected routes are the most trusted."}
+      - {id: C, text: "EIGRP internal = 90", explanation: "Correct. EIGRP internal routes use AD 90."}
+      - {id: D, text: "iBGP = 20", explanation: "Incorrect. iBGP is 200."}
+      - {id: E, text: "RIP = 100", explanation: "Incorrect. RIP is 120."}
+      - {id: F, text: "OSPF = 115", explanation: "Incorrect. 115 is IS-IS; OSPF is 110."}
+    answer: [A, B, C]
+    explanation: "Common defaults: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, EIGRP external 170, iBGP 200, unknown/unusable 255."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0004
+    difficulty: medium
+    type: single
+    question: What is the purpose of administrative distance?
+    choices:
+      - {id: A, text: "To limit how many hops a packet may traverse", explanation: "Incorrect. TTL limits hops; AD does not."}
+      - {id: B, text: "To choose the best path within a single routing protocol", explanation: "Incorrect. That is the role of the protocol's metric."}
+      - {id: C, text: "To choose between routes to the same prefix learned from different routing sources", explanation: "Correct. AD ranks the trustworthiness of sources; lower is preferred."}
+      - {id: D, text: "To select the longest matching prefix", explanation: "Incorrect. Longest match is independent of AD."}
+    answer: [C]
+    explanation: AD is used only when the same prefix and length is offered by more than one source; the lowest-AD source is installed in the RIB.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: a route with administrative distance 255 is never installed in the routing table."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. AD 255 means the source is not trusted and the route is unusable."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS treats AD 255 as unknown/unreachable and does not install the route."}
+    answer: [A]
+    explanation: Setting a static route's AD to 255 is sometimes used to keep it configured but inactive.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0006
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. An OSPF neighbour also advertises 10.12.0.0/16. Why is the OSPF route not listed?
+    exhibit: |
+      R4# show ip route 10.12.0.0
+      Routing entry for 10.12.0.0/16
+        Known via "static", distance 1, metric 0
+        Routing Descriptor Blocks:
+        * 10.0.45.5
+            Route metric is 0, traffic share count is 1
+    choices:
+      - {id: A, text: "The OSPF route has a higher metric", explanation: "Incorrect. Metrics from different sources are not compared."}
+      - {id: B, text: "The static route has AD 1, which is lower than OSPF's 110, so it wins for the identical prefix", explanation: "Correct. Only the lowest-AD source for an identical prefix is installed."}
+      - {id: C, text: "Static routes disable OSPF adjacency on the same interface", explanation: "Incorrect. They have no effect on adjacencies."}
+      - {id: D, text: "OSPF routes are listed only with 'show ip ospf route'", explanation: "Incorrect. Installed OSPF routes always appear in 'show ip route'."}
+    answer: [B]
+    explanation: The OSPF route stays in the OSPF database and becomes active if the static route is removed or its next hop becomes unreachable.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0007
+    difficulty: medium
+    type: config-task
+    question: Configure a static route on R1 to 10.99.0.0/16 via 192.0.2.5 that is used only if OSPF does not provide a route for that prefix.
+    model_answer: |
+      ip route 10.99.0.0 255.255.0.0 192.0.2.5 120
+      !
+      show ip route 10.99.0.0
+    explanation: Give the static route an AD greater than OSPF's 110 (for example 120). While OSPF supplies 10.99.0.0/16 the static route is not installed; when the OSPF route disappears, the static route (now 'S [120/0]') takes over. This is a floating static route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0008
+    difficulty: hard
+    type: scenario
+    question: R1 learns 192.168.50.0/24 from OSPF (cost 20) and from EIGRP (metric 3072), and also has 'ip route 192.168.50.0 255.255.255.0 10.0.0.9 150'. Which route is installed?
+    choices:
+      - {id: A, text: "All three, load balanced", explanation: "Incorrect. Routes from different sources are not load balanced."}
+      - {id: B, text: "The static route because static routes are always preferred", explanation: "Incorrect. The AD was raised to 150, so it loses to both dynamic sources."}
+      - {id: C, text: "The EIGRP route", explanation: "Correct. EIGRP internal (AD 90) is lower than OSPF (110) and the static route (150)."}
+      - {id: D, text: "The OSPF route because its metric is lower", explanation: "Incorrect. OSPF and EIGRP metrics are not compared with each other."}
+    answer: [C]
+    explanation: "Compare AD first: EIGRP 90 < OSPF 110 < static 150. The protocol metric matters only between routes from the same source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0009
+    difficulty: easy
+    type: single
+    question: Which route source is trusted most by default?
+    choices:
+      - {id: A, text: "eBGP", explanation: "Incorrect. eBGP has AD 20."}
+      - {id: B, text: "Static", explanation: "Incorrect. Static has AD 1, the next most trusted."}
+      - {id: C, text: "Directly connected", explanation: "Correct. Connected routes have AD 0."}
+      - {id: D, text: "OSPF", explanation: "Incorrect. OSPF has AD 110."}
+    answer: [C]
+    explanation: A router always trusts knowledge of its own interfaces most.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0010
+    difficulty: medium
+    type: single
+    question: What is the default AD of an EIGRP external route (D EX)?
+    choices:
+      - {id: A, text: "90", explanation: "Incorrect. 90 is EIGRP internal."}
+      - {id: B, text: "200", explanation: "Incorrect. 200 is iBGP."}
+      - {id: C, text: "110", explanation: "Incorrect. 110 is OSPF."}
+      - {id: D, text: "170", explanation: "Correct. External EIGRP routes (redistributed into EIGRP) have AD 170."}
+    answer: [D]
+    explanation: The higher AD for external routes makes the router prefer internally learned EIGRP paths and helps prevent redistribution loops.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0011
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about administrative distance are correct? (Choose two.)
+    choices:
+      - {id: A, text: "It is a locally significant value and is not advertised to neighbours", explanation: "Correct. Each router applies AD only to its own route selection."}
+      - {id: B, text: "It can be changed for a static route by adding a number at the end of the 'ip route' command", explanation: "Correct. For example 'ip route 10.0.0.0 255.0.0.0 192.0.2.1 200'."}
+      - {id: C, text: "OSPF and RIP routes are compared by metric when AD is equal", explanation: "Incorrect. AD defaults differ; and metrics of different protocols are never compared."}
+      - {id: D, text: "A higher AD is preferred", explanation: "Incorrect. Lower AD is preferred."}
+      - {id: E, text: "AD decides between a /24 and a /16 route that both match a destination", explanation: "Incorrect. Longest prefix match decides; AD is only for identical prefixes."}
+    answer: [A, B]
+    explanation: AD is a local preference among route sources. Changing it on one router has no effect on any other router.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0012
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement explains the routing table entry?
+    exhibit: |
+      R2# show ip route | include 0.0.0.0
+      Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+      S*    0.0.0.0/0 [130/0] via 198.51.100.1
+    choices:
+      - {id: A, text: "The route has a metric of 130", explanation: "Incorrect. 130 is the AD; the metric is 0."}
+      - {id: B, text: "A static route with AD 130 is installed because no lower-AD source currently offers 0.0.0.0/0", explanation: "Correct. A floating static route appears only when the preferred source is missing."}
+      - {id: C, text: "The route was learned from RIP", explanation: "Incorrect. Code S* indicates a static candidate default."}
+      - {id: D, text: "Static routes with AD above 120 are always ignored", explanation: "Incorrect. Any AD from 1 to 254 can be installed when it is the best available."}
+    answer: [B]
+    explanation: Seeing a floating static route in the RIB usually means the primary path (such as an OSPF-learned default) is down.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0013
+    difficulty: medium
+    type: single
+    question: Two static routes to 10.10.0.0/16 are configured with the same AD of 1 but different next hops. What happens?
+    choices:
+      - {id: A, text: "The route with the lower next-hop IP wins", explanation: "Incorrect. Next-hop address does not break ties between static routes."}
+      - {id: B, text: "Both are installed and traffic is load-shared between the next hops", explanation: "Correct. Same source, same AD and metric 0: both next hops are installed."}
+      - {id: C, text: "IOS rejects the second command", explanation: "Incorrect. IOS accepts multiple static routes to the same prefix."}
+      - {id: D, text: "Only the first configured route is installed", explanation: "Incorrect. Both are valid and equal."}
+    answer: [B]
+    explanation: To make one static route a backup, give it a higher AD than the primary (floating static).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0014
+    difficulty: medium
+    type: single
+    question: What is the default AD of an IS-IS route?
+    choices:
+      - {id: A, text: "115", explanation: "Correct. IS-IS routes default to AD 115."}
+      - {id: B, text: "110", explanation: "Incorrect. 110 is OSPF."}
+      - {id: C, text: "100", explanation: "Incorrect. 100 was the AD of the legacy IGRP protocol."}
+      - {id: D, text: "120", explanation: "Incorrect. 120 is RIP."}
+    answer: [A]
+    explanation: IS-IS is not configured in CCNA, but knowing its AD helps interpret mixed routing tables.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0015
+    difficulty: hard
+    type: troubleshooting
+    question: An engineer migrates from RIP to OSPF. Both protocols run during the migration, and the routing table still shows only RIP routes for some prefixes. What is the likely cause?
+    choices:
+      - {id: A, text: "OSPF is not yet advertising those prefixes (for example the interfaces are not in OSPF), so RIP is the only source", explanation: "Correct. If OSPF offered the identical prefixes, AD 110 would beat RIP's 120 automatically."}
+      - {id: B, text: "OSPF routes are always installed after a 30-second hold-down", explanation: "Incorrect. OSPF has no hold-down for installing routes."}
+      - {id: C, text: "RIP has a lower AD than OSPF", explanation: "Incorrect. RIP's AD (120) is higher than OSPF's (110), so OSPF would win if it offered the same prefixes."}
+      - {id: D, text: "Two routing protocols cannot run at the same time", explanation: "Incorrect. They can, and AD decides between them."}
+    answer: [A]
+    explanation: During migrations AD naturally prefers OSPF over RIP. If RIP routes remain, check that OSPF has learned the same prefixes with the same lengths.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0016
+    difficulty: easy
+    type: true-false
+    question: "True or false: an iBGP-learned route (AD 200) is preferred over an OSPF route (AD 110) for the same prefix."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Lower AD is preferred, so OSPF (110) wins."}
+      - {id: B, text: "False", explanation: "Correct. 110 is lower than 200, so the OSPF route is installed."}
+    answer: [B]
+    explanation: Remember that a lower AD means a more trusted source. eBGP (20) is trusted more than OSPF, but iBGP (200) is trusted less.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0017
+    difficulty: medium
+    type: multiple
+    question: Refer to the exhibit. Which TWO values can you read from the route entry? (Choose two.)
+    exhibit: |
+      O        10.70.0.0/24 [110/65] via 10.0.17.7, 00:04:08, Serial0/1/0
+    choices:
+      - {id: A, text: "Administrative distance 110", explanation: "Correct. The first value in brackets."}
+      - {id: B, text: "Administrative distance 65", explanation: "Incorrect. 65 is the metric."}
+      - {id: C, text: "Route age 110 seconds", explanation: "Incorrect. Age is shown separately as 00:04:08."}
+      - {id: D, text: "Hop count 65", explanation: "Incorrect. OSPF metrics are cost, not hop count."}
+      - {id: E, text: "Metric 65", explanation: "Correct. The second value in brackets (OSPF cost)."}
+    answer: [A, E]
+    explanation: Always read [AD/metric]. The OSPF cost of 65 is typical for a path crossing a 1.544 Mbps serial link (cost 64) plus a Fast/Gigabit Ethernet link (cost 1) with default reference bandwidth.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0018
+    difficulty: hard
+    type: single
+    question: Why does EIGRP use different ADs for internal (90) and external (170) routes?
+    choices:
+      - {id: A, text: "Because EIGRP cannot carry external metrics", explanation: "Incorrect. EIGRP external routes carry full metrics."}
+      - {id: B, text: "Because external routes are always faster", explanation: "Incorrect. External routes are not inherently faster; they are less trusted."}
+      - {id: C, text: "To allow external routes to override connected routes", explanation: "Incorrect. Nothing overrides connected routes (AD 0)."}
+      - {id: D, text: "To prefer routes that originate inside the EIGRP domain over redistributed ones, reducing the risk of routing loops during redistribution", explanation: "Correct. A redistributed copy of a route should not beat the original internal path."}
+    answer: [D]
+    explanation: "Similar logic applies elsewhere: EIGRP summary routes that point to Null0 have AD 5, and iBGP (200) is less trusted than eBGP (20)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0019
+    difficulty: medium
+    type: single
+    question: Which IPv6 static route has an administrative distance of 200?
+    choices:
+      - {id: A, text: "ipv6 route ::/0 2001:db8:ffff::1 200", explanation: "Correct. The AD is the optional value at the end of the command."}
+      - {id: B, text: "ipv6 route ::/0 2001:db8:ffff::1 metric 200", explanation: "Incorrect. IOS does not use a 'metric' keyword for this."}
+      - {id: C, text: "ipv6 route distance 200 ::/0 2001:db8:ffff::1", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "ipv6 route ::/0 200 2001:db8:ffff::1", explanation: "Incorrect. The AD comes after the next hop."}
+    answer: [A]
+    explanation: IPv4 and IPv6 static routes both accept an AD after the next hop. Raising it above the dynamic protocol's AD makes a floating static.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.e-q0020
+    difficulty: medium
+    type: multiple
+    question: R1 receives 10.0.0.0/8 from RIP and 10.1.0.0/16 from OSPF. Which TWO statements are correct? (Choose two.)
+    choices:
+      - {id: A, text: "Both routes are installed in the routing table", explanation: "Correct. The prefixes differ in length, so AD does not compare them."}
+      - {id: B, text: "A packet to 10.1.2.3 is forwarded using the OSPF route", explanation: "Correct. The /16 is the longest match."}
+      - {id: C, text: "A packet to 10.200.0.1 is dropped", explanation: "Incorrect. It matches the RIP /8 route."}
+      - {id: D, text: "Only the OSPF route is installed because its AD is lower", explanation: "Incorrect. AD only matters for identical prefixes."}
+      - {id: E, text: "A packet to 10.1.2.3 uses the RIP route because it was learned first", explanation: "Incorrect. Arrival order does not influence forwarding."}
+    answer: [A, B]
+    explanation: "Separate the two decisions: AD chooses which source's route enters the RIB for an identical prefix; longest prefix match chooses which RIB entry forwards a packet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original

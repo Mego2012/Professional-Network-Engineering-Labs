@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `win-lab-04-01-ntfs-fsrm-abe` |
 | Track / Module | Windows Server — [04-01 File Storage and Permissions](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — share/NTFS model, ABE, FSRM quotas and screens, Storage Spaces, ReFS, dedup |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2022/2025 evaluation (180-day, free) x2; Windows 11 Enterprise evaluation (90-day, free); any hypervisor — 3 VMs + 1 switch, details in section 3 |
 | Exam mapping | Modern: AZ-802 manage storage and file services — confirm on learn.microsoft.com; Legacy: MCSA 70-740 "Implement storage solutions" |
 | Scope | Modern — Windows Server 2022/2025 |
 | Validation status | Static review — scripts not executed |
@@ -36,6 +38,13 @@ survive a single disk failure and be encrypted on the wire.
 | CL01 | Test client (log on as different users) | Windows 11 | OS | 1 |
 
 Test users (create in `OU=Lab Users`): `fin.user1` (Finance), `hr.user1` (HR), `it.user1` (IT), `contractor1` (Finance + Contractors).
+
+**Requirements (lab.yaml `requirements`):**
+
+- Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs
+- SRV-FS01 needs 3 extra 50 GB dynamic VHDX data disks (Storage Spaces)
+- Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence
+- Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3 with self-built Windows QEMU images
 
 ## 4. Topology
 
@@ -204,3 +213,13 @@ OptimizedFilesCount : 3184
 - Mirrored Storage Spaces + ReFS give self-healing for corrupted blocks; dedup gains depend on data type and file age.
 
 > **ملاحظة:** الصلاحية الفعلية عبر الشبكة هي الأكثر تقييداً بين Share وNTFS، وداخل NTFS يتغلب Deny الصريح على أي Allow.
+
+## 14. Cleanup and Reset
+
+1. **Undo deliberate faults** from section 11 (`icacls ... /remove:d`, restore share Full Control, ABE back to AccessBased, quota template).
+2. **Checkpoints (fastest).** `Restore-VMCheckpoint -VMName <vm> -Name 'pre-lab-04-01' -Confirm:$false` for SRV-FS01 and CL01.
+3. **Without checkpoints (SRV-FS01).** `Remove-SmbShare -Name Departments -Force`, `Remove-SmbShare -Name 'Home$' -Force`;
+   `Get-FsrmFileScreen | Remove-FsrmFileScreen -Confirm:$false`, `Get-FsrmQuota | Remove-FsrmQuota -Confirm:$false`, `Get-FsrmAutoQuota | Remove-FsrmAutoQuota -Confirm:$false`;
+   `Disable-DedupVolume -Volume E:`; then `Remove-VirtualDisk -FriendlyName Data -Confirm:$false` and `Remove-StoragePool -FriendlyName Pool1 -Confirm:$false` (destroys the lab data).
+4. **AD (DC01).** Remove the lab users from `OU=Lab Users` and the `G-<Dept>` / `DL-FS-<Dept>-*` groups if no later lab uses them.
+5. **Host.** Detach and delete `Data1..3.vhdx` (`Remove-VMHardDiskDrive`, then delete the files).

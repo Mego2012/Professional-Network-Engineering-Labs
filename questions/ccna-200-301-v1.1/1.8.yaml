@@ -1,0 +1,329 @@
+certification: ccna-200-301-v1.1
+topic: "1.8"
+questions:
+  - id: ccna-200-301-v1.1-1.8-q0001
+    difficulty: easy
+    type: single
+    question: "Which global configuration command allows a Cisco IOS XE router to forward IPv6 packets between its interfaces?"
+    choices:
+      - {id: A, text: "ipv6 unicast-routing", explanation: "Correct. It enables IPv6 unicast forwarding and lets the router send Router Advertisements."}
+      - {id: B, text: "ipv6 enable", explanation: "Incorrect. 'ipv6 enable' is an interface command that creates a link-local address; it does not turn on routing."}
+      - {id: C, text: "ip routing ipv6", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: D, text: "ipv6 forwarding enable", explanation: "Incorrect. This is not an IOS command."}
+    answer: [A]
+    explanation: "IPv4 routing is on by default on routers, but IPv6 forwarding must be enabled with 'ipv6 unicast-routing'. Without it the router behaves like an IPv6 host."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0002
+    difficulty: easy
+    type: calculation
+    question: "What is the correctly compressed form of 2001:0db8:0000:0000:0010:0000:0000:0001?"
+    choices:
+      - {id: A, text: "2001:db8::10:0:0:1", explanation: "Correct. Leading zeros are removed in every hextet and the first longest run of all-zero hextets (two, before 0010) becomes ::. The run after 0010 is also two hextets, so only the first is compressed."}
+      - {id: B, text: "2001:db8:0:0:10::1", explanation: "Incorrect. This is a valid representation, but RFC 5952 prefers compressing the first of equally long zero runs, giving 2001:db8::10:0:0:1."}
+      - {id: C, text: "2001:db8::10::1", explanation: "Incorrect. The double colon can appear only once; otherwise the number of missing hextets is ambiguous."}
+      - {id: D, text: "2001:db8::1:1", explanation: "Incorrect. Dropping trailing zeros from 0010 changes its value from 0x10 to 0x1."}
+    answer: [A]
+    explanation: "Rules: remove leading zeros in each hextet, replace one run of consecutive all-zero hextets with ::, and (RFC 5952) when runs are equal, compress the first one."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc5952"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are valid representations of 2001:0db8:0a00:0000:0000:0000:0000:00ff? (Choose two.)"
+    choices:
+      - {id: A, text: "2001:db8:a00::ff", explanation: "Correct. Leading zeros removed (0a00 -> a00, 00ff -> ff) and the five zero hextets compressed to ::."}
+      - {id: B, text: "2001:db8:a00:0:0:0:0:ff", explanation: "Correct. Writing each zero hextet as a single 0 is valid, just not the shortest form."}
+      - {id: C, text: "2001:db8:a::ff", explanation: "Incorrect. Only leading zeros may be removed; a00 shortened to a would mean 0x000a."}
+      - {id: D, text: "2001:db8:a00::ff::", explanation: "Incorrect. :: may appear only once in an address."}
+    answer: [A, B]
+    explanation: "Leading zeros can be omitted, trailing zeros cannot. The double colon replaces one or more consecutive zero hextets and may be used only once."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0004
+    difficulty: medium
+    type: single
+    question: "Which IPv6 address is NOT valid?"
+    choices:
+      - {id: A, text: "2001:db8::1::5", explanation: "Correct. It uses :: twice, so a device cannot tell how many zero hextets each one represents."}
+      - {id: B, text: "2001:db8:0:1::5", explanation: "Incorrect. This is valid: one :: replaces three zero hextets."}
+      - {id: C, text: "fe80::1", explanation: "Incorrect. This is a valid link-local address."}
+      - {id: D, text: "2001:db8:abcd:12:0:0:0:5", explanation: "Incorrect. This is a valid uncompressed form with eight hextets."}
+    answer: [A]
+    explanation: "An IPv6 address has exactly eight 16-bit hextets. The :: shorthand fills in however many are missing, which only works if it is used once."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0005
+    difficulty: easy
+    type: single
+    question: "Which prefix length is normally used on an IPv6 LAN segment where hosts use SLAAC?"
+    choices:
+      - {id: A, text: "/64", explanation: "Correct. SLAAC builds a 64-bit interface ID, which requires a /64 prefix on Ethernet LANs."}
+      - {id: B, text: "/48", explanation: "Incorrect. /48 is a typical site allocation that is then divided into /64 subnets."}
+      - {id: C, text: "/24", explanation: "Incorrect. /24 is an IPv4-style prefix length and far too short for an IPv6 LAN."}
+      - {id: D, text: "/127", explanation: "Incorrect. /127 is used on point-to-point router links, not on host LANs."}
+    answer: [A]
+    explanation: "IPv6 splits the 128-bit address into a 64-bit network part (global routing prefix + subnet ID) and a 64-bit interface ID on LANs. SLAAC only works with a /64."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0006
+    difficulty: easy
+    type: single
+    question: "Which interface command assigns the global unicast address 2001:db8:acad:10::1 with a /64 prefix?"
+    choices:
+      - {id: A, text: "ipv6 address 2001:db8:acad:10::1/64", explanation: "Correct. IPv6 interface addresses are entered with prefix-length notation."}
+      - {id: B, text: "ipv6 address 2001:db8:acad:10::1 ffff:ffff:ffff:ffff::", explanation: "Incorrect. IOS does not accept a dotted or hex mask for IPv6; it uses /prefix-length."}
+      - {id: C, text: "ip address 2001:db8:acad:10::1/64", explanation: "Incorrect. 'ip address' configures IPv4 only."}
+      - {id: D, text: "ipv6 address 2001:db8:acad:10::1 64", explanation: "Incorrect. The prefix length must follow a slash directly after the address."}
+    answer: [A]
+    explanation: "Syntax: 'ipv6 address <ipv6-address>/<prefix-length>'. Unlike IPv4 there is no subnet mask, and several IPv6 addresses can be added to the same interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0007
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement about GigabitEthernet0/0 is correct?"
+    exhibit: |
+      R1# show ipv6 interface brief
+      GigabitEthernet0/0     [up/up]
+          FE80::1
+          2001:DB8:ACAD:1::1
+      GigabitEthernet0/1     [administratively down/down]
+          unassigned
+    choices:
+      - {id: A, text: "Its link-local address is FE80::1 and its global unicast address is 2001:DB8:ACAD:1::1.", explanation: "Correct. The brief output lists the link-local address first, followed by any global or unique local addresses."}
+      - {id: B, text: "It has no link-local address because FE80::1 was entered manually.", explanation: "Incorrect. A manually configured FE80::1 is the interface's link-local address."}
+      - {id: C, text: "FE80::1 is the prefix and 2001:DB8:ACAD:1::1 is the host address of a single IPv6 address.", explanation: "Incorrect. The two lines are two separate addresses of different types."}
+      - {id: D, text: "The output proves that ipv6 unicast-routing is enabled.", explanation: "Incorrect. Addresses can be configured and shown even when IPv6 routing is disabled."}
+    answer: [A]
+    explanation: "'show ipv6 interface brief' shows status and every IPv6 address per interface, without prefix lengths. Use 'show ipv6 interface <name>' to see the prefix length and joined multicast groups."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0008
+    difficulty: medium
+    type: single
+    question: "Which interface command replaces the automatically generated link-local address with FE80::1?"
+    choices:
+      - {id: A, text: "ipv6 address fe80::1 link-local", explanation: "Correct. The link-local keyword tells IOS to use this address as the interface's link-local address."}
+      - {id: B, text: "ipv6 address fe80::1/64", explanation: "Incorrect. Prefix-length syntax is meant for global and unique local addresses; the documented way to set a static link-local address is the link-local keyword."}
+      - {id: C, text: "ipv6 link-local fe80::1", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: D, text: "ipv6 enable fe80::1", explanation: "Incorrect. 'ipv6 enable' takes no address argument."}
+    answer: [A]
+    explanation: "Static link-local addresses such as FE80::1 make default gateways and routing-protocol neighbours easy to recognise. No prefix length is entered because link-local is always within FE80::/10."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: when a global unicast address is configured on an IOS interface, the interface also gets a link-local address automatically."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Enabling IPv6 on an interface in any way creates a link-local address if none was configured."}
+      - {id: B, text: "False", explanation: "Incorrect. A link-local address is always created because every IPv6-enabled interface needs one."}
+    answer: [A]
+    explanation: "RFC 4291 requires a link-local address on every IPv6 interface. On Ethernet, IOS builds it from FE80::/64 plus a modified EUI-64 interface ID unless one is configured statically."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0010
+    difficulty: medium
+    type: calculation
+    question: "A site receives 2001:db8:acad::/48 and divides it into /64 subnets. How many /64 subnets are available?"
+    choices:
+      - {id: A, text: "65,536", explanation: "Correct. 64 - 48 = 16 subnet bits, and 2^16 = 65,536."}
+      - {id: B, text: "256", explanation: "Incorrect. 256 = 2^8, which would be /56 subnets of a /48."}
+      - {id: C, text: "4096", explanation: "Incorrect. 4096 = 2^12, which would be /60 subnets of a /48."}
+      - {id: D, text: "65,534", explanation: "Incorrect. IPv6 does not subtract two; there is no broadcast, and subnet ID 0 is usable."}
+    answer: [A]
+    explanation: "The 16 bits between /48 and /64 form the subnet ID, which is exactly the fourth hextet. Its values 0000 - ffff give 65,536 subnets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0011
+    difficulty: hard
+    type: calculation
+    question: "2001:db8:acad::/48 is divided into /64 subnets, numbered from subnet ID 0. Which prefix is the eleventh subnet?"
+    choices:
+      - {id: A, text: "2001:db8:acad:a::/64", explanation: "Correct. The eleventh subnet has subnet ID 10 decimal, which is 0xa in the fourth hextet."}
+      - {id: B, text: "2001:db8:acad:11::/64", explanation: "Incorrect. Hextets are hexadecimal; 0x11 is subnet 17 decimal, the eighteenth subnet."}
+      - {id: C, text: "2001:db8:acad:10::/64", explanation: "Incorrect. 0x10 is 16 decimal, the seventeenth subnet."}
+      - {id: D, text: "2001:db8:acad:b::/64", explanation: "Incorrect. 0xb (11 decimal) is the twelfth subnet, because counting starts at 0."}
+    answer: [A]
+    explanation: "Subnet IDs run 0, 1, 2 ... 9, a, b ... in hexadecimal. The first subnet is :0:, so the eleventh is :a:, giving 2001:db8:acad:a::/64."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0012
+    difficulty: hard
+    type: calculation
+    question: "What is the /56 prefix that contains the address 2001:db8:abcd:1234:5678::1?"
+    choices:
+      - {id: A, text: "2001:db8:abcd:1200::/56", explanation: "Correct. /56 keeps the first 8 bits of the fourth hextet (0x12) and zeroes the remaining 8 (0x34 -> 00)."}
+      - {id: B, text: "2001:db8:abcd:1234::/56", explanation: "Incorrect. That keeps all 16 bits of the fourth hextet, which is a /64 boundary."}
+      - {id: C, text: "2001:db8:abcd::/56", explanation: "Incorrect. That zeroes the whole fourth hextet, which is a /48 boundary."}
+      - {id: D, text: "2001:db8:ab00::/56", explanation: "Incorrect. This applies the mask to the third hextet instead of the fourth."}
+    answer: [A]
+    explanation: "A /56 ends halfway through the fourth hextet (48 + 8). Each hex digit is 4 bits, so the first two hex digits of the fourth hextet (12) stay and the last two (34) become 00."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0013
+    difficulty: medium
+    type: troubleshooting
+    question: "R1 has 'ipv6 address 2001:db8:acad:1::1/64' on its LAN interface. Hosts on the LAN are set to SLAAC but never obtain a global address, and R1 does not appear as their default router. What is the most likely cause?"
+    choices:
+      - {id: A, text: "'ipv6 unicast-routing' is missing, so R1 does not send Router Advertisements.", explanation: "Correct. Without IPv6 routing enabled, IOS acts as a host and does not advertise the prefix or itself as a default router."}
+      - {id: B, text: "SLAAC requires a /48 prefix on the LAN.", explanation: "Incorrect. SLAAC requires a /64, which is what is configured."}
+      - {id: C, text: "The hosts need a DHCPv4 server to learn IPv6 prefixes.", explanation: "Incorrect. DHCPv4 does not provide IPv6 information; SLAAC uses Router Advertisements."}
+      - {id: D, text: "The router needs 'ipv6 enable' in addition to the global address.", explanation: "Incorrect. Configuring an IPv6 address already enables IPv6 on the interface."}
+    answer: [A]
+    explanation: "Router Advertisements carry the prefix and default router information that SLAAC needs. IOS only sends them when 'ipv6 unicast-routing' is configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0014
+    difficulty: medium
+    type: config-task
+    question: "On R1, enable IPv6 routing, configure GigabitEthernet0/1 with global unicast address 2001:db8:acad:20::1/64 and link-local address fe80::1, enable the interface, and give two commands that verify the addresses and the connected route."
+    model_answer: |
+      ipv6 unicast-routing
+      interface GigabitEthernet0/1
+       ipv6 address 2001:db8:acad:20::1/64
+       ipv6 address fe80::1 link-local
+       no shutdown
+      end
+      show ipv6 interface brief
+      show ipv6 route
+    explanation: "'show ipv6 interface brief' lists FE80::1 and 2001:DB8:ACAD:20::1 under Gi0/1. 'show ipv6 route' shows the connected route C 2001:DB8:ACAD:20::/64 and the local host route L 2001:DB8:ACAD:20::1/128."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0015
+    difficulty: medium
+    type: multiple
+    question: "After 'ipv6 address 2001:db8:1:1::1/64' is configured on an up/up interface of a router with IPv6 routing enabled, which TWO entries appear in 'show ipv6 route'? (Choose two.)"
+    choices:
+      - {id: A, text: "C 2001:DB8:1:1::/64", explanation: "Correct. The connected route for the interface's subnet."}
+      - {id: B, text: "L 2001:DB8:1:1::1/128", explanation: "Correct. The local host route for the router's own address."}
+      - {id: C, text: "S ::/0", explanation: "Incorrect. A static default route appears only if one is configured."}
+      - {id: D, text: "L 2001:DB8:1:1::/64", explanation: "Incorrect. Local routes are /128 host routes for the router's own addresses, not /64 subnets."}
+    answer: [A, B]
+    explanation: "Like IPv4, each IPv6 address on an up interface creates a connected (C) route for its prefix and a local (L) /128 route for the address itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0016
+    difficulty: easy
+    type: single
+    question: "How many bits long is an IPv6 address?"
+    choices:
+      - {id: A, text: "128", explanation: "Correct. IPv6 addresses are 128 bits, written as eight 16-bit hextets."}
+      - {id: B, text: "64", explanation: "Incorrect. 64 bits is the usual length of the interface ID, half of the address."}
+      - {id: C, text: "32", explanation: "Incorrect. 32 bits is the length of an IPv4 address."}
+      - {id: D, text: "48", explanation: "Incorrect. 48 bits is the length of a MAC address and of a typical site prefix."}
+    answer: [A]
+    explanation: "128 bits = 8 hextets x 16 bits = 32 hexadecimal digits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0017
+    difficulty: medium
+    type: single
+    question: "An engineer enters only 'ipv6 enable' on an interface. What is the result?"
+    choices:
+      - {id: A, text: "IPv6 is enabled with an automatically generated link-local address and no global address.", explanation: "Correct. 'ipv6 enable' activates IPv6 processing and creates a link-local address only."}
+      - {id: B, text: "The interface obtains a global address through SLAAC.", explanation: "Incorrect. That requires 'ipv6 address autoconfig'."}
+      - {id: C, text: "The interface obtains a global address through DHCPv6.", explanation: "Incorrect. That requires 'ipv6 address dhcp'."}
+      - {id: D, text: "IPv6 routing is enabled for the whole router.", explanation: "Incorrect. Routing is enabled globally with 'ipv6 unicast-routing'."}
+    answer: [A]
+    explanation: "'ipv6 enable' is useful on links that only need link-local addressing, for example router-to-router links running an IGP that uses link-local next hops."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0018
+    difficulty: medium
+    type: single
+    question: "Which interface command makes a Cisco router obtain its own IPv6 address on that interface through SLAAC?"
+    choices:
+      - {id: A, text: "ipv6 address autoconfig", explanation: "Correct. The interface builds an address from the prefix in received Router Advertisements."}
+      - {id: B, text: "ipv6 address dhcp", explanation: "Incorrect. This requests an address from a DHCPv6 server."}
+      - {id: C, text: "ipv6 address slaac", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: D, text: "ipv6 nd autoconfig prefix", explanation: "Incorrect. This is not the command used to enable SLAAC on an interface."}
+    answer: [A]
+    explanation: "'ipv6 address autoconfig' is common on a router's WAN interface towards a provider. Add the 'default' keyword to also install a default route learned from the RA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0019
+    difficulty: medium
+    type: calculation
+    question: "What is the fully expanded form of 2001:db8:0:1::/64?"
+    choices:
+      - {id: A, text: "2001:0db8:0000:0001:0000:0000:0000:0000", explanation: "Correct. Four leading-zero-padded hextets, followed by the four zero hextets represented by ::."}
+      - {id: B, text: "2001:0db8:0000:1000:0000:0000:0000:0000", explanation: "Incorrect. Padding must be added to the left (0001), not the right."}
+      - {id: C, text: "2001:0db8:0001:0000:0000:0000:0000:0000", explanation: "Incorrect. The zero hextet between db8 and 1 was lost; this has 1 in the third hextet."}
+      - {id: D, text: "2001:0db8:0000:0001:0000:0000:0000", explanation: "Incorrect. This has only seven hextets; a full address needs eight."}
+    answer: [A]
+    explanation: "Count the hextets shown (2001, db8, 0, 1 = 4) and expand :: to the missing 8 - 4 = 4 zero hextets, then pad each hextet to four digits on the left."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0020
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit, why is R1 unable to use its configured global address on GigabitEthernet0/0?"
+    exhibit: |
+      R1# show ipv6 interface GigabitEthernet0/0
+      GigabitEthernet0/0 is up, line protocol is up
+        IPv6 is enabled, link-local address is FE80::1
+        No Virtual link-local address(es):
+        Global unicast address(es):
+          2001:DB8:ACAD:1::1, subnet is 2001:DB8:ACAD:1::/64 [DUP]
+        Joined group address(es):
+          FF02::1
+          FF02::2
+          FF02::1:FF00:1
+    choices:
+      - {id: A, text: "Duplicate Address Detection found another node on the link already using 2001:DB8:ACAD:1::1.", explanation: "Correct. The [DUP] flag means DAD failed and the address is not used."}
+      - {id: B, text: "The address is a duplicate of the link-local address FE80::1.", explanation: "Incorrect. Global and link-local addresses are different addresses even if their interface IDs are the same."}
+      - {id: C, text: "The /64 prefix overlaps with the solicited-node group FF02::1:FF00:1.", explanation: "Incorrect. The solicited-node group is a multicast address derived from the unicast address; joining it is normal."}
+      - {id: D, text: "IPv6 routing is disabled because FF02::2 is joined.", explanation: "Incorrect. Joining FF02::2 actually indicates the router is acting as an IPv6 router."}
+    answer: [A]
+    explanation: "Before using a unicast address, a node sends a Neighbor Solicitation to the address's solicited-node group. If another node answers, the address is marked duplicate. Fix the conflicting configuration on one of the devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0021
+    difficulty: medium
+    type: single
+    question: "Which IPv6 prefix contains all global unicast addresses currently allocated by IANA to the regional registries?"
+    choices:
+      - {id: A, text: "2000::/3", explanation: "Correct. Global unicast allocations come from 2000::/3 (addresses beginning with 2 or 3)."}
+      - {id: B, text: "fc00::/7", explanation: "Incorrect. fc00::/7 is unique local address space."}
+      - {id: C, text: "fe80::/10", explanation: "Incorrect. fe80::/10 is link-local space."}
+      - {id: D, text: "ff00::/8", explanation: "Incorrect. ff00::/8 is multicast space."}
+    answer: [A]
+    explanation: "Addresses whose first three bits are 001 form 2000::/3. Recognising the leading hex digit (2 or 3 = global, fd = ULA, fe8 = link-local, ff = multicast) is the quickest way to classify an address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.8-q0022
+    difficulty: hard
+    type: scenario
+    question: "A point-to-point link between R1 and R2 must use the prefix 2001:db8:ff:1::/127 as recommended for inter-router links. Which pair of addresses can be assigned?"
+    choices:
+      - {id: A, text: "2001:db8:ff:1::/127 on R1 and 2001:db8:ff:1::1/127 on R2", explanation: "Correct. A /127 contains exactly two addresses, ::0 and ::1, and RFC 6164 allows both to be used."}
+      - {id: B, text: "2001:db8:ff:1::1/127 on R1 and 2001:db8:ff:1::2/127 on R2", explanation: "Incorrect. ::2 belongs to the next /127 (2001:db8:ff:1::2 - ::3)."}
+      - {id: C, text: "2001:db8:ff:1::1/127 on R1 and 2001:db8:ff:1::1/127 on R2", explanation: "Incorrect. Using the same address on both ends would fail Duplicate Address Detection."}
+      - {id: D, text: "A /127 cannot be used because IPv6 requires /64 on every link.", explanation: "Incorrect. /64 is required for SLAAC, but RFC 6164 recommends /127 on point-to-point router links."}
+    answer: [A]
+    explanation: "With 127 prefix bits only one bit is left, so 2001:db8:ff:1::/127 holds ::0 and ::1. IPv6 has no broadcast address, and RFC 6164 explicitly allows both addresses on point-to-point links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6164"]
+    source: original

@@ -1,0 +1,341 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.a"
+questions:
+  - id: ccna-200-301-v1.1-3.1.a-q0001
+    difficulty: easy
+    type: single
+    question: In the output of 'show ip route' on a Cisco IOS XE router, what does the code 'L' identify?
+    choices:
+      - {id: A, text: "A route that is installed only in the local switch's CAM table", explanation: "Incorrect. The CAM (MAC address) table is a Layer 2 structure and has no routing codes."}
+      - {id: B, text: "A route to a subnet attached to one of the router's interfaces", explanation: "Incorrect. That is the 'C' (connected) route; 'L' is the host route for the interface address itself."}
+      - {id: C, text: "A /32 (or IPv6 /128) route for an address configured on one of the router's own interfaces", explanation: "Correct. The local route lets the router recognise packets addressed to itself."}
+      - {id: D, text: "A route learned from a link-state protocol", explanation: "Incorrect. OSPF routes use the code 'O'; IS-IS routes use 'i'."}
+    answer: [C]
+    explanation: "Since IOS 15, configuring an interface address and enabling the interface creates two entries: C for the connected subnet and L for the interface's own address as a host route (/32 for IPv4, /128 for IPv6)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0002
+    difficulty: easy
+    type: single
+    question: Which routing table code indicates a route that was entered manually by an administrator with the 'ip route' command?
+    choices:
+      - {id: A, text: "C", explanation: "Incorrect. 'C' marks connected subnets, which are created automatically from interface addresses."}
+      - {id: B, text: "D", explanation: "Incorrect. 'D' marks EIGRP internal routes (D comes from DUAL, the EIGRP algorithm)."}
+      - {id: C, text: "S", explanation: "Correct. 'S' marks static routes; 'S*' marks a static route that is also the candidate default."}
+      - {id: D, text: "R", explanation: "Incorrect. 'R' marks routes learned from RIP."}
+    answer: [C]
+    explanation: Static routes are configured with 'ip route' (IPv4) or 'ipv6 route' (IPv6) and appear with code S. They have a default administrative distance of 1.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0003
+    difficulty: medium
+    type: multiple
+    question: Refer to the exhibit. Which TWO statements about the routes on R1 are correct? (Choose two.)
+    exhibit: |
+      R1# show ip route
+      Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+             D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+             E1 - OSPF external type 1, E2 - OSPF external type 2
+             * - candidate default
+      Gateway of last resort is 10.0.12.2 to network 0.0.0.0
+
+      O*E2  0.0.0.0/0 [110/1] via 10.0.12.2, 00:14:03, GigabitEthernet0/0
+            10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks
+      C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.12.1/32 is directly connected, GigabitEthernet0/0
+      O        10.20.0.0/24 [110/2] via 10.0.12.2, 00:14:03, GigabitEthernet0/0
+      O IA     10.30.0.0/24 [110/3] via 10.0.12.2, 00:14:03, GigabitEthernet0/0
+      C        10.10.0.0/24 is directly connected, GigabitEthernet0/1
+      L        10.10.0.1/32 is directly connected, GigabitEthernet0/1
+    choices:
+      - {id: A, text: "10.10.0.1/32 is a route to a neighbouring router", explanation: "Incorrect. Code 'L' is R1's own interface address on GigabitEthernet0/1."}
+      - {id: B, text: "The default route was injected into OSPF as an external type 2 route", explanation: "Correct. 'O*E2' combines OSPF, candidate default (*) and external type 2."}
+      - {id: C, text: "10.20.0.0/24 is a static route with administrative distance 2", explanation: "Incorrect. It is code 'O' with [110/2], meaning OSPF with AD 110 and metric 2."}
+      - {id: D, text: "10.30.0.0/24 was learned by OSPF from a different area than the one R1's interface is in", explanation: "Correct. 'O IA' means OSPF inter-area: the prefix was advertised into R1's area by an ABR in a summary LSA."}
+      - {id: E, text: "The default route was configured with 'ip route 0.0.0.0 0.0.0.0 10.0.12.2' on R1", explanation: "Incorrect. A locally configured static default would appear as 'S*' with [1/0], not as an OSPF route."}
+    answer: [B, D]
+    explanation: "Codes can be combined: O = OSPF, IA = inter-area, E1/E2 = external, * = candidate default. 'O*E2 0.0.0.0/0 [110/1]' is typical of a neighbour running 'default-information originate'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0004
+    difficulty: easy
+    type: true-false
+    question: "True or false: in the IPv4 routing table, the code 'D' is used for routes learned through EIGRP."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. EIGRP internal routes are coded 'D' and EIGRP external routes 'D EX'."}
+      - {id: B, text: "False", explanation: "Incorrect. 'D' is the EIGRP code; the letter refers to DUAL, the Diffusing Update Algorithm."}
+    answer: [A]
+    explanation: EIGRP could not use 'E' because that letter was historically assigned to EGP, so Cisco used 'D' for DUAL. Externally redistributed EIGRP routes appear as 'D EX' with AD 170.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0005
+    difficulty: medium
+    type: single
+    question: A route appears as 'O E2 172.16.50.0/24 [110/20] via 10.1.1.2'. How did this prefix most likely enter the OSPF domain?
+    choices:
+      - {id: A, text: "It was summarised by an ABR between two areas", explanation: "Incorrect. ABR summaries appear as 'O IA' routes."}
+      - {id: B, text: "It was redistributed into OSPF by an ASBR from another source, such as static routes or another protocol", explanation: "Correct. E1/E2 routes are external (Type 5 LSA) routes injected by an ASBR. Metric 20 is the default seed metric for redistributed routes."}
+      - {id: C, text: "It is an intra-area route in the backbone area", explanation: "Incorrect. Intra-area routes have the plain 'O' code without IA or E1/E2."}
+      - {id: D, text: "It is a connected network on the local router", explanation: "Incorrect. Connected networks use code 'C' and are never shown with AD 110."}
+    answer: [B]
+    explanation: External OSPF routes are coded E1 or E2. Type 2 (the default) keeps the seed metric constant across the domain, which is why the metric shows 20 regardless of internal path cost.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0006
+    difficulty: easy
+    type: single
+    question: Which code identifies a directly connected IPv4 subnet in the routing table?
+    choices:
+      - {id: A, text: "L", explanation: "Incorrect. L is the /32 host route for the interface's own address, not the subnet."}
+      - {id: B, text: "C", explanation: "Correct. Connected routes are created when an interface with an IP address is up/up."}
+      - {id: C, text: "B", explanation: "Incorrect. B is a route learned from BGP."}
+      - {id: D, text: "S", explanation: "Incorrect. S is a manually configured static route."}
+    answer: [B]
+    explanation: A connected route (AD 0) is installed automatically for the subnet of each interface that is up/up. It disappears when the interface goes down.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0007
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which route will R2 remove from the routing table immediately if GigabitEthernet0/2 goes down, without waiting for any routing protocol timer?
+    exhibit: |
+      R2# show ip route | begin Gateway
+      Gateway of last resort is 10.0.23.3 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 10.0.23.3
+            10.0.0.0/8 is variably subnetted, 7 subnets, 4 masks
+      C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.12.2/32 is directly connected, GigabitEthernet0/0
+      C        10.0.23.0/30 is directly connected, GigabitEthernet0/1
+      L        10.0.23.2/32 is directly connected, GigabitEthernet0/1
+      C        10.5.5.0/24 is directly connected, GigabitEthernet0/2
+      L        10.5.5.1/32 is directly connected, GigabitEthernet0/2
+      O        10.7.0.0/16 [110/2] via 10.0.12.1, 00:03:11, GigabitEthernet0/0
+      S     192.168.100.0/24 [1/0] via 10.0.23.3
+    choices:
+      - {id: A, text: "10.5.5.0/24", explanation: "Correct. This connected route depends only on the state of Gi0/2 and is withdrawn the moment the interface leaves the up/up state."}
+      - {id: B, text: "192.168.100.0/24", explanation: "Incorrect. This static route points to a next hop reachable through Gi0/1, not Gi0/2."}
+      - {id: C, text: "0.0.0.0/0", explanation: "Incorrect. The static default route uses next hop 10.0.23.3 on Gi0/1 and is unaffected."}
+      - {id: D, text: "10.7.0.0/16", explanation: "Incorrect. This OSPF route is reached via Gi0/0; the failure of Gi0/2 does not affect it."}
+    answer: [A]
+    explanation: Connected (C) and local (L) entries follow interface state directly. Static routes are removed when their exit interface or recursive next hop is lost, and dynamic routes depend on the protocol's neighbour state.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0008
+    difficulty: medium
+    type: single
+    question: What does the asterisk in 'S* 0.0.0.0/0 [1/0] via 203.0.113.1' indicate?
+    choices:
+      - {id: A, text: "The route was learned from a neighbour that is not directly connected", explanation: "Incorrect. Static routes are configured locally; * has nothing to do with neighbour location."}
+      - {id: B, text: "The route is the only path that is currently load balanced", explanation: "Incorrect. Load balancing is shown by multiple 'via' lines, not by an asterisk."}
+      - {id: C, text: "The route is a candidate default route", explanation: "Correct. The * flag marks candidate defaults; the router chooses one of them as its gateway of last resort."}
+      - {id: D, text: "The route is flapping and has been dampened", explanation: "Incorrect. IOS shows no dampening flag in the IPv4 RIB; flapping is not indicated with *."}
+    answer: [C]
+    explanation: The '* - candidate default' legend entry applies to any source (S*, O*E2, D*EX). The chosen candidate is reported in the 'Gateway of last resort' line.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0009
+    difficulty: medium
+    type: single
+    question: In the 'show ipv6 route' output, a route is shown with code 'OI'. What does this mean?
+    choices:
+      - {id: A, text: "It is a static route that overrides OSPF", explanation: "Incorrect. Static IPv6 routes are coded 'S'."}
+      - {id: B, text: "It is an OSPF route installed as the default route", explanation: "Incorrect. A default route is identified by the ::/0 prefix, not by OI."}
+      - {id: C, text: "It is an OSPF intra-area route learned on an Internet-facing interface", explanation: "Incorrect. Intra-area OSPFv3 routes are coded 'O'; there is no Internet flag."}
+      - {id: D, text: "It is an OSPFv3 inter-area route", explanation: "Correct. IPv6 route codes use OI for OSPF inter-area (the IPv4 equivalent is 'O IA')."}
+    answer: [D]
+    explanation: "IPv6 route codes are slightly different from IPv4: O (intra-area), OI (inter-area), OE1/OE2 (external), C (connected), L (local), S (static), ND (Neighbor Discovery default)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0010
+    difficulty: easy
+    type: single
+    question: Which code appears in front of a route that was learned from RIP?
+    choices:
+      - {id: A, text: "E", explanation: "Incorrect. E alone is no longer used for routing protocol sources in modern IOS; E1/E2 are OSPF external subtypes."}
+      - {id: B, text: "R", explanation: "Correct. RIP-learned routes are coded R and have AD 120."}
+      - {id: C, text: "O", explanation: "Incorrect. O is used for OSPF routes."}
+      - {id: D, text: "I", explanation: "Incorrect. 'i' is used for IS-IS routes."}
+    answer: [B]
+    explanation: Distance-vector RIP routes use code R and metric hop count, for example 'R 10.9.0.0/16 [120/2] via 10.0.0.2'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0011
+    difficulty: hard
+    type: troubleshooting
+    question: An engineer expects to see 'O' routes on R3 for the prefixes behind R4, but the routing table shows them as 'O E2' with metric 20. Neighbours are FULL and the network is a single area. What is the most likely explanation?
+    choices:
+      - {id: A, text: "R3 and R4 are in different OSPF areas", explanation: "Incorrect. Different areas would produce O IA routes, and the scenario states a single area."}
+      - {id: B, text: "R3 has a static route that overrides OSPF", explanation: "Incorrect. A static route would appear with code S, not as an OSPF external route."}
+      - {id: C, text: "The OSPF network type on the R3-R4 link is point-to-point", explanation: "Incorrect. Network type affects adjacency and DR election, not whether routes are internal or external."}
+      - {id: D, text: "R4 is redistributing those prefixes (for example connected or static) into OSPF instead of advertising them with OSPF on its interfaces", explanation: "Correct. Redistributed prefixes become Type 5 external LSAs and show up as O E2 with the default seed metric 20."}
+    answer: [D]
+    explanation: If interfaces are not included with 'network' statements or 'ip ospf <pid> area <id>', some engineers use 'redistribute connected' instead. The prefixes are still reachable but become external routes. Enabling OSPF on the interfaces (passive where appropriate) makes them intra-area O routes.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0012
+    difficulty: medium
+    type: multiple
+    question: Which TWO routing table codes represent routes whose administrative distance is 0 by default? (Choose two.)
+    choices:
+      - {id: A, text: "D", explanation: "Incorrect. EIGRP internal routes have AD 90."}
+      - {id: B, text: "L", explanation: "Correct. Local host routes for the router's own addresses also have AD 0."}
+      - {id: C, text: "S", explanation: "Incorrect. Static routes have AD 1 by default."}
+      - {id: D, text: "C", explanation: "Correct. Connected routes are trusted most and have AD 0."}
+      - {id: E, text: "O", explanation: "Incorrect. OSPF routes have AD 110."}
+    answer: [B, D]
+    explanation: Connected and local routes come straight from interface configuration and have AD 0. A static route to an exit interface is displayed as 'directly connected' but is still code S with AD 1.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0013
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. How was the route to 172.16.0.0/16 most likely created?
+    exhibit: |
+      R1# show ip route static
+      S     172.16.0.0/16 is directly connected, Serial0/1/0
+    choices:
+      - {id: A, text: "A static route pointing to an exit interface, such as 'ip route 172.16.0.0 255.255.0.0 Serial0/1/0'", explanation: "Correct. A static route with only an exit interface is shown with code S and the text 'is directly connected'."}
+      - {id: B, text: "OSPF learned it over Serial0/1/0", explanation: "Incorrect. An OSPF route would show code O with [110/metric] and a next-hop address."}
+      - {id: C, text: "Serial0/1/0 has an address in 172.16.0.0/16", explanation: "Incorrect. That would produce a 'C' route plus an 'L' host route, not an 'S' route."}
+      - {id: D, text: "It was redistributed from EIGRP", explanation: "Incorrect. A redistributed or EIGRP route would have code D or D EX."}
+    answer: [A]
+    explanation: Code S always means static, even when IOS phrases the entry as 'is directly connected'. That wording only tells you that the route was configured with an exit interface instead of a next-hop address.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0014
+    difficulty: medium
+    type: single
+    question: Which statement about the 'O' and 'O IA' codes in a single-area OSPF design is correct?
+    choices:
+      - {id: A, text: "Only 'O' routes should appear, because every prefix is inside the one area", explanation: "Correct. Inter-area routes require at least two areas and an ABR."}
+      - {id: B, text: "Every route learned from the DR is shown as 'O IA'", explanation: "Incorrect. The DR's role is LSA flooding on a segment; it does not change the route type."}
+      - {id: C, text: "Routes from area 0 always appear as 'O IA' on other routers in area 0", explanation: "Incorrect. Routers inside the same area see intra-area routes as plain 'O'."}
+      - {id: D, text: "'O IA' is used for the router's own loopback networks", explanation: "Incorrect. Own loopbacks are connected routes (C/L)."}
+    answer: [A]
+    explanation: CCNA v1.1 focuses on single-area OSPFv2. In such a network all OSPF-learned prefixes are intra-area (O), unless something is redistributed (O E1/E2).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0015
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement correctly interprets the two routes?
+    exhibit: |
+      R5# show ip route eigrp | include 10.
+      D        10.40.0.0/16 [90/130816] via 10.0.56.6, 00:22:41, GigabitEthernet0/0
+      D EX     10.50.0.0/16 [170/130816] via 10.0.56.6, 00:22:41, GigabitEthernet0/0
+    choices:
+      - {id: A, text: "10.40.0.0/16 is an EIGRP internal route and 10.50.0.0/16 is a route redistributed into EIGRP", explanation: "Correct. D is internal EIGRP (AD 90) and D EX is external EIGRP (AD 170)."}
+      - {id: B, text: "Both are OSPF routes from different areas", explanation: "Incorrect. OSPF routes would show code O and AD 110."}
+      - {id: C, text: "10.50.0.0/16 is preferred over 10.40.0.0/16 because its AD is higher", explanation: "Incorrect. Different prefixes are not compared by AD, and a higher AD is less preferred anyway."}
+      - {id: D, text: "10.40.0.0/16 is a static route with metric 90", explanation: "Incorrect. In [90/...] the first number is the AD, not the metric, and the code D is EIGRP."}
+    answer: [A]
+    explanation: "Reading a route entry: code, prefix/length, [AD/metric], next hop, age, outgoing interface. The AD in the brackets confirms the code: 90 = EIGRP internal, 170 = EIGRP external."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0016
+    difficulty: easy
+    type: single
+    question: Which command displays only the OSPF-learned routes in the IPv4 routing table?
+    choices:
+      - {id: A, text: "show ip protocols", explanation: "Incorrect. This shows routing protocol parameters, not the routes themselves."}
+      - {id: B, text: "show ip route ospf", explanation: "Correct. Adding the protocol keyword filters the routing table by source."}
+      - {id: C, text: "show ip ospf neighbor", explanation: "Incorrect. This lists adjacencies, not routes."}
+      - {id: D, text: "show ip ospf database", explanation: "Incorrect. This shows the link-state database (LSAs), not routes installed in the RIB."}
+    answer: [B]
+    explanation: "You can filter 'show ip route' by source: 'show ip route connected', 'show ip route static', 'show ip route ospf', and so on. This quickly confirms where routes come from."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: if an interface is up/up and configured with 10.1.1.1/24, the routing table contains both 'C 10.1.1.0/24' and 'L 10.1.1.1/32'."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IOS installs the connected subnet and a local host route for the interface address."}
+      - {id: B, text: "False", explanation: "Incorrect. Since IOS 15 both entries are created for every up/up interface with an IPv4 address."}
+    answer: [A]
+    explanation: The connected route forwards traffic to other hosts in the subnet; the local route identifies traffic destined to the router itself, such as SSH or ping to 10.1.1.1.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0018
+    difficulty: hard
+    type: scenario
+    question: A network uses OSPF everywhere. On R7 the route to the data centre network appears as 'S 10.200.0.0/16 [1/0] via 10.0.78.8' even though OSPF also advertises 10.200.0.0/16. Why is the OSPF route not shown?
+    choices:
+      - {id: A, text: "The OSPF route is installed but hidden because its metric is higher", explanation: "Incorrect. Only the winning route source is installed; 'show ip route' shows what is installed."}
+      - {id: B, text: "Static routes always disable OSPF on the outgoing interface", explanation: "Incorrect. Static routes do not change OSPF interface operation."}
+      - {id: C, text: "Both sources offer the same prefix and length, and the static route's AD of 1 beats OSPF's 110, so only the static route is installed", explanation: "Correct. For identical prefixes the RIB installs the source with the lowest administrative distance."}
+      - {id: D, text: "OSPF routes are never installed for /16 prefixes", explanation: "Incorrect. OSPF can carry any prefix length."}
+    answer: [C]
+    explanation: Code S tells you which source won. The OSPF route still exists in the OSPF database ('show ip ospf database') and will be installed if the static route is removed, which is the basis of floating static design in reverse.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0019
+    difficulty: medium
+    type: single
+    question: Which code is used for routes learned from BGP?
+    choices:
+      - {id: A, text: "G", explanation: "Incorrect. G is not a routing source code in the IPv4 table."}
+      - {id: B, text: "X", explanation: "Incorrect. X is not a route source code."}
+      - {id: C, text: "E", explanation: "Incorrect. E is not used for BGP; E1/E2 qualify OSPF external routes."}
+      - {id: D, text: "B", explanation: "Correct. BGP routes are coded B; eBGP has AD 20 and iBGP AD 200."}
+    answer: [D]
+    explanation: Knowing route codes lets you see the source of each route at a glance. BGP is mostly encountered at the Internet edge in CCNA-level designs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0020
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. How many routes on R4 were learned from a dynamic routing protocol?
+    exhibit: |
+      R4# show ip route | begin Gateway
+      Gateway of last resort is not set
+
+            10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks
+      C        10.4.4.0/24 is directly connected, GigabitEthernet0/1
+      L        10.4.4.1/32 is directly connected, GigabitEthernet0/1
+      O        10.6.6.0/24 [110/2] via 10.4.4.6, 00:01:52, GigabitEthernet0/1
+      O        10.7.7.0/24 [110/3] via 10.4.4.6, 00:01:52, GigabitEthernet0/1
+      S        10.99.0.0/16 [1/0] via 10.4.4.6
+    choices:
+      - {id: A, text: "2", explanation: "Correct. Only the two 'O' entries were learned dynamically through OSPF."}
+      - {id: B, text: "3", explanation: "Incorrect. The S entry is static, so it is not dynamically learned."}
+      - {id: C, text: "6", explanation: "Incorrect. This counts every entry, including connected, local and static routes."}
+      - {id: D, text: "5", explanation: "Incorrect. C and L entries are created from local interface configuration."}
+    answer: [A]
+    explanation: C and L entries come from interfaces, S from manual configuration, and O, D, R, B and similar codes from dynamic routing protocols.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.a-q0021
+    difficulty: hard
+    type: single
+    question: A router running IOS XE shows 'S 192.0.2.0/24 [1/0] via 10.1.1.1' and also contains 'O 192.0.2.0/25 [110/3] via 10.2.2.2'. Which statement is true?
+    choices:
+      - {id: A, text: "Only the OSPF route is installed because it is more specific", explanation: "Incorrect. Specificity affects forwarding (longest match), not whether the /24 is installed."}
+      - {id: B, text: "Neither route is installed because they overlap", explanation: "Incorrect. Overlapping prefixes from different sources are normal and both are installed."}
+      - {id: C, text: "Both routes are installed, because they are different prefixes (different lengths)", explanation: "Correct. AD only compares routes to the identical prefix and length. A /24 and a /25 are separate RIB entries."}
+      - {id: D, text: "Only the static route is installed because its AD is lower", explanation: "Incorrect. AD is compared only for exactly the same prefix."}
+    answer: [C]
+    explanation: Route installation (AD per identical prefix) and route selection for forwarding (longest prefix match) are separate steps. Packets to 192.0.2.10 use the /25 OSPF route; packets to 192.0.2.200 use the /24 static route.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original

@@ -263,9 +263,11 @@ Permissions are granted once to domain local resource groups; role membership ch
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-01-ntfs-fsrm-abe](labs/win-lab-04-01-ntfs-fsrm-abe/README.md) | Mirrored ReFS volume, AGDLP NTFS permissions, encrypted ABE shares, FSRM quotas and file screens, deduplication |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-01-ntfs-fsrm-abe](labs/win-lab-04-01-ntfs-fsrm-abe/README.md) | Fundamentals | Mirrored ReFS Storage Space, AGDLP NTFS permissions, encrypted ABE shares, FSRM quotas and file screens, deduplication |
+| [win-lab-04-01-02-disks-fsrm-classification-smb-quic](labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) | Intermediate | Disks/volumes and mount points, FSRM classification + file management task + reports, shadow copies, SMB hardening and SMB over QUIC through an IOSv edge |
+| [win-lab-04-01-03-access-denied-hunt-acl-smb-audit](labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) | Advanced | Six-fault access-denied hunt: protected ACL, orphaned owner, broken AGDLP chain, share layer, SMB encryption vs legacy client, file-access auditing |
 
 Related: [DFS Namespaces and Replication](../02-dfs-namespaces-and-replication/README.md), [OUs, users and groups](../../02-active-directory/02-ous-users-and-groups/README.md).
 

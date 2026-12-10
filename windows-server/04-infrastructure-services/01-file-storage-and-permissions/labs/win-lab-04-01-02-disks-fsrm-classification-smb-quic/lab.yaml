@@ -1,0 +1,57 @@
+id: win-lab-04-01-02-disks-fsrm-classification-smb-quic
+title: Disks and Volumes, FSRM Classification and File Management, Shadow Copies, SMB Hardening and SMB over QUIC
+track: windows-server
+module: 04-infrastructure-services/01-file-storage-and-permissions
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: configure disks and volumes; configure FSRM; configure SMB over QUIC; configure SMB settings (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): disks and volumes; 70-741/70-742 FSRM classification"
+objectives:
+  - "az-802:5.3.a"
+  - "az-802:5.2.b"
+  - "az-802:5.2.d"
+  - "az-802:5.2.e"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) for SRV-FS02 - SMB over QUIC server in every 2025 edition; 2 extra data VHDX (20 GB, 10 GB)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) or licensed media for DC01"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Pro/Enterprise licence, 2 VMs; CL-REMOTE needs 24H2 or later for the QUIC client checks"
+  - "Cisco IOSv 15.9 (CML reference platform image or own licensed image; CML-Free substitutes IOL-XE)"
+  - "Emulator: GNS3 2.2 (free), EVE-NG Community (free) or CML 2.x - fits CML-Free (planner: 6 nodes incl. the unmanaged switch)"
+summary: >-
+  SRV-FS02 (Windows Server 2025) gets two new data disks laid out with GPT partitions, a drive letter and a mount point,
+  an FSRM classification property set by a content rule, a file management task and storage reports, shadow copies,
+  hardened SMB server settings, and SMB over QUIC so the internet client CL-REMOTE reaches the share over UDP 443 only.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2025 + 2 data VHDX"
+    role: "File server, FSRM, SMB over QUIC, 10.0.100.41"
+    config: scripts/Initialize-LabDataDisk.ps1
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Edge: internal 10.0.100.1, simulated internet 198.51.100.1, UDP 443 only to SRV-FS02"
+    config: configs/final/R1.cfg
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Internal domain client, 10.0.100.50"
+    config: scripts/Test-LabSmbClient.ps1
+  - name: CL-REMOTE
+    type: workstation
+    image: "Windows 11 Enterprise 24H2"
+    role: "Workgroup laptop on the simulated internet, 198.51.100.50"
+    config: scripts/Test-LabSmbClient.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "CL-REMOTE:Ethernet", subnet: "198.51.100.0/24"}

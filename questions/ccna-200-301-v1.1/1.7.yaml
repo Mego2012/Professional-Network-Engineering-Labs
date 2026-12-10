@@ -1,0 +1,303 @@
+certification: ccna-200-301-v1.1
+topic: "1.7"
+questions:
+  - id: ccna-200-301-v1.1-1.7-q0001
+    difficulty: easy
+    type: single
+    question: "Which of these address blocks is the RFC 1918 private range that falls inside the former Class B space?"
+    choices:
+      - {id: A, text: "172.16.0.0/12", explanation: "Correct. RFC 1918 reserves 172.16.0.0 - 172.31.255.255 (172.16.0.0/12), sixteen contiguous former Class B networks."}
+      - {id: B, text: "172.16.0.0/16", explanation: "Incorrect. 172.16.0.0/16 is only the first of the sixteen /16 blocks covered by the private 172.16.0.0/12 range."}
+      - {id: C, text: "169.254.0.0/16", explanation: "Incorrect. 169.254.0.0/16 is IPv4 link-local (automatic private addressing, RFC 3927), not RFC 1918 space."}
+      - {id: D, text: "100.64.0.0/10", explanation: "Incorrect. 100.64.0.0/10 is shared address space for carrier-grade NAT (RFC 6598), not RFC 1918 space."}
+    answer: [A]
+    explanation: "RFC 1918 defines three private blocks: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. The /12 block spans 172.16.0.0 to 172.31.255.255."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which TWO addresses are RFC 1918 private addresses? (Choose two.)"
+    choices:
+      - {id: A, text: "10.255.0.1", explanation: "Correct. Every address from 10.0.0.0 to 10.255.255.255 is in the private 10.0.0.0/8 block."}
+      - {id: B, text: "172.31.200.5", explanation: "Correct. 172.31.x.x is the last /16 inside 172.16.0.0/12."}
+      - {id: C, text: "172.32.0.1", explanation: "Incorrect. The private 172.16.0.0/12 block ends at 172.31.255.255; 172.32.0.1 is outside it."}
+      - {id: D, text: "192.169.10.1", explanation: "Incorrect. Only 192.168.0.0/16 is private; 192.169.x.x is not part of RFC 1918."}
+    answer: [A, B]
+    explanation: "Check the boundaries carefully: 10.0.0.0/8 (10.x.x.x), 172.16.0.0/12 (172.16 - 172.31) and 192.168.0.0/16 (192.168.x.x). Addresses just outside these limits are not private."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0003
+    difficulty: easy
+    type: single
+    question: "Which document defines the private IPv4 address blocks used inside most enterprise networks?"
+    choices:
+      - {id: A, text: "RFC 1918", explanation: "Correct. RFC 1918, Address Allocation for Private Internets, reserves 10/8, 172.16/12 and 192.168/16."}
+      - {id: B, text: "RFC 791", explanation: "Incorrect. RFC 791 defines the IPv4 protocol itself, not the private address blocks."}
+      - {id: C, text: "RFC 5737", explanation: "Incorrect. RFC 5737 reserves the documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24."}
+      - {id: D, text: "RFC 4193", explanation: "Incorrect. RFC 4193 defines IPv6 unique local addresses, not IPv4 private space."}
+    answer: [A]
+    explanation: "RFC 1918 (BCP 5) sets aside three IPv4 blocks that any organisation can use internally without registration, on the understanding that they are never routed on the public internet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0004
+    difficulty: easy
+    type: single
+    question: "Which RFC 1918 block offers the largest number of addresses?"
+    choices:
+      - {id: A, text: "10.0.0.0/8", explanation: "Correct. A /8 contains 2^24 = 16,777,216 addresses, far more than the other two blocks."}
+      - {id: B, text: "172.16.0.0/12", explanation: "Incorrect. A /12 contains 2^20 = 1,048,576 addresses."}
+      - {id: C, text: "192.168.0.0/16", explanation: "Incorrect. A /16 contains 2^16 = 65,536 addresses, the smallest of the three."}
+      - {id: D, text: "All three blocks are the same size.", explanation: "Incorrect. The blocks have different prefix lengths (/8, /12, /16) and therefore different sizes."}
+    answer: [A]
+    explanation: "The shorter the prefix, the larger the block. /8 leaves 24 host bits, /12 leaves 20 and /16 leaves 16."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: internet service providers are expected to route packets whose destination is an RFC 1918 address across the public internet."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. RFC 1918 addresses are not globally unique, so a public destination lookup for them would be ambiguous; providers filter them."}
+      - {id: B, text: "False", explanation: "Correct. Private addresses are meant for use inside an enterprise; routing information about them should not leak onto inter-enterprise links."}
+    answer: [B]
+    explanation: "Thousands of organisations use the same private ranges at the same time. Because the addresses are not unique, they cannot be routed on the internet; hosts reach the internet through NAT to a public address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0006
+    difficulty: medium
+    type: scenario
+    question: "A branch office numbers all of its hosts from 10.40.0.0/16 and must give them access to web servers on the internet. What must the edge router provide?"
+    choices:
+      - {id: A, text: "NAT (typically PAT/overload) that translates the private source addresses to a public address", explanation: "Correct. Translation replaces the non-routable private source with a public address so that replies can return."}
+      - {id: B, text: "A static route for 10.40.0.0/16 advertised to the ISP", explanation: "Incorrect. ISPs do not accept or route RFC 1918 prefixes, so advertising them achieves nothing."}
+      - {id: C, text: "A DHCP server that hands out 10.40.0.0/16 addresses", explanation: "Incorrect. DHCP assigns addresses internally but does not make private addresses reachable from the internet."}
+      - {id: D, text: "Nothing; private addresses work on the internet once the default route exists", explanation: "Incorrect. Packets may leave, but replies to a private destination cannot be routed back across the internet."}
+    answer: [A]
+    explanation: "Private addressing and NAT work together: hosts use RFC 1918 space inside, and the edge device translates to one or more public addresses (Port Address Translation lets many hosts share one public address)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0007
+    difficulty: medium
+    type: single
+    question: "A customer edge router receives the WAN address 100.64.12.9 from its provider. How should this address be classified?"
+    choices:
+      - {id: A, text: "Shared address space reserved for carrier-grade NAT (RFC 6598)", explanation: "Correct. 100.64.0.0/10 is set aside for provider networks between CGN devices and customer edges."}
+      - {id: B, text: "RFC 1918 private address space", explanation: "Incorrect. 100.64.0.0/10 is not one of the three RFC 1918 blocks, although it is also not globally routable."}
+      - {id: C, text: "A publicly routable global address", explanation: "Incorrect. Shared address space must not be routed on the public internet."}
+      - {id: D, text: "An IPv4 link-local address", explanation: "Incorrect. IPv4 link-local space is 169.254.0.0/16."}
+    answer: [A]
+    explanation: "RFC 6598 created 100.64.0.0/10 so providers running carrier-grade NAT do not collide with the RFC 1918 space their customers already use internally. It is a separate category from RFC 1918."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6598"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0008
+    difficulty: medium
+    type: calculation
+    question: "How many /24 subnets can be created from the private block 172.16.0.0/12?"
+    choices:
+      - {id: A, text: "4096", explanation: "Correct. Going from /12 to /24 borrows 12 bits, and 2^12 = 4096."}
+      - {id: B, text: "16", explanation: "Incorrect. 16 is the number of /16 networks (172.16 - 172.31) in the block."}
+      - {id: C, text: "256", explanation: "Incorrect. 256 /24 subnets fit in a single /16 such as 192.168.0.0/16."}
+      - {id: D, text: "1024", explanation: "Incorrect. 1024 = 2^10, which would be /22 subnets of a /12."}
+    answer: [A]
+    explanation: "Subnets = 2^(new prefix - old prefix) = 2^(24 - 12) = 4096. Equivalently, 16 /16 networks x 256 /24 subnets each = 4096."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0009
+    difficulty: hard
+    type: design
+    question: "A campus needs at least 300 separate /24 subnets from a single RFC 1918 block, and the team wants the smallest private block that can satisfy this. Which block should they choose?"
+    choices:
+      - {id: A, text: "172.16.0.0/12", explanation: "Correct. It contains 4096 /24 subnets, and it is the smallest RFC 1918 block with more than 300."}
+      - {id: B, text: "192.168.0.0/16", explanation: "Incorrect. A /16 contains only 256 /24 subnets, fewer than the 300 needed."}
+      - {id: C, text: "10.0.0.0/8", explanation: "Incorrect. 10.0.0.0/8 (65,536 /24 subnets) works but is larger than necessary."}
+      - {id: D, text: "No single RFC 1918 block can provide 300 /24 subnets.", explanation: "Incorrect. Both 172.16.0.0/12 and 10.0.0.0/8 can."}
+    answer: [A]
+    explanation: "Count /24 subnets per block: 192.168.0.0/16 gives 2^8 = 256, 172.16.0.0/12 gives 2^12 = 4096, 10.0.0.0/8 gives 2^16 = 65,536. The smallest block with at least 300 is 172.16.0.0/12."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0010
+    difficulty: medium
+    type: single
+    question: "A Windows laptop shows the address 169.254.33.18 after being connected to the office LAN. What does this most likely indicate?"
+    choices:
+      - {id: A, text: "The host did not receive a DHCP lease and assigned itself an IPv4 link-local address.", explanation: "Correct. 169.254.0.0/16 is used for automatic link-local addressing when no DHCP server answers."}
+      - {id: B, text: "The DHCP server handed out an address from the RFC 1918 pool.", explanation: "Incorrect. 169.254.0.0/16 is not an RFC 1918 block."}
+      - {id: C, text: "The host was assigned a public address by the ISP.", explanation: "Incorrect. 169.254.0.0/16 is never assigned as a public address."}
+      - {id: D, text: "The host is using carrier-grade NAT shared space.", explanation: "Incorrect. Shared address space is 100.64.0.0/10."}
+    answer: [A]
+    explanation: "Link-local (APIPA) addresses are not RFC 1918 private addresses. They work only on the local segment and are a classic sign of a DHCP problem."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3927"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0011
+    difficulty: medium
+    type: troubleshooting
+    question: "Two companies that merge connect their networks with a site-to-site VPN. Both already use 192.168.1.0/24 for their main user LAN, and users cannot reach hosts on the other side. What is the underlying problem?"
+    choices:
+      - {id: A, text: "The private address ranges overlap, so each router sees the remote subnet as its own; one side must be renumbered or translated with NAT.", explanation: "Correct. Overlapping RFC 1918 space is a common result of independent private addressing and must be resolved before the sites can route to each other."}
+      - {id: B, text: "Private addresses cannot travel through a VPN tunnel.", explanation: "Incorrect. VPN tunnels routinely carry RFC 1918 traffic between sites."}
+      - {id: C, text: "192.168.1.0/24 is not a valid RFC 1918 subnet.", explanation: "Incorrect. It is inside 192.168.0.0/16."}
+      - {id: D, text: "The VPN needs public addresses on every internal host.", explanation: "Incorrect. Only the tunnel endpoints need reachable outside addresses."}
+    answer: [A]
+    explanation: "Because anyone may use RFC 1918 space, independent organisations often pick the same subnets. When they interconnect, the duplicate subnets must be renumbered or hidden behind NAT; planning less common private ranges reduces the risk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0012
+    difficulty: hard
+    type: cli-output
+    question: "Based on the exhibit from the edge router, which statement is correct?"
+    exhibit: |
+      R1# show ip nat translations
+      Pro Inside global        Inside local          Outside local         Outside global
+      tcp 203.0.113.10:51544   192.168.10.5:51544    198.51.100.80:443     198.51.100.80:443
+      tcp 203.0.113.10:51545   192.168.10.6:51545    198.51.100.80:443     198.51.100.80:443
+    choices:
+      - {id: A, text: "Two inside hosts with RFC 1918 addresses share one outside address using port address translation.", explanation: "Correct. The inside local addresses are private (192.168.0.0/16) and both map to the same inside global address with different ports."}
+      - {id: B, text: "The inside global addresses are RFC 1918 private addresses.", explanation: "Incorrect. 203.0.113.10 is not in any RFC 1918 block; in this lab it stands in for a public address."}
+      - {id: C, text: "The server at 198.51.100.80 sees the source address 192.168.10.5.", explanation: "Incorrect. The outside server sees the inside global address 203.0.113.10."}
+      - {id: D, text: "NAT is not needed because both inside hosts are in the same subnet.", explanation: "Incorrect. Subnet membership has nothing to do with the need to translate private addresses for internet access."}
+    answer: [A]
+    explanation: "Inside local = the private address configured on the host. Inside global = the address the outside world sees. Many private hosts sharing one global address with unique ports is PAT (NAT overload)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0013
+    difficulty: medium
+    type: calculation
+    question: "How many /24 subnets are contained in 192.168.0.0/16?"
+    choices:
+      - {id: A, text: "256", explanation: "Correct. 24 - 16 = 8 borrowed bits, and 2^8 = 256 (192.168.0.0/24 through 192.168.255.0/24)."}
+      - {id: B, text: "254", explanation: "Incorrect. The minus two applies to host addresses, not to the number of subnets."}
+      - {id: C, text: "16", explanation: "Incorrect. 16 is the number of /16 networks in 172.16.0.0/12."}
+      - {id: D, text: "65,536", explanation: "Incorrect. 65,536 is the number of individual addresses in the /16."}
+    answer: [A]
+    explanation: "192.168.0.0/16 covers 192.168.0.0 - 192.168.255.255, which is 256 contiguous /24 networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are genuine benefits of using RFC 1918 addressing inside an enterprise? (Choose two.)"
+    choices:
+      - {id: A, text: "It conserves scarce public IPv4 addresses.", explanation: "Correct. Many internal hosts can share a small number of public addresses through NAT."}
+      - {id: B, text: "Internal addressing stays the same even if the organisation changes ISP.", explanation: "Correct. Only the public addresses on the edge change; the internal private plan is independent of the provider."}
+      - {id: C, text: "Private addresses encrypt traffic leaving the site.", explanation: "Incorrect. Addressing provides no encryption; that requires something like IPsec or TLS."}
+      - {id: D, text: "Private addresses are guaranteed to be unique worldwide.", explanation: "Incorrect. They are deliberately reusable and therefore not unique."}
+    answer: [A, B]
+    explanation: "RFC 1918 space slows IPv4 exhaustion and decouples internal design from provider allocations. It is not a security mechanism on its own and it is not unique."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0015
+    difficulty: medium
+    type: single
+    question: "Which address is NOT part of any RFC 1918 private block?"
+    choices:
+      - {id: A, text: "172.15.0.1", explanation: "Correct. The private block starts at 172.16.0.0, so 172.15.0.1 lies just below it."}
+      - {id: B, text: "172.16.0.1", explanation: "Incorrect. 172.16.0.1 is the first host of the 172.16.0.0/12 block."}
+      - {id: C, text: "172.31.255.254", explanation: "Incorrect. 172.31.255.254 is near the top of 172.16.0.0/12, which ends at 172.31.255.255."}
+      - {id: D, text: "192.168.255.1", explanation: "Incorrect. Every 192.168.x.x address is inside 192.168.0.0/16."}
+    answer: [A]
+    explanation: "With /12 the second octet steps in blocks of 16: 172.0 - 172.15, 172.16 - 172.31, 172.32 - 172.47 ... Only the 172.16 - 172.31 block is private."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0016
+    difficulty: easy
+    type: true-false
+    question: "True or false: two unrelated organisations may both use 10.1.1.0/24 internally at the same time without coordination."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. RFC 1918 space requires no registration and is reused by many organisations simultaneously."}
+      - {id: B, text: "False", explanation: "Incorrect. Coordination is needed only for public address space; private space is reused freely."}
+    answer: [A]
+    explanation: "Reuse is the whole point of private addressing. The trade-off is that the addresses are ambiguous outside the organisation and need NAT (or renumbering) when networks connect."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0017
+    difficulty: hard
+    type: scenario
+    question: "A provider's edge router receives a BGP advertisement for 10.20.0.0/16 from a customer. According to RFC 1918 guidance, what should the provider do?"
+    choices:
+      - {id: A, text: "Filter the prefix so that it is not accepted or propagated to other networks.", explanation: "Correct. Routing information about private networks should not be propagated on inter-enterprise links."}
+      - {id: B, text: "Accept it and advertise it to the rest of the internet.", explanation: "Incorrect. Leaking a private prefix would attract traffic that other organisations intend for their own internal 10.20.0.0/16 networks."}
+      - {id: C, text: "Accept it only if the customer owns the matching public block.", explanation: "Incorrect. Nobody owns RFC 1918 space; it cannot be registered."}
+      - {id: D, text: "Translate the prefix to a /12 before advertising it.", explanation: "Incorrect. Summarising does not make private space globally routable."}
+    answer: [A]
+    explanation: "RFC 1918 states that routers in networks not using private space, especially ISP routers, should filter routing information about private networks and packets with private destinations on inter-enterprise links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0018
+    difficulty: easy
+    type: single
+    question: "Which address could be assigned from an RFC 1918 private block?"
+    choices:
+      - {id: A, text: "192.168.45.7", explanation: "Correct. It is inside 192.168.0.0/16."}
+      - {id: B, text: "198.51.100.7", explanation: "Incorrect. 198.51.100.0/24 is reserved for documentation (TEST-NET-2), not RFC 1918."}
+      - {id: C, text: "192.0.2.45", explanation: "Incorrect. 192.0.2.0/24 is the TEST-NET-1 documentation range, not RFC 1918."}
+      - {id: D, text: "127.0.0.45", explanation: "Incorrect. 127.0.0.0/8 is the loopback range and cannot be used on a network interface."}
+    answer: [A]
+    explanation: "Several ranges are special-purpose without being RFC 1918: loopback 127/8, link-local 169.254/16, documentation ranges (RFC 5737) and shared space 100.64/10. Only 10/8, 172.16/12 and 192.168/16 are RFC 1918 private."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc5737"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0019
+    difficulty: medium
+    type: single
+    question: "A technician proposes numbering a new production LAN from 203.0.113.0/24 because 'it is a private range used in all the training material'. Why is this a poor choice?"
+    choices:
+      - {id: A, text: "203.0.113.0/24 is reserved for documentation (RFC 5737), not for private networks; use RFC 1918 space instead.", explanation: "Correct. Documentation ranges exist for examples and should not be deployed in real networks."}
+      - {id: B, text: "203.0.113.0/24 is too small to be a private block.", explanation: "Incorrect. Size is not the issue; the range simply is not RFC 1918 space."}
+      - {id: C, text: "It is a valid RFC 1918 block but needs a /16 mask.", explanation: "Incorrect. 203.0.113.0/24 is not part of RFC 1918 with any mask."}
+      - {id: D, text: "It is fine because documentation ranges are routed like private ranges.", explanation: "Incorrect. Documentation ranges are a separate reservation with a different purpose."}
+    answer: [A]
+    explanation: "RFC 5737 reserves 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 for documentation. Real internal networks should use 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc5737"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: "Users in 172.20.1.0/24 cannot reach the internet, while users in 172.16.5.0/24 can. Both subnets route to R1, which is the NAT device. Based on the exhibit, what is the cause?"
+    exhibit: |
+      R1# show running-config | include nat|access-list
+       ip nat inside
+       ip nat outside
+      ip nat inside source list 1 interface GigabitEthernet0/0 overload
+      access-list 1 permit 172.16.0.0 0.0.255.255
+    choices:
+      - {id: A, text: "ACL 1 matches only 172.16.0.0/16; to cover the whole private block it should be 'access-list 1 permit 172.16.0.0 0.15.255.255'.", explanation: "Correct. The wildcard 0.0.255.255 matches 172.16.x.x only, so 172.20.1.0/24 traffic is never translated."}
+      - {id: B, text: "172.20.1.0/24 is not an RFC 1918 subnet, so it cannot be translated.", explanation: "Incorrect. 172.20.x.x is inside 172.16.0.0/12, and NAT can translate any address the ACL matches."}
+      - {id: C, text: "The overload keyword limits translation to one subnet.", explanation: "Incorrect. PAT can translate any number of inside subnets matched by the ACL."}
+      - {id: D, text: "ip nat outside must be configured on both interfaces.", explanation: "Incorrect. The inside-facing interface needs ip nat inside and the outside-facing one ip nat outside, as shown."}
+    answer: [A]
+    explanation: "172.16.0.0/12 spans 172.16.0.0 - 172.31.255.255, whose wildcard mask is 0.15.255.255. A /16 wildcard leaves 172.17 - 172.31 untranslated, so those hosts' packets leave with private sources and replies never return."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc3022"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.7-q0021
+    difficulty: hard
+    type: single
+    question: "Which statement about private IPv4 addressing and security is accurate?"
+    choices:
+      - {id: A, text: "Private addressing hides internal hosts from unsolicited outside connections only as a side effect of NAT state; it is not a substitute for a firewall.", explanation: "Correct. Without a matching translation, inbound packets have nowhere to go, but this is not a designed security control and does not inspect traffic."}
+      - {id: B, text: "Hosts with RFC 1918 addresses cannot be attacked from the internet under any circumstances.", explanation: "Incorrect. Static NAT, port forwarding, malware making outbound connections and compromised edge devices all expose private hosts."}
+      - {id: C, text: "RFC 1918 requires all private traffic to be encrypted.", explanation: "Incorrect. RFC 1918 defines address blocks only; it says nothing about encryption."}
+      - {id: D, text: "Private addresses are automatically blocked by every switch.", explanation: "Incorrect. Switches forward frames by MAC address and do not filter private IP addresses."}
+    answer: [A]
+    explanation: "Private addressing is about address conservation and independence from providers. Any security benefit comes from the stateful NAT/firewall at the edge, which should be configured deliberately."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original

@@ -212,9 +212,11 @@ Security events 5152 (packet dropped) and 5157 (connection blocked), generated w
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-03-04-firewall-gpo-ipsec](labs/win-lab-03-04-firewall-gpo-ipsec/README.md) | GPO-deployed firewall baseline with logging, group-restricted application rule secured by IPsec (ESP AES-256), DC exemption and troubleshooting of profile and merge issues |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-03-04-firewall-gpo-ipsec](labs/win-lab-03-04-firewall-gpo-ipsec/README.md) | Fundamentals | Firewall baseline by GPO, application port 8443 allowed only to APP-Clients computers over IPsec ESP, dropped-traffic logging |
+| [win-lab-03-04-02-role-based-firewall-policy](labs/win-lab-03-04-02-role-based-firewall-policy/README.md) | Intermediate | Layered baseline + per-role GPOs, management plane only from the MGMT subnet, outbound default-deny on the web tier, dropped-packet logging and WFP audit events |
+| [win-lab-03-04-03-firewall-outage-hunt](labs/win-lab-03-04-03-firewall-outage-hunt/README.md) | Advanced | Six-fault outage hunt: network profile from bad DNS, mis-scoped allow rule, GPO block precedence, IPsec Require without a peer, outbound default block, disabled logging |
 
 Related: [Group Policy](../../02-active-directory/03-group-policy/README.md), [hardening and security policies](../../05-security-and-troubleshooting/01-hardening-and-security-policies/README.md), [auditing and event logs](../../05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 

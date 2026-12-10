@@ -1,0 +1,51 @@
+id: win-lab-04-01-03-access-denied-hunt-acl-smb-audit
+title: Access-Denied Hunt - Protected ACLs, Orphaned Owners, Traverse Rights, Share Layer, SMB Encryption and Access Auditing
+track: windows-server
+module: 04-infrastructure-services/01-file-storage-and-permissions
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: file share access; SMB settings; troubleshoot storage/file access; manage event logs (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740/70-744 (retired 2021-01-31): share and NTFS permissions, object access auditing"
+objectives:
+  - "az-802:5.2.a"
+  - "az-802:5.2.e"
+  - "az-802:7.2.h"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, eve-ng, cml, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) or licensed media, 2 VMs"
+  - "Windows 11 Enterprise evaluation (90-day, free) or Windows 11 Pro/Enterprise licence"
+  - "Ubuntu Server 22.04/24.04 LTS (free) with smbclient (Samba, free) as the legacy line-of-business client"
+  - "Emulator or hypervisor: GNS3 2.2 (free), EVE-NG Community (free), CML 2.x (5 nodes, fits CML-Free), Hyper-V or VMware Workstation"
+summary: >-
+  A project share on SRV-FS01 breaks after a "permission clean-up". Six faults (protected ACL that dropped the group ACE,
+  owner set to a deleted account with administrators removed, missing traverse right on the share root, share permission
+  granted to the wrong group, encryption required while a Linux client does not encrypt, auditing switched off) are found
+  with icacls, Get-Acl, Effective Access, Get-SmbShareAccess, SMB server events and Security events 4663/5145.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2022/2025 + 1 data VHDX"
+    role: "File server, share Projects, 10.0.100.40"
+    config: scripts/Initialize-AclHuntBaseline.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client, 10.0.100.50"
+    config: scripts/Get-AclHuntReport.ps1
+  - name: LNX01
+    type: server
+    image: "Ubuntu Server 24.04 LTS"
+    role: "Legacy reporting job using smbclient, 10.0.100.60"
+    config: scripts/test-legacy-smb.sh
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

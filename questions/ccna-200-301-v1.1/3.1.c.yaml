@@ -1,0 +1,315 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.c"
+questions:
+  - id: ccna-200-301-v1.1-3.1.c-q0001
+    difficulty: easy
+    type: single
+    question: Which dotted-decimal mask corresponds to the /28 shown in the route 'C 10.9.9.16/28 is directly connected, GigabitEthernet0/2'?
+    choices:
+      - {id: A, text: "255.255.255.248", explanation: "Incorrect. That is /29."}
+      - {id: B, text: "255.255.240.0", explanation: "Incorrect. That is /20."}
+      - {id: C, text: "255.255.255.224", explanation: "Incorrect. That is /27."}
+      - {id: D, text: "255.255.255.240", explanation: "Correct. 28 bits = 8+8+8+4; the last octet 11110000 = 240."}
+    answer: [D]
+    explanation: The routing table shows masks in prefix-length (slash) notation. Converting quickly between /n and dotted decimal is essential when configuring static routes, which require a dotted mask.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0002
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What is the mask of the route to 172.16.2.0?
+    exhibit: |
+      R3# show ip route | begin 172.16
+            172.16.0.0/24 is subnetted, 3 subnets
+      O        172.16.1.0 [110/2] via 10.0.13.1, 00:02:14, GigabitEthernet0/0
+      O        172.16.2.0 [110/2] via 10.0.13.1, 00:02:14, GigabitEthernet0/0
+      O        172.16.3.0 [110/3] via 10.0.13.1, 00:02:14, GigabitEthernet0/0
+    choices:
+      - {id: A, text: "255.255.255.255 (/32)", explanation: "Incorrect. A /32 would be shown in a 'variably subnetted' group with its length."}
+      - {id: B, text: "No mask is defined, so the route is a host route", explanation: "Incorrect. Without variable masks, IOS omits the mask on the child lines and shows it once in the header."}
+      - {id: C, text: "255.255.0.0 (/16)", explanation: "Incorrect. The classful mask of 172.16.0.0 is /16, but the header shows the actual mask is /24."}
+      - {id: D, text: "255.255.255.0 (/24)", explanation: "Correct. The parent line '172.16.0.0/24 is subnetted, 3 subnets' states that all children share the /24 mask."}
+    answer: [D]
+    explanation: When all subnets of a classful network share one mask, IOS writes 'x.x.x.x/nn is subnetted, N subnets' and omits the length on each child line. When masks differ, it writes 'is variably subnetted' and shows the length on each line.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0003
+    difficulty: easy
+    type: single
+    question: Which prefix length is equivalent to the mask 255.255.252.0?
+    choices:
+      - {id: A, text: "/21", explanation: "Incorrect. /21 is 255.255.248.0."}
+      - {id: B, text: "/26", explanation: "Incorrect. /26 is 255.255.255.192."}
+      - {id: C, text: "/22", explanation: "Correct. 252 = 11111100 adds 6 bits to the 16 bits of the first two octets."}
+      - {id: D, text: "/23", explanation: "Incorrect. /23 is 255.255.254.0."}
+    answer: [C]
+    explanation: "Count the contiguous one-bits from the left: 8 + 8 + 6 = 22."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0004
+    difficulty: medium
+    type: config-task
+    question: Write the static route that sends traffic for 10.44.32.0/19 to next hop 192.0.2.9, using the dotted-decimal mask that IOS requires.
+    model_answer: |
+      ip route 10.44.32.0 255.255.224.0 192.0.2.9
+      !
+      ! verify
+      show ip route 10.44.32.0
+    explanation: /19 = 8 + 8 + 3 bits; the third octet 11100000 = 224, so the mask is 255.255.224.0. The network address 10.44.32.0 is valid for /19 because 32 is a multiple of the block size 32. The route is shown as 'S 10.44.32.0/19 [1/0] via 192.0.2.9'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. How many different masks are used by routes inside 10.0.0.0/8, and which are they?
+    exhibit: |
+      R6# show ip route | begin 10.0.0.0
+            10.0.0.0/8 is variably subnetted, 5 subnets, 3 masks
+      C        10.6.0.0/24 is directly connected, GigabitEthernet0/1
+      L        10.6.0.1/32 is directly connected, GigabitEthernet0/1
+      C        10.0.67.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.67.1/32 is directly connected, GigabitEthernet0/0
+      O        10.7.0.0/24 [110/2] via 10.0.67.2, 00:12:40, GigabitEthernet0/0
+    choices:
+      - {id: A, text: "One: /8", explanation: "Incorrect. /8 is the classful parent, not a mask used by the child routes."}
+      - {id: B, text: "Three: /24, /30 and /32", explanation: "Correct. The header says 3 masks; the child lines show /24, /30 and /32."}
+      - {id: C, text: "Five, one for each subnet", explanation: "Incorrect. Several subnets share the same mask; the header counts distinct masks."}
+      - {id: D, text: "Two: /24 and /30", explanation: "Incorrect. The local /32 host routes also count as a mask."}
+    answer: [B]
+    explanation: "'Variably subnetted' means more than one mask is used within the classful network. Local routes (/32) count as a mask."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0006
+    difficulty: medium
+    type: multiple
+    question: Which TWO masks are valid contiguous IPv4 subnet masks? (Choose two.)
+    choices:
+      - {id: A, text: "255.0.255.0", explanation: "Incorrect. One-bits must be contiguous from the left; a zero octet cannot precede a non-zero octet."}
+      - {id: B, text: "255.255.255.128", explanation: "Correct. 128 = 10000000, a contiguous /25 mask."}
+      - {id: C, text: "255.255.248.0", explanation: "Correct. 248 = 11111000, a contiguous /21 mask."}
+      - {id: D, text: "255.255.255.100", explanation: "Incorrect. 100 = 01100100 is not a contiguous run of one-bits."}
+      - {id: E, text: "255.255.253.0", explanation: "Incorrect. 253 = 11111101 has a zero in the middle of the one-bits."}
+    answer: [B, C]
+    explanation: Valid mask octet values are 0, 128, 192, 224, 240, 248, 252, 254 and 255, and once an octet is less than 255 all following octets must be 0.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0007
+    difficulty: easy
+    type: true-false
+    question: "True or false: IPv6 routes on Cisco IOS are configured and displayed with a prefix length (for example /64) rather than a dotted-decimal mask."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IPv6 always uses prefix-length notation, both in 'ipv6 route' commands and in 'show ipv6 route'."}
+      - {id: B, text: "False", explanation: "Incorrect. There is no dotted-decimal mask form for IPv6."}
+    answer: [A]
+    explanation: "For example: 'ipv6 route 2001:db8:10::/48 2001:db8:ffff::2'. IPv4 static routes, by contrast, require a dotted-decimal mask in IOS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0008
+    difficulty: medium
+    type: calculation
+    question: A route is shown as 10.128.0.0/9. Which mask does it use and what range does it cover?
+    choices:
+      - {id: A, text: "255.128.0.0; 10.128.0.0 - 10.255.255.255", explanation: "Correct. /9 adds one bit to the first octet; the second octet block size is 128."}
+      - {id: B, text: "255.0.0.0; 10.0.0.0 - 10.255.255.255", explanation: "Incorrect. That is /8."}
+      - {id: C, text: "255.192.0.0; 10.128.0.0 - 10.191.255.255", explanation: "Incorrect. That is /10."}
+      - {id: D, text: "255.255.128.0; 10.128.0.0 - 10.128.127.255", explanation: "Incorrect. That is /17, not /9."}
+    answer: [A]
+    explanation: A /9 mask is 255.128.0.0. Block size 256 - 128 = 128, so the two /9 blocks in 10.0.0.0/8 are 10.0.0.0 and 10.128.0.0.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0009
+    difficulty: hard
+    type: troubleshooting
+    question: R1 must reach 172.16.10.0/23 through 10.0.0.2. The engineer configured 'ip route 172.16.10.0 255.255.255.0 10.0.0.2'. Users in 172.16.11.0 report no connectivity. What is the fix?
+    choices:
+      - {id: A, text: "Use the mask 255.255.254.0 so the route covers 172.16.10.0 - 172.16.11.255", explanation: "Correct. A /23 mask is 255.255.254.0; the configured /24 covers only 172.16.10.x."}
+      - {id: B, text: "Add the 'permanent' keyword", explanation: "Incorrect. The route is installed; it simply covers too small a range."}
+      - {id: C, text: "Change the next hop to 172.16.11.1", explanation: "Incorrect. The next hop must be a reachable neighbour; the problem is the mask."}
+      - {id: D, text: "Use mask 255.255.252.0", explanation: "Incorrect. /22 would cover 172.16.8.0 - 172.16.11.255, which includes addresses outside the required /23."}
+    answer: [A]
+    explanation: Always translate the required prefix length into the correct dotted mask. /23 = 255.255.254.0 joins two /24 blocks starting at an even third octet (10 and 11).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0010
+    difficulty: easy
+    type: single
+    question: How many host bits does a /26 mask leave?
+    choices:
+      - {id: A, text: "6", explanation: "Correct. 32 - 26 = 6 host bits."}
+      - {id: B, text: "26", explanation: "Incorrect. 26 is the number of network bits."}
+      - {id: C, text: "2", explanation: "Incorrect. 2 bits would be a /30."}
+      - {id: D, text: "64", explanation: "Incorrect. 64 is the block size (2^6), not the number of bits."}
+    answer: [A]
+    explanation: Host bits = 32 - prefix length for IPv4. A /26 therefore has 2^6 = 64 addresses per block.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0011
+    difficulty: medium
+    type: single
+    question: Which mask would 'show running-config' display for a static route that appears in the routing table as 'S 10.1.0.0/17'?
+    choices:
+      - {id: A, text: "255.255.192.0", explanation: "Incorrect. That is /18."}
+      - {id: B, text: "255.128.0.0", explanation: "Incorrect. That is /9."}
+      - {id: C, text: "255.255.0.0", explanation: "Incorrect. That is /16."}
+      - {id: D, text: "255.255.128.0", explanation: "Correct. /17 = 16 bits + 1 bit in the third octet (128)."}
+    answer: [D]
+    explanation: The running configuration stores IPv4 static routes with dotted masks, while 'show ip route' displays slash lengths. Both describe the same mask.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0012
+    difficulty: hard
+    type: calculation
+    question: Which mask is the shortest (smallest prefix length) that still distinguishes 10.1.64.0 from 10.1.96.0 as separate networks?
+    choices:
+      - {id: A, text: "255.255.255.0 (/24)", explanation: "Incorrect. /24 works but is not the shortest such mask."}
+      - {id: B, text: "255.255.0.0 (/16)", explanation: "Incorrect. With /16 both are in 10.1.0.0/16."}
+      - {id: C, text: "255.255.224.0 (/19)", explanation: "Correct. In binary the third octets are 01000000 and 01100000; they first differ at bit 19 overall, so a /19 or longer places them in different networks."}
+      - {id: D, text: "255.255.192.0 (/18)", explanation: "Incorrect. With /18 both fall in 10.1.64.0 - 10.1.127.255."}
+    answer: [C]
+    explanation: "Compare the addresses bit by bit: 64 = 010 00000 and 96 = 011 00000. The third bit of the third octet differs, which is bit 16 + 3 = 19."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0013
+    difficulty: medium
+    type: single
+    question: Which statement about masks in the routing table is correct?
+    choices:
+      - {id: A, text: "A shorter mask (smaller prefix length) covers more addresses than a longer mask", explanation: "Correct. Each bit removed from the mask doubles the number of covered addresses."}
+      - {id: B, text: "Every route in a classful network must use the same mask", explanation: "Incorrect. Classless routing allows variable-length masks (VLSM)."}
+      - {id: C, text: "A longer mask always has a higher administrative distance", explanation: "Incorrect. AD depends on the route source, not the mask."}
+      - {id: D, text: "Routes with /32 masks cannot be installed in the routing table", explanation: "Incorrect. Local routes and static host routes are /32."}
+    answer: [A]
+    explanation: Mask length controls how much address space a route covers and, during longest prefix match, how specific it is.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0014
+    difficulty: medium
+    type: multiple
+    question: Which TWO pairs of mask and prefix length are equivalent? (Choose two.)
+    choices:
+      - {id: A, text: "255.240.0.0 = /20", explanation: "Incorrect. 255.240.0.0 is /12."}
+      - {id: B, text: "255.255.192.0 = /18", explanation: "Correct. 192 = 11000000: 16 + 2 = 18 bits."}
+      - {id: C, text: "255.255.255.252 = /30", explanation: "Correct. 252 = 11111100: 24 + 6 = 30 bits."}
+      - {id: D, text: "255.255.255.224 = /28", explanation: "Incorrect. 255.255.255.224 is /27."}
+      - {id: E, text: "255.255.255.0 = /16", explanation: "Incorrect. 255.255.255.0 is /24."}
+    answer: [B, C]
+    explanation: "Memorise the octet values: 128=1, 192=2, 224=3, 240=4, 248=5, 252=6, 254=7, 255=8 bits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0015
+    difficulty: easy
+    type: single
+    question: In 'S 0.0.0.0/0 [1/0] via 203.0.113.1', which mask is used?
+    choices:
+      - {id: A, text: "No mask; default routes are maskless", explanation: "Incorrect. Every IPv4 route has a mask; for the default route it is 0.0.0.0."}
+      - {id: B, text: "0.0.0.0", explanation: "Correct. /0 means no network bits, so the mask is 0.0.0.0."}
+      - {id: C, text: "255.255.255.255", explanation: "Incorrect. That is /32."}
+      - {id: D, text: "255.0.0.0", explanation: "Incorrect. That is /8."}
+    answer: [B]
+    explanation: The default route is configured as 'ip route 0.0.0.0 0.0.0.0 <next-hop>'. Its zero-length mask matches every destination.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0016
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. An engineer wants to verify the mask of the OSPF route to 192.168.40.0. What is it?
+    exhibit: |
+      R2# show ip route 192.168.40.0
+      Routing entry for 192.168.40.0/22
+        Known via "ospf 1", distance 110, metric 3, type intra area
+        Last update from 10.0.12.1 on GigabitEthernet0/0, 00:07:16 ago
+        Routing Descriptor Blocks:
+        * 10.0.12.1, from 1.1.1.1, 00:07:16 ago, via GigabitEthernet0/0
+            Route metric is 3, traffic share count is 1
+    choices:
+      - {id: A, text: "255.255.0.0", explanation: "Incorrect. /16 is not shown anywhere for this route."}
+      - {id: B, text: "255.255.254.0", explanation: "Incorrect. That is /23."}
+      - {id: C, text: "255.255.255.0", explanation: "Incorrect. The classful default for 192.168.40.0 would be /24, but the route is a /22."}
+      - {id: D, text: "255.255.252.0", explanation: "Correct. The line shows /22, which is 255.255.252.0."}
+    answer: [D]
+    explanation: Classless protocols carry the exact mask. A /22 in a class C range is a supernet of four /24s (192.168.40.0 - 192.168.43.255).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: on a Cisco router, two connected interfaces may be configured with 10.1.1.1/24 and 10.1.1.200/25 respectively."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. 10.1.1.200/25 is in 10.1.1.128/25, which overlaps 10.1.1.0/24; IOS rejects overlapping subnets on different interfaces."}
+      - {id: B, text: "False", explanation: "Correct. IOS refuses the second address with an overlap message because the /25 lies inside the /24."}
+    answer: [B]
+    explanation: Masks define the subnet of each interface. Interfaces in the same routing table must have non-overlapping connected subnets.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0018
+    difficulty: medium
+    type: single
+    question: How many /30 subnets fit into a /24?
+    choices:
+      - {id: A, text: "64", explanation: "Correct. 2^(30 - 24) = 2^6 = 64."}
+      - {id: B, text: "128", explanation: "Incorrect. 128 /31s fit into a /24."}
+      - {id: C, text: "4", explanation: "Incorrect. A /30 contains 4 addresses; that is not the number of subnets."}
+      - {id: D, text: "32", explanation: "Incorrect. 32 /30s fit into a /25."}
+    answer: [A]
+    explanation: The difference between the two prefix lengths gives the number of borrowed bits and therefore the number of subnets.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0019
+    difficulty: hard
+    type: scenario
+    question: A router must advertise a single route that covers exactly the four subnets 10.2.0.0/24 - 10.2.3.0/24, and no other address space. Which mask must the summary use?
+    choices:
+      - {id: A, text: "255.255.248.0", explanation: "Incorrect. /21 covers eight /24s, including 10.2.4.0 - 10.2.7.255."}
+      - {id: B, text: "255.255.0.0", explanation: "Incorrect. /16 covers 256 /24s."}
+      - {id: C, text: "255.255.252.0", explanation: "Correct. /22 covers four /24s and 10.2.0.0 is a valid /22 boundary."}
+      - {id: D, text: "255.255.254.0", explanation: "Incorrect. /23 covers only two /24s."}
+    answer: [C]
+    explanation: "Four networks = 2^2, so two bits are removed from the /24: /22 = 255.255.252.0. The start (0) is a multiple of 4."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0020
+    difficulty: medium
+    type: calculation
+    question: An IPv6 site receives 2001:db8:4400::/48. How many /64 LAN prefixes can be created from it?
+    choices:
+      - {id: A, text: "16", explanation: "Incorrect. 16 is the number of subnet bits, not the number of subnets."}
+      - {id: B, text: "65,536", explanation: "Correct. 64 - 48 = 16 bits for subnetting; 2^16 = 65,536."}
+      - {id: C, text: "256", explanation: "Incorrect. 256 = 2^8 would be /56 prefixes."}
+      - {id: D, text: "65,534", explanation: "Incorrect. No subnets are reserved; subtracting 2 applies to IPv4 host addresses."}
+    answer: [B]
+    explanation: IPv6 subnetting uses the bits between the site prefix and /64. A /48 leaves one full hextet (16 bits) for subnet IDs 0000 - ffff.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.c-q0021
+    difficulty: hard
+    type: single
+    question: Which command lists every route in the routing table that falls inside 10.0.0.0/16, including more specific subnets such as /24s and /32s?
+    choices:
+      - {id: A, text: "show ip route 10.0.0.0 255.255.0.0 longer-prefixes", explanation: "Correct. The longer-prefixes keyword shows the given prefix and every route with a longer mask inside it."}
+      - {id: B, text: "show ip route 10.0.0.0/16 all", explanation: "Incorrect. IOS does not accept this syntax."}
+      - {id: C, text: "show ip route 10.0.0.0", explanation: "Incorrect. This shows the single best matching entry for that address."}
+      - {id: D, text: "show ip route summary", explanation: "Incorrect. This shows route counts per source, not specific prefixes."}
+    answer: [A]
+    explanation: "'longer-prefixes' is a convenient way to check which subnets of a block are known, for example before configuring a summary route."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original

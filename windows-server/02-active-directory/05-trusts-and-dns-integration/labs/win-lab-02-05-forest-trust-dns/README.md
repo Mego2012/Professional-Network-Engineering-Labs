@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `win-lab-02-05-forest-trust-dns` |
 | Track / Module | Windows Server — [02-05 Trusts and DNS Integration](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | Windows Server 2025/2022 evaluation (180 days), forest from Lab 02-01 plus a second forest, one private vSwitch (Hyper-V/VMware/VirtualBox or GNS3); not CML-Free compatible |
 | Exam mapping | AZ-802 — forest trusts, Windows Server DNS; legacy 70-742 / 70-741 |
 | Validation status | Static review — scripts parsed and analysed with PSScriptAnalyzer, not executed on a hypervisor |
 
@@ -269,3 +271,44 @@ the single scavenger. Scripts:
 - Enable scavenging on one server only, after aging has been on for at least no-refresh + refresh.
 
 > **ملاحظة:** الثقة تسمح بالمصادقة فقط؛ أما الوصول للموارد فيحتاج منح الصلاحيات لمجموعات الطرف الآخر داخل مجموعات Domain Local.
+
+## 14. Cleanup and Reset
+
+Lab 02-05-03 reuses this two-forest topology for its fault exercise — clean up only when you are finished, or take a
+checkpoint of DC01, DC02, SRV01 and LABDC01 together.
+
+**Remove the partner access and the trust (DC01, Enterprise Admin of CORP):**
+
+```powershell
+# remove the Allowed to Authenticate ACE while the LAB group name can still be resolved
+dsacls (Get-ADComputer SRV01).DistinguishedName /R 'LAB\GG-Partner-Engineers'
+Invoke-Command srv01.corp.example.com {
+    Remove-SmbShare -Name Partner -Force
+    Remove-Item C:\Shares\Partner -Recurse -Force
+}
+Remove-ADGroup DL-SRV01-Partner-RW -Confirm:$false
+# remove both sides of the forest trust (prompts for both passwords)
+netdom trust corp.example.com /domain:lab.example.net /remove /twoway /userD:LAB\Administrator /passwordD:* /userO:CORP\Administrator /passwordO:*
+Get-ADTrust -Filter * | Format-Table Name, Direction, ForestTransitive   # expect no lab.example.net entry
+```
+
+**Remove the conditional forwarders:**
+
+```powershell
+Remove-DnsServerZone -Name lab.example.net -Force          # DC01 - forest-replicated, disappears from DC02 too
+Invoke-Command labdc01.lab.example.net -Credential (Get-Credential LAB\Administrator) {
+    Remove-DnsServerZone -Name corp.example.com -Force
+}
+```
+
+**Revert DNS aging/scavenging (DC01):**
+
+```powershell
+Set-DnsServerZoneAging -Name corp.example.com -Aging $false
+Set-DnsServerScavenging -ComputerName DC01 -ScavengingState $false
+Get-DnsServerScavenging | Select-Object ScavengingState, ScavengingInterval
+```
+
+Records that were already scavenged are not restored — dynamic clients re-register (`ipconfig /registerdns`), static
+records must be re-created. Finally shut down and delete LABDC01 (or revert it to its pre-lab checkpoint), or revert
+all four VMs to the checkpoint taken before Task 1. In GNS3 delete the project.

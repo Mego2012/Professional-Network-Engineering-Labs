@@ -1,0 +1,278 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.e
+questions:
+  - id: ccna-200-301-v1.1-1.1.e-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main benefit of using a wireless LAN controller (WLC) with lightweight APs instead of autonomous APs?"
+    choices:
+      - {id: A, text: "Centralized configuration, monitoring and RF management of many APs", explanation: "Correct. The WLC pushes configuration to all joined APs and coordinates channels and power."}
+      - {id: B, text: "APs no longer need IP addresses", explanation: "Incorrect. Lightweight APs need IP addresses to build CAPWAP tunnels to the WLC."}
+      - {id: C, text: "Wireless clients no longer need to authenticate", explanation: "Incorrect. Security policies still apply; the WLC enforces them centrally."}
+      - {id: D, text: "APs can be connected without any cabling", explanation: "Incorrect. APs still require wired (or mesh) uplinks."}
+    answer: [A]
+    explanation: "A WLC turns many APs into one managed system: one place to define WLANs, security and QoS, automatic channel and power adjustment (RRM), and coordinated roaming. Autonomous APs must be configured individually."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0002
+    difficulty: easy
+    type: single
+    question: "In a controller-based (SDN) architecture, what does the northbound interface connect?"
+    choices:
+      - {id: A, text: "The controller to applications and automation tools, typically through REST APIs", explanation: "Correct. Northbound APIs expose the controller's capabilities to applications and scripts."}
+      - {id: B, text: "The controller to the network devices it manages", explanation: "Incorrect. That is the southbound interface."}
+      - {id: C, text: "Two access switches to each other", explanation: "Incorrect. Device-to-device links are part of the data plane topology, not the controller's interfaces."}
+      - {id: D, text: "The console port to a terminal server", explanation: "Incorrect. Console access is out-of-band device management."}
+    answer: [A]
+    explanation: "Controllers sit between applications and devices. Northbound interfaces (usually REST APIs with JSON) let applications request intent or read state; southbound interfaces (NETCONF, RESTCONF, OpenFlow, CLI/SSH, SNMP) program the devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which TWO protocols are examples of southbound interfaces a controller can use to configure network devices? (Choose two.)"
+    choices:
+      - {id: A, text: "NETCONF", explanation: "Correct. NETCONF uses YANG-modelled data over SSH to configure devices."}
+      - {id: B, text: "OpenFlow", explanation: "Correct. OpenFlow lets a controller program device forwarding tables."}
+      - {id: C, text: "HSRP", explanation: "Incorrect. HSRP is a gateway redundancy protocol between routers."}
+      - {id: D, text: "DHCP", explanation: "Incorrect. DHCP assigns addresses to hosts; it is not a controller-to-device API."}
+    answer: [A, B]
+    explanation: "Southbound interfaces carry configuration and state between the controller and devices. Examples include NETCONF, RESTCONF, OpenFlow, OpFlex, SSH/CLI and SNMP."
+    references: ["https://www.rfc-editor.org/rfc/rfc6241", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0004
+    difficulty: medium
+    type: single
+    question: "In a typical SDN controller architecture, which plane is centralized in the controller and which stays distributed on the devices?"
+    choices:
+      - {id: A, text: "Control and management functions are centralized; the data plane remains on each device", explanation: "Correct. Devices still forward traffic locally while the controller decides policy and paths."}
+      - {id: B, text: "The data plane is centralized; the control plane remains on each device", explanation: "Incorrect. Sending all user traffic through the controller would not scale."}
+      - {id: C, text: "All planes move to the controller", explanation: "Incorrect. Packet forwarding still happens in device hardware."}
+      - {id: D, text: "No planes change; the controller only stores backups", explanation: "Incorrect. A controller actively programs devices."}
+    answer: [A]
+    explanation: "SDN separates the decision-making (control/management) from packet forwarding. The controller computes and pushes configuration or forwarding state; switches, routers and APs forward user traffic in their own data planes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0005
+    difficulty: medium
+    type: scenario
+    question: "A company with 40 small branches wants wireless management without installing a controller at each site or maintaining a central controller appliance. Which controller deployment model fits?"
+    choices:
+      - {id: A, text: "Cloud-based management, such as the Meraki dashboard", explanation: "Correct. Management is hosted in the cloud, so no on-premises controller is needed."}
+      - {id: B, text: "One hardware WLC per branch", explanation: "Incorrect. This adds hardware and maintenance at every site."}
+      - {id: C, text: "Autonomous APs configured manually", explanation: "Incorrect. This removes the controller but also removes centralized management."}
+      - {id: D, text: "A WLC at headquarters with local mode APs at all branches", explanation: "Incorrect. It requires the central appliance the company wants to avoid, and local mode tunnels branch traffic across the WAN."}
+    answer: [A]
+    explanation: "WLC deployment models include centralized (on premises), distributed (per site), embedded (on a switch or AP) and cloud-based. Cloud management suits many small sites because management traffic goes to the cloud while user data stays local."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: Cisco Catalyst Center (formerly DNA Center) is a controller for enterprise campus and branch networks that provides automation and assurance."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Catalyst Center automates provisioning and policy and provides assurance analytics for enterprise networks."}
+      - {id: B, text: "False", explanation: "Incorrect. Catalyst Center is Cisco's enterprise network controller and management platform."}
+    answer: [A]
+    explanation: "Catalyst Center manages campus switches, routers and wireless, supports SD-Access, and exposes northbound REST APIs (Intent API) for automation. Data centers typically use APIC (ACI), and WAN fabrics use SD-WAN Manager."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0007
+    difficulty: medium
+    type: single
+    question: "Which Cisco controller manages an ACI spine-leaf data center fabric?"
+    choices:
+      - {id: A, text: "Application Policy Infrastructure Controller (APIC)", explanation: "Correct. APIC is the policy controller for Cisco ACI fabrics."}
+      - {id: B, text: "Catalyst 9800 WLC", explanation: "Incorrect. The 9800 controls wireless APs."}
+      - {id: C, text: "SD-WAN Validator (vBond)", explanation: "Incorrect. It authenticates and orchestrates SD-WAN devices."}
+      - {id: D, text: "A DHCP server", explanation: "Incorrect. DHCP servers do not control fabrics."}
+    answer: [A]
+    explanation: "Cisco ACI uses a cluster of APICs to define application-centric policy (tenants, EPGs, contracts) and push it to Nexus spine and leaf switches, which continue to forward traffic in hardware."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0008
+    difficulty: hard
+    type: multiple
+    question: "In Cisco Catalyst SD-WAN, match roles correctly. Which TWO statements are true? (Choose two.)"
+    choices:
+      - {id: A, text: "SD-WAN Manager (vManage) provides the centralized GUI for configuration and monitoring", explanation: "Correct. It is the management plane component."}
+      - {id: B, text: "SD-WAN Controller (vSmart) distributes routing and policy information to edge routers using OMP", explanation: "Correct. It is the control plane component."}
+      - {id: C, text: "SD-WAN Validator (vBond) forwards all user data traffic between sites", explanation: "Incorrect. The Validator handles authentication and orchestration of devices joining the fabric, not user data."}
+      - {id: D, text: "SD-WAN Controller (vSmart) is installed in every branch and replaces the WAN edge router", explanation: "Incorrect. Controllers are centralized; WAN Edge routers forward data at each site."}
+    answer: [A, B]
+    explanation: "Catalyst SD-WAN separates planes: Manager (management), Controller (control, OMP), Validator (orchestration/authentication, NAT traversal help) and WAN Edge routers (data plane). User traffic flows directly between edges over IPsec tunnels."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0009
+    difficulty: medium
+    type: single
+    question: "What does Radio Resource Management (RRM) on a WLC do?"
+    choices:
+      - {id: A, text: "Automatically adjusts AP channels and transmit power based on measured RF conditions", explanation: "Correct. RRM optimizes coverage and reduces interference across all joined APs."}
+      - {id: B, text: "Assigns VLANs to switch ports", explanation: "Incorrect. VLAN assignment on switch ports is a switch configuration task."}
+      - {id: C, text: "Encrypts client traffic with WPA3", explanation: "Incorrect. Encryption is a security function, not RRM."}
+      - {id: D, text: "Allocates IP addresses to wireless clients", explanation: "Incorrect. That is DHCP."}
+    answer: [A]
+    explanation: "Because the WLC sees RF reports from every AP, it can coordinate channel assignment, transmit power control and coverage hole detection. This is difficult to achieve with independently configured autonomous APs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: "Wireless clients on WLAN CORP associate successfully but receive no IP address. The WLAN is mapped on the WLC to VLAN 30, and the WLC's uplink to the distribution switch is a trunk. What should be checked first?"
+    choices:
+      - {id: A, text: "Whether VLAN 30 is allowed on the trunk to the WLC and has a DHCP server or relay available", explanation: "Correct. If VLAN 30 does not reach the WLC or lacks DHCP service, clients cannot get addresses."}
+      - {id: B, text: "Whether the AP's switch port is a trunk", explanation: "Incorrect. In local mode client traffic is tunnelled to the WLC, so the AP port does not carry VLAN 30."}
+      - {id: C, text: "Whether the AP has PoE", explanation: "Incorrect. The AP is running because clients can associate."}
+      - {id: D, text: "Whether the SSID is broadcast", explanation: "Incorrect. Clients already found and associated to the SSID."}
+    answer: [A]
+    explanation: "Association proves the RF and AP-WLC path work. Address assignment depends on the WLC bridging client traffic onto VLAN 30 and a DHCP server (or ip helper-address on the VLAN 30 gateway) being reachable. A VLAN pruned from the trunk is a common cause."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0011
+    difficulty: medium
+    type: single
+    question: "Which statement about an embedded wireless controller is correct?"
+    choices:
+      - {id: A, text: "The controller function runs on a Catalyst access point or switch instead of a dedicated appliance", explanation: "Correct. Embedded controllers suit small sites that do not justify a separate WLC."}
+      - {id: B, text: "It can only manage autonomous APs", explanation: "Incorrect. Embedded controllers manage lightweight APs."}
+      - {id: C, text: "It requires a cloud subscription to forward traffic", explanation: "Incorrect. That describes cloud-managed solutions, and even they forward data locally."}
+      - {id: D, text: "It runs on wireless clients", explanation: "Incorrect. Clients never host the controller."}
+    answer: [A]
+    explanation: "Cisco offers WLC software as an appliance, as a virtual machine or cloud instance, and embedded on Catalyst 9100 APs (EWC) or Catalyst 9000 switches. The embedded model reduces cost for small deployments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0012
+    difficulty: medium
+    type: single
+    question: "An engineer writes a Python script that requests the list of managed devices from a network controller over HTTPS and receives JSON. Which interface is being used?"
+    choices:
+      - {id: A, text: "A northbound REST API", explanation: "Correct. Applications and scripts consume northbound APIs, commonly REST over HTTPS with JSON."}
+      - {id: B, text: "A southbound OpenFlow channel", explanation: "Incorrect. OpenFlow connects the controller to switches, not scripts to the controller."}
+      - {id: C, text: "The device console port", explanation: "Incorrect. Console access uses a serial session, not HTTPS."}
+      - {id: D, text: "CAPWAP data channel", explanation: "Incorrect. CAPWAP connects APs to a WLC."}
+    answer: [A]
+    explanation: "Northbound REST APIs expose controller data and actions using HTTP methods (GET, POST, PUT, DELETE) and structured data (JSON). This is how automation tools integrate with Catalyst Center, Meraki, SD-WAN Manager and similar controllers."
+    references: ["https://www.rfc-editor.org/rfc/rfc9110", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0013
+    difficulty: hard
+    type: scenario
+    question: "A network team must add a new VLAN and associated policy to 300 campus switches. Compared with per-device CLI configuration, what is the main operational advantage of doing this through a controller?"
+    choices:
+      - {id: A, text: "The intent is defined once and the controller pushes consistent configuration to all devices, reducing errors", explanation: "Correct. Centralized, template-driven deployment improves consistency and speed."}
+      - {id: B, text: "Switches no longer need a data plane", explanation: "Incorrect. Switches still forward traffic in hardware."}
+      - {id: C, text: "VLANs become unnecessary", explanation: "Incorrect. The controller still configures VLANs; it just automates the work."}
+      - {id: D, text: "The controller replaces spanning tree", explanation: "Incorrect. Controller management does not by itself remove Layer 2 protocols."}
+    answer: [A]
+    explanation: "Controller-based management abstracts the network: administrators express what they want, and the controller translates it into device configurations, deploys them and validates the result. Manual box-by-box changes are slow and prone to inconsistent configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0014
+    difficulty: easy
+    type: single
+    question: "Which device is the current Cisco platform family for on-premises wireless LAN controllers running IOS XE?"
+    choices:
+      - {id: A, text: "Catalyst 9800 Series", explanation: "Correct. The Catalyst 9800 family runs IOS XE and is available as appliances, virtual and cloud instances, and embedded options."}
+      - {id: B, text: "Catalyst 9200 Series", explanation: "Incorrect. These are access switches."}
+      - {id: C, text: "ISR 1000 Series", explanation: "Incorrect. These are branch routers."}
+      - {id: D, text: "Nexus 9000 Series", explanation: "Incorrect. These are data center switches."}
+    answer: [A]
+    explanation: "The Catalyst 9800 wireless controllers run IOS XE and manage lightweight APs using CAPWAP. They replaced the older AireOS-based controllers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: when the SDN controller becomes unreachable, devices in a typical controller-based enterprise network immediately stop forwarding all user traffic."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Devices keep their programmed state and continue forwarding; new changes simply cannot be deployed."}
+      - {id: B, text: "False", explanation: "Correct. The data plane lives on the devices, so existing forwarding continues while the controller is down."}
+    answer: [B]
+    explanation: "Because forwarding is distributed, a controller outage typically affects management, provisioning and visibility, not existing traffic. Controllers are nevertheless deployed redundantly (clusters) because they are critical for change and policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0016
+    difficulty: hard
+    type: single
+    question: "On a WLC, which statement correctly describes the relationship between WLANs and VLANs?"
+    choices:
+      - {id: A, text: "Each WLAN (SSID) is mapped to a WLC interface or VLAN, which places client traffic onto that wired VLAN", explanation: "Correct. The WLAN-to-VLAN mapping decides which wired network wireless clients join."}
+      - {id: B, text: "VLANs are only used for AP management, never for client traffic", explanation: "Incorrect. Client traffic is bridged onto VLANs according to the WLAN mapping."}
+      - {id: C, text: "All WLANs must share VLAN 1", explanation: "Incorrect. Separate WLANs are typically mapped to separate VLANs for segmentation."}
+      - {id: D, text: "A WLAN can exist only if its VLAN is configured on the AP switch port", explanation: "Incorrect. In local mode the AP port does not carry client VLANs; the WLC does."}
+    answer: [A]
+    explanation: "Controllers map WLANs to dynamic interfaces (AireOS) or VLANs through policy profiles (Catalyst 9800). This keeps guest and corporate users in separate wired segments with separate subnets and policies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which TWO tasks are performed by the WLC rather than the AP in a split-MAC deployment? (Choose two.)"
+    choices:
+      - {id: A, text: "Client authentication and security policy enforcement", explanation: "Correct. Authentication and policy are centralized on the WLC."}
+      - {id: B, text: "Managing client roaming (reassociation) between APs", explanation: "Correct. The controller tracks clients as they move between APs."}
+      - {id: C, text: "Sending beacon frames every beacon interval", explanation: "Incorrect. Beacons are real-time functions done by the AP."}
+      - {id: D, text: "Sending 802.11 acknowledgements", explanation: "Incorrect. ACKs must be immediate and are sent by the AP."}
+    answer: [A, B]
+    explanation: "The WLC handles non-real-time management: authentication, association/roaming, security and QoS policy, RF management and bridging to wired VLANs. The AP handles the time-sensitive radio functions."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0018
+    difficulty: easy
+    type: single
+    question: "Which term describes managing the network by declaring the desired outcome, which a controller then translates into device configuration?"
+    choices:
+      - {id: A, text: "Intent-based networking", explanation: "Correct. The administrator states intent; the controller implements and verifies it."}
+      - {id: B, text: "Box-by-box configuration", explanation: "Incorrect. That is the traditional manual approach the controller replaces."}
+      - {id: C, text: "Store-and-forward switching", explanation: "Incorrect. This is a frame forwarding method."}
+      - {id: D, text: "Split horizon", explanation: "Incorrect. This is a distance-vector loop prevention rule."}
+    answer: [A]
+    explanation: "Intent-based networking separates what is wanted (for example, 'guests may reach only the Internet') from how devices are configured. Controllers such as Catalyst Center automate translation, deployment and assurance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0019
+    difficulty: hard
+    type: scenario
+    question: "A WLC in the data center uses a single uplink to the core. A design review flags it as a risk. Which change most directly improves controller availability for the APs?"
+    choices:
+      - {id: A, text: "Deploy a second controller in high availability (or as a secondary controller) and use redundant uplinks", explanation: "Correct. Controller and link redundancy let APs keep or regain a controller connection after a failure."}
+      - {id: B, text: "Convert all APs to monitor mode", explanation: "Incorrect. Monitor mode APs do not serve clients."}
+      - {id: C, text: "Increase the AP transmit power", explanation: "Incorrect. RF power does not address controller failure."}
+      - {id: D, text: "Change all WLANs to open authentication", explanation: "Incorrect. This weakens security without improving availability."}
+    answer: [A]
+    explanation: "Local mode APs depend on their controller. Redundancy options include stateful HA pairs, primary/secondary/tertiary controller assignments for APs, and link aggregation on controller uplinks so a single failure does not isolate the WLC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.e-q0020
+    difficulty: medium
+    type: single
+    question: "RESTCONF is used by a controller to configure a router. Which statement about RESTCONF is correct?"
+    choices:
+      - {id: A, text: "It accesses YANG-modelled data over HTTPS using HTTP methods", explanation: "Correct. RESTCONF provides a REST-style interface to YANG data on devices."}
+      - {id: B, text: "It runs over UDP 161 like SNMP", explanation: "Incorrect. RESTCONF uses HTTPS (TCP), not SNMP's UDP port."}
+      - {id: C, text: "It is a routing protocol", explanation: "Incorrect. It is a configuration and state access protocol."}
+      - {id: D, text: "It only works with wireless controllers", explanation: "Incorrect. Routers and switches running IOS XE also support RESTCONF."}
+    answer: [A]
+    explanation: "RESTCONF (RFC 8040) maps operations on YANG data to HTTP methods (GET, POST, PUT, PATCH, DELETE) over HTTPS, encoding data in JSON or XML. It is one of the southbound interfaces controllers and scripts use."
+    references: ["https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original

@@ -288,9 +288,11 @@ Only the PDC emulator of the forest-root domain. Everything else follows the dom
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-02-04-sites-fsmo-replication](labs/win-lab-02-04-sites-fsmo-replication/README.md) | Two-site topology (HQ/BR1) with subnets and a site link, branch DC, FSMO transfer and simulated seizure, PDC time source and replication/DFSR health checks with firewall and subnet faults |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-02-04-sites-fsmo-replication](labs/win-lab-02-04-sites-fsmo-replication/README.md) | 1 Fundamentals | Two-site topology (HQ/BR1) with subnets and a site link, branch DC, FSMO transfer and simulated seizure, PDC time source and replication/DFSR health checks with firewall and subnet faults |
+| [win-lab-02-04-02-site-topology-design](labs/win-lab-02-04-02-site-topology-design/README.md) | 2 Intermediate | Hub-and-spoke design with three sites: link costs, schedules, change notification, transitivity and bridges, preferred bridgeheads and KCC/ISTG verification |
+| [win-lab-02-04-03-replication-failure-recovery](labs/win-lab-02-04-03-replication-failure-recovery/README.md) | 3 Advanced | repadmin-driven recovery: _msdcs CNAME loss (8524), disabled inbound replication, tombstone lifetime exceeded with lingering objects, USN-rollback protection and strict consistency |
 
 Previous: [Module 02-03](../03-group-policy/README.md) · Next: [Module 02-05 — Trusts and DNS Integration](../05-trusts-and-dns-integration/README.md).
 

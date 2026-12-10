@@ -1,0 +1,69 @@
+id: win-lab-02-05-03-trust-troubleshooting
+title: Forest Trust Troubleshooting - Name Suffix Routing, Kerberos Time Skew, Trust Password and Secure Channel Faults
+track: windows-server
+module: 02-active-directory/05-trusts-and-dns-integration
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS - configure and manage forest and domain trusts (confirm on learn.microsoft.com)"
+  - "AZ-802: Monitor and troubleshoot - Kerberos and authentication issues, secure channel and computer account trust issues"
+  - "Legacy MCSA 70-742: configure trusts, name suffix routing (retired 2021-01-31)"
+objectives:
+  - "az-802:1.2.a"
+  - "az-802:1.3.b"
+  - "az-802:4.1.a"
+  - "az-802:7.3.f"
+  - "az-802:7.3.g"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02, SRV01 and LABDC01"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01"
+  - "Two-forest topology with the forest trust from win-lab-02-05-forest-trust-dns"
+  - "Hyper-V recommended (Fault B disables the Time Synchronization integration service); VMware/VirtualBox/GNS3 need the equivalent"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Multi-fault exercise on the CORP-LAB forest trust: a new UPN suffix that is not enabled in name suffix routing, a
+  partner PDC clock 10 minutes off (KRB_AP_ERR_SKEW), a trust password reset on one side only and a broken computer
+  secure channel on SRV01. Triage with netdom, nltest, Get-ADTrust, klist, w32tm and Test-ComputerSecureChannel and
+  fix each fault without recreating the trust.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - CORP forest root DC/DNS/PDC"
+    os: "Windows Server 2025"
+    role: "CORP DC, trusting side with selective authentication - 10.0.100.10"
+    config: scripts/Test-LabTrustHealth.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - CORP DC/DNS"
+    os: "Windows Server 2025"
+    role: "CORP DC/DNS - 10.0.100.11"
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, CORP member, share \\\\SRV01\\Partner"
+    os: "Windows Server 2025"
+    role: "Resource server, Fault D target - 10.0.100.20"
+  - name: LABDC01
+    type: server
+    image: "Windows Server 2025 - forest root DC of lab.example.net (NetBIOS LAB)"
+    os: "Windows Server 2025"
+    role: "Partner forest DC/DNS/PDC, Faults A and B - 10.0.100.30"
+    config: scripts/Invoke-LabTrustFault.ps1
+  - name: CL01
+    type: client
+    image: "Windows 11 Enterprise evaluation, CORP member"
+    os: "Windows 11"
+    role: "Test client for partner logons with explicit credentials - 10.0.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LABDC01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24"}

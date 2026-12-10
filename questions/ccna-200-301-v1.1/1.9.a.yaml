@@ -1,0 +1,296 @@
+certification: ccna-200-301-v1.1
+topic: "1.9.a"
+questions:
+  - id: ccna-200-301-v1.1-1.9.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which prefix identifies IPv6 link-local unicast addresses?"
+    choices:
+      - {id: A, text: "fe80::/10", explanation: "Correct. Link-local addresses are taken from fe80::/10; in practice they use fe80::/64."}
+      - {id: B, text: "fc00::/7", explanation: "Incorrect. fc00::/7 is the unique local address range."}
+      - {id: C, text: "ff02::/16", explanation: "Incorrect. ff02::/16 is link-local scope multicast, not link-local unicast."}
+      - {id: D, text: "2000::/3", explanation: "Incorrect. 2000::/3 is global unicast space."}
+    answer: [A]
+    explanation: "RFC 4291 reserves fe80::/10 for link-local unicast and specifies that the bits after the first 10 up to bit 64 are zero, which is why link-local addresses look like fe80::<interface-id>."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which prefix is reserved for IPv6 unique local addresses (ULAs)?"
+    choices:
+      - {id: A, text: "fc00::/7", explanation: "Correct. RFC 4193 reserves fc00::/7; addresses with the L bit set to 1 start with fd."}
+      - {id: B, text: "fe80::/10", explanation: "Incorrect. fe80::/10 is link-local unicast."}
+      - {id: C, text: "fec0::/10", explanation: "Incorrect. fec0::/10 was the site-local range, deprecated by RFC 3879."}
+      - {id: D, text: "2001:db8::/32", explanation: "Incorrect. 2001:db8::/32 is reserved for documentation."}
+    answer: [A]
+    explanation: "fc00::/7 covers fc00:: - fdff:...; the eighth bit (L) is set to 1 for locally assigned ULAs, so real ULAs are in fd00::/8."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which prefix contains the IPv6 global unicast addresses that are routable on the internet today?"
+    choices:
+      - {id: A, text: "2000::/3", explanation: "Correct. Current global unicast assignments come from 2000::/3."}
+      - {id: B, text: "fd00::/8", explanation: "Incorrect. fd00::/8 is locally assigned unique local space, not routed on the internet."}
+      - {id: C, text: "::/128", explanation: "Incorrect. ::/128 is the unspecified address."}
+      - {id: D, text: "ff00::/8", explanation: "Incorrect. ff00::/8 is multicast."}
+    answer: [A]
+    explanation: "Global unicast addresses (GUAs) are the IPv6 equivalent of public IPv4 addresses. They start with hex 2 or 3 because the first three bits are 001."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which TWO addresses are IPv6 link-local unicast addresses? (Choose two.)"
+    choices:
+      - {id: A, text: "fe80::1", explanation: "Correct. It is in fe80::/10 and is a common manually configured link-local address."}
+      - {id: B, text: "fe80::21a:2bff:fe3c:4d5e", explanation: "Correct. It is a link-local address with a modified EUI-64 interface ID."}
+      - {id: C, text: "fec0::1", explanation: "Incorrect. fec0::/10 was site-local unicast, now deprecated; it is not link-local."}
+      - {id: D, text: "ff02::1", explanation: "Incorrect. ff02::1 is the all-nodes multicast group with link-local scope, not a unicast address."}
+    answer: [A, B]
+    explanation: "Do not confuse fe80 (link-local unicast) with fec0 (deprecated site-local) or ff02 (multicast with link-local scope)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: a router forwards a packet with a link-local destination address to another link if its routing table has a matching route."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Link-local addresses are valid only on the link where they are used, regardless of the routing table."}
+      - {id: B, text: "False", explanation: "Correct. Routers must not forward packets with link-local source or destination addresses to other links."}
+    answer: [B]
+    explanation: "Link-local scope means exactly that: the address is meaningful only on one link. It is used for Neighbor Discovery, routing protocol adjacencies and as the next hop learned from Router Advertisements."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0006
+    difficulty: hard
+    type: calculation
+    question: "A site uses the unique local prefix fd12:3456:789a::/48 and assigns the subnet fd12:3456:789a:1::/64 to a LAN. What is the 40-bit Global ID of this ULA prefix?"
+    choices:
+      - {id: A, text: "12:3456:789a (hex 123456789a)", explanation: "Correct. After the 8 bits fd (prefix fc00::/7 plus L=1) come 40 bits of Global ID: 12 3456 789a."}
+      - {id: B, text: "fd12:3456", explanation: "Incorrect. fd is the prefix and L bit, not part of the Global ID, and 3456 alone is too short."}
+      - {id: C, text: "0001", explanation: "Incorrect. 0001 in the fourth hextet is the 16-bit Subnet ID."}
+      - {id: D, text: "3456:789a:1", explanation: "Incorrect. This mixes part of the Global ID with the Subnet ID."}
+    answer: [A]
+    explanation: "ULA format (RFC 4193): 7-bit prefix fc00::/7, 1-bit L, 40-bit Global ID, 16-bit Subnet ID, 64-bit Interface ID. 8 + 40 = 48, so the /48 site prefix ends exactly after the Global ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0007
+    difficulty: medium
+    type: single
+    question: "Why does RFC 4193 require the ULA Global ID to be generated pseudo-randomly?"
+    choices:
+      - {id: A, text: "To make it very unlikely that two sites choose the same prefix, so networks can later be interconnected or merged without renumbering.", explanation: "Correct. A random 40-bit value gives a very low probability of collision between independently chosen ULA prefixes."}
+      - {id: B, text: "To encrypt traffic between ULA hosts.", explanation: "Incorrect. Addressing provides no encryption."}
+      - {id: C, text: "So that ISPs can route ULA prefixes globally.", explanation: "Incorrect. ULAs are not meant to be routed on the global internet."}
+      - {id: D, text: "Because the Global ID is assigned by the regional internet registry.", explanation: "Incorrect. ULAs need no registration; the site generates the value itself."}
+    answer: [A]
+    explanation: "This addresses a weakness of IPv4 private space, where everyone picks 10.0.0.0/24 or 192.168.1.0/24 and merges cause overlaps. A random Global ID avoids most such conflicts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0008
+    difficulty: medium
+    type: single
+    question: "In a GUA such as 2001:db8:acad:15::25/64, assigned from a /48 site prefix, which part is the subnet ID?"
+    choices:
+      - {id: A, text: "15 (the fourth hextet)", explanation: "Correct. The /48 global routing prefix is the first three hextets, the fourth hextet is the 16-bit subnet ID and the last 64 bits are the interface ID."}
+      - {id: B, text: "2001:db8:acad", explanation: "Incorrect. These first 48 bits are the global routing prefix."}
+      - {id: C, text: "::25", explanation: "Incorrect. This is part of the 64-bit interface ID."}
+      - {id: D, text: "acad:15", explanation: "Incorrect. acad belongs to the global routing prefix."}
+    answer: [A]
+    explanation: "Typical GUA structure: global routing prefix (/48 here) + subnet ID (16 bits, up to /64) + interface ID (64 bits). The site controls the subnet ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0009
+    difficulty: medium
+    type: scenario
+    question: "A Windows PC on an IPv6 LAN shows its default gateway as fe80::1%12 rather than a global address. Why?"
+    choices:
+      - {id: A, text: "Hosts learn the default router from Router Advertisements, which are sourced from the router's link-local address.", explanation: "Correct. The RA's source address, a link-local address, becomes the default gateway; %12 is the interface zone index."}
+      - {id: B, text: "The router has no global address, so the PC cannot reach other networks.", explanation: "Incorrect. A link-local gateway is normal and works even when the router also has global addresses."}
+      - {id: C, text: "The PC is misconfigured with a static link-local gateway.", explanation: "Incorrect. This is the expected result of SLAAC or DHCPv6 with RAs."}
+      - {id: D, text: "fe80::1 is a ULA used only for internal routing.", explanation: "Incorrect. fe80::1 is link-local, not unique local."}
+    answer: [A]
+    explanation: "Using link-local next hops keeps routing stable even if global prefixes change. Because link-local addresses are ambiguous across interfaces, hosts add a zone index (%12) to identify the outgoing interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4861", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: every IPv6-enabled interface must have a link-local address."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. RFC 4291 requires all interfaces to have at least one link-local unicast address."}
+      - {id: B, text: "False", explanation: "Incorrect. Link-local addresses are mandatory because Neighbor Discovery and other link operations depend on them."}
+    answer: [A]
+    explanation: "An interface may have many IPv6 addresses (link-local, one or more GUAs, ULAs), but the link-local address is always present."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0011
+    difficulty: hard
+    type: single
+    question: "Which statement about IPv6 unique local addresses is correct?"
+    choices:
+      - {id: A, text: "They can be routed inside a site or between cooperating sites, but are not expected to be routed on the global internet.", explanation: "Correct. RFC 4193 treats ULAs as global-scope addresses, but they are filtered at site borders and not announced to the internet."}
+      - {id: B, text: "They are valid only on a single link, like link-local addresses.", explanation: "Incorrect. ULAs can be routed across many links inside an organisation."}
+      - {id: C, text: "They must be registered with a regional internet registry before use.", explanation: "Incorrect. ULAs are self-assigned using a random Global ID."}
+      - {id: D, text: "They are automatically translated to global addresses by every IPv6 router.", explanation: "Incorrect. IPv6 routers do not translate addresses by default; ULA hosts typically also have GUAs for internet access."}
+    answer: [A]
+    explanation: "ULAs suit internal services that must keep stable addresses regardless of the provider. Hosts commonly carry both a ULA and a GUA and choose the source address based on the destination."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: a router may use the same link-local address, such as fe80::1, on several of its interfaces."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A link-local address only has to be unique on its own link, so reusing fe80::1 on different interfaces is allowed."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS accepts the same link-local address on different interfaces because each interface is a separate link."}
+    answer: [A]
+    explanation: "This is why commands that target a link-local address, such as ping, need an outgoing interface: the same address could exist on several links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0013
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which address on GigabitEthernet0/0 is a unique local address?"
+    exhibit: |
+      R1# show ipv6 interface brief GigabitEthernet0/0
+      GigabitEthernet0/0     [up/up]
+          FE80::1
+          2001:DB8:10:1::1
+          FD4C:2B91:7E05:1::1
+    choices:
+      - {id: A, text: "FD4C:2B91:7E05:1::1", explanation: "Correct. It begins with fd, which is in fc00::/7 with the L bit set."}
+      - {id: B, text: "FE80::1", explanation: "Incorrect. This is the link-local address."}
+      - {id: C, text: "2001:DB8:10:1::1", explanation: "Incorrect. This is in global unicast space (2000::/3), specifically the documentation prefix used in labs."}
+      - {id: D, text: "None; ULAs cannot coexist with global addresses.", explanation: "Incorrect. An interface can carry link-local, global and unique local addresses simultaneously."}
+    answer: [A]
+    explanation: "Classify by the first hex digits: fe80 = link-local, 2 or 3 = global unicast, fc/fd = unique local, ff = multicast."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0014
+    difficulty: easy
+    type: single
+    question: "What is the IPv6 loopback address?"
+    choices:
+      - {id: A, text: "::1", explanation: "Correct. ::1/128 is the loopback address, equivalent to 127.0.0.1 in IPv4."}
+      - {id: B, text: "::", explanation: "Incorrect. :: is the unspecified address."}
+      - {id: C, text: "fe80::1", explanation: "Incorrect. fe80::1 is a link-local address often configured on routers."}
+      - {id: D, text: "ff02::1", explanation: "Incorrect. ff02::1 is the all-nodes multicast group."}
+    answer: [A]
+    explanation: "The loopback address is a special unicast address that a node uses to send packets to itself. It is never assigned to a physical interface and never leaves the node."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0015
+    difficulty: medium
+    type: single
+    question: "When does a host legitimately send a packet with the unspecified address :: as its source?"
+    choices:
+      - {id: A, text: "During Duplicate Address Detection, before it owns a verified address", explanation: "Correct. DAD Neighbor Solicitations are sent from :: because the tentative address may not yet be used."}
+      - {id: B, text: "When sending traffic to the internet through NAT", explanation: "Incorrect. Internet traffic uses a valid global (or translated) source."}
+      - {id: C, text: "Whenever it pings its default gateway", explanation: "Incorrect. Normal traffic uses a link-local or global source."}
+      - {id: D, text: "When it forwards packets as a router", explanation: "Incorrect. Routers never forward packets sourced from ::."}
+    answer: [A]
+    explanation: "The unspecified address means 'no address'. It is valid only as a source in a few bootstrap cases such as DAD and must never be a destination."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0016
+    difficulty: hard
+    type: troubleshooting
+    question: "On R1, which has several IPv6 interfaces, an engineer types 'ping fe80::2' and IOS prompts 'Output Interface:'. Why?"
+    choices:
+      - {id: A, text: "A link-local destination is ambiguous on a multi-interface router, so IOS needs to know which link to use.", explanation: "Correct. fe80::2 could exist on any connected link, and the routing table cannot choose between them."}
+      - {id: B, text: "fe80::2 is not a valid unicast address.", explanation: "Incorrect. It is a valid link-local unicast address."}
+      - {id: C, text: "IPv6 routing is disabled on R1.", explanation: "Incorrect. The prompt appears whether or not IPv6 routing is enabled."}
+      - {id: D, text: "Link-local addresses can only be pinged from a host, not from a router.", explanation: "Incorrect. Routers ping link-local addresses regularly; they just need the exit interface."}
+    answer: [A]
+    explanation: "Every link has its own fe80::/64. Specify the interface at the prompt (for example GigabitEthernet0/0) so IOS knows on which link to send the echo request."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0017
+    difficulty: medium
+    type: single
+    question: "Which IPv6 prefix is reserved for use in documentation and lab examples?"
+    choices:
+      - {id: A, text: "2001:db8::/32", explanation: "Correct. RFC 3849 reserves 2001:db8::/32 for documentation."}
+      - {id: B, text: "fd00::/8", explanation: "Incorrect. fd00::/8 is locally assigned unique local space for real internal networks."}
+      - {id: C, text: "fe80::/10", explanation: "Incorrect. fe80::/10 is link-local space used on every real interface."}
+      - {id: D, text: "2002::/16", explanation: "Incorrect. 2002::/16 was reserved for the 6to4 transition mechanism."}
+    answer: [A]
+    explanation: "2001:db8::/32 lies inside global unicast space but must not appear on the internet. It plays the same role as the IPv4 documentation ranges in RFC 5737."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3849"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements describe IPv6 global unicast addresses? (Choose two.)"
+    choices:
+      - {id: A, text: "They are globally unique and can be routed on the internet.", explanation: "Correct. GUAs are the IPv6 equivalent of public IPv4 addresses."}
+      - {id: B, text: "They can be assigned statically, through SLAAC, or through DHCPv6.", explanation: "Correct. All three methods can provide a GUA."}
+      - {id: C, text: "They always begin with fe80.", explanation: "Incorrect. fe80 identifies link-local addresses."}
+      - {id: D, text: "They are limited to a single link.", explanation: "Incorrect. That describes link-local addresses."}
+    answer: [A, B]
+    explanation: "A GUA is built from a provider- or RIR-assigned global routing prefix, a site-chosen subnet ID and an interface ID created manually, randomly, by EUI-64 or by DHCPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0019
+    difficulty: hard
+    type: scenario
+    question: "An old internal design document numbers several IPv6 subnets from fec0::/10. What should an engineer use when refreshing the design?"
+    choices:
+      - {id: A, text: "Unique local addresses from fd00::/8 with a randomly generated Global ID", explanation: "Correct. RFC 3879 deprecated site-local fec0::/10, and RFC 4193 ULAs replaced it for internal addressing."}
+      - {id: B, text: "Keep fec0::/10 because it is the current IPv6 private range", explanation: "Incorrect. Site-local addresses are deprecated and should not be used in new deployments."}
+      - {id: C, text: "Link-local addresses from fe80::/10 for all internal subnets", explanation: "Incorrect. Link-local addresses cannot be routed between subnets."}
+      - {id: D, text: "Multicast addresses from ff05::/16", explanation: "Incorrect. Multicast addresses cannot be assigned as interface unicast addresses."}
+    answer: [A]
+    explanation: "Site-local addressing was ambiguous because every site used the same prefix. ULAs fix this with a random Global ID and fully replace site-local in modern designs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3879", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which address type do OSPFv3 routers on an Ethernet segment use as the source of their Hello packets?"
+    choices:
+      - {id: A, text: "Link-local unicast", explanation: "Correct. OSPFv3 sources its packets from the interface's link-local address, and neighbours use it as the next hop."}
+      - {id: B, text: "Global unicast", explanation: "Incorrect. Global addresses are advertised as prefixes but are not used as the Hello source."}
+      - {id: C, text: "Unique local", explanation: "Incorrect. ULAs may exist on the interface but are not used as the Hello source."}
+      - {id: D, text: "Anycast", explanation: "Incorrect. Routing protocol packets are not sent from anycast addresses."}
+    answer: [A]
+    explanation: "IPv6 routing protocols use link-local addresses for adjacencies and next hops. This is why 'show ipv6 route' commonly lists next hops such as via FE80::2, GigabitEthernet0/1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.a-q0021
+    difficulty: medium
+    type: single
+    question: "If no link-local address is configured, how does Cisco IOS create the link-local address of an Ethernet interface by default?"
+    choices:
+      - {id: A, text: "It combines fe80::/64 with a modified EUI-64 interface ID derived from the interface MAC address.", explanation: "Correct. IOS uses EUI-64 for automatically generated link-local addresses."}
+      - {id: B, text: "It always uses fe80::1.", explanation: "Incorrect. fe80::1 is a common manual choice, but it is not generated automatically."}
+      - {id: C, text: "It requests one from a DHCPv6 server.", explanation: "Incorrect. Link-local addresses are always self-generated; DHCPv6 does not assign them."}
+      - {id: D, text: "It copies the interface ID of the global unicast address configured on the interface.", explanation: "Incorrect. The link-local interface ID is derived from the MAC address, independently of any manually configured GUA."}
+    answer: [A]
+    explanation: "Because link-local addresses are generated automatically, IPv6 can start Neighbor Discovery on a link before any global addressing exists. Many engineers override them with simple values like fe80::1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original

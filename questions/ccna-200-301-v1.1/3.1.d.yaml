@@ -1,0 +1,317 @@
+certification: ccna-200-301-v1.1
+topic: "3.1.d"
+questions:
+  - id: ccna-200-301-v1.1-3.1.d-q0001
+    difficulty: easy
+    type: single
+    question: In 'O 10.40.0.0/24 [110/3] via 10.0.14.4, 00:03:51, GigabitEthernet0/2', what is the next hop?
+    choices:
+      - {id: A, text: "00:03:51", explanation: "Incorrect. This is the age of the route."}
+      - {id: B, text: "10.0.14.4", explanation: "Correct. The address after 'via' is the next-hop router to which packets are forwarded."}
+      - {id: C, text: "GigabitEthernet0/2", explanation: "Incorrect. This is the outgoing interface used to reach the next hop."}
+      - {id: D, text: "10.40.0.0", explanation: "Incorrect. This is the destination prefix."}
+    answer: [B]
+    explanation: The next hop is the IP address of the neighbouring router that is one step closer to the destination. The router ARPs for that address on the outgoing interface to build the Layer 2 header.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0002
+    difficulty: easy
+    type: true-false
+    question: "True or false: when a router forwards a packet to a next-hop router, it changes the destination IP address of the packet to the next hop's address."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The destination IP address stays the final destination; only the Layer 2 header is rewritten."}
+      - {id: B, text: "False", explanation: "Correct. The router uses the next hop only to find the destination MAC address (via ARP) for the new frame."}
+    answer: [B]
+    explanation: Routers rewrite the frame (source and destination MAC) at each hop, decrement the TTL and recompute the header checksum. Without NAT, the source and destination IP addresses stay the same end to end.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0003
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. How does R1 forward traffic to 10.88.0.0/16?
+    exhibit: |
+      R1# show ip route 10.88.0.0
+      Routing entry for 10.88.0.0/16
+        Known via "ospf 1", distance 110, metric 3, type intra area
+        Last update from 10.0.13.3 on GigabitEthernet0/1, 00:01:09 ago
+        Routing Descriptor Blocks:
+        * 10.0.12.2, from 4.4.4.4, 00:01:09 ago, via GigabitEthernet0/0
+            Route metric is 3, traffic share count is 1
+          10.0.13.3, from 4.4.4.4, 00:01:09 ago, via GigabitEthernet0/1
+            Route metric is 3, traffic share count is 1
+    choices:
+      - {id: A, text: "It load-balances across two equal-cost next hops, 10.0.12.2 and 10.0.13.3", explanation: "Correct. Two 'via' lines under one prefix indicate equal-cost paths installed together."}
+      - {id: B, text: "It uses 10.0.13.3 only when 10.0.12.2 fails, like a floating route", explanation: "Incorrect. A floating backup is not installed until the primary disappears."}
+      - {id: C, text: "It drops the traffic because two next hops conflict", explanation: "Incorrect. Multiple equal-cost next hops are normal for OSPF."}
+      - {id: D, text: "It always uses 10.0.12.2 because it is listed first", explanation: "Incorrect. Both next hops are in use; the order does not mean primary and backup."}
+    answer: [A]
+    explanation: OSPF installs up to four equal-cost paths by default (maximum-paths). CEF then load-shares per destination (per source-destination pair) by default.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0004
+    difficulty: medium
+    type: single
+    question: A static route is configured as 'ip route 172.31.0.0 255.255.0.0 10.0.0.9', and 10.0.0.9 is not on any of R1's connected subnets. What does R1 do?
+    choices:
+      - {id: A, text: "Sends ARP requests for 10.0.0.9 out of every interface", explanation: "Incorrect. ARP is used only for addresses on a connected subnet."}
+      - {id: B, text: "Installs the route with the next hop as its own outgoing interface", explanation: "Incorrect. A next-hop address is never treated as an interface."}
+      - {id: C, text: "Rejects the command because the next hop must be directly connected", explanation: "Incorrect. IOS accepts non-adjacent next hops; it just needs a route to reach them."}
+      - {id: D, text: "Performs a recursive lookup for 10.0.0.9 in the routing table and installs the route only if 10.0.0.9 is reachable", explanation: "Correct. IOS resolves next hops recursively; if no route covers 10.0.0.9 the static route is not installed."}
+    answer: [D]
+    explanation: Recursive routing is common with multi-hop designs (for example BGP next hops). The router repeats lookups until it finds a directly connected next hop and outgoing interface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0005
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which statement about the route to 192.168.77.0/24 is correct?
+    exhibit: |
+      R1# show ip route | include 192.168.77
+      S     192.168.77.0/24 is directly connected, Serial0/1/0
+    choices:
+      - {id: A, text: "It was configured with only an exit interface, so there is no next-hop address", explanation: "Correct. 'is directly connected, Serial0/1/0' for an S route means the static route names an interface instead of a next-hop IP."}
+      - {id: B, text: "192.168.77.0/24 is assigned to Serial0/1/0", explanation: "Incorrect. That would produce C and L entries."}
+      - {id: C, text: "The route is learned from the neighbour on Serial0/1/0 by OSPF", explanation: "Incorrect. The code S marks a static route."}
+      - {id: D, text: "The next hop is 192.168.77.1", explanation: "Incorrect. No next-hop address is shown for this route."}
+    answer: [A]
+    explanation: On point-to-point serial links, an interface-only static route works well because there is only one possible neighbour. On Ethernet, specify a next-hop address (or both interface and next hop).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0006
+    difficulty: hard
+    type: troubleshooting
+    question: R1 uses 'ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0' toward an ISP Ethernet segment. Internet access is slow, the ARP table on R1 has thousands of entries, and the ISP router has proxy ARP enabled. What is the best fix?
+    choices:
+      - {id: A, text: "Replace the default route with OSPF", explanation: "Incorrect. Routing a default from an ISP via OSPF is not normally available, and the next-hop issue is the real problem."}
+      - {id: B, text: "Disable proxy ARP on R1's LAN interfaces", explanation: "Incorrect. The ARPs are sent on the ISP-facing interface by R1 and answered by the ISP router; R1's LAN setting does not change this."}
+      - {id: C, text: "Increase the ARP timeout on R1", explanation: "Incorrect. A longer timeout keeps more entries and does not remove the cause."}
+      - {id: D, text: "Configure the default route with the ISP router's next-hop address (or both the interface and the next-hop address)", explanation: "Correct. With a next hop specified, R1 ARPs only for the gateway instead of for every destination."}
+    answer: [D]
+    explanation: A static route pointing only to a multi-access exit interface makes the router treat every destination as on-link. It ARPs for each destination, which relies on proxy ARP and wastes memory. Use 'ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0 203.0.113.1' or just the next hop.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0007
+    difficulty: medium
+    type: config-task
+    question: Configure R2 to reach 10.60.0.0/16 through neighbour 192.0.2.6 out GigabitEthernet0/1, specifying both the exit interface and the next-hop address (a fully specified static route). Then show how to verify it.
+    model_answer: |
+      ip route 10.60.0.0 255.255.0.0 GigabitEthernet0/1 192.0.2.6
+      !
+      show ip route 10.60.0.0
+      show ip route static
+    explanation: A fully specified static route names the exit interface and the next hop. No recursive lookup is required, and the router ARPs only for 192.0.2.6. The route appears as 'S 10.60.0.0/16 [1/0] via 192.0.2.6, GigabitEthernet0/1'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0008
+    difficulty: medium
+    type: single
+    question: Which next hop is required in an IPv6 static route when the next-hop address is a link-local address such as fe80::2?
+    choices:
+      - {id: A, text: "Nothing else; link-local next hops are globally unique", explanation: "Incorrect. The same fe80:: address can exist on many links."}
+      - {id: B, text: "The global unicast address of the local interface", explanation: "Incorrect. The local address is not part of the route syntax."}
+      - {id: C, text: "The exit interface must also be specified, for example 'ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 fe80::2'", explanation: "Correct. Link-local addresses are only unique per link, so IOS needs the interface to know which link to use."}
+      - {id: D, text: "The AD value 1", explanation: "Incorrect. AD is optional and unrelated to link-local resolution."}
+    answer: [C]
+    explanation: IPv6 dynamic protocols (OSPFv3, EIGRP for IPv6) use link-local next hops, which is why 'show ipv6 route' typically shows 'via FE80::x, GigabitEthernet0/0'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc8200"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0009
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. To forward a packet to 2001:db8:50:1::9, what next hop does R3 use?
+    exhibit: |
+      R3# show ipv6 route
+      IPv6 Routing Table - default - 4 entries
+      Codes: C - Connected, L - Local, S - Static, O - OSPF Intra, OI - OSPF Inter
+      C   2001:DB8:30:1::/64 [0/0]
+           via GigabitEthernet0/0, directly connected
+      L   2001:DB8:30:1::1/128 [0/0]
+           via GigabitEthernet0/0, receive
+      O   2001:DB8:50:1::/64 [110/2]
+           via FE80::5, GigabitEthernet0/1
+      L   FF00::/8 [0/0]
+           via Null0, receive
+    choices:
+      - {id: A, text: "FE80::5 out GigabitEthernet0/1", explanation: "Correct. The OSPFv3 route lists the neighbour's link-local address as the next hop."}
+      - {id: B, text: "GigabitEthernet0/0, directly connected", explanation: "Incorrect. Gi0/0 is the connected interface for 2001:DB8:30:1::/64, not for the destination."}
+      - {id: C, text: "::/0 default route", explanation: "Incorrect. No default route is shown, and the more specific /64 matches."}
+      - {id: D, text: "2001:DB8:50:1::1 out GigabitEthernet0/1", explanation: "Incorrect. This address is not shown as a next hop; OSPFv3 uses link-local next hops."}
+    answer: [A]
+    explanation: IPv6 routing protocols advertise link-local next hops. The router resolves the neighbour's MAC address with Neighbor Discovery (NS/NA) instead of ARP.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0010
+    difficulty: easy
+    type: single
+    question: Which protocol does a router use to obtain the MAC address of an IPv4 next-hop on an Ethernet interface?
+    choices:
+      - {id: A, text: "DNS", explanation: "Incorrect. DNS maps names to IP addresses."}
+      - {id: B, text: "ICMP redirect", explanation: "Incorrect. ICMP redirect tells a host about a better gateway; it does not resolve MAC addresses."}
+      - {id: C, text: "ARP", explanation: "Correct. ARP maps an IPv4 address on the local subnet to its MAC address."}
+      - {id: D, text: "DHCP", explanation: "Incorrect. DHCP assigns IP configuration to hosts."}
+    answer: [C]
+    explanation: After the routing lookup gives a next hop and interface, the router needs the next hop's MAC address. IPv4 uses ARP; IPv6 uses Neighbor Discovery.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0011
+    difficulty: medium
+    type: multiple
+    question: Which TWO pieces of information does a router need from the routing (and adjacency) lookup before it can forward a packet out an Ethernet interface? (Choose two.)
+    choices:
+      - {id: A, text: "The MAC address of the original sender", explanation: "Incorrect. The original sender's MAC is irrelevant after the first hop; the router uses its own MAC as source."}
+      - {id: B, text: "The Layer 2 address of the next hop (or of the destination, if directly connected)", explanation: "Correct. The frame's destination MAC must be the next hop's (or the final host's) MAC."}
+      - {id: C, text: "The TCP port of the application", explanation: "Incorrect. Routing does not depend on transport ports."}
+      - {id: D, text: "The outgoing interface", explanation: "Correct. The router must know which interface to send the frame on."}
+      - {id: E, text: "The VLAN of the destination host on remote switches", explanation: "Incorrect. Remote VLANs are not known or needed by the router."}
+    answer: [B, D]
+    explanation: CEF combines the FIB (prefix to next hop and interface) with the adjacency table (next hop to pre-built Layer 2 header) to forward packets quickly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0012
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. R1 tries to send traffic to 10.77.7.7. Which interface and next hop are used?
+    exhibit: |
+      R1# show ip route | begin Gateway
+      Gateway of last resort is 10.0.0.1 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 10.0.0.1
+            10.0.0.0/8 is variably subnetted, 7 subnets, 4 masks
+      C        10.0.0.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.0.2/32 is directly connected, GigabitEthernet0/0
+      C        10.0.0.4/30 is directly connected, GigabitEthernet0/2
+      L        10.0.0.5/32 is directly connected, GigabitEthernet0/2
+      O        10.9.0.0/16 [110/3] via 10.0.0.6, 00:08:44, GigabitEthernet0/2
+      S        10.77.0.0/16 [1/0] via 10.9.9.9
+      C        10.100.0.0/24 is directly connected, GigabitEthernet0/1
+    choices:
+      - {id: A, text: "GigabitEthernet0/0 using the default route", explanation: "Incorrect. A specific route to 10.77.0.0/16 exists and is preferred."}
+      - {id: B, text: "GigabitEthernet0/1 toward 10.9.9.9", explanation: "Incorrect. 10.9.9.9 is not directly connected; it must itself be resolved."}
+      - {id: C, text: "The packet is dropped because 10.9.9.9 is not directly connected", explanation: "Incorrect. Recursive resolution succeeds through the 10.9.0.0/16 route."}
+      - {id: D, text: "GigabitEthernet0/2 toward 10.0.0.6", explanation: "Correct. 10.77.0.0/16 points to 10.9.9.9, which is reached through 10.9.0.0/16 via 10.0.0.6 out Gi0/2 (recursive lookup)."}
+    answer: [D]
+    explanation: "Recursive lookup: first match the destination (10.77.0.0/16, next hop 10.9.9.9), then look up the next hop itself (10.9.0.0/16 via 10.0.0.6, Gi0/2). CEF pre-resolves this chain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0013
+    difficulty: medium
+    type: single
+    question: What happens to a static route configured with a next-hop address if the route used to reach that next hop disappears?
+    choices:
+      - {id: A, text: "The static route is deleted from the running configuration", explanation: "Incorrect. The configuration is never changed automatically."}
+      - {id: B, text: "The static route is removed from the routing table until the next hop becomes reachable again", explanation: "Correct. IOS keeps the route in the configuration but withdraws it from the RIB while the next hop is unresolvable."}
+      - {id: C, text: "The router converts it to a default route", explanation: "Incorrect. Routes are never converted to a different prefix."}
+      - {id: D, text: "The static route stays installed and traffic is black-holed", explanation: "Incorrect. IOS validates the next hop; an unresolvable static route is not installed (unless 'permanent' is used)."}
+    answer: [B]
+    explanation: This behaviour lets floating static routes and recursive static routes react to failures that remove the next hop's route or interface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0014
+    difficulty: easy
+    type: single
+    question: In 'show ip route', what does 'is directly connected, GigabitEthernet0/1' mean for a C route?
+    choices:
+      - {id: A, text: "The packet is sent to the router on the other end of Gi0/1 as next hop", explanation: "Incorrect. For a connected subnet, the next hop is the destination host itself."}
+      - {id: B, text: "The route was learned from a directly connected OSPF neighbour", explanation: "Incorrect. That would be code O with a 'via' address."}
+      - {id: C, text: "Destinations in that subnet are on the link attached to Gi0/1, so the router delivers packets straight to the host", explanation: "Correct. No next-hop router is needed for connected subnets."}
+      - {id: D, text: "The interface is administratively down", explanation: "Incorrect. Connected routes appear only when the interface is up/up."}
+    answer: [C]
+    explanation: For connected destinations, the router ARPs for the destination host's address directly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0015
+    difficulty: medium
+    type: scenario
+    question: R1 has 'ip route 10.5.0.0 255.255.0.0 192.0.2.2' and the link to 192.0.2.2 is up, but the neighbour 192.0.2.2 has crashed. The Ethernet link stays up because a switch sits between them. What happens to the static route?
+    choices:
+      - {id: A, text: "It is replaced by OSPF automatically", explanation: "Incorrect. Only if another source offers the same prefix and the static route is withdrawn."}
+      - {id: B, text: "It switches to a backup next hop configured with the same AD", explanation: "Incorrect. Two static routes with the same AD would already be load balancing, not acting as backup."}
+      - {id: C, text: "It remains installed, and traffic for 10.5.0.0/16 is lost until the neighbour recovers or the route is changed", explanation: "Correct. A static route has no keepalive; the connected route to 192.0.2.0/24 still exists, so the next hop still resolves."}
+      - {id: D, text: "It is removed because the next hop no longer answers ARP", explanation: "Incorrect. Failed ARP does not remove a static route from the RIB."}
+    answer: [C]
+    explanation: Static routes are withdrawn only when the exit interface goes down or the next hop becomes unresolvable. Detecting a dead neighbour behind a switch needs a dynamic protocol or object tracking (IP SLA), which is beyond basic static routing.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0016
+    difficulty: medium
+    type: multiple
+    question: Which TWO static route forms are valid IOS syntax? (Choose two.)
+    choices:
+      - {id: A, text: "ip route 10.8.0.0/16 10.0.0.2", explanation: "Incorrect. IPv4 static routes require a dotted-decimal mask in IOS."}
+      - {id: B, text: "ip route 10.8.0.0 255.255.0.0 via 10.0.0.2", explanation: "Incorrect. The keyword 'via' is not used in IOS static route syntax."}
+      - {id: C, text: "route add 10.8.0.0 mask 255.255.0.0 10.0.0.2", explanation: "Incorrect. This resembles a host operating system command, not IOS."}
+      - {id: D, text: "ip route 10.8.0.0 255.255.0.0 10.0.0.2", explanation: "Correct. Next-hop form."}
+      - {id: E, text: "ip route 10.8.0.0 255.255.0.0 GigabitEthernet0/0 10.0.0.2", explanation: "Correct. Fully specified form with exit interface and next hop."}
+    answer: [D, E]
+    explanation: "IOS static route syntax: ip route <prefix> <mask> {next-hop | interface [next-hop]} [AD] [permanent] [name text]."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0017
+    difficulty: hard
+    type: single
+    question: Why does the 'from' field in 'show ip route' output for an OSPF route sometimes differ from the next-hop address, as in '* 10.0.12.2, from 4.4.4.4'?
+    choices:
+      - {id: A, text: "'from' is the source address used in outgoing packets", explanation: "Incorrect. Forwarding does not change the packet's source address."}
+      - {id: B, text: "'from' is the address of the DR on the segment", explanation: "Incorrect. The DR is not shown in routing table output."}
+      - {id: C, text: "'from' shows the router ID of the router that originated the LSA, while the first address is the next-hop neighbour", explanation: "Correct. In OSPF, 4.4.4.4 advertised the prefix; 10.0.12.2 is the neighbour the packet is handed to."}
+      - {id: D, text: "'from' shows a second next hop used for load balancing", explanation: "Incorrect. Load-balanced paths are listed as separate descriptor blocks."}
+    answer: [C]
+    explanation: In link-state protocols every router computes routes from the LSDB. The 'from' value identifies the advertising router, which is often several hops away.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0018
+    difficulty: medium
+    type: true-false
+    question: "True or false: a router can have two different next hops installed for the same prefix only if both paths come from the same route source with the same administrative distance and metric."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Equal-cost multipath requires the same source (AD) and equal metric. Static routes to the same prefix with equal AD also load balance."}
+      - {id: B, text: "False", explanation: "Incorrect. Paths with different AD are never installed together; only the lowest-AD source wins, and within a source only best-metric paths are installed."}
+    answer: [A]
+    explanation: For static routes, two 'ip route' entries with the same prefix and AD give two next hops. For OSPF, equal-cost paths up to 'maximum-paths' (default 4) are installed.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0019
+    difficulty: medium
+    type: troubleshooting
+    question: A static route 'ip route 10.30.0.0 255.255.0.0 GigabitEthernet0/3 10.0.3.2' does not appear in the routing table. Which condition explains this?
+    choices:
+      - {id: A, text: "GigabitEthernet0/3 is down or administratively down", explanation: "Correct. A static route that names an exit interface is installed only when that interface is up/up."}
+      - {id: B, text: "10.0.3.2 does not respond to ping", explanation: "Incorrect. Ping failures do not remove static routes."}
+      - {id: C, text: "Another static route exists for 0.0.0.0/0", explanation: "Incorrect. A default route does not conflict with a specific route."}
+      - {id: D, text: "The route has AD 1", explanation: "Incorrect. AD 1 is the normal value for static routes."}
+    answer: [A]
+    explanation: Check 'show ip interface brief'. Restore the interface and the route reappears automatically.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original
+
+  - id: ccna-200-301-v1.1-3.1.d-q0020
+    difficulty: easy
+    type: single
+    question: Which command shows the next hop the router uses for a specific destination address, 10.66.1.10?
+    choices:
+      - {id: A, text: "show ip interface brief", explanation: "Incorrect. It lists interfaces and addresses only."}
+      - {id: B, text: "show running-config | include route", explanation: "Incorrect. This lists configured static routes but not the routing decision for a destination."}
+      - {id: C, text: "show arp 10.66.1.10", explanation: "Incorrect. It shows the ARP entry if one exists, not the routing decision."}
+      - {id: D, text: "show ip route 10.66.1.10", explanation: "Correct. Specifying an address shows the best matching route entry with its next hops."}
+    answer: [D]
+    explanation: "'show ip route <address>' performs a longest-match lookup and prints the matching entry, including next hops and outgoing interfaces."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
+    source: original

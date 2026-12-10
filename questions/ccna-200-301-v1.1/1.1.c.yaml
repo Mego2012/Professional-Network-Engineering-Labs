@@ -1,0 +1,279 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.c
+questions:
+  - id: ccna-200-301-v1.1-1.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "What distinguishes a stateful firewall from a stateless packet filter such as a standard router ACL?"
+    choices:
+      - {id: A, text: "It tracks connection state and automatically permits return traffic for sessions initiated from the trusted side", explanation: "Correct. The state table lets reply packets in without a separate inbound rule."}
+      - {id: B, text: "It inspects only the destination MAC address", explanation: "Incorrect. Firewalls inspect Layer 3 and above; MAC filtering is not what makes them stateful."}
+      - {id: C, text: "It evaluates each packet independently of previous packets", explanation: "Incorrect. That is the definition of stateless filtering."}
+      - {id: D, text: "It cannot filter traffic based on TCP or UDP ports", explanation: "Incorrect. Stateful firewalls filter on ports and track the sessions those ports belong to."}
+    answer: [A]
+    explanation: "A stateful firewall records each permitted session (addresses, ports, protocol state) in a connection table. Return packets that match an existing session are allowed, while unsolicited inbound packets are dropped unless a rule permits them."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0002
+    difficulty: medium
+    type: multiple
+    question: "Which THREE capabilities are characteristic of a next-generation firewall (NGFW) compared with a traditional stateful firewall? (Choose three.)"
+    choices:
+      - {id: A, text: "Application visibility and control that identifies applications regardless of port", explanation: "Correct. NGFWs classify traffic by application, not only by port number."}
+      - {id: B, text: "Integrated intrusion prevention", explanation: "Correct. NGFWs integrate an IPS engine to block exploits inline."}
+      - {id: C, text: "URL and reputation-based filtering", explanation: "Correct. NGFWs can filter web traffic by URL category and reputation."}
+      - {id: D, text: "Forwarding frames based solely on MAC address tables", explanation: "Incorrect. That is switch behaviour, not a firewall capability."}
+      - {id: E, text: "Running spanning tree to prevent Layer 2 loops", explanation: "Incorrect. STP is a switching protocol, unrelated to NGFW features."}
+    answer: [A, B, C]
+    explanation: "An NGFW keeps stateful filtering and adds deeper inspection: application identification and control, integrated IPS, URL filtering, malware protection and identity-aware policy. Cisco Secure Firewall (Firepower Threat Defense) is an example."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "What is the main difference between an IDS and an IPS?"
+    choices:
+      - {id: A, text: "An IPS sits inline and can drop malicious traffic; an IDS monitors a copy of traffic and alerts", explanation: "Correct. Placement (inline vs. passive) determines whether the device can block traffic in real time."}
+      - {id: B, text: "An IDS uses signatures, while an IPS cannot use signatures", explanation: "Incorrect. Both commonly use signature-based detection."}
+      - {id: C, text: "An IDS encrypts traffic, while an IPS decrypts it", explanation: "Incorrect. Neither device's role is defined by encryption."}
+      - {id: D, text: "An IPS is used only for wireless networks", explanation: "Incorrect. IPS devices protect wired and wireless networks alike."}
+    answer: [A]
+    explanation: "An IDS receives traffic copies through SPAN or a tap, so it can detect and alert but the original packets have already passed. An IPS is placed in the traffic path and can drop or reset offending flows before they reach the target."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0004
+    difficulty: medium
+    type: scenario
+    question: "A company hosts a public web server and must keep Internet users from reaching internal user subnets directly. Where should the web server be placed relative to the firewall?"
+    choices:
+      - {id: A, text: "In a DMZ zone on a separate firewall interface", explanation: "Correct. A DMZ lets the firewall permit Internet access to the server while blocking access to the inside network."}
+      - {id: B, text: "On the inside user VLAN", explanation: "Incorrect. Inbound access to the server would then require holes into the user network."}
+      - {id: C, text: "Outside the firewall with no protection", explanation: "Incorrect. The server would be exposed to every attack without filtering."}
+      - {id: D, text: "On the firewall's management interface", explanation: "Incorrect. Management interfaces are for administrative access only."}
+    answer: [A]
+    explanation: "Firewalls segment networks into zones such as inside, outside and DMZ. Publicly reachable servers go in the DMZ; policy allows outside-to-DMZ on the needed ports, while outside-to-inside stays blocked and DMZ-to-inside is tightly restricted."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: an IDS connected to a switch SPAN port can drop the specific malicious packet that triggered its alert before that packet reaches the target."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The IDS only sees a copy of the traffic; the original packet is forwarded by the switch regardless."}
+      - {id: B, text: "False", explanation: "Correct. Being out of band, an IDS can alert (and possibly trigger other devices) but cannot drop the original packet."}
+    answer: [B]
+    explanation: "SPAN mirrors traffic to the sensor, so the sensor is not in the forwarding path. Real-time blocking of the triggering packet requires an inline IPS (or NGFW with IPS)."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0006
+    difficulty: medium
+    type: single
+    question: "Users can browse the web, but an NGFW policy must block a file-sharing application that hops between ports and also uses TCP 443. Which NGFW feature addresses this?"
+    choices:
+      - {id: A, text: "Application visibility and control (application identification)", explanation: "Correct. It identifies the application by behaviour and payload rather than by port number."}
+      - {id: B, text: "Static NAT", explanation: "Incorrect. NAT translates addresses; it does not identify applications."}
+      - {id: C, text: "A port-based ACL denying TCP 443", explanation: "Incorrect. That would also block legitimate HTTPS browsing."}
+      - {id: D, text: "Spanning tree BPDU guard", explanation: "Incorrect. BPDU guard protects Layer 2 topology, not application traffic."}
+    answer: [A]
+    explanation: "Traditional port-based rules cannot distinguish applications that share or hop ports. NGFW application control classifies sessions by application, so policy can allow web browsing while blocking a specific application on the same port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0007
+    difficulty: hard
+    type: scenario
+    question: "An inline IPS loses power. The business requires that connectivity continue even if inspection stops. Which deployment behaviour meets the requirement?"
+    choices:
+      - {id: A, text: "Fail-open (hardware bypass), so traffic passes uninspected", explanation: "Correct. Fail-open keeps the link forwarding at the cost of losing inspection."}
+      - {id: B, text: "Fail-closed, so traffic is blocked until the IPS returns", explanation: "Incorrect. Fail-closed prioritizes security over availability, which violates the requirement."}
+      - {id: C, text: "Move the IPS to promiscuous mode permanently", explanation: "Incorrect. Promiscuous mode would remove the ability to block threats at all times."}
+      - {id: D, text: "Configure the IPS to drop all packets with signatures", explanation: "Incorrect. A powered-off IPS cannot apply any signatures."}
+    answer: [A]
+    explanation: "Inline security devices add a potential point of failure. Fail-open (bypass) favours availability; fail-closed favours security. The choice is a business decision, and redundant inline devices can reduce the trade-off."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0008
+    difficulty: medium
+    type: single
+    question: "An IPS signature fires and blocks traffic from a legitimate business application that is not malicious. What is this event called?"
+    choices:
+      - {id: A, text: "False positive", explanation: "Correct. Benign traffic was identified as malicious."}
+      - {id: B, text: "False negative", explanation: "Incorrect. A false negative is malicious traffic that was not detected."}
+      - {id: C, text: "True positive", explanation: "Incorrect. A true positive is malicious traffic correctly detected."}
+      - {id: D, text: "True negative", explanation: "Incorrect. A true negative is benign traffic correctly allowed."}
+    answer: [A]
+    explanation: "False positives disrupt legitimate traffic and are tuned out by adjusting signatures or policy. False negatives are more dangerous because an attack passes unnoticed. Tuning balances the two."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0009
+    difficulty: easy
+    type: single
+    question: "Which statement describes the default behaviour of a perimeter firewall toward unsolicited inbound connections from the Internet to the inside network?"
+    choices:
+      - {id: A, text: "They are denied unless a rule explicitly permits them", explanation: "Correct. Firewalls are default-deny for traffic from less trusted zones."}
+      - {id: B, text: "They are permitted unless a rule explicitly denies them", explanation: "Incorrect. That would make the firewall default-allow, which is not how perimeter firewalls operate."}
+      - {id: C, text: "They are forwarded to the IPS for approval", explanation: "Incorrect. IPS inspection does not replace the firewall's access policy."}
+      - {id: D, text: "They are redirected to the DMZ automatically", explanation: "Incorrect. Firewalls do not redirect traffic to the DMZ without configuration."}
+    answer: [A]
+    explanation: "Perimeter firewalls implement an implicit deny for connections initiated from the untrusted outside toward the inside. Outbound sessions from inside are typically allowed and their return traffic is permitted by state tracking."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: "A router ACL is applied inbound on the Internet-facing interface: it permits only TCP 443 to the DMZ server and denies everything else. Inside users now cannot load external websites, although their outbound requests leave the network. What is the underlying reason, and which device type solves it cleanly?"
+    choices:
+      - {id: A, text: "The stateless ACL blocks the reply packets; a stateful firewall would permit replies for sessions started inside", explanation: "Correct. Replies from web servers come from port 443/80 to the clients' ephemeral ports and are denied by the inbound ACL."}
+      - {id: B, text: "The ACL blocks DNS only; adding a NAT rule fixes it", explanation: "Incorrect. NAT does not change whether the ACL drops return traffic."}
+      - {id: C, text: "The router needs a default route; adding one fixes it", explanation: "Incorrect. Outbound traffic already leaves the network, so routing works."}
+      - {id: D, text: "Websites require UDP; permitting UDP 443 alone fixes it", explanation: "Incorrect. Most web traffic uses TCP; the problem is the dropped return traffic in general."}
+    answer: [A]
+    explanation: "A stateless ACL checks each packet on its own and does not know that a packet is a reply. A stateful firewall (or NGFW) records the outbound session and automatically allows the matching return traffic, while still blocking unsolicited inbound connections."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which TWO detection methods are commonly used by an IPS? (Choose two.)"
+    choices:
+      - {id: A, text: "Signature-based detection that matches known attack patterns", explanation: "Correct. Signatures identify known exploits and malware traffic."}
+      - {id: B, text: "Anomaly-based detection that compares traffic against a learned baseline", explanation: "Correct. Deviations from normal behaviour can reveal unknown attacks."}
+      - {id: C, text: "MAC address learning", explanation: "Incorrect. That is a switching function, not a threat detection method."}
+      - {id: D, text: "Administrative distance comparison", explanation: "Incorrect. AD is used by routers to choose between route sources."}
+    answer: [A, B]
+    explanation: "Signature-based detection is precise for known threats but misses new ones. Anomaly (behaviour) based detection can catch novel attacks but tends to produce more false positives. Many products also use reputation and policy-based methods."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: firewalls are used to enforce security policy between network zones of different trust levels, such as inside, outside and DMZ."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Zone-based policy between trusted and untrusted networks is the firewall's core role."}
+      - {id: B, text: "False", explanation: "Incorrect. Enforcing policy between zones is exactly what firewalls are designed for."}
+    answer: [A]
+    explanation: "Firewalls classify interfaces or segments into zones and permit or deny traffic flowing between them according to policy, typically allowing trusted-to-untrusted traffic and restricting the reverse."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0013
+    difficulty: medium
+    type: single
+    question: "Why does an NGFW often need TLS decryption to apply full IPS and malware inspection to web traffic?"
+    choices:
+      - {id: A, text: "Because the payload of HTTPS sessions is encrypted and cannot be inspected for threats otherwise", explanation: "Correct. Without decryption, the firewall sees only metadata such as IPs, ports and the server name."}
+      - {id: B, text: "Because TLS traffic cannot be routed without decryption", explanation: "Incorrect. Encrypted traffic is routed normally using its IP headers."}
+      - {id: C, text: "Because decryption reduces the amount of traffic", explanation: "Incorrect. Decryption adds processing; it does not reduce traffic."}
+      - {id: D, text: "Because IPS signatures only match port numbers", explanation: "Incorrect. Many signatures inspect payload content, which is hidden when encrypted."}
+    answer: [A]
+    explanation: "Most web traffic is encrypted. To detect exploits and malware in the content, an NGFW must decrypt (where policy and privacy rules allow), inspect, and re-encrypt. Otherwise it is limited to metadata-based decisions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0014
+    difficulty: hard
+    type: scenario
+    question: "A security team wants to evaluate new IPS signatures for two weeks without any risk of blocking production traffic, while still seeing what would have been blocked. Which approach fits best?"
+    choices:
+      - {id: A, text: "Run the sensor passively (IDS/monitor-only mode) on a traffic copy and review alerts", explanation: "Correct. Detection-only mode shows which traffic matches without affecting forwarding."}
+      - {id: B, text: "Deploy inline with all signatures set to drop", explanation: "Incorrect. Untuned drop signatures risk blocking legitimate traffic."}
+      - {id: C, text: "Disable all signatures and enable fail-closed", explanation: "Incorrect. With signatures disabled nothing is evaluated, and fail-closed adds outage risk."}
+      - {id: D, text: "Replace the firewall with the IPS", explanation: "Incorrect. An IPS complements, not replaces, firewall access policy."}
+    answer: [A]
+    explanation: "Monitoring a copy of traffic (or running inline in detect-only mode) lets operators tune signatures and measure false positives before switching to prevention. Once tuned, the policy can move to inline blocking."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0015
+    difficulty: medium
+    type: single
+    question: "Which statement about IPS signature updates is accurate?"
+    choices:
+      - {id: A, text: "Signatures must be updated regularly so the IPS can recognize newly discovered threats", explanation: "Correct. Signature-based detection is only as current as its signature set."}
+      - {id: B, text: "Signatures never change once the IPS is installed", explanation: "Incorrect. New vulnerabilities are discovered constantly and signatures are released to detect them."}
+      - {id: C, text: "Signature updates are only needed when the IPS hardware is replaced", explanation: "Incorrect. Updates are a routine operational task independent of hardware."}
+      - {id: D, text: "Updating signatures disables anomaly detection", explanation: "Incorrect. Signature updates do not turn off other detection methods."}
+    answer: [A]
+    explanation: "Vendors publish signature and rule updates frequently based on threat intelligence (for Cisco, Talos). An outdated IPS will miss recent exploits, producing false negatives."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "A traditional stateful firewall permits TCP 80 and 443 outbound. Which TWO threats could an NGFW stop that this rule set alone would likely miss? (Choose two.)"
+    choices:
+      - {id: A, text: "A user downloading known malware over HTTPS from a site with a bad reputation", explanation: "Correct. URL/reputation filtering and malware inspection can block it even though port 443 is allowed."}
+      - {id: B, text: "An unauthorized remote-access application tunnelling over TCP 443", explanation: "Correct. Application identification can recognize and block it despite the allowed port."}
+      - {id: C, text: "An unsolicited inbound TCP connection to an internal PC", explanation: "Incorrect. A stateful firewall already blocks unsolicited inbound connections by default."}
+      - {id: D, text: "Return traffic for an outbound web session", explanation: "Incorrect. This is legitimate traffic that both devices should permit."}
+    answer: [A, B]
+    explanation: "Port-based stateful rules trust anything on an allowed port. NGFW features (application control, URL filtering, reputation, IPS and malware protection) evaluate what the traffic actually is and where it goes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0017
+    difficulty: easy
+    type: single
+    question: "Which Cisco product line provides next-generation firewall capabilities?"
+    choices:
+      - {id: A, text: "Cisco Secure Firewall (Firepower Threat Defense)", explanation: "Correct. It is Cisco's NGFW platform with application control, IPS and URL filtering."}
+      - {id: B, text: "Cisco Catalyst 9200 access switches", explanation: "Incorrect. These are access switches, not firewalls."}
+      - {id: C, text: "Cisco Aironet / Catalyst access points", explanation: "Incorrect. Access points provide wireless connectivity."}
+      - {id: D, text: "Cisco IP phones", explanation: "Incorrect. These are voice endpoints."}
+    answer: [A]
+    explanation: "Cisco Secure Firewall appliances running Firepower Threat Defense combine stateful firewalling with the Snort-based IPS engine, application visibility and control, URL filtering and malware defense."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0018
+    difficulty: medium
+    type: troubleshooting
+    question: "After an IPS was inserted inline between the core and the WAN router, one legacy application stopped working while all others work. IPS events show repeated drops for that application's traffic. What is the best next step?"
+    choices:
+      - {id: A, text: "Review the triggering signature and tune or create an exception for the legitimate traffic", explanation: "Correct. The evidence points to a false positive that should be tuned rather than disabling the IPS."}
+      - {id: B, text: "Remove the IPS permanently", explanation: "Incorrect. That discards protection for all traffic because of one tunable false positive."}
+      - {id: C, text: "Replace all cabling between core and WAN", explanation: "Incorrect. Other applications work and the IPS logs show policy drops, not physical errors."}
+      - {id: D, text: "Change the WAN router's default route", explanation: "Incorrect. Routing is working for other applications."}
+    answer: [A]
+    explanation: "IPS events identifying drops of one application's traffic indicate a signature match. Verify that the traffic is legitimate, then tune that signature or add a narrowly scoped exception so protection remains for everything else."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0019
+    difficulty: hard
+    type: single
+    question: "An NGFW policy needs to allow the finance group, but not other employees, to reach a payroll SaaS application, even though all employees use DHCP addresses from the same subnet. Which capability makes this possible?"
+    choices:
+      - {id: A, text: "Identity-based policy that maps users or groups (for example from Active Directory) to the traffic", explanation: "Correct. User/group identity lets the firewall apply rules independent of IP address."}
+      - {id: B, text: "A standard ACL matching the finance subnet", explanation: "Incorrect. Finance users share the subnet with everyone else, so an address-based rule cannot separate them."}
+      - {id: C, text: "Port address translation", explanation: "Incorrect. PAT changes addresses but does not identify users."}
+      - {id: D, text: "Increasing the DHCP lease time", explanation: "Incorrect. Lease time does not identify who is using an address."}
+    answer: [A]
+    explanation: "NGFWs can integrate with identity sources (directory services, Cisco ISE) to learn which user is behind each IP address, enabling user- and group-based rules combined with application control."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "Where is an IPS typically placed to inspect traffic entering the network from the Internet?"
+    choices:
+      - {id: A, text: "Inline in the traffic path, often behind or integrated with the perimeter firewall", explanation: "Correct. Inline placement allows blocking, and positioning behind the firewall means it inspects only traffic the firewall has allowed."}
+      - {id: B, text: "Only on an isolated management VLAN", explanation: "Incorrect. It would not see production traffic there."}
+      - {id: C, text: "Connected to a single user's PC", explanation: "Incorrect. That is host-based protection, not network IPS placement."}
+      - {id: D, text: "Between two access points on the same SSID", explanation: "Incorrect. Access points do not connect to each other through an IPS in a typical design."}
+    answer: [A]
+    explanation: "A network IPS must be in the path to prevent attacks. A common design places it behind the firewall (or uses an NGFW with integrated IPS) so the firewall reduces volume and the IPS inspects what is permitted."
+    references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"]
+    source: original

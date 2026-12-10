@@ -1,0 +1,328 @@
+certification: ccna-200-301-v1.1
+topic: "4.2"
+questions:
+  - id: ccna-200-301-v1.1-4.2-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport protocol and port does NTP use?"
+    choices:
+      - {id: A, text: "TCP 123", explanation: "Incorrect. NTP does not use TCP."}
+      - {id: B, text: "UDP 161", explanation: "Incorrect. UDP 161 is used by SNMP agents."}
+      - {id: C, text: "UDP 123", explanation: "Correct. NTP messages are carried in UDP datagrams to and from port 123."}
+      - {id: D, text: "UDP 514", explanation: "Incorrect. UDP 514 is the traditional syslog port."}
+    answer: [C]
+    explanation: "NTPv4 (RFC 5905) uses UDP port 123 for client/server and peer communication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0002
+    difficulty: easy
+    type: single
+    question: "Which global configuration command makes R1 an NTP client of the server at 192.0.2.10?"
+    choices:
+      - {id: A, text: "ntp client 192.0.2.10", explanation: "Incorrect. This is not an IOS command."}
+      - {id: B, text: "clock set ntp 192.0.2.10", explanation: "Incorrect. 'clock set' sets the time manually in privileged EXEC mode."}
+      - {id: C, text: "ntp server 192.0.2.10", explanation: "Correct. This configures a client association to the server."}
+      - {id: D, text: "ntp master 192.0.2.10", explanation: "Incorrect. 'ntp master' takes an optional stratum number, not an address, and makes the router an authoritative source."}
+    answer: [C]
+    explanation: "'ntp server <address>' creates a client association. Once synchronized, the router can in turn serve time to other devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0003
+    difficulty: easy
+    type: single
+    question: "What does an NTP stratum value of 16 indicate?"
+    choices:
+      - {id: A, text: "The device is 16 milliseconds away from its server.", explanation: "Incorrect. Stratum is a hop-like distance, not a delay value."}
+      - {id: B, text: "The device is the most accurate server in the hierarchy.", explanation: "Incorrect. Lower stratum numbers are closer to the reference."}
+      - {id: C, text: "The device is not synchronized to any time source.", explanation: "Correct. Stratum 16 means unsynchronized."}
+      - {id: D, text: "The device is a primary reference clock.", explanation: "Incorrect. Primary references (for example GPS-connected servers) are stratum 1."}
+    answer: [C]
+    explanation: "Stratum describes the distance from a reference clock: stratum 1 is attached to the reference, each client adds one. Stratum 16 means unsynchronized, and clients will not synchronize to such a source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0004
+    difficulty: easy
+    type: multiple
+    question: "Which TWO are direct operational benefits of synchronizing all network devices with NTP? (Choose two.)"
+    choices:
+      - {id: A, text: "Interfaces negotiate higher speeds.", explanation: "Incorrect. Link speed negotiation is unrelated to time synchronization."}
+      - {id: B, text: "Log messages from different devices can be correlated accurately during troubleshooting.", explanation: "Correct. Consistent timestamps make it possible to build a timeline across devices."}
+      - {id: C, text: "Time-sensitive security functions, such as certificate validity checks, work reliably.", explanation: "Correct. A wrong clock can make valid certificates appear expired or not yet valid."}
+      - {id: D, text: "DHCP leases no longer expire.", explanation: "Incorrect. Lease timers continue to run regardless of NTP."}
+      - {id: E, text: "Routing protocol convergence becomes faster.", explanation: "Incorrect. Routing protocol timers are local and do not depend on wall-clock time."}
+    answer: [B, C]
+    explanation: "Accurate time is essential for syslog/SNMP event correlation, forensics, certificate (PKI) validation and time-based features. NTP provides this across the network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0005
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, which statement is correct?"
+    exhibit: |
+      R2# show ntp associations
+
+        address         ref clock       st   when   poll reach  delay  offset   disp
+      *~192.0.2.123     .GPS.            1     37     64   377  1.234   0.512  0.211
+      +~198.51.100.10   192.0.2.123      2     12     64   377  2.101   0.734  0.188
+       ~203.0.113.5     .INIT.          16      -     64     0  0.000   0.000 15937.
+       * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    choices:
+      - {id: A, text: "R2 is unsynchronized because one configured server is unreachable.", explanation: "Incorrect. One unreachable server does not prevent synchronization to another."}
+      - {id: B, text: "R2 is synchronized to 198.51.100.10 at stratum 3.", explanation: "Incorrect. The '+' marks 198.51.100.10 only as a candidate."}
+      - {id: C, text: "R2 is synchronized to 203.0.113.5.", explanation: "Incorrect. That server shows stratum 16, reach 0 and .INIT., so it has never been reached."}
+      - {id: D, text: "R2 is synchronized to 192.0.2.123, a stratum 1 server, so R2 operates at stratum 2.", explanation: "Correct. The asterisk marks the system peer; a client is one stratum above its source."}
+    answer: [D]
+    explanation: "In 'show ntp associations', '*' is the sys.peer (the source in use), '+' is a candidate, and '~' means statically configured. A reach value of 377 (octal) means the last eight polls succeeded; 0 means none did."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0006
+    difficulty: medium
+    type: cli-output
+    question: "In the exhibit, what does the reach value 377 for 192.0.2.123 mean?"
+    exhibit: |
+      R2# show ntp associations
+
+        address         ref clock       st   when   poll reach  delay  offset   disp
+      *~192.0.2.123     .GPS.            1     37     64   377  1.234   0.512  0.211
+      +~198.51.100.10   192.0.2.123      2     12     64   377  2.101   0.734  0.188
+       ~203.0.113.5     .INIT.          16      -     64     0  0.000   0.000 15937.
+       * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    choices:
+      - {id: A, text: "377 packets have been exchanged with the server.", explanation: "Incorrect. Reach is a bit register, not a counter."}
+      - {id: B, text: "The server will be polled again in 377 seconds.", explanation: "Incorrect. The 'when' and 'poll' columns describe timing."}
+      - {id: C, text: "The server is 377 ms away.", explanation: "Incorrect. The delay column shows round-trip delay."}
+      - {id: D, text: "The last eight polls to that server all received a response.", explanation: "Correct. Reach is an 8-bit octal shift register; 377 octal = 11111111 binary."}
+    answer: [D]
+    explanation: "Each poll shifts the reach register left and sets the lowest bit if a reply arrived. 377 octal means all of the last eight polls succeeded; a value such as 376 or 177 indicates recent losses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0007
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 so that it synchronizes its clock from 192.0.2.10 and sources its NTP packets from Loopback0. Then configure R1 to act as the NTP server for branch router R2 (R2 must use R1's Loopback0 address 10.255.0.1). Give the verification commands."
+    model_answer: |
+      ! R1
+      ntp server 192.0.2.10
+      ntp source Loopback0
+      ! R2
+      ntp server 10.255.0.1
+      ! Verification (on either router)
+      show ntp associations
+      show ntp status
+      show clock detail
+    explanation: "A router that is synchronized via 'ntp server' automatically answers NTP requests from clients, so no extra server command is required on R1. Sourcing from a loopback keeps the NTP address stable. 'show ntp associations' shows the selected peer (*) and 'show ntp status' shows synchronization and stratum."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0008
+    difficulty: medium
+    type: single
+    question: "Which command makes a router an authoritative NTP server based on its own internal clock, advertising stratum 4, when no external time source is available?"
+    choices:
+      - {id: A, text: "ntp stratum 4", explanation: "Incorrect. This is not an IOS command."}
+      - {id: B, text: "ntp peer 4", explanation: "Incorrect. 'ntp peer' creates a symmetric association with another device address."}
+      - {id: C, text: "ntp master 4", explanation: "Correct. 'ntp master' uses the local clock as the reference and sets the advertised stratum."}
+      - {id: D, text: "ntp server 4", explanation: "Incorrect. 'ntp server' expects an address of an upstream server."}
+    answer: [C]
+    explanation: "'ntp master [stratum]' (default stratum 8) is used in labs or isolated networks. In production it is better to synchronize to a reliable upstream source; the local clock should be set accurately before using 'ntp master'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0009
+    difficulty: medium
+    type: cli-output
+    question: "A router shows the exhibit output a few minutes after 'ntp server 192.0.2.10' was configured. What is the most accurate conclusion?"
+    exhibit: |
+      R1# show ntp status
+      Clock is unsynchronized, stratum 16, no reference clock
+      nominal freq is 250.0000 Hz, actual freq is 250.0000 Hz, precision is 2**10
+      reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+      clock offset is 0.0000 msec, root delay is 0.00 msec
+    choices:
+      - {id: A, text: "The router has not yet synchronized; it must exchange several successful polls before it selects the server.", explanation: "Correct. Synchronization is not instant, and stratum 16 shows no reference yet."}
+      - {id: B, text: "The router is acting as a stratum 1 reference.", explanation: "Incorrect. Stratum 16 means unsynchronized."}
+      - {id: C, text: "NTP must be enabled with 'ntp enable' first.", explanation: "Incorrect. There is no such global command; configuring a server enables NTP."}
+      - {id: D, text: "The server has a stratum of 16.", explanation: "Incorrect. The output describes the local router, not the server."}
+    answer: [A]
+    explanation: "NTP needs several poll intervals to filter samples and select a peer, so synchronization can take minutes. If the status stays unsynchronized, check reachability (UDP 123), ACLs, authentication and the server's own stratum."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: NTP always distributes time in UTC, and the local time shown by 'show clock' is derived from it using the 'clock timezone' (and optional 'clock summer-time') configuration."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. NTP timestamps are UTC-based; time zones are a local display setting."}
+      - {id: B, text: "False", explanation: "Incorrect. Time zone and daylight saving are configured per device and are not carried by NTP."}
+    answer: [A]
+    explanation: "NTP has no concept of time zones. Each device converts UTC to local time with 'clock timezone' and 'clock summer-time', which is why all devices in a region should use the same settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0011
+    difficulty: medium
+    type: calculation
+    question: "R3 is synchronized to R2, R2 is synchronized to R1, and R1 is synchronized to a GPS-attached stratum 1 server. Which stratum does R3 report?"
+    choices:
+      - {id: A, text: "4", explanation: "Correct. Stratum 1 server -> R1 (2) -> R2 (3) -> R3 (4)."}
+      - {id: B, text: "16", explanation: "Incorrect. 16 means unsynchronized."}
+      - {id: C, text: "3", explanation: "Incorrect. That is R2's stratum."}
+      - {id: D, text: "1", explanation: "Incorrect. Only devices directly connected to a reference clock are stratum 1."}
+    answer: [A]
+    explanation: "Each NTP client reports a stratum one greater than its synchronization source. Starting from the stratum 1 server: R1 = 2, R2 = 3, R3 = 4."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0012
+    difficulty: hard
+    type: troubleshooting
+    question: "R1 is configured with 'ntp server 198.51.100.50' but never synchronizes. 'show ntp associations' shows reach 0. Inbound ACL 120 on the WAN interface is shown in the exhibit. What should be added before the deny entry?"
+    exhibit: |
+      R1# show access-lists 120
+      Extended IP access list 120
+          10 permit tcp 198.51.100.0 0.0.0.255 any eq 22 (14 matches)
+          20 permit icmp any any (9 matches)
+          30 deny ip any any log (215 matches)
+    choices:
+      - {id: A, text: "permit tcp host 198.51.100.50 eq 123 any", explanation: "Incorrect. NTP does not use TCP."}
+      - {id: B, text: "permit udp host 198.51.100.50 eq 123 any", explanation: "Correct. NTP replies from the server come from UDP source port 123."}
+      - {id: C, text: "permit udp host 198.51.100.50 eq 161 any", explanation: "Incorrect. UDP 161 is SNMP."}
+      - {id: D, text: "permit icmp host 198.51.100.50 any", explanation: "Incorrect. Ping may work, but NTP packets would still be denied."}
+    answer: [B]
+    explanation: "The ACL denies all traffic except SSH and ICMP, so NTP responses (UDP source port 123) are dropped and the reach register stays at 0. A permit for UDP 123 from the server fixes the problem."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0013
+    difficulty: hard
+    type: config-task
+    question: "R1 must synchronize only with an authenticated server at 192.0.2.10 using key number 5 (MD5). Use CHANGE_ME_LAB_ONLY as the key value. Write the configuration."
+    model_answer: |
+      ntp authenticate
+      ntp authentication-key 5 md5 CHANGE_ME_LAB_ONLY
+      ntp trusted-key 5
+      ntp server 192.0.2.10 key 5
+      end
+      show ntp associations detail
+      show ntp status
+    explanation: "NTP authentication on IOS requires three things on the client: enabling authentication, defining the key, and marking it trusted, then referencing the key on the server statement. Without 'ntp trusted-key' the client will not synchronize to the server even if the key matches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0014
+    difficulty: hard
+    type: troubleshooting
+    question: "R1 has 'ntp authenticate', a matching key 7 and 'ntp server 192.0.2.10 key 7', but it never synchronizes. The server is reachable and uses key 7 with the same value. Which line is most likely missing on R1?"
+    choices:
+      - {id: A, text: "ntp master", explanation: "Incorrect. That would make R1 its own authoritative source instead of a client."}
+      - {id: B, text: "service password-encryption", explanation: "Incorrect. This only obfuscates passwords in the configuration."}
+      - {id: C, text: "ntp trusted-key 7", explanation: "Correct. The client only accepts time from authenticated sources whose key is trusted."}
+      - {id: D, text: "ntp update-calendar", explanation: "Incorrect. This updates the hardware calendar; it does not affect authentication."}
+    answer: [C]
+    explanation: "With 'ntp authenticate' enabled, a key must be both defined and listed as trusted before the client will synchronize. Missing 'ntp trusted-key' is a common cause of authenticated NTP failures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0015
+    difficulty: medium
+    type: single
+    question: "What is the effect of 'ntp peer 10.0.0.2' on R1 compared with 'ntp server 10.0.0.2'?"
+    choices:
+      - {id: A, text: "It forces R1 to use TCP instead of UDP.", explanation: "Incorrect. NTP always uses UDP 123."}
+      - {id: B, text: "It creates a symmetric association in which either router can synchronize the other.", explanation: "Correct. Peer mode is symmetric active."}
+      - {id: C, text: "It makes R1 a stratum 1 server.", explanation: "Incorrect. Stratum comes from the source the router is synchronized to."}
+      - {id: D, text: "It is identical to 'ntp server'.", explanation: "Incorrect. 'ntp server' creates a client association; R1 can only learn time from the server."}
+    answer: [B]
+    explanation: "Client/server mode is one-directional. Symmetric (peer) mode is used between devices at a similar level, for example two core routers, so that each can act as a backup source for the other."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0016
+    difficulty: easy
+    type: single
+    question: "Which command updates the router's battery-backed hardware calendar from the NTP-synchronized software clock?"
+    choices:
+      - {id: A, text: "show calendar", explanation: "Incorrect. This only displays the hardware calendar."}
+      - {id: B, text: "ntp master", explanation: "Incorrect. This makes the router an authoritative NTP source."}
+      - {id: C, text: "ntp update-calendar", explanation: "Correct. The hardware calendar is periodically updated from NTP on platforms that have one."}
+      - {id: D, text: "clock set", explanation: "Incorrect. 'clock set' manually sets the software clock."}
+    answer: [C]
+    explanation: "Platforms with a hardware calendar keep time across reloads. 'ntp update-calendar' keeps it accurate so the router boots with a close time before NTP resynchronizes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which TWO commands verify whether a Cisco router is synchronized with NTP? (Choose two.)"
+    choices:
+      - {id: A, text: "show ntp status", explanation: "Correct. Shows 'Clock is synchronized' or 'unsynchronized', the stratum and the reference."}
+      - {id: B, text: "show clock summer-time", explanation: "Incorrect. This is not a valid verification command."}
+      - {id: C, text: "debug ntp all", explanation: "Incorrect. Debugs are not a verification of state and are not appropriate as a first step."}
+      - {id: D, text: "show ip ntp", explanation: "Incorrect. This command does not exist."}
+      - {id: E, text: "show ntp associations", explanation: "Correct. Shows each association, with '*' marking the peer that is in use."}
+    answer: [A, E]
+    explanation: "'show ntp status' answers the yes/no question and gives the stratum; 'show ntp associations' explains which source is selected and whether each server is reachable. 'show clock detail' also shows 'Time source is NTP'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0018
+    difficulty: hard
+    type: scenario
+    question: "A branch router must keep accurate time even if one of its two WAN-reachable NTP servers fails, and it should normally use 192.0.2.10. Which configuration fits best?"
+    choices:
+      - {id: A, text: "ntp server 192.0.2.10 / ntp server 192.0.2.10", explanation: "Incorrect. Duplicating the same server gives no redundancy."}
+      - {id: B, text: "ntp peer 192.0.2.10 / ntp peer 198.51.100.10", explanation: "Incorrect. Peering with public servers lets them be synchronized by the branch; a client association is appropriate."}
+      - {id: C, text: "ntp server 192.0.2.10 prefer / ntp server 198.51.100.10", explanation: "Correct. Two servers give redundancy, and 'prefer' biases selection toward 192.0.2.10."}
+      - {id: D, text: "ntp server 192.0.2.10 / ntp master 1", explanation: "Incorrect. 'ntp master 1' would make the router claim stratum 1 from its own clock, which is wrong and could mislead clients."}
+    answer: [C]
+    explanation: "Configure multiple servers for redundancy (three or more is ideal so outliers can be detected). The 'prefer' keyword selects the preferred source when the candidates are otherwise acceptable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0019
+    difficulty: medium
+    type: true-false
+    question: "True or false: After 'ntp server 192.0.2.10' is configured and R1 synchronizes, R1 can answer NTP requests from downstream clients without any additional server command."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A synchronized IOS router responds to NTP client requests by default."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS has no separate 'ntp server enable' requirement; a synchronized router serves time."}
+    answer: [A]
+    explanation: "Cisco IOS routers act as NTP servers to downstream clients once they are synchronized. Access can be restricted with 'ntp access-group' if needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0020
+    difficulty: hard
+    type: scenario
+    question: "Central NTP server 10.255.0.1 only accepts requests from the 10.255.0.0/24 loopback range (enforced by an ACL). Branch router R5 has Loopback0 10.255.0.5 and reaches the server through GigabitEthernet0/1 (198.51.100.6). R5's NTP requests are being refused. Which command on R5 fixes this?"
+    choices:
+      - {id: A, text: "ntp master", explanation: "Incorrect. This makes R5 its own source instead of fixing its requests."}
+      - {id: B, text: "ntp source Loopback0", explanation: "Correct. NTP packets will then carry 10.255.0.5 as source, which the server's ACL permits."}
+      - {id: C, text: "ip nat inside source static 198.51.100.6 10.255.0.5", explanation: "Incorrect. NAT is unnecessary and inappropriate for this purpose."}
+      - {id: D, text: "ntp peer 10.255.0.1", explanation: "Incorrect. Changing the mode does not change the source address that the server rejects."}
+    answer: [B]
+    explanation: "By default IOS sources NTP packets from the outgoing interface address. 'ntp source <interface>' fixes the source address, which keeps it stable and lets server-side ACLs match a known range."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.2-q0021
+    difficulty: easy
+    type: single
+    question: "In 'show ntp associations', what does the '*' character next to an address mean?"
+    choices:
+      - {id: A, text: "It is the system peer, the source the router is currently synchronized to.", explanation: "Correct. '*' = sys.peer."}
+      - {id: B, text: "The server has been configured statically.", explanation: "Incorrect. That is indicated by '~'."}
+      - {id: C, text: "The server is a falseticker.", explanation: "Incorrect. Falsetickers are marked with 'x'."}
+      - {id: D, text: "The server is a candidate.", explanation: "Incorrect. Candidates are marked with '+'."}
+    answer: [A]
+    explanation: "The legend printed below the table lists the tally codes: '*' sys.peer, '#' selected, '+' candidate, '-' outlyer, 'x' falseticker, '~' configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]
+    source: original

@@ -1,0 +1,61 @@
+id: win-lab-02-05-02-ad-integrated-dns-zones
+title: AD-Integrated DNS Zones - Replication Scopes, Application Partition, Records, Delegation and Stub Zone
+track: windows-server
+module: 02-active-directory/05-trusts-and-dns-integration
+difficulty: beginner
+estimated_time_minutes: 100
+exam_mapping:
+  - "AZ-802: Implement and manage on-premises networking - integrate DNS with AD DS, create and manage zones and records"
+  - "Legacy MCSA 70-741: Implement DNS - zones, records, delegation, stub zones (retired 2021-01-31)"
+objectives:
+  - "az-802:4.1.a"
+  - "az-802:4.1.b"
+  - "az-802:4.1.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01, DC02 and SRV01; 2022 also works"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01"
+  - "Forest corp.example.com with DC01 and DC02 from win-lab-02-01-first-domain-controller"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free) with one isolated segment; or GNS3 QEMU Windows templates"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Inspect the AD DS DNS application partitions, create a forest-scoped reverse lookup zone with secure dynamic updates,
+  a custom application directory partition and a zone stored in it, static A/CNAME/PTR/TXT records, a delegation of
+  apps.corp.example.com to a file-backed DNS server on SRV01 and an AD-integrated stub zone for partner.example.org,
+  then verify every path from a Windows 11 client.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC/DNS of corp.example.com from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS, zone layout - 10.0.100.10"
+    config: scripts/New-LabDnsZoneLayout.ps1
+  - name: DC02
+    type: server
+    image: "Windows Server 2025 Server Core - DC/DNS of corp.example.com"
+    os: "Windows Server 2025"
+    role: "DC/DNS, second replica - 10.0.100.11"
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, CORP member with the DNS Server role"
+    os: "Windows Server 2025"
+    role: "File-backed DNS for apps.corp.example.com and partner.example.org - 10.0.100.20"
+    config: scripts/Install-LabDelegatedDns.ps1
+  - name: CL01
+    type: client
+    image: "Windows 11 Enterprise evaluation, CORP member"
+    os: "Windows 11"
+    role: "Resolution tests - 10.0.100.50"
+    config: scripts/Test-LabDnsResolution.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "10.0.100.0/24"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}

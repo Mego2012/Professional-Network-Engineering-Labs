@@ -1,0 +1,281 @@
+certification: ccna-200-301-v1.1
+topic: "4.7"
+questions:
+  - id: ccna-200-301-v1.1-4.7-q0001
+    difficulty: easy
+    type: single
+    question: "Which QoS mechanism identifies traffic, for example by ACL, NBAR or existing markings, so that different policies can be applied to it?"
+    choices:
+      - {id: A, text: "Classification", explanation: "Correct. Classification sorts packets into classes."}
+      - {id: B, text: "Shaping", explanation: "Incorrect. Shaping delays traffic to a rate."}
+      - {id: C, text: "Policing", explanation: "Incorrect. Policing enforces a rate by dropping or re-marking."}
+      - {id: D, text: "Queuing", explanation: "Incorrect. Queuing decides the order of transmission after packets are classified."}
+    answer: [A]
+    explanation: "Classification is the first step of a QoS policy: packets are matched into classes, and the other tools (marking, queuing, policing, shaping) act on those classes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0002
+    difficulty: easy
+    type: single
+    question: "How many bits make up the DSCP field in the IPv4 header?"
+    choices:
+      - {id: A, text: "8", explanation: "Incorrect. The whole ToS/Traffic Class byte is 8 bits; 2 of those are ECN."}
+      - {id: B, text: "4", explanation: "Incorrect. There is no 4-bit QoS marking field."}
+      - {id: C, text: "6", explanation: "Correct. DSCP uses the six high-order bits of the former ToS byte, giving 64 values."}
+      - {id: D, text: "3", explanation: "Incorrect. Three bits is IP Precedence (and 802.1Q CoS)."}
+    answer: [C]
+    explanation: "RFC 2474 redefined the ToS byte as a 6-bit DS field (DSCP) plus 2 ECN bits. The same field exists in the IPv6 Traffic Class byte."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2474"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0003
+    difficulty: easy
+    type: single
+    question: "Which DSCP per-hop behavior is recommended for voice bearer (RTP) traffic?"
+    choices:
+      - {id: A, text: "Default (DSCP 0)", explanation: "Incorrect. Best effort gives no priority."}
+      - {id: B, text: "AF41", explanation: "Incorrect. AF41 is commonly used for interactive video."}
+      - {id: C, text: "EF (Expedited Forwarding, DSCP 46)", explanation: "Correct. EF is designed for low-loss, low-latency, low-jitter traffic."}
+      - {id: D, text: "CS1", explanation: "Incorrect. CS1 is commonly used for scavenger/background traffic."}
+    answer: [C]
+    explanation: "Voice payload is marked EF (46) and placed in a priority queue (LLQ). Signaling is commonly marked CS3."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0004
+    difficulty: medium
+    type: calculation
+    question: "What is the decimal DSCP value of AF32?"
+    choices:
+      - {id: A, text: "28", explanation: "Correct. AFxy = 8x + 2y = 8 x 3 + 2 x 2 = 28."}
+      - {id: B, text: "32", explanation: "Incorrect. 32 is CS4."}
+      - {id: C, text: "30", explanation: "Incorrect. 30 is AF33."}
+      - {id: D, text: "26", explanation: "Incorrect. 26 is AF31."}
+    answer: [A]
+    explanation: "Assured Forwarding values follow DSCP = 8 x class + 2 x drop precedence. AF31 = 26, AF32 = 28, AF33 = 30."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0005
+    difficulty: medium
+    type: calculation
+    question: "A packet is marked with DSCP 34. Which per-hop behavior does that represent?"
+    choices:
+      - {id: A, text: "AF43", explanation: "Incorrect. AF43 = 38."}
+      - {id: B, text: "EF", explanation: "Incorrect. EF = 46."}
+      - {id: C, text: "AF41", explanation: "Correct. 8 x 4 + 2 x 1 = 34."}
+      - {id: D, text: "CS4", explanation: "Incorrect. CS4 = 32."}
+    answer: [C]
+    explanation: "Reverse the AF formula: 34 = 8 x 4 + 2 x 1, so class 4, drop precedence 1 (AF41)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0006
+    difficulty: medium
+    type: single
+    question: "Within AF class 2, which marking is dropped FIRST when the queue becomes congested and WRED is configured to honor drop precedence?"
+    choices:
+      - {id: A, text: "All are dropped equally", explanation: "Incorrect. DSCP-based WRED uses different thresholds per drop precedence."}
+      - {id: B, text: "AF23", explanation: "Correct. The second digit is drop precedence; 3 is the highest drop probability."}
+      - {id: C, text: "AF22", explanation: "Incorrect. AF22 is medium drop precedence."}
+      - {id: D, text: "AF21", explanation: "Incorrect. AF21 has the lowest drop precedence in the class."}
+    answer: [B]
+    explanation: "In AFxy, x is the class (queue) and y is the drop precedence (1 low, 2 medium, 3 high). Under congestion higher drop precedence is discarded earlier."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements correctly compare policing and shaping? (Choose two.)"
+    choices:
+      - {id: A, text: "Shaping buffers excess traffic and sends it later, adding delay", explanation: "Correct. Shaping smooths traffic to a rate."}
+      - {id: B, text: "Shaping and policing both guarantee bandwidth to a class", explanation: "Incorrect. Guarantees come from queuing (CBWFQ/LLQ)."}
+      - {id: C, text: "Policing drops or re-marks traffic that exceeds the rate, without buffering it", explanation: "Correct. Policers make immediate decisions."}
+      - {id: D, text: "Policing increases jitter because it queues packets", explanation: "Incorrect. Policing does not queue packets."}
+      - {id: E, text: "Shaping can be applied in both directions on an interface", explanation: "Incorrect. Shaping applies to outbound traffic."}
+    answer: [A, C]
+    explanation: "Policers (inbound or outbound) enforce a rate by dropping or re-marking excess traffic. Shapers (outbound) delay excess traffic in a buffer to conform to a rate, which is useful toward a service provider that polices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0008
+    difficulty: medium
+    type: scenario
+    question: "A branch has a 1 Gbps physical Ethernet link to its provider, but the contract is 200 Mbps and the provider drops traffic above that rate. Which QoS tool should be configured outbound on the branch router?"
+    choices:
+      - {id: A, text: "WRED only, without shaping", explanation: "Incorrect. WRED only acts when a queue builds, which will not happen on a 1 Gbps interface carrying 200 Mbps."}
+      - {id: B, text: "Shaping to 200 Mbps with a queuing policy for the shaped traffic", explanation: "Correct. The router then controls which traffic waits or is dropped."}
+      - {id: C, text: "Policing to 1 Gbps", explanation: "Incorrect. That matches the physical rate and does nothing useful."}
+      - {id: D, text: "Marking all traffic EF", explanation: "Incorrect. Marking everything as priority removes any differentiation."}
+    answer: [B]
+    explanation: "Without shaping, the router sends at line rate and the provider's policer drops random excess packets. Shaping to the contracted rate moves congestion to the router, where a child queuing policy can protect voice and critical data."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0009
+    difficulty: medium
+    type: single
+    question: "What does LLQ (low latency queuing) add to class-based weighted fair queuing (CBWFQ)?"
+    choices:
+      - {id: A, text: "Traffic shaping to a contracted rate", explanation: "Incorrect. Shaping is configured separately."}
+      - {id: B, text: "A strict-priority queue for delay-sensitive traffic such as voice, with an implicit policer to prevent starvation of other queues", explanation: "Correct. Priority traffic is sent first, up to its configured rate."}
+      - {id: C, text: "Marking of packets at the trust boundary", explanation: "Incorrect. Marking is a separate function."}
+      - {id: D, text: "Random early drop for TCP flows", explanation: "Incorrect. That is WRED."}
+    answer: [B]
+    explanation: "CBWFQ guarantees bandwidth per class but does not guarantee low delay. LLQ adds a priority queue served before the others; it is limited (policed) during congestion so other classes are not starved."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0010
+    difficulty: medium
+    type: single
+    question: "What problem does WRED (weighted random early detection) primarily address?"
+    choices:
+      - {id: A, text: "TCP global synchronization and tail-drop behavior when queues fill up", explanation: "Correct. WRED drops some packets early so that TCP senders back off at different times."}
+      - {id: B, text: "Duplex mismatches", explanation: "Incorrect. Duplex is a Layer 1/2 problem."}
+      - {id: C, text: "Loss of DSCP markings across the WAN", explanation: "Incorrect. WRED does not re-mark packets."}
+      - {id: D, text: "Excess voice delay", explanation: "Incorrect. Delay for voice is handled with a priority queue."}
+    answer: [A]
+    explanation: "When a queue is full, tail drop discards everything arriving, causing many TCP flows to slow down and speed up together. WRED randomly drops packets earlier, with higher probability for higher drop precedence, keeping queues shorter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: QoS creates additional bandwidth on a congested link."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. QoS only manages how existing bandwidth is shared."}
+      - {id: B, text: "False", explanation: "Correct. QoS decides which packets are delayed or dropped when demand exceeds capacity; it cannot add capacity."}
+    answer: [B]
+    explanation: "QoS tools are about prioritization and fairness under congestion. If links are always congested, capacity planning is still required."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0012
+    difficulty: medium
+    type: single
+    question: "Where should the trust boundary normally be placed in an enterprise campus network?"
+    choices:
+      - {id: A, text: "At the core switches", explanation: "Incorrect. Too far from the source; access and distribution would forward untrusted markings."}
+      - {id: B, text: "As close to the source as possible, for example at the access switch port connected to a Cisco IP phone", explanation: "Correct. Markings are accepted from trusted devices and rewritten from untrusted ones."}
+      - {id: C, text: "On user PCs", explanation: "Incorrect. User PCs are usually untrusted because users could mark their traffic as EF."}
+      - {id: D, text: "At the Internet edge router only", explanation: "Incorrect. Untrusted markings would travel across the whole campus first."}
+    answer: [B]
+    explanation: "The trust boundary is where the network starts to believe the QoS markings in packets. Placing it at the edge ensures that markings across the rest of the network reflect policy rather than user choice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0013
+    difficulty: medium
+    type: single
+    question: "Which Layer 2 field is used to mark the priority of frames on an 802.1Q trunk?"
+    choices:
+      - {id: A, text: "PCP (Class of Service, 3 bits) in the 802.1Q tag", explanation: "Correct. CoS values range 0-7."}
+      - {id: B, text: "The EtherType field", explanation: "Incorrect. The EtherType identifies the next protocol."}
+      - {id: C, text: "DSCP in the Ethernet header", explanation: "Incorrect. DSCP is in the IP header."}
+      - {id: D, text: "The ToS byte of the frame check sequence", explanation: "Incorrect. The FCS is a checksum."}
+    answer: [A]
+    explanation: "CoS is only present when frames carry an 802.1Q tag. Because it is lost when the frame is routed or sent untagged, Layer 3 DSCP marking is used end to end."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2474"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which THREE values are commonly accepted design targets for interactive voice traffic? (Choose three.)"
+    choices:
+      - {id: A, text: "One-way delay of 150 ms or less", explanation: "Correct. Above this, conversations become noticeably difficult."}
+      - {id: B, text: "Round-trip delay of at least 400 ms", explanation: "Incorrect. More delay is never a goal."}
+      - {id: C, text: "Bandwidth of at least 10 Mbps per call", explanation: "Incorrect. A typical G.711 call needs under 100 kbps."}
+      - {id: D, text: "Packet loss of 1% or less", explanation: "Correct. Codecs can conceal only small amounts of loss."}
+      - {id: E, text: "Jitter of 30 ms or less", explanation: "Correct. Jitter buffers can compensate only for limited variation."}
+    answer: [A, D, E]
+    explanation: "Commonly cited voice guidelines are delay <= 150 ms one way, jitter <= 30 ms and loss <= 1%. These drive the use of LLQ and EF marking."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0015
+    difficulty: hard
+    type: calculation
+    question: "A shaper is configured with CIR 100 Mbps and committed burst (Bc) 1,000,000 bits. What is the interval (Tc)?"
+    choices:
+      - {id: A, text: "1 s", explanation: "Incorrect. That would mean Bc equals the CIR in bits."}
+      - {id: B, text: "100 ms", explanation: "Incorrect. That would need Bc of 10,000,000 bits."}
+      - {id: C, text: "10 ms", explanation: "Correct. Tc = Bc / CIR = 1,000,000 / 100,000,000 = 0.01 s."}
+      - {id: D, text: "1 ms", explanation: "Incorrect. That would need Bc of 100,000 bits."}
+    answer: [C]
+    explanation: "A token bucket shaper sends up to Bc bits per interval Tc, and CIR = Bc / Tc. Smaller Tc values reduce delay for real-time traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0016
+    difficulty: hard
+    type: single
+    question: "What is the binary value of the DSCP field for EF?"
+    choices:
+      - {id: A, text: "101000", explanation: "Incorrect. 101000 = 40 (CS5)."}
+      - {id: B, text: "111000", explanation: "Incorrect. 111000 = 56 (CS7)."}
+      - {id: C, text: "100010", explanation: "Incorrect. 100010 = 34 (AF41)."}
+      - {id: D, text: "101110", explanation: "Correct. 32 + 8 + 4 + 2 = 46."}
+    answer: [D]
+    explanation: "EF is DSCP 46. Its first three bits (101) are 5, which is why EF maps naturally to IP Precedence 5 / CoS 5 used for voice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246", "https://www.rfc-editor.org/rfc/rfc2474"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: a policer can be applied to traffic entering an interface as well as traffic leaving it, while a shaper is applied only to traffic leaving an interface."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Inbound shaping is not possible because the router cannot delay packets that are already arriving."}
+      - {id: B, text: "False", explanation: "Incorrect. This is a key distinction."}
+    answer: [A]
+    explanation: "Policers make drop/mark decisions and can be applied in either direction. Shaping needs an output queue to hold excess packets and is therefore egress only."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0018
+    difficulty: hard
+    type: scenario
+    question: "During congestion on a WAN link, the voice class (LLQ priority 10 Mbps) is receiving 15 Mbps of EF traffic because a misconfigured application marks its video as EF. What happens?"
+    choices:
+      - {id: A, text: "All other classes are starved because the priority queue is unlimited", explanation: "Incorrect. LLQ policing prevents starvation."}
+      - {id: B, text: "The router increases the link speed", explanation: "Incorrect. QoS cannot change link speed."}
+      - {id: C, text: "The extra traffic moves into the default class automatically", explanation: "Incorrect. IOS does not reclassify excess priority traffic."}
+      - {id: D, text: "Traffic in the priority class above 10 Mbps is dropped during congestion, degrading both the real voice calls and the misclassified video", explanation: "Correct. The LLQ implicit policer protects other classes but not the priority class itself."}
+    answer: [D]
+    explanation: "This shows why marking must be controlled at the trust boundary and why the priority class must be sized correctly: misuse of EF hurts real-time traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0019
+    difficulty: medium
+    type: single
+    question: "Which tool can classify traffic by application (for example Webex or Microsoft Teams) rather than only by ports and addresses?"
+    choices:
+      - {id: A, text: "Policing", explanation: "Incorrect. Policing enforces rates on already classified traffic."}
+      - {id: B, text: "NBAR (Network Based Application Recognition)", explanation: "Correct. NBAR uses deep packet inspection and protocol signatures."}
+      - {id: C, text: "WRED", explanation: "Incorrect. WRED is congestion avoidance."}
+      - {id: D, text: "CDP", explanation: "Incorrect. CDP discovers neighboring Cisco devices."}
+    answer: [B]
+    explanation: "Classification can use ACLs, DSCP/CoS, input interface or NBAR. NBAR lets class maps match application signatures with 'match protocol'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.7-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about queuing on a router interface are true? (Choose two.)"
+    choices:
+      - {id: A, text: "The software queues determine the order in which packets are moved to the hardware (transmit) ring", explanation: "Correct. Scheduling happens before the tx ring."}
+      - {id: B, text: "Queuing reduces the number of bits sent on the wire", explanation: "Incorrect. It changes order and drops, not packet size."}
+      - {id: C, text: "Queuing is configured on the ingress interface to protect the egress interface", explanation: "Incorrect. Queuing acts at egress."}
+      - {id: D, text: "Queuing only has an effect when the egress interface is congested", explanation: "Correct. Without congestion, packets leave immediately."}
+      - {id: E, text: "FIFO queuing provides strict priority for voice", explanation: "Incorrect. FIFO treats all packets the same."}
+    answer: [A, D]
+    explanation: "Congestion management (queuing and scheduling) decides which packet is sent next when more traffic arrives than an interface can transmit. With no congestion, everything is sent in arrival order."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
+    source: original

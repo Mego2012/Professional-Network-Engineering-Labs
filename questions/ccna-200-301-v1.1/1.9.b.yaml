@@ -1,0 +1,283 @@
+certification: ccna-200-301-v1.1
+topic: "1.9.b"
+questions:
+  - id: ccna-200-301-v1.1-1.9.b-q0001
+    difficulty: easy
+    type: single
+    question: "How is a packet sent to an IPv6 anycast address delivered?"
+    choices:
+      - {id: A, text: "To one interface, the nearest of the interfaces sharing that address according to the routing protocol", explanation: "Correct. Anycast is one-to-nearest: several nodes share the address and routing picks the closest."}
+      - {id: B, text: "To every interface that shares the address", explanation: "Incorrect. Delivery to all members describes multicast."}
+      - {id: C, text: "To every node on the local link", explanation: "Incorrect. That describes the all-nodes multicast group ff02::1."}
+      - {id: D, text: "To a randomly chosen interface anywhere in the world", explanation: "Incorrect. Selection is based on routing distance, not chosen at random."}
+    answer: [A]
+    explanation: "RFC 4291 defines anycast as an identifier for a set of interfaces where a packet is delivered to one of them, normally the nearest by the routing protocol's measure of distance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0002
+    difficulty: easy
+    type: true-false
+    question: "True or false: IPv6 anycast addresses come from the unicast address space and look exactly like unicast addresses."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. There is no special anycast prefix; an address becomes anycast when it is assigned to multiple interfaces and configured as such."}
+      - {id: B, text: "False", explanation: "Incorrect. Unlike multicast (ff00::/8), anycast has no reserved prefix."}
+    answer: [A]
+    explanation: "You cannot recognise an anycast address by looking at it. The nodes that share it must be explicitly configured to treat it as anycast."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which of these is NOT one of the IPv6 address types defined in RFC 4291?"
+    choices:
+      - {id: A, text: "Broadcast", explanation: "Correct. IPv6 has no broadcast addresses; their role is taken by multicast groups such as ff02::1."}
+      - {id: B, text: "Unicast", explanation: "Incorrect. Unicast is one of the three IPv6 address types."}
+      - {id: C, text: "Anycast", explanation: "Incorrect. Anycast is one of the three IPv6 address types."}
+      - {id: D, text: "Multicast", explanation: "Incorrect. Multicast is one of the three IPv6 address types."}
+    answer: [A]
+    explanation: "IPv6 defines unicast (one-to-one), anycast (one-to-nearest) and multicast (one-to-many). Broadcast was removed to reduce unnecessary processing on every host."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0004
+    difficulty: medium
+    type: single
+    question: "Which interface command configures 2001:db8:100:1::53/64 as an anycast address on a Cisco IOS XE router?"
+    choices:
+      - {id: A, text: "ipv6 address 2001:db8:100:1::53/64 anycast", explanation: "Correct. The anycast keyword marks the address so the router does not run Duplicate Address Detection for it."}
+      - {id: B, text: "ipv6 anycast-address 2001:db8:100:1::53/64", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: C, text: "ipv6 address 2001:db8:100:1::53/64 eui-64", explanation: "Incorrect. eui-64 builds the interface ID from the MAC address and has nothing to do with anycast."}
+      - {id: D, text: "ipv6 address 2001:db8:100:1::53/64 secondary", explanation: "Incorrect. IPv6 has no secondary keyword; multiple addresses are simply added."}
+    answer: [A]
+    explanation: "Because anycast addresses look like unicast, the router must be told explicitly. Without the keyword a second device with the same address would be flagged as a duplicate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0005
+    difficulty: medium
+    type: calculation
+    question: "What is the Subnet-Router anycast address for the subnet that contains 2001:db8:0:7:abcd::1/64?"
+    choices:
+      - {id: A, text: "2001:db8:0:7::", explanation: "Correct. The Subnet-Router anycast address is the subnet prefix with an all-zeros interface ID."}
+      - {id: B, text: "2001:db8:0:7::1", explanation: "Incorrect. ::1 is a regular unicast host address, often a router's, but not the Subnet-Router anycast address."}
+      - {id: C, text: "ff02::2", explanation: "Incorrect. ff02::2 is the all-routers multicast group, not an anycast address."}
+      - {id: D, text: "2001:db8:0:7:ffff:ffff:ffff:ffff", explanation: "Incorrect. IPv6 has no broadcast; the all-ones interface ID has no special router meaning."}
+    answer: [A]
+    explanation: "RFC 4291 defines the Subnet-Router anycast address as the /n prefix followed by zeros. A packet sent to it reaches one of the routers on that subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0006
+    difficulty: hard
+    type: true-false
+    question: "True or false: RFC 4291 requires IPv6 routers to support the Subnet-Router anycast address for the subnets on which they have interfaces."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Routers must support the Subnet-Router anycast address for each subnet they are attached to."}
+      - {id: B, text: "False", explanation: "Incorrect. Support is required by RFC 4291 section 2.6.1."}
+    answer: [A]
+    explanation: "The Subnet-Router anycast address lets a node reach any one router on a given subnet without knowing which routers exist there."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which mechanism decides which of several servers sharing an anycast address receives a client's packet?"
+    choices:
+      - {id: A, text: "The routing protocol's best path to the shared prefix", explanation: "Correct. Each router simply forwards along its best route, so the topologically closest instance is reached."}
+      - {id: B, text: "The client chooses after querying every server", explanation: "Incorrect. The client is unaware that several servers share the address."}
+      - {id: C, text: "DNS round-robin", explanation: "Incorrect. DNS can return different addresses, but anycast uses one address chosen by routing."}
+      - {id: D, text: "The server with the lowest MAC address", explanation: "Incorrect. MAC addresses play no role in routing across networks."}
+    answer: [A]
+    explanation: "Anycast is a routing technique: identical prefixes are advertised from several places, and normal best-path selection delivers each packet to the closest advertiser."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0008
+    difficulty: medium
+    type: true-false
+    question: "True or false: anycast services can exist only with IPv6, because IPv4 has no anycast address type."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. IPv4 has no anycast address type, but anycast services are widely deployed in IPv4 by advertising the same prefix from several locations."}
+      - {id: B, text: "False", explanation: "Correct. Anycast is achieved through routing, so it works in IPv4 too (RFC 4786 describes its operation)."}
+    answer: [B]
+    explanation: "IPv6 formally names anycast as an address type, but the technique itself (one address, many locations, routing chooses) is used in both IPv4 and IPv6, for example for distributed DNS services."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0009
+    difficulty: hard
+    type: single
+    question: "Why must nodes NOT perform Duplicate Address Detection on an anycast address?"
+    choices:
+      - {id: A, text: "Several nodes legitimately share the address, so DAD would wrongly report a duplicate.", explanation: "Correct. RFC 4862 states that DAD must not be performed on anycast addresses."}
+      - {id: B, text: "Anycast addresses are multicast addresses, which never need DAD.", explanation: "Incorrect. Anycast addresses come from unicast space, not multicast space."}
+      - {id: C, text: "DAD works only for link-local addresses.", explanation: "Incorrect. DAD is performed on global, unique local and link-local unicast addresses."}
+      - {id: D, text: "Anycast addresses are always assigned by DHCPv6, which already checks uniqueness.", explanation: "Incorrect. Anycast addresses are configured explicitly, not by DHCPv6."}
+    answer: [A]
+    explanation: "DAD exists to detect two nodes using the same unicast address. For anycast, sharing the address is intentional, which is why the anycast keyword in IOS suppresses DAD."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0010
+    difficulty: medium
+    type: single
+    question: "What is the key difference between anycast and multicast delivery?"
+    choices:
+      - {id: A, text: "Anycast delivers to one member of the group (the nearest); multicast delivers to every member of the group.", explanation: "Correct. This is the defining difference between one-to-nearest and one-to-many."}
+      - {id: B, text: "Anycast uses ff00::/8 and multicast uses 2000::/3.", explanation: "Incorrect. Multicast uses ff00::/8; anycast has no dedicated prefix."}
+      - {id: C, text: "Anycast works only on the local link.", explanation: "Incorrect. Anycast is commonly used across routed networks and the internet."}
+      - {id: D, text: "Multicast requires each receiver to have the same unicast address.", explanation: "Incorrect. Multicast receivers join a group address; they keep their own unicast addresses."}
+    answer: [A]
+    explanation: "Both involve a set of interfaces, but anycast picks a single destination from the set, while multicast replicates the packet to all interested receivers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which TWO are typical benefits of deploying a service such as a DNS resolver with an anycast address? (Choose two.)"
+    choices:
+      - {id: A, text: "Clients reach the topologically closest instance, which can reduce latency.", explanation: "Correct. Routing sends each client to the nearest advertising site."}
+      - {id: B, text: "If one site fails and withdraws its route, clients are routed to another instance automatically.", explanation: "Correct. Routing convergence provides failover without reconfiguring clients."}
+      - {id: C, text: "Every query is answered by all instances simultaneously.", explanation: "Incorrect. That would be multicast behaviour; anycast reaches only one instance."}
+      - {id: D, text: "It removes the need for any routing protocol.", explanation: "Incorrect. Anycast depends on the routing protocol to advertise and select the shared prefix."}
+    answer: [A, B]
+    explanation: "Anycast gives proximity, load distribution across regions and resilience, all with a single address configured on clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0012
+    difficulty: hard
+    type: scenario
+    question: "Data centres DC-East and DC-West both host a service at 2001:db8:53::53 and both advertise 2001:db8:53::/48 into OSPFv3. Branch router BR learns the prefix from DC-East with a cost of 20 and from DC-West with a cost of 50. What happens to traffic from BR's users, and what happens if DC-East fails?"
+    choices:
+      - {id: A, text: "Traffic goes to DC-East; if DC-East fails and its route is withdrawn, BR converges and sends traffic to DC-West.", explanation: "Correct. The lower-cost path wins, and the remaining advertisement takes over after convergence."}
+      - {id: B, text: "Traffic is duplicated to both data centres.", explanation: "Incorrect. Anycast delivers to one instance only."}
+      - {id: C, text: "Traffic goes to DC-West because it advertised the prefix last.", explanation: "Incorrect. OSPF selects the path with the lowest total cost, not the most recent advertisement."}
+      - {id: D, text: "BR drops the traffic because the same prefix is advertised from two places.", explanation: "Incorrect. Receiving the same prefix from several sources is normal and is exactly how anycast works."}
+    answer: [A]
+    explanation: "Anycast reuses ordinary routing: the best metric decides which instance is nearest. Failover is as fast as the routing protocol's convergence."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0013
+    difficulty: hard
+    type: single
+    question: "Which consideration applies particularly to running long-lived TCP sessions towards an anycast address?"
+    choices:
+      - {id: A, text: "A routing change during the session can shift packets to a different instance that has no state for the connection, breaking it.", explanation: "Correct. Stateful services must account for route changes that move clients between instances."}
+      - {id: B, text: "TCP cannot be used with anycast addresses at all.", explanation: "Incorrect. TCP works over anycast and is widely used; the concern is stability during routing changes."}
+      - {id: C, text: "Every TCP segment is delivered to all instances.", explanation: "Incorrect. Each packet goes to one instance; the risk is that the chosen instance may change."}
+      - {id: D, text: "Anycast forces TCP to use UDP port numbers.", explanation: "Incorrect. Transport protocols are unaffected by the address type."}
+    answer: [A]
+    explanation: "RFC 4786 discusses this: short, stateless exchanges (like DNS over UDP) fit anycast best, while long stateful flows need stable routing or additional design measures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0014
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, what does the [ANY] flag after 2001:DB8:100:1::53 indicate?"
+    exhibit: |
+      R1# show ipv6 interface Loopback0
+      Loopback0 is up, line protocol is up
+        IPv6 is enabled, link-local address is FE80::1
+        No Virtual link-local address(es):
+        Global unicast address(es):
+          2001:DB8:100:1::53, subnet is 2001:DB8:100:1::/64 [ANY]
+    choices:
+      - {id: A, text: "The address is configured as an anycast address.", explanation: "Correct. IOS flags anycast addresses with [ANY]."}
+      - {id: B, text: "The address accepts traffic from any source.", explanation: "Incorrect. The flag describes the address type, not a filtering policy."}
+      - {id: C, text: "The address failed Duplicate Address Detection.", explanation: "Incorrect. A DAD failure is shown as [DUP]."}
+      - {id: D, text: "The address was learned through SLAAC.", explanation: "Incorrect. Autoconfigured addresses are flagged differently (for example [EUI/CAL/PRE] style flags), not [ANY]."}
+    answer: [A]
+    explanation: "The address was configured with the anycast keyword. Other routers can share the same address, and the router does not run DAD for it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0015
+    difficulty: medium
+    type: config-task
+    question: "Routers R1 and R2 both host a DNS service reachable at 2001:db8:100:1::53. Configure Loopback0 on R1 so that it carries this address as an anycast address with a /64 prefix, and give the command to verify the flag."
+    model_answer: |
+      ipv6 unicast-routing
+      interface Loopback0
+       ipv6 address 2001:db8:100:1::53/64 anycast
+      end
+      show ipv6 interface Loopback0
+    explanation: "The anycast keyword tells IOS that other devices may share the address, so DAD is skipped. 'show ipv6 interface Loopback0' lists the address with the [ANY] flag. The same configuration is repeated on R2, and both routers advertise the prefix into the routing protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0016
+    difficulty: hard
+    type: troubleshooting
+    question: "Two routers on the same LAN are each given 'ipv6 address 2001:db8:5:5::100/64' so that hosts can reach a shared service on whichever router answers. On the second router, 'show ipv6 interface' shows the address flagged [DUP]. What is the correct fix?"
+    choices:
+      - {id: A, text: "Reconfigure the address on both routers with the anycast keyword.", explanation: "Correct. Marking the address as anycast suppresses DAD, so both routers can hold it."}
+      - {id: B, text: "Change the prefix length to /128.", explanation: "Incorrect. The prefix length does not stop DAD from detecting the same address on the link."}
+      - {id: C, text: "Disable IPv6 routing on the second router.", explanation: "Incorrect. DAD runs on hosts and routers alike."}
+      - {id: D, text: "Use the eui-64 keyword so each router generates the same address.", explanation: "Incorrect. EUI-64 produces different interface IDs from different MAC addresses."}
+    answer: [A]
+    explanation: "Without the anycast keyword the address is treated as unicast. The second router's Neighbor Solicitation during DAD is answered by the first router, so the address is marked duplicate and not used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4862"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0017
+    difficulty: medium
+    type: single
+    question: "A client sends DNS queries to an anycast address shared by servers in three regions. What does the client need to know about the other server locations?"
+    choices:
+      - {id: A, text: "Nothing; the client sends to one address and the network delivers the packet to the nearest instance.", explanation: "Correct. Anycast is transparent to the sender."}
+      - {id: B, text: "The unicast address of every server, so it can choose one.", explanation: "Incorrect. Anycast spares clients from tracking individual servers."}
+      - {id: C, text: "The MAC address of the nearest server.", explanation: "Incorrect. MAC addresses matter only on the local link and are resolved by Neighbor Discovery."}
+      - {id: D, text: "The multicast group that the servers have joined.", explanation: "Incorrect. Anycast does not use multicast groups."}
+    answer: [A]
+    explanation: "From the client's perspective an anycast address is an ordinary unicast destination. Server selection happens in the routing system."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which phrase best describes IPv6 anycast communication?"
+    choices:
+      - {id: A, text: "One-to-nearest", explanation: "Correct. One of several interfaces sharing the address, the nearest one, receives the packet."}
+      - {id: B, text: "One-to-one", explanation: "Incorrect. One-to-one describes unicast."}
+      - {id: C, text: "One-to-many", explanation: "Incorrect. One-to-many describes multicast."}
+      - {id: D, text: "One-to-all", explanation: "Incorrect. One-to-all describes broadcast, which IPv6 does not have."}
+    answer: [A]
+    explanation: "Unicast = one-to-one, anycast = one-to-nearest (one of many), multicast = one-to-many (all group members)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which TWO statements about IPv6 anycast are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The same address is assigned to interfaces on more than one node.", explanation: "Correct. Sharing an address among several nodes is what makes it anycast."}
+      - {id: B, text: "Nodes must be explicitly configured to know that the address is anycast.", explanation: "Correct. Because anycast looks like unicast, configuration tells the node to treat it specially, for example to skip DAD."}
+      - {id: C, text: "Anycast addresses are allocated from ff00::/8.", explanation: "Incorrect. ff00::/8 is multicast; anycast uses unicast space."}
+      - {id: D, text: "A packet to an anycast address is copied to every node that has the address.", explanation: "Incorrect. Only one node, the nearest, receives each packet."}
+    answer: [A, B]
+    explanation: "Anycast addresses are syntactically unicast, shared deliberately by multiple nodes and delivered to one of them based on routing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.9.b-q0020
+    difficulty: medium
+    type: scenario
+    question: "A company has two default gateways on a LAN and wants hosts to keep a single, stable server address while traffic to a shared service lands on whichever of two sites is closer to each branch. Which addressing approach fits best?"
+    choices:
+      - {id: A, text: "Assign one anycast address to the service at both sites and advertise its prefix from both", explanation: "Correct. Routing directs each branch to the closer site while clients use a single address."}
+      - {id: B, text: "Assign a multicast address to the service", explanation: "Incorrect. Multicast would deliver requests to both sites, and the service would answer twice."}
+      - {id: C, text: "Use a link-local address for the service", explanation: "Incorrect. Link-local addresses cannot be reached from other subnets or branches."}
+      - {id: D, text: "Give each site a different ULA and hard-code both on clients", explanation: "Incorrect. Clients would need logic to pick a site; this does not provide automatic nearest selection."}
+    answer: [A]
+    explanation: "Anycast gives location-independent service addressing with routing-based selection and failover, without changes on clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]
+    source: original

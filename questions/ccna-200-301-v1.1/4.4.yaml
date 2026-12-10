@@ -1,0 +1,304 @@
+certification: ccna-200-301-v1.1
+topic: "4.4"
+questions:
+  - id: ccna-200-301-v1.1-4.4-q0001
+    difficulty: easy
+    type: single
+    question: "In SNMP, which component runs on a router or switch and answers requests from a network management station?"
+    choices:
+      - {id: A, text: "Manager", explanation: "Incorrect. The manager (NMS) sends requests and receives notifications."}
+      - {id: B, text: "Agent", explanation: "Correct. The SNMP agent exposes the device's MIB data and sends notifications."}
+      - {id: C, text: "MIB browser", explanation: "Incorrect. A MIB browser is a manager-side tool."}
+      - {id: D, text: "Collector", explanation: "Incorrect. 'Collector' is a generic telemetry term, not an SNMP role."}
+    answer: [B]
+    explanation: "SNMP has managers (NMS) and agents (managed devices). Agents maintain management data organized in MIBs, identified by OIDs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0002
+    difficulty: easy
+    type: single
+    question: "On which UDP port does an SNMP agent listen for Get and Set requests?"
+    choices:
+      - {id: A, text: "514", explanation: "Incorrect. UDP 514 is syslog."}
+      - {id: B, text: "161", explanation: "Correct. Agents listen on UDP 161."}
+      - {id: C, text: "123", explanation: "Incorrect. UDP 123 is NTP."}
+      - {id: D, text: "162", explanation: "Incorrect. UDP 162 is where managers receive traps and informs."}
+    answer: [B]
+    explanation: "Requests (Get, GetNext, GetBulk, Set) go to the agent on UDP 161; notifications (traps/informs) go to the manager on UDP 162."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0003
+    difficulty: easy
+    type: single
+    question: "What is a MIB?"
+    choices:
+      - {id: A, text: "A structured collection of managed objects, each identified by an OID, that describes what an agent can report or change", explanation: "Correct. The MIB defines the data model the manager and agent share."}
+      - {id: B, text: "An encryption algorithm used by SNMPv3", explanation: "Incorrect. SNMPv3 uses algorithms such as AES; the MIB is a data definition."}
+      - {id: C, text: "The software that runs on the NMS", explanation: "Incorrect. That is the manager application."}
+      - {id: D, text: "A message that an agent sends when an event occurs", explanation: "Incorrect. That is a trap or inform."}
+    answer: [A]
+    explanation: "Management Information Bases organize objects in a hierarchical tree. Each object has an object identifier (OID), for example 1.3.6.1.2.1.1.3.0 for sysUpTime."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc1213"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0004
+    difficulty: easy
+    type: multiple
+    question: "Which TWO messages are sent by an SNMP agent to a manager without being requested? (Choose two.)"
+    choices:
+      - {id: A, text: "Set", explanation: "Incorrect. Sent by a manager to change a value on the agent."}
+      - {id: B, text: "GetNext", explanation: "Incorrect. Sent by a manager to walk the MIB."}
+      - {id: C, text: "Inform", explanation: "Correct. An acknowledged notification of an event."}
+      - {id: D, text: "GetBulk", explanation: "Incorrect. Sent by a manager to retrieve large amounts of data."}
+      - {id: E, text: "Trap", explanation: "Correct. An unacknowledged notification of an event."}
+    answer: [C, E]
+    explanation: "Traps and informs are notifications initiated by the agent. Informs (SNMPv2c and later) are acknowledged by the manager and retransmitted if no acknowledgment arrives."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0005
+    difficulty: medium
+    type: single
+    question: "What is the key difference between an SNMP trap and an SNMP inform?"
+    choices:
+      - {id: A, text: "Traps use TCP and informs use UDP", explanation: "Incorrect. Both normally use UDP 162."}
+      - {id: B, text: "An inform is acknowledged by the manager and retransmitted if not acknowledged; a trap is not acknowledged", explanation: "Correct. Informs are more reliable but use more resources."}
+      - {id: C, text: "An inform is sent by the manager to the agent", explanation: "Incorrect. Informs are notifications from agents (or between managers)."}
+      - {id: D, text: "A trap is encrypted and an inform is not", explanation: "Incorrect. Encryption depends on the SNMP version and security level."}
+    answer: [B]
+    explanation: "Because SNMP runs over UDP, a trap can be lost silently. An inform requires a response from the receiver, so the agent knows whether it was delivered."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0006
+    difficulty: medium
+    type: single
+    question: "Which SNMP message type, introduced in SNMPv2, lets a manager retrieve large tables (such as interface counters) efficiently in a single request?"
+    choices:
+      - {id: A, text: "Set", explanation: "Incorrect. Set changes values."}
+      - {id: B, text: "GetNext", explanation: "Incorrect. GetNext retrieves only the next object, requiring many round trips."}
+      - {id: C, text: "GetBulk", explanation: "Correct. GetBulk returns many variables in one response."}
+      - {id: D, text: "Inform", explanation: "Incorrect. Inform is a notification from the agent."}
+    answer: [C]
+    explanation: "GetBulk reduces the number of requests needed to walk large tables. It is available in SNMPv2c and SNMPv3."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which TWO features does SNMPv3 add that SNMPv2c lacks? (Choose two.)"
+    choices:
+      - {id: A, text: "Per-user authentication of messages", explanation: "Correct. SNMPv3's User-based Security Model authenticates each user with HMAC."}
+      - {id: B, text: "GetBulk operations", explanation: "Incorrect. GetBulk already exists in SNMPv2c."}
+      - {id: C, text: "Traps", explanation: "Incorrect. Traps exist in SNMPv1 and v2c too."}
+      - {id: D, text: "Use of UDP port 161", explanation: "Incorrect. All versions use UDP 161 for requests."}
+      - {id: E, text: "Encryption (privacy) of SNMP payloads", explanation: "Correct. The authPriv level encrypts messages, for example with AES."}
+    answer: [A, E]
+    explanation: "SNMPv1/v2c use community strings sent in clear text. SNMPv3 (RFC 3414 USM) adds user-based authentication, integrity and optional encryption."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3414"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0008
+    difficulty: medium
+    type: single
+    question: "Which SNMPv3 security level provides both authentication and encryption?"
+    choices:
+      - {id: A, text: "authPriv", explanation: "Correct. Authentication plus privacy (encryption)."}
+      - {id: B, text: "authNoPriv", explanation: "Incorrect. Authentication only; payloads are not encrypted."}
+      - {id: C, text: "privNoAuth", explanation: "Incorrect. This level does not exist; privacy always requires authentication."}
+      - {id: D, text: "noAuthNoPriv", explanation: "Incorrect. Neither authentication nor encryption; only a username is matched."}
+    answer: [A]
+    explanation: "SNMPv3 levels: noAuthNoPriv, authNoPriv and authPriv. Use authPriv for management traffic that crosses untrusted networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3414"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0009
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 as an SNMPv2c agent with a read-only community (use CHANGE_ME_LAB_ONLY as the community) that only NMS 192.0.2.50 may use. Set the contact to noc@example.com and the location to 'DC1 Rack 12', and send traps to the NMS. Include verification."
+    model_answer: |
+      access-list 10 permit host 192.0.2.50
+      snmp-server community CHANGE_ME_LAB_ONLY RO 10
+      snmp-server contact noc@example.com
+      snmp-server location DC1 Rack 12
+      snmp-server host 192.0.2.50 version 2c CHANGE_ME_LAB_ONLY
+      snmp-server enable traps
+      end
+      show snmp community
+      show snmp host
+      show snmp
+    explanation: "Bind the community to a standard ACL so that only the NMS can use it, use RO rather than RW, and point traps at the NMS with 'snmp-server host'. 'snmp-server enable traps' enables notification types."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0010
+    difficulty: hard
+    type: config-task
+    question: "Configure SNMPv3 on R1: create group NMS-GROUP requiring authentication and encryption, and user nmsuser in that group using SHA authentication and AES-128 privacy. Use CHANGE_ME_LAB_ONLY for both secrets. Provide verification commands."
+    model_answer: |
+      snmp-server group NMS-GROUP v3 priv
+      snmp-server user nmsuser NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+      end
+      show snmp group
+      show snmp user
+    explanation: "The group sets the security level (v3 priv = authPriv). The user binds authentication (SHA) and privacy (AES 128) secrets. SNMPv3 users are not shown in the running configuration, so verify with 'show snmp user'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3414"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: SNMPv2c community strings are sent in clear text, so anyone who captures SNMP packets can read them."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Community strings are not encrypted in v1/v2c."}
+      - {id: B, text: "False", explanation: "Incorrect. SNMPv2c offers no encryption of the community or the payload."}
+    answer: [A]
+    explanation: "This is why v2c communities should be RO, restricted with ACLs and replaced by SNMPv3 authPriv where possible."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0012
+    difficulty: medium
+    type: scenario
+    question: "A monitoring team wants to change interface descriptions on switches from their NMS using SNMPv2c. Which community type is required, and what is the main risk?"
+    choices:
+      - {id: A, text: "An inform community; informs can only be read", explanation: "Incorrect. There is no 'inform community'."}
+      - {id: B, text: "A read-only (RO) community; there is no risk", explanation: "Incorrect. RO cannot be used to set values."}
+      - {id: C, text: "No community is needed for Set operations", explanation: "Incorrect. SNMPv2c always requires a matching community."}
+      - {id: D, text: "A read-write (RW) community; anyone who learns it can change device configuration", explanation: "Correct. RW communities should be avoided or tightly restricted."}
+    answer: [D]
+    explanation: "Set requests require RW access. Because v2c communities travel in clear text, prefer SNMPv3 with authPriv or another automation method (for example NETCONF/RESTCONF over secure transport) for changes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0013
+    difficulty: hard
+    type: cli-output
+    question: "The NMS at 192.0.2.50 polls R1 but receives no responses. Based on the exhibit, what is the most likely cause?"
+    exhibit: |
+      R1# show snmp
+      Chassis: FTX1234ABCD
+      Contact: noc@example.com
+      Location: DC1 Rack 12
+      482 SNMP packets input
+          0 Bad SNMP version errors
+          482 Unknown community name
+          0 Illegal operation for community name supplied
+          0 Encoding errors
+          0 Number of requested variables
+          0 Number of altered variables
+          0 Get-request PDUs
+          0 Get-next PDUs
+          0 Set-request PDUs
+          0 Input queue packet drops (Maximum queue size 1000)
+      0 SNMP packets output
+    choices:
+      - {id: A, text: "The NMS is using SNMPv3", explanation: "Incorrect. An SNMPv3 problem would not increase the community-name counter."}
+      - {id: B, text: "SNMP traffic is blocked by a firewall before it reaches R1", explanation: "Incorrect. R1 is receiving the packets, as shown by the input counter."}
+      - {id: C, text: "R1 is sending traps to the wrong port", explanation: "Incorrect. The problem is with polling, not notifications."}
+      - {id: D, text: "The NMS is using a community string that does not match R1's configured community", explanation: "Correct. 'Unknown community name' increases with every request."}
+    answer: [D]
+    explanation: "'show snmp' counters show where requests fail. Packets are arriving (SNMP packets input) but all are counted as 'Unknown community name', so the NMS and the agent use different community strings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0014
+    difficulty: medium
+    type: single
+    question: "An SNMPv2c community on R1 is configured as 'snmp-server community CHANGE_ME_LAB_ONLY RO 15'. What does the number 15 do?"
+    choices:
+      - {id: A, text: "It sets the SNMP view to level 15", explanation: "Incorrect. Views are named, not numbered privilege levels."}
+      - {id: B, text: "It sets the retry count for traps", explanation: "Incorrect. Trap retries are not configured this way."}
+      - {id: C, text: "It applies standard ACL 15 so only permitted source addresses can use the community", explanation: "Correct. Requests from other sources are rejected."}
+      - {id: D, text: "It sets the maximum number of managers to 15", explanation: "Incorrect. There is no such limit in this command."}
+    answer: [C]
+    explanation: "Restricting communities with an ACL is a basic SNMP hardening step, together with using RO and SNMPv3 where possible."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0015
+    difficulty: medium
+    type: single
+    question: "Which statement best describes the OID 1.3.6.1.2.1.1.3.0?"
+    choices:
+      - {id: A, text: "A numeric object identifier that points to one specific object (sysUpTime) in the standard MIB-II tree", explanation: "Correct. OIDs are dotted paths in the MIB hierarchy."}
+      - {id: B, text: "The IP address of the SNMP agent", explanation: "Incorrect. OIDs are not addresses, although they look dotted."}
+      - {id: C, text: "The SNMP version number used by the manager", explanation: "Incorrect. The version is a field in the message header."}
+      - {id: D, text: "An SNMPv3 engine ID", explanation: "Incorrect. Engine IDs are hexadecimal strings."}
+    answer: [A]
+    explanation: "OIDs locate objects in the MIB tree. 1.3.6.1.2.1 is mib-2, .1 is the system group and .3 is sysUpTime; the trailing .0 indicates a scalar instance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1213"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0016
+    difficulty: hard
+    type: single
+    question: "Polling interface counters every 5 minutes by SNMP missed short traffic bursts. Which approach is better suited to near-real-time visibility on modern Cisco IOS XE devices?"
+    choices:
+      - {id: A, text: "Use SNMP traps for every counter increment", explanation: "Incorrect. Traps are for events, not continuous counters, and would overwhelm the NMS."}
+      - {id: B, text: "Increase the SNMP timeout value", explanation: "Incorrect. A timeout change does not increase the sampling rate."}
+      - {id: C, text: "Model-driven streaming telemetry, where the device pushes data at a defined interval or on change", explanation: "Correct. Push-based telemetry scales better and offers finer granularity than polling."}
+      - {id: D, text: "Change all communities to RW", explanation: "Incorrect. Write access has nothing to do with visibility."}
+    answer: [C]
+    explanation: "SNMP polling is pull-based; the manager must ask for each value. Streaming telemetry (for example using YANG models) pushes data from the device, reducing load on the NMS and providing finer-grained data."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0017
+    difficulty: easy
+    type: true-false
+    question: "True or false: an SNMP manager sends Get requests to agents on UDP port 162."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. UDP 162 is where the manager receives notifications."}
+      - {id: B, text: "False", explanation: "Correct. Get requests go to the agent on UDP 161; UDP 162 is for traps and informs to the manager."}
+    answer: [B]
+    explanation: "Remember the direction: manager to agent = UDP 161 (requests); agent to manager = UDP 162 (notifications)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which THREE are typical uses of SNMP in network operations? (Choose three.)"
+    choices:
+      - {id: A, text: "Assigning IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
+      - {id: B, text: "Monitoring CPU and memory usage of devices", explanation: "Correct. Vendor and standard MIBs expose resource data."}
+      - {id: C, text: "Encrypting routing updates", explanation: "Incorrect. SNMP does not protect routing protocols."}
+      - {id: D, text: "Graphing interface utilization over time", explanation: "Correct. Interface octet counters are polled and graphed."}
+      - {id: E, text: "Receiving alerts when a link goes down", explanation: "Correct. linkDown traps notify the NMS."}
+      - {id: F, text: "Resolving hostnames", explanation: "Incorrect. That is DNS."}
+    answer: [B, D, E]
+    explanation: "SNMP is used for performance monitoring (polling), fault management (traps/informs) and, less commonly, configuration (Set)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0019
+    difficulty: hard
+    type: troubleshooting
+    question: "R1 is configured with 'snmp-server host 192.0.2.50 version 2c CHANGE_ME_LAB_ONLY' but the NMS receives no link-down notifications when interfaces fail. Polling works. What is the most likely missing command?"
+    choices:
+      - {id: A, text: "snmp-server community CHANGE_ME_LAB_ONLY RW", explanation: "Incorrect. Write access is unrelated to sending traps."}
+      - {id: B, text: "snmp-server enable traps", explanation: "Correct. Without enabling trap types, the agent does not generate the notifications."}
+      - {id: C, text: "snmp-server location", explanation: "Incorrect. The location is descriptive information only."}
+      - {id: D, text: "ip nat inside", explanation: "Incorrect. NAT is unrelated to SNMP notifications."}
+    answer: [B]
+    explanation: "'snmp-server host' defines where notifications go, but the notification types must be enabled with 'snmp-server enable traps' (all) or specific types, for example 'snmp-server enable traps snmp linkdown linkup'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.4-q0020
+    difficulty: medium
+    type: single
+    question: "Which command lists SNMPv3 users configured on a Cisco IOS device, given that they do not appear in the running configuration?"
+    choices:
+      - {id: A, text: "show snmp community", explanation: "Incorrect. This lists communities, not v3 users."}
+      - {id: B, text: "show users", explanation: "Incorrect. This lists active terminal sessions."}
+      - {id: C, text: "show snmp user", explanation: "Correct. It shows each user, its engine ID, authentication and privacy protocols and group."}
+      - {id: D, text: "show running-config | section snmp", explanation: "Incorrect. SNMPv3 users are intentionally hidden from the running configuration."}
+    answer: [C]
+    explanation: "IOS stores SNMPv3 user keys separately and does not display them in the running configuration. Use 'show snmp user' and 'show snmp group' for verification."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3414"]
+    source: original

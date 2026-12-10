@@ -1,0 +1,284 @@
+certification: ccna-200-301-v1.1
+topic: 1.1.d
+questions:
+  - id: ccna-200-301-v1.1-1.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "What is the primary role of a wireless access point in an enterprise LAN?"
+    choices:
+      - {id: A, text: "To bridge traffic between 802.11 wireless clients and the wired Ethernet network", explanation: "Correct. An AP connects wireless clients to the wired distribution system."}
+      - {id: B, text: "To route packets between IP subnets on the WAN", explanation: "Incorrect. Routing between networks is a router or Layer 3 switch function."}
+      - {id: C, text: "To assign IP addresses to all wired hosts", explanation: "Incorrect. That is the job of a DHCP server."}
+      - {id: D, text: "To provide PoE to IP phones", explanation: "Incorrect. APs usually receive PoE rather than supply it."}
+    answer: [A]
+    explanation: "An AP converts between 802.11 frames on the air and 802.3 Ethernet frames on the wire, letting wireless clients join the same networks as wired devices. It advertises SSIDs and manages client associations on its radios."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which AP type is configured and managed individually, without a wireless LAN controller?"
+    choices:
+      - {id: A, text: "Autonomous AP", explanation: "Correct. Autonomous APs hold their full configuration locally and operate independently."}
+      - {id: B, text: "Lightweight AP in local mode", explanation: "Incorrect. Lightweight APs depend on a WLC for configuration and control."}
+      - {id: C, text: "FlexConnect AP", explanation: "Incorrect. FlexConnect is a lightweight AP mode that still joins a WLC."}
+      - {id: D, text: "Monitor mode AP", explanation: "Incorrect. Monitor mode is a lightweight AP mode controlled by a WLC."}
+    answer: [A]
+    explanation: "Autonomous APs are standalone devices configured one by one (CLI or GUI). They scale poorly in large deployments, which is why enterprises use lightweight APs managed centrally by a controller or cloud-managed APs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0003
+    difficulty: medium
+    type: single
+    question: "Which protocol does a Cisco lightweight AP use to communicate with its wireless LAN controller?"
+    choices:
+      - {id: A, text: "CAPWAP", explanation: "Correct. CAPWAP carries both the control channel and, in local mode, the encapsulated client data."}
+      - {id: B, text: "HSRP", explanation: "Incorrect. HSRP is a first-hop redundancy protocol for gateways."}
+      - {id: C, text: "STP", explanation: "Incorrect. STP prevents Layer 2 loops between switches."}
+      - {id: D, text: "OSPF", explanation: "Incorrect. OSPF is a routing protocol."}
+    answer: [A]
+    explanation: "Control and Provisioning of Wireless Access Points (CAPWAP) runs over UDP: port 5246 for the encrypted control channel and 5247 for the data channel. It lets the WLC configure APs and, in local mode, tunnel client traffic to the controller."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://www.rfc-editor.org/rfc/rfc5416"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0004
+    difficulty: medium
+    type: multiple
+    question: "In the split-MAC architecture of a Cisco lightweight AP, which TWO functions are handled by the AP itself rather than the WLC? (Choose two.)"
+    choices:
+      - {id: A, text: "Transmitting beacons and responding to probe requests", explanation: "Correct. Real-time 802.11 functions stay on the AP."}
+      - {id: B, text: "Acknowledging and retransmitting 802.11 frames", explanation: "Correct. Frame ACKs must be sent within microseconds, so the AP does them."}
+      - {id: C, text: "Central RF management across all APs", explanation: "Incorrect. RF management decisions are made by the controller."}
+      - {id: D, text: "Client authentication policy and roaming management", explanation: "Incorrect. These are management functions handled by the WLC."}
+    answer: [A, B]
+    explanation: "Split MAC divides 802.11 functions: time-critical tasks (beacons, probe responses, ACKs, retransmissions, queuing, encryption/decryption) run on the AP; management tasks (authentication, association/roaming, security policy, RF management, QoS policy) run on the WLC."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0005
+    difficulty: medium
+    type: scenario
+    question: "A lightweight AP in local mode serves three SSIDs mapped to three VLANs. How should the switch port connecting the AP normally be configured?"
+    choices:
+      - {id: A, text: "As an access port in the AP management VLAN", explanation: "Correct. In local mode all client traffic is tunnelled in CAPWAP to the WLC, so the AP only needs its own VLAN."}
+      - {id: B, text: "As a trunk carrying all three client VLANs", explanation: "Incorrect. A trunk is typically needed for autonomous or FlexConnect locally switched APs, not local mode APs."}
+      - {id: C, text: "As a routed port with no VLAN", explanation: "Incorrect. The AP needs to reach a DHCP server and the WLC through a normal access VLAN."}
+      - {id: D, text: "Shut down until the WLC is online", explanation: "Incorrect. The AP needs network access to discover the WLC."}
+    answer: [A]
+    explanation: "In local mode, the AP encapsulates client frames in CAPWAP and the WLC bridges them onto the correct VLANs. The switch sees only AP-sourced IP traffic, so an access port in the AP VLAN is sufficient."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0006
+    difficulty: hard
+    type: scenario
+    question: "A branch office has lightweight APs that join a WLC at headquarters across the WAN. The business wants branch users' traffic to stay local and wireless clients to keep working if the WAN link fails. Which AP mode fits?"
+    choices:
+      - {id: A, text: "FlexConnect with local switching", explanation: "Correct. FlexConnect can switch client traffic locally at the branch and keep serving clients when the WLC is unreachable."}
+      - {id: B, text: "Local mode", explanation: "Incorrect. Local mode tunnels all client traffic to the WLC, so a WAN failure disrupts clients."}
+      - {id: C, text: "Monitor mode", explanation: "Incorrect. Monitor mode APs do not serve clients."}
+      - {id: D, text: "Sniffer mode", explanation: "Incorrect. Sniffer mode captures frames for analysis and does not serve clients."}
+    answer: [A]
+    explanation: "FlexConnect is designed for remote sites. The AP is managed by a remote WLC but can bridge client traffic onto local VLANs (requiring a trunk to the switch when multiple VLANs are used) and continue operating in standalone mode during WAN outages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which TWO methods can a Cisco lightweight AP use to discover a WLC IP address on a different subnet? (Choose two.)"
+    choices:
+      - {id: A, text: "DHCP option 43 supplied with the AP's address lease", explanation: "Correct. Option 43 can carry the WLC management addresses."}
+      - {id: B, text: "DNS resolution of CISCO-CAPWAP-CONTROLLER in the local domain", explanation: "Correct. The AP queries this well-known name to locate controllers."}
+      - {id: C, text: "Spanning tree BPDUs", explanation: "Incorrect. BPDUs carry STP information, not controller addresses."}
+      - {id: D, text: "ARP requests for the WLC MAC address", explanation: "Incorrect. ARP needs an IP address first and works only on the local subnet."}
+    answer: [A, B]
+    explanation: "A Cisco lightweight AP can learn controller addresses from DHCP option 43, a DNS lookup of CISCO-CAPWAP-CONTROLLER.<domain>, a local subnet broadcast, or previously stored/primed controller information. Option 43 and DNS work across subnets."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: wireless clients associated with the same AP radio share the same RF channel and therefore share its available airtime."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Wi-Fi is a shared, half-duplex medium; clients on a radio contend for the channel."}
+      - {id: B, text: "False", explanation: "Incorrect. Unlike switched Ethernet ports, clients on one AP radio do not get dedicated bandwidth."}
+    answer: [A]
+    explanation: "An AP radio operates on one channel, and only one station transmits at a time on it (802.11 uses CSMA/CA). Adding clients divides the airtime, which is why AP density and channel planning matter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0009
+    difficulty: medium
+    type: single
+    question: "What is the BSSID in an 802.11 infrastructure network?"
+    choices:
+      - {id: A, text: "The MAC address that identifies the AP radio (BSS) a client is associated with", explanation: "Correct. Each BSS is uniquely identified by its BSSID, derived from the AP radio MAC."}
+      - {id: B, text: "The human-readable network name", explanation: "Incorrect. That is the SSID."}
+      - {id: C, text: "The VLAN ID mapped to the WLAN", explanation: "Incorrect. VLAN mapping is a configuration on the AP or WLC, not the BSSID."}
+      - {id: D, text: "The IP address of the WLC", explanation: "Incorrect. BSSIDs are Layer 2 identifiers."}
+    answer: [A]
+    explanation: "An SSID names the wireless network and can be shared by many APs (an ESS). The BSSID is a MAC address unique to each AP radio and SSID combination, so clients and tools can tell which AP serves them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: "A new lightweight AP gets an IP address from DHCP in VLAN 50 but never joins the WLC at 10.200.1.10, which is on another subnet. Other APs on VLAN 60 join fine using DNS discovery. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The VLAN 50 DHCP scope does not provide option 43 or a domain/DNS server that resolves CISCO-CAPWAP-CONTROLLER", explanation: "Correct. Without a discovery method that works across subnets, the AP cannot find the remote WLC."}
+      - {id: B, text: "The AP needs a trunk port with all client VLANs", explanation: "Incorrect. Local mode APs join over an access port; trunking does not affect discovery."}
+      - {id: C, text: "The WLC must be on VLAN 50", explanation: "Incorrect. APs routinely join controllers on remote subnets when discovery is configured."}
+      - {id: D, text: "The AP's SSID is hidden", explanation: "Incorrect. SSID settings come from the WLC after joining and do not affect discovery."}
+    answer: [A]
+    explanation: "Layer 2 broadcast discovery works only on the controller's subnet. For remote controllers the AP relies on DHCP option 43, DNS, or primed controller entries. Comparing the VLAN 50 DHCP options with the working VLAN 60 scope is the quickest fix."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415", "https://www.rfc-editor.org/rfc/rfc2132"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0011
+    difficulty: easy
+    type: single
+    question: "How are most enterprise access points powered when mounted on ceilings far from power outlets?"
+    choices:
+      - {id: A, text: "Power over Ethernet from the access switch or a PoE injector", explanation: "Correct. PoE delivers power over the same cable as data."}
+      - {id: B, text: "Through the wireless signal from other APs", explanation: "Incorrect. Wireless signals do not deliver operating power."}
+      - {id: C, text: "From the WLC over CAPWAP", explanation: "Incorrect. CAPWAP is a protocol and cannot supply electrical power."}
+      - {id: D, text: "Only from internal batteries", explanation: "Incorrect. Enterprise APs are not battery powered."}
+    answer: [A]
+    explanation: "PoE (802.3af/at/bt) lets the switch power the AP over twisted pair copper, avoiding electrical outlets at each AP location. Newer APs may need PoE+ or higher to enable all radios and features."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which AP mode dedicates the AP's radios to scanning channels for rogue APs and interference instead of serving clients?"
+    choices:
+      - {id: A, text: "Monitor mode", explanation: "Correct. Monitor mode APs scan all channels and do not serve clients."}
+      - {id: B, text: "Local mode", explanation: "Incorrect. Local mode serves clients and scans off-channel only briefly."}
+      - {id: C, text: "FlexConnect mode", explanation: "Incorrect. FlexConnect serves clients at remote sites."}
+      - {id: D, text: "Bridge mode", explanation: "Incorrect. Bridge mode is used for point-to-point/mesh links between buildings."}
+    answer: [A]
+    explanation: "A monitor mode AP is a dedicated sensor for wireless intrusion detection, rogue detection and location services. Local mode APs serve clients and perform only short off-channel scans."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: when several APs broadcast the same SSID across a building, together they form an extended service set (ESS) and clients can roam between them."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Multiple BSSs connected through a common distribution system with the same SSID form an ESS."}
+      - {id: B, text: "False", explanation: "Incorrect. Sharing an SSID across APs is exactly how an ESS supports roaming."}
+    answer: [A]
+    explanation: "Each AP radio forms its own BSS with a unique BSSID. When APs share an SSID and connect to the same wired network, clients see one logical WLAN and can reassociate to a new AP as they move."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0014
+    difficulty: hard
+    type: multiple
+    question: "An autonomous AP serves SSID STAFF on VLAN 10 and SSID GUEST on VLAN 20, bridging traffic locally. Which TWO statements are true? (Choose two.)"
+    choices:
+      - {id: A, text: "The connected switch port must be an 802.1Q trunk carrying VLANs 10 and 20", explanation: "Correct. The AP places frames for each SSID on its own VLAN, so the wire must carry both VLANs."}
+      - {id: B, text: "Each SSID is mapped to a VLAN in the AP configuration", explanation: "Correct. SSID-to-VLAN mapping is how wireless segments join wired VLANs."}
+      - {id: C, text: "The traffic is tunnelled to a WLC in CAPWAP", explanation: "Incorrect. Autonomous APs work without a WLC."}
+      - {id: D, text: "Guest and staff traffic must share the same IP subnet", explanation: "Incorrect. Different VLANs normally use different subnets."}
+    answer: [A, B]
+    explanation: "Autonomous and locally switching APs bridge each SSID to its own VLAN. Because multiple VLANs leave the AP on one cable, the switch port must be a trunk (with the AP management VLAN typically native or tagged as configured)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0015
+    difficulty: medium
+    type: single
+    question: "Which type of AP deployment is managed through a cloud-hosted dashboard rather than an on-premises controller?"
+    choices:
+      - {id: A, text: "Cloud-managed APs such as Cisco Meraki", explanation: "Correct. Configuration and monitoring are done through a cloud dashboard."}
+      - {id: B, text: "Lightweight APs in local mode", explanation: "Incorrect. These rely on a WLC, typically on premises."}
+      - {id: C, text: "Autonomous APs", explanation: "Incorrect. These are configured individually on the device."}
+      - {id: D, text: "Sniffer mode APs", explanation: "Incorrect. Sniffer is an operating mode for packet capture, not a management model."}
+    answer: [A]
+    explanation: "Cloud-managed APs keep data traffic local while the management plane lives in the cloud. This simplifies multi-site management because no on-site controller is required."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0016
+    difficulty: easy
+    type: single
+    question: "Which access method do 802.11 stations use to reduce collisions on the shared wireless medium?"
+    choices:
+      - {id: A, text: "CSMA/CA", explanation: "Correct. Stations sense the medium and use random backoff to avoid collisions."}
+      - {id: B, text: "CSMA/CD", explanation: "Incorrect. Collision detection is used by half-duplex wired Ethernet; radios cannot reliably detect collisions while transmitting."}
+      - {id: C, text: "Token passing", explanation: "Incorrect. Token passing was used by legacy Token Ring networks."}
+      - {id: D, text: "Full-duplex transmission", explanation: "Incorrect. A Wi-Fi radio cannot transmit and receive on the channel at the same time."}
+    answer: [A]
+    explanation: "Wireless stations cannot hear collisions while transmitting, so 802.11 avoids them: listen before talk, random backoff timers and acknowledgements for unicast frames (CSMA/CA)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0017
+    difficulty: hard
+    type: cli-output
+    question: "A new lightweight AP connected to Gi1/0/12 never powers on. Based on the exhibit, what should the administrator check first?"
+    exhibit: |
+      SW1# show power inline GigabitEthernet1/0/12
+      Interface Admin  Oper       Power   Device              Class Max
+                                  (Watts)
+      --------- ------ ---------- ------- ------------------- ----- ----
+      Gi1/0/12  off    off        0.0     n/a                 n/a   30.0
+    choices:
+      - {id: A, text: "The interface has PoE disabled with 'power inline never'; change it to 'power inline auto'", explanation: "Correct. An Admin state of 'off' means PoE was disabled on the port (power inline never), so no power is offered."}
+      - {id: B, text: "The AP must be configured with an SSID first", explanation: "Incorrect. An unpowered AP cannot receive any configuration."}
+      - {id: C, text: "The WLC is unreachable", explanation: "Incorrect. Controller reachability matters only after the AP boots."}
+      - {id: D, text: "The switch power budget is exhausted", explanation: "Incorrect. Budget exhaustion shows as 'power-deny'; here PoE is administratively disabled."}
+    answer: [A]
+    explanation: "The Admin column shows 'off' (configured with 'power inline never'), so PoE detection is disabled on Gi1/0/12. Setting 'power inline auto' (the default) lets the switch detect the AP as a powered device and supply power."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0018
+    difficulty: medium
+    type: single
+    question: "A building-to-building wireless link is needed between two APs to extend the wired network across a parking lot. Which AP mode is designed for this?"
+    choices:
+      - {id: A, text: "Bridge (mesh) mode", explanation: "Correct. Bridge mode provides point-to-point or point-to-multipoint wireless backhaul between APs."}
+      - {id: B, text: "Sniffer mode", explanation: "Incorrect. Sniffer mode captures traffic for analysis."}
+      - {id: C, text: "Monitor mode", explanation: "Incorrect. Monitor mode scans channels and does not forward traffic."}
+      - {id: D, text: "Local mode", explanation: "Incorrect. Local mode serves clients and needs a wired uplink."}
+    answer: [A]
+    explanation: "Bridge/mesh mode lets APs form wireless backhaul links, connecting remote wired segments or extending coverage where cabling is impractical."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0019
+    difficulty: medium
+    type: scenario
+    question: "A local mode AP must reach its WLC through a firewall. Which traffic must the firewall allow between the AP and WLC?"
+    choices:
+      - {id: A, text: "UDP 5246 and UDP 5247", explanation: "Correct. CAPWAP control uses UDP 5246 and CAPWAP data uses UDP 5247."}
+      - {id: B, text: "TCP 22 only", explanation: "Incorrect. SSH is used for management, not AP-to-WLC tunnelling."}
+      - {id: C, text: "TCP 80 and TCP 443", explanation: "Incorrect. These are web management ports, not CAPWAP."}
+      - {id: D, text: "UDP 67 and UDP 68 only", explanation: "Incorrect. These are DHCP ports; they do not carry CAPWAP."}
+    answer: [A]
+    explanation: "CAPWAP control messages (DTLS-protected) use UDP 5246 and the client data channel uses UDP 5247. Blocking either prevents the AP from joining or from forwarding client traffic."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.1.d-q0020
+    difficulty: hard
+    type: single
+    question: "In local mode, a wireless client on SSID CORP sends a frame to a wired server. Where is the frame first placed onto the wired VLAN associated with CORP?"
+    choices:
+      - {id: A, text: "At the WLC, after it removes the CAPWAP encapsulation", explanation: "Correct. Local mode APs tunnel client traffic to the WLC, which bridges it onto the mapped VLAN."}
+      - {id: B, text: "At the AP's switch port", explanation: "Incorrect. That describes local switching (autonomous or FlexConnect), not local mode."}
+      - {id: C, text: "At the default gateway router", explanation: "Incorrect. The gateway receives the frame only after it is placed on the VLAN."}
+      - {id: D, text: "At the client's DHCP server", explanation: "Incorrect. DHCP servers do not bridge client traffic."}
+    answer: [A]
+    explanation: "With centralized switching, the AP wraps the client's 802.11 frame in CAPWAP and sends it over IP to the WLC. The WLC decapsulates it and bridges it onto the dynamic interface/VLAN mapped to the WLAN."
+    references: ["https://www.rfc-editor.org/rfc/rfc5415"]
+    source: original

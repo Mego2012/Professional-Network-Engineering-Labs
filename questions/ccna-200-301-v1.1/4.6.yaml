@@ -1,0 +1,299 @@
+certification: ccna-200-301-v1.1
+topic: "4.6"
+questions:
+  - id: ccna-200-301-v1.1-4.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which interface command makes a Cisco router obtain its IPv4 address on GigabitEthernet0/1 from the ISP's DHCP server?"
+    choices:
+      - {id: A, text: "ip helper-address dhcp", explanation: "Incorrect. ip helper-address configures a relay toward a server address."}
+      - {id: B, text: "ip address auto", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: C, text: "ip dhcp client enable", explanation: "Incorrect. This is not a valid command."}
+      - {id: D, text: "ip address dhcp", explanation: "Correct. The interface becomes a DHCP client."}
+    answer: [D]
+    explanation: "'ip address dhcp' is commonly used on Internet-facing interfaces. Verify with 'show ip interface brief' (Method: DHCP) and 'show dhcp lease'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0002
+    difficulty: easy
+    type: single
+    question: "On which interface is 'ip helper-address' configured to relay DHCP requests for clients?"
+    choices:
+      - {id: A, text: "The interface (or SVI/subinterface) that receives the clients' broadcasts, usually their default gateway", explanation: "Correct. The relay must hear the broadcast to forward it."}
+      - {id: B, text: "The interface facing the DHCP server", explanation: "Incorrect. That interface never receives the client broadcasts."}
+      - {id: C, text: "Every interface on the router", explanation: "Incorrect. Only client-facing interfaces need it."}
+      - {id: D, text: "The DHCP server's network interface", explanation: "Incorrect. The helper is configured on the router, not the server."}
+    answer: [A]
+    explanation: "The relay agent listens for DHCP broadcasts on the client-facing interface and unicasts them to the server address configured with 'ip helper-address'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0003
+    difficulty: easy
+    type: true-false
+    question: "True or false: a router interface configured with 'ip address dhcp' can install a default route learned from the DHCP server's default-router option."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IOS installs a static default route toward the gateway received in the lease."}
+      - {id: B, text: "False", explanation: "Incorrect. This is standard DHCP client behavior on IOS."}
+    answer: [A]
+    explanation: "When the lease includes option 3 (router), IOS installs a default route with administrative distance 254, so any manually configured default route with a lower AD is preferred."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0004
+    difficulty: medium
+    type: config-task
+    question: "Clients are in VLAN 10 (10.10.10.0/24, gateway SVI 10.10.10.1 on switch DSW1). The DHCP server is 10.99.0.10 in the data center. Configure DSW1 so that clients in VLAN 10 receive addresses from the central server, and give two commands that verify the solution (one on DSW1 or a client, one on an IOS DHCP server)."
+    model_answer: |
+      interface Vlan10
+       ip address 10.10.10.1 255.255.255.0
+       ip helper-address 10.99.0.10
+      end
+      ! Verify
+      show running-config interface Vlan10
+      show ip dhcp binding        (on an IOS DHCP server)
+      ipconfig /all                (on a Windows client)
+    explanation: "The helper address goes on the SVI that acts as the clients' gateway. The relay inserts 10.10.10.1 as giaddr so the server picks its 10.10.10.0/24 scope. On an IOS server, 'show ip dhcp binding' lists leases; on a Windows client, 'ipconfig /all' shows the address and the DHCP server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0005
+    difficulty: medium
+    type: single
+    question: "When a router relays a client's DHCPDISCOVER, which address does it place in the giaddr field?"
+    choices:
+      - {id: A, text: "0.0.0.0", explanation: "Incorrect. giaddr is 0.0.0.0 only when no relay is involved."}
+      - {id: B, text: "The IP address of the interface that received the client broadcast", explanation: "Correct. This lets the server choose the correct scope and reply to the relay."}
+      - {id: C, text: "The client's MAC address", explanation: "Incorrect. The client hardware address is stored in chaddr."}
+      - {id: D, text: "The DHCP server's address", explanation: "Incorrect. The server address is the destination of the relayed packet."}
+    answer: [B]
+    explanation: "The relay agent (RFC 1542 behavior) fills in giaddr with its receiving interface address, then unicasts the message to the server. The server returns its reply to that address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which TWO actions does a Cisco router configured with 'ip helper-address 10.99.0.10' perform on a received DHCPDISCOVER? (Choose two.)"
+    choices:
+      - {id: A, text: "It converts the packet into a TCP connection", explanation: "Incorrect. DHCP stays on UDP."}
+      - {id: B, text: "It floods the broadcast out every interface", explanation: "Incorrect. Routers do not flood broadcasts; the helper unicasts to the server."}
+      - {id: C, text: "It sets giaddr to the receiving interface address", explanation: "Correct. This identifies the client subnet to the server."}
+      - {id: D, text: "It assigns an address to the client from a local pool", explanation: "Incorrect. The router relays; it does not assign addresses unless configured as a server."}
+      - {id: E, text: "It changes the destination to 10.99.0.10 and routes the packet as unicast", explanation: "Correct. The broadcast becomes a routed unicast."}
+    answer: [C, E]
+    explanation: "The relay agent converts the client's local broadcast into a unicast to the configured server and records the client's subnet in giaddr."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0007
+    difficulty: medium
+    type: troubleshooting
+    question: "Clients in VLAN 30 do not get addresses. The router configuration is shown. The DHCP server 10.99.0.10 has a scope for 10.30.0.0/24. What is wrong?"
+    exhibit: |
+      interface GigabitEthernet0/0.30
+       encapsulation dot1Q 30
+       ip address 10.30.0.1 255.255.255.0
+      interface GigabitEthernet0/1
+       description WAN to DC
+       ip address 10.99.255.2 255.255.255.252
+       ip helper-address 10.99.0.10
+    choices:
+      - {id: A, text: "The helper address is configured on the WAN interface instead of the VLAN 30 subinterface", explanation: "Correct. It must be on the interface that receives the client broadcasts (Gi0/0.30)."}
+      - {id: B, text: "The server address must be a broadcast address", explanation: "Incorrect. The helper needs the server's unicast address."}
+      - {id: C, text: "Subinterfaces cannot relay DHCP", explanation: "Incorrect. Subinterfaces support ip helper-address."}
+      - {id: D, text: "The encapsulation must be native for DHCP to work", explanation: "Incorrect. DHCP works on tagged VLANs."}
+    answer: [A]
+    explanation: "The relay agent only acts on broadcasts received on the interface where 'ip helper-address' is configured. Move the command to GigabitEthernet0/0.30."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0008
+    difficulty: hard
+    type: troubleshooting
+    question: "Clients in 10.40.0.0/24 do not get leases. The relay is correctly configured on their gateway (10.40.0.1), and 'debug' on the server shows DISCOVER messages arriving from 10.40.0.1 and OFFERs being sent. Clients never receive the offers. What is the most likely cause?"
+    choices:
+      - {id: A, text: "Clients must be configured with the server's address", explanation: "Incorrect. Clients use broadcasts and do not need the server address."}
+      - {id: B, text: "The relay is missing on the server-facing interface", explanation: "Incorrect. The relay only needs to be on the client-facing interface."}
+      - {id: C, text: "The DHCP server has no route back to 10.40.0.0/24, so replies to giaddr 10.40.0.1 cannot be delivered", explanation: "Correct. The server sends its reply to the relay address."}
+      - {id: D, text: "The lease time is too long", explanation: "Incorrect. Lease time does not stop offers from arriving."}
+    answer: [C]
+    explanation: "Relayed replies are unicast to giaddr. If the server or a firewall in between cannot route to the client subnet, the relay never receives the offer and the client times out."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0009
+    difficulty: medium
+    type: cli-output
+    question: "Based on the exhibit, how did GigabitEthernet0/1 obtain its address?"
+    exhibit: |
+      R1# show ip interface brief
+      Interface              IP-Address      OK? Method Status                Protocol
+      GigabitEthernet0/0     192.168.1.1     YES NVRAM  up                    up
+      GigabitEthernet0/1     203.0.113.66    YES DHCP   up                    up
+      Loopback0              10.255.0.1      YES NVRAM  up                    up
+    choices:
+      - {id: A, text: "It was manually configured", explanation: "Incorrect. Manual configuration shows Method 'manual' (or NVRAM after reload)."}
+      - {id: B, text: "From a relay agent's own pool", explanation: "Incorrect. A relay forwards requests; it does not have its own pool."}
+      - {id: C, text: "From a DHCP server", explanation: "Correct. The Method column shows DHCP."}
+      - {id: D, text: "From SLAAC", explanation: "Incorrect. SLAAC is an IPv6 mechanism."}
+    answer: [C]
+    explanation: "The Method column of 'show ip interface brief' reveals how the address was set: manual, NVRAM, DHCP or unset. 'show dhcp lease' shows lease details."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0010
+    difficulty: medium
+    type: single
+    question: "Which command shows the lease details (server address, lease time, renewal and rebind times) obtained by a Cisco router interface acting as a DHCP client?"
+    choices:
+      - {id: A, text: "show dhcp lease", explanation: "Correct. It displays the leases obtained by the router's DHCP client."}
+      - {id: B, text: "show ip helper-address", explanation: "Incorrect. This is not an IOS command."}
+      - {id: C, text: "show ip dhcp binding", explanation: "Incorrect. This shows leases that the router has given out as a DHCP server."}
+      - {id: D, text: "show ip dhcp pool", explanation: "Incorrect. This shows server pools."}
+    answer: [A]
+    explanation: "Use 'show dhcp lease' for the client side and 'show ip dhcp binding' / 'show ip dhcp pool' for the server side."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: more than one ip helper-address can be configured on the same interface, and the relay forwards each client request to all of them."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is how redundant DHCP servers are commonly used."}
+      - {id: B, text: "False", explanation: "Incorrect. Multiple helper addresses are supported."}
+    answer: [A]
+    explanation: "With two helpers, both servers receive the DISCOVER and may offer an address; the client accepts one offer. The servers should not hand out overlapping addresses unless they cooperate (failover)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0012
+    difficulty: hard
+    type: single
+    question: "Besides DHCP/BOOTP, what else does 'ip helper-address' forward by default on Cisco IOS?"
+    choices:
+      - {id: A, text: "All TCP traffic destined to the server", explanation: "Incorrect. The helper deals with UDP broadcasts only."}
+      - {id: B, text: "Several other UDP broadcast services, such as TFTP and DNS", explanation: "Correct. Commonly cited defaults include TFTP (69), DNS (53), Time (37), NetBIOS (137/138), TACACS (49) and BOOTP (67/68)."}
+      - {id: C, text: "All broadcast traffic, including ARP", explanation: "Incorrect. ARP is not an IP packet and is never forwarded by the helper."}
+      - {id: D, text: "Nothing else; it only forwards DHCP", explanation: "Incorrect. The helper forwards a default set of UDP broadcast ports."}
+    answer: [B]
+    explanation: "The default list can be adjusted with 'ip forward-protocol udp <port>' and 'no ip forward-protocol udp <port>' to avoid forwarding unneeded broadcasts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0013
+    difficulty: medium
+    type: scenario
+    question: "A branch router's Internet interface receives its address by DHCP from the ISP. The administrator also configured 'ip route 0.0.0.0 0.0.0.0 198.51.100.1' (a backup path via another link). Which default route is used while both paths are available?"
+    choices:
+      - {id: A, text: "The static route to 198.51.100.1, because its administrative distance (1) is lower than the DHCP-learned default route (254)", explanation: "Correct. Lower AD wins."}
+      - {id: B, text: "The DHCP-learned route, because dynamically learned routes are preferred", explanation: "Incorrect. The DHCP default route has AD 254."}
+      - {id: C, text: "Both, load-balanced equally", explanation: "Incorrect. Different ADs mean only the best route is installed."}
+      - {id: D, text: "Neither, because the routes conflict", explanation: "Incorrect. IOS selects the route with the lower AD."}
+    answer: [A]
+    explanation: "IOS installs the DHCP default route with AD 254, so it is effectively a floating default. A manually configured static default route (AD 1) is preferred if both exist."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0014
+    difficulty: medium
+    type: config-task
+    question: "Configure access switch SW1 so that its management interface VLAN 99 obtains an IPv4 address by DHCP, and verify the address."
+    model_answer: |
+      interface Vlan99
+       ip address dhcp
+       no shutdown
+      end
+      show ip interface brief | include Vlan99
+      show dhcp lease
+    explanation: "Layer 2 switches use an SVI for management. With 'ip address dhcp' the SVI becomes a DHCP client. If the switch needs to reach remote management stations, it also needs a default gateway (from DHCP when IP routing is disabled, or 'ip default-gateway')."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0015
+    difficulty: hard
+    type: troubleshooting
+    question: "After an engineer hardened router R2 with a template, relayed DHCP stopped working for all subnets, although every ip helper-address line is still present. Which template line most likely caused this?"
+    choices:
+      - {id: A, text: "no service dhcp", explanation: "Correct. It disables both the IOS DHCP server and the relay agent."}
+      - {id: B, text: "no ip domain-lookup", explanation: "Incorrect. This only disables DNS lookups on the router."}
+      - {id: C, text: "no ip http server", explanation: "Incorrect. This disables the HTTP server, not DHCP."}
+      - {id: D, text: "service password-encryption", explanation: "Incorrect. This only obfuscates passwords in the configuration."}
+    answer: [A]
+    explanation: "'service dhcp' is enabled by default and is required for the relay agent and server. Re-enable it with 'service dhcp'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0016
+    difficulty: medium
+    type: single
+    question: "Which IPv6 interface command makes a router relay DHCPv6 client messages to server 2001:db8:99::10?"
+    choices:
+      - {id: A, text: "ip helper-address 2001:db8:99::10", explanation: "Incorrect. ip helper-address only accepts IPv4 addresses."}
+      - {id: B, text: "ipv6 address dhcp relay 2001:db8:99::10", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "ipv6 dhcp relay destination 2001:db8:99::10", explanation: "Correct. This is the DHCPv6 relay command."}
+      - {id: D, text: "ipv6 helper-address 2001:db8:99::10", explanation: "Incorrect. This is not an IOS command."}
+    answer: [C]
+    explanation: "DHCPv6 clients send to the multicast address ff02::1:2; the relay forwards their messages to the configured server destination."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8415"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0017
+    difficulty: easy
+    type: single
+    question: "Why is a DHCP relay agent needed when the DHCP server is on a different subnet from the clients?"
+    choices:
+      - {id: A, text: "DHCP servers cannot use unicast", explanation: "Incorrect. Servers commonly use unicast to relays."}
+      - {id: B, text: "Clients need to know the server's MAC address", explanation: "Incorrect. Clients do not need it."}
+      - {id: C, text: "Clients send DHCPDISCOVER as a broadcast, and routers do not forward broadcasts between subnets", explanation: "Correct. The relay converts the broadcast into a routed unicast."}
+      - {id: D, text: "Routers block UDP 67 by default", explanation: "Incorrect. Routers forward unicast UDP 67 normally; the issue is the broadcast."}
+    answer: [C]
+    explanation: "A client without an address can only broadcast. The relay agent on the client's gateway forwards those broadcasts to central servers, which allows DHCP to be centralized."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0018
+    difficulty: hard
+    type: multiple
+    question: "A DHCP server sends the reply for a relayed request. Which TWO statements describe the path of the DHCPOFFER? (Choose two.)"
+    choices:
+      - {id: A, text: "The offer is sent directly from the server to the client MAC address across the WAN", explanation: "Incorrect. MAC addresses are only significant on the local link."}
+      - {id: B, text: "The relay forwards the offer onto the client's subnet, to the client", explanation: "Correct. The relay delivers the reply on the subnet where the request came from."}
+      - {id: C, text: "The server broadcasts the offer on its own subnet", explanation: "Incorrect. The client is not on that subnet."}
+      - {id: D, text: "The relay discards the offer and creates a new lease itself", explanation: "Incorrect. The relay does not create leases."}
+      - {id: E, text: "The server sends the offer to the relay agent's giaddr address (UDP 67)", explanation: "Correct. Server-to-relay messages use the relay's address."}
+    answer: [B, E]
+    explanation: "Relay operation is symmetric: client broadcast -> relay -> unicast to server; server unicast to giaddr -> relay -> client (broadcast or unicast depending on the client's broadcast flag)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which TWO commands, entered on an IOS router that is the DHCP server, help verify that relayed clients are receiving leases? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip dhcp server statistics", explanation: "Correct. Counts DISCOVER, OFFER, REQUEST and ACK messages."}
+      - {id: B, text: "show arp dhcp", explanation: "Incorrect. This is not an IOS command."}
+      - {id: C, text: "show dhcp lease", explanation: "Incorrect. This shows the router's own client lease."}
+      - {id: D, text: "show ip nat translations", explanation: "Incorrect. NAT is unrelated."}
+      - {id: E, text: "show ip dhcp binding", explanation: "Correct. Lists the IP address, client identifier/MAC and lease expiration of each binding."}
+    answer: [A, E]
+    explanation: "Bindings confirm actual leases; message counters show whether requests arrive and offers are sent, which helps isolate relay problems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v1.1-4.6-q0020
+    difficulty: medium
+    type: single
+    question: "A Layer 3 switch has 20 user VLAN SVIs, and all users must get addresses from the same central DHCP server. Where must 'ip helper-address' be configured?"
+    choices:
+      - {id: A, text: "On each of the 20 user SVIs", explanation: "Correct. Each subnet's gateway must relay its own clients' broadcasts."}
+      - {id: B, text: "Only on the uplink toward the server", explanation: "Incorrect. The uplink does not receive client broadcasts."}
+      - {id: C, text: "Only on VLAN 1", explanation: "Incorrect. VLAN 1 SVI only receives VLAN 1 broadcasts."}
+      - {id: D, text: "Only once in global configuration", explanation: "Incorrect. ip helper-address is an interface command."}
+    answer: [A]
+    explanation: "Relay is per interface. Every client subnet needs the helper on its gateway interface; the server needs one scope per subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
