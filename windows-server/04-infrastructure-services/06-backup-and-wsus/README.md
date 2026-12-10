@@ -226,9 +226,11 @@ Azure Update Manager, which assesses update compliance and installs updates thro
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [win-lab-04-06-wsus-and-backup](labs/win-lab-04-06-wsus-and-backup/README.md) | WSUS with WID, client-side targeting by GPO, pilot approvals and cleanup; scheduled system state + BMR backup of DC01 and a file restore |
+| Lab | Level | Purpose |
+|---|---|---|
+| [win-lab-04-06-wsus-and-backup](labs/win-lab-04-06-wsus-and-backup/README.md) | Fundamentals | WSUS with WID, client-side targeting by GPO, pilot approvals and cleanup; scheduled system state + BMR backup of DC01 and a file restore |
+| [win-lab-04-06-02-wsus-rings-and-reporting](labs/win-lab-04-06-02-wsus-rings-and-reporting/README.md) | Intermediate | Update rings with an automatic approval rule and deadlines, soak-based promotion, compliance reports, client event logs, WSUS maintenance, pre-patch BMR backup |
+| [win-lab-04-06-03-bmr-recovery-and-wsus-client-repair](labs/win-lab-04-06-03-bmr-recovery-and-wsus-client-repair/README.md) | Advanced | Bare-metal restore onto a blank disk via Windows RE with RTO measurement; five-fault "WSUS clients not reporting" investigation and client reset |
 
 Related: [Backup and disaster recovery](../../05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md), [Group Policy](../../02-active-directory/03-group-policy/README.md), [Failover clustering CAU](../05-failover-clustering/README.md).
 

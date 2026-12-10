@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question-schema.json",
+  "title": "Question bank file (questions/<cert-id>/<topic-id>.yaml)",
+  "type": "object",
+  "required": ["certification", "topic", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "certification": {"type": "string", "description": "Certification id from certifications/*.yaml"},
+    "topic": {"type": "string", "description": "Leaf topic id (e.g. 2.2.c); must match the file name"},
+    "questions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/question"}}
+  },
+  "$defs": {
+    "choice": {
+      "type": "object",
+      "required": ["id", "text", "explanation"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-H]$"},
+        "text": {"type": "string", "minLength": 1},
+        "explanation": {"type": "string", "minLength": 10,
+                        "description": "Why this option is correct or incorrect"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "difficulty", "type", "question", "explanation", "references", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*-q[0-9]{4}$",
+               "description": "<cert-id>-<topic-id>-qNNNN, unique across the repository"},
+        "difficulty": {"enum": ["easy", "medium", "hard"]},
+        "type": {"enum": ["single", "multiple", "true-false", "scenario", "cli-output", "calculation",
+                          "design", "troubleshooting", "powershell", "config-task"]},
+        "question": {"type": "string", "minLength": 15},
+        "exhibit": {"type": "string", "description": "CLI output, configuration or script shown with the question"},
+        "choices": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/choice"}},
+        "answer": {"type": "array", "items": {"type": "string", "pattern": "^[A-H]$"},
+                   "description": "Correct choice ids (one for single/true-false, two or more for multiple)"},
+        "model_answer": {"type": "string", "minLength": 20,
+                         "description": "For config-task: a complete reference solution"},
+        "explanation": {"type": "string", "minLength": 40},
+        "references": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^https://"}},
+        "source": {"enum": ["original", "official-sample"]},
+        "source_url": {"type": "string", "description": "Required when source is official-sample"},
+        "tags": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

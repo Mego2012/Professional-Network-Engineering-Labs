@@ -1,0 +1,48 @@
+id: win-lab-04-06-02-wsus-rings-and-reporting
+title: "WSUS Update Rings, Deadlines, Compliance Reporting and Pre-Patch Backup"
+track: windows-server
+module: 04-infrastructure-services/06-backup-and-wsus
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802: troubleshoot Windows Update; manage event logs (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Maintain server installations - WSUS groups, approvals, reports"
+objectives:
+  - "az-802:7.2.c"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, SRV-WSUS01, SRV-CLN01 and SRV-CLN02"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01"
+  - "Starting state = WSUS server, groups and GPOs from win-lab-04-06-wsus-and-backup (first synchronization completed)"
+  - "Outbound Internet (HTTPS) for SRV-WSUS01; WSUS is deprecated (no new features since September 2024) but still supported"
+  - "Hypervisor: Hyper-V (Windows Server or Windows 11 Pro), VMware Workstation Pro or VirtualBox (all free); GNS3 needs a self-built Windows Server QEMU image"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  The fundamentals WSUS deployment is turned into update rings: an automatic approval rule with deadlines for the pilot
+  ring, scripted promotion to production after a soak period, per-computer compliance reports, client update event logs,
+  WSUS maintenance, and a bare-metal pre-patch backup to a network share.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC, DNS, GPOs, PrePatch share, 10.0.100.10"}
+  - name: SRV-WSUS01
+    type: server
+    image: "Windows Server 2022/2025 + 150 GB content volume"
+    role: "WSUS with WID, 10.0.100.80"
+    config: scripts/Set-LabWsusRings.ps1
+  - name: SRV-CLN01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Ring 0 server (Servers-Pilot), 10.0.100.71"
+    config: scripts/Invoke-LabPrePatchBackup.ps1
+  - {name: SRV-CLN02, type: server, image: "Windows Server 2022/2025", role: "Ring 1 server (Servers-Production), 10.0.100.72"}
+  - {name: CL01, type: workstation, image: "Windows 11", role: "Ring 0 workstation (Workstations), 10.0.100.50"}
+  - {name: LAB-NAT, type: switch, image: "Hyper-V internal switch + New-NetNat", role: "10.0.100.0/24 with Internet via host NAT"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-NAT:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-WSUS01:Ethernet", b: "LAB-NAT:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN01:Mgmt", b: "LAB-NAT:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-CLN02:Mgmt", b: "LAB-NAT:port4", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-NAT:port5", subnet: "10.0.100.0/24"}

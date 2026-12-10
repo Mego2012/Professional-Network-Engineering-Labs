@@ -1,0 +1,319 @@
+certification: ccna-200-301-v1.1
+topic: "1.6"
+questions:
+  - id: ccna-200-301-v1.1-1.6-q0001
+    difficulty: easy
+    type: calculation
+    question: How many usable host addresses does a /27 IPv4 subnet provide?
+    choices:
+      - {id: A, text: "30", explanation: "Correct. A /27 leaves 5 host bits: 2^5 = 32 addresses, minus the network and broadcast addresses = 30."}
+      - {id: B, text: "32", explanation: "32 is the total number of addresses in the block, including the network and broadcast addresses."}
+      - {id: C, text: "62", explanation: "62 usable hosts belong to a /26 (6 host bits)."}
+      - {id: D, text: "14", explanation: "14 usable hosts belong to a /28 (4 host bits)."}
+    answer: [A]
+    explanation: Usable hosts = 2^(32 - prefix) - 2. For /27 that is 2^5 - 2 = 30. The first address identifies the subnet and the last is the directed broadcast.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html", "https://www.rfc-editor.org/rfc/rfc950"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0002
+    difficulty: medium
+    type: calculation
+    question: What is the subnet (network) address of host 172.16.45.200/20?
+    choices:
+      - {id: A, text: "172.16.32.0", explanation: "Correct. A /20 mask is 255.255.240.0, so the third octet increments in blocks of 16 (0, 16, 32, 48 ...). 45 falls in the 32 block."}
+      - {id: B, text: "172.16.45.0", explanation: "This would be the subnet only for a /24 mask."}
+      - {id: C, text: "172.16.40.0", explanation: "40 is not a multiple of the /20 block size of 16 in the third octet."}
+      - {id: D, text: "172.16.0.0", explanation: "This is the classful /16 network, not the /20 subnet."}
+    answer: [A]
+    explanation: With /20 the interesting octet is the third, mask 240, block size 256 - 240 = 16. The multiple of 16 not greater than 45 is 32, so the subnet is 172.16.32.0/20 (hosts 172.16.32.1 - 172.16.47.254).
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0003
+    difficulty: easy
+    type: calculation
+    question: What is the broadcast address of the subnet that contains 192.168.10.77/26?
+    choices:
+      - {id: A, text: "192.168.10.127", explanation: "Correct. /26 blocks are 64 addresses: .64 - .127. The last address, .127, is the broadcast."}
+      - {id: B, text: "192.168.10.255", explanation: "That is the broadcast for the whole /24, not for the /26 subnet."}
+      - {id: C, text: "192.168.10.95", explanation: ".95 would be the broadcast of a /27 subnet .64 - .95."}
+      - {id: D, text: "192.168.10.126", explanation: ".126 is the last usable host address, not the broadcast."}
+    answer: [A]
+    explanation: /26 = 255.255.255.192, block size 64. 77 lies in the .64 block, so the subnet is 192.168.10.64/26 and its broadcast is 64 + 64 - 1 = 127.
+    references: ["https://www.rfc-editor.org/rfc/rfc919"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0004
+    difficulty: medium
+    type: calculation
+    question: A single subnet must hold 500 hosts. What is the longest prefix (smallest subnet) that satisfies the requirement?
+    choices:
+      - {id: A, text: "/23", explanation: "Correct. /23 gives 2^9 - 2 = 510 usable addresses, the smallest block that holds 500 hosts."}
+      - {id: B, text: "/24", explanation: "A /24 offers only 254 usable addresses."}
+      - {id: C, text: "/22", explanation: "/22 (1022 hosts) works but wastes addresses; the question asks for the longest prefix."}
+      - {id: D, text: "/25", explanation: "A /25 offers only 126 usable addresses."}
+    answer: [A]
+    explanation: Find the smallest h with 2^h - 2 >= 500. h = 9 gives 510, so the prefix is 32 - 9 = /23.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0005
+    difficulty: medium
+    type: design
+    question: You must divide 192.168.5.0/24 into at least 6 equal-sized subnets while keeping as many hosts per subnet as possible. Which mask do you use?
+    choices:
+      - {id: A, text: "255.255.255.224 (/27)", explanation: "Correct. Borrowing 3 bits gives 2^3 = 8 subnets of 30 usable hosts; 2 bits would give only 4 subnets."}
+      - {id: B, text: "255.255.255.192 (/26)", explanation: "/26 produces only 4 subnets, fewer than the 6 required."}
+      - {id: C, text: "255.255.255.240 (/28)", explanation: "/28 gives 16 subnets but only 14 hosts each; it borrows more bits than necessary."}
+      - {id: D, text: "255.255.255.248 (/29)", explanation: "/29 gives 6 usable hosts per subnet, far fewer than possible."}
+    answer: [A]
+    explanation: The number of subnets is 2^borrowed bits. 2^2 = 4 is not enough, 2^3 = 8 is, so borrow 3 bits from the host portion of the /24, giving /27 with 30 hosts each.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0006
+    difficulty: easy
+    type: calculation
+    question: Which range contains all usable host addresses of 10.1.1.96/28?
+    choices:
+      - {id: A, text: "10.1.1.97 - 10.1.1.110", explanation: "Correct. The /28 block is .96 - .111; .96 is the subnet and .111 the broadcast."}
+      - {id: B, text: "10.1.1.96 - 10.1.1.111", explanation: "This includes the network and broadcast addresses, which cannot be assigned to hosts."}
+      - {id: C, text: "10.1.1.97 - 10.1.1.126", explanation: "That range belongs to a /27 (.96 - .127)."}
+      - {id: D, text: "10.1.1.98 - 10.1.1.111", explanation: ".97 is usable and .111 is the broadcast."}
+    answer: [A]
+    explanation: /28 = block size 16. The subnet starting at .96 ends at .111 (broadcast). Usable hosts are .97 through .110 (14 addresses).
+    references: ["https://www.rfc-editor.org/rfc/rfc950"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0007
+    difficulty: medium
+    type: true-false
+    question: "True or false: the address 192.168.1.255 with a /23 prefix can be assigned to a host interface."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Under /23 the subnet 192.168.0.0 spans 192.168.0.0 - 192.168.1.255, so .1.255 is its broadcast address."}
+      - {id: B, text: "False", explanation: "Correct. 192.168.1.255 is the directed broadcast of 192.168.0.0/23 and is not a usable host address."}
+    answer: [B]
+    explanation: A /23 joins two /24-sized blocks. 192.168.0.0/23 covers 192.168.0.0 - 192.168.1.255. Addresses ending in .255 or .0 can be valid hosts inside larger subnets (for example 192.168.0.255/23 is valid), but the last address of the /23 is the broadcast.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0008
+    difficulty: medium
+    type: multiple
+    question: Which TWO addresses are usable host addresses in subnet 172.20.64.0/18? (Choose two.)
+    choices:
+      - {id: A, text: "172.20.64.1", explanation: "Correct. It is the first usable host of 172.20.64.0/18."}
+      - {id: B, text: "172.20.100.5", explanation: "Correct. The /18 spans 172.20.64.0 - 172.20.127.255, and .100.5 is inside it."}
+      - {id: C, text: "172.20.128.1", explanation: "Incorrect. 172.20.128.0 starts the next /18 subnet."}
+      - {id: D, text: "172.20.127.255", explanation: "Incorrect. This is the broadcast address of the /18 subnet."}
+    answer: [A, B]
+    explanation: /18 = 255.255.192.0, block size 64 in the third octet. The subnet 172.20.64.0/18 covers 64.0 - 127.255; usable hosts are 64.1 - 127.254.
+    references: ["https://www.rfc-editor.org/rfc/rfc950"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0009
+    difficulty: medium
+    type: cli-output
+    question: R1 and R2 are directly connected on GigabitEthernet0/0, both interfaces are up/up, but R1 cannot ping R2. Based on the exhibit, what is the cause?
+    exhibit: |
+      R1# show running-config interface GigabitEthernet0/0
+      interface GigabitEthernet0/0
+       ip address 10.0.0.5 255.255.255.252
+      R2# show running-config interface GigabitEthernet0/0
+      interface GigabitEthernet0/0
+       ip address 10.0.0.9 255.255.255.252
+    choices:
+      - {id: A, text: "The interfaces are in different /30 subnets (10.0.0.4/30 and 10.0.0.8/30).", explanation: "Correct. With a /30 mask, .5 belongs to 10.0.0.4/30 and .9 belongs to 10.0.0.8/30, so neither router sees the other as directly connected."}
+      - {id: B, text: "A /30 mask cannot be used on Ethernet interfaces.", explanation: "Incorrect. /30 masks are commonly used on point-to-point Ethernet links."}
+      - {id: C, text: "10.0.0.9 is a broadcast address.", explanation: "Incorrect. The broadcast of 10.0.0.8/30 is 10.0.0.11; .9 is a usable host."}
+      - {id: D, text: "Both routers need a default route to ping each other.", explanation: "Incorrect. Directly connected neighbours in the same subnet need no routing configuration."}
+    answer: [A]
+    explanation: A /30 has 4 addresses (block size 4). 10.0.0.5 is in 10.0.0.4 - 10.0.0.7, while 10.0.0.9 is in 10.0.0.8 - 10.0.0.11. Fix by using 10.0.0.5 and 10.0.0.6 (or another pair in one /30).
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0010
+    difficulty: easy
+    type: scenario
+    question: Interface GigabitEthernet0/1 must use the FIRST usable address of subnet 192.168.50.64/27. Which command do you enter in interface configuration mode?
+    choices:
+      - {id: A, text: "ip address 192.168.50.65 255.255.255.224", explanation: "Correct. The first usable host after the subnet address .64 is .65, and /27 is 255.255.255.224."}
+      - {id: B, text: "ip address 192.168.50.64 255.255.255.224", explanation: "Incorrect. .64 is the subnet address; IOS rejects it with 'Bad mask /27 for address'."}
+      - {id: C, text: "ip address 192.168.50.65/27", explanation: "Incorrect. Classic IOS interface configuration requires a dotted-decimal mask, not prefix notation."}
+      - {id: D, text: "ip address 192.168.50.65 255.255.255.240", explanation: "Incorrect. 255.255.255.240 is a /28 mask."}
+    answer: [A]
+    explanation: IOS uses 'ip address <address> <dotted mask>' on interfaces. The /27 block .64 - .95 has usable hosts .65 - .94.
+    references: ["https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/xe-16/ipv4-xe-16-book/config-ipv4-addr.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0011
+    difficulty: medium
+    type: calculation
+    question: The network 10.0.0.0/8 is divided into /20 subnets. How many subnets result?
+    choices:
+      - {id: A, text: "4096", explanation: "Correct. 20 - 8 = 12 borrowed bits, and 2^12 = 4096."}
+      - {id: B, text: "2048", explanation: "2048 = 2^11, which would be /19 subnets."}
+      - {id: C, text: "1024", explanation: "1024 = 2^10, which would be /18 subnets."}
+      - {id: D, text: "4094", explanation: "Subtracting 2 applies to host addresses in a subnet, not to the number of subnets (subnet zero and the all-ones subnet are usable)."}
+    answer: [A]
+    explanation: Number of subnets = 2^(new prefix - original prefix) = 2^(20 - 8) = 4096. Modern IOS (ip subnet-zero is default) uses subnet zero and the all-ones subnet.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/13711-40.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0012
+    difficulty: medium
+    type: troubleshooting
+    question: While configuring GigabitEthernet0/1 with 'ip address 192.168.1.10 255.255.255.0', R1 displays '% 192.168.1.0 overlaps with GigabitEthernet0/0' and does not assign the address. What does the message mean?
+    choices:
+      - {id: A, text: "Another interface of R1 already has an address in 192.168.1.0/24, and IOS does not allow two interfaces in the same subnet.", explanation: "Correct. IOS rejects overlapping connected subnets on different interfaces (outside of special cases such as VRFs)."}
+      - {id: B, text: "Another device on the LAN already uses 192.168.1.10.", explanation: "Incorrect. Duplicate addresses on other hosts are reported by ARP/duplicate-address messages, not by this overlap check."}
+      - {id: C, text: "The mask is invalid for a private address.", explanation: "Incorrect. 255.255.255.0 is a valid mask for 192.168.1.0."}
+      - {id: D, text: "The interface must be shut down before changing its address.", explanation: "Incorrect. Addresses can be changed on enabled interfaces."}
+    answer: [A]
+    explanation: Each routed interface must be in a different subnet. Readdress one interface or, if the design needs separation, use a VRF.
+    references: ["https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/xe-16/ipv4-xe-16-book/config-ipv4-addr.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0013
+    difficulty: easy
+    type: single
+    question: Which command shows the IPv4 address of GigabitEthernet0/0 together with its prefix length?
+    choices:
+      - {id: A, text: "show ip interface GigabitEthernet0/0", explanation: "Correct. It prints 'Internet address is x.x.x.x/nn' among other IP settings."}
+      - {id: B, text: "show ip interface brief", explanation: "Incorrect. It lists the address and status but not the mask or prefix length."}
+      - {id: C, text: "show interfaces status", explanation: "Incorrect. This is a switch command showing port status, VLAN, duplex and speed."}
+      - {id: D, text: "show arp", explanation: "Incorrect. It shows IP-to-MAC mappings, not interface masks."}
+    answer: [A]
+    explanation: "'show ip interface brief' is ideal for a quick status check, but to verify the mask use 'show ip interface <name>' or 'show running-config interface <name>'."
+    references: ["https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/xe-16/ipv4-xe-16-book/config-ipv4-addr.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0014
+    difficulty: medium
+    type: single
+    question: In a network subnetted with a /21 mask, by how much does the third octet increase from one subnet to the next?
+    choices:
+      - {id: A, text: "8", explanation: "Correct. /21 = 255.255.248.0; block size 256 - 248 = 8 in the third octet."}
+      - {id: B, text: "4", explanation: "Incorrect. 4 is the block size for /22 (255.255.252.0)."}
+      - {id: C, text: "16", explanation: "Incorrect. 16 is the block size for /20 (255.255.240.0)."}
+      - {id: D, text: "32", explanation: "Incorrect. 32 is the block size for /19 (255.255.224.0)."}
+    answer: [A]
+    explanation: The block size in the interesting octet is 256 minus the mask value of that octet. For /21 the third octet mask is 248, giving subnets 0, 8, 16, 24 and so on.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0015
+    difficulty: easy
+    type: calculation
+    question: What is the last usable host address in 192.168.200.0/25?
+    choices:
+      - {id: A, text: "192.168.200.126", explanation: "Correct. The subnet spans .0 - .127; .127 is the broadcast, so .126 is the last host."}
+      - {id: B, text: "192.168.200.127", explanation: "Incorrect. .127 is the broadcast address."}
+      - {id: C, text: "192.168.200.254", explanation: "Incorrect. That is the last host of the whole /24 or of the second /25."}
+      - {id: D, text: "192.168.200.128", explanation: "Incorrect. .128 is the start of the next /25 subnet."}
+    answer: [A]
+    explanation: /25 splits the /24 into .0 - .127 and .128 - .255. In the first half the usable hosts are .1 - .126.
+    references: ["https://www.rfc-editor.org/rfc/rfc950"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0016
+    difficulty: medium
+    type: troubleshooting
+    question: A PC is configured with 10.10.10.70/26 and default gateway 10.10.10.129. It can reach hosts in its own subnet but nothing beyond it. What is wrong?
+    choices:
+      - {id: A, text: "The default gateway is outside the PC's subnet (10.10.10.64 - 10.10.10.127).", explanation: "Correct. A gateway must be reachable on the local subnet; .129 belongs to 10.10.10.128/26."}
+      - {id: B, text: "10.10.10.70 is the subnet broadcast address.", explanation: "Incorrect. The broadcast of 10.10.10.64/26 is .127."}
+      - {id: C, text: "A /26 prefix cannot be used with a 10.0.0.0 address.", explanation: "Incorrect. Any prefix length can be used with RFC 1918 space."}
+      - {id: D, text: "The PC needs a static route for its own subnet.", explanation: "Incorrect. Hosts automatically treat their own subnet as directly connected."}
+    answer: [A]
+    explanation: With /26 the PC's subnet is 10.10.10.64/26. The host ARPs only for addresses in that range, so a gateway at .129 can never be resolved. Use the router's address inside .65 - .126.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0017
+    difficulty: hard
+    type: single
+    question: How many usable addresses does a /31 provide on a point-to-point link according to RFC 3021?
+    choices:
+      - {id: A, text: "2", explanation: "Correct. RFC 3021 lets both addresses of a /31 be used on point-to-point links because no broadcast address is needed."}
+      - {id: B, text: "0", explanation: "Incorrect. That is the result of the traditional 2^h - 2 formula, which RFC 3021 relaxes for point-to-point links."}
+      - {id: C, text: "1", explanation: "Incorrect. A /31 contains exactly two addresses and both are usable."}
+      - {id: D, text: "4", explanation: "Incorrect. 4 addresses form a /30 block."}
+    answer: [A]
+    explanation: On point-to-point links a /31 saves addresses compared with a /30. Cisco IOS supports it (it prints a warning on non-point-to-point interfaces).
+    references: ["https://www.rfc-editor.org/rfc/rfc3021"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0018
+    difficulty: medium
+    type: single
+    question: An interface already has 10.1.1.1/24. Which command adds 10.2.2.1/24 to the same interface without removing the existing address?
+    choices:
+      - {id: A, text: "ip address 10.2.2.1 255.255.255.0 secondary", explanation: "Correct. The 'secondary' keyword adds an additional address."}
+      - {id: B, text: "ip address 10.2.2.1 255.255.255.0", explanation: "Incorrect. Without 'secondary' the new address replaces the primary address."}
+      - {id: C, text: "ip address add 10.2.2.1 255.255.255.0", explanation: "Incorrect. 'add' is not valid IOS syntax for IPv4 interface addressing."}
+      - {id: D, text: "ip secondary-address 10.2.2.1 255.255.255.0", explanation: "Incorrect. This is not an IOS command."}
+    answer: [A]
+    explanation: Secondary addresses are used, for example, during readdressing or when two logical subnets share one physical segment.
+    references: ["https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/xe-16/ipv4-xe-16-book/config-ipv4-addr.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0019
+    difficulty: medium
+    type: design
+    question: From 192.168.0.0/24 you need equal-sized subnets that each hold 100 hosts. What is the maximum number of such subnets?
+    choices:
+      - {id: A, text: "2", explanation: "Correct. 100 hosts need 7 host bits (/25 = 126 hosts), and a /24 contains two /25 subnets."}
+      - {id: B, text: "4", explanation: "Incorrect. Four subnets require /26, which offers only 62 hosts each."}
+      - {id: C, text: "1", explanation: "Incorrect. The /24 can be split into two /25 subnets."}
+      - {id: D, text: "8", explanation: "Incorrect. Eight subnets would be /27 with 30 hosts each."}
+    answer: [A]
+    explanation: "Size first: 2^7 - 2 = 126 >= 100, so each subnet is a /25. 2^(25 - 24) = 2 subnets fit in the /24."
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0020
+    difficulty: hard
+    type: calculation
+    question: 172.16.0.0/16 is divided into /22 subnets, counting 172.16.0.0/22 as the first subnet. What is the fifth subnet?
+    choices:
+      - {id: A, text: "172.16.16.0/22", explanation: "Correct. /22 subnets step by 4 in the third octet: 0, 4, 8, 12, 16 — the fifth is 172.16.16.0."}
+      - {id: B, text: "172.16.20.0/22", explanation: "Incorrect. 172.16.20.0 is the sixth subnet."}
+      - {id: C, text: "172.16.5.0/22", explanation: "Incorrect. 5 is not a multiple of the /22 block size 4."}
+      - {id: D, text: "172.16.12.0/22", explanation: "Incorrect. 172.16.12.0 is the fourth subnet."}
+    answer: [A]
+    explanation: Subnet n (starting at 1) begins at (n - 1) x block size in the interesting octet. Block size 4, so the fifth subnet starts at 4 x 4 = 16.
+    references: ["https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0021
+    difficulty: easy
+    type: single
+    question: Which dotted-decimal subnet mask is equivalent to /19?
+    choices:
+      - {id: A, text: "255.255.224.0", explanation: "Correct. 19 one-bits = 8 + 8 + 3; the third octet 11100000 = 224."}
+      - {id: B, text: "255.255.240.0", explanation: "Incorrect. 255.255.240.0 is /20."}
+      - {id: C, text: "255.255.192.0", explanation: "Incorrect. 255.255.192.0 is /18."}
+      - {id: D, text: "255.255.255.224", explanation: "Incorrect. 255.255.255.224 is /27."}
+    answer: [A]
+    explanation: Count the one-bits from the left. The third octet with three ones (128 + 64 + 32) equals 224.
+    references: ["https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.6-q0022
+    difficulty: medium
+    type: config-task
+    question: "Configure R1 so that GigabitEthernet0/0 uses the last usable address of 10.20.30.0/28 and GigabitEthernet0/1 uses the first usable address of 10.20.30.16/28. Enable both interfaces and give the command that verifies the prefix lengths."
+    model_answer: |
+      interface GigabitEthernet0/0
+       ip address 10.20.30.14 255.255.255.240
+       no shutdown
+      interface GigabitEthernet0/1
+       ip address 10.20.30.17 255.255.255.240
+       no shutdown
+      end
+      show ip interface GigabitEthernet0/0 | include Internet address
+      show ip interface GigabitEthernet0/1 | include Internet address
+    explanation: 10.20.30.0/28 spans .0 - .15, so its last usable host is .14. 10.20.30.16/28 spans .16 - .31, so its first usable host is .17. /28 is 255.255.255.240. 'show ip interface' displays the address with its prefix length (/28).
+    references: ["https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_ipv4/configuration/xe-16/ipv4-xe-16-book/config-ipv4-addr.html"]
+    source: original

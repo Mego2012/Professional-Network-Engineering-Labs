@@ -1,0 +1,51 @@
+id: win-lab-04-06-03-bmr-recovery-and-wsus-client-repair
+title: "Recovery Drill and WSUS Client Repair: Bare-Metal Restore and Clients Not Reporting"
+track: windows-server
+module: 04-infrastructure-services/06-backup-and-wsus
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802: troubleshoot Windows Update, name resolution and connectivity; manage event logs (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Maintain server installations - WSUS, Windows Server Backup, bare-metal recovery"
+objectives:
+  - "az-802:7.2.c"
+  - "az-802:7.2.b"
+  - "az-802:7.2.a"
+  - "az-802:7.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, SRV-WSUS01 and SRV-APP01, plus the same ISO to boot Windows RE"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01"
+  - "Starting state = WSUS, groups and GPOs from win-lab-04-06-wsus-and-backup; outbound Internet for SRV-WSUS01 (WSUS deprecated Sept 2024, supported)"
+  - "Hypervisor: Hyper-V (Windows Server or Windows 11 Pro), VMware Workstation Pro or VirtualBox (all free); GNS3 needs a self-built Windows Server QEMU image"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  Part A rebuilds SRV-APP01 from a bare-metal recovery backup onto a blank disk through Windows RE and measures RTO;
+  part B isolates five simultaneous causes of WSUS clients not reporting (hosts override, disabled service, cloned
+  SusClientId, stopped WsusPool, firewall) with client logs and a layered health check.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025 + 100 GB backup volume E:", role: "DC, DNS, BMR share, 10.0.100.10"}
+  - name: SRV-WSUS01
+    type: server
+    image: "Windows Server 2022/2025 + 150 GB content volume"
+    role: "WSUS with WID, 10.0.100.80"
+    config: scripts/Invoke-LabWsusClientFault.ps1
+  - name: SRV-APP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "Recovery target and WSUS client (Servers-Pilot), 10.0.100.73"
+    config: scripts/Reset-LabWsusClient.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11"
+    role: "WSUS client (Workstations), 10.0.100.50"
+    config: scripts/Test-LabWsusClientHealth.ps1
+  - {name: LAB-NAT, type: switch, image: "Hyper-V internal switch + New-NetNat", role: "10.0.100.0/24 with Internet via host NAT"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-NAT:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-WSUS01:Ethernet", b: "LAB-NAT:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP01:Ethernet", b: "LAB-NAT:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-NAT:port4", subnet: "10.0.100.0/24"}
