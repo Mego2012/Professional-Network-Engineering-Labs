@@ -264,3 +264,144 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 - [لاب 08-02: EtherChannel بـ LACP](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — المستوى المتوسط.
 - [لاب 19-02: LLQ وCBWFQ على طرف WAN](../../../ccna/19-qos-fundamentals/labs/ccna-lab-19-02-llq-cbwfq-wan-edge/README.md) لجودة الخدمة على الروابط البطيئة.
 - [القسم L3.1: الروابط التسلسلية وPPP](#legacy-serial-hdlc-ppp) في هذا الجزء.
+
+<a id="legacy-pppoe"></a>
+### L3.3 — عميل PPPoE على الراوتر (PPPoE client configuration)
+
+#### الشرح
+
+> **من المنهج السابق:** كان «ضبط واجهات عميل PPPoE والتحقق منها واستكشاف أعطالها بالمصادقة المحلية» من أهداف ICND2 200-105 وCCNA 200-125. في 200-301 بقي الحديث عن اتصال الفروع بالإنترنت العريض (Broadband) وصفياً في الموضوع 1.2.d دون ضبط PPPoE.
+
+مزودو الإنترنت يحبون PPP لأنه يعطيهم **مصادقة المشترك** باسم مستخدم وكلمة مرور، و**توزيع العناوين** عبر IPCP، و**المحاسبة** لكل جلسة عبر خوادم RADIUS. لكن الوسط بين المشترك والمزود صار Ethernet (مودم DSL في وضع الجسر، أو جهاز ألياف ONT). **PPPoE (PPP over Ethernet)** المعرّف في RFC 2516 يجمع الاثنين: يحمل إطارات PPP داخل إطارات Ethernet، فيبني جلسة نقطة إلى نقطة منطقية فوق شبكة متعددة الوصول. وفي جهة المزود يوجد مُركِّز يسمى **BRAS** أو **BNG** يُنهي آلاف الجلسات.
+
+**مرحلتا PPPoE:**
+
+1. **الاكتشاف (Discovery)** بنوع Ethernet `0x8863`، وهي أربع رسائل:
+   - **PADI (Initiation):** العميل يبث طلباً إلى عنوان البث بحثاً عن مُركِّز.
+   - **PADO (Offer):** المُركِّز يرد بعرض أحادي يحمل اسمه.
+   - **PADR (Request):** العميل يختار أحد العروض ويطلب جلسة.
+   - **PADS (Session-confirmation):** المُركِّز يؤكد ويعطي **معرّف الجلسة (Session ID)** من 16 بتاً.
+   وتُنهى الجلسة برسالة **PADT (Terminate)** من أي طرف.
+2. **الجلسة (Session)** بنوع Ethernet `0x8864`: تجري فيها مراحل PPP المعتادة: LCP ثم المصادقة (CHAP أو PAP) ثم IPCP الذي يعطي العميل عنوانه العام، ثم نقل البيانات.
+
+**مشكلة MTU:** رأس PPPoE طوله 6 بايتات، ويضاف إليه حقل بروتوكول PPP بطول 2 بايت، أي **8 بايتات** داخل حمولة إطار Ethernet البالغة 1500 بايت. لذلك أكبر حزمة IP تمر دون تقسيم هي **1500 − 8 = 1492** بايتاً. إذا أرسلت الأجهزة في الشبكة الداخلية حزماً بطول 1500 وفيها البت DF (لا تقسم)، فستُسقط ويُفترض أن ترجع رسائل ICMP «Fragmentation needed»؛ وكثير من الخوادم والجدران النارية تحجب هذه الرسائل فتظهر الأعراض الشهيرة: صفحات ويب لا تكتمل، وجلسات تتجمد بعد المصافحة. الحل المعتاد:
+
+- `mtu 1492` على واجهة Dialer.
+- `ip tcp adjust-mss 1452` حتى يعدّل الراوتر قيمة **MSS** في رسائل TCP SYN العابرة؛ والقيمة 1452 = 1492 − 20 (رأس IP) − 20 (رأس TCP).
+
+**البنية في Cisco IOS:** ثلاث طبقات من الواجهات:
+
+- **الواجهة الفعلية** (مثل `GigabitEthernet0/1`) بلا عنوان IP، يُفعّل عليها PPPoE وتُربط بـ **مجمّع اتصال (Dial pool)** برقم.
+- **واجهة Dialer** المنطقية: عليها كل الإعدادات المنطقية: `encapsulation ppp`، و`ip address negotiated` لأخذ العنوان من المزود، وبيانات المصادقة، وMTU، وNAT الخارجي، ورقم المجمّع نفسه.
+- **واجهة Virtual-Access** يُنشئها الراوتر تلقائياً عند قيام الجلسة، وهي التي تحمل الجلسة فعلياً، وتظهر في المخرجات.
+
+#### مثال عملي
+
+راوتر فرع يتصل بمزود عبر PPPoE على `GigabitEthernet0/1`، والشبكة الداخلية `192.168.10.0/24` تخرج بـ PAT:
+
+```text
+R1(config)# interface GigabitEthernet0/1
+R1(config-if)# no ip address
+R1(config-if)# pppoe enable group global
+R1(config-if)# pppoe-client dial-pool-number 1
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface Dialer1
+R1(config-if)# mtu 1492
+R1(config-if)# ip address negotiated
+R1(config-if)# encapsulation ppp
+R1(config-if)# dialer pool 1
+R1(config-if)# ppp authentication chap callin
+R1(config-if)# ppp chap hostname branch1@example.net
+R1(config-if)# ppp chap password CHANGE_ME_LAB_ONLY
+R1(config-if)# ip tcp adjust-mss 1452
+R1(config-if)# ip nat outside
+R1(config-if)# exit
+R1(config)# ip route 0.0.0.0 0.0.0.0 Dialer1
+R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255
+R1(config)# ip nat inside source list 1 interface Dialer1 overload
+```
+
+الكلمة `callin` تعني أن العميل لا يطلب من المُركِّز أن يصادق نفسه، بل يجيب عن تحدي المُركِّز فقط. وفي إصدارات IOS الأقدم كان الأمر `pppoe enable` بدل `pppoe enable group global`. والمسار الافتراضي يشير إلى واجهة Dialer لأن عنوان البوابة عند المزود قد يتغير.
+
+التحقق (مخرجات تمثيلية):
+
+```text
+R1# show pppoe session
+     1 client session
+
+Uniq ID  PPPoE  RemMAC          Port                    VT  VA         State
+           SID  LocMAC                                      VA-st      Type
+    N/A      7  0011.2233.4455  Gi0/1                   Di1 Vi2        UP
+                aabb.cc00.0110                              UP
+
+R1# show ip interface brief | include Dialer|Virtual
+Dialer1                203.0.113.45    YES IPCP     up                    up
+Virtual-Access2        unassigned      YES unset    up                    up
+
+R1# show interfaces Dialer1 | include MTU|Encapsulation
+  MTU 1492 bytes, BW 56 Kbit/sec, DLY 20000 usec,
+  Encapsulation PPP, LCP Closed, loopback not set
+```
+
+لاحظ أن عمود Method يعرض `IPCP`، أي أن العنوان `203.0.113.45` جاء من المزود. أما «LCP Closed» على واجهة Dialer فطبيعي، لأن LCP يعمل فعلياً على واجهة Virtual-Access. والنطاق الترددي المعروض قيمة إدارية افتراضية لا علاقة لها بسرعة الخط.
+
+| رسالة الاكتشاف | المرسل | الوجهة | الغرض |
+|---|---|---|---|
+| PADI | العميل | بث (`ffff.ffff.ffff`) | البحث عن مُركِّز |
+| PADO | المُركِّز | العميل (أحادي) | عرض الخدمة |
+| PADR | العميل | المُركِّز المختار | طلب جلسة |
+| PADS | المُركِّز | العميل | تأكيد ومعرّف الجلسة |
+| PADT | أي طرف | الطرف الآخر | إنهاء الجلسة |
+
+#### الأخطاء الشائعة
+
+- **وضع عنوان IP على الواجهة الفعلية** أو نسيان `pppoe-client dial-pool-number`؛ لا تُرسل PADI أصلاً.
+- **اختلاف رقم المجمّع** بين `pppoe-client dial-pool-number 1` و`dialer pool 1`.
+- **ترك MTU على 1500** دون تعديل MSS؛ يعمل `ping` الصغير وتتعطل المواقع الكبيرة.
+- **بيانات مصادقة خاطئة أو على الواجهة الخطأ**؛ تُضبط على Dialer لا على الواجهة الفعلية.
+- **نسيان `ip nat outside` على Dialer** ووضعه على الواجهة الفعلية التي لا عنوان لها.
+- **مسار افتراضي نحو عنوان IP ثابت** للبوابة بدل الواجهة Dialer، فيتعطل عند تغير العنوان.
+
+#### استكشاف الأعطال
+
+1. `show pppoe session`: هل توجد جلسة؟ إذا لم تظهر أي جلسة، فالمشكلة في مرحلة الاكتشاف (كابل، VLAN عند المزود، أو PPPoE غير مفعّل).
+2. `debug pppoe events`: تُظهر إرسال PADI واستقبال PADO؛ إرسال PADI متكرر بلا رد يعني أن المُركِّز لا يُرى.
+3. إذا قامت الجلسة ولم يأتِ عنوان: `debug ppp negotiation` و`debug ppp authentication`؛ فشل CHAP يعني اسماً أو كلمة مرور خاطئة.
+4. `show ip interface brief`: يجب أن تحمل Dialer عنواناً بطريقة IPCP.
+5. لمشكلات MTU: `ping 198.51.100.10 size 1492 df-bit` ينجح و`size 1493 df-bit` يفشل؛ ثم تأكد من `ip tcp adjust-mss 1452`.
+
+#### نقاط مهمة للامتحان
+
+نقاط للمقابلات ولمهندسي الفروع والمزودين، وليست من أهداف 200-301:
+
+- PPPoE (RFC 2516) يحمل PPP فوق Ethernet ليعطي المزود المصادقة وتوزيع العناوين والمحاسبة لكل مشترك.
+- الاكتشاف بأربع رسائل: PADI ثم PADO ثم PADR ثم PADS، والإنهاء بـ PADT؛ نوع Ethernet للاكتشاف `0x8863` وللجلسة `0x8864`.
+- الإضافة 8 بايتات، فـ MTU يساوي 1492 وMSS يساوي 1452.
+- في IOS: واجهة فعلية مع `pppoe-client dial-pool-number`، وواجهة Dialer مع `dialer pool` و`ip address negotiated` و`encapsulation ppp`، وواجهة Virtual-Access تلقائية.
+- التحقق بـ `show pppoe session` و`show ip interface brief` (الطريقة IPCP).
+
+#### أسئلة مراجعة
+
+1. لماذا يُضبط MTU على 1492 في واجهة Dialer؟
+   <details><summary>الإجابة</summary>لأن PPPoE يضيف 6 بايتات رأساً و2 بايت لحقل بروتوكول PPP داخل حمولة Ethernet البالغة 1500 بايت، فيبقى 1500 − 8 = 1492 للحزمة IP.</details>
+2. كيف حُسبت القيمة 1452 في `ip tcp adjust-mss`؟
+   <details><summary>الإجابة</summary>1492 (MTU) − 20 (رأس IPv4) − 20 (رأس TCP) = 1452 بايتاً من بيانات TCP في كل مقطع.</details>
+3. رتب رسائل اكتشاف PPPoE وبيّن أيها بث.
+   <details><summary>الإجابة</summary>PADI (بث من العميل)، ثم PADO، ثم PADR، ثم PADS؛ والإنهاء بـ PADT.</details>
+4. على أي واجهة تُضبط بيانات CHAP وعنوان IP في عميل PPPoE؟
+   <details><summary>الإجابة</summary>على واجهة Dialer المنطقية، والعنوان بالأمر `ip address negotiated`؛ والواجهة الفعلية تبقى بلا عنوان.</details>
+5. `show pppoe session` لا يعرض أي جلسة، و`debug pppoe events` يُظهر PADI متكرراً. أين المشكلة؟
+   <details><summary>الإجابة</summary>في مرحلة الاكتشاف: المُركِّز لا يرد بـ PADO، بسبب الوصلة الفعلية أو المودم أو VLAN مطلوبة عند المزود، لا بسبب المصادقة التي تأتي لاحقاً.</details>
+6. ما معنى `callin` في `ppp authentication chap callin`؟
+   <details><summary>الإجابة</summary>أن الراوتر لا يطلب من المُركِّز إثبات هويته، بل يكتفي بالإجابة عن تحدي CHAP الذي يرسله المُركِّز.</details>
+
+#### اللابات وبنك الأسئلة
+
+لا يوجد بنك أسئلة لهذا الموضوع القديم. الأقرب إليه في الكتاب والمستودع:
+
+- [القسم 1.2.e: شبكات المكاتب الصغيرة والمنزلية](01-network-fundamentals.md#topic-1.2.e) و[القسم 1.2.d: الشبكات الواسعة](01-network-fundamentals.md#topic-1.2.d).
+- [القسم 4.1: NAT الثابت وPAT](04-ip-services.md#topic-4.1)، لأن عميل PPPoE يعمل غالباً مع PAT على واجهة Dialer.
+- [لاب 12-01: DHCP وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) — المستوى الأساسي.
+- [لاب 02-02: منافذ النقل وMTU](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md) لمسائل MTU وMSS.
+- [القسم L3.1: PPP والمصادقة](#legacy-serial-hdlc-ppp) في هذا الجزء.
