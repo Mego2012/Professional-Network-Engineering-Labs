@@ -52,8 +52,8 @@ Status words: **Done** · **In progress** · **Not started**.
 | 14 | Kaspersky | In progress | 6 modules with theory, 1 lab each |
 | 15 | Veeam | In progress | 6 modules with theory, 1 lab each |
 | 16 | Remaining tracks (GNS3/CML platforms, automation topics) | Not started | |
-| 17 | Question banks | In progress | Schema, validator and the CCNA 1.6 reference bank exist |
-| 18 | Mock exam system | Done (engine) | [exam/index.html](../exam/index.html), offline; fixed forms need full banks (`questions.py --forms`) |
+| 17 | Question banks | In progress | CCNA v1.1 done: 97/97 topics, 1968 original questions, answer-length cue 21.6% (rule: ≤40% per topic). Other certifications not started |
+| 18 | Mock exam system | Done (engine); CCNA v1.1 has 3 fixed forms | [exam/index.html](../exam/index.html), offline; fixed forms need full banks (`questions.py --forms`) |
 | 19 | Troubleshooting library | In progress | 39 tickets; blind-ticket mode pending |
 | 20 | Projects | In progress | 10 capstones exist |
 | 21 | Dashboard and final validation | Not started | Must separate "exists" from "validated" |
@@ -62,6 +62,7 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
+| 2026-12-15 | (this commit) | CCNA v1.1 question banks complete; answer-length cue rule added and all 88 flagged topics fixed (622 questions edited, 0 answer keys changed) |
 | 2026-12-10 | `bb9810e` | All Windows Server modules meet the strict 3-lab rule (wave 2 complete) |
 | 2026-12-10 | `ec2e487` | Windows security and troubleshooting modules meet the strict 3-lab rule |
 | 2026-12-10 | `bcb096b` | Question-bank schema and validator, offline exam simulator, question-aware coverage, CI step; Windows infra 03–06 strict |

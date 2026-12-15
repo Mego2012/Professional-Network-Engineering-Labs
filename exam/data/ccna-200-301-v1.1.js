@@ -1162,9 +1162,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It records the source MAC address of each received frame together with the ingress port"
     },
     {
-     "explanation": "Incorrect. The destination tells the switch where to send the frame, not where that address lives.",
+     "explanation": "Incorrect. The destination tells the switch where to send the frame, not where that address lives; learning uses the source address and ingress port.",
      "id": "B",
-     "text": "It records the destination MAC address of each received frame"
+     "text": "It records the destination MAC address of each received frame together with the egress port"
     },
     {
      "explanation": "Incorrect. ARP resolves IP addresses to MACs; a Layer 2 switch does not need it to forward frames.",
@@ -1200,9 +1200,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Floods the frame out all ports in the same VLAN except the ingress port"
     },
     {
-     "explanation": "Incorrect. Dropping would break communication with hosts that have not yet transmitted.",
+     "explanation": "Incorrect. Dropping would break communication with hosts that have not yet transmitted; unknown unicast is flooded instead.",
      "id": "B",
-     "text": "Drops the frame"
+     "text": "Drops the frame and waits until the destination host transmits so it can be learned"
     },
     {
      "explanation": "Incorrect. A Layer 2 switch has no forwarding concept of a default gateway for frames.",
@@ -1212,7 +1212,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Flooding is limited to the frame's VLAN (broadcast domain).",
      "id": "D",
-     "text": "Floods the frame out all ports in all VLANs"
+     "text": "Floods the frame out all ports in every VLAN, including trunks, except the ingress port"
     }
    ],
    "difficulty": "easy",
@@ -1238,9 +1238,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A Layer 3 switch can also route packets between VLANs/subnets using IP addresses"
     },
     {
-     "explanation": "Incorrect. It still switches frames within each VLAN using a MAC address table.",
+     "explanation": "Incorrect. It still switches frames within each VLAN using a MAC address table; routing is added on top.",
      "id": "B",
-     "text": "A Layer 3 switch does not maintain a MAC address table"
+     "text": "A Layer 3 switch forwards frames by IP address only and no longer maintains a MAC address table"
     },
     {
      "explanation": "Incorrect. VLANs are a Layer 2 feature supported by managed Layer 2 switches.",
@@ -1693,9 +1693,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Forwarding decisions are made in specialized hardware (ASICs) for high performance"
     },
     {
-     "explanation": "Incorrect. CPU processing is used mainly for control and management traffic, not normal data frames.",
+     "explanation": "Incorrect. Normal data-plane forwarding is done in ASICs; only control and exception traffic is punted to the CPU.",
      "id": "B",
-     "text": "Every frame is processed in software by the CPU"
+     "text": "Every frame is copied to the CPU, which looks up the MAC address table in software"
     },
     {
      "explanation": "Incorrect. Switches forward many frames simultaneously between different port pairs.",
@@ -1703,9 +1703,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Switches can forward only one frame at a time across all ports"
     },
     {
-     "explanation": "Incorrect. Layer 2 forwarding uses MAC addresses only.",
+     "explanation": "Incorrect. Layer 2 forwarding uses MAC addresses and the MAC address table; ports need no IP addresses.",
      "id": "D",
-     "text": "Switches require IP addresses on every port to forward frames"
+     "text": "Switches need an IP address on every port so they can match destinations in the ARP table"
     }
    ],
    "difficulty": "easy",
@@ -1726,14 +1726,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Sending it back out the ingress port is unnecessary; the destination already received it on that segment.",
+     "explanation": "Correct. A frame whose destination is reachable via the ingress port is filtered, not forwarded.",
      "id": "A",
-     "text": "Filters (discards) the frame because the destination is on the same port it arrived on"
+     "text": "Filters (discards) it, because the destination is on the ingress port"
     },
     {
-     "explanation": "Incorrect. Switches never send a frame back out the port it arrived on.",
+     "explanation": "Incorrect. The destination already received the frame on that segment; the switch filters it.",
      "id": "B",
-     "text": "Forwards it back out Gi1/0/5"
+     "text": "Forwards it back out Gi1/0/5 so that the destination host receives a copy"
     },
     {
      "explanation": "Incorrect. The destination is known, so no flooding occurs.",
@@ -1741,9 +1741,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Floods it to all ports"
     },
     {
-     "explanation": "Incorrect. Nothing about the frame requires routing.",
+     "explanation": "Incorrect. This is a Layer 2 filtering decision made in hardware; no routing is involved.",
      "id": "D",
-     "text": "Sends it to the CPU for routing"
+     "text": "Sends it to the CPU, which routes it because source and destination share a port"
     }
    ],
    "difficulty": "medium",
@@ -1890,9 +1890,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It forwards the frame out all other ports that carry VLAN 5, including trunks"
     },
     {
-     "explanation": "Incorrect. Switches do not single out a gateway port for broadcasts.",
+     "explanation": "Incorrect. A switch has no concept of a default gateway for frames; broadcasts are flooded in the VLAN.",
      "id": "B",
-     "text": "It forwards the frame only to the default gateway port"
+     "text": "It forwards the frame only out the port that leads to the VLAN 5 default gateway"
     },
     {
      "explanation": "Incorrect. Broadcasts such as ARP requests must reach all hosts in the VLAN.",
@@ -1900,9 +1900,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It drops the frame"
     },
     {
-     "explanation": "Incorrect. VLANs contain broadcasts.",
+     "explanation": "Incorrect. Broadcasts are confined to the VLAN (broadcast domain) they arrived in.",
      "id": "D",
-     "text": "It forwards the frame out every port regardless of VLAN"
+     "text": "It forwards the frame out every port on the switch, regardless of VLAN membership"
     }
    ],
    "difficulty": "easy",
@@ -1925,7 +1925,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The state table lets reply packets in without a separate inbound rule.",
      "id": "A",
-     "text": "It tracks connection state and automatically permits return traffic for sessions initiated from the trusted side"
+     "text": "It tracks connection state and permits return traffic for sessions initiated from the inside"
     },
     {
      "explanation": "Incorrect. Firewalls inspect Layer 3 and above; MAC filtering is not what makes them stateful.",
@@ -1933,14 +1933,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It inspects only the destination MAC address"
     },
     {
-     "explanation": "Incorrect. That is the definition of stateless filtering.",
+     "explanation": "Incorrect. Evaluating each packet on its own against a rule list is the definition of stateless filtering.",
      "id": "C",
-     "text": "It evaluates each packet independently of previous packets"
+     "text": "It evaluates each packet independently, matching addresses and ports against an ordered rule list"
     },
     {
      "explanation": "Incorrect. Stateful firewalls filter on ports and track the sessions those ports belong to.",
      "id": "D",
-     "text": "It cannot filter traffic based on TCP or UDP ports"
+     "text": "It filters only on IP addresses and cannot match TCP or UDP port numbers"
     }
    ],
    "difficulty": "easy",
@@ -2013,14 +2013,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "An IPS sits inline and can drop malicious traffic; an IDS monitors a copy of traffic and alerts"
     },
     {
-     "explanation": "Incorrect. Both commonly use signature-based detection.",
+     "explanation": "Incorrect. Both commonly use signature-based detection, and both can also use anomaly detection.",
      "id": "B",
-     "text": "An IDS uses signatures, while an IPS cannot use signatures"
+     "text": "An IDS uses signature matching, while an IPS relies only on anomaly detection and cannot use signatures"
     },
     {
-     "explanation": "Incorrect. Neither device's role is defined by encryption.",
+     "explanation": "Incorrect. Neither device's role is defined by encryption; the difference is passive versus inline placement.",
      "id": "C",
-     "text": "An IDS encrypts traffic, while an IPS decrypts it"
+     "text": "An IDS encrypts suspicious traffic for analysis, while an IPS decrypts it before forwarding"
     },
     {
      "explanation": "Incorrect. IPS devices protect wired and wireless networks alike.",
@@ -2120,12 +2120,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. NAT translates addresses; it does not identify applications.",
      "id": "B",
-     "text": "Static NAT"
+     "text": "Static NAT that hides inside users behind a fixed public address"
     },
     {
-     "explanation": "Incorrect. That would also block legitimate HTTPS browsing.",
+     "explanation": "Incorrect. That would also block legitimate HTTPS browsing, and the application also hops to other ports.",
      "id": "C",
-     "text": "A port-based ACL denying TCP 443"
+     "text": "A port-based ACL that denies TCP 443 for all inside users"
     },
     {
      "explanation": "Incorrect. BPDU guard protects Layer 2 topology, not application traffic.",
@@ -2265,24 +2265,24 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Replies from web servers come from port 443/80 to the clients' ephemeral ports and are denied by the inbound ACL.",
+     "explanation": "Correct. Replies from web servers come from port 443/80 to the clients' ephemeral ports and are denied by the inbound ACL; a stateful firewall allows them automatically.",
      "id": "A",
-     "text": "The stateless ACL blocks the reply packets; a stateful firewall would permit replies for sessions started inside"
+     "text": "The stateless ACL drops the reply packets; a stateful firewall permits replies to inside-initiated sessions"
     },
     {
-     "explanation": "Incorrect. NAT does not change whether the ACL drops return traffic.",
+     "explanation": "Incorrect. The ACL is inbound, so it does not filter outbound queries, and NAT does not change whether the ACL drops return traffic.",
      "id": "B",
-     "text": "The ACL blocks DNS only; adding a NAT rule fixes it"
+     "text": "The ACL blocks outbound DNS queries only; a static NAT rule for the DNS server on the outside interface fixes it"
     },
     {
-     "explanation": "Incorrect. Outbound traffic already leaves the network, so routing works.",
+     "explanation": "Incorrect. Outbound requests already leave the network, so routing works.",
      "id": "C",
-     "text": "The router needs a default route; adding one fixes it"
+     "text": "The router lacks a default route toward the ISP; adding one on the Internet-facing router fixes it"
     },
     {
-     "explanation": "Incorrect. Most web traffic uses TCP; the problem is the dropped return traffic in general.",
+     "explanation": "Incorrect. Most web traffic uses TCP, and replies go to the clients' ephemeral ports; the problem is dropped return traffic in general.",
      "id": "D",
-     "text": "Websites require UDP; permitting UDP 443 alone fixes it"
+     "text": "HTTPS replies use UDP 443; adding a permit for inbound UDP 443 to the same ACL fixes it"
     }
    ],
    "difficulty": "hard",
@@ -2372,17 +2372,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Without decryption, the firewall sees only metadata such as IPs, ports and the server name.",
      "id": "A",
-     "text": "Because the payload of HTTPS sessions is encrypted and cannot be inspected for threats otherwise"
+     "text": "Because HTTPS payloads are encrypted and cannot be inspected for threats otherwise"
     },
     {
-     "explanation": "Incorrect. Encrypted traffic is routed normally using its IP headers.",
+     "explanation": "Incorrect. TLS encrypts the payload, not the IP header; encrypted traffic is routed normally.",
      "id": "B",
-     "text": "Because TLS traffic cannot be routed without decryption"
+     "text": "Because routers cannot read the IP header of a TLS packet until the session is decrypted"
     },
     {
-     "explanation": "Incorrect. Decryption adds processing; it does not reduce traffic.",
+     "explanation": "Incorrect. Decryption adds processing load; it does not compress or reduce traffic.",
      "id": "C",
-     "text": "Because decryption reduces the amount of traffic"
+     "text": "Because decryption compresses the traffic so the firewall can inspect more sessions per second"
     },
     {
      "explanation": "Incorrect. Many signatures inspect payload content, which is hidden when encrypted.",
@@ -2413,9 +2413,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Run the sensor passively (IDS/monitor-only mode) on a traffic copy and review alerts"
     },
     {
-     "explanation": "Incorrect. Untuned drop signatures risk blocking legitimate traffic.",
+     "explanation": "Incorrect. Untuned drop signatures risk blocking legitimate production traffic, which the team must avoid.",
      "id": "B",
-     "text": "Deploy inline with all signatures set to drop"
+     "text": "Deploy the sensor inline with all new signatures set to drop and review the drop logs"
     },
     {
      "explanation": "Incorrect. With signatures disabled nothing is evaluated, and fail-closed adds outage risk.",
@@ -2448,7 +2448,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Signature-based detection is only as current as its signature set.",
      "id": "A",
-     "text": "Signatures must be updated regularly so the IPS can recognize newly discovered threats"
+     "text": "Signatures must be updated regularly so the IPS recognizes newly discovered threats"
     },
     {
      "explanation": "Incorrect. New vulnerabilities are discovered constantly and signatures are released to detect them.",
@@ -2456,14 +2456,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Signatures never change once the IPS is installed"
     },
     {
-     "explanation": "Incorrect. Updates are a routine operational task independent of hardware.",
+     "explanation": "Incorrect. Signature updates are a routine operational task, independent of software upgrades or hardware.",
      "id": "C",
-     "text": "Signature updates are only needed when the IPS hardware is replaced"
+     "text": "Signature updates are needed only when the IPS software image or hardware is replaced"
     },
     {
      "explanation": "Incorrect. Signature updates do not turn off other detection methods.",
      "id": "D",
-     "text": "Updating signatures disables anomaly detection"
+     "text": "Updating signatures disables anomaly detection until the sensor is rebooted"
     }
    ],
    "difficulty": "medium",
@@ -2569,12 +2569,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That discards protection for all traffic because of one tunable false positive.",
      "id": "B",
-     "text": "Remove the IPS permanently"
+     "text": "Remove the IPS from the path permanently, because inline inspection is incompatible with legacy applications"
     },
     {
      "explanation": "Incorrect. Other applications work and the IPS logs show policy drops, not physical errors.",
      "id": "C",
-     "text": "Replace all cabling between core and WAN"
+     "text": "Replace the cabling between the core and the WAN router and then re-test the application"
     },
     {
      "explanation": "Incorrect. Routing is working for other applications.",
@@ -2607,7 +2607,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Finance users share the subnet with everyone else, so an address-based rule cannot separate them.",
      "id": "B",
-     "text": "A standard ACL matching the finance subnet"
+     "text": "A standard ACL matching the finance subnet, placed inbound on the firewall's inside interface toward the payroll application"
     },
     {
      "explanation": "Incorrect. PAT changes addresses but does not identify users.",
@@ -2615,9 +2615,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Port address translation"
     },
     {
-     "explanation": "Incorrect. Lease time does not identify who is using an address.",
+     "explanation": "Incorrect. Lease time does not identify who is using an address, and addresses can still change.",
      "id": "D",
-     "text": "Increasing the DHCP lease time"
+     "text": "Increasing the DHCP lease time so each finance user keeps a predictable address"
     }
    ],
    "difficulty": "hard",
@@ -2643,9 +2643,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Inline in the traffic path, often behind or integrated with the perimeter firewall"
     },
     {
-     "explanation": "Incorrect. It would not see production traffic there.",
+     "explanation": "Incorrect. It would not see production traffic there; management networks are for administration, not inspection.",
      "id": "B",
-     "text": "Only on an isolated management VLAN"
+     "text": "Only on an isolated out-of-band management VLAN, where it can receive signature updates safely"
     },
     {
      "explanation": "Incorrect. That is host-based protection, not network IPS placement.",
@@ -2681,9 +2681,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "To bridge traffic between 802.11 wireless clients and the wired Ethernet network"
     },
     {
-     "explanation": "Incorrect. Routing between networks is a router or Layer 3 switch function.",
+     "explanation": "Incorrect. Routing between subnets and toward the WAN is a router or Layer 3 switch function; an AP bridges 802.11 to Ethernet.",
      "id": "B",
-     "text": "To route packets between IP subnets on the WAN"
+     "text": "To route packets between IP subnets and toward the WAN on behalf of wireless clients"
     },
     {
      "explanation": "Incorrect. That is the job of a DHCP server.",
@@ -2836,9 +2836,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "As an access port in the AP management VLAN"
     },
     {
-     "explanation": "Incorrect. A trunk is typically needed for autonomous or FlexConnect locally switched APs, not local mode APs.",
+     "explanation": "Incorrect. In local mode, client traffic is tunneled to the WLC inside CAPWAP, so the client VLANs are needed at the WLC, not on the AP port.",
      "id": "B",
-     "text": "As a trunk carrying all three client VLANs"
+     "text": "As a trunk carrying the management VLAN and all three client VLANs"
     },
     {
      "explanation": "Incorrect. The AP needs to reach a DHCP server and the WLC through a normal access VLAN.",
@@ -2874,14 +2874,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "FlexConnect with local switching"
     },
     {
-     "explanation": "Incorrect. Local mode tunnels all client traffic to the WLC, so a WAN failure disrupts clients.",
+     "explanation": "Incorrect. Local mode tunnels all client traffic to the WLC, so branch traffic crosses the WAN and service depends on the WAN link.",
      "id": "B",
-     "text": "Local mode"
+     "text": "Local mode, with client traffic tunneled to the WLC"
     },
     {
-     "explanation": "Incorrect. Monitor mode APs do not serve clients.",
+     "explanation": "Incorrect. Monitor mode APs do not serve clients at all.",
      "id": "C",
-     "text": "Monitor mode"
+     "text": "Monitor mode with rogue detection"
     },
     {
      "explanation": "Incorrect. Sniffer mode captures frames for analysis and does not serve clients.",
@@ -2980,14 +2980,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The MAC address that identifies the AP radio (BSS) a client is associated with"
     },
     {
-     "explanation": "Incorrect. That is the SSID.",
+     "explanation": "Incorrect. That is the SSID, not the BSSID.",
      "id": "B",
-     "text": "The human-readable network name"
+     "text": "The human-readable network name that clients see when scanning for available networks"
     },
     {
-     "explanation": "Incorrect. VLAN mapping is a configuration on the AP or WLC, not the BSSID.",
+     "explanation": "Incorrect. The WLAN-to-VLAN mapping is a controller setting, not the BSSID.",
      "id": "C",
-     "text": "The VLAN ID mapped to the WLAN"
+     "text": "The VLAN ID that the WLC maps to the WLAN for client traffic"
     },
     {
      "explanation": "Incorrect. BSSIDs are Layer 2 identifiers.",
@@ -3013,19 +3013,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without a discovery method that works across subnets, the AP cannot find the remote WLC.",
+     "explanation": "Correct. Across subnets the AP needs option 43 or DNS resolution of CISCO-CAPWAP-CONTROLLER to learn the WLC address; VLAN 60 works because its scope provides DNS discovery.",
      "id": "A",
-     "text": "The VLAN 50 DHCP scope does not provide option 43 or a domain/DNS server that resolves CISCO-CAPWAP-CONTROLLER"
+     "text": "The VLAN 50 DHCP scope lacks option 43 and a DNS server that resolves CISCO-CAPWAP-CONTROLLER"
     },
     {
-     "explanation": "Incorrect. Local mode APs join over an access port; trunking does not affect discovery.",
+     "explanation": "Incorrect. Lightweight APs in local mode join over an access port in their management VLAN.",
      "id": "B",
-     "text": "The AP needs a trunk port with all client VLANs"
+     "text": "The AP is on an access port; it needs a trunk carrying all client VLANs before it can join"
     },
     {
-     "explanation": "Incorrect. APs routinely join controllers on remote subnets when discovery is configured.",
+     "explanation": "Incorrect. Layer 3 discovery (DHCP option 43 or DNS) lets APs join controllers on other subnets, as the VLAN 60 APs show.",
      "id": "C",
-     "text": "The WLC must be on VLAN 50"
+     "text": "The WLC must be in VLAN 50, because a lightweight AP can discover a controller only on its own subnet"
     },
     {
      "explanation": "Incorrect. SSID settings come from the WLC after joining and do not affect discovery.",
@@ -3062,14 +3062,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Through the wireless signal from other APs"
     },
     {
-     "explanation": "Incorrect. CAPWAP is a protocol and cannot supply electrical power.",
+     "explanation": "Incorrect. CAPWAP is a control and data protocol; it carries no electrical power.",
      "id": "C",
-     "text": "From the WLC over CAPWAP"
+     "text": "From the WLC, which delivers power over the CAPWAP tunnel"
     },
     {
-     "explanation": "Incorrect. Enterprise APs are not battery powered.",
+     "explanation": "Incorrect. Enterprise APs do not run on batteries; they use PoE or a local power supply.",
      "id": "D",
-     "text": "Only from internal batteries"
+     "text": "From internal rechargeable batteries that are swapped during maintenance windows"
     }
    ],
    "difficulty": "easy",
@@ -3273,7 +3273,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. An Admin state of 'off' means PoE was disabled on the port (power inline never), so no power is offered.",
      "id": "A",
-     "text": "The interface has PoE disabled with 'power inline never'; change it to 'power inline auto'"
+     "text": "PoE is disabled with 'power inline never'; change it to 'power inline auto'"
     },
     {
      "explanation": "Incorrect. An unpowered AP cannot receive any configuration.",
@@ -3286,9 +3286,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The WLC is unreachable"
     },
     {
-     "explanation": "Incorrect. Budget exhaustion shows as 'power-deny'; here PoE is administratively disabled.",
+     "explanation": "Incorrect. Budget exhaustion shows as 'power-deny'; here the Admin state is 'off', so PoE is administratively disabled.",
      "id": "D",
-     "text": "The switch power budget is exhausted"
+     "text": "The switch's PoE power budget is exhausted, so it cannot allocate power to Gi1/0/12"
     }
    ],
    "difficulty": "hard",
@@ -3391,9 +3391,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "At the WLC, after it removes the CAPWAP encapsulation"
     },
     {
-     "explanation": "Incorrect. That describes local switching (autonomous or FlexConnect), not local mode.",
+     "explanation": "Incorrect. In local mode the AP tunnels client frames inside CAPWAP to the WLC; the AP's port carries only the CAPWAP traffic in the AP management VLAN.",
      "id": "B",
-     "text": "At the AP's switch port"
+     "text": "At the AP's switch port, which tags the frame into the CORP VLAN"
     },
     {
      "explanation": "Incorrect. The gateway receives the frame only after it is placed on the VLAN.",
@@ -3431,7 +3431,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Lightweight APs need IP addresses to build CAPWAP tunnels to the WLC.",
      "id": "B",
-     "text": "APs no longer need IP addresses"
+     "text": "APs no longer need IP addresses, because the WLC reaches them by MAC address"
     },
     {
      "explanation": "Incorrect. Security policies still apply; the WLC enforces them centrally.",
@@ -3468,9 +3468,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The controller to applications and automation tools, typically through REST APIs"
     },
     {
-     "explanation": "Incorrect. That is the southbound interface.",
+     "explanation": "Incorrect. That describes the southbound interface; the northbound interface faces applications.",
      "id": "B",
-     "text": "The controller to the network devices it manages"
+     "text": "The controller to the network devices it manages, typically through NETCONF or OpenFlow"
     },
     {
      "explanation": "Incorrect. Device-to-device links are part of the data plane topology, not the controller's interfaces.",
@@ -3541,9 +3541,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Devices still forward traffic locally while the controller decides policy and paths.",
+     "explanation": "Correct. The controller computes policy and configuration, while each device still forwards traffic locally.",
      "id": "A",
-     "text": "Control and management functions are centralized; the data plane remains on each device"
+     "text": "Control and management are centralized; the data plane stays on each device"
     },
     {
      "explanation": "Incorrect. Sending all user traffic through the controller would not scale.",
@@ -3556,9 +3556,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "All planes move to the controller"
     },
     {
-     "explanation": "Incorrect. A controller actively programs devices.",
+     "explanation": "Incorrect. An SDN controller centralizes control and management functions; it is not just a backup server.",
      "id": "D",
-     "text": "No planes change; the controller only stores backups"
+     "text": "No planes change; the controller only stores configuration backups for each device"
     }
    ],
    "difficulty": "medium",
@@ -3722,14 +3722,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. RRM optimizes coverage and reduces interference across all joined APs.",
+     "explanation": "Correct. RRM uses measurements from the APs to assign channels and power levels and reduce interference.",
      "id": "A",
-     "text": "Automatically adjusts AP channels and transmit power based on measured RF conditions"
+     "text": "Automatically tunes AP channels and transmit power from measured RF conditions"
     },
     {
-     "explanation": "Incorrect. VLAN assignment on switch ports is a switch configuration task.",
+     "explanation": "Incorrect. Switch port VLANs are configured on the switch, not by RRM.",
      "id": "B",
-     "text": "Assigns VLANs to switch ports"
+     "text": "Assigns VLANs to the switch ports that connect the access points"
     },
     {
      "explanation": "Incorrect. Encryption is a security function, not RRM.",
@@ -3737,9 +3737,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Encrypts client traffic with WPA3"
     },
     {
-     "explanation": "Incorrect. That is DHCP.",
+     "explanation": "Incorrect. Address assignment is a DHCP function; RRM manages RF settings.",
      "id": "D",
-     "text": "Allocates IP addresses to wireless clients"
+     "text": "Allocates IP addresses to wireless clients by acting as the WLAN's DHCP server"
     }
    ],
    "difficulty": "medium",
@@ -3760,19 +3760,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. If VLAN 30 does not reach the WLC or lacks DHCP service, clients cannot get addresses.",
+     "explanation": "Correct. Client traffic leaves the WLC on VLAN 30, so the VLAN must be carried on the trunk and reach a DHCP server or relay.",
      "id": "A",
-     "text": "Whether VLAN 30 is allowed on the trunk to the WLC and has a DHCP server or relay available"
+     "text": "Whether VLAN 30 is allowed on the WLC trunk and has a DHCP server or relay"
     },
     {
-     "explanation": "Incorrect. In local mode client traffic is tunnelled to the WLC, so the AP port does not carry VLAN 30.",
+     "explanation": "Incorrect. In local mode, client traffic is tunneled to the WLC, so the AP port does not need VLAN 30.",
      "id": "B",
-     "text": "Whether the AP's switch port is a trunk"
+     "text": "Whether the AP's switch port is a trunk that also carries VLAN 30 to the AP"
     },
     {
-     "explanation": "Incorrect. The AP is running because clients can associate.",
+     "explanation": "Incorrect. Clients already associate, so the AP is powered and its radios are working.",
      "id": "C",
-     "text": "Whether the AP has PoE"
+     "text": "Whether the AP receives enough PoE to power both radios"
     },
     {
      "explanation": "Incorrect. Clients already found and associated to the SSID.",
@@ -3799,19 +3799,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Embedded controllers suit small sites that do not justify a separate WLC.",
+     "explanation": "Correct. Embedded wireless controllers run the WLC function on Catalyst APs or switches.",
      "id": "A",
-     "text": "The controller function runs on a Catalyst access point or switch instead of a dedicated appliance"
+     "text": "The controller runs on a Catalyst access point or switch instead of a dedicated appliance"
     },
     {
-     "explanation": "Incorrect. Embedded controllers manage lightweight APs.",
+     "explanation": "Incorrect. It manages lightweight APs; autonomous APs are configured individually.",
      "id": "B",
-     "text": "It can only manage autonomous APs"
+     "text": "It can manage only autonomous APs that keep their own local configuration"
     },
     {
-     "explanation": "Incorrect. That describes cloud-managed solutions, and even they forward data locally.",
+     "explanation": "Incorrect. An embedded controller is on-premises; cloud-managed APs are a different model, and even they do not send client traffic through the dashboard.",
      "id": "C",
-     "text": "It requires a cloud subscription to forward traffic"
+     "text": "It requires an active cloud subscription and forwards all client traffic through the cloud dashboard"
     },
     {
      "explanation": "Incorrect. Clients never host the controller.",
@@ -3876,14 +3876,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Centralized, template-driven deployment improves consistency and speed.",
+     "explanation": "Correct. Central definition removes repetitive per-device CLI work and the configuration drift and typing errors it causes.",
      "id": "A",
-     "text": "The intent is defined once and the controller pushes consistent configuration to all devices, reducing errors"
+     "text": "Intent is defined once and the controller pushes consistent configuration to every device"
     },
     {
-     "explanation": "Incorrect. Switches still forward traffic in hardware.",
+     "explanation": "Incorrect. Devices still forward traffic; the controller centralizes control and management, not forwarding.",
      "id": "B",
-     "text": "Switches no longer need a data plane"
+     "text": "The switches no longer need a data plane, because the controller forwards all user traffic"
     },
     {
      "explanation": "Incorrect. The controller still configures VLANs; it just automates the work.",
@@ -3980,14 +3980,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The WLAN-to-VLAN mapping decides which wired network wireless clients join.",
+     "explanation": "Correct. The WLAN-to-interface mapping determines which wired VLAN client traffic enters.",
      "id": "A",
-     "text": "Each WLAN (SSID) is mapped to a WLC interface or VLAN, which places client traffic onto that wired VLAN"
+     "text": "Each WLAN (SSID) maps to a WLC interface or VLAN that places client traffic on that wired VLAN"
     },
     {
-     "explanation": "Incorrect. Client traffic is bridged onto VLANs according to the WLAN mapping.",
+     "explanation": "Incorrect. Client traffic leaves CAPWAP at the WLC and enters the VLAN mapped to the WLAN.",
      "id": "B",
-     "text": "VLANs are only used for AP management, never for client traffic"
+     "text": "VLANs are used only for AP and controller management, while client traffic stays inside CAPWAP"
     },
     {
      "explanation": "Incorrect. Separate WLANs are typically mapped to separate VLANs for segmentation.",
@@ -3995,9 +3995,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "All WLANs must share VLAN 1"
     },
     {
-     "explanation": "Incorrect. In local mode the AP port does not carry client VLANs; the WLC does.",
+     "explanation": "Incorrect. In local mode the AP port is an access port in the AP management VLAN; the client VLAN is needed at the WLC.",
      "id": "D",
-     "text": "A WLAN can exist only if its VLAN is configured on the AP switch port"
+     "text": "A WLAN can exist only if its VLAN is configured on each AP's switch port as an access VLAN"
     }
    ],
    "difficulty": "hard",
@@ -4095,14 +4095,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Controller and link redundancy let APs keep or regain a controller connection after a failure.",
+     "explanation": "Correct. A redundant controller and uplinks remove the single points of failure for AP control.",
      "id": "A",
-     "text": "Deploy a second controller in high availability (or as a secondary controller) and use redundant uplinks"
+     "text": "Deploy a second controller (HA pair or secondary controller) and use redundant uplinks"
     },
     {
-     "explanation": "Incorrect. Monitor mode APs do not serve clients.",
+     "explanation": "Incorrect. Monitor mode APs serve no clients, so this removes service instead of protecting it.",
      "id": "B",
-     "text": "Convert all APs to monitor mode"
+     "text": "Convert all APs to monitor mode so they keep running if the controller fails"
     },
     {
      "explanation": "Incorrect. RF power does not address controller failure.",
@@ -4110,9 +4110,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Increase the AP transmit power"
     },
     {
-     "explanation": "Incorrect. This weakens security without improving availability.",
+     "explanation": "Incorrect. Weakening security does nothing for controller availability.",
      "id": "D",
-     "text": "Change all WLANs to open authentication"
+     "text": "Change all WLANs to open authentication so that clients reassociate faster after a controller failure"
     }
    ],
    "difficulty": "hard",
@@ -4176,14 +4176,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A device that originates or consumes data, such as a PC, phone, printer or IoT sensor"
     },
     {
-     "explanation": "Incorrect. That describes intermediary devices such as switches and routers.",
+     "explanation": "Incorrect. Forwarding traffic between other devices is the job of infrastructure such as switches and routers.",
      "id": "B",
-     "text": "A device whose main job is forwarding traffic between other devices"
+     "text": "A device whose main job is forwarding traffic between other devices, such as a switch"
     },
     {
      "explanation": "Incorrect. A WLC is network infrastructure, not an endpoint.",
      "id": "C",
-     "text": "The controller that manages all access points"
+     "text": "The controller that manages access points and pushes their configuration"
     },
     {
      "explanation": "Incorrect. Firewalls are intermediary security devices.",
@@ -4333,14 +4333,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The switch port carries a data VLAN and a voice VLAN, and the phone separates the two.",
+     "explanation": "Correct. The port carries tagged voice VLAN traffic from the phone and untagged data VLAN traffic from the PC.",
      "id": "A",
-     "text": "The phone's internal switch sends voice in the voice VLAN and passes PC data in the access (data) VLAN"
+     "text": "The phone's internal switch tags voice in the voice VLAN and passes PC data in the access VLAN"
     },
     {
-     "explanation": "Incorrect. The phone and PC each have their own address, usually in different subnets.",
+     "explanation": "Incorrect. The phone and the PC each have their own IP address; the phone does not translate addresses.",
      "id": "B",
-     "text": "Both devices must share the same IP address"
+     "text": "Both devices must share the same IP address, and the phone performs NAT for the PC"
     },
     {
      "explanation": "Incorrect. The phone receives PoE; it does not supply power to the PC.",
@@ -4348,9 +4348,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The PC is powered by the phone using PoE"
     },
     {
-     "explanation": "Incorrect. The phone bridges; routing is done by the gateway.",
+     "explanation": "Incorrect. The phone switches frames at Layer 2; routing happens on a router or Layer 3 switch.",
      "id": "D",
-     "text": "The phone routes traffic between the voice and data subnets"
+     "text": "The phone routes traffic between the voice and data subnets, acting as the PC's default gateway"
     }
    ],
    "difficulty": "medium",
@@ -4381,9 +4381,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The subnet mask should be 255.255.0.0"
     },
     {
-     "explanation": "Incorrect. Hosts never ARP for remote hosts.",
+     "explanation": "Incorrect. Hosts ARP only for the gateway when sending off-subnet; static ARP entries for remote hosts are not used.",
      "id": "C",
-     "text": "The laptop needs a static ARP entry for each remote host"
+     "text": "The laptop needs a static ARP entry for each remote host before it can reach other subnets"
     },
     {
      "explanation": "Incorrect. Even pings by IP address to remote subnets would fail here, which points at the gateway.",
@@ -4602,9 +4602,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The DHCP server assigned a public address"
     },
     {
-     "explanation": "Incorrect. Without a gateway and with a link-local address it can reach only the local link.",
+     "explanation": "Incorrect. 169.254.0.0/16 is link-local and not routable, and with no gateway the laptop cannot reach the Internet.",
      "id": "C",
-     "text": "The laptop is correctly configured for Internet access"
+     "text": "The laptop is correctly configured and is using a reserved private range for Internet access"
     },
     {
      "explanation": "Incorrect. 169.254.x.x is an IPv4 address.",
@@ -4669,9 +4669,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Mismatched masks make PC-B treat PC-A as remote, and with no gateway PC-B cannot send anything to it, including echo replies.",
+     "explanation": "Correct. PC-B's /25 covers only .128-.255, so it would send traffic for .10 to a gateway, and none is configured; PC-A's replies are never answered.",
      "id": "A",
-     "text": "PC-B considers 192.168.10.10 outside its /25 subnet (192.168.10.128/25) and sends traffic to its gateway"
+     "text": "PC-B treats 192.168.10.10 as off-subnet (outside 192.168.10.128/25) and has no gateway to send to"
     },
     {
      "explanation": "Incorrect. PC-A's /24 correctly includes PC-B, so PC-A sends directly; the failure is on PC-B's side.",
@@ -4679,9 +4679,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "PC-A's mask is too long"
     },
     {
-     "explanation": "Incorrect. Switches do not look at IP masks.",
+     "explanation": "Incorrect. Switches forward by MAC address and ignore IP subnet masks.",
      "id": "C",
-     "text": "The switch filters the frames because the masks differ"
+     "text": "The switch drops the frames because hosts with different subnet masks cannot share one VLAN's MAC table"
     },
     {
      "explanation": "Incorrect. The fix is a consistent subnet mask, not host routes.",
@@ -4708,14 +4708,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Segmentation controls which traffic can reach servers and contains broadcasts.",
+     "explanation": "Correct. Separate VLANs and subnets reduce broadcast traffic and let a router or firewall enforce policy between them.",
      "id": "A",
-     "text": "To limit broadcast domains and apply security policy between user devices and servers"
+     "text": "To limit broadcast domains and apply security policy between users and servers"
     },
     {
-     "explanation": "Incorrect. Wireless endpoints commonly use IPv4 and IPv6.",
+     "explanation": "Incorrect. Addressing method does not require separate subnets; both could use either method in one subnet.",
      "id": "B",
-     "text": "Because wireless endpoints cannot use IPv4"
+     "text": "Because wireless endpoints can use only DHCP, while servers need static addressing"
     },
     {
      "explanation": "Incorrect. Servers typically connect over Ethernet.",
@@ -4723,9 +4723,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Because servers do not support Ethernet"
     },
     {
-     "explanation": "Incorrect. Separate subnets require traffic to pass through a gateway.",
+     "explanation": "Incorrect. Separate subnets make endpoints use the gateway to reach servers, not bypass it.",
      "id": "D",
-     "text": "To allow endpoints to bypass the default gateway"
+     "text": "To let wireless endpoints bypass the default gateway when they reach servers"
     }
    ],
    "difficulty": "medium",
@@ -4780,9 +4780,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Resolving hostnames such as server1.example.com to IP addresses"
     },
     {
-     "explanation": "Incorrect. That is ARP's job.",
+     "explanation": "Incorrect. That is the job of ARP (or IPv6 neighbor discovery), not DNS.",
      "id": "B",
-     "text": "Learning the MAC address of its default gateway"
+     "text": "Learning the MAC address of its default gateway before sending off-subnet traffic"
     },
     {
      "explanation": "Incorrect. That is DHCP's job.",
@@ -4814,9 +4814,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. MAB authenticates devices without supplicants by their MAC address and applies policy.",
+     "explanation": "Correct. MAB authenticates devices that cannot run a supplicant by their MAC address, and the policy server can assign a restricted VLAN.",
      "id": "A",
-     "text": "MAC Authentication Bypass (MAB) against a policy server, placing the pumps in a restricted VLAN"
+     "text": "MAB against a policy server that places the pumps in a restricted VLAN"
     },
     {
      "explanation": "Incorrect. This removes access control entirely.",
@@ -4824,14 +4824,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disable authentication on all ports"
     },
     {
-     "explanation": "Incorrect. Public addressing increases exposure and does not control port access.",
+     "explanation": "Incorrect. Addressing and a core firewall do not control which switch ports the pumps may use.",
      "id": "C",
-     "text": "Assign each pump a public IP address"
+     "text": "Assign each pump a static public IP address and filter by address on the core firewall"
     },
     {
-     "explanation": "Incorrect. Authenticator is the switch's role, and the pumps cannot run 802.1X at all.",
+     "explanation": "Incorrect. The switch is the authenticator; the pumps cannot run 802.1X at all.",
      "id": "D",
-     "text": "Configure the pumps as 802.1X authenticators"
+     "text": "Configure each pump as an 802.1X authenticator so the switch can trust its MAC address"
     }
    ],
    "difficulty": "hard",
@@ -4852,14 +4852,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Network devices cannot see everything that happens on a host, so endpoint protection adds a layer of defense.",
+     "explanation": "Correct. Phishing, malware and removable media reach endpoints directly, so anti-malware and other host protection complement network controls.",
      "id": "A",
-     "text": "Endpoints are a common attack entry point, so they need host protection such as anti-malware in addition to network security"
+     "text": "Endpoints are a common attack entry point, so they need host protection as well as network security"
     },
     {
-     "explanation": "Incorrect. Threats arrive through email, removable media, encrypted traffic and mobile users that bypass the perimeter.",
+     "explanation": "Incorrect. Threats arrive through email, web, removable media and inside traffic that a perimeter firewall cannot fully stop.",
      "id": "B",
-     "text": "A perimeter firewall makes endpoint protection unnecessary"
+     "text": "A perimeter firewall inspects all traffic entering the network, which makes host-based endpoint protection unnecessary"
     },
     {
      "explanation": "Incorrect. Address assignment method has no bearing on malware risk.",
@@ -4895,9 +4895,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The DNS server address is the subnet's broadcast address, so name resolution fails"
     },
     {
-     "explanation": "Incorrect. Pinging the remote web server by IP works, so the gateway is fine.",
+     "explanation": "Incorrect. Pinging the remote web server by IP works, so the gateway is working.",
      "id": "B",
-     "text": "The default gateway is wrong"
+     "text": "The default gateway is wrong, so packets for remote destinations never leave the subnet"
     },
     {
      "explanation": "Incorrect. Local and remote IP connectivity work with the configured mask.",
@@ -4935,9 +4935,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It provides a service or resources that clients request"
     },
     {
-     "explanation": "Incorrect. That is a router's role.",
+     "explanation": "Incorrect. Forwarding packets between subnets is a router's role, not a server's.",
      "id": "B",
-     "text": "It forwards packets between subnets"
+     "text": "It forwards packets between subnets on behalf of the clients"
     },
     {
      "explanation": "Incorrect. Clients normally initiate; servers listen on well-known ports.",
@@ -5064,9 +5064,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A static ARP entry for the DHCP server"
     },
     {
-     "explanation": "Incorrect. The gateway must be a router address in the client subnet.",
+     "explanation": "Incorrect. The gateway must be the local router interface; DHCP broadcasts still would not reach the server.",
      "id": "C",
-     "text": "The DHCP server's address as the default gateway"
+     "text": "The DHCP server's address configured as each VLAN's default gateway"
     },
     {
      "explanation": "Incorrect. Routers do not forward broadcasts by default.",
@@ -5098,9 +5098,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Clients, DNS records and firewall rules must reference a stable address"
     },
     {
-     "explanation": "Incorrect. Servers can use DHCP; stable addressing is a design choice.",
+     "explanation": "Incorrect. Server operating systems can run DHCP clients; static addressing is chosen for stability.",
      "id": "B",
-     "text": "Servers cannot run DHCP clients"
+     "text": "Servers cannot run a DHCP client, so they must be configured manually"
     },
     {
      "explanation": "Incorrect. Addressing method does not change server performance.",
@@ -5108,9 +5108,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Static addresses make servers faster"
     },
     {
-     "explanation": "Incorrect. Every IPv4 address needs a mask.",
+     "explanation": "Incorrect. A static configuration still needs a mask and, for off-subnet traffic, a gateway.",
      "id": "D",
-     "text": "Static addresses do not need a subnet mask"
+     "text": "Static addresses do not need a subnet mask or default gateway configured"
     }
    ],
    "difficulty": "medium",
@@ -5198,14 +5198,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. This exposes only the web tier and tightly restricts access to the database.",
+     "explanation": "Correct. The Internet reaches only the web server, and the firewall permits just the web-to-database flow to the inside.",
      "id": "A",
-     "text": "Web server in a DMZ; database server on an internal segment reachable only from the web server on the database port"
+     "text": "Web server in the DMZ; database inside, reachable only from the web server on the database port"
     },
     {
-     "explanation": "Incorrect. This exposes the database unnecessarily.",
+     "explanation": "Incorrect. This exposes the database server and every port to the Internet.",
      "id": "B",
-     "text": "Both servers in the DMZ with all ports open"
+     "text": "Both servers in the DMZ, with the firewall permitting all ports to the DMZ from the Internet"
     },
     {
      "explanation": "Incorrect. Internet access to the web server would then require holes into the user network.",
@@ -5213,9 +5213,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Both servers on the user VLAN"
     },
     {
-     "explanation": "Incorrect. That reverses the exposure the design requires.",
+     "explanation": "Incorrect. This exposes the database and lets Internet traffic into the inside network, the reverse of what is required.",
      "id": "D",
-     "text": "Database in the DMZ and web server inside"
+     "text": "Database server in the DMZ and web server on the inside, with a static NAT entry for the web server"
     }
    ],
    "difficulty": "hard",
@@ -5275,14 +5275,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Accurate time is essential for troubleshooting, security logging and certificate checks.",
+     "explanation": "Correct. Consistent time is needed to correlate events across devices, and certificate validity checks depend on the current date and time.",
      "id": "A",
-     "text": "So that log and debug timestamps can be correlated across devices and certificates validate correctly"
+     "text": "So log and debug timestamps correlate across devices and certificates validate correctly"
     },
     {
-     "explanation": "Incorrect. Routing protocol timers do not depend on synchronized wall-clock time.",
+     "explanation": "Incorrect. Routing protocol timers are intervals each router measures locally; they do not depend on synchronized clocks.",
      "id": "B",
-     "text": "So that routing protocols converge faster"
+     "text": "So that OSPF and EIGRP can converge faster by aligning their hello and dead timers across routers"
     },
     {
      "explanation": "Incorrect. Leases expire according to their duration regardless of NTP.",
@@ -5290,9 +5290,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "So that DHCP leases never expire"
     },
     {
-     "explanation": "Incorrect. Forwarding speed is unrelated to clock accuracy.",
+     "explanation": "Incorrect. MAC aging is a local timer and does not affect forwarding speed or need synchronized clocks.",
      "id": "D",
-     "text": "So that the switch can forward frames faster"
+     "text": "So that switches can age out MAC address table entries at the same moment"
     }
    ],
    "difficulty": "medium",
@@ -5461,14 +5461,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A load balancer with a virtual IP and health checks"
     },
     {
-     "explanation": "Incorrect. DHCP scopes assign client addresses; they do not distribute application traffic.",
+     "explanation": "Incorrect. DHCP assigns client addresses; it does not distribute application traffic or check server health.",
      "id": "B",
-     "text": "A DHCP server with three scopes"
+     "text": "A DHCP server with three scopes that rotate clients between servers"
     },
     {
-     "explanation": "Incorrect. Hosts use one default gateway, and gateways do not choose application servers.",
+     "explanation": "Incorrect. Gateways are routers, and clients would still need one application address.",
      "id": "C",
-     "text": "Three default gateways on each client"
+     "text": "Three default gateways on each client, one pointing at each server"
     },
     {
      "explanation": "Incorrect. Port security restricts MAC addresses; it does not balance load.",
@@ -5664,14 +5664,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. PoE removes the need for a separate power supply at the device.",
+     "explanation": "Correct. PoE lets one cable supply both data and power to devices such as phones, APs and cameras.",
      "id": "A",
-     "text": "Electrical power delivered to a device over the same twisted-pair cable that carries Ethernet data"
+     "text": "Electrical power delivered over the same twisted-pair cable that carries Ethernet data"
     },
     {
-     "explanation": "Incorrect. PoE runs over copper twisted pair and does not change data rates.",
+     "explanation": "Incorrect. PoE powers the attached device; it does not change the 100-meter copper distance limit.",
      "id": "B",
-     "text": "Higher data rates on long fiber links"
+     "text": "Additional signal power that lets copper Ethernet runs extend well beyond the 100-meter limit"
     },
     {
      "explanation": "Incorrect. PoE is wired power delivery.",
@@ -5679,9 +5679,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Wireless power to clients"
     },
     {
-     "explanation": "Incorrect. PoE has nothing to do with encryption.",
+     "explanation": "Incorrect. PoE delivers power; it provides no encryption.",
      "id": "D",
-     "text": "Encryption of Ethernet frames"
+     "text": "Encryption of Ethernet frames between the switch and the powered device"
     }
    ],
    "difficulty": "easy",
@@ -5974,14 +5974,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The AP receives less than it needs and limits functionality, or the PoE upgrade must be addressed.",
+     "explanation": "Correct. Many APs fall back to a limited mode when the PSE cannot supply their full requirement.",
      "id": "A",
-     "text": "The AP may boot in a reduced-power mode with some radios or features disabled, because 802.3at offers at most 30 W"
+     "text": "The AP may run in a reduced-power mode with radios or features disabled, since 802.3at offers at most 30 W"
     },
     {
-     "explanation": "Incorrect. An 802.3at PSE cannot exceed its 30 W per-port limit.",
+     "explanation": "Incorrect. LLDP power negotiation works only within the PSE's capability; an 802.3at port cannot supply more than 30 W.",
      "id": "B",
-     "text": "The switch will deliver 40 W anyway"
+     "text": "The switch will deliver the full 40 W anyway, because LLDP lets the AP request more than 802.3at allows"
     },
     {
      "explanation": "Incorrect. Clients cannot power APs.",
@@ -5989,9 +5989,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The AP will draw power from wireless clients"
     },
     {
-     "explanation": "Incorrect. 802.3bt requires hardware support, including four-pair delivery.",
+     "explanation": "Incorrect. 802.3bt requires PSE hardware that supports it; software cannot add it to an 802.3at port.",
      "id": "D",
-     "text": "The switch will convert the port to 802.3bt via software"
+     "text": "The switch will negotiate 802.3bt through a software update to the port and deliver the full 40 W"
     }
    ],
    "difficulty": "hard",
@@ -6017,14 +6017,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "802.3bt can use all four pairs; 802.3af/at use two pairs"
     },
     {
-     "explanation": "Incorrect. Power needs a circuit across at least two pairs.",
+     "explanation": "Incorrect. 802.3af/at use two pairs and 802.3bt can use all four.",
      "id": "B",
-     "text": "All PoE standards use only one pair"
+     "text": "All PoE standards use one pair, with the data signal carried on the remaining pairs"
     },
     {
-     "explanation": "Incorrect. This reverses the standards.",
+     "explanation": "Incorrect. This is reversed: 802.3af/at use two pairs, and 802.3bt can use four.",
      "id": "C",
-     "text": "802.3bt uses two pairs; 802.3af uses four pairs"
+     "text": "802.3bt uses two pairs, while 802.3af/at need all four pairs"
     },
     {
      "explanation": "Incorrect. Power is carried on the twisted pairs.",
@@ -6088,9 +6088,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Classification tells the PSE how much power to reserve.",
+     "explanation": "Correct. Classification tells the PSE how much power the PD may draw so it can budget accordingly.",
      "id": "A",
-     "text": "To let the PSE learn the PD's power class so it can allocate an appropriate amount from its budget"
+     "text": "So the PSE learns the PD's power class and allocates a matching amount from its budget"
     },
     {
      "explanation": "Incorrect. VLANs are assigned by switch configuration or protocols like CDP/LLDP-MED.",
@@ -6098,9 +6098,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "To assign the PD to a VLAN"
     },
     {
-     "explanation": "Incorrect. Duplex is negotiated by Ethernet autonegotiation.",
+     "explanation": "Incorrect. Speed and duplex are negotiated by Ethernet autonegotiation, which is unrelated to PoE classification.",
      "id": "C",
-     "text": "To negotiate duplex"
+     "text": "To negotiate speed and duplex so the PD's Ethernet link is established before full power is applied"
     },
     {
      "explanation": "Incorrect. Power is not encrypted.",
@@ -6307,14 +6307,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Priority and power redundancy determine who keeps power during shortages.",
+     "explanation": "Correct. Redundant supplies preserve budget, and port priorities decide which devices lose power first when the budget shrinks.",
      "id": "A",
-     "text": "Configure PoE port priorities and redundant power supplies so critical devices keep power when the budget shrinks"
+     "text": "Configure PoE port priorities and redundant power supplies so critical devices stay powered"
     },
     {
-     "explanation": "Incorrect. CDP does not control which ports lose power.",
+     "explanation": "Incorrect. Disabling these protocols removes useful power negotiation and does nothing to protect critical devices.",
      "id": "B",
-     "text": "Disable CDP on all ports"
+     "text": "Disable CDP and LLDP on all ports so that PDs cannot request additional power during a failure"
     },
     {
      "explanation": "Incorrect. Port mode does not affect PoE allocation.",
@@ -6500,14 +6500,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. DHCP is enabled, but the address is from 169.254.0.0/16 and there is no gateway, which is the APIPA fallback.",
+     "explanation": "Correct. DHCP is enabled, and the 169.254.x.x autoconfiguration address with no gateway shows that DHCP failed.",
      "id": "A",
-     "text": "The PC did not receive a reply from a DHCP server and assigned itself an APIPA address."
+     "text": "The PC got no reply from a DHCP server and assigned itself an APIPA address."
     },
     {
-     "explanation": "Incorrect. DHCP is enabled, so no static address is configured; a duplicate would show a different status.",
+     "explanation": "Incorrect. DHCP is enabled, and the 169.254.x.x address is autoconfigured, not static.",
      "id": "B",
-     "text": "The PC has a duplicate static IPv4 address."
+     "text": "The PC has a duplicate static IPv4 address that conflicts with another host on the LAN."
     },
     {
      "explanation": "Incorrect. DNS cannot be the root cause when the host does not even have a usable address or gateway.",
@@ -6585,9 +6585,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The default gateway 192.168.10.65 is outside the server's subnet 192.168.10.0/26."
     },
     {
-     "explanation": "Incorrect. .63 is the correct broadcast for 192.168.10.0/26.",
+     "explanation": "Incorrect. For 192.168.10.0/26, 192.168.10.63 is the correct broadcast address, and the broadcast address does not affect routing.",
      "id": "B",
-     "text": "The broadcast address should be 192.168.10.255."
+     "text": "The broadcast address should be 192.168.10.255, so off-subnet packets are misdirected."
     },
     {
      "explanation": "Incorrect. The flags show UP and LOWER_UP.",
@@ -6775,19 +6775,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Because every interface has an fe80::/64, the zone index disambiguates them.",
+     "explanation": "Correct. Link-local addresses can repeat on every link, so Windows appends the interface index as a zone ID.",
      "id": "A",
-     "text": "The zone (interface) index that identifies which interface the link-local address belongs to"
+     "text": "The zone (interface) index identifying which interface the link-local address belongs to"
     },
     {
-     "explanation": "Incorrect. Prefix lengths are written with a slash, for example /64.",
+     "explanation": "Incorrect. The prefix length is written after a slash; %12 is the zone index.",
      "id": "B",
-     "text": "The prefix length of the address"
+     "text": "The prefix length of the address, written after % instead of / for link-local addresses"
     },
     {
-     "explanation": "Incorrect. Addresses carry no hop counts.",
+     "explanation": "Incorrect. Hop counts are not part of an address; %12 is the zone (interface) index.",
      "id": "C",
-     "text": "The number of hops to the default gateway"
+     "text": "The number of router hops between the host and the default gateway that advertised this prefix"
     },
     {
      "explanation": "Incorrect. Lease information is shown on separate lines.",
@@ -6814,14 +6814,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Temporary addresses (RFC 8981) change regularly so a host cannot be tracked by a stable interface ID.",
+     "explanation": "Correct. Temporary (privacy) addresses change over time so outbound traffic is harder to track to one device.",
      "id": "A",
-     "text": "It is a randomised, short-lived address used as the source for outgoing connections to improve privacy."
+     "text": "It is a randomised, short-lived source address for outgoing connections, used for privacy."
     },
     {
-     "explanation": "Incorrect. Tentative addresses are a different state; temporary addresses are fully usable.",
+     "explanation": "Incorrect. Tentative is a DAD state; a temporary address is a separate, randomised privacy address.",
      "id": "B",
-     "text": "It is a tentative address that has not finished Duplicate Address Detection."
+     "text": "It is a tentative address that has not yet finished Duplicate Address Detection on the link."
     },
     {
      "explanation": "Incorrect. The gateway appears under 'Default Gateway', usually as a link-local address.",
@@ -6898,14 +6898,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The DNS server addresses configured on the PC and whether those servers are reachable"
     },
     {
-     "explanation": "Incorrect. The mask is reported correct and IP reachability works.",
+     "explanation": "Incorrect. ipconfig shows a correct mask, and the PC already reaches remote addresses.",
      "id": "B",
-     "text": "The subnet mask, because a wrong mask always blocks name resolution"
+     "text": "The subnet mask, because an incorrect mask stops DNS replies from reaching the PC"
     },
     {
-     "explanation": "Incorrect. A remote address was pinged successfully, so the gateway works.",
+     "explanation": "Incorrect. The PC already pings a remote address, so the gateway works; the DNS servers themselves need checking.",
      "id": "C",
-     "text": "The default gateway, because remote addresses are unreachable"
+     "text": "The default gateway, because remote addresses such as the DNS server may be unreachable"
     },
     {
      "explanation": "Incorrect. Layer 2 is clearly working if remote pings succeed.",
@@ -7115,9 +7115,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. 'dynamic' with lifetimes shows an autoconfigured address, and 'proto ra' shows the default route came from an RA.",
+     "explanation": "Correct. The global address is 'dynamic' and the default route is 'proto ra' via the router's link-local address fe80::1.",
      "id": "A",
-     "text": "The host learned its global prefix and default router from a Router Advertisement, and the router's link-local address is the gateway."
+     "text": "The host learned its global prefix and default router from a Router Advertisement; fe80::1 is the gateway."
     },
     {
      "explanation": "Incorrect. Static addresses show valid_lft forever and no 'dynamic' flag.",
@@ -7125,9 +7125,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The global address was configured statically."
     },
     {
-     "explanation": "Incorrect. Link-local next hops are normal for IPv6 default routes.",
+     "explanation": "Incorrect. Link-local next hops are normal in IPv6; the router is on the same link as the host.",
      "id": "C",
-     "text": "The default gateway is unreachable because it is a link-local address."
+     "text": "The default gateway is unreachable, because a link-local address cannot be used as a next hop off the link."
     },
     {
      "explanation": "Incorrect. The fe80:: address with 'scope link' is the link-local address.",
@@ -7273,12 +7273,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The signals spread into each other's frequency range.",
      "id": "A",
-     "text": "Their centre frequencies are only 10 MHz apart while each signal is about 20 - 22 MHz wide."
+     "text": "Their centres are 10 MHz apart, but each signal is about 20 - 22 MHz wide."
     },
     {
-     "explanation": "Incorrect. Modulation is not what makes channels overlap.",
+     "explanation": "Incorrect. Modulation is chosen per client and data rate, not per channel number, and is not what makes channels overlap.",
      "id": "B",
-     "text": "They use different modulation techniques."
+     "text": "Channel 3 uses DSSS while channel 1 uses OFDM, and the two modulations collide."
     },
     {
      "explanation": "Incorrect. No 2.4 GHz Wi-Fi channel is reserved for Bluetooth.",
@@ -7415,12 +7415,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. 5 GHz has around two dozen 20 MHz channels depending on the regulatory domain.",
      "id": "A",
-     "text": "It offers many more nonoverlapping channels, so neighbouring APs rarely need to share one."
+     "text": "It has many more nonoverlapping channels, so neighbouring APs rarely share one."
     },
     {
      "explanation": "Incorrect. Higher frequencies generally attenuate more, so 5 GHz has shorter range.",
      "id": "B",
-     "text": "Its signals travel farther through walls."
+     "text": "Its signals pass through walls with less attenuation, so fewer APs and channels are needed."
     },
     {
      "explanation": "Incorrect. Planning is still required, especially with wide channels.",
@@ -7494,9 +7494,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is roughly halved, because each 40 MHz channel bonds two 20 MHz channels."
     },
     {
-     "explanation": "Incorrect. Wider channels consume more spectrum, leaving fewer channels.",
+     "explanation": "Incorrect. Wider channels consume more spectrum, leaving fewer channels; a bonded channel serves a single cell.",
      "id": "B",
-     "text": "It doubles, because wider channels can be split."
+     "text": "It doubles, because each 40 MHz channel can be split into two independent cells."
     },
     {
      "explanation": "Incorrect. The total spectrum is fixed, so wider channels mean fewer of them.",
@@ -7529,12 +7529,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. With only about 83 MHz of spectrum, bonding wipes out the three-channel reuse pattern.",
      "id": "A",
-     "text": "A 40 MHz channel consumes most of the band, leaving no room for a second nonoverlapping 40 MHz channel and overlapping the 1/6/11 plan."
+     "text": "A 40 MHz channel takes about half the band, leaving no room for a second one or for the 1/6/11 plan."
     },
     {
      "explanation": "Incorrect. 802.11n permits 40 MHz in 2.4 GHz; it is just impractical.",
      "id": "B",
-     "text": "802.11 does not allow channel bonding in 2.4 GHz."
+     "text": "802.11 permits channel bonding only in the 5 GHz and 6 GHz bands, so 2.4 GHz radios reject a 40 MHz setting."
     },
     {
      "explanation": "Incorrect. Channel width has nothing to do with the SSID.",
@@ -7544,7 +7544,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Many 802.11n/ax clients support 40 MHz in 2.4 GHz.",
      "id": "D",
-     "text": "2.4 GHz clients cannot decode 40 MHz frames under any circumstances."
+     "text": "2.4 GHz clients cannot decode 40 MHz frames, so 802.11n and 802.11ax stations would fail to associate."
     }
    ],
    "difficulty": "hard",
@@ -7567,12 +7567,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. 802.11 devices defer to any transmission they hear on their channel, so the two cells share airtime.",
      "id": "A",
-     "text": "Co-channel interference (contention): devices on both APs share the same channel and must take turns"
+     "text": "Co-channel interference: both cells share one channel's airtime and take turns"
     },
     {
-     "explanation": "Incorrect. Adjacent-channel interference occurs between partially overlapping channels such as 6 and 8.",
+     "explanation": "Incorrect. Adjacent-channel interference occurs between partially overlapping channels such as 6 and 8; two APs on the same channel cause co-channel contention.",
      "id": "B",
-     "text": "Adjacent-channel interference"
+     "text": "Adjacent-channel interference, as both APs' 22 MHz signals spill into channels 5 and 7"
     },
     {
      "explanation": "Incorrect. The SSID does not separate RF transmissions.",
@@ -7764,12 +7764,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Overlapping signals corrupt each other's frames without triggering normal CSMA/CA deferral, causing retries.",
      "id": "A",
-     "text": "Channel 4 partially overlaps channels 1 and 6 (adjacent-channel interference); move AP-B to channel 6."
+     "text": "Channel 4 overlaps channels 1 and 6 (adjacent-channel interference); move AP-B to channel 6."
     },
     {
-     "explanation": "Incorrect. Channels 1 and 11 do not overlap.",
+     "explanation": "Incorrect. Channels 1 and 11 are 50 MHz apart and do not overlap; the problem is AP-B on channel 4.",
      "id": "B",
-     "text": "AP-C on channel 11 interferes with AP-A."
+     "text": "AP-C on channel 11 overlaps AP-A on channel 1; move AP-C to channel 6 to restore separation."
     },
     {
      "explanation": "Incorrect. Using the same channel creates co-channel contention.",
@@ -7944,12 +7944,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The Service Set Identifier is the human-readable WLAN name clients select.",
      "id": "A",
-     "text": "The network name that identifies a wireless LAN to clients"
+     "text": "The network name that identifies a WLAN to clients"
     },
     {
-     "explanation": "Incorrect. That is the BSSID.",
+     "explanation": "Incorrect. The radio's MAC address for a WLAN is the BSSID.",
      "id": "B",
-     "text": "The MAC address of the AP radio"
+     "text": "The MAC address of the AP radio that sends the beacons"
     },
     {
      "explanation": "Incorrect. Keys are separate from the SSID.",
@@ -8023,9 +8023,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The MAC address of a specific AP radio serving a specific WLAN (BSS)"
     },
     {
-     "explanation": "Incorrect. That is the SSID.",
+     "explanation": "Incorrect. That is the SSID, which many BSSIDs can share.",
      "id": "B",
-     "text": "The name of the WLAN shared by many APs"
+     "text": "The WLAN name that many APs advertise across one extended service set (ESS)"
     },
     {
      "explanation": "Incorrect. VLAN mapping is configured on the AP or controller and is not the BSSID.",
@@ -8058,12 +8058,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The SSID is exposed whenever a client connects, so hiding it provides no real protection.",
      "id": "A",
-     "text": "Clients still send the SSID in probe requests and association frames, so it can be captured easily."
+     "text": "Clients still send the SSID in probe requests and association frames, so it is easily captured."
     },
     {
-     "explanation": "Incorrect. Hiding the SSID does not encrypt anything.",
+     "explanation": "Incorrect. Hiding the SSID does not encrypt anything; it only leaves the SSID field empty in beacons.",
      "id": "B",
-     "text": "Hidden SSIDs are automatically encrypted, which slows down clients."
+     "text": "Hidden SSIDs are encrypted in beacons by default, which slows client discovery and delays association."
     },
     {
      "explanation": "Incorrect. Hidden SSIDs can use any security method.",
@@ -8139,7 +8139,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. They are on the same radio and channel; separation is by BSSID.",
      "id": "B",
-     "text": "All three SSIDs share one BSSID and are separated only by channel."
+     "text": "All three SSIDs share one BSSID and are separated by the channel each WLAN uses."
     },
     {
      "explanation": "Incorrect. VLAN tags are used on the wired side, not in 802.11 frames to clients.",
@@ -8238,7 +8238,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Management overhead grows with every SSID on every radio.",
      "id": "A",
-     "text": "Each SSID sends its own beacons at low data rates, so many SSIDs consume significant airtime and reduce capacity."
+     "text": "Each SSID sends its own low-rate beacons, so many SSIDs consume airtime and reduce capacity."
     },
     {
      "explanation": "Incorrect. APs commonly support many SSIDs.",
@@ -8253,7 +8253,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. One radio can serve multiple SSIDs using virtual BSSIDs.",
      "id": "D",
-     "text": "Each SSID requires a separate physical AP radio."
+     "text": "Each SSID requires a separate physical radio, so eight SSIDs would need eight radios in every AP."
     }
    ],
    "difficulty": "hard",
@@ -8276,12 +8276,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The WLC uses the profile name for management and the SSID for over-the-air advertisement.",
      "id": "A",
-     "text": "The profile name is an internal identifier on the controller, while the SSID is what clients see; they may differ."
+     "text": "The profile name is an internal controller label; the SSID is what clients see, and they can differ."
     },
     {
-     "explanation": "Incorrect. Clients see the SSID only.",
+     "explanation": "Incorrect. It is the other way round: clients see the SSID only, and the profile name is internal to the controller.",
      "id": "B",
-     "text": "The profile name is broadcast to clients instead of the SSID."
+     "text": "The profile name is what clients see in beacons, while the SSID is an internal label used only by the WLC."
     },
     {
      "explanation": "Incorrect. Every WLAN needs an SSID.",
@@ -8380,7 +8380,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. SSID-to-VLAN mapping plus filtering keeps guest traffic logically separated.",
      "id": "A",
-     "text": "Map each SSID to a different VLAN or interface, apply separate security policies, and filter guest traffic so it reaches only the internet."
+     "text": "Map each SSID to its own VLAN with separate security policies, and filter guest traffic to internet-only."
     },
     {
      "explanation": "Incorrect. The SSID name alone does not separate traffic once it reaches the wired network.",
@@ -8395,7 +8395,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. One radio works on one channel, and channels do not provide security isolation.",
      "id": "D",
-     "text": "Put both SSIDs on different channels of the same radio."
+     "text": "Put the two SSIDs on different channels of the same radio so their traffic never shares airtime or a VLAN."
     }
    ],
    "difficulty": "hard",
@@ -8495,12 +8495,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Clients store a profile per SSID and security type; a mismatch makes the client fail to connect or treat it as a different network.",
      "id": "A",
-     "text": "Clients cannot roam seamlessly, because the same SSID must have consistent security settings to be treated as one network."
+     "text": "Clients cannot roam seamlessly, because one SSID needs consistent security to act as one network."
     },
     {
-     "explanation": "Incorrect. Matching names alone are not enough for an ESS; security must match too.",
+     "explanation": "Incorrect. Matching names alone are not enough for an ESS; security must match too, and clients do not switch authentication methods mid-roam.",
      "id": "B",
-     "text": "Roaming works normally because the SSID is identical."
+     "text": "Roaming works normally, because clients match networks by SSID name and renegotiate security per AP."
     },
     {
      "explanation": "Incorrect. APs do not change their configuration to match neighbours.",
@@ -8717,9 +8717,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is shorter, because wavelength is inversely proportional to frequency."
     },
     {
-     "explanation": "Incorrect. The relationship is inverse.",
+     "explanation": "Incorrect. The relationship is inverse: wavelength = speed of light / frequency.",
      "id": "B",
-     "text": "It is longer, because higher frequencies have longer waves."
+     "text": "It is longer, because wavelength grows in proportion to the frequency of the carrier."
     },
     {
      "explanation": "Incorrect. Different frequencies have different wavelengths.",
@@ -8752,7 +8752,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. 5 GHz attenuates more, which shortens its effective range.",
      "id": "A",
-     "text": "Higher-frequency signals suffer more free-space loss and are absorbed more by building materials."
+     "text": "Higher frequencies suffer more free-space loss and more absorption by building materials."
     },
     {
      "explanation": "Incorrect. The number of channels does not determine signal strength.",
@@ -8767,7 +8767,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. They pass through walls, but with more loss.",
      "id": "D",
-     "text": "5 GHz signals cannot pass through walls at all."
+     "text": "5 GHz signals cannot pass through walls and reach clients only by reflecting around them."
     }
    ],
    "difficulty": "medium",
@@ -8869,9 +8869,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "AP1's signal is stronger, because -67 dBm is closer to zero than -80 dBm."
     },
     {
-     "explanation": "Incorrect. The values are negative, so -80 dBm is weaker.",
+     "explanation": "Incorrect. The values are negative dBm, so -80 dBm is weaker than -67 dBm.",
      "id": "B",
-     "text": "AP2's signal is stronger, because 80 is larger than 67."
+     "text": "AP2's signal is stronger, because -80 dBm represents a larger absolute power value."
     },
     {
      "explanation": "Incorrect. They differ by 13 dB, which is a large difference.",
@@ -9169,9 +9169,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. 'i' stands for isotropic.",
+     "explanation": "Correct. 'i' stands for isotropic: an ideal antenna that radiates equally in all directions.",
      "id": "A",
-     "text": "Gain relative to a theoretical isotropic antenna that radiates equally in all directions"
+     "text": "Gain relative to a theoretical isotropic radiator"
     },
     {
      "explanation": "Incorrect. That is dBm.",
@@ -9179,9 +9179,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Power relative to 1 milliwatt"
     },
     {
-     "explanation": "Incorrect. That is dBd.",
+     "explanation": "Incorrect. Gain relative to a dipole is dBd (0 dBd = 2.15 dBi).",
      "id": "C",
-     "text": "Gain relative to a dipole antenna"
+     "text": "Gain relative to a standard half-wave dipole antenna"
     },
     {
      "explanation": "Incorrect. dBi measures gain, not interference.",
@@ -9209,12 +9209,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Directional antennas focus energy in one direction, extending coverage along the corridor.",
      "id": "A",
-     "text": "A directional antenna (for example a patch or Yagi) aimed down the corridor"
+     "text": "A directional antenna, such as a patch or Yagi, aimed down the corridor"
     },
     {
      "explanation": "Incorrect. Omni antennas spread energy in all horizontal directions, wasting much of it on walls behind the AP.",
      "id": "B",
-     "text": "An omnidirectional antenna"
+     "text": "An omnidirectional antenna, which spreads its energy evenly in all horizontal directions"
     },
     {
      "explanation": "Incorrect. A radio needs an antenna to transmit effectively.",
@@ -9250,9 +9250,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The SNR is only about 10 dB, so the client must use low data rates and suffers errors."
     },
     {
-     "explanation": "Incorrect. -60 dBm is a normal, healthy signal level.",
+     "explanation": "Incorrect. -60 dBm is a normal, healthy signal level; receiver saturation happens only very close to a transmitter.",
      "id": "B",
-     "text": "The RSSI is too strong and saturates the client."
+     "text": "The -60 dBm RSSI is too strong, so the client receiver saturates and its frames need retries."
     },
     {
      "explanation": "Incorrect. SSID visibility does not affect throughput once connected.",
@@ -9356,7 +9356,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Radio waves travel at about the speed of light.",
      "id": "B",
-     "text": "The signal travels 2.4 km per second."
+     "text": "The signal propagates through free space at 2.4 km per second."
     },
     {
      "explanation": "Incorrect. Frequency is not the data rate.",
@@ -9397,9 +9397,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The range doubles."
     },
     {
-     "explanation": "Incorrect. Width is independent of the band.",
+     "explanation": "Incorrect. Width is independent of the band, and 40 MHz is permitted in 2.4 GHz too.",
      "id": "C",
-     "text": "The frequency band changes from 2.4 GHz to 5 GHz."
+     "text": "The radio moves from the 2.4 GHz band to 5 GHz, where 40 MHz is allowed."
     },
     {
      "explanation": "Incorrect. A wider channel actually collects more noise.",
@@ -9470,7 +9470,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Speed is not the main issue; WEP is cryptographically broken.",
      "id": "B",
-     "text": "It is too slow for 802.11ax data rates, but otherwise secure."
+     "text": "It is too slow for 802.11ax data rates, though its RC4 encryption is still secure."
     },
     {
      "explanation": "Incorrect. WEP uses static shared keys, not RADIUS.",
@@ -9506,9 +9506,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Simultaneous Authentication of Equals (SAE)"
     },
     {
-     "explanation": "Incorrect. EAP-TLS is an 802.1X method used with Enterprise mode.",
+     "explanation": "Incorrect. EAP-TLS is an 802.1X method used with Enterprise mode, not the Personal key exchange.",
      "id": "B",
-     "text": "EAP-TLS"
+     "text": "EAP-TLS with per-device certificates and a RADIUS server"
     },
     {
      "explanation": "Incorrect. TKIP is an obsolete encryption protocol, not a key exchange.",
@@ -9545,9 +9545,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "WPA2/WPA3-Enterprise with 802.1X and a RADIUS server"
     },
     {
-     "explanation": "Incorrect. A shared passphrase must be changed on every device when someone leaves.",
+     "explanation": "Incorrect. A shared passphrase must still be changed on every device when someone leaves, and it does not identify individual users.",
      "id": "B",
-     "text": "WPA2-Personal with a long passphrase"
+     "text": "WPA2-Personal with a long passphrase rotated every quarter"
     },
     {
      "explanation": "Incorrect. This provides neither encryption nor individual authentication.",
@@ -9634,9 +9634,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "TKIP"
     },
     {
-     "explanation": "Incorrect. MAC filtering does not protect management frames.",
+     "explanation": "Incorrect. MAC filtering does not protect management frames, and MAC addresses are easily spoofed.",
      "id": "D",
-     "text": "MAC filtering"
+     "text": "MAC address filtering on the WLAN controller"
     }
    ],
    "difficulty": "medium",
@@ -9669,7 +9669,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. WEP is broken, and a shared key gives no protection between users.",
      "id": "C",
-     "text": "WEP with a key printed on the wall"
+     "text": "WEP with one shared key printed on a sign beside the till for customers"
     },
     {
      "explanation": "Incorrect. A captive portal controls access but does not encrypt the air interface.",
@@ -9736,12 +9736,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The handshake confirms the PMK without sending it and creates keys for unicast and group traffic.",
      "id": "A",
-     "text": "To prove both sides hold the PMK and derive fresh session keys (PTK) and deliver the group key (GTK)"
+     "text": "To confirm both sides hold the PMK, derive fresh unicast keys (PTK) and deliver the group key (GTK)"
     },
     {
-     "explanation": "Incorrect. The passphrase is never sent over the air.",
+     "explanation": "Incorrect. The passphrase is never sent over the air, encrypted or not; both sides derive the PMK from it independently.",
      "id": "B",
-     "text": "To send the passphrase in clear text to the AP"
+     "text": "To send the passphrase to the AP in encrypted form so the AP can verify it and derive the session keys"
     },
     {
      "explanation": "Incorrect. Channel and rates are known from beacons and association.",
@@ -9820,9 +9820,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The SSID will be hidden automatically."
     },
     {
-     "explanation": "Incorrect. WPA2 never falls back to WEP.",
+     "explanation": "Incorrect. WPA2 never falls back to WEP, whatever the passphrase length.",
      "id": "C",
-     "text": "The WLAN falls back to WEP."
+     "text": "The WLAN falls back to WEP encryption for clients whose passphrase is shorter than 20 characters."
     },
     {
      "explanation": "Incorrect. Roaming is unaffected by passphrase length.",
@@ -9887,14 +9887,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Transition mode supports both while legacy devices are upgraded or replaced.",
+     "explanation": "Correct. Transition (WPA2/WPA3 mixed) mode supports both while legacy devices are upgraded or replaced.",
      "id": "A",
-     "text": "Enable WPA3 transition mode (WPA2/WPA3 mixed) so legacy clients use WPA2-PSK and capable clients use SAE."
+     "text": "Enable WPA3 transition mode so legacy clients use WPA2-PSK and capable clients use SAE."
     },
     {
      "explanation": "Incorrect. WEP is insecure and many new devices no longer support it.",
      "id": "B",
-     "text": "Change to WEP so every device can connect."
+     "text": "Change the WLAN to WEP so that every device, old and new, can connect with a single key."
     },
     {
      "explanation": "Incorrect. This removes all protection.",
@@ -10176,7 +10176,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The hypervisor abstracts the hardware and allocates it to isolated VMs.",
      "id": "A",
-     "text": "It creates and runs virtual machines, sharing the physical CPU, memory, storage and network among them."
+     "text": "It creates and runs VMs, sharing the host's CPU, memory, storage and network among them."
     },
     {
      "explanation": "Incorrect. That is the job of a router or Layer 3 switch.",
@@ -10186,7 +10186,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Each VM still runs its own guest operating system.",
      "id": "C",
-     "text": "It replaces the need for an operating system inside each VM."
+     "text": "It replaces the guest operating system, so each VM runs applications directly on the hypervisor kernel."
     },
     {
      "explanation": "Incorrect. Encryption is provided by protocols such as IPsec, not by the hypervisor's core role.",
@@ -10214,7 +10214,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This is the defining difference between bare-metal and hosted hypervisors.",
      "id": "A",
-     "text": "Type 1 runs directly on the hardware (bare metal); Type 2 runs as an application on top of a host operating system."
+     "text": "Type 1 runs directly on the hardware; Type 2 runs as an application on a host operating system."
     },
     {
      "explanation": "Incorrect. Both types run virtual machines.",
@@ -10222,9 +10222,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Type 1 runs containers; Type 2 runs virtual machines."
     },
     {
-     "explanation": "Incorrect. It is generally the other way around.",
+     "explanation": "Incorrect. It is generally the other way around: bare-metal Type 1 hypervisors dominate data centres.",
      "id": "C",
-     "text": "Type 1 is used only on laptops; Type 2 only in data centres."
+     "text": "Type 1 is aimed at laptops and desktop testing, while Type 2 is aimed at production data-centre servers."
     },
     {
      "explanation": "Incorrect. A Type 2 hypervisor depends on a host OS.",
@@ -10291,7 +10291,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Sharing the kernel makes containers lighter and faster to start.",
      "id": "A",
-     "text": "Containers share the host operating system kernel, while each VM runs its own complete guest operating system."
+     "text": "Containers share the host OS kernel, while each VM runs its own complete guest operating system."
     },
     {
      "explanation": "Incorrect. Containers run on a container runtime on a host OS, with or without a hypervisor underneath.",
@@ -10306,7 +10306,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Containers get virtual network interfaces and connect through virtual bridges or overlays.",
      "id": "D",
-     "text": "Containers cannot have network connectivity."
+     "text": "Containers have no network stack of their own and must borrow the host's physical NIC exclusively."
     }
    ],
    "difficulty": "medium",
@@ -10357,12 +10357,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The vSwitch forwards frames between VMs and uplinks to the physical network, often with VLAN tagging.",
      "id": "A",
-     "text": "Through a virtual switch in the hypervisor that connects the VMs' virtual NICs to the host's physical NICs"
+     "text": "Through a hypervisor virtual switch that links VM virtual NICs to the host's physical NICs"
     },
     {
-     "explanation": "Incorrect. Many VMs share physical NICs through the virtual switch.",
+     "explanation": "Incorrect. Many VMs share physical NICs through the virtual switch; passthrough is a special case, not the usual design.",
      "id": "B",
-     "text": "Each VM must have its own dedicated physical NIC."
+     "text": "Each VM must be given its own dedicated physical NIC, passed through to it from the host's hardware."
     },
     {
      "explanation": "Incorrect. Guest OSs normally act as hosts, not routers.",
@@ -10395,12 +10395,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Each VRF acts like a virtual router with its own routes.",
      "id": "A",
-     "text": "A separate routing table and set of interfaces, isolated from other VRFs on the same router"
+     "text": "A separate routing table and set of interfaces, isolated from other VRFs on the router"
     },
     {
-     "explanation": "Incorrect. A VRF is a routing table partition, not a VM.",
+     "explanation": "Incorrect. A VRF is a routing table partition within one IOS instance, not a VM.",
      "id": "B",
-     "text": "A virtual machine running on the router"
+     "text": "A virtual machine on the router that runs its own copy of IOS with dedicated interfaces"
     },
     {
      "explanation": "Incorrect. VLANs separate Layer 2 broadcast domains; VRFs separate Layer 3 routing.",
@@ -10502,7 +10502,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. IOS clears the addresses because they belonged to the global routing table.",
      "id": "A",
-     "text": "Assigning an interface to a VRF removes its existing IP address; the address must be configured again after the vrf forwarding command."
+     "text": "Moving an interface into a VRF removes its IP address, which must be reconfigured after the command."
     },
     {
      "explanation": "Incorrect. Even with the IPv4 address family enabled, the existing address is removed when the interface moves into the VRF.",
@@ -10515,9 +10515,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The interface was shut down automatically."
     },
     {
-     "explanation": "Incorrect. Overlap with the global table is allowed for VRF interfaces.",
+     "explanation": "Incorrect. Overlap with the global table is allowed for VRF interfaces; that is a main reason to use VRFs.",
      "id": "D",
-     "text": "10.0.0.0/24 is already used in the global table."
+     "text": "10.0.0.0/24 is already in the global table, and IOS rejects overlapping subnets between the global table and a VRF."
     }
    ],
    "difficulty": "hard",
@@ -10591,9 +10591,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The /24 mask is not allowed in a VRF."
     },
     {
-     "explanation": "Incorrect. The neighbour can be any IP device; only R1 needs to use the right table.",
+     "explanation": "Incorrect. VRF names are locally significant; the neighbour can be any IP device, and only R1 needs to use the right table.",
      "id": "D",
-     "text": "The neighbour must also be a router with VRFs."
+     "text": "The neighbour must also be a router with VRF CUST-A configured, or it will drop the echo."
     }
    ],
    "difficulty": "hard",
@@ -10626,7 +10626,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. A route distinguisher is needed for MPLS VPN/BGP, not for VRF-Lite operation on one router.",
      "id": "C",
-     "text": "The VRFs cannot work because no route distinguisher is set."
+     "text": "The VRFs cannot forward traffic because no route distinguisher is configured under either VRF definition."
     },
     {
      "explanation": "Incorrect. The Protocols column shows ipv4.",
@@ -10708,7 +10708,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Many containers can be started from the same image.",
      "id": "A",
-     "text": "An image is a read-only template containing the application and its dependencies; a container is a running instance created from it."
+     "text": "An image is a read-only template of the app and its dependencies; a container is a running instance of it."
     },
     {
      "explanation": "Incorrect. One is a template, the other a running instance.",
@@ -10716,9 +10716,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "They are the same thing."
     },
     {
-     "explanation": "Incorrect. Container images do not include their own kernel.",
+     "explanation": "Incorrect. Container images do not include their own kernel; containers use the host kernel.",
      "id": "C",
-     "text": "An image is a virtual machine disk with a full guest OS kernel."
+     "text": "An image is a full virtual-machine disk that includes its own guest kernel, and a container is that disk booted."
     },
     {
      "explanation": "Incorrect. Containers are run by a container runtime, not by being a hypervisor.",
@@ -10746,7 +10746,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The shared kernel is the main isolation boundary difference.",
      "id": "A",
-     "text": "Each VM has its own kernel separated by the hypervisor, while containers share the host kernel, so a kernel flaw can affect all containers."
+     "text": "Each VM runs its own kernel behind the hypervisor; containers share the host kernel, so a kernel flaw can affect them all."
     },
     {
      "explanation": "Incorrect. Containers are isolated with namespaces and control groups, just less strongly than VMs.",
@@ -10759,9 +10759,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "VMs cannot communicate over the network."
     },
     {
-     "explanation": "Incorrect. Containers can and should run with restricted privileges.",
+     "explanation": "Incorrect. Containers can and should run with restricted privileges; root is not a requirement.",
      "id": "D",
-     "text": "Containers always run as the root user of the host."
+     "text": "Containers always run as the root user of the host, so any compromised container gains full administrative control of the host."
     }
    ],
    "difficulty": "hard",
@@ -10832,7 +10832,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. VLANs separate Layer 2, but the router's global table would still see overlapping routes.",
      "id": "C",
-     "text": "One VLAN per customer with all interfaces in the global routing table"
+     "text": "One VLAN per customer, with all customer interfaces left in the router's global routing table"
     },
     {
      "explanation": "Incorrect. Default routes do not separate routing tables.",
@@ -10912,9 +10912,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It provides VRFs on routers."
     },
     {
-     "explanation": "Incorrect. Kubernetes uses a container runtime on each node.",
+     "explanation": "Incorrect. Kubernetes uses a container runtime on each node to run containers.",
      "id": "D",
-     "text": "It replaces the container runtime with virtual machines."
+     "text": "It replaces each node's container runtime with lightweight virtual machines managed by a hypervisor."
     }
    ],
    "difficulty": "medium",
@@ -11056,7 +11056,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. A new source on a different port updates the entry without waiting for aging (and link-down on Gi1/0/5 already flushed it).",
      "id": "B",
-     "text": "Only after the 300-second aging timer expires"
+     "text": "Only after the 300-second aging timer for the old Gi1/0/5 entry expires"
     },
     {
      "explanation": "Incorrect. Learning is automatic.",
@@ -11120,9 +11120,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It never ages out and stays in the table until removed from the configuration."
     },
     {
-     "explanation": "Incorrect. Only dynamic entries age.",
+     "explanation": "Incorrect. Only dynamic entries age and are refreshed by traffic; static entries do not age.",
      "id": "B",
-     "text": "It ages out after 300 seconds like dynamic entries."
+     "text": "It ages out after 300 seconds unless the host keeps sending frames to refresh it."
     },
     {
      "explanation": "Incorrect. The entry is tied to VLAN 10.",
@@ -11155,7 +11155,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Without an entry the switch has no specific port to use.",
      "id": "A",
-     "text": "The switch floods it as an unknown unicast within the VLAN, and relearns the printer's location when the printer replies."
+     "text": "The switch floods it as unknown unicast in the VLAN and relearns the printer's port when it replies."
     },
     {
      "explanation": "Incorrect. Switches flood unknown unicast frames instead of dropping them.",
@@ -11170,7 +11170,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Once aged out, the old port information is gone.",
      "id": "D",
-     "text": "The switch forwards it to the port where the printer was last seen."
+     "text": "The switch forwards it to the port where the printer was last seen, because the old port stays cached."
     }
    ],
    "difficulty": "hard",
@@ -11274,7 +11274,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Entries in different VLANs do not overwrite each other.",
      "id": "B",
-     "text": "As one entry for whichever VLAN was learned last"
+     "text": "As one entry, tagged with whichever of the two VLANs was learned most recently"
     },
     {
      "explanation": "Incorrect. Using the same MAC in different VLANs is allowed.",
@@ -11361,7 +11361,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The timer depends on traffic from the source.",
      "id": "D",
-     "text": "Every 300 seconds regardless of traffic"
+     "text": "Every 300 seconds on a fixed cycle, regardless of the traffic the host sends"
     }
    ],
    "difficulty": "hard",
@@ -11412,12 +11412,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Short aging lets the switch relearn paths that changed with the topology.",
      "id": "A",
-     "text": "The aging time is temporarily reduced to the forward delay (15 seconds by default) so stale entries are removed quickly."
+     "text": "Aging is cut to the forward delay (15 seconds by default) so stale entries are removed quickly."
     },
     {
      "explanation": "Incorrect. Aging is shortened, not disabled.",
      "id": "B",
-     "text": "Aging is disabled until the topology is stable."
+     "text": "Aging is suspended until the new topology is stable, so existing entries are kept rather than relearned."
     },
     {
      "explanation": "Incorrect. Static entries are not affected.",
@@ -11448,14 +11448,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The switch keeps relearning the MAC on alternating ports.",
+     "explanation": "Correct. The switch keeps relearning the MAC on alternating ports, typical of a loop or a misconfigured redundant link.",
      "id": "A",
-     "text": "Frames from the same source MAC keep arriving on two ports, which often indicates a Layer 2 loop or a misconfigured redundant link."
+     "text": "Frames from one source MAC keep arriving on two ports, which often points to a Layer 2 loop."
     },
     {
      "explanation": "Incorrect. Aging removes entries; it does not move them between ports.",
      "id": "B",
-     "text": "The host's MAC address is aging out too quickly."
+     "text": "The host's MAC entry is aging out too quickly, so the switch relearns it on a different port each time."
     },
     {
      "explanation": "Incorrect. A full table produces different symptoms, not flapping messages.",
@@ -11489,7 +11489,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A value of 0 turns aging off.",
      "id": "A",
-     "text": "It disables aging, so dynamic entries are kept until the port goes down or the table is cleared."
+     "text": "It disables aging, so dynamic entries stay until the port goes down or the table is cleared."
     },
     {
      "explanation": "Incorrect. 0 disables aging rather than aging instantly.",
@@ -11670,12 +11670,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The switch finds the port associated with that MAC in that VLAN.",
      "id": "A",
-     "text": "The destination MAC address and the frame's VLAN, looked up in the MAC address table"
+     "text": "The destination MAC address and the frame's VLAN, looked up in the MAC table"
     },
     {
      "explanation": "Incorrect. Layer 2 switches forward based on MAC addresses, not IP addresses.",
      "id": "B",
-     "text": "The destination IP address"
+     "text": "The destination IP address, looked up in the switch's ARP cache and routing table"
     },
     {
      "explanation": "Incorrect. The source MAC is used for learning, not forwarding.",
@@ -11747,7 +11747,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Sending it back out Gi1/0/24 is unnecessary; the destination has already seen it on that segment.",
      "id": "A",
-     "text": "It filters (discards) the frame, because the destination is reachable through the port the frame arrived on."
+     "text": "It filters (discards) the frame, because the destination is on the port it arrived on."
     },
     {
      "explanation": "Incorrect. Switches never forward a frame out its ingress port.",
@@ -11755,9 +11755,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It forwards the frame back out Gi1/0/24."
     },
     {
-     "explanation": "Incorrect. The destination is known, so there is no flooding.",
+     "explanation": "Incorrect. The destination is known, so there is no flooding; a known destination on the ingress port is filtered.",
      "id": "C",
-     "text": "It floods the frame to all VLAN 10 ports."
+     "text": "It floods the frame to all VLAN 10 ports except Gi1/0/24, because the entry points back to the ingress port."
     },
     {
      "explanation": "Incorrect. The destination is not on those ports.",
@@ -11786,12 +11786,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Store-and-forward verifies integrity before forwarding.",
      "id": "A",
-     "text": "It receives the entire frame and checks the FCS, discarding the frame if it is corrupted."
+     "text": "It receives the whole frame and checks the FCS, discarding the frame if it is corrupted."
     },
     {
-     "explanation": "Incorrect. That describes cut-through switching.",
+     "explanation": "Incorrect. Forwarding after reading the destination MAC describes cut-through switching.",
      "id": "B",
-     "text": "It forwards as soon as it has read the destination MAC address."
+     "text": "It forwards as soon as it has read the destination MAC address, then checks the FCS afterwards."
     },
     {
      "explanation": "Incorrect. That describes fragment-free switching.",
@@ -11862,7 +11862,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The error is only detected later, by the next store-and-forward device or the receiver.",
      "id": "A",
-     "text": "Frames with FCS errors may be forwarded, because forwarding starts before the FCS has been received."
+     "text": "Frames with FCS errors may be forwarded, because forwarding starts before the FCS arrives."
     },
     {
      "explanation": "Incorrect. Cut-through has lower latency.",
@@ -11870,9 +11870,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It has higher latency."
     },
     {
-     "explanation": "Incorrect. All switching methods can flood broadcasts.",
+     "explanation": "Incorrect. All switching methods can flood broadcasts, and cut-through does not wait for the FCS.",
      "id": "C",
-     "text": "It cannot forward broadcast frames."
+     "text": "It cannot begin forwarding broadcast frames until the whole frame and its FCS have been received."
     },
     {
      "explanation": "Incorrect. Learning works the same way.",
@@ -11900,7 +11900,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. 64 bytes is the minimum valid Ethernet frame size.",
      "id": "A",
-     "text": "Most collision fragments (runts) are shorter than 64 bytes, so waiting filters them out with little extra latency."
+     "text": "Most collision fragments (runts) are under 64 bytes, so waiting filters them with little latency."
     },
     {
      "explanation": "Incorrect. The IP header begins right after the Ethernet header.",
@@ -11910,7 +11910,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The FCS is at the end of the frame.",
      "id": "C",
-     "text": "The FCS is located in the first 64 bytes."
+     "text": "The FCS is located within the first 64 bytes, so the switch can validate the frame before forwarding."
     },
     {
      "explanation": "Incorrect. The 802.1Q tag follows the source MAC address.",
@@ -12007,9 +12007,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It treats the destination as unknown in VLAN 10 and floods the frame to VLAN 10 ports only."
     },
     {
-     "explanation": "Incorrect. A Layer 2 switch never forwards frames between VLANs.",
+     "explanation": "Incorrect. A Layer 2 switch never forwards frames between VLANs; lookups use VLAN plus MAC.",
      "id": "B",
-     "text": "It forwards the frame to host B's port in VLAN 20."
+     "text": "It forwards the frame to host B's port in VLAN 20, because host B's MAC is already in the table."
     },
     {
      "explanation": "Incorrect. Switches flood unknown unicast; ICMP is a Layer 3 function.",
@@ -12162,7 +12162,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Store-and-forward does not forward frames with a bad FCS.",
      "id": "B",
-     "text": "The frame is forwarded and the receiver requests a retransmission."
+     "text": "The frame is forwarded, and the receiving host detects the error and requests a retransmission."
     },
     {
      "explanation": "Incorrect. Ethernet has no error correction.",
@@ -12337,12 +12337,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. CRC errors mean damaged frames arrive; store-and-forward discards them, and upper layers retransmit, slowing transfers.",
      "id": "A",
-     "text": "Corrupted frames are being dropped at the switch; check the cable, connectors and duplex/speed settings on the link."
+     "text": "Corrupted frames are dropped at the switch; check cabling, connectors and the speed/duplex settings."
     },
     {
      "explanation": "Incorrect. Frames with bad FCS are discarded, causing retransmissions.",
      "id": "B",
-     "text": "The frames are forwarded normally; CRC errors are only cosmetic."
+     "text": "The frames are forwarded normally, because CRC counters are cosmetic statistics that do not affect delivery."
     },
     {
      "explanation": "Incorrect. A full table causes flooding, not CRC errors.",
@@ -12413,12 +12413,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Broadcasts are flooded throughout the VLAN's broadcast domain.",
      "id": "A",
-     "text": "It floods the frame out all ports in VLAN 10 except the port it arrived on, including trunks carrying VLAN 10."
+     "text": "It floods it out all VLAN 10 ports except the ingress port, including trunks that carry VLAN 10."
     },
     {
      "explanation": "Incorrect. Flooding is limited to ports in the same VLAN.",
      "id": "B",
-     "text": "It floods the frame out every port on the switch, regardless of VLAN."
+     "text": "It floods it out every port on the switch, including access ports in other VLANs, so all hosts hear it."
     },
     {
      "explanation": "Incorrect. Switches do not know about gateways at Layer 2.",
@@ -12451,7 +12451,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The switch floods it because it does not know which port leads to the destination.",
      "id": "A",
-     "text": "A frame with a unicast destination MAC that is not in the switch's MAC table for that VLAN"
+     "text": "A frame whose unicast destination MAC is not in the MAC table for that VLAN"
     },
     {
      "explanation": "Incorrect. That is a corrupted frame.",
@@ -12466,7 +12466,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. An unknown source is simply learned; flooding depends on the destination.",
      "id": "D",
-     "text": "A frame whose source MAC is not in the table"
+     "text": "A frame whose source MAC address has not yet been learned in the MAC table"
     }
    ],
    "difficulty": "easy",
@@ -12571,7 +12571,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Knowing the members requires IGMP snooping or static configuration.",
      "id": "B",
-     "text": "It forwards the frame only to group members."
+     "text": "It forwards the frame only to ports where group members are attached."
     },
     {
      "explanation": "Incorrect. Multicast frames are not dropped by default.",
@@ -12605,12 +12605,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Once the table is full, unknown unicast flooding exposes traffic to every port in the VLAN.",
      "id": "A",
-     "text": "The MAC table fills up, new legitimate addresses cannot be learned, and frames to them are flooded, letting the attacker capture traffic."
+     "text": "The table fills, so new legitimate MACs are not learned and frames to them flood to the attacker's port."
     },
     {
-     "explanation": "Incorrect. Without protection features the switch keeps running and floods.",
+     "explanation": "Incorrect. Without protection features such as port security, the switch keeps running and floods.",
      "id": "B",
-     "text": "The switch shuts down all ports automatically."
+     "text": "The switch detects the excess source addresses and err-disables every port in the VLAN to protect the table."
     },
     {
      "explanation": "Incorrect. That is not a possible behaviour.",
@@ -12643,7 +12643,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Ethernet frames have no TTL, so flooded frames circulate until the loop is broken.",
      "id": "A",
-     "text": "The broadcast is flooded around the loop indefinitely and multiplies, creating a broadcast storm."
+     "text": "The broadcast loops between the switches indefinitely and multiplies into a broadcast storm."
     },
     {
      "explanation": "Incorrect. Ethernet headers have no TTL field.",
@@ -12658,7 +12658,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Broadcasts are flooded out all ports in the VLAN, including uplinks.",
      "id": "D",
-     "text": "Nothing happens because broadcasts are never sent on inter-switch links."
+     "text": "Nothing happens, because switches do not flood broadcasts out of links that connect to other switches."
     }
    ],
    "difficulty": "hard",
@@ -12727,9 +12727,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Both frames are flooded."
     },
     {
-     "explanation": "Incorrect. A broadcast cannot be forwarded to one port, and the reply has a known destination.",
+     "explanation": "Incorrect. A Layer 2 switch does not read the ARP target IP, a broadcast cannot be forwarded to one port, and the reply has a known destination.",
      "id": "C",
-     "text": "The request is forwarded to PC2 only; the reply is flooded."
+     "text": "The request is forwarded to PC2 only, because the switch reads the target IP; the reply is flooded."
     },
     {
      "explanation": "Incorrect. Normal ARP exchanges succeed.",
@@ -12833,7 +12833,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Switches flood rather than drop unknown unicast frames.",
      "id": "C",
-     "text": "It drops the frame because the destination is unknown."
+     "text": "It drops the frame because the destination MAC is not in the table for VLAN 10."
     },
     {
      "explanation": "Incorrect. Flooding is limited to VLAN 10.",
@@ -12860,14 +12860,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The mismatch makes every frame to the server an unknown unicast until the server sends through that switch.",
+     "explanation": "Correct. The router keeps sending to a MAC the switch no longer knows, so every frame to the server is an unknown unicast until the server sends through that switch.",
      "id": "A",
-     "text": "The router's ARP timeout (4 hours by default) is much longer than the switch's MAC aging time (5 minutes), so the router keeps sending to a MAC the switch no longer knows."
+     "text": "The router's ARP timeout (4 hours by default) far exceeds the switch's MAC aging time (5 minutes)."
     },
     {
      "explanation": "Incorrect. The symptom is unknown unicast, not broadcast.",
      "id": "B",
-     "text": "The server is sending broadcasts continuously."
+     "text": "The server is sending broadcasts continuously, so every switch floods its frames to all ports in the VLAN."
     },
     {
      "explanation": "Incorrect. A blocked server port would stop traffic, not cause flooding.",
@@ -13043,12 +13043,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Flooding uses only ports that carry the frame's VLAN.",
      "id": "A",
-     "text": "Only to other VLAN 20 ports on SW1; it is not sent on the trunk because VLAN 20 is not allowed there."
+     "text": "Only to other VLAN 20 ports on SW1; the trunk does not carry it, as VLAN 20 is not allowed there."
     },
     {
      "explanation": "Incorrect. The trunk does not carry VLAN 20, so SW2 never receives it.",
      "id": "B",
-     "text": "To all VLAN 20 ports on SW1 and SW2."
+     "text": "To all VLAN 20 ports on SW1 and SW2, because broadcasts cross trunks regardless of the allowed list."
     },
     {
      "explanation": "Incorrect. VLAN boundaries and the allowed list restrict flooding.",
@@ -13119,7 +13119,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Flooding stops as hosts transmit and the table fills.",
      "id": "A",
-     "text": "The dynamic MAC table is empty after a reload, so unicast frames are flooded until destinations are relearned."
+     "text": "The MAC table is empty after a reload, so unicast frames are flooded until hosts are relearned."
     },
     {
      "explanation": "Incorrect. Saving the configuration does not affect forwarding.",
@@ -13132,9 +13132,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "STP floods all traffic during convergence."
     },
     {
-     "explanation": "Incorrect. Switches do not convert frames.",
+     "explanation": "Incorrect. Switches do not convert frames, and they do not rebuild hosts' ARP tables.",
      "id": "D",
-     "text": "The switch converts unicast into broadcast to rebuild ARP tables."
+     "text": "The switch converts unicast frames into broadcasts while it rebuilds the ARP tables of attached hosts."
     }
    ],
    "difficulty": "medium",
@@ -13170,9 +13170,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "show ip route"
     },
     {
-     "explanation": "Incorrect. This lists directly connected Cisco devices.",
+     "explanation": "Incorrect. This lists directly connected Cisco devices and their details, not the switching table.",
      "id": "D",
-     "text": "show cdp neighbors"
+     "text": "show cdp neighbors detail"
     }
    ],
    "difficulty": "easy",
@@ -13243,7 +13243,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. CPU entries are system addresses the switch processes itself, such as the address used by CDP/VTP/DTP frames.",
      "id": "C",
-     "text": "The CPU entry is a host connected to the switch's console port."
+     "text": "The CPU entry represents a management host attached through the switch's console port"
     },
     {
      "explanation": "Incorrect. A port can have many MAC addresses, for example an uplink to another switch.",
@@ -13275,9 +13275,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "show mac address-table address 0011.2233.4455"
     },
     {
-     "explanation": "Incorrect. It lists port status but not MAC addresses.",
+     "explanation": "Incorrect. 'show interfaces status' lists port status, VLAN and speed, not MAC addresses, so the filter matches nothing.",
      "id": "B",
-     "text": "show interfaces status"
+     "text": "show interfaces status | include 0011.2233.4455"
     },
     {
      "explanation": "Incorrect. It lists VLANs and their ports, not MAC addresses.",
@@ -13310,12 +13310,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A MAC learned on an uplink is located somewhere beyond that uplink.",
      "id": "A",
-     "text": "The device is not directly connected to SW2; it is reachable via DSW1, so the search must continue there."
+     "text": "The device is not directly on SW2; it is reachable via DSW1, so the search continues there."
     },
     {
      "explanation": "Incorrect. Gi1/0/48 is a trunk to another switch, not a host port.",
      "id": "B",
-     "text": "The device is connected directly to Gi1/0/48 on SW2."
+     "text": "The device is directly connected to Gi1/0/48 on SW2, which also carries the trunk to DSW1."
     },
     {
      "explanation": "Incorrect. Many MACs can be learned on an uplink; it does not mean the MAC belongs to DSW1.",
@@ -13386,7 +13386,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Several source MACs on one access port mean multiple devices are reachable through it.",
      "id": "A",
-     "text": "Another switch or hub (for example a small unmanaged switch) with several hosts behind it"
+     "text": "Another switch or hub, such as a small unmanaged switch, with several hosts behind it"
     },
     {
      "explanation": "Incorrect. A single NIC normally sources frames from one MAC address.",
@@ -13401,7 +13401,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The entries are in VLAN 10, and a single router interface would normally show one MAC.",
      "id": "D",
-     "text": "A router interface in VLAN 20"
+     "text": "A router interface in VLAN 20 that sources frames from a separate MAC for each subinterface"
     }
    ],
    "difficulty": "hard",
@@ -13433,9 +13433,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "clear mac address-table dynamic"
     },
     {
-     "explanation": "Incorrect. Shutting the port flushes its entries but also takes the port out of service.",
+     "explanation": "Incorrect. Bouncing the port does flush its entries, but it also interrupts the attached devices; it is not the command that clears entries.",
      "id": "C",
-     "text": "shutdown (on GigabitEthernet1/0/5)"
+     "text": "shutdown followed by no shutdown on interface GigabitEthernet1/0/5"
     },
     {
      "explanation": "Incorrect. This syntax does not clear dynamic entries.",
@@ -13514,9 +13514,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "64 bits; the first 24 bits are the VLAN ID"
     },
     {
-     "explanation": "Incorrect. Port numbers are not part of the MAC address.",
+     "explanation": "Incorrect. Port numbers and VLANs are not part of the MAC address.",
      "id": "D",
-     "text": "48 bits; the first 24 bits are the switch port number"
+     "text": "48 bits; the first 24 bits encode the switch port and VLAN of the host"
     }
    ],
    "difficulty": "medium",
@@ -13567,12 +13567,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Entries appear only after the switch receives frames from the host.",
      "id": "A",
-     "text": "The PC has not sent any frames recently (for example its NIC is disabled in the OS or it has no IP configuration), so nothing was learned."
+     "text": "The PC has not sent any frames recently (for example its NIC is disabled in the OS), so nothing was learned."
     },
     {
      "explanation": "Incorrect. Access ports normally learn dynamic entries.",
      "id": "B",
-     "text": "The MAC table only contains static entries for access ports."
+     "text": "The MAC table holds only static entries for access ports, so a PC appears only after it is configured manually."
     },
     {
      "explanation": "Incorrect. Access ports learn MAC addresses too.",
@@ -13620,7 +13620,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The frame itself is unchanged; only flooding behaviour changes for unknown destinations.",
      "id": "D",
-     "text": "The frame is converted into a broadcast."
+     "text": "The frame is converted into a broadcast so that every host can learn the new source address."
     }
    ],
    "difficulty": "medium",
@@ -13684,9 +13684,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "show interfaces vlan 30"
     },
     {
-     "explanation": "Incorrect. It summarises how many entries exist rather than listing the VLAN 30 entries.",
+     "explanation": "Incorrect. It shows how many entries VLAN 30 has, not the entries themselves.",
      "id": "D",
-     "text": "show mac address-table count"
+     "text": "show mac address-table count vlan 30"
     }
    ],
    "difficulty": "medium",
@@ -13756,9 +13756,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The host's MAC address is invalid."
     },
     {
-     "explanation": "Incorrect. The entry exists, so the table accepted it.",
+     "explanation": "Incorrect. The entry exists, so the table accepted it; a switch does not move entries into another VLAN.",
      "id": "C",
-     "text": "The MAC table is full."
+     "text": "The MAC table is full, so the switch stored the new entry in the next VLAN with free space."
     },
     {
      "explanation": "Incorrect. Aging does not change the VLAN of an entry.",
@@ -13786,7 +13786,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Dynamic entries come from learning.",
      "id": "A",
-     "text": "The entry was learned automatically from a received frame's source address and is subject to aging."
+     "text": "The entry was learned from a received frame's source address and is subject to aging."
     },
     {
      "explanation": "Incorrect. Manual entries are STATIC.",
@@ -13796,7 +13796,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. CPU entries are shown as STATIC with the CPU port.",
      "id": "C",
-     "text": "The entry belongs to the switch CPU."
+     "text": "The entry belongs to the switch CPU and is refreshed by the control-plane protocols it runs."
     },
     {
      "explanation": "Incorrect. DHCP assigns IP addresses and does not populate the MAC table.",
@@ -13824,12 +13824,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Each VM vNIC has its own MAC learned in the VLAN it uses.",
      "id": "A",
-     "text": "Multiple dynamic entries on Gi1/0/10, one per active VM MAC in its VLAN, plus any host NIC addresses"
+     "text": "Multiple dynamic entries on Gi1/0/10, one per active VM MAC in its VLAN, plus the host NICs"
     },
     {
-     "explanation": "Incorrect. VMs send frames with their own virtual MAC addresses.",
+     "explanation": "Incorrect. VMs send frames with their own virtual MAC addresses, so each is learned separately.",
      "id": "B",
-     "text": "Exactly one entry, the physical NIC's MAC"
+     "text": "Exactly one entry, the host's physical NIC MAC, because VM traffic is bridged behind that address"
     },
     {
      "explanation": "Incorrect. Trunks learn MACs per VLAN.",
@@ -13862,12 +13862,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The table enables efficient, targeted forwarding.",
      "id": "A",
-     "text": "To forward unicast frames out only the port where the destination is located, instead of flooding them"
+     "text": "To forward unicast frames out only the destination's port instead of flooding them"
     },
     {
      "explanation": "Incorrect. That is a routing table.",
      "id": "B",
-     "text": "To store routes to remote networks"
+     "text": "To store routes to remote networks so the switch can pick the best next hop for frames"
     },
     {
      "explanation": "Incorrect. That is DNS.",
@@ -13969,9 +13969,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Two-tier: each access switch dual-homed to a pair of collapsed core switches"
     },
     {
-     "explanation": "Incorrect. A separate core adds cost that a single building rarely needs.",
+     "explanation": "Incorrect. A dedicated core adds cost and complexity that eight access switches in one building do not need.",
      "id": "B",
-     "text": "Three-tier with dedicated core, distribution and access layers"
+     "text": "Three-tier, with dedicated core, distribution and access layers in the single building"
     },
     {
      "explanation": "Incorrect. A chain creates many single points of failure and long paths.",
@@ -14041,9 +14041,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without a core, distribution pairs must be meshed together, which scales poorly.",
+     "explanation": "Correct. A full mesh of distribution pairs scales poorly; a dedicated core simplifies the interconnection.",
      "id": "A",
-     "text": "Interconnecting many distribution blocks without a core requires many links and becomes complex"
+     "text": "Without a core, interconnecting many distribution blocks needs many links and grows complex"
     },
     {
      "explanation": "Incorrect. VLANs are fully supported.",
@@ -14051,14 +14051,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Two-tier designs cannot use VLANs"
     },
     {
-     "explanation": "Incorrect. Access switches routinely uplink to Layer 3 switches.",
+     "explanation": "Incorrect. Access switches routinely uplink to Layer 3 distribution or collapsed core switches.",
      "id": "C",
-     "text": "Access switches cannot connect to Layer 3 switches"
+     "text": "Access switches cannot connect to Layer 3 switches, so each building needs its own router"
     },
     {
-     "explanation": "Incorrect. Dual-homing provides redundancy.",
+     "explanation": "Incorrect. Each distribution pair and its dual-homed links still provide redundancy; the issue is interconnection complexity.",
      "id": "D",
-     "text": "Two-tier designs cannot provide redundancy"
+     "text": "Two-tier designs cannot provide redundancy once distribution pairs are spread across buildings"
     }
    ],
    "difficulty": "medium",
@@ -14160,14 +14160,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Spanning Tree Protocol blocks one uplink per VLAN (unless the uplinks are bundled or routed)"
     },
     {
-     "explanation": "Incorrect. OSPF is a Layer 3 routing protocol and does not block Layer 2 ports.",
+     "explanation": "Incorrect. OSPF is a routing protocol; it does not block Layer 2 links.",
      "id": "B",
-     "text": "OSPF automatically blocks the second uplink"
+     "text": "OSPF on the collapsed core automatically shuts down the second uplink of each access switch"
     },
     {
-     "explanation": "Incorrect. Forwarding broadcasts on both links would cause a broadcast storm.",
+     "explanation": "Incorrect. Switches do not split traffic types across uplinks this way; without STP, broadcasts would loop.",
      "id": "C",
-     "text": "The access switch forwards only broadcasts on the second uplink"
+     "text": "The access switch forwards only broadcast frames on its second uplink and unicast frames on the first"
     },
     {
      "explanation": "Incorrect. Two Layer 2 paths between switches form a loop.",
@@ -14203,9 +14203,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Because one switch cannot route"
     },
     {
-     "explanation": "Incorrect. One switch carries many VLANs.",
+     "explanation": "Incorrect. One core switch can host SVIs for many VLANs; the pair exists for redundancy.",
      "id": "C",
-     "text": "Because each VLAN needs its own core switch"
+     "text": "Because each VLAN needs its own core switch for its default gateway"
     },
     {
      "explanation": "Incorrect. STP works with any number of switches.",
@@ -14231,9 +14231,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without VLAN 10 on the CS2 uplinks, the standby gateway is unreachable.",
+     "explanation": "Correct. Without VLAN 10 on those trunks, CS2 has no Layer 2 path to the users, so HSRP failover cannot help them.",
      "id": "A",
-     "text": "VLAN 10 is not allowed on the trunks from the access switches to CS2, so CS2 cannot take over the gateway for those users"
+     "text": "VLAN 10 is not allowed on the access trunks to CS2, so CS2 cannot take over the gateway"
     },
     {
      "explanation": "Incorrect. HSRP is commonly configured on SVIs of multilayer switches.",
@@ -14241,14 +14241,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "HSRP cannot run on Layer 3 switches"
     },
     {
-     "explanation": "Incorrect. Collapsed core pairs commonly run FHRPs.",
+     "explanation": "Incorrect. Collapsed core pairs commonly provide gateway redundancy with HSRP or VRRP.",
      "id": "C",
-     "text": "Two-tier designs cannot provide gateway redundancy"
+     "text": "Two-tier designs cannot provide gateway redundancy, so CS2 never takes over the virtual IP"
     },
     {
-     "explanation": "Incorrect. Hosts use the single HSRP virtual IP.",
+     "explanation": "Incorrect. HSRP provides one virtual gateway address; hosts need only that.",
      "id": "D",
-     "text": "The users need two default gateways configured"
+     "text": "The users need a second default gateway configured that points to CS2's real IP"
     }
    ],
    "difficulty": "hard",
@@ -14375,14 +14375,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. A modular design lets the two-tier block become a three-tier distribution block.",
+     "explanation": "Correct. Designing the first site as a distribution block lets a core be added later without redesigning it.",
      "id": "A",
-     "text": "Treat the collapsed core as the first distribution block and plan for a separate core that later interconnects all blocks"
+     "text": "Treat the collapsed core as the first distribution block and plan a separate core to join all blocks later"
     },
     {
-     "explanation": "Incorrect. This creates long uplinks and overloads a single aggregation point.",
+     "explanation": "Incorrect. That stretches one block across buildings and becomes harder to scale and troubleshoot.",
      "id": "B",
-     "text": "Connect future buildings' access switches directly to the existing collapsed core"
+     "text": "Connect each future building's access switches directly to the existing collapsed core pair in this building"
     },
     {
      "explanation": "Incorrect. This does not scale and complicates loop prevention.",
@@ -14456,9 +14456,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "VLAN 10 traffic uses the uplink to CS1, and the uplink to CS2 is blocked as a backup"
     },
     {
-     "explanation": "Incorrect. Gi1/0/50 is in blocking state for VLAN 10.",
+     "explanation": "Incorrect. Gi1/0/50 is in blocking state for VLAN 10, so only Gi1/0/49 forwards.",
      "id": "B",
-     "text": "Both uplinks forward VLAN 10 traffic simultaneously"
+     "text": "Both uplinks forward VLAN 10 traffic at the same time, load-sharing flows between CS1 and CS2"
     },
     {
      "explanation": "Incorrect. An alternate blocking port is healthy and ready to take over; a failed link would not appear in the list.",
@@ -14490,14 +14490,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The difference is whether a separate core layer exists.",
+     "explanation": "Correct. The dedicated core in three-tier designs scales interconnection of many distribution blocks.",
      "id": "A",
-     "text": "Two-tier merges core and distribution to save cost; three-tier adds a dedicated core to interconnect multiple distribution blocks"
+     "text": "Two-tier merges core and distribution to save cost; three-tier adds a core to join multiple distribution blocks"
     },
     {
-     "explanation": "Incorrect. Both designs include an access layer.",
+     "explanation": "Incorrect. Two-tier keeps the access layer and collapses only core and distribution.",
      "id": "B",
-     "text": "Two-tier has no access layer"
+     "text": "Two-tier has no access layer; end devices connect directly to the collapsed core switches in the wiring closet"
     },
     {
      "explanation": "Incorrect. Three-tier designs are typically highly redundant.",
@@ -14505,9 +14505,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Three-tier designs cannot provide redundancy"
     },
     {
-     "explanation": "Incorrect. Two-tier is a campus design; data centers typically use spine-leaf.",
+     "explanation": "Incorrect. Two-tier collapsed core designs are common in small and medium campuses.",
      "id": "D",
-     "text": "Two-tier designs are used only for data centers"
+     "text": "Two-tier designs are used only in data centers, while three-tier designs are the standard for campuses"
     }
    ],
    "difficulty": "medium",
@@ -14566,14 +14566,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The bundle is one logical link to one logical switch, so no Layer 2 loop exists.",
+     "explanation": "Correct. A multichassis EtherChannel is one logical link, so STP sees no loop and both members forward.",
      "id": "A",
-     "text": "Both uplinks forward traffic at the same time without STP blocking one of them"
+     "text": "Both uplinks forward traffic at once, with no STP blocking either one"
     },
     {
-     "explanation": "Incorrect. STP should stay enabled as a safeguard; it simply sees a single logical link.",
+     "explanation": "Incorrect. STP stays enabled as a safeguard; it simply treats the bundle as one link.",
      "id": "B",
-     "text": "STP must be disabled on all switches"
+     "text": "STP must be disabled on all switches before the EtherChannel bundle can form"
     },
     {
      "explanation": "Incorrect. VLANs are still used.",
@@ -14581,9 +14581,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Access switches no longer need VLANs"
     },
     {
-     "explanation": "Incorrect. Inter-VLAN routing is still required.",
+     "explanation": "Incorrect. Inter-VLAN routing is still required; the pair still provides SVIs for it.",
      "id": "D",
-     "text": "Routing between VLANs becomes unnecessary"
+     "text": "Routing between VLANs is no longer needed because the pair acts as one switch"
     }
    ],
    "difficulty": "hard",
@@ -14685,9 +14685,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Fast, highly available transport with minimal policy processing"
     },
     {
-     "explanation": "Incorrect. That is the access layer role.",
+     "explanation": "Incorrect. Connecting endpoints and supplying PoE is the access layer's role.",
      "id": "B",
-     "text": "Connecting end-user devices and supplying PoE"
+     "text": "Connecting end-user devices and supplying PoE to phones and access points"
     },
     {
      "explanation": "Incorrect. Heavy policy is applied at distribution and access, not in the core.",
@@ -14839,14 +14839,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. A core simplifies connectivity between many distribution blocks.",
+     "explanation": "Correct. Many distribution blocks plus data center and edge modules call for a dedicated core to interconnect them.",
      "id": "A",
-     "text": "Three-tier with a dedicated core interconnecting the building distribution blocks, data center and edge"
+     "text": "Three-tier, with a dedicated core joining the building distribution blocks, data center and edge"
     },
     {
-     "explanation": "Incorrect. Meshing 20 switches would need many links and complex configuration.",
+     "explanation": "Incorrect. A full mesh of 10 distribution pairs needs many links and becomes complex to operate and scale.",
      "id": "B",
-     "text": "Two-tier with all 10 distribution pairs fully meshed"
+     "text": "Two-tier, with all 10 building distribution pairs fully meshed to each other and to the data center"
     },
     {
      "explanation": "Incorrect. This lacks the scale and redundancy required.",
@@ -14905,19 +14905,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Placing complex policy in the core risks performance and stability for the entire campus.",
+     "explanation": "Correct. The core should provide fast, reliable transport; detailed policy belongs closer to users or on dedicated security devices.",
      "id": "A",
-     "text": "Apply such policy at the access or distribution layer (or a dedicated security device) and keep the core focused on fast, reliable forwarding"
+     "text": "Apply that policy at the access or distribution layer (or a security device) and keep the core forwarding fast"
     },
     {
-     "explanation": "Incorrect. Not all traffic passes the core, and complex processing there affects everyone.",
+     "explanation": "Incorrect. Loading the core with complex policy adds latency and risk to the part of the network everything depends on.",
      "id": "B",
-     "text": "Apply it in the core because all traffic passes there"
+     "text": "Apply it in the core, because all inter-building traffic passes there and a single policy point is easier to manage"
     },
     {
-     "explanation": "Incorrect. That eliminates the policy boundary rather than placing policy correctly.",
+     "explanation": "Incorrect. That collapses the hierarchy and still places heavy policy processing on the core.",
      "id": "C",
-     "text": "Remove the distribution layer so the core can do all policy"
+     "text": "Remove the distribution layer so that the core switches can enforce all policy for every building"
     },
     {
      "explanation": "Incorrect. The core must route between blocks.",
@@ -14943,14 +14943,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Summaries shrink tables and limit the scope of route changes.",
+     "explanation": "Correct. Advertising a summary keeps the core's tables small and stops individual subnet changes in a block from propagating.",
      "id": "A",
-     "text": "It reduces routing table size in the core and hides instability inside one block from the rest of the network"
+     "text": "It shrinks core routing tables and hides instability inside one block from the rest of the network"
     },
     {
-     "explanation": "Incorrect. Summarization affects routing, not broadcast domains.",
+     "explanation": "Incorrect. Broadcast domains are defined by VLANs and routed boundaries; summarization affects only routing advertisements.",
      "id": "B",
-     "text": "It increases the number of broadcast domains"
+     "text": "It increases the number of broadcast domains, so each building's VLANs stay isolated from the core"
     },
     {
      "explanation": "Incorrect. PoE is unrelated to routing.",
@@ -15064,9 +15064,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Keep VLANs local to each distribution block and route between blocks across the core"
     },
     {
-     "explanation": "Incorrect. Slower timers do not contain storms and can slow convergence.",
+     "explanation": "Incorrect. Changing timers does not stop a broadcast storm from spreading along a stretched VLAN.",
      "id": "B",
-     "text": "Increase the STP hello timer"
+     "text": "Increase the STP hello timer so the core receives fewer BPDUs from the building with the loop"
     },
     {
      "explanation": "Incorrect. Extending more VLANs widens the failure domain.",
@@ -15135,19 +15135,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Redundant routed links let the routing protocol reconverge onto the surviving path.",
+     "explanation": "Correct. With routed links to both core switches, OSPF reconverges onto the surviving paths.",
      "id": "A",
-     "text": "OSPF removes the paths through the failed switch and traffic continues over the remaining core switch"
+     "text": "OSPF removes the paths through the failed switch and traffic continues via the other core switch"
     },
     {
-     "explanation": "Incorrect. Routed links do not rely on STP for path selection.",
+     "explanation": "Incorrect. The links are routed, so STP is not blocking either of them; both are already in use by OSPF.",
      "id": "B",
-     "text": "STP must unblock a port before traffic can flow"
+     "text": "STP must first move the blocked uplink toward the surviving core switch into forwarding before traffic can flow"
     },
     {
-     "explanation": "Incorrect. The design is redundant.",
+     "explanation": "Incorrect. The redundant core switch keeps forwarding traffic.",
      "id": "C",
-     "text": "All campus traffic stops until the switch is replaced"
+     "text": "All campus traffic stops until the failed core switch is replaced and OSPF reconverges"
     },
     {
      "explanation": "Incorrect. Host gateways are at distribution, not in the core.",
@@ -15179,14 +15179,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It load-shares across both core uplinks because there are two equal-cost paths"
     },
     {
-     "explanation": "Incorrect. The asterisk marks the path used for the next process-switched packet; both paths are installed for forwarding.",
+     "explanation": "Incorrect. Both next hops are installed; the asterisk only marks the path used for the next process-switched packet.",
      "id": "B",
-     "text": "It uses only Te1/1/2 because it is marked with an asterisk"
+     "text": "It uses only Te1/1/2, because the asterisk marks the single best path installed in the table"
     },
     {
-     "explanation": "Incorrect. List order does not exclude the second equal-cost path.",
+     "explanation": "Incorrect. Listing order does not indicate preference; both equal-cost paths are installed and used.",
      "id": "C",
-     "text": "It uses only Te1/1/1 because it is listed first"
+     "text": "It uses only Te1/1/1, because the first listed next hop is the preferred route"
     },
     {
      "explanation": "Incorrect. Routing does not flood unicast traffic.",
@@ -15246,9 +15246,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Distribution and core switches are deployed in pairs with redundant links between layers"
     },
     {
-     "explanation": "Incorrect. Failure of an unprotected distribution or core switch would affect many users.",
+     "explanation": "Incorrect. Distribution and core failures affect far more users, so those layers are made redundant first.",
      "id": "B",
-     "text": "Redundancy is only needed at the access layer"
+     "text": "Redundancy is needed only at the access layer, where users connect to the network"
     },
     {
      "explanation": "Incorrect. Access switches connect to distribution switches, not the core.",
@@ -15256,9 +15256,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Core switches should connect to every access switch"
     },
     {
-     "explanation": "Incorrect. Loops are prevented by STP or by routing; redundancy is still essential.",
+     "explanation": "Incorrect. Redundant links are standard; STP, EtherChannel or routed links handle loops.",
      "id": "D",
-     "text": "Redundant links are not used because they cause loops"
+     "text": "Redundant links between layers are avoided because they create Layer 2 loops and broadcast storms"
     }
    ],
    "difficulty": "medium",
@@ -15472,19 +15472,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Every inter-leaf path is leaf, spine, leaf.",
+     "explanation": "Correct. Leaf-spine-leaf gives the same number of hops between any two leaves.",
      "id": "A",
-     "text": "Any leaf-to-leaf path crosses exactly one spine, so the hop count is always the same"
+     "text": "Every leaf-to-leaf path crosses exactly one spine, so the hop count is consistent"
     },
     {
-     "explanation": "Incorrect. That would add a bottleneck, not predictability.",
+     "explanation": "Incorrect. Spine-leaf fabrics do not funnel traffic through a single firewall; that would add a bottleneck.",
      "id": "B",
-     "text": "All traffic passes through a single central firewall"
+     "text": "All east-west traffic passes through a central firewall that paces flows evenly"
     },
     {
-     "explanation": "Incorrect. Spine-leaf fabrics use routing/ECMP so all paths are active.",
+     "explanation": "Incorrect. Spine-leaf fabrics use all uplinks actively with ECMP rather than STP blocking.",
      "id": "C",
-     "text": "Spanning tree blocks all but one path"
+     "text": "Spanning tree blocks all but one uplink, so every flow follows the same single path"
     },
     {
      "explanation": "Incorrect. Servers attach to leaves.",
@@ -15661,12 +15661,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Spines add inter-leaf bandwidth, not server ports.",
      "id": "B",
-     "text": "More spine switches only"
+     "text": "More spine switches only, connected to the existing leaves"
     },
     {
-     "explanation": "Incorrect. That is not needed to add server ports.",
+     "explanation": "Incorrect. Servers attach to leaves; a tier above the spines adds no server ports and breaks the two-tier design.",
      "id": "C",
-     "text": "A third tier of switches above the spines"
+     "text": "A third tier of aggregation switches above the spines to add server ports"
     },
     {
      "explanation": "Incorrect. Leaf-to-leaf links are not used for fabric scaling.",
@@ -15697,9 +15697,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Up to 8 spines (leaf uplink ports) and up to 32 leaves (spine ports)"
     },
     {
-     "explanation": "Incorrect. This reverses the constraints.",
+     "explanation": "Incorrect. This reverses the limits: each leaf uplink reaches one spine, and each spine port connects one leaf.",
      "id": "B",
-     "text": "Up to 32 spines and up to 8 leaves"
+     "text": "Up to 32 spines (spine ports) and up to 8 leaves (leaf uplink ports) per fabric"
     },
     {
      "explanation": "Incorrect. The limits depend on per-role port counts, not total devices.",
@@ -15778,9 +15778,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "STP places all but one uplink in blocking state"
     },
     {
-     "explanation": "Incorrect. Hosts use the leaf; path selection happens in the fabric.",
+     "explanation": "Incorrect. Hosts use the leaf as their gateway; the leaf spreads traffic across spines with ECMP.",
      "id": "C",
-     "text": "Hosts choose a spine by setting their default gateway"
+     "text": "Hosts choose a spine by pointing their default gateway at a spine address"
     },
     {
      "explanation": "Incorrect. ECMP distributes flows automatically.",
@@ -15816,9 +15816,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "One spine has failed completely"
     },
     {
-     "explanation": "Incorrect. Leaf-to-leaf links are not used for fabric paths.",
+     "explanation": "Incorrect. Leaves do not connect to each other in a spine-leaf fabric; each path goes through a spine.",
      "id": "C",
-     "text": "L7 needs a link to another leaf"
+     "text": "L7 needs a direct link to another leaf to provide the fourth equal-cost path"
     },
     {
      "explanation": "Incorrect. Host gateways do not affect the fabric's routing table on L7.",
@@ -15849,9 +15849,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It connects the fabric to external networks such as the WAN, Internet or campus"
     },
     {
-     "explanation": "Incorrect. Border leaves are leaves with a specific purpose.",
+     "explanation": "Incorrect. A border leaf is still a leaf; it connects the fabric to external networks, not other leaves.",
      "id": "B",
-     "text": "It replaces the spines in small fabrics"
+     "text": "It replaces the spines in small fabrics by interconnecting the other leaves directly"
     },
     {
      "explanation": "Incorrect. Data center leaves do not focus on PoE.",
@@ -15954,9 +15954,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Migrate to a spine-leaf fabric with all links active using ECMP"
     },
     {
-     "explanation": "Incorrect. More VLANs do not add bandwidth or unblock links.",
+     "explanation": "Incorrect. More VLANs do not remove STP-blocked links or add east-west capacity.",
      "id": "B",
-     "text": "Add more VLANs to the existing core"
+     "text": "Add more VLANs to the existing core and spread servers across them"
     },
     {
      "explanation": "Incorrect. This slows convergence and leaves links blocked.",
@@ -16111,9 +16111,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "All traffic between the leaves stops"
     },
     {
-     "explanation": "Incorrect. Routed fabrics reconverge through the routing protocol, typically much faster.",
+     "explanation": "Incorrect. Routed fabrics use ECMP; the failed paths are simply withdrawn, with no STP involved.",
      "id": "C",
-     "text": "STP must reconverge for 30 to 50 seconds"
+     "text": "STP must reconverge for 30 to 50 seconds before the remaining spines forward traffic"
     },
     {
      "explanation": "Incorrect. Hosts still use their local leaf as gateway.",
@@ -16139,14 +16139,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. WANs span large distances, usually using service provider infrastructure.",
+     "explanation": "Correct. WANs span large distances to link sites, usually over provider services.",
      "id": "A",
-     "text": "To connect sites that are geographically separated, such as branches and headquarters"
+     "text": "To connect geographically separated sites, such as branches and headquarters"
     },
     {
-     "explanation": "Incorrect. That is a LAN.",
+     "explanation": "Incorrect. That is the role of a LAN.",
      "id": "B",
-     "text": "To connect devices within a single floor"
+     "text": "To connect devices on a single floor or within one building's switched network"
     },
     {
      "explanation": "Incorrect. That is PoE.",
@@ -16473,14 +16473,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Spoke-to-spoke traffic must be routed through the hub, so spokes need routes covering the other spokes.",
+     "explanation": "Correct. Spoke-to-spoke traffic in hub-and-spoke flows through the hub, so spokes need routes pointing there and the hub must forward between them.",
      "id": "A",
-     "text": "Give branches routes to the other branch subnets (or a default/summary route) via the hub, and ensure the hub routes between spokes"
+     "text": "Give branches routes to the other branch subnets (or a default route) via the hub, which routes between spokes"
     },
     {
-     "explanation": "Incorrect. That changes the topology to full mesh rather than fixing routing.",
+     "explanation": "Incorrect. That is costly and unnecessary; the problem is missing routes, which the hub can solve.",
      "id": "B",
-     "text": "Install a direct circuit between every pair of branches"
+     "text": "Install a direct circuit between every pair of branches, turning the WAN into a full mesh that bypasses the hub"
     },
     {
      "explanation": "Incorrect. VLANs do not span routed WAN links this way.",
@@ -16588,9 +16588,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Partial mesh adds direct links only where traffic or resilience justifies them.",
+     "explanation": "Correct. Partial mesh balances cost and redundancy by connecting only the important site pairs.",
      "id": "A",
-     "text": "A partial mesh connects only some site pairs directly, balancing cost and redundancy; a full mesh connects every site to every other site"
+     "text": "A partial mesh links only some site pairs directly; a full mesh links every site to every other site"
     },
     {
      "explanation": "Incorrect. Important sites typically have multiple paths.",
@@ -16603,9 +16603,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A full mesh always uses fewer links than a partial mesh"
     },
     {
-     "explanation": "Incorrect. That is hub-and-spoke.",
+     "explanation": "Incorrect. That describes hub-and-spoke; a partial mesh has direct links between some sites.",
      "id": "D",
-     "text": "A partial mesh requires all traffic to go through one hub"
+     "text": "A partial mesh forces all traffic through a single hub site, while a full mesh spreads it across every link"
     }
    ],
    "difficulty": "hard",
@@ -16692,9 +16692,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. A GRE tunnel interface stays line-protocol down when its destination is not routable.",
+     "explanation": "Correct. A GRE tunnel interface stays line-protocol down when the router has no route to the tunnel destination, as 'Network not in table' shows.",
      "id": "A",
-     "text": "The tunnel destination 198.51.100.1 is not reachable because BR1 has no route (such as a default route) toward it"
+     "text": "BR1 has no route (such as a default route) toward the tunnel destination 198.51.100.1"
     },
     {
      "explanation": "Incorrect. Tunnel0 has 172.31.0.2.",
@@ -16707,9 +16707,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The LAN interface is down"
     },
     {
-     "explanation": "Incorrect. Gi0/0/0 has a DHCP-assigned address.",
+     "explanation": "Incorrect. Gi0/0/0 has a DHCP-assigned address, and a DHCP-learned address can source a GRE tunnel.",
      "id": "D",
-     "text": "The Internet interface has no address"
+     "text": "The Internet interface has no static address, and a DHCP-assigned address cannot source a tunnel"
     }
    ],
    "difficulty": "hard",
@@ -16888,14 +16888,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. SOHO routers bundle many functions into a single box.",
+     "explanation": "Correct. SOHO networks usually rely on a single multifunction device to keep cost and complexity low.",
      "id": "A",
-     "text": "One integrated device often combines router, switch, wireless AP, firewall and DHCP server functions"
+     "text": "One integrated device often combines router, switch, wireless AP, firewall and DHCP functions"
     },
     {
-     "explanation": "Incorrect. Hierarchical tiers are for larger campuses.",
+     "explanation": "Incorrect. A three-tier hierarchy is an enterprise campus design, far beyond SOHO needs.",
      "id": "B",
-     "text": "It uses a dedicated three-tier hierarchy"
+     "text": "It is built as a dedicated three-tier hierarchy with separate core, distribution and access switches"
     },
     {
      "explanation": "Incorrect. SOHO wireless is usually built into the router.",
@@ -17085,19 +17085,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without an existing translation or forwarding rule, the router does not know where to send unsolicited traffic, and the firewall denies it.",
+     "explanation": "Correct. Unsolicited inbound packets match no translation or session entry, so they are dropped unless a port forward exists.",
      "id": "A",
-     "text": "Its NAT/stateful inspection only permits inbound traffic that matches sessions started from inside, unless port forwarding is configured"
+     "text": "Its NAT/stateful inspection admits only replies to inside-initiated sessions unless port forwarding is set"
     },
     {
-     "explanation": "Incorrect. The SOHO device's own policy is what blocks it.",
+     "explanation": "Incorrect. Some ISPs filter a few ports, but the router's own NAT and stateful inspection are what block unsolicited traffic.",
      "id": "B",
-     "text": "Because ISPs block all inbound traffic"
+     "text": "Because ISPs block all inbound connections to residential and small-office broadband customers"
     },
     {
-     "explanation": "Incorrect. They receive return traffic through PAT.",
+     "explanation": "Incorrect. Inside hosts do receive replies through NAT; only unsolicited inbound traffic is blocked.",
      "id": "C",
-     "text": "Because private addresses cannot receive any traffic"
+     "text": "Because private RFC 1918 addresses on the LAN cannot receive any traffic from the Internet, including replies"
     },
     {
      "explanation": "Incorrect. Wi-Fi encryption protects the local radio link only.",
@@ -17128,9 +17128,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Enable DNS proxy on the router or hand out a reachable DNS server address via DHCP"
     },
     {
-     "explanation": "Incorrect. Routing works because IP access succeeds.",
+     "explanation": "Incorrect. Routing already works (websites load by IP); the problem is that 192.168.1.1 does not answer DNS queries.",
      "id": "B",
-     "text": "Change the gateway to 192.168.1.254"
+     "text": "Change the DHCP-assigned gateway to 192.168.1.254 so that DNS queries are routed to the ISP"
     },
     {
      "explanation": "Incorrect. Without PAT the private hosts would lose Internet access entirely.",
@@ -17200,9 +17200,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. It provides segmentation, encryption and secure access at SOHO scale.",
+     "explanation": "Correct. This provides affordable perimeter protection, strong Wi-Fi security, guest isolation and encrypted access to the cloud service.",
      "id": "A",
-     "text": "A small-business router/firewall with PAT, WPA3 Wi-Fi, separate guest SSID/VLAN, and HTTPS/VPN access to the cloud service"
+     "text": "A small-business router/firewall with PAT, WPA3, a separate guest SSID/VLAN and HTTPS/VPN to the cloud"
     },
     {
      "explanation": "Incorrect. Massively oversized for six users.",
@@ -17215,9 +17215,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Open Wi-Fi shared by staff and visitors"
     },
     {
-     "explanation": "Incorrect. This exposes every device to the Internet.",
+     "explanation": "Incorrect. HTTPS protects only that one application; the PCs would be directly exposed to the Internet.",
      "id": "D",
-     "text": "Public IPv4 addresses on all PCs with no firewall"
+     "text": "Public IPv4 addresses on all PCs with no firewall, relying on the cloud service's own HTTPS encryption"
     }
    ],
    "difficulty": "hard",
@@ -17243,9 +17243,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A small built-in switch connecting local wired devices in the same LAN"
     },
     {
-     "explanation": "Incorrect. LAN ports are for local devices; the WAN port connects to the ISP.",
+     "explanation": "Incorrect. LAN ports are for local devices; WAN connectivity uses the dedicated WAN port.",
      "id": "B",
-     "text": "Separate WAN connections to different ISPs"
+     "text": "Separate WAN connections that can each attach to a different ISP for failover"
     },
     {
      "explanation": "Incorrect. Most SOHO routers do not provide PoE.",
@@ -17276,14 +17276,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Both .23 and .24 map to 203.0.113.10 with unique ports 51001 and 51002.",
+     "explanation": "Correct. Both .23 and .24 map to 203.0.113.10 with unique ports (51001 and 51002).",
      "id": "A",
-     "text": "Two inside hosts share the public address 203.0.113.10, distinguished by different inside global ports"
+     "text": "Two inside hosts share public address 203.0.113.10, distinguished by different inside global ports"
     },
     {
-     "explanation": "Incorrect. All entries use the same inside global address.",
+     "explanation": "Incorrect. All entries use the same inside global address, 203.0.113.10.",
      "id": "B",
-     "text": "Each inside host has its own public address"
+     "text": "Each inside host is translated to its own public address taken from a dynamic NAT pool on the router"
     },
     {
      "explanation": "Incorrect. Port-based many-to-one mappings indicate PAT (overload).",
@@ -17354,14 +17354,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Many broadband services bind a lease to the first MAC seen; resetting allows the new device to get an address.",
+     "explanation": "Correct. Many cable systems lock the lease to the first MAC seen, so the router cannot get an address until the binding is cleared.",
      "id": "A",
-     "text": "The ISP or modem still has the old router's MAC binding; power-cycle the modem (or have the ISP clear the binding) so the router can obtain a lease"
+     "text": "The modem or ISP still holds the old router's MAC binding; power-cycle the modem or ask the ISP to clear it"
     },
     {
-     "explanation": "Incorrect. The WAN is the NAT outside interface, and NAT does not affect address acquisition.",
+     "explanation": "Incorrect. NAT does not affect the router's own DHCP client, and the WAN interface would be 'ip nat outside' anyway.",
      "id": "B",
-     "text": "Configure 'ip nat inside' on the WAN interface"
+     "text": "The WAN interface is missing 'ip nat inside'; add it so that the router's DHCP request can be translated and sent"
     },
     {
      "explanation": "Incorrect. The LAN subnet does not affect the WAN DHCP lease.",
@@ -17392,14 +17392,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Scale and availability requirements drive the difference.",
+     "explanation": "Correct. Campuses separate roles across specialized, redundant devices, while SOHO favors low cost and simplicity.",
      "id": "A",
-     "text": "SOHO networks consolidate functions into one or few devices; campuses separate functions across dedicated, redundant devices"
+     "text": "SOHO consolidates functions in one or a few devices; campuses use dedicated, redundant devices per function"
     },
     {
-     "explanation": "Incorrect. SOHO networks usually have little or no redundancy.",
+     "explanation": "Incorrect. Putting every function in one device creates a single point of failure; campuses are the redundant design.",
      "id": "B",
-     "text": "SOHO networks always have more redundancy than campuses"
+     "text": "SOHO networks usually have more redundancy than campuses, because every function is built into one device"
     },
     {
      "explanation": "Incorrect. Enterprises commonly use NAT at the Internet edge.",
@@ -17469,9 +17469,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Port forwarding on the home router to the corporate servers"
     },
     {
-     "explanation": "Incorrect. Private corporate subnets are not reachable across the Internet without a tunnel.",
+     "explanation": "Incorrect. Private corporate subnets are not routed across the Internet, and a route provides no encryption or policy.",
      "id": "C",
-     "text": "A static route on the home router to the corporate private subnets"
+     "text": "A static route on the home router pointing to the corporate private subnets through the ISP"
     },
     {
      "explanation": "Incorrect. This only increases risk.",
@@ -17502,9 +17502,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Guests are isolated from the internal LAN while still reaching the Internet"
     },
     {
-     "explanation": "Incorrect. That defeats the purpose of a guest network.",
+     "explanation": "Incorrect. Sharing the internal subnet exposes internal resources to untrusted guest devices.",
      "id": "B",
-     "text": "Guests share the same subnet and file shares as employees"
+     "text": "Guests share the employees' subnet so they can reach printers and file shares"
     },
     {
      "explanation": "Incorrect. Guests still use PAT for Internet access.",
@@ -17611,14 +17611,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. On-premises infrastructure is run by the organization at its own sites or data centers.",
+     "explanation": "Correct. On premises means the organization's own facilities and its own operation of the equipment.",
      "id": "A",
-     "text": "The organization owns or leases and operates the servers and network equipment in its own facilities"
+     "text": "The organization operates its own (owned or leased) servers and network gear in its own facilities"
     },
     {
-     "explanation": "Incorrect. That describes public cloud.",
+     "explanation": "Incorrect. That describes public cloud, not on premises.",
      "id": "B",
-     "text": "All infrastructure is provided as a service by a public cloud provider"
+     "text": "All servers, storage and network infrastructure are delivered as a service by a public cloud provider"
     },
     {
      "explanation": "Incorrect. On-premises refers to where infrastructure is hosted and operated.",
@@ -17841,14 +17841,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Use public cloud elasticity to add capacity during the peak and release it afterwards"
     },
     {
-     "explanation": "Incorrect. This increases idle capital spending.",
+     "explanation": "Incorrect. That increases idle capacity and cost for the rest of the year.",
      "id": "B",
-     "text": "Buy more on-premises servers for future peaks"
+     "text": "Buy more on-premises servers so the data center can also absorb future peaks"
     },
     {
-     "explanation": "Incorrect. The site would fail during peaks.",
+     "explanation": "Incorrect. That would turn away customers during the most important sales period.",
      "id": "C",
-     "text": "Reduce the website's capacity to match average load"
+     "text": "Reduce the website's capacity to match average load and queue customers during the peak"
     },
     {
      "explanation": "Incorrect. This is unrelated to server capacity.",
@@ -17914,14 +17914,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Customers manage everything they deploy on top of the provider's infrastructure.",
+     "explanation": "Correct. In IaaS, the customer manages everything from the guest OS upward, including its network access rules.",
      "id": "A",
-     "text": "Patching guest operating systems and configuring security groups/firewall rules on its virtual machines"
+     "text": "Patching guest operating systems and configuring security groups or firewall rules on its VMs"
     },
     {
-     "explanation": "Incorrect. The provider secures its facilities.",
+     "explanation": "Incorrect. Physical security of the facility is always the provider's responsibility in IaaS.",
      "id": "B",
-     "text": "Physical security of the provider's data center"
+     "text": "Physical security of the provider's data center halls where the customer's virtual machines run"
     },
     {
      "explanation": "Incorrect. The hypervisor is provider-managed in IaaS.",
@@ -17962,9 +17962,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "On-premises always costs less in every scenario"
     },
     {
-     "explanation": "Incorrect. Running VMs is a core IaaS capability.",
+     "explanation": "Incorrect. Public clouds offer very large VM sizes; capacity is rarely the reason to stay on premises.",
      "id": "C",
-     "text": "Public cloud cannot run virtual machines"
+     "text": "Public cloud cannot run virtual machines with more than a few CPU cores or large memory"
     },
     {
      "explanation": "Incorrect. On-premises infrastructure requires ongoing maintenance.",
@@ -17990,9 +17990,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Cloud converts capital purchases into metered operating costs.",
+     "explanation": "Correct. Cloud shifts spending from capital purchases to pay-as-you-go operating costs.",
      "id": "A",
-     "text": "Cloud is generally an operational expense paid by usage; on-premises is largely an upfront capital expense"
+     "text": "Cloud is mostly an operating expense billed by usage; on-premises is largely upfront capital expense"
     },
     {
      "explanation": "Incorrect. Cloud customers rent capacity as needed.",
@@ -18000,9 +18000,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Cloud requires buying all servers in advance"
     },
     {
-     "explanation": "Incorrect. Owned equipment is typically purchased upfront.",
+     "explanation": "Incorrect. This reverses the models: on-premises hardware is usually bought upfront, and cloud is billed by usage.",
      "id": "C",
-     "text": "On-premises equipment is billed per hour by the vendor"
+     "text": "On-premises equipment is billed by the hour by the hardware vendor, while cloud requires buying capacity upfront"
     },
     {
      "explanation": "Incorrect. Both have ongoing costs.",
@@ -18028,9 +18028,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. It provides cloud characteristics such as self-service for one organization.",
+     "explanation": "Correct. A private cloud offers cloud characteristics such as self-service and elasticity to a single organization.",
      "id": "A",
-     "text": "Cloud infrastructure provisioned for exclusive use by a single organization, on or off premises"
+     "text": "Cloud infrastructure for the exclusive use of one organization, on or off premises"
     },
     {
      "explanation": "Incorrect. Password protection does not make public cloud private.",
@@ -18043,9 +18043,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A SOHO router with Wi-Fi"
     },
     {
-     "explanation": "Incorrect. Without cloud characteristics, it is a traditional data center.",
+     "explanation": "Incorrect. Without self-service and pooled, on-demand resources it is traditional infrastructure, not a cloud.",
      "id": "D",
-     "text": "A set of on-premises servers without virtualization or self-service"
+     "text": "A set of on-premises servers without virtualization, automation or self-service provisioning"
     }
    ],
    "difficulty": "medium",
@@ -18066,9 +18066,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Sending SaaS traffic directly from branches removes the backhaul bottleneck and extra latency.",
+     "explanation": "Correct. Local breakout removes the backhaul bottleneck, while cloud security or SD-WAN policy keeps the traffic protected.",
      "id": "A",
-     "text": "Provide local (direct) Internet access at branches for trusted SaaS traffic, with appropriate security controls such as cloud security or SD-WAN policy"
+     "text": "Give branches direct Internet access for trusted SaaS traffic, secured by cloud security or SD-WAN policy"
     },
     {
      "explanation": "Incorrect. VLANs do not change the Internet path.",
@@ -18076,14 +18076,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Add more VLANs at the branches"
     },
     {
-     "explanation": "Incorrect. SaaS is provider-hosted; the organization cannot move it.",
+     "explanation": "Incorrect. SaaS is provided by the vendor's cloud and generally cannot be moved on premises.",
      "id": "C",
-     "text": "Move the SaaS application on premises"
+     "text": "Move the SaaS application into the corporate data center so that branch traffic stays on the private MPLS network"
     },
     {
-     "explanation": "Incorrect. MTU changes do not relieve a saturated Internet link.",
+     "explanation": "Incorrect. A smaller MTU adds header overhead and does not reduce the volume of traffic being backhauled.",
      "id": "D",
-     "text": "Reduce the MTU at the branches"
+     "text": "Reduce the MTU at the branches so SaaS sessions use less bandwidth on the data center Internet link"
     }
    ],
    "difficulty": "hard",
@@ -18210,14 +18210,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Multi-tenant pooling is how providers achieve efficiency.",
+     "explanation": "Correct. Pooled compute, storage and network resources are allocated to tenants as needed.",
      "id": "A",
-     "text": "Provider resources serve multiple customers, dynamically assigned according to demand"
+     "text": "Provider resources serve many customers and are assigned dynamically by demand"
     },
     {
-     "explanation": "Incorrect. Pooling is the opposite of dedicated resources.",
+     "explanation": "Incorrect. Resource pooling is the opposite: shared resources assigned dynamically.",
      "id": "B",
-     "text": "Each customer has a dedicated building"
+     "text": "Each customer receives dedicated physical servers in a separate building of the provider"
     },
     {
      "explanation": "Incorrect. Customers have separate accounts and isolation.",
@@ -18258,9 +18258,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Everything in the public cloud"
     },
     {
-     "explanation": "Incorrect. This reverses sensible placement and misuses the devices.",
+     "explanation": "Incorrect. SaaS depends on the Internet link, and a SOHO router is not a compute platform for analytics.",
      "id": "C",
-     "text": "Control systems in SaaS; analytics on a SOHO router"
+     "text": "Control systems in a SaaS application; analytics on the plant's SOHO router"
     },
     {
      "explanation": "Incorrect. Laptops are not suitable for control systems or analytics infrastructure.",
@@ -18286,9 +18286,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Public cloud is multi-tenant and provider-owned.",
+     "explanation": "Correct. Public cloud resources are owned and operated by the provider and shared by many customers.",
      "id": "A",
-     "text": "Infrastructure is owned by the provider and offered to the general public or many organizations"
+     "text": "The provider owns the infrastructure and offers it to many organizations or the public"
     },
     {
      "explanation": "Incorrect. Community or government clouds exist, but public cloud is open to many customers.",
@@ -18301,9 +18301,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The customer maintains the physical servers"
     },
     {
-     "explanation": "Incorrect. Public cloud is typically reached over the Internet or private links.",
+     "explanation": "Incorrect. Public cloud services are normally reached over the Internet; private circuits are optional.",
      "id": "D",
-     "text": "It cannot be reached over the Internet"
+     "text": "It cannot be reached over the Internet and is accessible only through private circuits"
     }
    ],
    "difficulty": "medium",
@@ -18377,9 +18377,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Both have identical core sizes and distances"
     },
     {
-     "explanation": "Incorrect. Both are glass optical fibers.",
+     "explanation": "Incorrect. Both SMF and MMF are optical fiber and carry light, not electrical signals.",
      "id": "D",
-     "text": "SMF is copper-based"
+     "text": "SMF is a copper-based cable that carries a single electrical signal per pair"
     }
    ],
    "difficulty": "easy",
@@ -18553,14 +18553,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. SR (850 nm, multimode) and LR (1310 nm, single-mode) are not interoperable.",
+     "explanation": "Correct. SR (850 nm, multimode) and LR (1310 nm, single-mode) do not interoperate, and SR is not meant for OS2 fiber.",
      "id": "A",
-     "text": "The optics are mismatched; both ends must use the same optic type (here LR for single-mode fiber)"
+     "text": "The optics are mismatched; both ends need the same type (LR, for single-mode fiber)"
     },
     {
-     "explanation": "Incorrect. SFP+ is the common 10 Gbps form factor.",
+     "explanation": "Incorrect. SFP+ is the standard 10 Gbps pluggable form factor.",
      "id": "B",
-     "text": "SFP+ modules cannot be used at 10 Gbps"
+     "text": "SFP+ slots support only 1 Gbps, so both ends must be replaced with XFP or QSFP optics"
     },
     {
      "explanation": "Incorrect. Optical transceivers need fiber.",
@@ -18697,12 +18697,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. -40 dBm receive power means essentially no signal arrives, while local transmit power is normal.",
      "id": "A",
-     "text": "No light is being received: check the far-end optic, the fiber path and whether TX/RX strands are swapped"
+     "text": "No light is received: check the far-end optic, the fiber path and swapped TX/RX strands"
     },
     {
-     "explanation": "Incorrect. Tx power of -2.1 dBm is a normal transmit level.",
+     "explanation": "Incorrect. Tx power of -2.1 dBm is a normal transmit level; it is the local receive power that is missing.",
      "id": "B",
-     "text": "The local optic is not transmitting"
+     "text": "The local optic is not transmitting, so the far end never sees light on its receive strand"
     },
     {
      "explanation": "Incorrect. 32.4 C is a normal operating temperature.",
@@ -18816,9 +18816,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "SFP+ twinax direct-attach copper (DAC) cables"
     },
     {
-     "explanation": "Incorrect. Long-reach optics are expensive overkill for 3 m.",
+     "explanation": "Incorrect. LR optics work but cost more and are designed for kilometres, not 3 metres.",
      "id": "B",
-     "text": "10GBASE-LR optics over single-mode fiber"
+     "text": "10GBASE-LR optics over single-mode fiber patch cords"
     },
     {
      "explanation": "Incorrect. Cat 3 cannot carry 10 Gbps.",
@@ -18854,9 +18854,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "One strand carries transmit and the other carries receive"
     },
     {
-     "explanation": "Incorrect. Fiber carries no electrical power.",
+     "explanation": "Incorrect. Fiber carries light, not electrical power; both strands carry data in opposite directions.",
      "id": "B",
-     "text": "One strand carries data and the other carries power"
+     "text": "One strand carries data and the other carries PoE power for the far end"
     },
     {
      "explanation": "Incorrect. Both strands are used simultaneously.",
@@ -18953,9 +18953,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Attenuation over an out-of-spec length corrupts frames.",
+     "explanation": "Correct. Twisted-pair Ethernet is specified to 100 m; beyond that, attenuation causes CRC errors and flaps.",
      "id": "A",
-     "text": "The run exceeds the 100 m copper limit; shorten it with an intermediate switch or use fiber"
+     "text": "The run exceeds the 100 m copper limit; add an intermediate switch or use fiber"
     },
     {
      "explanation": "Incorrect. VLANs do not cause CRC errors.",
@@ -18968,9 +18968,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The switch needs more PoE budget"
     },
     {
-     "explanation": "Incorrect. A longer cable makes the problem worse.",
+     "explanation": "Incorrect. The run is already longer than the 100 m limit; a longer cable makes the problem worse.",
      "id": "D",
-     "text": "The cable should be replaced with a longer one"
+     "text": "The cable is too short for the signal to settle; replace it with a longer Cat 6 run"
     }
    ],
    "difficulty": "hard",
@@ -18991,14 +18991,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Pluggable transceivers make the port media-flexible.",
+     "explanation": "Correct. Pluggable transceivers let one switch model support different media and distances per port.",
      "id": "A",
-     "text": "To let the administrator choose the physical medium and reach (fiber type, copper, DAC) per port"
+     "text": "To choose each port's physical medium and reach, such as fiber type, copper or DAC"
     },
     {
-     "explanation": "Incorrect. Transceivers do not add PoE to fiber.",
+     "explanation": "Incorrect. Fiber carries light, not electrical power; SFP slots select the medium and reach.",
      "id": "B",
-     "text": "To add PoE to fiber ports"
+     "text": "To add PoE to fiber ports so that remote access points can draw power over the fiber strands"
     },
     {
      "explanation": "Incorrect. Console ports are separate.",
@@ -19220,14 +19220,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. With no shared medium, collisions cannot occur.",
+     "explanation": "Correct. With dedicated paths in each direction there are no collisions to detect, so CSMA/CD is disabled.",
      "id": "A",
-     "text": "Separate transmit and receive paths mean the two devices never contend for the same medium"
+     "text": "Separate transmit and receive paths mean the two devices never contend for one medium"
     },
     {
-     "explanation": "Incorrect. Duplex mode has nothing to do with encryption.",
+     "explanation": "Incorrect. Duplex mode has nothing to do with encryption; separate transmit and receive paths remove collisions.",
      "id": "B",
-     "text": "Full duplex encrypts frames to prevent collisions"
+     "text": "Full duplex encrypts each frame, which prevents the two stations' signals from colliding"
     },
     {
      "explanation": "Incorrect. Ethernet does not use tokens.",
@@ -19439,9 +19439,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Collisions within the first 64 bytes are normal on shared media.",
+     "explanation": "Correct. A hub creates one collision domain, so the switch port runs half duplex and the devices share its bandwidth.",
      "id": "A",
-     "text": "The hub segment is shared, half-duplex media; normal collisions are expected and bandwidth is shared among the devices"
+     "text": "The hub is shared half-duplex media; normal collisions are expected and bandwidth is shared"
     },
     {
      "explanation": "Incorrect. A VLAN mismatch would cause loss of connectivity, not collisions.",
@@ -19449,9 +19449,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The switch port is in the wrong VLAN"
     },
     {
-     "explanation": "Incorrect. The output shows no late collisions.",
+     "explanation": "Incorrect. A duplex mismatch typically shows late collisions, and there are none; normal collisions are expected on a hub segment.",
      "id": "C",
-     "text": "There is a duplex mismatch causing late collisions"
+     "text": "A duplex mismatch between the switch port and the hub is causing collisions and slow retransmissions"
     },
     {
      "explanation": "Incorrect. Excess length typically produces late collisions or CRC errors.",
@@ -19543,9 +19543,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Full duplex allows simultaneous transmission in both directions.",
+     "explanation": "Correct. Full duplex sends and receives simultaneously, while half duplex shares one 100 Mbps channel and loses some of it to contention.",
      "id": "A",
-     "text": "Full duplex: up to 200 Mbps combined (100 Mbps each way); half duplex: at most 100 Mbps shared, minus contention overhead"
+     "text": "Full duplex: up to 200 Mbps combined (100 each way); half duplex: at most 100 Mbps shared"
     },
     {
      "explanation": "Incorrect. Half duplex allows only one direction at a time.",
@@ -19553,9 +19553,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Both provide 200 Mbps combined"
     },
     {
-     "explanation": "Incorrect. Half duplex reduces throughput due to contention.",
+     "explanation": "Incorrect. Acknowledgements are a transport-layer function unrelated to duplex; half duplex shares one channel and has collision overhead.",
      "id": "C",
-     "text": "Half duplex provides more throughput because it avoids acknowledgements"
+     "text": "Half duplex provides more combined throughput, because stations avoid sending separate acknowledgements"
     },
     {
      "explanation": "Incorrect. Each direction gets the full 100 Mbps.",
@@ -19659,14 +19659,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Half duplex with normal collisions and deferrals indicates a shared or half-duplex segment.",
+     "explanation": "Correct. Half duplex with normal collisions and deferrals indicates shared media or a half-duplex-only device.",
      "id": "A",
-     "text": "A half-duplex connection, most likely to a hub or a device that only supports half duplex"
+     "text": "Half duplex, most likely to a hub or a device that supports only half duplex"
     },
     {
-     "explanation": "Incorrect. The interface is operating in half duplex.",
+     "explanation": "Incorrect. The interface is operating in half duplex, and full-duplex links never show collisions.",
      "id": "B",
-     "text": "A full-duplex point-to-point connection"
+     "text": "A full-duplex point-to-point connection to another switch"
     },
     {
      "explanation": "Incorrect. The media type is 10/100BaseTX copper.",
@@ -19698,14 +19698,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. OSPF uses the broadcast network type for Ethernet by default.",
+     "explanation": "Correct. OSPF assumes Ethernet is multi-access; configuring 'ip ospf network point-to-point' removes the DR/BDR election.",
      "id": "A",
-     "text": "Ethernet can connect many devices in one broadcast domain, so OSPF elects a DR/BDR on it unless the network type is changed to point-to-point"
+     "text": "Ethernet can hold many devices in one broadcast domain, so OSPF elects a DR/BDR unless set to point-to-point"
     },
     {
-     "explanation": "Incorrect. Duplex is unrelated to the OSPF network type.",
+     "explanation": "Incorrect. Duplex is unrelated to OSPF network types, and switched links normally run full duplex.",
      "id": "B",
-     "text": "Ethernet links always run in half duplex"
+     "text": "Ethernet links run in half duplex by default, so OSPF treats every switched segment as a shared, contended medium"
     },
     {
      "explanation": "Incorrect. Switches forward OSPF multicasts within the VLAN.",
@@ -19713,9 +19713,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Because switches block OSPF hellos"
     },
     {
-     "explanation": "Incorrect. Point-to-point links carry IP normally.",
+     "explanation": "Incorrect. Ethernet interfaces can be configured with the point-to-point network type.",
      "id": "D",
-     "text": "Because point-to-point links cannot carry IP"
+     "text": "Because the OSPF point-to-point network type is supported only on serial interfaces, never on Ethernet"
     }
    ],
    "difficulty": "hard",
@@ -19774,14 +19774,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Full duplex disables collision detection, so collisions corrupt frames, seen as CRC errors and runts.",
+     "explanation": "Correct. With CSMA/CD disabled, the router transmits whenever it wants, corrupting frames on the shared segment and raising CRC and runt counts.",
      "id": "A",
-     "text": "The router transmits in full duplex on a shared half-duplex segment, so its frames collide with PC transmissions it does not detect"
+     "text": "Gi0/0 sends full duplex onto a shared half-duplex hub, so it never detects collisions with PC frames"
     },
     {
-     "explanation": "Incorrect. Hubs cannot operate in full duplex.",
+     "explanation": "Incorrect. Hubs cannot operate in full duplex; the segment remains shared half-duplex media.",
      "id": "B",
-     "text": "The hub automatically converts to full duplex"
+     "text": "The hub detects the full-duplex setting and converts the whole segment to full duplex, overloading the PCs"
     },
     {
      "explanation": "Incorrect. Routing does not cause CRC errors.",
@@ -19832,9 +19832,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A duplex mismatch: the switch is full duplex while the PC is half duplex"
     },
     {
-     "explanation": "Incorrect. A speed mismatch on copper prevents the link from coming up; here the link is up at 100 Mb/s.",
+     "explanation": "Incorrect. The exhibit shows the switch at 100Mb/s, and a speed mismatch on copper prevents the link from coming up; here it is up.",
      "id": "B",
-     "text": "A speed mismatch"
+     "text": "A speed mismatch: the switch runs at 1000 Mbps while the PC is fixed at 100 Mbps"
     },
     {
      "explanation": "Incorrect. MTU problems show as giants or drops, not CRC errors and runts.",
@@ -19914,9 +19914,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Frames larger than the maximum allowed size"
     },
     {
-     "explanation": "Incorrect. Those are output drops.",
+     "explanation": "Incorrect. Those are counted as output drops, not runts.",
      "id": "C",
-     "text": "Frames dropped because of a full output queue"
+     "text": "Frames dropped because the interface's output queue was full"
     },
     {
      "explanation": "Incorrect. Runts are errors.",
@@ -19942,19 +19942,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. CRC errors mean the received frame check sequence did not match the data.",
+     "explanation": "Correct. CRC errors mean frames arrive corrupted, which points to cabling, interference or a duplex mismatch.",
      "id": "A",
-     "text": "Physical-layer problems such as a damaged cable, bad connector, EMI, or a duplex mismatch"
+     "text": "Physical-layer problems such as a damaged cable, bad connector, EMI or a duplex mismatch"
     },
     {
-     "explanation": "Incorrect. IP configuration does not affect frame checksums.",
+     "explanation": "Incorrect. IP addressing does not affect the Ethernet FCS; CRC errors mean corrupted frames.",
      "id": "B",
-     "text": "An incorrect IP address"
+     "text": "An incorrect IP address on the interface, which causes frames to fail the checksum"
     },
     {
-     "explanation": "Incorrect. Routing is a Layer 3 issue and does not corrupt frames.",
+     "explanation": "Incorrect. Routing problems cause drops at Layer 3, not CRC errors on received frames.",
      "id": "C",
-     "text": "A missing default route"
+     "text": "A missing default route, which makes the router discard frames with unknown destinations"
     },
     {
      "explanation": "Incorrect. A healthy link should show few or no CRC errors.",
@@ -19980,14 +19980,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Parallel detection finds the speed but duplex defaults to half at 10/100 Mbps.",
+     "explanation": "Correct. A hard-coded port sends no autonegotiation, so the auto side detects speed but defaults to half duplex at 10/100 Mbps.",
      "id": "A",
-     "text": "The PC detects 100 Mbps but, receiving no duplex negotiation, falls back to half duplex, creating a duplex mismatch"
+     "text": "The PC senses 100 Mbps, falls back to half duplex without negotiation, and a duplex mismatch results"
     },
     {
-     "explanation": "Incorrect. The switch does not send negotiation information once speed and duplex are hard-coded.",
+     "explanation": "Incorrect. A hard-coded port does not negotiate, so the PC cannot learn full duplex and falls back to half.",
      "id": "B",
-     "text": "Both sides operate at 100 Mbps full duplex"
+     "text": "Both sides operate at 100 Mbps full duplex, because the PC learns the settings through autonegotiation"
     },
     {
      "explanation": "Incorrect. The autonegotiating side can still sense the speed.",
@@ -20025,7 +20025,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Both sides are set to full duplex, and a duplex mismatch typically lets the link come up but with errors.",
      "id": "B",
-     "text": "Duplex mismatch"
+     "text": "Duplex mismatch: both ends are hard-coded instead of using autonegotiation"
     },
     {
      "explanation": "Incorrect. VLAN membership does not prevent the physical link.",
@@ -20057,9 +20057,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. down/down (not administratively down) points to the physical layer.",
+     "explanation": "Correct. down/down on an interface that is not shut points to the physical layer.",
      "id": "A",
-     "text": "A Layer 1 problem such as an unplugged or faulty cable, a speed mismatch, or a powered-off neighbour"
+     "text": "A Layer 1 problem, such as a faulty or unplugged cable, speed mismatch or powered-off neighbour"
     },
     {
      "explanation": "Incorrect. IP addressing does not affect interface status.",
@@ -20067,9 +20067,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A wrong IP address"
     },
     {
-     "explanation": "Incorrect. Routing issues do not bring the interface down.",
+     "explanation": "Incorrect. Routing protocols do not change the physical interface status; they run over an interface that is already up.",
      "id": "C",
-     "text": "A routing protocol misconfiguration"
+     "text": "A routing protocol misconfiguration that has torn down the neighbor adjacency on this interface"
     },
     {
      "explanation": "Incorrect. That would read 'administratively down'.",
@@ -20148,9 +20148,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. 'a-half' is an autonegotiated or parallel-detected half duplex result, and err-disabled indicates a protective shutdown.",
+     "explanation": "Correct. 'a-half' is an autonegotiated or parallel-detected half duplex result, and err-disabled means a feature such as port security or BPDU guard shut the port.",
      "id": "A",
-     "text": "Gi1/0/2 negotiated half duplex, which suggests the far end is fixed or limited to half duplex; Gi1/0/3 was shut by an error-detection feature"
+     "text": "Gi1/0/2 auto-detected half duplex (far end fixed or limited to it); an error-detection feature shut Gi1/0/3"
     },
     {
      "explanation": "Incorrect. It is connected; 'disabled' would indicate shutdown, as on Gi1/0/4.",
@@ -20163,9 +20163,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Gi1/0/3 has a speed mismatch"
     },
     {
-     "explanation": "Incorrect. Gi1/0/1 negotiated 1000 Mbps full duplex normally.",
+     "explanation": "Incorrect. Gi1/0/1 negotiated 1000 Mbps full duplex normally, and other ports' settings do not affect it.",
      "id": "D",
-     "text": "Gi1/0/1 has a duplex mismatch"
+     "text": "Gi1/0/1 has a duplex mismatch with its neighbour, because it negotiated full duplex while Gi1/0/2 runs half"
     }
    ],
    "difficulty": "hard",
@@ -20253,14 +20253,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. With duplex ruled out, CRC errors point to remaining physical components.",
+     "explanation": "Correct. With duplex ruled out and the patch cord replaced, the remaining physical path or NIC is the likely source of corruption.",
      "id": "A",
-     "text": "The horizontal cabling, jacks and patch panel (or the NIC), for example with a cable tester or by moving to a different port and run"
+     "text": "The horizontal cabling, jacks and patch panel (or the NIC), using a cable tester or a different port and run"
     },
     {
-     "explanation": "Incorrect. Half duplex at 1 Gbps is not used and would create new problems.",
+     "explanation": "Incorrect. That would create collisions and reduce performance without fixing the physical fault.",
      "id": "B",
-     "text": "Change both sides to half duplex"
+     "text": "Hard-code both sides to half duplex so that CSMA/CD can detect the errors and retransmit the corrupted frames"
     },
     {
      "explanation": "Incorrect. IP configuration cannot corrupt frames.",
@@ -20296,9 +20296,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Leave both the switch port and the PC NIC set to autonegotiation"
     },
     {
-     "explanation": "Incorrect. This causes the autonegotiating PC to fall back to half duplex at 10/100.",
+     "explanation": "Incorrect. One fixed side and one auto side can cause a duplex mismatch.",
      "id": "B",
-     "text": "Hard-code the switch port and leave the PC on auto"
+     "text": "Hard-code the switch port to 1000/full and leave the PC NIC on autonegotiation"
     },
     {
      "explanation": "Incorrect. Half duplex wastes capacity and is unnecessary on switched links.",
@@ -20473,14 +20473,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Flaps and resets after re-cabling near EMI sources point to the physical path; consistent settings remove a second variable.",
+     "explanation": "Correct. Resets and flaps after re-cabling near fluorescent lighting point to the physical run, and inconsistent fixed/auto settings should be corrected too.",
      "id": "A",
-     "text": "Check the cable run for length and interference (test or replace it), and set both ends consistently, preferably autonegotiation"
+     "text": "Test or replace the cable run (length, interference) and configure both ends consistently, ideally auto"
     },
     {
-     "explanation": "Incorrect. A native VLAN mismatch does not cause link flaps.",
+     "explanation": "Incorrect. A native VLAN mismatch causes CDP warnings and traffic leaks, not physical interface resets.",
      "id": "B",
-     "text": "Change the trunk's native VLAN"
+     "text": "Change the native VLAN on both switches, because a native VLAN mismatch makes the interface reset repeatedly"
     },
     {
      "explanation": "Incorrect. PortFast is not appropriate on switch-to-switch links and does not fix flapping.",
@@ -20549,9 +20549,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. 1000BASE-T needs all four pairs; a fault on one pair can cause lower-speed negotiation.",
+     "explanation": "Correct. 1000BASE-T needs all four pairs; a damaged pair can make the link fall back to a lower speed.",
      "id": "A",
-     "text": "A damaged pair in the cable or jack, preventing gigabit negotiation and causing fallback to a lower speed"
+     "text": "A damaged pair in the cable or jack, which prevents gigabit negotiation and forces a lower speed"
     },
     {
      "explanation": "Incorrect. VLANs do not affect negotiated speed.",
@@ -20559,9 +20559,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The VLAN is wrong"
     },
     {
-     "explanation": "Incorrect. Cat 5e is specified for 1000BASE-T.",
+     "explanation": "Incorrect. Cat 5e supports 1000BASE-T, and NICs do not detect cable category.",
      "id": "C",
-     "text": "Cat 5e cannot support 1 Gbps"
+     "text": "Cat 5e cannot support 1 Gbps, so the NIC correctly negotiated the highest speed the cable allows"
     },
     {
      "explanation": "Incorrect. Layer 3 conflicts do not change negotiated speed.",
@@ -20786,14 +20786,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Real-time media tolerates small loss better than added delay.",
+     "explanation": "Correct. Real-time audio cannot wait for retransmissions; occasional loss is better handled by the codec than by TCP's delays.",
      "id": "A",
-     "text": "Retransmitted voice packets would arrive too late to be useful, and TCP's retransmission and congestion behaviour would add delay and jitter"
+     "text": "Late retransmitted voice is useless, and TCP's retransmission and congestion control add delay and jitter"
     },
     {
-     "explanation": "Incorrect. UDP provides no delivery guarantee.",
+     "explanation": "Incorrect. UDP's checksum only detects corruption; UDP has no acknowledgements or retransmission.",
      "id": "B",
-     "text": "UDP guarantees delivery of voice packets"
+     "text": "UDP guarantees delivery of voice packets, because its checksum lets the receiver request retransmission of lost ones"
     },
     {
      "explanation": "Incorrect. TCP can carry any data, but it is poorly suited to real-time media.",
@@ -20863,9 +20863,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The receive window limits unacknowledged data in flight.",
+     "explanation": "Correct. The receiver advertises its window so the sender does not overrun its buffer.",
      "id": "A",
-     "text": "Flow control: it tells the sender how many bytes the receiver can accept before an acknowledgement"
+     "text": "Flow control: how many bytes the receiver can accept before the sender must wait for an ACK"
     },
     {
      "explanation": "Incorrect. Ports identify applications.",
@@ -20878,9 +20878,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It carries the IP TTL"
     },
     {
-     "explanation": "Incorrect. MTU is an interface setting.",
+     "explanation": "Incorrect. MSS is a separate TCP option and MTU is a link property; the window controls flow, not segment size.",
      "id": "D",
-     "text": "It sets the Ethernet MTU"
+     "text": "It sets the maximum segment size (and so the Ethernet MTU) that each side may send on the connection"
     }
    ],
    "difficulty": "medium",
@@ -21086,14 +21086,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. TCP uses a three-way handshake; the UDP exchange starts immediately.",
+     "explanation": "Correct. TCP uses a three-way handshake; the UDP exchange starts directly with the DNS query and response.",
      "id": "A",
-     "text": "Packets 1-3 establish a TCP session to an HTTPS server; packets 4-5 are a UDP DNS query and response with no handshake"
+     "text": "Packets 1-3 set up a TCP session to an HTTPS server; packets 4-5 are a handshake-free UDP DNS exchange"
     },
     {
-     "explanation": "Incorrect. UDP is connectionless and needs no handshake.",
+     "explanation": "Incorrect. UDP is connectionless and needs no handshake, and packet 5 is the server's response.",
      "id": "B",
-     "text": "Packets 4-5 failed because UDP requires a handshake first"
+     "text": "Packets 4-5 failed, because UDP must complete its own handshake before the DNS server will answer the query"
     },
     {
      "explanation": "Incorrect. 51544 is the client's ephemeral port; 443 is the server port.",
@@ -21101,9 +21101,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Port 51544 is the server's well-known port"
     },
     {
-     "explanation": "Incorrect. A refusal would be an RST; SYN-ACK accepts the connection.",
+     "explanation": "Incorrect. A refusal would be an RST; SYN-ACK accepts the connection, and packet 3 completes the handshake.",
      "id": "D",
-     "text": "Packet 2 indicates the server refused the connection"
+     "text": "Packet 2 shows the server refusing the connection, so the host falls back to DNS in packets 4-5"
     }
    ],
    "difficulty": "hard",
@@ -21166,14 +21166,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The client's ephemeral port distinguishes sessions.",
+     "explanation": "Correct. The server port and both IP addresses are the same, so the ephemeral client port distinguishes the sessions.",
      "id": "A",
-     "text": "Each session uses a different client source port, so the combination of addresses, protocol and ports (the socket pair) is unique"
+     "text": "Each session uses a different client source port, so the socket pair (addresses, protocol, ports) is unique"
     },
     {
-     "explanation": "Incorrect. Sessions to the same server share its address.",
+     "explanation": "Incorrect. The server address is the same for all sessions; the client source port differs.",
      "id": "B",
-     "text": "Each session uses a different server IP address"
+     "text": "Each session uses a different server IP address, which the web server assigns from its address pool"
     },
     {
      "explanation": "Incorrect. MAC addresses identify interfaces on the local link, not sessions.",
@@ -21181,9 +21181,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "TCP uses MAC addresses to separate sessions"
     },
     {
-     "explanation": "Incorrect. Many concurrent sessions are normal.",
+     "explanation": "Incorrect. Hosts routinely open many parallel TCP sessions to the same server, each with its own source port.",
      "id": "D",
-     "text": "Only one TCP session is allowed per pair of hosts"
+     "text": "Only one TCP session is allowed per pair of hosts, so the browser multiplexes all requests over one connection"
     }
    ],
    "difficulty": "medium",
@@ -21311,19 +21311,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The ACL allows only TCP 53, used by zone transfers.",
+     "explanation": "Correct. The ACL permits only TCP 53, which zone transfers use; standard queries use UDP 53 and are denied by the implicit deny.",
      "id": "A",
-     "text": "Normal DNS queries use UDP 53, which the ACL does not permit; add a 'permit udp ... eq domain' entry"
+     "text": "Ordinary DNS queries use UDP 53, which the ACL does not permit; add 'permit udp ... eq domain'"
     },
     {
-     "explanation": "Incorrect. DNS does not use port 80.",
+     "explanation": "Incorrect. Classic DNS uses port 53; resolvers do not fall back to HTTP on port 80.",
      "id": "B",
-     "text": "The DNS server must listen on TCP 80"
+     "text": "The DNS server must also listen on TCP 80, because resolvers fall back to HTTP when TCP 53 fails"
     },
     {
-     "explanation": "Incorrect. ICMP is not required for DNS resolution.",
+     "explanation": "Incorrect. DNS clients do not ping servers before querying; ICMP is not required for DNS.",
      "id": "C",
-     "text": "The ACL must permit ICMP for DNS to work"
+     "text": "The ACL must also permit ICMP echo, because resolvers ping the DNS server before sending each query"
     },
     {
      "explanation": "Incorrect. Both can run concurrently.",
@@ -22457,9 +22457,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Translation replaces the non-routable private source with a public address so that replies can return.",
+     "explanation": "Correct. RFC 1918 addresses are not routed on the internet, so the edge router must translate them to a public address.",
      "id": "A",
-     "text": "NAT (typically PAT/overload) that translates the private source addresses to a public address"
+     "text": "NAT, typically PAT (overload), translating the private source addresses to a public one"
     },
     {
      "explanation": "Incorrect. ISPs do not accept or route RFC 1918 prefixes, so advertising them achieves nothing.",
@@ -22472,9 +22472,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A DHCP server that hands out 10.40.0.0/16 addresses"
     },
     {
-     "explanation": "Incorrect. Packets may leave, but replies to a private destination cannot be routed back across the internet.",
+     "explanation": "Incorrect. Internet routers do not route RFC 1918 addresses, so replies could never return without NAT.",
      "id": "D",
-     "text": "Nothing; private addresses work on the internet once the default route exists"
+     "text": "Nothing; private addresses are routed on the internet once a default route to the ISP exists"
     }
    ],
    "difficulty": "medium",
@@ -22653,14 +22653,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Overlapping RFC 1918 space is a common result of independent private addressing and must be resolved before the sites can route to each other.",
+     "explanation": "Correct. With the same 192.168.1.0/24 on both sides, traffic for the remote LAN is treated as local and never enters the tunnel; renumbering or NAT resolves the overlap.",
      "id": "A",
-     "text": "The private address ranges overlap, so each router sees the remote subnet as its own; one side must be renumbered or translated with NAT."
+     "text": "The address ranges overlap, so each router treats the remote subnet as local; renumber one side or use NAT."
     },
     {
-     "explanation": "Incorrect. VPN tunnels routinely carry RFC 1918 traffic between sites.",
+     "explanation": "Incorrect. VPNs routinely carry private addresses between sites; the problem is the overlap.",
      "id": "B",
-     "text": "Private addresses cannot travel through a VPN tunnel."
+     "text": "Private addresses cannot travel through a VPN tunnel, so both LANs must be translated to public addresses first."
     },
     {
      "explanation": "Incorrect. It is inside 192.168.0.0/16.",
@@ -22692,9 +22692,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The inside local addresses are private (192.168.0.0/16) and both map to the same inside global address with different ports.",
+     "explanation": "Correct. Both inside local addresses map to the same inside global address with different ports, which is port address translation.",
      "id": "A",
-     "text": "Two inside hosts with RFC 1918 addresses share one outside address using port address translation."
+     "text": "Two inside hosts with RFC 1918 addresses share one outside address through PAT."
     },
     {
      "explanation": "Incorrect. 203.0.113.10 is not in any RFC 1918 block; in this lab it stands in for a public address.",
@@ -22702,9 +22702,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The inside global addresses are RFC 1918 private addresses."
     },
     {
-     "explanation": "Incorrect. The outside server sees the inside global address 203.0.113.10.",
+     "explanation": "Incorrect. The server sees the inside global (public) address, not the private inside local address.",
      "id": "C",
-     "text": "The server at 198.51.100.80 sees the source address 192.168.10.5."
+     "text": "The server at 198.51.100.80 sees the private source address 192.168.10.5 for the first host."
     },
     {
      "explanation": "Incorrect. Subnet membership has nothing to do with the need to translate private addresses for internet access.",
@@ -22959,9 +22959,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Documentation ranges exist for examples and should not be deployed in real networks.",
+     "explanation": "Correct. TEST-NET-3 is reserved for examples and documentation; production private networks should use RFC 1918 space.",
      "id": "A",
-     "text": "203.0.113.0/24 is reserved for documentation (RFC 5737), not for private networks; use RFC 1918 space instead."
+     "text": "203.0.113.0/24 is a documentation range (RFC 5737), not private space; use RFC 1918 addresses."
     },
     {
      "explanation": "Incorrect. Size is not the issue; the range simply is not RFC 1918 space.",
@@ -22974,9 +22974,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is a valid RFC 1918 block but needs a /16 mask."
     },
     {
-     "explanation": "Incorrect. Documentation ranges are a separate reservation with a different purpose.",
+     "explanation": "Incorrect. Documentation ranges are reserved for examples, not for deployment as private address space.",
      "id": "D",
-     "text": "It is fine because documentation ranges are routed like private ranges."
+     "text": "It is fine, because documentation ranges are filtered by ISPs and so behave like private ranges."
     }
    ],
    "difficulty": "medium",
@@ -22999,9 +22999,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The wildcard 0.0.255.255 matches 172.16.x.x only, so 172.20.1.0/24 traffic is never translated.",
+     "explanation": "Correct. The 172.16.0.0/12 private block spans 172.16.0.0-172.31.255.255, which needs wildcard 0.15.255.255 to match 172.20.1.0/24.",
      "id": "A",
-     "text": "ACL 1 matches only 172.16.0.0/16; to cover the whole private block it should be 'access-list 1 permit 172.16.0.0 0.15.255.255'."
+     "text": "ACL 1 matches only 172.16.0.0/16; use 'access-list 1 permit 172.16.0.0 0.15.255.255' instead."
     },
     {
      "explanation": "Incorrect. 172.20.x.x is inside 172.16.0.0/12, and NAT can translate any address the ACL matches.",
@@ -23009,9 +23009,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "172.20.1.0/24 is not an RFC 1918 subnet, so it cannot be translated."
     },
     {
-     "explanation": "Incorrect. PAT can translate any number of inside subnets matched by the ACL.",
+     "explanation": "Incorrect. Overload enables PAT for every address the ACL matches; it does not limit the number of subnets.",
      "id": "C",
-     "text": "The overload keyword limits translation to one subnet."
+     "text": "The overload keyword limits translation to the first subnet that matches the ACL, here 172.16.5.0/24."
     },
     {
      "explanation": "Incorrect. The inside-facing interface needs ip nat inside and the outside-facing one ip nat outside, as shown.",
@@ -23040,14 +23040,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without a matching translation, inbound packets have nowhere to go, but this is not a designed security control and does not inspect traffic.",
+     "explanation": "Correct. NAT state happens to drop unsolicited inbound traffic, but it provides no policy, inspection or protection against outbound-initiated threats.",
      "id": "A",
-     "text": "Private addressing hides internal hosts from unsolicited outside connections only as a side effect of NAT state; it is not a substitute for a firewall."
+     "text": "Private addressing blocks unsolicited inbound connections only as a side effect of NAT; it does not replace a firewall."
     },
     {
-     "explanation": "Incorrect. Static NAT, port forwarding, malware making outbound connections and compromised edge devices all expose private hosts.",
+     "explanation": "Incorrect. Port forwards, outbound-initiated sessions, malware and phishing all reach privately addressed hosts.",
      "id": "B",
-     "text": "Hosts with RFC 1918 addresses cannot be attacked from the internet under any circumstances."
+     "text": "Hosts with RFC 1918 addresses cannot be reached or attacked from the internet, so they need no firewall or endpoint protection."
     },
     {
      "explanation": "Incorrect. RFC 1918 defines address blocks only; it says nothing about encryption.",
@@ -24101,9 +24101,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "12:3456:789a (hex 123456789a)"
     },
     {
-     "explanation": "Incorrect. fd is the prefix and L bit, not part of the Global ID, and 3456 alone is too short.",
+     "explanation": "Incorrect. The /48 also includes the 8-bit fd prefix; the Global ID is the 40 bits after it.",
      "id": "B",
-     "text": "fd12:3456"
+     "text": "fd12:3456:789a (the whole /48 prefix)"
     },
     {
      "explanation": "Incorrect. 0001 in the fourth hextet is the 16-bit Subnet ID.",
@@ -24135,9 +24135,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. A random 40-bit value gives a very low probability of collision between independently chosen ULA prefixes.",
+     "explanation": "Correct. A random 40-bit Global ID makes collisions very unlikely, so ULA networks can be joined later without renumbering.",
      "id": "A",
-     "text": "To make it very unlikely that two sites choose the same prefix, so networks can later be interconnected or merged without renumbering."
+     "text": "So that two sites are unlikely to pick the same prefix and can later interconnect or merge without renumbering."
     },
     {
      "explanation": "Incorrect. Addressing provides no encryption.",
@@ -24150,9 +24150,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "So that ISPs can route ULA prefixes globally."
     },
     {
-     "explanation": "Incorrect. ULAs need no registration; the site generates the value itself.",
+     "explanation": "Incorrect. ULA Global IDs are generated locally by the site; no registry assigns them.",
      "id": "D",
-     "text": "Because the Global ID is assigned by the regional internet registry."
+     "text": "Because the Global ID is assigned by the regional internet registry, which uses random values to prevent guessing."
     }
    ],
    "difficulty": "medium",
@@ -24213,9 +24213,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The RA's source address, a link-local address, becomes the default gateway; %12 is the interface zone index.",
+     "explanation": "Correct. RAs are sourced from the router's link-local address, so hosts install that address, with the interface zone, as the gateway.",
      "id": "A",
-     "text": "Hosts learn the default router from Router Advertisements, which are sourced from the router's link-local address."
+     "text": "Hosts learn the default router from Router Advertisements, which come from the router's link-local address."
     },
     {
      "explanation": "Incorrect. A link-local gateway is normal and works even when the router also has global addresses.",
@@ -24223,9 +24223,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The router has no global address, so the PC cannot reach other networks."
     },
     {
-     "explanation": "Incorrect. This is the expected result of SLAAC or DHCPv6 with RAs.",
+     "explanation": "Incorrect. A link-local gateway is normal, and DHCPv6 does not provide a default gateway; hosts learn it from Router Advertisements.",
      "id": "C",
-     "text": "The PC is misconfigured with a static link-local gateway."
+     "text": "The PC was misconfigured with a static link-local gateway; DHCPv6 should supply the router's global address."
     },
     {
      "explanation": "Incorrect. fe80::1 is link-local, not unique local.",
@@ -24282,24 +24282,24 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. RFC 4193 treats ULAs as global-scope addresses, but they are filtered at site borders and not announced to the internet.",
+     "explanation": "Correct. ULAs are intended for local communication within a site or a limited set of sites.",
      "id": "A",
-     "text": "They can be routed inside a site or between cooperating sites, but are not expected to be routed on the global internet."
+     "text": "They can be routed within a site or between cooperating sites, but not on the global internet."
     },
     {
-     "explanation": "Incorrect. ULAs can be routed across many links inside an organisation.",
+     "explanation": "Incorrect. That describes link-local addresses; ULAs are routable within and between cooperating sites.",
      "id": "B",
-     "text": "They are valid only on a single link, like link-local addresses."
+     "text": "They are valid only on a single link and are not forwarded by routers, like link-local addresses."
     },
     {
-     "explanation": "Incorrect. ULAs are self-assigned using a random Global ID.",
+     "explanation": "Incorrect. ULA prefixes are generated locally and require no registration.",
      "id": "C",
-     "text": "They must be registered with a regional internet registry before use."
+     "text": "They must be registered with a regional internet registry before a site can use them."
     },
     {
-     "explanation": "Incorrect. IPv6 routers do not translate addresses by default; ULA hosts typically also have GUAs for internet access.",
+     "explanation": "Incorrect. IPv6 routers do not translate addresses by default.",
      "id": "D",
-     "text": "They are automatically translated to global addresses by every IPv6 router."
+     "text": "They are automatically translated to global addresses by every IPv6 router at the site edge."
     }
    ],
    "difficulty": "hard",
@@ -24435,9 +24435,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "During Duplicate Address Detection, before it owns a verified address"
     },
     {
-     "explanation": "Incorrect. Internet traffic uses a valid global (or translated) source.",
+     "explanation": "Incorrect. Translation, if used, still requires a real source address; :: is never used for normal traffic.",
      "id": "B",
-     "text": "When sending traffic to the internet through NAT"
+     "text": "When it sends traffic to the internet through a NAT66 translator at the edge"
     },
     {
      "explanation": "Incorrect. Normal traffic uses a link-local or global source.",
@@ -24470,9 +24470,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. fe80::2 could exist on any connected link, and the routing table cannot choose between them.",
+     "explanation": "Correct. The same fe80:: address can exist on every link, so the outgoing interface must be specified.",
      "id": "A",
-     "text": "A link-local destination is ambiguous on a multi-interface router, so IOS needs to know which link to use."
+     "text": "A link-local address is ambiguous on a multi-interface router, so IOS asks which link to use."
     },
     {
      "explanation": "Incorrect. It is a valid link-local unicast address.",
@@ -24485,9 +24485,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "IPv6 routing is disabled on R1."
     },
     {
-     "explanation": "Incorrect. Routers ping link-local addresses regularly; they just need the exit interface.",
+     "explanation": "Incorrect. Routers can ping link-local addresses; IOS needs the outgoing interface, not a host.",
      "id": "D",
-     "text": "Link-local addresses can only be pinged from a host, not from a router."
+     "text": "Link-local addresses can be pinged only from hosts, so IOS asks which host should source the ping."
     }
    ],
    "difficulty": "hard",
@@ -24594,9 +24594,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Unique local addresses from fd00::/8 with a randomly generated Global ID"
     },
     {
-     "explanation": "Incorrect. Site-local addresses are deprecated and should not be used in new deployments.",
+     "explanation": "Incorrect. Site-local addresses (fec0::/10) were deprecated by RFC 3879 and replaced by ULAs.",
      "id": "B",
-     "text": "Keep fec0::/10 because it is the current IPv6 private range"
+     "text": "Keep fec0::/10, because site-local addresses are still the current IPv6 private range"
     },
     {
      "explanation": "Incorrect. Link-local addresses cannot be routed between subnets.",
@@ -24668,9 +24668,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. IOS uses EUI-64 for automatically generated link-local addresses.",
+     "explanation": "Correct. IOS builds the link-local address automatically from fe80::/64 and the EUI-64 interface ID.",
      "id": "A",
-     "text": "It combines fe80::/64 with a modified EUI-64 interface ID derived from the interface MAC address."
+     "text": "It combines fe80::/64 with a modified EUI-64 interface ID derived from the interface MAC."
     },
     {
      "explanation": "Incorrect. fe80::1 is a common manual choice, but it is not generated automatically.",
@@ -24678,14 +24678,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It always uses fe80::1."
     },
     {
-     "explanation": "Incorrect. Link-local addresses are always self-generated; DHCPv6 does not assign them.",
+     "explanation": "Incorrect. Link-local addresses are created locally; DHCPv6 does not assign them.",
      "id": "C",
-     "text": "It requests one from a DHCPv6 server."
+     "text": "It requests one from a DHCPv6 server, which tracks link-local addresses per interface."
     },
     {
-     "explanation": "Incorrect. The link-local interface ID is derived from the MAC address, independently of any manually configured GUA.",
+     "explanation": "Incorrect. The link-local address is built independently, using EUI-64 by default.",
      "id": "D",
-     "text": "It copies the interface ID of the global unicast address configured on the interface."
+     "text": "It copies the interface ID of the global unicast address that is configured on the same interface."
     }
    ],
    "difficulty": "medium",
@@ -24707,9 +24707,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Anycast is one-to-nearest: several nodes share the address and routing picks the closest.",
+     "explanation": "Correct. Anycast delivers to a single interface, normally the topologically nearest one according to routing.",
      "id": "A",
-     "text": "To one interface, the nearest of the interfaces sharing that address according to the routing protocol"
+     "text": "To one interface: the nearest of those sharing the address, as chosen by the routing protocol"
     },
     {
      "explanation": "Incorrect. Delivery to all members describes multicast.",
@@ -24722,9 +24722,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "To every node on the local link"
     },
     {
-     "explanation": "Incorrect. Selection is based on routing distance, not chosen at random.",
+     "explanation": "Incorrect. Delivery follows the routing protocol's best path, not random selection.",
      "id": "D",
-     "text": "To a randomly chosen interface anywhere in the world"
+     "text": "To one interface picked at random among all those sharing the address, regardless of distance"
     }
    ],
    "difficulty": "easy",
@@ -24994,9 +24994,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Several nodes legitimately share the address, so DAD would wrongly report a duplicate."
     },
     {
-     "explanation": "Incorrect. Anycast addresses come from unicast space, not multicast space.",
+     "explanation": "Incorrect. Anycast addresses come from the unicast address space and are indistinguishable from unicast addresses.",
      "id": "B",
-     "text": "Anycast addresses are multicast addresses, which never need DAD."
+     "text": "Anycast addresses are taken from the multicast range, and multicast addresses never need DAD."
     },
     {
      "explanation": "Incorrect. DAD is performed on global, unique local and link-local unicast addresses.",
@@ -25028,9 +25028,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. This is the defining difference between one-to-nearest and one-to-many.",
+     "explanation": "Correct. Anycast is one-to-nearest, while multicast is one-to-many.",
      "id": "A",
-     "text": "Anycast delivers to one member of the group (the nearest); multicast delivers to every member of the group."
+     "text": "Anycast delivers to one group member (the nearest); multicast delivers to every member of the group."
     },
     {
      "explanation": "Incorrect. Multicast uses ff00::/8; anycast has no dedicated prefix.",
@@ -25043,9 +25043,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Anycast works only on the local link."
     },
     {
-     "explanation": "Incorrect. Multicast receivers join a group address; they keep their own unicast addresses.",
+     "explanation": "Incorrect. This mixes the two up: multicast receivers join an ff00::/8 group, and anycast instances share a unicast address.",
      "id": "D",
-     "text": "Multicast requires each receiver to have the same unicast address."
+     "text": "Multicast requires every receiver to share one unicast address, while anycast uses an ff00::/8 group address."
     }
    ],
    "difficulty": "medium",
@@ -25107,9 +25107,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The lower-cost path wins, and the remaining advertisement takes over after convergence.",
+     "explanation": "Correct. BR uses the lowest-cost path; when that route is withdrawn, the DC-West route becomes the best path.",
      "id": "A",
-     "text": "Traffic goes to DC-East; if DC-East fails and its route is withdrawn, BR converges and sends traffic to DC-West."
+     "text": "Traffic goes to DC-East; if DC-East fails and its route is withdrawn, BR reroutes to DC-West."
     },
     {
      "explanation": "Incorrect. Anycast delivers to one instance only.",
@@ -25122,9 +25122,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Traffic goes to DC-West because it advertised the prefix last."
     },
     {
-     "explanation": "Incorrect. Receiving the same prefix from several sources is normal and is exactly how anycast works.",
+     "explanation": "Incorrect. Advertising the same prefix from several locations is normal and is how anycast works.",
      "id": "D",
-     "text": "BR drops the traffic because the same prefix is advertised from two places."
+     "text": "BR drops the traffic, because OSPFv3 rejects a prefix that is advertised by routers in two places."
     }
    ],
    "difficulty": "hard",
@@ -25147,14 +25147,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Stateful services must account for route changes that move clients between instances.",
+     "explanation": "Correct. The new instance has no TCP state, so the session is reset; long-lived sessions are most exposed to this.",
      "id": "A",
-     "text": "A routing change during the session can shift packets to a different instance that has no state for the connection, breaking it."
+     "text": "A routing change mid-session can shift packets to another instance with no state for the connection."
     },
     {
-     "explanation": "Incorrect. TCP works over anycast and is widely used; the concern is stability during routing changes.",
+     "explanation": "Incorrect. TCP over anycast works, for example for DNS over TCP; the risk is routing changes during long sessions.",
      "id": "B",
-     "text": "TCP cannot be used with anycast addresses at all."
+     "text": "TCP cannot be used with anycast addresses, because its three-way handshake requires a globally unique address."
     },
     {
      "explanation": "Incorrect. Each packet goes to one instance; the risk is that the chosen instance may change.",
@@ -25280,14 +25280,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Anycast is transparent to the sender.",
+     "explanation": "Correct. Anycast is transparent to the client; routing selects the instance.",
      "id": "A",
-     "text": "Nothing; the client sends to one address and the network delivers the packet to the nearest instance."
+     "text": "Nothing; it sends to one address and the network delivers to the nearest instance."
     },
     {
-     "explanation": "Incorrect. Anycast spares clients from tracking individual servers.",
+     "explanation": "Incorrect. With anycast the client uses one address, and routing chooses the instance.",
      "id": "B",
-     "text": "The unicast address of every server, so it can choose one."
+     "text": "The unicast address of every server, so that it can measure latency and pick the closest one."
     },
     {
      "explanation": "Incorrect. MAC addresses matter only on the local link and are resolved by Neighbor Discovery.",
@@ -25413,9 +25413,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Use a link-local address for the service"
     },
     {
-     "explanation": "Incorrect. Clients would need logic to pick a site; this does not provide automatic nearest selection.",
+     "explanation": "Incorrect. Clients then need two addresses and have no way to know which site is closer; anycast gives one address with routing choosing the site.",
      "id": "D",
-     "text": "Give each site a different ULA and hard-code both on clients"
+     "text": "Give each site a different ULA and hard-code both on clients, which try the closer one first"
     }
    ],
    "difficulty": "medium",
@@ -27094,9 +27094,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Voice VLAN does not need DTP.",
+     "explanation": "Incorrect. Voice VLAN does not need DTP or a trunk; the port stays an access port.",
      "id": "A",
-     "text": "The phone uses DTP to negotiate a trunk"
+     "text": "The phone negotiates a trunk with DTP and is told the voice VLAN during trunk setup"
     },
     {
      "explanation": "Incorrect. The phone needs explicit information.",
@@ -27111,7 +27111,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Discovery protocols carry the voice VLAN ID to the phone.",
      "id": "D",
-     "text": "The switch advertises the voice VLAN to the phone using CDP (or LLDP-MED)"
+     "text": "The switch advertises the voice VLAN to the phone in CDP (or LLDP-MED)"
     }
    ],
    "difficulty": "medium",
@@ -27139,7 +27139,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Administrative and operational mode are static access.",
      "id": "B",
-     "text": "The port is a trunk carrying all VLANs"
+     "text": "The port is a dynamic trunk carrying VLAN 30 untagged and all other VLANs tagged"
     },
     {
      "explanation": "Incorrect. The PC sends untagged frames.",
@@ -27171,9 +27171,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. 50 is a normal-range VLAN.",
+     "explanation": "Incorrect. 50 is a normal-range VLAN (1 - 1005); the extended range is 1006 - 4094.",
      "id": "A",
-     "text": "VLAN 50 is in the extended range"
+     "text": "VLAN 50 is in the extended range, which needs VTP transparent mode to be created"
     },
     {
      "explanation": "Incorrect. Access ports can use any existing VLAN.",
@@ -27281,9 +27281,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. IOS keeps the assignment.",
+     "explanation": "Incorrect. IOS keeps the VLAN 20 assignment; the port does not fall back to VLAN 1.",
      "id": "A",
-     "text": "The port is moved to VLAN 1 automatically"
+     "text": "The port is moved to VLAN 1 automatically and forwards there until it is reassigned"
     },
     {
      "explanation": "Incorrect. It is not shutdown, just inactive.",
@@ -27298,7 +27298,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Ports do not move automatically to VLAN 1.",
      "id": "D",
-     "text": "The port remains assigned to VLAN 20 in its configuration but becomes inactive until VLAN 20 is recreated"
+     "text": "The port stays assigned to VLAN 20 but is inactive until VLAN 20 is recreated"
     }
    ],
    "difficulty": "medium",
@@ -27326,7 +27326,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Without port security, multiple MACs are allowed.",
      "id": "B",
-     "text": "Only the first PC works because an access port allows one MAC address"
+     "text": "Only the first PC works, because an access port by default learns and accepts one source MAC address"
     },
     {
      "explanation": "Incorrect. All untagged frames on the port belong to VLAN 10.",
@@ -27336,7 +27336,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. An unmanaged switch simply extends the access segment.",
      "id": "D",
-     "text": "Both PCs are placed in VLAN 10 and can communicate, because the access port treats all untagged frames as VLAN 10"
+     "text": "Both PCs are in VLAN 10 and can communicate, because all untagged frames on the port are VLAN 10"
     }
    ],
    "difficulty": "hard",
@@ -27369,12 +27369,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It is still treated as an access port, not a trunk.",
      "id": "C",
-     "text": "The port carries untagged data in the access VLAN and 802.1Q-tagged voice frames in the voice VLAN"
+     "text": "Data is untagged in the access VLAN and voice is 802.1Q-tagged in the voice VLAN"
     },
     {
-     "explanation": "Incorrect. Separate VLANs are used.",
+     "explanation": "Incorrect. Separate VLANs are used for voice and data.",
      "id": "D",
-     "text": "Voice and data share one VLAN with different MAC prefixes"
+     "text": "Voice and data share the access VLAN and are separated by the phone's MAC prefix and CoS marking"
     }
    ],
    "difficulty": "medium",
@@ -27566,7 +27566,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 110 is a normal-range VLAN.",
      "id": "C",
-     "text": "VLAN 110 is in the extended range"
+     "text": "VLAN 110 is in the extended range, so it must be created in VTP transparent mode first"
     },
     {
      "explanation": "Correct. Cisco phones learn the voice VLAN from CDP or LLDP-MED.",
@@ -27697,9 +27697,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. PCs should not be on trunks.",
+     "explanation": "Incorrect. PCs should not be on trunks; a trunk exposes every allowed VLAN to the device.",
      "id": "A",
-     "text": "switchport mode trunk with native VLAN 1"
+     "text": "switchport mode trunk with native VLAN 1, so the PC traffic stays untagged"
     },
     {
      "explanation": "Incorrect. That makes it a routed port.",
@@ -27857,7 +27857,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Some control traffic always uses VLAN 1.",
      "id": "C",
-     "text": "None; VLAN 1 is unused once ports move"
+     "text": "None; VLAN 1 carries no frames once every access port has been moved"
     },
     {
      "explanation": "Incorrect. These are Layer 3 protocols and use whichever VLAN/SVI they run on.",
@@ -27923,7 +27923,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Default VLAN membership puts all ports in VLAN 1 alongside the SVI.",
      "id": "A",
-     "text": "All access ports are in VLAN 1 and the management address is reachable from any device plugged into any port"
+     "text": "All ports are in VLAN 1, so the management address is reachable from a device on any port"
     },
     {
      "explanation": "Incorrect. VLAN 1 SVI works by default.",
@@ -27933,7 +27933,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. All ports start in VLAN 1.",
      "id": "C",
-     "text": "No ports are in any VLAN until assigned"
+     "text": "No ports are in any VLAN until assigned, so the SVI stays down and the address is unreachable"
     },
     {
      "explanation": "Incorrect. 1002 is a reserved legacy VLAN.",
@@ -28014,7 +28014,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Default port membership gives immediate access to VLAN 1.",
      "id": "A",
-     "text": "The attacker lands in VLAN 1 by default and can reach the switch management address and any other VLAN 1 devices"
+     "text": "The attacker lands in VLAN 1 and can reach the switch management address and other VLAN 1 devices"
     },
     {
      "explanation": "Incorrect. The attacker is in VLAN 1 with whatever lives there.",
@@ -28029,7 +28029,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Catalyst access ports are enabled by default.",
      "id": "D",
-     "text": "None, because unconfigured ports are disabled by default"
+     "text": "None, because unconfigured Catalyst access ports are administratively down until someone enables them"
     }
    ],
    "difficulty": "hard",
@@ -28103,9 +28103,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "VTP server mode prevents it"
     },
     {
-     "explanation": "Incorrect. Even unused, it cannot be deleted.",
+     "explanation": "Incorrect. Even unused, VLAN 1 cannot be deleted or renamed; trunk use is not the reason.",
      "id": "D",
-     "text": "VLAN 1 is currently in use by a trunk"
+     "text": "VLAN 1 is in use as the native VLAN on a trunk, which locks its settings"
     }
    ],
    "difficulty": "hard",
@@ -28325,12 +28325,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A dedicated management VLAN limits who can reach device management.",
      "id": "C",
-     "text": "Because every unconfigured port defaults to VLAN 1, management in VLAN 1 is exposed to any user who connects to such a port"
+     "text": "Every unconfigured port defaults to VLAN 1, so management there is exposed to anyone who plugs in"
     },
     {
-     "explanation": "Incorrect. VLAN 1 is active by default.",
+     "explanation": "Incorrect. VLAN 1 is active by default and stays active.",
      "id": "D",
-     "text": "Because VLAN 1 is automatically shut down"
+     "text": "Because VLAN 1 is shut down automatically once trunks are configured, cutting off management access"
     }
    ],
    "difficulty": "medium",
@@ -28368,7 +28368,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. VLAN 1 cannot be deleted.",
      "id": "D",
-     "text": "Yes; VLAN 1 must be deleted for the hardening to take effect"
+     "text": "Yes; VLAN 1 must also be deleted from the VLAN database before the hardening takes effect"
     }
    ],
    "difficulty": "hard",
@@ -28472,7 +28472,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Native VLAN does not provide routing.",
      "id": "D",
-     "text": "The same native VLAN on all trunks"
+     "text": "The same native VLAN configured on every trunk between them"
     }
    ],
    "difficulty": "easy",
@@ -28583,7 +28583,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The output does not indicate a mask problem.",
      "id": "C",
-     "text": "The SVI has the wrong mask"
+     "text": "The SVI is configured with the wrong subnet mask"
     },
     {
      "explanation": "Correct. Status 'administratively down' means it needs 'no shutdown'.",
@@ -28620,9 +28620,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Change the encapsulation to ISL"
     },
     {
-     "explanation": "Incorrect. The native VLAN is unrelated to the missing allowed VLAN.",
+     "explanation": "Incorrect. The native VLAN is unrelated to the missing allowed VLAN on the switch trunk.",
      "id": "C",
-     "text": "Assign VLAN 20 as native on the router"
+     "text": "Assign VLAN 20 as the native VLAN on R1's Gi0/0.20 subinterface"
     },
     {
      "explanation": "Correct. VLAN 20 frames never reach the router because the trunk filters them.",
@@ -28648,9 +28648,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That is the legacy 'one interface per VLAN' design.",
+     "explanation": "Incorrect. That is the legacy 'one interface per VLAN' design; router-on-a-stick uses subinterfaces on one link.",
      "id": "A",
-     "text": "Router-on-a-stick requires one physical interface per VLAN"
+     "text": "Router-on-a-stick requires one physical router interface per VLAN, which limits how many VLANs fit"
     },
     {
      "explanation": "Incorrect. Subinterfaces support IPv6.",
@@ -28665,7 +28665,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Traffic goes up and back down the same trunk.",
      "id": "D",
-     "text": "All inter-VLAN traffic shares a single physical link to the router, which can become a bottleneck"
+     "text": "All inter-VLAN traffic shares one physical link to the router, which can become a bottleneck"
     }
    ],
    "difficulty": "medium",
@@ -28769,7 +28769,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Both PCs reach their gateways, so VLANs are fine.",
      "id": "D",
-     "text": "The trunk does not carry VLAN 20"
+     "text": "The trunk between the switches does not carry VLAN 20"
     }
    ],
    "difficulty": "hard",
@@ -28880,7 +28880,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. This is ignored when IP routing is enabled.",
      "id": "B",
-     "text": "ip default-gateway on the switch"
+     "text": "An 'ip default-gateway' command on the switch that points to the firewall"
     },
     {
      "explanation": "Correct. Without it, the switch has no route for Internet destinations.",
@@ -28951,12 +28951,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. SVI autostate keeps the interface down until a Layer 2 port in the VLAN is up.",
      "id": "A",
-     "text": "No port is active in VLAN 50 (no up access port in VLAN 50 and no forwarding trunk carrying it)"
+     "text": "No port in VLAN 50 is up: no active access port and no forwarding trunk carrying it"
     },
     {
-     "explanation": "Incorrect. Native VLAN status is irrelevant.",
+     "explanation": "Incorrect. Native VLAN status is irrelevant to SVI line status.",
      "id": "B",
-     "text": "VLAN 50 is not the native VLAN"
+     "text": "VLAN 50 is not the native VLAN on the uplink trunk, so its SVI cannot leave the down state"
     },
     {
      "explanation": "Incorrect. IP routing does not affect SVI line status.",
@@ -29191,7 +29191,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is EtherChannel.",
      "id": "D",
-     "text": "To aggregate several links into one logical link"
+     "text": "To aggregate several physical links into one logical link"
     }
    ],
    "difficulty": "easy",
@@ -29214,7 +29214,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 'encapsulation dot1Q' is a router subinterface command.",
      "id": "A",
-     "text": "switchport mode trunk / encapsulation dot1Q 10"
+     "text": "switchport mode trunk / encapsulation dot1Q 10 on the physical port"
     },
     {
      "explanation": "Incorrect. Dynamic auto only becomes a trunk if the other side negotiates.",
@@ -29262,12 +29262,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Dynamic auto only responds to DTP requests; it never sends them.",
      "id": "C",
-     "text": "The link becomes an access link because neither side initiates trunk negotiation"
+     "text": "It stays an access link, because neither side initiates trunk negotiation"
     },
     {
      "explanation": "Incorrect. It operates as an access port in the access VLAN.",
      "id": "D",
-     "text": "The link carries only the native VLAN tagged"
+     "text": "It forms a trunk that carries only the native VLAN, with those frames tagged"
     }
    ],
    "difficulty": "medium",
@@ -29358,7 +29358,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. VLANs do not have priorities on trunks.",
      "id": "D",
-     "text": "VLAN 40 has a higher priority than VLANs 10 and 20"
+     "text": "VLAN 40 took a higher trunk priority than VLANs 10 and 20, which are now queued behind it"
     }
    ],
    "difficulty": "hard",
@@ -29489,14 +29489,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. A static trunk on SW1 works with a trunk or dynamic port on SW2, but not with static access.",
+     "explanation": "Incorrect. A static trunk still sends DTP (unless nonegotiate is set), and it works with a trunk or dynamic port on SW2, but not with static access.",
      "id": "A",
-     "text": "SW1 must use dynamic desirable"
+     "text": "SW1 must use dynamic desirable, because a static trunk sends no DTP frames for SW2 to respond to"
     },
     {
      "explanation": "Correct. Administrative Mode: static access overrides any DTP request.",
      "id": "B",
-     "text": "SW2's port is configured as static access, so it does not become a trunk even though SW1 is a static trunk"
+     "text": "SW2's port is configured as static access, so it stays an access port despite SW1's static trunk"
     },
     {
      "explanation": "Incorrect. There is no global DTP disable; the mode is the issue.",
@@ -29533,14 +29533,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is required for 802.1Q to work"
     },
     {
-     "explanation": "Incorrect. Bandwidth is unchanged; utilisation drops.",
+     "explanation": "Incorrect. Switches do not reserve bandwidth per allowed VLAN; capacity is unchanged, only utilisation drops.",
      "id": "B",
-     "text": "It increases the trunk's bandwidth"
+     "text": "It raises the trunk's usable bandwidth, because the switch reserves a fixed share of capacity for each allowed VLAN"
     },
     {
      "explanation": "Correct. VLANs not needed on a link should not be carried across it.",
      "id": "C",
-     "text": "It limits unnecessary broadcast, unknown unicast and multicast flooding and reduces the size of the STP domain per VLAN"
+     "text": "It limits unneeded broadcast, unknown unicast and multicast flooding and shrinks each VLAN's STP domain"
     },
     {
      "explanation": "Incorrect. DTP is controlled separately.",
@@ -29621,7 +29621,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Pruning would show in the last section, and the VLAN is not active on SW1 at all.",
      "id": "D",
-     "text": "VLAN 30 is pruned on SW2"
+     "text": "VLAN 30 is pruned by VTP on SW2's end of the trunk"
     }
    ],
    "difficulty": "hard",
@@ -29693,12 +29693,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. A successful trunk gives access to all allowed VLANs.",
      "id": "B",
-     "text": "The attacker can only reach the native VLAN"
+     "text": "The attacker can reach only the native VLAN, which is prevented by changing the native VLAN on all ports"
     },
     {
-     "explanation": "Correct. This is a switch spoofing attack.",
+     "explanation": "Correct. This is a switch spoofing attack; where trunks are intended, use a static trunk plus 'switchport nonegotiate'.",
      "id": "C",
-     "text": "The port can become a trunk, giving the attacker access to all allowed VLANs; prevent it with 'switchport mode access' (or static trunk plus 'switchport nonegotiate' where trunks are intended)"
+     "text": "It can become a trunk with access to all allowed VLANs; prevent it with 'switchport mode access'"
     },
     {
      "explanation": "Incorrect. No default protection against DTP exists.",
@@ -29879,7 +29879,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Use an access port with a voice VLAN.",
      "id": "C",
-     "text": "An IP phone with a PC attached"
+     "text": "An IP phone with a PC attached through the phone's switch port"
     },
     {
      "explanation": "Correct. The router receives tagged frames for each VLAN on its subinterfaces.",
@@ -29948,9 +29948,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "After the payload, before the FCS"
     },
     {
-     "explanation": "Incorrect. Destination MAC comes first after the preamble.",
+     "explanation": "Incorrect. The destination MAC comes first after the preamble/SFD; the tag follows the source MAC.",
      "id": "B",
-     "text": "Before the destination MAC address"
+     "text": "Before the destination MAC address, directly after the preamble and SFD"
     },
     {
      "explanation": "Correct. The tag follows the source MAC address.",
@@ -30332,7 +30332,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Required for router-on-a-stick.",
      "id": "B",
-     "text": "It associates the subinterface with VLAN 50 so it processes frames tagged with VLAN 50"
+     "text": "It binds the subinterface to VLAN 50, so it processes frames tagged with VLAN 50"
     },
     {
      "explanation": "Incorrect. dot1Q is 802.1Q.",
@@ -30342,7 +30342,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Routers do not have a VLAN database.",
      "id": "D",
-     "text": "It creates VLAN 50 in the VLAN database"
+     "text": "It creates VLAN 50 in the router's VLAN database and adds the subinterface to it"
     }
    ],
    "difficulty": "medium",
@@ -30440,9 +30440,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The router needs 'ip routing'"
     },
     {
-     "explanation": "Incorrect. Matching is convention only; the encapsulation matters.",
+     "explanation": "Incorrect. Matching is convention only; the encapsulation VLAN is what matters.",
      "id": "C",
-     "text": "Subinterface numbers must match the VLAN"
+     "text": "Subinterface numbers must match the VLAN, so Gi0/0.10 cannot carry another VLAN"
     },
     {
      "explanation": "Correct. The subinterface number is only a label; the encapsulation VLAN must match the hosts' VLAN.",
@@ -30485,7 +30485,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It does not change the native VLAN ID.",
      "id": "D",
-     "text": "It changes the native VLAN to 1"
+     "text": "It changes the native VLAN on every 802.1Q trunk back to VLAN 1"
     }
    ],
    "difficulty": "medium",
@@ -30605,7 +30605,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The same CRC-32 is used.",
      "id": "D",
-     "text": "Because 802.1Q uses a different checksum algorithm"
+     "text": "Because 802.1Q tagged frames use a different checksum algorithm from the one used by untagged Ethernet frames"
     }
    ],
    "difficulty": "hard",
@@ -30650,9 +30650,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The VLAN used for voice traffic"
     },
     {
-     "explanation": "Incorrect. It is VLAN 1 by default but can be any VLAN.",
+     "explanation": "Incorrect. It is VLAN 1 by default but can be set to any VLAN; it is not chosen by ID.",
      "id": "C",
-     "text": "The VLAN with the lowest ID on the switch"
+     "text": "The VLAN with the lowest ID that is allowed on both ends of the trunk"
     },
     {
      "explanation": "Correct. Untagged frames received on a trunk are placed into the native VLAN.",
@@ -30694,7 +30694,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Duplex mismatches have their own CDP message.",
      "id": "A",
-     "text": "The link has a duplex mismatch"
+     "text": "The two ends of the link have a duplex mismatch detected through CDP"
     },
     {
      "explanation": "Incorrect. The message refers to native VLAN.",
@@ -30704,7 +30704,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. CDP detects native VLAN mismatches.",
      "id": "C",
-     "text": "The native VLAN differs on the two ends of the trunk (1 on SW1, 99 on SW2)"
+     "text": "The native VLAN differs at the two ends (1 on SW1, 99 on SW2)"
     },
     {
      "explanation": "Incorrect. Existence is not what the message reports.",
@@ -30733,7 +30733,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Each switch interprets untagged frames as its own native VLAN.",
      "id": "A",
-     "text": "Untagged frames sent by SW1 from VLAN 10 are placed into VLAN 20 by SW2, leaking traffic between the VLANs"
+     "text": "SW2 places SW1's untagged VLAN 10 frames into VLAN 20, leaking traffic between the VLANs"
     },
     {
      "explanation": "Incorrect. The trunk stays up.",
@@ -30741,9 +30741,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The trunk goes down"
     },
     {
-     "explanation": "Incorrect. Native VLAN traffic is untagged.",
+     "explanation": "Incorrect. Native VLAN traffic is untagged by default, whatever the other end is configured with.",
      "id": "C",
-     "text": "All traffic is tagged, so nothing changes"
+     "text": "Nothing changes, because the switches tag native VLAN frames whenever the two native VLANs differ"
     },
     {
      "explanation": "Incorrect. Only interpretation of untagged frames is affected.",
@@ -30797,9 +30797,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That poisons ARP caches.",
+     "explanation": "Incorrect. ARP spoofing poisons ARP caches; it does not use 802.1Q tags.",
      "id": "A",
-     "text": "ARP spoofing"
+     "text": "ARP spoofing of the native VLAN gateway"
     },
     {
      "explanation": "Incorrect. That overflows the CAM table.",
@@ -30881,7 +30881,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. STP blocks the inconsistent VLANs to prevent loops and leaks.",
      "id": "A",
-     "text": "Spanning tree detected a native VLAN (PVID) mismatch and put the VLAN into a type-inconsistent state"
+     "text": "STP detected a native VLAN (PVID) mismatch and put the VLAN in a type-inconsistent state"
     },
     {
      "explanation": "Incorrect. Cost would not cause an inconsistency message.",
@@ -30889,9 +30889,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "VLAN 1 has a higher STP cost"
     },
     {
-     "explanation": "Incorrect. Root guard reports root-inconsistent.",
+     "explanation": "Incorrect. Root guard reports root-inconsistent, not a type (PVID) inconsistency.",
      "id": "C",
-     "text": "Root guard blocked the port"
+     "text": "Root guard blocked VLAN 1 on the port after a superior BPDU arrived from the neighbouring switch"
     },
     {
      "explanation": "Incorrect. BPDU guard err-disables the port entirely.",
@@ -30956,9 +30956,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. ISL is unrelated.",
+     "explanation": "Incorrect. ISL is unrelated; 802.1Q subinterfaces route the native VLAN with the 'native' keyword.",
      "id": "A",
-     "text": "The router must use ISL for native VLANs"
+     "text": "The router must use ISL encapsulation on the subinterface, because 802.1Q subinterfaces cannot route a native VLAN"
     },
     {
      "explanation": "Incorrect. Any VLAN can be routed.",
@@ -30966,9 +30966,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "VLAN 99 cannot be routed"
     },
     {
-     "explanation": "Correct. The router's VLAN 99 subinterface does not accept untagged frames.",
+     "explanation": "Correct. The router's VLAN 99 subinterface does not accept untagged frames; alternatively, put the IP address on the physical interface.",
      "id": "C",
-     "text": "The switch sends VLAN 99 frames untagged, but the router expects them tagged; add 'native' to the encapsulation or configure the IP on the physical interface"
+     "text": "The switch sends VLAN 99 untagged but the router expects it tagged; add 'native' to the encapsulation"
     },
     {
      "explanation": "Incorrect. VLAN 1 is not involved.",
@@ -31104,14 +31104,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Separating native and management VLANs follows hardening guidelines.",
+     "explanation": "Correct. Management should be in a tagged VLAN separate from the native VLAN, following hardening guidelines.",
      "id": "A",
-     "text": "Traffic in the native VLAN crosses trunks untagged, which makes it a target for double-tagging attacks and accidental leaks; management should be in a tagged VLAN"
+     "text": "Native VLAN frames cross trunks untagged, exposing management to double-tagging attacks and leaks"
     },
     {
      "explanation": "Incorrect. It is carried, untagged.",
      "id": "B",
-     "text": "The native VLAN is not carried on trunks"
+     "text": "The native VLAN is not carried across trunks, so management traffic cannot reach switches beyond the first trunk"
     },
     {
      "explanation": "Incorrect. No such reservation exists.",
@@ -31218,9 +31218,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. It takes effect immediately.",
+     "explanation": "Incorrect. It takes effect immediately without a reset.",
      "id": "A",
-     "text": "Changing the native VLAN requires a reload"
+     "text": "Changing the native VLAN requires the trunk to be reset with shutdown and no shutdown on both ends"
     },
     {
      "explanation": "Incorrect. VLAN 999 is a normal VLAN; the mismatch is the problem.",
@@ -31235,7 +31235,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Both ends must be changed together.",
      "id": "D",
-     "text": "SW2 still uses native VLAN 1, so STP detects the mismatch and blocks the inconsistent VLANs on the trunk"
+     "text": "SW2 still uses native VLAN 1, so STP detects the mismatch and blocks the inconsistent VLANs"
     }
    ],
    "difficulty": "hard",
@@ -31368,7 +31368,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. CDP runs on most Cisco interfaces without configuration.",
      "id": "A",
-     "text": "It is a Cisco proprietary Layer 2 protocol that is enabled by default on Cisco devices"
+     "text": "It is a Cisco proprietary Layer 2 protocol, enabled by default on Cisco devices"
     },
     {
      "explanation": "Incorrect. CDP only discovers directly connected neighbours.",
@@ -31383,7 +31383,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That describes LLDP on Cisco IOS.",
      "id": "D",
-     "text": "It is an IEEE standard that is disabled by default"
+     "text": "It is an IEEE standard (802.1AB) that Cisco IOS leaves disabled until it is configured"
     }
    ],
    "difficulty": "easy",
@@ -31689,7 +31689,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The detail output provides address, ports and native VLAN.",
      "id": "B",
-     "text": "SW3 is reachable at 10.0.0.3 and its Gi1/0/48 connects to SW1's Gi1/0/48, with native VLAN 1 on that link"
+     "text": "SW3 is at 10.0.0.3, and its Gi1/0/48 connects to SW1's Gi1/0/48 with native VLAN 1"
     },
     {
      "explanation": "Incorrect. Duplex is full.",
@@ -31699,7 +31699,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Both the local interface and the neighbour's port are Gi1/0/48.",
      "id": "D",
-     "text": "SW3 connects to SW1 on Gi1/0/1"
+     "text": "SW3 connects to SW1's Gi1/0/1, and the link between them uses native VLAN 1 at full duplex"
     }
    ],
    "difficulty": "hard",
@@ -31810,12 +31810,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. CDP does not require IP.",
      "id": "C",
-     "text": "CDP requires IP addresses on the neighbours"
+     "text": "CDP requires IP addresses on the neighbours, so assign addresses on the connecting interfaces first"
     },
     {
      "explanation": "Correct. LLDP is the cross-vendor discovery standard.",
      "id": "D",
-     "text": "The third-party devices do not speak CDP; enable LLDP ('lldp run') on the Cisco switch and ensure LLDP is enabled on the other devices"
+     "text": "The other devices do not speak CDP; enable LLDP ('lldp run') on the Cisco switch and on them"
     }
    ],
    "difficulty": "hard",
@@ -31882,7 +31882,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Information disclosure risk.",
      "id": "A",
-     "text": "They reveal device names, platforms, software versions and addresses that attackers can use for reconnaissance"
+     "text": "They reveal device names, platforms, software versions and addresses useful for reconnaissance"
     },
     {
      "explanation": "Incorrect. They are unrelated to STP.",
@@ -31895,9 +31895,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "They cause routing loops"
     },
     {
-     "explanation": "Incorrect. Their bandwidth usage is minimal.",
+     "explanation": "Incorrect. Their bandwidth usage is minimal: small frames every 60 seconds (CDP) or 30 seconds (LLDP) by default.",
      "id": "D",
-     "text": "They consume most of the link bandwidth"
+     "text": "They consume a large share of link bandwidth, which an attacker can exploit to congest the uplink"
     }
    ],
    "difficulty": "easy",
@@ -32245,12 +32245,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Bundled ports show (P).",
      "id": "B",
-     "text": "It is bundled and forwarding traffic"
+     "text": "It is bundled and forwarding traffic, but it was the last member to join the port-channel"
     },
     {
-     "explanation": "Correct. Flag 's' means suspended.",
+     "explanation": "Correct. Flag 's' means suspended; the port does not forward traffic in the bundle.",
      "id": "C",
-     "text": "It is suspended and not forwarding traffic in the bundle, typically because its configuration does not match the other members"
+     "text": "It is suspended, usually because its configuration does not match the other members"
     },
     {
      "explanation": "Incorrect. That would be (H).",
@@ -32277,9 +32277,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Layer 3 is R.",
+     "explanation": "Incorrect. Layer 3 is R; S means Layer 2.",
      "id": "A",
-     "text": "Layer 3 EtherChannel that is up"
+     "text": "Layer 3 EtherChannel that is up and in use"
     },
     {
      "explanation": "Correct. S = Layer 2, U = in use.",
@@ -32439,7 +32439,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Only 8 are active; the rest are standby.",
      "id": "B",
-     "text": "16 active"
+     "text": "16 active, with no hot-standby members"
     },
     {
      "explanation": "Incorrect. Bundles can be larger.",
@@ -32527,9 +32527,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The active side switches to PAgP"
     },
     {
-     "explanation": "Correct. 'on' sends no LACP frames.",
+     "explanation": "Correct. 'on' sends no LACP frames, so the active side's ports end up suspended or individual.",
      "id": "B",
-     "text": "No LACP bundle forms; the 'on' side bundles statically while the active side waits for LACP, causing ports to be suspended or individual"
+     "text": "No LACP bundle forms: the 'on' side bundles statically while the active side waits for LACP"
     },
     {
      "explanation": "Incorrect. 'on' does not speak LACP.",
@@ -32539,7 +32539,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Typically the LACP side keeps ports individual (I) or suspended.",
      "id": "D",
-     "text": "Both sides err-disable immediately"
+     "text": "Both sides err-disable their member ports immediately because of the EtherChannel mode mismatch"
     }
    ],
    "difficulty": "hard",
@@ -32610,12 +32610,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Layer 3 bundles also distribute by hash.",
      "id": "C",
-     "text": "The port-channel is misconfigured as Layer 3"
+     "text": "The port-channel is misconfigured as Layer 3, so traffic is routed over one member at a time"
     },
     {
-     "explanation": "Correct. Load distribution is per flow, not per packet.",
+     "explanation": "Correct. Load distribution is per flow (based on addresses/ports), not per packet.",
      "id": "D",
-     "text": "EtherChannel hashes each flow (based on addresses/ports) to a single member link, so a single conversation uses one link"
+     "text": "EtherChannel hashes each flow to one member link, so a single conversation uses one link"
     }
    ],
    "difficulty": "hard",
@@ -32648,12 +32648,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Same partner system ID allows bundling; 'SA' means slow rate and active.",
      "id": "C",
-     "text": "The partner on both ports is the same system (MAC 00aa.bb11.2200), and both ports show the A flag, meaning active mode"
+     "text": "Both ports see the same partner system (00aa.bb11.2200), which is in active mode"
     },
     {
      "explanation": "Incorrect. The flags show A (active).",
      "id": "D",
-     "text": "The partner is in passive mode on both ports"
+     "text": "The partner is in passive mode on both ports, so this switch starts all of the negotiation"
     }
    ],
    "difficulty": "medium",
@@ -32743,12 +32743,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. All members must connect to the same partner (or the same logical switch in a stack/StackWise Virtual).",
      "id": "A",
-     "text": "LACP sees a different partner system ID on that port, so it cannot join the bundle and operates as an individual port"
+     "text": "LACP sees a different partner system ID on that port, so it cannot join and runs individually"
     },
     {
      "explanation": "Incorrect. Priority selects active vs standby ports, not individual status.",
      "id": "B",
-     "text": "The port has a higher LACP priority"
+     "text": "The port has a higher LACP port priority than the others, so LACP holds it out of the bundle as stand-alone"
     },
     {
      "explanation": "Incorrect. (I) is a valid LACP state.",
@@ -32863,7 +32863,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Lowest BID wins; priority is compared first.",
      "id": "A",
-     "text": "The switch with the lowest bridge ID (priority, then MAC address) for that VLAN becomes root"
+     "text": "The switch with the lowest bridge ID (priority, then MAC) for that VLAN becomes root"
     },
     {
      "explanation": "Incorrect. Boot order does not matter, except that the BID comparison happens continuously.",
@@ -32871,9 +32871,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The first switch powered on"
     },
     {
-     "explanation": "Incorrect. Lowest wins.",
+     "explanation": "Incorrect. The lowest bridge ID wins, not the highest.",
      "id": "C",
-     "text": "The switch with the highest bridge ID"
+     "text": "The switch with the highest bridge ID, compared by priority first and then by MAC address"
     },
     {
      "explanation": "Incorrect. Port count is irrelevant.",
@@ -32914,9 +32914,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Gi1/0/2 is SW3's root port"
     },
     {
-     "explanation": "Incorrect. The output would say 'This bridge is the root'.",
+     "explanation": "Incorrect. The output would say 'This bridge is the root', and SW3's priority 32778 is higher than the root's 24586.",
      "id": "D",
-     "text": "SW3 is the root bridge"
+     "text": "SW3 is the root bridge for VLAN 10, because its bridge priority is the lowest"
     }
    ],
    "difficulty": "medium",
@@ -33245,12 +33245,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It shows Altn, BLK.",
      "id": "B",
-     "text": "Designated port that is still learning"
+     "text": "Designated port that is still in the learning state after a recent topology change"
     },
     {
      "explanation": "Correct. Altn BLK means alternate and discarding.",
      "id": "C",
-     "text": "Alternate port: it offers a backup path to the root, but Gi1/0/1 is the better root port"
+     "text": "Alternate: a backup path to the root, while Gi1/0/1 is the better root port"
     },
     {
      "explanation": "Incorrect. It is enabled and participating.",
@@ -33500,7 +33500,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The local port number is not the tie-breaker; the sender's port ID is.",
      "id": "C",
-     "text": "Gi1/0/1, because its own port number is lower"
+     "text": "Gi1/0/1, because its own port ID (128.1) is lower than that of Gi1/0/2"
     },
     {
      "explanation": "Incorrect. Only one root port per VLAN; use EtherChannel to use both.",
@@ -33830,7 +33830,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is classic 802.1D behaviour (max age + 2 x forward delay).",
      "id": "B",
-     "text": "The switch waits 50 seconds before using the alternate port"
+     "text": "The switch waits 50 seconds (max age plus forward delays) before using the alternate port"
     },
     {
      "explanation": "Incorrect. Only affected ports change.",
@@ -33840,7 +33840,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. RSTP does not need to wait for max age or forward delay timers.",
      "id": "D",
-     "text": "The alternate port immediately becomes the new root port and transitions to forwarding"
+     "text": "The alternate port immediately becomes the new root port and starts forwarding"
     }
    ],
    "difficulty": "hard",
@@ -33983,7 +33983,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The Cost column is the port cost; the roles come from comparing total root path cost and the tie-breakers.",
      "id": "A",
-     "text": "Gi1/0/1 offers the best path to the root and is the root port; Gi1/0/2 offers a worse path and is alternate; Gi1/0/3 is designated for its segment"
+     "text": "Gi1/0/1 has the best path to the root (root port), Gi1/0/2 a worse one (alternate); Gi1/0/3 is designated"
     },
     {
      "explanation": "Incorrect. SW4 has a root port, so it is not root.",
@@ -33991,9 +33991,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "SW4 is the root bridge"
     },
     {
-     "explanation": "Incorrect. Higher numbers are not preferred.",
+     "explanation": "Incorrect. A higher port number is not preferred; lower values win tie-breakers.",
      "id": "C",
-     "text": "Gi1/0/2 should be root because its port number is higher"
+     "text": "Gi1/0/2 should be the root port because its higher port number wins the tie-breaker, and Gi1/0/1 alternate"
     },
     {
      "explanation": "Incorrect. It is designated and forwarding.",
@@ -34088,7 +34088,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Edge ports are excluded.",
      "id": "A",
-     "text": "Any port going up, including PortFast ports"
+     "text": "Any port going up, including PortFast (edge) access ports"
     },
     {
      "explanation": "Correct. Edge (PortFast) ports going up or down do not trigger TCs.",
@@ -34206,14 +34206,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Proposal/agreement needs an RSTP switch on the other side.",
+     "explanation": "Correct. Proposal/agreement needs an RSTP switch on the other side, so the port goes through discarding and learning on the forward delay timer.",
      "id": "A",
-     "text": "Without PortFast the port is not an edge port; with no RSTP peer to handshake with, it goes through discarding and learning using the forward delay timer (2 x 15 seconds)"
+     "text": "Without PortFast it is not an edge port and has no RSTP peer, so it waits 2 x 15 s of forward delay"
     },
     {
      "explanation": "Incorrect. The port is an access port.",
      "id": "B",
-     "text": "The PC is on a trunk port"
+     "text": "The PC is connected to a trunk port, which must finish DTP negotiation before it forwards any frames"
     },
     {
      "explanation": "Incorrect. The delay matches STP timers.",
@@ -34256,12 +34256,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Both discard and provide redundancy.",
      "id": "C",
-     "text": "Alternate ports receive superior BPDUs from another switch; backup ports receive them from the same switch on a shared segment"
+     "text": "Alternate: superior BPDUs from another switch. Backup: from the same switch on a shared segment"
     },
     {
      "explanation": "Incorrect. Both discard.",
      "id": "D",
-     "text": "Alternate ports forward; backup ports discard"
+     "text": "Alternate ports forward traffic as a load-sharing path, while backup ports discard until a failure"
     }
    ],
    "difficulty": "medium",
@@ -34350,7 +34350,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Only the port's transition behaviour changes.",
      "id": "A",
-     "text": "It disables spanning tree on the whole switch"
+     "text": "It disables spanning tree on the whole switch so that all access ports forward immediately"
     },
     {
      "explanation": "Incorrect. Speed is not affected.",
@@ -34365,7 +34365,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. End hosts get connectivity immediately instead of waiting for STP.",
      "id": "D",
-     "text": "It makes the port an edge port that moves directly to forwarding when the link comes up"
+     "text": "It makes the port an edge port that goes straight to forwarding when the link comes up"
     }
    ],
    "difficulty": "easy",
@@ -34548,14 +34548,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "STP stops sending BPDUs on the switch"
     },
     {
-     "explanation": "Incorrect. Only with BPDU guard.",
+     "explanation": "Incorrect. That happens only with BPDU guard.",
      "id": "B",
-     "text": "The uplink is err-disabled immediately"
+     "text": "The uplink is err-disabled as soon as the first BPDU arrives from the neighbouring switch"
     },
     {
      "explanation": "Correct. PortFast skips the safety of the normal transition.",
      "id": "C",
-     "text": "The port can forward before STP verifies the topology, which may cause a temporary bridging loop"
+     "text": "The port can forward before STP verifies the topology, risking a temporary bridging loop"
     },
     {
      "explanation": "Incorrect. VLANs are unaffected.",
@@ -34731,7 +34731,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It takes effect immediately.",
      "id": "A",
-     "text": "No; the global command requires a reload"
+     "text": "No; the global command applies only after the switch configuration is saved and reloaded"
     },
     {
      "explanation": "Correct. Trunks are not affected by 'portfast default'.",
@@ -34815,9 +34815,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "PortFast is not configured"
     },
     {
-     "explanation": "Incorrect. Not indicated.",
+     "explanation": "Incorrect. BPDU filter is not indicated in the exhibit.",
      "id": "C",
-     "text": "The port has BPDU filter enabled"
+     "text": "The port has BPDU filter enabled, which removed its edge status so it runs as a non-edge port"
     },
     {
      "explanation": "Incorrect. It is still participating.",
@@ -35009,7 +35009,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That makes the problem worse.",
      "id": "D",
-     "text": "Increase the STP forward delay"
+     "text": "Increase the STP forward delay so the DHCP client waits longer"
     }
    ],
    "difficulty": "hard",
@@ -35108,7 +35108,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It should not be placed where a legitimate root path may appear.",
      "id": "A",
-     "text": "On every port of the root bridge, including uplinks to a backup root"
+     "text": "On every port of the root bridge, including its uplinks to the secondary (backup) root bridge"
     },
     {
      "explanation": "Incorrect. BPDU guard is better suited there.",
@@ -35121,9 +35121,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "On the root port of every access switch"
     },
     {
-     "explanation": "Correct. It blocks the port if a superior BPDU arrives.",
+     "explanation": "Correct. It blocks the port if a superior BPDU arrives; typically used on distribution ports facing access switches.",
      "id": "D",
-     "text": "On designated ports facing switches that must never become root, typically distribution ports facing access switches"
+     "text": "On designated ports facing switches that must never become root, such as access-facing ports"
     }
    ],
    "difficulty": "medium",
@@ -35154,14 +35154,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A native VLAN mismatch was detected"
     },
     {
-     "explanation": "Incorrect. That would be loop-inconsistent.",
+     "explanation": "Incorrect. That would be shown as loop-inconsistent, not root-inconsistent.",
      "id": "C",
-     "text": "Gi1/0/24 lost BPDUs and loop guard blocked it"
+     "text": "Gi1/0/24 stopped receiving BPDUs, and loop guard blocked it in a loop-inconsistent state for VLAN 10"
     },
     {
      "explanation": "Correct. The port recovers automatically when superior BPDUs stop.",
      "id": "D",
-     "text": "Gi1/0/24 received a superior BPDU and root guard placed it in a root-inconsistent (blocking) state for VLAN 10"
+     "text": "Gi1/0/24 got a superior BPDU, and root guard put it in root-inconsistent (blocking) state for VLAN 10"
     }
    ],
    "difficulty": "medium",
@@ -35183,9 +35183,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Loop guard puts the port into loop-inconsistent state instead.",
+     "explanation": "Correct. Loop guard puts the port into loop-inconsistent state instead, preventing a loop.",
      "id": "A",
-     "text": "A root or alternate port that stops receiving BPDUs (for example due to a unidirectional link) becoming designated and forwarding, creating a loop"
+     "text": "A blocked root or alternate port turning designated after BPDUs stop, e.g. on a unidirectional link"
     },
     {
      "explanation": "Incorrect. That is BPDU guard's job.",
@@ -35200,7 +35200,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is root guard's job.",
      "id": "D",
-     "text": "A new switch taking over the root role"
+     "text": "A newly connected switch with a lower bridge priority taking over the root role from the core switch"
     }
    ],
    "difficulty": "medium",
@@ -35228,7 +35228,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the global 'portfast bpdufilter default' behaviour.",
      "id": "B",
-     "text": "The port stops sending BPDUs but reverts to normal STP when it receives one"
+     "text": "The port stops sending BPDUs but falls back to normal STP operation as soon as it receives one"
     },
     {
      "explanation": "Incorrect. Filtering BPDUs does not choose roles.",
@@ -35238,7 +35238,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This can create loops if a switch is connected.",
      "id": "D",
-     "text": "The port neither sends nor processes received BPDUs, effectively disabling STP on that port"
+     "text": "The port neither sends nor processes BPDUs, effectively disabling STP on that port"
     }
    ],
    "difficulty": "hard",
@@ -35402,7 +35402,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Root guard reacts to superior BPDUs, not missing BPDUs.",
      "id": "A",
-     "text": "Root guard on SW2's access ports"
+     "text": "Root guard on SW2's access ports and on its uplink to DSW1"
     },
     {
      "explanation": "Correct. When BPDUs stop arriving, loop guard places the port in loop-inconsistent instead of letting it become designated.",
@@ -35468,7 +35468,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That resembles root guard.",
      "id": "A",
-     "text": "Blocks superior BPDUs on all trunks"
+     "text": "It blocks superior BPDUs on all trunk ports so that downstream access switches cannot claim root"
     },
     {
      "explanation": "Incorrect. Only affects PortFast ports' BPDU transmission.",
@@ -35476,9 +35476,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disables STP on all ports"
     },
     {
-     "explanation": "Correct. Safer than interface-level BPDU filter.",
+     "explanation": "Correct. A port that receives a BPDU loses PortFast and BPDU filtering, which is safer than interface-level BPDU filter.",
      "id": "C",
-     "text": "Stops sending BPDUs on operational PortFast ports; if a BPDU is received, the port loses PortFast and BPDU filtering and runs normal STP"
+     "text": "It stops BPDUs on operational PortFast ports; one that receives a BPDU reverts to normal STP"
     },
     {
      "explanation": "Incorrect. That is BPDU guard.",
@@ -35630,14 +35630,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The lab switch becomes root for all VLANs"
     },
     {
-     "explanation": "Incorrect. That would be root guard.",
+     "explanation": "Incorrect. That would be root guard; BPDU guard err-disables the port.",
      "id": "B",
-     "text": "The port is placed in root-inconsistent state"
+     "text": "The port is placed in root-inconsistent state because the lab switch's BPDU with priority 0 is superior"
     },
     {
      "explanation": "Correct. BPDU guard acts before the superior BPDU can influence the topology.",
      "id": "C",
-     "text": "The access port is err-disabled as soon as it receives the lab switch's BPDU; the production root is unaffected"
+     "text": "The access port is err-disabled when the lab switch's BPDU arrives; the production root is unaffected"
     },
     {
      "explanation": "Incorrect. PortFast does not ignore BPDUs.",
@@ -35698,7 +35698,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Filtering removes STP's ability to see the loop.",
      "id": "B",
-     "text": "BPDU filter silently drops BPDUs, so a loop created through that port is not detected, whereas BPDU guard shuts the port down"
+     "text": "BPDU filter silently drops BPDUs, so a loop through the port goes undetected; BPDU guard shuts it down"
     },
     {
      "explanation": "Incorrect. CPU usage is not the concern.",
@@ -35706,9 +35706,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "BPDU filter consumes more CPU"
     },
     {
-     "explanation": "Incorrect. It does not influence root selection directly.",
+     "explanation": "Incorrect. BPDU filter stops BPDUs; it does not influence root selection directly.",
      "id": "D",
-     "text": "BPDU filter changes the root bridge"
+     "text": "BPDU filter lets the port advertise itself as root, so a filtered access port can take over the root bridge role"
     }
    ],
    "difficulty": "hard",
@@ -35851,7 +35851,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. These are controller functions.",
      "id": "A",
-     "text": "Client authentication policy and roaming management"
+     "text": "Client authentication policy and roaming management between APs on the same controller"
     },
     {
      "explanation": "Incorrect. RRM is a controller function.",
@@ -36127,9 +36127,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It transmits deauthentication frames to all clients"
     },
     {
-     "explanation": "Incorrect. That describes other designs.",
+     "explanation": "Incorrect. That describes other designs; a rogue detector AP has its radios disabled.",
      "id": "B",
-     "text": "It serves clients on one band and scans on the other"
+     "text": "It serves clients on one band and uses the other radio to scan full-time for rogue access points"
     },
     {
      "explanation": "Incorrect. It does not act as a controller.",
@@ -36139,7 +36139,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It correlates wired-side ARP information with known rogue client MACs.",
      "id": "D",
-     "text": "Its radios are disabled and it listens on the wired network for MAC addresses of rogue clients reported by the controller"
+     "text": "Its radios are off, and it watches the wired network for rogue client MACs reported by the WLC"
     }
    ],
    "difficulty": "hard",
@@ -36319,9 +36319,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "An embedded wireless controller running on a Catalyst access point"
     },
     {
-     "explanation": "Incorrect. Not a production design.",
+     "explanation": "Incorrect. Sniffer mode is for packet captures, not a production controller design.",
      "id": "C",
-     "text": "Sniffer-mode APs connected to a laptop"
+     "text": "Sniffer-mode APs that forward all frames to a laptop running controller software"
     },
     {
      "explanation": "Incorrect. This does not provide controller features.",
@@ -36425,12 +36425,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Meraki is the main Cisco example.",
      "id": "C",
-     "text": "APs are managed through a web dashboard hosted in the cloud; the APs connect outbound to the cloud for management"
+     "text": "APs are managed from a cloud-hosted dashboard and connect outbound to the cloud for management"
     },
     {
-     "explanation": "Incorrect. Data stays local.",
+     "explanation": "Incorrect. Only management goes to the cloud; user data stays local.",
      "id": "D",
-     "text": "APs tunnel all user data to a cloud WLC"
+     "text": "APs tunnel all client data over CAPWAP to a cloud-hosted WLC, which applies policy and forwards it"
     }
    ],
    "difficulty": "medium",
@@ -36502,12 +36502,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. This only delays the outage.",
      "id": "B",
-     "text": "Increase the CAPWAP hello timers"
+     "text": "Increase the CAPWAP heartbeat timers so the APs keep their client sessions through the WAN outage"
     },
     {
      "explanation": "Correct. They will keep serving clients when the WLC is unreachable.",
      "id": "C",
-     "text": "Convert the branch APs to FlexConnect mode with local switching (and local authentication if needed)"
+     "text": "Convert the branch APs to FlexConnect with local switching (and local authentication if needed)"
     },
     {
      "explanation": "Incorrect. Sniffer mode does not serve clients.",
@@ -36578,7 +36578,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Client VLANs are handled at the WLC in local mode.",
      "id": "B",
-     "text": "A trunk carrying every client VLAN"
+     "text": "A trunk carrying every client VLAN served by the AP"
     },
     {
      "explanation": "Incorrect. Not required; an access port is standard.",
@@ -36609,9 +36609,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. VLAN 20 traffic could not be switched locally.",
+     "explanation": "Incorrect. An access port does not accept frames tagged for VLAN 20, so VLAN 20 traffic could not be switched locally.",
      "id": "A",
-     "text": "An access port in VLAN 10"
+     "text": "An access port in VLAN 10, with the AP adding 802.1Q tags for VLAN 20 traffic"
     },
     {
      "explanation": "Correct. Locally switched traffic enters the wired network tagged in each VLAN.",
@@ -36739,7 +36739,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the redundancy port.",
      "id": "C",
-     "text": "High-availability synchronisation"
+     "text": "High-availability synchronisation with a standby controller"
     },
     {
      "explanation": "Incorrect. APs connect through the switched network.",
@@ -36826,7 +36826,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 802.3af supplies up to 15.4 W.",
      "id": "D",
-     "text": "802.3af"
+     "text": "802.3af (standard PoE)"
     }
    ],
    "difficulty": "medium",
@@ -36847,9 +36847,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Port type does not disable radios.",
+     "explanation": "Incorrect. Port type does not limit PoE or disable radios.",
      "id": "A",
-     "text": "The port is a trunk instead of an access port"
+     "text": "The port is a trunk instead of an access port, so PoE negotiation is limited to 15.4 W"
     },
     {
      "explanation": "Incorrect. The AP would not join, but radios would not be selectively disabled by power.",
@@ -36892,7 +36892,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. One cable can only be one access port.",
      "id": "B",
-     "text": "As three separate access ports with one cable"
+     "text": "As three separate access ports, one per VLAN, sharing the AP's single uplink cable"
     },
     {
      "explanation": "Incorrect. SSIDs 2 and 3 would not reach their VLANs.",
@@ -36961,9 +36961,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "STP BPDUs"
     },
     {
-     "explanation": "Incorrect. CDP is link-local and not used for WLC discovery across subnets.",
+     "explanation": "Incorrect. CDP is link-local, is not relayed by routers and is not used for WLC discovery across subnets.",
      "id": "C",
-     "text": "CDP broadcasts from the WLC"
+     "text": "CDP broadcasts from the WLC relayed by the default gateway"
     },
     {
      "explanation": "Incorrect. ARP resolves MAC addresses only.",
@@ -36989,9 +36989,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Without a single logical partner, the bundle cannot work correctly.",
+     "explanation": "Correct. Two independent switches cannot form one EtherChannel, so the bundle cannot work correctly.",
      "id": "A",
-     "text": "LAG members must terminate on the same switch (or a single logical switch such as a stack); two independent switches cannot form one EtherChannel"
+     "text": "LAG members must terminate on one logical switch, such as a single switch or a stack"
     },
     {
      "explanation": "Incorrect. Two links are fine.",
@@ -37006,7 +37006,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. AireOS LAG is static; that is not the issue.",
      "id": "D",
-     "text": "The WLC must use LACP active"
+     "text": "The WLC must run LACP in active mode toward both switches so that they can negotiate the bundle"
     }
    ],
    "difficulty": "hard",
@@ -37078,7 +37078,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is DTLS.",
      "id": "B",
-     "text": "Encryption of CAPWAP traffic"
+     "text": "Encryption of CAPWAP control and data traffic between the APs and the controller"
     },
     {
      "explanation": "Incorrect. That is bridge mode.",
@@ -37088,7 +37088,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Traffic continues if one member fails.",
      "id": "D",
-     "text": "Bundling of the distribution system ports into one logical link for bandwidth and redundancy"
+     "text": "One logical link from the distribution system ports, for bandwidth and redundancy"
     }
    ],
    "difficulty": "easy",
@@ -37126,7 +37126,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The AP's port carries only VLAN 50 in local mode.",
      "id": "D",
-     "text": "On the AP's access switch port"
+     "text": "On the AP's access switch port, so the AP can tag Staff traffic"
     }
    ],
    "difficulty": "medium",
@@ -37331,7 +37331,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Requires IP connectivity.",
      "id": "A",
-     "text": "HTTPS"
+     "text": "HTTPS web interface"
     },
     {
      "explanation": "Correct. Console access is out-of-band through a serial connection.",
@@ -37545,12 +37545,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Accounts are created or removed in one place.",
      "id": "B",
-     "text": "Centralised user management, consistent policies and logging/accounting across all devices"
+     "text": "Central user management, consistent policies and accounting logs across all devices"
     },
     {
-     "explanation": "Incorrect. A local fallback is still recommended.",
+     "explanation": "Incorrect. A local fallback is still recommended in case the AAA server is unreachable.",
      "id": "C",
-     "text": "It removes the need for any local fallback account"
+     "text": "It removes the need for a local fallback account, since the AAA server is always reachable"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -37617,7 +37617,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Devices connect outbound to the cloud for management.",
      "id": "A",
-     "text": "Devices are configured, monitored and updated from a web dashboard hosted in the cloud"
+     "text": "Devices are configured, monitored and updated from a cloud-hosted web dashboard"
     },
     {
      "explanation": "Incorrect. Console access is local.",
@@ -37632,7 +37632,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Management is in the cloud; user traffic stays local.",
      "id": "D",
-     "text": "Devices forward all user traffic through the cloud for inspection"
+     "text": "Devices forward all user traffic through the cloud, where it is inspected before delivery"
     }
    ],
    "difficulty": "medium",
@@ -37707,9 +37707,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "exec-timeout"
     },
     {
-     "explanation": "Incorrect. access-group applies ACLs to interfaces.",
+     "explanation": "Incorrect. ip access-group applies ACLs to interfaces; VTY lines use access-class.",
      "id": "D",
-     "text": "ip access-group on the VTY line"
+     "text": "ip access-group applied inbound under the VTY lines"
     }
    ],
    "difficulty": "medium",
@@ -38040,9 +38040,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Used for dynamic interfaces (VLANs).",
+     "explanation": "Incorrect. That page is used for dynamic interfaces (VLANs), not for creating WLANs.",
      "id": "A",
-     "text": "CONTROLLER > Interfaces"
+     "text": "CONTROLLER > Interfaces, then add a new dynamic interface"
     },
     {
      "explanation": "Correct. Then enter the type, profile name and SSID.",
@@ -38090,7 +38090,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Selects which bands the WLAN uses.",
      "id": "C",
-     "text": "Radio Policy"
+     "text": "Radio Policy (band selection)"
     },
     {
      "explanation": "Incorrect. Controls whether the SSID is advertised in beacons.",
@@ -38236,9 +38236,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. PSK uses one shared key.",
+     "explanation": "Incorrect. PSK uses one shared key; selecting a RADIUS server does not give per-user 802.1X authentication.",
      "id": "A",
-     "text": "WPA2 Personal with a PSK"
+     "text": "WPA2 Personal with a strong PSK, plus the domain RADIUS server selected on the WLAN's AAA Servers tab"
     },
     {
      "explanation": "Incorrect. No user authentication.",
@@ -38248,7 +38248,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Enterprise mode uses 802.1X/EAP with RADIUS.",
      "id": "C",
-     "text": "WPA2 (or WPA3) Enterprise with 802.1X authentication key management, and a RADIUS server selected on the AAA Servers tab"
+     "text": "WPA2 or WPA3 Enterprise with 802.1X key management and a RADIUS server on the AAA Servers tab"
     },
     {
      "explanation": "Incorrect. Insecure and obsolete.",
@@ -38343,7 +38343,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It does not bypass authentication.",
      "id": "A",
-     "text": "Users can bypass authentication if the RADIUS server is down"
+     "text": "Users can bypass authentication and join with the WLAN's default settings if the RADIUS server is down"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -38353,7 +38353,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Per-user policies on one SSID.",
      "id": "C",
-     "text": "Attributes returned by the RADIUS server (such as VLAN, QoS or ACL) override the WLAN's configured settings for that user"
+     "text": "RADIUS-returned attributes (such as VLAN, QoS or ACL) override the WLAN's settings for that user"
     },
     {
      "explanation": "Incorrect. The RADIUS server decides.",
@@ -38381,7 +38381,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Distributes clients across APs.",
      "id": "A",
-     "text": "Client Load Balancing"
+     "text": "Client Load Balancing across APs"
     },
     {
      "explanation": "Incorrect. Controls reauthentication intervals.",
@@ -38424,7 +38424,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The WLC pushes it to APs.",
      "id": "B",
-     "text": "Configure the SSID on each AP"
+     "text": "Configure the SSID on each AP's radio from the AP's own GUI"
     },
     {
      "explanation": "Correct. A WLAN can be created in the disabled state.",
@@ -38514,9 +38514,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A policy tag mapping the WLAN profile to the policy profile, assigned to the APs"
     },
     {
-     "explanation": "Incorrect. RF tags control radio settings, not WLAN mapping.",
+     "explanation": "Incorrect. RF tags control radio settings, not WLAN-to-policy mapping.",
      "id": "D",
-     "text": "An RF tag with 802.11r disabled"
+     "text": "An RF tag, assigned to the APs, that maps the WLAN profile to their 2.4 and 5 GHz radios"
     }
    ],
    "difficulty": "hard",
@@ -38542,14 +38542,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Open with web authentication"
     },
     {
-     "explanation": "Incorrect. Legacy WPA.",
+     "explanation": "Incorrect. PSK with TKIP is legacy WPA/WPA2-Personal, not WPA3.",
      "id": "B",
-     "text": "PSK with TKIP"
+     "text": "PSK authentication key management with AES-CCMP and TKIP ciphers"
     },
     {
      "explanation": "Correct. SAE replaces PSK in WPA3-Personal.",
      "id": "C",
-     "text": "SAE (Simultaneous Authentication of Equals) authentication key management"
+     "text": "SAE (Simultaneous Authentication of Equals) key management"
     },
     {
      "explanation": "Incorrect. Obsolete.",
@@ -38605,7 +38605,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. QoS does not choose VLANs.",
      "id": "A",
-     "text": "The QoS profile on the QoS tab"
+     "text": "The QoS profile on the QoS tab, which may still be Silver and place clients in the default VLAN 1"
     },
     {
      "explanation": "Incorrect. PMF protects management frames.",
@@ -38615,7 +38615,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The interface selected there determines the client VLAN.",
      "id": "C",
-     "text": "The WLAN's General tab Interface/Interface Group setting (it may still be the management interface)"
+     "text": "The WLAN's General tab Interface/Interface Group, which may still be the management interface"
     },
     {
      "explanation": "Incorrect. SSID visibility does not choose VLANs.",
@@ -38651,9 +38651,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "CONTROLLER > General"
     },
     {
-     "explanation": "Incorrect. Used for AP settings.",
+     "explanation": "Incorrect. Used for AP settings, not RADIUS servers.",
      "id": "C",
-     "text": "WIRELESS > Access Points"
+     "text": "WIRELESS > Access Points > Global Configuration"
     },
     {
      "explanation": "Correct. Add the server IP, shared secret and port 1812.",
@@ -38767,9 +38767,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "RF tag"
     },
     {
-     "explanation": "Incorrect. Holds AP join and FlexConnect site settings.",
+     "explanation": "Incorrect. The site tag and AP join profile hold AP join and FlexConnect site settings.",
      "id": "B",
-     "text": "Site tag"
+     "text": "Site tag and its AP join profile"
     },
     {
      "explanation": "Incorrect. Holds SSID and security settings.",
@@ -38817,7 +38817,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. OSPF routes use the code 'O'; IS-IS routes use 'i'.",
      "id": "D",
-     "text": "A route learned from a link-state protocol"
+     "text": "A route learned from a link-state protocol such as OSPF or IS-IS running on a neighbouring router"
     }
    ],
    "difficulty": "easy",
@@ -38950,19 +38950,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. ABR summaries appear as 'O IA' routes.",
+     "explanation": "Incorrect. Summaries created by an ABR with 'area range' are inter-area routes and appear as 'O IA', not as 'O E2'.",
      "id": "A",
-     "text": "It was summarised by an ABR between two areas"
+     "text": "It was summarised by an ABR with 'area range' as it was advertised from area 1 into area 0"
     },
     {
      "explanation": "Correct. E1/E2 routes are external (Type 5 LSA) routes injected by an ASBR. Metric 20 is the default seed metric for redistributed routes.",
      "id": "B",
-     "text": "It was redistributed into OSPF by an ASBR from another source, such as static routes or another protocol"
+     "text": "It was redistributed into OSPF by an ASBR from another source, such as static routes or EIGRP"
     },
     {
-     "explanation": "Incorrect. Intra-area routes have the plain 'O' code without IA or E1/E2.",
+     "explanation": "Incorrect. Intra-area routes from Type 1 (router) LSAs have the plain 'O' code without IA or E1/E2.",
      "id": "C",
-     "text": "It is an intra-area route in the backbone area"
+     "text": "It is an intra-area route originated by a router in the backbone area and carried in a Type 1 LSA"
     },
     {
      "explanation": "Incorrect. Connected networks use code 'C' and are never shown with AD 110.",
@@ -39266,7 +39266,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A static route with only an exit interface is shown with code S and the text 'is directly connected'.",
      "id": "A",
-     "text": "A static route pointing to an exit interface, such as 'ip route 172.16.0.0 255.255.0.0 Serial0/1/0'"
+     "text": "A static route with an exit interface: 'ip route 172.16.0.0 255.255.0.0 Serial0/1/0'"
     },
     {
      "explanation": "Incorrect. An OSPF route would show code O with [110/metric] and a next-hop address.",
@@ -39276,7 +39276,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That would produce a 'C' route plus an 'L' host route, not an 'S' route.",
      "id": "C",
-     "text": "Serial0/1/0 has an address in 172.16.0.0/16"
+     "text": "Serial0/1/0 has an address in 172.16.0.0/16, so the router added the subnet when the interface came up"
     },
     {
      "explanation": "Incorrect. A redistributed or EIGRP route would have code D or D EX.",
@@ -39448,9 +39448,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Only the winning route source is installed; 'show ip route' shows what is installed.",
+     "explanation": "Incorrect. Only the winning route source is installed in the RIB; metrics are not compared between different sources, and 'show ip route' shows what is installed.",
      "id": "A",
-     "text": "The OSPF route is installed but hidden because its metric is higher"
+     "text": "The OSPF route is installed as a backup but hidden from this output because its metric is higher than the static route's"
     },
     {
      "explanation": "Incorrect. Static routes do not change OSPF interface operation.",
@@ -39460,7 +39460,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. For identical prefixes the RIB installs the source with the lowest administrative distance.",
      "id": "C",
-     "text": "Both sources offer the same prefix and length, and the static route's AD of 1 beats OSPF's 110, so only the static route is installed"
+     "text": "The static route's AD of 1 beats OSPF's 110 for the identical prefix, so only the static route is installed"
     },
     {
      "explanation": "Incorrect. OSPF can carry any prefix length.",
@@ -41348,14 +41348,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Installs the route with the next hop as its own outgoing interface"
     },
     {
-     "explanation": "Incorrect. IOS accepts non-adjacent next hops; it just needs a route to reach them.",
+     "explanation": "Incorrect. IOS accepts non-adjacent next hops and resolves them recursively; 'permanent' only keeps a static route installed when its interface or next hop fails.",
      "id": "C",
-     "text": "Rejects the command because the next hop must be directly connected"
+     "text": "Rejects the command because a static next hop must be on a connected subnet unless 'permanent' is added"
     },
     {
      "explanation": "Correct. IOS resolves next hops recursively; if no route covers 10.0.0.9 the static route is not installed.",
      "id": "D",
-     "text": "Performs a recursive lookup for 10.0.0.9 in the routing table and installs the route only if 10.0.0.9 is reachable"
+     "text": "Performs a recursive lookup and installs the route only if a route to 10.0.0.9 exists in the table"
     }
    ],
    "difficulty": "medium",
@@ -41424,7 +41424,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The ARPs are sent on the ISP-facing interface by R1 and answered by the ISP router; R1's LAN setting does not change this.",
      "id": "B",
-     "text": "Disable proxy ARP on R1's LAN interfaces"
+     "text": "Disable proxy ARP on R1's LAN interfaces so the ISP router stops answering ARP requests for remote hosts"
     },
     {
      "explanation": "Incorrect. A longer timeout keeps more entries and does not remove the cause.",
@@ -41434,7 +41434,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. With a next hop specified, R1 ARPs only for the gateway instead of for every destination.",
      "id": "D",
-     "text": "Configure the default route with the ISP router's next-hop address (or both the interface and the next-hop address)"
+     "text": "Configure the default route with the ISP router's next-hop address, alone or with the exit interface"
     }
    ],
    "difficulty": "hard",
@@ -41471,19 +41471,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The same fe80:: address can exist on many links.",
+     "explanation": "Incorrect. The same fe80:: address can exist on many links, so IOS cannot tell which interface to use unless it is named in the route.",
      "id": "A",
-     "text": "Nothing else; link-local next hops are globally unique"
+     "text": "Nothing else, because the router resolves fe80::2 through its IPv6 neighbor table on any interface"
     },
     {
      "explanation": "Incorrect. The local address is not part of the route syntax.",
      "id": "B",
-     "text": "The global unicast address of the local interface"
+     "text": "The global unicast address of the local interface, entered after the link-local next hop"
     },
     {
      "explanation": "Correct. Link-local addresses are only unique per link, so IOS needs the interface to know which link to use.",
      "id": "C",
-     "text": "The exit interface must also be specified, for example 'ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 fe80::2'"
+     "text": "The exit interface, for example 'ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 fe80::2'"
     },
     {
      "explanation": "Incorrect. AD is optional and unrelated to link-local resolution.",
@@ -41695,7 +41695,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. IOS validates the next hop; an unresolvable static route is not installed (unless 'permanent' is used).",
      "id": "D",
-     "text": "The static route stays installed and traffic is black-holed"
+     "text": "The static route stays installed and traffic is black-holed, because static routes do not track next-hop reachability"
     }
    ],
    "difficulty": "medium",
@@ -41719,7 +41719,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. For a connected subnet, the next hop is the destination host itself.",
      "id": "A",
-     "text": "The packet is sent to the router on the other end of Gi0/1 as next hop"
+     "text": "The packet is sent to the router on the other end of Gi0/1, which acts as the next hop for the subnet"
     },
     {
      "explanation": "Incorrect. That would be code O with a 'via' address.",
@@ -41729,7 +41729,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. No next-hop router is needed for connected subnets.",
      "id": "C",
-     "text": "Destinations in that subnet are on the link attached to Gi0/1, so the router delivers packets straight to the host"
+     "text": "Hosts in that subnet are on the link attached to Gi0/1, so packets are delivered to them directly"
     },
     {
      "explanation": "Incorrect. Connected routes appear only when the interface is up/up.",
@@ -41763,17 +41763,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Two static routes with the same AD would already be load balancing, not acting as backup.",
      "id": "B",
-     "text": "It switches to a backup next hop configured with the same AD"
+     "text": "It switches to a second static route for 10.5.0.0/16 that has the same AD and a different next hop"
     },
     {
      "explanation": "Correct. A static route has no keepalive; the connected route to 192.0.2.0/24 still exists, so the next hop still resolves.",
      "id": "C",
-     "text": "It remains installed, and traffic for 10.5.0.0/16 is lost until the neighbour recovers or the route is changed"
+     "text": "It stays installed; traffic to 10.5.0.0/16 is lost until the neighbour recovers or the route is changed"
     },
     {
      "explanation": "Incorrect. Failed ARP does not remove a static route from the RIB.",
      "id": "D",
-     "text": "It is removed because the next hop no longer answers ARP"
+     "text": "It is removed from the routing table because the next hop no longer answers R1's ARP requests on the segment"
     }
    ],
    "difficulty": "medium",
@@ -41842,7 +41842,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Forwarding does not change the packet's source address.",
      "id": "A",
-     "text": "'from' is the source address used in outgoing packets"
+     "text": "'from' is the source address that the router writes into packets it forwards toward the prefix"
     },
     {
      "explanation": "Incorrect. The DR is not shown in routing table output.",
@@ -41852,12 +41852,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. In OSPF, 4.4.4.4 advertised the prefix; 10.0.12.2 is the neighbour the packet is handed to.",
      "id": "C",
-     "text": "'from' shows the router ID of the router that originated the LSA, while the first address is the next-hop neighbour"
+     "text": "'from' is the router ID of the LSA's originator, while the first address is the next-hop neighbour"
     },
     {
      "explanation": "Incorrect. Load-balanced paths are listed as separate descriptor blocks.",
      "id": "D",
-     "text": "'from' shows a second next hop used for load balancing"
+     "text": "'from' shows a second next hop that the router uses for equal-cost load balancing alongside 10.0.12.2"
     }
    ],
    "difficulty": "hard",
@@ -42123,7 +42123,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the role of the protocol's metric.",
      "id": "B",
-     "text": "To choose the best path within a single routing protocol"
+     "text": "To choose the best path among several routes to a prefix that the same routing protocol has learned"
     },
     {
      "explanation": "Correct. AD ranks the trustworthiness of sources; lower is preferred.",
@@ -42184,9 +42184,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Metrics from different sources are not compared.",
+     "explanation": "Incorrect. Metrics from different sources are not compared; administrative distance decides between them.",
      "id": "A",
-     "text": "The OSPF route has a higher metric"
+     "text": "The OSPF route has a higher metric than the static route, so the router keeps it out of the routing table"
     },
     {
      "explanation": "Correct. Only the lowest-AD source for an identical prefix is installed.",
@@ -42521,12 +42521,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. If OSPF offered the identical prefixes, AD 110 would beat RIP's 120 automatically.",
      "id": "A",
-     "text": "OSPF is not yet advertising those prefixes (for example the interfaces are not in OSPF), so RIP is the only source"
+     "text": "OSPF is not yet advertising those prefixes (for example their interfaces are not in OSPF)"
     },
     {
-     "explanation": "Incorrect. OSPF has no hold-down for installing routes.",
+     "explanation": "Incorrect. OSPF has no hold-down for installing routes; with AD 110 an OSPF route for the same prefix would replace the RIP route immediately.",
      "id": "B",
-     "text": "OSPF routes are always installed after a 30-second hold-down"
+     "text": "OSPF routes are installed only after a 30-second hold-down that starts when each RIP route ages out"
     },
     {
      "explanation": "Incorrect. RIP's AD (120) is higher than OSPF's (110), so OSPF would win if it offered the same prefixes.",
@@ -42635,7 +42635,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. EIGRP external routes carry full metrics.",
      "id": "A",
-     "text": "Because EIGRP cannot carry external metrics"
+     "text": "Because EIGRP cannot carry metrics for external routes, so their AD must make up for the missing metric"
     },
     {
      "explanation": "Incorrect. External routes are not inherently faster; they are less trusted.",
@@ -42650,7 +42650,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A redistributed copy of a route should not beat the original internal path.",
      "id": "D",
-     "text": "To prefer routes that originate inside the EIGRP domain over redistributed ones, reducing the risk of routing loops during redistribution"
+     "text": "To prefer routes that originate inside EIGRP over redistributed ones, reducing redistribution loops"
     }
    ],
    "difficulty": "hard",
@@ -42876,7 +42876,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Raising the reference (for example to 10000 Mbps) gives 1 Gbps a cost of 10 and 10 Gbps a cost of 1.",
      "id": "A",
-     "text": "With the default 100 Mbps reference, FastEthernet, 1 Gbps and 10 Gbps links all get cost 1, so OSPF cannot prefer faster links"
+     "text": "With the default 100 Mbps reference, 100 Mbps, 1 Gbps and 10 Gbps links all get cost 1 and look equal"
     },
     {
      "explanation": "Incorrect. The command changes cost calculation, not AD.",
@@ -42884,9 +42884,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "To increase the administrative distance of OSPF"
     },
     {
-     "explanation": "Incorrect. The default is 100 Mbps.",
+     "explanation": "Incorrect. The default is 100 Mbps; with it the fast links, not the slow ones, collapse to cost 1.",
      "id": "C",
-     "text": "Because the default reference bandwidth is 10 Gbps, which makes slow links free"
+     "text": "Because the default reference bandwidth is 10 Gbps, which gives every slower link the same minimum cost of 1"
     },
     {
      "explanation": "Incorrect. That is 'maximum-paths'.",
@@ -42930,7 +42930,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The cost of the interface attached to the destination subnet is included.",
      "id": "D",
-     "text": "Via R2: 11; via R3: 11, because the destination interface cost is not counted"
+     "text": "Via R2: 11; via R3: 11, because the cost of the interface on the destination LAN is not counted"
     }
    ],
    "difficulty": "medium",
@@ -43041,14 +43041,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Via 10.0.12.2, because it is the first neighbour"
     },
     {
-     "explanation": "Incorrect. OSPF load-balances only across equal-cost paths.",
+     "explanation": "Incorrect. OSPF load-balances only across equal-cost paths, and costs 3 and 11 are not equal.",
      "id": "B",
-     "text": "Via both next hops, because OSPF always load-balances"
+     "text": "Via both next hops, because OSPF load-balances across up to four paths to every destination prefix"
     },
     {
      "explanation": "Correct. The exhibit shows only one installed path with metric 3; the higher-cost path is kept in the LSDB but not in the RIB.",
      "id": "C",
-     "text": "Via 10.0.13.3, because only the lowest-cost OSPF path is installed and its cost of 3 beats the other path's cost of 11"
+     "text": "Via 10.0.13.3, because only the lowest-cost path is installed and its cost of 3 beats 11"
     },
     {
      "explanation": "Incorrect. Lower cost is preferred.",
@@ -43246,7 +43246,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Reference bandwidth is not checked in hellos; adjacency still forms.",
      "id": "D",
-     "text": "The routers cannot form an adjacency with different reference bandwidths"
+     "text": "The routers cannot form an adjacency because the reference bandwidth is compared in hello packets"
     }
    ],
    "difficulty": "hard",
@@ -43399,17 +43399,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That moves control out of OSPF and does not fix cost calculation.",
      "id": "B",
-     "text": "Configure a floating static route for the backup path"
+     "text": "Configure a floating static route for the backup path with an AD higher than OSPF's 110"
     },
     {
      "explanation": "Correct. With a 10000 reference, 1 Gbps = 10 and 100 Mbps = 100, so the paths are no longer equal.",
      "id": "C",
-     "text": "Raise 'auto-cost reference-bandwidth' consistently on all routers (for example to 10000) so the 100 Mbps path gets a higher cost"
+     "text": "Raise 'auto-cost reference-bandwidth' consistently on all routers (for example to 10000)"
     },
     {
      "explanation": "Incorrect. The process ID is locally significant and does not affect cost.",
      "id": "D",
-     "text": "Change the OSPF process ID on the backup router"
+     "text": "Change the OSPF process ID on the backup router so it advertises the path with a higher cost"
     }
    ],
    "difficulty": "hard",
@@ -43521,7 +43521,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. IOS never assumes a default.",
      "id": "C",
-     "text": "The router uses its first interface as the default"
+     "text": "The router uses the network on its first configured interface as the default destination"
     },
     {
      "explanation": "Correct. Without a candidate default, unmatched destinations are unreachable.",
@@ -43798,9 +43798,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The branch then loses Internet and HQ reachability.",
+     "explanation": "Incorrect. The branch would then lose Internet and HQ reachability for everything it has no specific route for.",
      "id": "A",
-     "text": "Remove the default route from the branch"
+     "text": "Remove the default route from the branch so that unknown destinations are dropped there instead of sent to HQ"
     },
     {
      "explanation": "Incorrect. AD does not prevent loops between two routers.",
@@ -43810,7 +43810,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A route to Null0 for the whole internal range stops HQ from sending unknown internal destinations back toward the branch default.",
      "id": "C",
-     "text": "Configure a summary or discard route to Null0 for the internal address block so unknown internal destinations are dropped"
+     "text": "Add a discard route to Null0 for the internal address block so unknown internal destinations are dropped"
     },
     {
      "explanation": "Incorrect. TTL only limits loop duration.",
@@ -43881,9 +43881,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Static default routes require AD 0"
     },
     {
-     "explanation": "Incorrect. ip default-gateway is for non-routing devices.",
+     "explanation": "Incorrect. ip default-gateway is used only on devices that are not routing IP; a router uses its installed default route.",
      "id": "B",
-     "text": "IOS requires 'ip default-gateway' in addition"
+     "text": "IOS also requires 'ip default-gateway 198.51.100.1' before a static default becomes the gateway of last resort"
     },
     {
      "explanation": "Incorrect. They are displayed in 'show ip route' when installed.",
@@ -43893,7 +43893,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A static route with an unresolvable next hop is not installed.",
      "id": "D",
-     "text": "198.51.100.1 is not reachable because the interface in 198.51.100.0/24 is down, so the static default route is not installed"
+     "text": "198.51.100.1 is unreachable because its connected interface is down, so the static default is not installed"
     }
    ],
    "difficulty": "hard",
@@ -43962,12 +43962,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It is advertised as an external (E2 by default) route.",
      "id": "B",
-     "text": "The default route is advertised as an intra-area route"
+     "text": "The default route is advertised as an intra-area route in a Type 1 LSA to every router in the area"
     },
     {
      "explanation": "Correct. 'always' removes the requirement for a local default route.",
      "id": "C",
-     "text": "The router advertises a default route into OSPF even if it has no default route in its own routing table"
+     "text": "The router advertises a default into OSPF even if it has no default route of its own"
     },
     {
      "explanation": "Incorrect. It advertises a default but does not install one locally.",
@@ -45231,7 +45231,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Metric comparison across protocols does not happen.",
      "id": "B",
-     "text": "The EIGRP route is installed because 28416 is lower than OSPF's metric"
+     "text": "The EIGRP route is installed because its metric of 28416 is lower than the OSPF route's metric"
     },
     {
      "explanation": "Incorrect. Only one source is installed.",
@@ -45241,7 +45241,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The table shows code D with [90/...].",
      "id": "D",
-     "text": "The EIGRP route is installed because its AD (90) is lower than OSPF's (110), regardless of the metrics"
+     "text": "The EIGRP route is installed because its AD (90) is lower than OSPF's (110)"
     }
    ],
    "difficulty": "hard",
@@ -45300,7 +45300,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. IOS has no concept of 'backup'; the lowest AD wins.",
      "id": "B",
-     "text": "The static route stays inactive because it is a backup"
+     "text": "The static route stays inactive in the RIB because it is marked as a backup by its AD"
     },
     {
      "explanation": "Incorrect. IOS accepts it.",
@@ -45451,7 +45451,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Floating routes must have a strictly higher AD than the primary.",
      "id": "A",
-     "text": "Both routes have AD 110; the tie means IOS may keep the route it installed first, so the backup is not reliably a backup"
+     "text": "Both routes have AD 110, so IOS may keep whichever it installed first; the backup is not reliable"
     },
     {
      "explanation": "Incorrect. Any static route can float with a suitable AD.",
@@ -45461,7 +45461,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. OSPF routes, including externals, use AD 110 by default.",
      "id": "C",
-     "text": "OSPF external routes always have AD 170"
+     "text": "OSPF external (E2) routes use AD 170 by default, so a static route with AD 110 is preferred over them"
     },
     {
      "explanation": "Incorrect. Metric is not compared with a static route.",
@@ -45815,12 +45815,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 'permanent' keeps a route installed even when its interface is down, the opposite of what a backup needs.",
      "id": "C",
-     "text": "The static route needs the 'permanent' keyword"
+     "text": "The static route needs the 'permanent' keyword so that it is held back until the OSPF route is lost"
     },
     {
      "explanation": "Correct. A floating static must have a higher AD than the primary source.",
      "id": "D",
-     "text": "The static route's AD of 100 is lower than OSPF's 110, so the static route wins; it should be set above 110"
+     "text": "The static AD of 100 is lower than OSPF's 110, so the static route wins; it should be above 110"
     }
    ],
    "difficulty": "hard",
@@ -46100,12 +46100,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That resembles EIGRP's bandwidth component.",
      "id": "C",
-     "text": "It uses the cost of the slowest link only"
+     "text": "It uses the cost of the slowest link along the path and ignores the faster links"
     },
     {
      "explanation": "Correct. Costs are applied on the outbound interfaces from the calculating router's perspective.",
      "id": "D",
-     "text": "It sums the costs of the outgoing interfaces along the path from the router to the destination network"
+     "text": "It sums the outgoing interface costs along the path to the destination network"
     }
    ],
    "difficulty": "medium",
@@ -46127,9 +46127,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Network type does not change cost.",
+     "explanation": "Incorrect. Network type changes adjacency and DR behaviour, not cost, so the two paths stay equal.",
      "id": "A",
-     "text": "Configure the backup link as 'ip ospf network point-to-point'"
+     "text": "Configure the backup link as 'ip ospf network point-to-point' so it is preferred less than the broadcast link"
     },
     {
      "explanation": "Incorrect. Router ID does not affect cost.",
@@ -46144,7 +46144,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. With the default reference, links of 100 Mbps and faster all cost 1, so the paths are equal and OSPF may use the backup.",
      "id": "D",
-     "text": "Raise the reference bandwidth (for example 'auto-cost reference-bandwidth 10000') on all OSPF routers or set 'ip ospf cost' on the backup link"
+     "text": "Raise 'auto-cost reference-bandwidth' on all OSPF routers or set 'ip ospf cost' on the backup link"
     }
    ],
    "difficulty": "hard",
@@ -46301,7 +46301,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The share counts are both 1.",
      "id": "C",
-     "text": "R6 prefers 10.0.67.7 because its traffic share count is higher"
+     "text": "R6 prefers 10.0.67.7 because its traffic share count is higher than the other path's"
     },
     {
      "explanation": "Correct. Both descriptor blocks show the same metric and traffic share count.",
@@ -46566,7 +46566,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Metric values from different protocols are not compared at all.",
      "id": "B",
-     "text": "Because OSPF metrics are always lower and therefore always win"
+     "text": "Because OSPF metrics are always lower than EIGRP metrics, so the router installs OSPF without comparing"
     },
     {
      "explanation": "Incorrect. They can run simultaneously.",
@@ -46576,7 +46576,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Metrics are meaningful only within the protocol that produced them.",
      "id": "D",
-     "text": "The metrics are calculated on different scales by different protocols, so the router uses AD to choose between the sources"
+     "text": "Metrics from different protocols use different scales, so the router uses AD to choose the source"
     }
    ],
    "difficulty": "medium",
@@ -46700,12 +46700,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A stub network has only one way out.",
      "id": "B",
-     "text": "All non-local destinations leave through the same next hop, so one route replaces many specific routes"
+     "text": "All non-local traffic leaves through one next hop, so one route replaces many specific routes"
     },
     {
-     "explanation": "Incorrect. With a single link there is no alternative path.",
+     "explanation": "Incorrect. With a single WAN link there is no alternative path, and a static default does not fail over by itself.",
      "id": "C",
-     "text": "Default routes provide automatic failover between links"
+     "text": "Default routes provide automatic failover between the WAN link and the branch's LAN interfaces"
     },
     {
      "explanation": "Incorrect. OSPF does not need a default route to form adjacencies.",
@@ -46739,12 +46739,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The next hop is unresolvable and the gateway of last resort is not set.",
      "id": "B",
-     "text": "The default route points to 203.0.113.9, which is not on any connected subnet and has no other route, so it is not installed"
+     "text": "The next hop 203.0.113.9 is not on a connected subnet and has no route, so the default is not installed"
     },
     {
-     "explanation": "Incorrect. Next-hop defaults are normal and preferred on Ethernet.",
+     "explanation": "Incorrect. Next-hop defaults are normal and preferred on Ethernet; the problem is that this next hop cannot be resolved.",
      "id": "C",
-     "text": "Default routes must use an exit interface on routers"
+     "text": "Default routes must name an exit interface on routers, so a default with only a next-hop address is ignored"
     },
     {
      "explanation": "Incorrect. 0.0.0.0 0.0.0.0 is the correct default.",
@@ -46864,7 +46864,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. This enables OSPF on all interfaces; it does not advertise a default route.",
      "id": "D",
-     "text": "Add 'network 0.0.0.0 255.255.255.255 area 0' on the edge router"
+     "text": "Add 'network 0.0.0.0 255.255.255.255 area 0' on the edge router so OSPF advertises 0.0.0.0/0"
     }
    ],
    "difficulty": "hard",
@@ -47117,7 +47117,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. A static route alone does not advertise anything.",
      "id": "A",
-     "text": "To advertise 10.0.0.0/8 to the ISP"
+     "text": "To advertise 10.0.0.0/8 to the ISP so return traffic for all internal subnets is routed back"
     },
     {
      "explanation": "Incorrect. Floating routes depend on AD.",
@@ -47127,7 +47127,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The /8 Null0 route is more specific than the default; real internal subnets are more specific still.",
      "id": "C",
-     "text": "To drop traffic to unused 10.x destinations locally instead of sending it to the ISP via the default route"
+     "text": "To drop traffic to unused 10.x destinations locally instead of sending it to the ISP"
     },
     {
      "explanation": "Incorrect. NAT configuration is separate.",
@@ -47211,7 +47211,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. NAT translates addresses; it does not provide routes.",
      "id": "C",
-     "text": "It cannot get a default route and must use NAT instead"
+     "text": "It cannot get a default route from DHCP and must rely on NAT to reach the ISP's networks instead"
     },
     {
      "explanation": "Correct. With 'ip address dhcp', IOS installs a default route (AD 254) via the DHCP-provided gateway.",
@@ -47245,7 +47245,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. O*E2 with 'from 1.1.1.1' identifies the advertising ASBR.",
      "id": "B",
-     "text": "R4 learned its default route via OSPF from the router with ID 1.1.1.1, which runs default-information originate"
+     "text": "R4 learned its default via OSPF from router ID 1.1.1.1, which runs default-information originate"
     },
     {
      "explanation": "Incorrect. It is an external type 2 route.",
@@ -47255,7 +47255,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The next hop is 10.0.14.1; 1.1.1.1 is the originating router ID.",
      "id": "D",
-     "text": "1.1.1.1 is the next hop that R4 forwards packets to"
+     "text": "1.1.1.1 is the next hop that R4 forwards Internet packets to, because it is the router that advertised the default"
     }
    ],
    "difficulty": "hard",
@@ -47492,7 +47492,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 255.255.252.0 is a valid /22 mask and 10.40.0.0 is a /22 boundary.",
      "id": "A",
-     "text": "It will be removed because the mask is invalid"
+     "text": "It will be removed from the routing table because 255.255.252.0 is not a valid mask for network 10.40.0.0"
     },
     {
      "explanation": "Incorrect. The prefix is 10.40.0.0/22.",
@@ -47507,7 +47507,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The next hop is on R2's connected 10.0.23.0/30 subnet.",
      "id": "D",
-     "text": "It is a recursive static route that resolves 10.0.23.3 through the connected route on GigabitEthernet0/1"
+     "text": "It is a recursive static route whose next hop 10.0.23.3 resolves through the connected Gi0/1 route"
     }
    ],
    "difficulty": "medium",
@@ -47621,12 +47621,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Static routes have no keepalive or path recalculation.",
      "id": "B",
-     "text": "They do not adapt automatically to topology changes that do not take down an interface or next-hop route"
+     "text": "They do not adapt automatically to topology changes unless an interface or next-hop route goes down"
     },
     {
-     "explanation": "Incorrect. Static routes use almost no CPU.",
+     "explanation": "Incorrect. Static routes use almost no CPU; there is no path calculation for them at all.",
      "id": "C",
-     "text": "They consume more CPU than OSPF"
+     "text": "They consume more CPU than OSPF, because the router recalculates every static path after any link change"
     },
     {
      "explanation": "Incorrect. Static AD (1) is lower than OSPF's 110.",
@@ -47689,7 +47689,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The next hop is the neighbour's address.",
      "id": "B",
-     "text": "The next hop must be the router's own link-local address"
+     "text": "The next hop must be the router's own link-local address on the interface toward the neighbour"
     },
     {
      "explanation": "Incorrect. /64 is a common prefix length.",
@@ -47723,9 +47723,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. AD is 1 in both cases.",
+     "explanation": "Incorrect. AD is 1 in both cases; the issue on Ethernet is that the router must ARP for every destination.",
      "id": "A",
-     "text": "Interface-only routes have a higher AD on Ethernet"
+     "text": "Interface-only routes get a higher AD on Ethernet, so they lose to routes learned by dynamic protocols"
     },
     {
      "explanation": "Incorrect. Serial links normally have IP addresses.",
@@ -47735,7 +47735,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. On Ethernet the router would ARP for every destination and depend on proxy ARP.",
      "id": "C",
-     "text": "On a point-to-point link there is only one possible neighbour, so no next-hop address resolution is needed"
+     "text": "On a point-to-point link there is only one possible neighbour, so no next-hop resolution is needed"
     },
     {
      "explanation": "Incorrect. They can, preferably with a next hop.",
@@ -47897,12 +47897,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Trunking is unrelated.",
      "id": "C",
-     "text": "Gi0/2 must be configured as a trunk"
+     "text": "Gi0/2 must be configured as a trunk before an interface-only static route can forward frames"
     },
     {
      "explanation": "Correct. An interface-only route on Ethernet treats all destinations as on-link.",
      "id": "D",
-     "text": "R1 ARPs for each destination directly, and with proxy ARP disabled nobody answers, so frames cannot be built"
+     "text": "R1 ARPs for each destination directly, and with proxy ARP disabled nobody replies"
     }
    ],
    "difficulty": "hard",
@@ -48000,7 +48000,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. If both were resolvable, both would be installed.",
      "id": "B",
-     "text": "The routes conflict and IOS picks the first configured"
+     "text": "The routes conflict, so IOS installs only the first one configured and ignores the second"
     },
     {
      "explanation": "Incorrect. Multiple next hops are allowed.",
@@ -48212,7 +48212,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Static host routes would use code S.",
      "id": "B",
-     "text": "They are static host routes configured by an administrator"
+     "text": "They are static host routes that an administrator configured for R1's management access"
     },
     {
      "explanation": "Correct. Local (L) routes are /32 host routes for addresses configured on the router.",
@@ -48255,14 +48255,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "To reduce the routing table size"
     },
     {
-     "explanation": "Incorrect. Static AD is 1 in both cases.",
+     "explanation": "Incorrect. Static AD is 1 in both cases; a /32 wins by longest prefix match, not by AD.",
      "id": "C",
-     "text": "Because host routes have a lower AD than network routes"
+     "text": "Because host routes have a lower AD than network routes, so the router prefers them when both are present"
     },
     {
      "explanation": "Correct. A /32 overrides any broader route for that one address.",
      "id": "D",
-     "text": "To send traffic for one specific device along a different path from the rest of its subnet"
+     "text": "To send traffic for one device along a different path from the rest of its subnet"
     }
    ],
    "difficulty": "medium",
@@ -48456,7 +48456,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Static routes are never updated automatically.",
      "id": "A",
-     "text": "The router automatically updates the host route"
+     "text": "The router automatically updates the host route when the server's ARP entry changes to 10.9.9.10"
     },
     {
      "explanation": "Incorrect. A /32 affects only one address.",
@@ -48471,7 +48471,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Longest prefix match keeps sending that one address to the old path.",
      "id": "D",
-     "text": "The stale host route still diverts 10.9.9.9 toward 10.0.0.50, overriding the normal network route"
+     "text": "The stale host route still sends 10.9.9.9 toward 10.0.0.50, overriding the network route"
     }
    ],
    "difficulty": "hard",
@@ -48737,7 +48737,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Any appropriate mask works.",
      "id": "C",
-     "text": "R1 must use 255.255.255.0 for loopback routes"
+     "text": "R1 must use the 255.255.255.0 mask for loopback routes so that the whole range is reachable"
     },
     {
      "explanation": "Incorrect. SSH to loopbacks is a common management practice.",
@@ -48844,9 +48844,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Static routes are compared by AD.",
+     "explanation": "Incorrect. Static routes have a metric of 0; floating behaviour comes from a higher AD, not a higher metric.",
      "id": "A",
-     "text": "It has a metric higher than the primary route"
+     "text": "It has a metric higher than the primary route, so the router installs it only after the primary is lost"
     },
     {
      "explanation": "Incorrect. That is a discard route.",
@@ -48861,7 +48861,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It 'floats' above the primary in the RIB selection.",
      "id": "D",
-     "text": "It is configured with an administrative distance higher than the primary route's AD, so it is installed only when the primary disappears"
+     "text": "Its AD is higher than the primary route's, so it is installed only when the primary disappears"
     }
    ],
    "difficulty": "easy",
@@ -48979,7 +48979,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The code is S, not O.",
      "id": "C",
-     "text": "OSPF is still providing the route with metric 120"
+     "text": "OSPF is still providing the route, now with a metric of 120 after the failure"
     },
     {
      "explanation": "Incorrect. RIP uses code R, although its AD is also 120.",
@@ -49009,12 +49009,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A floating static only takes over when the primary is withdrawn.",
      "id": "A",
-     "text": "The primary static route stays installed because its next hop is still on an up/up connected subnet; static routes do not detect a dead next hop"
+     "text": "The primary stays installed because its next hop's subnet is still up; static routes do not detect a dead next hop"
     },
     {
      "explanation": "Incorrect. 'permanent' would keep a route installed, the opposite of what is needed.",
      "id": "B",
-     "text": "The backup requires the 'permanent' keyword"
+     "text": "The backup route needs the 'permanent' keyword before it can take over from a primary default route that has failed"
     },
     {
      "explanation": "Incorrect. AD 10 is a valid floating value.",
@@ -49024,7 +49024,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Multiple default routes are allowed.",
      "id": "D",
-     "text": "Two default routes cannot be configured"
+     "text": "Two default routes cannot be configured at the same time, so IOS silently discarded the backup route"
     }
    ],
    "difficulty": "hard",
@@ -49093,12 +49093,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. AD only compares identical prefixes; no OSPF 10.0.0.0/8 exists.",
      "id": "A",
-     "text": "Only after the MPLS link fails, because of AD 200"
+     "text": "Only after the MPLS link fails, because AD 200 keeps the /8 out of the routing table while OSPF routes exist"
     },
     {
      "explanation": "Correct. The /8 does not compete with the /24s on AD; it is installed now because no other 10.0.0.0/8 route exists.",
      "id": "B",
-     "text": "Immediately for any 10.x destination not covered by an OSPF /24, and for all 10.x traffic once OSPF routes disappear"
+     "text": "Now for any 10.x destination without an OSPF /24, and for all 10.x traffic once OSPF routes disappear"
     },
     {
      "explanation": "Incorrect. The prefix lengths differ.",
@@ -49108,7 +49108,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. OSPF /24s remain longer matches.",
      "id": "D",
-     "text": "Always for all 10.x traffic, overriding OSPF"
+     "text": "Always for all 10.x traffic, because a static route with any AD overrides OSPF-learned /24 routes"
     }
    ],
    "difficulty": "medium",
@@ -49137,7 +49137,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It is supposed to be absent while the primary is active.",
      "id": "B",
-     "text": "The backup is not configured correctly because it is missing from the routing table"
+     "text": "The backup is misconfigured, because every valid static route in the configuration should appear in the routing table"
     },
     {
      "explanation": "Incorrect. Only one default appears in the RIB.",
@@ -49147,7 +49147,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The AD 1 route is installed; the AD 50 route floats.",
      "id": "D",
-     "text": "Default traffic currently uses 203.0.113.1; if that route is withdrawn, the route via 198.51.100.1 is installed"
+     "text": "Default traffic uses 203.0.113.1; if that route is withdrawn, the route via 198.51.100.1 is installed"
     }
    ],
    "difficulty": "hard",
@@ -49413,12 +49413,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A different length makes it a separate route, not a backup.",
      "id": "C",
-     "text": "AD is compared only between routes for identical prefixes; a different prefix length would be installed independently"
+     "text": "AD is compared only between identical prefixes; a different length is installed independently"
     },
     {
      "explanation": "Incorrect. IOS accepts any valid route.",
      "id": "D",
-     "text": "Because IOS rejects floating routes with different masks"
+     "text": "Because IOS rejects a floating route whose mask differs from the mask of the route it is meant to back up"
     }
    ],
    "difficulty": "medium",
@@ -49569,14 +49569,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Floating routes can only use next-hop addresses, not interfaces"
     },
     {
-     "explanation": "Incorrect. Withdrawal of the primary from the RIB is enough.",
+     "explanation": "Incorrect. Withdrawal of the primary from the RIB is enough; IOS does not keep a failed route installed.",
      "id": "C",
-     "text": "The primary route must be deleted from the configuration first"
+     "text": "The primary route must be deleted from the configuration first, because IOS keeps a failed primary in the RIB"
     },
     {
      "explanation": "Correct. The floating route needs a usable exit interface and next hop.",
      "id": "D",
-     "text": "A static route whose exit interface is down cannot be installed, even when it is the only remaining source"
+     "text": "A static route whose exit interface is down cannot be installed, even as the only remaining source"
     }
    ],
    "difficulty": "medium",
@@ -49693,9 +49693,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "4.4.4.4 is the DR"
     },
     {
-     "explanation": "Incorrect. DROTHERs intentionally stop at 2WAY with each other.",
+     "explanation": "Incorrect. DROTHERs intentionally stop at 2WAY with each other; only the DR and BDR become FULL with every router.",
      "id": "B",
-     "text": "R1 has a problem with 4.4.4.4 because the state is not FULL"
+     "text": "R1 has a problem with 4.4.4.4, because every OSPF neighbour on a segment should reach FULL state"
     },
     {
      "explanation": "Incorrect. R1 would be FULL with every neighbour if it were the DR.",
@@ -49705,7 +49705,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This is the normal state on a broadcast segment for a DROTHER.",
      "id": "D",
-     "text": "R1 is fully adjacent with the DR (2.2.2.2) and the BDR (3.3.3.3) and in 2WAY with another DROTHER (4.4.4.4)"
+     "text": "R1 is FULL with the DR (2.2.2.2) and BDR (3.3.3.3) and in 2WAY with DROTHER 4.4.4.4"
     }
    ],
    "difficulty": "medium",
@@ -49745,7 +49745,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Priority does not prevent adjacency.",
      "id": "D",
-     "text": "R2 must be configured with a higher priority"
+     "text": "R2 must be configured with a higher OSPF priority so that it can become the DR on the link"
     }
    ],
    "difficulty": "hard",
@@ -49903,7 +49903,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Process IDs need not match.",
      "id": "C",
-     "text": "The routers use different process IDs"
+     "text": "The routers use different OSPF process IDs in their 'router ospf' commands"
     },
     {
      "explanation": "Incorrect. That produces a mismatched area message.",
@@ -49943,7 +49943,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. LSA ages are in the database output.",
      "id": "C",
-     "text": "The time since the last LSA was received"
+     "text": "The time since the last LSA was received from that neighbour, reset by each LSA update"
     },
     {
      "explanation": "Incorrect. It shows the remaining time, not the configured value.",
@@ -50020,14 +50020,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Hello timers mismatch"
     },
     {
-     "explanation": "Incorrect. Router IDs are always different; that is required.",
+     "explanation": "Incorrect. Router IDs must be different on every router; there is no check for an expected router ID.",
      "id": "B",
-     "text": "The routers have mismatched router IDs"
+     "text": "The routers have mismatched router IDs, so R2 discards hellos that list a router ID it does not expect"
     },
     {
      "explanation": "Correct. INIT means R1 hears R2, but R2's hellos do not list R1's router ID.",
      "id": "C",
-     "text": "R2 does not receive R1's hellos (for example an ACL on R2 blocks OSPF or multicast is filtered), while R1 does receive R2's hellos"
+     "text": "R2 is not receiving R1's hellos (for example an ACL on R2 blocks OSPF), while R1 receives R2's hellos"
     },
     {
      "explanation": "Incorrect. DR status does not cause INIT state.",
@@ -50071,7 +50071,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. It is in area 0.",
      "id": "D",
-     "text": "The interface is in the wrong area"
+     "text": "The interface is in the wrong area for the neighbour connected on GigabitEthernet0/1"
     }
    ],
    "difficulty": "medium",
@@ -50287,12 +50287,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. A router ID is chosen automatically.",
      "id": "A",
-     "text": "R1 needs a router ID before any adjacency forms"
+     "text": "R1 needs a router ID configured with 'router-id' before any adjacency can form on Gi0/0"
     },
     {
      "explanation": "Correct. 10.0.12.0 0.0.0.3 covers .0 - .3; Gi0/0 is 10.0.12.5 (subnet .4/30).",
      "id": "B",
-     "text": "R1's network statement does not match Gi0/0's address, so OSPF is not enabled on that interface"
+     "text": "R1's network statement does not match Gi0/0's address, so OSPF is not enabled on Gi0/0"
     },
     {
      "explanation": "Incorrect. Any interface can be in area 0.",
@@ -50458,14 +50458,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It lowers the administrative distance"
     },
     {
-     "explanation": "Incorrect. Point-to-point supports only one neighbour.",
+     "explanation": "Incorrect. Point-to-point supports only one neighbour; a link shared by several routers needs a multi-access network type.",
      "id": "C",
-     "text": "It allows more than two neighbours on the link"
+     "text": "It allows more than two routers to share the link while still avoiding the overhead of a DR and BDR election"
     },
     {
      "explanation": "Correct. Point-to-point networks skip the wait timer and DR election.",
      "id": "D",
-     "text": "No DR/BDR election occurs, so adjacencies form faster and no network (Type 2) LSA is generated for the link"
+     "text": "No DR/BDR election, so adjacencies form faster and no Type 2 network LSA is generated for the link"
     }
    ],
    "difficulty": "medium",
@@ -50504,7 +50504,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. On broadcast networks a priority-0 neighbour would show FULL/DROTHER or 2WAY/DROTHER.",
      "id": "D",
-     "text": "The neighbour has priority 0 on a broadcast network"
+     "text": "The neighbour has priority 0 on a broadcast network, so its DR/BDR role is shown as a dash"
     }
    ],
    "difficulty": "medium",
@@ -50680,9 +50680,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The interface is passive"
     },
     {
-     "explanation": "Incorrect. Hello is 10.",
+     "explanation": "Incorrect. Hello is 10 seconds, which is the default for point-to-point as well as broadcast networks.",
      "id": "D",
-     "text": "Its hello timer is 30 seconds"
+     "text": "Its hello timer is 30 seconds, the default for the point-to-point network type"
     }
    ],
    "difficulty": "medium",
@@ -50780,7 +50780,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. An election still occurs, and a new segment still waits before electing a DR.",
      "id": "B",
-     "text": "Set OSPF priority to 255 on the core"
+     "text": "Set the OSPF priority to 255 on the core switch so it wins the DR election at once"
     },
     {
      "explanation": "Incorrect. Process ID does not influence timing.",
@@ -50937,7 +50937,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Priority is shown as 0 on point-to-point links.",
      "id": "A",
-     "text": "The adjacency failed because the priority is 0"
+     "text": "The adjacency failed because the neighbour's priority is 0, which blocks adjacency formation"
     },
     {
      "explanation": "Correct. FULL/  - on Gi0/0 confirms a complete point-to-point adjacency.",
@@ -51051,12 +51051,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The link and its subnet are described in the router LSAs.",
      "id": "B",
-     "text": "Because point-to-point links are not advertised at all"
+     "text": "Because point-to-point links are not advertised at all, since no hosts can be attached to such a link"
     },
     {
      "explanation": "Correct. Each router simply lists the link and neighbour in its own router LSA (Type 1).",
      "id": "C",
-     "text": "Type 2 LSAs are originated by a DR to describe a multi-access transit network; a point-to-point link has no DR"
+     "text": "A DR originates the Type 2 LSA for a multi-access network, and a point-to-point link has no DR"
     },
     {
      "explanation": "Incorrect. Type 2 LSAs exist in any area with multi-access networks.",
@@ -51140,12 +51140,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The network type is applied.",
      "id": "C",
-     "text": "Nothing changes because the network type is ignored on Ethernet"
+     "text": "Nothing changes, because IOS ignores the network type command on Ethernet interfaces that connect to a switch"
     },
     {
      "explanation": "Correct. Point-to-point assumes a single neighbour.",
      "id": "D",
-     "text": "R1 can only form a working adjacency with one router on the segment; the design is invalid for a multi-access LAN"
+     "text": "R1 can form a working adjacency with only one router there; point-to-point is invalid for a multi-access LAN"
     }
    ],
    "difficulty": "hard",
@@ -51419,7 +51419,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. No re-election occurs without a failure.",
      "id": "C",
-     "text": "R2 is the BDR because the BDR is always re-elected immediately"
+     "text": "R2 is the BDR, because the BDR role is re-elected as soon as a higher priority appears"
     },
     {
      "explanation": "Correct. The existing DR/BDR keep their roles until they fail or OSPF is reset.",
@@ -51572,7 +51572,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. All routers synchronise with the DR (and BDR) instead of with each other.",
      "id": "A",
-     "text": "To reduce the number of adjacencies and LSA flooding by acting as a central point for database exchange"
+     "text": "To reduce adjacencies and LSA flooding by acting as the central point for database exchange"
     },
     {
      "explanation": "Incorrect. That is an FHRP function.",
@@ -51582,7 +51582,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Every router runs SPF itself.",
      "id": "C",
-     "text": "To calculate SPF for all routers on the segment"
+     "text": "To calculate SPF on behalf of all routers on the segment and send them the resulting routes"
     },
     {
      "explanation": "Incorrect. Router IDs are local.",
@@ -51611,12 +51611,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Priority 0 routers are ineligible regardless of router ID.",
      "id": "A",
-     "text": "The router with the highest router ID becomes DR anyway"
+     "text": "The router with the highest router ID still becomes DR, because a broadcast segment cannot run without one"
     },
     {
      "explanation": "Correct. Full adjacencies on broadcast networks require a DR.",
      "id": "B",
-     "text": "No DR or BDR is elected, so the routers stay in 2WAY with each other and do not exchange LSAs on that segment"
+     "text": "No DR or BDR is elected, so the routers stay in 2WAY and do not exchange LSAs on that segment"
     },
     {
      "explanation": "Incorrect. OSPF still runs and hellos are exchanged.",
@@ -51650,7 +51650,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 3/3 means all three neighbours are fully adjacent, normal for a BDR.",
      "id": "A",
-     "text": "R5 has a problem with one neighbour because F/C is not 2/3"
+     "text": "R5 has a problem with one neighbour, because F/C should read 2/3 for a BDR on this segment"
     },
     {
      "explanation": "Correct. State BDR and Nbrs F/C 3/3.",
@@ -51924,9 +51924,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Increase the core's priority to 255"
     },
     {
-     "explanation": "Incorrect. Router ID is a tie-breaker in a new election only.",
+     "explanation": "Incorrect. Router ID is a tie-breaker only in a new election, and priorities 100 and 1 are not tied anyway.",
      "id": "B",
-     "text": "Change the access router's router ID to a lower value"
+     "text": "Change the access router's router ID to a lower value so the core wins the tie-break on the next hello"
     },
     {
      "explanation": "Incorrect. It will not take over without a new election.",
@@ -51936,7 +51936,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The election is not preemptive; the higher priority takes effect only in a new election.",
      "id": "D",
-     "text": "Reset OSPF on the segment (for example 'clear ip ospf process' on the current DR and BDR) so a new election runs"
+     "text": "Reset OSPF on the current DR and BDR (for example 'clear ip ospf process') so a new election runs"
     }
    ],
    "difficulty": "hard",
@@ -51965,12 +51965,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It identifies the router in hellos and LSAs.",
      "id": "B",
-     "text": "A 32-bit value written in dotted-decimal notation that uniquely identifies the router in the OSPF domain"
+     "text": "A 32-bit dotted-decimal value that uniquely identifies the router in the OSPF domain"
     },
     {
      "explanation": "Incorrect. MAC addresses are not used.",
      "id": "C",
-     "text": "The MAC address of the first interface"
+     "text": "The MAC address of the first interface, which OSPF copies into every hello the router sends"
     },
     {
      "explanation": "Incorrect. The process ID is local and not advertised.",
@@ -51999,7 +51999,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This is the standard IOS selection order.",
      "id": "A",
-     "text": "Manually configured router-id, then highest IPv4 address on an up loopback, then highest IPv4 address on an up non-loopback interface"
+     "text": "Manual router-id, then highest IPv4 address on an up loopback, then highest on an up non-loopback interface"
     },
     {
      "explanation": "Incorrect. Neighbours do not influence the router ID.",
@@ -52012,9 +52012,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Lowest loopback address, then lowest physical address"
     },
     {
-     "explanation": "Incorrect. Manual configuration always takes priority.",
+     "explanation": "Incorrect. A manually configured router ID always takes priority, and loopbacks are preferred over physical interfaces.",
      "id": "D",
-     "text": "Highest physical interface address, then loopback, then manual"
+     "text": "Highest physical interface address, then highest loopback address, and the manual router-id only if neither exists"
     }
    ],
    "difficulty": "medium",
@@ -52166,12 +52166,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. LSAs from both routers have the same advertising router ID and keep overwriting each other.",
      "id": "B",
-     "text": "Routing instability: routers see conflicting router LSAs and the routers log duplicate router ID messages, so some routes flap or go missing"
+     "text": "Routing instability: their router LSAs keep overwriting each other, so some routes flap or go missing"
     },
     {
      "explanation": "Incorrect. The problem affects the whole area's SPF.",
      "id": "C",
-     "text": "Only the DR election on their segments is affected"
+     "text": "Only the DR election on their two segments is affected, because the router ID is used there as a tie-breaker"
     },
     {
      "explanation": "Incorrect. IOS does not change router IDs on its own.",
@@ -52260,7 +52260,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Convergence speed is not affected.",
      "id": "D",
-     "text": "Loopback router IDs make OSPF converge faster"
+     "text": "Loopback router IDs make OSPF converge faster, because loopbacks are advertised before physical links"
     }
    ],
    "difficulty": "medium",
@@ -52431,7 +52431,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 0.0.0.0 is not a valid router ID.",
      "id": "A",
-     "text": "OSPF uses 0.0.0.0 as its router ID"
+     "text": "OSPF starts with 0.0.0.0 as its router ID and replaces it when an IPv4 interface comes up"
     },
     {
      "explanation": "Correct. A router ID is required.",
@@ -52716,12 +52716,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is STP's job.",
      "id": "A",
-     "text": "They provide redundant paths between switches without loops"
+     "text": "They provide redundant Layer 2 paths between access and distribution switches without creating loops"
     },
     {
      "explanation": "Correct. Hosts use a virtual IP that moves between routers.",
      "id": "B",
-     "text": "They keep hosts' default gateway available when one gateway router fails, without reconfiguring the hosts"
+     "text": "They keep the hosts' default gateway available when a gateway router fails, without host changes"
     },
     {
      "explanation": "Incorrect. FHRPs are not related to routing protocol selection.",
@@ -52912,7 +52912,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. 'Active local' and the P flag show this.",
      "id": "B",
-     "text": "SW1 is the active router for VLAN 10 and will preempt because P is set; 10.10.10.3 is standby"
+     "text": "SW1 is active for VLAN 10 and will preempt (P is set); 10.10.10.3 is the standby router"
     },
     {
      "explanation": "Incorrect. The State column says Active.",
@@ -52922,7 +52922,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Hosts use the virtual IP 10.10.10.1.",
      "id": "D",
-     "text": "Hosts should use 10.10.10.2 as their gateway"
+     "text": "Hosts should use 10.10.10.2, the active router's own interface address, as their gateway"
     }
    ],
    "difficulty": "medium",
@@ -53044,14 +53044,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. GLBP uses one virtual IP.",
+     "explanation": "Incorrect. GLBP uses one virtual IP and answers ARP requests for it with different virtual MACs.",
      "id": "A",
-     "text": "GLBP does not use a virtual IP"
+     "text": "GLBP does not use a virtual IP; instead DHCP gives hosts each router's real address in turn as the gateway"
     },
     {
      "explanation": "Correct. The AVG hands out different AVF virtual MACs in ARP replies.",
      "id": "B",
-     "text": "GLBP load-balances traffic from one host subnet across multiple routers using one virtual IP and several virtual MACs"
+     "text": "It shares one subnet's traffic across several routers with one virtual IP and multiple virtual MACs"
     },
     {
      "explanation": "Incorrect. GLBP is Cisco proprietary.",
@@ -53082,9 +53082,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That would happen without preempt on R1.",
+     "explanation": "Incorrect. R2 would stay active only if R1 had no preempt; with preempt, R1 reclaims the role when it returns.",
      "id": "A",
-     "text": "R2 stays active permanently after R1 returns"
+     "text": "R2 stays active after R1 returns, because preemption applies only while both routers are already running"
     },
     {
      "explanation": "Incorrect. Only one router is active per group.",
@@ -53099,7 +53099,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Preemption lets R1 reclaim the role; the virtual MAC moves with it.",
      "id": "D",
-     "text": "R2 becomes active during the reload, and R1 takes the active role back when it returns; hosts keep using the same virtual IP and MAC"
+     "text": "R2 is active during the reload and R1 preempts when it returns; hosts keep the same virtual IP and MAC"
     }
    ],
    "difficulty": "hard",
@@ -53208,14 +53208,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Preemption is enabled on both"
     },
     {
-     "explanation": "Incorrect. It must be in the same subnet.",
+     "explanation": "Incorrect. The virtual IP must be in the same subnet as the SVIs; that is the normal design.",
      "id": "C",
-     "text": "The virtual IP is in the same subnet as the SVIs"
+     "text": "The virtual IP is in the same subnet as the SVIs, so each switch treats it as a local address and claims it"
     },
     {
      "explanation": "Correct. Each switch believes it is alone and becomes active.",
      "id": "D",
-     "text": "The switches cannot hear each other's hellos, for example because VLAN 20 is not allowed on the trunk between them or the group numbers differ"
+     "text": "They cannot hear each other's hellos, for example because VLAN 20 is not allowed on the trunk between them"
     }
    ],
    "difficulty": "hard",
@@ -53463,7 +53463,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Each switch is alone in its group; SW2's group has a different virtual MAC.",
      "id": "B",
-     "text": "The two switches use different HSRP group numbers (30 and 31), so they are not in the same group"
+     "text": "The switches use different HSRP group numbers (30 and 31), so they are not in one group"
     },
     {
      "explanation": "Incorrect. Both show 10.30.0.1.",
@@ -53471,9 +53471,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The virtual IPs are different"
     },
     {
-     "explanation": "Incorrect. Preempt is not needed for SW2 to take over when SW1 fails.",
+     "explanation": "Incorrect. Preempt is not needed to become the standby router or to take over when SW1 fails.",
      "id": "D",
-     "text": "SW2 does not have preempt configured"
+     "text": "SW2 does not have preempt configured, so it cannot join SW1's group as the standby router"
     }
    ],
    "difficulty": "hard",
@@ -53658,7 +53658,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Dynamic NAT/PAT only creates entries for inside-initiated traffic.",
      "id": "B",
-     "text": "To make internal hosts reachable from the Internet without any further configuration"
+     "text": "To make internal hosts reachable from the Internet without any further configuration on the router"
     },
     {
      "explanation": "Incorrect. NAT changes addresses and ports; it provides no confidentiality.",
@@ -53693,7 +53693,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The static entry stays until the static NAT command is removed; only the session entry ages out.",
      "id": "A",
-     "text": "The translations will disappear after the dynamic timeout expires."
+     "text": "Both translations will disappear when the dynamic NAT timeout expires, because no traffic is refreshing them."
     },
     {
      "explanation": "Incorrect. It appears in the outside local/global columns, so it is an outside host.",
@@ -53708,7 +53708,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The '---' line is the static entry; the tcp line is a session created by using that static mapping.",
      "id": "D",
-     "text": "192.168.10.20 is permanently mapped to 203.0.113.20, and an outside host is currently connected to it on TCP 443."
+     "text": "192.168.10.20 is statically mapped to 203.0.113.20, and an outside host has a TCP 443 session to it."
     }
    ],
    "difficulty": "medium",
@@ -53808,7 +53808,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. An interface is either inside or outside; Gi0/1 is correctly outside.",
      "id": "B",
-     "text": "GigabitEthernet0/1 must be configured with 'ip nat inside' as well."
+     "text": "GigabitEthernet0/1 must also be configured with 'ip nat inside' so that return traffic is translated."
     },
     {
      "explanation": "Incorrect. Standard ACLs are commonly used to select inside local addresses.",
@@ -53818,7 +53818,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The ACL must match the inside local addresses: 'access-list 1 permit 192.168.10.0 0.0.0.255'.",
      "id": "D",
-     "text": "ACL 1 matches the wrong inside subnet, so 192.168.10.0/24 traffic is never selected for translation."
+     "text": "ACL 1 matches the wrong inside subnet, so 192.168.10.0/24 traffic is never translated."
     }
    ],
    "difficulty": "medium",
@@ -54122,14 +54122,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Because PAT is configured with the interface keyword."
     },
     {
-     "explanation": "Incorrect. The columns would be equal whether the outside address is private or public.",
+     "explanation": "Incorrect. The columns would be equal whether the outside address is private or public; they are equal because outside NAT is not configured.",
      "id": "C",
-     "text": "Because the outside host is using a private address."
+     "text": "Because the outside host is using a private address, which NAT never translates on the outside interface."
     },
     {
      "explanation": "Correct. Only outside source NAT would make them differ.",
      "id": "D",
-     "text": "Outside addresses are not being translated, so the outside host is seen with its real address on both sides."
+     "text": "Outside addresses are not translated, so the outside host keeps its real address on both sides."
     }
    ],
    "difficulty": "hard",
@@ -54153,7 +54153,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A static NAT (or static PAT) entry is needed for inbound access.",
      "id": "A",
-     "text": "Dynamic NAT entries are created only by inside-initiated traffic; without a static mapping there is no translation for unsolicited inbound connections."
+     "text": "Dynamic NAT entries are created only by inside-initiated traffic, so inbound connections need a static mapping."
     },
     {
      "explanation": "Incorrect. Interface roles apply to router interfaces, not remote hosts.",
@@ -54163,7 +54163,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Pool size affects how many inside hosts can be translated, not inbound initiation.",
      "id": "C",
-     "text": "The pool is too small."
+     "text": "The pool is too small, so no free inside global address is left to assign to the partner's inbound connection."
     },
     {
      "explanation": "Incorrect. Static NAT and static PAT exist precisely to allow this.",
@@ -54236,7 +54236,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. At that point the packet still carries the inside global address.",
      "id": "B",
-     "text": "203.0.113.20, because an inbound ACL on the outside interface is checked before NAT translates outside-to-inside traffic"
+     "text": "203.0.113.20, because the inbound ACL on the outside interface is checked before NAT translation"
     },
     {
      "explanation": "Incorrect. The ACL sees only the address in the packet at the time it is evaluated.",
@@ -54246,7 +54246,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. For traffic arriving on the outside interface, the input ACL is evaluated before translation.",
      "id": "D",
-     "text": "192.168.10.20, because NAT happens before any ACL is checked"
+     "text": "192.168.10.20, because NAT translates the destination before any inbound ACL on the interface is checked"
     }
    ],
    "difficulty": "hard",
@@ -54514,7 +54514,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. One unreachable server does not prevent synchronization to another.",
      "id": "A",
-     "text": "R2 is unsynchronized because one configured server is unreachable."
+     "text": "R2 is unsynchronized because one of its configured servers is unreachable and shows stratum 16."
     },
     {
      "explanation": "Incorrect. The '+' marks 198.51.100.10 only as a candidate.",
@@ -54648,12 +54648,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Synchronization is not instant, and stratum 16 shows no reference yet.",
      "id": "A",
-     "text": "The router has not yet synchronized; it must exchange several successful polls before it selects the server."
+     "text": "The router is not synchronized yet; it needs several successful polls before it selects the server."
     },
     {
-     "explanation": "Incorrect. Stratum 16 means unsynchronized.",
+     "explanation": "Incorrect. Stratum 16 means unsynchronized, not a reference clock.",
      "id": "B",
-     "text": "The router is acting as a stratum 1 reference."
+     "text": "The router is acting as a stratum 1 reference, because it has not yet heard from any upstream server."
     },
     {
      "explanation": "Incorrect. There is no such global command; configuring a server enables NTP.",
@@ -54865,7 +54865,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. 'ntp server' creates a client association; R1 can only learn time from the server.",
      "id": "D",
-     "text": "It is identical to 'ntp server'."
+     "text": "It is identical to 'ntp server', except that the association is listed under a different keyword."
     }
    ],
    "difficulty": "medium",
@@ -55197,7 +55197,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is NAT.",
      "id": "A",
-     "text": "Translate private addresses to public addresses"
+     "text": "Translate private addresses to public addresses as traffic leaves the enterprise network"
     },
     {
      "explanation": "Correct. DNS is the distributed naming system.",
@@ -55340,12 +55340,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The request carries the server identifier of the chosen server.",
      "id": "C",
-     "text": "So that all servers that made offers learn which offer was accepted and can release the addresses they offered"
+     "text": "So every server that made an offer learns which offer was accepted and can release its offered address"
     },
     {
      "explanation": "Incorrect. Duplicate address checks use ARP (or ping by the server), not the DHCPREQUEST.",
      "id": "D",
-     "text": "To check whether another host already uses the address"
+     "text": "To check whether another host on the subnet already uses the offered address before the client accepts it"
     }
    ],
    "difficulty": "medium",
@@ -55372,14 +55372,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "DNS resolution has failed."
     },
     {
-     "explanation": "Incorrect. A server would not normally assign link-local addresses.",
+     "explanation": "Incorrect. A wrong scope would give an address from another configured pool; a DHCP server would not normally hand out 169.254.0.0/16 link-local addresses.",
      "id": "B",
-     "text": "The DHCP server is handing out the wrong scope."
+     "text": "The DHCP server is handing out the wrong scope, so the host received an address from another subnet."
     },
     {
      "explanation": "Correct. 169.254.0.0/16 is used when DHCP fails.",
      "id": "C",
-     "text": "The host did not receive a reply from any DHCP server and self-assigned an APIPA link-local address."
+     "text": "The host got no reply from any DHCP server and self-assigned an APIPA link-local address."
     },
     {
      "explanation": "Incorrect. A relayed lease would be from the configured scope.",
@@ -55605,7 +55605,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The client can check with ARP after it receives the address, not before the offer.",
      "id": "A",
-     "text": "It asks the client to send a gratuitous ARP before the offer"
+     "text": "It asks the client to send a gratuitous ARP for the address before the offer is made"
     },
     {
      "explanation": "Incorrect. IOS performs ping-based conflict detection by default.",
@@ -55615,7 +55615,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Conflicting addresses are logged and visible with 'show ip dhcp conflict'.",
      "id": "C",
-     "text": "It sends ICMP echo requests (ping) to the address and does not offer it if a reply is received"
+     "text": "It sends ICMP echo requests (ping) to the address and skips it if a reply comes back"
     },
     {
      "explanation": "Incorrect. DNS does not detect address conflicts.",
@@ -55689,7 +55689,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The resolver does the work and caches the result for the record's TTL.",
      "id": "B",
-     "text": "It queries the DNS hierarchy iteratively (root, then the .com servers, then the example.com authoritative servers) and returns the final answer to the client"
+     "text": "It queries the root, .com and example.com authoritative servers iteratively and returns the final answer"
     },
     {
      "explanation": "Incorrect. DNS does not use broadcasts.",
@@ -55699,7 +55699,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is iterative behavior, not what a recursive resolver returns to a stub client.",
      "id": "D",
-     "text": "It returns a referral to the root servers so that the client continues on its own"
+     "text": "It returns a referral to the root servers, and the client then queries the .com and example.com servers itself"
     }
    ],
    "difficulty": "hard",
@@ -55878,7 +55878,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Clients get DNS servers through 'dns-server' in an 'ip dhcp pool'.",
      "id": "A",
-     "text": "'ip name-server' tells the router which DNS servers it uses for its own lookups; it does not configure DNS for DHCP clients"
+     "text": "'ip name-server' sets the DNS servers for the router's own lookups; it does not configure DHCP clients"
     },
     {
      "explanation": "Incorrect. IOS includes a DHCP server.",
@@ -55893,7 +55893,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. DHCP pools need their own 'dns-server' setting.",
      "id": "D",
-     "text": "'ip name-server' automatically gives the DNS server to DHCP clients"
+     "text": "'ip name-server' automatically gives the DNS server to DHCP clients of any pool configured on the router"
     }
    ],
    "difficulty": "medium",
@@ -55924,7 +55924,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The users can reach a remote server, so the gateway works.",
      "id": "B",
-     "text": "The default-router is wrong"
+     "text": "The default-router is wrong, so DNS queries to the corporate resolver cannot be routed"
     },
     {
      "explanation": "Incorrect. A short lease does not stop name resolution.",
@@ -56038,7 +56038,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The MIB defines the data model the manager and agent share.",
      "id": "A",
-     "text": "A structured collection of managed objects, each identified by an OID, that describes what an agent can report or change"
+     "text": "A collection of managed objects, each identified by an OID, that an agent can report or change"
     },
     {
      "explanation": "Incorrect. SNMPv3 uses algorithms such as AES; the MIB is a data definition.",
@@ -56053,7 +56053,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is a trap or inform.",
      "id": "D",
-     "text": "A message that an agent sends when an event occurs"
+     "text": "A message that an agent sends to the manager when an event occurs, such as an interface going down"
     }
    ],
    "difficulty": "easy",
@@ -56128,12 +56128,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Informs are more reliable but use more resources.",
      "id": "B",
-     "text": "An inform is acknowledged by the manager and retransmitted if not acknowledged; a trap is not acknowledged"
+     "text": "An inform is acknowledged by the manager and retransmitted if needed; a trap is not acknowledged"
     },
     {
-     "explanation": "Incorrect. Informs are notifications from agents (or between managers).",
+     "explanation": "Incorrect. Informs are notifications from agents (or between managers); changing a value is done with a Set request.",
      "id": "C",
-     "text": "An inform is sent by the manager to the agent"
+     "text": "An inform is sent by the manager to an agent to change a value, while a trap reports an event to the manager"
     },
     {
      "explanation": "Incorrect. Encryption depends on the SNMP version and security level.",
@@ -56347,9 +56347,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "An inform community; informs can only be read"
     },
     {
-     "explanation": "Incorrect. RO cannot be used to set values.",
+     "explanation": "Incorrect. An RO community cannot be used to set any value, including interface descriptions.",
      "id": "B",
-     "text": "A read-only (RO) community; there is no risk"
+     "text": "A read-only (RO) community; Set requests are allowed for descriptions, so there is little risk"
     },
     {
      "explanation": "Incorrect. SNMPv2c always requires a matching community.",
@@ -56388,7 +56388,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. R1 is receiving the packets, as shown by the input counter.",
      "id": "B",
-     "text": "SNMP traffic is blocked by a firewall before it reaches R1"
+     "text": "SNMP requests are blocked by a firewall or ACL somewhere between the NMS and R1's agent"
     },
     {
      "explanation": "Incorrect. The problem is with polling, not notifications.",
@@ -56910,7 +56910,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That affects the console line, not the SSH session.",
      "id": "A",
-     "text": "Enter 'logging console debugging'"
+     "text": "Enter 'logging console debugging' in global configuration mode"
     },
     {
      "explanation": "Incorrect. Timestamps do not make messages appear.",
@@ -56988,12 +56988,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Servers often route each facility to a different file.",
      "id": "A",
-     "text": "It tags messages so that the syslog server can sort, store or process them separately by source category"
+     "text": "It tags messages so the syslog server can sort, store or process them separately by category"
     },
     {
      "explanation": "Incorrect. That is done with 'logging trap'.",
      "id": "B",
-     "text": "It sets the minimum severity sent to the server"
+     "text": "It sets the minimum severity level that messages need before they are sent to the syslog server"
     },
     {
      "explanation": "Incorrect. Facilities provide no security.",
@@ -57317,9 +57317,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "No, because severity 5 is less severe than the buffer threshold of 4 (warnings)"
     },
     {
-     "explanation": "Incorrect. Every message passes the same severity filter.",
+     "explanation": "Incorrect. Every message, including interface messages, passes the same severity filter.",
      "id": "D",
-     "text": "Yes, because all interface messages are always buffered"
+     "text": "Yes, because interface state messages are buffered regardless of the configured threshold"
     }
    ],
    "difficulty": "hard",
@@ -57494,14 +57494,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The relay must hear the broadcast to forward it.",
+     "explanation": "Correct. The relay must hear the client broadcast to forward it, so the helper goes on the clients' gateway interface.",
      "id": "A",
-     "text": "The interface (or SVI/subinterface) that receives the clients' broadcasts, usually their default gateway"
+     "text": "The client-facing interface or SVI that receives the DHCP broadcasts"
     },
     {
-     "explanation": "Incorrect. That interface never receives the client broadcasts.",
+     "explanation": "Incorrect. That interface never receives the client broadcasts, so it has nothing to relay.",
      "id": "B",
-     "text": "The interface facing the DHCP server"
+     "text": "The server-facing interface, where the relayed unicast leaves toward the server"
     },
     {
      "explanation": "Incorrect. Only client-facing interfaces need it.",
@@ -57509,9 +57509,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Every interface on the router"
     },
     {
-     "explanation": "Incorrect. The helper is configured on the router, not the server.",
+     "explanation": "Incorrect. The helper is configured on the router that hears the broadcasts, not on the server.",
      "id": "D",
-     "text": "The DHCP server's network interface"
+     "text": "The DHCP server's own interface, pointing back to the client gateway"
     }
    ],
    "difficulty": "easy",
@@ -57589,14 +57589,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The IP address of the interface that received the client broadcast"
     },
     {
-     "explanation": "Incorrect. The client hardware address is stored in chaddr.",
+     "explanation": "Incorrect. The client hardware address is carried in chaddr, not giaddr.",
      "id": "C",
-     "text": "The client's MAC address"
+     "text": "The client's MAC address, copied from the Ethernet source of the request"
     },
     {
-     "explanation": "Incorrect. The server address is the destination of the relayed packet.",
+     "explanation": "Incorrect. The server address is the destination of the relayed packet, not the giaddr value.",
      "id": "D",
-     "text": "The DHCP server's address"
+     "text": "The DHCP server's address, taken from the ip helper-address command"
     }
    ],
    "difficulty": "medium",
@@ -57667,12 +57667,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It must be on the interface that receives the client broadcasts (Gi0/0.30).",
      "id": "A",
-     "text": "The helper address is configured on the WAN interface instead of the VLAN 30 subinterface"
+     "text": "The helper address is on the WAN interface, not on the VLAN 30 subinterface"
     },
     {
      "explanation": "Incorrect. The helper needs the server's unicast address.",
      "id": "B",
-     "text": "The server address must be a broadcast address"
+     "text": "The helper must point to the subnet broadcast address of the server's network"
     },
     {
      "explanation": "Incorrect. Subinterfaces support ip helper-address.",
@@ -57680,9 +57680,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Subinterfaces cannot relay DHCP"
     },
     {
-     "explanation": "Incorrect. DHCP works on tagged VLANs.",
+     "explanation": "Incorrect. DHCP relay works on tagged VLAN subinterfaces.",
      "id": "D",
-     "text": "The encapsulation must be native for DHCP to work"
+     "text": "The VLAN 30 subinterface must use native encapsulation for DHCP broadcasts to work"
     }
    ],
    "difficulty": "medium",
@@ -57706,14 +57706,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Clients use broadcasts and do not need the server address.",
+     "explanation": "Incorrect. Clients broadcast DISCOVER and the relay converts it, so clients never need the server address.",
      "id": "A",
-     "text": "Clients must be configured with the server's address"
+     "text": "Clients must be configured with the server's address because the relay only forwards unicast"
     },
     {
-     "explanation": "Incorrect. The relay only needs to be on the client-facing interface.",
+     "explanation": "Incorrect. The relay is only configured on the client-facing interface; it also handles the replies there.",
      "id": "B",
-     "text": "The relay is missing on the server-facing interface"
+     "text": "The relay is also required on the server-facing interface so the OFFER can be relayed back to the clients"
     },
     {
      "explanation": "Correct. The server sends its reply to the relay address.",
@@ -57897,12 +57897,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Lower AD wins.",
      "id": "A",
-     "text": "The static route to 198.51.100.1, because its administrative distance (1) is lower than the DHCP-learned default route (254)"
+     "text": "The static route to 198.51.100.1, because its AD (1) is lower than the DHCP default route's (254)"
     },
     {
-     "explanation": "Incorrect. The DHCP default route has AD 254.",
+     "explanation": "Incorrect. The DHCP default route has AD 254, so the static route (AD 1) is preferred.",
      "id": "B",
-     "text": "The DHCP-learned route, because dynamically learned routes are preferred"
+     "text": "The DHCP-learned route, because IOS prefers a default route learned from the ISP over a manually configured one"
     },
     {
      "explanation": "Incorrect. Different ADs mean only the best route is installed.",
@@ -58028,9 +58028,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Servers commonly use unicast to relays.",
+     "explanation": "Incorrect. Servers commonly send unicast replies to relays.",
      "id": "A",
-     "text": "DHCP servers cannot use unicast"
+     "text": "DHCP servers cannot send unicast replies, so a relay must rebroadcast every OFFER"
     },
     {
      "explanation": "Incorrect. Clients do not need it.",
@@ -58040,12 +58040,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The relay converts the broadcast into a routed unicast.",
      "id": "C",
-     "text": "Clients send DHCPDISCOVER as a broadcast, and routers do not forward broadcasts between subnets"
+     "text": "Clients broadcast DHCPDISCOVER, and routers do not forward broadcasts between subnets"
     },
     {
-     "explanation": "Incorrect. Routers forward unicast UDP 67 normally; the issue is the broadcast.",
+     "explanation": "Incorrect. Routers forward unicast UDP 67 normally; the issue is that the client request is a broadcast.",
      "id": "D",
-     "text": "Routers block UDP 67 by default"
+     "text": "Routers block UDP port 67 by default, so a relay is needed to open it toward the server"
     }
    ],
    "difficulty": "easy",
@@ -58279,12 +58279,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Best effort gives no priority.",
      "id": "A",
-     "text": "Default (DSCP 0)"
+     "text": "Default (DSCP 0, best effort)"
     },
     {
      "explanation": "Incorrect. AF41 is commonly used for interactive video.",
      "id": "B",
-     "text": "AF41"
+     "text": "AF41 (Assured Forwarding class 4, low drop)"
     },
     {
      "explanation": "Correct. EF is designed for low-loss, low-latency, low-jitter traffic.",
@@ -58294,7 +58294,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. CS1 is commonly used for scavenger/background traffic.",
      "id": "D",
-     "text": "CS1"
+     "text": "CS1 (Class Selector 1, DSCP 8)"
     }
    ],
    "difficulty": "easy",
@@ -58480,22 +58480,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. WRED only acts when a queue builds, which will not happen on a 1 Gbps interface carrying 200 Mbps.",
      "id": "A",
-     "text": "WRED only, without shaping"
+     "text": "WRED on the physical interface, without shaping"
     },
     {
      "explanation": "Correct. The router then controls which traffic waits or is dropped.",
      "id": "B",
-     "text": "Shaping to 200 Mbps with a queuing policy for the shaped traffic"
+     "text": "Shaping to 200 Mbps with a queuing policy inside the shaper"
     },
     {
      "explanation": "Incorrect. That matches the physical rate and does nothing useful.",
      "id": "C",
-     "text": "Policing to 1 Gbps"
+     "text": "Policing outbound traffic to the 1 Gbps physical interface rate"
     },
     {
-     "explanation": "Incorrect. Marking everything as priority removes any differentiation.",
+     "explanation": "Incorrect. Marking everything as priority removes any differentiation and does not stop the provider from dropping traffic above 200 Mbps.",
      "id": "D",
-     "text": "Marking all traffic EF"
+     "text": "Marking all traffic EF so the provider forwards it first"
     }
    ],
    "difficulty": "medium",
@@ -58517,24 +58517,24 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Shaping is configured separately.",
+     "explanation": "Incorrect. Shaping is configured separately and is not what LLQ adds.",
      "id": "A",
-     "text": "Traffic shaping to a contracted rate"
+     "text": "Traffic shaping of every class to the contracted rate of the WAN link"
     },
     {
-     "explanation": "Correct. Priority traffic is sent first, up to its configured rate.",
+     "explanation": "Correct. Priority traffic is sent first, up to its configured rate, so the other queues are not starved.",
      "id": "B",
-     "text": "A strict-priority queue for delay-sensitive traffic such as voice, with an implicit policer to prevent starvation of other queues"
+     "text": "A strict-priority queue for delay-sensitive traffic such as voice, with an implicit policer"
     },
     {
      "explanation": "Incorrect. Marking is a separate function.",
      "id": "C",
-     "text": "Marking of packets at the trust boundary"
+     "text": "Marking of packets at the trust boundary before they enter the class queues"
     },
     {
-     "explanation": "Incorrect. That is WRED.",
+     "explanation": "Incorrect. That describes WRED, a congestion-avoidance tool, not LLQ.",
      "id": "D",
-     "text": "Random early drop for TCP flows"
+     "text": "Weighted random early drops for TCP classes so their queues never reach the tail-drop limit"
     }
    ],
    "difficulty": "medium",
@@ -58559,22 +58559,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. WRED drops some packets early so that TCP senders back off at different times.",
      "id": "A",
-     "text": "TCP global synchronization and tail-drop behavior when queues fill up"
+     "text": "TCP global synchronization caused by tail drop when queues fill"
     },
     {
-     "explanation": "Incorrect. Duplex is a Layer 1/2 problem.",
+     "explanation": "Incorrect. Duplex is a Layer 1/2 configuration problem, not a queuing problem.",
      "id": "B",
-     "text": "Duplex mismatches"
+     "text": "Duplex mismatches that cause late collisions on half-duplex links"
     },
     {
      "explanation": "Incorrect. WRED does not re-mark packets.",
      "id": "C",
-     "text": "Loss of DSCP markings across the WAN"
+     "text": "Loss of DSCP markings when packets cross a provider WAN"
     },
     {
-     "explanation": "Incorrect. Delay for voice is handled with a priority queue.",
+     "explanation": "Incorrect. Voice delay is handled with a priority queue (LLQ), not by dropping packets early.",
      "id": "D",
-     "text": "Excess voice delay"
+     "text": "Excess voice delay caused by large data packets ahead in the queue"
     }
    ],
    "difficulty": "medium",
@@ -58627,22 +58627,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Too far from the source; access and distribution would forward untrusted markings.",
      "id": "A",
-     "text": "At the core switches"
+     "text": "At the core switches, where all campus traffic converges before the WAN"
     },
     {
      "explanation": "Correct. Markings are accepted from trusted devices and rewritten from untrusted ones.",
      "id": "B",
-     "text": "As close to the source as possible, for example at the access switch port connected to a Cisco IP phone"
+     "text": "As close to the source as possible, such as the access port connected to a Cisco IP phone"
     },
     {
      "explanation": "Incorrect. User PCs are usually untrusted because users could mark their traffic as EF.",
      "id": "C",
-     "text": "On user PCs"
+     "text": "On user PCs, so that applications can set their own DSCP values"
     },
     {
      "explanation": "Incorrect. Untrusted markings would travel across the whole campus first.",
      "id": "D",
-     "text": "At the Internet edge router only"
+     "text": "At the Internet edge router only, where traffic leaves the enterprise toward the provider"
     }
    ],
    "difficulty": "medium",
@@ -58857,9 +58857,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. LLQ policing prevents starvation.",
+     "explanation": "Incorrect. The LLQ implicit policer prevents starvation of the other classes.",
      "id": "A",
-     "text": "All other classes are starved because the priority queue is unlimited"
+     "text": "All other classes are starved, because the priority queue has no limit while EF traffic keeps arriving"
     },
     {
      "explanation": "Incorrect. QoS cannot change link speed.",
@@ -58867,14 +58867,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The router increases the link speed"
     },
     {
-     "explanation": "Incorrect. IOS does not reclassify excess priority traffic.",
+     "explanation": "Incorrect. IOS does not reclassify excess priority traffic; it drops it during congestion.",
      "id": "C",
-     "text": "The extra traffic moves into the default class automatically"
+     "text": "The 5 Mbps of excess EF traffic is reclassified into class-default automatically and sent as best effort"
     },
     {
      "explanation": "Correct. The LLQ implicit policer protects other classes but not the priority class itself.",
      "id": "D",
-     "text": "Traffic in the priority class above 10 Mbps is dropped during congestion, degrading both the real voice calls and the misclassified video"
+     "text": "EF traffic above 10 Mbps is dropped during congestion, hurting real voice calls and the video alike"
     }
    ],
    "difficulty": "hard",
@@ -59022,22 +59022,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. IOS XE still supports Telnet, although it should be disabled.",
      "id": "A",
-     "text": "Telnet cannot be used on Cisco IOS XE"
+     "text": "Telnet is no longer supported for vty access on current Cisco IOS XE releases"
     },
     {
-     "explanation": "Correct. Captured Telnet traffic reveals credentials.",
+     "explanation": "Correct. Captured Telnet traffic reveals usernames and passwords.",
      "id": "B",
-     "text": "SSH encrypts the session, including usernames and passwords; Telnet sends everything in clear text"
+     "text": "SSH encrypts the session, including credentials; Telnet sends everything in clear text"
     },
     {
-     "explanation": "Incorrect. SSH requires user authentication.",
+     "explanation": "Incorrect. SSH still requires user authentication; the host key only identifies the server.",
      "id": "C",
-     "text": "SSH does not require authentication"
+     "text": "SSH authenticates the device with its host key, so no user password is needed"
     },
     {
-     "explanation": "Incorrect. Speed is not the reason; security is.",
+     "explanation": "Incorrect. Speed is not the reason to prefer SSH; security is.",
      "id": "D",
-     "text": "SSH is faster than Telnet"
+     "text": "SSH uses compression and larger TCP windows, so it is faster than Telnet over WAN links"
     }
    ],
    "difficulty": "easy",
@@ -59128,9 +59128,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The version does not affect key naming.",
+     "explanation": "Incorrect. The SSH version does not affect key naming.",
      "id": "A",
-     "text": "Enable 'ip ssh version 2' first"
+     "text": "Enter 'ip ssh version 2' first, because key generation checks the SSH version"
     },
     {
      "explanation": "Correct. IOS requires a non-default hostname to name the key pair.",
@@ -59145,7 +59145,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. vty settings are not checked during key generation.",
      "id": "D",
-     "text": "Configure 'transport input ssh' first"
+     "text": "Configure 'transport input ssh' on the vty lines before generating keys"
     }
    ],
    "difficulty": "medium",
@@ -59171,22 +59171,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The output states that SSH is enabled.",
      "id": "A",
-     "text": "SSH is disabled"
+     "text": "SSH is disabled until 'transport input ssh' is applied to the vty lines"
     },
     {
      "explanation": "Incorrect. A 2048-bit key supports SSHv2.",
      "id": "B",
-     "text": "The RSA key is too small for SSHv2"
+     "text": "The 2048-bit RSA key is too small, so SSHv2 clients are rejected"
     },
     {
      "explanation": "Correct. Version 1.99 means both v1 and v2 are accepted.",
      "id": "C",
-     "text": "SSH is enabled but the router still accepts SSHv1 clients; 'ip ssh version 2' should be configured"
+     "text": "SSH is enabled but still accepts SSHv1; 'ip ssh version 2' should be configured"
     },
     {
-     "explanation": "Incorrect. 1.99 indicates compatibility mode with v1.",
+     "explanation": "Incorrect. 1.99 indicates compatibility mode, in which SSHv1 clients are also accepted.",
      "id": "D",
-     "text": "Only SSHv2 is accepted"
+     "text": "Only SSHv2 clients are accepted, because version 1.99 is how IOS labels SSHv2-only mode"
     }
    ],
    "difficulty": "medium",
@@ -59250,9 +59250,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The timeout only closes idle sessions.",
+     "explanation": "Incorrect. The timeout only closes sessions that have been idle for 5 minutes.",
      "id": "A",
-     "text": "exec-timeout 5 0 blocks logins"
+     "text": "exec-timeout 5 0 closes each session before authentication can complete"
     },
     {
      "explanation": "Incorrect. SSH is already allowed.",
@@ -59260,14 +59260,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "transport input must be 'all'"
     },
     {
-     "explanation": "Incorrect. Without a key the SSH connection would not be accepted at all.",
+     "explanation": "Incorrect. Without a key the SSH server would not accept the connection at all.",
      "id": "C",
-     "text": "The RSA key is missing"
+     "text": "The RSA key is missing, so the router cannot decrypt the password that the client sends"
     },
     {
-     "explanation": "Correct. Use 'login local' (or AAA).",
+     "explanation": "Correct. 'login' checks the line password; use 'login local' (or AAA) to consult the local username database.",
      "id": "D",
-     "text": "The vty lines use 'login' (line password) instead of 'login local', so the local username database is not consulted"
+     "text": "The vty lines use 'login' instead of 'login local', so local usernames are not checked"
     }
    ],
    "difficulty": "medium",
@@ -59347,9 +59347,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Telnet does not use RSA keys.",
+     "explanation": "Incorrect. Telnet does not use RSA keys, and key generation does not change vty transport settings.",
      "id": "A",
-     "text": "The switch cannot run Telnet anymore"
+     "text": "Telnet is disabled on the vty lines, because RSA keys replace line passwords"
     },
     {
      "explanation": "Incorrect. The same keys are used by the SSH server.",
@@ -59359,12 +59359,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Generate a new key of 2048 bits or more.",
      "id": "C",
-     "text": "SSH version 2 cannot be used, because SSHv2 on IOS requires a modulus of at least 768 bits"
+     "text": "SSHv2 cannot be used, because IOS requires a modulus of at least 768 bits for it"
     },
     {
-     "explanation": "Incorrect. Small keys are too weak and block SSHv2.",
+     "explanation": "Incorrect. A 512-bit key is too weak and prevents SSHv2.",
      "id": "D",
-     "text": "SSH works normally with all versions"
+     "text": "SSH works with all versions, but key exchange takes longer than with a 2048-bit key"
     }
    ],
    "difficulty": "hard",
@@ -59670,9 +59670,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That is login block-for.",
+     "explanation": "Incorrect. That is the job of login block-for.",
      "id": "A",
-     "text": "Blocks logins for 10 seconds after a failure"
+     "text": "Blocks logins for 10 seconds after a failed authentication"
     },
     {
      "explanation": "Incorrect. The number of sessions depends on the vty lines.",
@@ -59939,7 +59939,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Copying into running-config merges; replacement needs 'configure replace'.",
      "id": "B",
-     "text": "The running configuration is completely replaced by the file"
+     "text": "The running configuration is completely replaced by the downloaded file"
     },
     {
      "explanation": "Incorrect. The direction is from the server to the device.",
@@ -59947,9 +59947,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The running configuration is uploaded to the server"
     },
     {
-     "explanation": "Incorrect. That would be 'copy tftp: startup-config'.",
+     "explanation": "Incorrect. Writing to NVRAM would be 'copy tftp: startup-config'.",
      "id": "D",
-     "text": "The file is saved to NVRAM as the startup configuration"
+     "text": "The file is written to NVRAM and loaded as the startup configuration at the next reload"
     }
    ],
    "difficulty": "medium",
@@ -60032,7 +60032,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. TFTP supports octet (binary) mode.",
      "id": "B",
-     "text": "TFTP transfers files in ASCII mode only"
+     "text": "TFTP transfers files in ASCII mode only, adding conversion overhead to each block"
     },
     {
      "explanation": "Incorrect. TFTP uses UDP.",
@@ -60042,7 +60042,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Throughput is limited to one block per round trip.",
      "id": "D",
-     "text": "TFTP uses lock-step transfer: each data block must be acknowledged before the next is sent"
+     "text": "TFTP is lock-step: each block must be acknowledged before the next is sent"
     }
    ],
    "difficulty": "hard",
@@ -60067,7 +60067,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That describes passive mode.",
      "id": "A",
-     "text": "The client, to a server port announced in the PASV reply"
+     "text": "The client, to a high server port that the server announced in its PASV reply"
     },
     {
      "explanation": "Incorrect. FTP uses separate control and data connections.",
@@ -60075,14 +60075,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Neither; FTP uses only one connection"
     },
     {
-     "explanation": "Incorrect. Port 21 is the control connection.",
+     "explanation": "Incorrect. Port 21 carries only the control connection; data uses a separate connection.",
      "id": "C",
-     "text": "The client, to server port 21"
+     "text": "The client, to server port 21, reusing the existing control connection for data"
     },
     {
      "explanation": "Correct. Firewalls and NAT often block this inbound connection.",
      "id": "D",
-     "text": "The server, from TCP port 20 to a port the client announced with the PORT command"
+     "text": "The server, from TCP port 20 to the port the client announced with PORT"
     }
    ],
    "difficulty": "medium",
@@ -60164,24 +60164,24 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. TFTP cannot list directories.",
+     "explanation": "Incorrect. TFTP cannot list directories; the client must know the exact file name.",
      "id": "A",
-     "text": "Browsing a server's file system"
+     "text": "Browsing a server's directory tree and downloading selected files from a device's CLI"
     },
     {
-     "explanation": "Incorrect. TFTP is not a streaming protocol.",
+     "explanation": "Incorrect. TFTP is a lock-step file transfer protocol, not a streaming protocol.",
      "id": "B",
-     "text": "Streaming video to users"
+     "text": "Streaming video to users, because UDP avoids TCP retransmission delays"
     },
     {
-     "explanation": "Incorrect. TFTP offers no security.",
+     "explanation": "Incorrect. TFTP offers no authentication or encryption.",
      "id": "C",
-     "text": "Transferring confidential HR documents to the Internet"
+     "text": "Transferring confidential HR documents to partners across the Internet"
     },
     {
-     "explanation": "Correct. Its simplicity fits boot loaders and embedded clients.",
+     "explanation": "Correct. Its simplicity fits boot loaders and embedded clients during provisioning.",
      "id": "D",
-     "text": "Loading configurations or firmware onto devices such as IP phones and network devices during provisioning"
+     "text": "Loading configurations or firmware onto IP phones and network devices"
     }
    ],
    "difficulty": "easy",
@@ -60313,22 +60313,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Passive mode fixes firewall problems but not the lack of encryption.",
      "id": "A",
-     "text": "FTP in passive mode"
+     "text": "FTP in passive mode, so the data connections pass the VPN firewalls"
     },
     {
-     "explanation": "Incorrect. Telnet is unencrypted and not scalable.",
+     "explanation": "Incorrect. Telnet is unencrypted and does not scale.",
      "id": "B",
-     "text": "Telnet sessions with screen captures"
+     "text": "Telnet sessions with screen captures collected by an automation script"
     },
     {
      "explanation": "Correct. Encrypted and authenticated.",
      "id": "C",
-     "text": "SCP or SFTP from each device (or pulled by an automation server) over SSH"
+     "text": "SCP or SFTP over SSH, run from each device or by an automation server"
     },
     {
      "explanation": "Incorrect. Configurations would travel in clear text with no authentication.",
      "id": "D",
-     "text": "TFTP, because it is simpler and uses fewer resources"
+     "text": "TFTP, because it is simpler and uses fewer resources on 300 routers at once"
     }
    ],
    "difficulty": "hard",
@@ -60475,9 +60475,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. A mitigation reduces the likelihood or impact of a compromise.",
+     "explanation": "Incorrect. A countermeasure (mitigation) reduces the likelihood or impact of a compromise.",
      "id": "A",
-     "text": "Mitigation"
+     "text": "Countermeasure"
     },
     {
      "explanation": "Correct. A vulnerability is a weakness that could be used to compromise a system.",
@@ -60604,12 +60604,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. MITM intercepts traffic between two parties.",
      "id": "C",
-     "text": "Man-in-the-middle"
+     "text": "Man-in-the-middle (on-path) attack"
     },
     {
-     "explanation": "Incorrect. Reconnaissance gathers information before an attack.",
+     "explanation": "Incorrect. Reconnaissance gathers information before an attack; it does not flood one target.",
      "id": "D",
-     "text": "Reconnaissance"
+     "text": "Reconnaissance (ping sweep and port scan)"
     }
    ],
    "difficulty": "medium",
@@ -60636,9 +60636,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Reflection and amplification attack"
     },
     {
-     "explanation": "Incorrect. Brute force guesses credentials.",
+     "explanation": "Incorrect. Brute force guesses credentials; it does not use third-party servers to enlarge traffic.",
      "id": "B",
-     "text": "Brute-force attack"
+     "text": "Brute-force (credential guessing) attack"
     },
     {
      "explanation": "Incorrect. A trojan is malware disguised as legitimate software.",
@@ -60755,9 +60755,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. VLAN hopping uses trunking or double tagging.",
+     "explanation": "Incorrect. VLAN hopping uses trunking or double tagging, not ARP replies.",
      "id": "A",
-     "text": "A VLAN hopping attack"
+     "text": "VLAN hopping by double tagging frames toward the gateway"
     },
     {
      "explanation": "Incorrect. The attack targets address resolution, not credentials.",
@@ -60765,14 +60765,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Password brute forcing"
     },
     {
-     "explanation": "Incorrect. DHCP starvation exhausts address pools with fake requests.",
+     "explanation": "Incorrect. DHCP starvation exhausts address pools with fake requests; it does not forge ARP replies.",
      "id": "C",
-     "text": "A DHCP starvation attack"
+     "text": "DHCP starvation, exhausting the pool so clients lose their gateway"
     },
     {
-     "explanation": "Correct. Hosts update their ARP caches with the false mapping.",
+     "explanation": "Correct. Hosts update their ARP caches with the false mapping and send gateway traffic through the attacker.",
      "id": "D",
-     "text": "A man-in-the-middle position by redirecting traffic through the attacker (ARP spoofing/poisoning)"
+     "text": "A man-in-the-middle position through ARP spoofing (poisoning)"
     }
    ],
    "difficulty": "medium",
@@ -60871,7 +60871,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. CDP reduces information leakage but does not fix this flaw.",
      "id": "A",
-     "text": "Disabling CDP on all interfaces"
+     "text": "Disabling CDP on all interfaces to hide the software version"
     },
     {
      "explanation": "Correct. Patching removes the flaw.",
@@ -60918,9 +60918,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Phishing"
     },
     {
-     "explanation": "Incorrect. A replay reuses captured data.",
+     "explanation": "Incorrect. A replay reuses captured authentication data instead of guessing.",
      "id": "C",
-     "text": "Replay attack"
+     "text": "Credential replay attack"
     },
     {
      "explanation": "Incorrect. A dictionary attack uses a list of likely words and known passwords.",
@@ -61049,12 +61049,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Risk considers both probability and consequence.",
      "id": "C",
-     "text": "The likelihood that a threat will exploit a vulnerability, combined with the impact if it does"
+     "text": "The likelihood of a threat exploiting a vulnerability, combined with its impact"
     },
     {
      "explanation": "Incorrect. That is an exploit.",
      "id": "D",
-     "text": "The tool used by an attacker"
+     "text": "The tool or technique that an attacker uses to take advantage of a system weakness"
     }
    ],
    "difficulty": "medium",
@@ -61108,17 +61108,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. With a full table, the switch floods unknown unicasts, allowing eavesdropping.",
      "id": "A",
-     "text": "MAC address table overflow (flooding); enable port security to limit MAC addresses per port"
+     "text": "MAC address table overflow; enable port security to limit MACs per port"
     },
     {
      "explanation": "Incorrect. The symptom is a full MAC table, not exhausted leases.",
      "id": "B",
-     "text": "DHCP starvation; increase the lease time"
+     "text": "DHCP starvation from Gi1/0/7; increase the lease time on the DHCP pool"
     },
     {
-     "explanation": "Incorrect. NTP is unrelated.",
+     "explanation": "Incorrect. DAI addresses ARP spoofing, but the symptom here is a MAC table filled with random addresses.",
      "id": "C",
-     "text": "ARP spoofing; enable NTP authentication"
+     "text": "ARP spoofing toward the gateway; enable Dynamic ARP Inspection on VLAN 10"
     },
     {
      "explanation": "Incorrect. ICMP does not fill a MAC table.",
@@ -61228,14 +61228,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is the name of the attacker group"
     },
     {
-     "explanation": "Correct. It is an identifier, not a fix.",
+     "explanation": "Correct. It lets everyone refer to the same issue; it is an identifier, not a fix.",
      "id": "B",
-     "text": "It gives a unique, common name to a publicly known vulnerability so vendors and teams can refer to the same issue"
+     "text": "It gives each publicly known vulnerability a unique name that vendors and teams share"
     },
     {
-     "explanation": "Incorrect. Patches come from vendors.",
+     "explanation": "Incorrect. CVE only names the vulnerability; patches come from vendors.",
      "id": "C",
-     "text": "It is a patch that fixes the vulnerability"
+     "text": "It is the vendor patch that fixes the vulnerability, distributed through the CVE database"
     },
     {
      "explanation": "Incorrect. It has nothing to do with encryption.",
@@ -61310,9 +61310,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "AES (CCMP128)"
     },
     {
-     "explanation": "Incorrect. Insecure.",
+     "explanation": "Incorrect. WEP is insecure.",
      "id": "C",
-     "text": "WEP 104-bit"
+     "text": "WEP (104-bit key)"
     },
     {
      "explanation": "Incorrect. The WLAN would not be encrypted.",
@@ -61431,7 +61431,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Security settings do not include the VLAN.",
      "id": "D",
-     "text": "In the WLAN profile's Security tab"
+     "text": "In the WLAN profile's Security tab, under Layer 2"
     }
    ],
    "difficulty": "medium",
@@ -61468,7 +61468,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. DHCP problems appear after association, not as a missing SSID.",
      "id": "A",
-     "text": "The DHCP server is down"
+     "text": "The DHCP server is down, so the APs stop beaconing the new SSID"
     },
     {
      "explanation": "Incorrect. AES is correct.",
@@ -61476,14 +61476,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "AES was selected"
     },
     {
-     "explanation": "Correct. The SSID is only broadcast when enabled and assigned to APs.",
+     "explanation": "Correct. The SSID is only broadcast when the WLAN is enabled and assigned to APs (policy tag or AP group).",
      "id": "C",
-     "text": "The WLAN status was left disabled, or the WLAN was not mapped to the APs through a policy tag / AP group"
+     "text": "The WLAN was left disabled or not mapped to the APs through a policy tag"
     },
     {
-     "explanation": "Incorrect. A long PSK would not hide the SSID.",
+     "explanation": "Incorrect. A PSK of up to 63 characters is valid, and its length would not hide the SSID.",
      "id": "D",
-     "text": "The PSK is too long"
+     "text": "The PSK is too long, so the WLC rejects the WLAN when it is pushed to the APs"
     }
    ],
    "difficulty": "medium",
@@ -61506,7 +61506,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. A wrong passphrase causes handshake failures.",
      "id": "A",
-     "text": "The clients are using a different pre-shared key from the one configured on the WLAN"
+     "text": "The clients are using a different PSK from the one configured on the WLAN"
     },
     {
      "explanation": "Incorrect. Clients would not see or associate with it.",
@@ -61514,9 +61514,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The WLAN is disabled"
     },
     {
-     "explanation": "Incorrect. Clients would complete the handshake and then fail at DHCP.",
+     "explanation": "Incorrect. A wrong VLAN lets the handshake complete; clients then fail at DHCP.",
      "id": "C",
-     "text": "The VLAN is wrong"
+     "text": "The VLAN in the policy profile is wrong, so the WLC drops the EAPOL key frames"
     },
     {
      "explanation": "Incorrect. The SSID length does not cause key mismatch.",
@@ -61690,9 +61690,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. A shared key cannot be revoked for one person.",
+     "explanation": "Correct. A shared key cannot be revoked for one person; 802.1X (Enterprise) or identity PSKs allow per-user revocation.",
      "id": "A",
-     "text": "Change the PSK on the WLAN and distribute it to remaining users; long term, move to 802.1X (Enterprise) or per-user/identity PSKs"
+     "text": "Change the PSK and give it to remaining users; long term, use 802.1X or per-user PSKs"
     },
     {
      "explanation": "Incorrect. They do not expire.",
@@ -61700,9 +61700,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Do nothing; PSKs expire automatically"
     },
     {
-     "explanation": "Incorrect. PSK networks do not use usernames.",
+     "explanation": "Incorrect. PSK networks do not use usernames; the shared key would still work.",
      "id": "C",
-     "text": "Disable the departed employee's username on the WLC"
+     "text": "Disable the departed employee's account in the WLC local net user list so the PSK stops working"
     },
     {
      "explanation": "Incorrect. The old PSK would still work.",
@@ -61799,14 +61799,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The WPA2 cipher"
     },
     {
-     "explanation": "Incorrect. Clients found and joined the SSID.",
+     "explanation": "Incorrect. Clients found and joined the intended SSID; the failure is after association.",
      "id": "B",
-     "text": "The SSID name"
+     "text": "The SSID name, since a duplicate SSID on another WLAN can cause self-assigned addresses"
     },
     {
-     "explanation": "Correct. Clients reach Layer 2 but not DHCP.",
+     "explanation": "Correct. Clients reach Layer 2 but not DHCP, so check the VLAN, the trunk and the DHCP server or helper.",
      "id": "C",
-     "text": "The VLAN set in the policy profile, its presence on the WLC uplink trunk, and DHCP availability (server or helper) for that VLAN"
+     "text": "The policy profile's VLAN, whether it is on the uplink trunk, and DHCP for that VLAN"
     },
     {
      "explanation": "Incorrect. Authentication succeeded, so the PSK is correct.",
@@ -62037,7 +62037,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Helpful, but someone with physical access can still perform password recovery.",
      "id": "B",
-     "text": "An exec-timeout on the console"
+     "text": "An exec-timeout and password on the switch console line"
     },
     {
      "explanation": "Incorrect. SNMP security does not stop physical access.",
@@ -62084,9 +62084,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Dumpster diving"
     },
     {
-     "explanation": "Correct. An unauthorized person enters behind an authorized one.",
+     "explanation": "Correct. Tailgating (also called piggybacking) is an unauthorized person entering behind an authorized one.",
      "id": "D",
-     "text": "Tailgating (piggybacking)"
+     "text": "Tailgating"
     }
    ],
    "difficulty": "medium",
@@ -62108,9 +62108,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. It has nothing to do with Wi-Fi.",
+     "explanation": "Incorrect. It is an entry control with interlocked doors, not a Wi-Fi feature.",
      "id": "A",
-     "text": "It provides wireless coverage at the entrance"
+     "text": "It extends wireless coverage so badges can be checked before visitors reach the door"
     },
     {
      "explanation": "Incorrect. It is an entry control.",
@@ -62125,7 +62125,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. It prevents tailgating.",
      "id": "D",
-     "text": "It allows only one authenticated person through at a time by using two interlocked doors"
+     "text": "It uses two interlocked doors so only one authenticated person passes at a time"
     }
    ],
    "difficulty": "medium",
@@ -62202,14 +62202,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "They are identical"
     },
     {
-     "explanation": "Incorrect. Requirements vary by organization and regulation.",
+     "explanation": "Incorrect. Requirements vary by organization and regulation; neither is universally optional or legally mandated.",
      "id": "C",
-     "text": "Training is optional and awareness is mandatory by law"
+     "text": "Training is optional for most staff, while awareness is mandatory under data protection law"
     },
     {
      "explanation": "Correct. Training is deeper and role-based.",
      "id": "D",
-     "text": "Training teaches specific skills needed for a role, while awareness keeps all staff alert to general risks"
+     "text": "Training builds role-specific skills, while awareness keeps all staff alert to general risks"
     }
    ],
    "difficulty": "medium",
@@ -62318,7 +62318,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This produces measurable results.",
      "id": "B",
-     "text": "Run periodic simulated phishing campaigns and track click and report rates over time"
+     "text": "Run periodic simulated phishing campaigns and track click and report rates"
     },
     {
      "explanation": "Incorrect. This is not practical.",
@@ -62326,9 +62326,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disable e-mail for all users"
     },
     {
-     "explanation": "Incorrect. Signatures do not measure behavior.",
+     "explanation": "Incorrect. Signatures show policy acknowledgment but do not measure behavior.",
      "id": "D",
-     "text": "Rely only on annual policy signatures"
+     "text": "Rely on annual policy signatures and count how many employees have signed"
     }
    ],
    "difficulty": "medium",
@@ -62360,9 +62360,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Change request form"
     },
     {
-     "explanation": "Incorrect. Diagrams describe the network, not user obligations.",
+     "explanation": "Incorrect. A classification standard labels data sensitivity; it does not set what users may do with IT resources.",
      "id": "C",
-     "text": "Network diagram"
+     "text": "Information classification standard"
     },
     {
      "explanation": "Correct. It sets the rules for using systems and networks.",
@@ -62389,9 +62389,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Tailgating is following someone through a door.",
+     "explanation": "Incorrect. Tailgating, or piggybacking, is following someone through a secured door.",
      "id": "A",
-     "text": "Tailgating"
+     "text": "Tailgating (piggybacking)"
     },
     {
      "explanation": "Correct. Observing credentials as they are entered.",
@@ -62435,17 +62435,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Layered physical and device-level controls.",
      "id": "B",
-     "text": "Install locked racks or cabinets, restrict and log room access, and configure console/AUX passwords with exec timeouts"
+     "text": "Locked racks, restricted and logged room access, and console passwords with exec timeouts"
     },
     {
-     "explanation": "Incorrect. That increases exposure.",
+     "explanation": "Incorrect. That increases exposure to visitors and tampering.",
      "id": "C",
-     "text": "Move all equipment to the reception desk"
+     "text": "Move all equipment to the reception desk, where staff can watch it during business hours"
     },
     {
-     "explanation": "Incorrect. Physical access still allows password recovery and tampering.",
+     "explanation": "Incorrect. Device credentials do not stop someone with physical access from password recovery, theft or tampering.",
      "id": "D",
-     "text": "Only change all enable secrets more frequently"
+     "text": "Rotate enable secrets more often and require SSH with local accounts for all device management"
     }
    ],
    "difficulty": "hard",
@@ -62511,9 +62511,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Shredding or using secure disposal bins for confidential documents"
     },
     {
-     "explanation": "Incorrect. This is exactly what attackers search.",
+     "explanation": "Incorrect. Regular recycling is exactly what dumpster divers search.",
      "id": "D",
-     "text": "Placing documents in regular recycling bins"
+     "text": "Placing printouts in regular recycling bins that are emptied every day"
     }
    ],
    "difficulty": "medium",
@@ -62580,19 +62580,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. Visitor logs and escorts control physical access, not wireless onboarding.",
      "id": "A",
-     "text": "To improve wireless signal strength"
+     "text": "To verify visitors' wireless devices before they join the guest network"
     },
     {
-     "explanation": "Incorrect. Logs complement other controls.",
+     "explanation": "Incorrect. Logs complement badge readers and other controls; they do not replace them.",
      "id": "B",
-     "text": "To replace badge readers"
+     "text": "To replace badge readers with a lower-cost manual check-in process"
     },
     {
      "explanation": "Correct. Logs provide an audit trail.",
      "id": "C",
-     "text": "To ensure accountability and prevent unauthorized physical access to equipment"
+     "text": "To ensure accountability and prevent unauthorized access to equipment"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -62697,9 +62697,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The badge was valid because it was never revoked.",
+     "explanation": "Incorrect. Nothing indicates cloning; the original badge worked because it was never revoked.",
      "id": "A",
-     "text": "The badge reader encryption was weak"
+     "text": "The badge reader used weak encryption that allowed the badge to be cloned"
     },
     {
      "explanation": "Incorrect. Unrelated to door access.",
@@ -62804,9 +62804,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Without 'login', the password is not checked.",
+     "explanation": "Incorrect. 'no login' disables the password check even though a password is set.",
      "id": "A",
-     "text": "line con 0 / password CHANGE_ME_LAB_ONLY"
+     "text": "line con 0 / password CHANGE_ME_LAB_ONLY / no login"
     },
     {
      "explanation": "Incorrect. This uses local usernames, not a line password.",
@@ -62872,14 +62872,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. It only protects against casual viewing.",
+     "explanation": "Correct. It only protects against casual viewing of the configuration.",
      "id": "A",
-     "text": "It converts clear-text passwords in the configuration into type 7, which is weak and reversible"
+     "text": "It stores clear-text config passwords as type 7, a weak reversible encoding"
     },
     {
-     "explanation": "Incorrect. SSH encryption is separate.",
+     "explanation": "Incorrect. Session encryption is provided by SSH, not by this command.",
      "id": "B",
-     "text": "It encrypts SSH sessions"
+     "text": "It encrypts SSH and Telnet sessions to the vty lines using the configured passwords"
     },
     {
      "explanation": "Incorrect. Secrets are already hashed and are not changed.",
@@ -62887,9 +62887,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It encrypts the enable secret a second time"
     },
     {
-     "explanation": "Incorrect. Type 7 is a reversible encoding.",
+     "explanation": "Incorrect. Type 7 is a reversible encoding, not a hash.",
      "id": "D",
-     "text": "It hashes all passwords with SHA-256"
+     "text": "It hashes all clear-text passwords in the configuration with salted SHA-256"
     }
    ],
    "difficulty": "medium",
@@ -62941,9 +62941,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The user typed the wrong password"
     },
     {
-     "explanation": "Incorrect. The message is about a missing password.",
+     "explanation": "Incorrect. A transport restriction would refuse the Telnet connection; the message is about a missing password.",
      "id": "D",
-     "text": "SSH is required for all vty access"
+     "text": "SSH is required because 'transport input ssh' is applied to all vty lines"
     }
    ],
    "difficulty": "medium",
@@ -62976,9 +62976,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The console line password, stored as type 7"
     },
     {
-     "explanation": "Incorrect. Type 7 is much weaker than types 8 and 9.",
+     "explanation": "Incorrect. Type 7 is a reversible encoding and much weaker than the type 8 and 9 hashes.",
      "id": "C",
-     "text": "All are equally strong"
+     "text": "All are equally strong, because each is stored in hashed form"
     },
     {
      "explanation": "Incorrect. Type 8 (PBKDF2-SHA-256) is a strong hash.",
@@ -63006,9 +63006,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. This is not valid syntax.",
+     "explanation": "Incorrect. This is not valid syntax; the password keyword does not accept a hashing algorithm.",
      "id": "A",
-     "text": "username admin scrypt CHANGE_ME_LAB_ONLY"
+     "text": "username admin privilege 15 password scrypt CHANGE_ME_LAB_ONLY"
     },
     {
      "explanation": "Incorrect. The '9' type indicates that the following string is already a type 9 hash; it does not hash a clear-text value.",
@@ -63097,7 +63097,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Not valid IOS syntax.",
      "id": "B",
-     "text": "password min-length 12"
+     "text": "service password-length minimum 12"
     },
     {
      "explanation": "Incorrect. Not valid syntax.",
@@ -63212,9 +63212,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Use 'transport input none' first"
     },
     {
-     "explanation": "Incorrect. This does not create accounts.",
+     "explanation": "Incorrect. This only encodes existing passwords; it does not create accounts for 'login local'.",
      "id": "B",
-     "text": "Configure 'service password-encryption' first"
+     "text": "Configure 'service password-encryption' first so the line password is kept"
     },
     {
      "explanation": "Incorrect. Timeouts do not affect authentication.",
@@ -63222,9 +63222,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Use 'exec-timeout 0 0'"
     },
     {
-     "explanation": "Correct. Without users, local authentication can never succeed.",
+     "explanation": "Correct. Without users, local authentication can never succeed (AAA with a local fallback has the same requirement).",
      "id": "D",
-     "text": "Create at least one local username before applying 'login local' (or AAA with a local fallback)"
+     "text": "Create at least one local username before applying 'login local'"
     }
    ],
    "difficulty": "hard",
@@ -63437,14 +63437,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That spreads reversible passwords further.",
+     "explanation": "Incorrect. That spreads reversible passwords further and leaves the accounts without proper secrets.",
      "id": "A",
-     "text": "Copy the configuration to TFTP for safekeeping"
+     "text": "Copy the configuration to a TFTP server for safekeeping, then remove the password lines"
     },
     {
-     "explanation": "Incorrect. The lines are already type 7.",
+     "explanation": "Incorrect. The lines are already type 7; running the command again changes nothing.",
      "id": "B",
-     "text": "Run 'service password-encryption' again"
+     "text": "Run 'service password-encryption' again so the type 7 values are re-encrypted"
     },
     {
      "explanation": "Incorrect. That would show the passwords in clear text.",
@@ -63452,9 +63452,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Remove 'service password-encryption'"
     },
     {
-     "explanation": "Correct. Type 7 is reversible.",
+     "explanation": "Correct. Type 7 is reversible; secrets with a strong algorithm such as scrypt replace the old password lines.",
      "id": "D",
-     "text": "Replace them with 'enable secret' and 'username admin secret' using a strong algorithm such as scrypt, then remove the old password lines"
+     "text": "Replace them with 'enable secret' and 'username ... secret' lines using scrypt"
     }
    ],
    "difficulty": "hard",
@@ -63532,7 +63532,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Both are something you know, so this is a single factor type.",
      "id": "D",
-     "text": "A password and a PIN"
+     "text": "A password and a PIN entered on two separate login screens"
     }
    ],
    "difficulty": "easy",
@@ -63601,7 +63601,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Frequent forced changes lead to predictable patterns; NIST recommends changing on evidence of compromise.",
      "id": "B",
-     "text": "Forcing a change every 30 days regardless of compromise"
+     "text": "Forcing a change every 30 days regardless of evidence of compromise"
     },
     {
      "explanation": "Incorrect. Hints help attackers.",
@@ -63609,9 +63609,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Requiring password hints"
     },
     {
-     "explanation": "Correct. Length and blocklists matter more than forced composition rules.",
+     "explanation": "Correct. Length and blocklists of compromised passwords matter more than forced composition rules.",
      "id": "D",
-     "text": "Allowing long passphrases and checking new passwords against lists of known-compromised passwords"
+     "text": "Allowing long passphrases and blocking known-compromised passwords"
     }
    ],
    "difficulty": "medium",
@@ -63680,7 +63680,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. These are weak knowledge factors.",
      "id": "A",
-     "text": "Security questions"
+     "text": "Security questions with stored answers"
     },
     {
      "explanation": "Correct. An X.509 certificate is signed by a certificate authority.",
@@ -63785,14 +63785,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Defined in RFC 6238.",
+     "explanation": "Correct. Defined in RFC 6238; each code is valid only briefly.",
      "id": "A",
-     "text": "A short code generated from a shared secret and the current time, valid only briefly"
+     "text": "A short code derived from a shared secret and the current time"
     },
     {
-     "explanation": "Incorrect. Static passwords are the opposite.",
+     "explanation": "Incorrect. A TOTP changes every few seconds and is generated automatically.",
      "id": "B",
-     "text": "A password that never changes"
+     "text": "A static password that is reset by the help desk on a fixed schedule"
     },
     {
      "explanation": "Incorrect. That is PKI.",
@@ -63869,9 +63869,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Passphrases are easier to remember and long.",
+     "explanation": "Incorrect. Passphrases are long and easier to remember.",
      "id": "A",
-     "text": "Allowing spaces and long passphrases"
+     "text": "Allowing spaces so users can create long passphrases"
     },
     {
      "explanation": "Incorrect. Length strongly increases the search space.",
@@ -63886,7 +63886,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Blocklists defeat common choices.",
      "id": "D",
-     "text": "Blocking known-breached passwords"
+     "text": "Blocking new passwords that appear in known-breached password lists"
     }
    ],
    "difficulty": "medium",
@@ -63913,14 +63913,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A longer shared local password rotated monthly"
     },
     {
-     "explanation": "Correct. Combines accountability and strong authentication.",
+     "explanation": "Correct. TACACS+ or RADIUS with per-user accounts and phishing-resistant MFA combines accountability and strong authentication.",
      "id": "B",
-     "text": "Central AAA (TACACS+ or RADIUS) with individual accounts and certificate- or hardware-token-based MFA"
+     "text": "Central AAA with individual accounts and certificate- or hardware-token MFA"
     },
     {
-     "explanation": "Incorrect. Hard to manage and not individual.",
+     "explanation": "Incorrect. Hard to manage, still shared among administrators and not individual.",
      "id": "C",
-     "text": "Different local passwords on each device stored in a spreadsheet"
+     "text": "Different local passwords on each device, stored in a shared encrypted spreadsheet"
     },
     {
      "explanation": "Incorrect. Shared and weaker than hardware-based methods.",
@@ -63948,14 +63948,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. Each system hashes passwords independently; reuse does not change the algorithm.",
      "id": "A",
-     "text": "Reused passwords are automatically longer"
+     "text": "Reused passwords weaken the hashing algorithm used on every system that stores them"
     },
     {
-     "explanation": "Correct. Reuse spreads the impact.",
+     "explanation": "Correct. This is credential stuffing; reuse spreads the impact.",
      "id": "B",
-     "text": "A breach of one system lets attackers try the same credentials elsewhere (credential stuffing)"
+     "text": "A breach of one system lets attackers try the same credentials elsewhere"
     },
     {
      "explanation": "Incorrect. MFA does not require reuse.",
@@ -64073,7 +64073,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Knowledge factor (and a weak one).",
      "id": "D",
-     "text": "A mother's maiden name"
+     "text": "A mother's maiden name used for recovery"
     }
    ],
    "difficulty": "easy",
@@ -64105,14 +64105,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Wait until the scheduled annual change"
     },
     {
-     "explanation": "Incorrect. Predictable changes are easily guessed.",
+     "explanation": "Incorrect. Predictable changes are easily guessed, and waiting leaves the exposed password in use.",
      "id": "C",
-     "text": "Add a digit to the end of the same password"
+     "text": "Add a digit to the end of the same password at the next change"
     },
     {
-     "explanation": "Correct. Assume the password is compromised.",
+     "explanation": "Correct. Assume the password is compromised; MFA limits the damage of any further exposure.",
      "id": "D",
-     "text": "Change the corporate password immediately and enable MFA if not already enabled"
+     "text": "Change the corporate password immediately and enable MFA"
     }
    ],
    "difficulty": "medium",
@@ -64191,12 +64191,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. No password is sent.",
      "id": "C",
-     "text": "It sends the user's password to the server in encrypted form"
+     "text": "It sends the user's password to the server in encrypted form instead of clear text"
     },
     {
-     "explanation": "Correct. A fake site cannot obtain a usable response.",
+     "explanation": "Correct. Public-key challenge-response tied to the origin means a fake site cannot obtain a usable response.",
      "id": "D",
-     "text": "The key performs a public-key challenge-response bound to the website's origin, resisting phishing"
+     "text": "The key signs a challenge bound to the website's origin, which resists phishing"
     }
    ],
    "difficulty": "medium",
@@ -64452,7 +64452,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Private addresses are hidden inside the tunnel.",
      "id": "A",
-     "text": "Encapsulates the entire original IP packet, including its header, inside a new IP header"
+     "text": "Encapsulates the whole original packet, header included, inside a new IP header"
     },
     {
      "explanation": "Incorrect. A packet always needs an IP header to be routed.",
@@ -64462,12 +64462,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. IPsec does not change packets into TCP.",
      "id": "C",
-     "text": "Converts the packet into a TCP stream"
+     "text": "Converts the packet into a TCP stream between the two VPN peers"
     },
     {
      "explanation": "Incorrect. That describes transport mode.",
      "id": "D",
-     "text": "Encrypts only the payload and keeps the original header as the outer header"
+     "text": "Encrypts only the payload and keeps the original IP header as the outer header"
     }
    ],
    "difficulty": "medium",
@@ -64541,9 +64541,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. RSA signatures authenticate the peers in IKE; they do not produce the shared key.",
      "id": "A",
-     "text": "TFTP"
+     "text": "RSA signatures with X.509 certificates"
     },
     {
      "explanation": "Correct. DH lets both sides compute the same secret.",
@@ -64614,19 +64614,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "IPsec cannot be used between routers"
     },
     {
-     "explanation": "Incorrect. GRE has no encryption.",
+     "explanation": "Incorrect. GRE has no encryption; IPsec provides it.",
      "id": "B",
-     "text": "GRE provides stronger encryption than IPsec"
+     "text": "GRE adds its own encryption layer, so OSPF hellos stay protected before IPsec is applied"
     },
     {
      "explanation": "Incorrect. OSPF runs directly over IP (protocol 89).",
      "id": "C",
-     "text": "OSPF requires TCP, which only GRE supports"
+     "text": "OSPF requires TCP sessions between neighbors, which only a GRE tunnel interface can carry"
     },
     {
-     "explanation": "Correct. The combination gives routing plus encryption.",
+     "explanation": "Correct. GRE carries the multicast routing protocol traffic and IPsec then encrypts the GRE packets, giving routing plus encryption.",
      "id": "D",
-     "text": "A pure policy-based IPsec tunnel does not carry multicast routing protocol traffic, while GRE can, and IPsec then encrypts the GRE packets"
+     "text": "Plain policy-based IPsec does not carry OSPF multicast; GRE does, and IPsec encrypts the GRE"
     }
    ],
    "difficulty": "hard",
@@ -64688,9 +64688,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Encaps grows while decaps stays at zero.",
+     "explanation": "Correct. Encaps grows while decaps stays at zero, so the problem is on the return path or the remote side.",
      "id": "A",
-     "text": "R2 encrypts and sends traffic, but nothing is received back from the peer, so the problem is on the return path or the remote side"
+     "text": "R2 encrypts and sends traffic but receives nothing back, pointing to the return path or peer"
     },
     {
      "explanation": "Incorrect. Zero decaps means no traffic is coming back.",
@@ -64700,12 +64700,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. An IPsec SA with counters exists, so negotiation succeeded.",
      "id": "C",
-     "text": "The IKE phase has failed, so no SA exists"
+     "text": "The IKE phase has failed, so no SA exists and traffic is sent in clear text"
     },
     {
-     "explanation": "Incorrect. Encaps is 1,250.",
+     "explanation": "Incorrect. Encaps is 1,250, so R2 is encrypting traffic.",
      "id": "D",
-     "text": "R2 is not sending any traffic into the tunnel"
+     "text": "R2 is not sending any traffic into the tunnel, because its crypto ACL matches no user traffic"
     }
    ],
    "difficulty": "hard",
@@ -64735,7 +64735,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Reduces load on the VPN concentrator.",
      "id": "B",
-     "text": "Only traffic for corporate networks goes through the tunnel; other traffic goes directly to the Internet"
+     "text": "Only traffic to corporate networks uses the tunnel; other traffic goes straight to the Internet"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -64743,9 +64743,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Traffic is split between ESP and AH"
     },
     {
-     "explanation": "Incorrect. That is not split tunneling.",
+     "explanation": "Incorrect. That describes link redundancy, not split tunneling.",
      "id": "D",
-     "text": "The tunnel is split across two physical links for redundancy"
+     "text": "The tunnel is split across two physical Internet links so one can fail without dropping the VPN"
     }
    ],
    "difficulty": "medium",
@@ -64802,9 +64802,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Using IKE over TCP 23"
     },
     {
-     "explanation": "Correct. UDP can be translated by PAT, while raw ESP has no ports.",
+     "explanation": "Correct. UDP can be translated by PAT, while raw ESP has no ports; both sides detect NAT during IKE.",
      "id": "B",
-     "text": "NAT traversal, which encapsulates ESP in UDP 4500 after both sides detect NAT"
+     "text": "NAT traversal, which encapsulates ESP in UDP 4500 once NAT is detected"
     },
     {
      "explanation": "Incorrect. Not acceptable and not needed.",
@@ -64812,9 +64812,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disabling encryption"
     },
     {
-     "explanation": "Incorrect. AH fails with NAT.",
+     "explanation": "Incorrect. AH includes the outer IP header in its integrity check, so it fails when NAT changes addresses.",
      "id": "D",
-     "text": "Switching from ESP to AH"
+     "text": "Switching from ESP to AH, which authenticates packets without encrypting them"
     }
    ],
    "difficulty": "hard",
@@ -64878,7 +64878,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Uses inexpensive Internet connections.",
      "id": "A",
-     "text": "Lower cost while still protecting confidentiality and integrity of traffic between sites"
+     "text": "Lower cost while still protecting the confidentiality and integrity of traffic"
     },
     {
      "explanation": "Incorrect. IPsec is the encryption.",
@@ -64886,9 +64886,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "No need for any encryption"
     },
     {
-     "explanation": "Incorrect. The Internet does not guarantee service levels.",
+     "explanation": "Incorrect. IPsec reserves nothing, and the Internet does not guarantee service levels.",
      "id": "C",
-     "text": "Guaranteed latency and bandwidth"
+     "text": "Guaranteed latency and bandwidth, because IPsec reserves capacity along the path"
     },
     {
      "explanation": "Incorrect. Routing is still needed.",
@@ -65000,9 +65000,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. NAT translates addresses; it does not build tunnels between branches.",
      "id": "A",
-     "text": "Static NAT"
+     "text": "Static NAT with port forwarding"
     },
     {
      "explanation": "Incorrect. A first-hop redundancy protocol.",
@@ -65078,9 +65078,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is denied by the implicit 'deny any' at the end of the ACL"
     },
     {
-     "explanation": "Incorrect. Unmatched packets are simply dropped.",
+     "explanation": "Incorrect. Unmatched packets are simply dropped by the implicit deny.",
      "id": "C",
-     "text": "It is forwarded to the CPU for inspection"
+     "text": "It is forwarded to the CPU for inspection by the ACL logging process"
     },
     {
      "explanation": "Incorrect. There is no implicit logging or permit.",
@@ -65202,7 +65202,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The third octet must be 8 to 11.",
      "id": "D",
-     "text": "10.10.88.1"
+     "text": "10.10.108.100"
     }
    ],
    "difficulty": "medium",
@@ -65278,9 +65278,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "192.168.1.1 - 192.168.1.254"
     },
     {
-     "explanation": "Incorrect. The base address has the last bit set to 1.",
+     "explanation": "Incorrect. The base address has the last bit set to 1, so only odd addresses match.",
      "id": "D",
-     "text": "All even-numbered addresses"
+     "text": "All even-numbered addresses (.2, .4, .6 ... .254)"
     }
    ],
    "difficulty": "hard",
@@ -65302,19 +65302,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. MAC ACLs filter by MAC address at Layer 2.",
+     "explanation": "Incorrect. MAC ACLs filter by MAC address at Layer 2, not by IPv4 address.",
      "id": "A",
-     "text": "MAC ACL"
+     "text": "MAC ACL applied with mac access-group on a Layer 2 port"
     },
     {
      "explanation": "Incorrect. Reflexive ACLs are session-based extended ACLs.",
      "id": "B",
-     "text": "Reflexive ACL"
+     "text": "Reflexive ACL nested inside a named extended ACL"
     },
     {
      "explanation": "Correct. Standard ACLs check only the source.",
      "id": "C",
-     "text": "Standard ACL (numbers 1-99 and 1300-1999, or named standard)"
+     "text": "Standard ACL (1-99, 1300-1999 or named standard)"
     },
     {
      "explanation": "Incorrect. Extended ACLs match source, destination, protocol and ports.",
@@ -65402,17 +65402,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The direction is not the issue; the entry order is.",
      "id": "B",
-     "text": "The ACL must be applied outbound"
+     "text": "The ACL must be applied outbound because the server is on the far side of R1"
     },
     {
      "explanation": "Incorrect. Entry 30 is never reached by these packets.",
      "id": "C",
-     "text": "Entry 30 denies the traffic"
+     "text": "Entry 30 denies the traffic because HTTPS matches its port range"
     },
     {
      "explanation": "Correct. ACLs stop at the first match, and the hit counts show entry 20 is never used.",
      "id": "D",
-     "text": "Entry 10 denies all traffic from 10.1.1.0/24 before entry 20 can permit HTTPS"
+     "text": "Entry 10 denies all of 10.1.1.0/24 before entry 20 can permit HTTPS"
     }
    ],
    "difficulty": "medium",
@@ -65563,9 +65563,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "ip access-group 120 out"
     },
     {
-     "explanation": "Correct. Applies the ACL inbound on the interface.",
+     "explanation": "Correct. Entered in interface configuration mode, it applies ACL 120 inbound.",
      "id": "B",
-     "text": "ip access-group 120 in (interface configuration mode)"
+     "text": "ip access-group 120 in"
     },
     {
      "explanation": "Incorrect. access-class applies to vty lines.",
@@ -65752,22 +65752,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. They do have an implicit deny.",
      "id": "A",
-     "text": "IPv6 ACLs have no implicit deny"
+     "text": "IPv6 ACLs have no implicit deny entry, so unmatched packets are permitted by default"
     },
     {
      "explanation": "Incorrect. IPv6 ACLs use prefix lengths.",
      "id": "B",
-     "text": "IPv6 ACLs use wildcard masks"
+     "text": "IPv6 ACLs use wildcard masks instead of prefix lengths to match addresses"
     },
     {
      "explanation": "Correct. This keeps address resolution working.",
      "id": "C",
-     "text": "IPv6 ACLs include implicit permits for neighbor discovery (NS/NA) before the implicit deny"
+     "text": "IPv6 ACLs implicitly permit neighbor discovery (NS/NA) before the implicit deny"
     },
     {
      "explanation": "Incorrect. They are applied with 'ipv6 traffic-filter'.",
      "id": "D",
-     "text": "IPv6 ACLs are applied with 'ip access-group'"
+     "text": "IPv6 ACLs are applied with 'ip access-group', the same command used for IPv4"
     }
    ],
    "difficulty": "medium",
@@ -65827,9 +65827,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The violation mode is shutdown.",
+     "explanation": "Incorrect. The violation mode is shutdown, not protect.",
      "id": "A",
-     "text": "The port is in protect mode and silently dropping frames"
+     "text": "The port is in protect mode and is silently dropping frames from the extra MAC address"
     },
     {
      "explanation": "Incorrect. It is enabled.",
@@ -65844,7 +65844,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Secure-shutdown with a violation count of 1.",
      "id": "D",
-     "text": "A second MAC address (0050.7966.6802) appeared on the port, exceeding the maximum of 1, and the port was err-disabled"
+     "text": "A second MAC (0050.7966.6802) exceeded the maximum of 1, so the port was err-disabled"
     }
    ],
    "difficulty": "medium",
@@ -65920,7 +65920,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Port security cannot be enabled on a dynamic (DTP) port.",
      "id": "A",
-     "text": "Configure the port as a static access port with 'switchport mode access' first"
+     "text": "Make it a static access port with 'switchport mode access' first"
     },
     {
      "explanation": "Incorrect. Not valid and not the issue.",
@@ -65933,9 +65933,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Enable DHCP snooping globally first"
     },
     {
-     "explanation": "Incorrect. The command itself is correct.",
+     "explanation": "Incorrect. 'switchport port-security' is the correct command; the problem is the dynamic port mode.",
      "id": "D",
-     "text": "Use 'switchport port-security enable'"
+     "text": "Use 'switchport port-security enable' because the keyword is required"
     }
    ],
    "difficulty": "medium",
@@ -65958,9 +65958,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Mitigated by routing authentication.",
+     "explanation": "Incorrect. Mitigated by routing protocol authentication.",
      "id": "A",
-     "text": "Routing protocol spoofing"
+     "text": "Routing protocol spoofing that injects a false default route into OSPF"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -65970,12 +65970,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Server messages are dropped on untrusted ports.",
      "id": "C",
-     "text": "A rogue DHCP server handing out a malicious default gateway or DNS server"
+     "text": "A rogue DHCP server handing out a malicious gateway or DNS server"
     },
     {
      "explanation": "Incorrect. That is mitigated by port security.",
      "id": "D",
-     "text": "MAC flooding"
+     "text": "MAC flooding that overflows the switch's CAM table"
     }
    ],
    "difficulty": "easy",
@@ -66012,14 +66012,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Add 'ip dhcp snooping trust' on Gi1/0/48.",
+     "explanation": "Correct. Offers and acknowledgments arriving on an untrusted port are dropped; add 'ip dhcp snooping trust' on Gi1/0/48.",
      "id": "A",
-     "text": "The uplink toward the DHCP server is untrusted, so offers and acknowledgments from the server are dropped"
+     "text": "The uplink to the DHCP server is untrusted, so the server's replies are dropped"
     },
     {
-     "explanation": "Incorrect. Not required.",
+     "explanation": "Incorrect. Not required; DHCP snooping works with servers reached through trusted uplinks.",
      "id": "B",
-     "text": "The DHCP server must be on the same switch"
+     "text": "The DHCP server must be on the same switch, because snooping blocks relayed messages"
     },
     {
      "explanation": "Incorrect. Trunks can be trusted or untrusted.",
@@ -66066,9 +66066,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The routing table of the switch"
     },
     {
-     "explanation": "Incorrect. The table is built per client.",
+     "explanation": "Incorrect. The table is built per client lease.",
      "id": "D",
-     "text": "Only the DHCP server's IP address"
+     "text": "Only the DHCP server's IP address and the trusted port it was learned on"
     }
    ],
    "difficulty": "medium",
@@ -66092,7 +66092,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Invalid ARP packets are dropped.",
      "id": "A",
-     "text": "That ARP packets on untrusted ports have MAC-to-IP bindings that match the DHCP snooping binding table (or ARP ACLs)"
+     "text": "That ARP packets on untrusted ports match DHCP snooping bindings or ARP ACLs"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -66107,7 +66107,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is DHCP snooping.",
      "id": "D",
-     "text": "That DHCP offers come from trusted ports"
+     "text": "That DHCP offers and acknowledgments arrive only on trusted ports in the VLAN"
     }
    ],
    "difficulty": "easy",
@@ -66151,7 +66151,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. This removes protection from the whole VLAN.",
      "id": "B",
-     "text": "Trust all access ports for DAI"
+     "text": "Trust all access ports in VLAN 30 for DAI so statically addressed hosts are not checked"
     },
     {
      "explanation": "Incorrect. DAI would then have no bindings for anyone.",
@@ -66159,9 +66159,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disable DHCP snooping"
     },
     {
-     "explanation": "Correct. Statically addressed hosts have no DHCP snooping binding.",
+     "explanation": "Correct. Statically addressed hosts have no DHCP snooping binding, so an ARP ACL applied for VLAN 30 permits the printer.",
      "id": "D",
-     "text": "Create an ARP ACL permitting the printer's IP/MAC pair and apply it with 'ip arp inspection filter' for VLAN 30"
+     "text": "Permit the printer's IP/MAC pair in an ARP ACL applied with 'ip arp inspection filter'"
     }
    ],
    "difficulty": "hard",
@@ -66297,7 +66297,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. DAI does not use port security data.",
      "id": "A",
-     "text": "Enable port security first; DAI uses its table"
+     "text": "Enable port security first, because DAI validates ARP against its secure MAC table"
     },
     {
      "explanation": "Incorrect. DAI is enabled per VLAN and validates on untrusted ports.",
@@ -66307,7 +66307,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. DAI uses the snooping bindings.",
      "id": "C",
-     "text": "Enable DHCP snooping on the VLAN first so that the binding table is populated, then enable DAI"
+     "text": "Enable DHCP snooping on the VLAN first to populate the bindings, then enable DAI"
     },
     {
      "explanation": "Incorrect. DHCP clients would have no bindings and would be dropped.",
@@ -66368,14 +66368,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Change the violation mode to protect and leave the maximum at 1"
     },
     {
-     "explanation": "Correct. The phone's MAC in the voice VLAN also counts.",
+     "explanation": "Correct. The phone's MAC in the voice VLAN also counts; 'switchport port-security maximum 2' (or per-VLAN maximums) allows both.",
      "id": "B",
-     "text": "Increase the maximum to account for the PC and the phone (for example 'switchport port-security maximum 2', or per-VLAN maximums)"
+     "text": "Raise the maximum to cover both the PC and the phone, for example 'maximum 2'"
     },
     {
      "explanation": "Incorrect. Removes the protection.",
      "id": "C",
-     "text": "Configure the port as a trunk without port security"
+     "text": "Configure the port as a trunk without port security so both MACs are allowed"
     },
     {
      "explanation": "Incorrect. That breaks voice QoS and separation.",
@@ -66403,12 +66403,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The table lists clients, not servers.",
      "id": "A",
-     "text": "The DHCP server is connected to Gi1/0/3"
+     "text": "The DHCP server is connected to Gi1/0/3, because that port appears in the binding table"
     },
     {
-     "explanation": "Correct. The binding table is the DAI reference.",
+     "explanation": "Correct. The binding (VLAN 10, Gi1/0/3) is the DAI reference for that IP/MAC pair.",
      "id": "B",
-     "text": "Host 0050.7966.6810 leased 10.10.10.21 in VLAN 10 on Gi1/0/3, so DAI will accept ARP from it with that IP/MAC pair on that port"
+     "text": "Host 0050.7966.6810 leased 10.10.10.21 on Gi1/0/3, so DAI accepts that pair there"
     },
     {
      "explanation": "Incorrect. The binding table does not show trust state.",
@@ -66418,7 +66418,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Type dhcp-snooping shows they used DHCP.",
      "id": "D",
-     "text": "Both hosts have static IP addresses"
+     "text": "Both hosts have static IP addresses that were added to the binding table manually"
     }
    ],
    "difficulty": "medium",
@@ -66665,9 +66665,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "login aaa"
     },
     {
-     "explanation": "Incorrect. Not a valid command.",
+     "explanation": "Incorrect. Not a valid IOS command.",
      "id": "D",
-     "text": "service aaa"
+     "text": "service aaa-server"
     }
    ],
    "difficulty": "easy",
@@ -66709,9 +66709,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "R1 grants access with privilege level 1"
     },
     {
-     "explanation": "Correct. Fallback only happens when the server is unavailable (error).",
+     "explanation": "Correct. The server gave a definitive answer; fallback to the next method only happens on an error.",
      "id": "B",
-     "text": "The login fails; the local database is not consulted because the server gave a definitive answer"
+     "text": "The login fails; local is used only when the server does not respond"
     },
     {
      "explanation": "Incorrect. Only on error or no response.",
@@ -66784,12 +66784,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the authentication server.",
      "id": "A",
-     "text": "The RADIUS server (for example Cisco ISE)"
+     "text": "The RADIUS server, such as Cisco ISE, that validates the user's credentials"
     },
     {
-     "explanation": "Correct. The network access device enforces the result.",
+     "explanation": "Correct. The network access device controls the port and enforces the result.",
      "id": "B",
-     "text": "The access switch or wireless controller/AP that controls the port and relays EAP to the server"
+     "text": "The access switch or wireless controller/AP that relays EAP to the server"
     },
     {
      "explanation": "Incorrect. Not part of the 802.1X roles.",
@@ -66856,9 +66856,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Local usernames on each switch"
     },
     {
-     "explanation": "Incorrect. Designed for device administration.",
+     "explanation": "Incorrect. Designed for device administration, not network access.",
      "id": "B",
-     "text": "TACACS+ command authorization"
+     "text": "TACACS+ command authorization with per-department privilege levels"
     },
     {
      "explanation": "Incorrect. Identifies devices, not users.",
@@ -66868,7 +66868,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. RADIUS carries authorization attributes for network access.",
      "id": "D",
-     "text": "802.1X with RADIUS, returning VLAN assignment attributes in the Access-Accept"
+     "text": "802.1X with RADIUS, returning VLAN attributes in the Access-Accept"
     }
    ],
    "difficulty": "medium",
@@ -66905,9 +66905,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Deny the login immediately"
     },
     {
-     "explanation": "Incorrect. 'enable' is not in the list.",
+     "explanation": "Incorrect. 'enable' is not in the method list, and there is no implicit fallback to it.",
      "id": "D",
-     "text": "Use the enable secret as the login password"
+     "text": "Use the enable secret as the login password, as the default fallback"
     }
    ],
    "difficulty": "medium",
@@ -66930,9 +66930,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Scales and simplifies audits.",
+     "explanation": "Correct. Consistent authorization from one server scales and simplifies audits.",
      "id": "A",
-     "text": "Accounts and policies are managed in one place, with consistent authorization and central accounting logs"
+     "text": "Accounts and policies are managed in one place, with central accounting logs"
     },
     {
      "explanation": "Incorrect. Credentials are still required.",
@@ -66942,7 +66942,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. AAA does not encrypt user traffic.",
      "id": "C",
-     "text": "Network traffic is encrypted end to end"
+     "text": "All management and user traffic is encrypted end to end between devices and the server"
     },
     {
      "explanation": "Incorrect. They still need AAA configuration.",
@@ -67094,9 +67094,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. It does.",
+     "explanation": "Incorrect. RADIUS encrypts only the password field; TACACS+ encrypts the whole body. Encryption is not why the functions are combined.",
      "id": "A",
-     "text": "TACACS+ does not support authentication"
+     "text": "RADIUS encrypts the entire packet body, so authorization data must travel inside its authentication reply"
     },
     {
      "explanation": "Incorrect. It does, on UDP 1813.",
@@ -67106,7 +67106,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. This enables per-command authorization in TACACS+.",
      "id": "C",
-     "text": "TACACS+ uses distinct message exchanges for authentication, authorization and accounting, so each can be handled independently; RADIUS returns authorization attributes in the authentication reply"
+     "text": "TACACS+ uses separate exchanges for each AAA function; RADIUS puts authorization in the authentication reply"
     },
     {
      "explanation": "Incorrect. Their designs differ.",
@@ -67281,9 +67281,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Based on the Dragonfly key exchange.",
+     "explanation": "Correct. SAE (Simultaneous Authentication of Equals) is based on the Dragonfly key exchange.",
      "id": "A",
-     "text": "SAE (Simultaneous Authentication of Equals)"
+     "text": "SAE"
     },
     {
      "explanation": "Incorrect. EAP-TLS is used with enterprise (802.1X) authentication.",
@@ -67365,14 +67365,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Enterprise gives individual credentials and dynamic keys.",
+     "explanation": "Correct. Enterprise gives per-user credentials and dynamic keys.",
      "id": "A",
-     "text": "Personal uses a shared passphrase; Enterprise uses 802.1X/EAP with a RADIUS server for per-user authentication"
+     "text": "Personal uses a shared passphrase; Enterprise uses 802.1X/EAP with a RADIUS server"
     },
     {
      "explanation": "Incorrect. Both use AES-CCMP in WPA2.",
      "id": "B",
-     "text": "Personal uses AES and Enterprise uses TKIP"
+     "text": "Personal uses AES-CCMP, while Enterprise uses TKIP for per-packet key mixing"
     },
     {
      "explanation": "Incorrect. Personal uses a PSK.",
@@ -67380,9 +67380,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Personal requires certificates"
     },
     {
-     "explanation": "Incorrect. It encrypts traffic just like Personal.",
+     "explanation": "Incorrect. Enterprise encrypts the air link just like Personal.",
      "id": "D",
-     "text": "Enterprise does not encrypt traffic"
+     "text": "Enterprise relies on the RADIUS tunnel for privacy, so the air link is not encrypted"
     }
    ],
    "difficulty": "medium",
@@ -67404,14 +67404,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. WEP uses RC4.",
+     "explanation": "Incorrect. WEP uses RC4, not AES.",
      "id": "A",
-     "text": "It uses AES with too long a key"
+     "text": "It uses AES with a key that is too short for modern hardware"
     },
     {
      "explanation": "Correct. WEP can be cracked in minutes.",
      "id": "B",
-     "text": "Weaknesses in its use of RC4 and short initialization vectors allow keys to be recovered quickly"
+     "text": "Flaws in its use of RC4 with short IVs let attackers recover the key quickly"
     },
     {
      "explanation": "Incorrect. WEP does not use RADIUS.",
@@ -67419,9 +67419,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It requires RADIUS"
     },
     {
-     "explanation": "Incorrect. WEP is band-independent.",
+     "explanation": "Incorrect. WEP has no four-way handshake; its weakness is in RC4 and the IVs.",
      "id": "D",
-     "text": "It only works on 5 GHz"
+     "text": "It reuses the WPA2 four-way handshake, which exposes the key to offline attacks"
     }
    ],
    "difficulty": "medium",
@@ -67474,7 +67474,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Personal mode does not use RADIUS.",
      "id": "A",
-     "text": "Recovering the RADIUS shared secret"
+     "text": "Recovering the RADIUS shared secret used between the AP and the server"
     },
     {
      "explanation": "Correct. Each guess can be tested against the captured handshake without contacting the AP.",
@@ -67484,7 +67484,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. SAE prevents this kind of offline attack.",
      "id": "C",
-     "text": "Decrypting WPA3-SAE traffic from the same network"
+     "text": "Decrypting WPA3-SAE traffic from clients on the same network"
     },
     {
      "explanation": "Incorrect. A weak PSK can be cracked offline.",
@@ -67593,22 +67593,22 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. TKIP is not allowed.",
      "id": "A",
-     "text": "Support for TKIP"
+     "text": "Support for TKIP alongside AES for older enterprise clients"
     },
     {
      "explanation": "Incorrect. Enterprise mode does not use a passphrase.",
      "id": "B",
-     "text": "A shorter passphrase"
+     "text": "A shorter passphrase that users can type more easily on mobile devices"
     },
     {
-     "explanation": "Correct. It targets sensitive environments.",
+     "explanation": "Correct. The suite is aligned with high-security requirements for sensitive environments.",
      "id": "C",
-     "text": "A suite of stronger cryptographic algorithms (such as GCMP-256 and 384-bit elliptic curve cryptography) aligned with high-security requirements"
+     "text": "Stronger algorithms such as GCMP-256 and 384-bit elliptic curve cryptography"
     },
     {
-     "explanation": "Incorrect. The opposite.",
+     "explanation": "Incorrect. The opposite; 192-bit mode strengthens encryption.",
      "id": "D",
-     "text": "Open authentication without encryption"
+     "text": "Open authentication without encryption so legacy enterprise devices can still join"
     }
    ],
    "difficulty": "hard",
@@ -67691,7 +67691,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Possible, but anyone with the passphrase who captures handshakes can decrypt others' traffic.",
      "id": "D",
-     "text": "WPA2-Personal with the passphrase printed in every room"
+     "text": "WPA2-Personal with the same passphrase printed in every guest room"
     }
    ],
    "difficulty": "hard",
@@ -67749,17 +67749,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is DHCP.",
      "id": "B",
-     "text": "To assign an IP address to the client"
+     "text": "To assign the client an IP address once the encryption keys are installed"
     },
     {
      "explanation": "Incorrect. That is the EAP exchange, before the handshake.",
      "id": "C",
-     "text": "To authenticate the user against RADIUS"
+     "text": "To authenticate the user's directory credentials against the RADIUS server"
     },
     {
-     "explanation": "Correct. It occurs after authentication.",
+     "explanation": "Correct. It occurs after authentication and derives fresh session keys for encryption.",
      "id": "D",
-     "text": "To confirm both sides know the PMK and to derive fresh session keys (PTK and GTK) for encryption"
+     "text": "To confirm both sides hold the PMK and derive the PTK and GTK"
     }
    ],
    "difficulty": "medium",
@@ -67786,9 +67786,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "WPA3-Enterprise (or WPA2-Enterprise) with 802.1X"
     },
     {
-     "explanation": "Incorrect. No encryption by default.",
+     "explanation": "Incorrect. The portal authenticates users but provides no encryption of the air link.",
      "id": "B",
-     "text": "Open network with a captive portal"
+     "text": "Open network with a captive portal and directory login"
     },
     {
      "explanation": "Incorrect. Shared keys are hard to manage and revoke.",
@@ -67867,12 +67867,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. WPA3 does not allow TKIP.",
      "id": "A",
-     "text": "It is the mandatory cipher for WPA3"
+     "text": "It is the mandatory cipher for WPA3 networks running in transition mode"
     },
     {
-     "explanation": "Correct. Based on RC4.",
+     "explanation": "Correct. TKIP is based on RC4.",
      "id": "B",
-     "text": "It was an interim fix used by WPA to improve on WEP on existing hardware, and it is now deprecated"
+     "text": "It was WPA's interim fix over WEP for existing hardware and is now deprecated"
     },
     {
      "explanation": "Incorrect. It is an encryption protocol.",
@@ -67880,9 +67880,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is an EAP method"
     },
     {
-     "explanation": "Incorrect. AES-CCMP is stronger.",
+     "explanation": "Incorrect. Per-packet key mixing patched WEP, but AES-CCMP is stronger.",
      "id": "D",
-     "text": "It is stronger than AES-CCMP"
+     "text": "It is stronger than AES-CCMP because it mixes a new key into every packet it sends"
     }
    ],
    "difficulty": "medium",
@@ -67982,9 +67982,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Transition mode accepts WPA2 and WPA3 clients.",
+     "explanation": "Correct. Transition mode accepts WPA2 and WPA3 clients while older devices are upgraded.",
      "id": "A",
-     "text": "The older clients do not support SAE; use WPA3 transition mode temporarily or upgrade the clients/drivers"
+     "text": "Older clients lack SAE support; use WPA3 transition mode or upgrade clients/drivers"
     },
     {
      "explanation": "Incorrect. Hiding the SSID does not fix compatibility.",
@@ -67992,9 +67992,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The SSID must be hidden"
     },
     {
-     "explanation": "Incorrect. New clients still connect, so unlikely.",
+     "explanation": "Incorrect. The split between old and new laptops points to a security mode mismatch, not DHCP.",
      "id": "C",
-     "text": "The DHCP scope is exhausted"
+     "text": "The DHCP scope is exhausted, so only the clients that already hold leases can connect"
     },
     {
      "explanation": "Incorrect. Personal mode does not use RADIUS.",
@@ -68062,12 +68062,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Mistakes scale too.",
      "id": "A",
-     "text": "An error in a script or template can be pushed to many devices very quickly"
+     "text": "An error in a script or template can reach many devices very quickly"
     },
     {
-     "explanation": "Incorrect. Automation reduces drift.",
+     "explanation": "Incorrect. Automation reduces drift by applying the same template everywhere.",
      "id": "B",
-     "text": "Configuration drift between devices"
+     "text": "Configuration drift as engineers make different changes on each device"
     },
     {
      "explanation": "Incorrect. Automation reduces these.",
@@ -68144,24 +68144,24 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Automation detects and corrects drift.",
+     "explanation": "Correct. Ad hoc manual changes cause drift; automation detects and corrects it.",
      "id": "A",
-     "text": "Devices gradually diverging from the intended standard configuration due to ad hoc manual changes"
+     "text": "Devices diverging from the intended standard configuration through ad hoc changes"
     },
     {
      "explanation": "Incorrect. That is roaming.",
      "id": "B",
-     "text": "The movement of wireless clients between APs"
+     "text": "The movement of wireless clients between APs as signal strength changes"
     },
     {
-     "explanation": "Incorrect. That is a time synchronization problem.",
+     "explanation": "Incorrect. That is a time synchronization problem, not configuration drift.",
      "id": "C",
-     "text": "Clock differences between devices"
+     "text": "Clock offsets that slowly grow between devices that are not synchronized with NTP"
     },
     {
-     "explanation": "Incorrect. Not drift.",
+     "explanation": "Incorrect. A routing loop is a forwarding problem, not drift from a standard configuration.",
      "id": "D",
-     "text": "A routing loop caused by misconfigured OSPF"
+     "text": "A routing loop that develops slowly as misconfigured OSPF costs propagate"
     }
    ],
    "difficulty": "medium",
@@ -68188,19 +68188,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Every device is configured manually according to a printed intent document"
     },
     {
-     "explanation": "Correct. Closed-loop automation.",
+     "explanation": "Correct. The system translates intent into configuration, applies it and continuously verifies it (closed loop).",
      "id": "B",
-     "text": "Administrators express the desired business outcome, and the system translates it into configuration, applies it and continuously verifies it"
+     "text": "Admins state the desired outcome; the system turns it into configuration and keeps verifying it"
     },
     {
-     "explanation": "Incorrect. IBN is an operational approach.",
+     "explanation": "Incorrect. IBN is an operational approach, not a routing protocol.",
      "id": "C",
-     "text": "It is a new routing protocol"
+     "text": "It is a new routing protocol that selects paths from declared business priorities instead of metrics"
     },
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. IBN does not depend on static routing.",
      "id": "D",
-     "text": "Routers choose paths using only static routes"
+     "text": "Routers choose paths only from static routes that operators enter to express their intent"
     }
    ],
    "difficulty": "medium",
@@ -68261,14 +68261,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Send the commands to switch owners by e-mail"
     },
     {
-     "explanation": "Incorrect. Slow and error-prone.",
+     "explanation": "Incorrect. Slow and error-prone even with a checklist.",
      "id": "C",
-     "text": "Assign engineers to log in to each switch over SSH and type the commands"
+     "text": "Assign engineers to log in to each switch over SSH and type the commands from a checklist"
     },
     {
-     "explanation": "Correct. Fast, consistent and verifiable.",
+     "explanation": "Correct. Fast, consistent and verifiable; results are checked programmatically.",
      "id": "D",
-     "text": "Use an automation tool or controller with a tested template, roll out in stages, and verify results programmatically"
+     "text": "Use an automation tool with a tested template, roll out in stages, and verify the results"
     }
    ],
    "difficulty": "medium",
@@ -68305,9 +68305,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Syslog"
     },
     {
-     "explanation": "Incorrect. Primarily for monitoring, with limited configuration capability.",
+     "explanation": "Incorrect. Primarily for monitoring, with limited configuration capability and no YANG models.",
      "id": "D",
-     "text": "SNMPv1"
+     "text": "SNMPv2c"
     }
    ],
    "difficulty": "medium",
@@ -68376,9 +68376,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. A backup records the actual state, which may include drift; the source of truth holds the intended state.",
      "id": "A",
-     "text": "It is a backup power supply"
+     "text": "It is the latest backup of each device's running configuration, taken automatically after every change"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -68386,9 +68386,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It is the most recent syslog message"
     },
     {
-     "explanation": "Correct. Automation compares reality to it.",
+     "explanation": "Correct. Automation generates configurations from it and compares reality to it.",
      "id": "C",
-     "text": "It holds the intended state (inventory, addressing, configuration data) from which automation generates and validates configurations"
+     "text": "It holds the intended state (inventory, addressing, settings) used to build and check configs"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -68485,17 +68485,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Templates then cannot represent site-specific values.",
      "id": "A",
-     "text": "Remove all variables from templates"
+     "text": "Remove all variables from templates so every switch receives an identical configuration"
     },
     {
-     "explanation": "Correct. Catches errors before they spread.",
+     "explanation": "Correct. Validation in a lab or simulation and a staged rollout catch errors before they spread.",
      "id": "B",
-     "text": "Automated pre-deployment validation (tests and dry runs in a lab or simulation) plus staged rollout with health checks and automatic stop on failure"
+     "text": "Pre-deployment tests or dry runs, plus a staged rollout that stops on failed health checks"
     },
     {
-     "explanation": "Incorrect. Gives up the benefits and still allows errors.",
+     "explanation": "Incorrect. Gives up the benefits for uplinks and still allows human errors.",
      "id": "C",
-     "text": "Return to manual CLI changes"
+     "text": "Return to manual CLI changes for uplink interfaces while keeping templates for other settings"
     },
     {
      "explanation": "Incorrect. Removes visibility.",
@@ -68522,9 +68522,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. APIs read state too.",
+     "explanation": "Incorrect. APIs and telemetry read state too.",
      "id": "A",
-     "text": "Automation can only push configuration, never read state"
+     "text": "Automation can only push configuration; reading state still requires manual show commands"
     },
     {
      "explanation": "Incorrect. SNMP, telemetry and APIs exist.",
@@ -68532,9 +68532,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Monitoring is only possible through the CLI"
     },
     {
-     "explanation": "Correct. Closed-loop operations.",
+     "explanation": "Correct. Deviations can raise alerts or trigger remediation (closed-loop operations).",
      "id": "C",
-     "text": "Automation can collect state from many devices and compare it automatically against expectations, raising alerts or remediating deviations"
+     "text": "Automation can collect state from many devices and compare it against expected values"
     },
     {
      "explanation": "Incorrect. Monitoring is essential for verification.",
@@ -68608,7 +68608,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Needed to build and use automation.",
      "id": "A",
-     "text": "Basic programming and data formats (for example Python, JSON, YAML, REST APIs)"
+     "text": "Basic programming and data formats, such as Python, JSON, YAML and REST APIs"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -68621,9 +68621,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Typing speed at the CLI"
     },
     {
-     "explanation": "Incorrect. Structured data reduces this need.",
+     "explanation": "Incorrect. Structured data from APIs reduces this need.",
      "id": "D",
-     "text": "Memorizing every show command output format"
+     "text": "Memorizing every show command output format so screen-scraping scripts keep working"
     }
    ],
    "difficulty": "easy",
@@ -68645,9 +68645,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Speed is not the definition.",
+     "explanation": "Incorrect. Speed and caching are not what idempotency means.",
      "id": "A",
-     "text": "Tasks run faster the second time"
+     "text": "Tasks run faster on later runs because results from earlier runs are cached on the device"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -68662,7 +68662,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Safe re-runs and drift correction.",
      "id": "D",
-     "text": "Running the same task multiple times leads to the same end state without causing extra changes"
+     "text": "Running the same task repeatedly leads to the same end state without extra changes"
     }
    ],
    "difficulty": "hard",
@@ -68684,19 +68684,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. ZTP is a provisioning method, not a routing feature.",
      "id": "A",
-     "text": "A routing protocol feature that disables manual routes"
+     "text": "A routing protocol feature that removes manually configured routes from new devices"
     },
     {
-     "explanation": "Incorrect. Not the definition.",
+     "explanation": "Incorrect. Not the definition; ZTP configures a new device as it boots.",
      "id": "B",
-     "text": "A method to reset devices to factory defaults"
+     "text": "A method that resets devices to factory defaults remotely so they can be redeployed elsewhere"
     },
     {
-     "explanation": "Correct. Speeds up deployments.",
+     "explanation": "Correct. It automatically fetches its configuration or script, which speeds up deployments.",
      "id": "C",
-     "text": "A new device boots, obtains an address and automatically downloads its configuration or script without manual console work"
+     "text": "A new device boots, gets an address and downloads its configuration without console work"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -68830,14 +68830,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The network is managed as a whole.",
+     "explanation": "Correct. The controller is a single point of management and the network is managed as a whole.",
      "id": "A",
-     "text": "A central controller provides a single point of management and policy, and programs devices through southbound interfaces"
+     "text": "A central controller manages policy and programs devices through southbound APIs"
     },
     {
-     "explanation": "Incorrect. Traditional approach.",
+     "explanation": "Incorrect. That is the traditional approach.",
      "id": "B",
-     "text": "Each device must be configured individually through its console"
+     "text": "Each device must be configured individually through its console or its own GUI"
     },
     {
      "explanation": "Incorrect. Many controller-based fabrics still run routing protocols in the underlay.",
@@ -68845,9 +68845,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Routing protocols are forbidden"
     },
     {
-     "explanation": "Incorrect. Devices still forward traffic.",
+     "explanation": "Incorrect. Devices still forward traffic; the controller is not in the data path.",
      "id": "D",
-     "text": "Devices no longer forward packets"
+     "text": "Devices stop forwarding packets themselves and send all traffic through the controller"
     }
    ],
    "difficulty": "easy",
@@ -68916,7 +68916,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Box-by-box management.",
      "id": "A",
-     "text": "Configuring each switch (VLAN, trunks, SVI) individually, by CLI or a script"
+     "text": "Configuring each switch (VLAN, trunks, SVI) individually, by CLI or script"
     },
     {
      "explanation": "Incorrect. That is the controller-based approach.",
@@ -68924,9 +68924,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A single policy change on a controller"
     },
     {
-     "explanation": "Incorrect. VTP exists, but it is not universally used and still needs trunk configuration.",
+     "explanation": "Incorrect. VTP exists, but it is not universally used and still needs trunk and SVI configuration.",
      "id": "C",
-     "text": "No configuration; VLANs are learned automatically"
+     "text": "No configuration, because new VLANs are learned automatically from the trunk links"
     },
     {
      "explanation": "Incorrect. Not necessary.",
@@ -69007,9 +69007,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Catalyst Center"
     },
     {
-     "explanation": "Correct. Defines policy for the ACI spine-leaf fabric.",
+     "explanation": "Correct. The Application Policy Infrastructure Controller defines policy for the ACI spine-leaf fabric.",
      "id": "D",
-     "text": "APIC (Application Policy Infrastructure Controller)"
+     "text": "APIC"
     }
    ],
    "difficulty": "medium",
@@ -69065,14 +69065,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Disabling VLANs"
     },
     {
-     "explanation": "Incorrect. Exactly what they want to avoid.",
+     "explanation": "Incorrect. Exactly the per-switch work they want to avoid.",
      "id": "B",
-     "text": "Static ACLs typed on every switch"
+     "text": "Static ACLs typed on every access switch and kept aligned using a detailed change checklist"
     },
     {
-     "explanation": "Correct. Policy follows the user's identity.",
+     "explanation": "Correct. Policy is pushed to the fabric and follows the user's identity.",
      "id": "C",
-     "text": "A controller-based fabric such as SD-Access, where policy is defined centrally (for example with group-based policy) and pushed to the fabric"
+     "text": "A controller-based fabric such as SD-Access, with group-based policy defined centrally"
     },
     {
      "explanation": "Incorrect. Removes segmentation.",
@@ -69109,14 +69109,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Devices start broadcasting all traffic"
     },
     {
-     "explanation": "Correct. The data plane is not on the controller.",
+     "explanation": "Correct. The data plane is not on the controller; new policies wait until it returns.",
      "id": "C",
-     "text": "Devices continue forwarding using their existing state, but new policies or changes cannot be pushed until the controller returns"
+     "text": "Devices keep forwarding with their existing state, but no new changes can be pushed"
     },
     {
-     "explanation": "Incorrect. Devices keep their programmed state.",
+     "explanation": "Incorrect. Devices keep their programmed state and continue forwarding.",
      "id": "D",
-     "text": "All forwarding stops immediately"
+     "text": "All forwarding stops immediately, because each device waits for controller instructions"
     }
    ],
    "difficulty": "hard",
@@ -69227,9 +69227,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Exclusively through a northbound API of a controller"
     },
     {
-     "explanation": "Incorrect. Not the case.",
+     "explanation": "Incorrect. End users do not configure traditional network devices.",
      "id": "B",
-     "text": "Automatically by end users"
+     "text": "Automatically by end users through a self-service portal"
     },
     {
      "explanation": "Correct. Box-by-box.",
@@ -69311,14 +69311,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Controller-based networks never need troubleshooting"
     },
     {
-     "explanation": "Correct. Assurance features help.",
+     "explanation": "Correct. Assurance features correlate data from many devices.",
      "id": "B",
-     "text": "Controllers can correlate data from many devices and show network-wide health, while traditional troubleshooting often requires logging in to devices one by one"
+     "text": "Controllers show network-wide health; traditional troubleshooting often means checking devices one by one"
     },
     {
-     "explanation": "Incorrect. Usually the opposite.",
+     "explanation": "Incorrect. Usually the opposite; per-device CLI output gives no network-wide view.",
      "id": "C",
-     "text": "Traditional networks offer more visibility than controllers"
+     "text": "Traditional networks offer more visibility than controllers, because engineers read raw CLI output on each device"
     },
     {
      "explanation": "Incorrect. Logs remain important.",
@@ -69374,9 +69374,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Integrates the network with IT systems.",
+     "explanation": "Correct. Integrates the network with orchestration and IT systems.",
      "id": "A",
-     "text": "To let applications, scripts and orchestration tools request information and changes from the controller"
+     "text": "To let applications and scripts request data and changes from the controller"
     },
     {
      "explanation": "Incorrect. That is the data plane.",
@@ -69386,7 +69386,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the southbound interface.",
      "id": "C",
-     "text": "To configure the devices directly from the controller"
+     "text": "To configure the managed devices directly from the controller through NETCONF or OpenFlow"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -69413,14 +69413,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Engineers may still need it for troubleshooting.",
+     "explanation": "Incorrect. Engineers may still need CLI access for troubleshooting.",
      "id": "A",
-     "text": "Remove all CLI access immediately"
+     "text": "Remove all CLI access immediately so that every change has to go through the new controller"
     },
     {
      "explanation": "Correct. Builds visibility and confidence first.",
      "id": "B",
-     "text": "Introduce the controller for discovery, inventory and assurance of existing devices before automating changes"
+     "text": "Use the controller first for discovery, inventory and assurance, then automate changes"
     },
     {
      "explanation": "Incorrect. High risk.",
@@ -69501,9 +69501,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Centrally defined templates and policies pushed to all managed devices"
     },
     {
-     "explanation": "Incorrect. Inconsistency arises from manual differences.",
+     "explanation": "Incorrect. Inconsistency arises from manual differences between sessions.",
      "id": "C",
-     "text": "Individual CLI sessions"
+     "text": "Individual CLI sessions on each device, guided by a standard configuration checklist"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -69537,17 +69537,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Control logic is centralized.",
      "id": "B",
-     "text": "A centralized controller programs flow tables in switches, which then match and forward packets according to those entries"
+     "text": "A central controller programs flow tables that switches use to match and forward packets"
     },
     {
      "explanation": "Incorrect. It is a southbound protocol.",
      "id": "C",
-     "text": "OpenFlow is a northbound API for applications"
+     "text": "OpenFlow is a northbound API that applications use to request services from the controller"
     },
     {
-     "explanation": "Incorrect. Not the OpenFlow model.",
+     "explanation": "Incorrect. Not the OpenFlow model; the controller programs the flow tables.",
      "id": "D",
-     "text": "OpenFlow switches run OSPF to build their tables independently"
+     "text": "OpenFlow switches run OSPF to build their flow tables independently of any controller"
     }
    ],
    "difficulty": "hard",
@@ -69697,9 +69697,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The data plane runs OSPF for each packet"
     },
     {
-     "explanation": "Incorrect. The FIB is derived from the RIB.",
+     "explanation": "Incorrect. The FIB is derived from the RIB by CEF, not by SNMP.",
      "id": "B",
-     "text": "The FIB is built by SNMP"
+     "text": "The FIB is built by SNMP polling of the routing table, which the data plane then queries per packet"
     },
     {
      "explanation": "Incorrect. Management is for administration.",
@@ -69707,9 +69707,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The management plane forwards packets when CEF is enabled"
     },
     {
-     "explanation": "Correct. Forwarding does not consult the routing protocols per packet.",
+     "explanation": "Correct. The data plane forwards using the FIB and adjacency table, without consulting the routing protocols per packet.",
      "id": "D",
-     "text": "The control plane builds the RIB (routing table); from it the FIB and adjacency table are built, which the data plane uses to forward packets"
+     "text": "The control plane builds the RIB; the FIB and adjacency table built from it drive forwarding"
     }
    ],
    "difficulty": "medium",
@@ -69840,7 +69840,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. For example IS-IS between switches in SD-Access.",
      "id": "A",
-     "text": "The physical network and routing that provide IP connectivity between fabric nodes"
+     "text": "The physical network and routing that connect the fabric nodes over IP"
     },
     {
      "explanation": "Incorrect. Not the underlay.",
@@ -69855,7 +69855,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the overlay.",
      "id": "D",
-     "text": "The virtual tunnels that carry user traffic"
+     "text": "The virtual tunnels, such as VXLAN, that carry user traffic between edge nodes"
     }
    ],
    "difficulty": "medium",
@@ -69877,14 +69877,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Not the definition.",
+     "explanation": "Incorrect. Not the definition of an overlay.",
      "id": "A",
-     "text": "The management VLAN only"
+     "text": "The dedicated management VLAN used to reach every device's control plane"
     },
     {
-     "explanation": "Incorrect. That is part of the underlay.",
+     "explanation": "Incorrect. That is the underlay.",
      "id": "B",
-     "text": "The physical cabling between devices"
+     "text": "The physical cabling and routed links that connect the devices"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -69892,9 +69892,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A second power supply"
     },
     {
-     "explanation": "Correct. Decouples logical topology from physical topology.",
+     "explanation": "Correct. It carries endpoint traffic and decouples logical topology from physical topology.",
      "id": "D",
-     "text": "A logical network built on top of the underlay using tunnels, such as VXLAN, to carry endpoint traffic"
+     "text": "A logical network built over the underlay with tunnels such as VXLAN"
     }
    ],
    "difficulty": "medium",
@@ -69956,14 +69956,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The fabric is managed as a whole.",
+     "explanation": "Correct. The fabric is managed as a whole, with consistent policy across all participating devices.",
      "id": "A",
-     "text": "The combination of underlay and overlay operating as one managed system, with consistent policy across all participating devices"
+     "text": "Underlay and overlay operating as one managed system with consistent policy"
     },
     {
-     "explanation": "Incorrect. A fabric involves many devices.",
+     "explanation": "Incorrect. That is an internal backplane; a fabric in this context involves many devices.",
      "id": "B",
-     "text": "A single standalone router"
+     "text": "A single standalone chassis whose line cards share an internal switching backplane"
     },
     {
      "explanation": "Incorrect. Not the definition.",
@@ -69995,9 +69995,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The symptom points to CPU load from punted traffic.",
+     "explanation": "Incorrect. The symptom points to CPU load from punted traffic, not TCAM exhaustion.",
      "id": "A",
-     "text": "The data plane ran out of TCAM"
+     "text": "The data plane ran out of TCAM entries for the ICMP flows, so the OSPF routes were removed"
     },
     {
      "explanation": "Incorrect. It does not.",
@@ -70012,7 +70012,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Transit forwarding is unaffected, but control traffic suffers.",
      "id": "D",
-     "text": "Packets destined to the router are punted to the CPU, overloading the control plane that also processes OSPF"
+     "text": "Packets for the router are punted to the CPU, overloading the control plane that runs OSPF"
     }
    ],
    "difficulty": "hard",
@@ -70192,14 +70192,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Each plane scales differently.",
+     "explanation": "Correct. Each plane scales differently, and forwarding stays fast in the devices.",
      "id": "A",
-     "text": "Control logic can be centralized and upgraded independently of the forwarding hardware, while forwarding stays distributed and fast"
+     "text": "Control logic can be centralized and upgraded separately, while forwarding stays distributed"
     },
     {
-     "explanation": "Incorrect. Not scalable or typical.",
+     "explanation": "Incorrect. Not scalable or typical; data traffic stays on the devices.",
      "id": "B",
-     "text": "It makes all traffic pass through the controller"
+     "text": "It makes all traffic pass through the controller, which then has a complete view of every flow"
     },
     {
      "explanation": "Incorrect. Hardware is still needed.",
@@ -70586,9 +70586,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The switches poll the ticketing system via SNMP"
     },
     {
-     "explanation": "Correct. Clean separation of roles.",
+     "explanation": "Correct. The controller then uses southbound protocols, a clean separation of roles.",
      "id": "B",
-     "text": "The ticketing system calls the controller's northbound REST API, and the controller uses southbound protocols to configure the switches"
+     "text": "It calls the controller's northbound REST API, and the controller configures the switches"
     },
     {
      "explanation": "Incorrect. Bypasses the controller and is insecure.",
@@ -70596,9 +70596,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The ticketing system telnets to each switch"
     },
     {
-     "explanation": "Incorrect. Syslog does not configure devices.",
+     "explanation": "Incorrect. Syslog carries log messages; it does not configure devices.",
      "id": "D",
-     "text": "The controller sends syslog messages to create the VLAN"
+     "text": "The controller receives a syslog message from the ticketing system and then creates the VLAN"
     }
    ],
    "difficulty": "medium",
@@ -70745,14 +70745,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Data modeling.",
+     "explanation": "Correct. YANG is a data modeling language that defines the structure of the data.",
      "id": "A",
-     "text": "Modeling configuration and operational data so that APIs such as NETCONF and RESTCONF know the structure of the data"
+     "text": "Modeling configuration and operational data for APIs such as NETCONF and RESTCONF"
     },
     {
      "explanation": "Incorrect. Encryption is provided by SSH/TLS.",
      "id": "B",
-     "text": "Encrypting API calls"
+     "text": "Encrypting API calls between controllers and devices that use NETCONF or RESTCONF"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -70824,9 +70824,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Scripts and tools can use the same functions as the GUI.",
+     "explanation": "Correct. Scripts and tools can use the same functions as the GUI, at scale.",
      "id": "A",
-     "text": "It allows automation and integration with other systems, so tasks can be performed programmatically and at scale"
+     "text": "It allows automation and integration with other systems, so tasks run programmatically"
     },
     {
      "explanation": "Incorrect. APIs do not change forwarding speed.",
@@ -70836,7 +70836,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. APIs require authentication.",
      "id": "C",
-     "text": "It eliminates the need for authentication"
+     "text": "It eliminates the need for authentication, because scripts run inside the trusted network"
     },
     {
      "explanation": "Incorrect. Devices are still needed.",
@@ -70870,7 +70870,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The error comes from the controller's API, before any device is contacted.",
      "id": "B",
-     "text": "The southbound NETCONF port on the switches"
+     "text": "The southbound NETCONF port on the switches the controller manages"
     },
     {
      "explanation": "Incorrect. Unrelated to HTTP authentication.",
@@ -70878,9 +70878,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The VLAN configuration on the switches"
     },
     {
-     "explanation": "Correct. 401 indicates missing or invalid authentication.",
+     "explanation": "Correct. 401 indicates missing, expired or invalid authentication.",
      "id": "D",
-     "text": "The authentication token or credentials sent in the request headers (missing, expired or invalid)"
+     "text": "The authentication token or credentials in the request headers"
     }
    ],
    "difficulty": "hard",
@@ -70933,7 +70933,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is northbound.",
      "id": "A",
-     "text": "It is the interface to applications"
+     "text": "It is the interface that applications and orchestration tools use to reach the controller"
     },
     {
      "explanation": "Incorrect. That is southbound.",
@@ -70948,7 +70948,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Not toward applications or devices.",
      "id": "D",
-     "text": "It refers to communication between controllers, for example for clustering or federation"
+     "text": "It refers to communication between controllers, such as clustering or federation"
     }
    ],
    "difficulty": "medium",
@@ -71020,14 +71020,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A cable standard"
     },
     {
-     "explanation": "Correct. An application programming interface.",
+     "explanation": "Correct. An application programming interface defines the requests and data formats.",
      "id": "C",
-     "text": "A defined set of rules and formats that lets one piece of software request services or data from another"
+     "text": "A defined set of rules that lets one program request services or data from another"
     },
     {
-     "explanation": "Incorrect. Not an API.",
+     "explanation": "Incorrect. An API is not a routing protocol.",
      "id": "D",
-     "text": "A type of routing protocol"
+     "text": "A type of routing protocol that exchanges reachability data between software processes"
     }
    ],
    "difficulty": "easy",
@@ -71172,19 +71172,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That is predictive.",
+     "explanation": "Incorrect. That is predictive AI.",
      "id": "A",
-     "text": "A model that predicts disk failure on a server"
+     "text": "A model that predicts disk failure on a server from historical SMART telemetry"
     },
     {
      "explanation": "Correct. It generates new content.",
      "id": "B",
-     "text": "An assistant that drafts a configuration snippet or summarizes an incident from a natural-language request"
+     "text": "An assistant that drafts a config snippet or incident summary from a natural-language request"
     },
     {
-     "explanation": "Incorrect. Algorithmic, not generative AI.",
+     "explanation": "Incorrect. SPF is a deterministic algorithm, not generative AI.",
      "id": "C",
-     "text": "A routing protocol computing shortest paths"
+     "text": "A routing protocol computing shortest paths and generating new routes after each topology change"
     },
     {
      "explanation": "Incorrect. Not AI.",
@@ -71211,9 +71211,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Models improve with training data.",
+     "explanation": "Correct. Models improve with training data instead of being programmed with every rule.",
      "id": "A",
-     "text": "A subset of AI in which systems learn patterns from data instead of being explicitly programmed with every rule"
+     "text": "A subset of AI in which systems learn patterns from data rather than following explicit rules"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -71221,9 +71221,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "A type of network cable"
     },
     {
-     "explanation": "Incorrect. Scripts follow explicit instructions.",
+     "explanation": "Incorrect. Scripts follow explicit instructions; ML learns the rules from data.",
      "id": "C",
-     "text": "Any script written in Python"
+     "text": "Any Python script that analyzes network data and applies explicit rules written by an engineer"
     },
     {
      "explanation": "Incorrect. Not ML.",
@@ -71402,9 +71402,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Unrelated.",
+     "explanation": "Incorrect. Learning from labeled outcomes is supervised learning.",
      "id": "A",
-     "text": "Replacing NTP"
+     "text": "Predicting link failures from historical data already labeled as failed or healthy"
     },
     {
      "explanation": "Incorrect. Not ML.",
@@ -71412,9 +71412,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Assigning static IP addresses"
     },
     {
-     "explanation": "Correct. Clustering and anomaly detection.",
+     "explanation": "Correct. Clustering and anomaly detection need no predefined labels.",
      "id": "C",
-     "text": "Grouping devices with similar behavior and flagging outliers without predefined labels"
+     "text": "Grouping devices with similar behavior and flagging outliers without labels"
     },
     {
      "explanation": "Incorrect. Not ML.",
@@ -71527,7 +71527,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Quality matters as much as quantity.",
      "id": "A",
-     "text": "Only the number of devices matters"
+     "text": "Only the number of devices matters, because larger networks always produce better models"
     },
     {
      "explanation": "Incorrect. They are built from data.",
@@ -71535,14 +71535,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "ML models do not use data"
     },
     {
-     "explanation": "Correct. Garbage in, garbage out.",
+     "explanation": "Correct. Garbage in, garbage out: predictions become inaccurate and anomalies are missed.",
      "id": "C",
-     "text": "Models learn from data; incomplete, biased or incorrect data leads to inaccurate predictions or missed anomalies"
+     "text": "Models learn from data, so incomplete, biased or wrong data leads to inaccurate results"
     },
     {
-     "explanation": "Incorrect. It affects accuracy.",
+     "explanation": "Incorrect. It directly affects accuracy.",
      "id": "D",
-     "text": "Data quality only affects storage cost"
+     "text": "Data quality only affects storage cost and training time, not the model's predictions"
     }
    ],
    "difficulty": "hard",
@@ -71603,14 +71603,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. AI for operations.",
+     "explanation": "Correct. AI for operations, including remediation in some cases.",
      "id": "A",
-     "text": "Applying AI and ML to IT operations data to detect, diagnose and sometimes remediate issues"
+     "text": "Applying AI and ML to IT operations data to detect, diagnose and sometimes fix issues"
     },
     {
      "explanation": "Incorrect. Not AI-driven.",
      "id": "B",
-     "text": "Manual troubleshooting with ping"
+     "text": "Manual troubleshooting with ping and traceroute, guided by a written operations runbook"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -71721,9 +71721,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Generative AI only works with numeric data"
     },
     {
-     "explanation": "Correct. Different goals.",
+     "explanation": "Correct. Different goals; generated content can include configurations.",
      "id": "B",
-     "text": "Predictive AI estimates likely outcomes from data; generative AI creates new content such as text, code or configurations"
+     "text": "Predictive AI estimates likely outcomes; generative AI creates new content such as text or code"
     },
     {
      "explanation": "Incorrect. Their outputs and uses differ.",
@@ -71731,9 +71731,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "They are identical"
     },
     {
-     "explanation": "Incorrect. That is generative.",
+     "explanation": "Incorrect. The roles are reversed.",
      "id": "D",
-     "text": "Predictive AI writes documentation"
+     "text": "Predictive AI writes documentation and configurations, while generative AI forecasts future failures"
     }
    ],
    "difficulty": "medium",
@@ -71804,14 +71804,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It deletes the configuration from the device"
     },
     {
-     "explanation": "Incorrect. They can.",
+     "explanation": "Incorrect. They can process configuration text; the concern is data exposure.",
      "id": "C",
-     "text": "Public AI services cannot read configuration text"
+     "text": "Public AI services cannot parse configuration syntax, so the answers will be unreliable and misleading"
     },
     {
-     "explanation": "Correct. Follow data protection policies.",
+     "explanation": "Correct. Pasted data may be stored or used by the service; follow data protection policies.",
      "id": "D",
-     "text": "Configurations can contain sensitive data such as addressing, credentials or key material that may be stored or used outside the organization's control"
+     "text": "Configurations may contain credentials, keys and addressing that leave the organization's control"
     }
    ],
    "difficulty": "medium",
@@ -71838,9 +71838,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "RADIUS is broken every Monday"
     },
     {
-     "explanation": "Correct. Normal peaks are treated as anomalies.",
+     "explanation": "Correct. Normal Monday peaks are treated as anomalies.",
      "id": "B",
-     "text": "The baseline does not account for the weekly pattern; retrain or tune the model to include time-of-week seasonality"
+     "text": "The baseline ignores the weekly pattern; retrain or tune it for time-of-week seasonality"
     },
     {
      "explanation": "Incorrect. It can.",
@@ -71850,7 +71850,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Would not cause consistent false anomalies at a normal peak.",
      "id": "D",
-     "text": "The NTP server is wrong"
+     "text": "The NTP server is wrong, so Monday events get timestamps that fall outside the baseline window"
     }
    ],
    "difficulty": "hard",
@@ -71874,17 +71874,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is supervised learning.",
      "id": "A",
-     "text": "Learning from a labeled dataset"
+     "text": "Learning from a labeled dataset in which each example has a known correct output"
     },
     {
-     "explanation": "Correct. Learns by feedback from the environment.",
+     "explanation": "Correct. It learns by feedback from the environment.",
      "id": "B",
-     "text": "A method in which an agent learns actions by trying them and receiving rewards or penalties based on outcomes"
+     "text": "An agent learns which actions to take by trying them and receiving rewards or penalties"
     },
     {
-     "explanation": "Incorrect. That is unsupervised learning.",
+     "explanation": "Incorrect. Clustering without labels is unsupervised learning.",
      "id": "C",
-     "text": "Clustering data without labels"
+     "text": "Clustering unlabeled data into groups and then reinforcing the strongest clusters over time"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -71991,7 +71991,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. Use PATCH to change only some fields.",
      "id": "A",
-     "text": "PUT replaces the target resource with the supplied representation; PATCH applies a partial modification"
+     "text": "PUT replaces the target resource with the supplied data; PATCH modifies only part of it"
     },
     {
      "explanation": "Incorrect. Their semantics differ.",
@@ -72001,7 +72001,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Neither is a delete or pure create operation in this sense.",
      "id": "C",
-     "text": "PUT deletes the resource and PATCH creates it"
+     "text": "PUT deletes the resource and recreates it, while PATCH creates it only when it is missing"
     },
     {
      "explanation": "Incorrect. PATCH modifies data.",
@@ -72113,9 +72113,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect mapping.",
+     "explanation": "Incorrect mapping. Not found is 404, and a server failure is a 5xx code.",
      "id": "A",
-     "text": "401 means the resource was not found; 403 means the server crashed"
+     "text": "401 means the resource was not found; 403 means the server failed internally"
     },
     {
      "explanation": "Incorrect. 403 is an error.",
@@ -72123,9 +72123,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "403 means success with warnings"
     },
     {
-     "explanation": "Correct. Authentication versus authorization.",
+     "explanation": "Correct. 403 means the client is authenticated (or identified) but not allowed to perform the action: authentication versus authorization.",
      "id": "C",
-     "text": "401 means authentication is missing or invalid; 403 means the client is authenticated (or identified) but not allowed to perform the action"
+     "text": "401: authentication missing or invalid; 403: authenticated but not allowed"
     },
     {
      "explanation": "Incorrect. Their meanings differ.",
@@ -72152,14 +72152,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Not a REST constraint.",
+     "explanation": "Incorrect. That is the opposite of the REST stateless constraint.",
      "id": "A",
-     "text": "The server must keep a TCP session per client for its lifetime"
+     "text": "The server must keep a session and its context for each client between requests"
     },
     {
      "explanation": "Correct. The server does not keep client session state between requests.",
      "id": "B",
-     "text": "Stateless interactions: each request contains all information needed to process it"
+     "text": "Stateless: each request contains all information needed to process it"
     },
     {
      "explanation": "Incorrect. REST does not require ASN.1.",
@@ -72191,9 +72191,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Basic does not hash.",
+     "explanation": "Incorrect. Basic does not hash; hashing with a nonce describes Digest authentication.",
      "id": "A",
-     "text": "The password is hashed with SHA-256 before being sent"
+     "text": "The password is hashed with SHA-256 and a server nonce before it is placed in the header"
     },
     {
      "explanation": "Incorrect. That is mutual TLS.",
@@ -72201,9 +72201,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "It uses a certificate on the client"
     },
     {
-     "explanation": "Correct. Base64 is trivially decoded.",
+     "explanation": "Correct. Base64 is not encryption and is trivially decoded.",
      "id": "C",
-     "text": "Credentials are Base64-encoded in the Authorization header, which is not encryption, so HTTPS must be used"
+     "text": "Credentials are only Base64-encoded in the Authorization header, so HTTPS must be used"
     },
     {
      "explanation": "Incorrect. It sends username and password.",
@@ -72561,14 +72561,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "In the URI path"
     },
     {
-     "explanation": "Correct. 5xx indicates a server error.",
+     "explanation": "Correct. 5xx indicates a server error with a seemingly valid request.",
      "id": "B",
-     "text": "On the server/API side, which failed while processing a seemingly valid request"
+     "text": "On the server or API side, which failed while processing the request"
     },
     {
      "explanation": "Incorrect. That would usually be 401.",
      "id": "C",
-     "text": "In the client's credentials"
+     "text": "In the client's credentials, which the server rejected as expired or invalid"
     },
     {
      "explanation": "Incorrect. That would usually be 400.",
@@ -72595,14 +72595,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. GET cannot create resources.",
+     "explanation": "Incorrect. GET cannot create resources, and POST bodies can be JSON.",
      "id": "A",
-     "text": "Change the method to GET"
+     "text": "Change the method to GET, because POST bodies must use form encoding"
     },
     {
-     "explanation": "Incorrect. Unrelated to the media type error.",
+     "explanation": "Incorrect. Authentication is unrelated to the media type error.",
      "id": "B",
-     "text": "Remove authentication"
+     "text": "Remove the authentication header, which changes how the server reads the body type"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -72612,7 +72612,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Correct. The server did not accept the declared body format.",
      "id": "D",
-     "text": "Set the Content-Type header to the media type the API expects, for example application/json"
+     "text": "Set Content-Type to the media type the API expects, such as application/json"
     }
    ],
    "difficulty": "hard",
@@ -72639,19 +72639,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Use HTTP without TLS to save CPU"
     },
     {
-     "explanation": "Correct. Limits password exposure.",
+     "explanation": "Correct. The token goes in the Authorization header, which limits password exposure.",
      "id": "B",
-     "text": "Authenticate once over HTTPS to obtain a time-limited token and send it in the Authorization header for subsequent requests"
+     "text": "Authenticate once over HTTPS for a time-limited token and send it in later requests"
     },
     {
-     "explanation": "Incorrect. Exposes credentials.",
+     "explanation": "Incorrect. Exposes credentials to anyone who can read the script or repository.",
      "id": "C",
-     "text": "Store the password in the script in clear text in a shared repository"
+     "text": "Store the password in clear text in the script so it can re-authenticate every request"
     },
     {
-     "explanation": "Incorrect. URLs are logged in many places.",
+     "explanation": "Incorrect. URLs are logged in many places, even when HTTPS is used.",
      "id": "D",
-     "text": "Embed the administrator password in the URL of every request"
+     "text": "Embed the administrator password in the URL of every request sent over HTTPS"
     }
    ],
    "difficulty": "medium",
@@ -72715,7 +72715,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Ansible is agentless.",
      "id": "A",
-     "text": "It requires an Ansible agent installed on every router"
+     "text": "It requires an Ansible agent installed on every router, which reports back to the control node"
     },
     {
      "explanation": "Incorrect. Not how Ansible manages network devices.",
@@ -72725,12 +72725,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is a pull model typical of agent-based tools such as Puppet.",
      "id": "C",
-     "text": "Devices pull configurations from Ansible every 30 minutes by default"
+     "text": "Devices pull configurations from the Ansible server every 30 minutes by default"
     },
     {
-     "explanation": "Correct. No software is installed on the network devices.",
+     "explanation": "Correct. No software is installed on the network devices; NETCONF/HTTP APIs can also be used.",
      "id": "D",
-     "text": "It is agentless and connects from a control node, typically over SSH (or via NETCONF/HTTP APIs)"
+     "text": "It is agentless and connects from a control node, typically over SSH or device APIs"
     }
    ],
    "difficulty": "easy",
@@ -72792,14 +72792,14 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Declarative infrastructure as code.",
+     "explanation": "Correct. HashiCorp Configuration Language (HCL) is declarative infrastructure as code.",
      "id": "A",
-     "text": "HashiCorp Configuration Language (HCL) describing desired infrastructure, executed by the terraform CLI"
+     "text": "HCL files describing the desired infrastructure, executed by the terraform CLI"
     },
     {
      "explanation": "Incorrect. That is Ansible.",
      "id": "B",
-     "text": "YAML playbooks executed by ansible-playbook"
+     "text": "YAML playbooks describing tasks in order, executed by ansible-playbook"
     },
     {
      "explanation": "Incorrect. Not Terraform's model.",
@@ -72807,9 +72807,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "Bash scripts executed by cron"
     },
     {
-     "explanation": "Incorrect. Not Terraform.",
+     "explanation": "Incorrect. That describes agent-based tools such as Puppet, not Terraform.",
      "id": "D",
-     "text": "Ruby manifests executed by agents"
+     "text": "Ruby manifests describing desired state, applied by agents on each managed node"
     }
    ],
    "difficulty": "easy",
@@ -72831,9 +72831,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Maps configuration to real-world resources.",
+     "explanation": "Correct. It maps configuration to real-world resources.",
      "id": "A",
-     "text": "It records the resources Terraform manages and their current known attributes, so Terraform can compute what must change"
+     "text": "It records managed resources and their known attributes so Terraform can compute changes"
     },
     {
      "explanation": "Incorrect. Unrelated.",
@@ -72848,7 +72848,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. Not its purpose.",
      "id": "D",
-     "text": "It contains the router's startup configuration"
+     "text": "It contains each router's startup configuration, which Terraform copies back after changes"
     }
    ],
    "difficulty": "medium",
@@ -72914,19 +72914,19 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The playbook is written in HCL"
     },
     {
-     "explanation": "Incorrect. network_cli uses SSH.",
+     "explanation": "Incorrect. network_cli uses SSH; no agent is needed.",
      "id": "B",
-     "text": "An agent must be installed on each router"
+     "text": "An agent must be installed on each router before the play can connect to it"
     },
     {
      "explanation": "Incorrect. It adds the line.",
      "id": "C",
-     "text": "The play removes the NTP server"
+     "text": "The play removes the NTP server line from every router in the inventory group"
     },
     {
      "explanation": "Correct. Hosts, connection and modules are listed in the play.",
      "id": "D",
-     "text": "The play targets the inventory group branch_routers and uses the network_cli connection with Cisco IOS modules"
+     "text": "The play targets group branch_routers using network_cli and Cisco IOS modules"
     }
    ],
    "difficulty": "medium",
@@ -73064,9 +73064,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Modules are the building blocks of tasks.",
+     "explanation": "Correct. Modules are the building blocks of tasks and report whether they changed anything.",
      "id": "A",
-     "text": "It performs a specific unit of work, such as configuring VLANs or running commands, and reports whether it changed anything"
+     "text": "It performs one unit of work, such as configuring VLANs, and reports any change"
     },
     {
      "explanation": "Incorrect. SSH encrypts its own sessions.",
@@ -73081,7 +73081,7 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is the inventory.",
      "id": "D",
-     "text": "It defines hosts and groups"
+     "text": "It defines the hosts and groups that a playbook targets, along with their connection settings"
     }
    ],
    "difficulty": "medium",
@@ -73105,17 +73105,17 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. The opposite.",
      "id": "A",
-     "text": "It forces every task to report 'changed'"
+     "text": "It forces every task to report 'changed' so that engineers can confirm each command was sent"
     },
     {
      "explanation": "Correct. Safe repeated runs; output shows 'ok' rather than 'changed'.",
      "id": "B",
-     "text": "Running the playbook again does not make unnecessary changes when the device already matches the desired state"
+     "text": "Re-running the playbook changes nothing when the device already matches the desired state"
     },
     {
      "explanation": "Incorrect. Playbooks can run repeatedly.",
      "id": "C",
-     "text": "It makes the playbook run only once in a lifetime"
+     "text": "It makes the playbook run only once, so a second run cannot apply duplicate commands"
     },
     {
      "explanation": "Incorrect. Encryption is done with Ansible Vault.",
@@ -73238,12 +73238,12 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
     {
      "explanation": "Incorrect. That is closer to an Ansible inventory.",
      "id": "A",
-     "text": "A list of hosts to configure"
+     "text": "A list of hosts to configure, grouped by site and device role"
     },
     {
      "explanation": "Incorrect. Not in Terraform terms.",
      "id": "B",
-     "text": "An ISP that provides Internet access"
+     "text": "An ISP or cloud account that provides the network where resources are deployed"
     },
     {
      "explanation": "Incorrect. Not a provider.",
@@ -73251,9 +73251,9 @@ window.ACADEMY_BANKS["ccna-200-301-v1.1"] = {
      "text": "The state file backup"
     },
     {
-     "explanation": "Correct. Translates resources into API calls.",
+     "explanation": "Correct. It translates resources into API calls for a cloud or a network controller.",
      "id": "D",
-     "text": "A plugin that lets Terraform manage resources on a specific platform via its API (for example a cloud or a network controller)"
+     "text": "A plugin that lets Terraform manage resources on a platform through its API"
     }
    ],
    "difficulty": "medium",
