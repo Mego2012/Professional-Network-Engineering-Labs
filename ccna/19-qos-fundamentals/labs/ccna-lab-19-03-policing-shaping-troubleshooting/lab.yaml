@@ -1,0 +1,35 @@
+id: ccna-lab-19-03-policing-shaping-troubleshooting
+title: "Policing vs shaping on a sub-rate WAN and QoS troubleshooting - untrusted EF, mis-classified voice, shaper and LLQ faults"
+track: ccna
+module: 19-qos-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.7 Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1, PE, HQ, PHONE1 and PC1 (MQC policing with markdown, hierarchical shaping, LLQ, WRED, IP SLA) - CML reference image"
+  - "CML-Free substitutes IOL-XE for all nodes; policing and hierarchical QoS on IOL are expected to work but are not verified here"
+  - "Catalyst 8000V (IOS XE) can replace IOSv for R1/PE/HQ (rename Gi0/N to GigabitEthernetN+1); unlicensed throughput is limited"
+  - "5 nodes: fits the 5-node CML-Free limit. No switch (hosts on routed ports). Packet Tracer is not supported"
+summary: >-
+  A provider PE polices a 2 Mb/s contract on gigabit ports. The learner compares what the policer does to
+  unshaped traffic with a customer-side parent shaper and LLQ, then repairs four faults in the branch CE:
+  an untrusted PC flow marked EF, voice that is never classified, a shaper rate ten times too high and an
+  undersized priority queue.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Branch CE, trust boundary, shaper + LLQ"}
+  - {name: PE, type: isp, image: "IOSv 15.9", config: configs/final/PE.cfg, role: "Provider edge, 2 Mb/s ingress policer"}
+  - {name: HQ, type: router, image: "IOSv 15.9", config: configs/final/HQ.cfg, role: "Head-office CE, servers, IP SLA responder"}
+  - {name: PHONE1, type: workstation, image: "IOSv 15.9 (IP phone emulator)", config: configs/final/PHONE1.cfg, role: "10.1.20.10, three G.711 IP SLA probes"}
+  - {name: PC1, type: workstation, image: "IOSv 15.9 (PC emulator)", config: configs/final/PC1.cfg, role: "10.1.10.10, marks all traffic EF"}
+links:
+  - {a: "R1:Gi0/1", b: "PE:Gi0/0", subnet: "10.255.1.0/30", note: "1 Gb/s port, 2 Mb/s policed contract"}
+  - {a: "PE:Gi0/1", b: "HQ:Gi0/0", subnet: "10.255.2.0/30", note: "1 Gb/s port, 2 Mb/s policed contract"}
+  - {a: "R1:Gi0/2", b: "PHONE1:Gi0/0", subnet: "10.1.20.0/24", note: "Phone port"}
+  - {a: "R1:Gi0/3", b: "PC1:Gi0/0", subnet: "10.1.10.0/24", note: "PC port (untrusted)"}
+objectives:
+  - "ccna-200-301-v1.1:4.7"

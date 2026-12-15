@@ -1,0 +1,35 @@
+id: ccna-lab-19-01-classification-marking
+title: "QoS classification and marking at the trust boundary with MQC"
+track: ccna
+module: 19-qos-fundamentals
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.7 Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1, HQ, PHONE1 and PC1 (MQC marking and IP SLA) - CML reference image; GNS3/EVE-NG need a legal image"
+  - "CML-Free substitutes IOL-XE for the routers; MQC marking on IOL is expected to work but is not verified in this repository"
+  - "Cisco IOSvL2 15.2 for SW1 (Layer 2 only - IOSvL2 has no QoS; switch trust and auto qos need real Catalyst hardware)"
+  - "Catalyst 8000V (IOS XE) can replace IOSv for R1/HQ (rename Gi0/N to GigabitEthernetN+1); unlicensed throughput is limited"
+  - "5 nodes: fits the 5-node CML-Free limit. Packet Tracer is not supported (incomplete MQC and no IP SLA udp-jitter)"
+summary: >-
+  A branch router is the QoS trust boundary for a data VLAN and a voice VLAN. MQC class-maps classify by
+  ACL and DSCP, policy-maps mark EF, CS3, AF21 and CS2 and wipe untrusted markings from a PC that marks
+  everything EF. Count-only policies on the WAN prove which DSCP values leave the branch and arrive at HQ.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Branch edge, trust boundary"}
+  - {name: HQ, type: router, image: "IOSv 15.9", config: configs/final/HQ.cfg, role: "Head office: servers, IP SLA responder"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, VLAN 10 DATA and VLAN 20 VOICE"}
+  - {name: PHONE1, type: workstation, image: "IOSv 15.9 (IP phone emulator)", config: configs/final/PHONE1.cfg, role: "10.1.20.10, IP SLA udp-jitter EF"}
+  - {name: PC1, type: workstation, image: "IOSv 15.9 (PC emulator)", config: configs/final/PC1.cfg, role: "10.1.10.10, marks all traffic EF (untrusted)"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "802.1Q trunk VLAN 10, 20", note: "Gi0/0.10 10.1.10.1/24, Gi0/0.20 10.1.20.1/24"}
+  - {a: "PHONE1:Gi0/0", b: "SW1:Gi0/1", subnet: "10.1.20.0/24"}
+  - {a: "PC1:Gi0/0", b: "SW1:Gi0/2", subnet: "10.1.10.0/24"}
+  - {a: "R1:Gi0/1", b: "HQ:Gi0/0", subnet: "10.255.1.0/30", note: "WAN"}
+objectives:
+  - "ccna-200-301-v1.1:4.7"

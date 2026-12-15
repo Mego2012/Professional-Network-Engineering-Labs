@@ -1,0 +1,35 @@
+id: ccna-lab-19-02-llq-cbwfq-wan-edge
+title: "LLQ, CBWFQ and WRED under a shaper on a branch WAN edge"
+track: ccna
+module: 19-qos-fundamentals
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.7 Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1, HQ, PHONE1 and PC1 (MQC shaping, LLQ, CBWFQ, WRED, IP SLA udp-jitter) - CML reference image; GNS3/EVE-NG need a legal image"
+  - "CML-Free substitutes IOL-XE for the routers; hierarchical shaping and LLQ on IOL are expected to work but are not verified here"
+  - "Cisco IOSvL2 15.2 for SW1 (Layer 2 only - no QoS on IOSvL2)"
+  - "Catalyst 8000V (IOS XE) is a full-featured alternative for R1/HQ; unlicensed throughput is limited, which does not matter at 2 Mb/s"
+  - "5 nodes: fits the 5-node CML-Free limit. Packet Tracer is not supported"
+summary: >-
+  A branch WAN edge sends into a 2 Mb/s service on a gigabit port. A parent shaper creates the congestion point
+  and a child policy gives voice a strict-priority queue (LLQ), guarantees bandwidth to ERP and bulk data (CBWFQ)
+  and applies DSCP-based WRED. IP SLA udp-jitter probes measure voice jitter and loss before and after QoS.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Branch WAN edge"}
+  - {name: HQ, type: router, image: "IOSv 15.9", config: configs/final/HQ.cfg, role: "Head office, mirror shaper, IP SLA responder"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, VLAN 10 DATA and VLAN 20 VOICE"}
+  - {name: PHONE1, type: workstation, image: "IOSv 15.9 (IP phone emulator)", config: configs/final/PHONE1.cfg, role: "10.1.20.10, three G.711 IP SLA probes"}
+  - {name: PC1, type: workstation, image: "IOSv 15.9 (PC emulator)", config: configs/final/PC1.cfg, role: "10.1.10.10, ERP and bulk traffic generator"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "802.1Q trunk VLAN 10, 20", note: "Gi0/0.10 10.1.10.1/24, Gi0/0.20 10.1.20.1/24"}
+  - {a: "PHONE1:Gi0/0", b: "SW1:Gi0/1", subnet: "10.1.20.0/24"}
+  - {a: "PC1:Gi0/0", b: "SW1:Gi0/2", subnet: "10.1.10.0/24"}
+  - {a: "R1:Gi0/1", b: "HQ:Gi0/0", subnet: "10.255.1.0/30", note: "WAN, shaped to 2 Mb/s in both directions"}
+objectives:
+  - "ccna-200-301-v1.1:4.7"
