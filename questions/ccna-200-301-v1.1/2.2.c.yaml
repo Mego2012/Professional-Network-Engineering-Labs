@@ -1,0 +1,285 @@
+certification: ccna-200-301-v1.1
+topic: "2.2.c"
+questions:
+  - id: ccna-200-301-v1.1-2.2.c-q0001
+    difficulty: easy
+    type: single
+    question: What is the native VLAN on an 802.1Q trunk?
+    choices:
+      - {id: A, text: "The VLAN used for management only", explanation: "Incorrect. Management VLAN is a separate concept."}
+      - {id: B, text: "The VLAN used for voice traffic", explanation: "Incorrect. Voice VLANs are on access ports."}
+      - {id: C, text: "The VLAN with the lowest ID on the switch", explanation: "Incorrect. It is VLAN 1 by default but can be any VLAN."}
+      - {id: D, text: "The VLAN whose frames are sent untagged across the trunk", explanation: "Correct. Untagged frames received on a trunk are placed into the native VLAN."}
+    answer: [D]
+    explanation: Default native VLAN is 1. It must match on both ends of the trunk.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0002
+    difficulty: medium
+    type: config-task
+    question: Change the native VLAN on trunk Gi1/0/1 to VLAN 999 on SW1 (SW2 will be changed the same way) and verify.
+    model_answer: |
+      vlan 999
+       name NATIVE-UNUSED
+      interface GigabitEthernet1/0/1
+       switchport trunk native vlan 999
+      end
+      show interfaces trunk
+    explanation: Using an unused VLAN as native reduces VLAN-hopping risk. Both ends must match; otherwise CDP reports a native VLAN mismatch and STP blocks the affected VLANs. 'show interfaces trunk' shows the native VLAN per port.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0003
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What problem does the message describe?
+    exhibit: |
+      %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/1 (1), with SW2 GigabitEthernet1/0/1 (99).
+    choices:
+      - {id: A, text: "The link has a duplex mismatch", explanation: "Incorrect. Duplex mismatches have their own CDP message."}
+      - {id: B, text: "The trunk encapsulation differs", explanation: "Incorrect. The message refers to native VLAN."}
+      - {id: C, text: "The native VLAN differs on the two ends of the trunk (1 on SW1, 99 on SW2)", explanation: "Correct. CDP detects native VLAN mismatches."}
+      - {id: D, text: "VLAN 99 does not exist on SW2", explanation: "Incorrect. Existence is not what the message reports."}
+    answer: [C]
+    explanation: Fix by configuring the same native VLAN on both ends.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0004
+    difficulty: hard
+    type: scenario
+    question: SW1's trunk has native VLAN 10 and SW2's has native VLAN 20. What happens to untagged traffic between the switches (ignoring STP protection)?
+    choices:
+      - {id: A, text: "Untagged frames sent by SW1 from VLAN 10 are placed into VLAN 20 by SW2, leaking traffic between the VLANs", explanation: "Correct. Each switch interprets untagged frames as its own native VLAN."}
+      - {id: B, text: "The trunk goes down", explanation: "Incorrect. The trunk stays up."}
+      - {id: C, text: "All traffic is tagged, so nothing changes", explanation: "Incorrect. Native VLAN traffic is untagged."}
+      - {id: D, text: "SW2 drops all frames from SW1", explanation: "Incorrect. Only interpretation of untagged frames is affected."}
+    answer: [A]
+    explanation: Rapid PVST+ detects the mismatch and blocks the inconsistent VLANs on the port (PVID inconsistent), which prevents leaking but disrupts traffic.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0005
+    difficulty: easy
+    type: true-false
+    question: "True or false: the native VLAN should match on both ends of an 802.1Q trunk."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A mismatch causes VLAN leaking and spanning-tree inconsistencies."}
+      - {id: B, text: "False", explanation: "Incorrect. Mismatched native VLANs are a misconfiguration."}
+    answer: [A]
+    explanation: CDP and STP both report native VLAN mismatches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0006
+    difficulty: medium
+    type: single
+    question: Which attack exploits the native VLAN by sending a frame with two 802.1Q tags?
+    choices:
+      - {id: A, text: "ARP spoofing", explanation: "Incorrect. That poisons ARP caches."}
+      - {id: B, text: "MAC flooding", explanation: "Incorrect. That overflows the CAM table."}
+      - {id: C, text: "DHCP starvation", explanation: "Incorrect. That exhausts DHCP pools."}
+      - {id: D, text: "VLAN hopping by double tagging", explanation: "Correct. The first switch strips the outer (native) tag and forwards the frame with the inner tag to another VLAN."}
+    answer: [D]
+    explanation: "Mitigations: use an unused native VLAN, do not put users in the native VLAN, or tag the native VLAN ('vlan dot1q tag native')."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO measures reduce the risk associated with the native VLAN? (Choose two.)
+    choices:
+      - {id: A, text: "Set the native VLAN to an unused VLAN that no access ports belong to", explanation: "Correct. A double-tagged attack needs the attacker in the native VLAN."}
+      - {id: B, text: "Use VLAN 1 for all users", explanation: "Incorrect. This increases risk."}
+      - {id: C, text: "Configure trunks as dynamic desirable", explanation: "Incorrect. This increases the risk of switch spoofing."}
+      - {id: D, text: "Enable 'vlan dot1q tag native' so native VLAN frames are tagged", explanation: "Correct. Removes the untagged behaviour."}
+      - {id: E, text: "Disable CDP on trunks", explanation: "Incorrect. CDP helps detect mismatches; disabling it does not reduce native VLAN risk."}
+    answer: [A, D]
+    explanation: Also shut down unused ports and make access ports static.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0008
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Why is VLAN 1 blocked on Gi1/0/1?
+    exhibit: |
+      %SPANTREE-2-RECV_PVID_ERR: Received BPDU with inconsistent peer vlan id 99 on GigabitEthernet1/0/1 VLAN1.
+      %SPANTREE-2-BLOCK_PVID_LOCAL: Blocking GigabitEthernet1/0/1 on VLAN0001. Inconsistent local vlan.
+    choices:
+      - {id: A, text: "Spanning tree detected a native VLAN (PVID) mismatch and put the VLAN into a type-inconsistent state", explanation: "Correct. STP blocks the inconsistent VLANs to prevent loops and leaks."}
+      - {id: B, text: "VLAN 1 has a higher STP cost", explanation: "Incorrect. Cost would not cause an inconsistency message."}
+      - {id: C, text: "Root guard blocked the port", explanation: "Incorrect. Root guard reports root-inconsistent."}
+      - {id: D, text: "BPDU guard disabled the port", explanation: "Incorrect. BPDU guard err-disables the port entirely."}
+    answer: [A]
+    explanation: Fix the native VLAN on one side; the port recovers automatically.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0009
+    difficulty: easy
+    type: single
+    question: Which interface command sets the native VLAN on a switch trunk?
+    choices:
+      - {id: A, text: "switchport native vlan <id>", explanation: "Incorrect. Not valid syntax."}
+      - {id: B, text: "vlan native <id>", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "encapsulation dot1Q <id> native", explanation: "Incorrect. This is the router subinterface form."}
+      - {id: D, text: "switchport trunk native vlan <id>", explanation: "Correct. Configured on the trunk interface."}
+    answer: [D]
+    explanation: Routers use 'encapsulation dot1Q <id> native' on a subinterface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: "Router-on-a-stick: the switch trunk uses native VLAN 99, and the router has Gi0/0.99 with 'encapsulation dot1Q 99' (no 'native' keyword). Hosts in VLAN 99 cannot reach the gateway. What is the issue?"
+    choices:
+      - {id: A, text: "The router must use ISL for native VLANs", explanation: "Incorrect. ISL is unrelated."}
+      - {id: B, text: "VLAN 99 cannot be routed", explanation: "Incorrect. Any VLAN can be routed."}
+      - {id: C, text: "The switch sends VLAN 99 frames untagged, but the router expects them tagged; add 'native' to the encapsulation or configure the IP on the physical interface", explanation: "Correct. The router's VLAN 99 subinterface does not accept untagged frames."}
+      - {id: D, text: "The switch must tag VLAN 1 instead", explanation: "Incorrect. VLAN 1 is not involved."}
+    answer: [C]
+    explanation: Native VLAN handling must agree on both sides, whether the peer is a switch or a router.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0011
+    difficulty: medium
+    type: single
+    question: What is the default native VLAN on Cisco 802.1Q trunks?
+    choices:
+      - {id: A, text: "VLAN 1005", explanation: "Incorrect. A reserved legacy VLAN."}
+      - {id: B, text: "VLAN 1", explanation: "Correct. Unless changed, untagged trunk frames belong to VLAN 1."}
+      - {id: C, text: "VLAN 99", explanation: "Incorrect. A common custom choice, not the default."}
+      - {id: D, text: "VLAN 0", explanation: "Incorrect. VLAN 0 is reserved."}
+    answer: [B]
+    explanation: Change it to an unused VLAN as a security best practice.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: frames that arrive untagged on a trunk port are placed into the trunk's native VLAN."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Untagged frames are assumed to belong to the native VLAN."}
+      - {id: B, text: "False", explanation: "Incorrect. That is exactly the native VLAN's role."}
+    answer: [A]
+    explanation: If native VLAN tagging is enabled, untagged frames may be dropped instead.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0013
+    difficulty: medium
+    type: multiple
+    question: Which TWO outputs reveal the native VLAN configured on a trunk port? (Choose two.)
+    choices:
+      - {id: A, text: "show interfaces trunk (Native vlan column)", explanation: "Correct. Lists each trunk's native VLAN."}
+      - {id: B, text: "show mac address-table count", explanation: "Incorrect. MAC table statistics only."}
+      - {id: C, text: "show vlan brief", explanation: "Incorrect. Does not show native VLANs."}
+      - {id: D, text: "show interfaces Gi1/0/1 switchport (Trunking Native Mode VLAN)", explanation: "Correct. Shows the native VLAN for the port."}
+      - {id: E, text: "show ip interface brief", explanation: "Incorrect. Layer 3 only."}
+    answer: [A, D]
+    explanation: Checking both ends of the link with these commands quickly reveals mismatches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0014
+    difficulty: hard
+    type: scenario
+    question: Management traffic for switches uses VLAN 99, which is also configured as the native VLAN on all trunks. A security review flags this. Why?
+    choices:
+      - {id: A, text: "Traffic in the native VLAN crosses trunks untagged, which makes it a target for double-tagging attacks and accidental leaks; management should be in a tagged VLAN", explanation: "Correct. Separating native and management VLANs follows hardening guidelines."}
+      - {id: B, text: "The native VLAN is not carried on trunks", explanation: "Incorrect. It is carried, untagged."}
+      - {id: C, text: "VLAN 99 is reserved for voice", explanation: "Incorrect. No such reservation exists."}
+      - {id: D, text: "Management VLANs cannot have SVIs", explanation: "Incorrect. They can."}
+    answer: [A]
+    explanation: Use a dedicated unused native VLAN, and a separate tagged management VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0015
+    difficulty: easy
+    type: single
+    question: How is native VLAN traffic sent across an 802.1Q trunk by default?
+    choices:
+      - {id: A, text: "Tagged with VLAN ID 4095", explanation: "Incorrect. 4095 is reserved."}
+      - {id: B, text: "Encapsulated in ISL", explanation: "Incorrect. Not used with 802.1Q."}
+      - {id: C, text: "Untagged", explanation: "Correct. Native VLAN frames carry no tag by default."}
+      - {id: D, text: "Tagged with VLAN ID 0", explanation: "Incorrect. VLAN 0 is used for priority tagging, not native frames."}
+    answer: [C]
+    explanation: This untagged behaviour lets non-VLAN-aware devices on a trunk still communicate in one VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0016
+    difficulty: medium
+    type: single
+    question: Which keyword makes a router subinterface handle native VLAN traffic?
+    choices:
+      - {id: A, text: "untagged", explanation: "Incorrect. Not an IOS keyword for this purpose."}
+      - {id: B, text: "native, as in 'encapsulation dot1Q 99 native'", explanation: "Correct. The subinterface then accepts and sends untagged frames for VLAN 99."}
+      - {id: C, text: "primary", explanation: "Incorrect. Not used here."}
+      - {id: D, text: "default", explanation: "Incorrect. Not used here."}
+    answer: [B]
+    explanation: The native VLAN on the router must match the switch trunk's native VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0017
+    difficulty: medium
+    type: troubleshooting
+    question: After changing the native VLAN to 999 on SW1's trunk only, users on VLAN 1 across that trunk lose connectivity. Why?
+    choices:
+      - {id: A, text: "Changing the native VLAN requires a reload", explanation: "Incorrect. It takes effect immediately."}
+      - {id: B, text: "VLAN 999 does not support users", explanation: "Incorrect. VLAN 999 is a normal VLAN; the mismatch is the problem."}
+      - {id: C, text: "The trunk became an access port", explanation: "Incorrect. Native VLAN changes do not affect the mode."}
+      - {id: D, text: "SW2 still uses native VLAN 1, so STP detects the mismatch and blocks the inconsistent VLANs on the trunk", explanation: "Correct. Both ends must be changed together."}
+    answer: [D]
+    explanation: Plan native VLAN changes on both ends of each trunk in the same maintenance window.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0018
+    difficulty: hard
+    type: multiple
+    question: SW1 has native VLAN 10 and SW2 has native VLAN 10 on their trunk, but SW1 has 'vlan dot1q tag native' enabled and SW2 does not. Which TWO effects are likely? (Choose two.)
+    choices:
+      - {id: A, text: "SW2 automatically enables native tagging", explanation: "Incorrect. The setting is local."}
+      - {id: B, text: "SW1 sends VLAN 10 frames tagged, which SW2 still accepts into VLAN 10 because the tag matches", explanation: "Correct. A switch accepts tagged frames for any allowed VLAN, including its native VLAN."}
+      - {id: C, text: "All VLANs stop working", explanation: "Incorrect. Only the native VLAN is affected."}
+      - {id: D, text: "The trunk falls back to ISL", explanation: "Incorrect. Encapsulation does not change."}
+      - {id: E, text: "SW2 sends VLAN 10 frames untagged, which SW1 may drop because it expects native traffic to be tagged", explanation: "Correct. With native tagging enabled, untagged ingress frames can be dropped."}
+    answer: [B, E]
+    explanation: Native VLAN tagging should be enabled consistently on all switches in the domain.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0019
+    difficulty: easy
+    type: true-false
+    question: "True or false: putting user access ports in the native VLAN is recommended to simplify trunk configuration."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. It exposes users to double-tagging attacks and mixes user traffic with untagged trunk traffic."}
+      - {id: B, text: "False", explanation: "Correct. The native VLAN should be an unused VLAN with no access ports."}
+    answer: [B]
+    explanation: Keep user, voice and management VLANs tagged on trunks.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.c-q0020
+    difficulty: medium
+    type: single
+    question: Which mechanism reports a native VLAN mismatch on a trunk between two Cisco switches?
+    choices:
+      - {id: A, text: "OSPF", explanation: "Incorrect. OSPF is a Layer 3 protocol."}
+      - {id: B, text: "CDP, with a %CDP-4-NATIVE_VLAN_MISMATCH log message", explanation: "Correct. CDP advertises the native VLAN and compares it."}
+      - {id: C, text: "DHCP", explanation: "Incorrect. DHCP does not inspect trunks."}
+      - {id: D, text: "NTP", explanation: "Incorrect. NTP synchronises time."}
+    answer: [B]
+    explanation: Spanning tree also detects the inconsistency and blocks the affected VLANs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

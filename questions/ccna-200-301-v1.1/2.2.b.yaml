@@ -1,0 +1,286 @@
+certification: ccna-200-301-v1.1
+topic: "2.2.b"
+questions:
+  - id: ccna-200-301-v1.1-2.2.b-q0001
+    difficulty: easy
+    type: single
+    question: How many bytes does an 802.1Q tag add to an Ethernet frame?
+    choices:
+      - {id: A, text: "26", explanation: "Incorrect. 26 bytes is the ISL header."}
+      - {id: B, text: "4", explanation: "Correct. The tag has a 2-byte TPID and a 2-byte TCI."}
+      - {id: C, text: "2", explanation: "Incorrect. 2 bytes is only the TPID or TCI alone."}
+      - {id: D, text: "8", explanation: "Incorrect. 8 bytes would be two tags (QinQ)."}
+    answer: [B]
+    explanation: A tagged frame can be up to 1522 bytes, 4 more than the 1518-byte standard maximum.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0002
+    difficulty: medium
+    type: single
+    question: Where is the 802.1Q tag inserted in an Ethernet frame?
+    choices:
+      - {id: A, text: "After the payload, before the FCS", explanation: "Incorrect. The tag is in the header."}
+      - {id: B, text: "Before the destination MAC address", explanation: "Incorrect. Destination MAC comes first after the preamble."}
+      - {id: C, text: "Between the source MAC address and the EtherType/Length field", explanation: "Correct. The tag follows the source MAC address."}
+      - {id: D, text: "Inside the IP header", explanation: "Incorrect. 802.1Q is a Layer 2 tag."}
+    answer: [C]
+    explanation: Because the frame changes, the switch recalculates the FCS when adding or removing a tag.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0003
+    difficulty: medium
+    type: multiple
+    question: Which TWO fields are part of the 802.1Q tag? (Choose two.)
+    choices:
+      - {id: A, text: "Destination port number", explanation: "Incorrect. Ports are in the transport header."}
+      - {id: B, text: "Source IP address", explanation: "Incorrect. IP addresses are in the IP header."}
+      - {id: C, text: "TTL", explanation: "Incorrect. TTL is in the IP header."}
+      - {id: D, text: "Priority Code Point (3 bits)", explanation: "Correct. Used for CoS (802.1p) values 0 - 7."}
+      - {id: E, text: "VLAN ID (12 bits)", explanation: "Correct. Identifies VLANs 0 - 4095 (1 - 4094 usable)."}
+    answer: [D, E]
+    explanation: The tag also contains the TPID (0x8100) and the 1-bit Drop Eligible Indicator.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0004
+    difficulty: easy
+    type: single
+    question: Which TPID value identifies a frame as 802.1Q tagged?
+    choices:
+      - {id: A, text: "0x0800", explanation: "Incorrect. 0x0800 is the EtherType for IPv4."}
+      - {id: B, text: "0x8100", explanation: "Correct. The TPID 0x8100 sits where the EtherType would normally be."}
+      - {id: C, text: "0x0806", explanation: "Incorrect. 0x0806 is the EtherType for ARP."}
+      - {id: D, text: "0x86DD", explanation: "Incorrect. 0x86DD is the EtherType for IPv6."}
+    answer: [B]
+    explanation: Receivers see 0x8100 and know that 2 more bytes of tag information follow.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0005
+    difficulty: medium
+    type: calculation
+    question: How many VLAN IDs are usable with the 12-bit VLAN ID field of 802.1Q?
+    choices:
+      - {id: A, text: "4094", explanation: "Correct. 2^12 = 4096 values; 0 and 4095 are reserved."}
+      - {id: B, text: "1024", explanation: "Incorrect. That would be 10 bits."}
+      - {id: C, text: "4096", explanation: "Incorrect. Two values are reserved."}
+      - {id: D, text: "1005", explanation: "Incorrect. 1005 is the end of the normal range."}
+    answer: [A]
+    explanation: Usable VLANs are 1 - 4094; 1006 - 4094 are the extended range.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0006
+    difficulty: medium
+    type: true-false
+    question: "True or false: 802.1Q encapsulates the original frame inside a new header and trailer, like ISL."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. 802.1Q inserts a 4-byte tag into the existing frame."}
+      - {id: B, text: "False", explanation: "Correct. ISL encapsulates (26-byte header + 4-byte CRC); 802.1Q only inserts a tag."}
+    answer: [B]
+    explanation: ISL is legacy and Cisco proprietary; modern switches support only 802.1Q.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0007
+    difficulty: medium
+    type: single
+    question: Which 802.1Q field carries the Layer 2 Class of Service (CoS) value used by QoS?
+    choices:
+      - {id: A, text: "Drop Eligible Indicator (DEI)", explanation: "Incorrect. 1 bit indicating drop eligibility."}
+      - {id: B, text: "Priority Code Point (PCP)", explanation: "Correct. 3 bits, values 0 - 7."}
+      - {id: C, text: "VLAN ID", explanation: "Incorrect. Identifies the VLAN only."}
+      - {id: D, text: "TPID", explanation: "Incorrect. Identifies the frame as tagged."}
+    answer: [B]
+    explanation: IP phones commonly mark voice frames with CoS 5 in the PCP field.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0008
+    difficulty: hard
+    type: scenario
+    question: Frames from VLAN 1 on a trunk with default settings are captured with Wireshark. How do they appear?
+    choices:
+      - {id: A, text: "With an ISL header", explanation: "Incorrect. 802.1Q trunks do not use ISL."}
+      - {id: B, text: "With an 802.1Q tag containing VLAN ID 0", explanation: "Incorrect. VLAN 0 tags (priority tags) are used for CoS without VLAN membership, not for native frames."}
+      - {id: C, text: "With an 802.1Q tag containing VLAN ID 1", explanation: "Incorrect. Only if 'vlan dot1q tag native' is configured."}
+      - {id: D, text: "Untagged, because VLAN 1 is the default native VLAN", explanation: "Correct. Native VLAN frames are sent without an 802.1Q tag by default."}
+    answer: [D]
+    explanation: All other VLANs on the trunk are tagged.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0009
+    difficulty: easy
+    type: single
+    question: Which standard defines VLAN tagging on trunk links between switches from different vendors?
+    choices:
+      - {id: A, text: "ISL", explanation: "Incorrect. Cisco proprietary and legacy."}
+      - {id: B, text: "IEEE 802.1Q", explanation: "Correct. The open VLAN tagging standard."}
+      - {id: C, text: "IEEE 802.1D", explanation: "Incorrect. Spanning tree."}
+      - {id: D, text: "IEEE 802.3ad", explanation: "Incorrect. Link aggregation (LACP), now 802.1AX."}
+    answer: [B]
+    explanation: All modern switches support 802.1Q trunking.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0010
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about 802.1Q frame processing are correct? (Choose two.)
+    choices:
+      - {id: A, text: "The receiving switch removes the tag before sending the frame out an access port", explanation: "Correct. End hosts receive untagged frames."}
+      - {id: B, text: "The tag is added to IP packets, not Ethernet frames", explanation: "Incorrect. It is a Layer 2 tag."}
+      - {id: C, text: "The sending switch adds the tag on egress of the trunk port", explanation: "Correct. Tags are added when a frame leaves on a trunk (except native VLAN)."}
+      - {id: D, text: "End hosts add the tag for their access VLAN", explanation: "Incorrect. Hosts normally send untagged frames."}
+      - {id: E, text: "Routers ignore 802.1Q tags", explanation: "Incorrect. Router subinterfaces process tags."}
+    answer: [A, C]
+    explanation: This tagging/untagging happens in hardware at wire speed.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0011
+    difficulty: hard
+    type: calculation
+    question: A switch forwards a 1500-byte IP packet in an Ethernet frame on an 802.1Q trunk (non-native VLAN). What is the frame size from destination MAC through FCS?
+    choices:
+      - {id: A, text: "1522 bytes", explanation: "Correct. 14-byte header + 4-byte tag + 1500 payload + 4-byte FCS = 1522."}
+      - {id: B, text: "1518 bytes", explanation: "Incorrect. That is the untagged size."}
+      - {id: C, text: "1544 bytes", explanation: "Incorrect. No standard header combination gives 1544."}
+      - {id: D, text: "1500 bytes", explanation: "Incorrect. That is the payload only."}
+    answer: [A]
+    explanation: Switches must accept 'baby giant' frames up to 1522 bytes on trunks.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0012
+    difficulty: medium
+    type: single
+    question: What does the router subinterface command 'encapsulation dot1Q 50' do?
+    choices:
+      - {id: A, text: "It sets VLAN 50 as the native VLAN", explanation: "Incorrect. Only with the 'native' keyword."}
+      - {id: B, text: "It associates the subinterface with VLAN 50 so it processes frames tagged with VLAN 50", explanation: "Correct. Required for router-on-a-stick."}
+      - {id: C, text: "It enables ISL", explanation: "Incorrect. dot1Q is 802.1Q."}
+      - {id: D, text: "It creates VLAN 50 in the VLAN database", explanation: "Incorrect. Routers do not have a VLAN database."}
+    answer: [B]
+    explanation: Configure the encapsulation before assigning an IP address to a subinterface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0013
+    difficulty: easy
+    type: true-false
+    question: "True or false: the 802.1Q VLAN ID field is 12 bits long."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. 12 bits allow values 0 - 4095."}
+      - {id: B, text: "False", explanation: "Incorrect. It is 12 bits."}
+    answer: [A]
+    explanation: The other 4 bits of the TCI are PCP (3) and DEI (1).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0014
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What does 'Encapsulation 802.1q' indicate?
+    exhibit: |
+      SW5# show interfaces trunk | begin Port
+      Port        Mode             Encapsulation  Status        Native vlan
+      Gi1/0/24    on               802.1q         trunking      1
+    choices:
+      - {id: A, text: "The port is an access port in VLAN 802", explanation: "Incorrect. The port is trunking."}
+      - {id: B, text: "The trunk tags frames using IEEE 802.1Q", explanation: "Correct. The trunk uses standard 802.1Q tagging."}
+      - {id: C, text: "The trunk carries IPv6 only", explanation: "Incorrect. Encapsulation does not limit Layer 3 protocols."}
+      - {id: D, text: "The trunk uses ISL encapsulation", explanation: "Incorrect. ISL would show 'isl'."}
+    answer: [B]
+    explanation: On platforms supporting both, 'n-802.1q' means the encapsulation was negotiated via DTP.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0015
+    difficulty: hard
+    type: troubleshooting
+    question: A router subinterface Gi0/0.10 has 'encapsulation dot1Q 100' and IP 10.10.0.1/24. The switch trunk carries VLAN 10 for the hosts in 10.10.0.0/24. Hosts cannot reach their gateway. What is wrong?
+    choices:
+      - {id: A, text: "802.1Q does not support VLAN 10", explanation: "Incorrect. VLAN 10 is valid."}
+      - {id: B, text: "The router needs 'ip routing'", explanation: "Incorrect. Routers route by default."}
+      - {id: C, text: "Subinterface numbers must match the VLAN", explanation: "Incorrect. Matching is convention only; the encapsulation matters."}
+      - {id: D, text: "The subinterface is listening for VLAN 100 tags instead of VLAN 10", explanation: "Correct. The subinterface number is only a label; the encapsulation VLAN must match the hosts' VLAN."}
+    answer: [D]
+    explanation: Correct with 'encapsulation dot1Q 10' on Gi0/0.10.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0016
+    difficulty: medium
+    type: single
+    question: What is the purpose of the global command 'vlan dot1q tag native'?
+    choices:
+      - {id: A, text: "It disables 802.1Q on all ports", explanation: "Incorrect. It does not disable trunking."}
+      - {id: B, text: "It makes the switch tag native VLAN frames on 802.1Q trunks", explanation: "Correct. This mitigates VLAN hopping via double tagging."}
+      - {id: C, text: "It removes tags from all VLANs", explanation: "Incorrect. It adds tagging for the native VLAN."}
+      - {id: D, text: "It changes the native VLAN to 1", explanation: "Incorrect. It does not change the native VLAN ID."}
+    answer: [B]
+    explanation: Both ends should agree; untagged frames may be dropped once native tagging is enforced.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0017
+    difficulty: medium
+    type: multiple
+    question: Which TWO devices commonly send or receive 802.1Q tagged frames? (Choose two.)
+    choices:
+      - {id: A, text: "A printer on an access port", explanation: "Incorrect. Sends untagged frames."}
+      - {id: B, text: "A router with subinterfaces for inter-VLAN routing", explanation: "Correct. Router-on-a-stick uses tagged frames."}
+      - {id: C, text: "A hub", explanation: "Incorrect. Hubs have no VLAN awareness."}
+      - {id: D, text: "A Cisco IP phone sending voice traffic in the voice VLAN", explanation: "Correct. Phones tag voice frames."}
+      - {id: E, text: "A standard desktop PC on an access port", explanation: "Incorrect. Sends untagged frames."}
+    answer: [B, D]
+    explanation: Virtualisation hosts and wireless controllers are other common tagged endpoints.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0018
+    difficulty: easy
+    type: single
+    question: Which value in the 802.1Q TCI field identifies the VLAN?
+    choices:
+      - {id: A, text: "VID", explanation: "Correct. The 12-bit VLAN identifier."}
+      - {id: B, text: "DEI", explanation: "Incorrect. Drop eligibility."}
+      - {id: C, text: "PCP", explanation: "Incorrect. Priority."}
+      - {id: D, text: "TPID", explanation: "Incorrect. Not part of the TCI; it identifies tagging."}
+    answer: [A]
+    explanation: TCI = PCP (3 bits) + DEI (1 bit) + VID (12 bits).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0019
+    difficulty: hard
+    type: single
+    question: Why must a switch recalculate the FCS when it adds an 802.1Q tag?
+    choices:
+      - {id: A, text: "Because the FCS covers the frame's header and data, and inserting the tag changes those bytes", explanation: "Correct. The old FCS would no longer match."}
+      - {id: B, text: "Because the FCS stores the VLAN ID", explanation: "Incorrect. The FCS does not contain VLAN information."}
+      - {id: C, text: "It does not need to recalculate the FCS", explanation: "Incorrect. Any change to the frame requires a new FCS."}
+      - {id: D, text: "Because 802.1Q uses a different checksum algorithm", explanation: "Incorrect. The same CRC-32 is used."}
+    answer: [A]
+    explanation: Recalculation happens in switch hardware with negligible delay.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.b-q0020
+    difficulty: medium
+    type: config-task
+    question: On SW1 (a Catalyst model that supports both ISL and 802.1Q), configure Gi1/0/24 as a static 802.1Q trunk toward SW2 and verify the encapsulation in use.
+    model_answer: |
+      interface GigabitEthernet1/0/24
+       switchport trunk encapsulation dot1q
+       switchport mode trunk
+      end
+      show interfaces trunk
+      show interfaces GigabitEthernet1/0/24 switchport | include Encapsulation
+    explanation: On switches that support both encapsulations, IOS refuses 'switchport mode trunk' while the encapsulation is 'auto', so 802.1Q must be selected first. 'show interfaces trunk' then shows '802.1q' in the Encapsulation column (not 'n-802.1q', which would indicate negotiation).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

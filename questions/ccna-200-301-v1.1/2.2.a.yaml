@@ -1,0 +1,324 @@
+certification: ccna-200-301-v1.1
+topic: "2.2.a"
+questions:
+  - id: ccna-200-301-v1.1-2.2.a-q0001
+    difficulty: easy
+    type: single
+    question: What is the purpose of a trunk port on a switch?
+    choices:
+      - {id: A, text: "To connect a single PC to one VLAN", explanation: "Incorrect. That is an access port."}
+      - {id: B, text: "To carry traffic for multiple VLANs over a single link", explanation: "Correct. Trunks tag frames so the receiving switch knows each frame's VLAN."}
+      - {id: C, text: "To route between VLANs", explanation: "Incorrect. Routing requires a Layer 3 device."}
+      - {id: D, text: "To aggregate several links into one logical link", explanation: "Incorrect. That is EtherChannel."}
+    answer: [B]
+    explanation: Trunks are used between switches, to routers (router-on-a-stick), to some APs and to servers that use VLAN tagging.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0002
+    difficulty: easy
+    type: single
+    question: Which interface commands statically configure an 802.1Q trunk on a Catalyst switch that also supports ISL?
+    choices:
+      - {id: A, text: "switchport mode trunk / encapsulation dot1Q 10", explanation: "Incorrect. 'encapsulation dot1Q' is a router subinterface command."}
+      - {id: B, text: "switchport mode dynamic auto", explanation: "Incorrect. Dynamic auto only becomes a trunk if the other side negotiates."}
+      - {id: C, text: "trunk enable", explanation: "Incorrect. Not valid IOS syntax."}
+      - {id: D, text: "switchport trunk encapsulation dot1q / switchport mode trunk", explanation: "Correct. On switches that support ISL, the encapsulation must be set before forcing trunk mode."}
+    answer: [D]
+    explanation: Switches that support only 802.1Q (most current Catalyst models) do not have or need the 'switchport trunk encapsulation' command.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0003
+    difficulty: medium
+    type: scenario
+    question: Both ends of a link are left in 'switchport mode dynamic auto'. What is the result?
+    choices:
+      - {id: A, text: "The link is err-disabled", explanation: "Incorrect. DTP does not err-disable ports."}
+      - {id: B, text: "The link becomes a trunk", explanation: "Incorrect. At least one side must be trunk or dynamic desirable."}
+      - {id: C, text: "The link becomes an access link because neither side initiates trunk negotiation", explanation: "Correct. Dynamic auto only responds to DTP requests; it never sends them."}
+      - {id: D, text: "The link carries only the native VLAN tagged", explanation: "Incorrect. It operates as an access port in the access VLAN."}
+    answer: [C]
+    explanation: "Combinations that form a trunk: trunk with trunk/desirable/auto; desirable with desirable/auto. Best practice is to configure trunks statically."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0004
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. On Gi1/0/2, VLAN 20 is allowed but missing from the last section. What is a likely reason?
+    exhibit: |
+      SW1# show interfaces trunk
+
+      Port        Mode             Encapsulation  Status        Native vlan
+      Gi1/0/1     on               802.1q         trunking      99
+      Gi1/0/2     desirable        802.1q         trunking      99
+
+      Port        Vlans allowed on trunk
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,20,99
+
+      Port        Vlans allowed and active in management domain
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,20,99
+
+      Port        Vlans in spanning tree forwarding state and not pruned
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,99
+    choices:
+      - {id: A, text: "VLAN 20 does not exist on SW1", explanation: "Incorrect. It appears as active in the management domain."}
+      - {id: B, text: "VLAN 20 is blocked by spanning tree (or pruned) on Gi1/0/2", explanation: "Correct. The last section lists VLANs forwarding in STP and not pruned."}
+      - {id: C, text: "Gi1/0/2 is not trunking", explanation: "Incorrect. Status shows 'trunking'."}
+      - {id: D, text: "The native VLAN is wrong", explanation: "Incorrect. Both trunks use native VLAN 99."}
+    answer: [B]
+    explanation: With redundant links, STP commonly blocks some VLANs on one of the trunks. Check 'show spanning-tree vlan 20'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0005
+    difficulty: medium
+    type: config-task
+    question: Configure Gi1/0/48 on SW1 as a static 802.1Q trunk that disables DTP, allows only VLANs 10, 20 and 99, and uses VLAN 99 as native VLAN. Verify.
+    model_answer: |
+      interface GigabitEthernet1/0/48
+       switchport mode trunk
+       switchport nonegotiate
+       switchport trunk allowed vlan 10,20,99
+       switchport trunk native vlan 99
+      end
+      show interfaces trunk
+      show interfaces GigabitEthernet1/0/48 switchport
+    explanation: "'switchport nonegotiate' stops DTP frames; the other side must also be configured as a static trunk. Restricting the allowed list limits broadcast flooding and the attack surface. The native VLAN must match on both ends."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0006
+    difficulty: hard
+    type: troubleshooting
+    question: An engineer adds VLAN 40 to a trunk with 'switchport trunk allowed vlan 40'. Immediately, users in VLANs 10 and 20 across that trunk lose connectivity. What happened?
+    choices:
+      - {id: A, text: "The command replaced the allowed list, so now only VLAN 40 is allowed", explanation: "Correct. The 'add' keyword is needed to append a VLAN."}
+      - {id: B, text: "The trunk renegotiated and became an access port", explanation: "Incorrect. The allowed list command does not change the mode."}
+      - {id: C, text: "STP blocked VLANs 10 and 20", explanation: "Incorrect. STP is not involved."}
+      - {id: D, text: "VLAN 40 has a higher priority than VLANs 10 and 20", explanation: "Incorrect. VLANs do not have priorities on trunks."}
+    answer: [A]
+    explanation: "Use 'switchport trunk allowed vlan add 40'. To restore: 'switchport trunk allowed vlan 10,20,40' (plus any native/management VLANs needed)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO DTP mode combinations form a trunk? (Choose two.)
+    choices:
+      - {id: A, text: "trunk with nonegotiate and dynamic auto", explanation: "Incorrect. With nonegotiate no DTP is sent, so the auto side stays access."}
+      - {id: B, text: "dynamic desirable and dynamic auto", explanation: "Correct. Desirable actively negotiates; auto responds."}
+      - {id: C, text: "dynamic auto and dynamic auto", explanation: "Incorrect. Neither side initiates."}
+      - {id: D, text: "access and dynamic desirable", explanation: "Incorrect. Access never trunks."}
+      - {id: E, text: "trunk and dynamic auto", explanation: "Correct. The trunk side sends DTP, auto agrees."}
+    answer: [B, E]
+    explanation: Statically configured trunks with 'switchport nonegotiate' are recommended for predictability and security.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: 'show interfaces trunk' lists only ports that are currently operating as trunks."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Ports that are access or not connected are not listed."}
+      - {id: B, text: "False", explanation: "Incorrect. Only operational trunks appear."}
+    answer: [A]
+    explanation: If an expected trunk is missing, check DTP modes, the remote side and the link status.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0009
+    difficulty: medium
+    type: single
+    question: Which command adds VLAN 30 to the list of VLANs allowed on an existing trunk without removing the others?
+    choices:
+      - {id: A, text: "switchport trunk allowed vlan add 30", explanation: "Correct. The 'add' keyword appends to the current list."}
+      - {id: B, text: "switchport access vlan 30", explanation: "Incorrect. This changes the access VLAN, which a trunk ignores."}
+      - {id: C, text: "switchport trunk allowed vlan 30", explanation: "Incorrect. This replaces the whole list."}
+      - {id: D, text: "switchport trunk vlan 30", explanation: "Incorrect. Not valid syntax."}
+    answer: [A]
+    explanation: "Other keywords: 'remove', 'except', 'all' and 'none'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0010
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. SW2 shows the output while connected to SW1 Gi1/0/1, which is configured as 'switchport mode trunk'. Why is SW2's port operating as an access port?
+    exhibit: |
+      SW2# show interfaces GigabitEthernet1/0/1 switchport | include Mode|Negotiation
+      Administrative Mode: static access
+      Operational Mode: static access
+      Negotiation of Trunking: Off
+    choices:
+      - {id: A, text: "SW1 must use dynamic desirable", explanation: "Incorrect. A static trunk on SW1 works with a trunk or dynamic port on SW2, but not with static access."}
+      - {id: B, text: "SW2's port is configured as static access, so it does not become a trunk even though SW1 is a static trunk", explanation: "Correct. Administrative Mode: static access overrides any DTP request."}
+      - {id: C, text: "DTP is disabled globally", explanation: "Incorrect. There is no global DTP disable; the mode is the issue."}
+      - {id: D, text: "The native VLANs differ", explanation: "Incorrect. Native VLAN mismatch does not change the mode."}
+    answer: [B]
+    explanation: "A trunk-to-access mismatch causes connectivity problems: SW1 tags frames that SW2 treats as access traffic. Configure SW2 as a trunk as well."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0011
+    difficulty: medium
+    type: single
+    question: Why is it a good practice to restrict the allowed VLANs on trunks?
+    choices:
+      - {id: A, text: "It is required for 802.1Q to work", explanation: "Incorrect. Trunks work with all VLANs allowed."}
+      - {id: B, text: "It increases the trunk's bandwidth", explanation: "Incorrect. Bandwidth is unchanged; utilisation drops."}
+      - {id: C, text: "It limits unnecessary broadcast, unknown unicast and multicast flooding and reduces the size of the STP domain per VLAN", explanation: "Correct. VLANs not needed on a link should not be carried across it."}
+      - {id: D, text: "It disables DTP", explanation: "Incorrect. DTP is controlled separately."}
+    answer: [C]
+    explanation: Manual pruning with the allowed list is deterministic and easy to audit.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0012
+    difficulty: easy
+    type: single
+    question: What is the default administrative mode of switch ports on most current Catalyst access switches?
+    choices:
+      - {id: A, text: "dynamic auto", explanation: "Correct. Ports respond to DTP but do not initiate trunking."}
+      - {id: B, text: "static access", explanation: "Incorrect. Static access must be configured."}
+      - {id: C, text: "routed", explanation: "Incorrect. Catalyst access switches default to Layer 2 ports."}
+      - {id: D, text: "trunk", explanation: "Incorrect. Ports are not trunks by default."}
+    answer: [A]
+    explanation: Because the default can still form a trunk with a desirable neighbour, configure access ports explicitly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0013
+    difficulty: medium
+    type: troubleshooting
+    question: A trunk between SW1 and SW2 is up, but hosts in VLAN 30 on SW2 cannot reach hosts in VLAN 30 on SW1. 'show interfaces trunk' on SW1 shows VLAN 30 in 'Vlans allowed on trunk' but not in 'Vlans allowed and active in management domain'. What is wrong?
+    choices:
+      - {id: A, text: "VLAN 30 has not been created on SW1", explanation: "Correct. A VLAN must exist locally to be active on the trunk."}
+      - {id: B, text: "The trunk uses ISL", explanation: "Incorrect. Encapsulation does not cause this."}
+      - {id: C, text: "VLAN 30 is the native VLAN", explanation: "Incorrect. The native VLAN is listed as active when it exists."}
+      - {id: D, text: "VLAN 30 is pruned on SW2", explanation: "Incorrect. Pruning would show in the last section, and the VLAN is not active on SW1 at all."}
+    answer: [A]
+    explanation: Create VLAN 30 on SW1 ('vlan 30'). Allowed and existing are separate requirements.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0014
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands verify trunk status? (Choose two.)
+    choices:
+      - {id: A, text: "show ip interface brief", explanation: "Incorrect. Shows Layer 3 status only."}
+      - {id: B, text: "show interfaces trunk", explanation: "Correct. Summary of all trunks: mode, encapsulation, native VLAN and VLAN lists."}
+      - {id: C, text: "show spanning-tree root", explanation: "Incorrect. Shows root bridge details."}
+      - {id: D, text: "show interfaces GigabitEthernet1/0/1 switchport", explanation: "Correct. Detailed administrative and operational mode for one port."}
+      - {id: E, text: "show vlan brief", explanation: "Incorrect. Trunk ports are not listed there."}
+    answer: [B, D]
+    explanation: Also use 'show dtp interface' to inspect DTP state on a specific port.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0015
+    difficulty: hard
+    type: scenario
+    question: An attacker connects a laptop running a tool that sends DTP 'desirable' frames to a user port left in its default dynamic mode. What can happen and how is it prevented?
+    choices:
+      - {id: A, text: "Nothing; DTP is only between Cisco switches", explanation: "Incorrect. Tools can emulate DTP."}
+      - {id: B, text: "The attacker can only reach the native VLAN", explanation: "Incorrect. A successful trunk gives access to all allowed VLANs."}
+      - {id: C, text: "The port can become a trunk, giving the attacker access to all allowed VLANs; prevent it with 'switchport mode access' (or static trunk plus 'switchport nonegotiate' where trunks are intended)", explanation: "Correct. This is a switch spoofing attack."}
+      - {id: D, text: "The port is err-disabled automatically", explanation: "Incorrect. No default protection against DTP exists."}
+    answer: [C]
+    explanation: Disabling DTP on all ports is a standard Layer 2 hardening step.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0016
+    difficulty: easy
+    type: single
+    question: Which trunk mode on a Catalyst switch actively tries to convert the link to a trunk using DTP?
+    choices:
+      - {id: A, text: "nonegotiate", explanation: "Incorrect. It disables DTP."}
+      - {id: B, text: "dynamic desirable", explanation: "Correct. It sends DTP requests."}
+      - {id: C, text: "dynamic auto", explanation: "Incorrect. It only responds."}
+      - {id: D, text: "access", explanation: "Incorrect. It never trunks."}
+    answer: [B]
+    explanation: "'switchport mode trunk' also sends DTP frames unless 'switchport nonegotiate' is configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: if one end of a link is 'switchport mode trunk' with 'switchport nonegotiate' and the other end is 'dynamic auto', the link becomes a trunk."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The auto side never receives DTP, so it stays an access port."}
+      - {id: B, text: "False", explanation: "Correct. Nonegotiate requires the other end to be statically configured as a trunk."}
+    answer: [B]
+    explanation: This mismatch leaves one side tagging and the other side untagging, which breaks connectivity.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0018
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement about trunk Gi1/0/1 is correct?
+    exhibit: |
+      SW1# show interfaces trunk
+
+      Port        Mode             Encapsulation  Status        Native vlan
+      Gi1/0/1     on               802.1q         trunking      99
+      Gi1/0/2     desirable        802.1q         trunking      99
+
+      Port        Vlans allowed on trunk
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,20,99
+
+      Port        Vlans allowed and active in management domain
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,20,99
+
+      Port        Vlans in spanning tree forwarding state and not pruned
+      Gi1/0/1     10,20,30,99
+      Gi1/0/2     10,99
+    choices:
+      - {id: A, text: "It is a static trunk ('on') using 802.1Q with native VLAN 99, carrying VLANs 10, 20, 30 and 99", explanation: "Correct. The Mode column shows 'on' for 'switchport mode trunk'."}
+      - {id: B, text: "VLAN 30 is blocked by STP on it", explanation: "Incorrect. VLAN 30 is forwarding on Gi1/0/1."}
+      - {id: C, text: "It carries all VLANs 1 - 4094", explanation: "Incorrect. Only the listed VLANs are allowed."}
+      - {id: D, text: "It negotiated trunking with DTP desirable", explanation: "Incorrect. Gi1/0/2 is desirable; Gi1/0/1 is on."}
+    answer: [A]
+    explanation: "Read each section of 'show interfaces trunk' in turn: mode/status, allowed, active, forwarding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0019
+    difficulty: medium
+    type: single
+    question: A trunk must stop carrying VLAN 1 but keep all other VLANs. Which command achieves this?
+    choices:
+      - {id: A, text: "switchport trunk allowed vlan remove 1", explanation: "Correct. Removes VLAN 1 from the allowed list."}
+      - {id: B, text: "switchport trunk allowed vlan except 1-4094", explanation: "Incorrect. This would remove everything."}
+      - {id: C, text: "no vlan 1", explanation: "Incorrect. VLAN 1 cannot be deleted."}
+      - {id: D, text: "switchport trunk native vlan 0", explanation: "Incorrect. VLAN 0 is not valid."}
+    answer: [A]
+    explanation: Control protocols such as CDP and DTP still operate after VLAN 1 is removed from the allowed list.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.2.a-q0020
+    difficulty: medium
+    type: single
+    question: Which device connection typically requires a trunk port rather than an access port?
+    choices:
+      - {id: A, text: "A network printer", explanation: "Incorrect. Use an access port."}
+      - {id: B, text: "A single user PC", explanation: "Incorrect. Use an access port."}
+      - {id: C, text: "An IP phone with a PC attached", explanation: "Incorrect. Use an access port with a voice VLAN."}
+      - {id: D, text: "A router performing router-on-a-stick inter-VLAN routing", explanation: "Correct. The router receives tagged frames for each VLAN on its subinterfaces."}
+    answer: [D]
+    explanation: "Other trunk use cases: switch-to-switch uplinks, virtualisation hosts and FlexConnect APs with local switching."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
