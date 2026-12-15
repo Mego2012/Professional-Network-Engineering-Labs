@@ -61,7 +61,7 @@ Status words: **Done** · **In progress** · **Not started**.
 | 19 | Troubleshooting library | In progress | 39 tickets; blind-ticket mode pending |
 | 20 | Projects | In progress | 10 capstones exist |
 | 21 | Dashboard and final validation | Not started | Must separate "exists" from "validated" |
-| 22 | Arabic study book per certification | Not started | Requested 2026-12-15, after steps 1–21. One original Arabic book per active certification in `books/ar/<certification-id>/`: one chapter per official domain, one section per official topic (explanation, diagrams, CLI/PowerShell examples, common mistakes, troubleshooting, review questions, links to the topic's labs and question bank). English technical terms kept beside the Arabic. A validator will check that every official topic has its section; a single HTML/PDF per book is built from the Markdown |
+| 22 | Arabic study book per certification | In progress | Requested 2026-12-15, after steps 1–21. One original Arabic book per active certification in `books/ar/<certification-id>/`: one chapter per official domain, one section per official topic (explanation, diagrams, CLI/PowerShell examples, common mistakes, troubleshooting, review questions, links to the topic's labs and question bank). English technical terms kept beside the Arabic. `tools/books.py` validates every section (required sub-headings, ≥300 words, ≥50% Arabic text, ≥3 review questions, links to labs/questions) and builds one right-to-left HTML per book (print to PDF). CCNA v1.1 book started: reference section 1.6 |
 
 ## Checkpoint log
 
