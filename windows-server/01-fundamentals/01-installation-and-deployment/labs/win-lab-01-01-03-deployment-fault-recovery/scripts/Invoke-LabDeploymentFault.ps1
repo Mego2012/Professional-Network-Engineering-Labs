@@ -47,7 +47,11 @@ param(
     [string]$GoldenVhdPath = 'C:\Lab\Golden\WS2025-Core-golden.vhdx',
 
     [ValidateNotNullOrEmpty()]
-    [string]$VMRoot = 'C:\Lab\VMs'
+    [string]$VMRoot = 'C:\Lab\VMs',
+
+    # Name of the VM that fault D builds with a broken answer file.
+    [ValidateNotNullOrEmpty()]
+    [string]$FaultVMName = 'SRV06'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -108,7 +112,7 @@ switch ($Fault) {
         $xmlPath = Join-Path -Path $env:TEMP -ChildPath 'unattend-SRV06.xml'
         if ($PSCmdlet.ShouldProcess('SRV06', 'Create VM with an answer file whose ComputerName is invalid')) {
             $pw = Read-Host -Prompt 'Local Administrator password for SRV06 (lab only)' -AsSecureString
-            & (Join-Path $tool 'New-LabUnattendFile.ps1') -ComputerName SRV06 -IPAddress 10.0.100.24 `
+            & (Join-Path $tool 'New-LabUnattendFile.ps1') -ComputerName $FaultVMName -IPAddress 10.0.100.24 `
                 -InterfaceIdentifier 00-15-5D-64-00-24 -AdministratorPassword $pw -Path $xmlPath | Out-Null
             # 'SRV06_UTILITY_NODE' is 18 characters and contains '_' - invalid for ComputerName.
             (Get-Content -Path $xmlPath -Raw).Replace('<ComputerName>SRV06</ComputerName>', '<ComputerName>SRV06_UTILITY_NODE</ComputerName>') |

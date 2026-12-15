@@ -37,7 +37,14 @@ param(
 
     [Parameter()]
     [ValidatePattern('^[A-Za-z]+/[A-Za-z0-9.-]+$')]
-    [string]$WebSpn = 'HTTP/web.corp.example.com'
+    [string]$WebSpn = 'HTTP/web.corp.example.com',
+
+    # Member server for the time-skew fault and client for the encryption-type fault.
+    [ValidateNotNullOrEmpty()]
+    [string]$ServerName = 'SRV01',
+
+    [ValidateNotNullOrEmpty()]
+    [string]$ClientName = 'CL01'
 )
 
 Import-Module -Name ActiveDirectory -ErrorAction Stop
@@ -50,7 +57,7 @@ try {
     }
 
     if ($Fault -contains 'TimeSkew' -and $PSCmdlet.ShouldProcess('SRV01', 'Disable time sync and move clock +8 minutes')) {
-        Invoke-Command -ComputerName SRV01 -ErrorAction Stop -ScriptBlock {
+        Invoke-Command -ComputerName $ServerName -ErrorAction Stop -ScriptBlock {
             Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\Parameters' -Name Type -Value 'NoSync'
             Restart-Service -Name w32time
             Set-Date -Date (Get-Date).AddMinutes(8) | Out-Null
@@ -59,7 +66,7 @@ try {
 
     if ($Fault -contains 'EncryptionType' -and $PSCmdlet.ShouldProcess('gmsa-web / CL01', 'RC4-only account, AES-only client')) {
         Set-ADServiceAccount -Identity gmsa-web -KerberosEncryptionType RC4 -ErrorAction Stop
-        Invoke-Command -ComputerName CL01 -ErrorAction Stop -ScriptBlock {
+        Invoke-Command -ComputerName $ClientName -ErrorAction Stop -ScriptBlock {
             $key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters'
             if (-not (Test-Path -Path $key)) { New-Item -Path $key -Force | Out-Null }
             New-ItemProperty -Path $key -Name SupportedEncryptionTypes -Value 24 -PropertyType DWord -Force | Out-Null  # AES128 + AES256
@@ -73,7 +80,10 @@ try {
     if ($Fault -contains 'SecureChannel' -and $PSCmdlet.ShouldProcess('SRV02$', 'Reset machine password on the DC only')) {
         $bytes = [byte[]]::new(48)
         [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-        $throwaway = ConvertTo-SecureString -String ([Convert]::ToBase64String($bytes)) -AsPlainText -Force
+        # Random machine password nobody knows: built straight into a SecureString, never stored as plain text.
+        $throwaway = [System.Security.SecureString]::new()
+        foreach ($c in [Convert]::ToBase64String($bytes).ToCharArray()) { $throwaway.AppendChar($c) }
+        $throwaway.MakeReadOnly()
         Set-ADAccountPassword -Identity (Get-ADComputer -Identity SRV02) -Reset -NewPassword $throwaway -ErrorAction Stop
         Remove-Variable -Name throwaway, bytes
     }

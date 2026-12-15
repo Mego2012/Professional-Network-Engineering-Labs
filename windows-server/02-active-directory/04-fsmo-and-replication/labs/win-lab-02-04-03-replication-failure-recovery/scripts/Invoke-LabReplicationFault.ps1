@@ -26,7 +26,14 @@
 param(
     [Parameter(Mandatory)]
     [ValidateSet('A', 'B', 'C')]
-    [string]$Fault
+    [string]$Fault,
+
+    # Branch domain controller and the router that isolates it.
+    [ValidateNotNullOrEmpty()]
+    [string]$BranchDC = 'br1-dc01.corp.example.com',
+
+    [ValidateNotNullOrEmpty()]
+    [string]$BranchRouter = 'rtr01.corp.example.com'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,7 +46,7 @@ switch ($Fault) {
         $ntds = Get-ADObject -Identity (Get-ADDomainController -Identity BR1-DC01).NTDSSettingsObjectDN -Properties objectGUID
         $guid = $ntds.objectGUID.Guid
         if ($PSCmdlet.ShouldProcess("$guid._msdcs.$forestRoot", 'Stop Netlogon on BR1-DC01 and delete CNAME on all DNS servers')) {
-            Invoke-Command -ComputerName br1-dc01.corp.example.com -ScriptBlock { Stop-Service Netlogon -Force }
+            Invoke-Command -ComputerName $BranchDC -ScriptBlock { Stop-Service Netlogon -Force }
             foreach ($dc in 'dc01', 'dc02', 'br1-dc01') {
                 Get-DnsServerResourceRecord -ComputerName "$dc.corp.example.com" -ZoneName "_msdcs.$forestRoot" -Name $guid -RRType CName -ErrorAction SilentlyContinue |
                     Remove-DnsServerResourceRecord -ComputerName "$dc.corp.example.com" -ZoneName "_msdcs.$forestRoot" -Force
@@ -64,7 +71,7 @@ switch ($Fault) {
             & repadmin.exe /syncall DC01 /AdeP | Out-Null
         }
         if ($PSCmdlet.ShouldProcess('BR1-DC01', 'Isolate (disable RTR01 BR1 NIC) and delete the users on DC01')) {
-            Invoke-Command -ComputerName rtr01.corp.example.com -ScriptBlock { Disable-NetAdapter -Name BR1 -Confirm:$false }
+            Invoke-Command -ComputerName $BranchRouter -ScriptBlock { Disable-NetAdapter -Name BR1 -Confirm:$false }
             Get-ADUser -SearchBase $ou -Filter * | Remove-ADUser -Confirm:$false
             Write-Warning 'Leave BR1-DC01 isolated for at least 3 days (tombstone lifetime 2 days + garbage collection) before Task 4.'
         }

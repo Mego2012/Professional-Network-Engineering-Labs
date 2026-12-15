@@ -25,7 +25,11 @@
 param(
     [Parameter(Mandatory)]
     [ValidateSet('A', 'B', 'C', 'D', 'E')]
-    [string]$Fault
+    [string]$Fault,
+
+    # Second domain controller whose DFSR service fault A stops.
+    [ValidateNotNullOrEmpty()]
+    [string]$ReplicaDC = 'dc02.corp.example.com'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,7 +40,7 @@ $sys = 'HKLM\Software\Policies\Microsoft\Windows\System'
 switch ($Fault) {
     'A' {
         if ($PSCmdlet.ShouldProcess('DC02', 'Stop and disable DFSR; edit CORP-C-Win11-Workstations on DC01')) {
-            Invoke-Command -ComputerName dc02.corp.example.com -ScriptBlock { Stop-Service DFSR -Force; Set-Service DFSR -StartupType Disabled }
+            Invoke-Command -ComputerName $ReplicaDC -ScriptBlock { Stop-Service DFSR -Force; Set-Service DFSR -StartupType Disabled }
             Set-GPRegistryValue -Name CORP-C-Win11-Workstations -Key 'HKLM\Software\Corp' -ValueName BuildTag -Type String -Value 'v2-after-fault' -Server dc01.corp.example.com | Out-Null
         }
     }

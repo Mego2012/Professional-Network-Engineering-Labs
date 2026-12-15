@@ -50,7 +50,11 @@ param(
 
     [Parameter()]
     [ValidateNotNullOrEmpty()]
-    [string]$DomainController = 'dc01.corp.example.com'
+    [string]$DomainController = 'dc01.corp.example.com',
+
+    # Member server used for the persistence and log-clearing stages.
+    [ValidateNotNullOrEmpty()]
+    [string]$ServerName = 'SRV01'
 )
 
 Add-Type -AssemblyName System.DirectoryServices.AccountManagement
@@ -75,7 +79,7 @@ try {
     }
 
     if ($Stage -contains 'Persistence' -and $PSCmdlet.ShouldProcess('SRV01', 'Register CPU-burning scheduled task UpdateCheck')) {
-        Invoke-Command -ComputerName SRV01 -ErrorAction Stop -ScriptBlock {
+        Invoke-Command -ComputerName $ServerName -ErrorAction Stop -ScriptBlock {
             $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
                 -Argument '-NoProfile -WindowStyle Hidden -Command "$x=0; while ($true) { $x = ($x + 1) % 1000003 }"'
             $trigger = New-ScheduledTaskTrigger -AtStartup
@@ -88,7 +92,7 @@ try {
 
     if ($Stage -contains 'ClearLog' -and $PSCmdlet.ShouldProcess('SRV01 Security log', 'Clear')) {
         Start-Sleep -Seconds 60   # give WEF time to forward the earlier events
-        Invoke-Command -ComputerName SRV01 -ErrorAction Stop -ScriptBlock { & wevtutil.exe cl Security }
+        Invoke-Command -ComputerName $ServerName -ErrorAction Stop -ScriptBlock { & wevtutil.exe cl Security }
     }
     Write-Warning -Message ('Simulation finished at {0:s}. Note the time but do not tell the learners.' -f (Get-Date))
 }
