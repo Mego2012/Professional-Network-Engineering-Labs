@@ -45,7 +45,7 @@ Status words: **Done** · **In progress** · **Not started**.
 | 7 | Advanced routing and HA | In progress | CCNA-level [FHRP](../ccna/18-first-hop-redundancy/README.md) and [QoS](../ccna/19-qos-fundamentals/README.md) modules added (3 labs each); ENCOR/ENARSI modules still need 2 more labs each |
 | 8 | Validate routing before switching | Not started | Gate: phases 1–4 complete in COVERAGE terms |
 | 9 | Switching | In progress | CCNA 03, 06, 07, 08 meet the 3-lab rule |
-| 10 | Remaining CCNA | In progress | All 17 CCNA modules meet the 3-lab rule; questions pending |
+| 10 | Remaining CCNA | Done (static review) | All 17 CCNA modules meet the 3-lab rule; questions pending |
 | 11 | ENCOR / ENARSI | Not started | 1 lab per module; need 2 more each plus objectives |
 | 12 | Windows Server / AZ-802 | In progress | All 22 Windows modules meet the strict 3-lab rule; 33 AZ-802 topics (mostly Azure hybrid) still have no module; questions pending |
 | 13 | Fortinet / Sophos | Not started | Registries exist; no modules yet |
@@ -63,7 +63,8 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
-| 2026-12-15 | (this commit) | Evidence-based objective mapping audit of 66 CCNA labs (79 mappings, [log](gap-analysis/ccna-objective-mapping-audit.md)); CCNA v1.1 at 55.7%, 43 topics need new labs |
+| 2026-12-15 | (this commit) | CCNA v1.1 reaches 100% by the project criteria (97/97 topics: theory, 3 levelled labs, 20+ questions) after 33 new labs; still static review only, with the open verification items below |
+| 2026-12-15 | `f949525` | Evidence-based objective mapping audit of 66 CCNA labs (79 mappings, [log](gap-analysis/ccna-objective-mapping-audit.md)); CCNA v1.1 at 55.7%, 43 topics need new labs |
 | 2026-12-15 | `fbf54dd` | CCNA modules 18 FHRP, 19 QoS (official 3.5, 4.7: all 97 CCNA v1.1 topics now have theory), 20 router fundamentals, 21 RIP, 22 IS-IS; CCNA v1.1 at 40.2% |
 | 2026-12-15 | `8b7fc92` | CCNA v1.1 question banks complete; answer-length cue rule added and all 88 flagged topics fixed (622 questions edited, 0 answer keys changed) |
 | 2026-12-10 | `bb9810e` | All Windows Server modules meet the strict 3-lab rule (wave 2 complete) |
@@ -89,4 +90,6 @@ Items found in review that must be fixed before the related topic can count as c
 | FHRP/QoS: VRRPv3 syntax on IOSv 15.9, VRRP VIP-mismatch behaviour, interface tracking in emulators, IOSv MQC details (empty classes, fair-queue under shaper, WRED in child policy, policer set-dscp actions), IOL-XE MQC support | ccna/18-first-hop-redundancy, ccna/19-qos-fundamentals | Open: run on IOSv/IOL |
 | Security/wireless labs: `aaa common-criteria policy` on IOSv 15.9, privilege-15 lockout exemption, TACACS+ authorization for SSH public-key users, tac_plus packaging, `line aux 0` on IOSv, AireOS channel/power commands, IPsec debug wording, Packet Tracer WLC-2504 RF limits | ccna/14-network-security-fundamentals, ccna/11-wireless-networking | Open: run on IOSv / vWLC |
 | Architecture labs: IOSvL2 speed/duplex and CDP duplex-mismatch log, ZBF passing ICMP time-exceeded, Suricata 6/7 minimal config and rule on port 8080, Docker macvlan MACs, optic/PoE planning figures, log/show wording | ccna/01-network-fundamentals (labs 01-04 to 01-08) | Open: run on GNS3/Linux |
+| Addressing/L2/routing/mgmt labs: IOSvL2 `switchport block unicast` and storm-control, OSPF duplicate-RID message texts, anycast NA override flag, `show ip static route`, `copy tftp: null:`, `verify /md5` output, TFTP blocksize 8192 on IOSv 15.9 | ccna/02, 03, 04, 06, 08, 09, 10, 15 (new labs) | Open: run on IOSv/IOL |
+| Automation labs: Terraform `terraform_data` plan behaviour, Netmiko/NETCONF/RESTCONF code against devices, Cat8000v CEF/process output, CoPP running-config form, `configure replace ... force` on IOSv, Mininet/OVS optional part | ccna/17-automation-and-programmability (labs 17-04 to 17-10) | Open: run against IOSv/Cat8000v; Python unit tests pass |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |
