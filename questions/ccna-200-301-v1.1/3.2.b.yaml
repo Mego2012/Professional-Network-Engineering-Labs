@@ -69,9 +69,9 @@ questions:
             Route metric is 28416, traffic share count is 1
     choices:
       - {id: A, text: "OSPF is broken because its route is not installed", explanation: "Incorrect. OSPF still knows the route; it just loses the AD comparison."}
-      - {id: B, text: "The EIGRP route is installed because 28416 is lower than OSPF's metric", explanation: "Incorrect. Metric comparison across protocols does not happen."}
+      - {id: B, text: "The EIGRP route is installed because its metric of 28416 is lower than the OSPF route's metric", explanation: "Incorrect. Metric comparison across protocols does not happen."}
       - {id: C, text: "Both routes are installed but only one is shown", explanation: "Incorrect. Only one source is installed."}
-      - {id: D, text: "The EIGRP route is installed because its AD (90) is lower than OSPF's (110), regardless of the metrics", explanation: "Correct. The table shows code D with [90/...]."}
+      - {id: D, text: "The EIGRP route is installed because its AD (90) is lower than OSPF's (110)", explanation: "Correct. The table shows code D with [90/...]."}
     answer: [D]
     explanation: To make OSPF win, the AD would have to be changed (for example with the 'distance' command), which is a design decision rarely needed at CCNA level.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -95,7 +95,7 @@ questions:
     question: A floating static route to 0.0.0.0/0 is configured with AD 100 as a backup to an OSPF-learned default. What happens while OSPF supplies the default?
     choices:
       - {id: A, text: "Both are installed and load balanced", explanation: "Incorrect. Different sources are not load balanced."}
-      - {id: B, text: "The static route stays inactive because it is a backup", explanation: "Incorrect. IOS has no concept of 'backup'; the lowest AD wins."}
+      - {id: B, text: "The static route stays inactive in the RIB because it is marked as a backup by its AD", explanation: "Incorrect. IOS has no concept of 'backup'; the lowest AD wins."}
       - {id: C, text: "The router rejects the static route", explanation: "Incorrect. IOS accepts it."}
       - {id: D, text: "The static route is installed instead of OSPF's, because 100 is lower than 110", explanation: "Correct. AD 100 beats OSPF's 110, so the 'backup' is actually used as primary."}
     answer: [D]
@@ -150,9 +150,9 @@ questions:
     type: troubleshooting
     question: An engineer configured a floating static default 'ip route 0.0.0.0 0.0.0.0 198.51.100.1 110' as backup to an OSPF default (O*E2). Sometimes the static route is installed even when the OSPF default exists. Why?
     choices:
-      - {id: A, text: "Both routes have AD 110; the tie means IOS may keep the route it installed first, so the backup is not reliably a backup", explanation: "Correct. Floating routes must have a strictly higher AD than the primary."}
+      - {id: A, text: "Both routes have AD 110, so IOS may keep whichever it installed first; the backup is not reliable", explanation: "Correct. Floating routes must have a strictly higher AD than the primary."}
       - {id: B, text: "Static default routes cannot float", explanation: "Incorrect. Any static route can float with a suitable AD."}
-      - {id: C, text: "OSPF external routes always have AD 170", explanation: "Incorrect. OSPF routes, including externals, use AD 110 by default."}
+      - {id: C, text: "OSPF external (E2) routes use AD 170 by default, so a static route with AD 110 is preferred over them", explanation: "Incorrect. OSPF routes, including externals, use AD 110 by default."}
       - {id: D, text: "The OSPF metric of 1 is too low", explanation: "Incorrect. Metric is not compared with a static route."}
     answer: [A]
     explanation: Set the AD to 111 or higher (commonly 200 or 250) to ensure the static route is used only when OSPF has no default.
@@ -286,8 +286,8 @@ questions:
     choices:
       - {id: A, text: "OSPF is not running on R1", explanation: "Incorrect. The question concerns AD; OSPF can still be advertising the route, it simply loses the comparison."}
       - {id: B, text: "Static routes cannot have an AD other than 1", explanation: "Incorrect. Any value from 1 to 255 can be configured."}
-      - {id: C, text: "The static route needs the 'permanent' keyword", explanation: "Incorrect. 'permanent' keeps a route installed even when its interface is down, the opposite of what a backup needs."}
-      - {id: D, text: "The static route's AD of 100 is lower than OSPF's 110, so the static route wins; it should be set above 110", explanation: "Correct. A floating static must have a higher AD than the primary source."}
+      - {id: C, text: "The static route needs the 'permanent' keyword so that it is held back until the OSPF route is lost", explanation: "Incorrect. 'permanent' keeps a route installed even when its interface is down, the opposite of what a backup needs."}
+      - {id: D, text: "The static AD of 100 is lower than OSPF's 110, so the static route wins; it should be above 110", explanation: "Correct. A floating static must have a higher AD than the primary source."}
     answer: [D]
     explanation: "Replace the route with an AD such as 120 or 200: 'no ip route 10.70.0.0 255.255.0.0 192.0.2.9 100' followed by 'ip route 10.70.0.0 255.255.0.0 192.0.2.9 200'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]

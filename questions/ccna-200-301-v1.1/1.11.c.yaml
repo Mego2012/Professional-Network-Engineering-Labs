@@ -21,7 +21,7 @@ questions:
     question: "How does the wavelength of a 5 GHz signal compare with that of a 2.4 GHz signal?"
     choices:
       - {id: A, text: "It is shorter, because wavelength is inversely proportional to frequency.", explanation: "Correct. Wavelength = speed of light / frequency, so a higher frequency means a shorter wavelength."}
-      - {id: B, text: "It is longer, because higher frequencies have longer waves.", explanation: "Incorrect. The relationship is inverse."}
+      - {id: B, text: "It is longer, because wavelength grows in proportion to the frequency of the carrier.", explanation: "Incorrect. The relationship is inverse: wavelength = speed of light / frequency."}
       - {id: C, text: "It is the same; only amplitude differs.", explanation: "Incorrect. Different frequencies have different wavelengths."}
       - {id: D, text: "Wavelength depends only on transmit power.", explanation: "Incorrect. Power affects amplitude, not wavelength."}
     answer: [A]
@@ -34,10 +34,10 @@ questions:
     type: single
     question: "An AP transmits at the same power on both bands. Why do clients usually see a weaker 5 GHz signal than 2.4 GHz signal at the same distance through walls?"
     choices:
-      - {id: A, text: "Higher-frequency signals suffer more free-space loss and are absorbed more by building materials.", explanation: "Correct. 5 GHz attenuates more, which shortens its effective range."}
+      - {id: A, text: "Higher frequencies suffer more free-space loss and more absorption by building materials.", explanation: "Correct. 5 GHz attenuates more, which shortens its effective range."}
       - {id: B, text: "5 GHz uses fewer channels, so it is weaker.", explanation: "Incorrect. The number of channels does not determine signal strength."}
       - {id: C, text: "5 GHz radios always transmit at lower power by standard.", explanation: "Incorrect. The question states equal power; the difference is propagation."}
-      - {id: D, text: "5 GHz signals cannot pass through walls at all.", explanation: "Incorrect. They pass through walls, but with more loss."}
+      - {id: D, text: "5 GHz signals cannot pass through walls and reach clients only by reflecting around them.", explanation: "Incorrect. They pass through walls, but with more loss."}
     answer: [A]
     explanation: "Designers compensate with denser AP placement for 5 GHz, which also provides more capacity."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -77,7 +77,7 @@ questions:
     question: "A client reports an RSSI of -67 dBm from AP1 and -80 dBm from AP2. Which statement is correct?"
     choices:
       - {id: A, text: "AP1's signal is stronger, because -67 dBm is closer to zero than -80 dBm.", explanation: "Correct. Received signal values are negative dBm; the less negative, the stronger."}
-      - {id: B, text: "AP2's signal is stronger, because 80 is larger than 67.", explanation: "Incorrect. The values are negative, so -80 dBm is weaker."}
+      - {id: B, text: "AP2's signal is stronger, because -80 dBm represents a larger absolute power value.", explanation: "Incorrect. The values are negative dBm, so -80 dBm is weaker than -67 dBm."}
       - {id: C, text: "Both signals are equal in strength.", explanation: "Incorrect. They differ by 13 dB, which is a large difference."}
       - {id: D, text: "RSSI cannot be compared between APs.", explanation: "Incorrect. Comparing RSSI from different APs is how clients decide when to roam."}
     answer: [A]
@@ -188,9 +188,9 @@ questions:
     type: single
     question: "What does the unit dBi express for an antenna?"
     choices:
-      - {id: A, text: "Gain relative to a theoretical isotropic antenna that radiates equally in all directions", explanation: "Correct. 'i' stands for isotropic."}
+      - {id: A, text: "Gain relative to a theoretical isotropic radiator", explanation: "Correct. 'i' stands for isotropic: an ideal antenna that radiates equally in all directions."}
       - {id: B, text: "Power relative to 1 milliwatt", explanation: "Incorrect. That is dBm."}
-      - {id: C, text: "Gain relative to a dipole antenna", explanation: "Incorrect. That is dBd."}
+      - {id: C, text: "Gain relative to a standard half-wave dipole antenna", explanation: "Incorrect. Gain relative to a dipole is dBd (0 dBd = 2.15 dBi)."}
       - {id: D, text: "Interference level in the band", explanation: "Incorrect. dBi measures gain, not interference."}
     answer: [A]
     explanation: "Antenna gain does not add energy; it focuses it in certain directions. A simple dipole has about 2.14 dBi of gain."
@@ -202,8 +202,8 @@ questions:
     type: scenario
     question: "A long, narrow corridor needs coverage from an AP mounted at one end. Which antenna type is most suitable?"
     choices:
-      - {id: A, text: "A directional antenna (for example a patch or Yagi) aimed down the corridor", explanation: "Correct. Directional antennas focus energy in one direction, extending coverage along the corridor."}
-      - {id: B, text: "An omnidirectional antenna", explanation: "Incorrect. Omni antennas spread energy in all horizontal directions, wasting much of it on walls behind the AP."}
+      - {id: A, text: "A directional antenna, such as a patch or Yagi, aimed down the corridor", explanation: "Correct. Directional antennas focus energy in one direction, extending coverage along the corridor."}
+      - {id: B, text: "An omnidirectional antenna, which spreads its energy evenly in all horizontal directions", explanation: "Incorrect. Omni antennas spread energy in all horizontal directions, wasting much of it on walls behind the AP."}
       - {id: C, text: "No antenna, to reduce interference", explanation: "Incorrect. A radio needs an antenna to transmit effectively."}
       - {id: D, text: "An antenna with negative gain", explanation: "Incorrect. Lower gain reduces range in the desired direction."}
     answer: [A]
@@ -217,7 +217,7 @@ questions:
     question: "A client shows an RSSI of -60 dBm to its AP, yet throughput is poor and retries are high. A survey shows a noise floor of -70 dBm in the area. What is the most likely issue?"
     choices:
       - {id: A, text: "The SNR is only about 10 dB, so the client must use low data rates and suffers errors.", explanation: "Correct. A strong signal is not enough if the noise is also high; SNR determines achievable data rates."}
-      - {id: B, text: "The RSSI is too strong and saturates the client.", explanation: "Incorrect. -60 dBm is a normal, healthy signal level."}
+      - {id: B, text: "The -60 dBm RSSI is too strong, so the client receiver saturates and its frames need retries.", explanation: "Incorrect. -60 dBm is a normal, healthy signal level; receiver saturation happens only very close to a transmitter."}
       - {id: C, text: "The SSID is hidden.", explanation: "Incorrect. SSID visibility does not affect throughput once connected."}
       - {id: D, text: "The client is using IPv6.", explanation: "Incorrect. The IP version is unrelated to RF quality."}
     answer: [A]
@@ -257,7 +257,7 @@ questions:
     question: "What does a frequency of 2.4 GHz mean?"
     choices:
       - {id: A, text: "The wave completes about 2.4 billion cycles per second.", explanation: "Correct. Hertz means cycles per second; giga means billion."}
-      - {id: B, text: "The signal travels 2.4 km per second.", explanation: "Incorrect. Radio waves travel at about the speed of light."}
+      - {id: B, text: "The signal propagates through free space at 2.4 km per second.", explanation: "Incorrect. Radio waves travel at about the speed of light."}
       - {id: C, text: "The signal carries 2.4 Gbps of data.", explanation: "Incorrect. Frequency is not the data rate."}
       - {id: D, text: "The wavelength is 2.4 m.", explanation: "Incorrect. The 2.4 GHz wavelength is about 12.5 cm."}
     answer: [A]
@@ -272,7 +272,7 @@ questions:
     choices:
       - {id: A, text: "The maximum data rate roughly doubles, but more spectrum is used.", explanation: "Correct. Twice the bandwidth carries about twice the data, at the cost of fewer available channels."}
       - {id: B, text: "The range doubles.", explanation: "Incorrect. Wider channels do not increase range and spread power over more spectrum."}
-      - {id: C, text: "The frequency band changes from 2.4 GHz to 5 GHz.", explanation: "Incorrect. Width is independent of the band."}
+      - {id: C, text: "The radio moves from the 2.4 GHz band to 5 GHz, where 40 MHz is allowed.", explanation: "Incorrect. Width is independent of the band, and 40 MHz is permitted in 2.4 GHz too."}
       - {id: D, text: "The noise floor drops by half.", explanation: "Incorrect. A wider channel actually collects more noise."}
     answer: [A]
     explanation: "Channel width, modulation (QAM level), coding and the number of spatial streams together determine the PHY data rate."

@@ -20,10 +20,10 @@ questions:
     type: single
     question: "On which interface is 'ip helper-address' configured to relay DHCP requests for clients?"
     choices:
-      - {id: A, text: "The interface (or SVI/subinterface) that receives the clients' broadcasts, usually their default gateway", explanation: "Correct. The relay must hear the broadcast to forward it."}
-      - {id: B, text: "The interface facing the DHCP server", explanation: "Incorrect. That interface never receives the client broadcasts."}
+      - {id: A, text: "The client-facing interface or SVI that receives the DHCP broadcasts", explanation: "Correct. The relay must hear the client broadcast to forward it, so the helper goes on the clients' gateway interface."}
+      - {id: B, text: "The server-facing interface, where the relayed unicast leaves toward the server", explanation: "Incorrect. That interface never receives the client broadcasts, so it has nothing to relay."}
       - {id: C, text: "Every interface on the router", explanation: "Incorrect. Only client-facing interfaces need it."}
-      - {id: D, text: "The DHCP server's network interface", explanation: "Incorrect. The helper is configured on the router, not the server."}
+      - {id: D, text: "The DHCP server's own interface, pointing back to the client gateway", explanation: "Incorrect. The helper is configured on the router that hears the broadcasts, not on the server."}
     answer: [A]
     explanation: "The relay agent listens for DHCP broadcasts on the client-facing interface and unicasts them to the server address configured with 'ip helper-address'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
@@ -65,8 +65,8 @@ questions:
     choices:
       - {id: A, text: "0.0.0.0", explanation: "Incorrect. giaddr is 0.0.0.0 only when no relay is involved."}
       - {id: B, text: "The IP address of the interface that received the client broadcast", explanation: "Correct. This lets the server choose the correct scope and reply to the relay."}
-      - {id: C, text: "The client's MAC address", explanation: "Incorrect. The client hardware address is stored in chaddr."}
-      - {id: D, text: "The DHCP server's address", explanation: "Incorrect. The server address is the destination of the relayed packet."}
+      - {id: C, text: "The client's MAC address, copied from the Ethernet source of the request", explanation: "Incorrect. The client hardware address is carried in chaddr, not giaddr."}
+      - {id: D, text: "The DHCP server's address, taken from the ip helper-address command", explanation: "Incorrect. The server address is the destination of the relayed packet, not the giaddr value."}
     answer: [B]
     explanation: "The relay agent (RFC 1542 behavior) fills in giaddr with its receiving interface address, then unicasts the message to the server. The server returns its reply to that address."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
@@ -100,10 +100,10 @@ questions:
        ip address 10.99.255.2 255.255.255.252
        ip helper-address 10.99.0.10
     choices:
-      - {id: A, text: "The helper address is configured on the WAN interface instead of the VLAN 30 subinterface", explanation: "Correct. It must be on the interface that receives the client broadcasts (Gi0/0.30)."}
-      - {id: B, text: "The server address must be a broadcast address", explanation: "Incorrect. The helper needs the server's unicast address."}
+      - {id: A, text: "The helper address is on the WAN interface, not on the VLAN 30 subinterface", explanation: "Correct. It must be on the interface that receives the client broadcasts (Gi0/0.30)."}
+      - {id: B, text: "The helper must point to the subnet broadcast address of the server's network", explanation: "Incorrect. The helper needs the server's unicast address."}
       - {id: C, text: "Subinterfaces cannot relay DHCP", explanation: "Incorrect. Subinterfaces support ip helper-address."}
-      - {id: D, text: "The encapsulation must be native for DHCP to work", explanation: "Incorrect. DHCP works on tagged VLANs."}
+      - {id: D, text: "The VLAN 30 subinterface must use native encapsulation for DHCP broadcasts to work", explanation: "Incorrect. DHCP relay works on tagged VLAN subinterfaces."}
     answer: [A]
     explanation: "The relay agent only acts on broadcasts received on the interface where 'ip helper-address' is configured. Move the command to GigabitEthernet0/0.30."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]
@@ -114,8 +114,8 @@ questions:
     type: troubleshooting
     question: "Clients in 10.40.0.0/24 do not get leases. The relay is correctly configured on their gateway (10.40.0.1), and 'debug' on the server shows DISCOVER messages arriving from 10.40.0.1 and OFFERs being sent. Clients never receive the offers. What is the most likely cause?"
     choices:
-      - {id: A, text: "Clients must be configured with the server's address", explanation: "Incorrect. Clients use broadcasts and do not need the server address."}
-      - {id: B, text: "The relay is missing on the server-facing interface", explanation: "Incorrect. The relay only needs to be on the client-facing interface."}
+      - {id: A, text: "Clients must be configured with the server's address because the relay only forwards unicast", explanation: "Incorrect. Clients broadcast DISCOVER and the relay converts it, so clients never need the server address."}
+      - {id: B, text: "The relay is also required on the server-facing interface so the OFFER can be relayed back to the clients", explanation: "Incorrect. The relay is only configured on the client-facing interface; it also handles the replies there."}
       - {id: C, text: "The DHCP server has no route back to 10.40.0.0/24, so replies to giaddr 10.40.0.1 cannot be delivered", explanation: "Correct. The server sends its reply to the relay address."}
       - {id: D, text: "The lease time is too long", explanation: "Incorrect. Lease time does not stop offers from arriving."}
     answer: [C]
@@ -188,8 +188,8 @@ questions:
     type: scenario
     question: "A branch router's Internet interface receives its address by DHCP from the ISP. The administrator also configured 'ip route 0.0.0.0 0.0.0.0 198.51.100.1' (a backup path via another link). Which default route is used while both paths are available?"
     choices:
-      - {id: A, text: "The static route to 198.51.100.1, because its administrative distance (1) is lower than the DHCP-learned default route (254)", explanation: "Correct. Lower AD wins."}
-      - {id: B, text: "The DHCP-learned route, because dynamically learned routes are preferred", explanation: "Incorrect. The DHCP default route has AD 254."}
+      - {id: A, text: "The static route to 198.51.100.1, because its AD (1) is lower than the DHCP default route's (254)", explanation: "Correct. Lower AD wins."}
+      - {id: B, text: "The DHCP-learned route, because IOS prefers a default route learned from the ISP over a manually configured one", explanation: "Incorrect. The DHCP default route has AD 254, so the static route (AD 1) is preferred."}
       - {id: C, text: "Both, load-balanced equally", explanation: "Incorrect. Different ADs mean only the best route is installed."}
       - {id: D, text: "Neither, because the routes conflict", explanation: "Incorrect. IOS selects the route with the lower AD."}
     answer: [A]
@@ -245,10 +245,10 @@ questions:
     type: single
     question: "Why is a DHCP relay agent needed when the DHCP server is on a different subnet from the clients?"
     choices:
-      - {id: A, text: "DHCP servers cannot use unicast", explanation: "Incorrect. Servers commonly use unicast to relays."}
+      - {id: A, text: "DHCP servers cannot send unicast replies, so a relay must rebroadcast every OFFER", explanation: "Incorrect. Servers commonly send unicast replies to relays."}
       - {id: B, text: "Clients need to know the server's MAC address", explanation: "Incorrect. Clients do not need it."}
-      - {id: C, text: "Clients send DHCPDISCOVER as a broadcast, and routers do not forward broadcasts between subnets", explanation: "Correct. The relay converts the broadcast into a routed unicast."}
-      - {id: D, text: "Routers block UDP 67 by default", explanation: "Incorrect. Routers forward unicast UDP 67 normally; the issue is the broadcast."}
+      - {id: C, text: "Clients broadcast DHCPDISCOVER, and routers do not forward broadcasts between subnets", explanation: "Correct. The relay converts the broadcast into a routed unicast."}
+      - {id: D, text: "Routers block UDP port 67 by default, so a relay is needed to open it toward the server", explanation: "Incorrect. Routers forward unicast UDP 67 normally; the issue is that the client request is a broadcast."}
     answer: [C]
     explanation: "A client without an address can only broadcast. The relay agent on the client's gateway forwards those broadcasts to central servers, which allows DHCP to be centralized."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1542"]

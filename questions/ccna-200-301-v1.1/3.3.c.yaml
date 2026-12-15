@@ -55,7 +55,7 @@ questions:
       L        10.2.2.1/32 is directly connected, GigabitEthernet0/1
     choices:
       - {id: A, text: "They are learned from OSPF", explanation: "Incorrect. OSPF routes use code O."}
-      - {id: B, text: "They are static host routes configured by an administrator", explanation: "Incorrect. Static host routes would use code S."}
+      - {id: B, text: "They are static host routes that an administrator configured for R1's management access", explanation: "Incorrect. Static host routes would use code S."}
       - {id: C, text: "They are automatically created host routes for R1's own interface addresses", explanation: "Correct. Local (L) routes are /32 host routes for addresses configured on the router."}
       - {id: D, text: "They point to neighbours on the connected subnets", explanation: "Incorrect. They represent R1 itself, not neighbours."}
     answer: [C]
@@ -70,8 +70,8 @@ questions:
     choices:
       - {id: A, text: "Because OSPF cannot carry host routes", explanation: "Incorrect. OSPF can carry /32 routes (for example loopbacks)."}
       - {id: B, text: "To reduce the routing table size", explanation: "Incorrect. Host routes add entries; they do not reduce them."}
-      - {id: C, text: "Because host routes have a lower AD than network routes", explanation: "Incorrect. Static AD is 1 in both cases."}
-      - {id: D, text: "To send traffic for one specific device along a different path from the rest of its subnet", explanation: "Correct. A /32 overrides any broader route for that one address."}
+      - {id: C, text: "Because host routes have a lower AD than network routes, so the router prefers them when both are present", explanation: "Incorrect. Static AD is 1 in both cases; a /32 wins by longest prefix match, not by AD."}
+      - {id: D, text: "To send traffic for one device along a different path from the rest of its subnet", explanation: "Correct. A /32 overrides any broader route for that one address."}
     answer: [D]
     explanation: "Typical uses: reaching a specific server via a firewall or a dedicated link, or reaching a remote loopback for management."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -156,10 +156,10 @@ questions:
     type: troubleshooting
     question: A host route 'ip route 10.9.9.9 255.255.255.255 10.0.0.50' was added to reach a server behind R5. Later the server moves to 10.9.9.10, but the /32 remains. Users now report that the old address is unreachable while all other 10.9.9.x hosts work. Which statement is correct?
     choices:
-      - {id: A, text: "The router automatically updates the host route", explanation: "Incorrect. Static routes are never updated automatically."}
+      - {id: A, text: "The router automatically updates the host route when the server's ARP entry changes to 10.9.9.10", explanation: "Incorrect. Static routes are never updated automatically."}
       - {id: B, text: "Host routes affect the whole /24", explanation: "Incorrect. A /32 affects only one address."}
       - {id: C, text: "Host routes expire after 24 hours", explanation: "Incorrect. Static routes never expire."}
-      - {id: D, text: "The stale host route still diverts 10.9.9.9 toward 10.0.0.50, overriding the normal network route", explanation: "Correct. Longest prefix match keeps sending that one address to the old path."}
+      - {id: D, text: "The stale host route still sends 10.9.9.9 toward 10.0.0.50, overriding the network route", explanation: "Correct. Longest prefix match keeps sending that one address to the old path."}
     answer: [D]
     explanation: Remove the stale /32 with 'no ip route 10.9.9.9 255.255.255.255 10.0.0.50' and document host routes with the 'name' keyword.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -263,7 +263,7 @@ questions:
     choices:
       - {id: A, text: "The /32 route covers 10.255.0.0 - 10.255.0.7", explanation: "Incorrect. A /32 covers one address only."}
       - {id: B, text: "R1 has a host route for 10.255.0.7 only; there is no route covering 10.255.0.8", explanation: "Correct. Without a matching route or default, traffic to .8 is dropped."}
-      - {id: C, text: "R1 must use 255.255.255.0 for loopback routes", explanation: "Incorrect. Any appropriate mask works."}
+      - {id: C, text: "R1 must use the 255.255.255.0 mask for loopback routes so that the whole range is reachable", explanation: "Incorrect. Any appropriate mask works."}
       - {id: D, text: "SSH is not supported to loopback interfaces", explanation: "Incorrect. SSH to loopbacks is a common management practice."}
     answer: [B]
     explanation: Add a host route for 10.255.0.8, or a summary such as 10.255.0.0/24 toward the appropriate next hop.

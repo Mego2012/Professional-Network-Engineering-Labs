@@ -6,8 +6,8 @@ questions:
     type: single
     question: What problem do first hop redundancy protocols (FHRPs) solve?
     choices:
-      - {id: A, text: "They provide redundant paths between switches without loops", explanation: "Incorrect. That is STP's job."}
-      - {id: B, text: "They keep hosts' default gateway available when one gateway router fails, without reconfiguring the hosts", explanation: "Correct. Hosts use a virtual IP that moves between routers."}
+      - {id: A, text: "They provide redundant Layer 2 paths between access and distribution switches without creating loops", explanation: "Incorrect. That is STP's job."}
+      - {id: B, text: "They keep the hosts' default gateway available when a gateway router fails, without host changes", explanation: "Correct. Hosts use a virtual IP that moves between routers."}
       - {id: C, text: "They load balance traffic between routing protocols", explanation: "Incorrect. FHRPs are not related to routing protocol selection."}
       - {id: D, text: "They assign IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
     answer: [B]
@@ -82,9 +82,9 @@ questions:
       Vl10        10   110 P Active  local           10.10.10.3      10.10.10.1
     choices:
       - {id: A, text: "The group is using VRRP", explanation: "Incorrect. 'show standby' is HSRP output."}
-      - {id: B, text: "SW1 is the active router for VLAN 10 and will preempt because P is set; 10.10.10.3 is standby", explanation: "Correct. 'Active local' and the P flag show this."}
+      - {id: B, text: "SW1 is active for VLAN 10 and will preempt (P is set); 10.10.10.3 is the standby router", explanation: "Correct. 'Active local' and the P flag show this."}
       - {id: C, text: "SW1 is the standby router", explanation: "Incorrect. The State column says Active."}
-      - {id: D, text: "Hosts should use 10.10.10.2 as their gateway", explanation: "Incorrect. Hosts use the virtual IP 10.10.10.1."}
+      - {id: D, text: "Hosts should use 10.10.10.2, the active router's own interface address, as their gateway", explanation: "Incorrect. Hosts use the virtual IP 10.10.10.1."}
     answer: [B]
     explanation: In 'show standby brief', 'local' means the local router holds that role.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
@@ -141,8 +141,8 @@ questions:
     type: single
     question: Which feature distinguishes GLBP from HSRP and VRRP?
     choices:
-      - {id: A, text: "GLBP does not use a virtual IP", explanation: "Incorrect. GLBP uses one virtual IP."}
-      - {id: B, text: "GLBP load-balances traffic from one host subnet across multiple routers using one virtual IP and several virtual MACs", explanation: "Correct. The AVG hands out different AVF virtual MACs in ARP replies."}
+      - {id: A, text: "GLBP does not use a virtual IP; instead DHCP gives hosts each router's real address in turn as the gateway", explanation: "Incorrect. GLBP uses one virtual IP and answers ARP requests for it with different virtual MACs."}
+      - {id: B, text: "It shares one subnet's traffic across several routers with one virtual IP and multiple virtual MACs", explanation: "Correct. The AVG hands out different AVF virtual MACs in ARP replies."}
       - {id: C, text: "GLBP is an open standard", explanation: "Incorrect. GLBP is Cisco proprietary."}
       - {id: D, text: "GLBP works only with IPv6", explanation: "Incorrect. GLBP supports IPv4 (and IPv6 on some platforms)."}
     answer: [B]
@@ -155,10 +155,10 @@ questions:
     type: scenario
     question: R1 (HSRP priority 120, preempt) is active and R2 (priority 100) is standby. R1 reloads and comes back. What happens and what do hosts notice?
     choices:
-      - {id: A, text: "R2 stays active permanently after R1 returns", explanation: "Incorrect. That would happen without preempt on R1."}
+      - {id: A, text: "R2 stays active after R1 returns, because preemption applies only while both routers are already running", explanation: "Incorrect. R2 would stay active only if R1 had no preempt; with preempt, R1 reclaims the role when it returns."}
       - {id: B, text: "Both routers are active after R1 returns", explanation: "Incorrect. Only one router is active per group."}
       - {id: C, text: "Hosts must renew DHCP to learn R2's address", explanation: "Incorrect. Hosts never see the routers' real addresses as gateways."}
-      - {id: D, text: "R2 becomes active during the reload, and R1 takes the active role back when it returns; hosts keep using the same virtual IP and MAC", explanation: "Correct. Preemption lets R1 reclaim the role; the virtual MAC moves with it."}
+      - {id: D, text: "R2 is active during the reload and R1 preempts when it returns; hosts keep the same virtual IP and MAC", explanation: "Correct. Preemption lets R1 reclaim the role; the virtual MAC moves with it."}
     answer: [D]
     explanation: The new active router sends gratuitous ARPs for the virtual IP so switches update their MAC tables quickly.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
@@ -199,8 +199,8 @@ questions:
     choices:
       - {id: A, text: "Both have priority 100", explanation: "Incorrect. Equal priority is resolved by the highest IP address."}
       - {id: B, text: "Preemption is enabled on both", explanation: "Incorrect. Preemption does not create two active routers when hellos are exchanged."}
-      - {id: C, text: "The virtual IP is in the same subnet as the SVIs", explanation: "Incorrect. It must be in the same subnet."}
-      - {id: D, text: "The switches cannot hear each other's hellos, for example because VLAN 20 is not allowed on the trunk between them or the group numbers differ", explanation: "Correct. Each switch believes it is alone and becomes active."}
+      - {id: C, text: "The virtual IP is in the same subnet as the SVIs, so each switch treats it as a local address and claims it", explanation: "Incorrect. The virtual IP must be in the same subnet as the SVIs; that is the normal design."}
+      - {id: D, text: "They cannot hear each other's hellos, for example because VLAN 20 is not allowed on the trunk between them", explanation: "Correct. Each switch believes it is alone and becomes active."}
     answer: [D]
     explanation: Check that the group number, version, virtual IP and authentication match, and that the VLAN is carried between the switches.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
@@ -300,9 +300,9 @@ questions:
       Vl30        31   100   Active  local           unknown         10.30.0.1
     choices:
       - {id: A, text: "SW2 has a lower priority", explanation: "Incorrect. Lower priority is fine for a standby router."}
-      - {id: B, text: "The two switches use different HSRP group numbers (30 and 31), so they are not in the same group", explanation: "Correct. Each switch is alone in its group; SW2's group has a different virtual MAC."}
+      - {id: B, text: "The switches use different HSRP group numbers (30 and 31), so they are not in one group", explanation: "Correct. Each switch is alone in its group; SW2's group has a different virtual MAC."}
       - {id: C, text: "The virtual IPs are different", explanation: "Incorrect. Both show 10.30.0.1."}
-      - {id: D, text: "SW2 does not have preempt configured", explanation: "Incorrect. Preempt is not needed for SW2 to take over when SW1 fails."}
+      - {id: D, text: "SW2 does not have preempt configured, so it cannot join SW1's group as the standby router", explanation: "Incorrect. Preempt is not needed to become the standby router or to take over when SW1 fails."}
     answer: [B]
     explanation: Group number, version and virtual IP must match on all members of an HSRP group.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]

@@ -48,9 +48,9 @@ questions:
     type: single
     question: Why should 'auto-cost reference-bandwidth' be increased on routers with 1 Gbps and 10 Gbps links?
     choices:
-      - {id: A, text: "With the default 100 Mbps reference, FastEthernet, 1 Gbps and 10 Gbps links all get cost 1, so OSPF cannot prefer faster links", explanation: "Correct. Raising the reference (for example to 10000 Mbps) gives 1 Gbps a cost of 10 and 10 Gbps a cost of 1."}
+      - {id: A, text: "With the default 100 Mbps reference, 100 Mbps, 1 Gbps and 10 Gbps links all get cost 1 and look equal", explanation: "Correct. Raising the reference (for example to 10000 Mbps) gives 1 Gbps a cost of 10 and 10 Gbps a cost of 1."}
       - {id: B, text: "To increase the administrative distance of OSPF", explanation: "Incorrect. The command changes cost calculation, not AD."}
-      - {id: C, text: "Because the default reference bandwidth is 10 Gbps, which makes slow links free", explanation: "Incorrect. The default is 100 Mbps."}
+      - {id: C, text: "Because the default reference bandwidth is 10 Gbps, which gives every slower link the same minimum cost of 1", explanation: "Incorrect. The default is 100 Mbps; with it the fast links, not the slow ones, collapse to cost 1."}
       - {id: D, text: "To allow OSPF to use more than four equal-cost paths", explanation: "Incorrect. That is 'maximum-paths'."}
     answer: [A]
     explanation: The reference bandwidth should be set identically on all OSPF routers so that costs are consistent across the domain.
@@ -72,7 +72,7 @@ questions:
       - {id: A, text: "Via R2: 2; via R3: 2, because only hops are counted", explanation: "Incorrect. OSPF does not count hops."}
       - {id: B, text: "Via R2 only, because its first link is faster", explanation: "Incorrect. OSPF compares total path cost, not just the first link."}
       - {id: C, text: "Via R2: 1 + 10 + 1 = 12; via R3: 10 + 1 + 1 = 12; both are installed as equal-cost paths", explanation: "Correct. OSPF adds the cost of each outgoing interface along the path, including R4's interface to the destination LAN."}
-      - {id: D, text: "Via R2: 11; via R3: 11, because the destination interface cost is not counted", explanation: "Incorrect. The cost of the interface attached to the destination subnet is included."}
+      - {id: D, text: "Via R2: 11; via R3: 11, because the cost of the interface on the destination LAN is not counted", explanation: "Incorrect. The cost of the interface attached to the destination subnet is included."}
     answer: [C]
     explanation: Total cost is the sum of outgoing interface costs from the source router to the destination network. Equal totals produce ECMP.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -132,8 +132,8 @@ questions:
       Topology note: the path via 10.0.12.2 (Gi0/0) has a total cost of 11.
     choices:
       - {id: A, text: "Via 10.0.12.2, because it is the first neighbour", explanation: "Incorrect. Neighbour order does not affect selection."}
-      - {id: B, text: "Via both next hops, because OSPF always load-balances", explanation: "Incorrect. OSPF load-balances only across equal-cost paths."}
-      - {id: C, text: "Via 10.0.13.3, because only the lowest-cost OSPF path is installed and its cost of 3 beats the other path's cost of 11", explanation: "Correct. The exhibit shows only one installed path with metric 3; the higher-cost path is kept in the LSDB but not in the RIB."}
+      - {id: B, text: "Via both next hops, because OSPF load-balances across up to four paths to every destination prefix", explanation: "Incorrect. OSPF load-balances only across equal-cost paths, and costs 3 and 11 are not equal."}
+      - {id: C, text: "Via 10.0.13.3, because only the lowest-cost path is installed and its cost of 3 beats 11", explanation: "Correct. The exhibit shows only one installed path with metric 3; the higher-cost path is kept in the LSDB but not in the RIB."}
       - {id: D, text: "Via 10.0.12.2, because higher cost means higher bandwidth", explanation: "Incorrect. Lower cost is preferred."}
     answer: [C]
     explanation: OSPF runs SPF and installs only the best (lowest-cost) paths. The cost through 10.0.12.2 would be 11 according to the topology notes.
@@ -203,7 +203,7 @@ questions:
       - {id: A, text: "R2 will not install any OSPF routes", explanation: "Incorrect. R2 installs routes using its own cost values."}
       - {id: B, text: "Inconsistent reference bandwidth produces inconsistent link costs across the domain", explanation: "Correct. R1 costs a 1 Gbps link at 10 while R2 costs it at 1, so their SPF views of path costs differ."}
       - {id: C, text: "OSPF automatically synchronises the reference bandwidth", explanation: "Incorrect. It is a local setting; IOS even prints a reminder to configure it consistently on all routers."}
-      - {id: D, text: "The routers cannot form an adjacency with different reference bandwidths", explanation: "Incorrect. Reference bandwidth is not checked in hellos; adjacency still forms."}
+      - {id: D, text: "The routers cannot form an adjacency because the reference bandwidth is compared in hello packets", explanation: "Incorrect. Reference bandwidth is not checked in hellos; adjacency still forms."}
     answer: [B]
     explanation: "Set the same reference bandwidth on every OSPF router. IOS displays '% OSPF: Reference bandwidth is changed. Please ensure reference bandwidth is consistent across all routers.'"
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -263,9 +263,9 @@ questions:
     question: An OSPF network has a primary 1 Gbps path and a backup 100 Mbps path to the same destination. With the default reference bandwidth, traffic is split evenly across both paths. What is the simplest fix that keeps OSPF in control?
     choices:
       - {id: A, text: "Lower the AD of OSPF", explanation: "Incorrect. AD does not differentiate paths within OSPF."}
-      - {id: B, text: "Configure a floating static route for the backup path", explanation: "Incorrect. That moves control out of OSPF and does not fix cost calculation."}
-      - {id: C, text: "Raise 'auto-cost reference-bandwidth' consistently on all routers (for example to 10000) so the 100 Mbps path gets a higher cost", explanation: "Correct. With a 10000 reference, 1 Gbps = 10 and 100 Mbps = 100, so the paths are no longer equal."}
-      - {id: D, text: "Change the OSPF process ID on the backup router", explanation: "Incorrect. The process ID is locally significant and does not affect cost."}
+      - {id: B, text: "Configure a floating static route for the backup path with an AD higher than OSPF's 110", explanation: "Incorrect. That moves control out of OSPF and does not fix cost calculation."}
+      - {id: C, text: "Raise 'auto-cost reference-bandwidth' consistently on all routers (for example to 10000)", explanation: "Correct. With a 10000 reference, 1 Gbps = 10 and 100 Mbps = 100, so the paths are no longer equal."}
+      - {id: D, text: "Change the OSPF process ID on the backup router so it advertises the path with a higher cost", explanation: "Incorrect. The process ID is locally significant and does not affect cost."}
     answer: [C]
     explanation: With the default 100 Mbps reference both 100 Mbps and 1 Gbps links cost 1, so equal path totals produce ECMP across very different links.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]

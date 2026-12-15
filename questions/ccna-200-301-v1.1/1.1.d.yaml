@@ -7,7 +7,7 @@ questions:
     question: "What is the primary role of a wireless access point in an enterprise LAN?"
     choices:
       - {id: A, text: "To bridge traffic between 802.11 wireless clients and the wired Ethernet network", explanation: "Correct. An AP connects wireless clients to the wired distribution system."}
-      - {id: B, text: "To route packets between IP subnets on the WAN", explanation: "Incorrect. Routing between networks is a router or Layer 3 switch function."}
+      - {id: B, text: "To route packets between IP subnets and toward the WAN on behalf of wireless clients", explanation: "Incorrect. Routing between subnets and toward the WAN is a router or Layer 3 switch function; an AP bridges 802.11 to Ethernet."}
       - {id: C, text: "To assign IP addresses to all wired hosts", explanation: "Incorrect. That is the job of a DHCP server."}
       - {id: D, text: "To provide PoE to IP phones", explanation: "Incorrect. APs usually receive PoE rather than supply it."}
     answer: [A]
@@ -63,7 +63,7 @@ questions:
     question: "A lightweight AP in local mode serves three SSIDs mapped to three VLANs. How should the switch port connecting the AP normally be configured?"
     choices:
       - {id: A, text: "As an access port in the AP management VLAN", explanation: "Correct. In local mode all client traffic is tunnelled in CAPWAP to the WLC, so the AP only needs its own VLAN."}
-      - {id: B, text: "As a trunk carrying all three client VLANs", explanation: "Incorrect. A trunk is typically needed for autonomous or FlexConnect locally switched APs, not local mode APs."}
+      - {id: B, text: "As a trunk carrying the management VLAN and all three client VLANs", explanation: "Incorrect. In local mode, client traffic is tunneled to the WLC inside CAPWAP, so the client VLANs are needed at the WLC, not on the AP port."}
       - {id: C, text: "As a routed port with no VLAN", explanation: "Incorrect. The AP needs to reach a DHCP server and the WLC through a normal access VLAN."}
       - {id: D, text: "Shut down until the WLC is online", explanation: "Incorrect. The AP needs network access to discover the WLC."}
     answer: [A]
@@ -77,8 +77,8 @@ questions:
     question: "A branch office has lightweight APs that join a WLC at headquarters across the WAN. The business wants branch users' traffic to stay local and wireless clients to keep working if the WAN link fails. Which AP mode fits?"
     choices:
       - {id: A, text: "FlexConnect with local switching", explanation: "Correct. FlexConnect can switch client traffic locally at the branch and keep serving clients when the WLC is unreachable."}
-      - {id: B, text: "Local mode", explanation: "Incorrect. Local mode tunnels all client traffic to the WLC, so a WAN failure disrupts clients."}
-      - {id: C, text: "Monitor mode", explanation: "Incorrect. Monitor mode APs do not serve clients."}
+      - {id: B, text: "Local mode, with client traffic tunneled to the WLC", explanation: "Incorrect. Local mode tunnels all client traffic to the WLC, so branch traffic crosses the WAN and service depends on the WAN link."}
+      - {id: C, text: "Monitor mode with rogue detection", explanation: "Incorrect. Monitor mode APs do not serve clients at all."}
       - {id: D, text: "Sniffer mode", explanation: "Incorrect. Sniffer mode captures frames for analysis and does not serve clients."}
     answer: [A]
     explanation: "FlexConnect is designed for remote sites. The AP is managed by a remote WLC but can bridge client traffic onto local VLANs (requiring a trunk to the switch when multiple VLANs are used) and continue operating in standalone mode during WAN outages."
@@ -117,8 +117,8 @@ questions:
     question: "What is the BSSID in an 802.11 infrastructure network?"
     choices:
       - {id: A, text: "The MAC address that identifies the AP radio (BSS) a client is associated with", explanation: "Correct. Each BSS is uniquely identified by its BSSID, derived from the AP radio MAC."}
-      - {id: B, text: "The human-readable network name", explanation: "Incorrect. That is the SSID."}
-      - {id: C, text: "The VLAN ID mapped to the WLAN", explanation: "Incorrect. VLAN mapping is a configuration on the AP or WLC, not the BSSID."}
+      - {id: B, text: "The human-readable network name that clients see when scanning for available networks", explanation: "Incorrect. That is the SSID, not the BSSID."}
+      - {id: C, text: "The VLAN ID that the WLC maps to the WLAN for client traffic", explanation: "Incorrect. The WLAN-to-VLAN mapping is a controller setting, not the BSSID."}
       - {id: D, text: "The IP address of the WLC", explanation: "Incorrect. BSSIDs are Layer 2 identifiers."}
     answer: [A]
     explanation: "An SSID names the wireless network and can be shared by many APs (an ESS). The BSSID is a MAC address unique to each AP radio and SSID combination, so clients and tools can tell which AP serves them."
@@ -130,9 +130,9 @@ questions:
     type: troubleshooting
     question: "A new lightweight AP gets an IP address from DHCP in VLAN 50 but never joins the WLC at 10.200.1.10, which is on another subnet. Other APs on VLAN 60 join fine using DNS discovery. What is the most likely cause?"
     choices:
-      - {id: A, text: "The VLAN 50 DHCP scope does not provide option 43 or a domain/DNS server that resolves CISCO-CAPWAP-CONTROLLER", explanation: "Correct. Without a discovery method that works across subnets, the AP cannot find the remote WLC."}
-      - {id: B, text: "The AP needs a trunk port with all client VLANs", explanation: "Incorrect. Local mode APs join over an access port; trunking does not affect discovery."}
-      - {id: C, text: "The WLC must be on VLAN 50", explanation: "Incorrect. APs routinely join controllers on remote subnets when discovery is configured."}
+      - {id: A, text: "The VLAN 50 DHCP scope lacks option 43 and a DNS server that resolves CISCO-CAPWAP-CONTROLLER", explanation: "Correct. Across subnets the AP needs option 43 or DNS resolution of CISCO-CAPWAP-CONTROLLER to learn the WLC address; VLAN 60 works because its scope provides DNS discovery."}
+      - {id: B, text: "The AP is on an access port; it needs a trunk carrying all client VLANs before it can join", explanation: "Incorrect. Lightweight APs in local mode join over an access port in their management VLAN."}
+      - {id: C, text: "The WLC must be in VLAN 50, because a lightweight AP can discover a controller only on its own subnet", explanation: "Incorrect. Layer 3 discovery (DHCP option 43 or DNS) lets APs join controllers on other subnets, as the VLAN 60 APs show."}
       - {id: D, text: "The AP's SSID is hidden", explanation: "Incorrect. SSID settings come from the WLC after joining and do not affect discovery."}
     answer: [A]
     explanation: "Layer 2 broadcast discovery works only on the controller's subnet. For remote controllers the AP relies on DHCP option 43, DNS, or primed controller entries. Comparing the VLAN 50 DHCP options with the working VLAN 60 scope is the quickest fix."
@@ -146,8 +146,8 @@ questions:
     choices:
       - {id: A, text: "Power over Ethernet from the access switch or a PoE injector", explanation: "Correct. PoE delivers power over the same cable as data."}
       - {id: B, text: "Through the wireless signal from other APs", explanation: "Incorrect. Wireless signals do not deliver operating power."}
-      - {id: C, text: "From the WLC over CAPWAP", explanation: "Incorrect. CAPWAP is a protocol and cannot supply electrical power."}
-      - {id: D, text: "Only from internal batteries", explanation: "Incorrect. Enterprise APs are not battery powered."}
+      - {id: C, text: "From the WLC, which delivers power over the CAPWAP tunnel", explanation: "Incorrect. CAPWAP is a control and data protocol; it carries no electrical power."}
+      - {id: D, text: "From internal rechargeable batteries that are swapped during maintenance windows", explanation: "Incorrect. Enterprise APs do not run on batteries; they use PoE or a local power supply."}
     answer: [A]
     explanation: "PoE (802.3af/at/bt) lets the switch power the AP over twisted pair copper, avoiding electrical outlets at each AP location. Newer APs may need PoE+ or higher to enable all radios and features."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -232,10 +232,10 @@ questions:
       --------- ------ ---------- ------- ------------------- ----- ----
       Gi1/0/12  off    off        0.0     n/a                 n/a   30.0
     choices:
-      - {id: A, text: "The interface has PoE disabled with 'power inline never'; change it to 'power inline auto'", explanation: "Correct. An Admin state of 'off' means PoE was disabled on the port (power inline never), so no power is offered."}
+      - {id: A, text: "PoE is disabled with 'power inline never'; change it to 'power inline auto'", explanation: "Correct. An Admin state of 'off' means PoE was disabled on the port (power inline never), so no power is offered."}
       - {id: B, text: "The AP must be configured with an SSID first", explanation: "Incorrect. An unpowered AP cannot receive any configuration."}
       - {id: C, text: "The WLC is unreachable", explanation: "Incorrect. Controller reachability matters only after the AP boots."}
-      - {id: D, text: "The switch power budget is exhausted", explanation: "Incorrect. Budget exhaustion shows as 'power-deny'; here PoE is administratively disabled."}
+      - {id: D, text: "The switch's PoE power budget is exhausted, so it cannot allocate power to Gi1/0/12", explanation: "Incorrect. Budget exhaustion shows as 'power-deny'; here the Admin state is 'off', so PoE is administratively disabled."}
     answer: [A]
     explanation: "The Admin column shows 'off' (configured with 'power inline never'), so PoE detection is disabled on Gi1/0/12. Setting 'power inline auto' (the default) lets the switch detect the AP as a powered device and supply power."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -275,7 +275,7 @@ questions:
     question: "In local mode, a wireless client on SSID CORP sends a frame to a wired server. Where is the frame first placed onto the wired VLAN associated with CORP?"
     choices:
       - {id: A, text: "At the WLC, after it removes the CAPWAP encapsulation", explanation: "Correct. Local mode APs tunnel client traffic to the WLC, which bridges it onto the mapped VLAN."}
-      - {id: B, text: "At the AP's switch port", explanation: "Incorrect. That describes local switching (autonomous or FlexConnect), not local mode."}
+      - {id: B, text: "At the AP's switch port, which tags the frame into the CORP VLAN", explanation: "Incorrect. In local mode the AP tunnels client frames inside CAPWAP to the WLC; the AP's port carries only the CAPWAP traffic in the AP management VLAN."}
       - {id: C, text: "At the default gateway router", explanation: "Incorrect. The gateway receives the frame only after it is placed on the VLAN."}
       - {id: D, text: "At the client's DHCP server", explanation: "Incorrect. DHCP servers do not bridge client traffic."}
     answer: [A]

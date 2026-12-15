@@ -7,7 +7,7 @@ questions:
     question: "What is the role of a server in a client-server model?"
     choices:
       - {id: A, text: "It provides a service or resources that clients request", explanation: "Correct. Servers listen for client requests and respond with data or services."}
-      - {id: B, text: "It forwards packets between subnets", explanation: "Incorrect. That is a router's role."}
+      - {id: B, text: "It forwards packets between subnets on behalf of the clients", explanation: "Incorrect. Forwarding packets between subnets is a router's role, not a server's."}
       - {id: C, text: "It only initiates connections to clients", explanation: "Incorrect. Clients normally initiate; servers listen on well-known ports."}
       - {id: D, text: "It separates collision domains", explanation: "Incorrect. That is a switch function."}
     answer: [A]
@@ -51,7 +51,7 @@ questions:
     choices:
       - {id: A, text: "A DHCP relay (ip helper-address) pointing to the DHCP server", explanation: "Correct. The relay forwards client broadcasts to the remote server as unicast."}
       - {id: B, text: "A static ARP entry for the DHCP server", explanation: "Incorrect. ARP entries do not move DHCP broadcasts across subnets."}
-      - {id: C, text: "The DHCP server's address as the default gateway", explanation: "Incorrect. The gateway must be a router address in the client subnet."}
+      - {id: C, text: "The DHCP server's address configured as each VLAN's default gateway", explanation: "Incorrect. The gateway must be the local router interface; DHCP broadcasts still would not reach the server."}
       - {id: D, text: "Nothing; DHCP broadcasts cross routers by default", explanation: "Incorrect. Routers do not forward broadcasts by default."}
     answer: [A]
     explanation: "A centralized server needs relay agents. Each gateway SVI or router interface uses 'ip helper-address <server>' so DHCP Discover and Request messages reach the server, which picks the scope from the relay's giaddr."
@@ -64,9 +64,9 @@ questions:
     question: "Why are servers usually configured with static IP addresses (or DHCP reservations) rather than random dynamic leases?"
     choices:
       - {id: A, text: "Clients, DNS records and firewall rules must reference a stable address", explanation: "Correct. Services must be reachable at a predictable address."}
-      - {id: B, text: "Servers cannot run DHCP clients", explanation: "Incorrect. Servers can use DHCP; stable addressing is a design choice."}
+      - {id: B, text: "Servers cannot run a DHCP client, so they must be configured manually", explanation: "Incorrect. Server operating systems can run DHCP clients; static addressing is chosen for stability."}
       - {id: C, text: "Static addresses make servers faster", explanation: "Incorrect. Addressing method does not change server performance."}
-      - {id: D, text: "Static addresses do not need a subnet mask", explanation: "Incorrect. Every IPv4 address needs a mask."}
+      - {id: D, text: "Static addresses do not need a subnet mask or default gateway configured", explanation: "Incorrect. A static configuration still needs a mask and, for off-subnet traffic, a gateway."}
     answer: [A]
     explanation: "If a server's address changed, DNS entries, application configurations, ACLs and NAT rules would break. Static configuration or a DHCP reservation keeps the address constant."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -103,10 +103,10 @@ questions:
     type: scenario
     question: "A public web server must be reachable from the Internet, while the database server it uses must not be. Which placement is most appropriate?"
     choices:
-      - {id: A, text: "Web server in a DMZ; database server on an internal segment reachable only from the web server on the database port", explanation: "Correct. This exposes only the web tier and tightly restricts access to the database."}
-      - {id: B, text: "Both servers in the DMZ with all ports open", explanation: "Incorrect. This exposes the database unnecessarily."}
+      - {id: A, text: "Web server in the DMZ; database inside, reachable only from the web server on the database port", explanation: "Correct. The Internet reaches only the web server, and the firewall permits just the web-to-database flow to the inside."}
+      - {id: B, text: "Both servers in the DMZ, with the firewall permitting all ports to the DMZ from the Internet", explanation: "Incorrect. This exposes the database server and every port to the Internet."}
       - {id: C, text: "Both servers on the user VLAN", explanation: "Incorrect. Internet access to the web server would then require holes into the user network."}
-      - {id: D, text: "Database in the DMZ and web server inside", explanation: "Incorrect. That reverses the exposure the design requires."}
+      - {id: D, text: "Database server in the DMZ and web server on the inside, with a static NAT entry for the web server", explanation: "Incorrect. This exposes the database and lets Internet traffic into the inside network, the reverse of what is required."}
     answer: [A]
     explanation: "Multi-tier designs place only Internet-facing services in the DMZ. Firewall rules permit Internet-to-web on HTTPS and web-to-database on the specific database port, blocking everything else."
     references: ["https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"]
@@ -131,10 +131,10 @@ questions:
     type: single
     question: "Why should all routers and switches synchronize their clocks with an NTP server?"
     choices:
-      - {id: A, text: "So that log and debug timestamps can be correlated across devices and certificates validate correctly", explanation: "Correct. Accurate time is essential for troubleshooting, security logging and certificate checks."}
-      - {id: B, text: "So that routing protocols converge faster", explanation: "Incorrect. Routing protocol timers do not depend on synchronized wall-clock time."}
+      - {id: A, text: "So log and debug timestamps correlate across devices and certificates validate correctly", explanation: "Correct. Consistent time is needed to correlate events across devices, and certificate validity checks depend on the current date and time."}
+      - {id: B, text: "So that OSPF and EIGRP can converge faster by aligning their hello and dead timers across routers", explanation: "Incorrect. Routing protocol timers are intervals each router measures locally; they do not depend on synchronized clocks."}
       - {id: C, text: "So that DHCP leases never expire", explanation: "Incorrect. Leases expire according to their duration regardless of NTP."}
-      - {id: D, text: "So that the switch can forward frames faster", explanation: "Incorrect. Forwarding speed is unrelated to clock accuracy."}
+      - {id: D, text: "So that switches can age out MAC address table entries at the same moment", explanation: "Incorrect. MAC aging is a local timer and does not affect forwarding speed or need synchronized clocks."}
     answer: [A]
     explanation: "An NTP server provides consistent time. When syslog events from many devices carry accurate timestamps, incidents can be reconstructed; certificate-based authentication also needs a correct clock."
     references: ["https://www.rfc-editor.org/rfc/rfc5905"]
@@ -200,8 +200,8 @@ questions:
     question: "Three web servers host the same application. Users must reach it at one address, and traffic should be spread across healthy servers only. Which component provides this?"
     choices:
       - {id: A, text: "A load balancer with a virtual IP and health checks", explanation: "Correct. It presents one address and distributes connections to servers that pass health checks."}
-      - {id: B, text: "A DHCP server with three scopes", explanation: "Incorrect. DHCP scopes assign client addresses; they do not distribute application traffic."}
-      - {id: C, text: "Three default gateways on each client", explanation: "Incorrect. Hosts use one default gateway, and gateways do not choose application servers."}
+      - {id: B, text: "A DHCP server with three scopes that rotate clients between servers", explanation: "Incorrect. DHCP assigns client addresses; it does not distribute application traffic or check server health."}
+      - {id: C, text: "Three default gateways on each client, one pointing at each server", explanation: "Incorrect. Gateways are routers, and clients would still need one application address."}
       - {id: D, text: "Port security on the server switch ports", explanation: "Incorrect. Port security restricts MAC addresses; it does not balance load."}
     answer: [A]
     explanation: "Load balancers publish a virtual IP (often in DNS), probe each server's health, and forward client sessions to available servers. This adds both scalability and availability to server farms."

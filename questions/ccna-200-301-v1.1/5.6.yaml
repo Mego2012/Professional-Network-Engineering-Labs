@@ -8,7 +8,7 @@ questions:
     choices:
       - {id: A, text: "It is permitted by default", explanation: "Incorrect. The implicit entry denies."}
       - {id: B, text: "It is denied by the implicit 'deny any' at the end of the ACL", explanation: "Correct. Every IOS ACL ends with an invisible deny."}
-      - {id: C, text: "It is forwarded to the CPU for inspection", explanation: "Incorrect. Unmatched packets are simply dropped."}
+      - {id: C, text: "It is forwarded to the CPU for inspection by the ACL logging process", explanation: "Incorrect. Unmatched packets are simply dropped by the implicit deny."}
       - {id: D, text: "It is logged and permitted", explanation: "Incorrect. There is no implicit logging or permit."}
     answer: [B]
     explanation: "ACLs are processed top-down; the first match wins. If nothing matches, the implicit deny drops the packet. This is why an ACL with only deny entries blocks everything."
@@ -51,7 +51,7 @@ questions:
       - {id: A, text: "10.10.7.255", explanation: "Incorrect. 7 is below the start of the block."}
       - {id: B, text: "10.10.11.200", explanation: "Correct. 10.10.8.0 0.0.3.255 = 10.10.8.0/22 = 10.10.8.0 - 10.10.11.255."}
       - {id: C, text: "10.10.12.1", explanation: "Incorrect. 12 is outside the 8-11 block."}
-      - {id: D, text: "10.10.88.1", explanation: "Incorrect. The third octet must be 8 to 11."}
+      - {id: D, text: "10.10.108.100", explanation: "Incorrect. The third octet must be 8 to 11."}
     answer: [B]
     explanation: "Wildcard 0.0.3.255 ignores the lowest two bits of the third octet, so the third octet can be 8, 9, 10 or 11."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
@@ -79,7 +79,7 @@ questions:
       - {id: A, text: "All odd-numbered addresses (.1, .3, .5 ... .255)", explanation: "Correct. The last bit must be 1 and all other host bits are ignored."}
       - {id: B, text: "Only 192.168.1.1", explanation: "Incorrect. Many wildcard bits are 1, so many addresses match."}
       - {id: C, text: "192.168.1.1 - 192.168.1.254", explanation: "Incorrect. The wildcard is not contiguous, so it does not match a simple range."}
-      - {id: D, text: "All even-numbered addresses", explanation: "Incorrect. The base address has the last bit set to 1."}
+      - {id: D, text: "All even-numbered addresses (.2, .4, .6 ... .254)", explanation: "Incorrect. The base address has the last bit set to 1, so only odd addresses match."}
     answer: [A]
     explanation: "Wildcard masks need not be contiguous. 0.0.0.254 = 11111110 in the last octet: only the lowest bit is checked, and it must equal 1."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
@@ -90,9 +90,9 @@ questions:
     type: single
     question: "Which ACL type can filter only on the source IPv4 address?"
     choices:
-      - {id: A, text: "MAC ACL", explanation: "Incorrect. MAC ACLs filter by MAC address at Layer 2."}
-      - {id: B, text: "Reflexive ACL", explanation: "Incorrect. Reflexive ACLs are session-based extended ACLs."}
-      - {id: C, text: "Standard ACL (numbers 1-99 and 1300-1999, or named standard)", explanation: "Correct. Standard ACLs check only the source."}
+      - {id: A, text: "MAC ACL applied with mac access-group on a Layer 2 port", explanation: "Incorrect. MAC ACLs filter by MAC address at Layer 2, not by IPv4 address."}
+      - {id: B, text: "Reflexive ACL nested inside a named extended ACL", explanation: "Incorrect. Reflexive ACLs are session-based extended ACLs."}
+      - {id: C, text: "Standard ACL (1-99, 1300-1999 or named standard)", explanation: "Correct. Standard ACLs check only the source."}
       - {id: D, text: "Extended ACL", explanation: "Incorrect. Extended ACLs match source, destination, protocol and ports."}
     answer: [C]
     explanation: "Standard ACLs are simple but imprecise; extended ACLs (100-199, 2000-2699, or named extended) give fine-grained control."
@@ -144,9 +144,9 @@ questions:
           30 permit ip any any (98211 matches)
     choices:
       - {id: A, text: "HTTPS uses UDP", explanation: "Incorrect. HTTPS uses TCP 443."}
-      - {id: B, text: "The ACL must be applied outbound", explanation: "Incorrect. The direction is not the issue; the entry order is."}
-      - {id: C, text: "Entry 30 denies the traffic", explanation: "Incorrect. Entry 30 is never reached by these packets."}
-      - {id: D, text: "Entry 10 denies all traffic from 10.1.1.0/24 before entry 20 can permit HTTPS", explanation: "Correct. ACLs stop at the first match, and the hit counts show entry 20 is never used."}
+      - {id: B, text: "The ACL must be applied outbound because the server is on the far side of R1", explanation: "Incorrect. The direction is not the issue; the entry order is."}
+      - {id: C, text: "Entry 30 denies the traffic because HTTPS matches its port range", explanation: "Incorrect. Entry 30 is never reached by these packets."}
+      - {id: D, text: "Entry 10 denies all of 10.1.1.0/24 before entry 20 can permit HTTPS", explanation: "Correct. ACLs stop at the first match, and the hit counts show entry 20 is never used."}
     answer: [D]
     explanation: "Order matters: place specific permits before broader denies. Fix by resequencing or by deleting entry 10 and re-adding it after entry 20."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
@@ -214,7 +214,7 @@ questions:
     question: "Which command applies ACL 120 to filter packets arriving on GigabitEthernet0/2?"
     choices:
       - {id: A, text: "ip access-group 120 out", explanation: "Incorrect. That filters packets leaving the interface."}
-      - {id: B, text: "ip access-group 120 in (interface configuration mode)", explanation: "Correct. Applies the ACL inbound on the interface."}
+      - {id: B, text: "ip access-group 120 in", explanation: "Correct. Entered in interface configuration mode, it applies ACL 120 inbound."}
       - {id: C, text: "access-class 120 in", explanation: "Incorrect. access-class applies to vty lines."}
       - {id: D, text: "ip access-list 120 in", explanation: "Incorrect. This enters ACL configuration, it does not apply it."}
     answer: [B]
@@ -288,10 +288,10 @@ questions:
     type: single
     question: "Which IPv6 ACL behavior differs from IPv4 ACLs?"
     choices:
-      - {id: A, text: "IPv6 ACLs have no implicit deny", explanation: "Incorrect. They do have an implicit deny."}
-      - {id: B, text: "IPv6 ACLs use wildcard masks", explanation: "Incorrect. IPv6 ACLs use prefix lengths."}
-      - {id: C, text: "IPv6 ACLs include implicit permits for neighbor discovery (NS/NA) before the implicit deny", explanation: "Correct. This keeps address resolution working."}
-      - {id: D, text: "IPv6 ACLs are applied with 'ip access-group'", explanation: "Incorrect. They are applied with 'ipv6 traffic-filter'."}
+      - {id: A, text: "IPv6 ACLs have no implicit deny entry, so unmatched packets are permitted by default", explanation: "Incorrect. They do have an implicit deny."}
+      - {id: B, text: "IPv6 ACLs use wildcard masks instead of prefix lengths to match addresses", explanation: "Incorrect. IPv6 ACLs use prefix lengths."}
+      - {id: C, text: "IPv6 ACLs implicitly permit neighbor discovery (NS/NA) before the implicit deny", explanation: "Correct. This keeps address resolution working."}
+      - {id: D, text: "IPv6 ACLs are applied with 'ip access-group', the same command used for IPv4", explanation: "Incorrect. They are applied with 'ipv6 traffic-filter'."}
     answer: [C]
     explanation: "IPv6 ACLs end with implicit 'permit icmp any any nd-na', 'permit icmp any any nd-ns' and 'deny ipv6 any any'. An explicit 'deny ipv6 any any log' would also block neighbor discovery."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]

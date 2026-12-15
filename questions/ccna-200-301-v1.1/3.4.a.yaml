@@ -44,9 +44,9 @@ questions:
       4.4.4.4           1   2WAY/DROTHER    00:00:31    10.1.1.4        GigabitEthernet0/0
     choices:
       - {id: A, text: "4.4.4.4 is the DR", explanation: "Incorrect. 4.4.4.4 is shown as DROTHER."}
-      - {id: B, text: "R1 has a problem with 4.4.4.4 because the state is not FULL", explanation: "Incorrect. DROTHERs intentionally stop at 2WAY with each other."}
+      - {id: B, text: "R1 has a problem with 4.4.4.4, because every OSPF neighbour on a segment should reach FULL state", explanation: "Incorrect. DROTHERs intentionally stop at 2WAY with each other; only the DR and BDR become FULL with every router."}
       - {id: C, text: "R1 is the DR on this segment", explanation: "Incorrect. R1 would be FULL with every neighbour if it were the DR."}
-      - {id: D, text: "R1 is fully adjacent with the DR (2.2.2.2) and the BDR (3.3.3.3) and in 2WAY with another DROTHER (4.4.4.4)", explanation: "Correct. This is the normal state on a broadcast segment for a DROTHER."}
+      - {id: D, text: "R1 is FULL with the DR (2.2.2.2) and BDR (3.3.3.3) and in 2WAY with DROTHER 4.4.4.4", explanation: "Correct. This is the normal state on a broadcast segment for a DROTHER."}
     answer: [D]
     explanation: On multi-access networks, routers form full adjacencies only with the DR and BDR. This reduces LSA flooding.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -64,7 +64,7 @@ questions:
       - {id: A, text: "The area IDs must match", explanation: "Incorrect. No area mismatch is reported."}
       - {id: B, text: "The subnet masks must be changed", explanation: "Incorrect. Both masks are 255.255.255.252."}
       - {id: C, text: "The hello and dead timers must match: R2 uses 30/120 while R1 uses 10/40", explanation: "Correct. R = received (from R2), C = configured locally."}
-      - {id: D, text: "R2 must be configured with a higher priority", explanation: "Incorrect. Priority does not prevent adjacency."}
+      - {id: D, text: "R2 must be configured with a higher OSPF priority so that it can become the DR on the link", explanation: "Incorrect. Priority does not prevent adjacency."}
     answer: [C]
     explanation: Align the timers with 'ip ospf hello-interval' and 'ip ospf dead-interval' on one side, or reset both to the default by removing the commands. Changing the network type can also change timers.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -140,7 +140,7 @@ questions:
     choices:
       - {id: A, text: "R1 and R2 are configured with the same OSPF router ID", explanation: "Correct. Router IDs must be unique within the OSPF domain."}
       - {id: B, text: "R2's interface is passive", explanation: "Incorrect. A passive interface sends no hellos, so no duplicate would be detected."}
-      - {id: C, text: "The routers use different process IDs", explanation: "Incorrect. Process IDs need not match."}
+      - {id: C, text: "The routers use different OSPF process IDs in their 'router ospf' commands", explanation: "Incorrect. Process IDs need not match."}
       - {id: D, text: "The routers are in different areas", explanation: "Incorrect. That produces a mismatched area message."}
     answer: [A]
     explanation: Change one router ID with the 'router-id' command and run 'clear ip ospf process' to apply it.
@@ -154,7 +154,7 @@ questions:
     choices:
       - {id: A, text: "The time remaining before the neighbour is declared down if no hello is received", explanation: "Correct. It counts down from the dead interval and resets on every hello."}
       - {id: B, text: "How long the neighbour has been up", explanation: "Incorrect. Uptime is not shown in this column."}
-      - {id: C, text: "The time since the last LSA was received", explanation: "Incorrect. LSA ages are in the database output."}
+      - {id: C, text: "The time since the last LSA was received from that neighbour, reset by each LSA update", explanation: "Incorrect. LSA ages are in the database output."}
       - {id: D, text: "The configured dead interval", explanation: "Incorrect. It shows the remaining time, not the configured value."}
     answer: [A]
     explanation: On broadcast networks with default timers, the value normally cycles between about 40 and 30 seconds.
@@ -182,8 +182,8 @@ questions:
     question: R1 and R2 connect through a switch. R1 shows R2 in INIT state only, and R2 shows no OSPF neighbours. Which is the most likely cause?
     choices:
       - {id: A, text: "Hello timers mismatch", explanation: "Incorrect. With mismatched timers, R1 would ignore R2's hellos and not even reach INIT."}
-      - {id: B, text: "The routers have mismatched router IDs", explanation: "Incorrect. Router IDs are always different; that is required."}
-      - {id: C, text: "R2 does not receive R1's hellos (for example an ACL on R2 blocks OSPF or multicast is filtered), while R1 does receive R2's hellos", explanation: "Correct. INIT means R1 hears R2, but R2's hellos do not list R1's router ID."}
+      - {id: B, text: "The routers have mismatched router IDs, so R2 discards hellos that list a router ID it does not expect", explanation: "Incorrect. Router IDs must be different on every router; there is no check for an expected router ID."}
+      - {id: C, text: "R2 is not receiving R1's hellos (for example an ACL on R2 blocks OSPF), while R1 receives R2's hellos", explanation: "Correct. INIT means R1 hears R2, but R2's hellos do not list R1's router ID."}
       - {id: D, text: "R1 is the DR", explanation: "Incorrect. DR status does not cause INIT state."}
     answer: [C]
     explanation: INIT is a one-way communication symptom. Look for ACLs, VLAN or port issues, or filters affecting 224.0.0.5 in one direction.
@@ -208,7 +208,7 @@ questions:
       - {id: A, text: "The cost is too high", explanation: "Incorrect. Cost does not affect adjacency."}
       - {id: B, text: "The network type is broadcast", explanation: "Incorrect. Broadcast is a normal network type that supports adjacencies."}
       - {id: C, text: "The interface is passive, so it does not send or process hellos", explanation: "Correct. 'No Hellos (Passive interface)' is shown in the interface output."}
-      - {id: D, text: "The interface is in the wrong area", explanation: "Incorrect. It is in area 0."}
+      - {id: D, text: "The interface is in the wrong area for the neighbour connected on GigabitEthernet0/1", explanation: "Incorrect. It is in area 0."}
     answer: [C]
     explanation: Remove the interface from passive mode ('no passive-interface GigabitEthernet0/1') if a neighbour is expected on that link.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -294,8 +294,8 @@ questions:
       router ospf 1
        network 10.0.12.0 0.0.0.3 area 0
     choices:
-      - {id: A, text: "R1 needs a router ID before any adjacency forms", explanation: "Incorrect. A router ID is chosen automatically."}
-      - {id: B, text: "R1's network statement does not match Gi0/0's address, so OSPF is not enabled on that interface", explanation: "Correct. 10.0.12.0 0.0.0.3 covers .0 - .3; Gi0/0 is 10.0.12.5 (subnet .4/30)."}
+      - {id: A, text: "R1 needs a router ID configured with 'router-id' before any adjacency can form on Gi0/0", explanation: "Incorrect. A router ID is chosen automatically."}
+      - {id: B, text: "R1's network statement does not match Gi0/0's address, so OSPF is not enabled on Gi0/0", explanation: "Correct. 10.0.12.0 0.0.0.3 covers .0 - .3; Gi0/0 is 10.0.12.5 (subnet .4/30)."}
       - {id: C, text: "Area 0 cannot be used on Gigabit interfaces", explanation: "Incorrect. Any interface can be in area 0."}
       - {id: D, text: "The wildcard mask must be 255.255.255.252", explanation: "Incorrect. OSPF network statements use wildcard masks."}
     answer: [B]

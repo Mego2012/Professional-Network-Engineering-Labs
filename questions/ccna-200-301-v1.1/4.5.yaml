@@ -94,7 +94,7 @@ questions:
     type: single
     question: "An engineer connects to R1 with SSH and enables 'debug ip ospf adj', but sees no debug output. Logging to the console works. What should the engineer do?"
     choices:
-      - {id: A, text: "Enter 'logging console debugging'", explanation: "Incorrect. That affects the console line, not the SSH session."}
+      - {id: A, text: "Enter 'logging console debugging' in global configuration mode", explanation: "Incorrect. That affects the console line, not the SSH session."}
       - {id: B, text: "Enter 'service timestamps debug'", explanation: "Incorrect. Timestamps do not make messages appear."}
       - {id: C, text: "Enter 'terminal monitor' in the SSH session", explanation: "Correct. Log messages are only copied to a vty session after 'terminal monitor'."}
       - {id: D, text: "Enter 'logging trap debugging'", explanation: "Incorrect. That affects messages sent to the syslog server."}
@@ -122,8 +122,8 @@ questions:
     type: single
     question: "What is the purpose of a syslog facility (such as local0 - local7) set with 'logging facility'?"
     choices:
-      - {id: A, text: "It tags messages so that the syslog server can sort, store or process them separately by source category", explanation: "Correct. Servers often route each facility to a different file."}
-      - {id: B, text: "It sets the minimum severity sent to the server", explanation: "Incorrect. That is done with 'logging trap'."}
+      - {id: A, text: "It tags messages so the syslog server can sort, store or process them separately by category", explanation: "Correct. Servers often route each facility to a different file."}
+      - {id: B, text: "It sets the minimum severity level that messages need before they are sent to the syslog server", explanation: "Incorrect. That is done with 'logging trap'."}
       - {id: C, text: "It encrypts syslog messages", explanation: "Incorrect. Facilities provide no security."}
       - {id: D, text: "It selects the transport protocol", explanation: "Incorrect. The facility is a field in the message, not a transport option."}
     answer: [A]
@@ -240,7 +240,7 @@ questions:
       - {id: A, text: "Yes, because 5 is greater than 4", explanation: "Incorrect. Greater numbers are less severe and are filtered."}
       - {id: B, text: "No, because the buffer only stores debug messages", explanation: "Incorrect. The buffer can store any severity allowed by its threshold."}
       - {id: C, text: "No, because severity 5 is less severe than the buffer threshold of 4 (warnings)", explanation: "Correct. Only 0-4 are buffered."}
-      - {id: D, text: "Yes, because all interface messages are always buffered", explanation: "Incorrect. Every message passes the same severity filter."}
+      - {id: D, text: "Yes, because interface state messages are buffered regardless of the configured threshold", explanation: "Incorrect. Every message, including interface messages, passes the same severity filter."}
     answer: [C]
     explanation: "Compare numbers: a message is logged when its severity number is less than or equal to the threshold. 5 > 4, so it is filtered."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]

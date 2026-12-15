@@ -7,7 +7,7 @@ questions:
     question: "How does a Layer 2 switch learn which port leads to a given MAC address?"
     choices:
       - {id: A, text: "It records the source MAC address of each received frame together with the ingress port", explanation: "Correct. Switches learn by examining source MAC addresses as frames arrive."}
-      - {id: B, text: "It records the destination MAC address of each received frame", explanation: "Incorrect. The destination tells the switch where to send the frame, not where that address lives."}
+      - {id: B, text: "It records the destination MAC address of each received frame together with the egress port", explanation: "Incorrect. The destination tells the switch where to send the frame, not where that address lives; learning uses the source address and ingress port."}
       - {id: C, text: "It sends ARP requests for every MAC address", explanation: "Incorrect. ARP resolves IP addresses to MACs; a Layer 2 switch does not need it to forward frames."}
       - {id: D, text: "It receives the table from the default gateway", explanation: "Incorrect. Each switch builds its own MAC address table."}
     answer: [A]
@@ -21,9 +21,9 @@ questions:
     question: "A Layer 2 switch receives a unicast frame whose destination MAC address is not in its MAC address table. What does it do?"
     choices:
       - {id: A, text: "Floods the frame out all ports in the same VLAN except the ingress port", explanation: "Correct. Unknown unicast frames are flooded within the VLAN."}
-      - {id: B, text: "Drops the frame", explanation: "Incorrect. Dropping would break communication with hosts that have not yet transmitted."}
+      - {id: B, text: "Drops the frame and waits until the destination host transmits so it can be learned", explanation: "Incorrect. Dropping would break communication with hosts that have not yet transmitted; unknown unicast is flooded instead."}
       - {id: C, text: "Sends the frame to its default gateway", explanation: "Incorrect. A Layer 2 switch has no forwarding concept of a default gateway for frames."}
-      - {id: D, text: "Floods the frame out all ports in all VLANs", explanation: "Incorrect. Flooding is limited to the frame's VLAN (broadcast domain)."}
+      - {id: D, text: "Floods the frame out all ports in every VLAN, including trunks, except the ingress port", explanation: "Incorrect. Flooding is limited to the frame's VLAN (broadcast domain)."}
     answer: [A]
     explanation: "Switches forward known unicast frames out a single port, filter frames destined to the same port they arrived on, and flood unknown unicast, broadcast and (by default) multicast frames to all other ports in the VLAN."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -35,7 +35,7 @@ questions:
     question: "What is the key functional difference between a Layer 2 switch and a Layer 3 (multilayer) switch?"
     choices:
       - {id: A, text: "A Layer 3 switch can also route packets between VLANs/subnets using IP addresses", explanation: "Correct. A multilayer switch combines Layer 2 switching with hardware-based IP routing."}
-      - {id: B, text: "A Layer 3 switch does not maintain a MAC address table", explanation: "Incorrect. It still switches frames within each VLAN using a MAC address table."}
+      - {id: B, text: "A Layer 3 switch forwards frames by IP address only and no longer maintains a MAC address table", explanation: "Incorrect. It still switches frames within each VLAN using a MAC address table; routing is added on top."}
       - {id: C, text: "A Layer 2 switch cannot support VLANs", explanation: "Incorrect. VLANs are a Layer 2 feature supported by managed Layer 2 switches."}
       - {id: D, text: "A Layer 3 switch forwards every frame out every port", explanation: "Incorrect. That describes a hub."}
     answer: [A]
@@ -235,9 +235,9 @@ questions:
     question: "Which statement about frame forwarding on a modern Ethernet switch is true?"
     choices:
       - {id: A, text: "Forwarding decisions are made in specialized hardware (ASICs) for high performance", explanation: "Correct. Switches perform MAC lookups and forwarding in hardware at wire speed."}
-      - {id: B, text: "Every frame is processed in software by the CPU", explanation: "Incorrect. CPU processing is used mainly for control and management traffic, not normal data frames."}
+      - {id: B, text: "Every frame is copied to the CPU, which looks up the MAC address table in software", explanation: "Incorrect. Normal data-plane forwarding is done in ASICs; only control and exception traffic is punted to the CPU."}
       - {id: C, text: "Switches can forward only one frame at a time across all ports", explanation: "Incorrect. Switches forward many frames simultaneously between different port pairs."}
-      - {id: D, text: "Switches require IP addresses on every port to forward frames", explanation: "Incorrect. Layer 2 forwarding uses MAC addresses only."}
+      - {id: D, text: "Switches need an IP address on every port so they can match destinations in the ARP table", explanation: "Incorrect. Layer 2 forwarding uses MAC addresses and the MAC address table; ports need no IP addresses."}
     answer: [A]
     explanation: "Switch ASICs and memory such as CAM/TCAM let the switch forward frames at line rate on all ports simultaneously. The CPU handles control plane tasks such as STP, CDP and management."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -248,10 +248,10 @@ questions:
     type: single
     question: "A switch's MAC address table has an entry for 0050.56aa.0001 on Gi1/0/5. A frame arrives on Gi1/0/5 with destination 0050.56aa.0001. What does the switch do?"
     choices:
-      - {id: A, text: "Filters (discards) the frame because the destination is on the same port it arrived on", explanation: "Correct. Sending it back out the ingress port is unnecessary; the destination already received it on that segment."}
-      - {id: B, text: "Forwards it back out Gi1/0/5", explanation: "Incorrect. Switches never send a frame back out the port it arrived on."}
+      - {id: A, text: "Filters (discards) it, because the destination is on the ingress port", explanation: "Correct. A frame whose destination is reachable via the ingress port is filtered, not forwarded."}
+      - {id: B, text: "Forwards it back out Gi1/0/5 so that the destination host receives a copy", explanation: "Incorrect. The destination already received the frame on that segment; the switch filters it."}
       - {id: C, text: "Floods it to all ports", explanation: "Incorrect. The destination is known, so no flooding occurs."}
-      - {id: D, text: "Sends it to the CPU for routing", explanation: "Incorrect. Nothing about the frame requires routing."}
+      - {id: D, text: "Sends it to the CPU, which routes it because source and destination share a port", explanation: "Incorrect. This is a Layer 2 filtering decision made in hardware; no routing is involved."}
     answer: [A]
     explanation: "The three switching actions are forward (known destination on another port), flood (unknown, broadcast or multicast), and filter (destination on the ingress port). The filtering case occurs, for example, when a hub or unmanaged switch hangs off the port."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -306,9 +306,9 @@ questions:
     question: "Which statement best describes how a Layer 2 switch handles a broadcast frame received on an access port in VLAN 5?"
     choices:
       - {id: A, text: "It forwards the frame out all other ports that carry VLAN 5, including trunks", explanation: "Correct. Broadcasts are flooded throughout the VLAN, including across trunks that allow that VLAN."}
-      - {id: B, text: "It forwards the frame only to the default gateway port", explanation: "Incorrect. Switches do not single out a gateway port for broadcasts."}
+      - {id: B, text: "It forwards the frame only out the port that leads to the VLAN 5 default gateway", explanation: "Incorrect. A switch has no concept of a default gateway for frames; broadcasts are flooded in the VLAN."}
       - {id: C, text: "It drops the frame", explanation: "Incorrect. Broadcasts such as ARP requests must reach all hosts in the VLAN."}
-      - {id: D, text: "It forwards the frame out every port regardless of VLAN", explanation: "Incorrect. VLANs contain broadcasts."}
+      - {id: D, text: "It forwards the frame out every port on the switch, regardless of VLAN membership", explanation: "Incorrect. Broadcasts are confined to the VLAN (broadcast domain) they arrived in."}
     answer: [A]
     explanation: "Broadcast frames (destination FFFF.FFFF.FFFF) are flooded to every port in the same VLAN, except the one they arrived on. Trunks that allow VLAN 5 carry the broadcast to neighbouring switches."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

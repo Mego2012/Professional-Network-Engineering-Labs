@@ -110,8 +110,8 @@ questions:
     choices:
       - {id: A, text: "It averages the costs of all interfaces", explanation: "Incorrect. Costs are summed, not averaged."}
       - {id: B, text: "It counts the number of hops", explanation: "Incorrect. That is RIP."}
-      - {id: C, text: "It uses the cost of the slowest link only", explanation: "Incorrect. That resembles EIGRP's bandwidth component."}
-      - {id: D, text: "It sums the costs of the outgoing interfaces along the path from the router to the destination network", explanation: "Correct. Costs are applied on the outbound interfaces from the calculating router's perspective."}
+      - {id: C, text: "It uses the cost of the slowest link along the path and ignores the faster links", explanation: "Incorrect. That resembles EIGRP's bandwidth component."}
+      - {id: D, text: "It sums the outgoing interface costs along the path to the destination network", explanation: "Correct. Costs are applied on the outbound interfaces from the calculating router's perspective."}
     answer: [D]
     explanation: Because only outgoing interface costs count, the cost from A to B may differ from B to A if costs are configured asymmetrically.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -122,10 +122,10 @@ questions:
     type: troubleshooting
     question: Traffic from R1 to R4 flows over the slow WAN backup link instead of the 1 Gbps primary. Both paths cross three routers. 'show ip ospf interface brief' on R1 shows cost 1 for both the 1 Gbps link and the 100 Mbps backup. What change fixes the path selection?
     choices:
-      - {id: A, text: "Configure the backup link as 'ip ospf network point-to-point'", explanation: "Incorrect. Network type does not change cost."}
+      - {id: A, text: "Configure the backup link as 'ip ospf network point-to-point' so it is preferred less than the broadcast link", explanation: "Incorrect. Network type changes adjacency and DR behaviour, not cost, so the two paths stay equal."}
       - {id: B, text: "Change the router ID of R4", explanation: "Incorrect. Router ID does not affect cost."}
       - {id: C, text: "Lower the OSPF AD", explanation: "Incorrect. AD does not choose among OSPF paths."}
-      - {id: D, text: "Raise the reference bandwidth (for example 'auto-cost reference-bandwidth 10000') on all OSPF routers or set 'ip ospf cost' on the backup link", explanation: "Correct. With the default reference, links of 100 Mbps and faster all cost 1, so the paths are equal and OSPF may use the backup."}
+      - {id: D, text: "Raise 'auto-cost reference-bandwidth' on all OSPF routers or set 'ip ospf cost' on the backup link", explanation: "Correct. With the default reference, links of 100 Mbps and faster all cost 1, so the paths are equal and OSPF may use the backup."}
     answer: [D]
     explanation: Ensure link costs reflect link speeds. Equal costs result in equal-cost load balancing or arbitrary choice.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -190,7 +190,7 @@ questions:
     choices:
       - {id: A, text: "R6 uses unequal-cost load balancing", explanation: "Incorrect. OSPF does not support unequal-cost load balancing."}
       - {id: B, text: "R6 uses 10.0.68.8 as backup only", explanation: "Incorrect. Both are active descriptor blocks."}
-      - {id: C, text: "R6 prefers 10.0.67.7 because its traffic share count is higher", explanation: "Incorrect. The share counts are both 1."}
+      - {id: C, text: "R6 prefers 10.0.67.7 because its traffic share count is higher than the other path's", explanation: "Incorrect. The share counts are both 1."}
       - {id: D, text: "R6 load-shares across two next hops whose OSPF costs are equal (5)", explanation: "Correct. Both descriptor blocks show the same metric and traffic share count."}
     answer: [D]
     explanation: Equal-cost paths appear as multiple Routing Descriptor Blocks with the same 'Route metric'. The asterisk only marks the path that process switching would use next; it does not mean primary.
@@ -286,9 +286,9 @@ questions:
     question: Why does a router not compare an OSPF cost of 3 with an EIGRP metric of 3072 when both describe 10.6.0.0/16?
     choices:
       - {id: A, text: "Because the router compares hop counts instead", explanation: "Incorrect. Hop count is RIP's metric only."}
-      - {id: B, text: "Because OSPF metrics are always lower and therefore always win", explanation: "Incorrect. Metric values from different protocols are not compared at all."}
+      - {id: B, text: "Because OSPF metrics are always lower than EIGRP metrics, so the router installs OSPF without comparing", explanation: "Incorrect. Metric values from different protocols are not compared at all."}
       - {id: C, text: "Because EIGRP and OSPF cannot both run on one router", explanation: "Incorrect. They can run simultaneously."}
-      - {id: D, text: "The metrics are calculated on different scales by different protocols, so the router uses AD to choose between the sources", explanation: "Correct. Metrics are meaningful only within the protocol that produced them."}
+      - {id: D, text: "Metrics from different protocols use different scales, so the router uses AD to choose the source", explanation: "Correct. Metrics are meaningful only within the protocol that produced them."}
     answer: [D]
     explanation: AD selects the source (EIGRP 90 beats OSPF 110 here); only then does the chosen protocol's metric pick among its own paths.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]

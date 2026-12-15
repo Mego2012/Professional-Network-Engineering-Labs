@@ -20,10 +20,10 @@ questions:
     type: single
     question: "Why should SSH be used instead of Telnet for remote management of network devices?"
     choices:
-      - {id: A, text: "Telnet cannot be used on Cisco IOS XE", explanation: "Incorrect. IOS XE still supports Telnet, although it should be disabled."}
-      - {id: B, text: "SSH encrypts the session, including usernames and passwords; Telnet sends everything in clear text", explanation: "Correct. Captured Telnet traffic reveals credentials."}
-      - {id: C, text: "SSH does not require authentication", explanation: "Incorrect. SSH requires user authentication."}
-      - {id: D, text: "SSH is faster than Telnet", explanation: "Incorrect. Speed is not the reason; security is."}
+      - {id: A, text: "Telnet is no longer supported for vty access on current Cisco IOS XE releases", explanation: "Incorrect. IOS XE still supports Telnet, although it should be disabled."}
+      - {id: B, text: "SSH encrypts the session, including credentials; Telnet sends everything in clear text", explanation: "Correct. Captured Telnet traffic reveals usernames and passwords."}
+      - {id: C, text: "SSH authenticates the device with its host key, so no user password is needed", explanation: "Incorrect. SSH still requires user authentication; the host key only identifies the server."}
+      - {id: D, text: "SSH uses compression and larger TCP windows, so it is faster than Telnet over WAN links", explanation: "Incorrect. Speed is not the reason to prefer SSH; security is."}
     answer: [B]
     explanation: "Telnet offers no confidentiality or integrity. SSHv2 provides encryption, integrity protection and server authentication."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
@@ -75,10 +75,10 @@ questions:
       Router(config)# crypto key generate rsa modulus 2048
       % Please define a hostname other than Router.
     choices:
-      - {id: A, text: "Enable 'ip ssh version 2' first", explanation: "Incorrect. The version does not affect key naming."}
+      - {id: A, text: "Enter 'ip ssh version 2' first, because key generation checks the SSH version", explanation: "Incorrect. The SSH version does not affect key naming."}
       - {id: B, text: "Configure a hostname other than Router, then generate the keys again", explanation: "Correct. IOS requires a non-default hostname to name the key pair."}
       - {id: C, text: "Use a smaller modulus", explanation: "Incorrect. The modulus is not the issue."}
-      - {id: D, text: "Configure 'transport input ssh' first", explanation: "Incorrect. vty settings are not checked during key generation."}
+      - {id: D, text: "Configure 'transport input ssh' on the vty lines before generating keys", explanation: "Incorrect. vty settings are not checked during key generation."}
     answer: [B]
     explanation: "The RSA key label is hostname.domain. With the default hostname IOS refuses to generate the key. Set 'hostname' and 'ip domain name' first."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
@@ -96,10 +96,10 @@ questions:
       Minimum expected Diffie Hellman key size : 2048 bits
       IOS Keys in SECSH format(ssh-rsa, base64 encoded): R1.example.com
     choices:
-      - {id: A, text: "SSH is disabled", explanation: "Incorrect. The output states that SSH is enabled."}
-      - {id: B, text: "The RSA key is too small for SSHv2", explanation: "Incorrect. A 2048-bit key supports SSHv2."}
-      - {id: C, text: "SSH is enabled but the router still accepts SSHv1 clients; 'ip ssh version 2' should be configured", explanation: "Correct. Version 1.99 means both v1 and v2 are accepted."}
-      - {id: D, text: "Only SSHv2 is accepted", explanation: "Incorrect. 1.99 indicates compatibility mode with v1."}
+      - {id: A, text: "SSH is disabled until 'transport input ssh' is applied to the vty lines", explanation: "Incorrect. The output states that SSH is enabled."}
+      - {id: B, text: "The 2048-bit RSA key is too small, so SSHv2 clients are rejected", explanation: "Incorrect. A 2048-bit key supports SSHv2."}
+      - {id: C, text: "SSH is enabled but still accepts SSHv1; 'ip ssh version 2' should be configured", explanation: "Correct. Version 1.99 means both v1 and v2 are accepted."}
+      - {id: D, text: "Only SSHv2 clients are accepted, because version 1.99 is how IOS labels SSHv2-only mode", explanation: "Incorrect. 1.99 indicates compatibility mode, in which SSHv1 clients are also accepted."}
     answer: [C]
     explanation: "'SSH Enabled - version 1.99' means the server accepts both SSHv1 and SSHv2. SSHv1 has known weaknesses, so force version 2."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
@@ -130,10 +130,10 @@ questions:
        transport input ssh
        exec-timeout 5 0
     choices:
-      - {id: A, text: "exec-timeout 5 0 blocks logins", explanation: "Incorrect. The timeout only closes idle sessions."}
+      - {id: A, text: "exec-timeout 5 0 closes each session before authentication can complete", explanation: "Incorrect. The timeout only closes sessions that have been idle for 5 minutes."}
       - {id: B, text: "transport input must be 'all'", explanation: "Incorrect. SSH is already allowed."}
-      - {id: C, text: "The RSA key is missing", explanation: "Incorrect. Without a key the SSH connection would not be accepted at all."}
-      - {id: D, text: "The vty lines use 'login' (line password) instead of 'login local', so the local username database is not consulted", explanation: "Correct. Use 'login local' (or AAA)."}
+      - {id: C, text: "The RSA key is missing, so the router cannot decrypt the password that the client sends", explanation: "Incorrect. Without a key the SSH server would not accept the connection at all."}
+      - {id: D, text: "The vty lines use 'login' instead of 'login local', so local usernames are not checked", explanation: "Correct. 'login' checks the line password; use 'login local' (or AAA) to consult the local username database."}
     answer: [D]
     explanation: "SSH requires a username. With plain 'login' the line password is used and there is no username database; with 'login local' the router authenticates against 'username' entries."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
@@ -175,10 +175,10 @@ questions:
     type: single
     question: "A switch was configured with 'crypto key generate rsa modulus 512'. What is the consequence for SSH?"
     choices:
-      - {id: A, text: "The switch cannot run Telnet anymore", explanation: "Incorrect. Telnet does not use RSA keys."}
+      - {id: A, text: "Telnet is disabled on the vty lines, because RSA keys replace line passwords", explanation: "Incorrect. Telnet does not use RSA keys, and key generation does not change vty transport settings."}
       - {id: B, text: "The key length only affects HTTPS", explanation: "Incorrect. The same keys are used by the SSH server."}
-      - {id: C, text: "SSH version 2 cannot be used, because SSHv2 on IOS requires a modulus of at least 768 bits", explanation: "Correct. Generate a new key of 2048 bits or more."}
-      - {id: D, text: "SSH works normally with all versions", explanation: "Incorrect. Small keys are too weak and block SSHv2."}
+      - {id: C, text: "SSHv2 cannot be used, because IOS requires a modulus of at least 768 bits for it", explanation: "Correct. Generate a new key of 2048 bits or more."}
+      - {id: D, text: "SSH works with all versions, but key exchange takes longer than with a 2048-bit key", explanation: "Incorrect. A 512-bit key is too weak and prevents SSHv2."}
     answer: [C]
     explanation: "IOS requires a modulus of at least 768 bits for SSHv2; modern guidance is 2048 bits or more. Regenerate with 'crypto key generate rsa modulus 2048' (old keys are replaced)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
@@ -293,7 +293,7 @@ questions:
     type: single
     question: "What does 'exec-timeout 10 0' under 'line vty 0 4' do?"
     choices:
-      - {id: A, text: "Blocks logins for 10 seconds after a failure", explanation: "Incorrect. That is login block-for."}
+      - {id: A, text: "Blocks logins for 10 seconds after a failed authentication", explanation: "Incorrect. That is the job of login block-for."}
       - {id: B, text: "Allows only 10 concurrent sessions", explanation: "Incorrect. The number of sessions depends on the vty lines."}
       - {id: C, text: "Sets the SSH negotiation timeout to 10 seconds", explanation: "Incorrect. That is ip ssh time-out."}
       - {id: D, text: "Disconnects an idle SSH/Telnet session after 10 minutes", explanation: "Correct. The arguments are minutes and seconds."}

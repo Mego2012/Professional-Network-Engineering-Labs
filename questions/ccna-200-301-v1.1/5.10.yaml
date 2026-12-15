@@ -22,7 +22,7 @@ questions:
     choices:
       - {id: A, text: "TKIP", explanation: "Incorrect. Deprecated and not recommended."}
       - {id: B, text: "AES (CCMP128)", explanation: "Correct. The WPA2 standard cipher."}
-      - {id: C, text: "WEP 104-bit", explanation: "Incorrect. Insecure."}
+      - {id: C, text: "WEP (104-bit key)", explanation: "Incorrect. WEP is insecure."}
       - {id: D, text: "None", explanation: "Incorrect. The WLAN would not be encrypted."}
     answer: [B]
     explanation: "Choose WPA2 policy with AES (CCMP128). Avoid enabling TKIP or the older WPA policy."
@@ -65,7 +65,7 @@ questions:
       - {id: A, text: "On the AP's console", explanation: "Incorrect. The controller provides the configuration."}
       - {id: B, text: "In the RF profile", explanation: "Incorrect. Radio settings only."}
       - {id: C, text: "In the policy profile associated with the WLAN", explanation: "Correct. The policy profile defines the VLAN for client traffic."}
-      - {id: D, text: "In the WLAN profile's Security tab", explanation: "Incorrect. Security settings do not include the VLAN."}
+      - {id: D, text: "In the WLAN profile's Security tab, under Layer 2", explanation: "Incorrect. Security settings do not include the VLAN."}
     answer: [C]
     explanation: "On AireOS controllers, the equivalent is the interface (dynamic interface) selected on the WLAN's General tab."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -96,10 +96,10 @@ questions:
     type: troubleshooting
     question: "A new WPA2-PSK WLAN was created in the WLC GUI with correct security settings, but no clients can see the SSID. What is the most likely oversight?"
     choices:
-      - {id: A, text: "The DHCP server is down", explanation: "Incorrect. DHCP problems appear after association, not as a missing SSID."}
+      - {id: A, text: "The DHCP server is down, so the APs stop beaconing the new SSID", explanation: "Incorrect. DHCP problems appear after association, not as a missing SSID."}
       - {id: B, text: "AES was selected", explanation: "Incorrect. AES is correct."}
-      - {id: C, text: "The WLAN status was left disabled, or the WLAN was not mapped to the APs through a policy tag / AP group", explanation: "Correct. The SSID is only broadcast when enabled and assigned to APs."}
-      - {id: D, text: "The PSK is too long", explanation: "Incorrect. A long PSK would not hide the SSID."}
+      - {id: C, text: "The WLAN was left disabled or not mapped to the APs through a policy tag", explanation: "Correct. The SSID is only broadcast when the WLAN is enabled and assigned to APs (policy tag or AP group)."}
+      - {id: D, text: "The PSK is too long, so the WLC rejects the WLAN when it is pushed to the APs", explanation: "Incorrect. A PSK of up to 63 characters is valid, and its length would not hide the SSID."}
     answer: [C]
     explanation: "Check the WLAN status (enabled), its mapping to APs (policy tag on 9800, AP group on AireOS) and whether 'Broadcast SSID' is enabled."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -110,9 +110,9 @@ questions:
     type: troubleshooting
     question: "Clients can associate to a WPA2-PSK SSID but fail during the four-way handshake, and the WLC logs show 'MIC failure' or key mismatch messages for these clients. What is the most likely cause?"
     choices:
-      - {id: A, text: "The clients are using a different pre-shared key from the one configured on the WLAN", explanation: "Correct. A wrong passphrase causes handshake failures."}
+      - {id: A, text: "The clients are using a different PSK from the one configured on the WLAN", explanation: "Correct. A wrong passphrase causes handshake failures."}
       - {id: B, text: "The WLAN is disabled", explanation: "Incorrect. Clients would not see or associate with it."}
-      - {id: C, text: "The VLAN is wrong", explanation: "Incorrect. Clients would complete the handshake and then fail at DHCP."}
+      - {id: C, text: "The VLAN in the policy profile is wrong, so the WLC drops the EAPOL key frames", explanation: "Incorrect. A wrong VLAN lets the handshake complete; clients then fail at DHCP."}
       - {id: D, text: "The SSID is too long", explanation: "Incorrect. The SSID length does not cause key mismatch."}
     answer: [A]
     explanation: "In WPA2-PSK the handshake proves both sides know the PMK derived from the passphrase. A mistyped passphrase on clients produces handshake failures."
@@ -179,9 +179,9 @@ questions:
     type: scenario
     question: "A small branch uses WPA2-PSK. An employee who knew the PSK leaves the company. What should the administrator do in the WLC GUI, and what is a better long-term design?"
     choices:
-      - {id: A, text: "Change the PSK on the WLAN and distribute it to remaining users; long term, move to 802.1X (Enterprise) or per-user/identity PSKs", explanation: "Correct. A shared key cannot be revoked for one person."}
+      - {id: A, text: "Change the PSK and give it to remaining users; long term, use 802.1X or per-user PSKs", explanation: "Correct. A shared key cannot be revoked for one person; 802.1X (Enterprise) or identity PSKs allow per-user revocation."}
       - {id: B, text: "Do nothing; PSKs expire automatically", explanation: "Incorrect. They do not expire."}
-      - {id: C, text: "Disable the departed employee's username on the WLC", explanation: "Incorrect. PSK networks do not use usernames."}
+      - {id: C, text: "Disable the departed employee's account in the WLC local net user list so the PSK stops working", explanation: "Incorrect. PSK networks do not use usernames; the shared key would still work."}
       - {id: D, text: "Change the SSID name only", explanation: "Incorrect. The old PSK would still work."}
     answer: [A]
     explanation: "Shared keys must be rotated whenever someone who knows them leaves. Enterprise authentication or identity PSK solutions provide per-user control."
@@ -220,8 +220,8 @@ questions:
     question: "Clients connect to the new WPA2-PSK SSID and authenticate successfully, but receive 169.254.x.x addresses. The WLAN is mapped to policy profile CORP-POLICY. What should be checked first?"
     choices:
       - {id: A, text: "The WPA2 cipher", explanation: "Incorrect. Encryption is working."}
-      - {id: B, text: "The SSID name", explanation: "Incorrect. Clients found and joined the SSID."}
-      - {id: C, text: "The VLAN set in the policy profile, its presence on the WLC uplink trunk, and DHCP availability (server or helper) for that VLAN", explanation: "Correct. Clients reach Layer 2 but not DHCP."}
+      - {id: B, text: "The SSID name, since a duplicate SSID on another WLAN can cause self-assigned addresses", explanation: "Incorrect. Clients found and joined the intended SSID; the failure is after association."}
+      - {id: C, text: "The policy profile's VLAN, whether it is on the uplink trunk, and DHCP for that VLAN", explanation: "Correct. Clients reach Layer 2 but not DHCP, so check the VLAN, the trunk and the DHCP server or helper."}
       - {id: D, text: "The PSK", explanation: "Incorrect. Authentication succeeded, so the PSK is correct."}
     answer: [C]
     explanation: "Successful association and key exchange followed by APIPA addresses points to the wired side: wrong VLAN, VLAN not allowed on the trunk, or missing DHCP relay."

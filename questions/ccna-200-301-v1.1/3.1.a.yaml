@@ -9,7 +9,7 @@ questions:
       - {id: A, text: "A route that is installed only in the local switch's CAM table", explanation: "Incorrect. The CAM (MAC address) table is a Layer 2 structure and has no routing codes."}
       - {id: B, text: "A route to a subnet attached to one of the router's interfaces", explanation: "Incorrect. That is the 'C' (connected) route; 'L' is the host route for the interface address itself."}
       - {id: C, text: "A /32 (or IPv6 /128) route for an address configured on one of the router's own interfaces", explanation: "Correct. The local route lets the router recognise packets addressed to itself."}
-      - {id: D, text: "A route learned from a link-state protocol", explanation: "Incorrect. OSPF routes use the code 'O'; IS-IS routes use 'i'."}
+      - {id: D, text: "A route learned from a link-state protocol such as OSPF or IS-IS running on a neighbouring router", explanation: "Incorrect. OSPF routes use the code 'O'; IS-IS routes use 'i'."}
     answer: [C]
     explanation: "Since IOS 15, configuring an interface address and enabling the interface creates two entries: C for the connected subnet and L for the interface's own address as a host route (/32 for IPv4, /128 for IPv6)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -77,9 +77,9 @@ questions:
     type: single
     question: A route appears as 'O E2 172.16.50.0/24 [110/20] via 10.1.1.2'. How did this prefix most likely enter the OSPF domain?
     choices:
-      - {id: A, text: "It was summarised by an ABR between two areas", explanation: "Incorrect. ABR summaries appear as 'O IA' routes."}
-      - {id: B, text: "It was redistributed into OSPF by an ASBR from another source, such as static routes or another protocol", explanation: "Correct. E1/E2 routes are external (Type 5 LSA) routes injected by an ASBR. Metric 20 is the default seed metric for redistributed routes."}
-      - {id: C, text: "It is an intra-area route in the backbone area", explanation: "Incorrect. Intra-area routes have the plain 'O' code without IA or E1/E2."}
+      - {id: A, text: "It was summarised by an ABR with 'area range' as it was advertised from area 1 into area 0", explanation: "Incorrect. Summaries created by an ABR with 'area range' are inter-area routes and appear as 'O IA', not as 'O E2'."}
+      - {id: B, text: "It was redistributed into OSPF by an ASBR from another source, such as static routes or EIGRP", explanation: "Correct. E1/E2 routes are external (Type 5 LSA) routes injected by an ASBR. Metric 20 is the default seed metric for redistributed routes."}
+      - {id: C, text: "It is an intra-area route originated by a router in the backbone area and carried in a Type 1 LSA", explanation: "Incorrect. Intra-area routes from Type 1 (router) LSAs have the plain 'O' code without IA or E1/E2."}
       - {id: D, text: "It is a connected network on the local router", explanation: "Incorrect. Connected networks use code 'C' and are never shown with AD 110."}
     answer: [B]
     explanation: External OSPF routes are coded E1 or E2. Type 2 (the default) keeps the seed metric constant across the domain, which is why the metric shows 20 regardless of internal path cost.
@@ -207,9 +207,9 @@ questions:
       R1# show ip route static
       S     172.16.0.0/16 is directly connected, Serial0/1/0
     choices:
-      - {id: A, text: "A static route pointing to an exit interface, such as 'ip route 172.16.0.0 255.255.0.0 Serial0/1/0'", explanation: "Correct. A static route with only an exit interface is shown with code S and the text 'is directly connected'."}
+      - {id: A, text: "A static route with an exit interface: 'ip route 172.16.0.0 255.255.0.0 Serial0/1/0'", explanation: "Correct. A static route with only an exit interface is shown with code S and the text 'is directly connected'."}
       - {id: B, text: "OSPF learned it over Serial0/1/0", explanation: "Incorrect. An OSPF route would show code O with [110/metric] and a next-hop address."}
-      - {id: C, text: "Serial0/1/0 has an address in 172.16.0.0/16", explanation: "Incorrect. That would produce a 'C' route plus an 'L' host route, not an 'S' route."}
+      - {id: C, text: "Serial0/1/0 has an address in 172.16.0.0/16, so the router added the subnet when the interface came up", explanation: "Incorrect. That would produce a 'C' route plus an 'L' host route, not an 'S' route."}
       - {id: D, text: "It was redistributed from EIGRP", explanation: "Incorrect. A redistributed or EIGRP route would have code D or D EX."}
     answer: [A]
     explanation: Code S always means static, even when IOS phrases the entry as 'is directly connected'. That wording only tells you that the route was configured with an exit interface instead of a next-hop address.
@@ -279,9 +279,9 @@ questions:
     type: scenario
     question: A network uses OSPF everywhere. On R7 the route to the data centre network appears as 'S 10.200.0.0/16 [1/0] via 10.0.78.8' even though OSPF also advertises 10.200.0.0/16. Why is the OSPF route not shown?
     choices:
-      - {id: A, text: "The OSPF route is installed but hidden because its metric is higher", explanation: "Incorrect. Only the winning route source is installed; 'show ip route' shows what is installed."}
+      - {id: A, text: "The OSPF route is installed as a backup but hidden from this output because its metric is higher than the static route's", explanation: "Incorrect. Only the winning route source is installed in the RIB; metrics are not compared between different sources, and 'show ip route' shows what is installed."}
       - {id: B, text: "Static routes always disable OSPF on the outgoing interface", explanation: "Incorrect. Static routes do not change OSPF interface operation."}
-      - {id: C, text: "Both sources offer the same prefix and length, and the static route's AD of 1 beats OSPF's 110, so only the static route is installed", explanation: "Correct. For identical prefixes the RIB installs the source with the lowest administrative distance."}
+      - {id: C, text: "The static route's AD of 1 beats OSPF's 110 for the identical prefix, so only the static route is installed", explanation: "Correct. For identical prefixes the RIB installs the source with the lowest administrative distance."}
       - {id: D, text: "OSPF routes are never installed for /16 prefixes", explanation: "Incorrect. OSPF can carry any prefix length."}
     answer: [C]
     explanation: Code S tells you which source won. The OSPF route still exists in the OSPF database ('show ip ospf database') and will be installed if the static route is removed, which is the basis of floating static design in reverse.

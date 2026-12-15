@@ -49,7 +49,7 @@ questions:
     question: "What is the main reason enterprises use inside source NAT with PAT at their Internet edge?"
     choices:
       - {id: A, text: "To let many hosts with private addresses share a small number of public IPv4 addresses", explanation: "Correct. PAT multiplexes many inside sessions onto one address by using different source ports."}
-      - {id: B, text: "To make internal hosts reachable from the Internet without any further configuration", explanation: "Incorrect. Dynamic NAT/PAT only creates entries for inside-initiated traffic."}
+      - {id: B, text: "To make internal hosts reachable from the Internet without any further configuration on the router", explanation: "Incorrect. Dynamic NAT/PAT only creates entries for inside-initiated traffic."}
       - {id: C, text: "To encrypt traffic leaving the enterprise", explanation: "Incorrect. NAT changes addresses and ports; it provides no confidentiality."}
       - {id: D, text: "To replace the need for a routing table on the edge router", explanation: "Incorrect. The router still needs routes, such as a default route to the ISP."}
     answer: [A]
@@ -68,10 +68,10 @@ questions:
       ---  203.0.113.20          192.168.10.20         ---                   ---
       Total number of translations: 2
     choices:
-      - {id: A, text: "The translations will disappear after the dynamic timeout expires.", explanation: "Incorrect. The static entry stays until the static NAT command is removed; only the session entry ages out."}
+      - {id: A, text: "Both translations will disappear when the dynamic NAT timeout expires, because no traffic is refreshing them.", explanation: "Incorrect. The static entry stays until the static NAT command is removed; only the session entry ages out."}
       - {id: B, text: "198.51.100.77 is an inside local address.", explanation: "Incorrect. It appears in the outside local/global columns, so it is an outside host."}
       - {id: C, text: "192.168.10.20 is translated with PAT to the router's outside interface address.", explanation: "Incorrect. The inside global address is 203.0.113.20, and the '---' entry shows a static one-to-one mapping."}
-      - {id: D, text: "192.168.10.20 is permanently mapped to 203.0.113.20, and an outside host is currently connected to it on TCP 443.", explanation: "Correct. The '---' line is the static entry; the tcp line is a session created by using that static mapping."}
+      - {id: D, text: "192.168.10.20 is statically mapped to 203.0.113.20, and an outside host has a TCP 443 session to it.", explanation: "Correct. The '---' line is the static entry; the tcp line is a session created by using that static mapping."}
     answer: [D]
     explanation: "A line with protocol '---' and outside columns '---' represents a static translation. Additional extended entries (with protocol and ports) are created as sessions use it. Outside local equals outside global because the outside address is not translated."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3022"]
@@ -149,9 +149,9 @@ questions:
       ip nat inside source list 1 interface GigabitEthernet0/1 overload
     choices:
       - {id: A, text: "The overload keyword cannot be used with the interface keyword.", explanation: "Incorrect. 'interface ... overload' is the normal way to configure PAT on the outside interface address."}
-      - {id: B, text: "GigabitEthernet0/1 must be configured with 'ip nat inside' as well.", explanation: "Incorrect. An interface is either inside or outside; Gi0/1 is correctly outside."}
+      - {id: B, text: "GigabitEthernet0/1 must also be configured with 'ip nat inside' so that return traffic is translated.", explanation: "Incorrect. An interface is either inside or outside; Gi0/1 is correctly outside."}
       - {id: C, text: "Standard ACLs cannot be used for NAT.", explanation: "Incorrect. Standard ACLs are commonly used to select inside local addresses."}
-      - {id: D, text: "ACL 1 matches the wrong inside subnet, so 192.168.10.0/24 traffic is never selected for translation.", explanation: "Correct. The ACL must match the inside local addresses: 'access-list 1 permit 192.168.10.0 0.0.0.255'."}
+      - {id: D, text: "ACL 1 matches the wrong inside subnet, so 192.168.10.0/24 traffic is never translated.", explanation: "Correct. The ACL must match the inside local addresses: 'access-list 1 permit 192.168.10.0 0.0.0.255'."}
     answer: [D]
     explanation: "The NAT ACL identifies which inside local source addresses are eligible for translation. Traffic that is not permitted by the ACL is routed untranslated, and private source addresses are then dropped by the ISP."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3022"]
@@ -285,8 +285,8 @@ questions:
     choices:
       - {id: A, text: "Because the entry is a static translation.", explanation: "Incorrect. Static inside NAT also leaves outside addresses untranslated, but static is not the reason they are equal."}
       - {id: B, text: "Because PAT is configured with the interface keyword.", explanation: "Incorrect. PAT affects inside global addresses, not outside addresses."}
-      - {id: C, text: "Because the outside host is using a private address.", explanation: "Incorrect. The columns would be equal whether the outside address is private or public."}
-      - {id: D, text: "Outside addresses are not being translated, so the outside host is seen with its real address on both sides.", explanation: "Correct. Only outside source NAT would make them differ."}
+      - {id: C, text: "Because the outside host is using a private address, which NAT never translates on the outside interface.", explanation: "Incorrect. The columns would be equal whether the outside address is private or public; they are equal because outside NAT is not configured."}
+      - {id: D, text: "Outside addresses are not translated, so the outside host keeps its real address on both sides.", explanation: "Correct. Only outside source NAT would make them differ."}
     answer: [D]
     explanation: "Outside local is how the outside host appears to inside hosts; outside global is its real address. They differ only when 'ip nat outside source' (or a similar feature) translates the outside address."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3022"]
@@ -297,9 +297,9 @@ questions:
     type: troubleshooting
     question: "R1 uses dynamic NAT with a pool for inside users. An external partner at 198.51.100.40 reports that it cannot open a connection to internal host 192.168.10.50, although 192.168.10.50 can open connections to the partner. Why?"
     choices:
-      - {id: A, text: "Dynamic NAT entries are created only by inside-initiated traffic; without a static mapping there is no translation for unsolicited inbound connections.", explanation: "Correct. A static NAT (or static PAT) entry is needed for inbound access."}
+      - {id: A, text: "Dynamic NAT entries are created only by inside-initiated traffic, so inbound connections need a static mapping.", explanation: "Correct. A static NAT (or static PAT) entry is needed for inbound access."}
       - {id: B, text: "The partner must be configured as an inside interface.", explanation: "Incorrect. Interface roles apply to router interfaces, not remote hosts."}
-      - {id: C, text: "The pool is too small.", explanation: "Incorrect. Pool size affects how many inside hosts can be translated, not inbound initiation."}
+      - {id: C, text: "The pool is too small, so no free inside global address is left to assign to the partner's inbound connection.", explanation: "Incorrect. Pool size affects how many inside hosts can be translated, not inbound initiation."}
       - {id: D, text: "Outside users can never reach inside hosts through NAT.", explanation: "Incorrect. Static NAT and static PAT exist precisely to allow this."}
     answer: [A]
     explanation: "Dynamic NAT and PAT map addresses on demand when an inside host sends traffic that matches the NAT ACL. Unsolicited inbound packets do not match any entry and are not translated. Use 'ip nat inside source static' for servers."
@@ -326,9 +326,9 @@ questions:
     question: "R1 translates internal web server 192.168.10.20 statically to 203.0.113.20. An inbound ACL is applied on the outside interface (GigabitEthernet0/1 in) to permit only HTTPS to that server. Which destination address must the ACL entry match?"
     choices:
       - {id: A, text: "No ACL can be used on a NAT outside interface", explanation: "Incorrect. ACLs and NAT can be combined on the same interface."}
-      - {id: B, text: "203.0.113.20, because an inbound ACL on the outside interface is checked before NAT translates outside-to-inside traffic", explanation: "Correct. At that point the packet still carries the inside global address."}
+      - {id: B, text: "203.0.113.20, because the inbound ACL on the outside interface is checked before NAT translation", explanation: "Correct. At that point the packet still carries the inside global address."}
       - {id: C, text: "Either address, because IOS checks both", explanation: "Incorrect. The ACL sees only the address in the packet at the time it is evaluated."}
-      - {id: D, text: "192.168.10.20, because NAT happens before any ACL is checked", explanation: "Incorrect. For traffic arriving on the outside interface, the input ACL is evaluated before translation."}
+      - {id: D, text: "192.168.10.20, because NAT translates the destination before any inbound ACL on the interface is checked", explanation: "Incorrect. For traffic arriving on the outside interface, the input ACL is evaluated before translation."}
     answer: [B]
     explanation: "In Cisco IOS NAT order of operations, packets from outside to inside pass the input ACL before NAT changes the destination. The ACL must therefore reference the public (inside global) address, 203.0.113.20."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3022"]

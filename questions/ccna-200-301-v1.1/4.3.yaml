@@ -34,7 +34,7 @@ questions:
     type: single
     question: "What is the primary role of DNS in an enterprise network?"
     choices:
-      - {id: A, text: "Translate private addresses to public addresses", explanation: "Incorrect. That is NAT."}
+      - {id: A, text: "Translate private addresses to public addresses as traffic leaves the enterprise network", explanation: "Incorrect. That is NAT."}
       - {id: B, text: "Resolve names such as intranet.example.com to IP addresses (and the reverse)", explanation: "Correct. DNS is the distributed naming system."}
       - {id: C, text: "Assign IP addresses to hosts automatically", explanation: "Incorrect. That is the role of DHCP or SLAAC."}
       - {id: D, text: "Resolve IPv4 addresses to MAC addresses", explanation: "Incorrect. That is ARP."}
@@ -80,8 +80,8 @@ questions:
     choices:
       - {id: A, text: "Because DHCP never uses unicast", explanation: "Incorrect. Renewals are sent unicast to the server."}
       - {id: B, text: "Because the client does not know the server's IP address yet", explanation: "Incorrect. The offer contains the server identifier, so the client knows it."}
-      - {id: C, text: "So that all servers that made offers learn which offer was accepted and can release the addresses they offered", explanation: "Correct. The request carries the server identifier of the chosen server."}
-      - {id: D, text: "To check whether another host already uses the address", explanation: "Incorrect. Duplicate address checks use ARP (or ping by the server), not the DHCPREQUEST."}
+      - {id: C, text: "So every server that made an offer learns which offer was accepted and can release its offered address", explanation: "Correct. The request carries the server identifier of the chosen server."}
+      - {id: D, text: "To check whether another host on the subnet already uses the offered address before the client accepts it", explanation: "Incorrect. Duplicate address checks use ARP (or ping by the server), not the DHCPREQUEST."}
     answer: [C]
     explanation: "In the initial exchange, the client may receive several offers. Broadcasting the DHCPREQUEST with the selected server identifier informs every server of the decision."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
@@ -93,8 +93,8 @@ questions:
     question: "A Windows host shows an address of 169.254.37.12/16 and cannot reach anything outside its own segment. What does this most likely indicate?"
     choices:
       - {id: A, text: "DNS resolution has failed.", explanation: "Incorrect. DNS failure does not change the host's IP address."}
-      - {id: B, text: "The DHCP server is handing out the wrong scope.", explanation: "Incorrect. A server would not normally assign link-local addresses."}
-      - {id: C, text: "The host did not receive a reply from any DHCP server and self-assigned an APIPA link-local address.", explanation: "Correct. 169.254.0.0/16 is used when DHCP fails."}
+      - {id: B, text: "The DHCP server is handing out the wrong scope, so the host received an address from another subnet.", explanation: "Incorrect. A wrong scope would give an address from another configured pool; a DHCP server would not normally hand out 169.254.0.0/16 link-local addresses."}
+      - {id: C, text: "The host got no reply from any DHCP server and self-assigned an APIPA link-local address.", explanation: "Correct. 169.254.0.0/16 is used when DHCP fails."}
       - {id: D, text: "The host received a valid address from a DHCP relay agent.", explanation: "Incorrect. A relayed lease would be from the configured scope."}
     answer: [C]
     explanation: "IPv4 link-local addressing (RFC 3927) gives a host a 169.254.0.0/16 address when DHCP fails. Check the DHCP server, relay configuration (ip helper-address), VLAN and trunk."
@@ -179,9 +179,9 @@ questions:
     type: scenario
     question: "A DHCPv4 server is about to offer 192.168.30.25. By default, what does a Cisco IOS DHCP server do before offering an address to reduce the chance of a duplicate address?"
     choices:
-      - {id: A, text: "It asks the client to send a gratuitous ARP before the offer", explanation: "Incorrect. The client can check with ARP after it receives the address, not before the offer."}
+      - {id: A, text: "It asks the client to send a gratuitous ARP for the address before the offer is made", explanation: "Incorrect. The client can check with ARP after it receives the address, not before the offer."}
       - {id: B, text: "It does nothing; conflicts can only be detected by clients", explanation: "Incorrect. IOS performs ping-based conflict detection by default."}
-      - {id: C, text: "It sends ICMP echo requests (ping) to the address and does not offer it if a reply is received", explanation: "Correct. Conflicting addresses are logged and visible with 'show ip dhcp conflict'."}
+      - {id: C, text: "It sends ICMP echo requests (ping) to the address and skips it if a reply comes back", explanation: "Correct. Conflicting addresses are logged and visible with 'show ip dhcp conflict'."}
       - {id: D, text: "It sends a DNS query for the address", explanation: "Incorrect. DNS does not detect address conflicts."}
     answer: [C]
     explanation: "Cisco IOS DHCP servers ping a candidate address (two packets by default) before offering it. A reply marks the address as a conflict and it is skipped until the conflict is cleared."
@@ -208,9 +208,9 @@ questions:
     question: "A client sends a recursive query for files.example.com to its configured local resolver, which has nothing in its cache. What does the resolver typically do?"
     choices:
       - {id: A, text: "It forwards the query to the DHCP server", explanation: "Incorrect. DHCP servers only tell clients which resolvers to use."}
-      - {id: B, text: "It queries the DNS hierarchy iteratively (root, then the .com servers, then the example.com authoritative servers) and returns the final answer to the client", explanation: "Correct. The resolver does the work and caches the result for the record's TTL."}
+      - {id: B, text: "It queries the root, .com and example.com authoritative servers iteratively and returns the final answer", explanation: "Correct. The resolver does the work and caches the result for the record's TTL."}
       - {id: C, text: "It broadcasts the query on the local subnet", explanation: "Incorrect. DNS does not use broadcasts."}
-      - {id: D, text: "It returns a referral to the root servers so that the client continues on its own", explanation: "Incorrect. That is iterative behavior, not what a recursive resolver returns to a stub client."}
+      - {id: D, text: "It returns a referral to the root servers, and the client then queries the .com and example.com servers itself", explanation: "Incorrect. That is iterative behavior, not what a recursive resolver returns to a stub client."}
     answer: [B]
     explanation: "Stub resolvers on hosts send recursive queries. The recursive resolver follows referrals from root to TLD to authoritative servers and caches answers for their TTL, which reduces later lookup time."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
@@ -276,10 +276,10 @@ questions:
     type: single
     question: "Which statement about DHCP and DNS on a Cisco router is correct?"
     choices:
-      - {id: A, text: "'ip name-server' tells the router which DNS servers it uses for its own lookups; it does not configure DNS for DHCP clients", explanation: "Correct. Clients get DNS servers through 'dns-server' in an 'ip dhcp pool'."}
+      - {id: A, text: "'ip name-server' sets the DNS servers for the router's own lookups; it does not configure DHCP clients", explanation: "Correct. Clients get DNS servers through 'dns-server' in an 'ip dhcp pool'."}
       - {id: B, text: "A router cannot act as a DHCP server", explanation: "Incorrect. IOS includes a DHCP server."}
       - {id: C, text: "A router must run DNS to forward DHCP messages", explanation: "Incorrect. DHCP relay does not depend on DNS."}
-      - {id: D, text: "'ip name-server' automatically gives the DNS server to DHCP clients", explanation: "Incorrect. DHCP pools need their own 'dns-server' setting."}
+      - {id: D, text: "'ip name-server' automatically gives the DNS server to DHCP clients of any pool configured on the router", explanation: "Incorrect. DHCP pools need their own 'dns-server' setting."}
     answer: [A]
     explanation: "Device-level resolution (ip name-server, ip domain-name, ip domain-lookup) is separate from the DHCP options the router hands to clients when it acts as a DHCP server (dns-server, default-router, domain-name inside the pool)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035"]
@@ -298,7 +298,7 @@ questions:
        lease 1
     choices:
       - {id: A, text: "The network statement uses the wrong mask", explanation: "Incorrect. Clients received valid addresses in the correct subnet."}
-      - {id: B, text: "The default-router is wrong", explanation: "Incorrect. The users can reach a remote server, so the gateway works."}
+      - {id: B, text: "The default-router is wrong, so DNS queries to the corporate resolver cannot be routed", explanation: "Incorrect. The users can reach a remote server, so the gateway works."}
       - {id: C, text: "The lease time is too short", explanation: "Incorrect. A short lease does not stop name resolution."}
       - {id: D, text: "The pool does not provide a DNS server, so clients have no resolver to query", explanation: "Correct. Add 'dns-server 192.0.2.53' (the corporate resolver) to the pool."}
     answer: [D]

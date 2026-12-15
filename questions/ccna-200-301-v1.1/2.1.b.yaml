@@ -49,7 +49,7 @@ questions:
     choices:
       - {id: A, text: "DHCP and DNS", explanation: "Incorrect. These use the VLANs of their clients."}
       - {id: B, text: "Protocols such as CDP, VTP, PAgP and DTP send their frames on VLAN 1", explanation: "Correct. These control protocols are tied to VLAN 1 on trunk links."}
-      - {id: C, text: "None; VLAN 1 is unused once ports move", explanation: "Incorrect. Some control traffic always uses VLAN 1."}
+      - {id: C, text: "None; VLAN 1 carries no frames once every access port has been moved", explanation: "Incorrect. Some control traffic always uses VLAN 1."}
       - {id: D, text: "OSPF and EIGRP", explanation: "Incorrect. These are Layer 3 protocols and use whichever VLAN/SVI they run on."}
     answer: [B]
     explanation: This is one reason VLAN 1 cannot be deleted.
@@ -86,9 +86,9 @@ questions:
       interface Vlan1
        ip address 10.0.1.5 255.255.255.0
     choices:
-      - {id: A, text: "All access ports are in VLAN 1 and the management address is reachable from any device plugged into any port", explanation: "Correct. Default VLAN membership puts all ports in VLAN 1 alongside the SVI."}
+      - {id: A, text: "All ports are in VLAN 1, so the management address is reachable from a device on any port", explanation: "Correct. Default VLAN membership puts all ports in VLAN 1 alongside the SVI."}
       - {id: B, text: "The SVI cannot come up because VLAN 1 is reserved", explanation: "Incorrect. VLAN 1 SVI works by default."}
-      - {id: C, text: "No ports are in any VLAN until assigned", explanation: "Incorrect. All ports start in VLAN 1."}
+      - {id: C, text: "No ports are in any VLAN until assigned, so the SVI stays down and the address is unreachable", explanation: "Incorrect. All ports start in VLAN 1."}
       - {id: D, text: "Ports are in VLAN 1002 by default", explanation: "Incorrect. 1002 is a reserved legacy VLAN."}
     answer: [A]
     explanation: Leaving management in VLAN 1 with all user ports exposes the switch management plane to every user.
@@ -134,10 +134,10 @@ questions:
     type: scenario
     question: An attacker connects to an unused wall port that was never configured. The switch has its management SVI in VLAN 1. What risk exists?
     choices:
-      - {id: A, text: "The attacker lands in VLAN 1 by default and can reach the switch management address and any other VLAN 1 devices", explanation: "Correct. Default port membership gives immediate access to VLAN 1."}
+      - {id: A, text: "The attacker lands in VLAN 1 and can reach the switch management address and other VLAN 1 devices", explanation: "Correct. Default port membership gives immediate access to VLAN 1."}
       - {id: B, text: "The attacker can only reach the Internet", explanation: "Incorrect. The attacker is in VLAN 1 with whatever lives there."}
       - {id: C, text: "The attacker is placed in a quarantine VLAN automatically", explanation: "Incorrect. No such default exists."}
-      - {id: D, text: "None, because unconfigured ports are disabled by default", explanation: "Incorrect. Catalyst access ports are enabled by default."}
+      - {id: D, text: "None, because unconfigured Catalyst access ports are administratively down until someone enables them", explanation: "Incorrect. Catalyst access ports are enabled by default."}
     answer: [A]
     explanation: Shut down unused ports and move them to an unused VLAN.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -165,7 +165,7 @@ questions:
       - {id: A, text: "VLAN 1 is the default VLAN and cannot be deleted or renamed", explanation: "Correct. IOS protects default VLANs."}
       - {id: B, text: "The engineer must be in VLAN database mode", explanation: "Incorrect. The restriction applies in all modes."}
       - {id: C, text: "VTP server mode prevents it", explanation: "Incorrect. It is a fixed restriction regardless of VTP."}
-      - {id: D, text: "VLAN 1 is currently in use by a trunk", explanation: "Incorrect. Even unused, it cannot be deleted."}
+      - {id: D, text: "VLAN 1 is in use as the native VLAN on a trunk, which locks its settings", explanation: "Incorrect. Even unused, VLAN 1 cannot be deleted or renamed; trunk use is not the reason."}
     answer: [A]
     explanation: Use other VLANs for users and leave VLAN 1 unused for user data.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -261,8 +261,8 @@ questions:
     choices:
       - {id: A, text: "Because VLAN 1 does not support IP addresses", explanation: "Incorrect. VLAN 1 SVI supports IP addresses."}
       - {id: B, text: "Because SSH cannot run on VLAN 1", explanation: "Incorrect. SSH works on any SVI."}
-      - {id: C, text: "Because every unconfigured port defaults to VLAN 1, management in VLAN 1 is exposed to any user who connects to such a port", explanation: "Correct. A dedicated management VLAN limits who can reach device management."}
-      - {id: D, text: "Because VLAN 1 is automatically shut down", explanation: "Incorrect. VLAN 1 is active by default."}
+      - {id: C, text: "Every unconfigured port defaults to VLAN 1, so management there is exposed to anyone who plugs in", explanation: "Correct. A dedicated management VLAN limits who can reach device management."}
+      - {id: D, text: "Because VLAN 1 is shut down automatically once trunks are configured, cutting off management access", explanation: "Incorrect. VLAN 1 is active by default and stays active."}
     answer: [C]
     explanation: A dedicated management VLAN, ideally with ACLs on the VTY lines, is the recommended practice.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -276,7 +276,7 @@ questions:
       - {id: A, text: "No; VLAN 1 automatically becomes the voice VLAN", explanation: "Incorrect. No such automatic behaviour exists."}
       - {id: B, text: "Yes; the native VLAN must stay 1", explanation: "Incorrect. Changing the native VLAN is a recommended practice."}
       - {id: C, text: "No; VLAN 1 still exists and control protocols use it, but no user traffic is placed in it", explanation: "Correct. VLAN 1 cannot be deleted; it can be pruned from the allowed list if desired."}
-      - {id: D, text: "Yes; VLAN 1 must be deleted for the hardening to take effect", explanation: "Incorrect. VLAN 1 cannot be deleted."}
+      - {id: D, text: "Yes; VLAN 1 must also be deleted from the VLAN database before the hardening takes effect", explanation: "Incorrect. VLAN 1 cannot be deleted."}
     answer: [C]
     explanation: Optionally remove VLAN 1 from trunk allowed lists with 'switchport trunk allowed vlan remove 1'; control protocols such as CDP and DTP continue to work.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

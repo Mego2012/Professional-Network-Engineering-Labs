@@ -21,7 +21,7 @@ questions:
     question: Where is the 802.1Q tag inserted in an Ethernet frame?
     choices:
       - {id: A, text: "After the payload, before the FCS", explanation: "Incorrect. The tag is in the header."}
-      - {id: B, text: "Before the destination MAC address", explanation: "Incorrect. Destination MAC comes first after the preamble."}
+      - {id: B, text: "Before the destination MAC address, directly after the preamble and SFD", explanation: "Incorrect. The destination MAC comes first after the preamble/SFD; the tag follows the source MAC."}
       - {id: C, text: "Between the source MAC address and the EtherType/Length field", explanation: "Correct. The tag follows the source MAC address."}
       - {id: D, text: "Inside the IP header", explanation: "Incorrect. 802.1Q is a Layer 2 tag."}
     answer: [C]
@@ -161,9 +161,9 @@ questions:
     question: What does the router subinterface command 'encapsulation dot1Q 50' do?
     choices:
       - {id: A, text: "It sets VLAN 50 as the native VLAN", explanation: "Incorrect. Only with the 'native' keyword."}
-      - {id: B, text: "It associates the subinterface with VLAN 50 so it processes frames tagged with VLAN 50", explanation: "Correct. Required for router-on-a-stick."}
+      - {id: B, text: "It binds the subinterface to VLAN 50, so it processes frames tagged with VLAN 50", explanation: "Correct. Required for router-on-a-stick."}
       - {id: C, text: "It enables ISL", explanation: "Incorrect. dot1Q is 802.1Q."}
-      - {id: D, text: "It creates VLAN 50 in the VLAN database", explanation: "Incorrect. Routers do not have a VLAN database."}
+      - {id: D, text: "It creates VLAN 50 in the router's VLAN database and adds the subinterface to it", explanation: "Incorrect. Routers do not have a VLAN database."}
     answer: [B]
     explanation: Configure the encapsulation before assigning an IP address to a subinterface.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -206,7 +206,7 @@ questions:
     choices:
       - {id: A, text: "802.1Q does not support VLAN 10", explanation: "Incorrect. VLAN 10 is valid."}
       - {id: B, text: "The router needs 'ip routing'", explanation: "Incorrect. Routers route by default."}
-      - {id: C, text: "Subinterface numbers must match the VLAN", explanation: "Incorrect. Matching is convention only; the encapsulation matters."}
+      - {id: C, text: "Subinterface numbers must match the VLAN, so Gi0/0.10 cannot carry another VLAN", explanation: "Incorrect. Matching is convention only; the encapsulation VLAN is what matters."}
       - {id: D, text: "The subinterface is listening for VLAN 100 tags instead of VLAN 10", explanation: "Correct. The subinterface number is only a label; the encapsulation VLAN must match the hosts' VLAN."}
     answer: [D]
     explanation: Correct with 'encapsulation dot1Q 10' on Gi0/0.10.
@@ -221,7 +221,7 @@ questions:
       - {id: A, text: "It disables 802.1Q on all ports", explanation: "Incorrect. It does not disable trunking."}
       - {id: B, text: "It makes the switch tag native VLAN frames on 802.1Q trunks", explanation: "Correct. This mitigates VLAN hopping via double tagging."}
       - {id: C, text: "It removes tags from all VLANs", explanation: "Incorrect. It adds tagging for the native VLAN."}
-      - {id: D, text: "It changes the native VLAN to 1", explanation: "Incorrect. It does not change the native VLAN ID."}
+      - {id: D, text: "It changes the native VLAN on every 802.1Q trunk back to VLAN 1", explanation: "Incorrect. It does not change the native VLAN ID."}
     answer: [B]
     explanation: Both ends should agree; untagged frames may be dropped once native tagging is enforced.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -264,7 +264,7 @@ questions:
       - {id: A, text: "Because the FCS covers the frame's header and data, and inserting the tag changes those bytes", explanation: "Correct. The old FCS would no longer match."}
       - {id: B, text: "Because the FCS stores the VLAN ID", explanation: "Incorrect. The FCS does not contain VLAN information."}
       - {id: C, text: "It does not need to recalculate the FCS", explanation: "Incorrect. Any change to the frame requires a new FCS."}
-      - {id: D, text: "Because 802.1Q uses a different checksum algorithm", explanation: "Incorrect. The same CRC-32 is used."}
+      - {id: D, text: "Because 802.1Q tagged frames use a different checksum algorithm from the one used by untagged Ethernet frames", explanation: "Incorrect. The same CRC-32 is used."}
     answer: [A]
     explanation: Recalculation happens in switch hardware with negligible delay.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

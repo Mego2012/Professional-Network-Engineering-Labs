@@ -20,7 +20,7 @@ questions:
     type: single
     question: "Which commands require a password for console access using a line password?"
     choices:
-      - {id: A, text: "line con 0 / password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Without 'login', the password is not checked."}
+      - {id: A, text: "line con 0 / password CHANGE_ME_LAB_ONLY / no login", explanation: "Incorrect. 'no login' disables the password check even though a password is set."}
       - {id: B, text: "line con 0 / login local", explanation: "Incorrect. This uses local usernames, not a line password."}
       - {id: C, text: "line con 0 / password CHANGE_ME_LAB_ONLY / login", explanation: "Correct. 'login' enforces the line password."}
       - {id: D, text: "enable secret CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This protects privileged EXEC, not the console line."}
@@ -46,10 +46,10 @@ questions:
     type: single
     question: "What does 'service password-encryption' do?"
     choices:
-      - {id: A, text: "It converts clear-text passwords in the configuration into type 7, which is weak and reversible", explanation: "Correct. It only protects against casual viewing."}
-      - {id: B, text: "It encrypts SSH sessions", explanation: "Incorrect. SSH encryption is separate."}
+      - {id: A, text: "It stores clear-text config passwords as type 7, a weak reversible encoding", explanation: "Correct. It only protects against casual viewing of the configuration."}
+      - {id: B, text: "It encrypts SSH and Telnet sessions to the vty lines using the configured passwords", explanation: "Incorrect. Session encryption is provided by SSH, not by this command."}
       - {id: C, text: "It encrypts the enable secret a second time", explanation: "Incorrect. Secrets are already hashed and are not changed."}
-      - {id: D, text: "It hashes all passwords with SHA-256", explanation: "Incorrect. Type 7 is a reversible encoding."}
+      - {id: D, text: "It hashes all clear-text passwords in the configuration with salted SHA-256", explanation: "Incorrect. Type 7 is a reversible encoding, not a hash."}
     answer: [A]
     explanation: "Type 7 can be decoded with freely available tools. Use secret (hashed) forms for users and enable; treat service password-encryption only as extra protection against shoulder surfing."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
@@ -91,7 +91,7 @@ questions:
       - {id: A, text: "The vty lines have 'login' configured but no password is set", explanation: "Correct. IOS refuses vty logins when no password exists."}
       - {id: B, text: "The enable secret is missing", explanation: "Incorrect. That would block privileged EXEC, not the vty login message shown."}
       - {id: C, text: "The user typed the wrong password", explanation: "Incorrect. A wrong password produces a password prompt retry, not this message."}
-      - {id: D, text: "SSH is required for all vty access", explanation: "Incorrect. The message is about a missing password."}
+      - {id: D, text: "SSH is required because 'transport input ssh' is applied to all vty lines", explanation: "Incorrect. A transport restriction would refuse the Telnet connection; the message is about a missing password."}
     answer: [A]
     explanation: "With 'login' and no 'password' on vty lines, IOS refuses connections with 'Password required, but none set'. Configure a password or use 'login local'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
@@ -110,7 +110,7 @@ questions:
     choices:
       - {id: A, text: "The enable secret, stored as type 9", explanation: "Incorrect. Type 9 (scrypt) is a strong hash."}
       - {id: B, text: "The console line password, stored as type 7", explanation: "Correct. Type 7 is reversible encoding."}
-      - {id: C, text: "All are equally strong", explanation: "Incorrect. Type 7 is much weaker than types 8 and 9."}
+      - {id: C, text: "All are equally strong, because each is stored in hashed form", explanation: "Incorrect. Type 7 is a reversible encoding and much weaker than the type 8 and 9 hashes."}
       - {id: D, text: "The username secret, stored as type 8", explanation: "Incorrect. Type 8 (PBKDF2-SHA-256) is a strong hash."}
     answer: [B]
     explanation: "Type 0 = clear text, type 7 = reversible Cisco encoding, type 5 = MD5 hash, type 8 = PBKDF2-SHA-256, type 9 = scrypt. Prefer types 8 or 9."
@@ -122,7 +122,7 @@ questions:
     type: single
     question: "Which command creates a local user whose secret is hashed with scrypt (type 9)?"
     choices:
-      - {id: A, text: "username admin scrypt CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This is not valid syntax."}
+      - {id: A, text: "username admin privilege 15 password scrypt CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This is not valid syntax; the password keyword does not accept a hashing algorithm."}
       - {id: B, text: "username admin password 9 CHANGE_ME_LAB_ONLY", explanation: "Incorrect. The '9' type indicates that the following string is already a type 9 hash; it does not hash a clear-text value."}
       - {id: C, text: "username admin algorithm-type scrypt secret CHANGE_ME_LAB_ONLY", explanation: "Correct. algorithm-type selects the hashing method."}
       - {id: D, text: "username admin secret 7 CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Type 7 is a reversible encoding."}
@@ -152,7 +152,7 @@ questions:
     question: "Which command enforces a minimum length of 12 characters for passwords configured afterward on the router?"
     choices:
       - {id: A, text: "login block-for 12", explanation: "Incorrect. This configures login blocking."}
-      - {id: B, text: "password min-length 12", explanation: "Incorrect. Not valid IOS syntax."}
+      - {id: B, text: "service password-length minimum 12", explanation: "Incorrect. Not valid IOS syntax."}
       - {id: C, text: "enable secret length 12", explanation: "Incorrect. Not valid syntax."}
       - {id: D, text: "security passwords min-length 12", explanation: "Correct. New passwords shorter than 12 characters are rejected."}
     answer: [D]
@@ -194,9 +194,9 @@ questions:
     question: "After configuring 'login local' on the console, an engineer was locked out because no usernames existed. Which statement describes how to prevent this in the future?"
     choices:
       - {id: A, text: "Use 'transport input none' first", explanation: "Incorrect. This controls vty protocols, not console authentication."}
-      - {id: B, text: "Configure 'service password-encryption' first", explanation: "Incorrect. This does not create accounts."}
+      - {id: B, text: "Configure 'service password-encryption' first so the line password is kept", explanation: "Incorrect. This only encodes existing passwords; it does not create accounts for 'login local'."}
       - {id: C, text: "Use 'exec-timeout 0 0'", explanation: "Incorrect. Timeouts do not affect authentication."}
-      - {id: D, text: "Create at least one local username before applying 'login local' (or AAA with a local fallback)", explanation: "Correct. Without users, local authentication can never succeed."}
+      - {id: D, text: "Create at least one local username before applying 'login local'", explanation: "Correct. Without users, local authentication can never succeed (AAA with a local fallback has the same requirement)."}
     answer: [D]
     explanation: "Order matters: create accounts, test them in a second session, then apply 'login local'. Otherwise, recovery requires console password recovery."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
@@ -276,10 +276,10 @@ questions:
     type: scenario
     question: "An auditor finds 'enable password 7 ...' and 'username admin password 7 ...' in several router configurations. What is the best remediation?"
     choices:
-      - {id: A, text: "Copy the configuration to TFTP for safekeeping", explanation: "Incorrect. That spreads reversible passwords further."}
-      - {id: B, text: "Run 'service password-encryption' again", explanation: "Incorrect. The lines are already type 7."}
+      - {id: A, text: "Copy the configuration to a TFTP server for safekeeping, then remove the password lines", explanation: "Incorrect. That spreads reversible passwords further and leaves the accounts without proper secrets."}
+      - {id: B, text: "Run 'service password-encryption' again so the type 7 values are re-encrypted", explanation: "Incorrect. The lines are already type 7; running the command again changes nothing."}
       - {id: C, text: "Remove 'service password-encryption'", explanation: "Incorrect. That would show the passwords in clear text."}
-      - {id: D, text: "Replace them with 'enable secret' and 'username admin secret' using a strong algorithm such as scrypt, then remove the old password lines", explanation: "Correct. Type 7 is reversible."}
+      - {id: D, text: "Replace them with 'enable secret' and 'username ... secret' lines using scrypt", explanation: "Correct. Type 7 is reversible; secrets with a strong algorithm such as scrypt replace the old password lines."}
     answer: [D]
     explanation: "Hashed secrets (types 8/9) are the standard. Assume type 7 passwords already exposed in backups are compromised and change their values."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]

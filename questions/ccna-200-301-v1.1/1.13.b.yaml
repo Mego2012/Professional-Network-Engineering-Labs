@@ -6,8 +6,8 @@ questions:
     type: single
     question: "Which information does a Layer 2 switch use to decide where to forward a unicast frame?"
     choices:
-      - {id: A, text: "The destination MAC address and the frame's VLAN, looked up in the MAC address table", explanation: "Correct. The switch finds the port associated with that MAC in that VLAN."}
-      - {id: B, text: "The destination IP address", explanation: "Incorrect. Layer 2 switches forward based on MAC addresses, not IP addresses."}
+      - {id: A, text: "The destination MAC address and the frame's VLAN, looked up in the MAC table", explanation: "Correct. The switch finds the port associated with that MAC in that VLAN."}
+      - {id: B, text: "The destination IP address, looked up in the switch's ARP cache and routing table", explanation: "Incorrect. Layer 2 switches forward based on MAC addresses, not IP addresses."}
       - {id: C, text: "The source MAC address", explanation: "Incorrect. The source MAC is used for learning, not forwarding."}
       - {id: D, text: "The TCP port number", explanation: "Incorrect. Layer 4 information is not used for Layer 2 forwarding."}
     answer: [A]
@@ -51,9 +51,9 @@ questions:
         10    0011.2233.4466    DYNAMIC     Gi1/0/7
         10    0011.2233.4477    DYNAMIC     Gi1/0/24
     choices:
-      - {id: A, text: "It filters (discards) the frame, because the destination is reachable through the port the frame arrived on.", explanation: "Correct. Sending it back out Gi1/0/24 is unnecessary; the destination has already seen it on that segment."}
+      - {id: A, text: "It filters (discards) the frame, because the destination is on the port it arrived on.", explanation: "Correct. Sending it back out Gi1/0/24 is unnecessary; the destination has already seen it on that segment."}
       - {id: B, text: "It forwards the frame back out Gi1/0/24.", explanation: "Incorrect. Switches never forward a frame out its ingress port."}
-      - {id: C, text: "It floods the frame to all VLAN 10 ports.", explanation: "Incorrect. The destination is known, so there is no flooding."}
+      - {id: C, text: "It floods the frame to all VLAN 10 ports except Gi1/0/24, because the entry points back to the ingress port.", explanation: "Incorrect. The destination is known, so there is no flooding; a known destination on the ingress port is filtered."}
       - {id: D, text: "It forwards the frame to Gi1/0/1 and Gi1/0/7.", explanation: "Incorrect. The destination is not on those ports."}
     answer: [A]
     explanation: "This happens when two devices share a segment behind one switch port, for example through a hub or another switch. The frame already reached its destination on that segment."
@@ -65,8 +65,8 @@ questions:
     type: single
     question: "What does a switch using store-and-forward switching do before forwarding a frame?"
     choices:
-      - {id: A, text: "It receives the entire frame and checks the FCS, discarding the frame if it is corrupted.", explanation: "Correct. Store-and-forward verifies integrity before forwarding."}
-      - {id: B, text: "It forwards as soon as it has read the destination MAC address.", explanation: "Incorrect. That describes cut-through switching."}
+      - {id: A, text: "It receives the whole frame and checks the FCS, discarding the frame if it is corrupted.", explanation: "Correct. Store-and-forward verifies integrity before forwarding."}
+      - {id: B, text: "It forwards as soon as it has read the destination MAC address, then checks the FCS afterwards.", explanation: "Incorrect. Forwarding after reading the destination MAC describes cut-through switching."}
       - {id: C, text: "It forwards after the first 64 bytes.", explanation: "Incorrect. That describes fragment-free switching."}
       - {id: D, text: "It routes the packet based on the IP header.", explanation: "Incorrect. Routing is a Layer 3 function."}
     answer: [A]
@@ -93,9 +93,9 @@ questions:
     type: single
     question: "What is the main drawback of cut-through switching compared with store-and-forward?"
     choices:
-      - {id: A, text: "Frames with FCS errors may be forwarded, because forwarding starts before the FCS has been received.", explanation: "Correct. The error is only detected later, by the next store-and-forward device or the receiver."}
+      - {id: A, text: "Frames with FCS errors may be forwarded, because forwarding starts before the FCS arrives.", explanation: "Correct. The error is only detected later, by the next store-and-forward device or the receiver."}
       - {id: B, text: "It has higher latency.", explanation: "Incorrect. Cut-through has lower latency."}
-      - {id: C, text: "It cannot forward broadcast frames.", explanation: "Incorrect. All switching methods can flood broadcasts."}
+      - {id: C, text: "It cannot begin forwarding broadcast frames until the whole frame and its FCS have been received.", explanation: "Incorrect. All switching methods can flood broadcasts, and cut-through does not wait for the FCS."}
       - {id: D, text: "It cannot learn MAC addresses.", explanation: "Incorrect. Learning works the same way."}
     answer: [A]
     explanation: "On networks with many errors, cut-through can spread corrupted frames. Many switches can fall back to store-and-forward when error rates rise."
@@ -107,9 +107,9 @@ questions:
     type: single
     question: "Why does fragment-free switching wait for the first 64 bytes of a frame?"
     choices:
-      - {id: A, text: "Most collision fragments (runts) are shorter than 64 bytes, so waiting filters them out with little extra latency.", explanation: "Correct. 64 bytes is the minimum valid Ethernet frame size."}
+      - {id: A, text: "Most collision fragments (runts) are under 64 bytes, so waiting filters them with little latency.", explanation: "Correct. 64 bytes is the minimum valid Ethernet frame size."}
       - {id: B, text: "The IP header begins at byte 64.", explanation: "Incorrect. The IP header begins right after the Ethernet header."}
-      - {id: C, text: "The FCS is located in the first 64 bytes.", explanation: "Incorrect. The FCS is at the end of the frame."}
+      - {id: C, text: "The FCS is located within the first 64 bytes, so the switch can validate the frame before forwarding.", explanation: "Incorrect. The FCS is at the end of the frame."}
       - {id: D, text: "VLAN tags are located at byte 64.", explanation: "Incorrect. The 802.1Q tag follows the source MAC address."}
     answer: [A]
     explanation: "Fragment-free is a compromise between cut-through (fastest) and store-and-forward (full error checking)."
@@ -148,7 +148,7 @@ questions:
     question: "Host A in VLAN 10 sends a frame to the MAC address of host B. The switch has an entry for host B's MAC, but only in VLAN 20. What does the switch do?"
     choices:
       - {id: A, text: "It treats the destination as unknown in VLAN 10 and floods the frame to VLAN 10 ports only.", explanation: "Correct. Lookups use VLAN plus MAC; the VLAN 20 entry is not considered."}
-      - {id: B, text: "It forwards the frame to host B's port in VLAN 20.", explanation: "Incorrect. A Layer 2 switch never forwards frames between VLANs."}
+      - {id: B, text: "It forwards the frame to host B's port in VLAN 20, because host B's MAC is already in the table.", explanation: "Incorrect. A Layer 2 switch never forwards frames between VLANs; lookups use VLAN plus MAC."}
       - {id: C, text: "It drops the frame and sends an ICMP unreachable.", explanation: "Incorrect. Switches flood unknown unicast; ICMP is a Layer 3 function."}
       - {id: D, text: "It routes the frame to VLAN 20 automatically.", explanation: "Incorrect. Inter-VLAN traffic needs a router or Layer 3 switch interface (SVI)."}
     answer: [A]
@@ -204,7 +204,7 @@ questions:
     question: "A store-and-forward switch receives a frame whose FCS does not match the computed value. What happens?"
     choices:
       - {id: A, text: "The frame is discarded and the interface input error counters (such as CRC) increase.", explanation: "Correct. Corrupted frames are dropped and counted."}
-      - {id: B, text: "The frame is forwarded and the receiver requests a retransmission.", explanation: "Incorrect. Store-and-forward does not forward frames with a bad FCS."}
+      - {id: B, text: "The frame is forwarded, and the receiving host detects the error and requests a retransmission.", explanation: "Incorrect. Store-and-forward does not forward frames with a bad FCS."}
       - {id: C, text: "The switch repairs the frame and forwards it.", explanation: "Incorrect. Ethernet has no error correction."}
       - {id: D, text: "The switch sends an error frame back to the sender.", explanation: "Incorrect. Ethernet does not notify the sender; upper layers such as TCP handle recovery."}
     answer: [A]
@@ -271,8 +271,8 @@ questions:
     type: troubleshooting
     question: "Users on Gi1/0/10 report slow transfers. 'show interfaces Gi1/0/10' shows a steadily rising CRC count on the switch side. The switch uses store-and-forward. What is happening to those frames and what should be checked?"
     choices:
-      - {id: A, text: "Corrupted frames are being dropped at the switch; check the cable, connectors and duplex/speed settings on the link.", explanation: "Correct. CRC errors mean damaged frames arrive; store-and-forward discards them, and upper layers retransmit, slowing transfers."}
-      - {id: B, text: "The frames are forwarded normally; CRC errors are only cosmetic.", explanation: "Incorrect. Frames with bad FCS are discarded, causing retransmissions."}
+      - {id: A, text: "Corrupted frames are dropped at the switch; check cabling, connectors and the speed/duplex settings.", explanation: "Correct. CRC errors mean damaged frames arrive; store-and-forward discards them, and upper layers retransmit, slowing transfers."}
+      - {id: B, text: "The frames are forwarded normally, because CRC counters are cosmetic statistics that do not affect delivery.", explanation: "Incorrect. Frames with bad FCS are discarded, causing retransmissions."}
       - {id: C, text: "The MAC address table is full.", explanation: "Incorrect. A full table causes flooding, not CRC errors."}
       - {id: D, text: "The switch is flooding frames to Gi1/0/10.", explanation: "Incorrect. Flooding does not create CRC errors."}
     answer: [A]

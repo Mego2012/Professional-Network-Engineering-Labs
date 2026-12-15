@@ -6,10 +6,10 @@ questions:
     type: single
     question: "What does Power over Ethernet (PoE) provide?"
     choices:
-      - {id: A, text: "Electrical power delivered to a device over the same twisted-pair cable that carries Ethernet data", explanation: "Correct. PoE removes the need for a separate power supply at the device."}
-      - {id: B, text: "Higher data rates on long fiber links", explanation: "Incorrect. PoE runs over copper twisted pair and does not change data rates."}
+      - {id: A, text: "Electrical power delivered over the same twisted-pair cable that carries Ethernet data", explanation: "Correct. PoE lets one cable supply both data and power to devices such as phones, APs and cameras."}
+      - {id: B, text: "Additional signal power that lets copper Ethernet runs extend well beyond the 100-meter limit", explanation: "Incorrect. PoE powers the attached device; it does not change the 100-meter copper distance limit."}
       - {id: C, text: "Wireless power to clients", explanation: "Incorrect. PoE is wired power delivery."}
-      - {id: D, text: "Encryption of Ethernet frames", explanation: "Incorrect. PoE has nothing to do with encryption."}
+      - {id: D, text: "Encryption of Ethernet frames between the switch and the powered device", explanation: "Incorrect. PoE delivers power; it provides no encryption."}
     answer: [A]
     explanation: "With PoE, power sourcing equipment (usually a switch) supplies DC power over the Ethernet cable to powered devices such as IP phones, APs and cameras."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -144,10 +144,10 @@ questions:
     type: scenario
     question: "A new Wi-Fi 6E AP needs about 40 W for all radios to operate. The access switch supports 802.3at only. What will most likely happen?"
     choices:
-      - {id: A, text: "The AP may boot in a reduced-power mode with some radios or features disabled, because 802.3at offers at most 30 W", explanation: "Correct. The AP receives less than it needs and limits functionality, or the PoE upgrade must be addressed."}
-      - {id: B, text: "The switch will deliver 40 W anyway", explanation: "Incorrect. An 802.3at PSE cannot exceed its 30 W per-port limit."}
+      - {id: A, text: "The AP may run in a reduced-power mode with radios or features disabled, since 802.3at offers at most 30 W", explanation: "Correct. Many APs fall back to a limited mode when the PSE cannot supply their full requirement."}
+      - {id: B, text: "The switch will deliver the full 40 W anyway, because LLDP lets the AP request more than 802.3at allows", explanation: "Incorrect. LLDP power negotiation works only within the PSE's capability; an 802.3at port cannot supply more than 30 W."}
       - {id: C, text: "The AP will draw power from wireless clients", explanation: "Incorrect. Clients cannot power APs."}
-      - {id: D, text: "The switch will convert the port to 802.3bt via software", explanation: "Incorrect. 802.3bt requires hardware support, including four-pair delivery."}
+      - {id: D, text: "The switch will negotiate 802.3bt through a software update to the port and deliver the full 40 W", explanation: "Incorrect. 802.3bt requires PSE hardware that supports it; software cannot add it to an 802.3at port."}
     answer: [A]
     explanation: "Power needs beyond 30 W require 802.3bt (Type 3 up to 60 W, Type 4 up to 90 W at the PSE) or Cisco UPOE/UPOE+. Many APs operate with reduced capabilities on lower power, so the PoE budget must be planned with the AP's datasheet."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -159,8 +159,8 @@ questions:
     question: "How many twisted pairs are used to deliver power by an 802.3bt Type 3 or Type 4 PSE, compared with 802.3af/at?"
     choices:
       - {id: A, text: "802.3bt can use all four pairs; 802.3af/at use two pairs", explanation: "Correct. Four-pair delivery is how 802.3bt reaches 60 W and 90 W."}
-      - {id: B, text: "All PoE standards use only one pair", explanation: "Incorrect. Power needs a circuit across at least two pairs."}
-      - {id: C, text: "802.3bt uses two pairs; 802.3af uses four pairs", explanation: "Incorrect. This reverses the standards."}
+      - {id: B, text: "All PoE standards use one pair, with the data signal carried on the remaining pairs", explanation: "Incorrect. 802.3af/at use two pairs and 802.3bt can use all four."}
+      - {id: C, text: "802.3bt uses two pairs, while 802.3af/at need all four pairs", explanation: "Incorrect. This is reversed: 802.3af/at use two pairs, and 802.3bt can use four."}
       - {id: D, text: "PoE uses the cable shield instead of pairs", explanation: "Incorrect. Power is carried on the twisted pairs."}
     answer: [A]
     explanation: "802.3af and 802.3at deliver power over two of the four pairs (Alternative A or B). 802.3bt (and Cisco UPOE) energize all four pairs, which supports higher power with acceptable current per conductor."
@@ -186,9 +186,9 @@ questions:
     type: single
     question: "What is the purpose of PoE classification after a PD has been detected?"
     choices:
-      - {id: A, text: "To let the PSE learn the PD's power class so it can allocate an appropriate amount from its budget", explanation: "Correct. Classification tells the PSE how much power to reserve."}
+      - {id: A, text: "So the PSE learns the PD's power class and allocates a matching amount from its budget", explanation: "Correct. Classification tells the PSE how much power the PD may draw so it can budget accordingly."}
       - {id: B, text: "To assign the PD to a VLAN", explanation: "Incorrect. VLANs are assigned by switch configuration or protocols like CDP/LLDP-MED."}
-      - {id: C, text: "To negotiate duplex", explanation: "Incorrect. Duplex is negotiated by Ethernet autonegotiation."}
+      - {id: C, text: "To negotiate speed and duplex so the PD's Ethernet link is established before full power is applied", explanation: "Incorrect. Speed and duplex are negotiated by Ethernet autonegotiation, which is unrelated to PoE classification."}
       - {id: D, text: "To encrypt the power signal", explanation: "Incorrect. Power is not encrypted."}
     answer: [A]
     explanation: "Classes (0 - 4 for af/at, up to 8 for bt) indicate the maximum power the PD needs. Class 0 is the default when no class is signalled. CDP or LLDP can further refine the allocation."
@@ -268,8 +268,8 @@ questions:
     type: scenario
     question: "During a power supply failure the switch's PoE budget drops by half. Which planning practice limits the impact on the most important devices?"
     choices:
-      - {id: A, text: "Configure PoE port priorities and redundant power supplies so critical devices keep power when the budget shrinks", explanation: "Correct. Priority and power redundancy determine who keeps power during shortages."}
-      - {id: B, text: "Disable CDP on all ports", explanation: "Incorrect. CDP does not control which ports lose power."}
+      - {id: A, text: "Configure PoE port priorities and redundant power supplies so critical devices stay powered", explanation: "Correct. Redundant supplies preserve budget, and port priorities decide which devices lose power first when the budget shrinks."}
+      - {id: B, text: "Disable CDP and LLDP on all ports so that PDs cannot request additional power during a failure", explanation: "Incorrect. Disabling these protocols removes useful power negotiation and does nothing to protect critical devices."}
       - {id: C, text: "Change all ports to trunks", explanation: "Incorrect. Port mode does not affect PoE allocation."}
       - {id: D, text: "Use crossover cables for PDs", explanation: "Incorrect. Cable type does not influence power priority."}
     answer: [A]

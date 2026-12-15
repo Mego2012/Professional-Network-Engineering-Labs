@@ -6,10 +6,10 @@ questions:
     type: single
     question: Which statement about Cisco Discovery Protocol (CDP) is correct?
     choices:
-      - {id: A, text: "It is a Cisco proprietary Layer 2 protocol that is enabled by default on Cisco devices", explanation: "Correct. CDP runs on most Cisco interfaces without configuration."}
+      - {id: A, text: "It is a Cisco proprietary Layer 2 protocol, enabled by default on Cisco devices", explanation: "Correct. CDP runs on most Cisco interfaces without configuration."}
       - {id: B, text: "It discovers devices several hops away", explanation: "Incorrect. CDP only discovers directly connected neighbours."}
       - {id: C, text: "It requires IP addresses on both devices to work", explanation: "Incorrect. CDP works at Layer 2 without IP."}
-      - {id: D, text: "It is an IEEE standard that is disabled by default", explanation: "Incorrect. That describes LLDP on Cisco IOS."}
+      - {id: D, text: "It is an IEEE standard (802.1AB) that Cisco IOS leaves disabled until it is configured", explanation: "Incorrect. That describes LLDP on Cisco IOS."}
     answer: [A]
     explanation: CDP advertises device ID, platform, software version, addresses, port ID, capabilities and more to directly connected Cisco neighbours.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -173,9 +173,9 @@ questions:
       Duplex: full
     choices:
       - {id: A, text: "SW3 is three hops away", explanation: "Incorrect. CDP only shows directly connected neighbours."}
-      - {id: B, text: "SW3 is reachable at 10.0.0.3 and its Gi1/0/48 connects to SW1's Gi1/0/48, with native VLAN 1 on that link", explanation: "Correct. The detail output provides address, ports and native VLAN."}
+      - {id: B, text: "SW3 is at 10.0.0.3, and its Gi1/0/48 connects to SW1's Gi1/0/48 with native VLAN 1", explanation: "Correct. The detail output provides address, ports and native VLAN."}
       - {id: C, text: "The link runs at half duplex", explanation: "Incorrect. Duplex is full."}
-      - {id: D, text: "SW3 connects to SW1 on Gi1/0/1", explanation: "Incorrect. Both the local interface and the neighbour's port are Gi1/0/48."}
+      - {id: D, text: "SW3 connects to SW1's Gi1/0/1, and the link between them uses native VLAN 1 at full duplex", explanation: "Incorrect. Both the local interface and the neighbour's port are Gi1/0/48."}
     answer: [B]
     explanation: CDP detail output is very useful for building topology diagrams and for detecting native VLAN or duplex mismatches.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -227,8 +227,8 @@ questions:
     choices:
       - {id: A, text: "CDP holdtime is too short", explanation: "Incorrect. A short holdtime would still show neighbours briefly."}
       - {id: B, text: "The links must be trunks for CDP", explanation: "Incorrect. CDP works on access and trunk ports."}
-      - {id: C, text: "CDP requires IP addresses on the neighbours", explanation: "Incorrect. CDP does not require IP."}
-      - {id: D, text: "The third-party devices do not speak CDP; enable LLDP ('lldp run') on the Cisco switch and ensure LLDP is enabled on the other devices", explanation: "Correct. LLDP is the cross-vendor discovery standard."}
+      - {id: C, text: "CDP requires IP addresses on the neighbours, so assign addresses on the connecting interfaces first", explanation: "Incorrect. CDP does not require IP."}
+      - {id: D, text: "The other devices do not speak CDP; enable LLDP ('lldp run') on the Cisco switch and on them", explanation: "Correct. LLDP is the cross-vendor discovery standard."}
     answer: [D]
     explanation: Some vendors can receive CDP, but LLDP is the reliable choice in multi-vendor environments.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -254,10 +254,10 @@ questions:
     type: single
     question: Why is it recommended to disable CDP and LLDP on interfaces facing untrusted networks?
     choices:
-      - {id: A, text: "They reveal device names, platforms, software versions and addresses that attackers can use for reconnaissance", explanation: "Correct. Information disclosure risk."}
+      - {id: A, text: "They reveal device names, platforms, software versions and addresses useful for reconnaissance", explanation: "Correct. Information disclosure risk."}
       - {id: B, text: "They disable spanning tree", explanation: "Incorrect. They are unrelated to STP."}
       - {id: C, text: "They cause routing loops", explanation: "Incorrect. Discovery protocols do not route."}
-      - {id: D, text: "They consume most of the link bandwidth", explanation: "Incorrect. Their bandwidth usage is minimal."}
+      - {id: D, text: "They consume a large share of link bandwidth, which an attacker can exploit to congest the uplink", explanation: "Incorrect. Their bandwidth usage is minimal: small frames every 60 seconds (CDP) or 30 seconds (LLDP) by default."}
     answer: [A]
     explanation: Keep them enabled where they help operations (internal links, phones) and disable them at the edge.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

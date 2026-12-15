@@ -6,8 +6,8 @@ questions:
     type: single
     question: "How does a switch handle a frame with destination MAC ffff.ffff.ffff received on an access port in VLAN 10?"
     choices:
-      - {id: A, text: "It floods the frame out all ports in VLAN 10 except the port it arrived on, including trunks carrying VLAN 10.", explanation: "Correct. Broadcasts are flooded throughout the VLAN's broadcast domain."}
-      - {id: B, text: "It floods the frame out every port on the switch, regardless of VLAN.", explanation: "Incorrect. Flooding is limited to ports in the same VLAN."}
+      - {id: A, text: "It floods it out all VLAN 10 ports except the ingress port, including trunks that carry VLAN 10.", explanation: "Correct. Broadcasts are flooded throughout the VLAN's broadcast domain."}
+      - {id: B, text: "It floods it out every port on the switch, including access ports in other VLANs, so all hosts hear it.", explanation: "Incorrect. Flooding is limited to ports in the same VLAN."}
       - {id: C, text: "It sends the frame only to the default gateway.", explanation: "Incorrect. Switches do not know about gateways at Layer 2."}
       - {id: D, text: "It drops the frame.", explanation: "Incorrect. Broadcasts such as ARP requests must reach every host in the VLAN."}
     answer: [A]
@@ -20,10 +20,10 @@ questions:
     type: single
     question: "What is an unknown unicast frame?"
     choices:
-      - {id: A, text: "A frame with a unicast destination MAC that is not in the switch's MAC table for that VLAN", explanation: "Correct. The switch floods it because it does not know which port leads to the destination."}
+      - {id: A, text: "A frame whose unicast destination MAC is not in the MAC table for that VLAN", explanation: "Correct. The switch floods it because it does not know which port leads to the destination."}
       - {id: B, text: "A frame with an invalid FCS", explanation: "Incorrect. That is a corrupted frame."}
       - {id: C, text: "A frame sent to ffff.ffff.ffff", explanation: "Incorrect. That is a broadcast."}
-      - {id: D, text: "A frame whose source MAC is not in the table", explanation: "Incorrect. An unknown source is simply learned; flooding depends on the destination."}
+      - {id: D, text: "A frame whose source MAC address has not yet been learned in the MAC table", explanation: "Incorrect. An unknown source is simply learned; flooding depends on the destination."}
     answer: [A]
     explanation: "Unknown unicast flooding is normal for short periods, for example after an entry ages out or after a reload."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -63,7 +63,7 @@ questions:
     question: "By default, without IGMP snooping, how does a Layer 2 switch handle a frame sent to an IPv4 multicast MAC address such as 0100.5e01.0203?"
     choices:
       - {id: A, text: "It floods the frame within the VLAN like a broadcast.", explanation: "Correct. Multicast MACs are never learned as sources, so without snooping the switch floods them."}
-      - {id: B, text: "It forwards the frame only to group members.", explanation: "Incorrect. Knowing the members requires IGMP snooping or static configuration."}
+      - {id: B, text: "It forwards the frame only to ports where group members are attached.", explanation: "Incorrect. Knowing the members requires IGMP snooping or static configuration."}
       - {id: C, text: "It drops the frame.", explanation: "Incorrect. Multicast frames are not dropped by default."}
       - {id: D, text: "It routes the frame to all VLANs.", explanation: "Incorrect. Layer 2 flooding stays within the VLAN."}
     answer: [A]
@@ -76,8 +76,8 @@ questions:
     type: single
     question: "In a MAC flooding attack, an attacker sends frames with thousands of random source MAC addresses. What is the effect on the switch?"
     choices:
-      - {id: A, text: "The MAC table fills up, new legitimate addresses cannot be learned, and frames to them are flooded, letting the attacker capture traffic.", explanation: "Correct. Once the table is full, unknown unicast flooding exposes traffic to every port in the VLAN."}
-      - {id: B, text: "The switch shuts down all ports automatically.", explanation: "Incorrect. Without protection features the switch keeps running and floods."}
+      - {id: A, text: "The table fills, so new legitimate MACs are not learned and frames to them flood to the attacker's port.", explanation: "Correct. Once the table is full, unknown unicast flooding exposes traffic to every port in the VLAN."}
+      - {id: B, text: "The switch detects the excess source addresses and err-disables every port in the VLAN to protect the table.", explanation: "Incorrect. Without protection features such as port security, the switch keeps running and floods."}
       - {id: C, text: "The switch converts into a router.", explanation: "Incorrect. That is not a possible behaviour."}
       - {id: D, text: "Only broadcast frames are affected.", explanation: "Incorrect. The impact is on unicast traffic whose destinations cannot be learned."}
     answer: [A]
@@ -90,10 +90,10 @@ questions:
     type: scenario
     question: "Two switches are connected by two parallel links and Spanning Tree is disabled. A host sends a single ARP broadcast. What happens?"
     choices:
-      - {id: A, text: "The broadcast is flooded around the loop indefinitely and multiplies, creating a broadcast storm.", explanation: "Correct. Ethernet frames have no TTL, so flooded frames circulate until the loop is broken."}
+      - {id: A, text: "The broadcast loops between the switches indefinitely and multiplies into a broadcast storm.", explanation: "Correct. Ethernet frames have no TTL, so flooded frames circulate until the loop is broken."}
       - {id: B, text: "The second copy is discarded after one pass because of its TTL.", explanation: "Incorrect. Ethernet headers have no TTL field."}
       - {id: C, text: "Each switch learns the loop and stops flooding automatically.", explanation: "Incorrect. Learning does not prevent loops; it makes MAC entries flap."}
-      - {id: D, text: "Nothing happens because broadcasts are never sent on inter-switch links.", explanation: "Incorrect. Broadcasts are flooded out all ports in the VLAN, including uplinks."}
+      - {id: D, text: "Nothing happens, because switches do not flood broadcasts out of links that connect to other switches.", explanation: "Incorrect. Broadcasts are flooded out all ports in the VLAN, including uplinks."}
     answer: [A]
     explanation: "STP blocks redundant paths so that flooding reaches each segment once. Storm control can limit damage but does not replace STP."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -120,7 +120,7 @@ questions:
     choices:
       - {id: A, text: "The request (broadcast) is flooded; the reply (unicast to PC1) is forwarded only to PC1's port.", explanation: "Correct. The switch learned PC1 from the request, so the reply is a known unicast."}
       - {id: B, text: "Both frames are flooded.", explanation: "Incorrect. After the request, PC1's MAC is known, so the reply is not flooded."}
-      - {id: C, text: "The request is forwarded to PC2 only; the reply is flooded.", explanation: "Incorrect. A broadcast cannot be forwarded to one port, and the reply has a known destination."}
+      - {id: C, text: "The request is forwarded to PC2 only, because the switch reads the target IP; the reply is flooded.", explanation: "Incorrect. A Layer 2 switch does not read the ARP target IP, a broadcast cannot be forwarded to one port, and the reply has a known destination."}
       - {id: D, text: "Both frames are dropped.", explanation: "Incorrect. Normal ARP exchanges succeed."}
     answer: [A]
     explanation: "After this exchange the switch knows both MACs, so subsequent unicast frames between PC1 and PC2 are forwarded without flooding."
@@ -168,7 +168,7 @@ questions:
     choices:
       - {id: A, text: "It floods the frame out all forwarding VLAN 10 ports except Gi1/0/2.", explanation: "Correct. aabb.cc00.0300 is not in the table, so the frame is an unknown unicast."}
       - {id: B, text: "It forwards the frame only out Gi1/0/4.", explanation: "Incorrect. Gi1/0/4 is associated with a different MAC address."}
-      - {id: C, text: "It drops the frame because the destination is unknown.", explanation: "Incorrect. Switches flood rather than drop unknown unicast frames."}
+      - {id: C, text: "It drops the frame because the destination MAC is not in the table for VLAN 10.", explanation: "Incorrect. Switches flood rather than drop unknown unicast frames."}
       - {id: D, text: "It floods the frame out all ports in every VLAN.", explanation: "Incorrect. Flooding is limited to VLAN 10."}
     answer: [A]
     explanation: "When the destination host replies, the switch learns aabb.cc00.0300 and later frames are forwarded to a single port."
@@ -180,8 +180,8 @@ questions:
     type: troubleshooting
     question: "A network with asymmetric routing shows constant unknown-unicast flooding in one VLAN. Traffic from a server returns through a router whose ARP entry for the server is still valid, but the switch's MAC entry for the server has aged out because the server's outbound frames take another path. What explains the flooding?"
     choices:
-      - {id: A, text: "The router's ARP timeout (4 hours by default) is much longer than the switch's MAC aging time (5 minutes), so the router keeps sending to a MAC the switch no longer knows.", explanation: "Correct. The mismatch makes every frame to the server an unknown unicast until the server sends through that switch."}
-      - {id: B, text: "The server is sending broadcasts continuously.", explanation: "Incorrect. The symptom is unknown unicast, not broadcast."}
+      - {id: A, text: "The router's ARP timeout (4 hours by default) far exceeds the switch's MAC aging time (5 minutes).", explanation: "Correct. The router keeps sending to a MAC the switch no longer knows, so every frame to the server is an unknown unicast until the server sends through that switch."}
+      - {id: B, text: "The server is sending broadcasts continuously, so every switch floods its frames to all ports in the VLAN.", explanation: "Incorrect. The symptom is unknown unicast, not broadcast."}
       - {id: C, text: "STP is blocking the server's port.", explanation: "Incorrect. A blocked server port would stop traffic, not cause flooding."}
       - {id: D, text: "The switch has IGMP snooping enabled.", explanation: "Incorrect. IGMP snooping relates to multicast, not unicast flooding."}
     answer: [A]
@@ -248,8 +248,8 @@ questions:
     type: scenario
     question: "SW1 connects to SW2 with a trunk that allows only VLANs 10 and 30. A host on SW1 in VLAN 20 sends a broadcast. Where does the broadcast go?"
     choices:
-      - {id: A, text: "Only to other VLAN 20 ports on SW1; it is not sent on the trunk because VLAN 20 is not allowed there.", explanation: "Correct. Flooding uses only ports that carry the frame's VLAN."}
-      - {id: B, text: "To all VLAN 20 ports on SW1 and SW2.", explanation: "Incorrect. The trunk does not carry VLAN 20, so SW2 never receives it."}
+      - {id: A, text: "Only to other VLAN 20 ports on SW1; the trunk does not carry it, as VLAN 20 is not allowed there.", explanation: "Correct. Flooding uses only ports that carry the frame's VLAN."}
+      - {id: B, text: "To all VLAN 20 ports on SW1 and SW2, because broadcasts cross trunks regardless of the allowed list.", explanation: "Incorrect. The trunk does not carry VLAN 20, so SW2 never receives it."}
       - {id: C, text: "To every port on SW1 and SW2.", explanation: "Incorrect. VLAN boundaries and the allowed list restrict flooding."}
       - {id: D, text: "Only on the trunk to SW2.", explanation: "Incorrect. The trunk is excluded, and local VLAN 20 ports receive the frame."}
     answer: [A]
@@ -276,10 +276,10 @@ questions:
     type: single
     question: "Immediately after a switch reloads, users notice that every switch port briefly sees unicast traffic not addressed to them. Why?"
     choices:
-      - {id: A, text: "The dynamic MAC table is empty after a reload, so unicast frames are flooded until destinations are relearned.", explanation: "Correct. Flooding stops as hosts transmit and the table fills."}
+      - {id: A, text: "The MAC table is empty after a reload, so unicast frames are flooded until hosts are relearned.", explanation: "Correct. Flooding stops as hosts transmit and the table fills."}
       - {id: B, text: "The switch acts as a hub until the configuration is saved.", explanation: "Incorrect. Saving the configuration does not affect forwarding."}
       - {id: C, text: "STP floods all traffic during convergence.", explanation: "Incorrect. STP blocks or delays forwarding during convergence; it does not cause flooding."}
-      - {id: D, text: "The switch converts unicast into broadcast to rebuild ARP tables.", explanation: "Incorrect. Switches do not convert frames."}
+      - {id: D, text: "The switch converts unicast frames into broadcasts while it rebuilds the ARP tables of attached hosts.", explanation: "Incorrect. Switches do not convert frames, and they do not rebuild hosts' ARP tables."}
     answer: [A]
     explanation: "This short-lived unknown unicast flooding is normal and resolves within seconds in an active network."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

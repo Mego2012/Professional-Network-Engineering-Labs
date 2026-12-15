@@ -6,9 +6,9 @@ questions:
     type: single
     question: "What is the role of a hypervisor in server virtualization?"
     choices:
-      - {id: A, text: "It creates and runs virtual machines, sharing the physical CPU, memory, storage and network among them.", explanation: "Correct. The hypervisor abstracts the hardware and allocates it to isolated VMs."}
+      - {id: A, text: "It creates and runs VMs, sharing the host's CPU, memory, storage and network among them.", explanation: "Correct. The hypervisor abstracts the hardware and allocates it to isolated VMs."}
       - {id: B, text: "It routes packets between VLANs.", explanation: "Incorrect. That is the job of a router or Layer 3 switch."}
-      - {id: C, text: "It replaces the need for an operating system inside each VM.", explanation: "Incorrect. Each VM still runs its own guest operating system."}
+      - {id: C, text: "It replaces the guest operating system, so each VM runs applications directly on the hypervisor kernel.", explanation: "Incorrect. Each VM still runs its own guest operating system."}
       - {id: D, text: "It encrypts traffic between data centres.", explanation: "Incorrect. Encryption is provided by protocols such as IPsec, not by the hypervisor's core role."}
     answer: [A]
     explanation: "Virtualization lets one physical server host many VMs, each with virtual CPUs, memory, disks and NICs, improving hardware utilisation."
@@ -20,9 +20,9 @@ questions:
     type: single
     question: "What distinguishes a Type 1 hypervisor from a Type 2 hypervisor?"
     choices:
-      - {id: A, text: "Type 1 runs directly on the hardware (bare metal); Type 2 runs as an application on top of a host operating system.", explanation: "Correct. This is the defining difference between bare-metal and hosted hypervisors."}
+      - {id: A, text: "Type 1 runs directly on the hardware; Type 2 runs as an application on a host operating system.", explanation: "Correct. This is the defining difference between bare-metal and hosted hypervisors."}
       - {id: B, text: "Type 1 runs containers; Type 2 runs virtual machines.", explanation: "Incorrect. Both types run virtual machines."}
-      - {id: C, text: "Type 1 is used only on laptops; Type 2 only in data centres.", explanation: "Incorrect. It is generally the other way around."}
+      - {id: C, text: "Type 1 is aimed at laptops and desktop testing, while Type 2 is aimed at production data-centre servers.", explanation: "Incorrect. It is generally the other way around: bare-metal Type 1 hypervisors dominate data centres."}
       - {id: D, text: "Type 2 needs no host operating system.", explanation: "Incorrect. A Type 2 hypervisor depends on a host OS."}
     answer: [A]
     explanation: "Data centres use Type 1 hypervisors for performance and isolation. Type 2 hypervisors are convenient for labs and desktops."
@@ -48,10 +48,10 @@ questions:
     type: single
     question: "What is the key architectural difference between containers and virtual machines?"
     choices:
-      - {id: A, text: "Containers share the host operating system kernel, while each VM runs its own complete guest operating system.", explanation: "Correct. Sharing the kernel makes containers lighter and faster to start."}
+      - {id: A, text: "Containers share the host OS kernel, while each VM runs its own complete guest operating system.", explanation: "Correct. Sharing the kernel makes containers lighter and faster to start."}
       - {id: B, text: "Containers require a Type 2 hypervisor.", explanation: "Incorrect. Containers run on a container runtime on a host OS, with or without a hypervisor underneath."}
       - {id: C, text: "VMs share one kernel among all VMs on a host.", explanation: "Incorrect. Each VM has its own kernel."}
-      - {id: D, text: "Containers cannot have network connectivity.", explanation: "Incorrect. Containers get virtual network interfaces and connect through virtual bridges or overlays."}
+      - {id: D, text: "Containers have no network stack of their own and must borrow the host's physical NIC exclusively.", explanation: "Incorrect. Containers get virtual network interfaces and connect through virtual bridges or overlays."}
     answer: [A]
     explanation: "A container packages an application with its libraries and dependencies, isolated with OS features such as namespaces and control groups, but using the host's kernel."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -74,8 +74,8 @@ questions:
     type: single
     question: "How do VMs on the same physical host usually connect to each other and to the physical network?"
     choices:
-      - {id: A, text: "Through a virtual switch in the hypervisor that connects the VMs' virtual NICs to the host's physical NICs", explanation: "Correct. The vSwitch forwards frames between VMs and uplinks to the physical network, often with VLAN tagging."}
-      - {id: B, text: "Each VM must have its own dedicated physical NIC.", explanation: "Incorrect. Many VMs share physical NICs through the virtual switch."}
+      - {id: A, text: "Through a hypervisor virtual switch that links VM virtual NICs to the host's physical NICs", explanation: "Correct. The vSwitch forwards frames between VMs and uplinks to the physical network, often with VLAN tagging."}
+      - {id: B, text: "Each VM must be given its own dedicated physical NIC, passed through to it from the host's hardware.", explanation: "Incorrect. Many VMs share physical NICs through the virtual switch; passthrough is a special case, not the usual design."}
       - {id: C, text: "Through a router built into each VM's guest OS.", explanation: "Incorrect. Guest OSs normally act as hosts, not routers."}
       - {id: D, text: "VMs cannot communicate with the physical network.", explanation: "Incorrect. VMs routinely reach the physical network."}
     answer: [A]
@@ -88,8 +88,8 @@ questions:
     type: single
     question: "What does a VRF (Virtual Routing and Forwarding) instance provide on a router?"
     choices:
-      - {id: A, text: "A separate routing table and set of interfaces, isolated from other VRFs on the same router", explanation: "Correct. Each VRF acts like a virtual router with its own routes."}
-      - {id: B, text: "A virtual machine running on the router", explanation: "Incorrect. A VRF is a routing table partition, not a VM."}
+      - {id: A, text: "A separate routing table and set of interfaces, isolated from other VRFs on the router", explanation: "Correct. Each VRF acts like a virtual router with its own routes."}
+      - {id: B, text: "A virtual machine on the router that runs its own copy of IOS with dedicated interfaces", explanation: "Incorrect. A VRF is a routing table partition within one IOS instance, not a VM."}
       - {id: C, text: "A VLAN on a switch port", explanation: "Incorrect. VLANs separate Layer 2 broadcast domains; VRFs separate Layer 3 routing."}
       - {id: D, text: "Encryption of routed traffic", explanation: "Incorrect. VRFs isolate routing but do not encrypt."}
     answer: [A]
@@ -128,10 +128,10 @@ questions:
     type: troubleshooting
     question: "An engineer enters 'vrf forwarding CUST-A' on GigabitEthernet0/1, which already had 'ip address 10.0.0.1 255.255.255.0'. IOS prints a message and the interface no longer has an IPv4 address. Why?"
     choices:
-      - {id: A, text: "Assigning an interface to a VRF removes its existing IP address; the address must be configured again after the vrf forwarding command.", explanation: "Correct. IOS clears the addresses because they belonged to the global routing table."}
+      - {id: A, text: "Moving an interface into a VRF removes its IP address, which must be reconfigured after the command.", explanation: "Correct. IOS clears the addresses because they belonged to the global routing table."}
       - {id: B, text: "VRF CUST-A does not support IPv4.", explanation: "Incorrect. Even with the IPv4 address family enabled, the existing address is removed when the interface moves into the VRF."}
       - {id: C, text: "The interface was shut down automatically.", explanation: "Incorrect. The administrative state is not changed."}
-      - {id: D, text: "10.0.0.0/24 is already used in the global table.", explanation: "Incorrect. Overlap with the global table is allowed for VRF interfaces."}
+      - {id: D, text: "10.0.0.0/24 is already in the global table, and IOS rejects overlapping subnets between the global table and a VRF.", explanation: "Incorrect. Overlap with the global table is allowed for VRF interfaces; that is a main reason to use VRFs."}
     answer: [A]
     explanation: "IOS reports that IPv4 was disabled and addresses removed due to enabling the VRF. Always configure 'vrf forwarding' first, then the 'ip address' command."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -159,7 +159,7 @@ questions:
       - {id: A, text: "The ping was sent using the global routing table; use 'ping vrf CUST-A 10.0.0.2'.", explanation: "Correct. Without the vrf keyword, R1 looks up 10.0.0.2 in the global table, which has no route to it."}
       - {id: B, text: "VRF interfaces cannot respond to ICMP.", explanation: "Incorrect. ICMP works normally inside a VRF."}
       - {id: C, text: "The /24 mask is not allowed in a VRF.", explanation: "Incorrect. Any valid mask can be used."}
-      - {id: D, text: "The neighbour must also be a router with VRFs.", explanation: "Incorrect. The neighbour can be any IP device; only R1 needs to use the right table."}
+      - {id: D, text: "The neighbour must also be a router with VRF CUST-A configured, or it will drop the echo.", explanation: "Incorrect. VRF names are locally significant; the neighbour can be any IP device, and only R1 needs to use the right table."}
     answer: [A]
     explanation: "Every packet R1 originates is routed in one table. The VRF's connected route 10.0.0.0/24 exists only in VRF CUST-A, so tests must specify the VRF."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -177,7 +177,7 @@ questions:
     choices:
       - {id: A, text: "Gi0/1 and Gi0/2 use separate routing tables, so they could both be numbered from the same subnet.", explanation: "Correct. Each interface belongs to a different VRF with its own routing table."}
       - {id: B, text: "Gi0/1 and Gi0/2 are in the global routing table.", explanation: "Incorrect. They are listed as members of CUST-A and CUST-B."}
-      - {id: C, text: "The VRFs cannot work because no route distinguisher is set.", explanation: "Incorrect. A route distinguisher is needed for MPLS VPN/BGP, not for VRF-Lite operation on one router."}
+      - {id: C, text: "The VRFs cannot forward traffic because no route distinguisher is configured under either VRF definition.", explanation: "Incorrect. A route distinguisher is needed for MPLS VPN/BGP, not for VRF-Lite operation on one router."}
       - {id: D, text: "Both VRFs support IPv6 only.", explanation: "Incorrect. The Protocols column shows ipv4."}
     answer: [A]
     explanation: "'show vrf' (or 'show vrf brief') summarises VRFs, their enabled address families and member interfaces. Interfaces not listed remain in the global table."
@@ -223,9 +223,9 @@ questions:
     type: single
     question: "What is the relationship between a container image and a container?"
     choices:
-      - {id: A, text: "An image is a read-only template containing the application and its dependencies; a container is a running instance created from it.", explanation: "Correct. Many containers can be started from the same image."}
+      - {id: A, text: "An image is a read-only template of the app and its dependencies; a container is a running instance of it.", explanation: "Correct. Many containers can be started from the same image."}
       - {id: B, text: "They are the same thing.", explanation: "Incorrect. One is a template, the other a running instance."}
-      - {id: C, text: "An image is a virtual machine disk with a full guest OS kernel.", explanation: "Incorrect. Container images do not include their own kernel."}
+      - {id: C, text: "An image is a full virtual-machine disk that includes its own guest kernel, and a container is that disk booted.", explanation: "Incorrect. Container images do not include their own kernel; containers use the host kernel."}
       - {id: D, text: "A container is the hypervisor that runs images.", explanation: "Incorrect. Containers are run by a container runtime, not by being a hypervisor."}
     answer: [A]
     explanation: "Images are stored in registries and pulled to hosts. Orchestrators like Kubernetes start, scale and replace containers from those images."
@@ -237,10 +237,10 @@ questions:
     type: single
     question: "Why do VMs generally provide stronger isolation between workloads than containers on the same host?"
     choices:
-      - {id: A, text: "Each VM has its own kernel separated by the hypervisor, while containers share the host kernel, so a kernel flaw can affect all containers.", explanation: "Correct. The shared kernel is the main isolation boundary difference."}
+      - {id: A, text: "Each VM runs its own kernel behind the hypervisor; containers share the host kernel, so a kernel flaw can affect them all.", explanation: "Correct. The shared kernel is the main isolation boundary difference."}
       - {id: B, text: "Containers have no isolation at all.", explanation: "Incorrect. Containers are isolated with namespaces and control groups, just less strongly than VMs."}
       - {id: C, text: "VMs cannot communicate over the network.", explanation: "Incorrect. VMs communicate normally through virtual switches."}
-      - {id: D, text: "Containers always run as the root user of the host.", explanation: "Incorrect. Containers can and should run with restricted privileges."}
+      - {id: D, text: "Containers always run as the root user of the host, so any compromised container gains full administrative control of the host.", explanation: "Incorrect. Containers can and should run with restricted privileges; root is not a requirement."}
     answer: [A]
     explanation: "Some environments run containers inside VMs to combine the efficiency of containers with the stronger isolation of hypervisors."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -267,7 +267,7 @@ questions:
     choices:
       - {id: A, text: "A separate VRF per customer, with each customer-facing interface in its own VRF", explanation: "Correct. Separate routing tables keep the overlapping subnets isolated."}
       - {id: B, text: "Secondary IP addresses on one interface", explanation: "Incorrect. Secondary addresses stay in one routing table, and IOS rejects overlapping subnets there."}
-      - {id: C, text: "One VLAN per customer with all interfaces in the global routing table", explanation: "Incorrect. VLANs separate Layer 2, but the router's global table would still see overlapping routes."}
+      - {id: C, text: "One VLAN per customer, with all customer interfaces left in the router's global routing table", explanation: "Incorrect. VLANs separate Layer 2, but the router's global table would still see overlapping routes."}
       - {id: D, text: "A static default route to each customer", explanation: "Incorrect. Default routes do not separate routing tables."}
     answer: [A]
     explanation: "VRFs give each customer a virtual router on shared hardware, supporting overlapping addresses and strict route separation."
@@ -296,7 +296,7 @@ questions:
       - {id: A, text: "It deploys, scales, monitors and restarts containers across a cluster of hosts.", explanation: "Correct. Orchestration automates the lifecycle of many containers."}
       - {id: B, text: "It is a Type 1 hypervisor for VMs.", explanation: "Incorrect. Kubernetes manages containers, not hypervisor-based VMs."}
       - {id: C, text: "It provides VRFs on routers.", explanation: "Incorrect. VRFs are a router feature."}
-      - {id: D, text: "It replaces the container runtime with virtual machines.", explanation: "Incorrect. Kubernetes uses a container runtime on each node."}
+      - {id: D, text: "It replaces each node's container runtime with lightweight virtual machines managed by a hypervisor.", explanation: "Incorrect. Kubernetes uses a container runtime on each node to run containers."}
     answer: [A]
     explanation: "Container runtimes run individual containers; orchestrators manage many of them across many hosts, including networking and service discovery."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

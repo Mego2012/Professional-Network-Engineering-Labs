@@ -34,8 +34,8 @@ questions:
     type: single
     question: "Why are 2.4 GHz channels 1 and 3 considered overlapping?"
     choices:
-      - {id: A, text: "Their centre frequencies are only 10 MHz apart while each signal is about 20 - 22 MHz wide.", explanation: "Correct. The signals spread into each other's frequency range."}
-      - {id: B, text: "They use different modulation techniques.", explanation: "Incorrect. Modulation is not what makes channels overlap."}
+      - {id: A, text: "Their centres are 10 MHz apart, but each signal is about 20 - 22 MHz wide.", explanation: "Correct. The signals spread into each other's frequency range."}
+      - {id: B, text: "Channel 3 uses DSSS while channel 1 uses OFDM, and the two modulations collide.", explanation: "Incorrect. Modulation is chosen per client and data rate, not per channel number, and is not what makes channels overlap."}
       - {id: C, text: "Channel 3 is reserved for Bluetooth.", explanation: "Incorrect. No 2.4 GHz Wi-Fi channel is reserved for Bluetooth."}
       - {id: D, text: "Odd-numbered channels always overlap each other.", explanation: "Incorrect. Channels 1 and 11 are both odd and do not overlap."}
     answer: [A]
@@ -88,8 +88,8 @@ questions:
     type: single
     question: "What is the main advantage of the 5 GHz band over 2.4 GHz when designing a channel plan?"
     choices:
-      - {id: A, text: "It offers many more nonoverlapping channels, so neighbouring APs rarely need to share one.", explanation: "Correct. 5 GHz has around two dozen 20 MHz channels depending on the regulatory domain."}
-      - {id: B, text: "Its signals travel farther through walls.", explanation: "Incorrect. Higher frequencies generally attenuate more, so 5 GHz has shorter range."}
+      - {id: A, text: "It has many more nonoverlapping channels, so neighbouring APs rarely share one.", explanation: "Correct. 5 GHz has around two dozen 20 MHz channels depending on the regulatory domain."}
+      - {id: B, text: "Its signals pass through walls with less attenuation, so fewer APs and channels are needed.", explanation: "Incorrect. Higher frequencies generally attenuate more, so 5 GHz has shorter range."}
       - {id: C, text: "It needs no channel planning at all.", explanation: "Incorrect. Planning is still required, especially with wide channels."}
       - {id: D, text: "All 5 GHz channels overlap, which improves roaming.", explanation: "Incorrect. 5 GHz 20 MHz channels are nonoverlapping, and overlap would not help roaming."}
     answer: [A]
@@ -117,7 +117,7 @@ questions:
     question: "What happens to the number of nonoverlapping channels in the 5 GHz band when APs are configured for 40 MHz instead of 20 MHz channels?"
     choices:
       - {id: A, text: "It is roughly halved, because each 40 MHz channel bonds two 20 MHz channels.", explanation: "Correct. Bonding doubles the width and halves the number of channels available."}
-      - {id: B, text: "It doubles, because wider channels can be split.", explanation: "Incorrect. Wider channels consume more spectrum, leaving fewer channels."}
+      - {id: B, text: "It doubles, because each 40 MHz channel can be split into two independent cells.", explanation: "Incorrect. Wider channels consume more spectrum, leaving fewer channels; a bonded channel serves a single cell."}
       - {id: C, text: "It stays the same.", explanation: "Incorrect. The total spectrum is fixed, so wider channels mean fewer of them."}
       - {id: D, text: "It drops to exactly three, like 2.4 GHz.", explanation: "Incorrect. 5 GHz still has more than three 40 MHz channels in most regulatory domains."}
     answer: [A]
@@ -130,10 +130,10 @@ questions:
     type: single
     question: "Why is the use of 40 MHz channels in the 2.4 GHz band generally discouraged in enterprise networks?"
     choices:
-      - {id: A, text: "A 40 MHz channel consumes most of the band, leaving no room for a second nonoverlapping 40 MHz channel and overlapping the 1/6/11 plan.", explanation: "Correct. With only about 83 MHz of spectrum, bonding wipes out the three-channel reuse pattern."}
-      - {id: B, text: "802.11 does not allow channel bonding in 2.4 GHz.", explanation: "Incorrect. 802.11n permits 40 MHz in 2.4 GHz; it is just impractical."}
+      - {id: A, text: "A 40 MHz channel takes about half the band, leaving no room for a second one or for the 1/6/11 plan.", explanation: "Correct. With only about 83 MHz of spectrum, bonding wipes out the three-channel reuse pattern."}
+      - {id: B, text: "802.11 permits channel bonding only in the 5 GHz and 6 GHz bands, so 2.4 GHz radios reject a 40 MHz setting.", explanation: "Incorrect. 802.11n permits 40 MHz in 2.4 GHz; it is just impractical."}
       - {id: C, text: "40 MHz channels in 2.4 GHz use a different SSID format.", explanation: "Incorrect. Channel width has nothing to do with the SSID."}
-      - {id: D, text: "2.4 GHz clients cannot decode 40 MHz frames under any circumstances.", explanation: "Incorrect. Many 802.11n/ax clients support 40 MHz in 2.4 GHz."}
+      - {id: D, text: "2.4 GHz clients cannot decode 40 MHz frames, so 802.11n and 802.11ax stations would fail to associate.", explanation: "Incorrect. Many 802.11n/ax clients support 40 MHz in 2.4 GHz."}
     answer: [A]
     explanation: "Best practice is 20 MHz channels on 1, 6 and 11 in 2.4 GHz. Wider channels belong in 5 GHz and 6 GHz where enough spectrum exists."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -144,8 +144,8 @@ questions:
     type: single
     question: "Two nearby APs operate on channel 6. What kind of interference does this create?"
     choices:
-      - {id: A, text: "Co-channel interference (contention): devices on both APs share the same channel and must take turns", explanation: "Correct. 802.11 devices defer to any transmission they hear on their channel, so the two cells share airtime."}
-      - {id: B, text: "Adjacent-channel interference", explanation: "Incorrect. Adjacent-channel interference occurs between partially overlapping channels such as 6 and 8."}
+      - {id: A, text: "Co-channel interference: both cells share one channel's airtime and take turns", explanation: "Correct. 802.11 devices defer to any transmission they hear on their channel, so the two cells share airtime."}
+      - {id: B, text: "Adjacent-channel interference, as both APs' 22 MHz signals spill into channels 5 and 7", explanation: "Incorrect. Adjacent-channel interference occurs between partially overlapping channels such as 6 and 8; two APs on the same channel cause co-channel contention."}
       - {id: C, text: "No interference, because both APs use the same SSID", explanation: "Incorrect. The SSID does not separate RF transmissions."}
       - {id: D, text: "Multipath fading", explanation: "Incorrect. Multipath comes from reflections of one signal, not from two APs sharing a channel."}
     answer: [A]
@@ -215,8 +215,8 @@ questions:
     type: troubleshooting
     question: "A survey shows AP-A on 2.4 GHz channel 1, AP-B on channel 4 and AP-C on channel 11, all audible to each other. Clients on AP-A and AP-B see high retry rates. What is the likely cause and fix?"
     choices:
-      - {id: A, text: "Channel 4 partially overlaps channels 1 and 6 (adjacent-channel interference); move AP-B to channel 6.", explanation: "Correct. Overlapping signals corrupt each other's frames without triggering normal CSMA/CA deferral, causing retries."}
-      - {id: B, text: "AP-C on channel 11 interferes with AP-A.", explanation: "Incorrect. Channels 1 and 11 do not overlap."}
+      - {id: A, text: "Channel 4 overlaps channels 1 and 6 (adjacent-channel interference); move AP-B to channel 6.", explanation: "Correct. Overlapping signals corrupt each other's frames without triggering normal CSMA/CA deferral, causing retries."}
+      - {id: B, text: "AP-C on channel 11 overlaps AP-A on channel 1; move AP-C to channel 6 to restore separation.", explanation: "Incorrect. Channels 1 and 11 are 50 MHz apart and do not overlap; the problem is AP-B on channel 4."}
       - {id: C, text: "The APs need the same channel to coordinate.", explanation: "Incorrect. Using the same channel creates co-channel contention."}
       - {id: D, text: "The SSID on AP-B is too long.", explanation: "Incorrect. SSID length has nothing to do with RF interference."}
     answer: [A]

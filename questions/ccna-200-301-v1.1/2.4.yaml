@@ -71,8 +71,8 @@ questions:
       1      Po1(SU)         LACP      Gi1/0/1(P)  Gi1/0/2(P)  Gi1/0/3(s)
     choices:
       - {id: A, text: "It is a Layer 3 port", explanation: "Incorrect. R would appear on the port-channel, not on a member."}
-      - {id: B, text: "It is bundled and forwarding traffic", explanation: "Incorrect. Bundled ports show (P)."}
-      - {id: C, text: "It is suspended and not forwarding traffic in the bundle, typically because its configuration does not match the other members", explanation: "Correct. Flag 's' means suspended."}
+      - {id: B, text: "It is bundled and forwarding traffic, but it was the last member to join the port-channel", explanation: "Incorrect. Bundled ports show (P)."}
+      - {id: C, text: "It is suspended, usually because its configuration does not match the other members", explanation: "Correct. Flag 's' means suspended; the port does not forward traffic in the bundle."}
       - {id: D, text: "It is a hot-standby LACP port", explanation: "Incorrect. That would be (H)."}
     answer: [C]
     explanation: Compare the member's speed, duplex, VLAN, trunk and allowed VLAN settings with the other ports.
@@ -103,7 +103,7 @@ questions:
       ------+-------------+-----------+-----------------------------------------------
       1      Po1(SU)         LACP      Gi1/0/1(P)  Gi1/0/2(P)  Gi1/0/3(s)
     choices:
-      - {id: A, text: "Layer 3 EtherChannel that is up", explanation: "Incorrect. Layer 3 is R."}
+      - {id: A, text: "Layer 3 EtherChannel that is up and in use", explanation: "Incorrect. Layer 3 is R; S means Layer 2."}
       - {id: B, text: "Layer 2 EtherChannel that is in use", explanation: "Correct. S = Layer 2, U = in use."}
       - {id: C, text: "Suspended and unused", explanation: "Incorrect. Lowercase s is suspended; S is Layer 2."}
       - {id: D, text: "Standby and unsuitable", explanation: "Incorrect. H and u flags would be shown."}
@@ -160,7 +160,7 @@ questions:
     question: What is the maximum number of active member links in a single LACP EtherChannel on most Catalyst switches?
     choices:
       - {id: A, text: "8 (with up to 8 more in hot-standby)", explanation: "Correct. LACP supports 16 configured ports, 8 active."}
-      - {id: B, text: "16 active", explanation: "Incorrect. Only 8 are active; the rest are standby."}
+      - {id: B, text: "16 active, with no hot-standby members", explanation: "Incorrect. Only 8 are active; the rest are standby."}
       - {id: C, text: "2", explanation: "Incorrect. Bundles can be larger."}
       - {id: D, text: "4", explanation: "Incorrect. Four is not the limit."}
     answer: [A]
@@ -206,9 +206,9 @@ questions:
     question: One side of a link pair is configured 'channel-group 1 mode on' and the other 'channel-group 1 mode active'. What happens?
     choices:
       - {id: A, text: "The active side switches to PAgP", explanation: "Incorrect. Protocols do not change automatically."}
-      - {id: B, text: "No LACP bundle forms; the 'on' side bundles statically while the active side waits for LACP, causing ports to be suspended or individual", explanation: "Correct. 'on' sends no LACP frames."}
+      - {id: B, text: "No LACP bundle forms: the 'on' side bundles statically while the active side waits for LACP", explanation: "Correct. 'on' sends no LACP frames, so the active side's ports end up suspended or individual."}
       - {id: C, text: "A normal LACP bundle forms", explanation: "Incorrect. 'on' does not speak LACP."}
-      - {id: D, text: "Both sides err-disable immediately", explanation: "Incorrect. Typically the LACP side keeps ports individual (I) or suspended."}
+      - {id: D, text: "Both sides err-disable their member ports immediately because of the EtherChannel mode mismatch", explanation: "Incorrect. Typically the LACP side keeps ports individual (I) or suspended."}
     answer: [B]
     explanation: "Use the same method on both sides: LACP-LACP, PAgP-PAgP or on-on."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -235,8 +235,8 @@ questions:
     choices:
       - {id: A, text: "LACP limits each bundle to 1 Gbps", explanation: "Incorrect. The bundle's aggregate is 4 Gbps."}
       - {id: B, text: "Three of the members are in hot-standby", explanation: "Incorrect. With 4 members all can be active."}
-      - {id: C, text: "The port-channel is misconfigured as Layer 3", explanation: "Incorrect. Layer 3 bundles also distribute by hash."}
-      - {id: D, text: "EtherChannel hashes each flow (based on addresses/ports) to a single member link, so a single conversation uses one link", explanation: "Correct. Load distribution is per flow, not per packet."}
+      - {id: C, text: "The port-channel is misconfigured as Layer 3, so traffic is routed over one member at a time", explanation: "Incorrect. Layer 3 bundles also distribute by hash."}
+      - {id: D, text: "EtherChannel hashes each flow to one member link, so a single conversation uses one link", explanation: "Correct. Load distribution is per flow (based on addresses/ports), not per packet."}
     answer: [D]
     explanation: Many flows are needed to use all members. Tuning the hash (for example src-dst-mixed-ip-port) can improve distribution.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -261,8 +261,8 @@ questions:
     choices:
       - {id: A, text: "The partner runs PAgP", explanation: "Incorrect. LACP output is shown."}
       - {id: B, text: "The ports connect to two different switches", explanation: "Incorrect. The partner system ID is identical."}
-      - {id: C, text: "The partner on both ports is the same system (MAC 00aa.bb11.2200), and both ports show the A flag, meaning active mode", explanation: "Correct. Same partner system ID allows bundling; 'SA' means slow rate and active."}
-      - {id: D, text: "The partner is in passive mode on both ports", explanation: "Incorrect. The flags show A (active)."}
+      - {id: C, text: "Both ports see the same partner system (00aa.bb11.2200), which is in active mode", explanation: "Correct. Same partner system ID allows bundling; 'SA' means slow rate and active."}
+      - {id: D, text: "The partner is in passive mode on both ports, so this switch starts all of the negotiation", explanation: "Incorrect. The flags show A (active)."}
     answer: [C]
     explanation: "'show lacp neighbor' verifies that all members terminate on the same partner system."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -299,8 +299,8 @@ questions:
     type: troubleshooting
     question: A port-channel is up, but one member shows (I) stand-alone in 'show etherchannel summary'. The member is cabled to a different switch than the other members. What explains the flag?
     choices:
-      - {id: A, text: "LACP sees a different partner system ID on that port, so it cannot join the bundle and operates as an individual port", explanation: "Correct. All members must connect to the same partner (or the same logical switch in a stack/StackWise Virtual)."}
-      - {id: B, text: "The port has a higher LACP priority", explanation: "Incorrect. Priority selects active vs standby ports, not individual status."}
+      - {id: A, text: "LACP sees a different partner system ID on that port, so it cannot join and runs individually", explanation: "Correct. All members must connect to the same partner (or the same logical switch in a stack/StackWise Virtual)."}
+      - {id: B, text: "The port has a higher LACP port priority than the others, so LACP holds it out of the bundle as stand-alone", explanation: "Incorrect. Priority selects active vs standby ports, not individual status."}
       - {id: C, text: "LACP does not support stand-alone ports", explanation: "Incorrect. (I) is a valid LACP state."}
       - {id: D, text: "The port is a hot-standby member", explanation: "Incorrect. That would be (H)."}
     answer: [A]

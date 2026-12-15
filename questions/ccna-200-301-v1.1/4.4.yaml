@@ -34,10 +34,10 @@ questions:
     type: single
     question: "What is an SNMP MIB (Management Information Base)?"
     choices:
-      - {id: A, text: "A structured collection of managed objects, each identified by an OID, that describes what an agent can report or change", explanation: "Correct. The MIB defines the data model the manager and agent share."}
+      - {id: A, text: "A collection of managed objects, each identified by an OID, that an agent can report or change", explanation: "Correct. The MIB defines the data model the manager and agent share."}
       - {id: B, text: "An encryption algorithm used by SNMPv3", explanation: "Incorrect. SNMPv3 uses algorithms such as AES; the MIB is a data definition."}
       - {id: C, text: "The software that runs on the NMS", explanation: "Incorrect. That is the manager application."}
-      - {id: D, text: "A message that an agent sends when an event occurs", explanation: "Incorrect. That is a trap or inform."}
+      - {id: D, text: "A message that an agent sends to the manager when an event occurs, such as an interface going down", explanation: "Incorrect. That is a trap or inform."}
     answer: [A]
     explanation: "Management Information Bases organize objects in a hierarchical tree. Each object has an object identifier (OID), for example 1.3.6.1.2.1.1.3.0 for sysUpTime."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc1213"]
@@ -64,8 +64,8 @@ questions:
     question: "What is the key difference between an SNMP trap and an SNMP inform?"
     choices:
       - {id: A, text: "Traps use TCP and informs use UDP", explanation: "Incorrect. Both normally use UDP 162."}
-      - {id: B, text: "An inform is acknowledged by the manager and retransmitted if not acknowledged; a trap is not acknowledged", explanation: "Correct. Informs are more reliable but use more resources."}
-      - {id: C, text: "An inform is sent by the manager to the agent", explanation: "Incorrect. Informs are notifications from agents (or between managers)."}
+      - {id: B, text: "An inform is acknowledged by the manager and retransmitted if needed; a trap is not acknowledged", explanation: "Correct. Informs are more reliable but use more resources."}
+      - {id: C, text: "An inform is sent by the manager to an agent to change a value, while a trap reports an event to the manager", explanation: "Incorrect. Informs are notifications from agents (or between managers); changing a value is done with a Set request."}
       - {id: D, text: "A trap is encrypted and an inform is not", explanation: "Incorrect. Encryption depends on the SNMP version and security level."}
     answer: [B]
     explanation: "Because SNMP runs over UDP, a trap can be lost silently. An inform requires a response from the receiver, so the agent knows whether it was delivered."
@@ -166,7 +166,7 @@ questions:
     question: "A monitoring team wants to change interface descriptions on switches from their NMS using SNMPv2c. Which community type is required, and what is the main risk?"
     choices:
       - {id: A, text: "An inform community; informs can only be read", explanation: "Incorrect. There is no 'inform community'."}
-      - {id: B, text: "A read-only (RO) community; there is no risk", explanation: "Incorrect. RO cannot be used to set values."}
+      - {id: B, text: "A read-only (RO) community; Set requests are allowed for descriptions, so there is little risk", explanation: "Incorrect. An RO community cannot be used to set any value, including interface descriptions."}
       - {id: C, text: "No community is needed for Set operations", explanation: "Incorrect. SNMPv2c always requires a matching community."}
       - {id: D, text: "A read-write (RW) community; anyone who learns it can change device configuration", explanation: "Correct. RW communities should be avoided or tightly restricted."}
     answer: [D]
@@ -197,7 +197,7 @@ questions:
       0 SNMP packets output
     choices:
       - {id: A, text: "The NMS is using SNMPv3", explanation: "Incorrect. An SNMPv3 problem would not increase the community-name counter."}
-      - {id: B, text: "SNMP traffic is blocked by a firewall before it reaches R1", explanation: "Incorrect. R1 is receiving the packets, as shown by the input counter."}
+      - {id: B, text: "SNMP requests are blocked by a firewall or ACL somewhere between the NMS and R1's agent", explanation: "Incorrect. R1 is receiving the packets, as shown by the input counter."}
       - {id: C, text: "R1 is sending traps to the wrong port", explanation: "Incorrect. The problem is with polling, not notifications."}
       - {id: D, text: "The NMS is using a community string that does not match R1's configured community", explanation: "Correct. 'Unknown community name' increases with every request."}
     answer: [D]

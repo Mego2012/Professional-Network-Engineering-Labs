@@ -49,7 +49,7 @@ questions:
     question: "A laptop is unplugged from Gi1/0/5 and plugged into Gi1/0/12 on the same switch and VLAN. When is its MAC table entry updated to Gi1/0/12?"
     choices:
       - {id: A, text: "As soon as the switch receives a frame from the laptop on Gi1/0/12", explanation: "Correct. Learning a known MAC on a new port overwrites the old entry immediately."}
-      - {id: B, text: "Only after the 300-second aging timer expires", explanation: "Incorrect. A new source on a different port updates the entry without waiting for aging (and link-down on Gi1/0/5 already flushed it)."}
+      - {id: B, text: "Only after the 300-second aging timer for the old Gi1/0/5 entry expires", explanation: "Incorrect. A new source on a different port updates the entry without waiting for aging (and link-down on Gi1/0/5 already flushed it)."}
       - {id: C, text: "Only after an administrator clears the table", explanation: "Incorrect. Learning is automatic."}
       - {id: D, text: "Never; the entry must be configured statically", explanation: "Incorrect. Dynamic learning handles moves."}
     answer: [A]
@@ -75,7 +75,7 @@ questions:
     question: "Which statement about a static MAC address entry such as 'mac address-table static 0011.2233.4455 vlan 10 interface GigabitEthernet1/0/3' is correct?"
     choices:
       - {id: A, text: "It never ages out and stays in the table until removed from the configuration.", explanation: "Correct. Static entries are not subject to aging."}
-      - {id: B, text: "It ages out after 300 seconds like dynamic entries.", explanation: "Incorrect. Only dynamic entries age."}
+      - {id: B, text: "It ages out after 300 seconds unless the host keeps sending frames to refresh it.", explanation: "Incorrect. Only dynamic entries age and are refreshed by traffic; static entries do not age."}
       - {id: C, text: "It applies to all VLANs.", explanation: "Incorrect. The entry is tied to VLAN 10."}
       - {id: D, text: "It is learned from the destination MAC of frames.", explanation: "Incorrect. Static entries are configured manually, not learned."}
     answer: [A]
@@ -88,10 +88,10 @@ questions:
     type: scenario
     question: "A network printer only sends traffic when it receives a job. Its MAC entry has aged out. What happens to the next frame sent to the printer's MAC address?"
     choices:
-      - {id: A, text: "The switch floods it as an unknown unicast within the VLAN, and relearns the printer's location when the printer replies.", explanation: "Correct. Without an entry the switch has no specific port to use."}
+      - {id: A, text: "The switch floods it as unknown unicast in the VLAN and relearns the printer's port when it replies.", explanation: "Correct. Without an entry the switch has no specific port to use."}
       - {id: B, text: "The switch drops it because the entry expired.", explanation: "Incorrect. Switches flood unknown unicast frames instead of dropping them."}
       - {id: C, text: "The switch sends an ARP request on behalf of the sender.", explanation: "Incorrect. Layer 2 switches do not originate ARP for forwarding."}
-      - {id: D, text: "The switch forwards it to the port where the printer was last seen.", explanation: "Incorrect. Once aged out, the old port information is gone."}
+      - {id: D, text: "The switch forwards it to the port where the printer was last seen, because the old port stays cached.", explanation: "Incorrect. Once aged out, the old port information is gone."}
     answer: [A]
     explanation: "Aging trades table accuracy for occasional flooding. Quiet devices cause periodic unknown-unicast flooding, which is usually harmless in small VLANs."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -131,7 +131,7 @@ questions:
     question: "A host with MAC 0011.2233.4455 is a virtualization server that sends frames in both VLAN 10 and VLAN 20 over a trunk to Gi1/0/1. How does the switch record this MAC?"
     choices:
       - {id: A, text: "As two separate entries: VLAN 10 on Gi1/0/1 and VLAN 20 on Gi1/0/1", explanation: "Correct. MAC tables are maintained per VLAN, so the same MAC can appear in multiple VLANs."}
-      - {id: B, text: "As one entry for whichever VLAN was learned last", explanation: "Incorrect. Entries in different VLANs do not overwrite each other."}
+      - {id: B, text: "As one entry, tagged with whichever of the two VLANs was learned most recently", explanation: "Incorrect. Entries in different VLANs do not overwrite each other."}
       - {id: C, text: "It refuses to learn the MAC in the second VLAN", explanation: "Incorrect. Using the same MAC in different VLANs is allowed."}
       - {id: D, text: "As an entry without a VLAN", explanation: "Incorrect. Every dynamic entry includes the VLAN."}
     answer: [A]
@@ -167,7 +167,7 @@ questions:
       - {id: A, text: "Each time the switch receives a frame with that MAC as the source address", explanation: "Correct. Every received frame from the host refreshes the entry."}
       - {id: B, text: "Each time a frame is sent to that MAC", explanation: "Incorrect. Frames destined to the host do not prove it is still there."}
       - {id: C, text: "Only when the switch reloads", explanation: "Incorrect. Reloading clears dynamic entries entirely."}
-      - {id: D, text: "Every 300 seconds regardless of traffic", explanation: "Incorrect. The timer depends on traffic from the source."}
+      - {id: D, text: "Every 300 seconds on a fixed cycle, regardless of the traffic the host sends", explanation: "Incorrect. The timer depends on traffic from the source."}
     answer: [A]
     explanation: "Active hosts therefore never age out; only devices silent for longer than the aging time are removed."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -190,8 +190,8 @@ questions:
     type: single
     question: "In classic 802.1D Spanning Tree, what happens to MAC address aging when a topology change is signalled?"
     choices:
-      - {id: A, text: "The aging time is temporarily reduced to the forward delay (15 seconds by default) so stale entries are removed quickly.", explanation: "Correct. Short aging lets the switch relearn paths that changed with the topology."}
-      - {id: B, text: "Aging is disabled until the topology is stable.", explanation: "Incorrect. Aging is shortened, not disabled."}
+      - {id: A, text: "Aging is cut to the forward delay (15 seconds by default) so stale entries are removed quickly.", explanation: "Correct. Short aging lets the switch relearn paths that changed with the topology."}
+      - {id: B, text: "Aging is suspended until the new topology is stable, so existing entries are kept rather than relearned.", explanation: "Incorrect. Aging is shortened, not disabled."}
       - {id: C, text: "All static entries are deleted.", explanation: "Incorrect. Static entries are not affected."}
       - {id: D, text: "The aging time is increased to 4 hours.", explanation: "Incorrect. Longer aging would keep stale entries and black-hole traffic."}
     answer: [A]
@@ -206,8 +206,8 @@ questions:
     exhibit: |
       %SW_MATM-4-MACFLAP_NOTIF: Host 0011.2233.4455 in vlan 10 is flapping between port Gi1/0/1 and port Gi1/0/2
     choices:
-      - {id: A, text: "Frames from the same source MAC keep arriving on two ports, which often indicates a Layer 2 loop or a misconfigured redundant link.", explanation: "Correct. The switch keeps relearning the MAC on alternating ports."}
-      - {id: B, text: "The host's MAC address is aging out too quickly.", explanation: "Incorrect. Aging removes entries; it does not move them between ports."}
+      - {id: A, text: "Frames from one source MAC keep arriving on two ports, which often points to a Layer 2 loop.", explanation: "Correct. The switch keeps relearning the MAC on alternating ports, typical of a loop or a misconfigured redundant link."}
+      - {id: B, text: "The host's MAC entry is aging out too quickly, so the switch relearns it on a different port each time.", explanation: "Incorrect. Aging removes entries; it does not move them between ports."}
       - {id: C, text: "The MAC address table is full.", explanation: "Incorrect. A full table produces different symptoms, not flapping messages."}
       - {id: D, text: "Port security has shut down both ports.", explanation: "Incorrect. Port security violations generate their own messages."}
     answer: [A]
@@ -220,7 +220,7 @@ questions:
     type: single
     question: "What is the effect of 'mac address-table aging-time 0' on a Catalyst switch?"
     choices:
-      - {id: A, text: "It disables aging, so dynamic entries are kept until the port goes down or the table is cleared.", explanation: "Correct. A value of 0 turns aging off."}
+      - {id: A, text: "It disables aging, so dynamic entries stay until the port goes down or the table is cleared.", explanation: "Correct. A value of 0 turns aging off."}
       - {id: B, text: "It removes every entry immediately after it is learned.", explanation: "Incorrect. 0 disables aging rather than aging instantly."}
       - {id: C, text: "It sets aging to the default 300 seconds.", explanation: "Incorrect. The default is restored with the no form of the command."}
       - {id: D, text: "It disables MAC learning.", explanation: "Incorrect. Learning still happens; entries simply do not age out."}

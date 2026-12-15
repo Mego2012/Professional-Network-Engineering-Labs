@@ -6,8 +6,8 @@ questions:
     type: single
     question: "What is a characteristic of a typical small office/home office (SOHO) network?"
     choices:
-      - {id: A, text: "One integrated device often combines router, switch, wireless AP, firewall and DHCP server functions", explanation: "Correct. SOHO routers bundle many functions into a single box."}
-      - {id: B, text: "It uses a dedicated three-tier hierarchy", explanation: "Incorrect. Hierarchical tiers are for larger campuses."}
+      - {id: A, text: "One integrated device often combines router, switch, wireless AP, firewall and DHCP functions", explanation: "Correct. SOHO networks usually rely on a single multifunction device to keep cost and complexity low."}
+      - {id: B, text: "It is built as a dedicated three-tier hierarchy with separate core, distribution and access switches", explanation: "Incorrect. A three-tier hierarchy is an enterprise campus design, far beyond SOHO needs."}
       - {id: C, text: "It requires a wireless LAN controller", explanation: "Incorrect. SOHO wireless is usually built into the router."}
       - {id: D, text: "It always uses a private MPLS WAN", explanation: "Incorrect. SOHO sites usually use broadband Internet."}
     answer: [A]
@@ -104,9 +104,9 @@ questions:
     type: single
     question: "Why does a SOHO router's built-in firewall typically block unsolicited inbound connections from the Internet even without explicit rules?"
     choices:
-      - {id: A, text: "Its NAT/stateful inspection only permits inbound traffic that matches sessions started from inside, unless port forwarding is configured", explanation: "Correct. Without an existing translation or forwarding rule, the router does not know where to send unsolicited traffic, and the firewall denies it."}
-      - {id: B, text: "Because ISPs block all inbound traffic", explanation: "Incorrect. The SOHO device's own policy is what blocks it."}
-      - {id: C, text: "Because private addresses cannot receive any traffic", explanation: "Incorrect. They receive return traffic through PAT."}
+      - {id: A, text: "Its NAT/stateful inspection admits only replies to inside-initiated sessions unless port forwarding is set", explanation: "Correct. Unsolicited inbound packets match no translation or session entry, so they are dropped unless a port forward exists."}
+      - {id: B, text: "Because ISPs block all inbound connections to residential and small-office broadband customers", explanation: "Incorrect. Some ISPs filter a few ports, but the router's own NAT and stateful inspection are what block unsolicited traffic."}
+      - {id: C, text: "Because private RFC 1918 addresses on the LAN cannot receive any traffic from the Internet, including replies", explanation: "Incorrect. Inside hosts do receive replies through NAT; only unsolicited inbound traffic is blocked."}
       - {id: D, text: "Because Wi-Fi encryption blocks Internet traffic", explanation: "Incorrect. Wi-Fi encryption protects the local radio link only."}
     answer: [A]
     explanation: "PAT creates translations only for outbound sessions, and the stateful firewall allows replies to them. Unsolicited inbound traffic has no matching entry, so it is dropped unless a static mapping or port forward exists."
@@ -119,7 +119,7 @@ questions:
     question: "A SOHO user can reach websites by IP address but not by name. The router's DHCP server hands out gateway 192.168.1.1 and DNS 192.168.1.1, but the router's DNS proxy feature is disabled. What is the best fix?"
     choices:
       - {id: A, text: "Enable DNS proxy on the router or hand out a reachable DNS server address via DHCP", explanation: "Correct. Clients query 192.168.1.1, which is not answering DNS."}
-      - {id: B, text: "Change the gateway to 192.168.1.254", explanation: "Incorrect. Routing works because IP access succeeds."}
+      - {id: B, text: "Change the DHCP-assigned gateway to 192.168.1.254 so that DNS queries are routed to the ISP", explanation: "Incorrect. Routing already works (websites load by IP); the problem is that 192.168.1.1 does not answer DNS queries."}
       - {id: C, text: "Disable PAT", explanation: "Incorrect. Without PAT the private hosts would lose Internet access entirely."}
       - {id: D, text: "Reduce the Wi-Fi channel width", explanation: "Incorrect. RF settings have nothing to do with name resolution."}
     answer: [A]
@@ -146,10 +146,10 @@ questions:
     type: scenario
     question: "A small dental office with six employees processes patient data, works over broadband, and must reach a cloud practice-management system securely. Which design fits a SOHO budget while meeting security needs?"
     choices:
-      - {id: A, text: "A small-business router/firewall with PAT, WPA3 Wi-Fi, separate guest SSID/VLAN, and HTTPS/VPN access to the cloud service", explanation: "Correct. It provides segmentation, encryption and secure access at SOHO scale."}
+      - {id: A, text: "A small-business router/firewall with PAT, WPA3, a separate guest SSID/VLAN and HTTPS/VPN to the cloud", explanation: "Correct. This provides affordable perimeter protection, strong Wi-Fi security, guest isolation and encrypted access to the cloud service."}
       - {id: B, text: "A three-tier campus with core switches", explanation: "Incorrect. Massively oversized for six users."}
       - {id: C, text: "Open Wi-Fi shared by staff and visitors", explanation: "Incorrect. It exposes patient data traffic and devices."}
-      - {id: D, text: "Public IPv4 addresses on all PCs with no firewall", explanation: "Incorrect. This exposes every device to the Internet."}
+      - {id: D, text: "Public IPv4 addresses on all PCs with no firewall, relying on the cloud service's own HTTPS encryption", explanation: "Incorrect. HTTPS protects only that one application; the PCs would be directly exposed to the Internet."}
     answer: [A]
     explanation: "SOHO design still requires security fundamentals: a stateful firewall/NAT edge, strong Wi-Fi encryption, guest isolation, updated firmware and encrypted access to sensitive cloud applications."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -161,7 +161,7 @@ questions:
     question: "In a SOHO router that includes several LAN Ethernet ports, what function do those ports provide?"
     choices:
       - {id: A, text: "A small built-in switch connecting local wired devices in the same LAN", explanation: "Correct. The LAN ports act as an integrated Ethernet switch."}
-      - {id: B, text: "Separate WAN connections to different ISPs", explanation: "Incorrect. LAN ports are for local devices; the WAN port connects to the ISP."}
+      - {id: B, text: "Separate WAN connections that can each attach to a different ISP for failover", explanation: "Incorrect. LAN ports are for local devices; WAN connectivity uses the dedicated WAN port."}
       - {id: C, text: "PoE injectors for every device", explanation: "Incorrect. Most SOHO routers do not provide PoE."}
       - {id: D, text: "Fiber uplinks to a data center", explanation: "Incorrect. These are copper Ethernet LAN ports."}
     answer: [A]
@@ -180,8 +180,8 @@ questions:
       tcp  203.0.113.10:51002    192.168.1.24:51001    198.51.100.80:443     198.51.100.80:443
       udp  203.0.113.10:62010    192.168.1.23:62010    198.51.100.53:53      198.51.100.53:53
     choices:
-      - {id: A, text: "Two inside hosts share the public address 203.0.113.10, distinguished by different inside global ports", explanation: "Correct. Both .23 and .24 map to 203.0.113.10 with unique ports 51001 and 51002."}
-      - {id: B, text: "Each inside host has its own public address", explanation: "Incorrect. All entries use the same inside global address."}
+      - {id: A, text: "Two inside hosts share public address 203.0.113.10, distinguished by different inside global ports", explanation: "Correct. Both .23 and .24 map to 203.0.113.10 with unique ports (51001 and 51002)."}
+      - {id: B, text: "Each inside host is translated to its own public address taken from a dynamic NAT pool on the router", explanation: "Incorrect. All entries use the same inside global address, 203.0.113.10."}
       - {id: C, text: "The router is performing static NAT", explanation: "Incorrect. Port-based many-to-one mappings indicate PAT (overload)."}
       - {id: D, text: "198.51.100.80 is an inside local address", explanation: "Incorrect. It is an outside server address."}
     answer: [A]
@@ -208,8 +208,8 @@ questions:
     type: troubleshooting
     question: "A SOHO router's WAN interface shows 'ip address dhcp' and status up/up, but no address is assigned and LAN users have no Internet. The cable modem was just replaced. What is a likely cause and fix?"
     choices:
-      - {id: A, text: "The ISP or modem still has the old router's MAC binding; power-cycle the modem (or have the ISP clear the binding) so the router can obtain a lease", explanation: "Correct. Many broadband services bind a lease to the first MAC seen; resetting allows the new device to get an address."}
-      - {id: B, text: "Configure 'ip nat inside' on the WAN interface", explanation: "Incorrect. The WAN is the NAT outside interface, and NAT does not affect address acquisition."}
+      - {id: A, text: "The modem or ISP still holds the old router's MAC binding; power-cycle the modem or ask the ISP to clear it", explanation: "Correct. Many cable systems lock the lease to the first MAC seen, so the router cannot get an address until the binding is cleared."}
+      - {id: B, text: "The WAN interface is missing 'ip nat inside'; add it so that the router's DHCP request can be translated and sent", explanation: "Incorrect. NAT does not affect the router's own DHCP client, and the WAN interface would be 'ip nat outside' anyway."}
       - {id: C, text: "Change the LAN subnet to 10.0.0.0/8", explanation: "Incorrect. The LAN subnet does not affect the WAN DHCP lease."}
       - {id: D, text: "Increase the Wi-Fi transmit power", explanation: "Incorrect. Wireless settings do not affect the WAN lease."}
     answer: [A]
@@ -222,8 +222,8 @@ questions:
     type: single
     question: "Which statement best compares a SOHO network with an enterprise campus network?"
     choices:
-      - {id: A, text: "SOHO networks consolidate functions into one or few devices; campuses separate functions across dedicated, redundant devices", explanation: "Correct. Scale and availability requirements drive the difference."}
-      - {id: B, text: "SOHO networks always have more redundancy than campuses", explanation: "Incorrect. SOHO networks usually have little or no redundancy."}
+      - {id: A, text: "SOHO consolidates functions in one or a few devices; campuses use dedicated, redundant devices per function", explanation: "Correct. Campuses separate roles across specialized, redundant devices, while SOHO favors low cost and simplicity."}
+      - {id: B, text: "SOHO networks usually have more redundancy than campuses, because every function is built into one device", explanation: "Incorrect. Putting every function in one device creates a single point of failure; campuses are the redundant design."}
       - {id: C, text: "Campuses never use NAT", explanation: "Incorrect. Enterprises commonly use NAT at the Internet edge."}
       - {id: D, text: "SOHO networks cannot use Wi-Fi", explanation: "Incorrect. Built-in Wi-Fi is standard in SOHO routers."}
     answer: [A]
@@ -250,7 +250,7 @@ questions:
     choices:
       - {id: A, text: "A VPN from the home site (router or client software) to the corporate VPN gateway", explanation: "Correct. A VPN encrypts traffic over the home broadband link and brings it under corporate policy."}
       - {id: B, text: "Port forwarding on the home router to the corporate servers", explanation: "Incorrect. Port forwarding allows inbound traffic to the home LAN, not secure access to corporate resources."}
-      - {id: C, text: "A static route on the home router to the corporate private subnets", explanation: "Incorrect. Private corporate subnets are not reachable across the Internet without a tunnel."}
+      - {id: C, text: "A static route on the home router pointing to the corporate private subnets through the ISP", explanation: "Incorrect. Private corporate subnets are not routed across the Internet, and a route provides no encryption or policy."}
       - {id: D, text: "Disabling the home firewall", explanation: "Incorrect. This only increases risk."}
     answer: [A]
     explanation: "Teleworkers use remote-access VPN clients or a small corporate-managed router that builds a site-to-site tunnel. Either way, traffic to corporate resources is encrypted across the Internet and subject to corporate security controls."
@@ -263,7 +263,7 @@ questions:
     question: "A SOHO router provides a guest Wi-Fi network. What is the most important property of that guest network?"
     choices:
       - {id: A, text: "Guests are isolated from the internal LAN while still reaching the Internet", explanation: "Correct. Guest isolation protects internal devices."}
-      - {id: B, text: "Guests share the same subnet and file shares as employees", explanation: "Incorrect. That defeats the purpose of a guest network."}
+      - {id: B, text: "Guests share the employees' subnet so they can reach printers and file shares", explanation: "Incorrect. Sharing the internal subnet exposes internal resources to untrusted guest devices."}
       - {id: C, text: "Guests bypass NAT", explanation: "Incorrect. Guests still use PAT for Internet access."}
       - {id: D, text: "Guests must use wired ports only", explanation: "Incorrect. Guest networks are typically wireless."}
     answer: [A]

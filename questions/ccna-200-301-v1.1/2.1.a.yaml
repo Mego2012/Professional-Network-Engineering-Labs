@@ -54,10 +54,10 @@ questions:
     type: single
     question: How does a Cisco IP phone typically learn which voice VLAN to use on a switch port configured with 'switchport voice vlan 110'?
     choices:
-      - {id: A, text: "The phone uses DTP to negotiate a trunk", explanation: "Incorrect. Voice VLAN does not need DTP."}
+      - {id: A, text: "The phone negotiates a trunk with DTP and is told the voice VLAN during trunk setup", explanation: "Incorrect. Voice VLAN does not need DTP or a trunk; the port stays an access port."}
       - {id: B, text: "The phone guesses it from the native VLAN", explanation: "Incorrect. The phone needs explicit information."}
       - {id: C, text: "The phone receives it from the DHCP server in VLAN 1", explanation: "Incorrect. DHCP can provide it in some designs, but the standard Cisco mechanism is CDP/LLDP-MED."}
-      - {id: D, text: "The switch advertises the voice VLAN to the phone using CDP (or LLDP-MED)", explanation: "Correct. Discovery protocols carry the voice VLAN ID to the phone."}
+      - {id: D, text: "The switch advertises the voice VLAN to the phone in CDP (or LLDP-MED)", explanation: "Correct. Discovery protocols carry the voice VLAN ID to the phone."}
     answer: [D]
     explanation: After learning the voice VLAN, the phone tags its own traffic with 802.1Q and passes the PC's traffic untagged.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -82,7 +82,7 @@ questions:
       Voice VLAN: 130 (Voice)
     choices:
       - {id: A, text: "Voice traffic is sent untagged in VLAN 1", explanation: "Incorrect. Voice VLAN 130 is configured."}
-      - {id: B, text: "The port is a trunk carrying all VLANs", explanation: "Incorrect. Administrative and operational mode are static access."}
+      - {id: B, text: "The port is a dynamic trunk carrying VLAN 30 untagged and all other VLANs tagged", explanation: "Incorrect. Administrative and operational mode are static access."}
       - {id: C, text: "The PC must tag its frames with VLAN 30", explanation: "Incorrect. The PC sends untagged frames."}
       - {id: D, text: "Data traffic uses VLAN 30 untagged and voice traffic uses VLAN 130 tagged", explanation: "Correct. Access mode VLAN 30, voice VLAN 130."}
     answer: [D]
@@ -95,7 +95,7 @@ questions:
     type: troubleshooting
     question: A port is configured with 'switchport access vlan 50', but 'show vlan brief' does not list VLAN 50 and the attached PC has no connectivity. What is the problem?
     choices:
-      - {id: A, text: "VLAN 50 is in the extended range", explanation: "Incorrect. 50 is a normal-range VLAN."}
+      - {id: A, text: "VLAN 50 is in the extended range, which needs VTP transparent mode to be created", explanation: "Incorrect. 50 is a normal-range VLAN (1 - 1005); the extended range is 1006 - 4094."}
       - {id: B, text: "The port must be a trunk to use VLAN 50", explanation: "Incorrect. Access ports can use any existing VLAN."}
       - {id: C, text: "VLAN 50 does not exist in the VLAN database, so the port is inactive", explanation: "Correct. On Catalyst switches, an access port assigned to a non-existent VLAN stops forwarding until the VLAN is created."}
       - {id: D, text: "The PC must be configured with VLAN 50", explanation: "Incorrect. PCs normally send untagged frames."}
@@ -136,10 +136,10 @@ questions:
     type: single
     question: What happens to a port's VLAN membership when the access VLAN is deleted with 'no vlan 20'?
     choices:
-      - {id: A, text: "The port is moved to VLAN 1 automatically", explanation: "Incorrect. IOS keeps the assignment."}
+      - {id: A, text: "The port is moved to VLAN 1 automatically and forwards there until it is reassigned", explanation: "Incorrect. IOS keeps the VLAN 20 assignment; the port does not fall back to VLAN 1."}
       - {id: B, text: "The port is shut down administratively", explanation: "Incorrect. It is not shutdown, just inactive."}
       - {id: C, text: "The port becomes a trunk", explanation: "Incorrect. Deleting a VLAN does not change the mode."}
-      - {id: D, text: "The port remains assigned to VLAN 20 in its configuration but becomes inactive until VLAN 20 is recreated", explanation: "Correct. Ports do not move automatically to VLAN 1."}
+      - {id: D, text: "The port stays assigned to VLAN 20 but is inactive until VLAN 20 is recreated", explanation: "Correct. Ports do not move automatically to VLAN 1."}
     answer: [D]
     explanation: "'show interfaces status' shows such ports as 'inactive'. Recreating the VLAN restores them."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -151,9 +151,9 @@ questions:
     question: A user plugs a small unmanaged switch with two PCs into an access port in VLAN 10. What happens?
     choices:
       - {id: A, text: "The port automatically becomes a trunk", explanation: "Incorrect. With 'switchport mode access' DTP is off."}
-      - {id: B, text: "Only the first PC works because an access port allows one MAC address", explanation: "Incorrect. Without port security, multiple MACs are allowed."}
+      - {id: B, text: "Only the first PC works, because an access port by default learns and accepts one source MAC address", explanation: "Incorrect. Without port security, multiple MACs are allowed."}
       - {id: C, text: "The second PC is placed in VLAN 1", explanation: "Incorrect. All untagged frames on the port belong to VLAN 10."}
-      - {id: D, text: "Both PCs are placed in VLAN 10 and can communicate, because the access port treats all untagged frames as VLAN 10", explanation: "Correct. An unmanaged switch simply extends the access segment."}
+      - {id: D, text: "Both PCs are in VLAN 10 and can communicate, because all untagged frames on the port are VLAN 10", explanation: "Correct. An unmanaged switch simply extends the access segment."}
     answer: [D]
     explanation: Port security or 802.1X can limit the number of devices; BPDU guard catches managed switches that send BPDUs.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -166,8 +166,8 @@ questions:
     choices:
       - {id: A, text: "The port becomes a full trunk carrying all VLANs", explanation: "Incorrect. Only the data and voice VLANs are carried."}
       - {id: B, text: "Voice traffic is untagged and data traffic is tagged", explanation: "Incorrect. It is the other way round."}
-      - {id: C, text: "The port carries untagged data in the access VLAN and 802.1Q-tagged voice frames in the voice VLAN", explanation: "Correct. It is still treated as an access port, not a trunk."}
-      - {id: D, text: "Voice and data share one VLAN with different MAC prefixes", explanation: "Incorrect. Separate VLANs are used."}
+      - {id: C, text: "Data is untagged in the access VLAN and voice is 802.1Q-tagged in the voice VLAN", explanation: "Correct. It is still treated as an access port, not a trunk."}
+      - {id: D, text: "Voice and data share the access VLAN and are separated by the phone's MAC prefix and CoS marking", explanation: "Incorrect. Separate VLANs are used for voice and data."}
     answer: [C]
     explanation: Separating voice into its own VLAN simplifies QoS and security.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -249,7 +249,7 @@ questions:
     choices:
       - {id: A, text: "Voice VLAN requires a trunk port", explanation: "Incorrect. Voice VLAN works on access ports."}
       - {id: B, text: "PoE is not working", explanation: "Incorrect. The phone powers up."}
-      - {id: C, text: "VLAN 110 is in the extended range", explanation: "Incorrect. 110 is a normal-range VLAN."}
+      - {id: C, text: "VLAN 110 is in the extended range, so it must be created in VTP transparent mode first", explanation: "Incorrect. 110 is a normal-range VLAN."}
       - {id: D, text: "The phone never learns the voice VLAN because no discovery protocol advertises it", explanation: "Correct. Cisco phones learn the voice VLAN from CDP or LLDP-MED."}
     answer: [D]
     explanation: Re-enable CDP ('cdp run') or enable LLDP ('lldp run') so the switch can tell the phone which VLAN to use.
@@ -307,7 +307,7 @@ questions:
     type: single
     question: Which configuration is recommended for an access port connected to a single PC?
     choices:
-      - {id: A, text: "switchport mode trunk with native VLAN 1", explanation: "Incorrect. PCs should not be on trunks."}
+      - {id: A, text: "switchport mode trunk with native VLAN 1, so the PC traffic stays untagged", explanation: "Incorrect. PCs should not be on trunks; a trunk exposes every allowed VLAN to the device."}
       - {id: B, text: "no switchport", explanation: "Incorrect. That makes it a routed port."}
       - {id: C, text: "switchport mode dynamic desirable", explanation: "Incorrect. The port could form a trunk with a malicious device."}
       - {id: D, text: "switchport mode access, an access VLAN, and spanning-tree portfast", explanation: "Correct. Static access avoids DTP and PortFast lets the PC get an address quickly."}

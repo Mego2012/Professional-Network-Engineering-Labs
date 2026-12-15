@@ -58,8 +58,8 @@ questions:
     choices:
       - {id: A, text: "Sends ARP requests for 10.0.0.9 out of every interface", explanation: "Incorrect. ARP is used only for addresses on a connected subnet."}
       - {id: B, text: "Installs the route with the next hop as its own outgoing interface", explanation: "Incorrect. A next-hop address is never treated as an interface."}
-      - {id: C, text: "Rejects the command because the next hop must be directly connected", explanation: "Incorrect. IOS accepts non-adjacent next hops; it just needs a route to reach them."}
-      - {id: D, text: "Performs a recursive lookup for 10.0.0.9 in the routing table and installs the route only if 10.0.0.9 is reachable", explanation: "Correct. IOS resolves next hops recursively; if no route covers 10.0.0.9 the static route is not installed."}
+      - {id: C, text: "Rejects the command because a static next hop must be on a connected subnet unless 'permanent' is added", explanation: "Incorrect. IOS accepts non-adjacent next hops and resolves them recursively; 'permanent' only keeps a static route installed when its interface or next hop fails."}
+      - {id: D, text: "Performs a recursive lookup and installs the route only if a route to 10.0.0.9 exists in the table", explanation: "Correct. IOS resolves next hops recursively; if no route covers 10.0.0.9 the static route is not installed."}
     answer: [D]
     explanation: Recursive routing is common with multi-hop designs (for example BGP next hops). The router repeats lookups until it finds a directly connected next hop and outgoing interface.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -88,9 +88,9 @@ questions:
     question: R1 uses 'ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0' toward an ISP Ethernet segment. Internet access is slow, the ARP table on R1 has thousands of entries, and the ISP router has proxy ARP enabled. What is the best fix?
     choices:
       - {id: A, text: "Replace the default route with OSPF", explanation: "Incorrect. Routing a default from an ISP via OSPF is not normally available, and the next-hop issue is the real problem."}
-      - {id: B, text: "Disable proxy ARP on R1's LAN interfaces", explanation: "Incorrect. The ARPs are sent on the ISP-facing interface by R1 and answered by the ISP router; R1's LAN setting does not change this."}
+      - {id: B, text: "Disable proxy ARP on R1's LAN interfaces so the ISP router stops answering ARP requests for remote hosts", explanation: "Incorrect. The ARPs are sent on the ISP-facing interface by R1 and answered by the ISP router; R1's LAN setting does not change this."}
       - {id: C, text: "Increase the ARP timeout on R1", explanation: "Incorrect. A longer timeout keeps more entries and does not remove the cause."}
-      - {id: D, text: "Configure the default route with the ISP router's next-hop address (or both the interface and the next-hop address)", explanation: "Correct. With a next hop specified, R1 ARPs only for the gateway instead of for every destination."}
+      - {id: D, text: "Configure the default route with the ISP router's next-hop address, alone or with the exit interface", explanation: "Correct. With a next hop specified, R1 ARPs only for the gateway instead of for every destination."}
     answer: [D]
     explanation: A static route pointing only to a multi-access exit interface makes the router treat every destination as on-link. It ARPs for each destination, which relies on proxy ARP and wastes memory. Use 'ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0 203.0.113.1' or just the next hop.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -114,9 +114,9 @@ questions:
     type: single
     question: Which next hop is required in an IPv6 static route when the next-hop address is a link-local address such as fe80::2?
     choices:
-      - {id: A, text: "Nothing else; link-local next hops are globally unique", explanation: "Incorrect. The same fe80:: address can exist on many links."}
-      - {id: B, text: "The global unicast address of the local interface", explanation: "Incorrect. The local address is not part of the route syntax."}
-      - {id: C, text: "The exit interface must also be specified, for example 'ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 fe80::2'", explanation: "Correct. Link-local addresses are only unique per link, so IOS needs the interface to know which link to use."}
+      - {id: A, text: "Nothing else, because the router resolves fe80::2 through its IPv6 neighbor table on any interface", explanation: "Incorrect. The same fe80:: address can exist on many links, so IOS cannot tell which interface to use unless it is named in the route."}
+      - {id: B, text: "The global unicast address of the local interface, entered after the link-local next hop", explanation: "Incorrect. The local address is not part of the route syntax."}
+      - {id: C, text: "The exit interface, for example 'ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 fe80::2'", explanation: "Correct. Link-local addresses are only unique per link, so IOS needs the interface to know which link to use."}
       - {id: D, text: "The AD value 1", explanation: "Incorrect. AD is optional and unrelated to link-local resolution."}
     answer: [C]
     explanation: IPv6 dynamic protocols (OSPFv3, EIGRP for IPv6) use link-local next hops, which is why 'show ipv6 route' typically shows 'via FE80::x, GigabitEthernet0/0'.
@@ -213,7 +213,7 @@ questions:
       - {id: A, text: "The static route is deleted from the running configuration", explanation: "Incorrect. The configuration is never changed automatically."}
       - {id: B, text: "The static route is removed from the routing table until the next hop becomes reachable again", explanation: "Correct. IOS keeps the route in the configuration but withdraws it from the RIB while the next hop is unresolvable."}
       - {id: C, text: "The router converts it to a default route", explanation: "Incorrect. Routes are never converted to a different prefix."}
-      - {id: D, text: "The static route stays installed and traffic is black-holed", explanation: "Incorrect. IOS validates the next hop; an unresolvable static route is not installed (unless 'permanent' is used)."}
+      - {id: D, text: "The static route stays installed and traffic is black-holed, because static routes do not track next-hop reachability", explanation: "Incorrect. IOS validates the next hop; an unresolvable static route is not installed (unless 'permanent' is used)."}
     answer: [B]
     explanation: This behaviour lets floating static routes and recursive static routes react to failures that remove the next hop's route or interface.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -224,9 +224,9 @@ questions:
     type: single
     question: In 'show ip route', what does 'is directly connected, GigabitEthernet0/1' mean for a C route?
     choices:
-      - {id: A, text: "The packet is sent to the router on the other end of Gi0/1 as next hop", explanation: "Incorrect. For a connected subnet, the next hop is the destination host itself."}
+      - {id: A, text: "The packet is sent to the router on the other end of Gi0/1, which acts as the next hop for the subnet", explanation: "Incorrect. For a connected subnet, the next hop is the destination host itself."}
       - {id: B, text: "The route was learned from a directly connected OSPF neighbour", explanation: "Incorrect. That would be code O with a 'via' address."}
-      - {id: C, text: "Destinations in that subnet are on the link attached to Gi0/1, so the router delivers packets straight to the host", explanation: "Correct. No next-hop router is needed for connected subnets."}
+      - {id: C, text: "Hosts in that subnet are on the link attached to Gi0/1, so packets are delivered to them directly", explanation: "Correct. No next-hop router is needed for connected subnets."}
       - {id: D, text: "The interface is administratively down", explanation: "Incorrect. Connected routes appear only when the interface is up/up."}
     answer: [C]
     explanation: For connected destinations, the router ARPs for the destination host's address directly.
@@ -239,9 +239,9 @@ questions:
     question: R1 has 'ip route 10.5.0.0 255.255.0.0 192.0.2.2' and the link to 192.0.2.2 is up, but the neighbour 192.0.2.2 has crashed. The Ethernet link stays up because a switch sits between them. What happens to the static route?
     choices:
       - {id: A, text: "It is replaced by OSPF automatically", explanation: "Incorrect. Only if another source offers the same prefix and the static route is withdrawn."}
-      - {id: B, text: "It switches to a backup next hop configured with the same AD", explanation: "Incorrect. Two static routes with the same AD would already be load balancing, not acting as backup."}
-      - {id: C, text: "It remains installed, and traffic for 10.5.0.0/16 is lost until the neighbour recovers or the route is changed", explanation: "Correct. A static route has no keepalive; the connected route to 192.0.2.0/24 still exists, so the next hop still resolves."}
-      - {id: D, text: "It is removed because the next hop no longer answers ARP", explanation: "Incorrect. Failed ARP does not remove a static route from the RIB."}
+      - {id: B, text: "It switches to a second static route for 10.5.0.0/16 that has the same AD and a different next hop", explanation: "Incorrect. Two static routes with the same AD would already be load balancing, not acting as backup."}
+      - {id: C, text: "It stays installed; traffic to 10.5.0.0/16 is lost until the neighbour recovers or the route is changed", explanation: "Correct. A static route has no keepalive; the connected route to 192.0.2.0/24 still exists, so the next hop still resolves."}
+      - {id: D, text: "It is removed from the routing table because the next hop no longer answers R1's ARP requests on the segment", explanation: "Incorrect. Failed ARP does not remove a static route from the RIB."}
     answer: [C]
     explanation: Static routes are withdrawn only when the exit interface goes down or the next hop becomes unresolvable. Detecting a dead neighbour behind a switch needs a dynamic protocol or object tracking (IP SLA), which is beyond basic static routing.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -267,10 +267,10 @@ questions:
     type: single
     question: Why does the 'from' field in 'show ip route' output for an OSPF route sometimes differ from the next-hop address, as in '* 10.0.12.2, from 4.4.4.4'?
     choices:
-      - {id: A, text: "'from' is the source address used in outgoing packets", explanation: "Incorrect. Forwarding does not change the packet's source address."}
+      - {id: A, text: "'from' is the source address that the router writes into packets it forwards toward the prefix", explanation: "Incorrect. Forwarding does not change the packet's source address."}
       - {id: B, text: "'from' is the address of the DR on the segment", explanation: "Incorrect. The DR is not shown in routing table output."}
-      - {id: C, text: "'from' shows the router ID of the router that originated the LSA, while the first address is the next-hop neighbour", explanation: "Correct. In OSPF, 4.4.4.4 advertised the prefix; 10.0.12.2 is the neighbour the packet is handed to."}
-      - {id: D, text: "'from' shows a second next hop used for load balancing", explanation: "Incorrect. Load-balanced paths are listed as separate descriptor blocks."}
+      - {id: C, text: "'from' is the router ID of the LSA's originator, while the first address is the next-hop neighbour", explanation: "Correct. In OSPF, 4.4.4.4 advertised the prefix; 10.0.12.2 is the neighbour the packet is handed to."}
+      - {id: D, text: "'from' shows a second next hop that the router uses for equal-cost load balancing alongside 10.0.12.2", explanation: "Incorrect. Load-balanced paths are listed as separate descriptor blocks."}
     answer: [C]
     explanation: In link-state protocols every router computes routes from the LSDB. The 'from' value identifies the advertising router, which is often several hops away.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]

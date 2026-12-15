@@ -76,9 +76,9 @@ questions:
     question: "What is the effect of 'copy tftp: running-config'?"
     choices:
       - {id: A, text: "The downloaded commands are merged into the current running configuration", explanation: "Correct. Existing commands that are not overwritten remain."}
-      - {id: B, text: "The running configuration is completely replaced by the file", explanation: "Incorrect. Copying into running-config merges; replacement needs 'configure replace'."}
+      - {id: B, text: "The running configuration is completely replaced by the downloaded file", explanation: "Incorrect. Copying into running-config merges; replacement needs 'configure replace'."}
       - {id: C, text: "The running configuration is uploaded to the server", explanation: "Incorrect. The direction is from the server to the device."}
-      - {id: D, text: "The file is saved to NVRAM as the startup configuration", explanation: "Incorrect. That would be 'copy tftp: startup-config'."}
+      - {id: D, text: "The file is written to NVRAM and loaded as the startup configuration at the next reload", explanation: "Incorrect. Writing to NVRAM would be 'copy tftp: startup-config'."}
     answer: [A]
     explanation: "Copying into the running configuration behaves like typing the commands: it merges. To replace the configuration atomically, use 'configure replace'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
@@ -124,9 +124,9 @@ questions:
     question: "Why is TFTP slow on high-latency links compared with FTP?"
     choices:
       - {id: A, text: "TFTP encrypts each block", explanation: "Incorrect. TFTP has no encryption."}
-      - {id: B, text: "TFTP transfers files in ASCII mode only", explanation: "Incorrect. TFTP supports octet (binary) mode."}
+      - {id: B, text: "TFTP transfers files in ASCII mode only, adding conversion overhead to each block", explanation: "Incorrect. TFTP supports octet (binary) mode."}
       - {id: C, text: "TFTP opens a new TCP connection for each block", explanation: "Incorrect. TFTP uses UDP."}
-      - {id: D, text: "TFTP uses lock-step transfer: each data block must be acknowledged before the next is sent", explanation: "Correct. Throughput is limited to one block per round trip."}
+      - {id: D, text: "TFTP is lock-step: each block must be acknowledged before the next is sent", explanation: "Correct. Throughput is limited to one block per round trip."}
     answer: [D]
     explanation: "With a 512-byte block and a 100 ms round-trip time, TFTP moves only about 5 KB per second. FTP uses TCP windows, allowing many segments in flight."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350", "https://www.rfc-editor.org/rfc/rfc959"]
@@ -137,10 +137,10 @@ questions:
     type: single
     question: "In active-mode FTP, which side opens the data connection?"
     choices:
-      - {id: A, text: "The client, to a server port announced in the PASV reply", explanation: "Incorrect. That describes passive mode."}
+      - {id: A, text: "The client, to a high server port that the server announced in its PASV reply", explanation: "Incorrect. That describes passive mode."}
       - {id: B, text: "Neither; FTP uses only one connection", explanation: "Incorrect. FTP uses separate control and data connections."}
-      - {id: C, text: "The client, to server port 21", explanation: "Incorrect. Port 21 is the control connection."}
-      - {id: D, text: "The server, from TCP port 20 to a port the client announced with the PORT command", explanation: "Correct. Firewalls and NAT often block this inbound connection."}
+      - {id: C, text: "The client, to server port 21, reusing the existing control connection for data", explanation: "Incorrect. Port 21 carries only the control connection; data uses a separate connection."}
+      - {id: D, text: "The server, from TCP port 20 to the port the client announced with PORT", explanation: "Correct. Firewalls and NAT often block this inbound connection."}
     answer: [D]
     explanation: "Active mode: server connects back to the client. Passive mode: the client opens the data connection to a port provided by the server, which works better through client-side NAT and firewalls."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc959"]
@@ -180,10 +180,10 @@ questions:
     type: single
     question: "Which is a typical use of TFTP in enterprise networks?"
     choices:
-      - {id: A, text: "Browsing a server's file system", explanation: "Incorrect. TFTP cannot list directories."}
-      - {id: B, text: "Streaming video to users", explanation: "Incorrect. TFTP is not a streaming protocol."}
-      - {id: C, text: "Transferring confidential HR documents to the Internet", explanation: "Incorrect. TFTP offers no security."}
-      - {id: D, text: "Loading configurations or firmware onto devices such as IP phones and network devices during provisioning", explanation: "Correct. Its simplicity fits boot loaders and embedded clients."}
+      - {id: A, text: "Browsing a server's directory tree and downloading selected files from a device's CLI", explanation: "Incorrect. TFTP cannot list directories; the client must know the exact file name."}
+      - {id: B, text: "Streaming video to users, because UDP avoids TCP retransmission delays", explanation: "Incorrect. TFTP is a lock-step file transfer protocol, not a streaming protocol."}
+      - {id: C, text: "Transferring confidential HR documents to partners across the Internet", explanation: "Incorrect. TFTP offers no authentication or encryption."}
+      - {id: D, text: "Loading configurations or firmware onto IP phones and network devices", explanation: "Correct. Its simplicity fits boot loaders and embedded clients during provisioning."}
     answer: [D]
     explanation: "TFTP's small code size makes it common in ROMMON, PXE boot, and IP phone provisioning, usually on trusted internal networks."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350"]
@@ -240,10 +240,10 @@ questions:
     type: scenario
     question: "A team must collect configuration backups from 300 routers across a WAN that includes Internet VPN segments. Credentials and configurations must not be exposed in transit. Which method is the best fit?"
     choices:
-      - {id: A, text: "FTP in passive mode", explanation: "Incorrect. Passive mode fixes firewall problems but not the lack of encryption."}
-      - {id: B, text: "Telnet sessions with screen captures", explanation: "Incorrect. Telnet is unencrypted and not scalable."}
-      - {id: C, text: "SCP or SFTP from each device (or pulled by an automation server) over SSH", explanation: "Correct. Encrypted and authenticated."}
-      - {id: D, text: "TFTP, because it is simpler and uses fewer resources", explanation: "Incorrect. Configurations would travel in clear text with no authentication."}
+      - {id: A, text: "FTP in passive mode, so the data connections pass the VPN firewalls", explanation: "Incorrect. Passive mode fixes firewall problems but not the lack of encryption."}
+      - {id: B, text: "Telnet sessions with screen captures collected by an automation script", explanation: "Incorrect. Telnet is unencrypted and does not scale."}
+      - {id: C, text: "SCP or SFTP over SSH, run from each device or by an automation server", explanation: "Correct. Encrypted and authenticated."}
+      - {id: D, text: "TFTP, because it is simpler and uses fewer resources on 300 routers at once", explanation: "Incorrect. Configurations would travel in clear text with no authentication."}
     answer: [C]
     explanation: "Configurations often contain sensitive data such as hashes and keys. Use SSH-based transfers, ideally automated, and store backups securely."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc1350"]

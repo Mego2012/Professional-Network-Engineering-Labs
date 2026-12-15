@@ -34,9 +34,9 @@ questions:
     type: single
     question: "Why does a spine-leaf fabric provide predictable latency between servers on different leaves?"
     choices:
-      - {id: A, text: "Any leaf-to-leaf path crosses exactly one spine, so the hop count is always the same", explanation: "Correct. Every inter-leaf path is leaf, spine, leaf."}
-      - {id: B, text: "All traffic passes through a single central firewall", explanation: "Incorrect. That would add a bottleneck, not predictability."}
-      - {id: C, text: "Spanning tree blocks all but one path", explanation: "Incorrect. Spine-leaf fabrics use routing/ECMP so all paths are active."}
+      - {id: A, text: "Every leaf-to-leaf path crosses exactly one spine, so the hop count is consistent", explanation: "Correct. Leaf-spine-leaf gives the same number of hops between any two leaves."}
+      - {id: B, text: "All east-west traffic passes through a central firewall that paces flows evenly", explanation: "Incorrect. Spine-leaf fabrics do not funnel traffic through a single firewall; that would add a bottleneck."}
+      - {id: C, text: "Spanning tree blocks all but one uplink, so every flow follows the same single path", explanation: "Incorrect. Spine-leaf fabrics use all uplinks actively with ECMP rather than STP blocking."}
       - {id: D, text: "Servers are attached to spines", explanation: "Incorrect. Servers attach to leaves."}
     answer: [A]
     explanation: "Because of the uniform two-stage structure, traffic between servers on different leaves always traverses leaf-spine-leaf. This consistent path length suits the heavy east-west traffic of modern applications."
@@ -103,8 +103,8 @@ questions:
     question: "A data center fabric needs more server ports, but bandwidth between leaves is sufficient. What is added?"
     choices:
       - {id: A, text: "More leaf switches, each connected to every spine", explanation: "Correct. Leaves add access ports."}
-      - {id: B, text: "More spine switches only", explanation: "Incorrect. Spines add inter-leaf bandwidth, not server ports."}
-      - {id: C, text: "A third tier of switches above the spines", explanation: "Incorrect. That is not needed to add server ports."}
+      - {id: B, text: "More spine switches only, connected to the existing leaves", explanation: "Incorrect. Spines add inter-leaf bandwidth, not server ports."}
+      - {id: C, text: "A third tier of aggregation switches above the spines to add server ports", explanation: "Incorrect. Servers attach to leaves; a tier above the spines adds no server ports and breaks the two-tier design."}
       - {id: D, text: "Links between the existing leaves", explanation: "Incorrect. Leaf-to-leaf links are not used for fabric scaling."}
     answer: [A]
     explanation: "Scale ports by adding leaves (limited by spine port count) and scale bandwidth by adding spines (limited by leaf uplink ports). Each new leaf connects to all spines."
@@ -117,7 +117,7 @@ questions:
     question: "Each spine in a fabric has 32 ports, and each leaf has 8 uplink ports. One uplink goes to each spine. What limits the maximum number of spines and the maximum number of leaves?"
     choices:
       - {id: A, text: "Up to 8 spines (leaf uplink ports) and up to 32 leaves (spine ports)", explanation: "Correct. Each leaf needs one port per spine, and each spine needs one port per leaf."}
-      - {id: B, text: "Up to 32 spines and up to 8 leaves", explanation: "Incorrect. This reverses the constraints."}
+      - {id: B, text: "Up to 32 spines (spine ports) and up to 8 leaves (leaf uplink ports) per fabric", explanation: "Incorrect. This reverses the limits: each leaf uplink reaches one spine, and each spine port connects one leaf."}
       - {id: C, text: "Up to 40 total switches regardless of role", explanation: "Incorrect. The limits depend on per-role port counts, not total devices."}
       - {id: D, text: "Unlimited spines and leaves", explanation: "Incorrect. Port counts cap the fabric size in a two-stage design."}
     answer: [A]
@@ -146,7 +146,7 @@ questions:
     choices:
       - {id: A, text: "Equal-cost multipath (ECMP) routing spreads flows across all spines", explanation: "Correct. Each leaf sees equal-cost paths through every spine."}
       - {id: B, text: "STP places all but one uplink in blocking state", explanation: "Incorrect. That would waste most fabric bandwidth."}
-      - {id: C, text: "Hosts choose a spine by setting their default gateway", explanation: "Incorrect. Hosts use the leaf; path selection happens in the fabric."}
+      - {id: C, text: "Hosts choose a spine by pointing their default gateway at a spine address", explanation: "Incorrect. Hosts use the leaf as their gateway; the leaf spreads traffic across spines with ECMP."}
       - {id: D, text: "Each VLAN is pinned to a single spine manually", explanation: "Incorrect. ECMP distributes flows automatically."}
     answer: [A]
     explanation: "Routing protocols (for example BGP or OSPF in the underlay) install equal-cost routes via all spines. Per-flow hashing distributes traffic, and a spine failure simply removes one of the paths."
@@ -160,7 +160,7 @@ questions:
     choices:
       - {id: A, text: "One of L7's uplinks to a spine is down or not running the routing protocol", explanation: "Correct. Each spine should provide one equal-cost path; one is missing on L7 only."}
       - {id: B, text: "One spine has failed completely", explanation: "Incorrect. Then all leaves would show only 3 paths."}
-      - {id: C, text: "L7 needs a link to another leaf", explanation: "Incorrect. Leaf-to-leaf links are not used for fabric paths."}
+      - {id: C, text: "L7 needs a direct link to another leaf to provide the fourth equal-cost path", explanation: "Incorrect. Leaves do not connect to each other in a spine-leaf fabric; each path goes through a spine."}
       - {id: D, text: "The servers on L7 use the wrong default gateway", explanation: "Incorrect. Host gateways do not affect the fabric's routing table on L7."}
     answer: [A]
     explanation: "A healthy leaf has one ECMP next hop per spine. If only one leaf is missing a path, the problem is local to that leaf's uplink (interface down, misaddressed, or routing adjacency down). Check the interface and neighbor status on L7."
@@ -173,7 +173,7 @@ questions:
     question: "What is the role of a border leaf in a spine-leaf fabric?"
     choices:
       - {id: A, text: "It connects the fabric to external networks such as the WAN, Internet or campus", explanation: "Correct. External connectivity is attached through leaves, not spines."}
-      - {id: B, text: "It replaces the spines in small fabrics", explanation: "Incorrect. Border leaves are leaves with a specific purpose."}
+      - {id: B, text: "It replaces the spines in small fabrics by interconnecting the other leaves directly", explanation: "Incorrect. A border leaf is still a leaf; it connects the fabric to external networks, not other leaves."}
       - {id: C, text: "It only provides PoE to APs", explanation: "Incorrect. Data center leaves do not focus on PoE."}
       - {id: D, text: "It interconnects all spines", explanation: "Incorrect. Spines are not interconnected."}
     answer: [A]
@@ -213,7 +213,7 @@ questions:
     question: "A traditional three-tier data center experiences congestion and STP-blocked links as virtualized workloads generate heavy server-to-server traffic. What redesign addresses this best?"
     choices:
       - {id: A, text: "Migrate to a spine-leaf fabric with all links active using ECMP", explanation: "Correct. It provides uniform, non-blocking-style paths for east-west traffic."}
-      - {id: B, text: "Add more VLANs to the existing core", explanation: "Incorrect. More VLANs do not add bandwidth or unblock links."}
+      - {id: B, text: "Add more VLANs to the existing core and spread servers across them", explanation: "Incorrect. More VLANs do not remove STP-blocked links or add east-west capacity."}
       - {id: C, text: "Increase STP timers", explanation: "Incorrect. This slows convergence and leaves links blocked."}
       - {id: D, text: "Connect all servers to one large switch", explanation: "Incorrect. This creates a single point of failure and does not scale."}
     answer: [A]
@@ -270,7 +270,7 @@ questions:
     choices:
       - {id: A, text: "Traffic continues over the remaining three spines with reduced total capacity", explanation: "Correct. The failed spine's paths are removed from ECMP."}
       - {id: B, text: "All traffic between the leaves stops", explanation: "Incorrect. Every leaf still connects to three spines."}
-      - {id: C, text: "STP must reconverge for 30 to 50 seconds", explanation: "Incorrect. Routed fabrics reconverge through the routing protocol, typically much faster."}
+      - {id: C, text: "STP must reconverge for 30 to 50 seconds before the remaining spines forward traffic", explanation: "Incorrect. Routed fabrics use ECMP; the failed paths are simply withdrawn, with no STP involved."}
       - {id: D, text: "Hosts must change their gateway", explanation: "Incorrect. Hosts still use their local leaf as gateway."}
     answer: [A]
     explanation: "Spine-leaf degrades gracefully: losing one of N spines removes 1/N of the fabric bandwidth while connectivity remains, because all leaves still share the other spines."

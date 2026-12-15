@@ -7,8 +7,8 @@ questions:
     question: What is the OSPF router ID?
     choices:
       - {id: A, text: "The area number the router belongs to", explanation: "Incorrect. Areas are separate identifiers."}
-      - {id: B, text: "A 32-bit value written in dotted-decimal notation that uniquely identifies the router in the OSPF domain", explanation: "Correct. It identifies the router in hellos and LSAs."}
-      - {id: C, text: "The MAC address of the first interface", explanation: "Incorrect. MAC addresses are not used."}
+      - {id: B, text: "A 32-bit dotted-decimal value that uniquely identifies the router in the OSPF domain", explanation: "Correct. It identifies the router in hellos and LSAs."}
+      - {id: C, text: "The MAC address of the first interface, which OSPF copies into every hello the router sends", explanation: "Incorrect. MAC addresses are not used."}
       - {id: D, text: "The OSPF process number", explanation: "Incorrect. The process ID is local and not advertised."}
     answer: [B]
     explanation: The router ID does not have to be a reachable or configured IP address, but it must be unique.
@@ -20,10 +20,10 @@ questions:
     type: single
     question: In which order does IOS choose the OSPF router ID when the process starts?
     choices:
-      - {id: A, text: "Manually configured router-id, then highest IPv4 address on an up loopback, then highest IPv4 address on an up non-loopback interface", explanation: "Correct. This is the standard IOS selection order."}
+      - {id: A, text: "Manual router-id, then highest IPv4 address on an up loopback, then highest on an up non-loopback interface", explanation: "Correct. This is the standard IOS selection order."}
       - {id: B, text: "The address of the interface where the first neighbour is found", explanation: "Incorrect. Neighbours do not influence the router ID."}
       - {id: C, text: "Lowest loopback address, then lowest physical address", explanation: "Incorrect. IOS selects the highest addresses."}
-      - {id: D, text: "Highest physical interface address, then loopback, then manual", explanation: "Incorrect. Manual configuration always takes priority."}
+      - {id: D, text: "Highest physical interface address, then highest loopback address, and the manual router-id only if neither exists", explanation: "Incorrect. A manually configured router ID always takes priority, and loopbacks are preferred over physical interfaces."}
     answer: [A]
     explanation: Configuring 'router-id' explicitly is best practice, because it keeps the ID stable regardless of interface changes.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -97,8 +97,8 @@ questions:
     question: Two routers in different parts of a single-area OSPF network are both configured with router ID 3.3.3.3. They are not neighbours. What symptom is most likely?
     choices:
       - {id: A, text: "No impact because they are not directly connected", explanation: "Incorrect. Duplicate IDs anywhere in an area corrupt the LSDB view."}
-      - {id: B, text: "Routing instability: routers see conflicting router LSAs and the routers log duplicate router ID messages, so some routes flap or go missing", explanation: "Correct. LSAs from both routers have the same advertising router ID and keep overwriting each other."}
-      - {id: C, text: "Only the DR election on their segments is affected", explanation: "Incorrect. The problem affects the whole area's SPF."}
+      - {id: B, text: "Routing instability: their router LSAs keep overwriting each other, so some routes flap or go missing", explanation: "Correct. LSAs from both routers have the same advertising router ID and keep overwriting each other."}
+      - {id: C, text: "Only the DR election on their two segments is affected, because the router ID is used there as a tie-breaker", explanation: "Incorrect. The problem affects the whole area's SPF."}
       - {id: D, text: "They automatically renumber their router IDs", explanation: "Incorrect. IOS does not change router IDs on its own."}
     answer: [B]
     explanation: Ensure router IDs are unique across the OSPF domain, ideally documented and set manually.
@@ -128,7 +128,7 @@ questions:
       - {id: A, text: "Loopbacks never go down due to link failures, and a manual router ID never changes unexpectedly", explanation: "Correct. A stable router ID avoids unnecessary LSDB changes after reloads."}
       - {id: B, text: "It allows the router to use multiple router IDs", explanation: "Incorrect. One router ID per OSPF process."}
       - {id: C, text: "Physical interfaces cannot be used for router IDs", explanation: "Incorrect. They can, as a last resort."}
-      - {id: D, text: "Loopback router IDs make OSPF converge faster", explanation: "Incorrect. Convergence speed is not affected."}
+      - {id: D, text: "Loopback router IDs make OSPF converge faster, because loopbacks are advertised before physical links", explanation: "Incorrect. Convergence speed is not affected."}
     answer: [A]
     explanation: If a physical interface used as the router ID is removed, the router ID changes at the next reload or process reset, confusing troubleshooting.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -200,7 +200,7 @@ questions:
     type: single
     question: What happens if OSPF cannot find any up interface with an IPv4 address and no router ID is configured?
     choices:
-      - {id: A, text: "OSPF uses 0.0.0.0 as its router ID", explanation: "Incorrect. 0.0.0.0 is not a valid router ID."}
+      - {id: A, text: "OSPF starts with 0.0.0.0 as its router ID and replaces it when an IPv4 interface comes up", explanation: "Incorrect. 0.0.0.0 is not a valid router ID."}
       - {id: B, text: "The OSPF process cannot start, and IOS reports that it could not allocate a router ID", explanation: "Correct. A router ID is required."}
       - {id: C, text: "OSPF borrows the neighbour's router ID", explanation: "Incorrect. Router IDs are never borrowed."}
       - {id: D, text: "OSPF uses the process ID as the router ID", explanation: "Incorrect. The process ID is not used."}

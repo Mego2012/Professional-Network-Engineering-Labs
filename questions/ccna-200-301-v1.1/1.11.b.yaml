@@ -6,8 +6,8 @@ questions:
     type: single
     question: "What is an SSID in an 802.11 wireless network?"
     choices:
-      - {id: A, text: "The network name that identifies a wireless LAN to clients", explanation: "Correct. The Service Set Identifier is the human-readable WLAN name clients select."}
-      - {id: B, text: "The MAC address of the AP radio", explanation: "Incorrect. That is the BSSID."}
+      - {id: A, text: "The network name that identifies a WLAN to clients", explanation: "Correct. The Service Set Identifier is the human-readable WLAN name clients select."}
+      - {id: B, text: "The MAC address of the AP radio that sends the beacons", explanation: "Incorrect. The radio's MAC address for a WLAN is the BSSID."}
       - {id: C, text: "The encryption key of the WLAN", explanation: "Incorrect. Keys are separate from the SSID."}
       - {id: D, text: "The channel number the AP uses", explanation: "Incorrect. The channel is an RF setting, not the network name."}
     answer: [A]
@@ -35,7 +35,7 @@ questions:
     question: "What does the BSSID identify?"
     choices:
       - {id: A, text: "The MAC address of a specific AP radio serving a specific WLAN (BSS)", explanation: "Correct. The BSSID uniquely identifies one basic service set."}
-      - {id: B, text: "The name of the WLAN shared by many APs", explanation: "Incorrect. That is the SSID."}
+      - {id: B, text: "The WLAN name that many APs advertise across one extended service set (ESS)", explanation: "Incorrect. That is the SSID, which many BSSIDs can share."}
       - {id: C, text: "The VLAN to which the WLAN maps", explanation: "Incorrect. VLAN mapping is configured on the AP or controller and is not the BSSID."}
       - {id: D, text: "The client's MAC address", explanation: "Incorrect. Client addresses are separate from the BSSID."}
     answer: [A]
@@ -48,8 +48,8 @@ questions:
     type: single
     question: "A manager suggests hiding the corporate SSID (disabling SSID broadcast in beacons) to secure the network. Why is this not an effective security measure?"
     choices:
-      - {id: A, text: "Clients still send the SSID in probe requests and association frames, so it can be captured easily.", explanation: "Correct. The SSID is exposed whenever a client connects, so hiding it provides no real protection."}
-      - {id: B, text: "Hidden SSIDs are automatically encrypted, which slows down clients.", explanation: "Incorrect. Hiding the SSID does not encrypt anything."}
+      - {id: A, text: "Clients still send the SSID in probe requests and association frames, so it is easily captured.", explanation: "Correct. The SSID is exposed whenever a client connects, so hiding it provides no real protection."}
+      - {id: B, text: "Hidden SSIDs are encrypted in beacons by default, which slows client discovery and delays association.", explanation: "Incorrect. Hiding the SSID does not encrypt anything; it only leaves the SSID field empty in beacons."}
       - {id: C, text: "Hidden SSIDs can only use WEP.", explanation: "Incorrect. Hidden SSIDs can use any security method."}
       - {id: D, text: "Hiding the SSID disables roaming between APs.", explanation: "Incorrect. Roaming still works, although client behaviour may be less efficient."}
     answer: [A]
@@ -77,7 +77,7 @@ questions:
     question: "One AP radio advertises three SSIDs: CORP, VOICE and GUEST. How do clients distinguish the three WLANs on that radio at Layer 2?"
     choices:
       - {id: A, text: "Each SSID has its own BSSID (a separate virtual MAC address on the radio).", explanation: "Correct. The AP uses a different BSSID per WLAN, so beacons and frames for each WLAN are distinct."}
-      - {id: B, text: "All three SSIDs share one BSSID and are separated only by channel.", explanation: "Incorrect. They are on the same radio and channel; separation is by BSSID."}
+      - {id: B, text: "All three SSIDs share one BSSID and are separated by the channel each WLAN uses.", explanation: "Incorrect. They are on the same radio and channel; separation is by BSSID."}
       - {id: C, text: "Clients use the VLAN tag in the 802.11 header.", explanation: "Incorrect. VLAN tags are used on the wired side, not in 802.11 frames to clients."}
       - {id: D, text: "Each SSID must use a different frequency band.", explanation: "Incorrect. Multiple SSIDs can share one band and channel."}
     answer: [A]
@@ -116,10 +116,10 @@ questions:
     type: design
     question: "A site plans to broadcast eight different SSIDs from every AP. Why do wireless designers usually advise against this?"
     choices:
-      - {id: A, text: "Each SSID sends its own beacons at low data rates, so many SSIDs consume significant airtime and reduce capacity.", explanation: "Correct. Management overhead grows with every SSID on every radio."}
+      - {id: A, text: "Each SSID sends its own low-rate beacons, so many SSIDs consume airtime and reduce capacity.", explanation: "Correct. Management overhead grows with every SSID on every radio."}
       - {id: B, text: "802.11 allows only one SSID per AP.", explanation: "Incorrect. APs commonly support many SSIDs."}
       - {id: C, text: "Multiple SSIDs prevent the use of WPA3.", explanation: "Incorrect. Each SSID can have its own security settings, including WPA3."}
-      - {id: D, text: "Each SSID requires a separate physical AP radio.", explanation: "Incorrect. One radio can serve multiple SSIDs using virtual BSSIDs."}
+      - {id: D, text: "Each SSID requires a separate physical radio, so eight SSIDs would need eight radios in every AP.", explanation: "Incorrect. One radio can serve multiple SSIDs using virtual BSSIDs."}
     answer: [A]
     explanation: "Keep the number of SSIDs small and differentiate users with 802.1X, dynamic VLAN assignment or policy rather than separate SSIDs."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -130,8 +130,8 @@ questions:
     type: single
     question: "When creating a WLAN on a Cisco wireless LAN controller, an engineer enters a Profile Name and an SSID. Which statement is correct?"
     choices:
-      - {id: A, text: "The profile name is an internal identifier on the controller, while the SSID is what clients see; they may differ.", explanation: "Correct. The WLC uses the profile name for management and the SSID for over-the-air advertisement."}
-      - {id: B, text: "The profile name is broadcast to clients instead of the SSID.", explanation: "Incorrect. Clients see the SSID only."}
+      - {id: A, text: "The profile name is an internal controller label; the SSID is what clients see, and they can differ.", explanation: "Correct. The WLC uses the profile name for management and the SSID for over-the-air advertisement."}
+      - {id: B, text: "The profile name is what clients see in beacons, while the SSID is an internal label used only by the WLC.", explanation: "Incorrect. It is the other way round: clients see the SSID only, and the profile name is internal to the controller."}
       - {id: C, text: "The SSID is optional if a profile name is entered.", explanation: "Incorrect. Every WLAN needs an SSID."}
       - {id: D, text: "The profile name sets the encryption key.", explanation: "Incorrect. Security settings are configured separately."}
     answer: [A]
@@ -170,10 +170,10 @@ questions:
     type: scenario
     question: "A company wants a GUEST SSID and a CORP SSID on the same APs. Guest users must never reach internal servers. What is the most appropriate design?"
     choices:
-      - {id: A, text: "Map each SSID to a different VLAN or interface, apply separate security policies, and filter guest traffic so it reaches only the internet.", explanation: "Correct. SSID-to-VLAN mapping plus filtering keeps guest traffic logically separated."}
+      - {id: A, text: "Map each SSID to its own VLAN with separate security policies, and filter guest traffic to internet-only.", explanation: "Correct. SSID-to-VLAN mapping plus filtering keeps guest traffic logically separated."}
       - {id: B, text: "Use the same VLAN for both SSIDs and rely on different SSID names.", explanation: "Incorrect. The SSID name alone does not separate traffic once it reaches the wired network."}
       - {id: C, text: "Hide the CORP SSID so guests cannot see it.", explanation: "Incorrect. Hiding provides no isolation and the SSID can still be discovered."}
-      - {id: D, text: "Put both SSIDs on different channels of the same radio.", explanation: "Incorrect. One radio works on one channel, and channels do not provide security isolation."}
+      - {id: D, text: "Put the two SSIDs on different channels of the same radio so their traffic never shares airtime or a VLAN.", explanation: "Incorrect. One radio works on one channel, and channels do not provide security isolation."}
     answer: [A]
     explanation: "Each WLAN is tied to a VLAN/interface on the AP or controller. Guest WLANs typically use open or captive-portal access, a separate VLAN or anchor controller, and ACLs that block internal subnets."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -224,8 +224,8 @@ questions:
     type: troubleshooting
     question: "Users roam from AP1 to AP2. Both advertise the SSID 'Corp', but AP2's WLAN was created with WPA2-Personal while AP1 uses WPA2-Enterprise. What happens?"
     choices:
-      - {id: A, text: "Clients cannot roam seamlessly, because the same SSID must have consistent security settings to be treated as one network.", explanation: "Correct. Clients store a profile per SSID and security type; a mismatch makes the client fail to connect or treat it as a different network."}
-      - {id: B, text: "Roaming works normally because the SSID is identical.", explanation: "Incorrect. Matching names alone are not enough for an ESS; security must match too."}
+      - {id: A, text: "Clients cannot roam seamlessly, because one SSID needs consistent security to act as one network.", explanation: "Correct. Clients store a profile per SSID and security type; a mismatch makes the client fail to connect or treat it as a different network."}
+      - {id: B, text: "Roaming works normally, because clients match networks by SSID name and renegotiate security per AP.", explanation: "Incorrect. Matching names alone are not enough for an ESS; security must match too, and clients do not switch authentication methods mid-roam."}
       - {id: C, text: "AP2 automatically converts to WPA2-Enterprise.", explanation: "Incorrect. APs do not change their configuration to match neighbours."}
       - {id: D, text: "The client switches to an open connection.", explanation: "Incorrect. Clients will not downgrade to open authentication on their own."}
     answer: [A]

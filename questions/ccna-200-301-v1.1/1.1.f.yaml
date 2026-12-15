@@ -7,8 +7,8 @@ questions:
     question: "Which description best fits an endpoint in a network?"
     choices:
       - {id: A, text: "A device that originates or consumes data, such as a PC, phone, printer or IoT sensor", explanation: "Correct. Endpoints sit at the edge of the network and are the source or destination of user traffic."}
-      - {id: B, text: "A device whose main job is forwarding traffic between other devices", explanation: "Incorrect. That describes intermediary devices such as switches and routers."}
-      - {id: C, text: "The controller that manages all access points", explanation: "Incorrect. A WLC is network infrastructure, not an endpoint."}
+      - {id: B, text: "A device whose main job is forwarding traffic between other devices, such as a switch", explanation: "Incorrect. Forwarding traffic between other devices is the job of infrastructure such as switches and routers."}
+      - {id: C, text: "The controller that manages access points and pushes their configuration", explanation: "Incorrect. A WLC is network infrastructure, not an endpoint."}
       - {id: D, text: "A firewall that separates security zones", explanation: "Incorrect. Firewalls are intermediary security devices."}
     answer: [A]
     explanation: "Endpoints (hosts) include desktops, laptops, smartphones, IP phones, printers, cameras and IoT devices. Infrastructure devices such as switches, routers, firewalls and APs carry traffic between them."
@@ -63,10 +63,10 @@ questions:
     type: single
     question: "A Cisco IP phone has a PC connected to its PC port. Which statement describes how the phone and PC share the single switch port?"
     choices:
-      - {id: A, text: "The phone's internal switch sends voice in the voice VLAN and passes PC data in the access (data) VLAN", explanation: "Correct. The switch port carries a data VLAN and a voice VLAN, and the phone separates the two."}
-      - {id: B, text: "Both devices must share the same IP address", explanation: "Incorrect. The phone and PC each have their own address, usually in different subnets."}
+      - {id: A, text: "The phone's internal switch tags voice in the voice VLAN and passes PC data in the access VLAN", explanation: "Correct. The port carries tagged voice VLAN traffic from the phone and untagged data VLAN traffic from the PC."}
+      - {id: B, text: "Both devices must share the same IP address, and the phone performs NAT for the PC", explanation: "Incorrect. The phone and the PC each have their own IP address; the phone does not translate addresses."}
       - {id: C, text: "The PC is powered by the phone using PoE", explanation: "Incorrect. The phone receives PoE; it does not supply power to the PC."}
-      - {id: D, text: "The phone routes traffic between the voice and data subnets", explanation: "Incorrect. The phone bridges; routing is done by the gateway."}
+      - {id: D, text: "The phone routes traffic between the voice and data subnets, acting as the PC's default gateway", explanation: "Incorrect. The phone switches frames at Layer 2; routing happens on a router or Layer 3 switch."}
     answer: [A]
     explanation: "The access port is configured with 'switchport access vlan' for data and 'switchport voice vlan' for voice. The phone learns the voice VLAN (via CDP or LLDP-MED), tags its voice frames, and forwards the PC's untagged frames in the data VLAN."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -79,7 +79,7 @@ questions:
     choices:
       - {id: A, text: "The default gateway is not in the laptop's subnet, so it cannot be reached", explanation: "Correct. 192.168.6.1 is outside 192.168.5.0/24; the laptop cannot ARP for it."}
       - {id: B, text: "The subnet mask should be 255.255.0.0", explanation: "Incorrect. Changing the mask would hide the real problem and could break local communication with other subnets."}
-      - {id: C, text: "The laptop needs a static ARP entry for each remote host", explanation: "Incorrect. Hosts never ARP for remote hosts."}
+      - {id: C, text: "The laptop needs a static ARP entry for each remote host before it can reach other subnets", explanation: "Incorrect. Hosts ARP only for the gateway when sending off-subnet; static ARP entries for remote hosts are not used."}
       - {id: D, text: "The DNS server is wrong", explanation: "Incorrect. Even pings by IP address to remote subnets would fail here, which points at the gateway."}
     answer: [A]
     explanation: "A default gateway must be an address on the host's own subnet, because the host must resolve its MAC address with ARP. Correct the gateway to the router address in 192.168.5.0/24."
@@ -161,7 +161,7 @@ questions:
     choices:
       - {id: A, text: "The laptop did not receive a DHCP lease and self-assigned a link-local (APIPA) address", explanation: "Correct. 169.254.0.0/16 is used for automatic link-local addressing when DHCP fails."}
       - {id: B, text: "The DHCP server assigned a public address", explanation: "Incorrect. 169.254.0.0/16 is link-local and not routable."}
-      - {id: C, text: "The laptop is correctly configured for Internet access", explanation: "Incorrect. Without a gateway and with a link-local address it can reach only the local link."}
+      - {id: C, text: "The laptop is correctly configured and is using a reserved private range for Internet access", explanation: "Incorrect. 169.254.0.0/16 is link-local and not routable, and with no gateway the laptop cannot reach the Internet."}
       - {id: D, text: "The laptop is using IPv6", explanation: "Incorrect. 169.254.x.x is an IPv4 address."}
     answer: [A]
     explanation: "When an endpoint configured for DHCP gets no answer, many OSes assign an address from 169.254.0.0/16. Check the link, VLAN assignment, DHCP server and any relay (ip helper-address) on the gateway."
@@ -187,9 +187,9 @@ questions:
     type: troubleshooting
     question: "Two PCs connect to the same switch in VLAN 10. PC-A is 192.168.10.10/24 and PC-B is 192.168.10.200/25. PC-B has no default gateway configured. Pings between the two PCs fail in both directions. What is the cause?"
     choices:
-      - {id: A, text: "PC-B considers 192.168.10.10 outside its /25 subnet (192.168.10.128/25) and sends traffic to its gateway", explanation: "Correct. Mismatched masks make PC-B treat PC-A as remote, and with no gateway PC-B cannot send anything to it, including echo replies."}
+      - {id: A, text: "PC-B treats 192.168.10.10 as off-subnet (outside 192.168.10.128/25) and has no gateway to send to", explanation: "Correct. PC-B's /25 covers only .128-.255, so it would send traffic for .10 to a gateway, and none is configured; PC-A's replies are never answered."}
       - {id: B, text: "PC-A's mask is too long", explanation: "Incorrect. PC-A's /24 correctly includes PC-B, so PC-A sends directly; the failure is on PC-B's side."}
-      - {id: C, text: "The switch filters the frames because the masks differ", explanation: "Incorrect. Switches do not look at IP masks."}
+      - {id: C, text: "The switch drops the frames because hosts with different subnet masks cannot share one VLAN's MAC table", explanation: "Incorrect. Switches forward by MAC address and ignore IP subnet masks."}
       - {id: D, text: "PC-B needs a static route to PC-A", explanation: "Incorrect. The fix is a consistent subnet mask, not host routes."}
     answer: [A]
     explanation: "PC-B's /25 subnet is 192.168.10.128 - .255, so it treats .10 as a remote destination that must go through a default gateway. PC-B has no gateway, so it cannot send to PC-A at all, and PC-A's echo requests reach PC-B but the replies are never sent. All hosts on a segment must use the same mask."
@@ -201,10 +201,10 @@ questions:
     type: single
     question: "Why are wireless endpoints such as smartphones and laptops commonly placed in a different VLAN and subnet from servers?"
     choices:
-      - {id: A, text: "To limit broadcast domains and apply security policy between user devices and servers", explanation: "Correct. Segmentation controls which traffic can reach servers and contains broadcasts."}
-      - {id: B, text: "Because wireless endpoints cannot use IPv4", explanation: "Incorrect. Wireless endpoints commonly use IPv4 and IPv6."}
+      - {id: A, text: "To limit broadcast domains and apply security policy between users and servers", explanation: "Correct. Separate VLANs and subnets reduce broadcast traffic and let a router or firewall enforce policy between them."}
+      - {id: B, text: "Because wireless endpoints can use only DHCP, while servers need static addressing", explanation: "Incorrect. Addressing method does not require separate subnets; both could use either method in one subnet."}
       - {id: C, text: "Because servers do not support Ethernet", explanation: "Incorrect. Servers typically connect over Ethernet."}
-      - {id: D, text: "To allow endpoints to bypass the default gateway", explanation: "Incorrect. Separate subnets require traffic to pass through a gateway."}
+      - {id: D, text: "To let wireless endpoints bypass the default gateway when they reach servers", explanation: "Incorrect. Separate subnets make endpoints use the gateway to reach servers, not bypass it."}
     answer: [A]
     explanation: "Segmentation into VLANs/subnets reduces broadcast scope and forces inter-segment traffic through routers or firewalls, where ACLs and security policy can be applied."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -228,7 +228,7 @@ questions:
     question: "What does an endpoint use DNS for?"
     choices:
       - {id: A, text: "Resolving hostnames such as server1.example.com to IP addresses", explanation: "Correct. DNS translates names to addresses so users need not remember IPs."}
-      - {id: B, text: "Learning the MAC address of its default gateway", explanation: "Incorrect. That is ARP's job."}
+      - {id: B, text: "Learning the MAC address of its default gateway before sending off-subnet traffic", explanation: "Incorrect. That is the job of ARP (or IPv6 neighbor discovery), not DNS."}
       - {id: C, text: "Obtaining an IP address lease", explanation: "Incorrect. That is DHCP's job."}
       - {id: D, text: "Encrypting web traffic", explanation: "Incorrect. That is TLS's job."}
     answer: [A]
@@ -241,10 +241,10 @@ questions:
     type: scenario
     question: "A hospital adds 400 infusion pumps that cannot run 802.1X supplicants. The network team still wants to control which switch ports they may use. Which approach fits best?"
     choices:
-      - {id: A, text: "MAC Authentication Bypass (MAB) against a policy server, placing the pumps in a restricted VLAN", explanation: "Correct. MAB authenticates devices without supplicants by their MAC address and applies policy."}
+      - {id: A, text: "MAB against a policy server that places the pumps in a restricted VLAN", explanation: "Correct. MAB authenticates devices that cannot run a supplicant by their MAC address, and the policy server can assign a restricted VLAN."}
       - {id: B, text: "Disable authentication on all ports", explanation: "Incorrect. This removes access control entirely."}
-      - {id: C, text: "Assign each pump a public IP address", explanation: "Incorrect. Public addressing increases exposure and does not control port access."}
-      - {id: D, text: "Configure the pumps as 802.1X authenticators", explanation: "Incorrect. Authenticator is the switch's role, and the pumps cannot run 802.1X at all."}
+      - {id: C, text: "Assign each pump a static public IP address and filter by address on the core firewall", explanation: "Incorrect. Addressing and a core firewall do not control which switch ports the pumps may use."}
+      - {id: D, text: "Configure each pump as an 802.1X authenticator so the switch can trust its MAC address", explanation: "Incorrect. The switch is the authenticator; the pumps cannot run 802.1X at all."}
     answer: [A]
     explanation: "Many IoT and medical endpoints lack supplicants. MAB uses the device MAC as an identity checked by RADIUS (for example Cisco ISE), and policy can place the devices into a segmented VLAN. MAC addresses can be spoofed, so profiling and segmentation add defense."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -255,8 +255,8 @@ questions:
     type: single
     question: "Which statement about endpoint security in an enterprise network is most accurate?"
     choices:
-      - {id: A, text: "Endpoints are a common attack entry point, so they need host protection such as anti-malware in addition to network security", explanation: "Correct. Network devices cannot see everything that happens on a host, so endpoint protection adds a layer of defense."}
-      - {id: B, text: "A perimeter firewall makes endpoint protection unnecessary", explanation: "Incorrect. Threats arrive through email, removable media, encrypted traffic and mobile users that bypass the perimeter."}
+      - {id: A, text: "Endpoints are a common attack entry point, so they need host protection as well as network security", explanation: "Correct. Phishing, malware and removable media reach endpoints directly, so anti-malware and other host protection complement network controls."}
+      - {id: B, text: "A perimeter firewall inspects all traffic entering the network, which makes host-based endpoint protection unnecessary", explanation: "Incorrect. Threats arrive through email, web, removable media and inside traffic that a perimeter firewall cannot fully stop."}
       - {id: C, text: "Endpoints cannot be infected if they use DHCP", explanation: "Incorrect. Address assignment method has no bearing on malware risk."}
       - {id: D, text: "Only servers need security software", explanation: "Incorrect. User endpoints are frequently targeted through phishing."}
     answer: [A]
@@ -275,7 +275,7 @@ questions:
       DNS Servers . . . . . . . . . . . : 10.8.4.255
     choices:
       - {id: A, text: "The DNS server address is the subnet's broadcast address, so name resolution fails", explanation: "Correct. 10.8.4.255 is the broadcast of 10.8.4.0/24 and cannot be a DNS server."}
-      - {id: B, text: "The default gateway is wrong", explanation: "Incorrect. Pinging the remote web server by IP works, so the gateway is fine."}
+      - {id: B, text: "The default gateway is wrong, so packets for remote destinations never leave the subnet", explanation: "Incorrect. Pinging the remote web server by IP works, so the gateway is working."}
       - {id: C, text: "The subnet mask is wrong", explanation: "Incorrect. Local and remote IP connectivity work with the configured mask."}
       - {id: D, text: "The web server is down", explanation: "Incorrect. It answers pings, and the failure is specifically with the name."}
     answer: [A]

@@ -22,8 +22,8 @@ questions:
     choices:
       - {id: A, text: "It increases the bandwidth of the link", explanation: "Incorrect. Network type does not change bandwidth."}
       - {id: B, text: "It lowers the administrative distance", explanation: "Incorrect. AD is unchanged."}
-      - {id: C, text: "It allows more than two neighbours on the link", explanation: "Incorrect. Point-to-point supports only one neighbour."}
-      - {id: D, text: "No DR/BDR election occurs, so adjacencies form faster and no network (Type 2) LSA is generated for the link", explanation: "Correct. Point-to-point networks skip the wait timer and DR election."}
+      - {id: C, text: "It allows more than two routers to share the link while still avoiding the overhead of a DR and BDR election", explanation: "Incorrect. Point-to-point supports only one neighbour; a link shared by several routers needs a multi-access network type."}
+      - {id: D, text: "No DR/BDR election, so adjacencies form faster and no Type 2 network LSA is generated for the link", explanation: "Correct. Point-to-point networks skip the wait timer and DR election."}
     answer: [D]
     explanation: On broadcast networks a router waits up to the wait timer (equal to the dead interval) to elect a DR. Point-to-point avoids that delay.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -42,7 +42,7 @@ questions:
       - {id: A, text: "The adjacency is still being negotiated", explanation: "Incorrect. FULL means synchronised."}
       - {id: B, text: "The neighbour is in an error state", explanation: "Incorrect. FULL is the normal final state."}
       - {id: C, text: "The adjacency is complete on a point-to-point network, so there is no DR or BDR role", explanation: "Correct. The dash replaces the DR/BDR/DROTHER role."}
-      - {id: D, text: "The neighbour has priority 0 on a broadcast network", explanation: "Incorrect. On broadcast networks a priority-0 neighbour would show FULL/DROTHER or 2WAY/DROTHER."}
+      - {id: D, text: "The neighbour has priority 0 on a broadcast network, so its DR/BDR role is shown as a dash", explanation: "Incorrect. On broadcast networks a priority-0 neighbour would show FULL/DROTHER or 2WAY/DROTHER."}
     answer: [C]
     explanation: Point-to-point neighbours also show a priority of 0 in this output, because priority is irrelevant.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -123,7 +123,7 @@ questions:
       - {id: A, text: "It uses the point-to-point network type, so no DR/BDR election occurs", explanation: "Correct. 'Network Type POINT_TO_POINT' and 'State POINT_TO_POINT' confirm it."}
       - {id: B, text: "R1 is the DR on this link", explanation: "Incorrect. There is no DR on a point-to-point network."}
       - {id: C, text: "The interface is passive", explanation: "Incorrect. No passive indication is shown and it has one adjacent neighbour."}
-      - {id: D, text: "Its hello timer is 30 seconds", explanation: "Incorrect. Hello is 10."}
+      - {id: D, text: "Its hello timer is 30 seconds, the default for the point-to-point network type", explanation: "Incorrect. Hello is 10 seconds, which is the default for point-to-point as well as broadcast networks."}
     answer: [A]
     explanation: Compare with broadcast interfaces, which show 'State DR', 'State BDR' or 'State DROTHER' and list the DR and BDR.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -161,7 +161,7 @@ questions:
     question: A campus uses many routed /30 Ethernet links between distribution and core switches. Each adjacency takes about 40 seconds to form after a link comes up. What change reduces this delay?
     choices:
       - {id: A, text: "Increase the hello interval to 60 seconds", explanation: "Incorrect. Longer timers slow convergence."}
-      - {id: B, text: "Set OSPF priority to 255 on the core", explanation: "Incorrect. An election still occurs, and a new segment still waits before electing a DR."}
+      - {id: B, text: "Set the OSPF priority to 255 on the core switch so it wins the DR election at once", explanation: "Incorrect. An election still occurs, and a new segment still waits before electing a DR."}
       - {id: C, text: "Use a different OSPF process ID per link", explanation: "Incorrect. Process ID does not influence timing."}
       - {id: D, text: "Configure 'ip ospf network point-to-point' on both ends of each link", explanation: "Correct. Point-to-point skips the DR wait timer, so adjacencies form within seconds."}
     answer: [D]
@@ -224,7 +224,7 @@ questions:
       Neighbor ID     Pri   State           Dead Time   Address         Interface
       2.2.2.2           0   FULL/  -        00:00:39    10.0.0.1        GigabitEthernet0/0
     choices:
-      - {id: A, text: "The adjacency failed because the priority is 0", explanation: "Incorrect. Priority is shown as 0 on point-to-point links."}
+      - {id: A, text: "The adjacency failed because the neighbour's priority is 0, which blocks adjacency formation", explanation: "Incorrect. Priority is shown as 0 on point-to-point links."}
       - {id: B, text: "The adjacency is full and no DR/BDR exists on the link, which is expected", explanation: "Correct. FULL/  - on Gi0/0 confirms a complete point-to-point adjacency."}
       - {id: C, text: "/31 links cannot run OSPF", explanation: "Incorrect. OSPF works over /31 links, especially with point-to-point network type."}
       - {id: D, text: "R2 is the BDR", explanation: "Incorrect. There is no BDR on point-to-point networks."}
@@ -265,8 +265,8 @@ questions:
     question: Why does OSPF not generate a network LSA (Type 2) for a point-to-point link?
     choices:
       - {id: A, text: "Because point-to-point links use Type 5 LSAs instead", explanation: "Incorrect. Type 5 LSAs describe external routes."}
-      - {id: B, text: "Because point-to-point links are not advertised at all", explanation: "Incorrect. The link and its subnet are described in the router LSAs."}
-      - {id: C, text: "Type 2 LSAs are originated by a DR to describe a multi-access transit network; a point-to-point link has no DR", explanation: "Correct. Each router simply lists the link and neighbour in its own router LSA (Type 1)."}
+      - {id: B, text: "Because point-to-point links are not advertised at all, since no hosts can be attached to such a link", explanation: "Incorrect. The link and its subnet are described in the router LSAs."}
+      - {id: C, text: "A DR originates the Type 2 LSA for a multi-access network, and a point-to-point link has no DR", explanation: "Correct. Each router simply lists the link and neighbour in its own router LSA (Type 1)."}
       - {id: D, text: "Because Type 2 LSAs are only used in area 0", explanation: "Incorrect. Type 2 LSAs exist in any area with multi-access networks."}
     answer: [C]
     explanation: Fewer LSAs and no DR election make point-to-point networks simpler for SPF.
@@ -295,8 +295,8 @@ questions:
     choices:
       - {id: A, text: "R1 becomes the DR for the segment", explanation: "Incorrect. Point-to-point interfaces do not participate in DR election."}
       - {id: B, text: "All four routers form FULL adjacencies normally", explanation: "Incorrect. The broadcast routers expect a DR and the network types are inconsistent."}
-      - {id: C, text: "Nothing changes because the network type is ignored on Ethernet", explanation: "Incorrect. The network type is applied."}
-      - {id: D, text: "R1 can only form a working adjacency with one router on the segment; the design is invalid for a multi-access LAN", explanation: "Correct. Point-to-point assumes a single neighbour."}
+      - {id: C, text: "Nothing changes, because IOS ignores the network type command on Ethernet interfaces that connect to a switch", explanation: "Incorrect. The network type is applied."}
+      - {id: D, text: "R1 can form a working adjacency with only one router there; point-to-point is invalid for a multi-access LAN", explanation: "Correct. Point-to-point assumes a single neighbour."}
     answer: [D]
     explanation: Use point-to-point only where exactly two routers share the link; keep broadcast on shared LAN segments.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]

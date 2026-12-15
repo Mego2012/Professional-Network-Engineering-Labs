@@ -6,8 +6,8 @@ questions:
     type: single
     question: "What is the primary purpose of a WAN?"
     choices:
-      - {id: A, text: "To connect sites that are geographically separated, such as branches and headquarters", explanation: "Correct. WANs span large distances, usually using service provider infrastructure."}
-      - {id: B, text: "To connect devices within a single floor", explanation: "Incorrect. That is a LAN."}
+      - {id: A, text: "To connect geographically separated sites, such as branches and headquarters", explanation: "Correct. WANs span large distances to link sites, usually over provider services."}
+      - {id: B, text: "To connect devices on a single floor or within one building's switched network", explanation: "Incorrect. That is the role of a LAN."}
       - {id: C, text: "To power endpoints over Ethernet", explanation: "Incorrect. That is PoE."}
       - {id: D, text: "To provide wireless access within a building", explanation: "Incorrect. That is a WLAN."}
     answer: [A]
@@ -130,8 +130,8 @@ questions:
     type: troubleshooting
     question: "In a hub-and-spoke WAN, branches can reach headquarters servers but cannot reach each other. Each branch router has only a route to the headquarters subnet. What is the most likely fix?"
     choices:
-      - {id: A, text: "Give branches routes to the other branch subnets (or a default/summary route) via the hub, and ensure the hub routes between spokes", explanation: "Correct. Spoke-to-spoke traffic must be routed through the hub, so spokes need routes covering the other spokes."}
-      - {id: B, text: "Install a direct circuit between every pair of branches", explanation: "Incorrect. That changes the topology to full mesh rather than fixing routing."}
+      - {id: A, text: "Give branches routes to the other branch subnets (or a default route) via the hub, which routes between spokes", explanation: "Correct. Spoke-to-spoke traffic in hub-and-spoke flows through the hub, so spokes need routes pointing there and the hub must forward between them."}
+      - {id: B, text: "Install a direct circuit between every pair of branches, turning the WAN into a full mesh that bypasses the hub", explanation: "Incorrect. That is costly and unnecessary; the problem is missing routes, which the hub can solve."}
       - {id: C, text: "Configure the branches in one VLAN", explanation: "Incorrect. VLANs do not span routed WAN links this way."}
       - {id: D, text: "Disable routing on the hub", explanation: "Incorrect. The hub must route between spokes."}
     answer: [A]
@@ -172,10 +172,10 @@ questions:
     type: single
     question: "Which statement correctly contrasts a partial mesh WAN with a full mesh WAN?"
     choices:
-      - {id: A, text: "A partial mesh connects only some site pairs directly, balancing cost and redundancy; a full mesh connects every site to every other site", explanation: "Correct. Partial mesh adds direct links only where traffic or resilience justifies them."}
+      - {id: A, text: "A partial mesh links only some site pairs directly; a full mesh links every site to every other site", explanation: "Correct. Partial mesh balances cost and redundancy by connecting only the important site pairs."}
       - {id: B, text: "A partial mesh has no redundancy at all", explanation: "Incorrect. Important sites typically have multiple paths."}
       - {id: C, text: "A full mesh always uses fewer links than a partial mesh", explanation: "Incorrect. A full mesh uses the maximum number of links."}
-      - {id: D, text: "A partial mesh requires all traffic to go through one hub", explanation: "Incorrect. That is hub-and-spoke."}
+      - {id: D, text: "A partial mesh forces all traffic through a single hub site, while a full mesh spreads it across every link", explanation: "Incorrect. That describes hub-and-spoke; a partial mesh has direct links between some sites."}
     answer: [A]
     explanation: "Designers often build a partial mesh: core sites interconnected directly, smaller sites dual-homed to regional hubs. This avoids the n(n-1)/2 cost of a full mesh while keeping critical paths redundant."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -220,10 +220,10 @@ questions:
       BR1# show ip route 198.51.100.1
       % Network not in table
     choices:
-      - {id: A, text: "The tunnel destination 198.51.100.1 is not reachable because BR1 has no route (such as a default route) toward it", explanation: "Correct. A GRE tunnel interface stays line-protocol down when its destination is not routable."}
+      - {id: A, text: "BR1 has no route (such as a default route) toward the tunnel destination 198.51.100.1", explanation: "Correct. A GRE tunnel interface stays line-protocol down when the router has no route to the tunnel destination, as 'Network not in table' shows."}
       - {id: B, text: "The tunnel interface lacks an IP address", explanation: "Incorrect. Tunnel0 has 172.31.0.2."}
       - {id: C, text: "The LAN interface is down", explanation: "Incorrect. Gi0/0/1 is up/up."}
-      - {id: D, text: "The Internet interface has no address", explanation: "Incorrect. Gi0/0/0 has a DHCP-assigned address."}
+      - {id: D, text: "The Internet interface has no static address, and a DHCP-assigned address cannot source a tunnel", explanation: "Incorrect. Gi0/0/0 has a DHCP-assigned address, and a DHCP-learned address can source a GRE tunnel."}
     answer: [A]
     explanation: "A GRE tunnel's line protocol depends on reachability of the tunnel destination. With no route to the headquarters public address (198.51.100.1), Tunnel0 stays down. A default route toward the ISP (often installed from DHCP or configured statically) fixes it."
     references: ["https://www.rfc-editor.org/rfc/rfc2784", "https://www.rfc-editor.org/rfc/rfc4301"]

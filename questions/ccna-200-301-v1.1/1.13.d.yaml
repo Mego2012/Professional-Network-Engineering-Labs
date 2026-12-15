@@ -9,7 +9,7 @@ questions:
       - {id: A, text: "show mac address-table", explanation: "Correct. It lists VLAN, MAC address, entry type and port."}
       - {id: B, text: "show arp", explanation: "Incorrect. This shows IP-to-MAC mappings, not the switching table."}
       - {id: C, text: "show ip route", explanation: "Incorrect. This shows the Layer 3 routing table."}
-      - {id: D, text: "show cdp neighbors", explanation: "Incorrect. This lists directly connected Cisco devices."}
+      - {id: D, text: "show cdp neighbors detail", explanation: "Incorrect. This lists directly connected Cisco devices and their details, not the switching table."}
     answer: [A]
     explanation: "Filters such as 'dynamic', 'address <mac>', 'interface <id>' and 'vlan <id>' narrow the output."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -48,7 +48,7 @@ questions:
     choices:
       - {id: A, text: "The entry for 0011.2233.6677 was configured manually and will not age out.", explanation: "Correct. STATIC entries on a port are configured with 'mac address-table static' and do not age."}
       - {id: B, text: "0011.2233.4455 is in VLAN 20.", explanation: "Incorrect. It is listed in VLAN 10."}
-      - {id: C, text: "The CPU entry is a host connected to the switch's console port.", explanation: "Incorrect. CPU entries are system addresses the switch processes itself, such as the address used by CDP/VTP/DTP frames."}
+      - {id: C, text: "The CPU entry represents a management host attached through the switch's console port", explanation: "Incorrect. CPU entries are system addresses the switch processes itself, such as the address used by CDP/VTP/DTP frames."}
       - {id: D, text: "Gi1/0/48 cannot have two MAC addresses.", explanation: "Incorrect. A port can have many MAC addresses, for example an uplink to another switch."}
     answer: [A]
     explanation: "Read each row as VLAN + MAC -> port. Multiple MACs on Gi1/0/48 suggest it connects to another switch, an AP or a virtualization host."
@@ -61,7 +61,7 @@ questions:
     question: "An engineer wants to find which port a device with MAC address 0011.2233.4455 is connected to. Which command is most direct?"
     choices:
       - {id: A, text: "show mac address-table address 0011.2233.4455", explanation: "Correct. It shows the VLAN and port for that MAC only."}
-      - {id: B, text: "show interfaces status", explanation: "Incorrect. It lists port status but not MAC addresses."}
+      - {id: B, text: "show interfaces status | include 0011.2233.4455", explanation: "Incorrect. 'show interfaces status' lists port status, VLAN and speed, not MAC addresses, so the filter matches nothing."}
       - {id: C, text: "show vlan brief", explanation: "Incorrect. It lists VLANs and their ports, not MAC addresses."}
       - {id: D, text: "show mac address-table count", explanation: "Incorrect. It shows how many entries exist, not where a MAC is."}
     answer: [A]
@@ -74,8 +74,8 @@ questions:
     type: scenario
     question: "On access switch SW2, 'show mac address-table address 0011.2233.4455' returns Gi1/0/48, which is the trunk to distribution switch DSW1. What does this tell the engineer?"
     choices:
-      - {id: A, text: "The device is not directly connected to SW2; it is reachable via DSW1, so the search must continue there.", explanation: "Correct. A MAC learned on an uplink is located somewhere beyond that uplink."}
-      - {id: B, text: "The device is connected directly to Gi1/0/48 on SW2.", explanation: "Incorrect. Gi1/0/48 is a trunk to another switch, not a host port."}
+      - {id: A, text: "The device is not directly on SW2; it is reachable via DSW1, so the search continues there.", explanation: "Correct. A MAC learned on an uplink is located somewhere beyond that uplink."}
+      - {id: B, text: "The device is directly connected to Gi1/0/48 on SW2, which also carries the trunk to DSW1.", explanation: "Incorrect. Gi1/0/48 is a trunk to another switch, not a host port."}
       - {id: C, text: "The device is the switch DSW1 itself.", explanation: "Incorrect. Many MACs can be learned on an uplink; it does not mean the MAC belongs to DSW1."}
       - {id: D, text: "The MAC table is corrupted.", explanation: "Incorrect. Learning hosts on uplinks is normal."}
     answer: [A]
@@ -111,10 +111,10 @@ questions:
         10    0011.2233.0a04    DYNAMIC     Gi1/0/5
       Total Mac Addresses for this criterion: 4
     choices:
-      - {id: A, text: "Another switch or hub (for example a small unmanaged switch) with several hosts behind it", explanation: "Correct. Several source MACs on one access port mean multiple devices are reachable through it."}
+      - {id: A, text: "Another switch or hub, such as a small unmanaged switch, with several hosts behind it", explanation: "Correct. Several source MACs on one access port mean multiple devices are reachable through it."}
       - {id: B, text: "A single PC with one NIC", explanation: "Incorrect. A single NIC normally sources frames from one MAC address."}
       - {id: C, text: "Nothing; the port is down", explanation: "Incorrect. Dynamic entries on a port are flushed when it goes down, so the port is up."}
-      - {id: D, text: "A router interface in VLAN 20", explanation: "Incorrect. The entries are in VLAN 10, and a single router interface would normally show one MAC."}
+      - {id: D, text: "A router interface in VLAN 20 that sources frames from a separate MAC for each subinterface", explanation: "Incorrect. The entries are in VLAN 10, and a single router interface would normally show one MAC."}
     answer: [A]
     explanation: "An unexpected number of MACs on an access port can indicate an unauthorised switch. Port security can limit the number of MACs allowed."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -127,7 +127,7 @@ questions:
     choices:
       - {id: A, text: "clear mac address-table dynamic interface GigabitEthernet1/0/5", explanation: "Correct. It clears dynamic entries on that interface only."}
       - {id: B, text: "clear mac address-table dynamic", explanation: "Incorrect. This clears dynamic entries on all interfaces."}
-      - {id: C, text: "shutdown (on GigabitEthernet1/0/5)", explanation: "Incorrect. Shutting the port flushes its entries but also takes the port out of service."}
+      - {id: C, text: "shutdown followed by no shutdown on interface GigabitEthernet1/0/5", explanation: "Incorrect. Bouncing the port does flush its entries, but it also interrupts the attached devices; it is not the command that clears entries."}
       - {id: D, text: "no mac address-table static interface GigabitEthernet1/0/5", explanation: "Incorrect. This syntax does not clear dynamic entries."}
     answer: [A]
     explanation: "Targeted clearing is useful after moving a device or during troubleshooting, without disturbing the rest of the table."
@@ -156,7 +156,7 @@ questions:
       - {id: A, text: "48 bits; the first 24 bits are the OUI identifying the manufacturer", explanation: "Correct. The OUI is assigned by the IEEE to the vendor; the vendor assigns the remaining 24 bits."}
       - {id: B, text: "32 bits; the first 24 bits are the network ID", explanation: "Incorrect. 32 bits is an IPv4 address length."}
       - {id: C, text: "64 bits; the first 24 bits are the VLAN ID", explanation: "Incorrect. Ethernet MAC addresses are 48 bits, and VLAN IDs are 12 bits in the 802.1Q tag."}
-      - {id: D, text: "48 bits; the first 24 bits are the switch port number", explanation: "Incorrect. Port numbers are not part of the MAC address."}
+      - {id: D, text: "48 bits; the first 24 bits encode the switch port and VLAN of the host", explanation: "Incorrect. Port numbers and VLANs are not part of the MAC address."}
     answer: [A]
     explanation: "Cisco displays MAC addresses as three groups of four hex digits (0011.2233.4455); the OUI here is 00:11:22."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -179,8 +179,8 @@ questions:
     type: troubleshooting
     question: "A PC on Gi1/0/8 cannot communicate. 'show mac address-table interface Gi1/0/8' shows no entries, although the port is up/up. Which is a likely explanation?"
     choices:
-      - {id: A, text: "The PC has not sent any frames recently (for example its NIC is disabled in the OS or it has no IP configuration), so nothing was learned.", explanation: "Correct. Entries appear only after the switch receives frames from the host."}
-      - {id: B, text: "The MAC table only contains static entries for access ports.", explanation: "Incorrect. Access ports normally learn dynamic entries."}
+      - {id: A, text: "The PC has not sent any frames recently (for example its NIC is disabled in the OS), so nothing was learned.", explanation: "Correct. Entries appear only after the switch receives frames from the host."}
+      - {id: B, text: "The MAC table holds only static entries for access ports, so a PC appears only after it is configured manually.", explanation: "Incorrect. Access ports normally learn dynamic entries."}
       - {id: C, text: "The switch learns MAC addresses only on trunk ports.", explanation: "Incorrect. Access ports learn MAC addresses too."}
       - {id: D, text: "The PC's MAC address is in another column of the output.", explanation: "Incorrect. Each entry is a row with VLAN, MAC, type and port."}
     answer: [A]
@@ -196,7 +196,7 @@ questions:
       - {id: A, text: "The new MAC cannot be learned, so frames destined to it are flooded as unknown unicast.", explanation: "Correct. Without free space the switch cannot store new entries."}
       - {id: B, text: "The switch reloads to clear the table.", explanation: "Incorrect. A full table does not cause a reload."}
       - {id: C, text: "The switch deletes all static entries.", explanation: "Incorrect. Static entries are never removed automatically."}
-      - {id: D, text: "The frame is converted into a broadcast.", explanation: "Incorrect. The frame itself is unchanged; only flooding behaviour changes for unknown destinations."}
+      - {id: D, text: "The frame is converted into a broadcast so that every host can learn the new source address.", explanation: "Incorrect. The frame itself is unchanged; only flooding behaviour changes for unknown destinations."}
     answer: [A]
     explanation: "This is the basis of MAC flooding attacks; limiting MACs per port with port security prevents the table from being exhausted."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -222,7 +222,7 @@ questions:
       - {id: A, text: "show mac address-table vlan 30", explanation: "Correct. The vlan keyword filters the table."}
       - {id: B, text: "show vlan id 30", explanation: "Incorrect. It shows VLAN 30's name, status and ports, not MAC entries."}
       - {id: C, text: "show interfaces vlan 30", explanation: "Incorrect. It shows the SVI for VLAN 30, if one exists."}
-      - {id: D, text: "show mac address-table count", explanation: "Incorrect. It summarises how many entries exist rather than listing the VLAN 30 entries."}
+      - {id: D, text: "show mac address-table count vlan 30", explanation: "Incorrect. It shows how many entries VLAN 30 has, not the entries themselves."}
     answer: [A]
     explanation: "Filtering by VLAN is useful on busy switches where the full table may contain thousands of entries."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -249,7 +249,7 @@ questions:
     choices:
       - {id: A, text: "Gi1/0/2 is configured as an access port in VLAN 20 instead of VLAN 10.", explanation: "Correct. The switch places the host's frames in the port's access VLAN, so it is learned in VLAN 20 and is unreachable from VLAN 10 at Layer 2."}
       - {id: B, text: "The host's MAC address is invalid.", explanation: "Incorrect. The MAC is learned normally, just in the wrong VLAN."}
-      - {id: C, text: "The MAC table is full.", explanation: "Incorrect. The entry exists, so the table accepted it."}
+      - {id: C, text: "The MAC table is full, so the switch stored the new entry in the next VLAN with free space.", explanation: "Incorrect. The entry exists, so the table accepted it; a switch does not move entries into another VLAN."}
       - {id: D, text: "The aging time is too short.", explanation: "Incorrect. Aging does not change the VLAN of an entry."}
     answer: [A]
     explanation: "The VLAN column of the MAC table reveals which VLAN a host is really in. Fix with 'switchport access vlan 10' on Gi1/0/2."
@@ -261,9 +261,9 @@ questions:
     type: single
     question: "In 'show mac address-table' output, what does the Type value DYNAMIC indicate?"
     choices:
-      - {id: A, text: "The entry was learned automatically from a received frame's source address and is subject to aging.", explanation: "Correct. Dynamic entries come from learning."}
+      - {id: A, text: "The entry was learned from a received frame's source address and is subject to aging.", explanation: "Correct. Dynamic entries come from learning."}
       - {id: B, text: "The entry was configured manually.", explanation: "Incorrect. Manual entries are STATIC."}
-      - {id: C, text: "The entry belongs to the switch CPU.", explanation: "Incorrect. CPU entries are shown as STATIC with the CPU port."}
+      - {id: C, text: "The entry belongs to the switch CPU and is refreshed by the control-plane protocols it runs.", explanation: "Incorrect. CPU entries are shown as STATIC with the CPU port."}
       - {id: D, text: "The entry was learned via DHCP.", explanation: "Incorrect. DHCP assigns IP addresses and does not populate the MAC table."}
     answer: [A]
     explanation: "Most entries in a normal switch are DYNAMIC; STATIC entries come from configuration, port security sticky learning saved to config, or system addresses."
@@ -275,8 +275,8 @@ questions:
     type: scenario
     question: "A virtualization host on Gi1/0/10 (a trunk) runs 15 VMs in VLANs 10 and 20. What should the engineer expect to see in 'show mac address-table interface Gi1/0/10'?"
     choices:
-      - {id: A, text: "Multiple dynamic entries on Gi1/0/10, one per active VM MAC in its VLAN, plus any host NIC addresses", explanation: "Correct. Each VM vNIC has its own MAC learned in the VLAN it uses."}
-      - {id: B, text: "Exactly one entry, the physical NIC's MAC", explanation: "Incorrect. VMs send frames with their own virtual MAC addresses."}
+      - {id: A, text: "Multiple dynamic entries on Gi1/0/10, one per active VM MAC in its VLAN, plus the host NICs", explanation: "Correct. Each VM vNIC has its own MAC learned in the VLAN it uses."}
+      - {id: B, text: "Exactly one entry, the host's physical NIC MAC, because VM traffic is bridged behind that address", explanation: "Incorrect. VMs send frames with their own virtual MAC addresses, so each is learned separately."}
       - {id: C, text: "No entries, because trunks do not learn MACs", explanation: "Incorrect. Trunks learn MACs per VLAN."}
       - {id: D, text: "Entries only in the native VLAN", explanation: "Incorrect. Tagged frames are learned in their tagged VLANs."}
     answer: [A]
@@ -289,8 +289,8 @@ questions:
     type: single
     question: "What is the main purpose of the MAC address table in a switch?"
     choices:
-      - {id: A, text: "To forward unicast frames out only the port where the destination is located, instead of flooding them", explanation: "Correct. The table enables efficient, targeted forwarding."}
-      - {id: B, text: "To store routes to remote networks", explanation: "Incorrect. That is a routing table."}
+      - {id: A, text: "To forward unicast frames out only the destination's port instead of flooding them", explanation: "Correct. The table enables efficient, targeted forwarding."}
+      - {id: B, text: "To store routes to remote networks so the switch can pick the best next hop for frames", explanation: "Incorrect. That is a routing table."}
       - {id: C, text: "To resolve hostnames to IP addresses", explanation: "Incorrect. That is DNS."}
       - {id: D, text: "To assign IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
     answer: [A]

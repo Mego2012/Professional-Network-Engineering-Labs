@@ -71,7 +71,7 @@ questions:
        ~203.0.113.5     .INIT.          16      -     64     0  0.000   0.000 15937.
        * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
     choices:
-      - {id: A, text: "R2 is unsynchronized because one configured server is unreachable.", explanation: "Incorrect. One unreachable server does not prevent synchronization to another."}
+      - {id: A, text: "R2 is unsynchronized because one of its configured servers is unreachable and shows stratum 16.", explanation: "Incorrect. One unreachable server does not prevent synchronization to another."}
       - {id: B, text: "R2 is synchronized to 198.51.100.10 at stratum 3.", explanation: "Incorrect. The '+' marks 198.51.100.10 only as a candidate."}
       - {id: C, text: "R2 is synchronized to 203.0.113.5.", explanation: "Incorrect. That server shows stratum 16, reach 0 and .INIT., so it has never been reached."}
       - {id: D, text: "R2 is synchronized to 192.0.2.123, a stratum 1 server, so R2 operates at stratum 2.", explanation: "Correct. The asterisk marks the system peer; a client is one stratum above its source."}
@@ -145,8 +145,8 @@ questions:
       reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
       clock offset is 0.0000 msec, root delay is 0.00 msec
     choices:
-      - {id: A, text: "The router has not yet synchronized; it must exchange several successful polls before it selects the server.", explanation: "Correct. Synchronization is not instant, and stratum 16 shows no reference yet."}
-      - {id: B, text: "The router is acting as a stratum 1 reference.", explanation: "Incorrect. Stratum 16 means unsynchronized."}
+      - {id: A, text: "The router is not synchronized yet; it needs several successful polls before it selects the server.", explanation: "Correct. Synchronization is not instant, and stratum 16 shows no reference yet."}
+      - {id: B, text: "The router is acting as a stratum 1 reference, because it has not yet heard from any upstream server.", explanation: "Incorrect. Stratum 16 means unsynchronized, not a reference clock."}
       - {id: C, text: "NTP must be enabled with 'ntp enable' first.", explanation: "Incorrect. There is no such global command; configuring a server enables NTP."}
       - {id: D, text: "The server has a stratum of 16.", explanation: "Incorrect. The output describes the local router, not the server."}
     answer: [A]
@@ -238,7 +238,7 @@ questions:
       - {id: A, text: "It forces R1 to use TCP instead of UDP.", explanation: "Incorrect. NTP always uses UDP 123."}
       - {id: B, text: "It creates a symmetric association in which either router can synchronize the other.", explanation: "Correct. Peer mode is symmetric active."}
       - {id: C, text: "It makes R1 a stratum 1 server.", explanation: "Incorrect. Stratum comes from the source the router is synchronized to."}
-      - {id: D, text: "It is identical to 'ntp server'.", explanation: "Incorrect. 'ntp server' creates a client association; R1 can only learn time from the server."}
+      - {id: D, text: "It is identical to 'ntp server', except that the association is listed under a different keyword.", explanation: "Incorrect. 'ntp server' creates a client association; R1 can only learn time from the server."}
     answer: [B]
     explanation: "Client/server mode is one-directional. Symmetric (peer) mode is used between devices at a similar level, for example two core routers, so that each can act as a backup source for the other."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5905"]

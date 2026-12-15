@@ -6,10 +6,10 @@ questions:
     type: single
     question: What makes a static route a 'floating' static route?
     choices:
-      - {id: A, text: "It has a metric higher than the primary route", explanation: "Incorrect. Static routes are compared by AD."}
+      - {id: A, text: "It has a metric higher than the primary route, so the router installs it only after the primary is lost", explanation: "Incorrect. Static routes have a metric of 0; floating behaviour comes from a higher AD, not a higher metric."}
       - {id: B, text: "It points to a Null0 interface", explanation: "Incorrect. That is a discard route."}
       - {id: C, text: "It is learned dynamically", explanation: "Incorrect. Floating routes are static."}
-      - {id: D, text: "It is configured with an administrative distance higher than the primary route's AD, so it is installed only when the primary disappears", explanation: "Correct. It 'floats' above the primary in the RIB selection."}
+      - {id: D, text: "Its AD is higher than the primary route's, so it is installed only when the primary disappears", explanation: "Correct. It 'floats' above the primary in the RIB selection."}
     answer: [D]
     explanation: Floating static routes provide simple backup paths, for example for a secondary WAN link.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -68,7 +68,7 @@ questions:
     choices:
       - {id: A, text: "The route is a default route", explanation: "Incorrect. The prefix is 10.30.0.0/16."}
       - {id: B, text: "The floating static route with AD 120 is now installed", explanation: "Correct. S [120/0] shows the static route has taken over."}
-      - {id: C, text: "OSPF is still providing the route with metric 120", explanation: "Incorrect. The code is S, not O."}
+      - {id: C, text: "OSPF is still providing the route, now with a metric of 120 after the failure", explanation: "Incorrect. The code is S, not O."}
       - {id: D, text: "The route was learned from RIP", explanation: "Incorrect. RIP uses code R, although its AD is also 120."}
     answer: [B]
     explanation: When OSPF reconverges and supplies 10.30.0.0/16 again, AD 110 beats 120 and the static route is withdrawn automatically.
@@ -80,10 +80,10 @@ questions:
     type: troubleshooting
     question: R1 has a primary default 'ip route 0.0.0.0 0.0.0.0 203.0.113.1' and backup 'ip route 0.0.0.0 0.0.0.0 198.51.100.1 10'. The ISP's router at 203.0.113.1 fails, but R1's Gi0/0 to the ISP switch stays up. Internet access is lost. Why does the backup not take over?
     choices:
-      - {id: A, text: "The primary static route stays installed because its next hop is still on an up/up connected subnet; static routes do not detect a dead next hop", explanation: "Correct. A floating static only takes over when the primary is withdrawn."}
-      - {id: B, text: "The backup requires the 'permanent' keyword", explanation: "Incorrect. 'permanent' would keep a route installed, the opposite of what is needed."}
+      - {id: A, text: "The primary stays installed because its next hop's subnet is still up; static routes do not detect a dead next hop", explanation: "Correct. A floating static only takes over when the primary is withdrawn."}
+      - {id: B, text: "The backup route needs the 'permanent' keyword before it can take over from a primary default route that has failed", explanation: "Incorrect. 'permanent' would keep a route installed, the opposite of what is needed."}
       - {id: C, text: "AD 10 is too high for a backup route", explanation: "Incorrect. AD 10 is a valid floating value."}
-      - {id: D, text: "Two default routes cannot be configured", explanation: "Incorrect. Multiple default routes are allowed."}
+      - {id: D, text: "Two default routes cannot be configured at the same time, so IOS silently discarded the backup route", explanation: "Incorrect. Multiple default routes are allowed."}
     answer: [A]
     explanation: Floating statics react to interface or next-hop route loss, not to a silent next-hop failure. IP SLA with object tracking (or a dynamic protocol) is needed to detect that.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -109,10 +109,10 @@ questions:
     type: scenario
     question: A branch has a primary MPLS link (OSPF-learned routes to HQ) and a backup Internet VPN tunnel. The engineer adds 'ip route 10.0.0.0 255.0.0.0 Tunnel0 200'. OSPF advertises many /24 routes from HQ inside 10.0.0.0/8. When does the static route forward traffic?
     choices:
-      - {id: A, text: "Only after the MPLS link fails, because of AD 200", explanation: "Incorrect. AD only compares identical prefixes; no OSPF 10.0.0.0/8 exists."}
-      - {id: B, text: "Immediately for any 10.x destination not covered by an OSPF /24, and for all 10.x traffic once OSPF routes disappear", explanation: "Correct. The /8 does not compete with the /24s on AD; it is installed now because no other 10.0.0.0/8 route exists."}
+      - {id: A, text: "Only after the MPLS link fails, because AD 200 keeps the /8 out of the routing table while OSPF routes exist", explanation: "Incorrect. AD only compares identical prefixes; no OSPF 10.0.0.0/8 exists."}
+      - {id: B, text: "Now for any 10.x destination without an OSPF /24, and for all 10.x traffic once OSPF routes disappear", explanation: "Correct. The /8 does not compete with the /24s on AD; it is installed now because no other 10.0.0.0/8 route exists."}
       - {id: C, text: "Never, because OSPF routes are more trusted", explanation: "Incorrect. The prefix lengths differ."}
-      - {id: D, text: "Always for all 10.x traffic, overriding OSPF", explanation: "Incorrect. OSPF /24s remain longer matches."}
+      - {id: D, text: "Always for all 10.x traffic, because a static route with any AD overrides OSPF-learned /24 routes", explanation: "Incorrect. OSPF /24s remain longer matches."}
     answer: [B]
     explanation: A floating route only floats behind an identical prefix. Design floating routes to match exactly the prefixes they back up, or accept the longest-match behaviour.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -132,9 +132,9 @@ questions:
       S*    0.0.0.0/0 [1/0] via 203.0.113.1
     choices:
       - {id: A, text: "198.51.100.1 is preferred because its AD is higher", explanation: "Incorrect. Lower AD is preferred."}
-      - {id: B, text: "The backup is not configured correctly because it is missing from the routing table", explanation: "Incorrect. It is supposed to be absent while the primary is active."}
+      - {id: B, text: "The backup is misconfigured, because every valid static route in the configuration should appear in the routing table", explanation: "Incorrect. It is supposed to be absent while the primary is active."}
       - {id: C, text: "Traffic is load-balanced across both ISPs", explanation: "Incorrect. Only one default appears in the RIB."}
-      - {id: D, text: "Default traffic currently uses 203.0.113.1; if that route is withdrawn, the route via 198.51.100.1 is installed", explanation: "Correct. The AD 1 route is installed; the AD 50 route floats."}
+      - {id: D, text: "Default traffic uses 203.0.113.1; if that route is withdrawn, the route via 198.51.100.1 is installed", explanation: "Correct. The AD 1 route is installed; the AD 50 route floats."}
     answer: [D]
     explanation: Compare running configuration with the routing table to understand floating routes.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -230,8 +230,8 @@ questions:
     choices:
       - {id: A, text: "Because CEF cannot load balance otherwise", explanation: "Incorrect. Load balancing is not the goal of a floating route."}
       - {id: B, text: "Because the metric must match", explanation: "Incorrect. Static metrics are always 0."}
-      - {id: C, text: "AD is compared only between routes for identical prefixes; a different prefix length would be installed independently", explanation: "Correct. A different length makes it a separate route, not a backup."}
-      - {id: D, text: "Because IOS rejects floating routes with different masks", explanation: "Incorrect. IOS accepts any valid route."}
+      - {id: C, text: "AD is compared only between identical prefixes; a different length is installed independently", explanation: "Correct. A different length makes it a separate route, not a backup."}
+      - {id: D, text: "Because IOS rejects a floating route whose mask differs from the mask of the route it is meant to back up", explanation: "Incorrect. IOS accepts any valid route."}
     answer: [C]
     explanation: If the backup is less specific, it stays installed and only matches what the primary does not; if it is more specific, it overrides the primary.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
@@ -293,8 +293,8 @@ questions:
     choices:
       - {id: A, text: "AD 200 is too high to ever be installed", explanation: "Incorrect. Any AD below 255 can be installed when it is the best available."}
       - {id: B, text: "Floating routes can only use next-hop addresses, not interfaces", explanation: "Incorrect. Fully specified floating routes are valid."}
-      - {id: C, text: "The primary route must be deleted from the configuration first", explanation: "Incorrect. Withdrawal of the primary from the RIB is enough."}
-      - {id: D, text: "A static route whose exit interface is down cannot be installed, even when it is the only remaining source", explanation: "Correct. The floating route needs a usable exit interface and next hop."}
+      - {id: C, text: "The primary route must be deleted from the configuration first, because IOS keeps a failed primary in the RIB", explanation: "Incorrect. Withdrawal of the primary from the RIB is enough; IOS does not keep a failed route installed."}
+      - {id: D, text: "A static route whose exit interface is down cannot be installed, even as the only remaining source", explanation: "Correct. The floating route needs a usable exit interface and next hop."}
     answer: [D]
     explanation: Test backup paths regularly. Enable the backup interface with 'no shutdown' so the floating route is ready when the primary fails.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]

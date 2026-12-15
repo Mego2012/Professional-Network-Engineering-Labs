@@ -8,7 +8,7 @@ questions:
     choices:
       - {id: A, text: "The VLAN used for management only", explanation: "Incorrect. Management VLAN is a separate concept."}
       - {id: B, text: "The VLAN used for voice traffic", explanation: "Incorrect. Voice VLANs are on access ports."}
-      - {id: C, text: "The VLAN with the lowest ID on the switch", explanation: "Incorrect. It is VLAN 1 by default but can be any VLAN."}
+      - {id: C, text: "The VLAN with the lowest ID that is allowed on both ends of the trunk", explanation: "Incorrect. It is VLAN 1 by default but can be set to any VLAN; it is not chosen by ID."}
       - {id: D, text: "The VLAN whose frames are sent untagged across the trunk", explanation: "Correct. Untagged frames received on a trunk are placed into the native VLAN."}
     answer: [D]
     explanation: Default native VLAN is 1. It must match on both ends of the trunk.
@@ -37,9 +37,9 @@ questions:
     exhibit: |
       %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/1 (1), with SW2 GigabitEthernet1/0/1 (99).
     choices:
-      - {id: A, text: "The link has a duplex mismatch", explanation: "Incorrect. Duplex mismatches have their own CDP message."}
+      - {id: A, text: "The two ends of the link have a duplex mismatch detected through CDP", explanation: "Incorrect. Duplex mismatches have their own CDP message."}
       - {id: B, text: "The trunk encapsulation differs", explanation: "Incorrect. The message refers to native VLAN."}
-      - {id: C, text: "The native VLAN differs on the two ends of the trunk (1 on SW1, 99 on SW2)", explanation: "Correct. CDP detects native VLAN mismatches."}
+      - {id: C, text: "The native VLAN differs at the two ends (1 on SW1, 99 on SW2)", explanation: "Correct. CDP detects native VLAN mismatches."}
       - {id: D, text: "VLAN 99 does not exist on SW2", explanation: "Incorrect. Existence is not what the message reports."}
     answer: [C]
     explanation: Fix by configuring the same native VLAN on both ends.
@@ -51,9 +51,9 @@ questions:
     type: scenario
     question: SW1's trunk has native VLAN 10 and SW2's has native VLAN 20. What happens to untagged traffic between the switches (ignoring STP protection)?
     choices:
-      - {id: A, text: "Untagged frames sent by SW1 from VLAN 10 are placed into VLAN 20 by SW2, leaking traffic between the VLANs", explanation: "Correct. Each switch interprets untagged frames as its own native VLAN."}
+      - {id: A, text: "SW2 places SW1's untagged VLAN 10 frames into VLAN 20, leaking traffic between the VLANs", explanation: "Correct. Each switch interprets untagged frames as its own native VLAN."}
       - {id: B, text: "The trunk goes down", explanation: "Incorrect. The trunk stays up."}
-      - {id: C, text: "All traffic is tagged, so nothing changes", explanation: "Incorrect. Native VLAN traffic is untagged."}
+      - {id: C, text: "Nothing changes, because the switches tag native VLAN frames whenever the two native VLANs differ", explanation: "Incorrect. Native VLAN traffic is untagged by default, whatever the other end is configured with."}
       - {id: D, text: "SW2 drops all frames from SW1", explanation: "Incorrect. Only interpretation of untagged frames is affected."}
     answer: [A]
     explanation: Rapid PVST+ detects the mismatch and blocks the inconsistent VLANs on the port (PVID inconsistent), which prevents leaking but disrupts traffic.
@@ -77,7 +77,7 @@ questions:
     type: single
     question: Which attack exploits the native VLAN by sending a frame with two 802.1Q tags?
     choices:
-      - {id: A, text: "ARP spoofing", explanation: "Incorrect. That poisons ARP caches."}
+      - {id: A, text: "ARP spoofing of the native VLAN gateway", explanation: "Incorrect. ARP spoofing poisons ARP caches; it does not use 802.1Q tags."}
       - {id: B, text: "MAC flooding", explanation: "Incorrect. That overflows the CAM table."}
       - {id: C, text: "DHCP starvation", explanation: "Incorrect. That exhausts DHCP pools."}
       - {id: D, text: "VLAN hopping by double tagging", explanation: "Correct. The first switch strips the outer (native) tag and forwards the frame with the inner tag to another VLAN."}
@@ -109,9 +109,9 @@ questions:
       %SPANTREE-2-RECV_PVID_ERR: Received BPDU with inconsistent peer vlan id 99 on GigabitEthernet1/0/1 VLAN1.
       %SPANTREE-2-BLOCK_PVID_LOCAL: Blocking GigabitEthernet1/0/1 on VLAN0001. Inconsistent local vlan.
     choices:
-      - {id: A, text: "Spanning tree detected a native VLAN (PVID) mismatch and put the VLAN into a type-inconsistent state", explanation: "Correct. STP blocks the inconsistent VLANs to prevent loops and leaks."}
+      - {id: A, text: "STP detected a native VLAN (PVID) mismatch and put the VLAN in a type-inconsistent state", explanation: "Correct. STP blocks the inconsistent VLANs to prevent loops and leaks."}
       - {id: B, text: "VLAN 1 has a higher STP cost", explanation: "Incorrect. Cost would not cause an inconsistency message."}
-      - {id: C, text: "Root guard blocked the port", explanation: "Incorrect. Root guard reports root-inconsistent."}
+      - {id: C, text: "Root guard blocked VLAN 1 on the port after a superior BPDU arrived from the neighbouring switch", explanation: "Incorrect. Root guard reports root-inconsistent, not a type (PVID) inconsistency."}
       - {id: D, text: "BPDU guard disabled the port", explanation: "Incorrect. BPDU guard err-disables the port entirely."}
     answer: [A]
     explanation: Fix the native VLAN on one side; the port recovers automatically.
@@ -137,9 +137,9 @@ questions:
     type: troubleshooting
     question: "Router-on-a-stick: the switch trunk uses native VLAN 99, and the router has Gi0/0.99 with 'encapsulation dot1Q 99' (no 'native' keyword). Hosts in VLAN 99 cannot reach the gateway. What is the issue?"
     choices:
-      - {id: A, text: "The router must use ISL for native VLANs", explanation: "Incorrect. ISL is unrelated."}
+      - {id: A, text: "The router must use ISL encapsulation on the subinterface, because 802.1Q subinterfaces cannot route a native VLAN", explanation: "Incorrect. ISL is unrelated; 802.1Q subinterfaces route the native VLAN with the 'native' keyword."}
       - {id: B, text: "VLAN 99 cannot be routed", explanation: "Incorrect. Any VLAN can be routed."}
-      - {id: C, text: "The switch sends VLAN 99 frames untagged, but the router expects them tagged; add 'native' to the encapsulation or configure the IP on the physical interface", explanation: "Correct. The router's VLAN 99 subinterface does not accept untagged frames."}
+      - {id: C, text: "The switch sends VLAN 99 untagged but the router expects it tagged; add 'native' to the encapsulation", explanation: "Correct. The router's VLAN 99 subinterface does not accept untagged frames; alternatively, put the IP address on the physical interface."}
       - {id: D, text: "The switch must tag VLAN 1 instead", explanation: "Incorrect. VLAN 1 is not involved."}
     answer: [C]
     explanation: Native VLAN handling must agree on both sides, whether the peer is a switch or a router.
@@ -192,8 +192,8 @@ questions:
     type: scenario
     question: Management traffic for switches uses VLAN 99, which is also configured as the native VLAN on all trunks. A security review flags this. Why?
     choices:
-      - {id: A, text: "Traffic in the native VLAN crosses trunks untagged, which makes it a target for double-tagging attacks and accidental leaks; management should be in a tagged VLAN", explanation: "Correct. Separating native and management VLANs follows hardening guidelines."}
-      - {id: B, text: "The native VLAN is not carried on trunks", explanation: "Incorrect. It is carried, untagged."}
+      - {id: A, text: "Native VLAN frames cross trunks untagged, exposing management to double-tagging attacks and leaks", explanation: "Correct. Management should be in a tagged VLAN separate from the native VLAN, following hardening guidelines."}
+      - {id: B, text: "The native VLAN is not carried across trunks, so management traffic cannot reach switches beyond the first trunk", explanation: "Incorrect. It is carried, untagged."}
       - {id: C, text: "VLAN 99 is reserved for voice", explanation: "Incorrect. No such reservation exists."}
       - {id: D, text: "Management VLANs cannot have SVIs", explanation: "Incorrect. They can."}
     answer: [A]
@@ -234,10 +234,10 @@ questions:
     type: troubleshooting
     question: After changing the native VLAN to 999 on SW1's trunk only, users on VLAN 1 across that trunk lose connectivity. Why?
     choices:
-      - {id: A, text: "Changing the native VLAN requires a reload", explanation: "Incorrect. It takes effect immediately."}
+      - {id: A, text: "Changing the native VLAN requires the trunk to be reset with shutdown and no shutdown on both ends", explanation: "Incorrect. It takes effect immediately without a reset."}
       - {id: B, text: "VLAN 999 does not support users", explanation: "Incorrect. VLAN 999 is a normal VLAN; the mismatch is the problem."}
       - {id: C, text: "The trunk became an access port", explanation: "Incorrect. Native VLAN changes do not affect the mode."}
-      - {id: D, text: "SW2 still uses native VLAN 1, so STP detects the mismatch and blocks the inconsistent VLANs on the trunk", explanation: "Correct. Both ends must be changed together."}
+      - {id: D, text: "SW2 still uses native VLAN 1, so STP detects the mismatch and blocks the inconsistent VLANs", explanation: "Correct. Both ends must be changed together."}
     answer: [D]
     explanation: Plan native VLAN changes on both ends of each trunk in the same maintenance window.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

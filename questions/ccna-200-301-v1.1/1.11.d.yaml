@@ -21,7 +21,7 @@ questions:
     question: "Why must WEP no longer be used on wireless networks?"
     choices:
       - {id: A, text: "Its RC4-based design has serious flaws that let attackers recover the key quickly.", explanation: "Correct. WEP can be broken in minutes with freely available tools."}
-      - {id: B, text: "It is too slow for 802.11ax data rates, but otherwise secure.", explanation: "Incorrect. Speed is not the main issue; WEP is cryptographically broken."}
+      - {id: B, text: "It is too slow for 802.11ax data rates, though its RC4 encryption is still secure.", explanation: "Incorrect. Speed is not the main issue; WEP is cryptographically broken."}
       - {id: C, text: "It requires a RADIUS server.", explanation: "Incorrect. WEP uses static shared keys, not RADIUS."}
       - {id: D, text: "It encrypts only the SSID.", explanation: "Incorrect. WEP was intended to encrypt data frames; it simply does so insecurely."}
     answer: [A]
@@ -35,7 +35,7 @@ questions:
     question: "Which key exchange method does WPA3-Personal use instead of the WPA2 pre-shared key handshake?"
     choices:
       - {id: A, text: "Simultaneous Authentication of Equals (SAE)", explanation: "Correct. SAE, based on the Dragonfly exchange, resists offline dictionary attacks."}
-      - {id: B, text: "EAP-TLS", explanation: "Incorrect. EAP-TLS is an 802.1X method used with Enterprise mode."}
+      - {id: B, text: "EAP-TLS with per-device certificates and a RADIUS server", explanation: "Incorrect. EAP-TLS is an 802.1X method used with Enterprise mode, not the Personal key exchange."}
       - {id: C, text: "TKIP", explanation: "Incorrect. TKIP is an obsolete encryption protocol, not a key exchange."}
       - {id: D, text: "Open System authentication", explanation: "Incorrect. Open authentication performs no key exchange."}
     answer: [A]
@@ -49,7 +49,7 @@ questions:
     question: "A company wants every employee to authenticate to the WLAN with individual credentials, so that a departing employee's access can be revoked without changing a shared password. Which security mode should be used?"
     choices:
       - {id: A, text: "WPA2/WPA3-Enterprise with 802.1X and a RADIUS server", explanation: "Correct. Each user authenticates individually and receives unique session keys."}
-      - {id: B, text: "WPA2-Personal with a long passphrase", explanation: "Incorrect. A shared passphrase must be changed on every device when someone leaves."}
+      - {id: B, text: "WPA2-Personal with a long passphrase rotated every quarter", explanation: "Incorrect. A shared passphrase must still be changed on every device when someone leaves, and it does not identify individual users."}
       - {id: C, text: "Open authentication with a hidden SSID", explanation: "Incorrect. This provides neither encryption nor individual authentication."}
       - {id: D, text: "WEP with MAC filtering", explanation: "Incorrect. WEP is broken and MAC addresses are easily spoofed."}
     answer: [A]
@@ -79,7 +79,7 @@ questions:
       - {id: A, text: "Protected Management Frames (PMF, 802.11w)", explanation: "Correct. WPA3 requires PMF, which blocks spoofed deauthentication and disassociation attacks."}
       - {id: B, text: "SSID broadcast", explanation: "Incorrect. SSID broadcast is not a security feature."}
       - {id: C, text: "TKIP", explanation: "Incorrect. TKIP is deprecated and not allowed in WPA3."}
-      - {id: D, text: "MAC filtering", explanation: "Incorrect. MAC filtering does not protect management frames."}
+      - {id: D, text: "MAC address filtering on the WLAN controller", explanation: "Incorrect. MAC filtering does not protect management frames, and MAC addresses are easily spoofed."}
     answer: [A]
     explanation: "In WPA2 PMF is optional; WPA3 makes it mandatory. This stops a common attack in which a forged deauthentication frame forces a client to reconnect."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -92,7 +92,7 @@ questions:
     choices:
       - {id: A, text: "Enhanced Open, based on Opportunistic Wireless Encryption (OWE)", explanation: "Correct. OWE performs an unauthenticated Diffie-Hellman exchange so each client gets unique encryption keys without a password."}
       - {id: B, text: "Hiding the SSID", explanation: "Incorrect. Hiding the SSID provides no encryption."}
-      - {id: C, text: "WEP with a key printed on the wall", explanation: "Incorrect. WEP is broken, and a shared key gives no protection between users."}
+      - {id: C, text: "WEP with one shared key printed on a sign beside the till for customers", explanation: "Incorrect. WEP is broken, and a shared key gives no protection between users."}
       - {id: D, text: "A captive portal alone", explanation: "Incorrect. A captive portal controls access but does not encrypt the air interface."}
     answer: [A]
     explanation: "OWE (RFC 8110) protects against passive eavesdropping on open networks. It does not authenticate the network, so it does not stop an evil-twin AP."
@@ -118,8 +118,8 @@ questions:
     type: single
     question: "What is the purpose of the WPA2 4-way handshake between a client and an AP?"
     choices:
-      - {id: A, text: "To prove both sides hold the PMK and derive fresh session keys (PTK) and deliver the group key (GTK)", explanation: "Correct. The handshake confirms the PMK without sending it and creates keys for unicast and group traffic."}
-      - {id: B, text: "To send the passphrase in clear text to the AP", explanation: "Incorrect. The passphrase is never sent over the air."}
+      - {id: A, text: "To confirm both sides hold the PMK, derive fresh unicast keys (PTK) and deliver the group key (GTK)", explanation: "Correct. The handshake confirms the PMK without sending it and creates keys for unicast and group traffic."}
+      - {id: B, text: "To send the passphrase to the AP in encrypted form so the AP can verify it and derive the session keys", explanation: "Incorrect. The passphrase is never sent over the air, encrypted or not; both sides derive the PMK from it independently."}
       - {id: C, text: "To negotiate the channel and data rate", explanation: "Incorrect. Channel and rates are known from beacons and association."}
       - {id: D, text: "To obtain an IP address", explanation: "Incorrect. DHCP provides IP addresses after the handshake."}
     answer: [A]
@@ -148,7 +148,7 @@ questions:
     choices:
       - {id: A, text: "An attacker can capture a 4-way handshake and guess the passphrase offline.", explanation: "Correct. Offline guessing is fast with weak passphrases, revealing the key for the whole WLAN."}
       - {id: B, text: "The SSID will be hidden automatically.", explanation: "Incorrect. Passphrase strength has nothing to do with SSID visibility."}
-      - {id: C, text: "The WLAN falls back to WEP.", explanation: "Incorrect. WPA2 never falls back to WEP."}
+      - {id: C, text: "The WLAN falls back to WEP encryption for clients whose passphrase is shorter than 20 characters.", explanation: "Incorrect. WPA2 never falls back to WEP, whatever the passphrase length."}
       - {id: D, text: "Clients cannot roam.", explanation: "Incorrect. Roaming is unaffected by passphrase length."}
     answer: [A]
     explanation: "Use long random passphrases with WPA2-Personal, or move to WPA3-Personal (SAE) or Enterprise mode."
@@ -174,8 +174,8 @@ questions:
     type: troubleshooting
     question: "After a WLAN is changed from WPA2-Personal to WPA3-Personal only, older laptops and printers can no longer connect, while new phones work. What is the best interim fix?"
     choices:
-      - {id: A, text: "Enable WPA3 transition mode (WPA2/WPA3 mixed) so legacy clients use WPA2-PSK and capable clients use SAE.", explanation: "Correct. Transition mode supports both while legacy devices are upgraded or replaced."}
-      - {id: B, text: "Change to WEP so every device can connect.", explanation: "Incorrect. WEP is insecure and many new devices no longer support it."}
+      - {id: A, text: "Enable WPA3 transition mode so legacy clients use WPA2-PSK and capable clients use SAE.", explanation: "Correct. Transition (WPA2/WPA3 mixed) mode supports both while legacy devices are upgraded or replaced."}
+      - {id: B, text: "Change the WLAN to WEP so that every device, old and new, can connect with a single key.", explanation: "Incorrect. WEP is insecure and many new devices no longer support it."}
       - {id: C, text: "Disable encryption entirely.", explanation: "Incorrect. This removes all protection."}
       - {id: D, text: "Hide the SSID.", explanation: "Incorrect. Hiding the SSID does not change the security methods clients must support."}
     answer: [A]

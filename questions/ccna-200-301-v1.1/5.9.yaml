@@ -20,7 +20,7 @@ questions:
     type: single
     question: "Which key exchange replaces the pre-shared key (PSK) handshake in WPA3-Personal?"
     choices:
-      - {id: A, text: "SAE (Simultaneous Authentication of Equals)", explanation: "Correct. Based on the Dragonfly key exchange."}
+      - {id: A, text: "SAE", explanation: "Correct. SAE (Simultaneous Authentication of Equals) is based on the Dragonfly key exchange."}
       - {id: B, text: "EAP-TLS", explanation: "Incorrect. EAP-TLS is used with enterprise (802.1X) authentication."}
       - {id: C, text: "WEP shared key", explanation: "Incorrect. Obsolete and insecure."}
       - {id: D, text: "TKIP", explanation: "Incorrect. TKIP is an encryption protocol from WPA."}
@@ -49,10 +49,10 @@ questions:
     type: single
     question: "What is the main difference between WPA2-Personal and WPA2-Enterprise?"
     choices:
-      - {id: A, text: "Personal uses a shared passphrase; Enterprise uses 802.1X/EAP with a RADIUS server for per-user authentication", explanation: "Correct. Enterprise gives individual credentials and dynamic keys."}
-      - {id: B, text: "Personal uses AES and Enterprise uses TKIP", explanation: "Incorrect. Both use AES-CCMP in WPA2."}
+      - {id: A, text: "Personal uses a shared passphrase; Enterprise uses 802.1X/EAP with a RADIUS server", explanation: "Correct. Enterprise gives per-user credentials and dynamic keys."}
+      - {id: B, text: "Personal uses AES-CCMP, while Enterprise uses TKIP for per-packet key mixing", explanation: "Incorrect. Both use AES-CCMP in WPA2."}
       - {id: C, text: "Personal requires certificates", explanation: "Incorrect. Personal uses a PSK."}
-      - {id: D, text: "Enterprise does not encrypt traffic", explanation: "Incorrect. It encrypts traffic just like Personal."}
+      - {id: D, text: "Enterprise relies on the RADIUS tunnel for privacy, so the air link is not encrypted", explanation: "Incorrect. Enterprise encrypts the air link just like Personal."}
     answer: [A]
     explanation: "In Enterprise mode, each user authenticates with EAP (for example PEAP or EAP-TLS) and the RADIUS server derives the key material, so removing one user does not require changing a shared key."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3748"]
@@ -63,10 +63,10 @@ questions:
     type: single
     question: "Why is WEP considered insecure?"
     choices:
-      - {id: A, text: "It uses AES with too long a key", explanation: "Incorrect. WEP uses RC4."}
-      - {id: B, text: "Weaknesses in its use of RC4 and short initialization vectors allow keys to be recovered quickly", explanation: "Correct. WEP can be cracked in minutes."}
+      - {id: A, text: "It uses AES with a key that is too short for modern hardware", explanation: "Incorrect. WEP uses RC4, not AES."}
+      - {id: B, text: "Flaws in its use of RC4 with short IVs let attackers recover the key quickly", explanation: "Correct. WEP can be cracked in minutes."}
       - {id: C, text: "It requires RADIUS", explanation: "Incorrect. WEP does not use RADIUS."}
-      - {id: D, text: "It only works on 5 GHz", explanation: "Incorrect. WEP is band-independent."}
+      - {id: D, text: "It reuses the WPA2 four-way handshake, which exposes the key to offline attacks", explanation: "Incorrect. WEP has no four-way handshake; its weakness is in RC4 and the IVs."}
     answer: [B]
     explanation: "WEP must not be used. Use WPA2 with AES or WPA3."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7664"]
@@ -89,9 +89,9 @@ questions:
     type: scenario
     question: "An attacker captured the four-way handshake of a client joining a WPA2-Personal network. What can the attacker attempt?"
     choices:
-      - {id: A, text: "Recovering the RADIUS shared secret", explanation: "Incorrect. Personal mode does not use RADIUS."}
+      - {id: A, text: "Recovering the RADIUS shared secret used between the AP and the server", explanation: "Incorrect. Personal mode does not use RADIUS."}
       - {id: B, text: "An offline dictionary or brute-force attack against the passphrase", explanation: "Correct. Each guess can be tested against the captured handshake without contacting the AP."}
-      - {id: C, text: "Decrypting WPA3-SAE traffic from the same network", explanation: "Incorrect. SAE prevents this kind of offline attack."}
+      - {id: C, text: "Decrypting WPA3-SAE traffic from clients on the same network", explanation: "Incorrect. SAE prevents this kind of offline attack."}
       - {id: D, text: "Nothing, because WPA2 is immune to all attacks", explanation: "Incorrect. A weak PSK can be cracked offline."}
     answer: [B]
     explanation: "This is why WPA2-PSK passphrases must be long and random, and why WPA3-SAE or Enterprise mode is preferable."
@@ -131,10 +131,10 @@ questions:
     type: single
     question: "What does WPA3-Enterprise 192-bit mode add?"
     choices:
-      - {id: A, text: "Support for TKIP", explanation: "Incorrect. TKIP is not allowed."}
-      - {id: B, text: "A shorter passphrase", explanation: "Incorrect. Enterprise mode does not use a passphrase."}
-      - {id: C, text: "A suite of stronger cryptographic algorithms (such as GCMP-256 and 384-bit elliptic curve cryptography) aligned with high-security requirements", explanation: "Correct. It targets sensitive environments."}
-      - {id: D, text: "Open authentication without encryption", explanation: "Incorrect. The opposite."}
+      - {id: A, text: "Support for TKIP alongside AES for older enterprise clients", explanation: "Incorrect. TKIP is not allowed."}
+      - {id: B, text: "A shorter passphrase that users can type more easily on mobile devices", explanation: "Incorrect. Enterprise mode does not use a passphrase."}
+      - {id: C, text: "Stronger algorithms such as GCMP-256 and 384-bit elliptic curve cryptography", explanation: "Correct. The suite is aligned with high-security requirements for sensitive environments."}
+      - {id: D, text: "Open authentication without encryption so legacy enterprise devices can still join", explanation: "Incorrect. The opposite; 192-bit mode strengthens encryption."}
     answer: [C]
     explanation: "WPA3-Enterprise has a standard mode and an optional 192-bit mode using a consistent set of strong algorithms for government and regulated environments."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -163,7 +163,7 @@ questions:
       - {id: A, text: "MAC filtering", explanation: "Incorrect. MAC filtering provides no encryption."}
       - {id: B, text: "WEP with a published key", explanation: "Incorrect. Insecure and shared."}
       - {id: C, text: "Wi-Fi Enhanced Open (OWE, Opportunistic Wireless Encryption)", explanation: "Correct. Provides per-client encryption without a password."}
-      - {id: D, text: "WPA2-Personal with the passphrase printed in every room", explanation: "Incorrect. Possible, but anyone with the passphrase who captures handshakes can decrypt others' traffic."}
+      - {id: D, text: "WPA2-Personal with the same passphrase printed in every guest room", explanation: "Incorrect. Possible, but anyone with the passphrase who captures handshakes can decrypt others' traffic."}
     answer: [C]
     explanation: "OWE performs an unauthenticated Diffie-Hellman exchange per client, providing encryption on networks that do not need authentication."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8110"]
@@ -187,9 +187,9 @@ questions:
     question: "What is the purpose of the WPA2 four-way handshake?"
     choices:
       - {id: A, text: "To select a wireless channel", explanation: "Incorrect. Channel selection is RF management."}
-      - {id: B, text: "To assign an IP address to the client", explanation: "Incorrect. That is DHCP."}
-      - {id: C, text: "To authenticate the user against RADIUS", explanation: "Incorrect. That is the EAP exchange, before the handshake."}
-      - {id: D, text: "To confirm both sides know the PMK and to derive fresh session keys (PTK and GTK) for encryption", explanation: "Correct. It occurs after authentication."}
+      - {id: B, text: "To assign the client an IP address once the encryption keys are installed", explanation: "Incorrect. That is DHCP."}
+      - {id: C, text: "To authenticate the user's directory credentials against the RADIUS server", explanation: "Incorrect. That is the EAP exchange, before the handshake."}
+      - {id: D, text: "To confirm both sides hold the PMK and derive the PTK and GTK", explanation: "Correct. It occurs after authentication and derives fresh session keys for encryption."}
     answer: [D]
     explanation: "In Personal mode the PMK comes from the passphrase; in Enterprise mode it comes from the EAP exchange. The handshake derives per-session keys."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3748"]
@@ -201,7 +201,7 @@ questions:
     question: "Which is the most secure choice for a corporate WLAN where every user has directory credentials?"
     choices:
       - {id: A, text: "WPA3-Enterprise (or WPA2-Enterprise) with 802.1X", explanation: "Correct. Individual authentication and strong encryption."}
-      - {id: B, text: "Open network with a captive portal", explanation: "Incorrect. No encryption by default."}
+      - {id: B, text: "Open network with a captive portal and directory login", explanation: "Incorrect. The portal authenticates users but provides no encryption of the air link."}
       - {id: C, text: "WPA2-Personal with a shared passphrase", explanation: "Incorrect. Shared keys are hard to manage and revoke."}
       - {id: D, text: "WEP with 128-bit keys", explanation: "Incorrect. Broken."}
     answer: [A]
@@ -229,10 +229,10 @@ questions:
     type: single
     question: "Which statement about TKIP is correct?"
     choices:
-      - {id: A, text: "It is the mandatory cipher for WPA3", explanation: "Incorrect. WPA3 does not allow TKIP."}
-      - {id: B, text: "It was an interim fix used by WPA to improve on WEP on existing hardware, and it is now deprecated", explanation: "Correct. Based on RC4."}
+      - {id: A, text: "It is the mandatory cipher for WPA3 networks running in transition mode", explanation: "Incorrect. WPA3 does not allow TKIP."}
+      - {id: B, text: "It was WPA's interim fix over WEP for existing hardware and is now deprecated", explanation: "Correct. TKIP is based on RC4."}
       - {id: C, text: "It is an EAP method", explanation: "Incorrect. It is an encryption protocol."}
-      - {id: D, text: "It is stronger than AES-CCMP", explanation: "Incorrect. AES-CCMP is stronger."}
+      - {id: D, text: "It is stronger than AES-CCMP because it mixes a new key into every packet it sends", explanation: "Incorrect. Per-packet key mixing patched WEP, but AES-CCMP is stronger."}
     answer: [B]
     explanation: "TKIP allowed firmware upgrades of WEP hardware. Modern WLANs should not enable it."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7664"]
@@ -271,9 +271,9 @@ questions:
     type: troubleshooting
     question: "After an SSID was changed from WPA2-Personal to WPA3-Personal only, several older laptops can no longer connect while new laptops work. What is the most likely cause and practical fix?"
     choices:
-      - {id: A, text: "The older clients do not support SAE; use WPA3 transition mode temporarily or upgrade the clients/drivers", explanation: "Correct. Transition mode accepts WPA2 and WPA3 clients."}
+      - {id: A, text: "Older clients lack SAE support; use WPA3 transition mode or upgrade clients/drivers", explanation: "Correct. Transition mode accepts WPA2 and WPA3 clients while older devices are upgraded."}
       - {id: B, text: "The SSID must be hidden", explanation: "Incorrect. Hiding the SSID does not fix compatibility."}
-      - {id: C, text: "The DHCP scope is exhausted", explanation: "Incorrect. New clients still connect, so unlikely."}
+      - {id: C, text: "The DHCP scope is exhausted, so only the clients that already hold leases can connect", explanation: "Incorrect. The split between old and new laptops points to a security mode mismatch, not DHCP."}
       - {id: D, text: "The RADIUS server is down", explanation: "Incorrect. Personal mode does not use RADIUS."}
     answer: [A]
     explanation: "WPA3 requires client support for SAE and PMF. Transition mode supports mixed clients during migration."

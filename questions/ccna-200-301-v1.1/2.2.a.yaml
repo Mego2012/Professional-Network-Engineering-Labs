@@ -9,7 +9,7 @@ questions:
       - {id: A, text: "To connect a single PC to one VLAN", explanation: "Incorrect. That is an access port."}
       - {id: B, text: "To carry traffic for multiple VLANs over a single link", explanation: "Correct. Trunks tag frames so the receiving switch knows each frame's VLAN."}
       - {id: C, text: "To route between VLANs", explanation: "Incorrect. Routing requires a Layer 3 device."}
-      - {id: D, text: "To aggregate several links into one logical link", explanation: "Incorrect. That is EtherChannel."}
+      - {id: D, text: "To aggregate several physical links into one logical link", explanation: "Incorrect. That is EtherChannel."}
     answer: [B]
     explanation: Trunks are used between switches, to routers (router-on-a-stick), to some APs and to servers that use VLAN tagging.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -20,7 +20,7 @@ questions:
     type: single
     question: Which interface commands statically configure an 802.1Q trunk on a Catalyst switch that also supports ISL?
     choices:
-      - {id: A, text: "switchport mode trunk / encapsulation dot1Q 10", explanation: "Incorrect. 'encapsulation dot1Q' is a router subinterface command."}
+      - {id: A, text: "switchport mode trunk / encapsulation dot1Q 10 on the physical port", explanation: "Incorrect. 'encapsulation dot1Q' is a router subinterface command."}
       - {id: B, text: "switchport mode dynamic auto", explanation: "Incorrect. Dynamic auto only becomes a trunk if the other side negotiates."}
       - {id: C, text: "trunk enable", explanation: "Incorrect. Not valid IOS syntax."}
       - {id: D, text: "switchport trunk encapsulation dot1q / switchport mode trunk", explanation: "Correct. On switches that support ISL, the encapsulation must be set before forcing trunk mode."}
@@ -36,8 +36,8 @@ questions:
     choices:
       - {id: A, text: "The link is err-disabled", explanation: "Incorrect. DTP does not err-disable ports."}
       - {id: B, text: "The link becomes a trunk", explanation: "Incorrect. At least one side must be trunk or dynamic desirable."}
-      - {id: C, text: "The link becomes an access link because neither side initiates trunk negotiation", explanation: "Correct. Dynamic auto only responds to DTP requests; it never sends them."}
-      - {id: D, text: "The link carries only the native VLAN tagged", explanation: "Incorrect. It operates as an access port in the access VLAN."}
+      - {id: C, text: "It stays an access link, because neither side initiates trunk negotiation", explanation: "Correct. Dynamic auto only responds to DTP requests; it never sends them."}
+      - {id: D, text: "It forms a trunk that carries only the native VLAN, with those frames tagged", explanation: "Incorrect. It operates as an access port in the access VLAN."}
     answer: [C]
     explanation: "Combinations that form a trunk: trunk with trunk/desirable/auto; desirable with desirable/auto. Best practice is to configure trunks statically."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -100,7 +100,7 @@ questions:
       - {id: A, text: "The command replaced the allowed list, so now only VLAN 40 is allowed", explanation: "Correct. The 'add' keyword is needed to append a VLAN."}
       - {id: B, text: "The trunk renegotiated and became an access port", explanation: "Incorrect. The allowed list command does not change the mode."}
       - {id: C, text: "STP blocked VLANs 10 and 20", explanation: "Incorrect. STP is not involved."}
-      - {id: D, text: "VLAN 40 has a higher priority than VLANs 10 and 20", explanation: "Incorrect. VLANs do not have priorities on trunks."}
+      - {id: D, text: "VLAN 40 took a higher trunk priority than VLANs 10 and 20, which are now queued behind it", explanation: "Incorrect. VLANs do not have priorities on trunks."}
     answer: [A]
     explanation: "Use 'switchport trunk allowed vlan add 40'. To restore: 'switchport trunk allowed vlan 10,20,40' (plus any native/management VLANs needed)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -157,8 +157,8 @@ questions:
       Operational Mode: static access
       Negotiation of Trunking: Off
     choices:
-      - {id: A, text: "SW1 must use dynamic desirable", explanation: "Incorrect. A static trunk on SW1 works with a trunk or dynamic port on SW2, but not with static access."}
-      - {id: B, text: "SW2's port is configured as static access, so it does not become a trunk even though SW1 is a static trunk", explanation: "Correct. Administrative Mode: static access overrides any DTP request."}
+      - {id: A, text: "SW1 must use dynamic desirable, because a static trunk sends no DTP frames for SW2 to respond to", explanation: "Incorrect. A static trunk still sends DTP (unless nonegotiate is set), and it works with a trunk or dynamic port on SW2, but not with static access."}
+      - {id: B, text: "SW2's port is configured as static access, so it stays an access port despite SW1's static trunk", explanation: "Correct. Administrative Mode: static access overrides any DTP request."}
       - {id: C, text: "DTP is disabled globally", explanation: "Incorrect. There is no global DTP disable; the mode is the issue."}
       - {id: D, text: "The native VLANs differ", explanation: "Incorrect. Native VLAN mismatch does not change the mode."}
     answer: [B]
@@ -172,8 +172,8 @@ questions:
     question: Why is it a good practice to restrict the allowed VLANs on trunks?
     choices:
       - {id: A, text: "It is required for 802.1Q to work", explanation: "Incorrect. Trunks work with all VLANs allowed."}
-      - {id: B, text: "It increases the trunk's bandwidth", explanation: "Incorrect. Bandwidth is unchanged; utilisation drops."}
-      - {id: C, text: "It limits unnecessary broadcast, unknown unicast and multicast flooding and reduces the size of the STP domain per VLAN", explanation: "Correct. VLANs not needed on a link should not be carried across it."}
+      - {id: B, text: "It raises the trunk's usable bandwidth, because the switch reserves a fixed share of capacity for each allowed VLAN", explanation: "Incorrect. Switches do not reserve bandwidth per allowed VLAN; capacity is unchanged, only utilisation drops."}
+      - {id: C, text: "It limits unneeded broadcast, unknown unicast and multicast flooding and shrinks each VLAN's STP domain", explanation: "Correct. VLANs not needed on a link should not be carried across it."}
       - {id: D, text: "It disables DTP", explanation: "Incorrect. DTP is controlled separately."}
     answer: [C]
     explanation: Manual pruning with the allowed list is deterministic and easy to audit.
@@ -202,7 +202,7 @@ questions:
       - {id: A, text: "VLAN 30 has not been created on SW1", explanation: "Correct. A VLAN must exist locally to be active on the trunk."}
       - {id: B, text: "The trunk uses ISL", explanation: "Incorrect. Encapsulation does not cause this."}
       - {id: C, text: "VLAN 30 is the native VLAN", explanation: "Incorrect. The native VLAN is listed as active when it exists."}
-      - {id: D, text: "VLAN 30 is pruned on SW2", explanation: "Incorrect. Pruning would show in the last section, and the VLAN is not active on SW1 at all."}
+      - {id: D, text: "VLAN 30 is pruned by VTP on SW2's end of the trunk", explanation: "Incorrect. Pruning would show in the last section, and the VLAN is not active on SW1 at all."}
     answer: [A]
     explanation: Create VLAN 30 on SW1 ('vlan 30'). Allowed and existing are separate requirements.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -229,8 +229,8 @@ questions:
     question: An attacker connects a laptop running a tool that sends DTP 'desirable' frames to a user port left in its default dynamic mode. What can happen and how is it prevented?
     choices:
       - {id: A, text: "Nothing; DTP is only between Cisco switches", explanation: "Incorrect. Tools can emulate DTP."}
-      - {id: B, text: "The attacker can only reach the native VLAN", explanation: "Incorrect. A successful trunk gives access to all allowed VLANs."}
-      - {id: C, text: "The port can become a trunk, giving the attacker access to all allowed VLANs; prevent it with 'switchport mode access' (or static trunk plus 'switchport nonegotiate' where trunks are intended)", explanation: "Correct. This is a switch spoofing attack."}
+      - {id: B, text: "The attacker can reach only the native VLAN, which is prevented by changing the native VLAN on all ports", explanation: "Incorrect. A successful trunk gives access to all allowed VLANs."}
+      - {id: C, text: "It can become a trunk with access to all allowed VLANs; prevent it with 'switchport mode access'", explanation: "Correct. This is a switch spoofing attack; where trunks are intended, use a static trunk plus 'switchport nonegotiate'."}
       - {id: D, text: "The port is err-disabled automatically", explanation: "Incorrect. No default protection against DTP exists."}
     answer: [C]
     explanation: Disabling DTP on all ports is a standard Layer 2 hardening step.
@@ -316,7 +316,7 @@ questions:
     choices:
       - {id: A, text: "A network printer", explanation: "Incorrect. Use an access port."}
       - {id: B, text: "A single user PC", explanation: "Incorrect. Use an access port."}
-      - {id: C, text: "An IP phone with a PC attached", explanation: "Incorrect. Use an access port with a voice VLAN."}
+      - {id: C, text: "An IP phone with a PC attached through the phone's switch port", explanation: "Incorrect. Use an access port with a voice VLAN."}
       - {id: D, text: "A router performing router-on-a-stick inter-VLAN routing", explanation: "Correct. The router receives tagged frames for each VLAN on its subinterfaces."}
     answer: [D]
     explanation: "Other trunk use cases: switch-to-switch uplinks, virtualisation hosts and FlexConnect APs with local switching."

@@ -8,7 +8,7 @@ questions:
     choices:
       - {id: A, text: "The router forwards unknown packets to the DR", explanation: "Incorrect. OSPF DR status does not create default routes."}
       - {id: B, text: "The router has no connected interfaces", explanation: "Incorrect. Connected routes are unrelated to the gateway of last resort."}
-      - {id: C, text: "The router uses its first interface as the default", explanation: "Incorrect. IOS never assumes a default."}
+      - {id: C, text: "The router uses the network on its first configured interface as the default destination", explanation: "Incorrect. IOS never assumes a default."}
       - {id: D, text: "The router has no default route, so packets that match no route are dropped", explanation: "Correct. Without a candidate default, unmatched destinations are unreachable."}
     answer: [D]
     explanation: Routers send an ICMP destination unreachable message to the source when they drop a packet with no matching route (unless disabled).
@@ -135,9 +135,9 @@ questions:
     type: single
     question: A branch router has a default route to the HQ router and specific routes for its LAN. Users report that traffic to an unused internal subnet loops between the branch and HQ until the TTL expires. What is a common fix on the HQ side?
     choices:
-      - {id: A, text: "Remove the default route from the branch", explanation: "Incorrect. The branch then loses Internet and HQ reachability."}
+      - {id: A, text: "Remove the default route from the branch so that unknown destinations are dropped there instead of sent to HQ", explanation: "Incorrect. The branch would then lose Internet and HQ reachability for everything it has no specific route for."}
       - {id: B, text: "Lower the AD of the default route", explanation: "Incorrect. AD does not prevent loops between two routers."}
-      - {id: C, text: "Configure a summary or discard route to Null0 for the internal address block so unknown internal destinations are dropped", explanation: "Correct. A route to Null0 for the whole internal range stops HQ from sending unknown internal destinations back toward the branch default."}
+      - {id: C, text: "Add a discard route to Null0 for the internal address block so unknown internal destinations are dropped", explanation: "Correct. A route to Null0 for the whole internal range stops HQ from sending unknown internal destinations back toward the branch default."}
       - {id: D, text: "Increase the TTL of packets", explanation: "Incorrect. TTL only limits loop duration."}
     answer: [C]
     explanation: Loops between a default route on one side and a less-specific route back on the other are prevented by discard routes, for example 'ip route 10.0.0.0 255.0.0.0 Null0' at HQ.
@@ -164,9 +164,9 @@ questions:
     question: R1 has 'ip route 0.0.0.0 0.0.0.0 198.51.100.1', but 'show ip route' says 'Gateway of last resort is not set'. Which is the most likely cause?
     choices:
       - {id: A, text: "Static default routes require AD 0", explanation: "Incorrect. Static routes use AD 1 by default."}
-      - {id: B, text: "IOS requires 'ip default-gateway' in addition", explanation: "Incorrect. ip default-gateway is for non-routing devices."}
+      - {id: B, text: "IOS also requires 'ip default-gateway 198.51.100.1' before a static default becomes the gateway of last resort", explanation: "Incorrect. ip default-gateway is used only on devices that are not routing IP; a router uses its installed default route."}
       - {id: C, text: "Default routes are only displayed with 'show ip route static'", explanation: "Incorrect. They are displayed in 'show ip route' when installed."}
-      - {id: D, text: "198.51.100.1 is not reachable because the interface in 198.51.100.0/24 is down, so the static default route is not installed", explanation: "Correct. A static route with an unresolvable next hop is not installed."}
+      - {id: D, text: "198.51.100.1 is unreachable because its connected interface is down, so the static default is not installed", explanation: "Correct. A static route with an unresolvable next hop is not installed."}
     answer: [D]
     explanation: Check 'show ip interface brief' for the ISP-facing interface and 'show ip route 198.51.100.1' for next-hop reachability.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -198,8 +198,8 @@ questions:
     question: What is the effect of 'default-information originate always' under router ospf on an edge router?
     choices:
       - {id: A, text: "Every OSPF router becomes a gateway of last resort", explanation: "Incorrect. Only the originating router advertises the default."}
-      - {id: B, text: "The default route is advertised as an intra-area route", explanation: "Incorrect. It is advertised as an external (E2 by default) route."}
-      - {id: C, text: "The router advertises a default route into OSPF even if it has no default route in its own routing table", explanation: "Correct. 'always' removes the requirement for a local default route."}
+      - {id: B, text: "The default route is advertised as an intra-area route in a Type 1 LSA to every router in the area", explanation: "Incorrect. It is advertised as an external (E2 by default) route."}
+      - {id: C, text: "The router advertises a default into OSPF even if it has no default route of its own", explanation: "Correct. 'always' removes the requirement for a local default route."}
       - {id: D, text: "The router installs a default route pointing to Null0", explanation: "Incorrect. It advertises a default but does not install one locally."}
     answer: [C]
     explanation: Without 'always', the default is withdrawn from OSPF when the edge router loses its own default route, which is usually the desired behaviour.

@@ -34,10 +34,10 @@ questions:
       Last Source Address:Vlan   : 0050.7966.6802:10
       Security Violation Count   : 1
     choices:
-      - {id: A, text: "The port is in protect mode and silently dropping frames", explanation: "Incorrect. The violation mode is shutdown."}
+      - {id: A, text: "The port is in protect mode and is silently dropping frames from the extra MAC address", explanation: "Incorrect. The violation mode is shutdown, not protect."}
       - {id: B, text: "Port security is disabled", explanation: "Incorrect. It is enabled."}
       - {id: C, text: "The port is working normally", explanation: "Incorrect. Secure-shutdown means it is disabled."}
-      - {id: D, text: "A second MAC address (0050.7966.6802) appeared on the port, exceeding the maximum of 1, and the port was err-disabled", explanation: "Correct. Secure-shutdown with a violation count of 1."}
+      - {id: D, text: "A second MAC (0050.7966.6802) exceeded the maximum of 1, so the port was err-disabled", explanation: "Correct. Secure-shutdown with a violation count of 1."}
     answer: [D]
     explanation: "With the default shutdown mode, the first violation err-disables the port. Recover with 'shutdown' / 'no shutdown' after fixing the cause, or configure errdisable recovery."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -84,10 +84,10 @@ questions:
       SW1(config-if)# switchport port-security
       Command rejected: GigabitEthernet1/0/5 is a dynamic port.
     choices:
-      - {id: A, text: "Configure the port as a static access port with 'switchport mode access' first", explanation: "Correct. Port security cannot be enabled on a dynamic (DTP) port."}
+      - {id: A, text: "Make it a static access port with 'switchport mode access' first", explanation: "Correct. Port security cannot be enabled on a dynamic (DTP) port."}
       - {id: B, text: "Set the maximum to 0", explanation: "Incorrect. Not valid and not the issue."}
       - {id: C, text: "Enable DHCP snooping globally first", explanation: "Incorrect. Not a prerequisite for port security."}
-      - {id: D, text: "Use 'switchport port-security enable'", explanation: "Incorrect. The command itself is correct."}
+      - {id: D, text: "Use 'switchport port-security enable' because the keyword is required", explanation: "Incorrect. 'switchport port-security' is the correct command; the problem is the dynamic port mode."}
     answer: [A]
     explanation: "Port security works on statically configured access (or trunk) ports. Ports left in dynamic auto/desirable mode reject the command."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
@@ -98,10 +98,10 @@ questions:
     type: single
     question: "Which attack does DHCP snooping primarily prevent?"
     choices:
-      - {id: A, text: "Routing protocol spoofing", explanation: "Incorrect. Mitigated by routing authentication."}
+      - {id: A, text: "Routing protocol spoofing that injects a false default route into OSPF", explanation: "Incorrect. Mitigated by routing protocol authentication."}
       - {id: B, text: "Brute-force password attacks", explanation: "Incorrect. Unrelated."}
-      - {id: C, text: "A rogue DHCP server handing out a malicious default gateway or DNS server", explanation: "Correct. Server messages are dropped on untrusted ports."}
-      - {id: D, text: "MAC flooding", explanation: "Incorrect. That is mitigated by port security."}
+      - {id: C, text: "A rogue DHCP server handing out a malicious gateway or DNS server", explanation: "Correct. Server messages are dropped on untrusted ports."}
+      - {id: D, text: "MAC flooding that overflows the switch's CAM table", explanation: "Incorrect. That is mitigated by port security."}
     answer: [C]
     explanation: "DHCP snooping classifies ports as trusted (toward legitimate servers) or untrusted (clients). DHCPOFFER and DHCPACK arriving on untrusted ports are dropped."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
@@ -130,8 +130,8 @@ questions:
     type: troubleshooting
     question: "After DHCP snooping was enabled for VLAN 10 on access switch SW2, no client in VLAN 10 receives an address. The DHCP server is reachable through trunk Gi1/0/48, and 'show ip dhcp snooping' lists no trusted interfaces. What is the cause?"
     choices:
-      - {id: A, text: "The uplink toward the DHCP server is untrusted, so offers and acknowledgments from the server are dropped", explanation: "Correct. Add 'ip dhcp snooping trust' on Gi1/0/48."}
-      - {id: B, text: "The DHCP server must be on the same switch", explanation: "Incorrect. Not required."}
+      - {id: A, text: "The uplink to the DHCP server is untrusted, so the server's replies are dropped", explanation: "Correct. Offers and acknowledgments arriving on an untrusted port are dropped; add 'ip dhcp snooping trust' on Gi1/0/48."}
+      - {id: B, text: "The DHCP server must be on the same switch, because snooping blocks relayed messages", explanation: "Incorrect. Not required; DHCP snooping works with servers reached through trusted uplinks."}
       - {id: C, text: "DHCP snooping must be disabled on trunks", explanation: "Incorrect. Trunks can be trusted or untrusted."}
       - {id: D, text: "Clients must be configured as trusted", explanation: "Incorrect. Client ports should stay untrusted."}
     answer: [A]
@@ -147,7 +147,7 @@ questions:
       - {id: A, text: "Client MAC address, leased IP address, lease time, VLAN and interface", explanation: "Correct. Used by DAI and IP Source Guard."}
       - {id: B, text: "SNMP community strings", explanation: "Incorrect. Unrelated."}
       - {id: C, text: "The routing table of the switch", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "Only the DHCP server's IP address", explanation: "Incorrect. The table is built per client."}
+      - {id: D, text: "Only the DHCP server's IP address and the trusted port it was learned on", explanation: "Incorrect. The table is built per client lease."}
     answer: [A]
     explanation: "The binding table is built from snooped DHCPACKs. Other features use it to validate that a MAC/IP pair belongs on a particular port."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
@@ -158,10 +158,10 @@ questions:
     type: single
     question: "What does Dynamic ARP Inspection (DAI) validate?"
     choices:
-      - {id: A, text: "That ARP packets on untrusted ports have MAC-to-IP bindings that match the DHCP snooping binding table (or ARP ACLs)", explanation: "Correct. Invalid ARP packets are dropped."}
+      - {id: A, text: "That ARP packets on untrusted ports match DHCP snooping bindings or ARP ACLs", explanation: "Correct. Invalid ARP packets are dropped."}
       - {id: B, text: "That frames have a valid VLAN tag", explanation: "Incorrect. Unrelated."}
       - {id: C, text: "That interfaces have the correct speed", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "That DHCP offers come from trusted ports", explanation: "Incorrect. That is DHCP snooping."}
+      - {id: D, text: "That DHCP offers and acknowledgments arrive only on trusted ports in the VLAN", explanation: "Incorrect. That is DHCP snooping."}
     answer: [A]
     explanation: "DAI stops ARP spoofing/poisoning by checking ARP messages against trusted binding information."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
@@ -189,9 +189,9 @@ questions:
     question: "After enabling DAI on VLAN 30, a printer with a manually configured static IP address can no longer communicate, while DHCP clients work. What is the best fix?"
     choices:
       - {id: A, text: "Change the printer's port to a trunk", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "Trust all access ports for DAI", explanation: "Incorrect. This removes protection from the whole VLAN."}
+      - {id: B, text: "Trust all access ports in VLAN 30 for DAI so statically addressed hosts are not checked", explanation: "Incorrect. This removes protection from the whole VLAN."}
       - {id: C, text: "Disable DHCP snooping", explanation: "Incorrect. DAI would then have no bindings for anyone."}
-      - {id: D, text: "Create an ARP ACL permitting the printer's IP/MAC pair and apply it with 'ip arp inspection filter' for VLAN 30", explanation: "Correct. Statically addressed hosts have no DHCP snooping binding."}
+      - {id: D, text: "Permit the printer's IP/MAC pair in an ARP ACL applied with 'ip arp inspection filter'", explanation: "Correct. Statically addressed hosts have no DHCP snooping binding, so an ARP ACL applied for VLAN 30 permits the printer."}
     answer: [D]
     explanation: "DAI drops ARP packets that do not match a binding. Static hosts need a static binding: an ARP ACL (or a static DHCP snooping binding entry)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
@@ -243,9 +243,9 @@ questions:
     type: single
     question: "Which order of enablement is correct when deploying DAI in a DHCP environment?"
     choices:
-      - {id: A, text: "Enable port security first; DAI uses its table", explanation: "Incorrect. DAI does not use port security data."}
+      - {id: A, text: "Enable port security first, because DAI validates ARP against its secure MAC table", explanation: "Incorrect. DAI does not use port security data."}
       - {id: B, text: "Enable DAI only on trunk ports", explanation: "Incorrect. DAI is enabled per VLAN and validates on untrusted ports."}
-      - {id: C, text: "Enable DHCP snooping on the VLAN first so that the binding table is populated, then enable DAI", explanation: "Correct. DAI uses the snooping bindings."}
+      - {id: C, text: "Enable DHCP snooping on the VLAN first to populate the bindings, then enable DAI", explanation: "Correct. DAI uses the snooping bindings."}
       - {id: D, text: "Enable DAI first; DHCP snooping is optional", explanation: "Incorrect. DHCP clients would have no bindings and would be dropped."}
     answer: [C]
     explanation: "Without DHCP snooping bindings, DAI drops ARP from DHCP clients on untrusted ports. Clients may need to renew their leases after snooping is enabled."
@@ -270,8 +270,8 @@ questions:
     question: "A port connected to an IP phone with a PC behind it is configured with port security maximum 1 and goes err-disabled as soon as both devices are connected. The voice VLAN is configured. What is the best adjustment?"
     choices:
       - {id: A, text: "Change the violation mode to protect and leave the maximum at 1", explanation: "Incorrect. One device would be silently blocked."}
-      - {id: B, text: "Increase the maximum to account for the PC and the phone (for example 'switchport port-security maximum 2', or per-VLAN maximums)", explanation: "Correct. The phone's MAC in the voice VLAN also counts."}
-      - {id: C, text: "Configure the port as a trunk without port security", explanation: "Incorrect. Removes the protection."}
+      - {id: B, text: "Raise the maximum to cover both the PC and the phone, for example 'maximum 2'", explanation: "Correct. The phone's MAC in the voice VLAN also counts; 'switchport port-security maximum 2' (or per-VLAN maximums) allows both."}
+      - {id: C, text: "Configure the port as a trunk without port security so both MACs are allowed", explanation: "Incorrect. Removes the protection."}
       - {id: D, text: "Disable the voice VLAN", explanation: "Incorrect. That breaks voice QoS and separation."}
     answer: [B]
     explanation: "With a phone and PC on one port, at least two MAC addresses are needed (some designs use 3 to allow for the phone's MAC appearing in both VLANs). Per-VLAN maximums can be set with the 'vlan' keyword."
@@ -290,10 +290,10 @@ questions:
       00:50:79:66:68:11   10.10.10.22      85977       dhcp-snooping   10    GigabitEthernet1/0/4
       Total number of bindings: 2
     choices:
-      - {id: A, text: "The DHCP server is connected to Gi1/0/3", explanation: "Incorrect. The table lists clients, not servers."}
-      - {id: B, text: "Host 0050.7966.6810 leased 10.10.10.21 in VLAN 10 on Gi1/0/3, so DAI will accept ARP from it with that IP/MAC pair on that port", explanation: "Correct. The binding table is the DAI reference."}
+      - {id: A, text: "The DHCP server is connected to Gi1/0/3, because that port appears in the binding table", explanation: "Incorrect. The table lists clients, not servers."}
+      - {id: B, text: "Host 0050.7966.6810 leased 10.10.10.21 on Gi1/0/3, so DAI accepts that pair there", explanation: "Correct. The binding (VLAN 10, Gi1/0/3) is the DAI reference for that IP/MAC pair."}
       - {id: C, text: "Gi1/0/4 is a trusted port", explanation: "Incorrect. The binding table does not show trust state."}
-      - {id: D, text: "Both hosts have static IP addresses", explanation: "Incorrect. Type dhcp-snooping shows they used DHCP."}
+      - {id: D, text: "Both hosts have static IP addresses that were added to the binding table manually", explanation: "Incorrect. Type dhcp-snooping shows they used DHCP."}
     answer: [B]
     explanation: "Each binding ties MAC, IP, VLAN and interface. ARP from Gi1/0/3 claiming another IP would be dropped by DAI."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc826"]

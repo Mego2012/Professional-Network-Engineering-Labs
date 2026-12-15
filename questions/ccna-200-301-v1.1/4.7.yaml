@@ -34,10 +34,10 @@ questions:
     type: single
     question: "Which DSCP per-hop behavior is recommended for voice bearer (RTP) traffic?"
     choices:
-      - {id: A, text: "Default (DSCP 0)", explanation: "Incorrect. Best effort gives no priority."}
-      - {id: B, text: "AF41", explanation: "Incorrect. AF41 is commonly used for interactive video."}
+      - {id: A, text: "Default (DSCP 0, best effort)", explanation: "Incorrect. Best effort gives no priority."}
+      - {id: B, text: "AF41 (Assured Forwarding class 4, low drop)", explanation: "Incorrect. AF41 is commonly used for interactive video."}
       - {id: C, text: "EF (Expedited Forwarding, DSCP 46)", explanation: "Correct. EF is designed for low-loss, low-latency, low-jitter traffic."}
-      - {id: D, text: "CS1", explanation: "Incorrect. CS1 is commonly used for scavenger/background traffic."}
+      - {id: D, text: "CS1 (Class Selector 1, DSCP 8)", explanation: "Incorrect. CS1 is commonly used for scavenger/background traffic."}
     answer: [C]
     explanation: "Voice payload is marked EF (46) and placed in a priority queue (LLQ). Signaling is commonly marked CS3."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]
@@ -105,10 +105,10 @@ questions:
     type: scenario
     question: "A branch has a 1 Gbps physical Ethernet link to its provider, but the contract is 200 Mbps and the provider drops traffic above that rate. Which QoS tool should be configured outbound on the branch router?"
     choices:
-      - {id: A, text: "WRED only, without shaping", explanation: "Incorrect. WRED only acts when a queue builds, which will not happen on a 1 Gbps interface carrying 200 Mbps."}
-      - {id: B, text: "Shaping to 200 Mbps with a queuing policy for the shaped traffic", explanation: "Correct. The router then controls which traffic waits or is dropped."}
-      - {id: C, text: "Policing to 1 Gbps", explanation: "Incorrect. That matches the physical rate and does nothing useful."}
-      - {id: D, text: "Marking all traffic EF", explanation: "Incorrect. Marking everything as priority removes any differentiation."}
+      - {id: A, text: "WRED on the physical interface, without shaping", explanation: "Incorrect. WRED only acts when a queue builds, which will not happen on a 1 Gbps interface carrying 200 Mbps."}
+      - {id: B, text: "Shaping to 200 Mbps with a queuing policy inside the shaper", explanation: "Correct. The router then controls which traffic waits or is dropped."}
+      - {id: C, text: "Policing outbound traffic to the 1 Gbps physical interface rate", explanation: "Incorrect. That matches the physical rate and does nothing useful."}
+      - {id: D, text: "Marking all traffic EF so the provider forwards it first", explanation: "Incorrect. Marking everything as priority removes any differentiation and does not stop the provider from dropping traffic above 200 Mbps."}
     answer: [B]
     explanation: "Without shaping, the router sends at line rate and the provider's policer drops random excess packets. Shaping to the contracted rate moves congestion to the router, where a child queuing policy can protect voice and critical data."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
@@ -119,10 +119,10 @@ questions:
     type: single
     question: "What does LLQ (low latency queuing) add to class-based weighted fair queuing (CBWFQ)?"
     choices:
-      - {id: A, text: "Traffic shaping to a contracted rate", explanation: "Incorrect. Shaping is configured separately."}
-      - {id: B, text: "A strict-priority queue for delay-sensitive traffic such as voice, with an implicit policer to prevent starvation of other queues", explanation: "Correct. Priority traffic is sent first, up to its configured rate."}
-      - {id: C, text: "Marking of packets at the trust boundary", explanation: "Incorrect. Marking is a separate function."}
-      - {id: D, text: "Random early drop for TCP flows", explanation: "Incorrect. That is WRED."}
+      - {id: A, text: "Traffic shaping of every class to the contracted rate of the WAN link", explanation: "Incorrect. Shaping is configured separately and is not what LLQ adds."}
+      - {id: B, text: "A strict-priority queue for delay-sensitive traffic such as voice, with an implicit policer", explanation: "Correct. Priority traffic is sent first, up to its configured rate, so the other queues are not starved."}
+      - {id: C, text: "Marking of packets at the trust boundary before they enter the class queues", explanation: "Incorrect. Marking is a separate function."}
+      - {id: D, text: "Weighted random early drops for TCP classes so their queues never reach the tail-drop limit", explanation: "Incorrect. That describes WRED, a congestion-avoidance tool, not LLQ."}
     answer: [B]
     explanation: "CBWFQ guarantees bandwidth per class but does not guarantee low delay. LLQ adds a priority queue served before the others; it is limited (policed) during congestion so other classes are not starved."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246", "https://www.rfc-editor.org/rfc/rfc2475"]
@@ -133,10 +133,10 @@ questions:
     type: single
     question: "What problem does WRED (weighted random early detection) primarily address?"
     choices:
-      - {id: A, text: "TCP global synchronization and tail-drop behavior when queues fill up", explanation: "Correct. WRED drops some packets early so that TCP senders back off at different times."}
-      - {id: B, text: "Duplex mismatches", explanation: "Incorrect. Duplex is a Layer 1/2 problem."}
-      - {id: C, text: "Loss of DSCP markings across the WAN", explanation: "Incorrect. WRED does not re-mark packets."}
-      - {id: D, text: "Excess voice delay", explanation: "Incorrect. Delay for voice is handled with a priority queue."}
+      - {id: A, text: "TCP global synchronization caused by tail drop when queues fill", explanation: "Correct. WRED drops some packets early so that TCP senders back off at different times."}
+      - {id: B, text: "Duplex mismatches that cause late collisions on half-duplex links", explanation: "Incorrect. Duplex is a Layer 1/2 configuration problem, not a queuing problem."}
+      - {id: C, text: "Loss of DSCP markings when packets cross a provider WAN", explanation: "Incorrect. WRED does not re-mark packets."}
+      - {id: D, text: "Excess voice delay caused by large data packets ahead in the queue", explanation: "Incorrect. Voice delay is handled with a priority queue (LLQ), not by dropping packets early."}
     answer: [A]
     explanation: "When a queue is full, tail drop discards everything arriving, causing many TCP flows to slow down and speed up together. WRED randomly drops packets earlier, with higher probability for higher drop precedence, keeping queues shorter."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
@@ -159,10 +159,10 @@ questions:
     type: single
     question: "Where should the trust boundary normally be placed in an enterprise campus network?"
     choices:
-      - {id: A, text: "At the core switches", explanation: "Incorrect. Too far from the source; access and distribution would forward untrusted markings."}
-      - {id: B, text: "As close to the source as possible, for example at the access switch port connected to a Cisco IP phone", explanation: "Correct. Markings are accepted from trusted devices and rewritten from untrusted ones."}
-      - {id: C, text: "On user PCs", explanation: "Incorrect. User PCs are usually untrusted because users could mark their traffic as EF."}
-      - {id: D, text: "At the Internet edge router only", explanation: "Incorrect. Untrusted markings would travel across the whole campus first."}
+      - {id: A, text: "At the core switches, where all campus traffic converges before the WAN", explanation: "Incorrect. Too far from the source; access and distribution would forward untrusted markings."}
+      - {id: B, text: "As close to the source as possible, such as the access port connected to a Cisco IP phone", explanation: "Correct. Markings are accepted from trusted devices and rewritten from untrusted ones."}
+      - {id: C, text: "On user PCs, so that applications can set their own DSCP values", explanation: "Incorrect. User PCs are usually untrusted because users could mark their traffic as EF."}
+      - {id: D, text: "At the Internet edge router only, where traffic leaves the enterprise toward the provider", explanation: "Incorrect. Untrusted markings would travel across the whole campus first."}
     answer: [B]
     explanation: "The trust boundary is where the network starts to believe the QoS markings in packets. Placing it at the edge ensures that markings across the rest of the network reflect policy rather than user choice."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2475"]
@@ -242,10 +242,10 @@ questions:
     type: scenario
     question: "During congestion on a WAN link, the voice class (LLQ priority 10 Mbps) is receiving 15 Mbps of EF traffic because a misconfigured application marks its video as EF. What happens?"
     choices:
-      - {id: A, text: "All other classes are starved because the priority queue is unlimited", explanation: "Incorrect. LLQ policing prevents starvation."}
+      - {id: A, text: "All other classes are starved, because the priority queue has no limit while EF traffic keeps arriving", explanation: "Incorrect. The LLQ implicit policer prevents starvation of the other classes."}
       - {id: B, text: "The router increases the link speed", explanation: "Incorrect. QoS cannot change link speed."}
-      - {id: C, text: "The extra traffic moves into the default class automatically", explanation: "Incorrect. IOS does not reclassify excess priority traffic."}
-      - {id: D, text: "Traffic in the priority class above 10 Mbps is dropped during congestion, degrading both the real voice calls and the misclassified video", explanation: "Correct. The LLQ implicit policer protects other classes but not the priority class itself."}
+      - {id: C, text: "The 5 Mbps of excess EF traffic is reclassified into class-default automatically and sent as best effort", explanation: "Incorrect. IOS does not reclassify excess priority traffic; it drops it during congestion."}
+      - {id: D, text: "EF traffic above 10 Mbps is dropped during congestion, hurting real voice calls and the video alike", explanation: "Correct. The LLQ implicit policer protects other classes but not the priority class itself."}
     answer: [D]
     explanation: "This shows why marking must be controlled at the trust boundary and why the priority class must be sized correctly: misuse of EF hurts real-time traffic."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]

@@ -51,7 +51,7 @@ questions:
     question: What is the purpose of administrative distance?
     choices:
       - {id: A, text: "To limit how many hops a packet may traverse", explanation: "Incorrect. TTL limits hops; AD does not."}
-      - {id: B, text: "To choose the best path within a single routing protocol", explanation: "Incorrect. That is the role of the protocol's metric."}
+      - {id: B, text: "To choose the best path among several routes to a prefix that the same routing protocol has learned", explanation: "Incorrect. That is the role of the protocol's metric."}
       - {id: C, text: "To choose between routes to the same prefix learned from different routing sources", explanation: "Correct. AD ranks the trustworthiness of sources; lower is preferred."}
       - {id: D, text: "To select the longest matching prefix", explanation: "Incorrect. Longest match is independent of AD."}
     answer: [C]
@@ -83,7 +83,7 @@ questions:
         * 10.0.45.5
             Route metric is 0, traffic share count is 1
     choices:
-      - {id: A, text: "The OSPF route has a higher metric", explanation: "Incorrect. Metrics from different sources are not compared."}
+      - {id: A, text: "The OSPF route has a higher metric than the static route, so the router keeps it out of the routing table", explanation: "Incorrect. Metrics from different sources are not compared; administrative distance decides between them."}
       - {id: B, text: "The static route has AD 1, which is lower than OSPF's 110, so it wins for the identical prefix", explanation: "Correct. Only the lowest-AD source for an identical prefix is installed."}
       - {id: C, text: "Static routes disable OSPF adjacency on the same interface", explanation: "Incorrect. They have no effect on adjacencies."}
       - {id: D, text: "OSPF routes are listed only with 'show ip ospf route'", explanation: "Incorrect. Installed OSPF routes always appear in 'show ip route'."}
@@ -212,8 +212,8 @@ questions:
     type: troubleshooting
     question: An engineer migrates from RIP to OSPF. Both protocols run during the migration, and the routing table still shows only RIP routes for some prefixes. What is the likely cause?
     choices:
-      - {id: A, text: "OSPF is not yet advertising those prefixes (for example the interfaces are not in OSPF), so RIP is the only source", explanation: "Correct. If OSPF offered the identical prefixes, AD 110 would beat RIP's 120 automatically."}
-      - {id: B, text: "OSPF routes are always installed after a 30-second hold-down", explanation: "Incorrect. OSPF has no hold-down for installing routes."}
+      - {id: A, text: "OSPF is not yet advertising those prefixes (for example their interfaces are not in OSPF)", explanation: "Correct. If OSPF offered the identical prefixes, AD 110 would beat RIP's 120 automatically."}
+      - {id: B, text: "OSPF routes are installed only after a 30-second hold-down that starts when each RIP route ages out", explanation: "Incorrect. OSPF has no hold-down for installing routes; with AD 110 an OSPF route for the same prefix would replace the RIP route immediately."}
       - {id: C, text: "RIP has a lower AD than OSPF", explanation: "Incorrect. RIP's AD (120) is higher than OSPF's (110), so OSPF would win if it offered the same prefixes."}
       - {id: D, text: "Two routing protocols cannot run at the same time", explanation: "Incorrect. They can, and AD decides between them."}
     answer: [A]
@@ -255,10 +255,10 @@ questions:
     type: single
     question: Why does EIGRP use different ADs for internal (90) and external (170) routes?
     choices:
-      - {id: A, text: "Because EIGRP cannot carry external metrics", explanation: "Incorrect. EIGRP external routes carry full metrics."}
+      - {id: A, text: "Because EIGRP cannot carry metrics for external routes, so their AD must make up for the missing metric", explanation: "Incorrect. EIGRP external routes carry full metrics."}
       - {id: B, text: "Because external routes are always faster", explanation: "Incorrect. External routes are not inherently faster; they are less trusted."}
       - {id: C, text: "To allow external routes to override connected routes", explanation: "Incorrect. Nothing overrides connected routes (AD 0)."}
-      - {id: D, text: "To prefer routes that originate inside the EIGRP domain over redistributed ones, reducing the risk of routing loops during redistribution", explanation: "Correct. A redistributed copy of a route should not beat the original internal path."}
+      - {id: D, text: "To prefer routes that originate inside EIGRP over redistributed ones, reducing redistribution loops", explanation: "Correct. A redistributed copy of a route should not beat the original internal path."}
     answer: [D]
     explanation: "Similar logic applies elsewhere: EIGRP summary routes that point to Null0 have AD 5, and iBGP (200) is less trusted than eBGP (20)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]

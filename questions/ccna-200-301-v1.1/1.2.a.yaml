@@ -33,7 +33,7 @@ questions:
     question: "A single-building office has 8 access switches and expects modest growth. Which topology is most cost-effective while still providing redundancy?"
     choices:
       - {id: A, text: "Two-tier: each access switch dual-homed to a pair of collapsed core switches", explanation: "Correct. It provides redundancy without the cost of a separate core layer."}
-      - {id: B, text: "Three-tier with dedicated core, distribution and access layers", explanation: "Incorrect. A separate core adds cost that a single building rarely needs."}
+      - {id: B, text: "Three-tier, with dedicated core, distribution and access layers in the single building", explanation: "Incorrect. A dedicated core adds cost and complexity that eight access switches in one building do not need."}
       - {id: C, text: "Daisy-chaining all access switches in a line", explanation: "Incorrect. A chain creates many single points of failure and long paths."}
       - {id: D, text: "Full mesh between all access switches", explanation: "Incorrect. A full mesh of access switches is expensive and complex for a campus."}
     answer: [A]
@@ -60,10 +60,10 @@ questions:
     type: single
     question: "What is the main limitation of a two-tier design as a campus grows to several buildings, each with its own distribution switch pair?"
     choices:
-      - {id: A, text: "Interconnecting many distribution blocks without a core requires many links and becomes complex", explanation: "Correct. Without a core, distribution pairs must be meshed together, which scales poorly."}
+      - {id: A, text: "Without a core, interconnecting many distribution blocks needs many links and grows complex", explanation: "Correct. A full mesh of distribution pairs scales poorly; a dedicated core simplifies the interconnection."}
       - {id: B, text: "Two-tier designs cannot use VLANs", explanation: "Incorrect. VLANs are fully supported."}
-      - {id: C, text: "Access switches cannot connect to Layer 3 switches", explanation: "Incorrect. Access switches routinely uplink to Layer 3 switches."}
-      - {id: D, text: "Two-tier designs cannot provide redundancy", explanation: "Incorrect. Dual-homing provides redundancy."}
+      - {id: C, text: "Access switches cannot connect to Layer 3 switches, so each building needs its own router", explanation: "Incorrect. Access switches routinely uplink to Layer 3 distribution or collapsed core switches."}
+      - {id: D, text: "Two-tier designs cannot provide redundancy once distribution pairs are spread across buildings", explanation: "Incorrect. Each distribution pair and its dual-homed links still provide redundancy; the issue is interconnection complexity."}
     answer: [A]
     explanation: "When multiple distribution blocks exist, connecting them directly results in a growing mesh (n(n-1)/2 links). Adding a core layer gives each block a simple connection to a central high-speed backbone, which is the three-tier model."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -103,8 +103,8 @@ questions:
     question: "In a two-tier campus, each access switch has uplinks to both collapsed core switches, and the access VLANs span both uplinks at Layer 2. What prevents a Layer 2 loop in this triangle topology?"
     choices:
       - {id: A, text: "Spanning Tree Protocol blocks one uplink per VLAN (unless the uplinks are bundled or routed)", explanation: "Correct. STP blocks a redundant path to keep a loop-free topology."}
-      - {id: B, text: "OSPF automatically blocks the second uplink", explanation: "Incorrect. OSPF is a Layer 3 routing protocol and does not block Layer 2 ports."}
-      - {id: C, text: "The access switch forwards only broadcasts on the second uplink", explanation: "Incorrect. Forwarding broadcasts on both links would cause a broadcast storm."}
+      - {id: B, text: "OSPF on the collapsed core automatically shuts down the second uplink of each access switch", explanation: "Incorrect. OSPF is a routing protocol; it does not block Layer 2 links."}
+      - {id: C, text: "The access switch forwards only broadcast frames on its second uplink and unicast frames on the first", explanation: "Incorrect. Switches do not split traffic types across uplinks this way; without STP, broadcasts would loop."}
       - {id: D, text: "Loops cannot occur with two uplinks", explanation: "Incorrect. Two Layer 2 paths between switches form a loop."}
     answer: [A]
     explanation: "Redundant Layer 2 uplinks form loops, which STP (Rapid PVST+ on Catalyst) resolves by blocking. Designers often align the STP root with the FHRP active gateway, or use alternatives such as multichassis EtherChannel or a routed access design to use both uplinks."
@@ -118,7 +118,7 @@ questions:
     choices:
       - {id: A, text: "To avoid a single point of failure for the whole campus", explanation: "Correct. If one core switch fails, access switches still reach the other."}
       - {id: B, text: "Because one switch cannot route", explanation: "Incorrect. A single multilayer switch can route; the pair is for resilience."}
-      - {id: C, text: "Because each VLAN needs its own core switch", explanation: "Incorrect. One switch carries many VLANs."}
+      - {id: C, text: "Because each VLAN needs its own core switch for its default gateway", explanation: "Incorrect. One core switch can host SVIs for many VLANs; the pair exists for redundancy."}
       - {id: D, text: "Because STP requires exactly two switches", explanation: "Incorrect. STP works with any number of switches."}
     answer: [A]
     explanation: "All traffic between access switches and to the WAN, Internet and servers flows through the collapsed core. A redundant pair with dual-homed access switches and a gateway redundancy protocol keeps the campus running through a device failure."
@@ -130,10 +130,10 @@ questions:
     type: troubleshooting
     question: "In a two-tier design, the two collapsed core switches run HSRP for VLAN 10. Users lose their gateway whenever core switch CS1 is reloaded, even though CS2 is up and all access switches are dual-homed. What is the most likely cause?"
     choices:
-      - {id: A, text: "VLAN 10 is not allowed on the trunks from the access switches to CS2, so CS2 cannot take over the gateway for those users", explanation: "Correct. Without VLAN 10 on the CS2 uplinks, the standby gateway is unreachable."}
+      - {id: A, text: "VLAN 10 is not allowed on the access trunks to CS2, so CS2 cannot take over the gateway", explanation: "Correct. Without VLAN 10 on those trunks, CS2 has no Layer 2 path to the users, so HSRP failover cannot help them."}
       - {id: B, text: "HSRP cannot run on Layer 3 switches", explanation: "Incorrect. HSRP is commonly configured on SVIs of multilayer switches."}
-      - {id: C, text: "Two-tier designs cannot provide gateway redundancy", explanation: "Incorrect. Collapsed core pairs commonly run FHRPs."}
-      - {id: D, text: "The users need two default gateways configured", explanation: "Incorrect. Hosts use the single HSRP virtual IP."}
+      - {id: C, text: "Two-tier designs cannot provide gateway redundancy, so CS2 never takes over the virtual IP", explanation: "Incorrect. Collapsed core pairs commonly provide gateway redundancy with HSRP or VRRP."}
+      - {id: D, text: "The users need a second default gateway configured that points to CS2's real IP", explanation: "Incorrect. HSRP provides one virtual gateway address; hosts need only that."}
     answer: [A]
     explanation: "Gateway redundancy depends on Layer 2 reachability to both FHRP peers. If VLAN 10 is pruned from the uplinks to CS2, failover leaves hosts unable to reach the virtual gateway. Check 'show interfaces trunk' on the access uplinks."
     references: ["https://www.rfc-editor.org/rfc/rfc2281", "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -184,8 +184,8 @@ questions:
     type: scenario
     question: "A company plans to grow from one building to four within two years. It is building the first site now with a two-tier design. What is the best way to keep future migration simple?"
     choices:
-      - {id: A, text: "Treat the collapsed core as the first distribution block and plan for a separate core that later interconnects all blocks", explanation: "Correct. A modular design lets the two-tier block become a three-tier distribution block."}
-      - {id: B, text: "Connect future buildings' access switches directly to the existing collapsed core", explanation: "Incorrect. This creates long uplinks and overloads a single aggregation point."}
+      - {id: A, text: "Treat the collapsed core as the first distribution block and plan a separate core to join all blocks later", explanation: "Correct. Designing the first site as a distribution block lets a core be added later without redesigning it."}
+      - {id: B, text: "Connect each future building's access switches directly to the existing collapsed core pair in this building", explanation: "Incorrect. That stretches one block across buildings and becomes harder to scale and troubleshoot."}
       - {id: C, text: "Use a full mesh between all access switches in every building", explanation: "Incorrect. This does not scale and complicates loop prevention."}
       - {id: D, text: "Avoid VLANs so that no redesign is needed", explanation: "Incorrect. Segmentation is still required and does not solve scaling."}
     answer: [A]
@@ -220,7 +220,7 @@ questions:
       Gi1/0/50            Altn BLK 4         128.50   P2p
     choices:
       - {id: A, text: "VLAN 10 traffic uses the uplink to CS1, and the uplink to CS2 is blocked as a backup", explanation: "Correct. Gi1/0/49 is the root port (forwarding) and Gi1/0/50 is an alternate port (blocking)."}
-      - {id: B, text: "Both uplinks forward VLAN 10 traffic simultaneously", explanation: "Incorrect. Gi1/0/50 is in blocking state for VLAN 10."}
+      - {id: B, text: "Both uplinks forward VLAN 10 traffic at the same time, load-sharing flows between CS1 and CS2", explanation: "Incorrect. Gi1/0/50 is in blocking state for VLAN 10, so only Gi1/0/49 forwards."}
       - {id: C, text: "The uplink to CS2 has failed", explanation: "Incorrect. An alternate blocking port is healthy and ready to take over; a failed link would not appear in the list."}
       - {id: D, text: "Gi1/0/1 connects to a core switch", explanation: "Incorrect. Gi1/0/1 is an edge (PortFast) port toward an end device."}
     answer: [A]
@@ -233,10 +233,10 @@ questions:
     type: single
     question: "Which statement compares two-tier and three-tier campus designs correctly?"
     choices:
-      - {id: A, text: "Two-tier merges core and distribution to save cost; three-tier adds a dedicated core to interconnect multiple distribution blocks", explanation: "Correct. The difference is whether a separate core layer exists."}
-      - {id: B, text: "Two-tier has no access layer", explanation: "Incorrect. Both designs include an access layer."}
+      - {id: A, text: "Two-tier merges core and distribution to save cost; three-tier adds a core to join multiple distribution blocks", explanation: "Correct. The dedicated core in three-tier designs scales interconnection of many distribution blocks."}
+      - {id: B, text: "Two-tier has no access layer; end devices connect directly to the collapsed core switches in the wiring closet", explanation: "Incorrect. Two-tier keeps the access layer and collapses only core and distribution."}
       - {id: C, text: "Three-tier designs cannot provide redundancy", explanation: "Incorrect. Three-tier designs are typically highly redundant."}
-      - {id: D, text: "Two-tier designs are used only for data centers", explanation: "Incorrect. Two-tier is a campus design; data centers typically use spine-leaf."}
+      - {id: D, text: "Two-tier designs are used only in data centers, while three-tier designs are the standard for campuses", explanation: "Incorrect. Two-tier collapsed core designs are common in small and medium campuses."}
     answer: [A]
     explanation: "Both designs follow the hierarchical model. The decision depends on scale: when one aggregation block suffices, collapse core and distribution; when several blocks must be connected, add a core."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -261,10 +261,10 @@ questions:
     type: single
     question: "A two-tier campus uses EtherChannel from each access switch to a pair of collapsed core switches that operate as one logical switch (for example, a StackWise Virtual pair). What is the main benefit?"
     choices:
-      - {id: A, text: "Both uplinks forward traffic at the same time without STP blocking one of them", explanation: "Correct. The bundle is one logical link to one logical switch, so no Layer 2 loop exists."}
-      - {id: B, text: "STP must be disabled on all switches", explanation: "Incorrect. STP should stay enabled as a safeguard; it simply sees a single logical link."}
+      - {id: A, text: "Both uplinks forward traffic at once, with no STP blocking either one", explanation: "Correct. A multichassis EtherChannel is one logical link, so STP sees no loop and both members forward."}
+      - {id: B, text: "STP must be disabled on all switches before the EtherChannel bundle can form", explanation: "Incorrect. STP stays enabled as a safeguard; it simply treats the bundle as one link."}
       - {id: C, text: "Access switches no longer need VLANs", explanation: "Incorrect. VLANs are still used."}
-      - {id: D, text: "Routing between VLANs becomes unnecessary", explanation: "Incorrect. Inter-VLAN routing is still required."}
+      - {id: D, text: "Routing between VLANs is no longer needed because the pair acts as one switch", explanation: "Incorrect. Inter-VLAN routing is still required; the pair still provides SVIs for it."}
     answer: [A]
     explanation: "Multichassis EtherChannel with a virtual switching pair removes the triangle loop, so all uplinks carry traffic, failover is fast, and the logical pair presents a single gateway and STP bridge."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

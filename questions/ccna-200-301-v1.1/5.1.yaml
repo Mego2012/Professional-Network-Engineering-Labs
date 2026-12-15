@@ -6,7 +6,7 @@ questions:
     type: single
     question: "Which term describes a weakness in a system, such as an unpatched software flaw or a weak default password?"
     choices:
-      - {id: A, text: "Mitigation", explanation: "Incorrect. A mitigation reduces the likelihood or impact of a compromise."}
+      - {id: A, text: "Countermeasure", explanation: "Incorrect. A countermeasure (mitigation) reduces the likelihood or impact of a compromise."}
       - {id: B, text: "Vulnerability", explanation: "Correct. A vulnerability is a weakness that could be used to compromise a system."}
       - {id: C, text: "Threat", explanation: "Incorrect. A threat is a potential danger, such as an attacker, that could take advantage of a weakness."}
       - {id: D, text: "Exploit", explanation: "Incorrect. An exploit is the tool or technique that uses a vulnerability."}
@@ -50,8 +50,8 @@ questions:
     choices:
       - {id: A, text: "Phishing", explanation: "Incorrect. Phishing tricks users through messages."}
       - {id: B, text: "Distributed denial of service (DDoS)", explanation: "Correct. Many sources (a botnet) attack one target."}
-      - {id: C, text: "Man-in-the-middle", explanation: "Incorrect. MITM intercepts traffic between two parties."}
-      - {id: D, text: "Reconnaissance", explanation: "Incorrect. Reconnaissance gathers information before an attack."}
+      - {id: C, text: "Man-in-the-middle (on-path) attack", explanation: "Incorrect. MITM intercepts traffic between two parties."}
+      - {id: D, text: "Reconnaissance (ping sweep and port scan)", explanation: "Incorrect. Reconnaissance gathers information before an attack; it does not flood one target."}
     answer: [B]
     explanation: "A DDoS uses many distributed sources, often a botnet, which makes simple source-based blocking ineffective. Mitigations include provider scrubbing, rate limiting and upstream filtering."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
@@ -63,7 +63,7 @@ questions:
     question: "An attacker sends small DNS queries with a spoofed source address (the victim's) to many open resolvers, which send large responses to the victim. What is this attack called?"
     choices:
       - {id: A, text: "Reflection and amplification attack", explanation: "Correct. Third-party servers reflect and enlarge the traffic toward the victim."}
-      - {id: B, text: "Brute-force attack", explanation: "Incorrect. Brute force guesses credentials."}
+      - {id: B, text: "Brute-force (credential guessing) attack", explanation: "Incorrect. Brute force guesses credentials; it does not use third-party servers to enlarge traffic."}
       - {id: C, text: "Trojan horse", explanation: "Incorrect. A trojan is malware disguised as legitimate software."}
       - {id: D, text: "VLAN hopping", explanation: "Incorrect. VLAN hopping attacks Layer 2 segmentation."}
     answer: [A]
@@ -105,10 +105,10 @@ questions:
     type: single
     question: "An attacker on the same LAN sends gratuitous ARP replies claiming the default gateway's IP address with the attacker's MAC address. What is the attacker trying to achieve?"
     choices:
-      - {id: A, text: "A VLAN hopping attack", explanation: "Incorrect. VLAN hopping uses trunking or double tagging."}
+      - {id: A, text: "VLAN hopping by double tagging frames toward the gateway", explanation: "Incorrect. VLAN hopping uses trunking or double tagging, not ARP replies."}
       - {id: B, text: "Password brute forcing", explanation: "Incorrect. The attack targets address resolution, not credentials."}
-      - {id: C, text: "A DHCP starvation attack", explanation: "Incorrect. DHCP starvation exhausts address pools with fake requests."}
-      - {id: D, text: "A man-in-the-middle position by redirecting traffic through the attacker (ARP spoofing/poisoning)", explanation: "Correct. Hosts update their ARP caches with the false mapping."}
+      - {id: C, text: "DHCP starvation, exhausting the pool so clients lose their gateway", explanation: "Incorrect. DHCP starvation exhausts address pools with fake requests; it does not forge ARP replies."}
+      - {id: D, text: "A man-in-the-middle position through ARP spoofing (poisoning)", explanation: "Correct. Hosts update their ARP caches with the false mapping and send gateway traffic through the attacker."}
     answer: [D]
     explanation: "ARP has no authentication, so forged replies can poison caches. Dynamic ARP Inspection on switches mitigates this by validating ARP against DHCP snooping bindings."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949", "https://www.rfc-editor.org/rfc/rfc826"]
@@ -146,7 +146,7 @@ questions:
     type: single
     question: "Which mitigation directly addresses the vulnerability exploited by a known, published buffer overflow in a router's software?"
     choices:
-      - {id: A, text: "Disabling CDP on all interfaces", explanation: "Incorrect. CDP reduces information leakage but does not fix this flaw."}
+      - {id: A, text: "Disabling CDP on all interfaces to hide the software version", explanation: "Incorrect. CDP reduces information leakage but does not fix this flaw."}
       - {id: B, text: "Upgrading the software to a fixed release", explanation: "Correct. Patching removes the flaw."}
       - {id: C, text: "Changing the router's hostname", explanation: "Incorrect. This has no security effect."}
       - {id: D, text: "Configuring a longer exec-timeout", explanation: "Incorrect. This does not affect the software flaw."}
@@ -162,7 +162,7 @@ questions:
     choices:
       - {id: A, text: "Brute-force attack", explanation: "Correct. It exhaustively tries combinations."}
       - {id: B, text: "Phishing", explanation: "Incorrect. Phishing tricks the user into revealing the password."}
-      - {id: C, text: "Replay attack", explanation: "Incorrect. A replay reuses captured data."}
+      - {id: C, text: "Credential replay attack", explanation: "Incorrect. A replay reuses captured authentication data instead of guessing."}
       - {id: D, text: "Dictionary attack", explanation: "Incorrect. A dictionary attack uses a list of likely words and known passwords."}
     answer: [A]
     explanation: "Long, complex passwords, account lockout or rate limiting, and MFA reduce the success of brute-force and dictionary attacks."
@@ -206,8 +206,8 @@ questions:
     choices:
       - {id: A, text: "A policy that requires strong passwords", explanation: "Incorrect. That is a control."}
       - {id: B, text: "Any software bug", explanation: "Incorrect. A bug is a potential vulnerability, not risk itself."}
-      - {id: C, text: "The likelihood that a threat will exploit a vulnerability, combined with the impact if it does", explanation: "Correct. Risk considers both probability and consequence."}
-      - {id: D, text: "The tool used by an attacker", explanation: "Incorrect. That is an exploit."}
+      - {id: C, text: "The likelihood of a threat exploiting a vulnerability, combined with its impact", explanation: "Correct. Risk considers both probability and consequence."}
+      - {id: D, text: "The tool or technique that an attacker uses to take advantage of a system weakness", explanation: "Incorrect. That is an exploit."}
     answer: [C]
     explanation: "Risk management identifies assets, threats and vulnerabilities, estimates likelihood and impact, and selects mitigations to bring risk to an acceptable level."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4949"]
@@ -230,9 +230,9 @@ questions:
     type: troubleshooting
     question: "A switch suddenly floods all unicast traffic out of every port in VLAN 10, and 'show mac address-table count' shows the table is full of thousands of random MAC addresses learned on Gi1/0/7. What attack is in progress and what mitigates it?"
     choices:
-      - {id: A, text: "MAC address table overflow (flooding); enable port security to limit MAC addresses per port", explanation: "Correct. With a full table, the switch floods unknown unicasts, allowing eavesdropping."}
-      - {id: B, text: "DHCP starvation; increase the lease time", explanation: "Incorrect. The symptom is a full MAC table, not exhausted leases."}
-      - {id: C, text: "ARP spoofing; enable NTP authentication", explanation: "Incorrect. NTP is unrelated."}
+      - {id: A, text: "MAC address table overflow; enable port security to limit MACs per port", explanation: "Correct. With a full table, the switch floods unknown unicasts, allowing eavesdropping."}
+      - {id: B, text: "DHCP starvation from Gi1/0/7; increase the lease time on the DHCP pool", explanation: "Incorrect. The symptom is a full MAC table, not exhausted leases."}
+      - {id: C, text: "ARP spoofing toward the gateway; enable Dynamic ARP Inspection on VLAN 10", explanation: "Incorrect. DAI addresses ARP spoofing, but the symptom here is a MAC table filled with random addresses."}
       - {id: D, text: "Ping sweep; disable ICMP", explanation: "Incorrect. ICMP does not fill a MAC table."}
     answer: [A]
     explanation: "A MAC flooding tool sends frames with random source MACs to fill the CAM table. The switch then floods traffic like a hub. Port security limits the number of MACs per access port."
@@ -273,8 +273,8 @@ questions:
     question: "A security team scores a vulnerability using its public CVE identifier. What is the purpose of a CVE identifier?"
     choices:
       - {id: A, text: "It is the name of the attacker group", explanation: "Incorrect. Threat actor names are separate."}
-      - {id: B, text: "It gives a unique, common name to a publicly known vulnerability so vendors and teams can refer to the same issue", explanation: "Correct. It is an identifier, not a fix."}
-      - {id: C, text: "It is a patch that fixes the vulnerability", explanation: "Incorrect. Patches come from vendors."}
+      - {id: B, text: "It gives each publicly known vulnerability a unique name that vendors and teams share", explanation: "Correct. It lets everyone refer to the same issue; it is an identifier, not a fix."}
+      - {id: C, text: "It is the vendor patch that fixes the vulnerability, distributed through the CVE database", explanation: "Incorrect. CVE only names the vulnerability; patches come from vendors."}
       - {id: D, text: "It is an encryption standard", explanation: "Incorrect. It has nothing to do with encryption."}
     answer: [B]
     explanation: "CVE identifiers let advisories, scanners and patches reference the same vulnerability. Severity scores (such as CVSS) help prioritize remediation."

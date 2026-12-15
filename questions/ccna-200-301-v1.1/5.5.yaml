@@ -63,10 +63,10 @@ questions:
     type: single
     question: "What does IPsec tunnel mode do to the original packet?"
     choices:
-      - {id: A, text: "Encapsulates the entire original IP packet, including its header, inside a new IP header", explanation: "Correct. Private addresses are hidden inside the tunnel."}
+      - {id: A, text: "Encapsulates the whole original packet, header included, inside a new IP header", explanation: "Correct. Private addresses are hidden inside the tunnel."}
       - {id: B, text: "Removes the IP header completely", explanation: "Incorrect. A packet always needs an IP header to be routed."}
-      - {id: C, text: "Converts the packet into a TCP stream", explanation: "Incorrect. IPsec does not change packets into TCP."}
-      - {id: D, text: "Encrypts only the payload and keeps the original header as the outer header", explanation: "Incorrect. That describes transport mode."}
+      - {id: C, text: "Converts the packet into a TCP stream between the two VPN peers", explanation: "Incorrect. IPsec does not change packets into TCP."}
+      - {id: D, text: "Encrypts only the payload and keeps the original IP header as the outer header", explanation: "Incorrect. That describes transport mode."}
     answer: [A]
     explanation: "Tunnel mode is used between gateways: the new outer header carries the public gateway addresses, while the original header (often with private addresses) is protected inside ESP."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301", "https://www.rfc-editor.org/rfc/rfc4303"]
@@ -93,7 +93,7 @@ questions:
     type: single
     question: "Which mechanism do two IPsec peers use to agree on a shared secret key over an untrusted network without sending the key itself?"
     choices:
-      - {id: A, text: "TFTP", explanation: "Incorrect. Unrelated."}
+      - {id: A, text: "RSA signatures with X.509 certificates", explanation: "Incorrect. RSA signatures authenticate the peers in IKE; they do not produce the shared key."}
       - {id: B, text: "Diffie-Hellman key exchange", explanation: "Correct. DH lets both sides compute the same secret."}
       - {id: C, text: "AES encryption", explanation: "Incorrect. AES uses the key after it has been agreed."}
       - {id: D, text: "MD5 hashing", explanation: "Incorrect. A hash does not create a shared key."}
@@ -120,9 +120,9 @@ questions:
     question: "Why is GRE over IPsec often used for site-to-site VPNs that need to run OSPF between sites?"
     choices:
       - {id: A, text: "IPsec cannot be used between routers", explanation: "Incorrect. IPsec is widely used between routers."}
-      - {id: B, text: "GRE provides stronger encryption than IPsec", explanation: "Incorrect. GRE has no encryption."}
-      - {id: C, text: "OSPF requires TCP, which only GRE supports", explanation: "Incorrect. OSPF runs directly over IP (protocol 89)."}
-      - {id: D, text: "A pure policy-based IPsec tunnel does not carry multicast routing protocol traffic, while GRE can, and IPsec then encrypts the GRE packets", explanation: "Correct. The combination gives routing plus encryption."}
+      - {id: B, text: "GRE adds its own encryption layer, so OSPF hellos stay protected before IPsec is applied", explanation: "Incorrect. GRE has no encryption; IPsec provides it."}
+      - {id: C, text: "OSPF requires TCP sessions between neighbors, which only a GRE tunnel interface can carry", explanation: "Incorrect. OSPF runs directly over IP (protocol 89)."}
+      - {id: D, text: "Plain policy-based IPsec does not carry OSPF multicast; GRE does, and IPsec encrypts the GRE", explanation: "Correct. GRE carries the multicast routing protocol traffic and IPsec then encrypts the GRE packets, giving routing plus encryption."}
     answer: [D]
     explanation: "Classic crypto-map IPsec only protects unicast traffic matched by an ACL. GRE (or a virtual tunnel interface) presents a routable interface that carries multicast, allowing dynamic routing over the VPN."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
@@ -154,10 +154,10 @@ questions:
           #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
            local crypto endpt.: 198.51.100.2, remote crypto endpt.: 203.0.113.1
     choices:
-      - {id: A, text: "R2 encrypts and sends traffic, but nothing is received back from the peer, so the problem is on the return path or the remote side", explanation: "Correct. Encaps grows while decaps stays at zero."}
+      - {id: A, text: "R2 encrypts and sends traffic but receives nothing back, pointing to the return path or peer", explanation: "Correct. Encaps grows while decaps stays at zero, so the problem is on the return path or the remote side."}
       - {id: B, text: "The tunnel works perfectly", explanation: "Incorrect. Zero decaps means no traffic is coming back."}
-      - {id: C, text: "The IKE phase has failed, so no SA exists", explanation: "Incorrect. An IPsec SA with counters exists, so negotiation succeeded."}
-      - {id: D, text: "R2 is not sending any traffic into the tunnel", explanation: "Incorrect. Encaps is 1,250."}
+      - {id: C, text: "The IKE phase has failed, so no SA exists and traffic is sent in clear text", explanation: "Incorrect. An IPsec SA with counters exists, so negotiation succeeded."}
+      - {id: D, text: "R2 is not sending any traffic into the tunnel, because its crypto ACL matches no user traffic", explanation: "Incorrect. Encaps is 1,250, so R2 is encrypting traffic."}
     answer: [A]
     explanation: "Comparing encaps and decaps counters on both peers isolates one-way problems: for example the peer's crypto ACL does not mirror R2's, a missing route on the remote LAN, or a filter blocking ESP."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4303"]
@@ -169,9 +169,9 @@ questions:
     question: "What is split tunneling on a remote access VPN?"
     choices:
       - {id: A, text: "Each packet is encrypted twice", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "Only traffic for corporate networks goes through the tunnel; other traffic goes directly to the Internet", explanation: "Correct. Reduces load on the VPN concentrator."}
+      - {id: B, text: "Only traffic to corporate networks uses the tunnel; other traffic goes straight to the Internet", explanation: "Correct. Reduces load on the VPN concentrator."}
       - {id: C, text: "Traffic is split between ESP and AH", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "The tunnel is split across two physical links for redundancy", explanation: "Incorrect. That is not split tunneling."}
+      - {id: D, text: "The tunnel is split across two physical Internet links so one can fail without dropping the VPN", explanation: "Incorrect. That describes link redundancy, not split tunneling."}
     answer: [B]
     explanation: "Split tunneling saves bandwidth but means Internet traffic is not inspected by corporate security controls; full tunneling sends everything through the VPN."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
@@ -195,9 +195,9 @@ questions:
     question: "A remote user's home router performs NAT. Which mechanism allows the user's IPsec client to build a tunnel to the corporate VPN gateway?"
     choices:
       - {id: A, text: "Using IKE over TCP 23", explanation: "Incorrect. Telnet's port is not used by IKE."}
-      - {id: B, text: "NAT traversal, which encapsulates ESP in UDP 4500 after both sides detect NAT", explanation: "Correct. UDP can be translated by PAT, while raw ESP has no ports."}
+      - {id: B, text: "NAT traversal, which encapsulates ESP in UDP 4500 once NAT is detected", explanation: "Correct. UDP can be translated by PAT, while raw ESP has no ports; both sides detect NAT during IKE."}
       - {id: C, text: "Disabling encryption", explanation: "Incorrect. Not acceptable and not needed."}
-      - {id: D, text: "Switching from ESP to AH", explanation: "Incorrect. AH fails with NAT."}
+      - {id: D, text: "Switching from ESP to AH, which authenticates packets without encrypting them", explanation: "Incorrect. AH includes the outer IP header in its integrity check, so it fails when NAT changes addresses."}
     answer: [B]
     explanation: "ESP has no port numbers, so PAT cannot multiplex it. NAT-T (RFC 3948) wraps ESP in UDP, allowing PAT devices to translate it."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3948", "https://www.rfc-editor.org/rfc/rfc7296"]
@@ -222,9 +222,9 @@ questions:
     type: single
     question: "Which benefit does a site-to-site IPsec VPN over the Internet offer compared with a private leased line?"
     choices:
-      - {id: A, text: "Lower cost while still protecting confidentiality and integrity of traffic between sites", explanation: "Correct. Uses inexpensive Internet connections."}
+      - {id: A, text: "Lower cost while still protecting the confidentiality and integrity of traffic", explanation: "Correct. Uses inexpensive Internet connections."}
       - {id: B, text: "No need for any encryption", explanation: "Incorrect. IPsec is the encryption."}
-      - {id: C, text: "Guaranteed latency and bandwidth", explanation: "Incorrect. The Internet does not guarantee service levels."}
+      - {id: C, text: "Guaranteed latency and bandwidth, because IPsec reserves capacity along the path", explanation: "Incorrect. IPsec reserves nothing, and the Internet does not guarantee service levels."}
       - {id: D, text: "It removes the need for routing", explanation: "Incorrect. Routing is still needed."}
     answer: [A]
     explanation: "VPNs provide secure connectivity over shared infrastructure. They do not provide the service-level guarantees of dedicated circuits."
@@ -265,7 +265,7 @@ questions:
     type: single
     question: "An organization connects 50 branches to headquarters with IPsec and wants branches to build direct tunnels to each other on demand. Which Cisco solution is designed for this?"
     choices:
-      - {id: A, text: "Static NAT", explanation: "Incorrect. Unrelated."}
+      - {id: A, text: "Static NAT with port forwarding", explanation: "Incorrect. NAT translates addresses; it does not build tunnels between branches."}
       - {id: B, text: "HSRP", explanation: "Incorrect. A first-hop redundancy protocol."}
       - {id: C, text: "DMVPN (Dynamic Multipoint VPN)", explanation: "Correct. Uses mGRE, NHRP and IPsec to build spoke-to-spoke tunnels dynamically."}
       - {id: D, text: "Clientless SSL VPN", explanation: "Incorrect. For individual users."}

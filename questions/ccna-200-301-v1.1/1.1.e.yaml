@@ -7,7 +7,7 @@ questions:
     question: "What is the main benefit of using a wireless LAN controller (WLC) with lightweight APs instead of autonomous APs?"
     choices:
       - {id: A, text: "Centralized configuration, monitoring and RF management of many APs", explanation: "Correct. The WLC pushes configuration to all joined APs and coordinates channels and power."}
-      - {id: B, text: "APs no longer need IP addresses", explanation: "Incorrect. Lightweight APs need IP addresses to build CAPWAP tunnels to the WLC."}
+      - {id: B, text: "APs no longer need IP addresses, because the WLC reaches them by MAC address", explanation: "Incorrect. Lightweight APs need IP addresses to build CAPWAP tunnels to the WLC."}
       - {id: C, text: "Wireless clients no longer need to authenticate", explanation: "Incorrect. Security policies still apply; the WLC enforces them centrally."}
       - {id: D, text: "APs can be connected without any cabling", explanation: "Incorrect. APs still require wired (or mesh) uplinks."}
     answer: [A]
@@ -21,7 +21,7 @@ questions:
     question: "In a controller-based (SDN) architecture, what does the northbound interface connect?"
     choices:
       - {id: A, text: "The controller to applications and automation tools, typically through REST APIs", explanation: "Correct. Northbound APIs expose the controller's capabilities to applications and scripts."}
-      - {id: B, text: "The controller to the network devices it manages", explanation: "Incorrect. That is the southbound interface."}
+      - {id: B, text: "The controller to the network devices it manages, typically through NETCONF or OpenFlow", explanation: "Incorrect. That describes the southbound interface; the northbound interface faces applications."}
       - {id: C, text: "Two access switches to each other", explanation: "Incorrect. Device-to-device links are part of the data plane topology, not the controller's interfaces."}
       - {id: D, text: "The console port to a terminal server", explanation: "Incorrect. Console access is out-of-band device management."}
     answer: [A]
@@ -48,10 +48,10 @@ questions:
     type: single
     question: "In a typical SDN controller architecture, which plane is centralized in the controller and which stays distributed on the devices?"
     choices:
-      - {id: A, text: "Control and management functions are centralized; the data plane remains on each device", explanation: "Correct. Devices still forward traffic locally while the controller decides policy and paths."}
+      - {id: A, text: "Control and management are centralized; the data plane stays on each device", explanation: "Correct. The controller computes policy and configuration, while each device still forwards traffic locally."}
       - {id: B, text: "The data plane is centralized; the control plane remains on each device", explanation: "Incorrect. Sending all user traffic through the controller would not scale."}
       - {id: C, text: "All planes move to the controller", explanation: "Incorrect. Packet forwarding still happens in device hardware."}
-      - {id: D, text: "No planes change; the controller only stores backups", explanation: "Incorrect. A controller actively programs devices."}
+      - {id: D, text: "No planes change; the controller only stores configuration backups for each device", explanation: "Incorrect. An SDN controller centralizes control and management functions; it is not just a backup server."}
     answer: [A]
     explanation: "SDN separates the decision-making (control/management) from packet forwarding. The controller computes and pushes configuration or forwarding state; switches, routers and APs forward user traffic in their own data planes."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -116,10 +116,10 @@ questions:
     type: single
     question: "What does Radio Resource Management (RRM) on a WLC do?"
     choices:
-      - {id: A, text: "Automatically adjusts AP channels and transmit power based on measured RF conditions", explanation: "Correct. RRM optimizes coverage and reduces interference across all joined APs."}
-      - {id: B, text: "Assigns VLANs to switch ports", explanation: "Incorrect. VLAN assignment on switch ports is a switch configuration task."}
+      - {id: A, text: "Automatically tunes AP channels and transmit power from measured RF conditions", explanation: "Correct. RRM uses measurements from the APs to assign channels and power levels and reduce interference."}
+      - {id: B, text: "Assigns VLANs to the switch ports that connect the access points", explanation: "Incorrect. Switch port VLANs are configured on the switch, not by RRM."}
       - {id: C, text: "Encrypts client traffic with WPA3", explanation: "Incorrect. Encryption is a security function, not RRM."}
-      - {id: D, text: "Allocates IP addresses to wireless clients", explanation: "Incorrect. That is DHCP."}
+      - {id: D, text: "Allocates IP addresses to wireless clients by acting as the WLAN's DHCP server", explanation: "Incorrect. Address assignment is a DHCP function; RRM manages RF settings."}
     answer: [A]
     explanation: "Because the WLC sees RF reports from every AP, it can coordinate channel assignment, transmit power control and coverage hole detection. This is difficult to achieve with independently configured autonomous APs."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -130,9 +130,9 @@ questions:
     type: troubleshooting
     question: "Wireless clients on WLAN CORP associate successfully but receive no IP address. The WLAN is mapped on the WLC to VLAN 30, and the WLC's uplink to the distribution switch is a trunk. What should be checked first?"
     choices:
-      - {id: A, text: "Whether VLAN 30 is allowed on the trunk to the WLC and has a DHCP server or relay available", explanation: "Correct. If VLAN 30 does not reach the WLC or lacks DHCP service, clients cannot get addresses."}
-      - {id: B, text: "Whether the AP's switch port is a trunk", explanation: "Incorrect. In local mode client traffic is tunnelled to the WLC, so the AP port does not carry VLAN 30."}
-      - {id: C, text: "Whether the AP has PoE", explanation: "Incorrect. The AP is running because clients can associate."}
+      - {id: A, text: "Whether VLAN 30 is allowed on the WLC trunk and has a DHCP server or relay", explanation: "Correct. Client traffic leaves the WLC on VLAN 30, so the VLAN must be carried on the trunk and reach a DHCP server or relay."}
+      - {id: B, text: "Whether the AP's switch port is a trunk that also carries VLAN 30 to the AP", explanation: "Incorrect. In local mode, client traffic is tunneled to the WLC, so the AP port does not need VLAN 30."}
+      - {id: C, text: "Whether the AP receives enough PoE to power both radios", explanation: "Incorrect. Clients already associate, so the AP is powered and its radios are working."}
       - {id: D, text: "Whether the SSID is broadcast", explanation: "Incorrect. Clients already found and associated to the SSID."}
     answer: [A]
     explanation: "Association proves the RF and AP-WLC path work. Address assignment depends on the WLC bridging client traffic onto VLAN 30 and a DHCP server (or ip helper-address on the VLAN 30 gateway) being reachable. A VLAN pruned from the trunk is a common cause."
@@ -144,9 +144,9 @@ questions:
     type: single
     question: "Which statement about an embedded wireless controller is correct?"
     choices:
-      - {id: A, text: "The controller function runs on a Catalyst access point or switch instead of a dedicated appliance", explanation: "Correct. Embedded controllers suit small sites that do not justify a separate WLC."}
-      - {id: B, text: "It can only manage autonomous APs", explanation: "Incorrect. Embedded controllers manage lightweight APs."}
-      - {id: C, text: "It requires a cloud subscription to forward traffic", explanation: "Incorrect. That describes cloud-managed solutions, and even they forward data locally."}
+      - {id: A, text: "The controller runs on a Catalyst access point or switch instead of a dedicated appliance", explanation: "Correct. Embedded wireless controllers run the WLC function on Catalyst APs or switches."}
+      - {id: B, text: "It can manage only autonomous APs that keep their own local configuration", explanation: "Incorrect. It manages lightweight APs; autonomous APs are configured individually."}
+      - {id: C, text: "It requires an active cloud subscription and forwards all client traffic through the cloud dashboard", explanation: "Incorrect. An embedded controller is on-premises; cloud-managed APs are a different model, and even they do not send client traffic through the dashboard."}
       - {id: D, text: "It runs on wireless clients", explanation: "Incorrect. Clients never host the controller."}
     answer: [A]
     explanation: "Cisco offers WLC software as an appliance, as a virtual machine or cloud instance, and embedded on Catalyst 9100 APs (EWC) or Catalyst 9000 switches. The embedded model reduces cost for small deployments."
@@ -172,8 +172,8 @@ questions:
     type: scenario
     question: "A network team must add a new VLAN and associated policy to 300 campus switches. Compared with per-device CLI configuration, what is the main operational advantage of doing this through a controller?"
     choices:
-      - {id: A, text: "The intent is defined once and the controller pushes consistent configuration to all devices, reducing errors", explanation: "Correct. Centralized, template-driven deployment improves consistency and speed."}
-      - {id: B, text: "Switches no longer need a data plane", explanation: "Incorrect. Switches still forward traffic in hardware."}
+      - {id: A, text: "Intent is defined once and the controller pushes consistent configuration to every device", explanation: "Correct. Central definition removes repetitive per-device CLI work and the configuration drift and typing errors it causes."}
+      - {id: B, text: "The switches no longer need a data plane, because the controller forwards all user traffic", explanation: "Incorrect. Devices still forward traffic; the controller centralizes control and management, not forwarding."}
       - {id: C, text: "VLANs become unnecessary", explanation: "Incorrect. The controller still configures VLANs; it just automates the work."}
       - {id: D, text: "The controller replaces spanning tree", explanation: "Incorrect. Controller management does not by itself remove Layer 2 protocols."}
     answer: [A]
@@ -212,10 +212,10 @@ questions:
     type: single
     question: "On a WLC, which statement correctly describes the relationship between WLANs and VLANs?"
     choices:
-      - {id: A, text: "Each WLAN (SSID) is mapped to a WLC interface or VLAN, which places client traffic onto that wired VLAN", explanation: "Correct. The WLAN-to-VLAN mapping decides which wired network wireless clients join."}
-      - {id: B, text: "VLANs are only used for AP management, never for client traffic", explanation: "Incorrect. Client traffic is bridged onto VLANs according to the WLAN mapping."}
+      - {id: A, text: "Each WLAN (SSID) maps to a WLC interface or VLAN that places client traffic on that wired VLAN", explanation: "Correct. The WLAN-to-interface mapping determines which wired VLAN client traffic enters."}
+      - {id: B, text: "VLANs are used only for AP and controller management, while client traffic stays inside CAPWAP", explanation: "Incorrect. Client traffic leaves CAPWAP at the WLC and enters the VLAN mapped to the WLAN."}
       - {id: C, text: "All WLANs must share VLAN 1", explanation: "Incorrect. Separate WLANs are typically mapped to separate VLANs for segmentation."}
-      - {id: D, text: "A WLAN can exist only if its VLAN is configured on the AP switch port", explanation: "Incorrect. In local mode the AP port does not carry client VLANs; the WLC does."}
+      - {id: D, text: "A WLAN can exist only if its VLAN is configured on each AP's switch port as an access VLAN", explanation: "Incorrect. In local mode the AP port is an access port in the AP management VLAN; the client VLAN is needed at the WLC."}
     answer: [A]
     explanation: "Controllers map WLANs to dynamic interfaces (AireOS) or VLANs through policy profiles (Catalyst 9800). This keeps guest and corporate users in separate wired segments with separate subnets and policies."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -254,10 +254,10 @@ questions:
     type: scenario
     question: "A WLC in the data center uses a single uplink to the core. A design review flags it as a risk. Which change most directly improves controller availability for the APs?"
     choices:
-      - {id: A, text: "Deploy a second controller in high availability (or as a secondary controller) and use redundant uplinks", explanation: "Correct. Controller and link redundancy let APs keep or regain a controller connection after a failure."}
-      - {id: B, text: "Convert all APs to monitor mode", explanation: "Incorrect. Monitor mode APs do not serve clients."}
+      - {id: A, text: "Deploy a second controller (HA pair or secondary controller) and use redundant uplinks", explanation: "Correct. A redundant controller and uplinks remove the single points of failure for AP control."}
+      - {id: B, text: "Convert all APs to monitor mode so they keep running if the controller fails", explanation: "Incorrect. Monitor mode APs serve no clients, so this removes service instead of protecting it."}
       - {id: C, text: "Increase the AP transmit power", explanation: "Incorrect. RF power does not address controller failure."}
-      - {id: D, text: "Change all WLANs to open authentication", explanation: "Incorrect. This weakens security without improving availability."}
+      - {id: D, text: "Change all WLANs to open authentication so that clients reassociate faster after a controller failure", explanation: "Incorrect. Weakening security does nothing for controller availability."}
     answer: [A]
     explanation: "Local mode APs depend on their controller. Redundancy options include stateful HA pairs, primary/secondary/tertiary controller assignments for APs, and link aggregation on controller uplinks so a single failure does not isolate the WLC."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

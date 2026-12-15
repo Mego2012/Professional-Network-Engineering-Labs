@@ -50,8 +50,8 @@ questions:
     question: Why is a default route a good fit for a stub branch router with one WAN link?
     choices:
       - {id: A, text: "Default routes have lower AD than connected routes", explanation: "Incorrect. Static AD is 1; connected is 0."}
-      - {id: B, text: "All non-local destinations leave through the same next hop, so one route replaces many specific routes", explanation: "Correct. A stub network has only one way out."}
-      - {id: C, text: "Default routes provide automatic failover between links", explanation: "Incorrect. With a single link there is no alternative path."}
+      - {id: B, text: "All non-local traffic leaves through one next hop, so one route replaces many specific routes", explanation: "Correct. A stub network has only one way out."}
+      - {id: C, text: "Default routes provide automatic failover between the WAN link and the branch's LAN interfaces", explanation: "Incorrect. With a single WAN link there is no alternative path, and a static default does not fail over by itself."}
       - {id: D, text: "Default routes are required for OSPF adjacencies", explanation: "Incorrect. OSPF does not need a default route to form adjacencies."}
     answer: [B]
     explanation: Default routes reduce routing table size and configuration on stub routers. HQ still needs routes back to the branch LAN.
@@ -75,8 +75,8 @@ questions:
         Internet address is 203.0.113.2/29
     choices:
       - {id: A, text: "R1 needs 'ip default-network'", explanation: "Incorrect. That legacy command is not needed."}
-      - {id: B, text: "The default route points to 203.0.113.9, which is not on any connected subnet and has no other route, so it is not installed", explanation: "Correct. The next hop is unresolvable and the gateway of last resort is not set."}
-      - {id: C, text: "Default routes must use an exit interface on routers", explanation: "Incorrect. Next-hop defaults are normal and preferred on Ethernet."}
+      - {id: B, text: "The next hop 203.0.113.9 is not on a connected subnet and has no route, so the default is not installed", explanation: "Correct. The next hop is unresolvable and the gateway of last resort is not set."}
+      - {id: C, text: "Default routes must name an exit interface on routers, so a default with only a next-hop address is ignored", explanation: "Incorrect. Next-hop defaults are normal and preferred on Ethernet; the problem is that this next hop cannot be resolved."}
       - {id: D, text: "The mask 0.0.0.0 is invalid", explanation: "Incorrect. 0.0.0.0 0.0.0.0 is the correct default."}
     answer: [B]
     explanation: The ISP-facing interface is 203.0.113.0/29 (.1 - .6). The next hop .9 is outside that subnet. Correct the next hop to the ISP's address within 203.0.113.0/29.
@@ -118,7 +118,7 @@ questions:
       - {id: A, text: "Configure 'default-information originate' under router ospf on the edge router", explanation: "Correct. The edge router advertises its default route into OSPF, so internal routers learn O*E2 0.0.0.0/0."}
       - {id: B, text: "Configure 'ip default-gateway' on every internal router", explanation: "Incorrect. Routers with IP routing enabled ignore ip default-gateway."}
       - {id: C, text: "Redistribute connected routes into OSPF", explanation: "Incorrect. This advertises connected subnets, not a default route."}
-      - {id: D, text: "Add 'network 0.0.0.0 255.255.255.255 area 0' on the edge router", explanation: "Incorrect. This enables OSPF on all interfaces; it does not advertise a default route."}
+      - {id: D, text: "Add 'network 0.0.0.0 255.255.255.255 area 0' on the edge router so OSPF advertises 0.0.0.0/0", explanation: "Incorrect. This enables OSPF on all interfaces; it does not advertise a default route."}
     answer: [A]
     explanation: default-information originate advertises the default only while the edge router has one, so internal routers stop sending Internet traffic to it if its own default fails.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]
@@ -218,9 +218,9 @@ questions:
     type: single
     question: An edge router has a default route to the ISP and the internal network uses 10.0.0.0/8. Why might the engineer also configure 'ip route 10.0.0.0 255.0.0.0 Null0'?
     choices:
-      - {id: A, text: "To advertise 10.0.0.0/8 to the ISP", explanation: "Incorrect. A static route alone does not advertise anything."}
+      - {id: A, text: "To advertise 10.0.0.0/8 to the ISP so return traffic for all internal subnets is routed back", explanation: "Incorrect. A static route alone does not advertise anything."}
       - {id: B, text: "To make the default route float", explanation: "Incorrect. Floating routes depend on AD."}
-      - {id: C, text: "To drop traffic to unused 10.x destinations locally instead of sending it to the ISP via the default route", explanation: "Correct. The /8 Null0 route is more specific than the default; real internal subnets are more specific still."}
+      - {id: C, text: "To drop traffic to unused 10.x destinations locally instead of sending it to the ISP", explanation: "Correct. The /8 Null0 route is more specific than the default; real internal subnets are more specific still."}
       - {id: D, text: "To enable NAT for 10.0.0.0/8", explanation: "Incorrect. NAT configuration is separate."}
     answer: [C]
     explanation: Without the discard route, packets to unassigned private addresses would leak toward the ISP and could loop or be dropped there.
@@ -249,7 +249,7 @@ questions:
     choices:
       - {id: A, text: "It uses CDP to discover the ISP router", explanation: "Incorrect. CDP does not install routes."}
       - {id: B, text: "It needs an OSPF adjacency with the ISP", explanation: "Incorrect. ISPs rarely run OSPF with customers; DHCP provides the gateway."}
-      - {id: C, text: "It cannot get a default route and must use NAT instead", explanation: "Incorrect. NAT translates addresses; it does not provide routes."}
+      - {id: C, text: "It cannot get a default route from DHCP and must rely on NAT to reach the ISP's networks instead", explanation: "Incorrect. NAT translates addresses; it does not provide routes."}
       - {id: D, text: "IOS installs a static default route toward the default gateway learned from the DHCP server", explanation: "Correct. With 'ip address dhcp', IOS installs a default route (AD 254) via the DHCP-provided gateway."}
     answer: [D]
     explanation: The DHCP-learned default has AD 254 so that any manually configured default route takes priority.
@@ -271,9 +271,9 @@ questions:
             Route metric is 1, traffic share count is 1
     choices:
       - {id: A, text: "R4 has a static default route with AD 110", explanation: "Incorrect. The source is OSPF, not static."}
-      - {id: B, text: "R4 learned its default route via OSPF from the router with ID 1.1.1.1, which runs default-information originate", explanation: "Correct. O*E2 with 'from 1.1.1.1' identifies the advertising ASBR."}
+      - {id: B, text: "R4 learned its default via OSPF from router ID 1.1.1.1, which runs default-information originate", explanation: "Correct. O*E2 with 'from 1.1.1.1' identifies the advertising ASBR."}
       - {id: C, text: "The default route is an intra-area route", explanation: "Incorrect. It is an external type 2 route."}
-      - {id: D, text: "1.1.1.1 is the next hop that R4 forwards packets to", explanation: "Incorrect. The next hop is 10.0.14.1; 1.1.1.1 is the originating router ID."}
+      - {id: D, text: "1.1.1.1 is the next hop that R4 forwards Internet packets to, because it is the router that advertised the default", explanation: "Incorrect. The next hop is 10.0.14.1; 1.1.1.1 is the originating router ID."}
     answer: [B]
     explanation: "'from' identifies the originator; the first address in the descriptor block is the actual next hop."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc2328"]

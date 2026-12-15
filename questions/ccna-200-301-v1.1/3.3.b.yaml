@@ -72,10 +72,10 @@ questions:
       R2# show ip route connected | include 10.0.23
       C        10.0.23.0/30 is directly connected, GigabitEthernet0/1
     choices:
-      - {id: A, text: "It will be removed because the mask is invalid", explanation: "Incorrect. 255.255.252.0 is a valid /22 mask and 10.40.0.0 is a /22 boundary."}
+      - {id: A, text: "It will be removed from the routing table because 255.255.252.0 is not a valid mask for network 10.40.0.0", explanation: "Incorrect. 255.255.252.0 is a valid /22 mask and 10.40.0.0 is a /22 boundary."}
       - {id: B, text: "It is a default route", explanation: "Incorrect. The prefix is 10.40.0.0/22."}
       - {id: C, text: "It is a host route", explanation: "Incorrect. A host route is /32; this is a /22."}
-      - {id: D, text: "It is a recursive static route that resolves 10.0.23.3 through the connected route on GigabitEthernet0/1", explanation: "Correct. The next hop is on R2's connected 10.0.23.0/30 subnet."}
+      - {id: D, text: "It is a recursive static route whose next hop 10.0.23.3 resolves through the connected Gi0/1 route", explanation: "Correct. The next hop is on R2's connected 10.0.23.0/30 subnet."}
     answer: [D]
     explanation: Network routes can describe any block size. Here the /22 covers 10.40.0.0 - 10.40.3.255.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -116,8 +116,8 @@ questions:
     question: What is a disadvantage of static network routes compared with OSPF?
     choices:
       - {id: A, text: "They cannot be used with IPv6", explanation: "Incorrect. IPv6 static routes are supported."}
-      - {id: B, text: "They do not adapt automatically to topology changes that do not take down an interface or next-hop route", explanation: "Correct. Static routes have no keepalive or path recalculation."}
-      - {id: C, text: "They consume more CPU than OSPF", explanation: "Incorrect. Static routes use almost no CPU."}
+      - {id: B, text: "They do not adapt automatically to topology changes unless an interface or next-hop route goes down", explanation: "Correct. Static routes have no keepalive or path recalculation."}
+      - {id: C, text: "They consume more CPU than OSPF, because the router recalculates every static path after any link change", explanation: "Incorrect. Static routes use almost no CPU; there is no path calculation for them at all."}
       - {id: D, text: "They always have a higher AD than OSPF", explanation: "Incorrect. Static AD (1) is lower than OSPF's 110."}
     answer: [B]
     explanation: Static routes are predictable and lightweight but scale poorly and need manual changes.
@@ -148,7 +148,7 @@ questions:
       IPv6 Routing Table - default - 5 entries
     choices:
       - {id: A, text: "IPv6 static routes require an AD of 1 explicitly", explanation: "Incorrect. AD is optional."}
-      - {id: B, text: "The next hop must be the router's own link-local address", explanation: "Incorrect. The next hop is the neighbour's address."}
+      - {id: B, text: "The next hop must be the router's own link-local address on the interface toward the neighbour", explanation: "Incorrect. The next hop is the neighbour's address."}
       - {id: C, text: "IPv6 static routes cannot use /64 prefixes", explanation: "Incorrect. /64 is a common prefix length."}
       - {id: D, text: "The next hop is a link-local address, so the exit interface must be specified", explanation: "Correct. Use 'ipv6 route 2001:db8:77::/64 GigabitEthernet0/1 fe80::77'."}
     answer: [D]
@@ -161,9 +161,9 @@ questions:
     type: single
     question: A static network route is configured with only an exit interface on a point-to-point serial link. Why is this acceptable here but discouraged on Ethernet?
     choices:
-      - {id: A, text: "Interface-only routes have a higher AD on Ethernet", explanation: "Incorrect. AD is 1 in both cases."}
+      - {id: A, text: "Interface-only routes get a higher AD on Ethernet, so they lose to routes learned by dynamic protocols", explanation: "Incorrect. AD is 1 in both cases; the issue on Ethernet is that the router must ARP for every destination."}
       - {id: B, text: "Serial links do not use IP addresses", explanation: "Incorrect. Serial links normally have IP addresses."}
-      - {id: C, text: "On a point-to-point link there is only one possible neighbour, so no next-hop address resolution is needed", explanation: "Correct. On Ethernet the router would ARP for every destination and depend on proxy ARP."}
+      - {id: C, text: "On a point-to-point link there is only one possible neighbour, so no next-hop resolution is needed", explanation: "Correct. On Ethernet the router would ARP for every destination and depend on proxy ARP."}
       - {id: D, text: "Ethernet interfaces cannot be used in static routes", explanation: "Incorrect. They can, preferably with a next hop."}
     answer: [C]
     explanation: Use 'ip route <net> <mask> <interface> <next-hop>' on multi-access links.
@@ -220,8 +220,8 @@ questions:
     choices:
       - {id: A, text: "The route has the wrong AD", explanation: "Incorrect. AD does not affect ARP."}
       - {id: B, text: "10.9.0.0/16 is not a valid network", explanation: "Incorrect. It is a valid /16."}
-      - {id: C, text: "Gi0/2 must be configured as a trunk", explanation: "Incorrect. Trunking is unrelated."}
-      - {id: D, text: "R1 ARPs for each destination directly, and with proxy ARP disabled nobody answers, so frames cannot be built", explanation: "Correct. An interface-only route on Ethernet treats all destinations as on-link."}
+      - {id: C, text: "Gi0/2 must be configured as a trunk before an interface-only static route can forward frames", explanation: "Incorrect. Trunking is unrelated."}
+      - {id: D, text: "R1 ARPs for each destination directly, and with proxy ARP disabled nobody replies", explanation: "Correct. An interface-only route on Ethernet treats all destinations as on-link."}
     answer: [D]
     explanation: "Fix by adding the next hop: 'ip route 10.9.0.0 255.255.0.0 GigabitEthernet0/2 10.0.2.2'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812"]
@@ -267,7 +267,7 @@ questions:
       % Network not in table
     choices:
       - {id: A, text: "The second route is a floating static", explanation: "Incorrect. Both have AD 1."}
-      - {id: B, text: "The routes conflict and IOS picks the first configured", explanation: "Incorrect. If both were resolvable, both would be installed."}
+      - {id: B, text: "The routes conflict, so IOS installs only the first one configured and ignores the second", explanation: "Incorrect. If both were resolvable, both would be installed."}
       - {id: C, text: "IOS allows only one static route per prefix", explanation: "Incorrect. Multiple next hops are allowed."}
       - {id: D, text: "The route via 10.0.13.3 is not installed because no route exists for its next hop", explanation: "Correct. R1 has no connected or other route to 10.0.13.0, so the second static route cannot be resolved."}
     answer: [D]

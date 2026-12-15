@@ -9,7 +9,7 @@ questions:
       - {id: A, text: "A password and a one-time code from an authenticator app", explanation: "Correct. Something you know plus something you have."}
       - {id: B, text: "Two different passwords", explanation: "Incorrect. Still only something you know."}
       - {id: C, text: "A username and a password", explanation: "Incorrect. The username is an identifier, not a factor."}
-      - {id: D, text: "A password and a PIN", explanation: "Incorrect. Both are something you know, so this is a single factor type."}
+      - {id: D, text: "A password and a PIN entered on two separate login screens", explanation: "Incorrect. Both are something you know, so this is a single factor type."}
     answer: [A]
     explanation: "MFA requires factors from at least two different categories: knowledge (password), possession (token, phone, smart card) and inherence (biometrics)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html", "https://www.rfc-editor.org/rfc/rfc6238"]
@@ -35,9 +35,9 @@ questions:
     question: "According to current NIST SP 800-63B guidance, which practice improves password security most for user-chosen passwords?"
     choices:
       - {id: A, text: "Limiting passwords to 8 characters for easy memory", explanation: "Incorrect. Short limits reduce strength."}
-      - {id: B, text: "Forcing a change every 30 days regardless of compromise", explanation: "Incorrect. Frequent forced changes lead to predictable patterns; NIST recommends changing on evidence of compromise."}
+      - {id: B, text: "Forcing a change every 30 days regardless of evidence of compromise", explanation: "Incorrect. Frequent forced changes lead to predictable patterns; NIST recommends changing on evidence of compromise."}
       - {id: C, text: "Requiring password hints", explanation: "Incorrect. Hints help attackers."}
-      - {id: D, text: "Allowing long passphrases and checking new passwords against lists of known-compromised passwords", explanation: "Correct. Length and blocklists matter more than forced composition rules."}
+      - {id: D, text: "Allowing long passphrases and blocking known-compromised passwords", explanation: "Correct. Length and blocklists of compromised passwords matter more than forced composition rules."}
     answer: [D]
     explanation: "NIST SP 800-63B emphasizes minimum length, support for long passphrases, screening against breached and common passwords, rate limiting and MFA, rather than arbitrary periodic changes."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -63,7 +63,7 @@ questions:
     type: single
     question: "Which alternative to passwords uses a public/private key pair whose public key is bound to an identity by a trusted authority?"
     choices:
-      - {id: A, text: "Security questions", explanation: "Incorrect. These are weak knowledge factors."}
+      - {id: A, text: "Security questions with stored answers", explanation: "Incorrect. These are weak knowledge factors."}
       - {id: B, text: "Digital certificates (PKI)", explanation: "Correct. An X.509 certificate is signed by a certificate authority."}
       - {id: C, text: "Biometrics", explanation: "Incorrect. Biometrics use physical traits."}
       - {id: D, text: "One-time passwords", explanation: "Incorrect. OTPs are codes, not key pairs bound by a CA."}
@@ -103,8 +103,8 @@ questions:
     type: single
     question: "What is a time-based one-time password (TOTP)?"
     choices:
-      - {id: A, text: "A short code generated from a shared secret and the current time, valid only briefly", explanation: "Correct. Defined in RFC 6238."}
-      - {id: B, text: "A password that never changes", explanation: "Incorrect. Static passwords are the opposite."}
+      - {id: A, text: "A short code derived from a shared secret and the current time", explanation: "Correct. Defined in RFC 6238; each code is valid only briefly."}
+      - {id: B, text: "A static password that is reset by the help desk on a fixed schedule", explanation: "Incorrect. A TOTP changes every few seconds and is generated automatically."}
       - {id: C, text: "A certificate signed by a CA", explanation: "Incorrect. That is PKI."}
       - {id: D, text: "A fingerprint template", explanation: "Incorrect. That is biometrics."}
     answer: [A]
@@ -132,10 +132,10 @@ questions:
     type: single
     question: "Which complexity rule is generally considered LESS effective than password length?"
     choices:
-      - {id: A, text: "Allowing spaces and long passphrases", explanation: "Incorrect. Passphrases are easier to remember and long."}
+      - {id: A, text: "Allowing spaces so users can create long passphrases", explanation: "Incorrect. Passphrases are long and easier to remember."}
       - {id: B, text: "Requiring at least 15 characters", explanation: "Incorrect. Length strongly increases the search space."}
       - {id: C, text: "Requiring a mix of character types while allowing short passwords", explanation: "Correct. Users create predictable patterns such as 'Password1!'."}
-      - {id: D, text: "Blocking known-breached passwords", explanation: "Incorrect. Blocklists defeat common choices."}
+      - {id: D, text: "Blocking new passwords that appear in known-breached password lists", explanation: "Incorrect. Blocklists defeat common choices."}
     answer: [C]
     explanation: "Composition rules tend to produce predictable substitutions; length and screening against compromised lists provide better security."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -147,8 +147,8 @@ questions:
     question: "Network administrators currently log in to 400 devices with a shared local account. The security team wants phishing-resistant authentication with per-user accountability. Which approach best meets the goal?"
     choices:
       - {id: A, text: "A longer shared local password rotated monthly", explanation: "Incorrect. Still shared and phishable."}
-      - {id: B, text: "Central AAA (TACACS+ or RADIUS) with individual accounts and certificate- or hardware-token-based MFA", explanation: "Correct. Combines accountability and strong authentication."}
-      - {id: C, text: "Different local passwords on each device stored in a spreadsheet", explanation: "Incorrect. Hard to manage and not individual."}
+      - {id: B, text: "Central AAA with individual accounts and certificate- or hardware-token MFA", explanation: "Correct. TACACS+ or RADIUS with per-user accounts and phishing-resistant MFA combines accountability and strong authentication."}
+      - {id: C, text: "Different local passwords on each device, stored in a shared encrypted spreadsheet", explanation: "Incorrect. Hard to manage, still shared among administrators and not individual."}
       - {id: D, text: "SMS one-time codes sent to a shared phone", explanation: "Incorrect. Shared and weaker than hardware-based methods."}
     answer: [B]
     explanation: "Individual identities with central AAA give accountability; possession factors such as FIDO2 keys or smart cards with certificates resist phishing."
@@ -160,8 +160,8 @@ questions:
     type: single
     question: "Why should organizations avoid reusing the same password across multiple systems?"
     choices:
-      - {id: A, text: "Reused passwords are automatically longer", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "A breach of one system lets attackers try the same credentials elsewhere (credential stuffing)", explanation: "Correct. Reuse spreads the impact."}
+      - {id: A, text: "Reused passwords weaken the hashing algorithm used on every system that stores them", explanation: "Incorrect. Each system hashes passwords independently; reuse does not change the algorithm."}
+      - {id: B, text: "A breach of one system lets attackers try the same credentials elsewhere", explanation: "Correct. This is credential stuffing; reuse spreads the impact."}
       - {id: C, text: "Reuse is required for MFA", explanation: "Incorrect. MFA does not require reuse."}
       - {id: D, text: "Routers cannot store reused passwords", explanation: "Incorrect. Unrelated."}
     answer: [B]
@@ -203,7 +203,7 @@ questions:
       - {id: A, text: "A passphrase", explanation: "Incorrect. Knowledge factor."}
       - {id: B, text: "A hardware security key or token", explanation: "Correct. Possession factor."}
       - {id: C, text: "A retina scan", explanation: "Incorrect. Inherence factor."}
-      - {id: D, text: "A mother's maiden name", explanation: "Incorrect. Knowledge factor (and a weak one)."}
+      - {id: D, text: "A mother's maiden name used for recovery", explanation: "Incorrect. Knowledge factor (and a weak one)."}
     answer: [B]
     explanation: "Possession factors include tokens, smart cards and authenticator apps on enrolled phones."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -216,8 +216,8 @@ questions:
     choices:
       - {id: A, text: "Nothing, because the sites are unrelated", explanation: "Incorrect. Reused credentials are commonly tried elsewhere."}
       - {id: B, text: "Wait until the scheduled annual change", explanation: "Incorrect. Too slow; the credential is exposed now."}
-      - {id: C, text: "Add a digit to the end of the same password", explanation: "Incorrect. Predictable changes are easily guessed."}
-      - {id: D, text: "Change the corporate password immediately and enable MFA if not already enabled", explanation: "Correct. Assume the password is compromised."}
+      - {id: C, text: "Add a digit to the end of the same password at the next change", explanation: "Incorrect. Predictable changes are easily guessed, and waiting leaves the exposed password in use."}
+      - {id: D, text: "Change the corporate password immediately and enable MFA", explanation: "Correct. Assume the password is compromised; MFA limits the damage of any further exposure."}
     answer: [D]
     explanation: "Evidence of compromise is the key trigger for changing passwords. MFA reduces the value of any stolen password."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
@@ -245,8 +245,8 @@ questions:
     choices:
       - {id: A, text: "It works only with type 7 passwords", explanation: "Incorrect. Unrelated."}
       - {id: B, text: "It relies on SMS messages", explanation: "Incorrect. It uses a local authenticator."}
-      - {id: C, text: "It sends the user's password to the server in encrypted form", explanation: "Incorrect. No password is sent."}
-      - {id: D, text: "The key performs a public-key challenge-response bound to the website's origin, resisting phishing", explanation: "Correct. A fake site cannot obtain a usable response."}
+      - {id: C, text: "It sends the user's password to the server in encrypted form instead of clear text", explanation: "Incorrect. No password is sent."}
+      - {id: D, text: "The key signs a challenge bound to the website's origin, which resists phishing", explanation: "Correct. Public-key challenge-response tied to the origin means a fake site cannot obtain a usable response."}
     answer: [D]
     explanation: "Origin-bound public-key credentials are a strong password alternative; they combine possession with optional local PIN or biometric verification."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
