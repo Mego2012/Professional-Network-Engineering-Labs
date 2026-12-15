@@ -1,0 +1,294 @@
+certification: ccna-200-301-v1.1
+topic: "2.7"
+questions:
+  - id: ccna-200-301-v1.1-2.7-q0001
+    difficulty: easy
+    type: single
+    question: Which switch port type is typically used to connect a lightweight AP in local mode?
+    choices:
+      - {id: A, text: "An EtherChannel", explanation: "Incorrect. A single AP uplink is normally one port."}
+      - {id: B, text: "A trunk carrying every client VLAN", explanation: "Incorrect. Client VLANs are handled at the WLC in local mode."}
+      - {id: C, text: "A routed port", explanation: "Incorrect. Not required; an access port is standard."}
+      - {id: D, text: "An access port in the AP management VLAN", explanation: "Correct. All client traffic is tunnelled in CAPWAP, so the AP needs only one VLAN."}
+    answer: [D]
+    explanation: The client VLANs exist on the WLC's distribution ports, not on the AP's switch port.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0002
+    difficulty: medium
+    type: single
+    question: Which switch port type is typically required for a FlexConnect AP that locally switches WLANs into VLANs 10 and 20?
+    choices:
+      - {id: A, text: "An access port in VLAN 10", explanation: "Incorrect. VLAN 20 traffic could not be switched locally."}
+      - {id: B, text: "A trunk carrying VLANs 10 and 20, with the AP management VLAN as native", explanation: "Correct. Locally switched traffic enters the wired network tagged in each VLAN."}
+      - {id: C, text: "A port in err-disabled state", explanation: "Incorrect. Not a valid design."}
+      - {id: D, text: "A routed port", explanation: "Incorrect. Locally switched WLANs need Layer 2 VLANs at the AP."}
+    answer: [B]
+    explanation: The native VLAN is commonly the AP's management VLAN so CAPWAP traffic is untagged.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0003
+    difficulty: medium
+    type: single
+    question: Which type of switch port connects a WLC's distribution system ports so it can serve multiple WLANs mapped to different VLANs?
+    choices:
+      - {id: A, text: "Access port in VLAN 1", explanation: "Incorrect. Only one VLAN would be available."}
+      - {id: B, text: "Routed port", explanation: "Incorrect. The WLC bridges clients into VLANs at Layer 2."}
+      - {id: C, text: "Port with BPDU filter enabled", explanation: "Incorrect. Not required."}
+      - {id: D, text: "802.1Q trunk", explanation: "Correct. The WLC places client traffic into different VLANs (dynamic interfaces) on the wired network."}
+    answer: [D]
+    explanation: The WLC's management and dynamic interfaces are tagged on the trunk (or untagged in the native VLAN for some designs).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0004
+    difficulty: easy
+    type: true-false
+    question: "True or false: on an AireOS WLC, link aggregation (LAG) toward the switch must be configured on the switch with 'channel-group <n> mode on', because AireOS does not negotiate LACP or PAgP."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. AireOS LAG is static, so the switch side must use mode on."}
+      - {id: B, text: "False", explanation: "Incorrect. AireOS WLCs do not run LACP or PAgP for LAG."}
+    answer: [A]
+    explanation: Catalyst 9800 controllers support LACP, so check the controller platform before choosing the EtherChannel mode.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0005
+    difficulty: medium
+    type: config-task
+    question: Configure the switch side of a LAG to an AireOS WLC on Gi1/0/1 - 2. The WLC needs VLANs 10, 20 and 99 (99 is management, native). Verify.
+    model_answer: |
+      interface range GigabitEthernet1/0/1 - 2
+       channel-group 5 mode on
+      interface Port-channel5
+       switchport mode trunk
+       switchport trunk native vlan 99
+       switchport trunk allowed vlan 10,20,99
+      end
+      show etherchannel summary
+      show interfaces trunk
+    explanation: AireOS LAG requires a static EtherChannel (mode on). The port-channel is an 802.1Q trunk carrying the WLAN VLANs and the management VLAN. Members should all connect to the same switch (or stack). 'show etherchannel summary' should show Po5(SU) with members (P).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0006
+    difficulty: easy
+    type: single
+    question: What is the purpose of the service port on an AireOS WLC?
+    choices:
+      - {id: A, text: "Carrying client data traffic", explanation: "Incorrect. Distribution system ports carry client traffic."}
+      - {id: B, text: "Out-of-band management of the controller", explanation: "Correct. It is used for management access, not client traffic."}
+      - {id: C, text: "High-availability synchronisation", explanation: "Incorrect. That is the redundancy port."}
+      - {id: D, text: "Connecting APs directly", explanation: "Incorrect. APs connect through the switched network."}
+    answer: [B]
+    explanation: The service port does not support VLAN tagging and should connect to an access port in the out-of-band management network.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about WLC physical ports are correct? (Choose two.)
+    choices:
+      - {id: A, text: "The service port carries 802.1Q-tagged client VLANs", explanation: "Incorrect. The service port does not support tagging."}
+      - {id: B, text: "The redundancy port connects two WLCs in an SSO high-availability pair", explanation: "Correct. Used for state synchronisation."}
+      - {id: C, text: "APs must be plugged directly into distribution system ports", explanation: "Incorrect. APs connect to switches."}
+      - {id: D, text: "Distribution system ports connect the WLC to the switched network and carry AP and client traffic", explanation: "Correct. These are the main data ports."}
+      - {id: E, text: "The console port is used for CAPWAP", explanation: "Incorrect. The console is for CLI access."}
+    answer: [B, D]
+    explanation: "Know each port's role: service (OOB management), distribution system (data), redundancy (HA), console (CLI)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0008
+    difficulty: medium
+    type: single
+    question: Which IEEE standard provides up to 30 W per port (at the switch) for APs that need more power than 802.3af?
+    choices:
+      - {id: A, text: "802.3at (PoE+)", explanation: "Correct. 802.3at supplies up to 30 W at the PSE."}
+      - {id: B, text: "802.1X", explanation: "Incorrect. Port-based authentication."}
+      - {id: C, text: "802.3ad", explanation: "Incorrect. Link aggregation."}
+      - {id: D, text: "802.3af", explanation: "Incorrect. 802.3af supplies up to 15.4 W."}
+    answer: [A]
+    explanation: 802.3bt (UPOE-class power) provides 60 W (Type 3) or 90 W (Type 4) for high-power APs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0009
+    difficulty: hard
+    type: troubleshooting
+    question: A new Wi-Fi 6E AP powers up but some radios are disabled. The switch port supplies 15.4 W. What is the most likely cause?
+    choices:
+      - {id: A, text: "The port is a trunk instead of an access port", explanation: "Incorrect. Port type does not disable radios."}
+      - {id: B, text: "CAPWAP is blocked", explanation: "Incorrect. The AP would not join, but radios would not be selectively disabled by power."}
+      - {id: C, text: "The AP needs more power than 802.3af provides and runs in a reduced-power mode", explanation: "Correct. High-end APs need 802.3at or 802.3bt for full functionality."}
+      - {id: D, text: "The AP is in FlexConnect mode", explanation: "Incorrect. Mode does not limit power."}
+    answer: [C]
+    explanation: Check 'show power inline' on the switch and the AP's power requirements.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0010
+    difficulty: medium
+    type: single
+    question: An autonomous AP serves three SSIDs mapped to VLANs 10, 20 and 30. How should its switch port be configured?
+    choices:
+      - {id: A, text: "As an 802.1Q trunk allowing VLANs 10, 20 and 30 (plus the management VLAN)", explanation: "Correct. Autonomous APs bridge each SSID into its own VLAN locally."}
+      - {id: B, text: "As three separate access ports with one cable", explanation: "Incorrect. One cable can only be one access port."}
+      - {id: C, text: "As an access port in VLAN 10", explanation: "Incorrect. SSIDs 2 and 3 would not reach their VLANs."}
+      - {id: D, text: "As a routed port", explanation: "Incorrect. Autonomous APs bridge at Layer 2."}
+    answer: [A]
+    explanation: Any AP that bridges multiple WLANs into different VLANs locally needs a trunk.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: lightweight APs in local mode must be in the same IP subnet as the WLC."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. CAPWAP runs over IP and can be routed between subnets."}
+      - {id: B, text: "False", explanation: "Correct. APs can discover a WLC in another subnet using DHCP option 43, DNS or prior knowledge."}
+    answer: [B]
+    explanation: Layer 3 CAPWAP discovery allows APs to be deployed across many sites.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0012
+    difficulty: medium
+    type: single
+    question: Which method can lightweight APs use to discover a WLC located in a different subnet?
+    choices:
+      - {id: A, text: "DHCP option 43 providing WLC management addresses", explanation: "Correct. The DHCP server returns controller IPs to the AP."}
+      - {id: B, text: "STP BPDUs", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "CDP broadcasts from the WLC", explanation: "Incorrect. CDP is link-local and not used for WLC discovery across subnets."}
+      - {id: D, text: "ARP for the default gateway", explanation: "Incorrect. ARP resolves MAC addresses only."}
+    answer: [A]
+    explanation: DNS resolution of CISCO-CAPWAP-CONTROLLER.<domain> is another common method.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0013
+    difficulty: hard
+    type: scenario
+    question: A WLC is connected by two links to two separate, non-stacked switches, and LAG is enabled on the WLC. Clients experience intermittent connectivity. What is wrong?
+    choices:
+      - {id: A, text: "LAG members must terminate on the same switch (or a single logical switch such as a stack); two independent switches cannot form one EtherChannel", explanation: "Correct. Without a single logical partner, the bundle cannot work correctly."}
+      - {id: B, text: "LAG requires at least four links", explanation: "Incorrect. Two links are fine."}
+      - {id: C, text: "The service port must also be in the LAG", explanation: "Incorrect. The service port is never part of LAG."}
+      - {id: D, text: "The WLC must use LACP active", explanation: "Incorrect. AireOS LAG is static; that is not the issue."}
+    answer: [A]
+    explanation: Use a switch stack, StackWise Virtual or a single switch for the LAG, or disable LAG and use separate ports with port redundancy.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0014
+    difficulty: medium
+    type: multiple
+    question: Which TWO switch-side features are commonly enabled on ports connected to APs? (Choose two.)
+    choices:
+      - {id: A, text: "Root guard on the AP port as the only protection", explanation: "Incorrect. Root guard is meant for designated ports toward switches."}
+      - {id: B, text: "DTP dynamic desirable", explanation: "Incorrect. Static configuration is preferred."}
+      - {id: C, text: "PoE to power the AP", explanation: "Correct. Avoids separate power supplies."}
+      - {id: D, text: "Spanning-tree PortFast (on access or trunk as appropriate)", explanation: "Correct. Lets the AP's port forward immediately."}
+      - {id: E, text: "BPDU filter on the uplink to the core", explanation: "Incorrect. Unrelated to AP ports and risky."}
+    answer: [C, D]
+    explanation: For trunk-connected APs, use 'spanning-tree portfast trunk'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0015
+    difficulty: easy
+    type: single
+    question: What does LAG on a WLC provide?
+    choices:
+      - {id: A, text: "RF channel bonding", explanation: "Incorrect. That is a radio feature."}
+      - {id: B, text: "Encryption of CAPWAP traffic", explanation: "Incorrect. That is DTLS."}
+      - {id: C, text: "Wireless mesh backhaul", explanation: "Incorrect. That is bridge mode."}
+      - {id: D, text: "Bundling of the distribution system ports into one logical link for bandwidth and redundancy", explanation: "Correct. Traffic continues if one member fails."}
+    answer: [D]
+    explanation: LAG removes the need for primary/backup port configuration on the WLC.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0016
+    difficulty: medium
+    type: single
+    question: A local-mode AP is connected to an access port in VLAN 50. Clients on the SSID 'Staff' are placed in VLAN 10. Where must VLAN 10 exist for this to work?
+    choices:
+      - {id: A, text: "Only on the client devices", explanation: "Incorrect. Clients do not tag frames."}
+      - {id: B, text: "On the switch trunk connected to the WLC's distribution port", explanation: "Correct. Client traffic exits the CAPWAP tunnel at the WLC into VLAN 10."}
+      - {id: C, text: "Nowhere; CAPWAP replaces VLANs", explanation: "Incorrect. The WLC bridges client traffic into VLAN 10."}
+      - {id: D, text: "On the AP's access switch port", explanation: "Incorrect. The AP's port carries only VLAN 50 in local mode."}
+    answer: [B]
+    explanation: Understanding where traffic leaves the tunnel tells you where VLANs must be configured.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0017
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement about the wireless infrastructure is correct?
+    exhibit: |
+      SW1# show interfaces status | include Gi1/0/5
+      Gi1/0/5   AP-Floor2-01       connected    99         a-full a-1000 10/100/1000BaseTX
+      SW1# show etherchannel summary | begin Group
+      Group  Port-channel  Protocol    Ports
+      ------+-------------+-----------+-----------------------------------------------
+      1      Po1(SU)          -        Gi1/0/47(P) Gi1/0/48(P)
+      SW1# show interfaces trunk | include Po1
+      Po1         on               802.1q         trunking      99
+      Po1         10,20,99
+      Po1         10,20,99
+      Po1         10,20,99
+    choices:
+      - {id: A, text: "Gi1/0/5 connects a local-mode AP on an access port, and Po1 is a static LAG toward an AireOS WLC carrying the client VLANs", explanation: "Correct. The AP needs only its management VLAN; the WLC bundle uses mode on (no protocol) and trunks VLANs 10, 20 and 99."}
+      - {id: B, text: "The AP on Gi1/0/5 locally switches VLANs 10 and 20", explanation: "Incorrect. Its port is an access port in VLAN 99 only, so it cannot carry locally switched client VLANs."}
+      - {id: C, text: "Po1 is a Layer 3 EtherChannel", explanation: "Incorrect. The flags SU indicate Layer 2 in use."}
+      - {id: D, text: "Po1 negotiates with LACP", explanation: "Incorrect. The Protocol column is '-', meaning a static (mode on) channel."}
+    answer: [A]
+    explanation: "This is the classic AireOS pattern: APs in local mode on access ports, WLC distribution ports bundled in a static LAG trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0018
+    difficulty: easy
+    type: true-false
+    question: "True or false: the service port of an AireOS WLC is typically connected to a switch access port, not a trunk."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The service port does not support 802.1Q tagging."}
+      - {id: B, text: "False", explanation: "Incorrect. Tagged VLANs are not supported on the service port."}
+    answer: [A]
+    explanation: Connect it to an out-of-band management network.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0019
+    difficulty: medium
+    type: single
+    question: Why should all APs and WLC ports avoid connecting through unmanaged hubs?
+    choices:
+      - {id: A, text: "Hubs create shared, half-duplex segments with collisions and offer no PoE, VLAN or QoS support", explanation: "Correct. APs need switched, full-duplex, PoE-capable ports."}
+      - {id: B, text: "Hubs remove 802.1Q tags", explanation: "Incorrect. Hubs repeat frames; the issue is performance and features."}
+      - {id: C, text: "Hubs block CAPWAP", explanation: "Incorrect. Hubs do not inspect traffic."}
+      - {id: D, text: "Hubs prevent APs from getting IP addresses", explanation: "Incorrect. DHCP passes through hubs."}
+    answer: [A]
+    explanation: Modern APs can exceed 1 Gbps, so multigigabit switch ports (2.5/5 Gbps) are common.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.7-q0020
+    difficulty: hard
+    type: troubleshooting
+    question: A FlexConnect AP is connected to switch port Gi1/0/20, configured as 'switchport mode access' and 'switchport access vlan 99'. The AP joins the WLC, but clients on the locally switched WLAN mapped to VLAN 30 get no DHCP address. What is the fix?
+    choices:
+      - {id: A, text: "Enable LACP on Gi1/0/20", explanation: "Incorrect. A single AP link does not need EtherChannel."}
+      - {id: B, text: "Configure Gi1/0/20 as a trunk with native VLAN 99 and allow VLAN 30", explanation: "Correct. Locally switched client traffic leaves the AP tagged in VLAN 30, which an access port cannot carry."}
+      - {id: C, text: "Move the AP to local mode on the same port without changing anything else", explanation: "Incorrect. That would work only if VLAN 30 exists behind the WLC; it does not fix the FlexConnect design."}
+      - {id: D, text: "Disable PoE on the port", explanation: "Incorrect. The AP is powered and joined; PoE is not the issue."}
+    answer: [B]
+    explanation: CAPWAP control works over the native/access VLAN, so the AP joins, but locally switched VLANs must be present on the AP's switch port as tagged VLANs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

@@ -1,0 +1,308 @@
+certification: ccna-200-301-v1.1
+topic: "2.5.b"
+questions:
+  - id: ccna-200-301-v1.1-2.5.b-q0001
+    difficulty: easy
+    type: single
+    question: Which three port states does Rapid PVST+ (RSTP) use?
+    choices:
+      - {id: A, text: "Blocking, listening, learning, forwarding", explanation: "Incorrect. These are 802.1D states (plus disabled)."}
+      - {id: B, text: "Down, init, full", explanation: "Incorrect. These resemble OSPF neighbour states."}
+      - {id: C, text: "Discarding, learning, forwarding", explanation: "Correct. RSTP merges 802.1D disabled, blocking and listening into discarding."}
+      - {id: D, text: "Active, standby, listen", explanation: "Incorrect. These are HSRP states."}
+    answer: [C]
+    explanation: IOS still displays a discarding port as 'BLK' in the Sts column.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0002
+    difficulty: medium
+    type: multiple
+    question: Which TWO port roles exist in RSTP but not in classic 802.1D? (Choose two.)
+    choices:
+      - {id: A, text: "Alternate", explanation: "Correct. Backup path to the root via another switch."}
+      - {id: B, text: "Backup", explanation: "Correct. Redundant port to a shared segment on the same switch."}
+      - {id: C, text: "Root", explanation: "Incorrect. Exists in both."}
+      - {id: D, text: "Designated", explanation: "Incorrect. Exists in both."}
+      - {id: E, text: "Listening", explanation: "Incorrect. This is a state, not a role, and only in 802.1D."}
+    answer: [A, B]
+    explanation: In 802.1D, both alternate and backup ports would simply be 'blocking'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0003
+    difficulty: medium
+    type: single
+    question: In which RSTP state does a port learn MAC addresses but not yet forward user frames?
+    choices:
+      - {id: A, text: "Discarding", explanation: "Incorrect. Neither learns nor forwards."}
+      - {id: B, text: "Learning", explanation: "Correct. Populates the MAC table before forwarding to reduce flooding."}
+      - {id: C, text: "Forwarding", explanation: "Incorrect. Both learns and forwards."}
+      - {id: D, text: "Listening", explanation: "Incorrect. Not an RSTP state."}
+    answer: [B]
+    explanation: Edge ports and ports that complete the proposal/agreement handshake move to forwarding quickly.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0004
+    difficulty: medium
+    type: multiple
+    question: Refer to the exhibit. Which TWO statements are correct? (Choose two.)
+    exhibit: |
+      SW3# show spanning-tree vlan 10
+
+      VLAN0010
+        Spanning tree enabled protocol rstp
+        Root ID    Priority    24586
+                   Address     0011.2233.4401
+                   Cost        4
+                   Port        1 (GigabitEthernet1/0/1)
+                   Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+        Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+                   Address     0011.2233.4403
+                   Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+                   Aging Time  300 sec
+
+      Interface           Role Sts Cost      Prio.Nbr Type
+      ------------------- ---- --- --------- -------- --------------------------------
+      Gi1/0/1             Root FWD 4         128.1    P2p
+      Gi1/0/2             Altn BLK 4         128.2    P2p
+      Gi1/0/10            Desg FWD 4         128.10   P2p Edge
+    choices:
+      - {id: A, text: "Gi1/0/1 is a designated port", explanation: "Incorrect. It is the root port."}
+      - {id: B, text: "Gi1/0/10 is an edge port (PortFast) and forwarding", explanation: "Correct. Type 'P2p Edge' and Desg FWD."}
+      - {id: C, text: "Gi1/0/2 forwards traffic in VLAN 10", explanation: "Incorrect. It is blocking (discarding)."}
+      - {id: D, text: "Gi1/0/2 is discarding", explanation: "Correct. Altn BLK."}
+      - {id: E, text: "All ports use shared link type", explanation: "Incorrect. They show P2p."}
+    answer: [B, D]
+    explanation: The Type column shows link type (P2p or Shr) and Edge for PortFast ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0005
+    difficulty: easy
+    type: true-false
+    question: "True or false: an alternate port in Rapid PVST+ forwards user traffic."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Alternate ports discard to prevent loops."}
+      - {id: B, text: "False", explanation: "Correct. They are kept ready to take over if the root port fails."}
+    answer: [B]
+    explanation: BPDUs are still received on alternate ports so the switch knows the backup path is valid.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0006
+    difficulty: medium
+    type: single
+    question: Which RSTP link type does a full-duplex port connecting two switches have by default?
+    choices:
+      - {id: A, text: "Point-to-point", explanation: "Correct. Full-duplex ports are treated as point-to-point, enabling rapid proposal/agreement."}
+      - {id: B, text: "Backup", explanation: "Incorrect. Backup is a role, not a link type."}
+      - {id: C, text: "Edge", explanation: "Incorrect. Edge requires PortFast configuration."}
+      - {id: D, text: "Shared", explanation: "Incorrect. Half-duplex ports are shared."}
+    answer: [A]
+    explanation: Rapid transitions to forwarding work only on point-to-point and edge ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0007
+    difficulty: hard
+    type: scenario
+    question: In Rapid PVST+, a switch's root port fails. It has an alternate port with a valid path to the root. What happens?
+    choices:
+      - {id: A, text: "The switch becomes root for the VLAN", explanation: "Incorrect. It still receives BPDUs from the root via the alternate path."}
+      - {id: B, text: "The switch waits 50 seconds before using the alternate port", explanation: "Incorrect. That is classic 802.1D behaviour (max age + 2 x forward delay)."}
+      - {id: C, text: "All ports go to discarding until a new root is elected", explanation: "Incorrect. Only affected ports change."}
+      - {id: D, text: "The alternate port immediately becomes the new root port and transitions to forwarding", explanation: "Correct. RSTP does not need to wait for max age or forward delay timers."}
+    answer: [D]
+    explanation: Fast failover to the alternate port is a key RSTP improvement.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0008
+    difficulty: medium
+    type: single
+    question: What is the RSTP role of a port that receives a better BPDU from its own switch on a shared (hub) segment?
+    choices:
+      - {id: A, text: "Edge", explanation: "Incorrect. Edge ports connect to end hosts."}
+      - {id: B, text: "Backup", explanation: "Correct. It backs up the switch's designated port on the same segment."}
+      - {id: C, text: "Root", explanation: "Incorrect. Root faces the root bridge."}
+      - {id: D, text: "Alternate", explanation: "Incorrect. Alternate receives better BPDUs from a different switch."}
+    answer: [B]
+    explanation: Backup ports are rare in modern networks because hubs are no longer used.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0009
+    difficulty: medium
+    type: multiple
+    question: Which TWO port roles are in the forwarding state in a stable Rapid PVST+ topology? (Choose two.)
+    choices:
+      - {id: A, text: "Backup", explanation: "Incorrect. Discarding."}
+      - {id: B, text: "Disabled", explanation: "Incorrect. Not participating."}
+      - {id: C, text: "Root", explanation: "Correct. Forwards toward the root."}
+      - {id: D, text: "Alternate", explanation: "Incorrect. Discarding."}
+      - {id: E, text: "Designated", explanation: "Correct. Forwards onto its segment."}
+    answer: [C, E]
+    explanation: Only root and designated ports forward; everything else discards.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0010
+    difficulty: easy
+    type: single
+    question: How often does an RSTP switch send BPDUs on its designated ports by default?
+    choices:
+      - {id: A, text: "Every 30 seconds", explanation: "Incorrect. Not the default."}
+      - {id: B, text: "Every 10 seconds", explanation: "Incorrect. Not the default."}
+      - {id: C, text: "Every 2 seconds (hello time)", explanation: "Correct. In RSTP every bridge originates BPDUs at each hello."}
+      - {id: D, text: "Only when the topology changes", explanation: "Incorrect. BPDUs are sent continuously."}
+    answer: [C]
+    explanation: If a neighbour misses three hellos (6 seconds), its information is aged out.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0011
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement explains the port roles on SW4 for VLAN 30?
+    exhibit: |
+      SW4# show spanning-tree vlan 30 | begin Interface
+      Interface           Role Sts Cost      Prio.Nbr Type
+      ------------------- ---- --- --------- -------- --------------------------------
+      Gi1/0/1             Root FWD 4         128.1    P2p
+      Gi1/0/2             Altn BLK 4         128.2    P2p
+      Gi1/0/3             Desg FWD 4         128.3    P2p
+    choices:
+      - {id: A, text: "Gi1/0/1 offers the best path to the root and is the root port; Gi1/0/2 offers a worse path and is alternate; Gi1/0/3 is designated for its segment", explanation: "Correct. The Cost column is the port cost; the roles come from comparing total root path cost and the tie-breakers."}
+      - {id: B, text: "SW4 is the root bridge", explanation: "Incorrect. SW4 has a root port, so it is not root."}
+      - {id: C, text: "Gi1/0/2 should be root because its port number is higher", explanation: "Incorrect. Higher numbers are not preferred."}
+      - {id: D, text: "Gi1/0/3 is blocking because its cost is 4", explanation: "Incorrect. It is designated and forwarding."}
+    answer: [A]
+    explanation: "Read Role and Sts together: Root FWD, Altn BLK, Desg FWD."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: in 'show spanning-tree' on a switch running Rapid PVST+, a discarding port is shown with the status 'BLK'."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. IOS uses BLK for the RSTP discarding state."}
+      - {id: B, text: "False", explanation: "Incorrect. IOS displays BLK even though RSTP calls the state discarding."}
+    answer: [A]
+    explanation: "Other status values: LRN (learning) and FWD (forwarding)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0013
+    difficulty: medium
+    type: single
+    question: Which RSTP mechanism lets a designated port on a point-to-point link move to forwarding without waiting for timers?
+    choices:
+      - {id: A, text: "The proposal/agreement handshake", explanation: "Correct. The downstream switch syncs its ports and agrees, allowing immediate forwarding."}
+      - {id: B, text: "BPDU filter", explanation: "Incorrect. BPDU filter stops BPDUs."}
+      - {id: C, text: "DTP negotiation", explanation: "Incorrect. DTP negotiates trunking."}
+      - {id: D, text: "Max age expiration", explanation: "Incorrect. Timers are what RSTP avoids."}
+    answer: [A]
+    explanation: Proposal/agreement works only on point-to-point links; shared links fall back to timer-based transitions.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0014
+    difficulty: hard
+    type: single
+    question: In Rapid PVST+, which event triggers a topology change notification?
+    choices:
+      - {id: A, text: "Any port going up, including PortFast ports", explanation: "Incorrect. Edge ports are excluded."}
+      - {id: B, text: "A non-edge port transitioning to the forwarding state", explanation: "Correct. Edge (PortFast) ports going up or down do not trigger TCs."}
+      - {id: C, text: "A change in the MAC address table", explanation: "Incorrect. MAC learning does not trigger TCs."}
+      - {id: D, text: "A port moving to discarding", explanation: "Incorrect. Moving to discarding alone does not generate a TC in RSTP."}
+    answer: [B]
+    explanation: On a TC, switches flush MAC entries learned on affected ports, which causes temporary flooding. PortFast on host ports limits unnecessary TCs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0015
+    difficulty: easy
+    type: single
+    question: Which state in 802.1D was removed in RSTP and merged into discarding together with blocking and disabled?
+    choices:
+      - {id: A, text: "Edge", explanation: "Incorrect. Edge is a port type, not a state."}
+      - {id: B, text: "Learning", explanation: "Incorrect. Learning still exists."}
+      - {id: C, text: "Forwarding", explanation: "Incorrect. Forwarding still exists."}
+      - {id: D, text: "Listening", explanation: "Correct. RSTP has only discarding, learning and forwarding."}
+    answer: [D]
+    explanation: Fewer states and handshake-based transitions make RSTP converge in seconds or less.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0016
+    difficulty: medium
+    type: multiple
+    question: Which TWO statements about RSTP link types are correct? (Choose two.)
+    choices:
+      - {id: A, text: "Half-duplex ports are treated as shared links", explanation: "Correct. Shared links cannot use proposal/agreement."}
+      - {id: B, text: "The link type determines the port's cost", explanation: "Incorrect. Cost depends on speed."}
+      - {id: C, text: "Edge ports must connect to other switches", explanation: "Incorrect. Edge ports connect to end hosts."}
+      - {id: D, text: "Point-to-point is the default for half-duplex ports", explanation: "Incorrect. Full-duplex ports default to point-to-point."}
+      - {id: E, text: "Ports configured with PortFast are edge ports", explanation: "Correct. Edge ports go directly to forwarding."}
+    answer: [A, E]
+    explanation: Override the link type with 'spanning-tree link-type point-to-point' if needed.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0017
+    difficulty: hard
+    type: troubleshooting
+    question: A user reports that after reconnecting a PC, it takes about 30 seconds before the PC can get a DHCP address. The access port runs Rapid PVST+ and has no PortFast. Why?
+    choices:
+      - {id: A, text: "Without PortFast the port is not an edge port; with no RSTP peer to handshake with, it goes through discarding and learning using the forward delay timer (2 x 15 seconds)", explanation: "Correct. Proposal/agreement needs an RSTP switch on the other side."}
+      - {id: B, text: "The PC is on a trunk port", explanation: "Incorrect. The port is an access port."}
+      - {id: C, text: "The DHCP server is slow", explanation: "Incorrect. The delay matches STP timers."}
+      - {id: D, text: "RSTP always takes 50 seconds to converge", explanation: "Incorrect. RSTP converges quickly where it can handshake."}
+    answer: [A]
+    explanation: Configure 'spanning-tree portfast' on host ports so they forward immediately.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0018
+    difficulty: medium
+    type: single
+    question: What is the main difference between the alternate and backup port roles?
+    choices:
+      - {id: A, text: "Backup ports replace the root port", explanation: "Incorrect. Alternate ports replace the root port."}
+      - {id: B, text: "Alternate ports exist only on the root bridge", explanation: "Incorrect. The root bridge has only designated ports."}
+      - {id: C, text: "Alternate ports receive superior BPDUs from another switch; backup ports receive them from the same switch on a shared segment", explanation: "Correct. Both discard and provide redundancy."}
+      - {id: D, text: "Alternate ports forward; backup ports discard", explanation: "Incorrect. Both discard."}
+    answer: [C]
+    explanation: In point-to-point switched networks you will mainly see root, designated and alternate roles.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0019
+    difficulty: easy
+    type: true-false
+    question: "True or false: a designated port in the forwarding state both learns MAC addresses and forwards frames."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Forwarding includes learning."}
+      - {id: B, text: "False", explanation: "Incorrect. Forwarding ports both learn and forward."}
+    answer: [A]
+    explanation: Learning-only happens briefly during transitions.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.b-q0020
+    difficulty: medium
+    type: single
+    question: Which command shows the spanning-tree role and state of a single interface across all VLANs?
+    choices:
+      - {id: A, text: "show interfaces GigabitEthernet1/0/1 status", explanation: "Incorrect. Shows link status only."}
+      - {id: B, text: "show spanning-tree summary", explanation: "Incorrect. Shows global settings and counts."}
+      - {id: C, text: "show spanning-tree interface GigabitEthernet1/0/1", explanation: "Correct. Lists the role and status per VLAN for that interface."}
+      - {id: D, text: "show vlan id 1", explanation: "Incorrect. Shows VLAN membership."}
+    answer: [C]
+    explanation: Add 'detail' for BPDU counters and timers.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

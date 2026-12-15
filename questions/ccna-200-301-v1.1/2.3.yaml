@@ -1,0 +1,347 @@
+certification: ccna-200-301-v1.1
+topic: "2.3"
+questions:
+  - id: ccna-200-301-v1.1-2.3-q0001
+    difficulty: easy
+    type: single
+    question: Which statement about Cisco Discovery Protocol (CDP) is correct?
+    choices:
+      - {id: A, text: "It is a Cisco proprietary Layer 2 protocol that is enabled by default on Cisco devices", explanation: "Correct. CDP runs on most Cisco interfaces without configuration."}
+      - {id: B, text: "It discovers devices several hops away", explanation: "Incorrect. CDP only discovers directly connected neighbours."}
+      - {id: C, text: "It requires IP addresses on both devices to work", explanation: "Incorrect. CDP works at Layer 2 without IP."}
+      - {id: D, text: "It is an IEEE standard that is disabled by default", explanation: "Incorrect. That describes LLDP on Cisco IOS."}
+    answer: [A]
+    explanation: CDP advertises device ID, platform, software version, addresses, port ID, capabilities and more to directly connected Cisco neighbours.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0002
+    difficulty: easy
+    type: single
+    question: Which command enables LLDP globally on a Cisco IOS XE switch?
+    choices:
+      - {id: A, text: "lldp enable", explanation: "Incorrect. Not the global command."}
+      - {id: B, text: "lldp transmit", explanation: "Incorrect. This is an interface command, effective only once LLDP runs globally."}
+      - {id: C, text: "lldp run", explanation: "Correct. LLDP is disabled by default on many Cisco IOS platforms."}
+      - {id: D, text: "cdp run lldp", explanation: "Incorrect. Not valid syntax."}
+    answer: [C]
+    explanation: After 'lldp run', interfaces transmit and receive LLDP by default; disable per interface with 'no lldp transmit' and 'no lldp receive'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0003
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which device is connected to SW1's GigabitEthernet1/0/23, and on which of its ports?
+    exhibit: |
+      SW1# show cdp neighbors
+      Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                        S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                        D - Remote, C - CVTA, M - Two-port Mac Relay
+
+      Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+      R1               Gig 1/0/1         152              R B I ISR4331   Gig 0/0/1
+      SW2              Gig 1/0/23        137             R S I  C9300-24P Gig 1/0/24
+      SEP00AA11BB22CC  Gig 1/0/5         169              H P M IP Phone  Port 1
+    choices:
+      - {id: A, text: "SW2, on its port Gi1/0/24", explanation: "Correct. Local Intrfce is SW1's port; Port ID is the neighbour's port."}
+      - {id: B, text: "The IP phone, on Port 1", explanation: "Incorrect. The phone is on Gi1/0/5."}
+      - {id: C, text: "R1, on its port Gig 0/0/1", explanation: "Incorrect. R1 is on SW1's Gi1/0/1."}
+      - {id: D, text: "SW2, on its port Gi1/0/23", explanation: "Incorrect. Gi1/0/23 is SW1's local interface."}
+    answer: [A]
+    explanation: "Reading CDP output: Device ID (neighbour name), Local Intrfce (my port), Holdtme, Capability, Platform, Port ID (neighbour's port)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0004
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Which capability codes identify R1 as a router?
+    exhibit: |
+      SW1# show cdp neighbors
+      Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                        S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                        D - Remote, C - CVTA, M - Two-port Mac Relay
+
+      Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+      R1               Gig 1/0/1         152              R B I ISR4331   Gig 0/0/1
+      SW2              Gig 1/0/23        137             R S I  C9300-24P Gig 1/0/24
+      SEP00AA11BB22CC  Gig 1/0/5         169              H P M IP Phone  Port 1
+    choices:
+      - {id: A, text: "R", explanation: "Correct. R - Router."}
+      - {id: B, text: "S", explanation: "Incorrect. S - Switch; R1 does not list it."}
+      - {id: C, text: "B", explanation: "Incorrect. B - Source Route Bridge."}
+      - {id: D, text: "I", explanation: "Incorrect. I - IGMP."}
+    answer: [A]
+    explanation: Multilayer switches such as SW2 list both R and S.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0005
+    difficulty: medium
+    type: single
+    question: Which command shows a CDP neighbour's IP address and software version?
+    choices:
+      - {id: A, text: "show cdp neighbors detail", explanation: "Correct. The detail output includes entry addresses, platform and the IOS version string."}
+      - {id: B, text: "show cdp traffic", explanation: "Incorrect. It shows CDP packet counters."}
+      - {id: C, text: "show cdp neighbors", explanation: "Incorrect. The summary lacks IP addresses and versions."}
+      - {id: D, text: "show cdp interface", explanation: "Incorrect. It shows CDP timers and encapsulation per interface."}
+    answer: [A]
+    explanation: "'show cdp entry <name>' gives the same detail for a single neighbour."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: LLDP is a vendor-neutral standard (IEEE 802.1AB) and can discover non-Cisco neighbours."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. LLDP is the IEEE standard discovery protocol."}
+      - {id: B, text: "False", explanation: "Incorrect. LLDP is the open standard; CDP is the Cisco proprietary one."}
+    answer: [A]
+    explanation: In mixed-vendor networks LLDP provides the neighbour information that CDP provides between Cisco devices.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0007
+    difficulty: medium
+    type: multiple
+    question: Which TWO are the default CDP timers on Cisco IOS? (Choose two.)
+    choices:
+      - {id: A, text: "Advertisements every 60 seconds", explanation: "Correct. CDP timer default."}
+      - {id: B, text: "Advertisements every 10 seconds", explanation: "Incorrect. Not a CDP default."}
+      - {id: C, text: "Holdtime of 120 seconds", explanation: "Incorrect. 120 seconds is the LLDP holdtime."}
+      - {id: D, text: "Holdtime of 180 seconds", explanation: "Correct. Neighbour entries expire after 180 seconds without updates."}
+      - {id: E, text: "Advertisements every 30 seconds", explanation: "Incorrect. 30 seconds is the LLDP default."}
+    answer: [A, D]
+    explanation: "Change with 'cdp timer' and 'cdp holdtime'. LLDP defaults: 'lldp timer 30', 'lldp holdtime 120'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0008
+    difficulty: medium
+    type: config-task
+    question: On edge router R1, disable CDP only on the Internet-facing interface Gi0/0/0, enable LLDP globally but prevent LLDP from sending or receiving on Gi0/0/0, and verify neighbours on the inside.
+    model_answer: |
+      interface GigabitEthernet0/0/0
+       no cdp enable
+       no lldp transmit
+       no lldp receive
+      exit
+      lldp run
+      end
+      show cdp interface GigabitEthernet0/0/0
+      show cdp neighbors
+      show lldp neighbors
+    explanation: Discovery protocols reveal platform, version and addressing details, which should not be sent to untrusted networks. 'no cdp enable' disables CDP per interface; LLDP has separate transmit and receive controls per interface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0009
+    difficulty: medium
+    type: single
+    question: Which command disables CDP on all interfaces of a router at once?
+    choices:
+      - {id: A, text: "no lldp run", explanation: "Incorrect. This disables LLDP, not CDP."}
+      - {id: B, text: "no cdp run", explanation: "Correct. Global configuration command."}
+      - {id: C, text: "no cdp enable", explanation: "Incorrect. Interface-level only."}
+      - {id: D, text: "cdp disable all", explanation: "Incorrect. Not valid syntax."}
+    answer: [B]
+    explanation: Disabling CDP globally also stops features that rely on it, such as Cisco IP phones learning the voice VLAN.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0010
+    difficulty: hard
+    type: cli-output
+    question: Refer to the exhibit. Which statement is correct?
+    exhibit: |
+      SW1# show cdp neighbors GigabitEthernet1/0/48 detail
+      -------------------------
+      Device ID: SW3
+      Entry address(es):
+        IP address: 10.0.0.3
+      Platform: cisco C9200-48P,  Capabilities: Router Switch IGMP
+      Interface: GigabitEthernet1/0/48,  Port ID (outgoing port): GigabitEthernet1/0/48
+      Holdtime : 171 sec
+
+      Version :
+      Cisco IOS Software [Cupertino], Catalyst L3 Switch Software (CAT9K_LITE_IOSXE), Version 17.9.4, RELEASE SOFTWARE (fc5)
+
+      advertisement version: 2
+      Native VLAN: 1
+      Duplex: full
+    choices:
+      - {id: A, text: "SW3 is three hops away", explanation: "Incorrect. CDP only shows directly connected neighbours."}
+      - {id: B, text: "SW3 is reachable at 10.0.0.3 and its Gi1/0/48 connects to SW1's Gi1/0/48, with native VLAN 1 on that link", explanation: "Correct. The detail output provides address, ports and native VLAN."}
+      - {id: C, text: "The link runs at half duplex", explanation: "Incorrect. Duplex is full."}
+      - {id: D, text: "SW3 connects to SW1 on Gi1/0/1", explanation: "Incorrect. Both the local interface and the neighbour's port are Gi1/0/48."}
+    answer: [B]
+    explanation: CDP detail output is very useful for building topology diagrams and for detecting native VLAN or duplex mismatches.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0011
+    difficulty: medium
+    type: single
+    question: What is the default LLDP advertisement interval on Cisco IOS?
+    choices:
+      - {id: A, text: "180 seconds", explanation: "Incorrect. 180 seconds is CDP's holdtime."}
+      - {id: B, text: "2 seconds", explanation: "Incorrect. 2 seconds is the LLDP reinitialisation delay."}
+      - {id: C, text: "30 seconds", explanation: "Correct. LLDP sends updates every 30 seconds with a 120-second holdtime."}
+      - {id: D, text: "60 seconds", explanation: "Incorrect. 60 seconds is CDP."}
+    answer: [C]
+    explanation: LLDP advertises every 30 seconds with a 120-second holdtime by default. Verify the timers with 'show lldp'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0012
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What does the capability 'B,R' indicate for the neighbour on Gi1/0/2?
+    exhibit: |
+      SW1# show lldp neighbors
+      Capability codes:
+          (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+          (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+
+      Device ID           Local Intf     Hold-time  Capability      Port ID
+      dist-sw-02          Gi1/0/2        113        B,R             ge-0/0/12
+      ap-floor3-01        Gi1/0/14       98         W               eth0
+
+      Total entries displayed: 2
+    choices:
+      - {id: A, text: "The neighbour is a bridge (switch) with routing enabled", explanation: "Correct. In LLDP, B = Bridge and R = Router."}
+      - {id: B, text: "The neighbour is blocked by spanning tree", explanation: "Incorrect. LLDP capabilities have nothing to do with STP."}
+      - {id: C, text: "The neighbour is a WLAN access point", explanation: "Incorrect. WLAN AP is W."}
+      - {id: D, text: "The neighbour is a phone", explanation: "Incorrect. Telephone is T."}
+    answer: [A]
+    explanation: "LLDP capability codes differ slightly from CDP's: for example, a switch is B (Bridge) in LLDP and S in CDP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0013
+    difficulty: hard
+    type: scenario
+    question: A Cisco switch connects to a third-party firewall and a third-party switch. 'show cdp neighbors' lists neither. What is the most likely reason and fix?
+    choices:
+      - {id: A, text: "CDP holdtime is too short", explanation: "Incorrect. A short holdtime would still show neighbours briefly."}
+      - {id: B, text: "The links must be trunks for CDP", explanation: "Incorrect. CDP works on access and trunk ports."}
+      - {id: C, text: "CDP requires IP addresses on the neighbours", explanation: "Incorrect. CDP does not require IP."}
+      - {id: D, text: "The third-party devices do not speak CDP; enable LLDP ('lldp run') on the Cisco switch and ensure LLDP is enabled on the other devices", explanation: "Correct. LLDP is the cross-vendor discovery standard."}
+    answer: [D]
+    explanation: Some vendors can receive CDP, but LLDP is the reliable choice in multi-vendor environments.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0014
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands control LLDP on a specific interface? (Choose two.)
+    choices:
+      - {id: A, text: "lldp transmit", explanation: "Correct. Controls sending LLDP frames on the interface."}
+      - {id: B, text: "lldp receive", explanation: "Correct. Controls processing received LLDP frames."}
+      - {id: C, text: "lldp enable", explanation: "Incorrect. Not the IOS interface syntax."}
+      - {id: D, text: "lldp run", explanation: "Incorrect. Global command."}
+      - {id: E, text: "cdp enable", explanation: "Incorrect. Controls CDP, not LLDP."}
+    answer: [A, B]
+    explanation: Use 'no lldp transmit' and 'no lldp receive' to disable LLDP on an interface.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0015
+    difficulty: easy
+    type: single
+    question: Why is it recommended to disable CDP and LLDP on interfaces facing untrusted networks?
+    choices:
+      - {id: A, text: "They reveal device names, platforms, software versions and addresses that attackers can use for reconnaissance", explanation: "Correct. Information disclosure risk."}
+      - {id: B, text: "They disable spanning tree", explanation: "Incorrect. They are unrelated to STP."}
+      - {id: C, text: "They cause routing loops", explanation: "Incorrect. Discovery protocols do not route."}
+      - {id: D, text: "They consume most of the link bandwidth", explanation: "Incorrect. Their bandwidth usage is minimal."}
+    answer: [A]
+    explanation: Keep them enabled where they help operations (internal links, phones) and disable them at the edge.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0016
+    difficulty: medium
+    type: single
+    question: Which command displays the global CDP status, timer and holdtime?
+    choices:
+      - {id: A, text: "show cdp neighbors", explanation: "Incorrect. Lists neighbours only."}
+      - {id: B, text: "show running-config cdp", explanation: "Incorrect. Not valid syntax."}
+      - {id: C, text: "show version", explanation: "Incorrect. Shows platform and software information."}
+      - {id: D, text: "show cdp", explanation: "Correct. Shows 'Sending CDP packets every 60 seconds' and the holdtime."}
+    answer: [D]
+    explanation: "'show lldp' provides the equivalent LLDP timers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0017
+    difficulty: hard
+    type: troubleshooting
+    question: On SW1, 'show cdp neighbors' shows nothing on Gi1/0/10, although a Cisco router is connected and the link is up/up. 'show cdp' reports that CDP is enabled globally. What should be checked next?
+    choices:
+      - {id: A, text: "Whether CDP is disabled on Gi1/0/10 or on the router's interface ('no cdp enable')", explanation: "Correct. CDP can be disabled per interface on either end."}
+      - {id: B, text: "Whether IP routing is enabled on SW1", explanation: "Incorrect. CDP does not depend on routing."}
+      - {id: C, text: "Whether the native VLAN is 1", explanation: "Incorrect. CDP works with any native VLAN."}
+      - {id: D, text: "Whether LLDP is enabled", explanation: "Incorrect. LLDP is independent of CDP."}
+    answer: [A]
+    explanation: Use 'show cdp interface Gi1/0/10' on SW1 and the equivalent on the router to confirm CDP is running on both ends.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0018
+    difficulty: easy
+    type: true-false
+    question: "True or false: CDP and LLDP can run at the same time on the same Cisco interface."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. They are independent protocols."}
+      - {id: B, text: "False", explanation: "Incorrect. Both can be enabled simultaneously."}
+    answer: [A]
+    explanation: Running both is common where Cisco and third-party devices coexist.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0019
+    difficulty: medium
+    type: single
+    question: Which LLDP extension is commonly used by IP phones to learn voice VLAN and power information?
+    choices:
+      - {id: A, text: "CDPv3", explanation: "Incorrect. There is no CDPv3 for this purpose."}
+      - {id: B, text: "LLDP-MED", explanation: "Correct. Media Endpoint Discovery adds network policy (VLAN, QoS) and power TLVs."}
+      - {id: C, text: "LLDP-PoE", explanation: "Incorrect. Not the standard name."}
+      - {id: D, text: "DTP", explanation: "Incorrect. DTP negotiates trunks."}
+    answer: [B]
+    explanation: Cisco phones use CDP or LLDP-MED; third-party phones typically use LLDP-MED.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0020
+    difficulty: easy
+    type: single
+    question: At which OSI layer do CDP and LLDP operate?
+    choices:
+      - {id: A, text: "Layer 3 (network)", explanation: "Incorrect. They do not use IP."}
+      - {id: B, text: "Layer 7 (application)", explanation: "Incorrect. They are link-local discovery protocols."}
+      - {id: C, text: "Layer 4 (transport)", explanation: "Incorrect. They do not use TCP or UDP."}
+      - {id: D, text: "Layer 2 (data link)", explanation: "Correct. They are sent in Ethernet frames to multicast MAC addresses and are not routed."}
+    answer: [D]
+    explanation: Because they are Layer 2, neighbours are always directly connected.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.3-q0021
+    difficulty: hard
+    type: multiple
+    question: An engineer documents a network using 'show cdp neighbors detail'. Which TWO pieces of information can be obtained this way? (Choose two.)
+    choices:
+      - {id: A, text: "The neighbour's management IP address", explanation: "Correct. Listed under Entry address(es)."}
+      - {id: B, text: "The neighbour's software version", explanation: "Correct. Shown in the Version field."}
+      - {id: C, text: "The neighbour's routing table", explanation: "Incorrect. Not advertised by CDP."}
+      - {id: D, text: "Devices two hops away", explanation: "Incorrect. CDP is single hop."}
+      - {id: E, text: "The neighbour's running configuration", explanation: "Incorrect. Not advertised by CDP."}
+    answer: [A, B]
+    explanation: To map further, log in to each neighbour and repeat the command.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

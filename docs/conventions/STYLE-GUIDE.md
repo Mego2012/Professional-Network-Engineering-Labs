@@ -175,3 +175,16 @@ Every lab also:
 
 `tools/lab-rule-pending.txt` lists modules written before the rule. They produce warnings until they are upgraded.
 Never add a new module to that file.
+
+## 13. Question banks
+
+Question banks live in `questions/<certification-id>/<topic-id>.yaml` and follow
+[question-schema.json](question-schema.json). `tools/questions.py` enforces these rules in CI:
+
+- **Original only.** Never reproduce, paraphrase or reconstruct real exam questions, dumps or copyrighted course material.
+- **At least 20 questions per topic**, at least 100 per official domain, and 3 fixed mock forms per certification.
+- **Every choice explains itself:** why it is right, or exactly why it is wrong.
+- **No answer-length cue.** In a topic file, the correct choice may be the unique longest option in at most 40% of
+  single-answer questions. Make distractors as specific as the answer instead of padding text.
+- **Official values only when published.** Exam duration, question count and passing score are marked `official`
+  only with a vendor source; otherwise they are `project` values and the simulator says so.

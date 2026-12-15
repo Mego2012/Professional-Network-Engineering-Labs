@@ -1,0 +1,294 @@
+certification: ccna-200-301-v1.1
+topic: "2.8"
+questions:
+  - id: ccna-200-301-v1.1-2.8-q0001
+    difficulty: easy
+    type: single
+    question: Which remote management protocol encrypts the entire session, including login credentials?
+    choices:
+      - {id: A, text: "Telnet", explanation: "Incorrect. Telnet (TCP 23) sends everything in clear text."}
+      - {id: B, text: "HTTP", explanation: "Incorrect. HTTP (TCP 80) is unencrypted."}
+      - {id: C, text: "TFTP", explanation: "Incorrect. TFTP is a file transfer protocol without encryption or authentication."}
+      - {id: D, text: "SSH", explanation: "Correct. SSH (TCP 22) encrypts authentication and session data."}
+    answer: [D]
+    explanation: Use SSH version 2 for CLI access and disable Telnet.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0002
+    difficulty: easy
+    type: single
+    question: Which management access method does not depend on the device's IP configuration?
+    choices:
+      - {id: A, text: "HTTPS", explanation: "Incorrect. Requires IP connectivity."}
+      - {id: B, text: "Console port", explanation: "Correct. Console access is out-of-band through a serial connection."}
+      - {id: C, text: "Telnet", explanation: "Incorrect. Requires IP connectivity."}
+      - {id: D, text: "SSH", explanation: "Incorrect. Requires IP connectivity."}
+    answer: [B]
+    explanation: The console is used for initial setup and recovery when the network is unavailable.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0003
+    difficulty: medium
+    type: multiple
+    question: An engineer is choosing an AAA protocol for administrator logins on routers and switches. Which TWO statements about TACACS+ are correct? (Choose two.)
+    choices:
+      - {id: A, text: "It uses UDP ports 1812 and 1813", explanation: "Incorrect. Those are RADIUS ports."}
+      - {id: B, text: "It is mainly used for 802.1X network access", explanation: "Incorrect. RADIUS is typical for 802.1X; TACACS+ is typical for device administration."}
+      - {id: C, text: "It combines authentication and authorization in one step", explanation: "Incorrect. TACACS+ separates authentication, authorization and accounting."}
+      - {id: D, text: "It encrypts the entire packet body, not just the password", explanation: "Correct. Only the header remains in clear text."}
+      - {id: E, text: "It uses TCP port 49", explanation: "Correct. TACACS+ runs over TCP."}
+    answer: [D, E]
+    explanation: TACACS+ is preferred for device administration because it supports per-command authorization and full encryption.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0004
+    difficulty: medium
+    type: multiple
+    question: The same engineer also evaluates RADIUS for 802.1X and VPN users. Which TWO statements about RADIUS are correct? (Choose two.)
+    choices:
+      - {id: A, text: "It cannot be used for 802.1X", explanation: "Incorrect. RADIUS is the standard back end for 802.1X."}
+      - {id: B, text: "It is Cisco proprietary", explanation: "Incorrect. RADIUS is an IETF standard."}
+      - {id: C, text: "It uses UDP (1812 for authentication, 1813 for accounting)", explanation: "Correct. Older implementations used 1645/1646."}
+      - {id: D, text: "It encrypts only the password in the Access-Request", explanation: "Correct. Other attributes are sent in clear text."}
+      - {id: E, text: "It runs over TCP port 49", explanation: "Incorrect. That is TACACS+."}
+    answer: [C, D]
+    explanation: RADIUS combines authentication and authorization and is widely used for network access (Wi-Fi, VPN, 802.1X).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0005
+    difficulty: medium
+    type: config-task
+    question: Configure R1 so that VTY lines accept only SSH, authenticate against the local user database (user 'netadmin', secret CHANGE_ME_LAB_ONLY), and time out after 10 minutes. Assume the hostname, domain name and RSA keys exist. Verify.
+    model_answer: |
+      username netadmin privilege 15 secret CHANGE_ME_LAB_ONLY
+      ip ssh version 2
+      line vty 0 15
+       transport input ssh
+       login local
+       exec-timeout 10 0
+      end
+      show ip ssh
+      show running-config | section line vty
+    explanation: "'transport input ssh' blocks Telnet on the VTY lines; 'login local' uses the local username database. SSH requires a hostname, domain name and RSA key pair. 'show ip ssh' confirms SSH is enabled and the version."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0006
+    difficulty: medium
+    type: single
+    question: Which command enables the HTTPS server on a Cisco IOS XE device for secure web management?
+    choices:
+      - {id: A, text: "ip https enable", explanation: "Incorrect. Not valid syntax."}
+      - {id: B, text: "ip http server", explanation: "Incorrect. Enables unencrypted HTTP."}
+      - {id: C, text: "transport input https", explanation: "Incorrect. Not a VTY transport option."}
+      - {id: D, text: "ip http secure-server", explanation: "Correct. Enables HTTPS on TCP 443."}
+    answer: [D]
+    explanation: Disable plain HTTP with 'no ip http server' when the web UI is used.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0007
+    difficulty: easy
+    type: true-false
+    question: "True or false: Telnet should be avoided for device management because usernames and passwords are sent in clear text."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Anyone capturing the traffic can read the credentials."}
+      - {id: B, text: "False", explanation: "Incorrect. Telnet does not encrypt anything."}
+    answer: [A]
+    explanation: Use SSH instead, and restrict VTY access with 'transport input ssh'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0008
+    difficulty: medium
+    type: single
+    question: What is the main advantage of using a central AAA server (TACACS+ or RADIUS) for device logins?
+    choices:
+      - {id: A, text: "It makes Telnet secure", explanation: "Incorrect. Telnet still sends data in clear text."}
+      - {id: B, text: "Centralised user management, consistent policies and logging/accounting across all devices", explanation: "Correct. Accounts are created or removed in one place."}
+      - {id: C, text: "It removes the need for any local fallback account", explanation: "Incorrect. A local fallback is still recommended."}
+      - {id: D, text: "It speeds up device boot time", explanation: "Incorrect. Unrelated."}
+    answer: [B]
+    explanation: "Typical configuration: 'aaa authentication login default group tacacs+ local'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0009
+    difficulty: hard
+    type: scenario
+    question: R1 has 'aaa authentication login default group tacacs+ local'. Both TACACS+ servers are unreachable. What happens when an administrator logs in via SSH?
+    choices:
+      - {id: A, text: "R1 uses the enable password only", explanation: "Incorrect. Enable password is not in the method list."}
+      - {id: B, text: "R1 falls back to the local user database", explanation: "Correct. The 'local' method is tried when the TACACS+ group returns an error (no response)."}
+      - {id: C, text: "Login is denied because TACACS+ is the first method", explanation: "Incorrect. Fallback occurs on error, not on rejection."}
+      - {id: D, text: "Login succeeds without a password", explanation: "Incorrect. No such fallback exists."}
+    answer: [B]
+    explanation: Note that if TACACS+ responds with a reject, the router does not try the local database.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0010
+    difficulty: medium
+    type: single
+    question: What is cloud-managed networking, as offered by Cisco Meraki?
+    choices:
+      - {id: A, text: "Devices are configured, monitored and updated from a web dashboard hosted in the cloud", explanation: "Correct. Devices connect outbound to the cloud for management."}
+      - {id: B, text: "Devices are managed only through their console ports", explanation: "Incorrect. Console access is local."}
+      - {id: C, text: "A WLC on site manages switches", explanation: "Incorrect. That is not cloud management."}
+      - {id: D, text: "Devices forward all user traffic through the cloud for inspection", explanation: "Incorrect. Management is in the cloud; user traffic stays local."}
+    answer: [A]
+    explanation: Cloud management simplifies zero-touch deployment for distributed sites.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0011
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. Why can administrators still connect with Telnet?
+    exhibit: |
+      R1# show running-config | section line vty
+      line vty 0 4
+       login local
+       transport input ssh
+      line vty 5 15
+       login local
+       transport input telnet ssh
+    choices:
+      - {id: A, text: "SSH is not enabled", explanation: "Incorrect. SSH status is not the issue."}
+      - {id: B, text: "'login local' allows Telnet automatically", explanation: "Incorrect. login local only controls authentication."}
+      - {id: C, text: "VTY lines 5 - 15 still allow Telnet because the restriction was applied only to lines 0 - 4", explanation: "Correct. All VTY lines should have the same transport and login settings."}
+      - {id: D, text: "Telnet cannot be disabled on IOS XE", explanation: "Incorrect. 'transport input ssh' disables it."}
+    answer: [C]
+    explanation: Configure 'line vty 0 15' with 'transport input ssh'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0012
+    difficulty: medium
+    type: single
+    question: Which feature restricts which source IP addresses can open SSH sessions to a router's VTY lines?
+    choices:
+      - {id: A, text: "access-class with a standard ACL under 'line vty'", explanation: "Correct. Filters incoming VTY connections by source address."}
+      - {id: B, text: "transport output none", explanation: "Incorrect. Controls outgoing sessions from the line."}
+      - {id: C, text: "exec-timeout", explanation: "Incorrect. Controls idle time."}
+      - {id: D, text: "ip access-group on the VTY line", explanation: "Incorrect. access-group applies ACLs to interfaces."}
+    answer: [A]
+    explanation: "Example: 'access-list 10 permit 10.99.0.0 0.0.0.255' and 'line vty 0 15' / 'access-class 10 in'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0013
+    difficulty: easy
+    type: single
+    question: Which port number does HTTPS management use by default?
+    choices:
+      - {id: A, text: "UDP 161", explanation: "Incorrect. SNMP."}
+      - {id: B, text: "TCP 443", explanation: "Correct. HTTPS default port."}
+      - {id: C, text: "TCP 22", explanation: "Incorrect. SSH."}
+      - {id: D, text: "TCP 80", explanation: "Incorrect. HTTP."}
+    answer: [B]
+    explanation: HTTPS provides encrypted access to web-based device management.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0014
+    difficulty: hard
+    type: multiple
+    question: A security policy requires that every command typed by network administrators is individually authorised and logged centrally. Which TWO choices support this? (Choose two.)
+    choices:
+      - {id: A, text: "Use RADIUS with PAP", explanation: "Incorrect. RADIUS does not provide per-command authorization in the same way."}
+      - {id: B, text: "Use TACACS+ for device administration", explanation: "Correct. TACACS+ supports per-command authorization."}
+      - {id: C, text: "Enable AAA command accounting to the TACACS+ server", explanation: "Correct. Logs each command centrally."}
+      - {id: D, text: "Enable Telnet with local login", explanation: "Incorrect. Neither centralised nor encrypted."}
+      - {id: E, text: "Disable AAA and use the enable secret only", explanation: "Incorrect. No per-user accountability."}
+    answer: [B, C]
+    explanation: Per-command authorization and accounting are key reasons to choose TACACS+ for device administration.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0015
+    difficulty: easy
+    type: true-false
+    question: "True or false: RADIUS is typically preferred for authenticating end users onto the network (for example 802.1X), while TACACS+ is typically preferred for administrator access to network devices."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This reflects their typical roles."}
+      - {id: B, text: "False", explanation: "Incorrect. RADIUS is the 802.1X back end; TACACS+ excels at device administration."}
+    answer: [A]
+    explanation: Both can authenticate administrators, but TACACS+ offers finer authorization and full-body encryption.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2865", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0016
+    difficulty: medium
+    type: single
+    question: What are the default console port settings on most Cisco devices?
+    choices:
+      - {id: A, text: "1200 baud, 8 data bits, odd parity", explanation: "Incorrect. Not the default."}
+      - {id: B, text: "9600 baud, 8 data bits, no parity, 1 stop bit, no flow control", explanation: "Correct. Standard 9600 8N1."}
+      - {id: C, text: "No serial settings are needed because the console uses Ethernet", explanation: "Incorrect. The console is a serial (RJ-45 or USB) port."}
+      - {id: D, text: "115200 baud, 7 data bits, even parity", explanation: "Incorrect. Not the default."}
+    answer: [B]
+    explanation: Many newer devices also have a USB console, but the serial defaults remain 9600 8N1.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0017
+    difficulty: hard
+    type: troubleshooting
+    question: An engineer configured 'transport input ssh' and 'login local' on the VTY lines and created a local user, but SSH connections fail. 'show ip ssh' displays 'SSH Disabled'. What is missing?
+    choices:
+      - {id: A, text: "'ip http secure-server'", explanation: "Incorrect. This is for HTTPS."}
+      - {id: B, text: "A TACACS+ server", explanation: "Incorrect. Local authentication is configured."}
+      - {id: C, text: "An RSA key pair (generated after configuring a hostname and an IP domain name)", explanation: "Correct. SSH requires RSA keys; IOS enables SSH when they exist."}
+      - {id: D, text: "An enable password", explanation: "Incorrect. Not required for SSH login."}
+    answer: [C]
+    explanation: "Typical steps: 'hostname R1', 'ip domain name example.com', 'crypto key generate rsa modulus 2048', 'ip ssh version 2'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4251"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0018
+    difficulty: easy
+    type: single
+    question: Which line configuration mode is used to configure SSH and Telnet access?
+    choices:
+      - {id: A, text: "interface vlan 1", explanation: "Incorrect. Configures an SVI."}
+      - {id: B, text: "line vty", explanation: "Correct. Virtual terminal lines handle remote CLI sessions."}
+      - {id: C, text: "line aux 0", explanation: "Incorrect. Configures the auxiliary port."}
+      - {id: D, text: "line console 0", explanation: "Incorrect. Configures the console port."}
+    answer: [B]
+    explanation: Most IOS XE devices have VTY lines 0 - 15 (some up to 0 - 4 or 0 - 98).
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0019
+    difficulty: medium
+    type: multiple
+    question: Which TWO actions harden web-based management on an IOS XE switch? (Choose two.)
+    choices:
+      - {id: A, text: "ip http secure-server", explanation: "Correct. Enables HTTPS instead."}
+      - {id: B, text: "ip http server with no authentication", explanation: "Incorrect. Insecure."}
+      - {id: C, text: "transport input telnet", explanation: "Incorrect. Enables Telnet on VTY lines."}
+      - {id: D, text: "no ip http server", explanation: "Correct. Disables unencrypted HTTP."}
+      - {id: E, text: "no service password-encryption", explanation: "Incorrect. Weakens configuration security."}
+    answer: [A, D]
+    explanation: Also restrict who can reach the web UI, for example with 'ip http access-class'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.8-q0020
+    difficulty: medium
+    type: single
+    question: What is out-of-band (OOB) management?
+    choices:
+      - {id: A, text: "Managing devices through the same VLANs as users", explanation: "Incorrect. That is in-band."}
+      - {id: B, text: "Managing devices only from the cloud", explanation: "Incorrect. Cloud management is typically in-band."}
+      - {id: C, text: "Managing devices only through SNMP traps", explanation: "Incorrect. SNMP can run in-band."}
+      - {id: D, text: "Managing devices over a separate dedicated network or path (such as a console server or management port), independent of production traffic", explanation: "Correct. OOB access works even if the production network fails."}
+    answer: [D]
+    explanation: OOB designs often use the dedicated management Ethernet port (for example GigabitEthernet0/0 in Mgmt-vrf) and console servers.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original

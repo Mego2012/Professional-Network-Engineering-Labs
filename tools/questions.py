@@ -41,6 +41,8 @@ QDIR = REPO_ROOT / "questions"
 DATA_DIR = REPO_ROOT / "exam" / "data"
 SCHEMA = Draft202012Validator(json.loads((REPO_ROOT / "docs/conventions/question-schema.json").read_text()))
 TOPIC_TARGET = 20
+LENGTH_CUE_MIN = 5  # eligible questions needed before the length-cue rule applies
+LENGTH_CUE_MAX = 0.40  # max share of questions where the correct choice is the unique longest
 DOMAIN_TARGET = 100
 FORMS_TARGET = 3
 PLACEHOLDER = re.compile(r"(?i)\b(TBD|TODO|lorem ipsum|placeholder|to be written|add (details|content) later)\b")
@@ -140,7 +142,29 @@ def load_banks(regs: dict, errors: list[str]) -> dict[str, list[dict]]:
             q["topic"] = topic
             q["domain"] = regs[cert]["topics"][topic]["domain"]
             banks[cert].append(q)
+        cued, eligible = length_cue(doc["questions"])
+        if eligible >= LENGTH_CUE_MIN and cued / eligible > LENGTH_CUE_MAX:
+            errors.append(f"{rel}: answer-length cue: the correct choice is the longest in {cued} of {eligible} "
+                          f"single-answer questions (limit {LENGTH_CUE_MAX:.0%}); make distractors as specific as the answer")
     return banks
+
+
+def length_cue(questions: list[dict]) -> tuple[int, int]:
+    """Count single-answer questions (3+ choices) whose correct choice is the unique longest.
+
+    Test-wise learners pick the longest option; with 4 choices chance is about 25%.
+    """
+    cued = eligible = 0
+    for q in questions:
+        choices = q.get("choices") or []
+        answer = q.get("answer") or []
+        if q["type"] in ("true-false", "multiple", "config-task") or len(choices) < 3 or len(answer) != 1:
+            continue
+        lengths = {c["id"]: len(c["text"]) for c in choices}
+        longest = max(lengths.values())
+        eligible += 1
+        cued += lengths.get(answer[0]) == longest and list(lengths.values()).count(longest) == 1
+    return cued, eligible
 
 
 def load_exams(regs: dict, banks: dict, errors: list[str]) -> dict[str, dict]:

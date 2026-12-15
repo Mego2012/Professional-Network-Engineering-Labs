@@ -9,7 +9,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 0 | 0 | 33 | 62 | 0 | **0.0%** | 0 of 62 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 47 | 17 | 1 | 51 | 977 | **17.5%** | 0 of 51 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 97 | 37 | 0 | 51 | 1968 | **38.1%** | 0 of 51 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 44 | 24 | 0 | 0 | 7 | 50 | 0 | **0.0%** | 0 of 50 labs emulator-tested |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
@@ -478,14 +478,14 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.1.h (1.1)** PoE | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.2.a (1.2)** Two-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.2.b (1.2)** Three-tier | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
-| **1.2.c (1.2)** Spine-leaf | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.d (1.2)** WAN | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.e (1.2)** Small office/home office (SOHO) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.f (1.2)** On-premises and cloud | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.a (1.3)** Single-mode fiber, multimode fiber, copper | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.b (1.3)** Connections (Ethernet shared media and point-to-point) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4** Identify interface and cable issues (collisions, errors, mismatch duplex, and/or speed) | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md), [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.5** Compare TCP to UDP | [02-osi-and-tcpip-models](ccna/02-osi-and-tcpip-models/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **1.2.c (1.2)** Spine-leaf | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.2.d (1.2)** WAN | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.2.e (1.2)** Small office/home office (SOHO) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.2.f (1.2)** On-premises and cloud | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.3.a (1.3)** Single-mode fiber, multimode fiber, copper | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.3.b (1.3)** Connections (Ethernet shared media and point-to-point) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.4** Identify interface and cable issues (collisions, errors, mismatch duplex, and/or speed) | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md), [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.5** Compare TCP to UDP | [02-osi-and-tcpip-models](ccna/02-osi-and-tcpip-models/README.md) | 2 (FI) | 22 | 🟡 needs labs |
 | **1.6** Configure and verify IPv4 addressing and subnetting | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 9 (FIA) | 22 | ✅ |
 | **1.7** Describe private IPv4 addressing | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (A) | 21 | 🟡 needs labs |
 | **1.8** Configure and verify IPv6 addressing and prefix | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 4 (FIA) | 22 | ✅ |
@@ -495,35 +495,35 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.9.d (1.9)** Modified EUI 64 | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 1 (F) | 20 | 🟡 needs labs |
 | **1.10** Verify IP parameters for Client OS (Windows, Mac OS, Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 9 (FIA) | 21 | ✅ |
 | **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 20 | 🟡 needs labs |
-| **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.12** Explain virtualization fundamentals (server virtualization, containers, and VRFs) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.13.a (1.13)** MAC learning and aging | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.13.b (1.13)** Frame switching | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
-| **1.13.c (1.13)** Frame flooding | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.13.d (1.13)** MAC address table | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 20 | 🟡 needs labs |
+| **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 0 | 20 | 🟡 needs labs |
+| **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 1 (F) | 20 | 🟡 needs labs |
+| **1.12** Explain virtualization fundamentals (server virtualization, containers, and VRFs) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 21 | 🟡 needs labs |
+| **1.13.a (1.13)** MAC learning and aging | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 3 (FIA) | 20 | ✅ |
+| **1.13.b (1.13)** Frame switching | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 2 (F) | 20 | 🟡 needs labs |
+| **1.13.c (1.13)** Frame flooding | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 1 (F) | 20 | 🟡 needs labs |
+| **1.13.d (1.13)** MAC address table | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 20 | ✅ |
 
 ### 2.0 Network Access
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Access ports (data and voice) | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 0 | 🟡 needs questions |
-| **2.1.b (2.1)** Default VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
-| **2.1.c (2.1)** InterVLAN connectivity | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.2.a (2.2)** Trunk ports | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 0 | 🟡 needs questions |
-| **2.2.b (2.2)** 802.1Q | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **2.2.c (2.2)** Native VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **2.3** Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **2.4** Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
-| **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **2.5.d (2.5)** Root guard, loop guard, BPDU filter, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **2.6** Describe Cisco Wireless Architectures and AP modes | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.7** Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.8** Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, and cloud managed) | [15-device-management](ccna/15-device-management/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
-| **2.9** Interpret the wireless LAN GUI configuration for client connectivity, such as WLAN creation, security settings, QoS profiles, and advanced settings | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.1.a (2.1)** Access ports (data and voice) | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 20 | ✅ |
+| **2.1.b (2.1)** Default VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 1 (I) | 20 | 🟡 needs labs |
+| **2.1.c (2.1)** InterVLAN connectivity | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.2.a (2.2)** Trunk ports | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 20 | ✅ |
+| **2.2.b (2.2)** 802.1Q | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.2.c (2.2)** Native VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.3** Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 5 (FIA) | 21 | ✅ |
+| **2.4** Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (IA) | 20 | 🟡 needs labs |
+| **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
+| **2.5.d (2.5)** Root guard, loop guard, BPDU filter, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
+| **2.6** Describe Cisco Wireless Architectures and AP modes | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.7** Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.8** Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, and cloud managed) | [15-device-management](ccna/15-device-management/README.md) | 2 (IA) | 20 | 🟡 needs labs |
+| **2.9** Interpret the wireless LAN GUI configuration for client connectivity, such as WLAN creation, security settings, QoS profiles, and advanced settings | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 
 ### 3.0 IP Connectivity
 
@@ -542,12 +542,12 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **3.3.a (3.3)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 20 | ✅ |
 | **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 10 (FIA) | 20 | ✅ |
 | **3.3.c (3.3)** Host route | [09-static-routing](ccna/09-static-routing/README.md) | 3 (FI) | 20 | 🟡 needs labs |
-| **3.3.d (3.3)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 2 (FA) | 19 | 🟡 needs labs, questions |
-| **3.4.a (3.4)** Neighbor adjacencies | [10-ospf](ccna/10-ospf/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
-| **3.4.b (3.4)** Point-to-point | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.c (3.4)** Broadcast (DR/BDR selection) | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.d (3.4)** Router ID | [10-ospf](ccna/10-ospf/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **3.5** Describe the purpose, functions, and concepts of first hop redundancy protocols | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **3.4.a (3.4)** Neighbor adjacencies | [10-ospf](ccna/10-ospf/README.md) | 6 (FIA) | 21 | ✅ |
+| **3.4.b (3.4)** Point-to-point | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 20 | ✅ |
+| **3.4.c (3.4)** Broadcast (DR/BDR selection) | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 21 | ✅ |
+| **3.4.d (3.4)** Router ID | [10-ospf](ccna/10-ospf/README.md) | 2 (FI) | 20 | 🟡 needs labs |
+| **3.5** Describe the purpose, functions, and concepts of first hop redundancy protocols | — | 0 | 22 | 🟡 needs theory, labs |
 
 ### 4.0 IP Services
 
@@ -573,23 +573,23 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **5.4** Describe security password policy elements, such as management, complexity, and password alternatives (multifactor authentication, certificates, and biometrics) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (F) | 20 | 🟡 needs labs |
 | **5.5** Describe IPsec remote access and site-to-site VPNs | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **5.6** Configure and verify access control lists | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 6 (FIA) | 20 | ✅ |
-| **5.7** Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
-| **5.8** Compare authentication, authorization, and accounting concepts | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (I) | 0 | 🟡 needs labs, questions |
-| **5.9** Describe wireless security protocols (WPA, WPA2, and WPA3) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **5.10** Configure and verify WLAN within the GUI using WPA2 PSK | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **5.7** Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FA) | 20 | 🟡 needs labs |
+| **5.8** Compare authentication, authorization, and accounting concepts | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (I) | 20 | 🟡 needs labs |
+| **5.9** Describe wireless security protocols (WPA, WPA2, and WPA3) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (FA) | 20 | 🟡 needs labs |
+| **5.10** Configure and verify WLAN within the GUI using WPA2 PSK | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (FI) | 20 | 🟡 needs labs |
 
 ### 6.0 Automation and Programmability
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **6.1** Explain how automation impacts network management | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 1 (A) | 0 | 🟡 needs labs, questions |
-| **6.2** Compare traditional networks with controller-based networking | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **6.3.a (6.3)** Separation of control plane and data plane | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **6.3.b (6.3)** Northbound and Southbound APIs | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **6.4** Explain AI (generative and predictive) and machine learning in network operations | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **6.5** Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **6.6** Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 2 (IA) | 0 | 🟡 needs labs, questions |
-| **6.7** Recognize components of JSON-encoded data | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **6.1** Explain how automation impacts network management | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 1 (A) | 20 | 🟡 needs labs |
+| **6.2** Compare traditional networks with controller-based networking | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 20 | 🟡 needs labs |
+| **6.3.a (6.3)** Separation of control plane and data plane | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 20 | 🟡 needs labs |
+| **6.3.b (6.3)** Northbound and Southbound APIs | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 20 | 🟡 needs labs |
+| **6.4** Explain AI (generative and predictive) and machine learning in network operations | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 0 | 20 | 🟡 needs labs |
+| **6.5** Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
+| **6.6** Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 2 (IA) | 20 | 🟡 needs labs |
+| **6.7** Recognize components of JSON-encoded data | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
 
 <a id="ccna-200-301-v20"></a>
 

@@ -1,0 +1,308 @@
+certification: ccna-200-301-v1.1
+topic: "2.5.d"
+questions:
+  - id: ccna-200-301-v1.1-2.5.d-q0001
+    difficulty: easy
+    type: single
+    question: What does BPDU guard do when a protected port receives a BPDU?
+    choices:
+      - {id: A, text: "It ignores the BPDU and keeps forwarding", explanation: "Incorrect. That is closer to BPDU filter behaviour."}
+      - {id: B, text: "It places the port into the err-disabled state", explanation: "Correct. The port is shut down until recovered."}
+      - {id: C, text: "It puts the port in root-inconsistent state", explanation: "Incorrect. That is root guard."}
+      - {id: D, text: "It makes the port the root port", explanation: "Incorrect. BPDU guard prevents topology influence."}
+    answer: [B]
+    explanation: BPDU guard is typically used on PortFast access ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0002
+    difficulty: medium
+    type: single
+    question: Where should root guard be configured?
+    choices:
+      - {id: A, text: "On every port of the root bridge, including uplinks to a backup root", explanation: "Incorrect. It should not be placed where a legitimate root path may appear."}
+      - {id: B, text: "Only on PortFast ports", explanation: "Incorrect. BPDU guard is better suited there."}
+      - {id: C, text: "On the root port of every access switch", explanation: "Incorrect. Root guard on a root port would block the legitimate path to the root."}
+      - {id: D, text: "On designated ports facing switches that must never become root, typically distribution ports facing access switches", explanation: "Correct. It blocks the port if a superior BPDU arrives."}
+    answer: [D]
+    explanation: Root guard enforces the planned root bridge placement.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0003
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What happened?
+    exhibit: |
+      %SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port GigabitEthernet1/0/24 on VLAN0010.
+      DSW1# show spanning-tree inconsistentports
+
+      Name                 Interface                Inconsistency
+      -------------------- ------------------------ ------------------
+      VLAN0010             GigabitEthernet1/0/24    Root Inconsistent
+
+      Number of inconsistent ports (segments) in the system : 1
+    choices:
+      - {id: A, text: "Gi1/0/24 was err-disabled by BPDU guard", explanation: "Incorrect. Root guard blocks rather than err-disables."}
+      - {id: B, text: "A native VLAN mismatch was detected", explanation: "Incorrect. That would be PVID inconsistent."}
+      - {id: C, text: "Gi1/0/24 lost BPDUs and loop guard blocked it", explanation: "Incorrect. That would be loop-inconsistent."}
+      - {id: D, text: "Gi1/0/24 received a superior BPDU and root guard placed it in a root-inconsistent (blocking) state for VLAN 10", explanation: "Correct. The port recovers automatically when superior BPDUs stop."}
+    answer: [D]
+    explanation: Find the device sending superior BPDUs (for example a new switch with priority 0) and fix its priority.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0004
+    difficulty: medium
+    type: single
+    question: What problem does loop guard protect against?
+    choices:
+      - {id: A, text: "A root or alternate port that stops receiving BPDUs (for example due to a unidirectional link) becoming designated and forwarding, creating a loop", explanation: "Correct. Loop guard puts the port into loop-inconsistent state instead."}
+      - {id: B, text: "A user connecting a rogue switch to an access port", explanation: "Incorrect. That is BPDU guard's job."}
+      - {id: C, text: "BPDUs being sent to end hosts", explanation: "Incorrect. That is BPDU filter's job."}
+      - {id: D, text: "A new switch taking over the root role", explanation: "Incorrect. That is root guard's job."}
+    answer: [A]
+    explanation: Loop guard recovers automatically when BPDUs resume.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0005
+    difficulty: hard
+    type: single
+    question: What is the effect of 'spanning-tree bpdufilter enable' configured directly on an interface?
+    choices:
+      - {id: A, text: "The port err-disables when it receives a BPDU", explanation: "Incorrect. That is BPDU guard."}
+      - {id: B, text: "The port stops sending BPDUs but reverts to normal STP when it receives one", explanation: "Incorrect. That is the global 'portfast bpdufilter default' behaviour."}
+      - {id: C, text: "The port becomes the root port", explanation: "Incorrect. Filtering BPDUs does not choose roles."}
+      - {id: D, text: "The port neither sends nor processes received BPDUs, effectively disabling STP on that port", explanation: "Correct. This can create loops if a switch is connected."}
+    answer: [D]
+    explanation: Interface-level BPDU filter is dangerous and rarely appropriate. The global form is safer because it only applies to operational PortFast ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0006
+    difficulty: medium
+    type: multiple
+    question: Which TWO commands enable BPDU guard? (Choose two.)
+    choices:
+      - {id: A, text: "spanning-tree portfast bpduguard default (global)", explanation: "Correct. Enables BPDU guard on all PortFast-enabled ports."}
+      - {id: B, text: "spanning-tree bpduguard enable (interface)", explanation: "Correct. Enables BPDU guard on that port regardless of PortFast."}
+      - {id: C, text: "spanning-tree guard root", explanation: "Incorrect. Root guard."}
+      - {id: D, text: "spanning-tree bpdufilter enable", explanation: "Incorrect. BPDU filter."}
+      - {id: E, text: "spanning-tree guard loop", explanation: "Incorrect. Loop guard."}
+    answer: [A, B]
+    explanation: The global form is convenient when combined with 'spanning-tree portfast default'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0007
+    difficulty: medium
+    type: multiple
+    question: Refer to the exhibit. Which TWO actions restore Gi1/0/5 after the rogue switch is removed? (Choose two.)
+    exhibit: |
+      %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/5 with BPDU Guard enabled. Disabling port.
+      %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/5, putting Gi1/0/5 in err-disable state
+      SW1# show interfaces status err-disabled
+      Port      Name               Status       Reason               Err-disabled Vlans
+      Gi1/0/5   Desk-17            err-disabled bpduguard
+    choices:
+      - {id: A, text: "Enter 'shutdown' then 'no shutdown' on Gi1/0/5", explanation: "Correct. Manually recovers an err-disabled port."}
+      - {id: B, text: "Configure 'errdisable recovery cause bpduguard' so the port recovers automatically after the recovery interval", explanation: "Correct. Default interval is 300 seconds."}
+      - {id: C, text: "Enter 'clear spanning-tree detected-protocols'", explanation: "Incorrect. This does not recover err-disabled ports."}
+      - {id: D, text: "Wait for the next BPDU", explanation: "Incorrect. Err-disabled ports do not recover on BPDUs."}
+      - {id: E, text: "Disable PortFast globally", explanation: "Incorrect. This does not re-enable the port."}
+    answer: [A, B]
+    explanation: Always remove the cause first; otherwise the port goes err-disabled again.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0008
+    difficulty: easy
+    type: single
+    question: Which feature should be configured on PortFast access ports to protect against users connecting switches?
+    choices:
+      - {id: A, text: "BPDU guard", explanation: "Correct. Err-disables the port when a BPDU arrives."}
+      - {id: B, text: "UDLD", explanation: "Incorrect. Detects unidirectional links on fibre/copper uplinks."}
+      - {id: C, text: "Loop guard", explanation: "Incorrect. Designed for root and alternate ports."}
+      - {id: D, text: "Root guard", explanation: "Incorrect. Designed for designated ports facing other switches."}
+    answer: [A]
+    explanation: BPDU guard is the standard companion to PortFast.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0009
+    difficulty: medium
+    type: config-task
+    question: On distribution switch DSW1 (the planned root), protect downstream ports Gi1/0/10 - 20 so that no access switch can become root, and enable loop guard globally. Verify.
+    model_answer: |
+      interface range GigabitEthernet1/0/10 - 20
+       spanning-tree guard root
+      exit
+      spanning-tree loopguard default
+      end
+      show spanning-tree inconsistentports
+      show spanning-tree summary
+    explanation: Root guard on designated downstream ports blocks any port that receives a superior BPDU. Global loop guard protects root and alternate ports on point-to-point links. 'show spanning-tree summary' shows 'Loopguard Default is enabled'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0010
+    difficulty: hard
+    type: troubleshooting
+    question: An access switch's uplink fibre develops a fault so that SW2 still sends BPDUs to DSW1 but no longer receives DSW1's BPDUs. SW2's alternate port to DSW1 starts forwarding and a loop forms. Which feature would have prevented this?
+    choices:
+      - {id: A, text: "Root guard on SW2's access ports", explanation: "Incorrect. Root guard reacts to superior BPDUs, not missing BPDUs."}
+      - {id: B, text: "Loop guard on SW2's root and alternate ports", explanation: "Correct. When BPDUs stop arriving, loop guard places the port in loop-inconsistent instead of letting it become designated."}
+      - {id: C, text: "PortFast on the uplink", explanation: "Incorrect. PortFast would make things worse."}
+      - {id: D, text: "BPDU filter on the uplink", explanation: "Incorrect. Filtering BPDUs increases the risk of loops."}
+    answer: [B]
+    explanation: UDLD is another feature that detects unidirectional links, often used together with loop guard.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: a port blocked by root guard recovers automatically once it stops receiving superior BPDUs."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Root-inconsistent ports return to normal STP operation without manual intervention."}
+      - {id: B, text: "False", explanation: "Incorrect. Unlike BPDU guard, root guard does not err-disable the port."}
+    answer: [A]
+    explanation: Loop guard also recovers automatically; BPDU guard needs manual or errdisable recovery.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0012
+    difficulty: medium
+    type: single
+    question: What does the global command 'spanning-tree portfast bpdufilter default' do?
+    choices:
+      - {id: A, text: "Blocks superior BPDUs on all trunks", explanation: "Incorrect. That resembles root guard."}
+      - {id: B, text: "Disables STP on all ports", explanation: "Incorrect. Only affects PortFast ports' BPDU transmission."}
+      - {id: C, text: "Stops sending BPDUs on operational PortFast ports; if a BPDU is received, the port loses PortFast and BPDU filtering and runs normal STP", explanation: "Correct. Safer than interface-level BPDU filter."}
+      - {id: D, text: "Err-disables ports that receive BPDUs", explanation: "Incorrect. That is BPDU guard."}
+    answer: [C]
+    explanation: A switch still sends a few BPDUs when the port comes up, so a connected switch can be detected.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0013
+    difficulty: easy
+    type: single
+    question: Which interface command enables root guard?
+    choices:
+      - {id: A, text: "spanning-tree bpduguard enable", explanation: "Incorrect. Enables BPDU guard."}
+      - {id: B, text: "spanning-tree root primary", explanation: "Incorrect. Sets bridge priority."}
+      - {id: C, text: "spanning-tree guard root", explanation: "Correct. Configured on designated ports."}
+      - {id: D, text: "spanning-tree rootguard enable", explanation: "Incorrect. Not valid syntax."}
+    answer: [C]
+    explanation: Verify with 'show spanning-tree inconsistentports' and 'show spanning-tree interface <if> detail'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0014
+    difficulty: hard
+    type: multiple
+    question: Which TWO statements about root guard and loop guard are correct? (Choose two.)
+    choices:
+      - {id: A, text: "Root guard is typically used on designated ports, while loop guard is used on root and alternate ports", explanation: "Correct. They protect against different failure modes."}
+      - {id: B, text: "They cannot be enabled on the same port at the same time", explanation: "Correct. Enabling one disables the other on that interface."}
+      - {id: C, text: "Both are needed on PortFast access ports", explanation: "Incorrect. BPDU guard is the right tool there."}
+      - {id: D, text: "Both err-disable the port", explanation: "Incorrect. Both use inconsistent (blocking) states and recover automatically."}
+      - {id: E, text: "Loop guard reacts to superior BPDUs", explanation: "Incorrect. Root guard reacts to superior BPDUs."}
+    answer: [A, B]
+    explanation: Choose the feature according to the port's expected role.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0015
+    difficulty: medium
+    type: cli-output
+    question: Refer to the exhibit. What is the state of Gi1/0/2?
+    exhibit: |
+      %SPANTREE-2-LOOPGUARD_BLOCK: Loop guard blocking port GigabitEthernet1/0/2 on VLAN0010.
+      SW3# show spanning-tree inconsistentports
+
+      Name                 Interface                Inconsistency
+      -------------------- ------------------------ ------------------
+      VLAN0010             GigabitEthernet1/0/2     Loop Inconsistent
+
+      Number of inconsistent ports (segments) in the system : 1
+    choices:
+      - {id: A, text: "It is forwarding normally", explanation: "Incorrect. It is blocked."}
+      - {id: B, text: "Loop guard blocked it because it stopped receiving BPDUs; it stays blocked until BPDUs resume", explanation: "Correct. Loop-inconsistent state."}
+      - {id: C, text: "Root guard blocked it because of superior BPDUs", explanation: "Incorrect. That would be root inconsistent."}
+      - {id: D, text: "BPDU guard err-disabled it", explanation: "Incorrect. No err-disable message."}
+    answer: [B]
+    explanation: Check the link for a unidirectional fault or a neighbour that stopped sending BPDUs.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0016
+    difficulty: medium
+    type: scenario
+    question: A new lab switch with bridge priority 0 is connected to an access port on the production access switch. That port has PortFast and BPDU guard. What happens?
+    choices:
+      - {id: A, text: "The lab switch becomes root for all VLANs", explanation: "Incorrect. BPDU guard prevents that."}
+      - {id: B, text: "The port is placed in root-inconsistent state", explanation: "Incorrect. That would be root guard."}
+      - {id: C, text: "The access port is err-disabled as soon as it receives the lab switch's BPDU; the production root is unaffected", explanation: "Correct. BPDU guard acts before the superior BPDU can influence the topology."}
+      - {id: D, text: "Nothing; PortFast ignores BPDUs", explanation: "Incorrect. PortFast does not ignore BPDUs."}
+    answer: [C]
+    explanation: Without BPDU guard (or root guard upstream), the priority-0 switch could take over as root and reroute traffic.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0017
+    difficulty: easy
+    type: true-false
+    question: "True or false: BPDU guard can be enabled on a port that does not have PortFast by using 'spanning-tree bpduguard enable' on the interface."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The interface command works independently of PortFast."}
+      - {id: B, text: "False", explanation: "Incorrect. Only the global form depends on PortFast."}
+    answer: [A]
+    explanation: The global 'spanning-tree portfast bpduguard default' applies only to PortFast ports.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0018
+    difficulty: hard
+    type: single
+    question: Why is BPDU filter on an interface considered riskier than BPDU guard?
+    choices:
+      - {id: A, text: "BPDU filter err-disables more ports", explanation: "Incorrect. It does not err-disable ports."}
+      - {id: B, text: "BPDU filter silently drops BPDUs, so a loop created through that port is not detected, whereas BPDU guard shuts the port down", explanation: "Correct. Filtering removes STP's ability to see the loop."}
+      - {id: C, text: "BPDU filter consumes more CPU", explanation: "Incorrect. CPU usage is not the concern."}
+      - {id: D, text: "BPDU filter changes the root bridge", explanation: "Incorrect. It does not influence root selection directly."}
+    answer: [B]
+    explanation: BPDU filter is mainly used at administrative boundaries, for example toward a service provider, where BPDUs must not be exchanged.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0019
+    difficulty: medium
+    type: single
+    question: Which command globally enables loop guard on all point-to-point links?
+    choices:
+      - {id: A, text: "spanning-tree loopguard default", explanation: "Correct. Global configuration command."}
+      - {id: B, text: "udld enable", explanation: "Incorrect. UDLD is a separate feature."}
+      - {id: C, text: "spanning-tree portfast loopguard", explanation: "Incorrect. Not valid syntax."}
+      - {id: D, text: "spanning-tree guard loop default", explanation: "Incorrect. Not valid syntax; the interface form is 'spanning-tree guard loop'."}
+    answer: [A]
+    explanation: Per interface use 'spanning-tree guard loop'.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
+
+  - id: ccna-200-301-v1.1-2.5.d-q0020
+    difficulty: medium
+    type: multiple
+    question: Match the feature to its typical placement. Which TWO pairs are correct? (Choose two.)
+    choices:
+      - {id: A, text: "BPDU guard - PortFast access ports facing end hosts", explanation: "Correct. Stops rogue switches."}
+      - {id: B, text: "Root guard - root ports of access switches", explanation: "Incorrect. This would block the real path to the root."}
+      - {id: C, text: "Loop guard - PortFast access ports", explanation: "Incorrect. Loop guard is for root/alternate ports."}
+      - {id: D, text: "BPDU filter - all inter-switch trunks", explanation: "Incorrect. This disables loop prevention between switches."}
+      - {id: E, text: "Root guard - distribution ports facing access switches", explanation: "Correct. Prevents downstream switches from becoming root."}
+    answer: [A, E]
+    explanation: Each guard protects against a specific failure; using the wrong one in the wrong place can cause outages.
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
+    source: original
