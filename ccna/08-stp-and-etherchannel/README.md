@@ -341,6 +341,7 @@ A unidirectional link or software failure that stops BPDUs from arriving on a ro
 | [ccna-lab-08-01-rapid-pvst-tuning](labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) | Fundamentals | Rapid PVST+, per-VLAN root primary/secondary, port roles, PortFast, BPDU Guard, Root Guard | Intermediate |
 | [ccna-lab-08-02-lacp-etherchannel](labs/ccna-lab-08-02-lacp-etherchannel/README.md) | Intermediate | LACP Layer 2 trunk EtherChannel and Layer 3 EtherChannel; PAgP/static comparison and mismatch faults | Intermediate |
 | [ccna-lab-08-03-l2-failure-analysis](labs/ccna-lab-08-03-l2-failure-analysis/README.md) | Advanced | Failure drills on a dual-homed design (root failure, bundle member loss, convergence timing) and four latent faults | Advanced |
+| [ccna-lab-08-04-first-lacp-bundles](labs/ccna-lab-08-04-first-lacp-bundles/README.md) | Fundamentals | First LACP bundles from scratch: STP blocking without a bundle, L2 LACP trunk, L3 routed LACP port channel, mode combinations, load balancing, member failure | Beginner |
 
 Previous: [07 — Inter-VLAN Routing](../07-inter-vlan-routing/README.md) · Next: [09 — Static Routing](../09-static-routing/README.md)
 

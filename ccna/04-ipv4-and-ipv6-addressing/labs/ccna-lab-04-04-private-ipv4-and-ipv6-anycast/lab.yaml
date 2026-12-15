@@ -1,0 +1,40 @@
+id: ccna-lab-04-04-private-ipv4-and-ipv6-anycast
+title: Private IPv4 Address Planning and IPv6 Anycast Fundamentals
+track: ccna
+module: 04-ipv4-and-ipv6-addressing
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.7 Describe private IPv4 addressing"
+  - "CCNA 200-301 v1.1: 1.9 Describe IPv6 address types (anycast)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Cisco IOSv 15.9 x4 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "VPCS or a Debian/Ubuntu Linux container with python3 (free); Packet Tracer PC-PT"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (5 nodes, fits CML-Free) or Packet
+    Tracer 8.x (free; check that your PT release accepts the IPv6 "anycast" keyword, otherwise do Task 5 in an
+    emulator)
+summary: >-
+  An office router connects a LAN and two internal links numbered from the three RFC 1918 blocks to a simulated
+  ISP that filters private sources; the learner classifies addresses, proves that private space is not routed on
+  the Internet side, adds PAT, and then serves one IPv6 anycast address from two routers, proving which instance
+  answers and that clients keep working when the preferred instance disappears.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Office edge, PAT, anycast routes"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Anycast instance A (preferred)"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "Anycast instance B (backup)"}
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider with bogon filter"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container / VPCS / PT PC", role: "Office host 10.0.10.11"}
+links:
+  - {a: "PC1:eth0", b: "R1:Gi0/0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "172.16.12.0/30, 2001:db8:ffff:12::/64"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "192.168.13.0/30, 2001:db8:ffff:13::/64"}
+  - {a: "R1:Gi0/3", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+objectives:
+  - "ccna-200-301-v1.1:1.7"
+  - "ccna-200-301-v1.1:1.9.b"
+  - "ccna-200-301-v2.0:1.3"

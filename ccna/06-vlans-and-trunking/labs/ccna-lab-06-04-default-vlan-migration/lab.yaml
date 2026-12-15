@@ -1,0 +1,38 @@
+id: ccna-lab-06-04-default-vlan-migration
+title: The Default VLAN - Inventory, Behaviour and Migration off VLAN 1
+track: ccna
+module: 06-vlans-and-trunking
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs spanning multiple switches (default VLAN)"
+  - "CCNA 200-301 v1.1: 2.2 Configure and verify interswitch connectivity (trunk ports, native VLAN)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "VPCS (free, built into GNS3) or Packet Tracer PC-PT; CML uses an Alpine Linux node"
+  - "Wireshark (free) for the optional trunk capture in GNS3/EVE-NG/CML"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (5 nodes, fits CML-Free) or Packet Tracer 8.x (free)"
+summary: >-
+  Two factory-default switches and three hosts start in VLAN 1. The learner inventories what the default VLAN
+  is used for, proves that it cannot be deleted or renamed and that any new port lands in it, then migrates users,
+  management and the trunk off VLAN 1 and verifies that control protocols keep working while user traffic in
+  VLAN 1 no longer crosses the trunk.
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch 1"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Access switch 2"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "User 192.168.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "User 192.168.10.12"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Forgotten device 192.168.10.13, left in VLAN 1"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", note: "dynamic auto at first; 802.1Q trunk native 999, allowed 10,99 at the end"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "192.168.10.0/24"}
+  - {a: "SW2:Gi0/1", b: "PC2:eth0", subnet: "192.168.10.0/24"}
+  - {a: "SW2:Gi0/2", b: "PC3:eth0", subnet: "192.168.10.0/24", note: "stays in VLAN 1 until Task 6"}
+objectives:
+  - "ccna-200-301-v1.1:2.1.b"
+  - "ccna-200-301-v1.1:2.2.c"
+  - "ccna-200-301-v2.0:2.1.b"

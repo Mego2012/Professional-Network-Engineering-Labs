@@ -324,6 +324,9 @@ ff02::1 (all nodes) and ff02::2 (all routers).
 | [ccna-lab-04-01-dual-stack-addressing](labs/ccna-lab-04-01-dual-stack-addressing/README.md) | 1 Fundamentals | Dual-stack IPv4/IPv6: static GUA, EUI-64, manual link-local, SLAAC clients, NDP verification | Beginner |
 | [ccna-lab-04-02-ipv6-dhcpv6-static-routing](labs/ccna-lab-04-02-ipv6-dhcpv6-static-routing/README.md) | 2 Intermediate | IPv6 /48-per-site plan, SLAAC + stateless DHCPv6 vs stateful DHCPv6 via RA flags, recursive/fully specified/host/default IPv6 static routes | Intermediate |
 | [ccna-lab-04-03-dual-stack-troubleshooting](labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) | 3 Advanced | Six-fault dual-stack hunt: IPv6 routing off, non-/64 prefix, suppressed RAs, wrong next hop, missing IPv4 default, wrong host gateway | Advanced |
+| [ccna-lab-04-04-private-ipv4-and-ipv6-anycast](labs/ccna-lab-04-04-private-ipv4-and-ipv6-anycast/README.md) | 1 Fundamentals | Classify and use the three RFC 1918 blocks, prove private space stops at the ISP, add PAT; one IPv6 anycast address on two routers with failover | Beginner |
+| [ccna-lab-04-05-eui64-derivation-anycast-ospfv3](labs/ccna-lab-04-05-eui64-derivation-anycast-ospfv3/README.md) | 2 Intermediate | Derive modified EUI-64 IDs by hand (U/L bit inversion), reverse lookups, Linux EUI-64 vs stable-privacy vs temporary addresses, anycast via OSPFv3 with nearest-instance and failover tests | Intermediate |
+| [ccna-lab-04-06-ipv6-multicast-anycast-eui64-faults](labs/ccna-lab-04-06-ipv6-multicast-anycast-eui64-faults/README.md) | 3 Advanced | Predict and verify solicited-node/MLD/PIM groups and 33:33 MACs, MLD querier, multicast scope vs shared MAC; fix anycast DAD, cloned-MAC EUI-64 and U/L-bit ACL faults | Advanced |
 
 Previous: [03 — Ethernet and Switching](../03-ethernet-and-switching/README.md) · Next: [05 — Subnetting and VLSM](../05-subnetting-and-vlsm/README.md)
 

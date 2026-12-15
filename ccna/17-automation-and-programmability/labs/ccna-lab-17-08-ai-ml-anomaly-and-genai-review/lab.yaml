@@ -1,0 +1,50 @@
+id: ccna-lab-17-08-ai-ml-anomaly-and-genai-review
+title: "AI and ML in operations: learned-baseline anomaly detection and a guard-railed generative-AI prompt review"
+track: ccna
+module: 17-automation-and-programmability
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.4 Explain AI (generative and predictive) and machine learning in network operations"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.2 select a prompt for a generative AI system (data classification, output format, persona, instructions) - confirm on the official exam page"
+scope: exam
+platforms: [cml, gns3, eve-ng, vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Any computer or VM with Python 3.10+, PyYAML and pytest (free) - Tasks 1-3 and 5-7 need no network device"
+  - "Cisco IOSv 15.9 x2 for Task 4 (optional live telemetry) and Task 8 (checking AI-proposed commands); CML-Free substitutes IOL-XE"
+  - "netmiko (free) for the optional live collection"
+  - "No AI service, account or API key is required; nothing is sent to any external service"
+  - "3 licensed nodes plus an unmanaged switch: fits the CML-Free node limit"
+summary: >-
+  Learners train a simple predictive model - a per-hour utilisation baseline with z-scores - on seven days of synthetic
+  interface telemetry, measure precision and recall against labelled incidents and compare it with a static threshold.
+  They then prepare a generative-AI prompt with persona, task, instructions, output format and data classification,
+  let guard-rails classify and pseudonymise the router data, and review a synthetic AI answer command by command on IOSv.
+nodes:
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 (or any OS) with Python 3.10+, PyYAML, netmiko"
+    os: "Ubuntu 22.04"
+    config: scripts/anomaly.py
+    role: "Analysis workstation 10.0.99.100"
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Monitored router 10.0.99.41; command checker for the AI answer review"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "Far end of the monitored link; test traffic source"
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+links:
+  - {a: "AUTO1:ens3", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet0/0", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "R2:GigabitEthernet0/1", subnet: "10.255.12.0/30", note: "Monitored WAN link"}
+objectives:
+  - "ccna-200-301-v1.1:6.4"
+  - "ccna-200-301-v2.0:5.2"

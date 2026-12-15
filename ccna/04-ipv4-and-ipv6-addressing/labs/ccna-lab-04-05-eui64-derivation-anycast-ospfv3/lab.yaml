@@ -1,0 +1,43 @@
+id: ccna-lab-04-05-eui64-derivation-anycast-ospfv3
+title: Modified EUI-64 Derivation and a Routed IPv6 Anycast Service
+track: ccna
+module: 04-ipv4-and-ipv6-addressing
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.9 Describe IPv6 address types (anycast, modified EUI-64)"
+  - "CCNA 200-301 v1.1: 1.8 Configure and verify IPv6 addressing and prefix"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x3 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Debian/Ubuntu Linux containers or VMs (free) with iproute2, procps (sysctl), iputils-ping and traceroute"
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (5 nodes, fits CML-Free); Packet
+    Tracer 8.x (free) covers the router tasks if your release accepts "mac-address" and the anycast keyword, but
+    not the Linux address-generation task
+summary: >-
+  Three routers with fixed MAC addresses number their links with modified EUI-64; the learner derives every
+  interface ID by hand, checks the routers and Linux SLAAC hosts against the worksheet, compares EUI-64 with
+  stable-privacy and temporary addresses, then advertises one anycast address from two routers with OSPFv3 and
+  proves that each client reaches the nearest instance and fails over automatically.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "LAN 1 gateway, no anycast instance"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Anycast instance A"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "LAN 3 gateway, anycast instance B"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container", role: "SLAAC host on LAN 1, MAC 52:54:00:00:10:11"}
+  - {name: PC3, type: workstation, image: "Debian/Ubuntu Linux container", role: "SLAAC host on LAN 3, MAC 52:54:00:00:30:13"}
+links:
+  - {a: "PC1:eth0", b: "R1:Gi0/0", subnet: "2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "2001:db8:ffff:12::/64 (EUI-64)"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "2001:db8:ffff:13::/64 (EUI-64)", note: "OSPFv3 cost 50"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/2", subnet: "2001:db8:ffff:23::/64 (EUI-64)"}
+  - {a: "PC3:eth0", b: "R3:Gi0/0", subnet: "2001:db8:0:30::/64"}
+objectives:
+  - "ccna-200-301-v1.1:1.8"
+  - "ccna-200-301-v1.1:1.9.b"
+  - "ccna-200-301-v1.1:1.9.d"
+  - "ccna-200-301-v2.0:1.4"

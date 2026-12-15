@@ -1,0 +1,63 @@
+id: ccna-lab-01-07-spine-leaf-containers-hybrid-cloud
+title: Spine-Leaf Pod with Containerized Workloads, a SOHO Teleworker and a Cloud VPC
+track: ccna
+module: 01-network-fundamentals
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.12 Explain virtualization fundamentals (server virtualization, containers)"
+  - "CCNA 200-301 v1.1: 1.2 Describe characteristics of network topology architectures (spine-leaf, SOHO, on-premises and cloud)"
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components (servers)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x6 (SPINE1, SPINE2, BL1, ISP, CLOUD-GW, SOHO-R1; CML reference platform image, CML-Free substitutes IOL)"
+  - "Cisco IOSvL2 15.2 x2 (LEAF1, LEAF2; CML reference platform image, CML-Free substitutes IOL-L2)"
+  - "Ubuntu Server 22.04/24.04 node for HV1 with Docker (docker.io, free) and the nginx:alpine image pulled or loaded before the lab; 2 vCPU, 2 GB RAM"
+  - "Two Linux nodes with python3 and curl for SRV2 and CLOUD-VM (Ubuntu cloud image or Debian, free)"
+  - "VPCS (free) for SOHO-PC"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x with a paid licence (12 nodes, above the
+    CML-Free limit of 5); about 8 GB RAM. Packet Tracer cannot run the Docker host
+summary: >-
+  A two-spine fabric with two leaves and a border leaf runs OSPF ECMP; a Linux virtualization host trunked to a leaf runs
+  Docker containers directly on VLANs (macvlan) and one behind NAT; a border leaf connects the pod to the Internet, a cloud
+  VPC over a VPN tunnel and a SOHO teleworker with a split tunnel. The learner verifies ECMP and oversubscription, the
+  container networking, the SOHO functions and the hybrid-cloud routing, and decides which workloads to place where.
+nodes:
+  - {name: SPINE1, type: router, image: "IOSv 15.9", config: configs/final/SPINE1.cfg, role: "Spine"}
+  - {name: SPINE2, type: router, image: "IOSv 15.9", config: configs/final/SPINE2.cfg, role: "Spine"}
+  - {name: LEAF1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/LEAF1.cfg, role: "Leaf for the virtualization host (VLAN 99/110/120)"}
+  - {name: LEAF2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/LEAF2.cfg, role: "Leaf for the bare-metal server (VLAN 130)"}
+  - {name: BL1, type: router, image: "IOSv 15.9", config: configs/final/BL1.cfg, role: "Border leaf: Internet PAT, cloud VPN, teleworker VPN"}
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet, SaaS test server 192.0.2.1"}
+  - {name: CLOUD-GW, type: router, image: "IOSv 15.9", config: configs/final/CLOUD-GW.cfg, role: "Cloud VPC router: VPC route table, VPN gateway, Internet/NAT gateway"}
+  - {name: SOHO-R1, type: router, image: "IOSv 15.9", config: configs/final/SOHO-R1.cfg, role: "Teleworker router: DHCP, PAT, split-tunnel VPN"}
+  - {name: HV1, type: server, image: "Ubuntu 22.04 cloud image (Linux) with Docker", os: "Ubuntu 22.04", config: scripts/HV1.sh, role: "Virtualization host: containers web1, web2, app1, nat-web"}
+  - {name: SRV2, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3, curl)", os: "Linux", config: scripts/SRV2.sh, role: "Bare-metal server 10.20.130.10"}
+  - {name: CLOUD-VM, type: vm, image: "Ubuntu 22.04 cloud image (Linux, python3, curl)", os: "Linux", config: scripts/CLOUD-VM.sh, role: "IaaS instance 172.16.10.10"}
+  - {name: SOHO-PC, type: workstation, image: "VPCS", role: "Teleworker laptop (DHCP)"}
+links:
+  - {a: "SPINE1:Gi0/0", b: "LEAF1:Gi0/0", subnet: "10.255.11.0/30"}
+  - {a: "SPINE1:Gi0/1", b: "LEAF2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "SPINE1:Gi0/2", b: "BL1:Gi0/0", subnet: "10.255.13.0/30"}
+  - {a: "SPINE2:Gi0/0", b: "LEAF1:Gi0/1", subnet: "10.255.21.0/30"}
+  - {a: "SPINE2:Gi0/1", b: "LEAF2:Gi0/1", subnet: "10.255.22.0/30"}
+  - {a: "SPINE2:Gi0/2", b: "BL1:Gi0/1", subnet: "10.255.23.0/30"}
+  - {a: "LEAF1:Gi0/2", b: "HV1:eth1", note: "802.1Q trunk VLAN 99,110,120; native 999"}
+  - {a: "LEAF2:Gi0/2", b: "SRV2:eth0", subnet: "10.20.130.0/24", note: "VLAN 130"}
+  - {a: "BL1:Gi0/2", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "CLOUD-GW:Gi0/0", b: "ISP:Gi0/1", subnet: "203.0.113.8/30"}
+  - {a: "SOHO-R1:Gi0/1", b: "ISP:Gi0/2", subnet: "203.0.113.4/30"}
+  - {a: "CLOUD-GW:Gi0/1", b: "CLOUD-VM:eth0", subnet: "172.16.10.0/24"}
+  - {a: "SOHO-R1:Gi0/0", b: "SOHO-PC:eth0", subnet: "192.168.1.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.g"
+  - "ccna-200-301-v1.1:1.12"
+  - "ccna-200-301-v1.1:1.2.c"
+  - "ccna-200-301-v1.1:1.2.e"
+  - "ccna-200-301-v1.1:1.2.f"
+  - "ccna-200-301-v2.0:1.2"
+  - "ccna-200-301-v2.0:2.2.d"

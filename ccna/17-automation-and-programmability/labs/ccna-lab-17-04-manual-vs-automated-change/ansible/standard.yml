@@ -1,0 +1,47 @@
+# OPS-STD-04 with Ansible. Agentless push over SSH (network_cli), runs on all routers in parallel.
+# Dry run:   ansible-playbook -i inventory.yml standard.yml --check --diff
+# Apply:     ansible-playbook -i inventory.yml standard.yml
+# Run it a second time: every task must report ok (changed=0) - that is idempotency.
+- name: Apply operations standard OPS-STD-04
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Global service and logging lines
+      cisco.ios.ios_config:
+        lines:
+          - service timestamps log datetime msec
+          - no ip domain lookup
+          - "logging trap {{ logging_trap }}"
+      notify: Save configuration
+
+    - name: Syslog destinations
+      cisco.ios.ios_config:
+        lines: "{{ logging_hosts | map('regex_replace', '^', 'logging host ') | list }}"
+      notify: Save configuration
+
+    - name: NTP servers
+      cisco.ios.ios_config:
+        lines: "{{ ntp_servers | map('regex_replace', '^', 'ntp server ') | list }}"
+      notify: Save configuration
+
+    - name: SNMP location (per-device variable)
+      cisco.ios.ios_config:
+        lines:
+          - "snmp-server location {{ snmp_location }}"
+      notify: Save configuration
+
+    - name: Collect the managed lines for the report
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | include ^ntp server|^logging (host|trap)|^snmp-server location|^no ip domain
+      register: managed
+      changed_when: false
+
+    - name: Show what each router now has
+      ansible.builtin.debug:
+        var: managed.stdout_lines[0]
+
+  handlers:
+    - name: Save configuration
+      cisco.ios.ios_config:
+        save_when: always

@@ -1,0 +1,48 @@
+%YAML 1.1
+---
+# Minimal Suricata configuration for an inline af-packet bridge between @IN@ and @OUT@.
+# IPS1.sh replaces @IN@/@OUT@ with the interface names. If your Suricata release rejects this
+# short file, copy the af-packet block into the stock /etc/suricata/suricata.yaml instead.
+vars:
+  address-groups:
+    HOME_NET: "[10.0.0.0/16]"
+    EXTERNAL_NET: "!$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "[80,8080]"
+
+default-log-dir: /var/log/suricata/
+
+outputs:
+  - fast:
+      enabled: true
+      filename: fast.log
+      append: true
+  - eve-log:
+      enabled: true
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - drop:
+            alerts: true
+
+af-packet:
+  - interface: "@IN@"
+    threads: 1
+    cluster-id: 98
+    cluster-type: cluster_flow
+    defrag: false
+    copy-mode: ips
+    copy-iface: "@OUT@"
+  - interface: "@OUT@"
+    threads: 1
+    cluster-id: 97
+    cluster-type: cluster_flow
+    defrag: false
+    copy-mode: ips
+    copy-iface: "@IN@"
+
+app-layer:
+  protocols:
+    http:
+      enabled: true

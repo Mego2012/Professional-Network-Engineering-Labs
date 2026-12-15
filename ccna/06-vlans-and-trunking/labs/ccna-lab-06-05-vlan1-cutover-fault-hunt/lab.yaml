@@ -1,0 +1,40 @@
+id: ccna-lab-06-05-vlan1-cutover-fault-hunt
+title: Finishing a Half-Done VLAN 1 Cutover - Audit, Fault Hunt and Runbook
+track: ccna
+module: 06-vlans-and-trunking
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 2.1 Configure and verify VLANs spanning multiple switches (default VLAN)"
+  - "CCNA 200-301 v1.1: 2.2 Configure and verify interswitch connectivity (trunk ports, 802.1Q, native VLAN)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSvL2 15.2 x3 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 3560 + 2960"
+  - "VPCS (free, built into GNS3) or Packet Tracer PC-PT / Printer-PT; CML uses Alpine Linux nodes"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (5 nodes, fits CML-Free) or Packet Tracer 8.x (free)"
+summary: >-
+  A previous engineer started moving a three-switch campus off VLAN 1 and stopped half-way. The learner audits
+  every place VLAN 1 is still used (access ports, SVIs, native VLANs, allowed lists, remote access), finds four
+  planted faults that break management and a printer or leave VLAN 1 exposed, writes an ordered cutover runbook
+  with rollback, executes it and proves the result with a verification matrix.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3560 (PT)", config: configs/final/DSW1.cfg, role: "Distribution, SVI gateways"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access switch, users"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access switch, printers"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "User 10.0.10.11 (VLAN 10)"}
+  - {name: PRN1, type: workstation, image: "VPCS / PT Printer", role: "Printer 10.0.40.50 (VLAN 40)"}
+links:
+  - {a: "DSW1:Gi0/1", b: "ASW1:Gi0/0", note: "802.1Q trunk, native 999, allowed 10,40,99"}
+  - {a: "DSW1:Gi0/2", b: "ASW2:Gi0/0", note: "802.1Q trunk, native 999, allowed 10,40,99"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi0/1", b: "PRN1:eth0", subnet: "10.0.40.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:2.1.a"
+  - "ccna-200-301-v1.1:2.1.b"
+  - "ccna-200-301-v1.1:2.2.a"
+  - "ccna-200-301-v1.1:2.2.c"
+  - "ccna-200-301-v2.0:2.1.b"
+  - "ccna-200-301-v2.0:2.4"

@@ -1,0 +1,20 @@
+# Inventory for ccna-lab-17-04. No secrets: credentials come from IOS_USER / IOS_PASSWORD
+# on AUTO1. Per-device values mirror standard/ops-standard.yaml.
+all:
+  children:
+    routers:
+      hosts:
+        R1: {ansible_host: 10.0.99.11, snmp_location: "HQ rack 1"}
+        R2: {ansible_host: 10.0.99.12, snmp_location: "HQ rack 2"}
+        R3: {ansible_host: 10.0.99.13, snmp_location: "HQ rack 3"}
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: "{{ lookup('ansible.builtin.env', 'IOS_USER') }}"
+        ansible_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ansible_become: true
+        ansible_become_method: enable
+        ansible_become_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ntp_servers: [10.0.99.123]
+        logging_hosts: [10.0.99.100]
+        logging_trap: notifications

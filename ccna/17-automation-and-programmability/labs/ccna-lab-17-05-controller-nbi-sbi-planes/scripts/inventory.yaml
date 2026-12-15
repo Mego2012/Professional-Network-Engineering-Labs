@@ -1,0 +1,18 @@
+# Devices the mock controller manages (southbound = SSH). No credentials here:
+# the controller reads IOS_USER / IOS_PASSWORD from its environment.
+devices:
+  R1:
+    host: 10.0.99.11
+    platform: cisco_ios
+    site: HQ
+  R2:
+    host: 10.0.99.12
+    platform: cisco_ios
+    site: DC
+# Address space that segments may use, and ranges the controller must never hand out.
+segment_pool: 10.0.0.0/16
+reserved:
+  - 10.0.0.0/24      # router loopbacks / router IDs
+  - 10.0.10.0/24     # HQ LAN behind R1
+  - 10.0.20.0/24     # DC server LAN on R2
+  - 10.0.99.0/24     # management network

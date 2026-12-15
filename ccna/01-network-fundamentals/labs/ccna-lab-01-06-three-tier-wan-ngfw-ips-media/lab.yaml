@@ -1,0 +1,74 @@
+id: ccna-lab-01-06-three-tier-wan-ngfw-ips-media
+title: Three-Tier HQ and Two-Tier Branch over a WAN - Firewall and IPS Placement, Media and PoE Plan
+track: ccna
+module: 01-network-fundamentals
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components (routers, NGFW/IPS, endpoints, servers, PoE)"
+  - "CCNA 200-301 v1.1: 1.2 Describe characteristics of network topology architectures (two-tier, three-tier, WAN)"
+  - "CCNA 200-301 v1.1: 1.3 Compare physical interface and cabling types"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x4 (ISP, EDGE-R1, FW1, BR1-R1; CML reference platform image, CML-Free substitutes IOL) or Packet Tracer ISR 4331 with the securityk9 licence for FW1"
+  - "Cisco IOSvL2 15.2 x7 (CSW1, DSW1, DSW2, ASW1, ASW2, BR1-CSW1, BR1-ASW1; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 3650/2960"
+  - "Ubuntu Server 22.04/24.04 node for IPS1 with Suricata 6 or 7 and ethtool installed before the lab (apt install -y suricata ethtool, free); Packet Tracer has no IPS sensor - do Task 5 in GNS3/EVE-NG/CML"
+  - "Linux node with python3 for SRV1 (Ubuntu cloud image or Debian, free)"
+  - "VPCS (free) or Packet Tracer PC-PT for PC1, PC2 and BR1-PC"
+  - "PoE and optical tasks (6 and 7) are worksheets with representative output: emulators do not model power or light; optional check on a physical PoE switch with SFP/SFP+ optics"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x with a paid licence (16 nodes, above the
+    CML-Free limit of 5); about 10 GB RAM for the IOSv/IOSvL2 nodes
+summary: >-
+  An HQ built as a three-tier campus (access, distribution blocks, core) with a server segment behind an inline Suricata
+  IPS and a zone-based firewall at the edge, linked to a two-tier branch over a Metro Ethernet E-Line with a GRE-over-
+  Internet backup; the learner places and verifies the firewall and IPS, proves the tiers and WAN failover, traces
+  endpoints, and completes media-selection, optical loss and PoE budget worksheets.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet provider, test server 192.0.2.1"}
+  - {name: EDGE-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/EDGE-R1.cfg, role: "HQ WAN and Internet edge, PAT, GRE backup head-end"}
+  - {name: FW1, type: firewall, image: "IOSv 15.9 zone-based firewall / ISR 4331 securityk9 (Packet Tracer)", config: configs/final/FW1.cfg, role: "Stateful firewall INSIDE/OUTSIDE"}
+  - {name: CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/CSW1.cfg, role: "Core"}
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW1.cfg, role: "Distribution block 1"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW2.cfg, role: "Distribution block 2"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access block 1"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access block 2"}
+  - {name: IPS1, type: server, image: "Ubuntu 22.04 cloud image (Linux) with Suricata", os: "Ubuntu 22.04", config: scripts/IPS1.sh, role: "Inline IPS sensor (no IP on the data path)"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3)", os: "Linux", config: scripts/SRV1.sh, role: "Intranet application 10.0.100.10:8080"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "HQ user block 1 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "HQ user block 2 10.0.20.11"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/BR1-R1.cfg, role: "Branch WAN router"}
+  - {name: BR1-CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/BR1-CSW1.cfg, role: "Branch collapsed core"}
+  - {name: BR1-ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/BR1-ASW1.cfg, role: "Branch access"}
+  - {name: BR1-PC, type: workstation, image: "VPCS / PT PC", role: "Branch user 10.1.10.11"}
+links:
+  - {a: "EDGE-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "BR1-R1:Gi0/1", b: "ISP:Gi0/1", subnet: "203.0.113.4/30", note: "broadband, GRE underlay"}
+  - {a: "EDGE-R1:Gi0/2", b: "BR1-R1:Gi0/0", subnet: "10.255.100.0/30", note: "Metro Ethernet E-Line (primary WAN)"}
+  - {a: "EDGE-R1:Gi0/0", b: "FW1:Gi0/1", subnet: "10.255.0.4/30", note: "FW1 OUTSIDE"}
+  - {a: "FW1:Gi0/0", b: "CSW1:Gi0/0", subnet: "10.255.0.0/30", note: "FW1 INSIDE"}
+  - {a: "CSW1:Gi0/1", b: "DSW1:Gi0/0", subnet: "10.255.1.0/30"}
+  - {a: "CSW1:Gi0/2", b: "DSW2:Gi0/0", subnet: "10.255.1.4/30"}
+  - {a: "CSW1:Gi0/3", b: "IPS1:eth1", subnet: "10.0.100.0/24", note: "inline sensor, transparent"}
+  - {a: "IPS1:eth2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+  - {a: "DSW1:Gi0/1", b: "ASW1:Gi0/0", note: "trunk VLAN 10,91; native 999"}
+  - {a: "DSW2:Gi0/1", b: "ASW2:Gi0/0", note: "trunk VLAN 20,92; native 999"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi0/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+  - {a: "BR1-R1:Gi0/2", b: "BR1-CSW1:Gi0/0", subnet: "10.255.101.0/30"}
+  - {a: "BR1-CSW1:Gi0/1", b: "BR1-ASW1:Gi0/0", note: "trunk VLAN 10,99; native 999"}
+  - {a: "BR1-ASW1:Gi0/1", b: "BR1-PC:eth0", subnet: "10.1.10.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.a"
+  - "ccna-200-301-v1.1:1.1.c"
+  - "ccna-200-301-v1.1:1.1.f"
+  - "ccna-200-301-v1.1:1.1.g"
+  - "ccna-200-301-v1.1:1.1.h"
+  - "ccna-200-301-v1.1:1.2.a"
+  - "ccna-200-301-v1.1:1.2.b"
+  - "ccna-200-301-v1.1:1.2.d"
+  - "ccna-200-301-v1.1:1.3.a"
+  - "ccna-200-301-v1.1:1.3.b"

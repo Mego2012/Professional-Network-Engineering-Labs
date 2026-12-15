@@ -1,0 +1,46 @@
+id: ccna-lab-04-06-ipv6-multicast-anycast-eui64-faults
+title: IPv6 Address-Type Forensics - Multicast, Anycast and EUI-64 Faults
+track: ccna
+module: 04-ipv4-and-ipv6-addressing
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.9 Describe IPv6 address types (anycast, multicast, modified EUI-64)"
+  - "CCNA 200-301 v1.1: 1.8 Configure and verify IPv6 addressing and prefix"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL)"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2)"
+  - "Debian/Ubuntu Linux containers (free) with python3, iproute2, tcpdump and iputils-ping"
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (5 nodes, fits CML-Free); Packet
+    Tracer does not show MLD or allow the Linux multicast tests and is not suitable
+summary: >-
+  Two routers and two Linux hosts share one IPv6 LAN, and the routers also share an EUI-64 point-to-point link.
+  The learner predicts every multicast group (solicited-node, all-nodes, all-routers, MLD and PIM) and its
+  Ethernet MAC, proves the prediction with IOS, Linux and captures, finds the MLD querier and the listeners, and
+  then clears four planted faults - a shared service address without the anycast flag, a cloned MAC that
+  duplicates an EUI-64 link-local, a multicast application listening on the wrong scope behind an identical MAC,
+  and an ACL written with an EUI-64 interface ID whose U/L bit was never inverted.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "LAN router, MLD querier, anycast instance"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "LAN router, anycast instance, management ACL"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "LAN switch, VLAN 10"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container", role: "Host and multicast sender, MAC 52:54:00:00:10:11"}
+  - {name: PC2, type: workstation, image: "Debian/Ubuntu Linux container", role: "Host and multicast receiver, MAC 52:54:00:00:10:12"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "2001:db8:0:10::/64"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "2001:db8:0:10::/64"}
+  - {a: "PC1:eth0", b: "SW1:Gi0/2", subnet: "2001:db8:0:10::/64"}
+  - {a: "PC2:eth0", b: "SW1:Gi0/3", subnet: "2001:db8:0:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "2001:db8:ffff:12::/64 (EUI-64)"}
+objectives:
+  - "ccna-200-301-v1.1:1.8"
+  - "ccna-200-301-v1.1:1.9.b"
+  - "ccna-200-301-v1.1:1.9.c"
+  - "ccna-200-301-v1.1:1.9.d"
+  - "ccna-200-301-v2.0:1.4"

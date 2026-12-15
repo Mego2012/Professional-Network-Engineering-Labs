@@ -1,0 +1,40 @@
+id: ccna-lab-02-04-tcp-udp-impairment-analysis
+title: TCP versus UDP under Loss, Delay and Reordering, with a Stateful-Filter Fault
+track: ccna
+module: 02-osi-and-tcpip-models
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.5 Compare TCP to UDP"
+  - "CCNA 200-301 v1.1: 5.6 Configure and verify access control lists"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL)"
+  - >-
+    Debian/Ubuntu Linux containers or VMs (free) with iperf3, iproute2 (tc with the netem qdisc, ss), tcpdump,
+    socat, netcat-openbsd, curl and python3; tc needs the NET_ADMIN capability (use a VM node if the container
+    runtime refuses it)
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (4 nodes, fits CML-Free); Packet
+    Tracer cannot shape traffic or run iperf3 and is not suitable for this lab
+summary: >-
+  A client and a server two routed hops apart are used to measure how TCP and UDP react to controlled loss, delay
+  and reordering (tc netem), to compare the measurements with a throughput model, to prove that an ACL using the
+  TCP "established" keyword cannot protect UDP return traffic, and to defend a transport choice for five
+  applications with captured evidence.
+nodes:
+  - {name: CLI1, type: workstation, image: "Debian/Ubuntu Linux container or VM", role: "Client 192.168.10.11 (iperf3 client, nc)"}
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Client gateway, inbound filter FROM-SERVERS"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Server gateway"}
+  - {name: SRV1, type: server, image: "Debian/Ubuntu Linux container or VM", role: "Server 192.168.20.10 (iperf3 5201, TCP echo 5006, UDP echo 5005, tc netem)"}
+links:
+  - {a: "CLI1:eth0", b: "R1:Gi0/1", subnet: "192.168.10.0/24"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "R2:Gi0/1", b: "SRV1:eth0", subnet: "192.168.20.0/24", note: "impairment applied with tc netem on SRV1 eth0 egress"}
+objectives:
+  - "ccna-200-301-v1.1:1.5"
+  - "ccna-200-301-v2.0:2.4"

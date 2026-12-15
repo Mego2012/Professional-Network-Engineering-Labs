@@ -1,0 +1,5 @@
+# Lab rules for IPS1 (Suricata syntax). sid 9000000+ = local rules.
+# 1) Visibility only: log pings from the branch to the server (alert = never blocks)
+alert icmp 10.1.0.0/16 any -> 10.0.100.10 any (msg:"LAB IPS - ping from branch 1 to SRV1"; itype:8; sid:9000001; rev:1;)
+# 2) Prevention: any request for the admin console on SRV1 is dropped in IPS mode
+drop tcp any any -> 10.0.100.10 8080 (msg:"LAB IPS - request for /admin on SRV1 blocked"; flow:established,to_server; content:"/admin"; sid:9000002; rev:1;)

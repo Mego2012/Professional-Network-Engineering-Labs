@@ -1,0 +1,44 @@
+# Desired state enforced by the reconciler on every managed router (change-controlled file).
+# globals: top-level lines; blocks: parent line -> child lines (one space per nesting level),
+# pushed in the order listed. Lines are written exactly as 'show running-config' shows them;
+# the reconciler collapses repeated spaces before comparing.
+devices:
+  R1: {host: 10.0.99.31}
+  R2: {host: 10.0.99.32}
+globals:
+  - ntp server 10.0.99.123
+  - logging host 10.0.99.100
+managed_prefixes:          # top-level lines with these prefixes must match 'globals' exactly
+  - "ntp server "
+  - "logging host "
+blocks:
+  - parent: ip access-list extended ACL-COPP-ROUTING
+    children:
+      - permit ospf any any
+  - parent: ip access-list extended ACL-COPP-MGMT
+    children:
+      - permit tcp 10.0.99.0 0.0.0.255 any eq 22
+      - permit udp host 10.0.99.123 eq ntp any
+  - parent: ip access-list extended ACL-COPP-ICMP
+    children:
+      - permit icmp any any
+  - parent: class-map match-all CM-COPP-ROUTING
+    children:
+      - match access-group name ACL-COPP-ROUTING
+  - parent: class-map match-all CM-COPP-MGMT
+    children:
+      - match access-group name ACL-COPP-MGMT
+  - parent: class-map match-all CM-COPP-ICMP
+    children:
+      - match access-group name ACL-COPP-ICMP
+  - parent: policy-map PM-COPP
+    children:
+      - class CM-COPP-ROUTING
+      - class CM-COPP-MGMT
+      - class CM-COPP-ICMP
+      - " police 32000 conform-action transmit exceed-action drop"
+      - class class-default
+      - " police 64000 conform-action transmit exceed-action drop"
+  - parent: control-plane
+    children:
+      - service-policy input PM-COPP

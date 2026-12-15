@@ -1,0 +1,44 @@
+id: ccna-lab-09-05-host-route-steering-and-blackholing
+title: Host Routes for Traffic Steering, Management Reachability and Black-Holing
+track: ccna
+module: 09-static-routing
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.3 Configure and verify IPv4 and IPv6 static routing (network route, host route)"
+  - "CCNA 200-301 v1.1: 3.2 Determine how a router makes a forwarding decision by default (longest match)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x3 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Debian/Ubuntu Linux containers (free) with iproute2, iputils-ping, traceroute and curl"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (5 nodes, fits CML-Free); Packet
+    Tracer 8.x (free) supports the static routes and Null0 but not the Linux secondary addresses or IP SLA on
+    every router model
+summary: >-
+  A branch reaches a server LAN over a bulk path, while one payment API and its client must use a low-latency path
+  in both directions. The learner builds symmetric IPv4/IPv6 host routes on three routers, host routes for
+  management loopbacks and an IP SLA probe, a Null0 host route that quarantines a compromised server, proves each
+  forwarding decision with longest-match evidence, and fixes three host-route failures including a silent
+  black hole behind a healthy next hop.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Branch edge"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Data-center router"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "Path B transit (host routes only)"}
+  - {name: PC1, type: workstation, image: "Debian/Ubuntu Linux container", role: "Branch client 10.1.10.11 + payment client 10.1.10.50"}
+  - {name: SRV1, type: server, image: "Debian/Ubuntu Linux container", role: "Servers 10.0.40.10, payment API 10.0.40.20, quarantined 10.0.40.66"}
+links:
+  - {a: "PC1:eth0", b: "R1:Gi0/0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30, 2001:db8:ffff:12::/64", note: "Path A (bulk)"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.13.0/30, 2001:db8:ffff:13::/64", note: "Path B (low latency)"}
+  - {a: "R3:Gi0/2", b: "R2:Gi0/2", subnet: "10.255.23.0/30, 2001:db8:ffff:23::/64", note: "Path B (low latency)"}
+  - {a: "R2:Gi0/0", b: "SRV1:eth0", subnet: "10.0.40.0/24, 2001:db8:0:40::/64"}
+objectives:
+  - "ccna-200-301-v1.1:3.2.a"
+  - "ccna-200-301-v1.1:3.3.b"
+  - "ccna-200-301-v1.1:3.3.c"
+  - "ccna-200-301-v2.0:3.2.b"
+  - "ccna-200-301-v2.0:3.2.c"

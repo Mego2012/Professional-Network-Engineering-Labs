@@ -1,0 +1,49 @@
+id: ccna-lab-17-09-predictive-failure-and-capacity-model
+title: "Predictive AI for operations: train, evaluate and act on a link-failure model and a capacity forecast"
+track: ccna
+module: 17-automation-and-programmability
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.4 Explain AI (generative and predictive) and machine learning in network operations"
+scope: exam
+platforms: [cml, gns3, eve-ng, vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Any computer or VM with Python 3.10+, PyYAML and pytest (free) - Tasks 1-6 need no network device"
+  - "Optional: scikit-learn (free) for the comparison in Task 5"
+  - "Cisco IOSv 15.9 x2 for Task 7 (proactive traffic shift); CML-Free substitutes IOL-XE with the same OSPF commands"
+  - "No AI service, account or API key is required"
+  - "3 licensed nodes plus an unmanaged switch: fits the CML-Free node limit"
+summary: >-
+  A supervised failure-prediction model (logistic regression written in plain Python) is trained on 20 WAN links x 30 days
+  of synthetic optical, error, utilisation and temperature features with a time-based split, evaluated against a CRC alarm
+  rule, tuned by threshold and tested for feature choice and class imbalance. A least-squares capacity forecast predicts when
+  links reach 80 %. The model's early warning for LINK-07 is then acted on in IOSv by shifting OSPF traffic to the backup link.
+nodes:
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 (or any OS) with Python 3.10+, PyYAML"
+    os: "Ubuntu 22.04"
+    config: scripts/predict.py
+    role: "Analysis workstation 10.0.99.100"
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "HQ router; Gi0/1 is LINK-07 (predicted to fail)"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "DC router"
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+links:
+  - {a: "AUTO1:ens3", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet0/0", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "R2:GigabitEthernet0/1", subnet: "10.255.12.0/30", note: "LINK-07 primary"}
+  - {a: "R1:GigabitEthernet0/2", b: "R2:GigabitEthernet0/2", subnet: "10.255.21.0/30", note: "LINK-08 backup, OSPF cost 100"}
+objectives:
+  - "ccna-200-301-v1.1:6.4"

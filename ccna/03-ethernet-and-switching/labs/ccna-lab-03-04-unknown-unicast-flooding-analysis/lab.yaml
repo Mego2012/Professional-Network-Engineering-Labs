@@ -1,0 +1,46 @@
+id: ccna-lab-03-04-unknown-unicast-flooding-analysis
+title: Frame Forwarding Prediction and Unknown-Unicast Flooding Investigation
+track: ccna
+module: 03-ethernet-and-switching
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.13 Describe switching concepts (MAC learning and aging, frame switching, frame flooding, MAC address table)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 2960"
+  - "Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331"
+  - "Debian/Ubuntu Linux containers (free) with tcpdump, netcat-openbsd and iproute2"
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x with a paid licence (6 nodes, above
+    the CML-Free limit of 5); Packet Tracer 8.x (free) covers the prediction tasks in Simulation mode but has no
+    Linux tools for the flooding measurement
+summary: >-
+  Two switches, a router and three Linux hosts are used to predict and prove the egress ports of known unicast,
+  broadcast and unknown unicast frames, then to investigate a real flooding incident: a silent collector whose MAC
+  entry ages out while the router's ARP entry stays valid, so every packet to it is flooded through the VLAN. The
+  learner measures the flood, compares three fixes and handles a MAC move and a storm-control side effect.
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch, floor 1"}
+  - {name: SW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW2.cfg, role: "Access switch, server room"}
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Gateway for VLAN 10 and VLAN 30"}
+  - {name: SRC1, type: workstation, image: "Debian/Ubuntu Linux container", role: "Telemetry sender 192.168.10.11 (VLAN 10)"}
+  - {name: SNIF1, type: workstation, image: "Debian/Ubuntu Linux container", role: "Bystander host 192.168.30.21 (VLAN 30), capture point"}
+  - {name: LOG1, type: server, image: "Debian/Ubuntu Linux container", role: "Silent UDP collector 192.168.30.50 (VLAN 30)"}
+links:
+  - {a: "SW1:Gi0/0", b: "SW2:Gi0/0", note: "802.1Q trunk, native 999, allowed 10,30,99"}
+  - {a: "SW1:Gi0/1", b: "R1:Gi0/0", subnet: "192.168.30.0/24", note: "access VLAN 30"}
+  - {a: "SW1:Gi0/2", b: "R1:Gi0/1", subnet: "192.168.10.0/24", note: "access VLAN 10"}
+  - {a: "SW1:Gi0/3", b: "SRC1:eth0", subnet: "192.168.10.0/24", note: "access VLAN 10"}
+  - {a: "SW1:Gi1/0", b: "SNIF1:eth0", subnet: "192.168.30.0/24", note: "access VLAN 30"}
+  - {a: "SW2:Gi0/1", b: "LOG1:eth0", subnet: "192.168.30.0/24", note: "access VLAN 30; moved to Gi0/2 in Task 6"}
+objectives:
+  - "ccna-200-301-v1.1:1.13.a"
+  - "ccna-200-301-v1.1:1.13.b"
+  - "ccna-200-301-v1.1:1.13.c"
+  - "ccna-200-301-v1.1:1.13.d"
+  - "ccna-200-301-v2.0:2.4"

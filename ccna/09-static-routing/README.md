@@ -281,6 +281,8 @@ A local route: the router's own interface address as a /32 (IPv4) or /128 (IPv6)
 | [ccna-lab-09-01-static-floating-routes](labs/ccna-lab-09-01-static-floating-routes/README.md) | Fundamentals | IPv4/IPv6 network, default, host and floating static routes with a primary and backup WAN path | Intermediate |
 | [ccna-lab-09-02-multisite-summary-routes](labs/ccna-lab-09-02-multisite-summary-routes/README.md) | Intermediate | Hub-and-spoke company: per-site summary routes, default routes, Null0 discard routes and an ISP aggregate (IPv4/IPv6) | Intermediate |
 | [ccna-lab-09-03-static-failover-troubleshooting](labs/ccna-lab-09-03-static-failover-troubleshooting/README.md) | Advanced | Five next-hop and failover faults; floating statics behind a carrier switch fixed with IP SLA tracking | Advanced |
+| [ccna-lab-09-04-floating-static-backup-for-ospf](labs/ccna-lab-09-04-floating-static-backup-for-ospf/README.md) | Intermediate | IPv4/IPv6 floating statics (AD 130) backing OSPFv2/OSPFv3, failover timing for link-down and silent failures, timer tuning, AD/prefix/return-path mistakes | Intermediate |
+| [ccna-lab-09-05-host-route-steering-and-blackholing](labs/ccna-lab-09-05-host-route-steering-and-blackholing/README.md) | Advanced | Symmetric /32 and /128 host routes steering one flow, management and probe host routes, Null0 quarantine, tracked host routes, three host-route faults | Advanced |
 
 Previous: [08 — STP and EtherChannel](../08-stp-and-etherchannel/README.md) · Next: [10 — OSPF](../10-ospf/README.md)
 

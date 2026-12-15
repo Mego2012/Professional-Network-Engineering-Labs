@@ -1,0 +1,65 @@
+id: ccna-lab-01-04-soho-two-tier-campus-roles
+title: SOHO Router and Two-Tier Campus - Build, Identify and Verify Every Component
+track: ccna
+module: 01-network-fundamentals
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components (routers, firewalls, endpoints, servers)"
+  - "CCNA 200-301 v1.1: 1.2 Describe characteristics of network topology architectures (two-tier, SOHO)"
+  - "CCNA 200-301 v1.1: 1.3 Compare physical interface and cabling types (shared media and point-to-point)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Cisco IOSv 15.9 x3 (CML reference platform image; CML-Free substitutes IOL) or Packet Tracer ISR 4331 (free)"
+  - "Cisco IOSvL2 15.2 x3 (CML reference platform image; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 3650 (CSW1) and 2960 (ASW1, ASW2)"
+  - "VPCS (free, built into GNS3) or Packet Tracer PC-PT/Printer-PT for PC1, PC2, PC3, PRN1 and SOHO-PC"
+  - "Linux node with python3 and iproute2 for SRV1 (Ubuntu cloud image or Debian, free); Packet Tracer Server-PT with the HTTP service as an alternative"
+  - "A hub for the shared-media task: GNS3 built-in Ethernet hub or Packet Tracer Hub-PT (CML and EVE-NG have no hub node; do Task 7 in GNS3 or Packet Tracer)"
+  - "Wireshark (free) for the shared-media captures"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x with a paid licence (13 nodes, above the
+    CML-Free limit of 5) or Packet Tracer 8.x (free)
+summary: >-
+  A home office router that is router, DHCP server, DNS proxy, NAT device and stateful firewall in one box sits next
+  to a two-tier (collapsed-core) campus with access switches, endpoints, a printer, a server, an edge router and a
+  legacy hub; the learner builds it, proves each component's role with show commands and captures, and contrasts
+  shared media with point-to-point links.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider, test server 192.0.2.1"}
+  - {name: SOHO-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/SOHO-R1.cfg, role: "All-in-one SOHO router: routing, DHCP, DNS proxy, PAT, zone-based firewall"}
+  - {name: SOHO-PC, type: workstation, image: "VPCS / PT PC", role: "Home office PC (DHCP)"}
+  - {name: EDGE-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/EDGE-R1.cfg, role: "Campus Internet edge router, PAT"}
+  - {name: CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/CSW1.cfg, role: "Collapsed core/distribution: SVIs, inter-VLAN routing"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access switch, floor 1"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access switch, floor 2"}
+  - {name: HUB1, type: switch, image: "GNS3 built-in Ethernet hub / Packet Tracer Hub-PT", role: "Legacy hub (shared medium) - replace the generated Ethernet switch by a hub"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff desktop 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Staff desktop on the hub 10.0.10.12"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Staff desktop on the hub 10.0.10.13"}
+  - {name: PRN1, type: workstation, image: "VPCS / PT Printer-PT", role: "Network printer 10.0.40.21"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3) / PT Server-PT", os: "Linux", config: scripts/SRV1.sh, role: "Intranet web server 10.0.100.10 TCP 8080"}
+links:
+  - {a: "SOHO-PC:eth0", b: "SOHO-R1:Gi0/0", subnet: "192.168.1.0/24"}
+  - {a: "SOHO-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "EDGE-R1:Gi0/1", b: "ISP:Gi0/1", subnet: "203.0.113.4/30"}
+  - {a: "EDGE-R1:Gi0/0", b: "CSW1:Gi0/0", subnet: "10.255.0.0/30", note: "routed point-to-point"}
+  - {a: "CSW1:Gi0/1", b: "ASW1:Gi0/0", note: "802.1Q trunk VLAN 10,40,99; native 999"}
+  - {a: "CSW1:Gi0/2", b: "ASW2:Gi0/0", note: "802.1Q trunk VLAN 10,99; native 999"}
+  - {a: "CSW1:Gi0/3", b: "SRV1:eth0", subnet: "10.0.100.0/24", note: "VLAN 100"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "VLAN 10"}
+  - {a: "ASW1:Gi0/2", b: "PRN1:eth0", subnet: "10.0.40.0/24", note: "VLAN 40"}
+  - {a: "ASW2:Gi0/1", b: "HUB1:e0", subnet: "10.0.10.0/24", note: "VLAN 10, shared segment"}
+  - {a: "HUB1:e1", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "HUB1:e2", b: "PC3:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.a"
+  - "ccna-200-301-v1.1:1.1.c"
+  - "ccna-200-301-v1.1:1.1.f"
+  - "ccna-200-301-v1.1:1.1.g"
+  - "ccna-200-301-v1.1:1.2.a"
+  - "ccna-200-301-v1.1:1.2.e"
+  - "ccna-200-301-v1.1:1.3.b"
+  - "ccna-200-301-v2.0:2.2.a"

@@ -333,6 +333,8 @@ Transparent mode (or `off` in VTPv3). It keeps a local VLAN database and (in VTP
 | [ccna-lab-06-01-vlans-trunking](labs/ccna-lab-06-01-vlans-trunking/README.md) | 1 Fundamentals | VLANs, access ports, hardened 802.1Q trunk, native VLAN 999, black-hole VLAN, SSH on management VLAN | Beginner |
 | [ccna-lab-06-02-vtp-voice-management-vlan](labs/ccna-lab-06-02-vtp-voice-management-vlan/README.md) | 2 Intermediate | VTP server/client/transparent and the revision-overwrite risk, data + voice VLAN desk ports, SSH-only management VLAN with VTY ACL | Intermediate |
 | [ccna-lab-06-03-multi-switch-vlan-fault-hunt](labs/ccna-lab-06-03-multi-switch-vlan-fault-hunt/README.md) | 3 Advanced | Four-switch fault hunt: native mismatch, DTP auto/auto, allowed list, VLAN missing on a transit switch, wrong access VLAN | Advanced |
+| [ccna-lab-06-04-default-vlan-migration](labs/ccna-lab-06-04-default-vlan-migration/README.md) | 1 Fundamentals | Inventory the default VLAN, prove VLAN 1 cannot be deleted or renamed, migrate users, management and the trunk off VLAN 1, verify CDP still works | Beginner |
+| [ccna-lab-06-05-vlan1-cutover-fault-hunt](labs/ccna-lab-06-05-vlan1-cutover-fault-hunt/README.md) | 3 Advanced | Audit every VLAN 1 dependency in a half-migrated campus, fix four planted faults (allowed list, native VLAN 1, printer port, VLAN 1 exposure), write and run a cutover runbook | Advanced |
 
 Lab 06-01 is continued in [Module 07](../07-inter-vlan-routing/README.md), where a router-on-a-stick adds inter-VLAN routing to the same VLANs.
 
