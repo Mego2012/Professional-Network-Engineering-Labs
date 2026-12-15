@@ -241,11 +241,13 @@ def build_chapter(path: Path, index: int | str, ctx: dict, legacy: bool = False)
     weight_html = (f'<div class="weight"><div class="weight-label">وزن المجال في الامتحان</div>'
                    f'<div class="weight-bar"><span style="width:{weight * 4 if weight else 0}%"></span></div>'
                    f'<div class="weight-value">{weight}%</div></div>') if weight else ""
+    objectives_title = (f"موضوعات هذا الجزء (خارج أهداف الامتحان الحالي) — عددها: {len(sections)}" if legacy
+                        else f"الأهداف الرسمية في هذا الفصل — عددها: {len(sections)}")
     opener = (f'<section class="chapter-opener{" legacy-opener" if legacy else ""}" id="file-{path.stem}">'
               f'<div class="ch-band"><div class="ch-num">{index}</div><div class="ch-label">{html.escape(label)}</div></div>'
               f'<h2 class="ch-title">{html.escape(ar_title)}</h2><div class="ch-en" dir="ltr">{html.escape(en_title)}</div>'
               f'{weight_html}<div class="ch-intro">{intro_soup.decode()}</div>'
-              f'<div class="ch-objectives"><div class="ch-objectives-title">أهداف هذا الفصل ({len(sections)} هدفاً رسمياً)</div>'
+              f'<div class="ch-objectives"><div class="ch-objectives-title">{objectives_title}</div>'
               f'<ol class="ch-toc">{toc_items}</ol></div></section>\n')
     key = ""
     if answers:
