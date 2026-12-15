@@ -45,7 +45,7 @@ Status words: **Done** · **In progress** · **Not started**.
 | 7 | Advanced routing and HA | In progress | CCNA-level [FHRP](../ccna/18-first-hop-redundancy/README.md) and [QoS](../ccna/19-qos-fundamentals/README.md) modules added (3 labs each); ENCOR/ENARSI modules still need 2 more labs each |
 | 8 | Validate routing before switching | Not started | Gate: phases 1–4 complete in COVERAGE terms |
 | 9 | Switching | In progress | CCNA 03, 06, 07, 08 meet the 3-lab rule |
-| 10 | Remaining CCNA | Done (static review) | All 17 CCNA modules meet the 3-lab rule; questions pending |
+| 10 | Remaining CCNA | Done (static review) | All 22 CCNA modules meet the 3-lab rule; CCNA v1.1 at 100% (theory, 3 levelled labs, 20+ questions per topic); CCNA v2.0 needs question banks |
 | 11 | ENCOR / ENARSI | Not started | 1 lab per module; need 2 more each plus objectives |
 | 12 | Windows Server / AZ-802 | In progress | All 22 Windows modules meet the strict 3-lab rule; 33 AZ-802 topics (mostly Azure hybrid) still have no module; questions pending |
 | 13 | Fortinet / Sophos | Not started | Registries exist; no modules yet |
