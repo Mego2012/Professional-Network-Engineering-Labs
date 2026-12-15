@@ -9,8 +9,8 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 0 | 0 | 33 | 62 | 0 | **0.0%** | 0 of 62 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 95 | 37 | 97 | 37 | 0 | 51 | 1968 | **38.1%** | 0 of 51 labs emulator-tested |
-| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 44 | 24 | 0 | 0 | 7 | 50 | 0 | **0.0%** | 0 of 50 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 39 | 97 | 39 | 0 | 63 | 1968 | **40.2%** | 0 of 63 labs emulator-tested |
+| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 45 | 25 | 0 | 0 | 6 | 53 | 0 | **0.0%** | 0 of 53 labs emulator-tested |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
@@ -468,7 +468,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** Routers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 21 | 🟡 needs labs |
+| **1.1.a (1.1)** Routers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 2 (FA) | 21 | 🟡 needs labs |
 | **1.1.b (1.1)** Layer 2 and Layer 3 switches | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 1 (I) | 21 | 🟡 needs labs |
 | **1.1.c (1.1)** Next-generation firewalls and IPS | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **1.1.d (1.1)** Access points | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
@@ -514,7 +514,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **2.2.a (2.2)** Trunk ports | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 20 | ✅ |
 | **2.2.b (2.2)** 802.1Q | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
 | **2.2.c (2.2)** Native VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
-| **2.3** Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 5 (FIA) | 21 | ✅ |
+| **2.3** Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 7 (FIA) | 21 | ✅ |
 | **2.4** Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (IA) | 20 | 🟡 needs labs |
 | **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (FA) | 20 | 🟡 needs labs |
 | **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
@@ -529,15 +529,15 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Routing protocol code | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (F) | 21 | 🟡 needs labs |
+| **3.1.a (3.1)** Routing protocol code | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 3 (FI) | 21 | 🟡 needs labs |
 | **3.1.b (3.1)** Prefix | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 21 | 🟡 needs labs |
 | **3.1.c (3.1)** Network mask | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (I) | 21 | 🟡 needs labs |
 | **3.1.d (3.1)** Next hop | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 1 (A) | 20 | 🟡 needs labs |
-| **3.1.e (3.1)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 20 | ✅ |
-| **3.1.f (3.1)** Metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 20 | 🟡 needs labs |
-| **3.1.g (3.1)** Gateway of last resort | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 21 | ✅ |
+| **3.1.e (3.1)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 20 | ✅ |
+| **3.1.f (3.1)** Metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FA) | 20 | 🟡 needs labs |
+| **3.1.g (3.1)** Gateway of last resort | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FIA) | 21 | ✅ |
 | **3.2.a (3.2)** Longest prefix match | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FI) | 20 | 🟡 needs labs |
-| **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 4 (FIA) | 20 | ✅ |
+| **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FIA) | 20 | ✅ |
 | **3.2.c (3.2)** Routing protocol metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 2 (FA) | 20 | 🟡 needs labs |
 | **3.3.a (3.3)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 20 | ✅ |
 | **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 10 (FIA) | 20 | ✅ |
@@ -547,7 +547,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **3.4.b (3.4)** Point-to-point | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 20 | ✅ |
 | **3.4.c (3.4)** Broadcast (DR/BDR selection) | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 21 | ✅ |
 | **3.4.d (3.4)** Router ID | [10-ospf](ccna/10-ospf/README.md) | 2 (FI) | 20 | 🟡 needs labs |
-| **3.5** Describe the purpose, functions, and concepts of first hop redundancy protocols | — | 0 | 22 | 🟡 needs theory, labs |
+| **3.5** Describe the purpose, functions, and concepts of first hop redundancy protocols | [18-first-hop-redundancy](ccna/18-first-hop-redundancy/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 4.0 IP Services
 
@@ -559,9 +559,9 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **4.4** Explain the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 2 (FA) | 20 | 🟡 needs labs |
 | **4.5** Describe the use of syslog features, including facilities and severity levels | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
 | **4.6** Configure and verify DHCP client and relay | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 20 | ✅ |
-| **4.7** Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping | — | 0 | 20 | 🟡 needs theory, labs |
-| **4.8** Configure network devices for remote access using SSH | [15-device-management](ccna/15-device-management/README.md), [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 10 (FIA) | 20 | ✅ |
-| **4.9** Describe the capabilities and functions of TFTP/FTP in the network | [15-device-management](ccna/15-device-management/README.md) | 2 (FI) | 20 | 🟡 needs labs |
+| **4.7** Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping | [19-qos-fundamentals](ccna/19-qos-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
+| **4.8** Configure network devices for remote access using SSH | [15-device-management](ccna/15-device-management/README.md), [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 12 (FIA) | 20 | ✅ |
+| **4.9** Describe the capabilities and functions of TFTP/FTP in the network | [15-device-management](ccna/15-device-management/README.md) | 3 (FI) | 20 | 🟡 needs labs |
 
 ### 5.0 Security Fundamentals
 
@@ -569,7 +569,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 |---|---|---|---|---|
 | **5.1** Define key security concepts (threats, vulnerabilities, exploits, and mitigation techniques) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (A) | 20 | 🟡 needs labs |
 | **5.2** Describe security program elements (user awareness, training, and physical access control) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
-| **5.3** Configure and verify device access control using local passwords | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 4 (FIA) | 20 | ✅ |
+| **5.3** Configure and verify device access control using local passwords | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 5 (FIA) | 20 | ✅ |
 | **5.4** Describe security password policy elements, such as management, complexity, and password alternatives (multifactor authentication, certificates, and biometrics) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 1 (F) | 20 | 🟡 needs labs |
 | **5.5** Describe IPsec remote access and site-to-site VPNs | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 0 | 20 | 🟡 needs labs |
 | **5.6** Configure and verify access control lists | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 6 (FIA) | 20 | ✅ |
@@ -627,7 +627,7 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **2.2.d (2.2)** Virtualized hosts | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.2.e (2.2)** Network appliances | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.3** Validate the accuracy of network documentation using CDP and LLDP | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output | [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 15 (FIA) | 0 | 🟡 needs questions |
+| **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output | [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 16 (FIA) | 0 | 🟡 needs questions |
 | **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
 | **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
@@ -646,7 +646,7 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **3.3.b (3.3)** Point-to-point | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **3.3.c (3.3)** Broadcast (DR/BDR selection) | [10-ospf](ccna/10-ospf/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **3.3.d (3.3)** Router ID | [10-ospf](ccna/10-ospf/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **3.4** Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP) | [18-first-hop-redundancy](ccna/18-first-hop-redundancy/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 
 ### 4.0 Network Services and Security
 

@@ -39,10 +39,10 @@ Status words: **Done** · **In progress** · **Not started**.
 | 1 | Repository audit | Done | [LAB-AUDIT.md](LAB-AUDIT.md), [gap analysis](gap-analysis/README.md) |
 | 2 | Master coverage matrix | Done | [COVERAGE.md](../COVERAGE.md): theory / labs / questions per official topic, with what is missing |
 | 3 | Networking fundamentals | In progress | Phase 1 of the [routing-first path](learning-path/NETWORKING-ROUTING-FIRST.md); CCNA 01, 02, 04 and 05 meet the 3-lab rule; question banks pending |
-| 4 | Router fundamentals | Not started | New module needed (Phase 2) |
+| 4 | Router fundamentals | Done (static review) | [CCNA 20](../ccna/20-router-fundamentals/README.md), 3 levelled labs |
 | 5 | IPv4/IPv6 and subnetting | In progress | CCNA 04/05 labs exist; topic 1.6 has its 22-question bank |
-| 6 | Static and dynamic routing | In progress | Static and OSPF exist; RIP/RIPv2/RIPng and IS-IS modules are new work (Phase 3) |
-| 7 | Advanced routing and HA | In progress | ENCOR/ENARSI routing modules have 1 lab each; FHRP needs a CCNA-level module |
+| 6 | Static and dynamic routing | In progress | Static, OSPF, [RIP/RIPv2/RIPng](../ccna/21-rip-ripv2-ripng/README.md) and [IS-IS](../ccna/22-is-is/README.md) have 3 levelled labs each; EIGRP and BGP (ENCOR/ENARSI) still have 1 lab per module |
+| 7 | Advanced routing and HA | In progress | CCNA-level [FHRP](../ccna/18-first-hop-redundancy/README.md) and [QoS](../ccna/19-qos-fundamentals/README.md) modules added (3 labs each); ENCOR/ENARSI modules still need 2 more labs each |
 | 8 | Validate routing before switching | Not started | Gate: phases 1–4 complete in COVERAGE terms |
 | 9 | Switching | In progress | CCNA 03, 06, 07, 08 meet the 3-lab rule |
 | 10 | Remaining CCNA | In progress | All 17 CCNA modules meet the 3-lab rule; questions pending |
@@ -63,7 +63,8 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
-| 2026-12-15 | (this commit) | CCNA v1.1 question banks complete; answer-length cue rule added and all 88 flagged topics fixed (622 questions edited, 0 answer keys changed) |
+| 2026-12-15 | (this commit) | CCNA modules 18 FHRP, 19 QoS (official 3.5, 4.7: all 97 CCNA v1.1 topics now have theory), 20 router fundamentals, 21 RIP, 22 IS-IS; CCNA v1.1 at 40.2% |
+| 2026-12-15 | `8b7fc92` | CCNA v1.1 question banks complete; answer-length cue rule added and all 88 flagged topics fixed (622 questions edited, 0 answer keys changed) |
 | 2026-12-10 | `bb9810e` | All Windows Server modules meet the strict 3-lab rule (wave 2 complete) |
 | 2026-12-10 | `ec2e487` | Windows security and troubleshooting modules meet the strict 3-lab rule |
 | 2026-12-10 | `bcb096b` | Question-bank schema and validator, offline exam simulator, question-aware coverage, CI step; Windows infra 03–06 strict |
@@ -84,4 +85,5 @@ Items found in review that must be fixed before the related topic can count as c
 | CCNA 1.7–1.13 difficulty mix is 21/59/20 against the 30/45/25 target | questions/ccna-200-301-v1.1 | Open: rebalance |
 | IS-IS module: L2→L1 leaking syntax on older IOS, IPv6 default via attached bit in multi-topology, MTU/hello-padding fault on IOSv vNICs, IOL-XE multi-topology support, debug/log wording | ccna/22-is-is | Open: run on IOSv/IOL |
 | Router fundamentals/RIP: config-register behaviour on IOSv/IOL, archive path $h-$t over TFTP, SCP landing directory, RIPng summary-address, RIP auto-summary default per release, debug/output wording | ccna/20-router-fundamentals, ccna/21-rip-ripv2-ripng | Open: run on IOSv/IOL |
+| FHRP/QoS: VRRPv3 syntax on IOSv 15.9, VRRP VIP-mismatch behaviour, interface tracking in emulators, IOSv MQC details (empty classes, fair-queue under shaper, WRED in child policy, policer set-dscp actions), IOL-XE MQC support | ccna/18-first-hop-redundancy, ccna/19-qos-fundamentals | Open: run on IOSv/IOL |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |

@@ -52,7 +52,7 @@ Every topic carries one label:
 
 | Topic | Label | Module |
 |---|---|---|
-| First hop redundancy (HSRP, VRRP, GLBP) | Official (CCNA 3.5); Advanced (ENCOR 3.3.c) | [ENCOR 07](../../ccnp-enterprise/encor/07-first-hop-redundancy/README.md); a CCNA-level module is new work |
+| First hop redundancy (HSRP, VRRP, GLBP) | Official (CCNA 3.5); Advanced (ENCOR 3.3.c) | [CCNA 18](../../ccna/18-first-hop-redundancy/README.md), [ENCOR 07](../../ccnp-enterprise/encor/07-first-hop-redundancy/README.md) |
 | IP services: NAT, NTP, DHCP, DNS | Official (CCNA 4.1–4.3, 4.6) | [CCNA 12](../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) |
 | VRF, GRE, IPsec, DMVPN | Advanced (ENCOR 2.2, ENARSI 1.7, 2.3) | [ENCOR 08](../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [ENARSI 07](../../ccnp-enterprise/enarsi/07-vpn-technologies/README.md), [ENARSI 08](../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) |
 | MPLS and L3VPN | Advanced (ENARSI 2.1–2.2) | [ENARSI 06](../../ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) |
@@ -76,7 +76,7 @@ Every topic carries one label:
 |---|---|---|
 | ACLs | Official (CCNA 5.6) | [CCNA 13](../../ccna/13-access-control-lists/README.md) |
 | Security fundamentals, L2 security, AAA, VPN concepts | Official (CCNA 5.1–5.5, 5.7, 5.8) | [CCNA 14](../../ccna/14-network-security-fundamentals/README.md) |
-| QoS | Official (CCNA 4.7); Advanced (ENCOR 1.4) | [ENCOR 10](../../ccnp-enterprise/encor/10-qos/README.md); a CCNA-level module is new work |
+| QoS | Official (CCNA 4.7); Advanced (ENCOR 1.4) | [CCNA 19](../../ccna/19-qos-fundamentals/README.md), [ENCOR 10](../../ccnp-enterprise/encor/10-qos/README.md) |
 | Multicast | Advanced (ENCOR 3.3.d) | [ENCOR 09](../../ccnp-enterprise/encor/09-multicast/README.md) |
 | Network and infrastructure security | Advanced (ENCOR 5.1–5.4, ENARSI 3.1–3.4) | [ENCOR 14](../../ccnp-enterprise/encor/14-network-security/README.md), [ENARSI 09](../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) |
 
