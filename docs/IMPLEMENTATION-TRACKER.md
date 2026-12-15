@@ -30,6 +30,10 @@ A topic (a leaf of an official blueprint) is **complete** only when all of these
 
 A certification is complete only when every active topic is complete. A certification also needs 3 fixed mock forms.
 
+## Merge policy
+
+Decided by the owner on 2026-12-15: all work stays on the feature branch `claude/vibrant-hamilton-qnm70e`. Nothing is merged into `main` until every certification is complete and CI passes.
+
 ## Implementation order and status
 
 Status words: **Done** · **In progress** · **Not started**.
