@@ -81,4 +81,5 @@ Items found in review that must be fixed before the related topic can count as c
 | CCNA 1.7–1.13 questions that rely on IOS output details: `[ANY]`/`[DUP]` flags in show ipv6 interface, show vrf columns, %SW_MATM-4-MACFLAP_NOTIF wording, addresses removed when enabling VRF | questions/ccna-200-301-v1.1 | Open: check on IOS XE |
 | CCNA 1.1–1.5 CLI exhibits written from memory: show power inline, show interfaces transceiver, show ip route <prefix> | questions/ccna-200-301-v1.1 | Open: check on IOS XE |
 | CCNA 1.7–1.13 difficulty mix is 21/59/20 against the 30/45/25 target | questions/ccna-200-301-v1.1 | Open: rebalance |
+| IS-IS module: L2→L1 leaking syntax on older IOS, IPv6 default via attached bit in multi-topology, MTU/hello-padding fault on IOSv vNICs, IOL-XE multi-topology support, debug/log wording | ccna/22-is-is | Open: run on IOSv/IOL |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |

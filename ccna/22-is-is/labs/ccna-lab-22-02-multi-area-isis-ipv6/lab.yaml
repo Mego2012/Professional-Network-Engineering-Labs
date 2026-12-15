@@ -1,0 +1,35 @@
+id: ccna-lab-22-02-multi-area-isis-ipv6
+title: "Multi-area IS-IS: Level-1/Level-2, attached bit, route leaking and IPv6 multi-topology"
+track: ccna
+module: 22-is-is
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "Supplementary: beyond the CCNA 200-301 v1.1 blueprint - multi-area IS-IS (ISO/IEC 10589, RFC 1195, RFC 5302)"
+  - "Supplementary: IS-IS for IPv6 and multi-topology (RFC 5308, RFC 5120)"
+  - "Context: ENCOR 350-401 v1.2 1.3 SD-Access - IS-IS is the default underlay"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "5 nodes: fits the 5-node CML-Free limit exactly (loopbacks replace end hosts)"
+  - "Packet Tracer is not supported (no IS-IS)"
+summary: >-
+  Two IS-IS areas: branch area 49.0001 (L1 router R1 dual-homed to L1/L2 routers R2 and R3) and
+  data-center area 49.0002 (L1/L2 R4, L1 R5). Circuit types, wide metrics and a metric-100 backup link
+  show the attached-bit default route and its nearest-exit behaviour, which L2-to-L1 route leaking of
+  10.0.50.0/24 corrects. IPv6 runs as a separate multi-topology with link-local next hops.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "L1, area 49.0001, branch LAN"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "L1/L2 border, fast uplink, leaks 10.0.50.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg, role: "L1/L2 border, backup uplink metric 100"}
+  - {name: R4, type: router, image: "IOSv 15.9", config: configs/final/R4.cfg, role: "L1/L2 border, area 49.0002"}
+  - {name: R5, type: router, image: "IOSv 15.9", config: configs/final/R5.cfg, role: "L1, area 49.0002, server LAN"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30, 2001:db8:ffff:12::/64", note: "Level-1, point-to-point"}
+  - {a: "R1:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.13.0/30, 2001:db8:ffff:13::/64", note: "Level-1, point-to-point"}
+  - {a: "R2:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.24.0/30, 2001:db8:ffff:24::/64", note: "Level-2, metric 10"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30, 2001:db8:ffff:34::/64", note: "Level-2, metric 100"}
+  - {a: "R4:Gi0/2", b: "R5:Gi0/0", subnet: "10.255.45.0/30, 2001:db8:ffff:45::/64", note: "Level-1, point-to-point"}

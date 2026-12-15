@@ -1,0 +1,31 @@
+id: ccna-lab-22-01-single-area-isis
+title: "Single-area Level-2 IS-IS for IPv4: NETs, DIS, database and routes"
+track: ccna
+module: 22-is-is
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "Supplementary: beyond the CCNA 200-301 v1.1 blueprint - IS-IS (ISO/IEC 10589, RFC 1195)"
+  - "Context: ENCOR 350-401 v1.2 1.3 SD-Access - IS-IS is the default underlay"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Packet Tracer is not supported (no IS-IS)"
+summary: >-
+  Four IOSv routers form a flat Level-2-only IS-IS domain in area 49.0001 with NETs derived from
+  Loopback0. Ring links are point-to-point circuits; the R1-R2 segment stays broadcast so the learner
+  can observe the DIS (R2) and its pseudonode LSP, then verify the database, SPF topology and routes.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Edge, LAN 10.0.10.0/24"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Hub, DIS on R1 segment"}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg, role: "Ring, LAN 10.0.30.0/24"}
+  - {name: R4, type: router, image: "IOSv 15.9", config: configs/final/R4.cfg, role: "Ring, LAN 10.0.40.0/24"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "IS-IS broadcast circuit, R2 is DIS"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30", note: "IS-IS point-to-point"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/0", subnet: "10.255.24.0/30", note: "IS-IS point-to-point"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30", note: "IS-IS point-to-point"}

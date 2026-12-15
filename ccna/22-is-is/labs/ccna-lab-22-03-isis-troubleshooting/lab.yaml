@@ -1,0 +1,33 @@
+id: ccna-lab-22-03-isis-troubleshooting
+title: "IS-IS troubleshooting: areas, system IDs, MTU, levels, authentication and metric style"
+track: ccna
+module: 22-is-is
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Supplementary: beyond the CCNA 200-301 v1.1 blueprint - IS-IS troubleshooting (ISO/IEC 10589, RFC 1195, RFC 5304)"
+  - "Context: ENCOR 350-401 v1.2 1.3 SD-Access - IS-IS is the default underlay"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "5 nodes: fits the 5-node CML-Free limit exactly"
+  - "Packet Tracer is not supported (no IS-IS)"
+summary: >-
+  A two-area IS-IS domain with a Level-2-only core router has six faults in configs/initial: a Level-1
+  area mismatch, a duplicate system ID, an MTU mismatch exposed by hello padding, a circuit-level mismatch,
+  a clear-text versus MD5 hello-authentication mismatch and a narrow/wide metric-style mismatch. The
+  learner works symptom, verification, root cause and fix for each until the branch LAN reaches the servers.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "L1, area 49.0010, branch LAN"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "L1/L2 border, area 49.0010"}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg, role: "L2-only core, area 49.0030"}
+  - {name: R4, type: router, image: "IOSv 15.9", config: configs/final/R4.cfg, role: "L1/L2 border, area 49.0020"}
+  - {name: R5, type: router, image: "IOSv 15.9", config: configs/final/R5.cfg, role: "L1, area 49.0020, server LAN"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "Level-1, point-to-point"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30", note: "Level-2, MD5 hello authentication"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.34.0/30", note: "Level-2, MD5 hello authentication"}
+  - {a: "R4:Gi0/1", b: "R5:Gi0/0", subnet: "10.255.45.0/30", note: "Level-1, point-to-point"}
