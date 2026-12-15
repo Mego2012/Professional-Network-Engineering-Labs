@@ -1,0 +1,108 @@
+id: ccna-lab-01-08-architecture-ticket-set
+title: Enterprise Architecture Troubleshooting - Twelve Tickets across Campus, Edge, Fabric, Virtual Hosts, SOHO and Cloud
+track: ccna
+module: 01-network-fundamentals
+difficulty: advanced
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.1 Explain the role and function of network components (NGFW/IPS, endpoints, servers, PoE)"
+  - "CCNA 200-301 v1.1: 1.2 Describe characteristics of network topology architectures (all six)"
+  - "CCNA 200-301 v1.1: 1.3 Compare physical interface and cabling types"
+  - "CCNA 200-301 v1.1: 1.12 Explain virtualization fundamentals"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x6 (ISP, EDGE-FW1, SPINE1, SPINE2, CLOUD-GW, SOHO-R1; CML reference platform image, CML-Free substitutes IOL)"
+  - "Cisco IOSvL2 15.2 x6 (CORE1, DSW1, ASW1, ASW2, LEAF1, LEAF2; CML-Free substitutes IOL-L2)"
+  - "Three Linux nodes (Ubuntu 22.04 cloud image or Debian, free): HV1 with iproute2 (VLAN-aware bridge), SRV2 and CLOUD-VM with python3 and curl"
+  - "VPCS (free) for PC1, PC2 and SOHO-PC"
+  - >-
+      Tickets T11 (PoE) and T12 (optics/copper) and design tickets D1/D2 use representative output from physical
+      Catalyst switches: no extra software, optional check on real hardware
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x with a paid licence (18 nodes, above the
+    CML-Free limit of 5); about 12 GB RAM. Packet Tracer cannot run the Linux nodes
+summary: >-
+  A three-tier campus, a zone-based firewall edge, a spine-leaf data center with a virtualization host, a cloud VPC and a
+  SOHO teleworker (hub-and-spoke VPNs) start from configs with ten hidden faults; the learner works ten emulator
+  tickets and four evidence/design tickets (PoE over budget, wrong optics and copper length, collapsed-core limits,
+  fabric oversubscription) and closes each with root cause, fix and verification.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet, test server 192.0.2.1"}
+  - name: "EDGE-FW1"
+    type: "firewall"
+    image: "IOSv 15.9 zone-based firewall"
+    config: "configs/final/EDGE-FW1.cfg"
+    role: "Edge router, ZBF, PAT, static NAT, VPN hub"
+  - {name: CORE1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/CORE1.cfg, role: "Campus core"}
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Campus distribution"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Access floor 1"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW2.cfg, role: "Access floor 2"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "Floor 1 user 10.0.10.11"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "Floor 2 user 10.0.20.11"}
+  - {name: SPINE1, type: router, image: "IOSv 15.9", config: configs/final/SPINE1.cfg, role: "Spine"}
+  - {name: SPINE2, type: router, image: "IOSv 15.9", config: configs/final/SPINE2.cfg, role: "Spine"}
+  - {name: LEAF1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/LEAF1.cfg, role: "Leaf for HV1"}
+  - {name: LEAF2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/LEAF2.cfg, role: "Border leaf, SRV2"}
+  - name: "HV1"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux, VLAN-aware bridge)"
+    os: "Ubuntu 22.04"
+    config: "scripts/final/HV1.sh"
+    role: "Virtualization host: vm1 VLAN 110, vm2 VLAN 120"
+  - name: "SRV2"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux, python3)"
+    os: "Linux"
+    config: "scripts/final/SRV2.sh"
+    role: "Published web server 10.30.130.10"
+  - {name: CLOUD-GW, type: router, image: "IOSv 15.9", config: configs/final/CLOUD-GW.cfg, role: "Cloud VPC router, VPN spoke"}
+  - name: "CLOUD-VM"
+    type: "vm"
+    image: "Ubuntu 22.04 cloud image (Linux, python3, curl)"
+    os: "Linux"
+    config: "scripts/CLOUD-VM.sh"
+    role: "IaaS instance 172.16.10.10"
+  - {name: SOHO-R1, type: router, image: "IOSv 15.9", config: configs/final/SOHO-R1.cfg, role: "Teleworker router, VPN spoke"}
+  - {name: SOHO-PC, type: workstation, image: "VPCS", role: "Teleworker laptop (DHCP)"}
+links:
+  - {a: "EDGE-FW1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "CLOUD-GW:Gi0/0", b: "ISP:Gi0/1", subnet: "203.0.113.8/30"}
+  - {a: "SOHO-R1:Gi0/1", b: "ISP:Gi0/2", subnet: "203.0.113.4/30"}
+  - {a: "EDGE-FW1:Gi0/0", b: "CORE1:Gi0/0", subnet: "10.255.0.0/30"}
+  - {a: "CORE1:Gi0/1", b: "DSW1:Gi0/0", subnet: "10.255.1.0/30"}
+  - {a: "CORE1:Gi0/2", b: "LEAF2:Gi0/3", subnet: "10.255.2.0/30"}
+  - {a: "CORE1:Gi0/3", b: "ASW2:Gi0/1", note: "spare cable, must be shut in the final state"}
+  - {a: "DSW1:Gi0/1", b: "ASW1:Gi0/0", note: "trunk VLAN 10,99"}
+  - {a: "DSW1:Gi0/2", b: "ASW2:Gi0/0", note: "trunk VLAN 20,99"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi0/2", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+  - {a: "SPINE1:Gi0/0", b: "LEAF1:Gi0/0", subnet: "10.255.11.0/30"}
+  - {a: "SPINE1:Gi0/1", b: "LEAF2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "SPINE2:Gi0/0", b: "LEAF1:Gi0/1", subnet: "10.255.21.0/30"}
+  - {a: "SPINE2:Gi0/1", b: "LEAF2:Gi0/1", subnet: "10.255.22.0/30"}
+  - {a: "LEAF1:Gi1/0", b: "LEAF2:Gi1/0", note: "spare leaf-to-leaf cable, must be shut in the final state"}
+  - {a: "LEAF1:Gi0/2", b: "HV1:eth1", note: "trunk VLAN 110,120"}
+  - {a: "LEAF2:Gi0/2", b: "SRV2:eth0", subnet: "10.30.130.0/24"}
+  - {a: "CLOUD-GW:Gi0/1", b: "CLOUD-VM:eth0", subnet: "172.16.10.0/24"}
+  - {a: "SOHO-R1:Gi0/0", b: "SOHO-PC:eth0", subnet: "192.168.1.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.c"
+  - "ccna-200-301-v1.1:1.1.f"
+  - "ccna-200-301-v1.1:1.1.g"
+  - "ccna-200-301-v1.1:1.1.h"
+  - "ccna-200-301-v1.1:1.2.a"
+  - "ccna-200-301-v1.1:1.2.b"
+  - "ccna-200-301-v1.1:1.2.c"
+  - "ccna-200-301-v1.1:1.2.d"
+  - "ccna-200-301-v1.1:1.2.e"
+  - "ccna-200-301-v1.1:1.2.f"
+  - "ccna-200-301-v1.1:1.3.a"
+  - "ccna-200-301-v1.1:1.3.b"
+  - "ccna-200-301-v1.1:1.12"
+  - "ccna-200-301-v2.0:1.1"
+  - "ccna-200-301-v2.0:1.2"
+  - "ccna-200-301-v2.0:2.2.a"
+  - "ccna-200-301-v2.0:2.2.d"

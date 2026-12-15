@@ -13,12 +13,18 @@ platforms: [packet-tracer, gns3, eve-ng, cml]
 validation_status: static-review
 level: intermediate
 requirements:
-  - "Cisco IOSv 15.9 x4 (ISP, EDGE-R1, FW1, BR1-R1; CML reference platform image, CML-Free substitutes IOL) or Packet Tracer ISR 4331 with the securityk9 licence for FW1"
+  - >-
+      Cisco IOSv 15.9 x4 (ISP, EDGE-R1, FW1, BR1-R1; CML reference platform image, CML-Free substitutes IOL) or Packet
+      Tracer ISR 4331 with the securityk9 licence for FW1
   - "Cisco IOSvL2 15.2 x7 (CSW1, DSW1, DSW2, ASW1, ASW2, BR1-CSW1, BR1-ASW1; CML-Free substitutes IOL-L2) or Packet Tracer Catalyst 3650/2960"
-  - "Ubuntu Server 22.04/24.04 node for IPS1 with Suricata 6 or 7 and ethtool installed before the lab (apt install -y suricata ethtool, free); Packet Tracer has no IPS sensor - do Task 5 in GNS3/EVE-NG/CML"
+  - >-
+      Ubuntu Server 22.04/24.04 node for IPS1 with Suricata 6 or 7 and ethtool installed before the lab (apt install -y
+      suricata ethtool, free); Packet Tracer has no IPS sensor - do Task 5 in GNS3/EVE-NG/CML
   - "Linux node with python3 for SRV1 (Ubuntu cloud image or Debian, free)"
   - "VPCS (free) or Packet Tracer PC-PT for PC1, PC2 and BR1-PC"
-  - "PoE and optical tasks (6 and 7) are worksheets with representative output: emulators do not model power or light; optional check on a physical PoE switch with SFP/SFP+ optics"
+  - >-
+      PoE and optical tasks (6 and 7) are worksheets with representative output: emulators do not model power or light;
+      optional check on a physical PoE switch with SFP/SFP+ optics
   - >-
     One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x with a paid licence (16 nodes, above the
     CML-Free limit of 5); about 10 GB RAM for the IOSv/IOSvL2 nodes
@@ -29,19 +35,41 @@ summary: >-
   endpoints, and completes media-selection, optical loss and PoE budget worksheets.
 nodes:
   - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet provider, test server 192.0.2.1"}
-  - {name: EDGE-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/EDGE-R1.cfg, role: "HQ WAN and Internet edge, PAT, GRE backup head-end"}
-  - {name: FW1, type: firewall, image: "IOSv 15.9 zone-based firewall / ISR 4331 securityk9 (Packet Tracer)", config: configs/final/FW1.cfg, role: "Stateful firewall INSIDE/OUTSIDE"}
+  - name: "EDGE-R1"
+    type: "router"
+    image: "IOSv 15.9 / ISR 4331 (Packet Tracer)"
+    config: "configs/final/EDGE-R1.cfg"
+    role: "HQ WAN and Internet edge, PAT, GRE backup head-end"
+  - name: "FW1"
+    type: "firewall"
+    image: "IOSv 15.9 zone-based firewall / ISR 4331 securityk9 (Packet Tracer)"
+    config: "configs/final/FW1.cfg"
+    role: "Stateful firewall INSIDE/OUTSIDE"
   - {name: CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/CSW1.cfg, role: "Core"}
   - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW1.cfg, role: "Distribution block 1"}
   - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/DSW2.cfg, role: "Distribution block 2"}
   - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access block 1"}
   - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access block 2"}
-  - {name: IPS1, type: server, image: "Ubuntu 22.04 cloud image (Linux) with Suricata", os: "Ubuntu 22.04", config: scripts/IPS1.sh, role: "Inline IPS sensor (no IP on the data path)"}
-  - {name: SRV1, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3)", os: "Linux", config: scripts/SRV1.sh, role: "Intranet application 10.0.100.10:8080"}
+  - name: "IPS1"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux) with Suricata"
+    os: "Ubuntu 22.04"
+    config: "scripts/IPS1.sh"
+    role: "Inline IPS sensor (no IP on the data path)"
+  - name: "SRV1"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux, python3)"
+    os: "Linux"
+    config: "scripts/SRV1.sh"
+    role: "Intranet application 10.0.100.10:8080"
   - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "HQ user block 1 10.0.10.11"}
   - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "HQ user block 2 10.0.20.11"}
   - {name: BR1-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/BR1-R1.cfg, role: "Branch WAN router"}
-  - {name: BR1-CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/BR1-CSW1.cfg, role: "Branch collapsed core"}
+  - name: "BR1-CSW1"
+    type: "multilayer-switch"
+    image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)"
+    config: "configs/final/BR1-CSW1.cfg"
+    role: "Branch collapsed core"
   - {name: BR1-ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/BR1-ASW1.cfg, role: "Branch access"}
   - {name: BR1-PC, type: workstation, image: "VPCS / PT PC", role: "Branch user 10.1.10.11"}
 links:

@@ -12,15 +12,24 @@ platforms: [gns3, eve-ng, cml, vmware-workstation, virtualbox, hyper-v]
 validation_status: static-review
 level: fundamentals
 requirements:
-  - "Ubuntu Server 22.04 or 24.04 VM (free) with 2 vCPU, 2 GB RAM, root access and the packages iproute2, iputils-ping, traceroute and tcpdump; Docker (docker.io, free) only for the optional container comparison"
+  - >-
+      Ubuntu Server 22.04 or 24.04 VM (free) with 2 vCPU, 2 GB RAM, root access and the packages iproute2, iputils-ping,
+      traceroute and tcpdump; Docker (docker.io, free) only for the optional container comparison
   - "Cisco IOSv 15.9 (CML reference platform image; CML-Free substitutes IOL) for R1 - only Task 2 and Part A need it"
-  - "One emulator for the HOST1-R1 part: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (2 nodes, fits CML-Free); Parts B-D run on any Linux VM in VMware Workstation, VirtualBox or Hyper-V without an emulator"
+  - >-
+      One emulator for the HOST1-R1 part: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (2 nodes, fits
+      CML-Free); Parts B-D run on any Linux VM in VMware Workstation, VirtualBox or Hyper-V without an emulator
 summary: >-
   On one Ubuntu VM the learner identifies the hypervisor, builds virtual switches and namespace workloads uplinked to an
   IOSv router that separates two tenants with VRFs, then uses namespaces as routers and switches to build and measure a
   three-tier campus, a 2x3 spine-leaf fabric with ECMP, and a hub-and-spoke WAN with an on-premises server and a cloud VPC.
 nodes:
-  - {name: HOST1, type: vm, image: "Ubuntu Server 22.04 cloud image (Linux, iproute2, traceroute, tcpdump)", os: "Ubuntu 22.04", config: scripts/part-a-virtual-switch.sh, role: "Virtualization host: Linux bridges, network namespaces, sandbox for parts B-D"}
+  - name: "HOST1"
+    type: "vm"
+    image: "Ubuntu Server 22.04 cloud image (Linux, iproute2, traceroute, tcpdump)"
+    os: "Ubuntu 22.04"
+    config: "scripts/part-a-virtual-switch.sh"
+    role: "Virtualization host: Linux bridges, network namespaces, sandbox for parts B-D"
   - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Tenant gateway with VRFs TENANT-A and TENANT-B"}
 links:
   - {a: "R1:Gi0/0", b: "HOST1:eth1", subnet: "192.168.50.0/24", note: "VRF TENANT-A, vSwitch br-a"}

@@ -29,18 +29,34 @@ summary: >-
   shared media with point-to-point links.
 nodes:
   - {name: ISP, type: isp, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/ISP.cfg, role: "Simulated provider, test server 192.0.2.1"}
-  - {name: SOHO-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/SOHO-R1.cfg, role: "All-in-one SOHO router: routing, DHCP, DNS proxy, PAT, zone-based firewall"}
+  - name: "SOHO-R1"
+    type: "router"
+    image: "IOSv 15.9 / ISR 4331 (Packet Tracer)"
+    config: "configs/final/SOHO-R1.cfg"
+    role: "All-in-one SOHO router: routing, DHCP, DNS proxy, PAT, zone-based firewall"
   - {name: SOHO-PC, type: workstation, image: "VPCS / PT PC", role: "Home office PC (DHCP)"}
   - {name: EDGE-R1, type: router, image: "IOSv 15.9 / ISR 4331 (Packet Tracer)", config: configs/final/EDGE-R1.cfg, role: "Campus Internet edge router, PAT"}
-  - {name: CSW1, type: multilayer-switch, image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)", config: configs/final/CSW1.cfg, role: "Collapsed core/distribution: SVIs, inter-VLAN routing"}
+  - name: "CSW1"
+    type: "multilayer-switch"
+    image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)"
+    config: "configs/final/CSW1.cfg"
+    role: "Collapsed core/distribution: SVIs, inter-VLAN routing"
   - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Access switch, floor 1"}
   - {name: ASW2, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW2.cfg, role: "Access switch, floor 2"}
-  - {name: HUB1, type: switch, image: "GNS3 built-in Ethernet hub / Packet Tracer Hub-PT", role: "Legacy hub (shared medium) - replace the generated Ethernet switch by a hub"}
+  - name: "HUB1"
+    type: "switch"
+    image: "GNS3 built-in Ethernet hub / Packet Tracer Hub-PT"
+    role: "Legacy hub (shared medium) - replace the generated Ethernet switch by a hub"
   - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Staff desktop 10.0.10.11"}
   - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Staff desktop on the hub 10.0.10.12"}
   - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Staff desktop on the hub 10.0.10.13"}
   - {name: PRN1, type: workstation, image: "VPCS / PT Printer-PT", role: "Network printer 10.0.40.21"}
-  - {name: SRV1, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3) / PT Server-PT", os: "Linux", config: scripts/SRV1.sh, role: "Intranet web server 10.0.100.10 TCP 8080"}
+  - name: "SRV1"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux, python3) / PT Server-PT"
+    os: "Linux"
+    config: "scripts/SRV1.sh"
+    role: "Intranet web server 10.0.100.10 TCP 8080"
 links:
   - {a: "SOHO-PC:eth0", b: "SOHO-R1:Gi0/0", subnet: "192.168.1.0/24"}
   - {a: "SOHO-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}

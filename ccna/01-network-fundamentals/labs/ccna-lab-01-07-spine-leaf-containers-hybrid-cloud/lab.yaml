@@ -33,11 +33,30 @@ nodes:
   - {name: LEAF2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/LEAF2.cfg, role: "Leaf for the bare-metal server (VLAN 130)"}
   - {name: BL1, type: router, image: "IOSv 15.9", config: configs/final/BL1.cfg, role: "Border leaf: Internet PAT, cloud VPN, teleworker VPN"}
   - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet, SaaS test server 192.0.2.1"}
-  - {name: CLOUD-GW, type: router, image: "IOSv 15.9", config: configs/final/CLOUD-GW.cfg, role: "Cloud VPC router: VPC route table, VPN gateway, Internet/NAT gateway"}
+  - name: "CLOUD-GW"
+    type: "router"
+    image: "IOSv 15.9"
+    config: "configs/final/CLOUD-GW.cfg"
+    role: "Cloud VPC router: VPC route table, VPN gateway, Internet/NAT gateway"
   - {name: SOHO-R1, type: router, image: "IOSv 15.9", config: configs/final/SOHO-R1.cfg, role: "Teleworker router: DHCP, PAT, split-tunnel VPN"}
-  - {name: HV1, type: server, image: "Ubuntu 22.04 cloud image (Linux) with Docker", os: "Ubuntu 22.04", config: scripts/HV1.sh, role: "Virtualization host: containers web1, web2, app1, nat-web"}
-  - {name: SRV2, type: server, image: "Ubuntu 22.04 cloud image (Linux, python3, curl)", os: "Linux", config: scripts/SRV2.sh, role: "Bare-metal server 10.20.130.10"}
-  - {name: CLOUD-VM, type: vm, image: "Ubuntu 22.04 cloud image (Linux, python3, curl)", os: "Linux", config: scripts/CLOUD-VM.sh, role: "IaaS instance 172.16.10.10"}
+  - name: "HV1"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux) with Docker"
+    os: "Ubuntu 22.04"
+    config: "scripts/HV1.sh"
+    role: "Virtualization host: containers web1, web2, app1, nat-web"
+  - name: "SRV2"
+    type: "server"
+    image: "Ubuntu 22.04 cloud image (Linux, python3, curl)"
+    os: "Linux"
+    config: "scripts/SRV2.sh"
+    role: "Bare-metal server 10.20.130.10"
+  - name: "CLOUD-VM"
+    type: "vm"
+    image: "Ubuntu 22.04 cloud image (Linux, python3, curl)"
+    os: "Linux"
+    config: "scripts/CLOUD-VM.sh"
+    role: "IaaS instance 172.16.10.10"
   - {name: SOHO-PC, type: workstation, image: "VPCS", role: "Teleworker laptop (DHCP)"}
 links:
   - {a: "SPINE1:Gi0/0", b: "LEAF1:Gi0/0", subnet: "10.255.11.0/30"}
