@@ -836,7 +836,7 @@ R1(config-line)# exec-timeout 10 0
 | الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
 |---|---|---|---|
 | `spanning-tree mode pvst` | global config | تشغيل PVST+ (802.1D لكل VLAN) | الافتراضي في كثير من سويتشات Catalyst |
-| `spanning-tree uplinkfast` | global config | تقارب سريع لسويتش الوصول عند فشل المنفذ الجذري | يرفع أولوية الجسر وتكلفة منافذه ليمنعه من أن يصبح جذراً؛ لا حاجة إليه مع RSTP |
+| `spanning-tree uplinkfast` | global config | تقارب سريع لسويتش الوصول عند فشل المنفذ الجذري | يرفع قيمة أولوية الجسر إلى 49152 ويزيد تكلفة منافذه حتى لا يصبح جذراً ولا مساراً عابراً؛ لا حاجة إليه مع RSTP |
 | `spanning-tree backbonefast` | global config | اختصار انتظار Max age عند فشل رابط غير مباشر | يُفعّل على كل السويتشات؛ لا حاجة إليه مع RSTP |
 | `vtp domain <name>` | global config | اسم نطاق VTP | حساس لحالة الأحرف ويجب أن يتطابق |
 | `vtp mode {server / client / transparent / off}` | global config | دور السويتش في VTP | الافتراضي `server`؛ `off` في الإصدارات التي تدعم VTPv3 |
