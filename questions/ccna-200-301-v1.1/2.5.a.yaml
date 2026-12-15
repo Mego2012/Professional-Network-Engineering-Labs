@@ -6,9 +6,9 @@ questions:
     type: single
     question: How is the root bridge elected in Rapid PVST+?
     choices:
-      - {id: A, text: "The switch with the lowest bridge ID (priority, then MAC address) for that VLAN becomes root", explanation: "Correct. Lowest BID wins; priority is compared first."}
+      - {id: A, text: "The switch with the lowest bridge ID (priority, then MAC) for that VLAN becomes root", explanation: "Correct. Lowest BID wins; priority is compared first."}
       - {id: B, text: "The first switch powered on", explanation: "Incorrect. Boot order does not matter, except that the BID comparison happens continuously."}
-      - {id: C, text: "The switch with the highest bridge ID", explanation: "Incorrect. Lowest wins."}
+      - {id: C, text: "The switch with the highest bridge ID, compared by priority first and then by MAC address", explanation: "Incorrect. The lowest bridge ID wins, not the highest."}
       - {id: D, text: "The switch with the most ports", explanation: "Incorrect. Port count is irrelevant."}
     answer: [A]
     explanation: With default priorities everywhere, the switch with the lowest MAC address wins, which is often an old device. Set priorities deliberately.
@@ -44,7 +44,7 @@ questions:
       - {id: A, text: "SW3's priority is 24586", explanation: "Incorrect. 24586 is the root bridge's priority; SW3's is 32778."}
       - {id: B, text: "SW3 is not the root; its root port is Gi1/0/1 with a root path cost of 4", explanation: "Correct. The Root ID differs from the Bridge ID, and the Root ID section shows cost 4 via port 1."}
       - {id: C, text: "Gi1/0/2 is SW3's root port", explanation: "Incorrect. Gi1/0/2 is an alternate port."}
-      - {id: D, text: "SW3 is the root bridge", explanation: "Incorrect. The output would say 'This bridge is the root'."}
+      - {id: D, text: "SW3 is the root bridge for VLAN 10, because its bridge priority is the lowest", explanation: "Incorrect. The output would say 'This bridge is the root', and SW3's priority 32778 is higher than the root's 24586."}
     answer: [B]
     explanation: Root ID describes the root bridge; Bridge ID describes the local switch.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -188,8 +188,8 @@ questions:
       Gi1/0/10            Desg FWD 4         128.10   P2p Edge
     choices:
       - {id: A, text: "Backup port: it connects to a shared segment", explanation: "Incorrect. A backup port would be 'Back'."}
-      - {id: B, text: "Designated port that is still learning", explanation: "Incorrect. It shows Altn, BLK."}
-      - {id: C, text: "Alternate port: it offers a backup path to the root, but Gi1/0/1 is the better root port", explanation: "Correct. Altn BLK means alternate and discarding."}
+      - {id: B, text: "Designated port that is still in the learning state after a recent topology change", explanation: "Incorrect. It shows Altn, BLK."}
+      - {id: C, text: "Alternate: a backup path to the root, while Gi1/0/1 is the better root port", explanation: "Correct. Altn BLK means alternate and discarding."}
       - {id: D, text: "Disabled port", explanation: "Incorrect. It is enabled and participating."}
     answer: [C]
     explanation: If the root port fails, the alternate port moves to forwarding very quickly in Rapid PVST+.
@@ -311,7 +311,7 @@ questions:
     choices:
       - {id: A, text: "Neither; SW2 becomes root", explanation: "Incorrect. SW1 is root."}
       - {id: B, text: "Gi1/0/2, because it connects to SW1's lower port ID (128.1)", explanation: "Correct. Cost and sender BID tie; the sender port ID decides."}
-      - {id: C, text: "Gi1/0/1, because its own port number is lower", explanation: "Incorrect. The local port number is not the tie-breaker; the sender's port ID is."}
+      - {id: C, text: "Gi1/0/1, because its own port ID (128.1) is lower than that of Gi1/0/2", explanation: "Incorrect. The local port number is not the tie-breaker; the sender's port ID is."}
       - {id: D, text: "Both, because the links are parallel", explanation: "Incorrect. Only one root port per VLAN; use EtherChannel to use both."}
     answer: [B]
     explanation: This classic case shows why the neighbour's port ID matters. Bundling the links into an EtherChannel avoids blocking one of them.

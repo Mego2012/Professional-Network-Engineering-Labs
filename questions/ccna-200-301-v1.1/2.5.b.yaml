@@ -112,9 +112,9 @@ questions:
     question: In Rapid PVST+, a switch's root port fails. It has an alternate port with a valid path to the root. What happens?
     choices:
       - {id: A, text: "The switch becomes root for the VLAN", explanation: "Incorrect. It still receives BPDUs from the root via the alternate path."}
-      - {id: B, text: "The switch waits 50 seconds before using the alternate port", explanation: "Incorrect. That is classic 802.1D behaviour (max age + 2 x forward delay)."}
+      - {id: B, text: "The switch waits 50 seconds (max age plus forward delays) before using the alternate port", explanation: "Incorrect. That is classic 802.1D behaviour (max age + 2 x forward delay)."}
       - {id: C, text: "All ports go to discarding until a new root is elected", explanation: "Incorrect. Only affected ports change."}
-      - {id: D, text: "The alternate port immediately becomes the new root port and transitions to forwarding", explanation: "Correct. RSTP does not need to wait for max age or forward delay timers."}
+      - {id: D, text: "The alternate port immediately becomes the new root port and starts forwarding", explanation: "Correct. RSTP does not need to wait for max age or forward delay timers."}
     answer: [D]
     explanation: Fast failover to the alternate port is a key RSTP improvement.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -175,9 +175,9 @@ questions:
       Gi1/0/2             Altn BLK 4         128.2    P2p
       Gi1/0/3             Desg FWD 4         128.3    P2p
     choices:
-      - {id: A, text: "Gi1/0/1 offers the best path to the root and is the root port; Gi1/0/2 offers a worse path and is alternate; Gi1/0/3 is designated for its segment", explanation: "Correct. The Cost column is the port cost; the roles come from comparing total root path cost and the tie-breakers."}
+      - {id: A, text: "Gi1/0/1 has the best path to the root (root port), Gi1/0/2 a worse one (alternate); Gi1/0/3 is designated", explanation: "Correct. The Cost column is the port cost; the roles come from comparing total root path cost and the tie-breakers."}
       - {id: B, text: "SW4 is the root bridge", explanation: "Incorrect. SW4 has a root port, so it is not root."}
-      - {id: C, text: "Gi1/0/2 should be root because its port number is higher", explanation: "Incorrect. Higher numbers are not preferred."}
+      - {id: C, text: "Gi1/0/2 should be the root port because its higher port number wins the tie-breaker, and Gi1/0/1 alternate", explanation: "Incorrect. A higher port number is not preferred; lower values win tie-breakers."}
       - {id: D, text: "Gi1/0/3 is blocking because its cost is 4", explanation: "Incorrect. It is designated and forwarding."}
     answer: [A]
     explanation: "Read Role and Sts together: Root FWD, Altn BLK, Desg FWD."
@@ -215,7 +215,7 @@ questions:
     type: single
     question: In Rapid PVST+, which event triggers a topology change notification?
     choices:
-      - {id: A, text: "Any port going up, including PortFast ports", explanation: "Incorrect. Edge ports are excluded."}
+      - {id: A, text: "Any port going up, including PortFast (edge) access ports", explanation: "Incorrect. Edge ports are excluded."}
       - {id: B, text: "A non-edge port transitioning to the forwarding state", explanation: "Correct. Edge (PortFast) ports going up or down do not trigger TCs."}
       - {id: C, text: "A change in the MAC address table", explanation: "Incorrect. MAC learning does not trigger TCs."}
       - {id: D, text: "A port moving to discarding", explanation: "Incorrect. Moving to discarding alone does not generate a TC in RSTP."}
@@ -258,8 +258,8 @@ questions:
     type: troubleshooting
     question: A user reports that after reconnecting a PC, it takes about 30 seconds before the PC can get a DHCP address. The access port runs Rapid PVST+ and has no PortFast. Why?
     choices:
-      - {id: A, text: "Without PortFast the port is not an edge port; with no RSTP peer to handshake with, it goes through discarding and learning using the forward delay timer (2 x 15 seconds)", explanation: "Correct. Proposal/agreement needs an RSTP switch on the other side."}
-      - {id: B, text: "The PC is on a trunk port", explanation: "Incorrect. The port is an access port."}
+      - {id: A, text: "Without PortFast it is not an edge port and has no RSTP peer, so it waits 2 x 15 s of forward delay", explanation: "Correct. Proposal/agreement needs an RSTP switch on the other side, so the port goes through discarding and learning on the forward delay timer."}
+      - {id: B, text: "The PC is connected to a trunk port, which must finish DTP negotiation before it forwards any frames", explanation: "Incorrect. The port is an access port."}
       - {id: C, text: "The DHCP server is slow", explanation: "Incorrect. The delay matches STP timers."}
       - {id: D, text: "RSTP always takes 50 seconds to converge", explanation: "Incorrect. RSTP converges quickly where it can handshake."}
     answer: [A]
@@ -274,8 +274,8 @@ questions:
     choices:
       - {id: A, text: "Backup ports replace the root port", explanation: "Incorrect. Alternate ports replace the root port."}
       - {id: B, text: "Alternate ports exist only on the root bridge", explanation: "Incorrect. The root bridge has only designated ports."}
-      - {id: C, text: "Alternate ports receive superior BPDUs from another switch; backup ports receive them from the same switch on a shared segment", explanation: "Correct. Both discard and provide redundancy."}
-      - {id: D, text: "Alternate ports forward; backup ports discard", explanation: "Incorrect. Both discard."}
+      - {id: C, text: "Alternate: superior BPDUs from another switch. Backup: from the same switch on a shared segment", explanation: "Correct. Both discard and provide redundancy."}
+      - {id: D, text: "Alternate ports forward traffic as a load-sharing path, while backup ports discard until a failure", explanation: "Incorrect. Both discard."}
     answer: [C]
     explanation: In point-to-point switched networks you will mainly see root, designated and alternate roles.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
