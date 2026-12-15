@@ -804,3 +804,156 @@ flowchart LR
 - [لاب 09-03: استكشاف أعطال التحويل في المسارات الثابتة](../../../ccna/09-static-routing/labs/ccna-lab-09-03-static-failover-troubleshooting/README.md) — المستوى المتقدم.
 - [لاب ENCOR 20-01: التحويل بـ IP SLA وNetFlow والقياس](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [لاب ENARSI 09-01: خدمات البنية التحتية والأمان](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم.
+
+<a id="legacy-boot-password-recovery"></a>
+### L3.7 — إقلاع الراوتر وROMMON وسجل الإعداد واستعادة كلمة المرور وإدارة صور IOS (Boot process, configuration register, password recovery and IOS image management)
+
+#### الشرح
+
+> **من المنهج السابق:** كانت «صيانة الأجهزة» بنداً صريحاً في ICND1 100-105 وCCNA 200-125: ترقية IOS واستعادته (SCP وFTP وTFTP والتحقق بـ MD5)، واستعادة كلمة المرور وسجل الإعداد، وإدارة نظام الملفات، وتفضيلات الإقلاع. في 200-301 v1.1 بقيت قدرات TFTP وFTP في الموضوع 4.9 دون إجراءات الإقلاع والاستعادة؛ لكنها من أكثر أسئلة المقابلات العملية شيوعاً.
+
+**ذواكر الراوتر الأربع:**
+
+- **ROM:** فيها برنامج الفحص الذاتي **POST** وبرنامج الإقلاع **Bootstrap** ونظام الطوارئ **ROMMON**.
+- **Flash:** ذاكرة دائمة فيها **صورة نظام IOS** وملفات أخرى.
+- **NVRAM:** ذاكرة دائمة صغيرة فيها **ملف الإعداد المحفوظ (startup-config)** وقيمة **سجل الإعداد** في المنصات الكلاسيكية.
+- **RAM:** ذاكرة مؤقتة فيها IOS أثناء التشغيل و**الإعداد الجاري (running-config)** وجداول التوجيه وARP والمخازن.
+
+**تسلسل الإقلاع:**
+
+1. **POST** يفحص العتاد.
+2. **Bootstrap** يقرأ **سجل الإعداد (Configuration register)** ليعرف من أين يُقلع.
+3. **البحث عن IOS:** إذا كان **حقل الإقلاع (Boot field)**، وهو آخر رقم ست عشري في السجل، يساوي 0 دخل الراوتر ROMMON. وإذا كان من 2 إلى F، قرأ أوامر `boot system` من ملف الإعداد المحفوظ بالترتيب، فإذا لم توجد حمّل **أول صورة صالحة في Flash**، فإذا فشل حاول الإقلاع من الشبكة عبر TFTP، وأخيراً يدخل ROMMON.
+4. **فك ضغط IOS في RAM** وتشغيله.
+5. **تحميل الإعداد:** يقرأ IOS ملف startup-config من NVRAM إلى RAM ليصبح running-config، **إلا إذا كان البت 6 (القيمة `0x0040`) في السجل مفعلاً** فيتجاهله. وإذا لم يجد إعداداً عرض **حوار الإعداد الأولي (Setup dialog)**.
+
+**قيم سجل الإعداد الشائعة:**
+
+| القيمة | حقل الإقلاع | تجاهل NVRAM؟ | الاستخدام |
+|---|---|---|---|
+| `0x2102` | 2 (عادي) | لا | القيمة الافتراضية للتشغيل العادي |
+| `0x2142` | 2 (عادي) | نعم (البت 6) | استعادة كلمة المرور |
+| `0x2100` | 0 | — | الإقلاع إلى ROMMON |
+
+وفي `0x2102` نفسها البت 8 (`0x0100`) يعطل مفعول مفتاح Break بعد اكتمال الإقلاع، والبت 13 (`0x2000`) يجعل الراوتر يعود إلى البرنامج الافتراضي إذا فشل الإقلاع من الشبكة. وسرعة وحدة التحكم مع هذه القيم 9600 bps.
+
+**استعادة كلمة المرور (Password recovery):** الفكرة أن تجعل الراوتر يُقلع **متجاهلاً** الإعداد المحفوظ دون حذفه، فتدخل بلا كلمة مرور، ثم تنسخ الإعداد إلى الذاكرة يدوياً وتغير كلمة المرور. ولأن الإجراء يحتاج إلى الوصول الفعلي إلى منفذ وحدة التحكم وإعادة تشغيل الجهاز، فإن **الأمن الفيزيائي** هو الحماية الحقيقية. ويمكن تعطيل الإجراء بالأمر `no service password-recovery`، فيصبح الخيار الوحيد عند الضغط على Break هو مسح الإعداد بالكامل.
+
+وفي سويتشات Catalyst الكلاسيكية الفكرة نفسها بطريقة مختلفة: يُضغط زر **Mode** أثناء التشغيل للوصول إلى موجّه `switch:`، ثم `flash_init` ثم إعادة تسمية `config.text` حتى لا يُقرأ، ثم الإقلاع.
+
+**إدارة صور IOS:** اسم الصورة يحمل معلومات، مثلاً `c2900-universalk9-mz.SPA.157-3.M8.bin`: المنصة `c2900`، ومجموعة الميزات `universalk9` (والحرفان `k9` يعنيان دعم التشفير القوي)، و`mz` تعني أنها مضغوطة وتعمل من RAM، و`SPA` تعني أنها موقعة رقمياً، ثم الإصدار 15.7(3)M8. خطوات الترقية: التحقق من المساحة بـ `show flash:`، ثم النسخ بـ `copy tftp: flash:` (أو SCP أو FTP)، ثم التحقق من السلامة بـ `verify /md5`، ثم ضبط `boot system flash:<file>`، ثم الحفظ وإعادة التشغيل. وفي منصات IOS XE الحديثة (مثل ISR 4000 وCatalyst 9000) يوجد إضافة إلى ذلك **وضع التثبيت (Install mode)** الذي يُقلع من ملف `packages.conf` بدل ملف `.bin` واحد.
+
+**النسخ الاحتياطي والاستعادة:** `copy running-config tftp:` أو إلى Flash. تذكّر أن النسخ **إلى** running-config **يدمج** الأوامر مع الإعداد الحالي ولا يستبدله؛ للاستبدال الكامل يُستخدم `configure replace`.
+
+#### مثال عملي
+
+استعادة كلمة مرور راوتر ISR (المسار الكامل):
+
+```text
+! 1) أعد تشغيل الراوتر واضغط Break من برنامج الطرفية خلال أول 60 ثانية
+rommon 1 > confreg 0x2142
+rommon 2 > reset
+
+! 2) يُقلع دون إعداد؛ أجب no على حوار الإعداد
+Would you like to enter the initial configuration dialog? [yes/no]: no
+Router> enable
+Router# copy startup-config running-config
+Destination filename [running-config]?
+R1# configure terminal
+R1(config)# enable secret CHANGE_ME_LAB_ONLY
+R1(config)# interface GigabitEthernet0/0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# config-register 0x2102
+R1(config)# end
+R1# copy running-config startup-config
+R1# show version | include register
+Configuration register is 0x2142 (will be 0x2102 at next reload)
+```
+
+لاحظ أن الموجّه تغير من `Router` إلى `R1` بعد النسخ، لأن اسم المضيف جاء من الإعداد المحفوظ. وإعادة `0x2102` **قبل** الحفظ وإعادة التشغيل هي الخطوة الأكثر نسياناً.
+
+ترقية صورة IOS (مخرجات تمثيلية مختصرة):
+
+```text
+R1# show flash: | include bin|free
+2  106938648 Mar 3 2026 08:11:20 +00:00 c2900-universalk9-mz.SPA.157-3.M8.bin
+146112512 bytes available (110592000 bytes used)
+R1# copy tftp://192.168.10.50/c2900-universalk9-mz.SPA.157-3.M9.bin flash:
+R1# verify /md5 flash:c2900-universalk9-mz.SPA.157-3.M9.bin
+R1# configure terminal
+R1(config)# no boot system
+R1(config)# boot system flash:c2900-universalk9-mz.SPA.157-3.M9.bin
+R1(config)# boot system flash:c2900-universalk9-mz.SPA.157-3.M8.bin
+R1(config)# end
+R1# copy running-config startup-config
+R1# reload
+```
+
+نضع الصورة الجديدة أولاً والقديمة احتياطاً ثانياً، فإذا فشلت الجديدة حاول الراوتر القديمة قبل الوصول إلى ROMMON. ونقارن ناتج `verify /md5` بالبصمة المنشورة مع الصورة.
+
+```mermaid
+flowchart TD
+    A["POST"] --> B["Bootstrap يقرأ سجل الإعداد"]
+    B -->|"حقل الإقلاع 0"| R["ROMMON"]
+    B -->|"حقل الإقلاع 2-F"| C{"أوامر boot system؟"}
+    C -->|"نعم"| D["تحميل الصورة المحددة"]
+    C -->|"لا"| E["أول صورة صالحة في Flash"]
+    D --> F{"البت 6 مفعّل؟"}
+    E --> F
+    F -->|"نعم 0x2142"| G["تجاهل startup-config"]
+    F -->|"لا 0x2102"| H["تحميل startup-config"]
+```
+
+#### الأخطاء الشائعة
+
+- **نسيان إعادة السجل إلى `0x2102`**؛ في كل إعادة تشغيل لاحقة يُقلع الراوتر بلا إعداد ويبدو كأنه فقد كل شيء.
+- **نسخ running-config إلى startup-config قبل** `copy startup-config running-config`، فيُمحى الإعداد المحفوظ بإعداد فارغ.
+- **ترك الواجهات معطلة** بعد الاستعادة دون فحصها بـ `show ip interface brief`.
+- **الظن أن النسخ إلى running-config يستبدل الإعداد**؛ هو دمج فقط.
+- **حذف الصورة القديمة قبل التحقق من الجديدة**، أو نسخ صورة دون `verify /md5`.
+- **أمر `boot system` باسم ملف فيه خطأ إملائي**؛ يتجاوزه الراوتر وقد ينتهي في ROMMON.
+
+#### استكشاف الأعطال
+
+1. الراوتر يعرض `rommon 1 >` عند كل إقلاع: افحص السجل بالأمر `confreg` دون معامل؛ إذا كان حقل الإقلاع 0 فغيّره إلى `0x2102`. وإذا لم توجد صورة صالحة، فاستخدم `dir flash:` ثم `boot flash:<file>`، أو أدوات النقل من ROMMON مثل `tftpdnld` في المنصات التي تدعمها.
+2. الراوتر يُقلع دائماً إلى حوار الإعداد: `show version | include register`؛ القيمة `0x2142` هي السبب غالباً. وإذا كانت `0x2102` فتحقق بـ `show startup-config` من وجود الإعداد أصلاً.
+3. `show version`: اسم الصورة الفعلية، وسبب آخر إعادة تشغيل، وقيمة السجل الحالية والقادمة.
+4. `show boot` أو `show running-config | include boot` لرؤية ترتيب أوامر الإقلاع.
+5. عند فشل النسخ عبر TFTP: الاتصال بالخادم، والمساحة الحرة في Flash، واسم الملف الدقيق.
+
+#### نقاط مهمة للامتحان
+
+نقاط شائعة في المقابلات وفي العمل اليومي، وليست من أهداف 200-301 الحالية:
+
+- ترتيب الإقلاع: POST ثم Bootstrap ثم البحث عن IOS ثم تحميل الإعداد.
+- `0x2102` عادي، و`0x2142` يتجاهل NVRAM (للاستعادة)، و`0x2100` يُقلع إلى ROMMON.
+- الاستعادة: Break خلال 60 ثانية، `confreg 0x2142`، `reset`، ثم `copy startup-config running-config`، وتغيير كلمة المرور، و`config-register 0x2102`، والحفظ.
+- النسخ إلى running-config دمج؛ و`configure replace` للاستبدال.
+- الترقية: `show flash:` ثم `copy tftp: flash:` ثم `verify /md5` ثم `boot system`.
+- `no service password-recovery` يمنع الاستعادة دون مسح الإعداد.
+
+#### أسئلة مراجعة
+
+1. ما الفرق بين القيمتين `0x2102` و`0x2142`؟
+   <details><summary>الإجابة</summary>كلتاهما تقلع IOS بطريقة عادية، لكن `0x2142` تفعّل البت 6 (`0x0040`) فيتجاهل الراوتر startup-config في NVRAM.</details>
+2. أكملت الاستعادة ونسيت أمر `config-register 0x2102`. ماذا يحدث بعد أسبوع عند انقطاع الكهرباء؟
+   <details><summary>الإجابة</summary>يُقلع الراوتر متجاهلاً الإعداد المحفوظ ويعرض حوار الإعداد، فتنقطع خدماته رغم أن الإعداد لا يزال في NVRAM.</details>
+3. لماذا نكتب `copy startup-config running-config` لا العكس أثناء الاستعادة؟
+   <details><summary>الإجابة</summary>لأن الإعداد الحقيقي محفوظ في NVRAM والإعداد الجاري فارغ؛ النسخ بالعكس يكتب الإعداد الفارغ فوق المحفوظ ويضيعه.</details>
+4. ماذا يفعل الراوتر إذا لم يجد أي أمر `boot system` وحقل الإقلاع 2؟
+   <details><summary>الإجابة</summary>يحمّل أول صورة IOS صالحة في Flash، فإن لم يجد حاول الإقلاع من الشبكة، ثم يدخل ROMMON.</details>
+5. لماذا نضيف أمرين `boot system` عند الترقية، الجديد ثم القديم؟
+   <details><summary>الإجابة</summary>حتى إذا فشل تحميل الصورة الجديدة يحاول الراوتر القديمة تلقائياً بدل الانتهاء في ROMMON.</details>
+6. ماذا يعني الحرفان `k9` في اسم صورة IOS؟
+   <details><summary>الإجابة</summary>أن الصورة تدعم التشفير القوي، مثل SSH وIPsec.</details>
+
+#### اللابات وبنك الأسئلة
+
+لا يوجد بنك أسئلة لهذا الموضوع القديم. اللابات المرتبطة في المستودع، والأقسام الحالية القريبة:
+
+- [لاب 20-03: أعطال الإقلاع والاستعادة وسجل الإعداد](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-03-boot-and-recovery-faults/README.md) — المستوى المتقدم.
+- [لاب 20-02: النسخ الاحتياطي والاستعادة والتراجع](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-02-config-backup-restore-rollback/README.md) — المستوى المتوسط.
+- [لاب 15-02: أرشيف الإعداد ودورة حياة صورة IOS](../../../ccna/15-device-management/labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) — المستوى المتوسط.
+- [القسم 4.9: TFTP وFTP](04-ip-services.md#topic-4.9) و[القسم 5.3: كلمات المرور المحلية](05-security-fundamentals.md#topic-5.3) في هذا الكتاب.
+- [وحدة CCNA 20: أساسيات الراوتر](../../../ccna/20-router-fundamentals/README.md).
