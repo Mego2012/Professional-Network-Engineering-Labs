@@ -63,7 +63,8 @@ Status words: **Done** · **In progress** · **Not started**.
 
 | Date | Commit | What changed |
 |---|---|---|
-| 2026-12-15 | (this commit) | CCNA modules 18 FHRP, 19 QoS (official 3.5, 4.7: all 97 CCNA v1.1 topics now have theory), 20 router fundamentals, 21 RIP, 22 IS-IS; CCNA v1.1 at 40.2% |
+| 2026-12-15 | (this commit) | Evidence-based objective mapping audit of 66 CCNA labs (79 mappings, [log](gap-analysis/ccna-objective-mapping-audit.md)); CCNA v1.1 at 55.7%, 43 topics need new labs |
+| 2026-12-15 | `fbf54dd` | CCNA modules 18 FHRP, 19 QoS (official 3.5, 4.7: all 97 CCNA v1.1 topics now have theory), 20 router fundamentals, 21 RIP, 22 IS-IS; CCNA v1.1 at 40.2% |
 | 2026-12-15 | `8b7fc92` | CCNA v1.1 question banks complete; answer-length cue rule added and all 88 flagged topics fixed (622 questions edited, 0 answer keys changed) |
 | 2026-12-10 | `bb9810e` | All Windows Server modules meet the strict 3-lab rule (wave 2 complete) |
 | 2026-12-10 | `ec2e487` | Windows security and troubleshooting modules meet the strict 3-lab rule |
