@@ -50,9 +50,9 @@ questions:
     question: "On a Cisco router using CEF, how do the control plane and data plane interact?"
     choices:
       - {id: A, text: "The data plane runs OSPF for each packet", explanation: "Incorrect. Routing protocols run independently of individual packets."}
-      - {id: B, text: "The FIB is built by SNMP", explanation: "Incorrect. The FIB is derived from the RIB."}
+      - {id: B, text: "The FIB is built by SNMP polling of the routing table, which the data plane then queries per packet", explanation: "Incorrect. The FIB is derived from the RIB by CEF, not by SNMP."}
       - {id: C, text: "The management plane forwards packets when CEF is enabled", explanation: "Incorrect. Management is for administration."}
-      - {id: D, text: "The control plane builds the RIB (routing table); from it the FIB and adjacency table are built, which the data plane uses to forward packets", explanation: "Correct. Forwarding does not consult the routing protocols per packet."}
+      - {id: D, text: "The control plane builds the RIB; the FIB and adjacency table built from it drive forwarding", explanation: "Correct. The data plane forwards using the FIB and adjacency table, without consulting the routing protocols per packet."}
     answer: [D]
     explanation: "Separating table building (control) from table lookup (data) allows fast hardware forwarding while protocols run in software."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -103,10 +103,10 @@ questions:
     type: single
     question: "In a controller-based fabric, what is the underlay?"
     choices:
-      - {id: A, text: "The physical network and routing that provide IP connectivity between fabric nodes", explanation: "Correct. For example IS-IS between switches in SD-Access."}
+      - {id: A, text: "The physical network and routing that connect the fabric nodes over IP", explanation: "Correct. For example IS-IS between switches in SD-Access."}
       - {id: B, text: "The controller's GUI", explanation: "Incorrect. Not the underlay."}
       - {id: C, text: "The wireless clients", explanation: "Incorrect. Endpoints are not the underlay."}
-      - {id: D, text: "The virtual tunnels that carry user traffic", explanation: "Incorrect. That is the overlay."}
+      - {id: D, text: "The virtual tunnels, such as VXLAN, that carry user traffic between edge nodes", explanation: "Incorrect. That is the overlay."}
     answer: [A]
     explanation: "The underlay must be stable and simple; the overlay builds virtual networks on top of it."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
@@ -117,10 +117,10 @@ questions:
     type: single
     question: "Which statement best describes an overlay network?"
     choices:
-      - {id: A, text: "The management VLAN only", explanation: "Incorrect. Not the definition."}
-      - {id: B, text: "The physical cabling between devices", explanation: "Incorrect. That is part of the underlay."}
+      - {id: A, text: "The dedicated management VLAN used to reach every device's control plane", explanation: "Incorrect. Not the definition of an overlay."}
+      - {id: B, text: "The physical cabling and routed links that connect the devices", explanation: "Incorrect. That is the underlay."}
       - {id: C, text: "A second power supply", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "A logical network built on top of the underlay using tunnels, such as VXLAN, to carry endpoint traffic", explanation: "Correct. Decouples logical topology from physical topology."}
+      - {id: D, text: "A logical network built over the underlay with tunnels such as VXLAN", explanation: "Correct. It carries endpoint traffic and decouples logical topology from physical topology."}
     answer: [D]
     explanation: "Overlays allow segmentation and mobility independent of physical location. VXLAN (RFC 7348) is common in data center and campus fabrics."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
@@ -145,8 +145,8 @@ questions:
     type: single
     question: "What is a network fabric in the context of controller-based architectures?"
     choices:
-      - {id: A, text: "The combination of underlay and overlay operating as one managed system, with consistent policy across all participating devices", explanation: "Correct. The fabric is managed as a whole."}
-      - {id: B, text: "A single standalone router", explanation: "Incorrect. A fabric involves many devices."}
+      - {id: A, text: "Underlay and overlay operating as one managed system with consistent policy", explanation: "Correct. The fabric is managed as a whole, with consistent policy across all participating devices."}
+      - {id: B, text: "A single standalone chassis whose line cards share an internal switching backplane", explanation: "Incorrect. That is an internal backplane; a fabric in this context involves many devices."}
       - {id: C, text: "A type of copper cable", explanation: "Incorrect. Not the definition."}
       - {id: D, text: "The data center cooling system", explanation: "Incorrect. Unrelated."}
     answer: [A]
@@ -159,10 +159,10 @@ questions:
     type: scenario
     question: "An attacker floods a router with ICMP echo requests addressed to the router's own interface IP. Transit traffic is forwarded in hardware, but OSPF adjacencies start flapping. What explains this?"
     choices:
-      - {id: A, text: "The data plane ran out of TCAM", explanation: "Incorrect. The symptom points to CPU load from punted traffic."}
+      - {id: A, text: "The data plane ran out of TCAM entries for the ICMP flows, so the OSPF routes were removed", explanation: "Incorrect. The symptom points to CPU load from punted traffic, not TCAM exhaustion."}
       - {id: B, text: "ICMP disables OSPF by design", explanation: "Incorrect. It does not."}
       - {id: C, text: "The management plane forwarded the ICMP packets", explanation: "Incorrect. The issue is CPU-bound processing."}
-      - {id: D, text: "Packets destined to the router are punted to the CPU, overloading the control plane that also processes OSPF", explanation: "Correct. Transit forwarding is unaffected, but control traffic suffers."}
+      - {id: D, text: "Packets for the router are punted to the CPU, overloading the control plane that runs OSPF", explanation: "Correct. Transit forwarding is unaffected, but control traffic suffers."}
     answer: [D]
     explanation: "Mitigate with CoPP, infrastructure ACLs and rate limiting so that control plane protocols are protected."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -229,8 +229,8 @@ questions:
     type: single
     question: "Why is the separation of control and data planes useful for scalability in SDN controllers?"
     choices:
-      - {id: A, text: "Control logic can be centralized and upgraded independently of the forwarding hardware, while forwarding stays distributed and fast", explanation: "Correct. Each plane scales differently."}
-      - {id: B, text: "It makes all traffic pass through the controller", explanation: "Incorrect. Not scalable or typical."}
+      - {id: A, text: "Control logic can be centralized and upgraded separately, while forwarding stays distributed", explanation: "Correct. Each plane scales differently, and forwarding stays fast in the devices."}
+      - {id: B, text: "It makes all traffic pass through the controller, which then has a complete view of every flow", explanation: "Incorrect. Not scalable or typical; data traffic stays on the devices."}
       - {id: C, text: "It removes the need for forwarding hardware", explanation: "Incorrect. Hardware is still needed."}
       - {id: D, text: "It requires each switch to be configured manually", explanation: "Incorrect. The opposite."}
     answer: [A]

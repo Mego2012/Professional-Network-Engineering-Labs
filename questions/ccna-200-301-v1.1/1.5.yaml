@@ -63,8 +63,8 @@ questions:
     type: scenario
     question: "A VoIP call experiences occasional packet loss. Why is UDP still preferred over TCP for the voice media?"
     choices:
-      - {id: A, text: "Retransmitted voice packets would arrive too late to be useful, and TCP's retransmission and congestion behaviour would add delay and jitter", explanation: "Correct. Real-time media tolerates small loss better than added delay."}
-      - {id: B, text: "UDP guarantees delivery of voice packets", explanation: "Incorrect. UDP provides no delivery guarantee."}
+      - {id: A, text: "Late retransmitted voice is useless, and TCP's retransmission and congestion control add delay and jitter", explanation: "Correct. Real-time audio cannot wait for retransmissions; occasional loss is better handled by the codec than by TCP's delays."}
+      - {id: B, text: "UDP guarantees delivery of voice packets, because its checksum lets the receiver request retransmission of lost ones", explanation: "Incorrect. UDP's checksum only detects corruption; UDP has no acknowledgements or retransmission."}
       - {id: C, text: "TCP cannot carry audio data", explanation: "Incorrect. TCP can carry any data, but it is poorly suited to real-time media."}
       - {id: D, text: "UDP encrypts voice traffic", explanation: "Incorrect. Encryption is provided by protocols such as SRTP, not UDP."}
     answer: [A]
@@ -91,10 +91,10 @@ questions:
     type: single
     question: "What is the purpose of the TCP window size field?"
     choices:
-      - {id: A, text: "Flow control: it tells the sender how many bytes the receiver can accept before an acknowledgement", explanation: "Correct. The receive window limits unacknowledged data in flight."}
+      - {id: A, text: "Flow control: how many bytes the receiver can accept before the sender must wait for an ACK", explanation: "Correct. The receiver advertises its window so the sender does not overrun its buffer."}
       - {id: B, text: "It identifies the application", explanation: "Incorrect. Ports identify applications."}
       - {id: C, text: "It carries the IP TTL", explanation: "Incorrect. TTL is in the IP header."}
-      - {id: D, text: "It sets the Ethernet MTU", explanation: "Incorrect. MTU is an interface setting."}
+      - {id: D, text: "It sets the maximum segment size (and so the Ethernet MTU) that each side may send on the connection", explanation: "Incorrect. MSS is a separate TCP option and MTU is a link property; the window controls flow, not segment size."}
     answer: [A]
     explanation: "The receiver advertises its window to prevent being overwhelmed. Senders can have at most that much unacknowledged data outstanding; a larger window allows higher throughput on high-latency paths. UDP has no equivalent."
     references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc7323"]
@@ -179,10 +179,10 @@ questions:
       4  10.1.1.20:62001 -> 198.51.100.53:53 UDP  Len=36
       5  198.51.100.53:53 -> 10.1.1.20:62001 UDP  Len=52
     choices:
-      - {id: A, text: "Packets 1-3 establish a TCP session to an HTTPS server; packets 4-5 are a UDP DNS query and response with no handshake", explanation: "Correct. TCP uses a three-way handshake; the UDP exchange starts immediately."}
-      - {id: B, text: "Packets 4-5 failed because UDP requires a handshake first", explanation: "Incorrect. UDP is connectionless and needs no handshake."}
+      - {id: A, text: "Packets 1-3 set up a TCP session to an HTTPS server; packets 4-5 are a handshake-free UDP DNS exchange", explanation: "Correct. TCP uses a three-way handshake; the UDP exchange starts directly with the DNS query and response."}
+      - {id: B, text: "Packets 4-5 failed, because UDP must complete its own handshake before the DNS server will answer the query", explanation: "Incorrect. UDP is connectionless and needs no handshake, and packet 5 is the server's response."}
       - {id: C, text: "Port 51544 is the server's well-known port", explanation: "Incorrect. 51544 is the client's ephemeral port; 443 is the server port."}
-      - {id: D, text: "Packet 2 indicates the server refused the connection", explanation: "Incorrect. A refusal would be an RST; SYN-ACK accepts the connection."}
+      - {id: D, text: "Packet 2 shows the server refusing the connection, so the host falls back to DNS in packets 4-5", explanation: "Incorrect. A refusal would be an RST; SYN-ACK accepts the connection, and packet 3 completes the handshake."}
     answer: [A]
     explanation: "The capture shows TCP's handshake (relative sequence numbers 0/1) toward port 443, and a UDP request/response to port 53. Clients use ephemeral source ports and servers listen on well-known ports."
     references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc768", "https://www.rfc-editor.org/rfc/rfc1035"]
@@ -207,10 +207,10 @@ questions:
     type: single
     question: "How does a host keep multiple simultaneous TCP sessions to the same web server separate?"
     choices:
-      - {id: A, text: "Each session uses a different client source port, so the combination of addresses, protocol and ports (the socket pair) is unique", explanation: "Correct. The client's ephemeral port distinguishes sessions."}
-      - {id: B, text: "Each session uses a different server IP address", explanation: "Incorrect. Sessions to the same server share its address."}
+      - {id: A, text: "Each session uses a different client source port, so the socket pair (addresses, protocol, ports) is unique", explanation: "Correct. The server port and both IP addresses are the same, so the ephemeral client port distinguishes the sessions."}
+      - {id: B, text: "Each session uses a different server IP address, which the web server assigns from its address pool", explanation: "Incorrect. The server address is the same for all sessions; the client source port differs."}
       - {id: C, text: "TCP uses MAC addresses to separate sessions", explanation: "Incorrect. MAC addresses identify interfaces on the local link, not sessions."}
-      - {id: D, text: "Only one TCP session is allowed per pair of hosts", explanation: "Incorrect. Many concurrent sessions are normal."}
+      - {id: D, text: "Only one TCP session is allowed per pair of hosts, so the browser multiplexes all requests over one connection", explanation: "Incorrect. Hosts routinely open many parallel TCP sessions to the same server, each with its own source port."}
     answer: [A]
     explanation: "A TCP connection is identified by source IP, source port, destination IP and destination port. Clients choose different ephemeral source ports (commonly from 49152 - 65535) for each session."
     references: ["https://www.rfc-editor.org/rfc/rfc6335", "https://www.rfc-editor.org/rfc/rfc9293"]
@@ -261,9 +261,9 @@ questions:
     type: troubleshooting
     question: "An extended ACL on a router permits 'tcp any host 10.9.9.53 eq domain'. Users' DNS lookups to 10.9.9.53 through this router time out, but zone transfers from a secondary server succeed. What is wrong?"
     choices:
-      - {id: A, text: "Normal DNS queries use UDP 53, which the ACL does not permit; add a 'permit udp ... eq domain' entry", explanation: "Correct. The ACL allows only TCP 53, used by zone transfers."}
-      - {id: B, text: "The DNS server must listen on TCP 80", explanation: "Incorrect. DNS does not use port 80."}
-      - {id: C, text: "The ACL must permit ICMP for DNS to work", explanation: "Incorrect. ICMP is not required for DNS resolution."}
+      - {id: A, text: "Ordinary DNS queries use UDP 53, which the ACL does not permit; add 'permit udp ... eq domain'", explanation: "Correct. The ACL permits only TCP 53, which zone transfers use; standard queries use UDP 53 and are denied by the implicit deny."}
+      - {id: B, text: "The DNS server must also listen on TCP 80, because resolvers fall back to HTTP when TCP 53 fails", explanation: "Incorrect. Classic DNS uses port 53; resolvers do not fall back to HTTP on port 80."}
+      - {id: C, text: "The ACL must also permit ICMP echo, because resolvers ping the DNS server before sending each query", explanation: "Incorrect. DNS clients do not ping servers before querying; ICMP is not required for DNS."}
       - {id: D, text: "Zone transfers block user queries", explanation: "Incorrect. Both can run concurrently."}
     answer: [A]
     explanation: "ACLs must match the correct transport. DNS clients send queries over UDP 53 (falling back to TCP only for large/truncated responses), while zone transfers use TCP 53. Permitting both is standard for DNS servers."

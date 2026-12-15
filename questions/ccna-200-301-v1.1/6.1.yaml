@@ -20,8 +20,8 @@ questions:
     type: single
     question: "Which risk is greater with automation than with manual changes?"
     choices:
-      - {id: A, text: "An error in a script or template can be pushed to many devices very quickly", explanation: "Correct. Mistakes scale too."}
-      - {id: B, text: "Configuration drift between devices", explanation: "Incorrect. Automation reduces drift."}
+      - {id: A, text: "An error in a script or template can reach many devices very quickly", explanation: "Correct. Mistakes scale too."}
+      - {id: B, text: "Configuration drift as engineers make different changes on each device", explanation: "Incorrect. Automation reduces drift by applying the same template everywhere."}
       - {id: C, text: "Typing errors on individual devices", explanation: "Incorrect. Automation reduces these."}
       - {id: D, text: "Slower deployment of changes", explanation: "Incorrect. Automation is faster."}
     answer: [A]
@@ -49,10 +49,10 @@ questions:
     type: single
     question: "What is configuration drift?"
     choices:
-      - {id: A, text: "Devices gradually diverging from the intended standard configuration due to ad hoc manual changes", explanation: "Correct. Automation detects and corrects drift."}
-      - {id: B, text: "The movement of wireless clients between APs", explanation: "Incorrect. That is roaming."}
-      - {id: C, text: "Clock differences between devices", explanation: "Incorrect. That is a time synchronization problem."}
-      - {id: D, text: "A routing loop caused by misconfigured OSPF", explanation: "Incorrect. Not drift."}
+      - {id: A, text: "Devices diverging from the intended standard configuration through ad hoc changes", explanation: "Correct. Ad hoc manual changes cause drift; automation detects and corrects it."}
+      - {id: B, text: "The movement of wireless clients between APs as signal strength changes", explanation: "Incorrect. That is roaming."}
+      - {id: C, text: "Clock offsets that slowly grow between devices that are not synchronized with NTP", explanation: "Incorrect. That is a time synchronization problem, not configuration drift."}
+      - {id: D, text: "A routing loop that develops slowly as misconfigured OSPF costs propagate", explanation: "Incorrect. A routing loop is a forwarding problem, not drift from a standard configuration."}
     answer: [A]
     explanation: "Automation tools can compare running configurations against the desired state (source of truth) and remediate differences."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9315"]
@@ -64,9 +64,9 @@ questions:
     question: "Which statement describes intent-based networking?"
     choices:
       - {id: A, text: "Every device is configured manually according to a printed intent document", explanation: "Incorrect. That is not automated."}
-      - {id: B, text: "Administrators express the desired business outcome, and the system translates it into configuration, applies it and continuously verifies it", explanation: "Correct. Closed-loop automation."}
-      - {id: C, text: "It is a new routing protocol", explanation: "Incorrect. IBN is an operational approach."}
-      - {id: D, text: "Routers choose paths using only static routes", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Admins state the desired outcome; the system turns it into configuration and keeps verifying it", explanation: "Correct. The system translates intent into configuration, applies it and continuously verifies it (closed loop)."}
+      - {id: C, text: "It is a new routing protocol that selects paths from declared business priorities instead of metrics", explanation: "Incorrect. IBN is an operational approach, not a routing protocol."}
+      - {id: D, text: "Routers choose paths only from static routes that operators enter to express their intent", explanation: "Incorrect. IBN does not depend on static routing."}
     answer: [B]
     explanation: "RFC 9315 describes intent as a declarative statement of desired outcomes. Controllers such as Cisco Catalyst Center implement this idea for campus networks."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9315"]
@@ -91,8 +91,8 @@ questions:
     choices:
       - {id: A, text: "Wait until each switch is replaced", explanation: "Incorrect. Not acceptable."}
       - {id: B, text: "Send the commands to switch owners by e-mail", explanation: "Incorrect. No consistency or verification."}
-      - {id: C, text: "Assign engineers to log in to each switch over SSH and type the commands", explanation: "Incorrect. Slow and error-prone."}
-      - {id: D, text: "Use an automation tool or controller with a tested template, roll out in stages, and verify results programmatically", explanation: "Correct. Fast, consistent and verifiable."}
+      - {id: C, text: "Assign engineers to log in to each switch over SSH and type the commands from a checklist", explanation: "Incorrect. Slow and error-prone even with a checklist."}
+      - {id: D, text: "Use an automation tool with a tested template, roll out in stages, and verify the results", explanation: "Correct. Fast, consistent and verifiable; results are checked programmatically."}
     answer: [D]
     explanation: "Staged automated rollout with verification combines speed with risk control. A pilot group catches template errors before they reach all devices."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6241"]
@@ -106,7 +106,7 @@ questions:
       - {id: A, text: "NETCONF", explanation: "Correct. NETCONF (RFC 6241) runs over SSH (port 830)."}
       - {id: B, text: "TFTP", explanation: "Incorrect. A file transfer protocol."}
       - {id: C, text: "Syslog", explanation: "Incorrect. A logging protocol."}
-      - {id: D, text: "SNMPv1", explanation: "Incorrect. Primarily for monitoring, with limited configuration capability."}
+      - {id: D, text: "SNMPv2c", explanation: "Incorrect. Primarily for monitoring, with limited configuration capability and no YANG models."}
     answer: [A]
     explanation: "NETCONF and RESTCONF provide structured, model-driven access to configuration and state, which is easier for software to use than parsing CLI output."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6241"]
@@ -132,9 +132,9 @@ questions:
     type: single
     question: "What role does a 'source of truth' play in network automation?"
     choices:
-      - {id: A, text: "It is a backup power supply", explanation: "Incorrect. Unrelated."}
+      - {id: A, text: "It is the latest backup of each device's running configuration, taken automatically after every change", explanation: "Incorrect. A backup records the actual state, which may include drift; the source of truth holds the intended state."}
       - {id: B, text: "It is the most recent syslog message", explanation: "Incorrect. Unrelated."}
-      - {id: C, text: "It holds the intended state (inventory, addressing, configuration data) from which automation generates and validates configurations", explanation: "Correct. Automation compares reality to it."}
+      - {id: C, text: "It holds the intended state (inventory, addressing, settings) used to build and check configs", explanation: "Correct. Automation generates configurations from it and compares reality to it."}
       - {id: D, text: "It is the device with the lowest IP address", explanation: "Incorrect. Unrelated."}
     answer: [C]
     explanation: "IPAM/DCIM tools, Git repositories or controller databases often act as the source of truth that templates draw from."
@@ -172,9 +172,9 @@ questions:
     type: scenario
     question: "An automation pipeline renders configurations from templates, but last month a wrong template variable disabled an uplink on 40 switches. Which improvement addresses this class of error most directly?"
     choices:
-      - {id: A, text: "Remove all variables from templates", explanation: "Incorrect. Templates then cannot represent site-specific values."}
-      - {id: B, text: "Automated pre-deployment validation (tests and dry runs in a lab or simulation) plus staged rollout with health checks and automatic stop on failure", explanation: "Correct. Catches errors before they spread."}
-      - {id: C, text: "Return to manual CLI changes", explanation: "Incorrect. Gives up the benefits and still allows errors."}
+      - {id: A, text: "Remove all variables from templates so every switch receives an identical configuration", explanation: "Incorrect. Templates then cannot represent site-specific values."}
+      - {id: B, text: "Pre-deployment tests or dry runs, plus a staged rollout that stops on failed health checks", explanation: "Correct. Validation in a lab or simulation and a staged rollout catch errors before they spread."}
+      - {id: C, text: "Return to manual CLI changes for uplink interfaces while keeping templates for other settings", explanation: "Incorrect. Gives up the benefits for uplinks and still allows human errors."}
       - {id: D, text: "Disable logging on switches", explanation: "Incorrect. Removes visibility."}
     answer: [B]
     explanation: "CI/CD-style practices for networks include syntax checks, unit tests on rendered configs, lab validation, canary deployments and post-change verification."
@@ -186,9 +186,9 @@ questions:
     type: single
     question: "Which statement about automation and network monitoring is correct?"
     choices:
-      - {id: A, text: "Automation can only push configuration, never read state", explanation: "Incorrect. APIs read state too."}
+      - {id: A, text: "Automation can only push configuration; reading state still requires manual show commands", explanation: "Incorrect. APIs and telemetry read state too."}
       - {id: B, text: "Monitoring is only possible through the CLI", explanation: "Incorrect. SNMP, telemetry and APIs exist."}
-      - {id: C, text: "Automation can collect state from many devices and compare it automatically against expectations, raising alerts or remediating deviations", explanation: "Correct. Closed-loop operations."}
+      - {id: C, text: "Automation can collect state from many devices and compare it against expected values", explanation: "Correct. Deviations can raise alerts or trigger remediation (closed-loop operations)."}
       - {id: D, text: "Monitoring is unnecessary when automation is used", explanation: "Incorrect. Monitoring is essential for verification."}
     answer: [C]
     explanation: "Automation is not only about pushing configuration; validating operational state (neighbors up, routes present) after changes is equally important."
@@ -215,10 +215,10 @@ questions:
     type: single
     question: "Which skill set has become more important for network engineers as automation grows?"
     choices:
-      - {id: A, text: "Basic programming and data formats (for example Python, JSON, YAML, REST APIs)", explanation: "Correct. Needed to build and use automation."}
+      - {id: A, text: "Basic programming and data formats, such as Python, JSON, YAML and REST APIs", explanation: "Correct. Needed to build and use automation."}
       - {id: B, text: "Hardware soldering", explanation: "Incorrect. Unrelated."}
       - {id: C, text: "Typing speed at the CLI", explanation: "Incorrect. Less relevant."}
-      - {id: D, text: "Memorizing every show command output format", explanation: "Incorrect. Structured data reduces this need."}
+      - {id: D, text: "Memorizing every show command output format so screen-scraping scripts keep working", explanation: "Incorrect. Structured data from APIs reduces this need."}
     answer: [A]
     explanation: "Network engineers increasingly combine networking with software skills such as APIs, data formats, version control and scripting."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
@@ -229,10 +229,10 @@ questions:
     type: single
     question: "Why is idempotency a desirable property of network automation tasks?"
     choices:
-      - {id: A, text: "Tasks run faster the second time", explanation: "Incorrect. Speed is not the definition."}
+      - {id: A, text: "Tasks run faster on later runs because results from earlier runs are cached on the device", explanation: "Incorrect. Speed and caching are not what idempotency means."}
       - {id: B, text: "Tasks never need credentials", explanation: "Incorrect. Unrelated."}
       - {id: C, text: "Tasks are encrypted", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "Running the same task multiple times leads to the same end state without causing extra changes", explanation: "Correct. Safe re-runs and drift correction."}
+      - {id: D, text: "Running the same task repeatedly leads to the same end state without extra changes", explanation: "Correct. Safe re-runs and drift correction."}
     answer: [D]
     explanation: "Idempotent tasks check the current state and only change what differs from the desired state, so they can be scheduled repeatedly to enforce compliance."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9315"]
@@ -243,9 +243,9 @@ questions:
     type: single
     question: "What is zero-touch provisioning (ZTP) in network management?"
     choices:
-      - {id: A, text: "A routing protocol feature that disables manual routes", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "A method to reset devices to factory defaults", explanation: "Incorrect. Not the definition."}
-      - {id: C, text: "A new device boots, obtains an address and automatically downloads its configuration or script without manual console work", explanation: "Correct. Speeds up deployments."}
+      - {id: A, text: "A routing protocol feature that removes manually configured routes from new devices", explanation: "Incorrect. ZTP is a provisioning method, not a routing feature."}
+      - {id: B, text: "A method that resets devices to factory defaults remotely so they can be redeployed elsewhere", explanation: "Incorrect. Not the definition; ZTP configures a new device as it boots."}
+      - {id: C, text: "A new device boots, gets an address and downloads its configuration without console work", explanation: "Correct. It automatically fetches its configuration or script, which speeds up deployments."}
       - {id: D, text: "A wireless security feature", explanation: "Incorrect. Unrelated."}
     answer: [C]
     explanation: "ZTP typically uses DHCP options to point a new device to a server that provides configuration or a script, enabling large-scale deployments."

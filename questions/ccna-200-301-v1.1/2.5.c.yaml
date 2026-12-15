@@ -6,10 +6,10 @@ questions:
     type: single
     question: What does PortFast do on a switch access port?
     choices:
-      - {id: A, text: "It disables spanning tree on the whole switch", explanation: "Incorrect. Only the port's transition behaviour changes."}
+      - {id: A, text: "It disables spanning tree on the whole switch so that all access ports forward immediately", explanation: "Incorrect. Only the port's transition behaviour changes."}
       - {id: B, text: "It increases the port speed", explanation: "Incorrect. Speed is not affected."}
       - {id: C, text: "It bundles the port into an EtherChannel", explanation: "Incorrect. That is channel-group."}
-      - {id: D, text: "It makes the port an edge port that moves directly to forwarding when the link comes up", explanation: "Correct. End hosts get connectivity immediately instead of waiting for STP."}
+      - {id: D, text: "It makes the port an edge port that goes straight to forwarding when the link comes up", explanation: "Correct. End hosts get connectivity immediately instead of waiting for STP."}
     answer: [D]
     explanation: PortFast should be used only on ports connected to end devices such as PCs, printers and servers.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -95,8 +95,8 @@ questions:
     question: An engineer enables PortFast on an uplink between two switches to speed up convergence. What risk does this create?
     choices:
       - {id: A, text: "STP stops sending BPDUs on the switch", explanation: "Incorrect. BPDUs are still sent."}
-      - {id: B, text: "The uplink is err-disabled immediately", explanation: "Incorrect. Only with BPDU guard."}
-      - {id: C, text: "The port can forward before STP verifies the topology, which may cause a temporary bridging loop", explanation: "Correct. PortFast skips the safety of the normal transition."}
+      - {id: B, text: "The uplink is err-disabled as soon as the first BPDU arrives from the neighbouring switch", explanation: "Incorrect. That happens only with BPDU guard."}
+      - {id: C, text: "The port can forward before STP verifies the topology, risking a temporary bridging loop", explanation: "Correct. PortFast skips the safety of the normal transition."}
       - {id: D, text: "The uplink loses its VLANs", explanation: "Incorrect. VLANs are unaffected."}
     answer: [C]
     explanation: Switch-to-switch links in Rapid PVST+ already converge quickly via proposal/agreement; PortFast is not needed there.
@@ -163,7 +163,7 @@ questions:
     type: troubleshooting
     question: "'spanning-tree portfast default' is configured globally, yet Gi1/0/48 (an uplink) shows 'P2p' instead of 'P2p Edge', and Gi1/0/20 (a PC port) shows 'P2p Edge'. Is this correct?"
     choices:
-      - {id: A, text: "No; the global command requires a reload", explanation: "Incorrect. It takes effect immediately."}
+      - {id: A, text: "No; the global command applies only after the switch configuration is saved and reloaded", explanation: "Incorrect. It takes effect immediately."}
       - {id: B, text: "Yes; the global command applies only to access ports, and Gi1/0/48 is a trunk", explanation: "Correct. Trunks are not affected by 'portfast default'."}
       - {id: C, text: "No; all ports should be edge ports", explanation: "Incorrect. Trunks are excluded on purpose."}
       - {id: D, text: "No; Gi1/0/20 should not be edge", explanation: "Incorrect. PC ports should be edge ports."}
@@ -201,7 +201,7 @@ questions:
     choices:
       - {id: A, text: "PortFast is configured, but the port received a BPDU, so it is operating as a non-edge port", explanation: "Correct. PortFast is in the configuration, but the Type column lacks Edge, so the port is operationally not an edge port."}
       - {id: B, text: "PortFast is not configured", explanation: "Incorrect. The running configuration shows spanning-tree portfast."}
-      - {id: C, text: "The port has BPDU filter enabled", explanation: "Incorrect. Not indicated."}
+      - {id: C, text: "The port has BPDU filter enabled, which removed its edge status so it runs as a non-edge port", explanation: "Incorrect. BPDU filter is not indicated in the exhibit."}
       - {id: D, text: "The port is err-disabled", explanation: "Incorrect. It is still participating."}
     answer: [A]
     explanation: A switch or bridge is likely connected. Investigate and consider adding BPDU guard.
@@ -271,7 +271,7 @@ questions:
       - {id: A, text: "Lower the DHCP lease time", explanation: "Incorrect. The lease time does not affect the startup delay."}
       - {id: B, text: "Enable PortFast (and BPDU guard) on the PC access ports", explanation: "Correct. The ports forward immediately, so early DHCP requests are not lost."}
       - {id: C, text: "Configure the ports as trunks", explanation: "Incorrect. PC ports should be access ports."}
-      - {id: D, text: "Increase the STP forward delay", explanation: "Incorrect. That makes the problem worse."}
+      - {id: D, text: "Increase the STP forward delay so the DHCP client waits longer", explanation: "Incorrect. That makes the problem worse."}
     answer: [B]
     explanation: "This is a typical PortFast use case: without it the port spends about 30 seconds in discarding and learning before forwarding."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

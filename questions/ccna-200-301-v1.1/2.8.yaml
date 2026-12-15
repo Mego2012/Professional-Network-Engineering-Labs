@@ -20,7 +20,7 @@ questions:
     type: single
     question: Which management access method does not depend on the device's IP configuration?
     choices:
-      - {id: A, text: "HTTPS", explanation: "Incorrect. Requires IP connectivity."}
+      - {id: A, text: "HTTPS web interface", explanation: "Incorrect. Requires IP connectivity."}
       - {id: B, text: "Console port", explanation: "Correct. Console access is out-of-band through a serial connection."}
       - {id: C, text: "Telnet", explanation: "Incorrect. Requires IP connectivity."}
       - {id: D, text: "SSH", explanation: "Incorrect. Requires IP connectivity."}
@@ -109,8 +109,8 @@ questions:
     question: What is the main advantage of using a central AAA server (TACACS+ or RADIUS) for device logins?
     choices:
       - {id: A, text: "It makes Telnet secure", explanation: "Incorrect. Telnet still sends data in clear text."}
-      - {id: B, text: "Centralised user management, consistent policies and logging/accounting across all devices", explanation: "Correct. Accounts are created or removed in one place."}
-      - {id: C, text: "It removes the need for any local fallback account", explanation: "Incorrect. A local fallback is still recommended."}
+      - {id: B, text: "Central user management, consistent policies and accounting logs across all devices", explanation: "Correct. Accounts are created or removed in one place."}
+      - {id: C, text: "It removes the need for a local fallback account, since the AAA server is always reachable", explanation: "Incorrect. A local fallback is still recommended in case the AAA server is unreachable."}
       - {id: D, text: "It speeds up device boot time", explanation: "Incorrect. Unrelated."}
     answer: [B]
     explanation: "Typical configuration: 'aaa authentication login default group tacacs+ local'."
@@ -136,10 +136,10 @@ questions:
     type: single
     question: What is cloud-managed networking, as offered by Cisco Meraki?
     choices:
-      - {id: A, text: "Devices are configured, monitored and updated from a web dashboard hosted in the cloud", explanation: "Correct. Devices connect outbound to the cloud for management."}
+      - {id: A, text: "Devices are configured, monitored and updated from a cloud-hosted web dashboard", explanation: "Correct. Devices connect outbound to the cloud for management."}
       - {id: B, text: "Devices are managed only through their console ports", explanation: "Incorrect. Console access is local."}
       - {id: C, text: "A WLC on site manages switches", explanation: "Incorrect. That is not cloud management."}
-      - {id: D, text: "Devices forward all user traffic through the cloud for inspection", explanation: "Incorrect. Management is in the cloud; user traffic stays local."}
+      - {id: D, text: "Devices forward all user traffic through the cloud, where it is inspected before delivery", explanation: "Incorrect. Management is in the cloud; user traffic stays local."}
     answer: [A]
     explanation: Cloud management simplifies zero-touch deployment for distributed sites.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -175,7 +175,7 @@ questions:
       - {id: A, text: "access-class with a standard ACL under 'line vty'", explanation: "Correct. Filters incoming VTY connections by source address."}
       - {id: B, text: "transport output none", explanation: "Incorrect. Controls outgoing sessions from the line."}
       - {id: C, text: "exec-timeout", explanation: "Incorrect. Controls idle time."}
-      - {id: D, text: "ip access-group on the VTY line", explanation: "Incorrect. access-group applies ACLs to interfaces."}
+      - {id: D, text: "ip access-group applied inbound under the VTY lines", explanation: "Incorrect. ip access-group applies ACLs to interfaces; VTY lines use access-class."}
     answer: [A]
     explanation: "Example: 'access-list 10 permit 10.99.0.0 0.0.0.255' and 'line vty 0 15' / 'access-class 10 in'."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

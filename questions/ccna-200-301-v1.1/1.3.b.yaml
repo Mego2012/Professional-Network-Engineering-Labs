@@ -48,8 +48,8 @@ questions:
     type: single
     question: "Why does CSMA/CD have no role on a full-duplex point-to-point Ethernet link?"
     choices:
-      - {id: A, text: "Separate transmit and receive paths mean the two devices never contend for the same medium", explanation: "Correct. With no shared medium, collisions cannot occur."}
-      - {id: B, text: "Full duplex encrypts frames to prevent collisions", explanation: "Incorrect. Duplex mode has nothing to do with encryption."}
+      - {id: A, text: "Separate transmit and receive paths mean the two devices never contend for one medium", explanation: "Correct. With dedicated paths in each direction there are no collisions to detect, so CSMA/CD is disabled."}
+      - {id: B, text: "Full duplex encrypts each frame, which prevents the two stations' signals from colliding", explanation: "Incorrect. Duplex mode has nothing to do with encryption; separate transmit and receive paths remove collisions."}
       - {id: C, text: "The switch sends tokens to each device", explanation: "Incorrect. Ethernet does not use tokens."}
       - {id: D, text: "Collisions are detected by the router instead", explanation: "Incorrect. There are no collisions to detect."}
     answer: [A]
@@ -130,9 +130,9 @@ questions:
     type: troubleshooting
     question: "A switch port connects to a legacy hub serving four old devices. The switch port shows many collisions but no late collisions, and the devices work but slowly. What explains this?"
     choices:
-      - {id: A, text: "The hub segment is shared, half-duplex media; normal collisions are expected and bandwidth is shared among the devices", explanation: "Correct. Collisions within the first 64 bytes are normal on shared media."}
+      - {id: A, text: "The hub is shared half-duplex media; normal collisions are expected and bandwidth is shared", explanation: "Correct. A hub creates one collision domain, so the switch port runs half duplex and the devices share its bandwidth."}
       - {id: B, text: "The switch port is in the wrong VLAN", explanation: "Incorrect. A VLAN mismatch would cause loss of connectivity, not collisions."}
-      - {id: C, text: "There is a duplex mismatch causing late collisions", explanation: "Incorrect. The output shows no late collisions."}
+      - {id: C, text: "A duplex mismatch between the switch port and the hub is causing collisions and slow retransmissions", explanation: "Incorrect. A duplex mismatch typically shows late collisions, and there are none; normal collisions are expected on a hub segment."}
       - {id: D, text: "The cable exceeds 100 m", explanation: "Incorrect. Excess length typically produces late collisions or CRC errors."}
     answer: [A]
     explanation: "On a half-duplex shared segment, collisions are part of normal operation, though they reduce throughput as more devices contend. Replacing the hub with a switch gives each device its own full-duplex link."
@@ -170,9 +170,9 @@ questions:
     type: scenario
     question: "On a 100 Mbps link, a server exchanges large file transfers with a client. Compare the maximum combined throughput (both directions together) on a full-duplex point-to-point link versus a half-duplex shared link."
     choices:
-      - {id: A, text: "Full duplex: up to 200 Mbps combined (100 Mbps each way); half duplex: at most 100 Mbps shared, minus contention overhead", explanation: "Correct. Full duplex allows simultaneous transmission in both directions."}
+      - {id: A, text: "Full duplex: up to 200 Mbps combined (100 each way); half duplex: at most 100 Mbps shared", explanation: "Correct. Full duplex sends and receives simultaneously, while half duplex shares one 100 Mbps channel and loses some of it to contention."}
       - {id: B, text: "Both provide 200 Mbps combined", explanation: "Incorrect. Half duplex allows only one direction at a time."}
-      - {id: C, text: "Half duplex provides more throughput because it avoids acknowledgements", explanation: "Incorrect. Half duplex reduces throughput due to contention."}
+      - {id: C, text: "Half duplex provides more combined throughput, because stations avoid sending separate acknowledgements", explanation: "Incorrect. Acknowledgements are a transport-layer function unrelated to duplex; half duplex shares one channel and has collision overhead."}
       - {id: D, text: "Full duplex provides 50 Mbps each way", explanation: "Incorrect. Each direction gets the full 100 Mbps."}
     answer: [A]
     explanation: "Full duplex doubles the potential aggregate throughput because both sides transmit simultaneously. Half duplex shares the medium in time, and collisions and backoff reduce efficiency further."
@@ -217,8 +217,8 @@ questions:
            0 output errors, 1834 collisions, 0 interface resets
            0 babbles, 0 late collision, 211 deferred
     choices:
-      - {id: A, text: "A half-duplex connection, most likely to a hub or a device that only supports half duplex", explanation: "Correct. Half duplex with normal collisions and deferrals indicates a shared or half-duplex segment."}
-      - {id: B, text: "A full-duplex point-to-point connection", explanation: "Incorrect. The interface is operating in half duplex."}
+      - {id: A, text: "Half duplex, most likely to a hub or a device that supports only half duplex", explanation: "Correct. Half duplex with normal collisions and deferrals indicates shared media or a half-duplex-only device."}
+      - {id: B, text: "A full-duplex point-to-point connection to another switch", explanation: "Incorrect. The interface is operating in half duplex, and full-duplex links never show collisions."}
       - {id: C, text: "A fiber connection", explanation: "Incorrect. The media type is 10/100BaseTX copper."}
       - {id: D, text: "A duplex mismatch with late collisions", explanation: "Incorrect. There are no late collisions."}
     answer: [A]
@@ -231,10 +231,10 @@ questions:
     type: single
     question: "In OSPF terms, why is an Ethernet segment treated as a broadcast multi-access network by default, even when only two routers are connected through a switch?"
     choices:
-      - {id: A, text: "Ethernet can connect many devices in one broadcast domain, so OSPF elects a DR/BDR on it unless the network type is changed to point-to-point", explanation: "Correct. OSPF uses the broadcast network type for Ethernet by default."}
-      - {id: B, text: "Ethernet links always run in half duplex", explanation: "Incorrect. Duplex is unrelated to the OSPF network type."}
+      - {id: A, text: "Ethernet can hold many devices in one broadcast domain, so OSPF elects a DR/BDR unless set to point-to-point", explanation: "Correct. OSPF assumes Ethernet is multi-access; configuring 'ip ospf network point-to-point' removes the DR/BDR election."}
+      - {id: B, text: "Ethernet links run in half duplex by default, so OSPF treats every switched segment as a shared, contended medium", explanation: "Incorrect. Duplex is unrelated to OSPF network types, and switched links normally run full duplex."}
       - {id: C, text: "Because switches block OSPF hellos", explanation: "Incorrect. Switches forward OSPF multicasts within the VLAN."}
-      - {id: D, text: "Because point-to-point links cannot carry IP", explanation: "Incorrect. Point-to-point links carry IP normally."}
+      - {id: D, text: "Because the OSPF point-to-point network type is supported only on serial interfaces, never on Ethernet", explanation: "Incorrect. Ethernet interfaces can be configured with the point-to-point network type."}
     answer: [A]
     explanation: "Ethernet is a multi-access medium logically, even when physically point-to-point. OSPF therefore elects a DR/BDR by default; configuring 'ip ospf network point-to-point' on two-router links skips the election and speeds adjacency."
     references: ["https://www.rfc-editor.org/rfc/rfc2328"]
@@ -259,8 +259,8 @@ questions:
     type: troubleshooting
     question: "A small lab uses an unmanaged hub to connect a router's Gi0/0 and three PCs. An engineer hard-codes Gi0/0 to 'duplex full'. Users then report poor performance and the router shows late collisions are absent but CRC and runt counters increase. What is the most likely explanation?"
     choices:
-      - {id: A, text: "The router transmits in full duplex on a shared half-duplex segment, so its frames collide with PC transmissions it does not detect", explanation: "Correct. Full duplex disables collision detection, so collisions corrupt frames, seen as CRC errors and runts."}
-      - {id: B, text: "The hub automatically converts to full duplex", explanation: "Incorrect. Hubs cannot operate in full duplex."}
+      - {id: A, text: "Gi0/0 sends full duplex onto a shared half-duplex hub, so it never detects collisions with PC frames", explanation: "Correct. With CSMA/CD disabled, the router transmits whenever it wants, corrupting frames on the shared segment and raising CRC and runt counts."}
+      - {id: B, text: "The hub detects the full-duplex setting and converts the whole segment to full duplex, overloading the PCs", explanation: "Incorrect. Hubs cannot operate in full duplex; the segment remains shared half-duplex media."}
       - {id: C, text: "The PCs need static routes", explanation: "Incorrect. Routing does not cause CRC errors."}
       - {id: D, text: "The hub is acting as a router", explanation: "Incorrect. Hubs are Layer 1 devices."}
     answer: [A]

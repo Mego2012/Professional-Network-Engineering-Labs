@@ -90,9 +90,9 @@ questions:
     question: "A ticketing system must automatically create a VLAN on the campus when a change request is approved. Which integration is appropriate?"
     choices:
       - {id: A, text: "The switches poll the ticketing system via SNMP", explanation: "Incorrect. Not how this works."}
-      - {id: B, text: "The ticketing system calls the controller's northbound REST API, and the controller uses southbound protocols to configure the switches", explanation: "Correct. Clean separation of roles."}
+      - {id: B, text: "It calls the controller's northbound REST API, and the controller configures the switches", explanation: "Correct. The controller then uses southbound protocols, a clean separation of roles."}
       - {id: C, text: "The ticketing system telnets to each switch", explanation: "Incorrect. Bypasses the controller and is insecure."}
-      - {id: D, text: "The controller sends syslog messages to create the VLAN", explanation: "Incorrect. Syslog does not configure devices."}
+      - {id: D, text: "The controller receives a syslog message from the ticketing system and then creates the VLAN", explanation: "Incorrect. Syslog carries log messages; it does not configure devices."}
     answer: [B]
     explanation: "Applications work at the level of intent through northbound APIs and do not need to know device-specific details."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc9110"]
@@ -146,8 +146,8 @@ questions:
     type: single
     question: "What is the YANG language used for in programmable networks?"
     choices:
-      - {id: A, text: "Modeling configuration and operational data so that APIs such as NETCONF and RESTCONF know the structure of the data", explanation: "Correct. Data modeling."}
-      - {id: B, text: "Encrypting API calls", explanation: "Incorrect. Encryption is provided by SSH/TLS."}
+      - {id: A, text: "Modeling configuration and operational data for APIs such as NETCONF and RESTCONF", explanation: "Correct. YANG is a data modeling language that defines the structure of the data."}
+      - {id: B, text: "Encrypting API calls between controllers and devices that use NETCONF or RESTCONF", explanation: "Incorrect. Encryption is provided by SSH/TLS."}
       - {id: C, text: "Routing between data centers", explanation: "Incorrect. Unrelated."}
       - {id: D, text: "Encapsulating overlay traffic", explanation: "Incorrect. That is VXLAN or similar."}
     answer: [A]
@@ -174,9 +174,9 @@ questions:
     type: single
     question: "Why is it useful that a controller offers a northbound API in addition to its GUI?"
     choices:
-      - {id: A, text: "It allows automation and integration with other systems, so tasks can be performed programmatically and at scale", explanation: "Correct. Scripts and tools can use the same functions as the GUI."}
+      - {id: A, text: "It allows automation and integration with other systems, so tasks run programmatically", explanation: "Correct. Scripts and tools can use the same functions as the GUI, at scale."}
       - {id: B, text: "It speeds up packet forwarding", explanation: "Incorrect. APIs do not change forwarding speed."}
-      - {id: C, text: "It eliminates the need for authentication", explanation: "Incorrect. APIs require authentication."}
+      - {id: C, text: "It eliminates the need for authentication, because scripts run inside the trusted network", explanation: "Incorrect. APIs require authentication."}
       - {id: D, text: "It replaces the network devices", explanation: "Incorrect. Devices are still needed."}
     answer: [A]
     explanation: "APIs make controllers part of larger automation workflows, such as CI/CD pipelines and IT service management."
@@ -189,9 +189,9 @@ questions:
     question: "A script calls a controller's northbound REST API and receives HTTP 401 Unauthorized for every request. The URL and JSON body are correct. What should be checked first?"
     choices:
       - {id: A, text: "The JSON key order", explanation: "Incorrect. Key order does not matter in JSON objects."}
-      - {id: B, text: "The southbound NETCONF port on the switches", explanation: "Incorrect. The error comes from the controller's API, before any device is contacted."}
+      - {id: B, text: "The southbound NETCONF port on the switches the controller manages", explanation: "Incorrect. The error comes from the controller's API, before any device is contacted."}
       - {id: C, text: "The VLAN configuration on the switches", explanation: "Incorrect. Unrelated to HTTP authentication."}
-      - {id: D, text: "The authentication token or credentials sent in the request headers (missing, expired or invalid)", explanation: "Correct. 401 indicates missing or invalid authentication."}
+      - {id: D, text: "The authentication token or credentials in the request headers", explanation: "Correct. 401 indicates missing, expired or invalid authentication."}
     answer: [D]
     explanation: "Many controller APIs require a token obtained from an authentication endpoint and sent in a header with each request; tokens expire and must be refreshed."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
@@ -214,10 +214,10 @@ questions:
     type: single
     question: "Which statement about the 'east-west' interface of SDN controllers is correct?"
     choices:
-      - {id: A, text: "It is the interface to applications", explanation: "Incorrect. That is northbound."}
+      - {id: A, text: "It is the interface that applications and orchestration tools use to reach the controller", explanation: "Incorrect. That is northbound."}
       - {id: B, text: "It is the interface to switches", explanation: "Incorrect. That is southbound."}
       - {id: C, text: "It is the data plane path between servers", explanation: "Incorrect. Sometimes 'east-west traffic' describes server traffic, but not the controller interface."}
-      - {id: D, text: "It refers to communication between controllers, for example for clustering or federation", explanation: "Correct. Not toward applications or devices."}
+      - {id: D, text: "It refers to communication between controllers, such as clustering or federation", explanation: "Correct. Not toward applications or devices."}
     answer: [D]
     explanation: "East-west interfaces synchronize state between controller instances for high availability or between domains."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -244,8 +244,8 @@ questions:
     choices:
       - {id: A, text: "A physical network port", explanation: "Incorrect. Not an API."}
       - {id: B, text: "A cable standard", explanation: "Incorrect. Not an API."}
-      - {id: C, text: "A defined set of rules and formats that lets one piece of software request services or data from another", explanation: "Correct. An application programming interface."}
-      - {id: D, text: "A type of routing protocol", explanation: "Incorrect. Not an API."}
+      - {id: C, text: "A defined set of rules that lets one program request services or data from another", explanation: "Correct. An application programming interface defines the requests and data formats."}
+      - {id: D, text: "A type of routing protocol that exchanges reachability data between software processes", explanation: "Incorrect. An API is not a routing protocol."}
     answer: [C]
     explanation: "APIs define the operations, inputs and outputs available. REST APIs use HTTP methods and URIs to expose resources."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]

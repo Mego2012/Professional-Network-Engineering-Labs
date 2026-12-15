@@ -74,10 +74,10 @@ questions:
     type: scenario
     question: "A branch office numbers all of its hosts from 10.40.0.0/16 and must give them access to web servers on the internet. What must the edge router provide?"
     choices:
-      - {id: A, text: "NAT (typically PAT/overload) that translates the private source addresses to a public address", explanation: "Correct. Translation replaces the non-routable private source with a public address so that replies can return."}
+      - {id: A, text: "NAT, typically PAT (overload), translating the private source addresses to a public one", explanation: "Correct. RFC 1918 addresses are not routed on the internet, so the edge router must translate them to a public address."}
       - {id: B, text: "A static route for 10.40.0.0/16 advertised to the ISP", explanation: "Incorrect. ISPs do not accept or route RFC 1918 prefixes, so advertising them achieves nothing."}
       - {id: C, text: "A DHCP server that hands out 10.40.0.0/16 addresses", explanation: "Incorrect. DHCP assigns addresses internally but does not make private addresses reachable from the internet."}
-      - {id: D, text: "Nothing; private addresses work on the internet once the default route exists", explanation: "Incorrect. Packets may leave, but replies to a private destination cannot be routed back across the internet."}
+      - {id: D, text: "Nothing; private addresses are routed on the internet once a default route to the ISP exists", explanation: "Incorrect. Internet routers do not route RFC 1918 addresses, so replies could never return without NAT."}
     answer: [A]
     explanation: "Private addressing and NAT work together: hosts use RFC 1918 space inside, and the edge device translates to one or more public addresses (Port Address Translation lets many hosts share one public address)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc3022"]
@@ -144,8 +144,8 @@ questions:
     type: troubleshooting
     question: "Two companies that merge connect their networks with a site-to-site VPN. Both already use 192.168.1.0/24 for their main user LAN, and users cannot reach hosts on the other side. What is the underlying problem?"
     choices:
-      - {id: A, text: "The private address ranges overlap, so each router sees the remote subnet as its own; one side must be renumbered or translated with NAT.", explanation: "Correct. Overlapping RFC 1918 space is a common result of independent private addressing and must be resolved before the sites can route to each other."}
-      - {id: B, text: "Private addresses cannot travel through a VPN tunnel.", explanation: "Incorrect. VPN tunnels routinely carry RFC 1918 traffic between sites."}
+      - {id: A, text: "The address ranges overlap, so each router treats the remote subnet as local; renumber one side or use NAT.", explanation: "Correct. With the same 192.168.1.0/24 on both sides, traffic for the remote LAN is treated as local and never enters the tunnel; renumbering or NAT resolves the overlap."}
+      - {id: B, text: "Private addresses cannot travel through a VPN tunnel, so both LANs must be translated to public addresses first.", explanation: "Incorrect. VPNs routinely carry private addresses between sites; the problem is the overlap."}
       - {id: C, text: "192.168.1.0/24 is not a valid RFC 1918 subnet.", explanation: "Incorrect. It is inside 192.168.0.0/16."}
       - {id: D, text: "The VPN needs public addresses on every internal host.", explanation: "Incorrect. Only the tunnel endpoints need reachable outside addresses."}
     answer: [A]
@@ -163,9 +163,9 @@ questions:
       tcp 203.0.113.10:51544   192.168.10.5:51544    198.51.100.80:443     198.51.100.80:443
       tcp 203.0.113.10:51545   192.168.10.6:51545    198.51.100.80:443     198.51.100.80:443
     choices:
-      - {id: A, text: "Two inside hosts with RFC 1918 addresses share one outside address using port address translation.", explanation: "Correct. The inside local addresses are private (192.168.0.0/16) and both map to the same inside global address with different ports."}
+      - {id: A, text: "Two inside hosts with RFC 1918 addresses share one outside address through PAT.", explanation: "Correct. Both inside local addresses map to the same inside global address with different ports, which is port address translation."}
       - {id: B, text: "The inside global addresses are RFC 1918 private addresses.", explanation: "Incorrect. 203.0.113.10 is not in any RFC 1918 block; in this lab it stands in for a public address."}
-      - {id: C, text: "The server at 198.51.100.80 sees the source address 192.168.10.5.", explanation: "Incorrect. The outside server sees the inside global address 203.0.113.10."}
+      - {id: C, text: "The server at 198.51.100.80 sees the private source address 192.168.10.5 for the first host.", explanation: "Incorrect. The server sees the inside global (public) address, not the private inside local address."}
       - {id: D, text: "NAT is not needed because both inside hosts are in the same subnet.", explanation: "Incorrect. Subnet membership has nothing to do with the need to translate private addresses for internet access."}
     answer: [A]
     explanation: "Inside local = the private address configured on the host. Inside global = the address the outside world sees. Many private hosts sharing one global address with unique ports is PAT (NAT overload)."
@@ -259,10 +259,10 @@ questions:
     type: single
     question: "A technician proposes numbering a new production LAN from 203.0.113.0/24 because 'it is a private range used in all the training material'. Why is this a poor choice?"
     choices:
-      - {id: A, text: "203.0.113.0/24 is reserved for documentation (RFC 5737), not for private networks; use RFC 1918 space instead.", explanation: "Correct. Documentation ranges exist for examples and should not be deployed in real networks."}
+      - {id: A, text: "203.0.113.0/24 is a documentation range (RFC 5737), not private space; use RFC 1918 addresses.", explanation: "Correct. TEST-NET-3 is reserved for examples and documentation; production private networks should use RFC 1918 space."}
       - {id: B, text: "203.0.113.0/24 is too small to be a private block.", explanation: "Incorrect. Size is not the issue; the range simply is not RFC 1918 space."}
       - {id: C, text: "It is a valid RFC 1918 block but needs a /16 mask.", explanation: "Incorrect. 203.0.113.0/24 is not part of RFC 1918 with any mask."}
-      - {id: D, text: "It is fine because documentation ranges are routed like private ranges.", explanation: "Incorrect. Documentation ranges are a separate reservation with a different purpose."}
+      - {id: D, text: "It is fine, because documentation ranges are filtered by ISPs and so behave like private ranges.", explanation: "Incorrect. Documentation ranges are reserved for examples, not for deployment as private address space."}
     answer: [A]
     explanation: "RFC 5737 reserves 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 for documentation. Real internal networks should use 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc5737"]
@@ -279,9 +279,9 @@ questions:
       ip nat inside source list 1 interface GigabitEthernet0/0 overload
       access-list 1 permit 172.16.0.0 0.0.255.255
     choices:
-      - {id: A, text: "ACL 1 matches only 172.16.0.0/16; to cover the whole private block it should be 'access-list 1 permit 172.16.0.0 0.15.255.255'.", explanation: "Correct. The wildcard 0.0.255.255 matches 172.16.x.x only, so 172.20.1.0/24 traffic is never translated."}
+      - {id: A, text: "ACL 1 matches only 172.16.0.0/16; use 'access-list 1 permit 172.16.0.0 0.15.255.255' instead.", explanation: "Correct. The 172.16.0.0/12 private block spans 172.16.0.0-172.31.255.255, which needs wildcard 0.15.255.255 to match 172.20.1.0/24."}
       - {id: B, text: "172.20.1.0/24 is not an RFC 1918 subnet, so it cannot be translated.", explanation: "Incorrect. 172.20.x.x is inside 172.16.0.0/12, and NAT can translate any address the ACL matches."}
-      - {id: C, text: "The overload keyword limits translation to one subnet.", explanation: "Incorrect. PAT can translate any number of inside subnets matched by the ACL."}
+      - {id: C, text: "The overload keyword limits translation to the first subnet that matches the ACL, here 172.16.5.0/24.", explanation: "Incorrect. Overload enables PAT for every address the ACL matches; it does not limit the number of subnets."}
       - {id: D, text: "ip nat outside must be configured on both interfaces.", explanation: "Incorrect. The inside-facing interface needs ip nat inside and the outside-facing one ip nat outside, as shown."}
     answer: [A]
     explanation: "172.16.0.0/12 spans 172.16.0.0 - 172.31.255.255, whose wildcard mask is 0.15.255.255. A /16 wildcard leaves 172.17 - 172.31 untranslated, so those hosts' packets leave with private sources and replies never return."
@@ -293,8 +293,8 @@ questions:
     type: single
     question: "Which statement about private IPv4 addressing and security is accurate?"
     choices:
-      - {id: A, text: "Private addressing hides internal hosts from unsolicited outside connections only as a side effect of NAT state; it is not a substitute for a firewall.", explanation: "Correct. Without a matching translation, inbound packets have nowhere to go, but this is not a designed security control and does not inspect traffic."}
-      - {id: B, text: "Hosts with RFC 1918 addresses cannot be attacked from the internet under any circumstances.", explanation: "Incorrect. Static NAT, port forwarding, malware making outbound connections and compromised edge devices all expose private hosts."}
+      - {id: A, text: "Private addressing blocks unsolicited inbound connections only as a side effect of NAT; it does not replace a firewall.", explanation: "Correct. NAT state happens to drop unsolicited inbound traffic, but it provides no policy, inspection or protection against outbound-initiated threats."}
+      - {id: B, text: "Hosts with RFC 1918 addresses cannot be reached or attacked from the internet, so they need no firewall or endpoint protection.", explanation: "Incorrect. Port forwards, outbound-initiated sessions, malware and phishing all reach privately addressed hosts."}
       - {id: C, text: "RFC 1918 requires all private traffic to be encrypted.", explanation: "Incorrect. RFC 1918 defines address blocks only; it says nothing about encryption."}
       - {id: D, text: "Private addresses are automatically blocked by every switch.", explanation: "Incorrect. Switches forward frames by MAC address and do not filter private IP addresses."}
     answer: [A]

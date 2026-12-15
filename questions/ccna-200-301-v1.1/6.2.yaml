@@ -20,10 +20,10 @@ questions:
     type: single
     question: "Which is a key characteristic of controller-based networking?"
     choices:
-      - {id: A, text: "A central controller provides a single point of management and policy, and programs devices through southbound interfaces", explanation: "Correct. The network is managed as a whole."}
-      - {id: B, text: "Each device must be configured individually through its console", explanation: "Incorrect. Traditional approach."}
+      - {id: A, text: "A central controller manages policy and programs devices through southbound APIs", explanation: "Correct. The controller is a single point of management and the network is managed as a whole."}
+      - {id: B, text: "Each device must be configured individually through its console or its own GUI", explanation: "Incorrect. That is the traditional approach."}
       - {id: C, text: "Routing protocols are forbidden", explanation: "Incorrect. Many controller-based fabrics still run routing protocols in the underlay."}
-      - {id: D, text: "Devices no longer forward packets", explanation: "Incorrect. Devices still forward traffic."}
+      - {id: D, text: "Devices stop forwarding packets themselves and send all traffic through the controller", explanation: "Incorrect. Devices still forward traffic; the controller is not in the data path."}
     answer: [A]
     explanation: "Controllers abstract the network, expose northbound APIs to applications and use southbound protocols to configure devices."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -49,9 +49,9 @@ questions:
     type: single
     question: "In a traditional campus, adding a new VLAN for a department across 30 switches requires what?"
     choices:
-      - {id: A, text: "Configuring each switch (VLAN, trunks, SVI) individually, by CLI or a script", explanation: "Correct. Box-by-box management."}
+      - {id: A, text: "Configuring each switch (VLAN, trunks, SVI) individually, by CLI or script", explanation: "Correct. Box-by-box management."}
       - {id: B, text: "A single policy change on a controller", explanation: "Incorrect. That is the controller-based approach."}
-      - {id: C, text: "No configuration; VLANs are learned automatically", explanation: "Incorrect. VTP exists, but it is not universally used and still needs trunk configuration."}
+      - {id: C, text: "No configuration, because new VLANs are learned automatically from the trunk links", explanation: "Incorrect. VTP exists, but it is not universally used and still needs trunk and SVI configuration."}
       - {id: D, text: "Replacing all switches", explanation: "Incorrect. Not necessary."}
     answer: [A]
     explanation: "This box-by-box model is slower and more error-prone, which is one of the drivers for controllers and automation."
@@ -80,7 +80,7 @@ questions:
       - {id: A, text: "WLC 9800", explanation: "Incorrect. Wireless LAN controller."}
       - {id: B, text: "Meraki Dashboard", explanation: "Incorrect. Cloud management for Meraki devices."}
       - {id: C, text: "Catalyst Center", explanation: "Incorrect. Campus focus."}
-      - {id: D, text: "APIC (Application Policy Infrastructure Controller)", explanation: "Correct. Defines policy for the ACI spine-leaf fabric."}
+      - {id: D, text: "APIC", explanation: "Correct. The Application Policy Infrastructure Controller defines policy for the ACI spine-leaf fabric."}
     answer: [D]
     explanation: "Different controllers address different domains: APIC for data center, Catalyst Center for campus, SD-WAN Manager for WAN, WLC for wireless."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -104,8 +104,8 @@ questions:
     question: "A company wants to apply the same segmentation policy to users wherever they connect, without configuring ACLs on each access switch. Which approach fits best?"
     choices:
       - {id: A, text: "Disabling VLANs", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "Static ACLs typed on every switch", explanation: "Incorrect. Exactly what they want to avoid."}
-      - {id: C, text: "A controller-based fabric such as SD-Access, where policy is defined centrally (for example with group-based policy) and pushed to the fabric", explanation: "Correct. Policy follows the user's identity."}
+      - {id: B, text: "Static ACLs typed on every access switch and kept aligned using a detailed change checklist", explanation: "Incorrect. Exactly the per-switch work they want to avoid."}
+      - {id: C, text: "A controller-based fabric such as SD-Access, with group-based policy defined centrally", explanation: "Correct. Policy is pushed to the fabric and follows the user's identity."}
       - {id: D, text: "Using a single flat network", explanation: "Incorrect. Removes segmentation."}
     answer: [C]
     explanation: "Controllers translate business intent (who may talk to whom) into device configuration across the network."
@@ -119,8 +119,8 @@ questions:
     choices:
       - {id: A, text: "Devices erase their configurations", explanation: "Incorrect. They do not."}
       - {id: B, text: "Devices start broadcasting all traffic", explanation: "Incorrect. Not how these systems behave."}
-      - {id: C, text: "Devices continue forwarding using their existing state, but new policies or changes cannot be pushed until the controller returns", explanation: "Correct. The data plane is not on the controller."}
-      - {id: D, text: "All forwarding stops immediately", explanation: "Incorrect. Devices keep their programmed state."}
+      - {id: C, text: "Devices keep forwarding with their existing state, but no new changes can be pushed", explanation: "Correct. The data plane is not on the controller; new policies wait until it returns."}
+      - {id: D, text: "All forwarding stops immediately, because each device waits for controller instructions", explanation: "Incorrect. Devices keep their programmed state and continue forwarding."}
     answer: [C]
     explanation: "Controllers centralize management and policy, but the data plane remains on the devices. Designs still use redundant controllers for availability of management functions."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]
@@ -161,7 +161,7 @@ questions:
     question: "How is a traditional network typically configured?"
     choices:
       - {id: A, text: "Exclusively through a northbound API of a controller", explanation: "Incorrect. Controller-based."}
-      - {id: B, text: "Automatically by end users", explanation: "Incorrect. Not the case."}
+      - {id: B, text: "Automatically by end users through a self-service portal", explanation: "Incorrect. End users do not configure traditional network devices."}
       - {id: C, text: "Device by device through the CLI (or per-device GUIs)", explanation: "Correct. Box-by-box."}
       - {id: D, text: "By editing the routing table of every host", explanation: "Incorrect. Not how networks are configured."}
     answer: [C]
@@ -190,8 +190,8 @@ questions:
     question: "Which statement compares troubleshooting in traditional versus controller-based networks most accurately?"
     choices:
       - {id: A, text: "Controller-based networks never need troubleshooting", explanation: "Incorrect. Problems still occur."}
-      - {id: B, text: "Controllers can correlate data from many devices and show network-wide health, while traditional troubleshooting often requires logging in to devices one by one", explanation: "Correct. Assurance features help."}
-      - {id: C, text: "Traditional networks offer more visibility than controllers", explanation: "Incorrect. Usually the opposite."}
+      - {id: B, text: "Controllers show network-wide health; traditional troubleshooting often means checking devices one by one", explanation: "Correct. Assurance features correlate data from many devices."}
+      - {id: C, text: "Traditional networks offer more visibility than controllers, because engineers read raw CLI output on each device", explanation: "Incorrect. Usually the opposite; per-device CLI output gives no network-wide view."}
       - {id: D, text: "Controllers remove the need for logs", explanation: "Incorrect. Logs remain important."}
     answer: [B]
     explanation: "Assurance in controllers collects telemetry, events and configurations to highlight issues and suggest remediation."
@@ -215,9 +215,9 @@ questions:
     type: single
     question: "What is the main purpose of a controller's northbound API?"
     choices:
-      - {id: A, text: "To let applications, scripts and orchestration tools request information and changes from the controller", explanation: "Correct. Integrates the network with IT systems."}
+      - {id: A, text: "To let applications and scripts request data and changes from the controller", explanation: "Correct. Integrates the network with orchestration and IT systems."}
       - {id: B, text: "To forward user data between switches", explanation: "Incorrect. That is the data plane."}
-      - {id: C, text: "To configure the devices directly from the controller", explanation: "Incorrect. That is the southbound interface."}
+      - {id: C, text: "To configure the managed devices directly from the controller through NETCONF or OpenFlow", explanation: "Incorrect. That is the southbound interface."}
       - {id: D, text: "To connect the controller to the power supply", explanation: "Incorrect. Unrelated."}
     answer: [A]
     explanation: "Northbound = controller to applications (often REST). Southbound = controller to devices (for example NETCONF, RESTCONF, OpenFlow, CLI/SSH)."
@@ -229,8 +229,8 @@ questions:
     type: scenario
     question: "A network uses traditional management. An engineer wants to adopt controller-based networking gradually. Which first step is most practical?"
     choices:
-      - {id: A, text: "Remove all CLI access immediately", explanation: "Incorrect. Engineers may still need it for troubleshooting."}
-      - {id: B, text: "Introduce the controller for discovery, inventory and assurance of existing devices before automating changes", explanation: "Correct. Builds visibility and confidence first."}
+      - {id: A, text: "Remove all CLI access immediately so that every change has to go through the new controller", explanation: "Incorrect. Engineers may still need CLI access for troubleshooting."}
+      - {id: B, text: "Use the controller first for discovery, inventory and assurance, then automate changes", explanation: "Correct. Builds visibility and confidence first."}
       - {id: C, text: "Replace every device on the same day", explanation: "Incorrect. High risk."}
       - {id: D, text: "Disable routing protocols", explanation: "Incorrect. Breaks the network."}
     answer: [B]
@@ -259,7 +259,7 @@ questions:
     choices:
       - {id: A, text: "Disabling SNMP", explanation: "Incorrect. Unrelated."}
       - {id: B, text: "Centrally defined templates and policies pushed to all managed devices", explanation: "Correct. One definition, many devices."}
-      - {id: C, text: "Individual CLI sessions", explanation: "Incorrect. Inconsistency arises from manual differences."}
+      - {id: C, text: "Individual CLI sessions on each device, guided by a standard configuration checklist", explanation: "Incorrect. Inconsistency arises from manual differences between sessions."}
       - {id: D, text: "Longer passwords", explanation: "Incorrect. Unrelated."}
     answer: [B]
     explanation: "Centralized intent and templates replace manual, device-specific configuration and make compliance checks easier."
@@ -272,9 +272,9 @@ questions:
     question: "Which statement about the OpenFlow model of SDN is correct?"
     choices:
       - {id: A, text: "OpenFlow is a wireless security protocol", explanation: "Incorrect. Unrelated."}
-      - {id: B, text: "A centralized controller programs flow tables in switches, which then match and forward packets according to those entries", explanation: "Correct. Control logic is centralized."}
-      - {id: C, text: "OpenFlow is a northbound API for applications", explanation: "Incorrect. It is a southbound protocol."}
-      - {id: D, text: "OpenFlow switches run OSPF to build their tables independently", explanation: "Incorrect. Not the OpenFlow model."}
+      - {id: B, text: "A central controller programs flow tables that switches use to match and forward packets", explanation: "Correct. Control logic is centralized."}
+      - {id: C, text: "OpenFlow is a northbound API that applications use to request services from the controller", explanation: "Incorrect. It is a southbound protocol."}
+      - {id: D, text: "OpenFlow switches run OSPF to build their flow tables independently of any controller", explanation: "Incorrect. Not the OpenFlow model; the controller programs the flow tables."}
     answer: [B]
     explanation: "OpenFlow is an example of an imperative southbound protocol that separates the control plane (controller) from the data plane (switch flow tables)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7426"]

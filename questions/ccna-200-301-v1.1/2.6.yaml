@@ -20,7 +20,7 @@ questions:
     type: single
     question: In a split-MAC architecture, which function is typically handled by the lightweight AP rather than the WLC?
     choices:
-      - {id: A, text: "Client authentication policy and roaming management", explanation: "Incorrect. These are controller functions."}
+      - {id: A, text: "Client authentication policy and roaming management between APs on the same controller", explanation: "Incorrect. These are controller functions."}
       - {id: B, text: "Central RF management (RRM) for all APs", explanation: "Incorrect. RRM is a controller function."}
       - {id: C, text: "Central configuration of WLANs", explanation: "Incorrect. Configuration is pushed from the WLC."}
       - {id: D, text: "Real-time 802.11 functions such as beacons, probe responses and acknowledgements", explanation: "Correct. Time-sensitive functions stay on the AP."}
@@ -120,9 +120,9 @@ questions:
     question: How does an AP in rogue detector mode work?
     choices:
       - {id: A, text: "It transmits deauthentication frames to all clients", explanation: "Incorrect. Containment is a separate function."}
-      - {id: B, text: "It serves clients on one band and scans on the other", explanation: "Incorrect. That describes other designs."}
+      - {id: B, text: "It serves clients on one band and uses the other radio to scan full-time for rogue access points", explanation: "Incorrect. That describes other designs; a rogue detector AP has its radios disabled."}
       - {id: C, text: "It replaces the WLC when it fails", explanation: "Incorrect. It does not act as a controller."}
-      - {id: D, text: "Its radios are disabled and it listens on the wired network for MAC addresses of rogue clients reported by the controller", explanation: "Correct. It correlates wired-side ARP information with known rogue client MACs."}
+      - {id: D, text: "Its radios are off, and it watches the wired network for rogue client MACs reported by the WLC", explanation: "Correct. It correlates wired-side ARP information with known rogue client MACs."}
     answer: [D]
     explanation: Rogue detector APs are typically connected to a trunk so they can see many VLANs.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -190,7 +190,7 @@ questions:
     choices:
       - {id: A, text: "All APs in monitor mode", explanation: "Incorrect. Monitor APs do not serve clients."}
       - {id: B, text: "An embedded wireless controller running on a Catalyst access point", explanation: "Correct. One AP acts as the controller for the others."}
-      - {id: C, text: "Sniffer-mode APs connected to a laptop", explanation: "Incorrect. Not a production design."}
+      - {id: C, text: "Sniffer-mode APs that forward all frames to a laptop running controller software", explanation: "Incorrect. Sniffer mode is for packet captures, not a production controller design."}
       - {id: D, text: "Autonomous APs configured individually", explanation: "Incorrect. This does not provide controller features."}
     answer: [B]
     explanation: Cisco Embedded Wireless Controller (EWC) on Catalyst 9100 APs, or a 9800 controller embedded in a Catalyst switch, are options for small sites.
@@ -230,8 +230,8 @@ questions:
     choices:
       - {id: A, text: "Each AP is configured through its console port", explanation: "Incorrect. That describes autonomous APs."}
       - {id: B, text: "APs require an on-premises WLC as well", explanation: "Incorrect. No on-premises controller is required."}
-      - {id: C, text: "APs are managed through a web dashboard hosted in the cloud; the APs connect outbound to the cloud for management", explanation: "Correct. Meraki is the main Cisco example."}
-      - {id: D, text: "APs tunnel all user data to a cloud WLC", explanation: "Incorrect. Data stays local."}
+      - {id: C, text: "APs are managed from a cloud-hosted dashboard and connect outbound to the cloud for management", explanation: "Correct. Meraki is the main Cisco example."}
+      - {id: D, text: "APs tunnel all client data over CAPWAP to a cloud-hosted WLC, which applies policy and forwards it", explanation: "Incorrect. Only management goes to the cloud; user data stays local."}
     answer: [C]
     explanation: Cloud management simplifies distributed sites but depends on Internet connectivity for configuration and monitoring.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -258,8 +258,8 @@ questions:
     question: Users at a branch lose Wi-Fi every time the WAN link to headquarters fails, even though the branch has its own Internet breakout. The APs are lightweight and joined to the HQ WLC. What change addresses this?
     choices:
       - {id: A, text: "Put the APs in monitor mode", explanation: "Incorrect. They would stop serving clients entirely."}
-      - {id: B, text: "Increase the CAPWAP hello timers", explanation: "Incorrect. This only delays the outage."}
-      - {id: C, text: "Convert the branch APs to FlexConnect mode with local switching (and local authentication if needed)", explanation: "Correct. They will keep serving clients when the WLC is unreachable."}
+      - {id: B, text: "Increase the CAPWAP heartbeat timers so the APs keep their client sessions through the WAN outage", explanation: "Incorrect. This only delays the outage."}
+      - {id: C, text: "Convert the branch APs to FlexConnect with local switching (and local authentication if needed)", explanation: "Correct. They will keep serving clients when the WLC is unreachable."}
       - {id: D, text: "Move the APs to sniffer mode", explanation: "Incorrect. Sniffer mode does not serve clients."}
     answer: [C]
     explanation: Local mode APs depend on the central controller, so a WAN failure takes them offline.

@@ -18,7 +18,7 @@ questions:
            0 babbles, 0 late collision, 0 deferred
     choices:
       - {id: A, text: "A duplex mismatch: the switch is full duplex while the PC is half duplex", explanation: "Correct. The full-duplex side sees CRC errors and runts caused by the half-duplex side aborting frames when it detects collisions."}
-      - {id: B, text: "A speed mismatch", explanation: "Incorrect. A speed mismatch on copper prevents the link from coming up; here the link is up at 100 Mb/s."}
+      - {id: B, text: "A speed mismatch: the switch runs at 1000 Mbps while the PC is fixed at 100 Mbps", explanation: "Incorrect. The exhibit shows the switch at 100Mb/s, and a speed mismatch on copper prevents the link from coming up; here it is up."}
       - {id: C, text: "The MTU is too small", explanation: "Incorrect. MTU problems show as giants or drops, not CRC errors and runts."}
       - {id: D, text: "The interface is err-disabled", explanation: "Incorrect. The interface is up/up (connected)."}
     answer: [A]
@@ -47,7 +47,7 @@ questions:
     choices:
       - {id: A, text: "Frames smaller than the 64-byte Ethernet minimum", explanation: "Correct. Runts are undersized frames, often fragments from collisions."}
       - {id: B, text: "Frames larger than the maximum allowed size", explanation: "Incorrect. Those are giants."}
-      - {id: C, text: "Frames dropped because of a full output queue", explanation: "Incorrect. Those are output drops."}
+      - {id: C, text: "Frames dropped because the interface's output queue was full", explanation: "Incorrect. Those are counted as output drops, not runts."}
       - {id: D, text: "Frames with a valid FCS", explanation: "Incorrect. Runts are errors."}
     answer: [A]
     explanation: "Ethernet frames must be at least 64 bytes. Runts usually result from collisions (including duplex mismatch) or faulty NICs. Giants exceed the maximum size (1518 bytes untagged by default) and often indicate MTU mismatches."
@@ -59,9 +59,9 @@ questions:
     type: single
     question: "What does a steadily increasing CRC counter on a full-duplex link with no collisions most commonly indicate?"
     choices:
-      - {id: A, text: "Physical-layer problems such as a damaged cable, bad connector, EMI, or a duplex mismatch", explanation: "Correct. CRC errors mean the received frame check sequence did not match the data."}
-      - {id: B, text: "An incorrect IP address", explanation: "Incorrect. IP configuration does not affect frame checksums."}
-      - {id: C, text: "A missing default route", explanation: "Incorrect. Routing is a Layer 3 issue and does not corrupt frames."}
+      - {id: A, text: "Physical-layer problems such as a damaged cable, bad connector, EMI or a duplex mismatch", explanation: "Correct. CRC errors mean frames arrive corrupted, which points to cabling, interference or a duplex mismatch."}
+      - {id: B, text: "An incorrect IP address on the interface, which causes frames to fail the checksum", explanation: "Incorrect. IP addressing does not affect the Ethernet FCS; CRC errors mean corrupted frames."}
+      - {id: C, text: "A missing default route, which makes the router discard frames with unknown destinations", explanation: "Incorrect. Routing problems cause drops at Layer 3, not CRC errors on received frames."}
       - {id: D, text: "Normal operation", explanation: "Incorrect. A healthy link should show few or no CRC errors."}
     answer: [A]
     explanation: "A CRC error means bits changed in transit. Common causes are bad cabling or patch cords, connectors, electrical interference, out-of-spec cable length, faulty optics and duplex mismatches. Replace components methodically while watching the counter."
@@ -73,8 +73,8 @@ questions:
     type: scenario
     question: "Switch port Gi1/0/5 is hard-coded with 'speed 100' and 'duplex full'. The connected PC NIC is left at autonegotiation. What is the most likely result?"
     choices:
-      - {id: A, text: "The PC detects 100 Mbps but, receiving no duplex negotiation, falls back to half duplex, creating a duplex mismatch", explanation: "Correct. Parallel detection finds the speed but duplex defaults to half at 10/100 Mbps."}
-      - {id: B, text: "Both sides operate at 100 Mbps full duplex", explanation: "Incorrect. The switch does not send negotiation information once speed and duplex are hard-coded."}
+      - {id: A, text: "The PC senses 100 Mbps, falls back to half duplex without negotiation, and a duplex mismatch results", explanation: "Correct. A hard-coded port sends no autonegotiation, so the auto side detects speed but defaults to half duplex at 10/100 Mbps."}
+      - {id: B, text: "Both sides operate at 100 Mbps full duplex, because the PC learns the settings through autonegotiation", explanation: "Incorrect. A hard-coded port does not negotiate, so the PC cannot learn full duplex and falls back to half."}
       - {id: C, text: "The link does not come up at all", explanation: "Incorrect. The autonegotiating side can still sense the speed."}
       - {id: D, text: "Both sides run at 1 Gbps", explanation: "Incorrect. The switch is fixed at 100 Mbps."}
     answer: [A]
@@ -100,7 +100,7 @@ questions:
       Gi1/0/24         notconnect   1       full    100 10/100/1000BaseTX
     choices:
       - {id: A, text: "Speed mismatch: one side is fixed at 100 Mbps and the other at 1000 Mbps", explanation: "Correct. Copper Ethernet cannot establish a link when the two ends use different fixed speeds."}
-      - {id: B, text: "Duplex mismatch", explanation: "Incorrect. Both sides are set to full duplex, and a duplex mismatch typically lets the link come up but with errors."}
+      - {id: B, text: "Duplex mismatch: both ends are hard-coded instead of using autonegotiation", explanation: "Incorrect. Both sides are set to full duplex, and a duplex mismatch typically lets the link come up but with errors."}
       - {id: C, text: "The switch port is in VLAN 1", explanation: "Incorrect. VLAN membership does not prevent the physical link."}
       - {id: D, text: "SW2 needs an IP address on the interface", explanation: "Incorrect. IP addressing does not affect Layer 1 link state."}
     answer: [A]
@@ -113,9 +113,9 @@ questions:
     type: single
     question: "An interface shows 'GigabitEthernet0/1 is down, line protocol is down'. The interface is not shut down. What is the most likely category of problem?"
     choices:
-      - {id: A, text: "A Layer 1 problem such as an unplugged or faulty cable, a speed mismatch, or a powered-off neighbour", explanation: "Correct. down/down (not administratively down) points to the physical layer."}
+      - {id: A, text: "A Layer 1 problem, such as a faulty or unplugged cable, speed mismatch or powered-off neighbour", explanation: "Correct. down/down on an interface that is not shut points to the physical layer."}
       - {id: B, text: "A wrong IP address", explanation: "Incorrect. IP addressing does not affect interface status."}
-      - {id: C, text: "A routing protocol misconfiguration", explanation: "Incorrect. Routing issues do not bring the interface down."}
+      - {id: C, text: "A routing protocol misconfiguration that has torn down the neighbor adjacency on this interface", explanation: "Incorrect. Routing protocols do not change the physical interface status; they run over an interface that is already up."}
       - {id: D, text: "The interface is shut in the configuration", explanation: "Incorrect. That would read 'administratively down'."}
     answer: [A]
     explanation: "Status reflects Layer 1 and line protocol reflects Layer 2. 'administratively down' = shutdown; 'down/down' = physical issue; 'up/down' = Layer 2 issue (for example encapsulation mismatch or keepalive failure on serial links)."
@@ -165,10 +165,10 @@ questions:
       Gi1/0/3          err-disabled 10      auto   auto 10/100/1000BaseTX
       Gi1/0/4          disabled     10      auto   auto 10/100/1000BaseTX
     choices:
-      - {id: A, text: "Gi1/0/2 negotiated half duplex, which suggests the far end is fixed or limited to half duplex; Gi1/0/3 was shut by an error-detection feature", explanation: "Correct. 'a-half' is an autonegotiated or parallel-detected half duplex result, and err-disabled indicates a protective shutdown."}
+      - {id: A, text: "Gi1/0/2 auto-detected half duplex (far end fixed or limited to it); an error-detection feature shut Gi1/0/3", explanation: "Correct. 'a-half' is an autonegotiated or parallel-detected half duplex result, and err-disabled means a feature such as port security or BPDU guard shut the port."}
       - {id: B, text: "Gi1/0/2 is administratively down", explanation: "Incorrect. It is connected; 'disabled' would indicate shutdown, as on Gi1/0/4."}
       - {id: C, text: "Gi1/0/3 has a speed mismatch", explanation: "Incorrect. A speed mismatch shows notconnect, not err-disabled."}
-      - {id: D, text: "Gi1/0/1 has a duplex mismatch", explanation: "Incorrect. Gi1/0/1 negotiated 1000 Mbps full duplex normally."}
+      - {id: D, text: "Gi1/0/1 has a duplex mismatch with its neighbour, because it negotiated full duplex while Gi1/0/2 runs half", explanation: "Incorrect. Gi1/0/1 negotiated 1000 Mbps full duplex normally, and other ports' settings do not affect it."}
     answer: [A]
     explanation: "'a-' means the value was autonegotiated. Half duplex at 100 Mbps on a modern switch usually means the device is hard-coded and the switch fell back to half; confirm the far end. err-disabled ports were shut by features such as port security or BPDU guard; check 'show interfaces status err-disabled' for the reason."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -205,8 +205,8 @@ questions:
     type: troubleshooting
     question: "A server link shows a rising CRC counter on the switch port while both sides are 1 Gbps full duplex (autonegotiated) and no collisions are reported anywhere. The patch cord was already replaced. What should be checked next?"
     choices:
-      - {id: A, text: "The horizontal cabling, jacks and patch panel (or the NIC), for example with a cable tester or by moving to a different port and run", explanation: "Correct. With duplex ruled out, CRC errors point to remaining physical components."}
-      - {id: B, text: "Change both sides to half duplex", explanation: "Incorrect. Half duplex at 1 Gbps is not used and would create new problems."}
+      - {id: A, text: "The horizontal cabling, jacks and patch panel (or the NIC), using a cable tester or a different port and run", explanation: "Correct. With duplex ruled out and the patch cord replaced, the remaining physical path or NIC is the likely source of corruption."}
+      - {id: B, text: "Hard-code both sides to half duplex so that CSMA/CD can detect the errors and retransmit the corrupted frames", explanation: "Incorrect. That would create collisions and reduce performance without fixing the physical fault."}
       - {id: C, text: "Change the server's IP address", explanation: "Incorrect. IP configuration cannot corrupt frames."}
       - {id: D, text: "Increase the switch's MAC aging time", explanation: "Incorrect. MAC aging has no relation to CRC errors."}
     answer: [A]
@@ -220,7 +220,7 @@ questions:
     question: "What is the recommended practice for speed and duplex on access ports connected to user PCs?"
     choices:
       - {id: A, text: "Leave both the switch port and the PC NIC set to autonegotiation", explanation: "Correct. Both ends negotiating avoids mismatches and selects the best common mode."}
-      - {id: B, text: "Hard-code the switch port and leave the PC on auto", explanation: "Incorrect. This causes the autonegotiating PC to fall back to half duplex at 10/100."}
+      - {id: B, text: "Hard-code the switch port to 1000/full and leave the PC NIC on autonegotiation", explanation: "Incorrect. One fixed side and one auto side can cause a duplex mismatch."}
       - {id: C, text: "Always set half duplex for compatibility", explanation: "Incorrect. Half duplex wastes capacity and is unnecessary on switched links."}
       - {id: D, text: "Disable the port when not negotiating", explanation: "Incorrect. Disabling has nothing to do with speed/duplex best practice."}
     answer: [A]
@@ -295,8 +295,8 @@ questions:
     type: troubleshooting
     question: "Two switches connect over a copper link. SW1 Gi1/0/48 shows 'a-full a-1000' and is error-free. SW2 Gi1/0/48 shows 'full 1000' (hard-coded) and an increasing 'interface resets' counter with the link flapping every few minutes. Both ends were recently re-cabled with a long run through a ceiling near fluorescent lighting. Which is the best next step?"
     choices:
-      - {id: A, text: "Check the cable run for length and interference (test or replace it), and set both ends consistently, preferably autonegotiation", explanation: "Correct. Flaps and resets after re-cabling near EMI sources point to the physical path; consistent settings remove a second variable."}
-      - {id: B, text: "Change the trunk's native VLAN", explanation: "Incorrect. A native VLAN mismatch does not cause link flaps."}
+      - {id: A, text: "Test or replace the cable run (length, interference) and configure both ends consistently, ideally auto", explanation: "Correct. Resets and flaps after re-cabling near fluorescent lighting point to the physical run, and inconsistent fixed/auto settings should be corrected too."}
+      - {id: B, text: "Change the native VLAN on both switches, because a native VLAN mismatch makes the interface reset repeatedly", explanation: "Incorrect. A native VLAN mismatch causes CDP warnings and traffic leaks, not physical interface resets."}
       - {id: C, text: "Enable PortFast on both ends", explanation: "Incorrect. PortFast is not appropriate on switch-to-switch links and does not fix flapping."}
       - {id: D, text: "Increase the MAC address table size", explanation: "Incorrect. MAC table size does not affect link stability."}
     answer: [A]
@@ -323,9 +323,9 @@ questions:
     type: scenario
     question: "After a power event, a switch port connected to a PC negotiated 10 Mbps half duplex instead of 1000 Mbps full duplex. The PC NIC is set to auto and supports 1 Gbps, and the cable is a short Cat 5e patch cord. Which is the most likely cause?"
     choices:
-      - {id: A, text: "A damaged pair in the cable or jack, preventing gigabit negotiation and causing fallback to a lower speed", explanation: "Correct. 1000BASE-T needs all four pairs; a fault on one pair can cause lower-speed negotiation."}
+      - {id: A, text: "A damaged pair in the cable or jack, which prevents gigabit negotiation and forces a lower speed", explanation: "Correct. 1000BASE-T needs all four pairs; a damaged pair can make the link fall back to a lower speed."}
       - {id: B, text: "The VLAN is wrong", explanation: "Incorrect. VLANs do not affect negotiated speed."}
-      - {id: C, text: "Cat 5e cannot support 1 Gbps", explanation: "Incorrect. Cat 5e is specified for 1000BASE-T."}
+      - {id: C, text: "Cat 5e cannot support 1 Gbps, so the NIC correctly negotiated the highest speed the cable allows", explanation: "Incorrect. Cat 5e supports 1000BASE-T, and NICs do not detect cable category."}
       - {id: D, text: "The PC's IP address is duplicated", explanation: "Incorrect. Layer 3 conflicts do not change negotiated speed."}
     answer: [A]
     explanation: "Gigabit copper uses all four pairs, while 10/100 needs only two. If a pair is broken or miswired, autonegotiation can settle on a lower speed (sometimes half duplex). Test or replace the cable and jack."

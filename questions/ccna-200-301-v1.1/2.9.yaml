@@ -6,7 +6,7 @@ questions:
     type: single
     question: On an AireOS WLC GUI, where do you start creating a new WLAN?
     choices:
-      - {id: A, text: "CONTROLLER > Interfaces", explanation: "Incorrect. Used for dynamic interfaces (VLANs)."}
+      - {id: A, text: "CONTROLLER > Interfaces, then add a new dynamic interface", explanation: "Incorrect. That page is used for dynamic interfaces (VLANs), not for creating WLANs."}
       - {id: B, text: "WLANs tab, select 'Create New' and click Go", explanation: "Correct. Then enter the type, profile name and SSID."}
       - {id: C, text: "SECURITY > AAA > RADIUS", explanation: "Incorrect. Used to define RADIUS servers."}
       - {id: D, text: "MONITOR > Summary", explanation: "Incorrect. Shows status only."}
@@ -22,7 +22,7 @@ questions:
     choices:
       - {id: A, text: "Interface/Interface Group", explanation: "Correct. Selects the dynamic interface (VLAN) for client traffic."}
       - {id: B, text: "Profile Name", explanation: "Incorrect. Identifies the WLAN profile in the GUI."}
-      - {id: C, text: "Radio Policy", explanation: "Incorrect. Selects which bands the WLAN uses."}
+      - {id: C, text: "Radio Policy (band selection)", explanation: "Incorrect. Selects which bands the WLAN uses."}
       - {id: D, text: "Broadcast SSID", explanation: "Incorrect. Controls whether the SSID is advertised in beacons."}
     answer: [A]
     explanation: Dynamic interfaces are created under CONTROLLER > Interfaces with a VLAN ID, IP address and DHCP server.
@@ -77,9 +77,9 @@ questions:
     type: single
     question: A WLAN must authenticate users with their individual domain credentials via a RADIUS server. Which Layer 2 setting is required?
     choices:
-      - {id: A, text: "WPA2 Personal with a PSK", explanation: "Incorrect. PSK uses one shared key."}
+      - {id: A, text: "WPA2 Personal with a strong PSK, plus the domain RADIUS server selected on the WLAN's AAA Servers tab", explanation: "Incorrect. PSK uses one shared key; selecting a RADIUS server does not give per-user 802.1X authentication."}
       - {id: B, text: "Open authentication with no encryption", explanation: "Incorrect. No user authentication."}
-      - {id: C, text: "WPA2 (or WPA3) Enterprise with 802.1X authentication key management, and a RADIUS server selected on the AAA Servers tab", explanation: "Correct. Enterprise mode uses 802.1X/EAP with RADIUS."}
+      - {id: C, text: "WPA2 or WPA3 Enterprise with 802.1X key management and a RADIUS server on the AAA Servers tab", explanation: "Correct. Enterprise mode uses 802.1X/EAP with RADIUS."}
       - {id: D, text: "Static WEP", explanation: "Incorrect. Insecure and obsolete."}
     answer: [C]
     explanation: RADIUS servers are defined under SECURITY > AAA > RADIUS > Authentication.
@@ -117,9 +117,9 @@ questions:
     type: single
     question: What does the 'Allow AAA Override' option on the WLAN Advanced tab enable?
     choices:
-      - {id: A, text: "Users can bypass authentication if the RADIUS server is down", explanation: "Incorrect. It does not bypass authentication."}
+      - {id: A, text: "Users can bypass authentication and join with the WLAN's default settings if the RADIUS server is down", explanation: "Incorrect. It does not bypass authentication."}
       - {id: B, text: "The WLC can act as a TACACS+ server", explanation: "Incorrect. Unrelated."}
-      - {id: C, text: "Attributes returned by the RADIUS server (such as VLAN, QoS or ACL) override the WLAN's configured settings for that user", explanation: "Correct. Per-user policies on one SSID."}
+      - {id: C, text: "RADIUS-returned attributes (such as VLAN, QoS or ACL) override the WLAN's settings for that user", explanation: "Correct. Per-user policies on one SSID."}
       - {id: D, text: "Clients can choose their own VLAN", explanation: "Incorrect. The RADIUS server decides."}
     answer: [C]
     explanation: AAA override is commonly used to place staff and contractors into different VLANs on the same SSID.
@@ -131,7 +131,7 @@ questions:
     type: single
     question: Which WLAN option prevents wireless clients on the same WLAN from communicating directly with each other through the controller?
     choices:
-      - {id: A, text: "Client Load Balancing", explanation: "Incorrect. Distributes clients across APs."}
+      - {id: A, text: "Client Load Balancing across APs", explanation: "Incorrect. Distributes clients across APs."}
       - {id: B, text: "Session Timeout", explanation: "Incorrect. Controls reauthentication intervals."}
       - {id: C, text: "Broadcast SSID", explanation: "Incorrect. Controls SSID visibility."}
       - {id: D, text: "P2P (peer-to-peer) Blocking", explanation: "Correct. Commonly enabled on guest WLANs."}
@@ -146,7 +146,7 @@ questions:
     question: What must be done after a new WLAN is configured on an AireOS WLC before clients can see it?
     choices:
       - {id: A, text: "Reboot all APs", explanation: "Incorrect. Not required."}
-      - {id: B, text: "Configure the SSID on each AP", explanation: "Incorrect. The WLC pushes it to APs."}
+      - {id: B, text: "Configure the SSID on each AP's radio from the AP's own GUI", explanation: "Incorrect. The WLC pushes it to APs."}
       - {id: C, text: "Enable the WLAN (Status: Enabled) and apply the change", explanation: "Correct. A WLAN can be created in the disabled state."}
       - {id: D, text: "Reboot the WLC", explanation: "Incorrect. Not required."}
     answer: [C]
@@ -177,7 +177,7 @@ questions:
       - {id: A, text: "A Platinum QoS profile", explanation: "Incorrect. QoS does not make the SSID appear."}
       - {id: B, text: "An AireOS dynamic interface", explanation: "Incorrect. The 9800 uses VLANs in policy profiles, not AireOS dynamic interfaces."}
       - {id: C, text: "A policy tag mapping the WLAN profile to the policy profile, assigned to the APs", explanation: "Correct. In the 9800 model, tags link WLANs and policies to APs."}
-      - {id: D, text: "An RF tag with 802.11r disabled", explanation: "Incorrect. RF tags control radio settings, not WLAN mapping."}
+      - {id: D, text: "An RF tag, assigned to the APs, that maps the WLAN profile to their 2.4 and 5 GHz radios", explanation: "Incorrect. RF tags control radio settings, not WLAN-to-policy mapping."}
     answer: [C]
     explanation: "Catalyst 9800 configuration model: WLAN profile + policy profile joined by a policy tag; site tag and RF tag complete the AP assignment."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -189,8 +189,8 @@ questions:
     question: Which WLAN security option corresponds to WPA3-Personal?
     choices:
       - {id: A, text: "Open with web authentication", explanation: "Incorrect. No WPA3 security."}
-      - {id: B, text: "PSK with TKIP", explanation: "Incorrect. Legacy WPA."}
-      - {id: C, text: "SAE (Simultaneous Authentication of Equals) authentication key management", explanation: "Correct. SAE replaces PSK in WPA3-Personal."}
+      - {id: B, text: "PSK authentication key management with AES-CCMP and TKIP ciphers", explanation: "Incorrect. PSK with TKIP is legacy WPA/WPA2-Personal, not WPA3."}
+      - {id: C, text: "SAE (Simultaneous Authentication of Equals) key management", explanation: "Correct. SAE replaces PSK in WPA3-Personal."}
       - {id: D, text: "802.1X with WEP", explanation: "Incorrect. Obsolete."}
     answer: [C]
     explanation: WPA3 also requires Protected Management Frames (PMF).
@@ -214,9 +214,9 @@ questions:
     type: troubleshooting
     question: Guest users connect to a WLAN but every client is placed in VLAN 1, while the design requires VLAN 50. AAA override is disabled. What should be checked first in the WLC GUI?
     choices:
-      - {id: A, text: "The QoS profile on the QoS tab", explanation: "Incorrect. QoS does not choose VLANs."}
+      - {id: A, text: "The QoS profile on the QoS tab, which may still be Silver and place clients in the default VLAN 1", explanation: "Incorrect. QoS does not choose VLANs."}
       - {id: B, text: "The PMF setting", explanation: "Incorrect. PMF protects management frames."}
-      - {id: C, text: "The WLAN's General tab Interface/Interface Group setting (it may still be the management interface)", explanation: "Correct. The interface selected there determines the client VLAN."}
+      - {id: C, text: "The WLAN's General tab Interface/Interface Group, which may still be the management interface", explanation: "Correct. The interface selected there determines the client VLAN."}
       - {id: D, text: "The Broadcast SSID setting", explanation: "Incorrect. SSID visibility does not choose VLANs."}
     answer: [C]
     explanation: Create a dynamic interface for VLAN 50 (CONTROLLER > Interfaces) and select it on the WLAN.
@@ -230,7 +230,7 @@ questions:
     choices:
       - {id: A, text: "MANAGEMENT > HTTP-HTTPS", explanation: "Incorrect. Management access settings."}
       - {id: B, text: "CONTROLLER > General", explanation: "Incorrect. Global controller settings."}
-      - {id: C, text: "WIRELESS > Access Points", explanation: "Incorrect. Used for AP settings."}
+      - {id: C, text: "WIRELESS > Access Points > Global Configuration", explanation: "Incorrect. Used for AP settings, not RADIUS servers."}
       - {id: D, text: "SECURITY > AAA > RADIUS > Authentication", explanation: "Correct. Add the server IP, shared secret and port 1812."}
     answer: [D]
     explanation: After defining it, select the server on the WLAN's Security > AAA Servers tab.
@@ -272,7 +272,7 @@ questions:
     question: Which GUI component on a Catalyst 9800 WLC defines the VLAN that clients of a WLAN are placed into?
     choices:
       - {id: A, text: "RF tag", explanation: "Incorrect. Holds radio settings."}
-      - {id: B, text: "Site tag", explanation: "Incorrect. Holds AP join and FlexConnect site settings."}
+      - {id: B, text: "Site tag and its AP join profile", explanation: "Incorrect. The site tag and AP join profile hold AP join and FlexConnect site settings."}
       - {id: C, text: "WLAN profile", explanation: "Incorrect. Holds SSID and security settings."}
       - {id: D, text: "Policy profile", explanation: "Correct. The policy profile holds VLAN, ACL and QoS settings."}
     answer: [D]

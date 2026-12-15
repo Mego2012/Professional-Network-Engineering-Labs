@@ -20,10 +20,10 @@ questions:
     type: single
     question: Where should root guard be configured?
     choices:
-      - {id: A, text: "On every port of the root bridge, including uplinks to a backup root", explanation: "Incorrect. It should not be placed where a legitimate root path may appear."}
+      - {id: A, text: "On every port of the root bridge, including its uplinks to the secondary (backup) root bridge", explanation: "Incorrect. It should not be placed where a legitimate root path may appear."}
       - {id: B, text: "Only on PortFast ports", explanation: "Incorrect. BPDU guard is better suited there."}
       - {id: C, text: "On the root port of every access switch", explanation: "Incorrect. Root guard on a root port would block the legitimate path to the root."}
-      - {id: D, text: "On designated ports facing switches that must never become root, typically distribution ports facing access switches", explanation: "Correct. It blocks the port if a superior BPDU arrives."}
+      - {id: D, text: "On designated ports facing switches that must never become root, such as access-facing ports", explanation: "Correct. It blocks the port if a superior BPDU arrives; typically used on distribution ports facing access switches."}
     answer: [D]
     explanation: Root guard enforces the planned root bridge placement.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -45,8 +45,8 @@ questions:
     choices:
       - {id: A, text: "Gi1/0/24 was err-disabled by BPDU guard", explanation: "Incorrect. Root guard blocks rather than err-disables."}
       - {id: B, text: "A native VLAN mismatch was detected", explanation: "Incorrect. That would be PVID inconsistent."}
-      - {id: C, text: "Gi1/0/24 lost BPDUs and loop guard blocked it", explanation: "Incorrect. That would be loop-inconsistent."}
-      - {id: D, text: "Gi1/0/24 received a superior BPDU and root guard placed it in a root-inconsistent (blocking) state for VLAN 10", explanation: "Correct. The port recovers automatically when superior BPDUs stop."}
+      - {id: C, text: "Gi1/0/24 stopped receiving BPDUs, and loop guard blocked it in a loop-inconsistent state for VLAN 10", explanation: "Incorrect. That would be shown as loop-inconsistent, not root-inconsistent."}
+      - {id: D, text: "Gi1/0/24 got a superior BPDU, and root guard put it in root-inconsistent (blocking) state for VLAN 10", explanation: "Correct. The port recovers automatically when superior BPDUs stop."}
     answer: [D]
     explanation: Find the device sending superior BPDUs (for example a new switch with priority 0) and fix its priority.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -57,10 +57,10 @@ questions:
     type: single
     question: What problem does loop guard protect against?
     choices:
-      - {id: A, text: "A root or alternate port that stops receiving BPDUs (for example due to a unidirectional link) becoming designated and forwarding, creating a loop", explanation: "Correct. Loop guard puts the port into loop-inconsistent state instead."}
+      - {id: A, text: "A blocked root or alternate port turning designated after BPDUs stop, e.g. on a unidirectional link", explanation: "Correct. Loop guard puts the port into loop-inconsistent state instead, preventing a loop."}
       - {id: B, text: "A user connecting a rogue switch to an access port", explanation: "Incorrect. That is BPDU guard's job."}
       - {id: C, text: "BPDUs being sent to end hosts", explanation: "Incorrect. That is BPDU filter's job."}
-      - {id: D, text: "A new switch taking over the root role", explanation: "Incorrect. That is root guard's job."}
+      - {id: D, text: "A newly connected switch with a lower bridge priority taking over the root role from the core switch", explanation: "Incorrect. That is root guard's job."}
     answer: [A]
     explanation: Loop guard recovers automatically when BPDUs resume.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -72,9 +72,9 @@ questions:
     question: What is the effect of 'spanning-tree bpdufilter enable' configured directly on an interface?
     choices:
       - {id: A, text: "The port err-disables when it receives a BPDU", explanation: "Incorrect. That is BPDU guard."}
-      - {id: B, text: "The port stops sending BPDUs but reverts to normal STP when it receives one", explanation: "Incorrect. That is the global 'portfast bpdufilter default' behaviour."}
+      - {id: B, text: "The port stops sending BPDUs but falls back to normal STP operation as soon as it receives one", explanation: "Incorrect. That is the global 'portfast bpdufilter default' behaviour."}
       - {id: C, text: "The port becomes the root port", explanation: "Incorrect. Filtering BPDUs does not choose roles."}
-      - {id: D, text: "The port neither sends nor processes received BPDUs, effectively disabling STP on that port", explanation: "Correct. This can create loops if a switch is connected."}
+      - {id: D, text: "The port neither sends nor processes BPDUs, effectively disabling STP on that port", explanation: "Correct. This can create loops if a switch is connected."}
     answer: [D]
     explanation: Interface-level BPDU filter is dangerous and rarely appropriate. The global form is safer because it only applies to operational PortFast ports.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -151,7 +151,7 @@ questions:
     type: troubleshooting
     question: An access switch's uplink fibre develops a fault so that SW2 still sends BPDUs to DSW1 but no longer receives DSW1's BPDUs. SW2's alternate port to DSW1 starts forwarding and a loop forms. Which feature would have prevented this?
     choices:
-      - {id: A, text: "Root guard on SW2's access ports", explanation: "Incorrect. Root guard reacts to superior BPDUs, not missing BPDUs."}
+      - {id: A, text: "Root guard on SW2's access ports and on its uplink to DSW1", explanation: "Incorrect. Root guard reacts to superior BPDUs, not missing BPDUs."}
       - {id: B, text: "Loop guard on SW2's root and alternate ports", explanation: "Correct. When BPDUs stop arriving, loop guard places the port in loop-inconsistent instead of letting it become designated."}
       - {id: C, text: "PortFast on the uplink", explanation: "Incorrect. PortFast would make things worse."}
       - {id: D, text: "BPDU filter on the uplink", explanation: "Incorrect. Filtering BPDUs increases the risk of loops."}
@@ -177,9 +177,9 @@ questions:
     type: single
     question: What does the global command 'spanning-tree portfast bpdufilter default' do?
     choices:
-      - {id: A, text: "Blocks superior BPDUs on all trunks", explanation: "Incorrect. That resembles root guard."}
+      - {id: A, text: "It blocks superior BPDUs on all trunk ports so that downstream access switches cannot claim root", explanation: "Incorrect. That resembles root guard."}
       - {id: B, text: "Disables STP on all ports", explanation: "Incorrect. Only affects PortFast ports' BPDU transmission."}
-      - {id: C, text: "Stops sending BPDUs on operational PortFast ports; if a BPDU is received, the port loses PortFast and BPDU filtering and runs normal STP", explanation: "Correct. Safer than interface-level BPDU filter."}
+      - {id: C, text: "It stops BPDUs on operational PortFast ports; one that receives a BPDU reverts to normal STP", explanation: "Correct. A port that receives a BPDU loses PortFast and BPDU filtering, which is safer than interface-level BPDU filter."}
       - {id: D, text: "Err-disables ports that receive BPDUs", explanation: "Incorrect. That is BPDU guard."}
     answer: [C]
     explanation: A switch still sends a few BPDUs when the port comes up, so a connected switch can be detected.
@@ -244,8 +244,8 @@ questions:
     question: A new lab switch with bridge priority 0 is connected to an access port on the production access switch. That port has PortFast and BPDU guard. What happens?
     choices:
       - {id: A, text: "The lab switch becomes root for all VLANs", explanation: "Incorrect. BPDU guard prevents that."}
-      - {id: B, text: "The port is placed in root-inconsistent state", explanation: "Incorrect. That would be root guard."}
-      - {id: C, text: "The access port is err-disabled as soon as it receives the lab switch's BPDU; the production root is unaffected", explanation: "Correct. BPDU guard acts before the superior BPDU can influence the topology."}
+      - {id: B, text: "The port is placed in root-inconsistent state because the lab switch's BPDU with priority 0 is superior", explanation: "Incorrect. That would be root guard; BPDU guard err-disables the port."}
+      - {id: C, text: "The access port is err-disabled when the lab switch's BPDU arrives; the production root is unaffected", explanation: "Correct. BPDU guard acts before the superior BPDU can influence the topology."}
       - {id: D, text: "Nothing; PortFast ignores BPDUs", explanation: "Incorrect. PortFast does not ignore BPDUs."}
     answer: [C]
     explanation: Without BPDU guard (or root guard upstream), the priority-0 switch could take over as root and reroute traffic.
@@ -270,9 +270,9 @@ questions:
     question: Why is BPDU filter on an interface considered riskier than BPDU guard?
     choices:
       - {id: A, text: "BPDU filter err-disables more ports", explanation: "Incorrect. It does not err-disable ports."}
-      - {id: B, text: "BPDU filter silently drops BPDUs, so a loop created through that port is not detected, whereas BPDU guard shuts the port down", explanation: "Correct. Filtering removes STP's ability to see the loop."}
+      - {id: B, text: "BPDU filter silently drops BPDUs, so a loop through the port goes undetected; BPDU guard shuts it down", explanation: "Correct. Filtering removes STP's ability to see the loop."}
       - {id: C, text: "BPDU filter consumes more CPU", explanation: "Incorrect. CPU usage is not the concern."}
-      - {id: D, text: "BPDU filter changes the root bridge", explanation: "Incorrect. It does not influence root selection directly."}
+      - {id: D, text: "BPDU filter lets the port advertise itself as root, so a filtered access port can take over the root bridge role", explanation: "Incorrect. BPDU filter stops BPDUs; it does not influence root selection directly."}
     answer: [B]
     explanation: BPDU filter is mainly used at administrative boundaries, for example toward a service provider, where BPDUs must not be exchanged.
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]

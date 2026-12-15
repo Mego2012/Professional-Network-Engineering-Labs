@@ -9,7 +9,7 @@ questions:
       - {id: A, text: "SMF has a much smaller core and supports much longer distances than MMF", explanation: "Correct. A core of about 9 microns allows a single light path and long reach."}
       - {id: B, text: "MMF has a smaller core and supports longer distances than SMF", explanation: "Incorrect. MMF has the larger core (50 or 62.5 microns) and shorter reach."}
       - {id: C, text: "Both have identical core sizes and distances", explanation: "Incorrect. Core size and reach differ significantly."}
-      - {id: D, text: "SMF is copper-based", explanation: "Incorrect. Both are glass optical fibers."}
+      - {id: D, text: "SMF is a copper-based cable that carries a single electrical signal per pair", explanation: "Incorrect. Both SMF and MMF are optical fiber and carry light, not electrical signals."}
     answer: [A]
     explanation: "SMF's narrow core (about 8 - 10 microns) carries a single mode of light from lasers, avoiding modal dispersion, so it reaches kilometres. MMF's wider core (50 or 62.5 microns) carries many modes, limiting distance to hundreds of metres at high speeds."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -76,8 +76,8 @@ questions:
     type: troubleshooting
     question: "A new 10 Gbps link between two switches stays down. One end has a 10GBASE-SR SFP+ and the other a 10GBASE-LR SFP+, connected with an OS2 single-mode patch cable. What is the problem?"
     choices:
-      - {id: A, text: "The optics are mismatched; both ends must use the same optic type (here LR for single-mode fiber)", explanation: "Correct. SR (850 nm, multimode) and LR (1310 nm, single-mode) are not interoperable."}
-      - {id: B, text: "SFP+ modules cannot be used at 10 Gbps", explanation: "Incorrect. SFP+ is the common 10 Gbps form factor."}
+      - {id: A, text: "The optics are mismatched; both ends need the same type (LR, for single-mode fiber)", explanation: "Correct. SR (850 nm, multimode) and LR (1310 nm, single-mode) do not interoperate, and SR is not meant for OS2 fiber."}
+      - {id: B, text: "SFP+ slots support only 1 Gbps, so both ends must be replaced with XFP or QSFP optics", explanation: "Incorrect. SFP+ is the standard 10 Gbps pluggable form factor."}
       - {id: C, text: "The cable must be copper", explanation: "Incorrect. Optical transceivers need fiber."}
       - {id: D, text: "Duplex must be set to half", explanation: "Incorrect. 10 Gbps Ethernet is full duplex only."}
     answer: [A]
@@ -137,8 +137,8 @@ questions:
       ---------   -----------  -------  --------  --------  --------
       Te1/1/1     32.4         3.29     6.4       -2.1      -40.0
     choices:
-      - {id: A, text: "No light is being received: check the far-end optic, the fiber path and whether TX/RX strands are swapped", explanation: "Correct. -40 dBm receive power means essentially no signal arrives, while local transmit power is normal."}
-      - {id: B, text: "The local optic is not transmitting", explanation: "Incorrect. Tx power of -2.1 dBm is a normal transmit level."}
+      - {id: A, text: "No light is received: check the far-end optic, the fiber path and swapped TX/RX strands", explanation: "Correct. -40 dBm receive power means essentially no signal arrives, while local transmit power is normal."}
+      - {id: B, text: "The local optic is not transmitting, so the far end never sees light on its receive strand", explanation: "Incorrect. Tx power of -2.1 dBm is a normal transmit level; it is the local receive power that is missing."}
       - {id: C, text: "The optic is overheating", explanation: "Incorrect. 32.4 C is a normal operating temperature."}
       - {id: D, text: "The link has a duplex mismatch", explanation: "Incorrect. 10 Gbps fiber links are full duplex only; the problem is optical."}
     answer: [A]
@@ -180,7 +180,7 @@ questions:
     question: "A data center needs 10 Gbps connections from servers to a top-of-rack switch 3 metres away at the lowest cost and power. Which option fits best?"
     choices:
       - {id: A, text: "SFP+ twinax direct-attach copper (DAC) cables", explanation: "Correct. DACs are inexpensive, low-power and ideal for very short in-rack links."}
-      - {id: B, text: "10GBASE-LR optics over single-mode fiber", explanation: "Incorrect. Long-reach optics are expensive overkill for 3 m."}
+      - {id: B, text: "10GBASE-LR optics over single-mode fiber patch cords", explanation: "Incorrect. LR optics work but cost more and are designed for kilometres, not 3 metres."}
       - {id: C, text: "Cat 3 cable", explanation: "Incorrect. Cat 3 cannot carry 10 Gbps."}
       - {id: D, text: "10GBASE-ER optics", explanation: "Incorrect. Extended reach optics are designed for about 40 km."}
     answer: [A]
@@ -194,7 +194,7 @@ questions:
     question: "Why does a typical duplex fiber link use two strands?"
     choices:
       - {id: A, text: "One strand carries transmit and the other carries receive", explanation: "Correct. Each strand carries light in one direction, so TX on one end must meet RX on the other."}
-      - {id: B, text: "One strand carries data and the other carries power", explanation: "Incorrect. Fiber carries no electrical power."}
+      - {id: B, text: "One strand carries data and the other carries PoE power for the far end", explanation: "Incorrect. Fiber carries light, not electrical power; both strands carry data in opposite directions."}
       - {id: C, text: "The second strand is only a spare", explanation: "Incorrect. Both strands are used simultaneously."}
       - {id: D, text: "One strand is for IPv4 and the other for IPv6", explanation: "Incorrect. Strands are not split by protocol."}
     answer: [A]
@@ -233,10 +233,10 @@ questions:
     type: troubleshooting
     question: "A 1 Gbps copper link between a switch and a server 140 m away shows frequent CRC errors and occasional link flaps. Which is the most likely cause and fix?"
     choices:
-      - {id: A, text: "The run exceeds the 100 m copper limit; shorten it with an intermediate switch or use fiber", explanation: "Correct. Attenuation over an out-of-spec length corrupts frames."}
+      - {id: A, text: "The run exceeds the 100 m copper limit; add an intermediate switch or use fiber", explanation: "Correct. Twisted-pair Ethernet is specified to 100 m; beyond that, attenuation causes CRC errors and flaps."}
       - {id: B, text: "The server needs a different VLAN", explanation: "Incorrect. VLANs do not cause CRC errors."}
       - {id: C, text: "The switch needs more PoE budget", explanation: "Incorrect. PoE budget does not cause CRC errors on a data link."}
-      - {id: D, text: "The cable should be replaced with a longer one", explanation: "Incorrect. A longer cable makes the problem worse."}
+      - {id: D, text: "The cable is too short for the signal to settle; replace it with a longer Cat 6 run", explanation: "Incorrect. The run is already longer than the 100 m limit; a longer cable makes the problem worse."}
     answer: [A]
     explanation: "Twisted-pair Ethernet is specified to 100 m. Beyond that, signal attenuation and noise cause bit errors (seen as CRC errors) and unstable links. Use fiber or place a switch to keep runs within spec."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"]
@@ -247,8 +247,8 @@ questions:
     type: single
     question: "What is the purpose of SFP/SFP+ transceiver slots on a switch?"
     choices:
-      - {id: A, text: "To let the administrator choose the physical medium and reach (fiber type, copper, DAC) per port", explanation: "Correct. Pluggable transceivers make the port media-flexible."}
-      - {id: B, text: "To add PoE to fiber ports", explanation: "Incorrect. Transceivers do not add PoE to fiber."}
+      - {id: A, text: "To choose each port's physical medium and reach, such as fiber type, copper or DAC", explanation: "Correct. Pluggable transceivers let one switch model support different media and distances per port."}
+      - {id: B, text: "To add PoE to fiber ports so that remote access points can draw power over the fiber strands", explanation: "Incorrect. Fiber carries light, not electrical power; SFP slots select the medium and reach."}
       - {id: C, text: "To provide console access", explanation: "Incorrect. Console ports are separate."}
       - {id: D, text: "To store the configuration", explanation: "Incorrect. Configuration is stored in NVRAM/flash."}
     answer: [A]
