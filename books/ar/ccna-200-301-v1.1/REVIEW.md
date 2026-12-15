@@ -110,3 +110,9 @@
 | ospfv3 | مراجعة تقنية مستقلة | 2026-12-15 | المصادقة: IPsec (RFC 4552) ومقطورة RFC 7166 بدل IPsec فقط؛ إضافة جدول أنواع LSA في OSPFv3 ورأس 16 بايت ومثال router ospfv3 وشرط IPv6 لعائلة IPv4؛ OSPFv3 في ENCOR أيضاً | reviewed |
 | ebgp-single-homed | مراجعة تقنية مستقلة | 2026-12-15 | ENCOR: إعداد eBGP بسيط (لا اختيار المسار)؛ المدى الخاص 32 بت 4200000000–4294967294؛ bad remote-as → Bad Peer AS / peer in wrong AS؛ نقل رسالة ADJCHANGE بعد إعداد الطرفين | reviewed |
 | routing-protocols-compare | مراجعة تقنية مستقلة | 2026-12-15 | إضافة استثناءات المقياس البذري (connected/static، EIGRP→EIGRP، BGP→OSPF = 1)؛ AD الخارجي في OSPF يبقى 110؛ تحديث IS-IS الدوري 15 دقيقة؛ أعيد حساب 28416 | reviewed |
+| prologue | مراجعة تقنية مستقلة | 2026-12-15 | تصحيح جهة إيقاف ARPANET عام 1990 إلى DARPA، وتوضيح علاقة ICANN بوظائف IANA عبر PTI منذ 2016، وإضافة الاسم الكامل لـ ICANN وW3C؛ باقي التواريخ والأسماء وأرقام RFC ومخطط Mermaid سليمة | reviewed |
+| stp-8021d-pvst | مراجعة تقنية مستقلة | 2026-12-15 | UplinkFast/BackboneFast غير فعالين (Inactive) في Rapid PVST+ بدل «لا تؤثر»، وتصحيح نسبتهما إلى مستوى CCNP SWITCH، وصياغة BPDU guard | reviewed |
+| vtp | مراجعة تقنية مستقلة | 2026-12-15 | حذف ICND1 100-105 من ادعاء المنهج السابق، وتدقيق أثر اختلاف مجال VTP على DTP (المجالان غير فارغين، والـ Trunk اليدوي يصعد) | reviewed |
+| switch-stacking | مراجعة تقنية مستقلة | 2026-12-15 | الحد الأقصى 8 في 9200/9300 و9 في 3750/3850، وأوامر switch priority/renumber تنفيذية في IOS XE مع تصحيح المثال، وقاعدة بقاء النشط في الانتخاب، وتليين ادعاء ENCOR وصياغة هدف 200-125 | reviewed |
+| span-rspan | مراجعة تقنية مستقلة | 2026-12-15 | تدقيق ادعاء المنهج السابق إلى SPAN المحلي في 200-125؛ صيغة ERSPAN ونوع GRE 0x88BE وعدم مشاركة الوجهة في STP صحيحة | reviewed |
+| legacy-lan-devices | مراجعة تقنية مستقلة | 2026-12-15 | تليين ادعاء المنهج السابق، وتصحيح مخرجات عدم تطابق الازدواج (runts وCRC على الطرف الكامل لا النصفي) | reviewed |
