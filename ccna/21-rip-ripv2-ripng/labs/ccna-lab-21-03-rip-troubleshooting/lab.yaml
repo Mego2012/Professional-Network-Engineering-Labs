@@ -1,0 +1,36 @@
+id: ccna-lab-21-03-rip-troubleshooting
+title: "RIP troubleshooting: auto-summary, version and authentication mismatches, split horizon on hub-and-spoke, hop-count limit"
+track: ccna
+module: 21-rip-ripv2-ripng
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "Supplementary — RIP is not on the CCNA 200-301 v1.1 blueprint"
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table (metric 16, equal-cost classful summary)"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Unmanaged switch: GNS3 built-in Ethernet switch, EVE-NG/CML unmanaged switch (free, no licence cost)"
+  - "5 nodes including the unmanaged switch: fits the 5-node CML-Free limit"
+  - "Packet Tracer is not listed: the spoke isolation relies on unicast neighbor updates and debug output it abbreviates"
+summary: >-
+  A hub router with two spokes on a shared segment (spokes send unicast updates to the hub only, emulating an
+  NBMA hub-and-spoke WAN) and a remote router behind the hub. Five faults: auto-summary with the discontiguous
+  network 172.16.0.0, a receive-version mismatch, split horizon on the hub, an MD5 key-ID mismatch and an
+  offset-list that pushes routes past 15 hops.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Hub, HQ LAN 10.0.10.0/24"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Spoke, LAN 172.16.2.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg, role: "Spoke, LAN 172.16.3.0/24"}
+  - {name: R4, type: router, image: "IOSv 15.9", config: configs/final/R4.cfg, role: "Remote site, LAN 10.0.40.0/24"}
+  - {name: SW1, type: switch, image: "Unmanaged emulator switch", role: "Hub-and-spoke segment 10.0.123.0/24"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:port1", subnet: "10.0.123.0/24", note: "Hub"}
+  - {a: "R2:Gi0/0", b: "SW1:port2", subnet: "10.0.123.0/24", note: "Spoke, unicast updates to hub"}
+  - {a: "R3:Gi0/0", b: "SW1:port3", subnet: "10.0.123.0/24", note: "Spoke, unicast updates to hub"}
+  - {a: "R1:Gi0/1", b: "R4:Gi0/0", subnet: "10.255.14.0/30", note: "RIPv2 MD5"}
+objectives:
+  - "ccna-200-301-v1.1:3.1.f"

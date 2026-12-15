@@ -1,0 +1,34 @@
+id: ccna-lab-21-02-ripv2-auth-default-ripng
+title: "RIPv2 MD5 authentication, passive interfaces, default route, summarization and dual-stack RIPng"
+track: ccna
+module: 21-rip-ripv2-ripng
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 100
+exam_mapping:
+  - "Supplementary — RIP and RIPng are not on the CCNA 200-301 v1.1 blueprint"
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table (R and R* codes, gateway of last resort)"
+scope: supplementary
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Alternative: Cisco Packet Tracer 8.x (free); it supports RIPv2 MD5 and RIPng but not every show/debug form used here"
+  - "4 nodes (hosts simulated with loopbacks): fits the 5-node CML-Free limit"
+summary: >-
+  Three routers in a chain plus a simulated ISP. RIPv2 runs with MD5 key-chain authentication on every transit
+  link and passive-interface default; R1 originates a default route toward the ISP; R3 summarises its two LANs
+  to 10.3.10.0/23. The same design is repeated for IPv6 with RIPng (FF02::9, UDP 521), including ::/0
+  origination and an IPv6 summary.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated provider, static routes only"}
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Edge, default-route originator"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Transit, branch LAN 10.2.10.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "Stub site, summary 10.3.10.0/23"}
+links:
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "2001:db8:ffff:99::/64; not in RIP"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "2001:db8:ffff:12::/64; RIPv2 MD5 + RIPng"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30", note: "2001:db8:ffff:23::/64; RIPv2 MD5 + RIPng"}
+objectives:
+  - "ccna-200-301-v1.1:3.1.a"
+  - "ccna-200-301-v1.1:3.1.g"

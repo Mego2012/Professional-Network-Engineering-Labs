@@ -83,4 +83,5 @@ Items found in review that must be fixed before the related topic can count as c
 | CCNA 1.1–1.5 CLI exhibits written from memory: show power inline, show interfaces transceiver, show ip route <prefix> | questions/ccna-200-301-v1.1 | Open: check on IOS XE |
 | CCNA 1.7–1.13 difficulty mix is 21/59/20 against the 30/45/25 target | questions/ccna-200-301-v1.1 | Open: rebalance |
 | IS-IS module: L2→L1 leaking syntax on older IOS, IPv6 default via attached bit in multi-topology, MTU/hello-padding fault on IOSv vNICs, IOL-XE multi-topology support, debug/log wording | ccna/22-is-is | Open: run on IOSv/IOL |
+| Router fundamentals/RIP: config-register behaviour on IOSv/IOL, archive path $h-$t over TFTP, SCP landing directory, RIPng summary-address, RIP auto-summary default per release, debug/output wording | ccna/20-router-fundamentals, ccna/21-rip-ripv2-ripng | Open: run on IOSv/IOL |
 | PowerShell in Windows labs has not been parsed by PSScriptAnalyzer locally (no pwsh here) | windows-server | CI runs PSScriptAnalyzer and Pester |

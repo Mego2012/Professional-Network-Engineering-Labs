@@ -1,0 +1,40 @@
+id: ccna-lab-21-01-ripv2-basics
+title: "RIPv2 basics on three routers: hop-count path choice, verification, debug and convergence timers"
+track: ccna
+module: 21-rip-ripv2-ripng
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "Supplementary — RIP is not on the CCNA 200-301 v1.1 blueprint"
+  - "CCNA 200-301 v1.1: 3.1 Interpret the components of routing table (R code, AD 120, hop-count metric)"
+  - "CCNA 200-301 v1.1: 3.2.b Administrative distance (RIP versus static routes)"
+scope: supplementary
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account); debug output is abbreviated there"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Three routers in a triangle run RIPv2. A slow direct R1-R3 link is still preferred because RIP counts hops,
+  not bandwidth. The learner reads show ip protocols, show ip rip database and debug ip rip, compares RIP's
+  administrative distance with static routes and measures link-down versus silent-failure convergence.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "RIPv2, LAN 10.0.10.0/24"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "RIPv2 transit, Lo1 10.0.20.0/24"}
+  - {name: R3, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R3.cfg, role: "RIPv2, LAN 10.0.30.0/24"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.10.10"}
+  - {name: PC3, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.30.10"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30"}
+  - {a: "R1:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.13.0/30", note: "bandwidth 10000 (10 Mb/s leased line)"}
+  - {a: "R1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R3:Gi0/2", b: "PC3:eth0", subnet: "10.0.30.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:3.1.a"
+  - "ccna-200-301-v1.1:3.1.e"
+  - "ccna-200-301-v1.1:3.1.f"
+  - "ccna-200-301-v1.1:3.2.b"
