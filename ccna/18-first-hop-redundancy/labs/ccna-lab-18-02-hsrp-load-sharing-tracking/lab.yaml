@@ -1,0 +1,40 @@
+id: ccna-lab-18-02-hsrp-load-sharing-tracking
+title: "HSRP per-VLAN load sharing with preemption delay, authentication and object tracking"
+track: ccna
+module: 18-first-hop-redundancy
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.5 Describe the purpose, functions, and concepts of first hop redundancy protocols"
+  - "CCNA 200-301 v2.0: 3.4 Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) for SW1 - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as PC10 and PC20"
+  - "6 nodes: exceeds the 5-node CML-Free limit by one - drop PC20 and use an SVI on SW1 as the VLAN 20 test host, or use CML Personal, GNS3 or EVE-NG"
+  - "Packet Tracer is not listed: its object tracking (track ... ip route) support is incomplete"
+summary: >-
+  Two router-on-a-stick gateways share VLAN 10 and VLAN 20 with HSRPv2: R1 is active for VLAN 10,
+  R2 for VLAN 20. Preemption with a delay, MD5 authentication, OSPF cost alignment of the return path,
+  and tracking of the local uplink and of an upstream route make failover follow real forwarding ability.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "HSRP active VLAN 10, standby VLAN 20"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "HSRP active VLAN 20, standby VLAN 10"}
+  - {name: CORE, type: router, image: "IOSv 15.9", config: configs/final/CORE.cfg, role: "Upstream router, server LAN 10.0.100.0/24"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, trunks to R1 and R2"}
+  - {name: PC10, type: workstation, image: "VPCS", role: "Host 10.0.10.10, gateway 10.0.10.1"}
+  - {name: PC20, type: workstation, image: "VPCS", role: "Host 10.0.20.10, gateway 10.0.20.1"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "802.1Q trunk VLAN 10, 20", note: "Gi0/0.10 10.0.10.2, Gi0/0.20 10.0.20.2"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "802.1Q trunk VLAN 10, 20", note: "Gi0/0.10 10.0.10.3, Gi0/0.20 10.0.20.3"}
+  - {a: "PC10:eth0", b: "SW1:Gi0/2", subnet: "10.0.10.0/24"}
+  - {a: "PC20:eth0", b: "SW1:Gi0/3", subnet: "10.0.20.0/24"}
+  - {a: "R1:Gi0/1", b: "CORE:Gi0/0", subnet: "10.255.13.0/30", note: "OSPF point-to-point, tracked uplink"}
+  - {a: "R2:Gi0/1", b: "CORE:Gi0/1", subnet: "10.255.23.0/30", note: "OSPF point-to-point, tracked uplink"}
+objectives:
+  - "ccna-200-301-v1.1:3.5"
+  - "ccna-200-301-v2.0:3.4"

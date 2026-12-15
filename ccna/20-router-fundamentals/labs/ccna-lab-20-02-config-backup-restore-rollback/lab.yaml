@@ -1,0 +1,32 @@
+id: ccna-lab-20-02-config-backup-restore-rollback
+title: "Router configuration management: archive, TFTP/SCP backup and restore, configure replace and rollback"
+track: ccna
+module: 20-router-fundamentals
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "Supplementary — supports CCNA 200-301 v1.1: 1.1.a Routers (configuration files)"
+  - "CCNA 200-301 v1.1: 4.9 Describe the capabilities and functions of TFTP/FTP in the network"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "IOL-XE uses the unix: file system instead of flash0: - adjust the archive path and copy commands"
+  - "Ubuntu Server 22.04 or 24.04 VM/container with tftpd-hpa and openssh-server (free) as the backup server"
+  - "3 nodes: fits the 5-node CML-Free limit"
+  - "Packet Tracer is not suitable: it has a TFTP server but no archive, configure replace or SCP"
+summary: >-
+  A branch router (R2) and a head-office router (R1) are backed up to a Linux lab server over TFTP and SCP.
+  R2 keeps a rotating local archive with change logging and R1 archives remotely to TFTP. The learner compares
+  versions, uses a revert timer, rebuilds R2 after an erase with configure replace and rolls back a bad change.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Head-office router, SCP server, remote archive"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Branch router, local archive"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 with tftpd-hpa and openssh-server", os: "Ubuntu 22.04", role: "Backup server 10.0.100.10 (TFTP, SCP)"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "Point-to-point"}
+  - {a: "R1:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24", note: "Server LAN"}
+objectives:
+  - "ccna-200-301-v1.1:4.9"

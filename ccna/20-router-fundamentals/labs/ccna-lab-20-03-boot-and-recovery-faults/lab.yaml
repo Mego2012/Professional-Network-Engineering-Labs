@@ -1,0 +1,39 @@
+id: ccna-lab-20-03-boot-and-recovery-faults
+title: "Router boot and recovery fault hunt: configuration register, lost startup-config, interface and SSH faults"
+track: ccna
+module: 20-router-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "Supplementary — supports CCNA 200-301 v1.1: 1.1.a Routers (boot process, configuration files, recovery)"
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Emulator limit: IOSv and IOL have no real ROMMON Break; the lab stages the ROMMON result with config-register 0x2142 from IOS"
+  - "Some IOSv/IOL builds may not honour the configuration register - see README section 3 for the fallback"
+  - "Packet Tracer is not suitable: the staged reload faults and configure replace are not reproducible there"
+summary: >-
+  Two routers come back from a maintenance window broken: R1 boots with a blank configuration because the
+  configuration register was left at 0x2142 and its LAN has a wrong mask; R2's startup-config was erased, its
+  last backup puts the WAN address on the wrong port and SSH cannot work. The learner restores both, then
+  performs an emulator-safe password recovery drill.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Router, LAN 10.0.10.0/24"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Router, LAN 10.0.20.0/24"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "Host 10.0.10.10"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "Host 10.0.20.10"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "Point-to-point"}
+  - {a: "R1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R2:Gi0/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.a"
+  - "ccna-200-301-v1.1:2.3"
+  - "ccna-200-301-v1.1:4.8"

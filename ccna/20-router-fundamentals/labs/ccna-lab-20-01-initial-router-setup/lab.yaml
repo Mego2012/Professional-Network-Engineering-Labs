@@ -1,0 +1,38 @@
+id: ccna-lab-20-01-initial-router-setup
+title: "Initial router setup and verification: CLI, addressing, hardening, SSH and CDP/LLDP"
+track: ccna
+module: 20-router-fundamentals
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "Supplementary — supports CCNA 200-301 v1.1: 1.1.a Routers"
+  - "CCNA 200-301 v1.1: 2.3 Configure and verify Layer 2 discovery protocols (CDP and LLDP)"
+  - "CCNA 200-301 v1.1: 4.8 Configure network devices for remote access using SSH"
+  - "CCNA 200-301 v1.1: 5.3 Configure and verify device access control using local passwords"
+scope: supplementary
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account); PT routers lack some show inventory detail and scrypt on older models"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two routers start from a blank configuration. The learner explores CLI modes and help,
+  reads show version and show inventory, addresses the interfaces, applies a hardening
+  baseline with SSH-only access, verifies cabling with CDP and LLDP and saves the result.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Router, LAN 10.0.10.0/24"}
+  - {name: R2, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R2.cfg, role: "Router, LAN 10.0.20.0/24"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.10.10"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.20.10"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "Point-to-point"}
+  - {a: "R1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R2:Gi0/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.a"
+  - "ccna-200-301-v1.1:2.3"
+  - "ccna-200-301-v1.1:4.8"
+  - "ccna-200-301-v1.1:5.3"

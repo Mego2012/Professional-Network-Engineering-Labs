@@ -1,0 +1,38 @@
+id: ccna-lab-18-01-hsrp-active-standby
+title: "HSRP active/standby gateway: virtual MAC, preemption, version 2 and measured failover"
+track: ccna
+module: 18-first-hop-redundancy
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "CCNA 200-301 v1.1: 3.5 Describe the purpose, functions, and concepts of first hop redundancy protocols"
+  - "CCNA 200-301 v2.0: 3.4 Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP)"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) for SW1 - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or an Alpine Linux node (CML) as PC1"
+  - "Alternative: Cisco Packet Tracer 8.x (free with a Cisco Networking Academy account) - HSRP v1/v2 supported on 2911/ISR4331"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two routers share VLAN 10 and provide one HSRP virtual gateway (10.0.10.1) to PC1. The learner
+  observes the virtual MAC, measures a failover with default and tuned timers, adds preemption
+  and migrates the group from HSRPv1 to HSRPv2. OSPF carries the LAN to a core router.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / 2911 (Packet Tracer)", config: configs/final/R1.cfg, role: "HSRP primary (priority 110)"}
+  - {name: R2, type: router, image: "IOSv 15.9 / 2911 (Packet Tracer)", config: configs/final/R2.cfg, role: "HSRP secondary (priority 100)"}
+  - {name: CORE, type: router, image: "IOSv 15.9 / 2911 (Packet Tracer)", config: configs/final/CORE.cfg, role: "Upstream router, server LAN 10.0.100.0/24"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/SW1.cfg, role: "Access switch VLAN 10"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "Host 10.0.10.10, gateway 10.0.10.1 (VIP)"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.10.0/24", note: "HSRP group 10, VIP 10.0.10.1"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.10.0/24", note: "HSRP group 10, VIP 10.0.10.1"}
+  - {a: "PC1:eth0", b: "SW1:Gi0/2", subnet: "10.0.10.0/24"}
+  - {a: "R1:Gi0/1", b: "CORE:Gi0/0", subnet: "10.255.13.0/30", note: "OSPF point-to-point"}
+  - {a: "R2:Gi0/1", b: "CORE:Gi0/1", subnet: "10.255.23.0/30", note: "OSPF point-to-point"}
+objectives:
+  - "ccna-200-301-v1.1:3.5"
+  - "ccna-200-301-v2.0:3.4"
