@@ -171,7 +171,7 @@ def group_boxes(soup):
     return out
 
 
-def build_topic(topic_id: str, body: str, ctx: dict, answers: list) -> str:
+def build_topic(topic_id: str, body: str, ctx: dict, answers: list, prefix: str = "topic") -> str:
     soup = md_to_soup(body)
     h3 = soup.find("h3")
     num, ar_title, en_title = split_title(h3.get_text()) if h3 else (topic_id, topic_id, "")
@@ -194,13 +194,13 @@ def build_topic(topic_id: str, body: str, ctx: dict, answers: list) -> str:
         topic_answers.append(det.decode_contents().strip())
         det.decompose()
     if topic_answers:
-        answers.append((topic_id, ar_title, topic_answers))
-        note = (f'<p class="quiz-note">الإجابات في <a class="xref" href="#key-{topic_id}">مفتاح إجابات الفصل</a> '
+        answers.append((f"{prefix}-{topic_id}", num or topic_id, ar_title, topic_answers))
+        note = (f'<p class="quiz-note">الإجابات في <a class="xref" href="#key-{prefix}-{topic_id}">مفتاح إجابات الفصل</a> '
                 f'— حاول أولاً دون النظر إليها.</p>')
         quiz = boxed.select_one("div.box-quiz")
         if quiz:
             quiz.append(boxed.__class__(note, "html.parser"))
-    return (f'<section class="topic" id="topic-{topic_id}">\n'
+    return (f'<section class="topic" id="{prefix}-{topic_id}">\n'
             f'<header class="topic-head"><div class="topic-id">{html.escape(num or topic_id)}</div>'
             f'<div class="topic-titles"><h3 class="topic-title">{html.escape(ar_title)}</h3>'
             f'<div class="topic-en" dir="ltr">{html.escape(en_title)}</div></div>'
@@ -208,16 +208,20 @@ def build_topic(topic_id: str, body: str, ctx: dict, answers: list) -> str:
             f'{boxed.decode()}\n</section>\n')
 
 
-def build_chapter(path: Path, index: int, ctx: dict) -> tuple[str, dict]:
+def build_chapter(path: Path, index: int | str, ctx: dict, legacy: bool = False) -> tuple[str, dict]:
     text = path.read_text(encoding="utf-8")
-    sections = bk.split_sections(text)
-    first = bk.ANCHOR.search(text)
+    anchor = bk.LEGACY_ANCHOR if legacy else bk.ANCHOR
+    prefix = "legacy" if legacy else "topic"
+    sections = bk.split_sections(text, anchor)
+    first = anchor.search(text)
     intro = text[:first.start()] if first else text
     h2 = re.search(r"^## (.+)$", intro, re.MULTILINE)
     heading = h2.group(1).strip() if h2 else path.stem
     intro_body = intro[h2.end():] if h2 else intro
     label, ar_title, en_title = split_title(heading)
-    domain = ctx["domains"][index - 1] if index - 1 < len(ctx["domains"]) else {}
+    if legacy:
+        label = label or "من المناهج السابقة"
+    domain = {} if legacy else (ctx["domains"][index - 1] if index - 1 < len(ctx["domains"]) else {})
     weight = domain.get("weight")
     titles = {}
     for tid, body in sections:
@@ -227,13 +231,17 @@ def build_chapter(path: Path, index: int, ctx: dict) -> tuple[str, dict]:
     fix_links(intro_soup, ctx["folder"], ctx["chapter_files"])
     polish(intro_soup)
     answers: list = []
-    topics_html = "".join(build_topic(tid, body, ctx, answers) for tid, body in sections)
-    toc_items = "".join(f'<li><a class="toc-link" href="#topic-{t}"><span class="toc-id">{t}</span>'
+    codes = {}
+    for tid, body in sections:
+        m = re.search(r"^### (.+)$", body, re.MULTILINE)
+        codes[tid] = (split_title(m.group(1))[0] if m else "") or tid
+    topics_html = "".join(build_topic(tid, body, ctx, answers, prefix) for tid, body in sections)
+    toc_items = "".join(f'<li><a class="toc-link" href="#{prefix}-{t}"><span class="toc-id">{codes[t]}</span>'
                         f'<span class="toc-text">{html.escape(titles[t])}</span></a></li>' for t, _ in sections)
     weight_html = (f'<div class="weight"><div class="weight-label">وزن المجال في الامتحان</div>'
                    f'<div class="weight-bar"><span style="width:{weight * 4 if weight else 0}%"></span></div>'
                    f'<div class="weight-value">{weight}%</div></div>') if weight else ""
-    opener = (f'<section class="chapter-opener" id="file-{path.stem}">'
+    opener = (f'<section class="chapter-opener{" legacy-opener" if legacy else ""}" id="file-{path.stem}">'
               f'<div class="ch-band"><div class="ch-num">{index}</div><div class="ch-label">{html.escape(label)}</div></div>'
               f'<h2 class="ch-title">{html.escape(ar_title)}</h2><div class="ch-en" dir="ltr">{html.escape(en_title)}</div>'
               f'{weight_html}<div class="ch-intro">{intro_soup.decode()}</div>'
@@ -242,14 +250,15 @@ def build_chapter(path: Path, index: int, ctx: dict) -> tuple[str, dict]:
     key = ""
     if answers:
         blocks = []
-        for tid, title, items in answers:
+        for key_id, code, title, items in answers:
             lis = "".join(f"<li>{a}</li>" for a in items)
-            blocks.append(f'<div class="key-topic" id="key-{tid}"><div class="key-head"><span class="toc-id">{tid}</span> '
+            blocks.append(f'<div class="key-topic" id="key-{key_id}"><div class="key-head"><span class="toc-id">{code}</span> '
                           f'{html.escape(title)}</div><ol>{lis}</ol></div>')
         key = (f'<section class="answer-key"><h2 class="key-title">مفتاح إجابات {html.escape(label)}</h2>'
                f'<div class="key-cols">{"".join(blocks)}</div></section>\n')
     meta = {"id": path.stem, "index": index, "label": label, "title": ar_title, "en": en_title, "weight": weight,
-            "topics": [(t, titles[t]) for t, _ in sections]}
+            "topics": [(t, titles[t]) for t, _ in sections], "prefix": prefix,
+            "codes": codes}
     return f'<div class="chapter" data-title="{html.escape(label + " — " + ar_title)}">{opener}{topics_html}{key}</div>', meta
 
 
@@ -264,7 +273,30 @@ def build_plain(path: Path, ctx: dict, css_class: str) -> tuple[str, str]:
     return f'<section class="{css_class}" id="file-{path.stem}" data-title="{html.escape(title)}">{soup.decode()}</section>\n', title
 
 
-def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[tuple[str, str]], reg: dict) -> str:
+def build_prologue(path: Path, ctx: dict) -> tuple[str, tuple[str, str]]:
+    """Render 00-*.md (not an exam domain) with an opener band and plain sub-headings."""
+    soup = md_to_soup(path.read_text(encoding="utf-8"))
+    fix_links(soup, ctx["folder"], ctx["chapter_files"])
+    polish(soup)
+    h2 = soup.find("h2")
+    label, ar_title, en_title = split_title(h2.get_text()) if h2 else ("تمهيد", path.stem, "")
+    if h2:
+        h2.decompose()
+    for det in soup.find_all("details"):
+        summary = det.find("summary")
+        if summary:
+            summary.string = "الإجابة"
+    opener = (f'<section class="chapter-opener prologue-opener" id="file-{path.stem}">'
+              f'<div class="ch-band"><div class="ch-num">0</div><div class="ch-label">{html.escape(label)}</div></div>'
+              f'<h2 class="ch-title">{html.escape(ar_title)}</h2><div class="ch-en" dir="ltr">{html.escape(en_title)}</div>'
+              f'</section>')
+    body = f'<section class="prologue">{soup.decode()}</section>'
+    title = f"{label} — {ar_title}"
+    return f'<div class="chapter" data-title="{html.escape(title)}">{opener}{body}</div>\n', (path.stem, title)
+
+
+def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[tuple[str, str]], reg: dict,
+                 prologue: tuple[str, str] | None = None) -> str:
     readme = (ctx["folder"] / "README.md").read_text(encoding="utf-8")
     title_m = re.search(r"^# (.+)$", readme, re.MULTILINE)
     full_title = title_m.group(1).strip() if title_m else book["folder"].name
@@ -312,7 +344,7 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
       <li><b>{total}</b><span>هدفاً رسمياً مشروحاً</span></li>
       <li><b>{n_chapters}</b><span>فصول بعدد مجالات الامتحان</span></li>
       <li><b>{n_questions}</b><span>سؤال مراجعة بإجاباتها</span></li>
-      <li><b>{len(appendices)}</b><span>ملاحق مرجعية</span></li>
+      {f'<li><b>{len(appendices)}</b><span>ملاحق مرجعية</span></li>' if appendices else ''}
     </ul>
     <div class="cover-foot">شرح عربي أصلي · أمثلة وأوامر · أخطاء شائعة · استكشاف أعطال · لابات عملية</div>
   </div>
@@ -348,11 +380,18 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
   <p class="tip">ضع علامة في مربع «☐ أتقنته» أعلى كل وحدة بعد أن تحل أسئلتها دون النظر إلى الإجابات وتنفذ لاباً واحداً على الأقل من لاباتها.</p>
 </section>'''
     toc = ['<section class="toc-page"><h2 class="part-title">المحتويات</h2><ol class="toc">']
+    if prologue:
+        toc.append(f'<li class="toc-ch"><a class="toc-link" href="#file-{prologue[0]}"><span class="toc-text">'
+                   f'{html.escape(prologue[1])}</span></a></li>')
+    legacy_heading = False
     for ch in chapters:
+        if ch["prefix"] == "legacy" and not legacy_heading:
+            legacy_heading = True
+            toc.append('<li class="toc-part">موضوعات من المناهج السابقة — إثراء خارج أهداف الامتحان الحالي</li>')
         w = f'<span class="toc-weight">{ch["weight"]}%</span>' if ch["weight"] else ""
         toc.append(f'<li class="toc-ch"><a class="toc-link" href="#file-{ch["id"]}"><span class="toc-id">{ch["index"]}</span>'
                    f'<span class="toc-text">{html.escape(ch["title"])} {w}</span></a><ol>')
-        toc.extend(f'<li><a class="toc-link" href="#topic-{t}"><span class="toc-id">{t}</span>'
+        toc.extend(f'<li><a class="toc-link" href="#{ch["prefix"]}-{t}"><span class="toc-id">{ch["codes"][t]}</span>'
                    f'<span class="toc-text">{html.escape(title)}</span></a></li>' for t, title in ch["topics"])
         toc.append("</ol></li>")
     for stem, title in appendices:
@@ -377,8 +416,18 @@ def render_html(book: dict, reg: dict) -> Path:
     chapter_files = {p.name for p in book["chapters"]} | set(bk.APPENDICES) | {"README.md"}
     ctx = {"folder": folder, "chapter_files": chapter_files, "domains": reg["doc"].get("domains", [])}
     chapters_html, metas = [], []
+    prologue_html, prologue = "", None
     for i, path in enumerate(book["chapters"], start=1):
-        h, meta = build_chapter(path, i, ctx)
+        if path.name.startswith("L"):  # topics removed from earlier curricula
+            h, meta = build_chapter(path, path.name.split("-")[0], ctx, legacy=True)
+            chapters_html.append(h)
+            metas.append(meta)
+            continue
+        number = int(path.name[:2]) if path.name[:2].isdigit() else i
+        if number == 0:  # 00-*.md: an introduction that is not an exam domain
+            prologue_html, prologue = build_prologue(path, ctx)
+            continue
+        h, meta = build_chapter(path, number, ctx)
         chapters_html.append(h)
         metas.append(meta)
     apps_html, apps = [], []
@@ -388,12 +437,12 @@ def render_html(book: dict, reg: dict) -> Path:
             h, title = build_plain(path, ctx, "appendix")
             apps_html.append(h)
             apps.append((path.stem, title))
-    front = front_matter(book, ctx, metas, apps, reg)
+    front = front_matter(book, ctx, metas, apps, reg, prologue)
     css = (PDF_TOOL / "book.css").read_text(encoding="utf-8")
     nm = NODE_MODULES.as_uri()
     title = re.search(r"^# (.+)$", (folder / "README.md").read_text(encoding="utf-8"), re.MULTILINE)
     doc = f'''<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar"><head><meta charset="utf-8">
 <title>{html.escape(title.group(1) if title else folder.name)}</title>
 <style>{font_css()}</style>
 <style>{css}</style>
@@ -421,10 +470,12 @@ window.addEventListener("load", async () => {{
 }});
 </script>
 </head><body>
-<div class="running-title" data-title="{html.escape(folder.name)}"></div>
+<div class="book" dir="rtl">
 {front}
+{prologue_html}
 {"".join(chapters_html)}
 {"".join(apps_html)}
+</div>
 </body></html>
 '''
     bk.BUILD_DIR.mkdir(parents=True, exist_ok=True)

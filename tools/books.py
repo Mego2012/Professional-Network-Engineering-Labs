@@ -39,6 +39,9 @@ from questions import load_registries
 BOOKS_DIR = REPO_ROOT / "books" / "ar"
 BUILD_DIR = REPO_ROOT / "build" / "books"
 ANCHOR = re.compile(r'^<a id="topic-([0-9][0-9A-Za-z.]*)"></a>\s*$', re.MULTILINE)
+# Sections on topics removed from earlier versions of the exam live in L*.md files ("legacy" part);
+# they are held to the same section rules but are not official objectives of the current exam.
+LEGACY_ANCHOR = re.compile(r'^<a id="legacy-([a-z0-9][a-z0-9-]*)"></a>\s*$', re.MULTILINE)
 REQUIRED_SUBSECTIONS = ["الشرح", "مثال عملي", "الأخطاء الشائعة", "استكشاف الأعطال", "نقاط مهمة للامتحان",
                         "أسئلة مراجعة", "اللابات وبنك الأسئلة"]
 MIN_WORDS = 600            # words of running text per topic section, code blocks excluded
@@ -54,9 +57,9 @@ CODE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 
 
-def split_sections(text: str) -> list[tuple[str, str]]:
+def split_sections(text: str, anchor: re.Pattern = ANCHOR) -> list[tuple[str, str]]:
     """Return (topic_id, section_text) pairs; a section runs to the next anchor or chapter heading."""
-    matches = list(ANCHOR.finditer(text))
+    matches = list(anchor.finditer(text))
     sections = []
     for i, m in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
@@ -128,6 +131,15 @@ def load_books(regs: dict, errors: list[str]) -> dict[str, dict]:
                     continue
                 errors.extend(f"{where}: {p}" for p in check_section(body))
                 done[topic] = str(crel)
+        legacy: list[str] = []
+        for part in (c for c in chapters if c.name.startswith("L")):
+            prel = part.relative_to(REPO_ROOT)
+            for slug, body in split_sections(part.read_text(encoding="utf-8"), LEGACY_ANCHOR):
+                if slug in legacy:
+                    errors.append(f"{prel}: legacy section {slug}: duplicate")
+                    continue
+                errors.extend(f"{prel}: legacy section {slug}: {p}" for p in check_section(body))
+                legacy.append(slug)
         chapters = [c for c in chapters if not c.name.startswith("A") and c.name != REVIEW_LOG]
         reviewed = set()
         log = folder / REVIEW_LOG
@@ -142,7 +154,7 @@ def load_books(regs: dict, errors: list[str]) -> dict[str, dict]:
             words = len(re.findall(r"\S+", CODE.sub(" ", path.read_text(encoding="utf-8")))) if path.is_file() else 0
             appendix_ok[name] = words >= minimum
         books[cert] = {"folder": folder, "chapters": chapters, "done": done, "topics": topics,
-                       "status": regs[cert]["doc"]["status"], "reviewed": reviewed & set(done),
+                       "status": regs[cert]["doc"]["status"], "reviewed": reviewed & set(done), "legacy": legacy,
                        "appendices": appendix_ok}
     return books
 
@@ -197,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
             complete = (len(b["done"]) == len(b["topics"]) and b["reviewed"] == set(b["topics"])
                         and all(b["appendices"].values()))
             print(f"{cert:34} sections={len(b['done']):4}/{len(b['topics']):<4} reviewed={len(b['reviewed']):4} "
-                  f"appendices={sum(b['appendices'].values())}/{len(APPENDICES)} "
+                  f"appendices={sum(b['appendices'].values())}/{len(APPENDICES)} legacy={len(b['legacy'])} "
                   f"{'COMPLETE' if complete else 'in progress'}")
         else:
             print(f"{cert:34} book not started (0/{len(reg['topics'])} topics)")
