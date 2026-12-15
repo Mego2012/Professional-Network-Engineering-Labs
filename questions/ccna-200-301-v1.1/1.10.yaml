@@ -58,8 +58,8 @@ questions:
          Subnet Mask . . . . . . . . . . . : 255.255.0.0
          Default Gateway . . . . . . . . . :
     choices:
-      - {id: A, text: "The PC did not receive a reply from a DHCP server and assigned itself an APIPA address.", explanation: "Correct. DHCP is enabled, but the address is from 169.254.0.0/16 and there is no gateway, which is the APIPA fallback."}
-      - {id: B, text: "The PC has a duplicate static IPv4 address.", explanation: "Incorrect. DHCP is enabled, so no static address is configured; a duplicate would show a different status."}
+      - {id: A, text: "The PC got no reply from a DHCP server and assigned itself an APIPA address.", explanation: "Correct. DHCP is enabled, and the 169.254.x.x autoconfiguration address with no gateway shows that DHCP failed."}
+      - {id: B, text: "The PC has a duplicate static IPv4 address that conflicts with another host on the LAN.", explanation: "Incorrect. DHCP is enabled, and the 169.254.x.x address is autoconfigured, not static."}
       - {id: C, text: "The DNS server address is wrong.", explanation: "Incorrect. DNS cannot be the root cause when the host does not even have a usable address or gateway."}
       - {id: D, text: "The network adapter is disabled.", explanation: "Incorrect. A disabled adapter would not show addresses in the Preferred state."}
     answer: [A]
@@ -94,7 +94,7 @@ questions:
       192.168.10.0/26 dev eth0 proto kernel scope link src 192.168.10.25
     choices:
       - {id: A, text: "The default gateway 192.168.10.65 is outside the server's subnet 192.168.10.0/26.", explanation: "Correct. The /26 subnet ends at .63, so the server cannot ARP for a gateway at .65."}
-      - {id: B, text: "The broadcast address should be 192.168.10.255.", explanation: "Incorrect. .63 is the correct broadcast for 192.168.10.0/26."}
+      - {id: B, text: "The broadcast address should be 192.168.10.255, so off-subnet packets are misdirected.", explanation: "Incorrect. For 192.168.10.0/26, 192.168.10.63 is the correct broadcast address, and the broadcast address does not affect routing."}
       - {id: C, text: "The interface is down.", explanation: "Incorrect. The flags show UP and LOWER_UP."}
       - {id: D, text: "The server needs a /24 route for 192.168.10.0.", explanation: "Incorrect. The connected /26 route is correct; the problem is the gateway address."}
     answer: [A]
@@ -169,9 +169,9 @@ questions:
     type: single
     question: "In Windows ipconfig output, a link-local address is shown as fe80::4c1d:9a2e:51b7:23f0%12. What does %12 represent?"
     choices:
-      - {id: A, text: "The zone (interface) index that identifies which interface the link-local address belongs to", explanation: "Correct. Because every interface has an fe80::/64, the zone index disambiguates them."}
-      - {id: B, text: "The prefix length of the address", explanation: "Incorrect. Prefix lengths are written with a slash, for example /64."}
-      - {id: C, text: "The number of hops to the default gateway", explanation: "Incorrect. Addresses carry no hop counts."}
+      - {id: A, text: "The zone (interface) index identifying which interface the link-local address belongs to", explanation: "Correct. Link-local addresses can repeat on every link, so Windows appends the interface index as a zone ID."}
+      - {id: B, text: "The prefix length of the address, written after % instead of / for link-local addresses", explanation: "Incorrect. The prefix length is written after a slash; %12 is the zone index."}
+      - {id: C, text: "The number of router hops between the host and the default gateway that advertised this prefix", explanation: "Incorrect. Hop counts are not part of an address; %12 is the zone (interface) index."}
       - {id: D, text: "The DHCPv6 lease time in hours", explanation: "Incorrect. Lease information is shown on separate lines."}
     answer: [A]
     explanation: "The %zone syntax (RFC 4007) is needed when using link-local addresses on multi-interface hosts, for example 'ping fe80::1%12'."
@@ -183,8 +183,8 @@ questions:
     type: single
     question: "Windows 'ipconfig' shows both an 'IPv6 Address' and a 'Temporary IPv6 Address' in the same global prefix. What is the purpose of the temporary address?"
     choices:
-      - {id: A, text: "It is a randomised, short-lived address used as the source for outgoing connections to improve privacy.", explanation: "Correct. Temporary addresses (RFC 8981) change regularly so a host cannot be tracked by a stable interface ID."}
-      - {id: B, text: "It is a tentative address that has not finished Duplicate Address Detection.", explanation: "Incorrect. Tentative addresses are a different state; temporary addresses are fully usable."}
+      - {id: A, text: "It is a randomised, short-lived source address for outgoing connections, used for privacy.", explanation: "Correct. Temporary (privacy) addresses change over time so outbound traffic is harder to track to one device."}
+      - {id: B, text: "It is a tentative address that has not yet finished Duplicate Address Detection on the link.", explanation: "Incorrect. Tentative is a DAD state; a temporary address is a separate, randomised privacy address."}
       - {id: C, text: "It is the address of the default gateway.", explanation: "Incorrect. The gateway appears under 'Default Gateway', usually as a link-local address."}
       - {id: D, text: "It is a link-local address.", explanation: "Incorrect. Link-local addresses are listed separately and begin with fe80."}
     answer: [A]
@@ -212,8 +212,8 @@ questions:
     question: "A Windows PC can ping 198.51.100.80 by address but cannot open https://www.example.com. 'ipconfig /all' shows a correct address, mask and gateway, and 'nslookup www.example.com' times out. What should be checked next?"
     choices:
       - {id: A, text: "The DNS server addresses configured on the PC and whether those servers are reachable", explanation: "Correct. Working IP connectivity with failing name lookups points to the DNS configuration or DNS server."}
-      - {id: B, text: "The subnet mask, because a wrong mask always blocks name resolution", explanation: "Incorrect. The mask is reported correct and IP reachability works."}
-      - {id: C, text: "The default gateway, because remote addresses are unreachable", explanation: "Incorrect. A remote address was pinged successfully, so the gateway works."}
+      - {id: B, text: "The subnet mask, because an incorrect mask stops DNS replies from reaching the PC", explanation: "Incorrect. ipconfig shows a correct mask, and the PC already reaches remote addresses."}
+      - {id: C, text: "The default gateway, because remote addresses such as the DNS server may be unreachable", explanation: "Incorrect. The PC already pings a remote address, so the gateway works; the DNS servers themselves need checking."}
       - {id: D, text: "The MAC address of the network adapter", explanation: "Incorrect. Layer 2 is clearly working if remote pings succeed."}
     answer: [A]
     explanation: "Work up the layers: address, mask, gateway, then DNS. Use 'ipconfig /all' to read the DNS servers, ping them, and try 'nslookup www.example.com <other-server>' to isolate the problem."
@@ -302,9 +302,9 @@ questions:
       $ ip -6 route show default
       default via fe80::1 dev eth0 proto ra metric 1024
     choices:
-      - {id: A, text: "The host learned its global prefix and default router from a Router Advertisement, and the router's link-local address is the gateway.", explanation: "Correct. 'dynamic' with lifetimes shows an autoconfigured address, and 'proto ra' shows the default route came from an RA."}
+      - {id: A, text: "The host learned its global prefix and default router from a Router Advertisement; fe80::1 is the gateway.", explanation: "Correct. The global address is 'dynamic' and the default route is 'proto ra' via the router's link-local address fe80::1."}
       - {id: B, text: "The global address was configured statically.", explanation: "Incorrect. Static addresses show valid_lft forever and no 'dynamic' flag."}
-      - {id: C, text: "The default gateway is unreachable because it is a link-local address.", explanation: "Incorrect. Link-local next hops are normal for IPv6 default routes."}
+      - {id: C, text: "The default gateway is unreachable, because a link-local address cannot be used as a next hop off the link.", explanation: "Incorrect. Link-local next hops are normal in IPv6; the router is on the same link as the host."}
       - {id: D, text: "The host has no link-local address.", explanation: "Incorrect. The fe80:: address with 'scope link' is the link-local address."}
     answer: [A]
     explanation: "SLAAC gives the host a /64 global address with finite lifetimes. The interface ID contains ff:fe, so this host uses EUI-64; the gateway is the router's link-local address learned from the RA."

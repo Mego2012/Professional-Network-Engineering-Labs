@@ -34,9 +34,9 @@ questions:
     type: single
     question: "What is the difference between PUT and PATCH?"
     choices:
-      - {id: A, text: "PUT replaces the target resource with the supplied representation; PATCH applies a partial modification", explanation: "Correct. Use PATCH to change only some fields."}
+      - {id: A, text: "PUT replaces the target resource with the supplied data; PATCH modifies only part of it", explanation: "Correct. Use PATCH to change only some fields."}
       - {id: B, text: "They are identical", explanation: "Incorrect. Their semantics differ."}
-      - {id: C, text: "PUT deletes the resource and PATCH creates it", explanation: "Incorrect. Neither is a delete or pure create operation in this sense."}
+      - {id: C, text: "PUT deletes the resource and recreates it, while PATCH creates it only when it is missing", explanation: "Incorrect. Neither is a delete or pure create operation in this sense."}
       - {id: D, text: "PATCH is used only for reading data", explanation: "Incorrect. PATCH modifies data."}
     answer: [A]
     explanation: "Sending PUT with only one field may remove the fields that were not included, depending on the API. PATCH (RFC 5789) is for partial updates."
@@ -77,9 +77,9 @@ questions:
     type: single
     question: "What is the difference between HTTP 401 and 403 responses?"
     choices:
-      - {id: A, text: "401 means the resource was not found; 403 means the server crashed", explanation: "Incorrect mapping."}
+      - {id: A, text: "401 means the resource was not found; 403 means the server failed internally", explanation: "Incorrect mapping. Not found is 404, and a server failure is a 5xx code."}
       - {id: B, text: "403 means success with warnings", explanation: "Incorrect. 403 is an error."}
-      - {id: C, text: "401 means authentication is missing or invalid; 403 means the client is authenticated (or identified) but not allowed to perform the action", explanation: "Correct. Authentication versus authorization."}
+      - {id: C, text: "401: authentication missing or invalid; 403: authenticated but not allowed", explanation: "Correct. 403 means the client is authenticated (or identified) but not allowed to perform the action: authentication versus authorization."}
       - {id: D, text: "They are identical", explanation: "Incorrect. Their meanings differ."}
     answer: [C]
     explanation: "401 Unauthorized: send valid credentials or a valid token. 403 Forbidden: the identity lacks permission for the request."
@@ -91,8 +91,8 @@ questions:
     type: single
     question: "Which characteristic is a core REST constraint?"
     choices:
-      - {id: A, text: "The server must keep a TCP session per client for its lifetime", explanation: "Incorrect. Not a REST constraint."}
-      - {id: B, text: "Stateless interactions: each request contains all information needed to process it", explanation: "Correct. The server does not keep client session state between requests."}
+      - {id: A, text: "The server must keep a session and its context for each client between requests", explanation: "Incorrect. That is the opposite of the REST stateless constraint."}
+      - {id: B, text: "Stateless: each request contains all information needed to process it", explanation: "Correct. The server does not keep client session state between requests."}
       - {id: C, text: "Requests must be encoded in ASN.1", explanation: "Incorrect. REST does not require ASN.1."}
       - {id: D, text: "Only the POST method may be used", explanation: "Incorrect. REST uses multiple methods."}
     answer: [B]
@@ -105,9 +105,9 @@ questions:
     type: single
     question: "Which statement about HTTP Basic authentication is correct?"
     choices:
-      - {id: A, text: "The password is hashed with SHA-256 before being sent", explanation: "Incorrect. Basic does not hash."}
+      - {id: A, text: "The password is hashed with SHA-256 and a server nonce before it is placed in the header", explanation: "Incorrect. Basic does not hash; hashing with a nonce describes Digest authentication."}
       - {id: B, text: "It uses a certificate on the client", explanation: "Incorrect. That is mutual TLS."}
-      - {id: C, text: "Credentials are Base64-encoded in the Authorization header, which is not encryption, so HTTPS must be used", explanation: "Correct. Base64 is trivially decoded."}
+      - {id: C, text: "Credentials are only Base64-encoded in the Authorization header, so HTTPS must be used", explanation: "Correct. Base64 is not encryption and is trivially decoded."}
       - {id: D, text: "It sends no credentials", explanation: "Incorrect. It sends username and password."}
     answer: [C]
     explanation: "Basic authentication (RFC 7617) is simple but must be protected by TLS. Many controllers use it only to obtain a token, which is then used for later requests."
@@ -242,8 +242,8 @@ questions:
     question: "A request returns status code 500. Where is the problem most likely located?"
     choices:
       - {id: A, text: "In the URI path", explanation: "Incorrect. That would usually be 404."}
-      - {id: B, text: "On the server/API side, which failed while processing a seemingly valid request", explanation: "Correct. 5xx indicates a server error."}
-      - {id: C, text: "In the client's credentials", explanation: "Incorrect. That would usually be 401."}
+      - {id: B, text: "On the server or API side, which failed while processing the request", explanation: "Correct. 5xx indicates a server error with a seemingly valid request."}
+      - {id: C, text: "In the client's credentials, which the server rejected as expired or invalid", explanation: "Incorrect. That would usually be 401."}
       - {id: D, text: "In the client's JSON syntax", explanation: "Incorrect. That would usually be 400."}
     answer: [B]
     explanation: "Check server logs or retry later. If the error is consistently caused by specific input, the API may also be failing to validate data properly."
@@ -255,10 +255,10 @@ questions:
     type: troubleshooting
     question: "A script sends a POST to create a VLAN, and the API returns 415 Unsupported Media Type. The JSON body is valid. What should be fixed?"
     choices:
-      - {id: A, text: "Change the method to GET", explanation: "Incorrect. GET cannot create resources."}
-      - {id: B, text: "Remove authentication", explanation: "Incorrect. Unrelated to the media type error."}
+      - {id: A, text: "Change the method to GET, because POST bodies must use form encoding", explanation: "Incorrect. GET cannot create resources, and POST bodies can be JSON."}
+      - {id: B, text: "Remove the authentication header, which changes how the server reads the body type", explanation: "Incorrect. Authentication is unrelated to the media type error."}
       - {id: C, text: "Use XML key order", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "Set the Content-Type header to the media type the API expects, for example application/json", explanation: "Correct. The server did not accept the declared body format."}
+      - {id: D, text: "Set Content-Type to the media type the API expects, such as application/json", explanation: "Correct. The server did not accept the declared body format."}
     answer: [D]
     explanation: "415 means the server refuses the payload format. Missing or wrong Content-Type is the usual cause."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
@@ -270,9 +270,9 @@ questions:
     question: "Which is the most secure way for a script to use a controller's REST API repeatedly during a long job?"
     choices:
       - {id: A, text: "Use HTTP without TLS to save CPU", explanation: "Incorrect. Credentials would be exposed."}
-      - {id: B, text: "Authenticate once over HTTPS to obtain a time-limited token and send it in the Authorization header for subsequent requests", explanation: "Correct. Limits password exposure."}
-      - {id: C, text: "Store the password in the script in clear text in a shared repository", explanation: "Incorrect. Exposes credentials."}
-      - {id: D, text: "Embed the administrator password in the URL of every request", explanation: "Incorrect. URLs are logged in many places."}
+      - {id: B, text: "Authenticate once over HTTPS for a time-limited token and send it in later requests", explanation: "Correct. The token goes in the Authorization header, which limits password exposure."}
+      - {id: C, text: "Store the password in clear text in the script so it can re-authenticate every request", explanation: "Incorrect. Exposes credentials to anyone who can read the script or repository."}
+      - {id: D, text: "Embed the administrator password in the URL of every request sent over HTTPS", explanation: "Incorrect. URLs are logged in many places, even when HTTPS is used."}
     answer: [B]
     explanation: "Use HTTPS, short-lived tokens and secrets stored in a vault or environment variables, never hard-coded in repositories."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6749", "https://www.rfc-editor.org/rfc/rfc6750"]

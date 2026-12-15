@@ -75,7 +75,7 @@ questions:
     question: "A site uses the unique local prefix fd12:3456:789a::/48 and assigns the subnet fd12:3456:789a:1::/64 to a LAN. What is the 40-bit Global ID of this ULA prefix?"
     choices:
       - {id: A, text: "12:3456:789a (hex 123456789a)", explanation: "Correct. After the 8 bits fd (prefix fc00::/7 plus L=1) come 40 bits of Global ID: 12 3456 789a."}
-      - {id: B, text: "fd12:3456", explanation: "Incorrect. fd is the prefix and L bit, not part of the Global ID, and 3456 alone is too short."}
+      - {id: B, text: "fd12:3456:789a (the whole /48 prefix)", explanation: "Incorrect. The /48 also includes the 8-bit fd prefix; the Global ID is the 40 bits after it."}
       - {id: C, text: "0001", explanation: "Incorrect. 0001 in the fourth hextet is the 16-bit Subnet ID."}
       - {id: D, text: "3456:789a:1", explanation: "Incorrect. This mixes part of the Global ID with the Subnet ID."}
     answer: [A]
@@ -88,10 +88,10 @@ questions:
     type: single
     question: "Why does RFC 4193 require the ULA Global ID to be generated pseudo-randomly?"
     choices:
-      - {id: A, text: "To make it very unlikely that two sites choose the same prefix, so networks can later be interconnected or merged without renumbering.", explanation: "Correct. A random 40-bit value gives a very low probability of collision between independently chosen ULA prefixes."}
+      - {id: A, text: "So that two sites are unlikely to pick the same prefix and can later interconnect or merge without renumbering.", explanation: "Correct. A random 40-bit Global ID makes collisions very unlikely, so ULA networks can be joined later without renumbering."}
       - {id: B, text: "To encrypt traffic between ULA hosts.", explanation: "Incorrect. Addressing provides no encryption."}
       - {id: C, text: "So that ISPs can route ULA prefixes globally.", explanation: "Incorrect. ULAs are not meant to be routed on the global internet."}
-      - {id: D, text: "Because the Global ID is assigned by the regional internet registry.", explanation: "Incorrect. ULAs need no registration; the site generates the value itself."}
+      - {id: D, text: "Because the Global ID is assigned by the regional internet registry, which uses random values to prevent guessing.", explanation: "Incorrect. ULA Global IDs are generated locally by the site; no registry assigns them."}
     answer: [A]
     explanation: "This addresses a weakness of IPv4 private space, where everyone picks 10.0.0.0/24 or 192.168.1.0/24 and merges cause overlaps. A random Global ID avoids most such conflicts."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
@@ -116,9 +116,9 @@ questions:
     type: scenario
     question: "A Windows PC on an IPv6 LAN shows its default gateway as fe80::1%12 rather than a global address. Why?"
     choices:
-      - {id: A, text: "Hosts learn the default router from Router Advertisements, which are sourced from the router's link-local address.", explanation: "Correct. The RA's source address, a link-local address, becomes the default gateway; %12 is the interface zone index."}
+      - {id: A, text: "Hosts learn the default router from Router Advertisements, which come from the router's link-local address.", explanation: "Correct. RAs are sourced from the router's link-local address, so hosts install that address, with the interface zone, as the gateway."}
       - {id: B, text: "The router has no global address, so the PC cannot reach other networks.", explanation: "Incorrect. A link-local gateway is normal and works even when the router also has global addresses."}
-      - {id: C, text: "The PC is misconfigured with a static link-local gateway.", explanation: "Incorrect. This is the expected result of SLAAC or DHCPv6 with RAs."}
+      - {id: C, text: "The PC was misconfigured with a static link-local gateway; DHCPv6 should supply the router's global address.", explanation: "Incorrect. A link-local gateway is normal, and DHCPv6 does not provide a default gateway; hosts learn it from Router Advertisements."}
       - {id: D, text: "fe80::1 is a ULA used only for internal routing.", explanation: "Incorrect. fe80::1 is link-local, not unique local."}
     answer: [A]
     explanation: "Using link-local next hops keeps routing stable even if global prefixes change. Because link-local addresses are ambiguous across interfaces, hosts add a zone index (%12) to identify the outgoing interface."
@@ -142,10 +142,10 @@ questions:
     type: single
     question: "Which statement about IPv6 unique local addresses is correct?"
     choices:
-      - {id: A, text: "They can be routed inside a site or between cooperating sites, but are not expected to be routed on the global internet.", explanation: "Correct. RFC 4193 treats ULAs as global-scope addresses, but they are filtered at site borders and not announced to the internet."}
-      - {id: B, text: "They are valid only on a single link, like link-local addresses.", explanation: "Incorrect. ULAs can be routed across many links inside an organisation."}
-      - {id: C, text: "They must be registered with a regional internet registry before use.", explanation: "Incorrect. ULAs are self-assigned using a random Global ID."}
-      - {id: D, text: "They are automatically translated to global addresses by every IPv6 router.", explanation: "Incorrect. IPv6 routers do not translate addresses by default; ULA hosts typically also have GUAs for internet access."}
+      - {id: A, text: "They can be routed within a site or between cooperating sites, but not on the global internet.", explanation: "Correct. ULAs are intended for local communication within a site or a limited set of sites."}
+      - {id: B, text: "They are valid only on a single link and are not forwarded by routers, like link-local addresses.", explanation: "Incorrect. That describes link-local addresses; ULAs are routable within and between cooperating sites."}
+      - {id: C, text: "They must be registered with a regional internet registry before a site can use them.", explanation: "Incorrect. ULA prefixes are generated locally and require no registration."}
+      - {id: D, text: "They are automatically translated to global addresses by every IPv6 router at the site edge.", explanation: "Incorrect. IPv6 routers do not translate addresses by default."}
     answer: [A]
     explanation: "ULAs suit internal services that must keep stable addresses regardless of the provider. Hosts commonly carry both a ULA and a GUA and choose the source address based on the destination."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
@@ -203,7 +203,7 @@ questions:
     question: "When does a host legitimately send a packet with the unspecified address :: as its source?"
     choices:
       - {id: A, text: "During Duplicate Address Detection, before it owns a verified address", explanation: "Correct. DAD Neighbor Solicitations are sent from :: because the tentative address may not yet be used."}
-      - {id: B, text: "When sending traffic to the internet through NAT", explanation: "Incorrect. Internet traffic uses a valid global (or translated) source."}
+      - {id: B, text: "When it sends traffic to the internet through a NAT66 translator at the edge", explanation: "Incorrect. Translation, if used, still requires a real source address; :: is never used for normal traffic."}
       - {id: C, text: "Whenever it pings its default gateway", explanation: "Incorrect. Normal traffic uses a link-local or global source."}
       - {id: D, text: "When it forwards packets as a router", explanation: "Incorrect. Routers never forward packets sourced from ::."}
     answer: [A]
@@ -216,10 +216,10 @@ questions:
     type: troubleshooting
     question: "On R1, which has several IPv6 interfaces, an engineer types 'ping fe80::2' and IOS prompts 'Output Interface:'. Why?"
     choices:
-      - {id: A, text: "A link-local destination is ambiguous on a multi-interface router, so IOS needs to know which link to use.", explanation: "Correct. fe80::2 could exist on any connected link, and the routing table cannot choose between them."}
+      - {id: A, text: "A link-local address is ambiguous on a multi-interface router, so IOS asks which link to use.", explanation: "Correct. The same fe80:: address can exist on every link, so the outgoing interface must be specified."}
       - {id: B, text: "fe80::2 is not a valid unicast address.", explanation: "Incorrect. It is a valid link-local unicast address."}
       - {id: C, text: "IPv6 routing is disabled on R1.", explanation: "Incorrect. The prompt appears whether or not IPv6 routing is enabled."}
-      - {id: D, text: "Link-local addresses can only be pinged from a host, not from a router.", explanation: "Incorrect. Routers ping link-local addresses regularly; they just need the exit interface."}
+      - {id: D, text: "Link-local addresses can be pinged only from hosts, so IOS asks which host should source the ping.", explanation: "Incorrect. Routers can ping link-local addresses; IOS needs the outgoing interface, not a host."}
     answer: [A]
     explanation: "Every link has its own fe80::/64. Specify the interface at the prompt (for example GigabitEthernet0/0) so IOS knows on which link to send the echo request."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
@@ -259,7 +259,7 @@ questions:
     question: "An old internal design document numbers several IPv6 subnets from fec0::/10. What should an engineer use when refreshing the design?"
     choices:
       - {id: A, text: "Unique local addresses from fd00::/8 with a randomly generated Global ID", explanation: "Correct. RFC 3879 deprecated site-local fec0::/10, and RFC 4193 ULAs replaced it for internal addressing."}
-      - {id: B, text: "Keep fec0::/10 because it is the current IPv6 private range", explanation: "Incorrect. Site-local addresses are deprecated and should not be used in new deployments."}
+      - {id: B, text: "Keep fec0::/10, because site-local addresses are still the current IPv6 private range", explanation: "Incorrect. Site-local addresses (fec0::/10) were deprecated by RFC 3879 and replaced by ULAs."}
       - {id: C, text: "Link-local addresses from fe80::/10 for all internal subnets", explanation: "Incorrect. Link-local addresses cannot be routed between subnets."}
       - {id: D, text: "Multicast addresses from ff05::/16", explanation: "Incorrect. Multicast addresses cannot be assigned as interface unicast addresses."}
     answer: [A]
@@ -286,10 +286,10 @@ questions:
     type: single
     question: "If no link-local address is configured, how does Cisco IOS create the link-local address of an Ethernet interface by default?"
     choices:
-      - {id: A, text: "It combines fe80::/64 with a modified EUI-64 interface ID derived from the interface MAC address.", explanation: "Correct. IOS uses EUI-64 for automatically generated link-local addresses."}
+      - {id: A, text: "It combines fe80::/64 with a modified EUI-64 interface ID derived from the interface MAC.", explanation: "Correct. IOS builds the link-local address automatically from fe80::/64 and the EUI-64 interface ID."}
       - {id: B, text: "It always uses fe80::1.", explanation: "Incorrect. fe80::1 is a common manual choice, but it is not generated automatically."}
-      - {id: C, text: "It requests one from a DHCPv6 server.", explanation: "Incorrect. Link-local addresses are always self-generated; DHCPv6 does not assign them."}
-      - {id: D, text: "It copies the interface ID of the global unicast address configured on the interface.", explanation: "Incorrect. The link-local interface ID is derived from the MAC address, independently of any manually configured GUA."}
+      - {id: C, text: "It requests one from a DHCPv6 server, which tracks link-local addresses per interface.", explanation: "Incorrect. Link-local addresses are created locally; DHCPv6 does not assign them."}
+      - {id: D, text: "It copies the interface ID of the global unicast address that is configured on the same interface.", explanation: "Incorrect. The link-local address is built independently, using EUI-64 by default."}
     answer: [A]
     explanation: "Because link-local addresses are generated automatically, IPv6 can start Neighbor Discovery on a link before any global addressing exists. Many engineers override them with simple values like fe80::1."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]

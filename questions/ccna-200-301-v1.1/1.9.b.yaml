@@ -6,10 +6,10 @@ questions:
     type: single
     question: "How is a packet sent to an IPv6 anycast address delivered?"
     choices:
-      - {id: A, text: "To one interface, the nearest of the interfaces sharing that address according to the routing protocol", explanation: "Correct. Anycast is one-to-nearest: several nodes share the address and routing picks the closest."}
+      - {id: A, text: "To one interface: the nearest of those sharing the address, as chosen by the routing protocol", explanation: "Correct. Anycast delivers to a single interface, normally the topologically nearest one according to routing."}
       - {id: B, text: "To every interface that shares the address", explanation: "Incorrect. Delivery to all members describes multicast."}
       - {id: C, text: "To every node on the local link", explanation: "Incorrect. That describes the all-nodes multicast group ff02::1."}
-      - {id: D, text: "To a randomly chosen interface anywhere in the world", explanation: "Incorrect. Selection is based on routing distance, not chosen at random."}
+      - {id: D, text: "To one interface picked at random among all those sharing the address, regardless of distance", explanation: "Incorrect. Delivery follows the routing protocol's best path, not random selection."}
     answer: [A]
     explanation: "RFC 4291 defines anycast as an identifier for a set of interfaces where a packet is delivered to one of them, normally the nearest by the routing protocol's measure of distance."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
@@ -113,7 +113,7 @@ questions:
     question: "Why must nodes NOT perform Duplicate Address Detection on an anycast address?"
     choices:
       - {id: A, text: "Several nodes legitimately share the address, so DAD would wrongly report a duplicate.", explanation: "Correct. RFC 4862 states that DAD must not be performed on anycast addresses."}
-      - {id: B, text: "Anycast addresses are multicast addresses, which never need DAD.", explanation: "Incorrect. Anycast addresses come from unicast space, not multicast space."}
+      - {id: B, text: "Anycast addresses are taken from the multicast range, and multicast addresses never need DAD.", explanation: "Incorrect. Anycast addresses come from the unicast address space and are indistinguishable from unicast addresses."}
       - {id: C, text: "DAD works only for link-local addresses.", explanation: "Incorrect. DAD is performed on global, unique local and link-local unicast addresses."}
       - {id: D, text: "Anycast addresses are always assigned by DHCPv6, which already checks uniqueness.", explanation: "Incorrect. Anycast addresses are configured explicitly, not by DHCPv6."}
     answer: [A]
@@ -126,10 +126,10 @@ questions:
     type: single
     question: "What is the key difference between anycast and multicast delivery?"
     choices:
-      - {id: A, text: "Anycast delivers to one member of the group (the nearest); multicast delivers to every member of the group.", explanation: "Correct. This is the defining difference between one-to-nearest and one-to-many."}
+      - {id: A, text: "Anycast delivers to one group member (the nearest); multicast delivers to every member of the group.", explanation: "Correct. Anycast is one-to-nearest, while multicast is one-to-many."}
       - {id: B, text: "Anycast uses ff00::/8 and multicast uses 2000::/3.", explanation: "Incorrect. Multicast uses ff00::/8; anycast has no dedicated prefix."}
       - {id: C, text: "Anycast works only on the local link.", explanation: "Incorrect. Anycast is commonly used across routed networks and the internet."}
-      - {id: D, text: "Multicast requires each receiver to have the same unicast address.", explanation: "Incorrect. Multicast receivers join a group address; they keep their own unicast addresses."}
+      - {id: D, text: "Multicast requires every receiver to share one unicast address, while anycast uses an ff00::/8 group address.", explanation: "Incorrect. This mixes the two up: multicast receivers join an ff00::/8 group, and anycast instances share a unicast address."}
     answer: [A]
     explanation: "Both involve a set of interfaces, but anycast picks a single destination from the set, while multicast replicates the packet to all interested receivers."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
@@ -154,10 +154,10 @@ questions:
     type: scenario
     question: "Data centres DC-East and DC-West both host a service at 2001:db8:53::53 and both advertise 2001:db8:53::/48 into OSPFv3. Branch router BR learns the prefix from DC-East with a cost of 20 and from DC-West with a cost of 50. What happens to traffic from BR's users, and what happens if DC-East fails?"
     choices:
-      - {id: A, text: "Traffic goes to DC-East; if DC-East fails and its route is withdrawn, BR converges and sends traffic to DC-West.", explanation: "Correct. The lower-cost path wins, and the remaining advertisement takes over after convergence."}
+      - {id: A, text: "Traffic goes to DC-East; if DC-East fails and its route is withdrawn, BR reroutes to DC-West.", explanation: "Correct. BR uses the lowest-cost path; when that route is withdrawn, the DC-West route becomes the best path."}
       - {id: B, text: "Traffic is duplicated to both data centres.", explanation: "Incorrect. Anycast delivers to one instance only."}
       - {id: C, text: "Traffic goes to DC-West because it advertised the prefix last.", explanation: "Incorrect. OSPF selects the path with the lowest total cost, not the most recent advertisement."}
-      - {id: D, text: "BR drops the traffic because the same prefix is advertised from two places.", explanation: "Incorrect. Receiving the same prefix from several sources is normal and is exactly how anycast works."}
+      - {id: D, text: "BR drops the traffic, because OSPFv3 rejects a prefix that is advertised by routers in two places.", explanation: "Incorrect. Advertising the same prefix from several locations is normal and is how anycast works."}
     answer: [A]
     explanation: "Anycast reuses ordinary routing: the best metric decides which instance is nearest. Failover is as fast as the routing protocol's convergence."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786", "https://www.rfc-editor.org/rfc/rfc4291"]
@@ -168,8 +168,8 @@ questions:
     type: single
     question: "Which consideration applies particularly to running long-lived TCP sessions towards an anycast address?"
     choices:
-      - {id: A, text: "A routing change during the session can shift packets to a different instance that has no state for the connection, breaking it.", explanation: "Correct. Stateful services must account for route changes that move clients between instances."}
-      - {id: B, text: "TCP cannot be used with anycast addresses at all.", explanation: "Incorrect. TCP works over anycast and is widely used; the concern is stability during routing changes."}
+      - {id: A, text: "A routing change mid-session can shift packets to another instance with no state for the connection.", explanation: "Correct. The new instance has no TCP state, so the session is reset; long-lived sessions are most exposed to this."}
+      - {id: B, text: "TCP cannot be used with anycast addresses, because its three-way handshake requires a globally unique address.", explanation: "Incorrect. TCP over anycast works, for example for DNS over TCP; the risk is routing changes during long sessions."}
       - {id: C, text: "Every TCP segment is delivered to all instances.", explanation: "Incorrect. Each packet goes to one instance; the risk is that the chosen instance may change."}
       - {id: D, text: "Anycast forces TCP to use UDP port numbers.", explanation: "Incorrect. Transport protocols are unaffected by the address type."}
     answer: [A]
@@ -231,8 +231,8 @@ questions:
     type: single
     question: "A client sends DNS queries to an anycast address shared by servers in three regions. What does the client need to know about the other server locations?"
     choices:
-      - {id: A, text: "Nothing; the client sends to one address and the network delivers the packet to the nearest instance.", explanation: "Correct. Anycast is transparent to the sender."}
-      - {id: B, text: "The unicast address of every server, so it can choose one.", explanation: "Incorrect. Anycast spares clients from tracking individual servers."}
+      - {id: A, text: "Nothing; it sends to one address and the network delivers to the nearest instance.", explanation: "Correct. Anycast is transparent to the client; routing selects the instance."}
+      - {id: B, text: "The unicast address of every server, so that it can measure latency and pick the closest one.", explanation: "Incorrect. With anycast the client uses one address, and routing chooses the instance."}
       - {id: C, text: "The MAC address of the nearest server.", explanation: "Incorrect. MAC addresses matter only on the local link and are resolved by Neighbor Discovery."}
       - {id: D, text: "The multicast group that the servers have joined.", explanation: "Incorrect. Anycast does not use multicast groups."}
     answer: [A]
@@ -276,7 +276,7 @@ questions:
       - {id: A, text: "Assign one anycast address to the service at both sites and advertise its prefix from both", explanation: "Correct. Routing directs each branch to the closer site while clients use a single address."}
       - {id: B, text: "Assign a multicast address to the service", explanation: "Incorrect. Multicast would deliver requests to both sites, and the service would answer twice."}
       - {id: C, text: "Use a link-local address for the service", explanation: "Incorrect. Link-local addresses cannot be reached from other subnets or branches."}
-      - {id: D, text: "Give each site a different ULA and hard-code both on clients", explanation: "Incorrect. Clients would need logic to pick a site; this does not provide automatic nearest selection."}
+      - {id: D, text: "Give each site a different ULA and hard-code both on clients, which try the closer one first", explanation: "Incorrect. Clients then need two addresses and have no way to know which site is closer; anycast gives one address with routing choosing the site."}
     answer: [A]
     explanation: "Anycast gives location-independent service addressing with routing-based selection and failover, without changes on clients."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4786"]

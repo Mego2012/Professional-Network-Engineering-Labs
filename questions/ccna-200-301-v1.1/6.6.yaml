@@ -6,10 +6,10 @@ questions:
     type: single
     question: "Which statement describes how Ansible communicates with Cisco IOS devices?"
     choices:
-      - {id: A, text: "It requires an Ansible agent installed on every router", explanation: "Incorrect. Ansible is agentless."}
+      - {id: A, text: "It requires an Ansible agent installed on every router, which reports back to the control node", explanation: "Incorrect. Ansible is agentless."}
       - {id: B, text: "It only works through SNMP Set requests", explanation: "Incorrect. Not how Ansible manages network devices."}
-      - {id: C, text: "Devices pull configurations from Ansible every 30 minutes by default", explanation: "Incorrect. That is a pull model typical of agent-based tools such as Puppet."}
-      - {id: D, text: "It is agentless and connects from a control node, typically over SSH (or via NETCONF/HTTP APIs)", explanation: "Correct. No software is installed on the network devices."}
+      - {id: C, text: "Devices pull configurations from the Ansible server every 30 minutes by default", explanation: "Incorrect. That is a pull model typical of agent-based tools such as Puppet."}
+      - {id: D, text: "It is agentless and connects from a control node, typically over SSH or device APIs", explanation: "Correct. No software is installed on the network devices; NETCONF/HTTP APIs can also be used."}
     answer: [D]
     explanation: "Ansible's push, agentless model suits network devices that cannot run agents. Connection plugins include network_cli (SSH CLI), netconf and httpapi."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
@@ -34,10 +34,10 @@ questions:
     type: single
     question: "Which language and tool pair is correct for Terraform?"
     choices:
-      - {id: A, text: "HashiCorp Configuration Language (HCL) describing desired infrastructure, executed by the terraform CLI", explanation: "Correct. Declarative infrastructure as code."}
-      - {id: B, text: "YAML playbooks executed by ansible-playbook", explanation: "Incorrect. That is Ansible."}
+      - {id: A, text: "HCL files describing the desired infrastructure, executed by the terraform CLI", explanation: "Correct. HashiCorp Configuration Language (HCL) is declarative infrastructure as code."}
+      - {id: B, text: "YAML playbooks describing tasks in order, executed by ansible-playbook", explanation: "Incorrect. That is Ansible."}
       - {id: C, text: "Bash scripts executed by cron", explanation: "Incorrect. Not Terraform's model."}
-      - {id: D, text: "Ruby manifests executed by agents", explanation: "Incorrect. Not Terraform."}
+      - {id: D, text: "Ruby manifests describing desired state, applied by agents on each managed node", explanation: "Incorrect. That describes agent-based tools such as Puppet, not Terraform."}
     answer: [A]
     explanation: "Terraform configurations declare resources; providers translate them into API calls to platforms such as clouds or network controllers."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
@@ -48,10 +48,10 @@ questions:
     type: single
     question: "What is the purpose of the Terraform state file?"
     choices:
-      - {id: A, text: "It records the resources Terraform manages and their current known attributes, so Terraform can compute what must change", explanation: "Correct. Maps configuration to real-world resources."}
+      - {id: A, text: "It records managed resources and their known attributes so Terraform can compute changes", explanation: "Correct. It maps configuration to real-world resources."}
       - {id: B, text: "It is a log of all syslog messages", explanation: "Incorrect. Unrelated."}
       - {id: C, text: "It stores the Ansible inventory", explanation: "Incorrect. Unrelated."}
-      - {id: D, text: "It contains the router's startup configuration", explanation: "Incorrect. Not its purpose."}
+      - {id: D, text: "It contains each router's startup configuration, which Terraform copies back after changes", explanation: "Incorrect. Not its purpose."}
     answer: [A]
     explanation: "Because the state may contain sensitive values, it should be stored securely (for example in a remote backend with access control), not in public repositories."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
@@ -92,9 +92,9 @@ questions:
                 - write memory
     choices:
       - {id: A, text: "The playbook is written in HCL", explanation: "Incorrect. It is YAML."}
-      - {id: B, text: "An agent must be installed on each router", explanation: "Incorrect. network_cli uses SSH."}
-      - {id: C, text: "The play removes the NTP server", explanation: "Incorrect. It adds the line."}
-      - {id: D, text: "The play targets the inventory group branch_routers and uses the network_cli connection with Cisco IOS modules", explanation: "Correct. Hosts, connection and modules are listed in the play."}
+      - {id: B, text: "An agent must be installed on each router before the play can connect to it", explanation: "Incorrect. network_cli uses SSH; no agent is needed."}
+      - {id: C, text: "The play removes the NTP server line from every router in the inventory group", explanation: "Incorrect. It adds the line."}
+      - {id: D, text: "The play targets group branch_routers using network_cli and Cisco IOS modules", explanation: "Correct. Hosts, connection and modules are listed in the play."}
     answer: [D]
     explanation: "ios_config pushes configuration lines (only if they are missing, which makes the task idempotent); ios_command runs EXEC commands."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
@@ -146,10 +146,10 @@ questions:
     type: single
     question: "What does an Ansible module do?"
     choices:
-      - {id: A, text: "It performs a specific unit of work, such as configuring VLANs or running commands, and reports whether it changed anything", explanation: "Correct. Modules are the building blocks of tasks."}
+      - {id: A, text: "It performs one unit of work, such as configuring VLANs, and reports any change", explanation: "Correct. Modules are the building blocks of tasks and report whether they changed anything."}
       - {id: B, text: "It encrypts SSH sessions", explanation: "Incorrect. SSH encrypts its own sessions."}
       - {id: C, text: "It stores infrastructure state", explanation: "Incorrect. Not a module's role."}
-      - {id: D, text: "It defines hosts and groups", explanation: "Incorrect. That is the inventory."}
+      - {id: D, text: "It defines the hosts and groups that a playbook targets, along with their connection settings", explanation: "Incorrect. That is the inventory."}
     answer: [A]
     explanation: "Network collections (for example cisco.ios) provide modules such as ios_config, ios_command and resource modules like ios_vlans and ios_interfaces."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://docs.ansible.com/"]
@@ -160,9 +160,9 @@ questions:
     type: single
     question: "Why is idempotency important for Ansible tasks that configure network devices?"
     choices:
-      - {id: A, text: "It forces every task to report 'changed'", explanation: "Incorrect. The opposite."}
-      - {id: B, text: "Running the playbook again does not make unnecessary changes when the device already matches the desired state", explanation: "Correct. Safe repeated runs; output shows 'ok' rather than 'changed'."}
-      - {id: C, text: "It makes the playbook run only once in a lifetime", explanation: "Incorrect. Playbooks can run repeatedly."}
+      - {id: A, text: "It forces every task to report 'changed' so that engineers can confirm each command was sent", explanation: "Incorrect. The opposite."}
+      - {id: B, text: "Re-running the playbook changes nothing when the device already matches the desired state", explanation: "Correct. Safe repeated runs; output shows 'ok' rather than 'changed'."}
+      - {id: C, text: "It makes the playbook run only once, so a second run cannot apply duplicate commands", explanation: "Incorrect. Playbooks can run repeatedly."}
       - {id: D, text: "It encrypts the playbook", explanation: "Incorrect. Encryption is done with Ansible Vault."}
     answer: [B]
     explanation: "Idempotent playbooks can be scheduled to enforce compliance and detect drift (tasks reporting 'changed' indicate drift)."
@@ -228,10 +228,10 @@ questions:
     type: single
     question: "What is a Terraform provider?"
     choices:
-      - {id: A, text: "A list of hosts to configure", explanation: "Incorrect. That is closer to an Ansible inventory."}
-      - {id: B, text: "An ISP that provides Internet access", explanation: "Incorrect. Not in Terraform terms."}
+      - {id: A, text: "A list of hosts to configure, grouped by site and device role", explanation: "Incorrect. That is closer to an Ansible inventory."}
+      - {id: B, text: "An ISP or cloud account that provides the network where resources are deployed", explanation: "Incorrect. Not in Terraform terms."}
       - {id: C, text: "The state file backup", explanation: "Incorrect. Not a provider."}
-      - {id: D, text: "A plugin that lets Terraform manage resources on a specific platform via its API (for example a cloud or a network controller)", explanation: "Correct. Translates resources into API calls."}
+      - {id: D, text: "A plugin that lets Terraform manage resources on a platform through its API", explanation: "Correct. It translates resources into API calls for a cloud or a network controller."}
     answer: [D]
     explanation: "Providers are downloaded by 'terraform init'. Cisco and partners publish providers for platforms such as Catalyst Center, Meraki, ACI and IOS XE."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf", "https://developer.hashicorp.com/terraform"]
