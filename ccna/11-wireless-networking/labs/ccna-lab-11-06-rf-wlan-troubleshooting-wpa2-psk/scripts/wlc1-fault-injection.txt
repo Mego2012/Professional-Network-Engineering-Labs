@@ -1,0 +1,46 @@
+# wlc1-fault-injection.txt - AireOS 8.x CLI for ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk
+#
+# FOR THE INSTRUCTOR (or a lab partner). Run it on WLC1 after the baseline in Task 1 works,
+# then hand the controller to the learner without showing this file.
+# It breaks WLAN 1 (CORP) and the RF plan in six ways (faults F1, F2, F4-F7 in the README;
+# F3 is the non-Wi-Fi interference data set in section 8).
+# CHANGE_ME_LAB_ONLY is the repository placeholder: type a real 64-hex-digit lab value when
+# you run F5, never commit it.
+# Static review only - not executed against a live controller by the authors.
+
+# F1 - 2.4 GHz adjacent-channel interference (1 / 3 / 6)
+config 802.11b disable AP1
+config 802.11b channel ap AP1 1
+config 802.11b enable AP1
+config 802.11b disable AP2
+config 802.11b channel ap AP2 3
+config 802.11b enable AP2
+config 802.11b disable AP3
+config 802.11b channel ap AP3 6
+config 802.11b enable AP3
+
+# F2 - 5 GHz co-channel interference: AP2 and AP3 both on 36 at 80 MHz, full power
+config 802.11a disable AP2
+config 802.11a chan_width AP2 80
+config 802.11a channel ap AP2 36
+config 802.11a txPower ap AP2 1
+config 802.11a enable AP2
+config 802.11a disable AP3
+config 802.11a chan_width AP3 80
+config 802.11a channel ap AP3 36
+config 802.11a txPower ap AP3 1
+config 802.11a enable AP3
+
+# F4-F7 - WLAN 1 (CORP) security, mapping and radio policy
+config wlan disable 1
+# F4 - TKIP only, AES disabled
+config wlan security wpa wpa2 ciphers aes disable 1
+config wlan security wpa wpa2 ciphers tkip enable 1
+# F5 - PSK stored as HEX instead of the ASCII passphrase the users were given
+config wlan security wpa akm psk set-key hex CHANGE_ME_LAB_ONLY 1
+# F6 - WLAN mapped to the management interface instead of users (VLAN 10)
+config wlan interface 1 management
+# F7 - radio policy 5 GHz only (2.4 GHz-only devices no longer see the SSID)
+config wlan radio 1 802.11a
+config wlan enable 1
+save config

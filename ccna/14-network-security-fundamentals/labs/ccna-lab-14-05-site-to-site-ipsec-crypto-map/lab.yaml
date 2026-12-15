@@ -1,0 +1,51 @@
+id: ccna-lab-14-05-site-to-site-ipsec-crypto-map
+title: "Site-to-site IPsec VPN with a crypto map (IKEv1, pre-shared key) and packet-capture verification"
+track: ccna
+module: 14-network-security-fundamentals
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.5 Describe IPsec remote access and site-to-site VPNs"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - >-
+    Cisco IOSv 15.9 for HQ-R1, BR1-R1 and ISP (CML reference platform image with crypto commands; GNS3/EVE-NG need
+    a legally obtained image) - CML-Free substitutes IOL-XE
+  - "VPCS or Alpine Linux for PC-HQ and PC-BR1 (free)"
+  - "Wireshark 3.x/4.x (free) for the capture on the HQ-R1 - ISP link; CML link capture or GNS3 'Start capture'"
+  - "Packet Tracer is not suitable: limited IKE algorithms and no real packet capture"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Two edge routers build a policy-based IPsec VPN over a simulated provider that has no private routes: ISAKMP
+  policy (AES-256, SHA-256, DH 14), pre-shared key, ESP tunnel-mode transform set, mirrored crypto ACLs and a crypto
+  map with PFS. Verification uses show crypto commands and a Wireshark capture of IKE and ESP; a classification task
+  separates site-to-site from remote-access requirements.
+nodes:
+  - name: HQ-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/HQ-R1.cfg
+    role: "HQ edge, VPN peer 203.0.113.1"
+  - name: ISP
+    type: isp
+    image: "IOSv 15.9"
+    config: configs/final/ISP.cfg
+    role: "Simulated provider, no 10.0.0.0/8 routes"
+  - name: BR1-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/BR1-R1.cfg
+    role: "Branch edge, VPN peer 198.51.100.1"
+  - {name: PC-HQ, type: workstation, image: "VPCS / Alpine Linux", role: "HQ host 10.0.10.10"}
+  - {name: PC-BR1, type: workstation, image: "VPCS / Alpine Linux", role: "Branch host 10.1.10.10"}
+links:
+  - {a: "PC-HQ:eth0", b: "HQ-R1:Gi0/0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "Capture point"}
+  - {a: "ISP:Gi0/1", b: "BR1-R1:Gi0/1", subnet: "198.51.100.0/30"}
+  - {a: "BR1-R1:Gi0/0", b: "PC-BR1:eth0", subnet: "10.1.10.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:5.5"
+  - "ccna-200-301-v2.0:4.5"

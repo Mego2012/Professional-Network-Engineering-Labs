@@ -1,0 +1,56 @@
+id: ccna-lab-14-08-ipsec-vpn-troubleshooting-remote-access
+title: "Multi-site IPsec VPN troubleshooting (five faults) and a remote-access VPN design"
+track: ccna
+module: 14-network-security-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.5 Describe IPsec remote access and site-to-site VPNs"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for HQ-R1, ISP, BR1-R1 and BR2-R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS or Alpine Linux for PC-HQ, PC-BR1 and PC-BR2 (free)"
+  - "7 nodes: exceeds the CML-Free limit of 5 - omit the PCs and use router-sourced pings (4 nodes)"
+  - "Remote-access design deliverable needs no equipment"
+summary: >-
+  A hub router with crypto map entries to two spokes, PAT on every edge and five independent faults (DH group,
+  pre-shared key bound to the wrong peer, transform-set mismatch, crypto map on the LAN interface, missing NAT
+  exemption). The learner repairs them bottom-up with ISAKMP states, SA counters and debugs, then designs a
+  remote-access VPN for mobile staff against explicit criteria.
+nodes:
+  - name: HQ-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/HQ-R1.cfg
+    role: "Hub, crypto map entries 10 (BR1) and 20 (BR2), PAT"
+  - name: ISP
+    type: isp
+    image: "IOSv 15.9"
+    config: configs/final/ISP.cfg
+    role: "Simulated provider"
+  - name: BR1-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/BR1-R1.cfg
+    role: "Spoke 1, PAT"
+  - name: BR2-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/BR2-R1.cfg
+    role: "Spoke 2, PAT"
+  - {name: PC-HQ, type: workstation, image: "VPCS / Alpine Linux", role: "HQ host 10.0.10.10"}
+  - {name: PC-BR1, type: workstation, image: "VPCS / Alpine Linux", role: "BR1 host 10.1.10.10"}
+  - {name: PC-BR2, type: workstation, image: "VPCS / Alpine Linux", role: "BR2 host 10.2.10.10"}
+links:
+  - {a: "PC-HQ:eth0", b: "HQ-R1:Gi0/0", subnet: "10.0.10.0/24"}
+  - {a: "HQ-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "ISP:Gi0/1", b: "BR1-R1:Gi0/1", subnet: "198.51.100.0/30"}
+  - {a: "ISP:Gi0/2", b: "BR2-R1:Gi0/1", subnet: "192.0.2.4/30"}
+  - {a: "BR1-R1:Gi0/0", b: "PC-BR1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "BR2-R1:Gi0/0", b: "PC-BR2:eth0", subnet: "10.2.10.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:5.5"
+  - "ccna-200-301-v2.0:4.5"

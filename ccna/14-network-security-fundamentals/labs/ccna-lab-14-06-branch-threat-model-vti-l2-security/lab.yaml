@@ -1,0 +1,69 @@
+id: ccna-lab-14-06-branch-threat-model-vti-l2-security
+title: "Branch threat model: IKEv2 VTI with OSPF, DHCP snooping/DAI/port security and a branch security program addendum"
+track: ccna
+module: 14-network-security-fundamentals
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.1 Define key security concepts (threats, vulnerabilities, exploits, and mitigation techniques)"
+  - "CCNA 200-301 v1.1: 5.2 Describe security program elements (user awareness, training, and physical access control)"
+  - "CCNA 200-301 v1.1: 5.5 Describe IPsec remote access and site-to-site VPNs"
+  - "CCNA 200-301 v1.1: 5.7 Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for HQ-R1, ISP and BR1-R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for BR1-SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "Ubuntu 22.04/24.04 for ATTACKER with dnsmasq and dsniff (arpspoof, macof) - free, use only inside the isolated lab"
+  - "Ubuntu or Alpine Linux for SRV-HQ (rsyslog), BR1-PC1 and BR1-PRN (free)"
+  - "Wireshark (free) for optional ESP capture"
+  - "8 nodes: exceeds the CML-Free limit of 5 - run as two parts (VPN part and Layer 2 part) on CML-Free, or use GNS3/EVE-NG"
+summary: >-
+  A threat register drives the branch design: an IKEv2 route-based VPN (static VTI) carries OSPF to HQ with local PAT,
+  the branch switch enforces DHCP snooping (option 82 trusted by the IOS DHCP server), DAI with an ARP ACL and port
+  security, and each mitigation is proven against dnsmasq, arpspoof and macof. A branch program addendum adds a
+  privilege-level-5 remote-hands role and syslog of security events to HQ.
+nodes:
+  - name: HQ-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/HQ-R1.cfg
+    role: "HQ edge, IKEv2 VTI, OSPF, PAT"
+  - name: ISP
+    type: isp
+    image: "IOSv 15.9"
+    config: configs/final/ISP.cfg
+    role: "Simulated provider"
+  - name: BR1-R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/BR1-R1.cfg
+    role: "Branch edge, IKEv2 VTI, OSPF, DHCP server, PAT"
+  - name: BR1-SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/BR1-SW1.cfg
+    role: "Branch access switch: DHCP snooping, DAI, port security, syslog"
+  - {name: SRV-HQ, type: server, image: "Ubuntu 22.04 / Alpine (rsyslog)", role: "Syslog collector 10.0.100.10"}
+  - {name: BR1-PC1, type: workstation, image: "Alpine / Ubuntu Linux", role: "Branch user, DHCP"}
+  - {name: BR1-PRN, type: workstation, image: "Alpine Linux", role: "Static printer 10.1.10.50, MAC 5254.00aa.0050"}
+  - {name: ATTACKER, type: server, image: "Ubuntu 22.04 (dnsmasq, dsniff)", role: "Rogue DHCP, ARP spoofing, MAC flooding"}
+links:
+  - {a: "SRV-HQ:eth0", b: "HQ-R1:Gi0/0", subnet: "10.0.100.0/24"}
+  - {a: "HQ-R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "ISP:Gi0/1", b: "BR1-R1:Gi0/1", subnet: "198.51.100.0/30"}
+  - {a: "BR1-R1:Gi0/0", b: "BR1-SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99, native 999; trusted for snooping and DAI"}
+  - {a: "BR1-SW1:Gi0/1", b: "BR1-PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "BR1-SW1:Gi0/2", b: "BR1-PRN:eth0", subnet: "10.1.10.0/24", note: "Static host, ARP ACL"}
+  - {a: "BR1-SW1:Gi0/3", b: "ATTACKER:eth0", subnet: "10.1.10.0/24", note: "Meeting-room jack, untrusted"}
+objectives:
+  - "ccna-200-301-v1.1:5.1"
+  - "ccna-200-301-v1.1:5.2"
+  - "ccna-200-301-v1.1:5.5"
+  - "ccna-200-301-v1.1:5.7"
+  - "ccna-200-301-v2.0:4.5"
+  - "ccna-200-301-v2.0:4.7.a"
+  - "ccna-200-301-v2.0:4.7.b"
+  - "ccna-200-301-v2.0:4.7.e"

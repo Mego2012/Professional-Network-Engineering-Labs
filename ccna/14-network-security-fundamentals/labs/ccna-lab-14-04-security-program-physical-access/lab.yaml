@@ -1,0 +1,45 @@
+id: ccna-lab-14-04-security-program-physical-access
+title: "Security program baseline: user awareness metrics, training-based privilege levels and physical access controls"
+track: ccna
+module: 14-network-security-fundamentals
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.2 Describe security program elements (user awareness, training, and physical access control)"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "VPCS or Alpine Linux for PC1, PC-ADMIN (openssh-client) and VISITOR (free)"
+  - "Packet Tracer 8.x alternative (free): banners, privilege levels and port security only; archive log config and aaa authorization console need IOSv/IOL"
+  - "Spreadsheet or text editor for deliverables D1-D3 (program matrix, awareness metrics, incident table)"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Builds a measurable security program baseline for a small office: a program matrix with owners, metrics and
+  acceptance criteria; phishing-simulation metrics; privilege levels that follow completed training; console/AUX
+  timeouts, parked unused ports, a one-device lobby jack and change logging, each proven by a test and correlated
+  with a badge log.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Router-on-a-stick VLAN 10/99, DHCP, banners, privilege levels, change logging"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch: desk, closet, lobby and unused ports"
+  - {name: PC1, type: workstation, image: "VPCS / Alpine Linux", role: "Office user, DHCP VLAN 10"}
+  - {name: PC-ADMIN, type: workstation, image: "Alpine Linux (openssh-client)", role: "Administrator 10.0.99.10"}
+  - {name: VISITOR, type: workstation, image: "VPCS / Alpine Linux", role: "Unknown device on the lobby jack"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99, native 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24"}
+  - {a: "SW1:Gi0/3", b: "VISITOR:eth0", subnet: "10.0.10.0/24", note: "Lobby jack, port security maximum 1"}
+objectives:
+  - "ccna-200-301-v1.1:5.2"

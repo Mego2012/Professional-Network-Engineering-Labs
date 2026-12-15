@@ -1,0 +1,51 @@
+id: ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk
+title: "RF and WPA2-PSK WLAN troubleshooting (seven faults) and a clean WLAN rebuild in the WLC GUI"
+track: ccna
+module: 11-wireless-networking
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 1.11.a Describe wireless principles - nonoverlapping Wi-Fi channels"
+  - "CCNA 200-301 v1.1: 1.11.c Describe wireless principles - RF"
+  - "CCNA 200-301 v1.1: 5.10 Configure and verify WLAN within the GUI using WPA2 PSK"
+scope: exam
+platforms: [physical, packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Physical Cisco WLC (AireOS 8.10 3504/5520) or Catalyst 9800 (17.x) with 3 dual-band lightweight APs for the RF faults F1-F3 - APs cannot be emulated"
+  - "Packet Tracer 8.x (free) WLC-2504 + LAP 3702i: WLAN faults F4-F7 and the GUI rebuild; RF faults as data analysis"
+  - "Two clients: a dual-band Wi-Fi 6 laptop and a 2.4 GHz-only device (older adapter or scanner)"
+  - "A partner or instructor to run scripts/wlc1-fault-injection.txt (AireOS CLI)"
+  - "Cisco IOSv 15.9 and IOSvL2 15.2 for the wired part in GNS3/EVE-NG/CML (CML-Free substitutes IOL-XE/IOL-L2)"
+  - "8 nodes, only R1 and SW1 (and optionally a 9800-CL) are emulated"
+summary: >-
+  A contractor broke the RF plan and WLAN CORP. Learners diagnose 2.4 GHz adjacent-channel interference, 5 GHz
+  co-channel interference from 80 MHz/maximum power, a microwave-oven noise floor, and WLAN faults (TKIP only, HEX
+  PSK format, management-interface mapping, 5 GHz-only radio policy), then rebuild the WPA2-PSK WLAN screen by screen
+  in the WLC GUI and verify it from clients and controller.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9 / ISR4331 (Packet Tracer)", config: configs/final/R1.cfg, role: "Gateways, DHCP with option 43"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2 / Catalyst 9200-P / 3560-24PS (Packet Tracer)", config: configs/final/SW1.cfg, role: "PoE access switch"}
+  - {name: WLC1, type: wlc, image: "AireOS 8.10 / 9800 17.x / WLC-2504 (PT)", config: scripts/wlc1-fault-injection.txt, role: "WLC, mgmt 10.0.99.10, WLAN CORP"}
+  - {name: AP1, type: access-point, image: "Cisco 2800/3800/9100 dual-band AP / LAP 3702i (PT)", role: "Office west"}
+  - {name: AP2, type: access-point, image: "Cisco 2800/3800/9100 dual-band AP / LAP 3702i (PT)", role: "Office east"}
+  - {name: AP3, type: access-point, image: "Cisco 2800/3800/9100 dual-band AP / LAP 3702i (PT)", role: "Warehouse, next to kitchen"}
+  - {name: LAPTOP1, type: workstation, image: "Windows 11 / Linux / macOS laptop, Wi-Fi 6", role: "Dual-band client"}
+  - {name: IOT1, type: workstation, image: "2.4 GHz-only client / Laptop-PT", role: "2.4 GHz-only WPA2-PSK client"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99, native 999"}
+  - {a: "WLC1:port1", b: "SW1:Gi0/1", note: "802.1Q trunk VLAN 10,99, native 999"}
+  - {a: "AP1:Gi0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24", note: "Access VLAN 99, PoE"}
+  - {a: "AP2:Gi0", b: "SW1:Gi0/3", subnet: "10.0.99.0/24", note: "Access VLAN 99, PoE"}
+  - {a: "AP3:Gi0", b: "SW1:Gi1/0", subnet: "10.0.99.0/24", note: "Access VLAN 99, PoE"}
+  - {a: "LAPTOP1:wlan0", b: "AP2:radio", note: "802.11 association to CORP"}
+  - {a: "IOT1:wlan0", b: "AP3:radio", note: "802.11 2.4 GHz association to CORP"}
+objectives:
+  - "ccna-200-301-v1.1:1.11.a"
+  - "ccna-200-301-v1.1:1.11.c"
+  - "ccna-200-301-v1.1:5.10"
+  - "ccna-200-301-v2.0:1.5.a"
+  - "ccna-200-301-v2.0:1.5.b"
+  - "ccna-200-301-v2.0:1.5.c"
+  - "ccna-200-301-v2.0:1.5.d"

@@ -1,0 +1,56 @@
+id: ccna-lab-14-07-password-policy-aaa-tacacs-radius
+title: "Password policy enforcement, TACACS+ versus RADIUS AAA with command authorization, and a security program access audit"
+track: ccna
+module: 14-network-security-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA 200-301 v1.1: 5.2 Describe security program elements (user awareness, training, and physical access control)"
+  - "CCNA 200-301 v1.1: 5.4 Describe security password policies elements, such as management, complexity, and password alternatives"
+  - "CCNA 200-301 v1.1: 5.8 Compare authentication, authorization, and accounting concepts"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - >-
+    Cisco IOSv 15.9 for R1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free
+    substitutes IOL-XE; aaa common-criteria policy depends on the release
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - >-
+    Ubuntu 20.04/22.04 or Debian 11 for SRV-AAA with the tacacs+ package (Shrubbery tac_plus), FreeRADIUS 3.x and
+    tcpdump (free); tac_plus-ng or Cisco ISE 90-day evaluation as alternatives
+  - "Alpine or Ubuntu Linux for PC-ADMIN with openssh-client (free)"
+  - "4 nodes: fits the CML-Free node limit"
+summary: >-
+  An inherited router with type 0/5/7 credentials is audited and rebuilt with scrypt hashes, a Common Criteria password
+  policy, local lockout and login blocking with a jump-host exemption. R1 uses TACACS+ with per-command authorization
+  and command accounting, SW1 uses RADIUS with privilege from the server, and both are compared on packet captures and
+  accounting records. SSH public-key login for automation, an MFA design, break-glass fallback and an evidence-based
+  access audit against a training roster complete the lab.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Router-on-a-stick MGMT/SERVERS, TACACS+ client"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch, RADIUS client"
+  - name: SRV-AAA
+    type: server
+    image: "Ubuntu 22.04 (tac_plus, FreeRADIUS 3.x)"
+    config: scripts/tac_plus.conf
+    role: "TACACS+ and RADIUS server 10.0.100.20"
+  - {name: PC-ADMIN, type: workstation, image: "Alpine Linux (openssh-client)", role: "Jump host 10.0.99.10"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 99,100, native 999"}
+  - {a: "SW1:Gi0/1", b: "PC-ADMIN:eth0", subnet: "10.0.99.0/24"}
+  - {a: "SW1:Gi0/2", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:5.2"
+  - "ccna-200-301-v1.1:5.4"
+  - "ccna-200-301-v1.1:5.8"
+  - "ccna-200-301-v2.0:4.1"
