@@ -10,10 +10,16 @@ Every official topic (a leaf of the blueprint in certifications/<id>.yaml) gets 
 starts with an anchor line ``<a id="topic-<topic-id>"></a>`` followed by a ``###`` heading. A section
 must contain these ``####`` sub-headings, in Arabic:
 
-    الشرح · مثال عملي · الأخطاء الشائعة · استكشاف الأعطال · أسئلة مراجعة · اللابات وبنك الأسئلة
+    الشرح · مثال عملي · الأخطاء الشائعة · استكشاف الأعطال · نقاط مهمة للامتحان · أسئلة مراجعة ·
+    اللابات وبنك الأسئلة
 
-and must be substantive Arabic prose (see MIN_WORDS and MIN_ARABIC_SHARE). The validator checks the
-content of each section, not only that the file exists.
+plus at least one diagram or table, answered review questions and exam points, and must be substantive
+Arabic prose (see the constants below). The validator checks the content of each section, not only
+that the file exists.
+
+A book is COMPLETE only when every official topic has a valid section, every topic is marked
+"reviewed" in REVIEW.md by an independent technical review, and the appendices A1 (glossary),
+A2 (command reference) and A3 (exam guide) exist with real content.
 
     python3 tools/books.py            validate, print per-book progress
     python3 tools/books.py --check    same, exit 1 on any error (CI)
@@ -33,11 +39,15 @@ from questions import load_registries
 BOOKS_DIR = REPO_ROOT / "books" / "ar"
 BUILD_DIR = REPO_ROOT / "build" / "books"
 ANCHOR = re.compile(r'^<a id="topic-([0-9][0-9A-Za-z.]*)"></a>\s*$', re.MULTILINE)
-REQUIRED_SUBSECTIONS = ["الشرح", "مثال عملي", "الأخطاء الشائعة", "استكشاف الأعطال", "أسئلة مراجعة",
-                        "اللابات وبنك الأسئلة"]
-MIN_WORDS = 300            # words of running text per topic section, code blocks excluded
+REQUIRED_SUBSECTIONS = ["الشرح", "مثال عملي", "الأخطاء الشائعة", "استكشاف الأعطال", "نقاط مهمة للامتحان",
+                        "أسئلة مراجعة", "اللابات وبنك الأسئلة"]
+MIN_WORDS = 600            # words of running text per topic section, code blocks excluded
 MIN_ARABIC_SHARE = 0.5     # share of letters outside code that are Arabic
-MIN_REVIEW_QUESTIONS = 3   # numbered items under "أسئلة مراجعة"
+MIN_REVIEW_QUESTIONS = 5   # numbered items under "أسئلة مراجعة", each with a <details> answer
+MIN_EXAM_POINTS = 4        # bullet points under "نقاط مهمة للامتحان"
+# Appendices every finished book needs (file name -> minimum words).
+APPENDICES = {"A1-glossary.md": 800, "A2-command-reference.md": 800, "A3-exam-guide.md": 600}
+REVIEW_LOG = "REVIEW.md"   # independent technical review, one row per topic: | <topic-id> | ... | reviewed |
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[A-Za-z]")
 CODE = re.compile(r"```.*?```", re.DOTALL)
@@ -74,8 +84,17 @@ def check_section(body: str) -> list[str]:
     if arabic + latin and arabic / (arabic + latin) < MIN_ARABIC_SHARE:
         problems.append(f"text is {arabic / (arabic + latin):.0%} Arabic (minimum {MIN_ARABIC_SHARE:.0%})")
     review = re.search(r"^#### أسئلة مراجعة.*?$(.*?)(?=^#### |\Z)", body, re.MULTILINE | re.DOTALL)
-    if review and len(re.findall(r"^\s*\d+[.)] ", review.group(1), re.MULTILINE)) < MIN_REVIEW_QUESTIONS:
-        problems.append(f"'أسئلة مراجعة' needs at least {MIN_REVIEW_QUESTIONS} numbered questions")
+    if review:
+        asked = len(re.findall(r"^\s*\d+[.)] ", review.group(1), re.MULTILINE))
+        answered = review.group(1).count("<details>")
+        if asked < MIN_REVIEW_QUESTIONS or answered < asked:
+            problems.append(f"'أسئلة مراجعة' needs at least {MIN_REVIEW_QUESTIONS} numbered questions, each with a "
+                            f"<details> answer (found {asked} questions, {answered} answers)")
+    points = re.search(r"^#### نقاط مهمة للامتحان.*?$(.*?)(?=^#### |\Z)", body, re.MULTILINE | re.DOTALL)
+    if points and len(re.findall(r"^\s*[-*] ", points.group(1), re.MULTILINE)) < MIN_EXAM_POINTS:
+        problems.append(f"'نقاط مهمة للامتحان' needs at least {MIN_EXAM_POINTS} bullet points")
+    if "```mermaid" not in body and not re.search(r"^\|.*\|\s*$\n^\|[-:| ]+\|\s*$", body, re.MULTILINE):
+        problems.append("needs at least one diagram (```mermaid) or table")
     links = re.search(r"^#### اللابات وبنك الأسئلة.*?$(.*?)(?=^#### |\Z)", body, re.MULTILINE | re.DOTALL)
     if links and not re.search(r"\]\((?!https?:)[^)]+\)", links.group(1)):
         problems.append("'اللابات وبنك الأسئلة' must link to at least one lab or question bank in the repository")
@@ -109,8 +128,22 @@ def load_books(regs: dict, errors: list[str]) -> dict[str, dict]:
                     continue
                 errors.extend(f"{where}: {p}" for p in check_section(body))
                 done[topic] = str(crel)
+        chapters = [c for c in chapters if not c.name.startswith("A") and c.name != REVIEW_LOG]
+        reviewed = set()
+        log = folder / REVIEW_LOG
+        if log.is_file():
+            for line in log.read_text(encoding="utf-8").splitlines():
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cells) >= 3 and cells[0] in topics and cells[-1].lower() == "reviewed":
+                    reviewed.add(cells[0])
+        appendix_ok = {}
+        for name, minimum in APPENDICES.items():
+            path = folder / name
+            words = len(re.findall(r"\S+", CODE.sub(" ", path.read_text(encoding="utf-8")))) if path.is_file() else 0
+            appendix_ok[name] = words >= minimum
         books[cert] = {"folder": folder, "chapters": chapters, "done": done, "topics": topics,
-                       "status": regs[cert]["doc"]["status"]}
+                       "status": regs[cert]["doc"]["status"], "reviewed": reviewed & set(done),
+                       "appendices": appendix_ok}
     return books
 
 
@@ -134,7 +167,8 @@ details { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8re
 def build(book: dict) -> Path:
     import markdown  # imported here so validation works without the package
 
-    parts = [book["folder"] / "README.md"] + book["chapters"]
+    appendices = [book["folder"] / name for name in APPENDICES if (book["folder"] / name).is_file()]
+    parts = [book["folder"] / "README.md"] + book["chapters"] + appendices
     text = "\n\n".join(p.read_text(encoding="utf-8") for p in parts if p.is_file())
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "md_in_html"])
     title = re.search(r"^# (.+)$", text, re.MULTILINE)
@@ -160,8 +194,11 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if cert in books:
             b = books[cert]
-            print(f"{cert:34} book sections={len(b['done']):4}/{len(b['topics']):<4} "
-                  f"chapters={len(b['chapters'])}")
+            complete = (len(b["done"]) == len(b["topics"]) and b["reviewed"] == set(b["topics"])
+                        and all(b["appendices"].values()))
+            print(f"{cert:34} sections={len(b['done']):4}/{len(b['topics']):<4} reviewed={len(b['reviewed']):4} "
+                  f"appendices={sum(b['appendices'].values())}/{len(APPENDICES)} "
+                  f"{'COMPLETE' if complete else 'in progress'}")
         else:
             print(f"{cert:34} book not started (0/{len(reg['topics'])} topics)")
     for e in errors:

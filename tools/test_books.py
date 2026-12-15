@@ -8,9 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import books  # noqa: E402
 
-SUBS = "\n\n".join(f"#### {s}\n\n" + ("نص عربي للشرح " * 30) for s in books.REQUIRED_SUBSECTIONS[:4])
-GOOD = ("\n### 1.6 — عنوان\n\n" + SUBS + "\n\n#### أسئلة مراجعة\n\n1. سؤال؟\n2. سؤال؟\n3. سؤال؟\n\n"
-        "#### اللابات وبنك الأسئلة\n\n- [لاب](../../../ccna/x/README.md)\n")
+SUBS = "\n\n".join(f"#### {s}\n\n" + ("نص عربي للشرح " * 50) for s in books.REQUIRED_SUBSECTIONS[:4])
+QUESTIONS = "".join(f"{i}. سؤال؟\n<details><summary>الإجابة</summary>جواب</details>\n" for i in range(1, 6))
+GOOD = ("\n### 1.6 — عنوان\n\n" + SUBS + "\n\n| عمود | قيمة |\n|---|---|\n| أ | ب |\n\n"
+        "#### نقاط مهمة للامتحان\n\n- نقطة\n- نقطة\n- نقطة\n- نقطة\n\n"
+        "#### أسئلة مراجعة\n\n" + QUESTIONS + "\n#### اللابات وبنك الأسئلة\n\n- [لاب](../../../ccna/x/README.md)\n")
 
 
 def test_split_sections_stops_at_next_anchor_and_chapter():
@@ -35,7 +37,16 @@ def test_english_only_section_fails_arabic_share():
 
 
 def test_review_questions_and_repo_link_required():
-    weak = GOOD.replace("2. سؤال؟\n3. سؤال؟\n", "").replace("(../../../ccna/x/README.md)", "(https://example.com)")
+    weak = GOOD.replace("5. سؤال؟", "سؤال؟").replace("(../../../ccna/x/README.md)", "(https://example.com)")
     problems = books.check_section(weak)
     assert any("numbered questions" in p for p in problems)
     assert any("must link" in p for p in problems)
+
+
+def test_unanswered_questions_exam_points_and_diagram_required():
+    weak = (GOOD.replace("<details><summary>الإجابة</summary>جواب</details>", "", 1)
+            .replace("- نقطة\n- نقطة\n", "").replace("|---|---|", "---"))
+    problems = books.check_section(weak)
+    assert any("<details>" in p for p in problems)
+    assert any("bullet points" in p for p in problems)
+    assert any("diagram" in p for p in problems)
