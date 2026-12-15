@@ -116,3 +116,12 @@
 | switch-stacking | مراجعة تقنية مستقلة | 2026-12-15 | الحد الأقصى 8 في 9200/9300 و9 في 3750/3850، وأوامر switch priority/renumber تنفيذية في IOS XE مع تصحيح المثال، وقاعدة بقاء النشط في الانتخاب، وتليين ادعاء ENCOR وصياغة هدف 200-125 | reviewed |
 | span-rspan | مراجعة تقنية مستقلة | 2026-12-15 | تدقيق ادعاء المنهج السابق إلى SPAN المحلي في 200-125؛ صيغة ERSPAN ونوع GRE 0x88BE وعدم مشاركة الوجهة في STP صحيحة | reviewed |
 | legacy-lan-devices | مراجعة تقنية مستقلة | 2026-12-15 | تليين ادعاء المنهج السابق، وتصحيح مخرجات عدم تطابق الازدواج (runts وCRC على الطرف الكامل لا النصفي) | reviewed |
+| serial-hdlc-ppp | مراجعة تقنية مستقلة | 2026-12-15 | إزالة فلتر include الذي كان سيُخفي أسطر show controllers، وتوحيد سطر العتاد GT96K، وتدقيق نتيجة PAP دون sent-username، وإضافة ppp chap hostname | reviewed |
+| mlppp | مراجعة تقنية مستقلة | 2026-12-15 | لا تصحيحات | reviewed |
+| pppoe | مراجعة تقنية مستقلة | 2026-12-15 | لا تصحيحات | reviewed |
+| gre-tunnels | مراجعة تقنية مستقلة | 2026-12-15 | لا تصحيحات | reviewed |
+| frame-relay-legacy-wan | مراجعة تقنية مستقلة | 2026-12-15 | شرح دقيق لترميز DLCI 102 (0x18 ثم 0x60 مع C/R وFECN وBECN وDE وEA؛ 0x1861 في الإطار)، وتصحيح عنوان خريطة Inverse ARP إلى 10.0.12.2، وتفصيل Split horizon لـ RIP وEIGRP على Frame Relay | reviewed |
+| ip-sla | مراجعة تقنية مستقلة | 2026-12-15 | لا تصحيحات | reviewed |
+| boot-password-recovery | مراجعة تقنية مستقلة | 2026-12-15 | إضافة حقل الإقلاع 1، وتصحيح فلتر show flash (available لا free)، وshow bootvar للراوتر بدل show boot | reviewed |
+| ios-licensing | مراجعة تقنية مستقلة | 2026-12-15 | تصحيح ادعاء المنهج السابق (show/change license من 100-101/200-120، وLicensing ضمن إدارة الأجهزة في 200-125)، وتحديد SLP من IOS XE 17.3.2 | reviewed |
+| apic-em | مراجعة تقنية مستقلة | 2026-12-15 | إضافة سنة إعادة التسمية إلى Catalyst Center (2023) | reviewed |

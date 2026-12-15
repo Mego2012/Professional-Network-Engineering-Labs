@@ -166,7 +166,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `switchport mode access` | interface config | جعل المنفذ منفذ وصول ثابتاً | يعطل تفاوض DTP على Trunk |
 | `switchport access vlan <id>` | interface config | ربط منفذ الوصول بشبكة VLAN | `switchport access vlan 10`؛ ينشئ VLAN إن لم تكن موجودة |
 | `switchport voice vlan <id>` | interface config | VLAN الصوت للهاتف على المنفذ نفسه | `switchport voice vlan 110` |
-| `switchport trunk encapsulation dot1q` | interface config | اختيار 802.1Q على السويتشات التي تدعم ISL أيضاً | غير موجود في Catalyst 9000 لأنها تدعم 802.1Q فقط |
+| `switchport trunk encapsulation dot1q` | interface config | اختيار 802.1Q على السويتشات التي تدعم ISL أيضاً | غير مطلوب على المنصات التي تدعم 802.1Q فقط مثل Catalyst 9000، وقد لا يظهر فيها أصلاً |
 | `switchport mode trunk` | interface config | جعل المنفذ Trunk ثابتاً | يبقى يرسل DTP ما لم يُضف `switchport nonegotiate` |
 | `switchport nonegotiate` | interface config | إيقاف رسائل DTP | ممارسة أمنية على كل Trunk ثابت |
 | `switchport mode dynamic desirable` | interface config | يبادر بطلب Trunk عبر DTP | desirable مع desirable أو auto = Trunk |
@@ -175,7 +175,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `switchport trunk allowed vlan add <id>` | interface config | إضافة VLAN إلى القائمة الحالية | بدون `add` تستبدل القائمة كلها: خطأ شائع يقطع الشبكة |
 | `switchport trunk allowed vlan remove <id>` | interface config | حذف VLAN من القائمة | |
 | `switchport trunk native vlan <id>` | interface config | تغيير الـ Native VLAN | `switchport trunk native vlan 999`؛ يجب أن تتطابق على الطرفين |
-| `vtp mode transparent` / `vtp mode off` | global config | إيقاف مشاركة السويتش في مزامنة VTP | VTP خارج أهداف 200-301 v1.1؛ كثير من المؤسسات تعطله |
+| `vtp mode transparent` / `vtp mode off` | global config | إيقاف مشاركة السويتش في مزامنة VTP | VTP خارج أهداف 200-301 v1.1 (انظر [L1.2](L1-legacy-switching.md#legacy-vtp))؛ كثير من المؤسسات تعطله؛ `off` متاح في الإصدارات التي تدعم VTPv3 |
 | `interface <if>.<sub>` | global config | إنشاء واجهة فرعية على الراوتر | `interface GigabitEthernet0/0/1.10` |
 | `encapsulation dot1Q <vlan> [native]` | subinterface config | ربط الواجهة الفرعية بـ VLAN | `encapsulation dot1Q 10`؛ يجب قبل `ip address` |
 | `ip routing` | global config | تفعيل التوجيه في سويتش متعدد الطبقات | الافتراضي يختلف بين المنصات |
@@ -264,11 +264,11 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `spanning-tree [vlan <id>] cost <n>` | interface config | تغيير تكلفة المنفذ | للتأثير في اختيار المنفذ الجذري |
 | `spanning-tree [vlan <id>] port-priority <n>` | interface config | أولوية المنفذ (مضاعفات 16، الافتراضي 128) | تُستخدم عند تساوي التكلفة والجار |
 | `spanning-tree pathcost method long` | global config | استخدام التكاليف الطويلة (32 بت) | |
-| `spanning-tree portfast` | interface config | انتقال منفذ الوصول إلى Forwarding فوراً | للأجهزة الطرفية فقط |
-| `spanning-tree portfast trunk` | interface config | PortFast على Trunk متصل بخادم أو Hypervisor | لا تستخدمه نحو سويتش |
-| `spanning-tree portfast default` | global config | PortFast على كل منافذ الوصول | في بعض إصدارات IOS XE: `spanning-tree portfast edge default` |
+| `spanning-tree portfast` | interface config | انتقال منفذ الوصول إلى Forwarding فوراً | للأجهزة الطرفية فقط؛ في الإصدارات التي تدعم كلمة `edge` تظهر الصيغة `spanning-tree portfast edge` |
+| `spanning-tree portfast trunk` | interface config | PortFast على Trunk متصل بخادم أو Hypervisor | لا تستخدمه نحو سويتش؛ وفي صيغة `edge`: `spanning-tree portfast edge trunk` |
+| `spanning-tree portfast default` | global config | PortFast على كل منافذ الوصول (لا يشمل منافذ الـ Trunk) | الصيغة تختلف حسب الإصدار: `spanning-tree portfast default` في الإصدارات الأقدم، و`spanning-tree portfast edge default` في الإصدارات التي أضافت كلمة `edge`؛ استخدم `?` لترى المتاح على جهازك |
 | `spanning-tree bpduguard enable` | interface config | تعطيل المنفذ (err-disabled) إذا وصلته BPDU | يرافق PortFast دائماً |
-| `spanning-tree portfast bpduguard default` | global config | BPDU guard على كل منافذ PortFast | |
+| `spanning-tree portfast bpduguard default` | global config | BPDU guard على كل منافذ PortFast | وبصيغة `edge`: `spanning-tree portfast edge bpduguard default` |
 | `spanning-tree bpdufilter enable` | interface config | إيقاف إرسال BPDU واستقبالها على المنفذ | خطير: قد يسمح بحلقة |
 | `spanning-tree guard root` | interface config | منع المنفذ من أن يصبح جذرياً | على المنافذ المواجهة لسويتشات الوصول |
 | `spanning-tree guard loop` | interface config | منع الانتقال إلى Forwarding عند انقطاع BPDU | للمنافذ غير المعيّنة؛ وعاماً `spanning-tree loopguard default` |
@@ -400,8 +400,10 @@ R1(config-if)# ip ospf 1 area 0
 | `standby <grp> timers <hello> <hold>` | interface config | المؤقتات | الافتراضي 3 و10 ثوانٍ |
 | `track <obj> interface <if> line-protocol` | global config | إنشاء كائن تتبع لحالة واجهة | `track 1 interface GigabitEthernet0/0/2 line-protocol` |
 | `show standby [brief]` | Privileged EXEC | الحالة (Active/Standby) والأولوية وVIP والراوتر النشط | |
-| `vrrp <grp> ip <vip>` | interface config | VRRP (الصيغة الكلاسيكية VRRPv2) | في IOS XE الحديث تُستخدم صيغة VRRPv3: `vrrp <grp> address-family ipv4` |
-| `vrrp <grp> priority <n>` | interface config | أولوية VRRP (الافتراضي 100) | الاستباق مفعّل افتراضياً |
+| `vrrp <grp> ip <vip>` | interface config | VRRPv2 بالصيغة الكلاسيكية | متاحة على المنصات التي تدعم VRRPv2 ولم يُفعّل فيها VRRPv3 |
+| `vrrp <grp> priority <n>` | interface config | أولوية VRRPv2 (الافتراضي 100) | الاستباق مفعّل افتراضياً |
+| `fhrp version vrrp v3` | global config | الانتقال إلى صيغة VRRPv3 (RFC 5798) | بعده تُرفض أوامر VRRPv2 الكلاسيكية؛ بعض المنصات تدعم VRRPv3 فقط |
+| `vrrp <grp> address-family {ipv4 / ipv6}` | interface config | إنشاء مجموعة VRRPv3 | يدخل وضع `config-if-vrrp`؛ يليه `address <vip> primary` و`priority <n>` |
 | `show vrrp [brief]` | Privileged EXEC | حالة VRRP (Master/Backup) | |
 | `glbp <grp> ip <vip>` | interface config | GLBP | `show glbp brief` للتحقق |
 
@@ -637,7 +639,7 @@ R1(config-line)# exec-timeout 10 0
 | `show ip interface <if>` | Privileged EXEC | يبين ACL المطبقة في كل اتجاه | |
 | `clear ip access-list counters [<name>]` | Privileged EXEC | تصفير العدادات | |
 
-**كلمات مختصرة:** `host 192.0.2.1` = `192.0.2.1 0.0.0.0`، و`any` = `0.0.0.0 255.255.255.255`. أسماء منافذ مقبولة: `www` (80)، `domain` (53)، `ftp` (21)، `telnet` (23)، `smtp` (25)، و22 تُكتب رقماً أو `22`. العوامل: `eq` و`neq` و`gt` و`lt` و`range`.
+**كلمات مختصرة:** `host 192.0.2.1` = `192.0.2.1 0.0.0.0`، و`any` = `0.0.0.0 255.255.255.255`. أسماء منافذ TCP مقبولة: `www` (80)، `domain` (53)، `ftp` (21)، `telnet` (23)، `smtp` (25)، `bgp` (179)؛ وأسماء UDP مثل `domain` (53)، `bootps` (67)، `tftp` (69)، `ntp` (123)، `snmp` (161). أما SSH فاكتبه رقماً: `eq 22`. العوامل: `eq` و`neq` و`gt` و`lt` و`range`.
 
 ---
 
@@ -673,7 +675,7 @@ R1(config-line)# exec-timeout 10 0
 | `storm-control action {shutdown / trap}` | interface config | الإجراء عند تجاوز الحد | |
 | `aaa authentication dot1x default group radius` | global config | مصادقة 802.1X عبر RADIUS | يتطلب `aaa new-model` |
 | `dot1x system-auth-control` | global config | تفعيل 802.1X على السويتش | |
-| `authentication port-control auto` | interface config | المنفذ يطلب المصادقة | الصيغة الكلاسيكية؛ IOS XE الحديث قد يستخدم سياسات Access Session |
+| `authentication port-control auto` | interface config | المنفذ يطلب المصادقة | صيغة IBNS 1.0 الكلاسيكية (والأقدم منها `dot1x port-control auto`)؛ في وضع IBNS 2.0 على IOS XE تُكتب `access-session port-control auto` مع سياسات `policy-map type control subscriber` |
 | `dot1x pae authenticator` | interface config | دور المنفذ كمُصادِق | |
 | `mac address-table static <mac> vlan <id> interface <if>` | global config | عنوان MAC ثابت | |
 | `mac address-table aging-time <sec>` | global config | مدة التقادم (الافتراضي 300) | |
@@ -729,7 +731,7 @@ R1(config-line)# exec-timeout 10 0
 | `debug <feature>` | Privileged EXEC | تتبع لحظي للأحداث | مثل `debug ip packet` بحذر شديد |
 | `undebug all` / `no debug all` | Privileged EXEC | إيقاف كل عمليات debug | اكتبه قبل أي debug حتى تجده في السجل |
 | `show debugging` | Privileged EXEC | عمليات debug المفعلة | |
-| `ip sla <n>` | global config | إنشاء عملية قياس IP SLA | يليه `icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/1` و`frequency 10` |
+| `ip sla <n>` | global config | إنشاء عملية قياس IP SLA (انظر [L3.6](L3-legacy-wan-management.md#legacy-ip-sla)) | يليه `icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/1` و`frequency 10` |
 | `ip sla schedule <n> life forever start-time now` | global config | تشغيل عملية IP SLA | |
 | `track <obj> ip sla <n> reachability` | global config | تتبع نتيجة IP SLA | يربط بالمسار الثابت: `ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1` |
 | `show ip sla statistics` | Privileged EXEC | نتائج القياس | |
@@ -820,3 +822,106 @@ R1(config-line)# exec-timeout 10 0
 | `show ip interface brief` | `show interfaces` | الأول ملخص للعناوين والحالة، والثاني تفاصيل الطبقتين الأولى والثانية والعدادات |
 | `show vlan brief` | `show interfaces trunk` | الأول منافذ الوصول، والثاني منافذ الـ Trunk |
 | `clear ip ospf process` | `clear ip route *` | الأول يعيد تشغيل OSPF، والثاني يعيد بناء جدول التوجيه |
+
+---
+
+### A2.26 أوامر موضوعات المناهج السابقة (Legacy topics)
+
+هذه الأوامر تخص أقسام المناهج السابقة (L1 وL2 وL3)، وهي خارج أهداف 200-301 v1.1 لكنها ما زالت تعمل في شبكات كثيرة. كل جدول يبدأ برابط القسم الذي يشرحها.
+
+#### STP الكلاسيكي وVTP والتكديس ومرآة المنافذ
+
+انظر: [L1.1](L1-legacy-switching.md#legacy-stp-8021d-pvst) و[L1.2](L1-legacy-switching.md#legacy-vtp) و[L1.3](L1-legacy-switching.md#legacy-switch-stacking) و[L1.4](L1-legacy-switching.md#legacy-span-rspan).
+
+| الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
+|---|---|---|---|
+| `spanning-tree mode pvst` | global config | تشغيل PVST+ (802.1D لكل VLAN) | الافتراضي في كثير من سويتشات Catalyst |
+| `spanning-tree uplinkfast` | global config | تقارب سريع لسويتش الوصول عند فشل المنفذ الجذري | يرفع أولوية الجسر وتكلفة منافذه ليمنعه من أن يصبح جذراً؛ لا حاجة إليه مع RSTP |
+| `spanning-tree backbonefast` | global config | اختصار انتظار Max age عند فشل رابط غير مباشر | يُفعّل على كل السويتشات؛ لا حاجة إليه مع RSTP |
+| `vtp domain <name>` | global config | اسم نطاق VTP | حساس لحالة الأحرف ويجب أن يتطابق |
+| `vtp mode {server / client / transparent / off}` | global config | دور السويتش في VTP | الافتراضي `server`؛ `off` في الإصدارات التي تدعم VTPv3 |
+| `vtp version {1 / 2 / 3}` | global config | إصدار VTP | VTPv3 يتطلب `vtp primary` لتعديل قاعدة VLANs |
+| `vtp password <pw>` | global config | كلمة مرور النطاق | `vtp password CHANGE_ME_LAB_ONLY` |
+| `vtp pruning` | global config | تقليم غمر الحركة على الـ Trunk | |
+| `vtp primary` | Privileged EXEC | جعل السويتش Primary server في VTPv3 | |
+| `show vtp status` | Privileged EXEC | الإصدار والنطاق والوضع ورقم المراجعة (Configuration Revision) | أول أمر قبل وصل سويتش مستعمل بالشبكة |
+| `switch <n> priority <1-15>` | Privileged EXEC (IOS XE) | أولوية العضو في انتخاب Active للمجموعة | الأعلى يفوز، والافتراضي 1؛ في سويتشات IOS القديمة مثل 3750 كان الأمر في global config |
+| `switch <n> renumber <new-n>` | Privileged EXEC (IOS XE) | تغيير رقم العضو في المجموعة | يتطلب إعادة تشغيل العضو |
+| `show switch` | Privileged EXEC | أعضاء المجموعة وأدوارهم وأولوياتهم وحالتهم | |
+| `monitor session <n> source {interface <if> / vlan <id>} [rx / tx / both]` | global config | مصدر SPAN | `monitor session 1 source interface GigabitEthernet1/0/10 both` |
+| `monitor session <n> destination interface <if> [encapsulation replicate]` | global config | منفذ وجهة SPAN | المنفذ الوجهة لا يعمل منفذاً عادياً أثناء الجلسة |
+| `remote-span` | vlan config | تخصيص VLAN لنقل حركة RSPAN | على كل السويتشات في المسار |
+| `monitor session <n> destination remote vlan <id>` / `monitor session <n> source remote vlan <id>` | global config | طرفا RSPAN: السويتش المصدر ثم سويتش المحلل | |
+| `monitor session <n> type erspan-source` | global config | جلسة ERSPAN مصدرية | يليه `source` و`destination` و`erspan-id` و`ip address` و`origin ip address` |
+| `show monitor [session <n>]` | Privileged EXEC | جلسات المرآة ومصادرها ووجهاتها | |
+
+#### RIP وEIGRP
+
+انظر: [L2.1](L2-legacy-routing.md#legacy-ripv2) و[L2.2](L2-legacy-routing.md#legacy-eigrp-ipv4) و[L2.3](L2-legacy-routing.md#legacy-eigrp-ipv6).
+
+| الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
+|---|---|---|---|
+| `router rip` | global config | تشغيل RIP | |
+| `version 2` | router config | استخدام RIPv2 | دونه يرسل الراوتر v1 ويستقبل v1 وv2 |
+| `network <classful-network>` | router config | تفعيل RIP على الواجهات التابعة للشبكة الرئيسية | `network 10.0.0.0`؛ لا يقبل قناعاً |
+| `no auto-summary` | router config | إيقاف التلخيص التلقائي عند حدود الفئات | ضروري مع الشبكات غير المتصلة |
+| `show ip rip database` | Privileged EXEC | قاعدة مسارات RIP | |
+| `ipv6 router rip <name>` | global config | تشغيل RIPng | الاسم محلي |
+| `ipv6 rip <name> enable` | interface config | تفعيل RIPng على الواجهة | |
+| `router eigrp <asn>` | global config | تشغيل EIGRP بالصيغة الكلاسيكية | رقم النظام المستقل يجب أن يتطابق بين الجيران |
+| `network <net> [<wildcard>]` | router config | تفعيل EIGRP على الواجهات المطابقة | `network 10.1.0.0 0.0.255.255` |
+| `eigrp router-id <a.b.c.d>` | router config | معرّف الراوتر في EIGRP | |
+| `variance <n>` | router config | موازنة الحمل على مسارات غير متساوية | يشمل Feasible successors فقط |
+| `router eigrp <name>` ثم `address-family ipv4 unicast autonomous-system <asn>` | global config ثم router config | EIGRP بالصيغة المسماة (Named mode) | إعدادات الواجهات تحت `af-interface` |
+| `ip hello-interval eigrp <asn> <sec>` / `ip hold-time eigrp <asn> <sec>` | interface config | مؤقتات EIGRP | الافتراضي 5 و15 ثانية على الروابط السريعة؛ لا يلزم تطابقها |
+| `ipv6 router eigrp <asn>` | global config | تشغيل EIGRP لـ IPv6 بالصيغة الكلاسيكية | يحتاج `eigrp router-id` إن لم يوجد عنوان IPv4، وفي بعض الإصدارات `no shutdown` |
+| `ipv6 eigrp <asn>` | interface config | تفعيل EIGRPv6 على الواجهة | لا يوجد أمر `network` في EIGRPv6 الكلاسيكي |
+| `show ip eigrp neighbors` | Privileged EXEC | جيران EIGRP | |
+| `show ip eigrp topology [all-links]` | Privileged EXEC | جدول الطوبولوجيا: Successor وFeasible successor وFD وRD | |
+| `show ip eigrp interfaces` | Privileged EXEC | الواجهات المشاركة في EIGRP | |
+| `show ipv6 eigrp neighbors` | Privileged EXEC | جيران EIGRPv6 (بعناوين Link-local) | |
+
+#### OSPF متعدد المناطق وOSPFv3 وeBGP وإعادة التوزيع
+
+انظر: [L2.4](L2-legacy-routing.md#legacy-ospf-multiarea) و[L2.5](L2-legacy-routing.md#legacy-ospfv3) و[L2.6](L2-legacy-routing.md#legacy-ebgp-single-homed) و[L2.7](L2-legacy-routing.md#legacy-routing-protocols-compare).
+
+| الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
+|---|---|---|---|
+| `area <id> range <net> <mask>` | router config (على ABR) | تلخيص مسارات منطقة عند حدودها | `area 1 range 10.1.0.0 255.255.252.0` |
+| `summary-address <net> <mask>` | router config (على ASBR) | تلخيص المسارات الخارجية المعاد توزيعها | |
+| `show ip ospf border-routers` | Privileged EXEC | راوترات ABR وASBR المعروفة | |
+| `ipv6 router ospf <pid>` | global config | تشغيل OSPFv3 بالصيغة الكلاسيكية | يحتاج `router-id` إن لم يوجد عنوان IPv4 |
+| `ipv6 ospf <pid> area <id>` | interface config | تفعيل OSPFv3 على الواجهة | |
+| `router ospfv3 <pid>` ثم `address-family ipv6 unicast` | global config ثم router config | صيغة OSPFv3 الحديثة متعددة العائلات | على الواجهة: `ospfv3 <pid> ipv6 area <id>` |
+| `show ipv6 ospf neighbor` / `show ipv6 ospf interface brief` | Privileged EXEC | جيران OSPFv3 وواجهاته | |
+| `router bgp <asn>` | global config | تشغيل BGP | `router bgp 65010` |
+| `neighbor <ip> remote-as <asn>` | router config | تعريف جار BGP | رقم AS مختلف = eBGP |
+| `network <net> mask <mask>` | router config | الإعلان عن شبكة في BGP | يجب أن تطابق مساراً موجوداً بالضبط في جدول التوجيه |
+| `neighbor <ip> default-originate` | router config | إرسال مسار افتراضي إلى الجار | |
+| `show ip bgp summary` | Privileged EXEC | الجيران وحالتهم وعدد البادئات المستلمة | رقم في عمود State/PfxRcd = الجلسة Established |
+| `show ip bgp` | Privileged EXEC | جدول BGP | `*>` = أفضل مسار صالح |
+| `redistribute static subnets` | router config (OSPF) | إدخال المسارات الثابتة إلى OSPF | الراوتر يصبح ASBR؛ `subnets` تضاف تلقائياً في إصدارات IOS الحديثة |
+| `redistribute ospf <pid> metric <bw> <delay> <rel> <load> <mtu>` | router config (EIGRP) | إدخال مسارات OSPF إلى EIGRP بمقياس أولي | دون مقياس تُعدّ المسارات غير قابلة للوصول في EIGRP |
+
+#### الروابط التسلسلية وPPP وPPPoE وGRE والإقلاع
+
+انظر: [L3.1](L3-legacy-wan-management.md#legacy-serial-hdlc-ppp) و[L3.2](L3-legacy-wan-management.md#legacy-mlppp) و[L3.3](L3-legacy-wan-management.md#legacy-pppoe) و[L3.4](L3-legacy-wan-management.md#legacy-gre-tunnels) و[L3.7](L3-legacy-wan-management.md#legacy-boot-password-recovery).
+
+| الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
+|---|---|---|---|
+| `encapsulation {hdlc / ppp}` | interface config (Serial) | تغليف الطبقة الثانية | الافتراضي HDLC؛ يجب أن يتطابق الطرفان |
+| `clock rate <bps>` | interface config (Serial) | سرعة الساعة على طرف DCE | تحقق من الطرف بـ `show controllers serial <if>` |
+| `ppp authentication {chap / pap}` | interface config | طلب مصادقة PPP من الطرف الآخر | |
+| `username <peer-hostname> password <pw>` | global config | كلمة سر CHAP المشتركة | اسم المستخدم هو hostname الطرف الآخر، وكلمة المرور متطابقة على الطرفين |
+| `ppp pap sent-username <user> password <pw>` | interface config | البيانات التي يرسلها الراوتر في PAP | |
+| `interface multilink <n>` ثم `ppp multilink group <n>` | global config ثم interface config | دمج روابط في Multilink PPP | تُضاف `ppp multilink` على الواجهات الفيزيائية والمنطقية |
+| `show ppp multilink` | Privileged EXEC | أعضاء الحزمة وحالتها | |
+| `interface dialer <n>` | global config | الواجهة المنطقية لعميل PPPoE | يليه `encapsulation ppp` و`ip address negotiated` و`dialer pool <n>` و`ip mtu 1492` |
+| `pppoe enable group global` ثم `pppoe-client dial-pool-number <n>` | interface config (الفيزيائية) | ربط الواجهة الفيزيائية بمجمع Dialer | |
+| `show pppoe session` | Privileged EXEC | جلسات PPPoE | |
+| `interface tunnel <n>` | global config | إنشاء واجهة نفق | يليه `ip address` و`tunnel source <if>` و`tunnel destination <ip>` |
+| `tunnel mode gre ip` | interface config (Tunnel) | وضع GRE فوق IPv4 | الوضع الافتراضي لواجهات النفق |
+| `show interfaces tunnel <n>` | Privileged EXEC | حالة النفق ومصدره ووجهته | النفق يكون up/up إذا وُجد مسار إلى الوجهة |
+| `debug ppp authentication` | Privileged EXEC | تتبع مصادقة PAP/CHAP | |
+| `confreg 0x2142` | ROMMON | تجاهل startup-config عند الإقلاع التالي | ثم `reset` |
+| `config-register 0x2102` | global config | إعادة سجل الإعداد إلى القيمة العادية | بعد استعادة كلمة المرور وحفظ الإعداد |

@@ -64,7 +64,7 @@
 120 دقيقة لعدد غير معلن من الأسئلة يعني أنك لا تستطيع حساب «دقيقة لكل سؤال» مسبقاً بدقة. اتبع هذه القواعد:
 
 1. **في أول دقيقة:** انظر إلى عدد الأسئلة المعروض على الشاشة (يظهر عادةً عداد مثل «Question 1 of N») واحسب متوسط الوقت المتاح لكل سؤال بعد حجز وقت إضافي للمحاكاة.
-2. **قاعدة الدقيقة والنصف:** إذا تجاوزت دقيقتين في سؤال اختيار من متعدد ولم تصل إلى إجابة، استبعد الخيارات الخاطئة واختر الأرجح وانتقل. السؤال المتروك لا يمنحك أي درجة، فلا تترك سؤالاً دون إجابة.
+2. **قاعدة الدقيقتين:** إذا تجاوزت دقيقتين في سؤال اختيار من متعدد ولم تصل إلى إجابة، استبعد الخيارات الخاطئة واختر الأرجح وانتقل. السؤال المتروك لا يمنحك أي درجة، فلا تترك سؤالاً دون إجابة.
 3. **المحاكاة تستهلك الوقت:** قد تحتاج المحاكاة الواحدة 8 إلى 15 دقيقة. ادخل إليها بخطة: اقرأ المطلوب كاملاً، وارسم في ذهنك أو على اللوح ما ستفعله، ثم نفّذ، ثم تحقق.
 4. **نقاط المراجعة الزمنية:** عند ربع الوقت (30 دقيقة) يجب أن تكون قد أنهيت ربع الأسئلة تقريباً، وعند المنتصف نصفها. إذا تأخرت، سرّع في الأسئلة النظرية لتوفّر وقتاً للمحاكاة.
 5. **الحساب الذهني:** حسابات الشبكات الفرعية يجب أن تأخذ أقل من 30 ثانية. إذا كانت تأخذ أكثر، فهذا أهم ما تتدرب عليه قبل الامتحان (انظر [1.6](01-network-fundamentals.md#topic-1.6)).
@@ -90,6 +90,8 @@
 | 10 | [4.1](04-ip-services.md#topic-4.1) إلى [4.9](04-ip-services.md#topic-4.9) | [12-01](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md)، [15-01](../../../ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md)، [19-01](../../../ccna/19-qos-fundamentals/labs/ccna-lab-19-01-classification-marking/README.md)، [15-05](../../../ccna/15-device-management/labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) | [4.1](../../../questions/ccna-200-301-v1.1/4.1.yaml)، [4.5](../../../questions/ccna-200-301-v1.1/4.5.yaml)، [4.7](../../../questions/ccna-200-301-v1.1/4.7.yaml) | **اختبار المجال 4 كاملاً في المحاكي** |
 | 11 | [5.1](05-security-fundamentals.md#topic-5.1) إلى [5.10](05-security-fundamentals.md#topic-5.10)، ثم [6.1](06-automation-and-programmability.md#topic-6.1) إلى [6.7](06-automation-and-programmability.md#topic-6.7) | [13-01](../../../ccna/13-access-control-lists/labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md)، [14-01](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md)، [14-07](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-07-password-policy-aaa-tacacs-radius/README.md)، [17-02](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-02-json-yaml-data-models/README.md) | [5.6](../../../questions/ccna-200-301-v1.1/5.6.yaml)، [5.7](../../../questions/ccna-200-301-v1.1/5.7.yaml)، [6.5](../../../questions/ccna-200-301-v1.1/6.5.yaml)، [6.7](../../../questions/ccna-200-301-v1.1/6.7.yaml) | **اختبار المجالين 5 و6 في المحاكي** |
 | 12 | مراجعة نقاط الامتحان في كل قسم، و[الملحق A2](A2-command-reference.md)، وجداول الحفظ أدناه | [16-01](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md)، [16-02](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-02-layered-fault-isolation/README.md)، [10-03](../../../ccna/10-ospf/labs/ccna-lab-10-03-ospf-troubleshooting/README.md)، [13-03](../../../ccna/13-access-control-lists/labs/ccna-lab-13-03-acl-fault-hunt/README.md) | [كل البنك](../../../questions/ccna-200-301-v1.1/_exam.yaml) | **امتحانان تجريبيان كاملان** بفاصل ثلاثة أيام، ثم مراجعة كل خطأ |
+
+**التمهيد والمناهج السابقة:** [التمهيد التاريخي](00-internet-history.md) وأجزاء المناهج السابقة ([L1](L1-legacy-switching.md) و[L2](L2-legacy-routing.md) و[L3](L3-legacy-wan-management.md)) خارج أهداف 200-301 v1.1، فلا تحسبها ضمن ساعات الخطة. اقرأها إثراءً بعد إنهاء المجال المرتبط بها (L1 بعد الأسبوع 7، وL2 بعد الأسبوع 9، وL3 بعد الأسبوع 11) أو بعد الامتحان، وهي مفيدة لمن يعمل على شبكات قديمة أو يستعد لامتحانات أعلى.
 
 **قاعدة المراجعة المتباعدة:** في بداية كل أسبوع من الأسبوع 3 فصاعداً، خصص 30 دقيقة لاختبار قصير في المحاكي على مواضيع الأسبوعين السابقين. النسيان يبدأ بعد أيام، والمراجعة القصيرة المتكررة أقوى من مراجعة طويلة واحدة في النهاية.
 
@@ -313,6 +315,7 @@
 | HTTPS | TCP 443 |
 | IKE (ISAKMP) / IPsec NAT-T | UDP 500 / UDP 4500 |
 | Syslog | UDP 514 |
+| RIP / RIPng (من المناهج السابقة) | UDP 520 / UDP 521 |
 | DHCPv6 (عميل / خادم) | UDP 546 / UDP 547 |
 | NETCONF فوق SSH | TCP 830 |
 | RADIUS (مصادقة / محاسبة) | UDP 1812 / UDP 1813 (والقديمة 1645 / 1646) |
@@ -330,6 +333,7 @@
 | ESP | 50 |
 | AH | 51 |
 | ICMPv6 | 58 |
+| EIGRP (من المناهج السابقة) | 88 |
 | OSPF | 89 |
 | VRRP | 112 |
 
