@@ -26,7 +26,7 @@ Every topic carries one label:
 
 | Topic | Label | Module |
 |---|---|---|
-| Router hardware, boot process, IOS modes, configuration files | Official (CCNA 1.1.a) plus Additional depth | New module: router fundamentals |
+| Router hardware, boot process, IOS modes, configuration files | Official (CCNA 1.1.a) plus Additional depth | [CCNA 20](../../ccna/20-router-fundamentals/README.md) |
 | Device access and management (SSH, syslog, SNMP, TFTP/FTP) | Official (CCNA 2.8, 4.4, 4.5, 4.8, 4.9) | [CCNA 15](../../ccna/15-device-management/README.md) |
 | IPv4 and IPv6 addressing | Official (CCNA 1.6–1.9) | [CCNA 04](../../ccna/04-ipv4-and-ipv6-addressing/README.md) |
 | Subnetting and VLSM | Official (CCNA 1.6) | [CCNA 05](../../ccna/05-subnetting-and-vlsm/README.md) |
@@ -37,12 +37,12 @@ Every topic carries one label:
 |---|---|---|
 | Routing table, administrative distance, longest match | Official (CCNA 3.1–3.2) | [CCNA 09](../../ccna/09-static-routing/README.md) |
 | IPv4/IPv6 static, default, floating static routes | Official (CCNA 3.3) | [CCNA 09](../../ccna/09-static-routing/README.md) |
-| RIP and RIPv2 | Additional | New module: RIP, RIPv2 and RIPng |
-| RIPng | Additional | New module: RIP, RIPv2 and RIPng |
+| RIP and RIPv2 | Additional | [CCNA 21](../../ccna/21-rip-ripv2-ripng/README.md) |
+| RIPng | Additional | [CCNA 21](../../ccna/21-rip-ripv2-ripng/README.md) |
 | EIGRP | Advanced (ENCOR 3.2.a, ENARSI 1.9) | [ENCOR 04](../../ccnp-enterprise/encor/04-eigrp/README.md), [ENARSI 02](../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) |
 | OSPFv2 single area | Official (CCNA 3.4) | [CCNA 10](../../ccna/10-ospf/README.md) |
 | OSPFv2/v3 multi-area | Advanced (ENCOR 3.2.b, ENARSI 1.10) | [ENCOR 03](../../ccnp-enterprise/encor/03-ospf-advanced/README.md), [ENARSI 01](../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md) |
-| IS-IS | Additional (used as the SD-Access underlay) | New module: IS-IS |
+| IS-IS | Additional (used as the SD-Access underlay) | [CCNA 22](../../ccna/22-is-is/README.md) |
 | BGP | Advanced (ENCOR 3.2.c, ENARSI 1.11) | [ENCOR 05](../../ccnp-enterprise/encor/05-bgp/README.md), [ENARSI 03](../../ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) |
 | Route maps and prefix lists | Advanced (ENARSI 1.2) | [ENARSI 04](../../ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) |
 | Redistribution | Advanced (ENARSI 1.4) | [ENCOR 06](../../ccnp-enterprise/encor/06-route-redistribution/README.md), [ENARSI 05](../../ccnp-enterprise/enarsi/05-route-redistribution/README.md) |
