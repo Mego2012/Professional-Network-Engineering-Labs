@@ -1,0 +1,39 @@
+id: ccna-lab-15-04-snmp-polling-traps-informs
+title: SNMP in Operations - MIB Views, Utilisation Polling, Traps versus Informs
+track: ccna
+module: 15-device-management
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.4 Explain the function of SNMP in network operations"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL)"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; CML-Free substitutes IOL-L2)"
+  - "Ubuntu 22.04 container or VM (free) with snmp (net-snmp tools), snmptrapd, snmp-mibs-downloader and tcpdump"
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (4 nodes, fits CML-Free); Packet
+    Tracer supports only SNMPv1/v2c polling and is not suitable
+summary: >-
+  Two routers and a switch are polled by a Linux NMS with SNMPv3 through a read-only MIB view. The learner walks
+  and reads the system and interface MIBs, proves what the view hides, calculates link utilisation from two
+  ifHCOutOctets samples and checks it against the router, configures traps on one router and informs on the
+  other, works out why v3 traps need the agent's engine ID at the receiver while informs do not, and keeps
+  ifIndex values stable across reloads.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "SNMPv3 agent, sends informs"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "SNMPv3 agent, sends traps"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Management switch, SNMPv3 agent"}
+  - {name: NMS1, type: server, image: "Ubuntu 22.04 (net-snmp tools, snmptrapd)", role: "SNMP manager 10.0.99.100"}
+links:
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.99.0/24"}
+  - {a: "NMS1:eth0", b: "SW1:Gi0/2", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30", note: "measured link"}
+objectives:
+  - "ccna-200-301-v1.1:4.4"
+  - "ccna-200-301-v2.0:5.4"

@@ -438,6 +438,7 @@ The static /25, because longest prefix match is evaluated before administrative 
 | [ccna-lab-10-01-single-area-ospfv2](labs/ccna-lab-10-01-single-area-ospfv2/README.md) | Fundamentals | Single-area OSPFv2 on a broadcast segment: priorities, router IDs, passive interfaces, ECMP and cost tuning, `default-information originate` | Intermediate |
 | [ccna-lab-10-02-ospf-p2p-and-ospfv3](labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) | Intermediate | Interface-level OSPF, point-to-point network type, timers, dual-stack OSPFv2/OSPFv3 | Intermediate |
 | [ccna-lab-10-03-ospf-troubleshooting](labs/ccna-lab-10-03-ospf-troubleshooting/README.md) | Advanced | Five-fault area 0 hunt: hello-timer and network-type mismatch, DR priority, reference bandwidth, missing default route | Advanced |
+| [ccna-lab-10-04-ospf-router-id-conflicts](labs/ccna-lab-10-04-ospf-router-id-conflicts/README.md) | Advanced | Predict router IDs from the selection rules, sticky RID and `clear ip ospf process`, adjacent vs non-adjacent duplicate RIDs, OSPFv3 on an IPv6-only router, RID standard rollout | Advanced |
 
 Related: troubleshooting practice in [Module 16](../16-network-troubleshooting/README.md);
 advanced multi-area OSPF in [ENCOR 03 — OSPF Advanced](../../ccnp-enterprise/encor/03-ospf-advanced/README.md).

@@ -1,0 +1,38 @@
+id: ccna-lab-15-05-tftp-ftp-transfer-analysis
+title: TFTP, FTP and SCP Compared - Captures, Throughput, Integrity and Filter Faults
+track: ccna
+module: 15-device-management
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.9 Describe the capabilities and functions of TFTP/FTP in the network"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Cisco IOSv 15.9 x2 (CML reference platform image; CML-Free substitutes IOL)"
+  - >-
+    Ubuntu 22.04 container or VM (free) with tftpd-hpa, vsftpd, openssh-server, iproute2 (tc netem) and tcpdump;
+    tc needs the NET_ADMIN capability (use a VM node if the container runtime refuses it)
+  - "Wireshark (free) for link captures in GNS3/EVE-NG/CML"
+  - >-
+    One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (3 nodes, fits CML-Free); Packet
+    Tracer has TFTP/FTP server services but no captures of ephemeral ports, block sizes or ACL interaction at this
+    depth
+summary: >-
+  A branch router backs up and retrieves files from a server behind a filtering router using TFTP, FTP and SCP.
+  The learner captures each protocol and documents ports, authentication and confidentiality, finds three planted
+  faults (wrong source interface, a port-69-only TFTP filter, a port-21-only FTP filter), measures how TFTP's
+  lock-step design and block size limit throughput over delay, verifies file integrity with MD5 and calculates the
+  classic TFTP file-size limit.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Branch router, TFTP/FTP/SCP client"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Filtering router, ACL FILE-SERVICES"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 (tftpd-hpa, vsftpd, openssh-server)", role: "File server 10.0.99.100"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/0", b: "SRV1:eth0", subnet: "10.0.99.0/24", note: "tc netem delay applied on SRV1 eth0 in Task 5"}
+objectives:
+  - "ccna-200-301-v1.1:4.9"
+  - "ccna-200-301-v2.0:4.2"

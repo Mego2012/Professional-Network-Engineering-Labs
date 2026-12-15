@@ -1,0 +1,49 @@
+id: ccna-lab-17-10-ai-change-guardrails-and-agent-tools
+title: "AI-assisted operations with guard-rails: gate a generative-AI change, score its risk and fence an AI agent's tools"
+track: ccna
+module: 17-automation-and-programmability
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.4 Explain AI (generative and predictive) and machine learning in network operations"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.1 role of agentic AI in network operations (confirm on the official exam page)"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 x2 (production R1 and sandbox SBX1; CML reference image); CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 VM with Python 3.10+, PyYAML, netmiko and pytest (all free)"
+  - "No AI service, account or API key is required - the AI proposal and the agent plan are synthetic fixtures"
+  - "3 licensed nodes plus an unmanaged switch: fits the CML-Free node limit"
+summary: >-
+  A synthetic generative-AI change proposal for SNMPv3 and syslog is passed through layered guard-rails: policy deny and warn
+  rules, a verified command-shape check, a sandbox IOSv router that proves unknown commands, and a predictive risk model
+  trained on past changes, ending in BLOCK, HUMAN-REVIEW or APPROVE with a signed review record. Learners fix the proposal,
+  apply it to R1 and verify SNMPv3, then run a synthetic AI agent's tool-call plan through a read-only gateway with an
+  allow-list, call budget, redaction and audit log.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Production router 10.0.99.61"
+  - name: SBX1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/SBX1.cfg
+    role: "Sandbox router 10.0.99.62 for proving proposed commands"
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 with Python 3.10+, PyYAML, netmiko"
+    os: "Ubuntu 22.04"
+    config: scripts/review.py
+    role: "Review workstation and monitoring server 10.0.99.100 / 10.0.99.150"
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+links:
+  - {a: "AUTO1:ens3", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "SBX1:GigabitEthernet0/0", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:6.4"
+  - "ccna-200-301-v2.0:5.1"

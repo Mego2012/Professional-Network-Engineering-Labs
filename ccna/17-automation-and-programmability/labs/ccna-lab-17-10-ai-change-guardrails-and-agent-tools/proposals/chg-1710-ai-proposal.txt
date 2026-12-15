@@ -1,0 +1,16 @@
+! SYNTHETIC SAMPLE written for Lab 17-10 in the style of a generative-AI answer, including deliberate
+! mistakes. It was not produced by an AI service. Request given to the "assistant":
+!   "Allow the new monitoring server 10.0.99.150 to poll R1 with SNMPv3 and receive R1's syslog."
+! ai_generated: yes
+snmp-server view MON-VIEW iso included
+snmp-server group MON v3 priv read MON-VIEW
+snmp-server user monuser MON v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+snmp-server community CHANGE_ME_LAB_ONLY RW
+snmp-server host 10.0.99.150 version 3 priv monuser
+snmp-server enable traps all-events
+logging host 10.0.99.150
+logging trap debugging
+line vty 0 4
+ transport input telnet ssh
+interface GigabitEthernet0/0
+ no ip access-group MGMT-IN in

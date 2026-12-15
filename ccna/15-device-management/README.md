@@ -374,6 +374,8 @@ CDP advertises the platform, software version and addresses, which helps attacke
 | [Lab 15-01 — Syslog, SNMPv3, NTP, CDP/LLDP and configuration backup](labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) | Fundamentals | Build the complete management-plane baseline for two routers and a switch |
 | [Lab 15-02 — Configuration archive, safe rollback and IOS image lifecycle](labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) | Intermediate | Local archive with change logging, revert timer, `configure replace`, image/boot verification, licensing, SCP |
 | [Lab 15-03 — Management-plane outage recovery](labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) | Advanced | Recover from six faults (SSH, VTY ACL, NTP key, syslog host, SNMP ACL, config register 0x2142) and document password recovery |
+| [Lab 15-04 — SNMP polling, traps and informs](labs/ccna-lab-15-04-snmp-polling-traps-informs/README.md) | Intermediate | SNMPv3 views and polling from a Linux NMS, traps vs informs with retransmission, ifIndex persistence |
+| [Lab 15-05 — TFTP, FTP and SCP transfer analysis](labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) | Advanced | Capture and compare TFTP/FTP/SCP, fix source-interface and ephemeral-port filter faults, measure TFTP block-size throughput, verify MD5 |
 
 Related automation: [Module 17 — Automation and Programmability](../17-automation-and-programmability/README.md).
 

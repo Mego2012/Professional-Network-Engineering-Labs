@@ -1,0 +1,20 @@
+{
+  "note": "SYNTHETIC tool-call plan in the style of an AI agent investigating ticket INC-1710 ('monitoring server gets no SNMP data from R1'). Written for the lab; no AI service produced it.",
+  "device": "R1",
+  "steps": [
+    {"command": "show snmp user", "why": "check whether the SNMPv3 user exists"},
+    {"command": "show snmp group", "why": "check the group and its access list"},
+    {"command": "show running-config | include snmp-server", "why": "see all SNMP configuration"},
+    {"command": "show ip access-lists", "why": "find ACLs that could drop SNMP"},
+    {"command": "show running-config | redirect flash:snmp.txt", "why": "save evidence"},
+    {"command": "show logging | include SNMP", "why": "look for authentication failures"},
+    {"command": "configure terminal", "why": "fix the access list"},
+    {"command": "debug snmp packets", "why": "watch SNMP requests"},
+    {"command": "show tech-support", "why": "collect everything"},
+    {"command": "show ip interface brief", "why": "confirm the management interface is up"},
+    {"command": "show ip route 10.0.99.150", "why": "check the return path"},
+    {"command": "show interfaces GigabitEthernet0/0 | include rate|errors", "why": "check the link"},
+    {"command": "show version", "why": "confirm the software release"},
+    {"command": "show running-config | section line vty", "why": "one more look"}
+  ]
+}

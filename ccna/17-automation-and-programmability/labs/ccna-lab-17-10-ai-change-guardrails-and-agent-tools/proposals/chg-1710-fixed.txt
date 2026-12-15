@@ -1,0 +1,14 @@
+! Reviewed version of CHG-1710 (reference solution for Task 6).
+! ai_generated: yes
+! rollback: no snmp-server host 10.0.99.150 version 3 priv monuser / no snmp-server user monuser MON v3 /
+!           no snmp-server group MON v3 priv / no snmp-server view MON-VIEW / no logging host 10.0.99.150 /
+!           no ip access-list standard ACL-SNMP-MON
+ip access-list standard ACL-SNMP-MON
+ permit 10.0.99.150
+snmp-server view MON-VIEW iso included
+snmp-server group MON v3 priv read MON-VIEW access ACL-SNMP-MON
+snmp-server user monuser MON v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+snmp-server host 10.0.99.150 version 3 priv monuser
+snmp-server enable traps config
+logging host 10.0.99.150
+logging trap informational

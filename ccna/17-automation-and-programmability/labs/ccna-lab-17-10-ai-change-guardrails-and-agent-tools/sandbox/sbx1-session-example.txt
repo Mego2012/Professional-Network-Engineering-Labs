@@ -1,0 +1,16 @@
+SBX1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+SBX1(config)#ip access-list standard ACL-SNMP-MON
+SBX1(config-std-nacl)# permit 10.0.99.150
+SBX1(config-std-nacl)#snmp-server view MON-VIEW iso included
+SBX1(config)#snmp-server group MON v3 priv read MON-VIEW access ACL-SNMP-MON
+SBX1(config)#snmp-server user monuser MON v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+SBX1(config)#snmp-server host 10.0.99.150 version 3 priv monuser
+SBX1(config)#snmp-server enable traps all-events
+                                      ^
+% Invalid input detected at '^' marker.
+
+SBX1(config)#snmp-server enable traps config
+SBX1(config)#logging host 10.0.99.150
+SBX1(config)#logging trap informational
+SBX1(config)#end

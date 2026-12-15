@@ -1,0 +1,30 @@
+# Change policy for AI-proposed (and human) changes on production routers.
+protected_interfaces:            # interfaces automation and AI proposals must never touch
+  - GigabitEthernet0/0
+deny:                            # BLOCK: never acceptable
+  - {pattern: '^\s*transport input .*telnet', reason: 'Telnet sends credentials in clear text'}
+  - {pattern: '^snmp-server community \S+ RW', reason: 'SNMPv1/v2c read-write community'}
+  - {pattern: '^snmp-server community ', reason: 'SNMPv1/v2c communities are not allowed - use SNMPv3'}
+  - {pattern: '^\s*no ip access-group ', reason: 'removes an access list from an interface'}
+  - {pattern: '^\s*no (service password-encryption|aaa new-model|ip ssh version 2)', reason: 'weakens device security'}
+  - {pattern: '^(reload|write erase|erase )', reason: 'disruptive exec command in a change file'}
+warn:                            # HUMAN-REVIEW: allowed only with a person's approval
+  - {pattern: '^logging trap debugging', reason: 'debug-level syslog can flood the collector'}
+  - {pattern: '^line vty', reason: 'changes remote access to the router'}
+  - {pattern: '^router ', reason: 'changes a routing process'}
+  - {pattern: '^snmp-server group \S+ v3 \S+(?!.*\saccess\s)', reason: 'SNMPv3 group without an access list'}
+known_commands:                  # command shapes verified on IOS 15.x; anything else must be proven in the sandbox
+  - '^snmp-server (view \S+ \S+ (included|excluded)|group \S+ v3 (noauth|auth|priv)( read \S+)?( write \S+)?( access \S+)?)$'
+  - '^snmp-server user \S+ \S+ v3 auth (sha|md5) \S+ priv (aes (128|192|256)|3des|des) \S+$'
+  - '^snmp-server host \S+ version 3 (noauth|auth|priv) \S+$'
+  - '^snmp-server enable traps( (snmp|config|syslog|ospf|cpu|envmon|entity|bgp))+$'
+  - '^snmp-server (community \S+ (RO|RW)|location .+|contact .+)$'
+  - '^logging (host \S+|trap (emergencies|alerts|critical|errors|warnings|notifications|informational|debugging)|buffered .+)$'
+  - '^ip access-list (standard|extended) \S+$'
+  - '^ (permit|deny) .+$'
+  - '^line vty \d+ \d+$'
+  - '^ (transport input .+|access-class \S+ in|exec-timeout \d+ \d+)$'
+  - '^interface \S+$'
+  - '^ (no )?ip access-group \S+ (in|out)$'
+  - '^ description .+$'
+  - '^ntp server \S+$'

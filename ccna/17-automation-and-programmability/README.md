@@ -27,12 +27,12 @@ Prerequisites: [Module 15 — Device Management](../15-device-management/README.
 
 | Blueprint (CCNA 200-301 v1.1) | Covered in |
 |---|---|
-| 6.1 Explain how automation impacts network management | Why automate |
-| 6.2 Compare traditional networks with controller-based networking | Traditional vs controller-based |
-| 6.3 Describe controller-based, software defined architecture (overlay, underlay, and fabric) — 6.3.a separation of control and data plane, 6.3.b northbound and southbound APIs | SDN architecture |
-| 6.4 Explain AI (generative and predictive) and machine learning in network operations | AI and ML in operations |
+| 6.1 Explain how automation impacts network management | Why automate, Labs 17-04, 17-06 |
+| 6.2 Compare traditional networks with controller-based networking | Traditional vs controller-based, Labs 17-05, 17-06, 17-07 |
+| 6.3 Describe controller-based, software defined architecture (overlay, underlay, and fabric) — 6.3.a separation of control and data plane, 6.3.b northbound and southbound APIs | SDN architecture, Labs 17-05, 17-06, 17-07 |
+| 6.4 Explain AI (generative and predictive) and machine learning in network operations | AI and ML in operations, Labs 17-08, 17-09, 17-10 |
 | 6.5 Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | REST APIs, Labs 17-01, 17-03 |
-| 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | Configuration management, Labs 17-01, 17-03 |
+| 6.6 Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | Configuration management, Labs 17-01, 17-03, 17-04 |
 | 6.7 Recognize components of JSON-encoded data | Data formats, Labs 17-02, 17-03 |
 
 Objective wording above reflects the v1.1 blueprint as published by Cisco; confirm the exact
@@ -386,8 +386,16 @@ PUT creates or replaces the target resource entirely; PATCH merges the supplied 
 | [Lab 17-02 — JSON, YAML and YANG-modelled data with Python (offline)](labs/ccna-lab-17-02-json-yaml-data-models/README.md) | Fundamentals | Read RESTCONF-style JSON and a YAML inventory in Python, join config with state, validate data; no device needed |
 | [Lab 17-01 — RESTCONF with Python and Ansible on IOS-XE](labs/ccna-lab-17-01-restconf-python-ansible/README.md) | Intermediate | Enable RESTCONF, read and create interfaces with Python `requests`, gather facts and push config with Ansible |
 | [Lab 17-03 — Intent-based configuration pipeline with rollback](labs/ccna-lab-17-03-config-pipeline-rollback/README.md) | Advanced | Validate → backup → plan → apply → verify → idempotency check over RESTCONF, drift detection and automatic rollback |
+| [Lab 17-04 — Manual vs automated change: timing, errors and idempotency](labs/ccna-lab-17-04-manual-vs-automated-change/README.md) | Fundamentals | Apply one standard by CLI and then with Netmiko, Ansible and a Terraform plan; measure time, error rate and drift, and prove idempotency |
+| [Lab 17-05 — Controller basics: northbound API, southbound SSH and the planes](labs/ccna-lab-17-05-controller-nbi-sbi-planes/README.md) | Fundamentals | Drive two routers through a mock REST controller, trace NBI to SBI calls, compare routing table, CEF and forwarding while the controller is down |
+| [Lab 17-06 — Model-driven controller with RESTCONF and NETCONF southbound](labs/ccna-lab-17-06-model-driven-controller-restconf-netconf/README.md) | Intermediate | Validate northbound requests, push intent over RESTCONF and NETCONF, read operational state and contrast it with manual change |
+| [Lab 17-07 — SDN failure modes: CoPP, headless operation and reconciliation](labs/ccna-lab-17-07-sdn-failure-modes-copp-reconcile/README.md) | Advanced | Protect the control plane with CoPP, run headless, troubleshoot unreachable and auth-failed devices and stop a controller/CLI fight |
+| [Lab 17-08 — AI/ML anomaly detection and generative-AI usage review](labs/ccna-lab-17-08-ai-ml-anomaly-and-genai-review/README.md) | Fundamentals | Baseline synthetic telemetry, compare static thresholds with a learned baseline, and prepare redacted, well-structured prompts |
+| [Lab 17-09 — Predictive failure and capacity models](labs/ccna-lab-17-09-predictive-failure-and-capacity-model/README.md) | Intermediate | Train and evaluate a plain-Python failure predictor and capacity forecast on synthetic link history, then act on a prediction in the lab |
+| [Lab 17-10 — Guard-rails for AI-proposed changes and agent tools](labs/ccna-lab-17-10-ai-change-guardrails-and-agent-tools/README.md) | Advanced | Score an AI-drafted change against policy, verify it in a sandbox, and restrict an agent to an allow-listed, redacted tool gateway |
 
-Recommended order: 17-02 → 17-01 → 17-03.
+Recommended order: 17-02 → 17-04 → 17-01 → 17-03 for APIs and configuration management; 17-05 → 17-06 → 17-07 for
+controller-based networking; 17-08 → 17-09 → 17-10 for AI and ML.
 
 Next steps: [ENCOR 16 — Python for Network Engineers](../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md),
 [ENCOR 18 — NETCONF and RESTCONF](../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) and the
