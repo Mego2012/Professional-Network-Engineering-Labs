@@ -1,0 +1,193 @@
+/* Print stylesheet for the Arabic study books (Paged.js + Chromium). */
+:root {
+  --ink: #17212f;
+  --muted: #5b6878;
+  --navy: #0b2a4a;
+  --navy-2: #12406e;
+  --accent: #0f8b8d;
+  --line: #d9e1ea;
+  --paper: #ffffff;
+  --code-bg: #0f1b2b;
+  --code-ink: #e3ebf5;
+  --c-explain: #12406e;
+  --c-example: #1f6fb2;
+  --c-pitfalls: #b3343f;
+  --c-troubleshoot: #6b4fa0;
+  --c-exam: #b8730a;
+  --c-quiz: #0f8b8d;
+  --c-labs: #2f7d3a;
+}
+
+/* ---------- pages ---------- */
+@page {
+  size: A4;
+  margin: 21mm 17mm 19mm 17mm;
+  @top-right { content: string(chapter); font: 500 8pt "IBM Plex Sans Arabic"; color: #6b7889; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-left { content: string(booktitle); font: 500 8pt "IBM Plex Sans Arabic"; color: #6b7889; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-center { content: counter(page); font: 600 9pt "IBM Plex Sans Arabic"; color: var(--navy); }
+}
+@page cover { margin: 0; @top-right { content: none; } @top-left { content: none; } @bottom-center { content: none; } }
+@page opener { margin: 0; @top-right { content: none; } @top-left { content: none; } @bottom-center { content: none; } }
+@page front { @top-right { content: none; } @top-left { content: none; } }
+
+html { font-family: "IBM Plex Sans Arabic", sans-serif; color: var(--ink); background: var(--paper); }
+body { margin: 0; font-size: 10.6pt; line-height: 1.85; font-weight: 400; text-align: justify; }
+.running-title { string-set: booktitle "CCNA 200-301 بالعربي"; }
+p { margin: 0 0 .55em; orphans: 2; widows: 2; }
+b, strong { font-weight: 600; color: #0d2440; }
+a { color: var(--navy-2); text-decoration: none; }
+a.ext { color: var(--accent); }
+a.xref::after { content: " (ص " target-counter(attr(href), page) ")"; color: var(--muted); font-size: .85em; }
+ul, ol { margin: .2em 0 .6em; padding-inline-start: 1.4em; }
+li { margin-bottom: .2em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1em 0; }
+
+code {
+  font-family: "JetBrains Mono", monospace; font-size: .84em; background: #eef3f8; color: #0d2a4a;
+  padding: .05em .35em; border-radius: 3px; unicode-bidi: isolate; direction: ltr; white-space: nowrap;
+}
+pre {
+  direction: ltr; text-align: left; background: var(--code-bg); color: var(--code-ink); border-radius: 6px;
+  padding: 3.2mm 4mm; margin: .6em 0 .9em; font-size: 7.9pt; line-height: 1.55; white-space: pre-wrap;
+  word-break: break-word; border-inline-start: 0; box-decoration-break: clone; position: relative;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: 1em; white-space: pre-wrap; }
+pre[data-lang]::before {
+  content: attr(data-lang); position: absolute; top: 1.2mm; right: 3mm; font: 600 6.5pt "JetBrains Mono";
+  color: #7f97b3; text-transform: uppercase; letter-spacing: .08em;
+}
+
+.table-wrap { margin: .6em 0 1em; break-inside: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9pt; line-height: 1.55;
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden; text-align: start; }
+thead th { background: var(--navy); color: #fff; font-weight: 600; padding: 2mm 2.4mm; text-align: start; }
+td { padding: 1.6mm 2.4mm; border-top: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tr { break-inside: avoid; }
+
+.mermaid { direction: ltr; text-align: center; margin: .8em auto 1em; break-inside: avoid; }
+.mermaid svg { max-width: 100%; height: auto; max-height: 120mm; }
+.mermaid-error { white-space: pre; font-family: "JetBrains Mono"; font-size: 7pt; color: #b3343f; }
+
+/* ---------- cover ---------- */
+.cover {
+  page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 80% at 85% 10%, #1d5f8f 0%, transparent 55%),
+              linear-gradient(160deg, #061a30 0%, #0b2a4a 45%, #0b4a5a 100%);
+  break-after: page;
+}
+.cover-net { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-inner { position: absolute; inset: 34mm 22mm 24mm 22mm; display: flex; flex-direction: column; }
+.cover-kicker { font-size: 11pt; font-weight: 500; letter-spacing: .02em; color: #9fd6d8;
+  border-inline-start: 3px solid #2ec4b6; padding-inline-start: 4mm; }
+.cover-title { font-size: 40pt; line-height: 1.25; font-weight: 700; margin: 26mm 0 4mm; color: #fff; }
+.cover-sub { font-size: 15pt; font-weight: 400; color: #d6e6f5; line-height: 1.6; max-width: 150mm; }
+.cover-exam { margin-top: 6mm; font: 600 10.5pt "JetBrains Mono"; color: #2ec4b6; letter-spacing: .04em; text-align: right; }
+.cover-stats { list-style: none; padding: 0; margin: auto 0 10mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.cover-stats li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 8px;
+  padding: 4mm 3mm; text-align: center; }
+.cover-stats b { display: block; font-size: 20pt; color: #fff; line-height: 1.2; }
+.cover-stats span { font-size: 8.4pt; color: #c3d6ea; line-height: 1.4; display: block; }
+.cover-foot { font-size: 9.5pt; color: #a9c2da; border-top: 1px solid rgba(255,255,255,.2); padding-top: 4mm; }
+
+/* ---------- front matter ---------- */
+.info-page, .toc-page, .about-page, .legend-page { page: front; break-before: page; }
+.part-title { font-size: 20pt; color: var(--navy); font-weight: 700; margin: 0 0 6mm; padding-bottom: 2.5mm;
+  border-bottom: 3px solid var(--accent); display: inline-block; }
+.info-table th { width: 32mm; background: #f1f5f9; color: var(--navy); font-weight: 600; text-align: start; padding: 2mm 3mm; }
+.info-table td { padding: 2mm 3mm; }
+.notice { margin-top: 8mm; background: #f6f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 4mm 5mm; font-size: 9.4pt; }
+.about-page h2 { font-size: 15pt; color: var(--navy); margin: 7mm 0 3mm; }
+.about-page h2:first-child { margin-top: 0; }
+.legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 4mm 0; }
+.legend-box { margin: 0 !important; }
+.legend-box p { font-size: 9.2pt; margin: 0; }
+.tip { background: #eaf6f6; border-radius: 6px; padding: 3mm 4mm; border-inline-start: 4px solid var(--accent); }
+
+/* table of contents */
+.toc, .toc ol { list-style: none; padding: 0; margin: 0; }
+.toc-ch { margin: 3.5mm 0 1.5mm; break-inside: avoid-page; }
+.toc-ch > a { font-weight: 700; color: var(--navy); font-size: 11.5pt; border-bottom: 1.5px solid var(--navy); padding-bottom: 1mm; }
+.toc-ch ol { margin-top: 1mm; }
+.toc-ch ol li { font-size: 9.4pt; line-height: 1.7; }
+.toc-link { display: flex; align-items: baseline; gap: 2.5mm; color: var(--ink); }
+.toc-link .toc-text { flex: 1; }
+.toc-link::after { content: target-counter(attr(href), page); font-weight: 600; color: var(--navy-2); min-width: 9mm; text-align: left; }
+.toc-ch ol .toc-link .toc-text { border-bottom: 1px dotted #b9c5d2; }
+.toc-id { font: 600 8pt "JetBrains Mono"; color: var(--accent); min-width: 12mm; direction: ltr; text-align: right; display: inline-block; }
+.toc-weight { font-size: 8pt; font-weight: 600; color: #fff; background: var(--accent); border-radius: 10px; padding: 0 2.2mm; margin-inline-start: 2mm; }
+
+/* ---------- chapter opener ---------- */
+.chapter { string-set: chapter attr(data-title); }
+.chapter-opener {
+  page: opener; break-before: page; break-after: page; padding: 0 22mm 16mm; box-sizing: border-box;
+  background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 60%);
+}
+.ch-band { margin: 0 -22mm 14mm; padding: 26mm 22mm 10mm; color: #fff;
+  background: linear-gradient(135deg, #0b2a4a 0%, #12406e 60%, #0f6f7a 100%); display: flex; align-items: flex-end; gap: 6mm; }
+.ch-num { font-size: 70pt; font-weight: 700; line-height: .9; color: #fff; }
+.ch-label { font-size: 14pt; color: #a9dfe0; padding-bottom: 3mm; }
+.ch-title { font-size: 26pt; font-weight: 700; color: var(--navy); margin: 0; line-height: 1.35; }
+.ch-en { font-size: 12pt; color: var(--muted); margin: 1mm 0 6mm; text-align: right; }
+.weight { display: flex; align-items: center; gap: 4mm; margin: 0 0 6mm; font-size: 9.5pt; color: var(--muted); }
+.weight-bar { flex: 1; height: 3.2mm; background: #e3eaf2; border-radius: 3mm; overflow: hidden; }
+.weight-bar span { display: block; height: 100%; background: linear-gradient(90deg, #2ec4b6, #0f8b8d); border-radius: 3mm; margin-inline-start: auto; }
+.weight-value { font-size: 16pt; font-weight: 700; color: var(--accent); }
+.ch-intro { font-size: 10.6pt; color: #2b3a4c; }
+.ch-objectives { margin-top: 6mm; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4mm 5mm; }
+.ch-objectives-title { font-weight: 700; color: var(--navy); margin-bottom: 2mm; }
+.ch-toc { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 8mm; font-size: 8.8pt; line-height: 1.75; }
+.ch-toc li { break-inside: avoid; }
+
+/* ---------- topic unit ---------- */
+.topic { break-before: page; }
+.topic-head {
+  display: flex; align-items: center; gap: 4mm; margin: 0 0 5mm; padding: 3.5mm 4mm; border-radius: 8px;
+  background: linear-gradient(135deg, #0b2a4a, #12406e); color: #fff; break-after: avoid;
+}
+.topic-id { font: 700 13pt "JetBrains Mono"; background: #2ec4b6; color: #062030; border-radius: 6px; padding: 1.5mm 3mm;
+  direction: ltr; white-space: nowrap; }
+.topic-titles { flex: 1; }
+.topic-title { font-size: 15pt; font-weight: 700; margin: 0; line-height: 1.4; color: #fff; }
+.topic-en { font-size: 8.8pt; color: #b9d3ea; text-align: right; }
+.topic-check { font-size: 8.5pt; color: #cfe3f3; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: .5mm 3mm; white-space: nowrap; }
+
+/* boxes */
+.box { --c: var(--c-explain); margin: 0 0 5mm; border: 1px solid color-mix(in srgb, var(--c) 28%, white);
+  border-inline-start: 4px solid var(--c); border-radius: 7px; padding: 0 4.5mm 2.5mm;
+  background: color-mix(in srgb, var(--c) 4%, white); box-decoration-break: clone; }
+.box-title { display: flex; align-items: center; gap: 2.2mm; margin: 0 -4.5mm 3mm; padding: 2mm 4.5mm;
+  color: var(--c); font-weight: 700; font-size: 11.2pt; background: color-mix(in srgb, var(--c) 10%, white);
+  border-radius: 0 6px 0 0; break-after: avoid; }
+.icon { width: 5mm; height: 5mm; flex: none; }
+.box-explain { --c: var(--c-explain); background: #fff; border-color: #e3e9f0; border-inline-start-color: var(--c-explain); }
+.box-example { --c: var(--c-example); }
+.box-pitfalls { --c: var(--c-pitfalls); }
+.box-troubleshoot { --c: var(--c-troubleshoot); }
+.box-exam { --c: var(--c-exam); background: #fffaf0; }
+.box-exam li::marker { color: var(--c-exam); }
+.box-quiz { --c: var(--c-quiz); }
+.box-labs { --c: var(--c-labs); font-size: 9.4pt; }
+.quiz-list > li { margin-bottom: 1.6mm; }
+.quiz-list > li::marker { font-weight: 700; color: var(--c-quiz); }
+.quiz-note { font-size: 8.6pt; color: var(--muted); margin-top: 2mm; }
+
+/* answer key */
+.answer-key { break-before: page; }
+.key-title { font-size: 17pt; color: var(--navy); border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 2mm; margin: 0 0 4mm; }
+.key-cols { columns: 2; column-gap: 7mm; column-rule: 1px solid var(--line); font-size: 8.6pt; line-height: 1.65; }
+.key-topic { break-inside: avoid-column; margin-bottom: 3mm; }
+.key-head { font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--line); margin-bottom: 1mm; }
+.key-topic ol { margin: 0; padding-inline-start: 1.2em; }
+.key-topic pre { font-size: 7pt; }
+
+/* appendices */
+.appendix { break-before: page; string-set: chapter attr(data-title); }
+.appendix h2.part-title { font-size: 20pt; }
+.appendix h3 { font-size: 13pt; color: var(--navy); margin: 6mm 0 2mm; break-after: avoid; }
+.appendix h4 { font-size: 11pt; color: var(--navy-2); margin: 4mm 0 1.5mm; break-after: avoid; }
+.appendix table { font-size: 8.4pt; }
+
+h3, h4 { break-after: avoid; }
+details { margin: .3em 0; }
+details summary { font-weight: 600; color: var(--accent); }

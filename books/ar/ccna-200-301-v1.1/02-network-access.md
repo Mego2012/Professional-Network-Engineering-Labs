@@ -18,7 +18,7 @@
 | VLAN الافتراضية | 1 | موجودة دائماً ولا تُحذف |
 | النطاق العادي | 2 – 1001 | للاستخدام العام، وهو مجال هذا الهدف |
 | محجوزة | 1002 – 1005 | لتقنيات Token Ring وFDDI القديمة، لا تُحذف ولا تُستخدم |
-| النطاق الممتد | 1006 – 4094 | يحتاج VTP في الوضع الشفاف أو VTPv3 على الأجهزة القديمة |
+| النطاق الممتد | 1006 – 4094 | لا ينشرها VTPv1/v2، وتشترط أجهزة كثيرة الوضع الشفاف (Transparent) أو VTPv3 لإنشائها |
 
 يحفظ السويتش الـ VLANs العادية في ملف منفصل اسمه `vlan.dat` في ذاكرة الفلاش، وليس في ملف الإعداد الجاري فقط، لذلك قد تبقى بعد مسح الإعداد بالأمر `erase startup-config` إذا لم يُحذف هذا الملف.
 
@@ -83,7 +83,7 @@ Voice VLAN: 110 (VOICE)
 
 - منفذ الوصول يحمل **VLAN بيانات واحدة** دون وسم، ويمكن أن يضاف إليه **VLAN صوت واحدة** موسومة.
 - النطاق العادي من 1 إلى 1005، والأرقام 1002 إلى 1005 محجوزة.
-- `switchport mode access` يوقف DTP، ويظهر ذلك في `Negotiation of Trunking: Off`.
+- `switchport mode access` يمنع التفاوض على الـ Trunk، ويظهر ذلك في `Negotiation of Trunking: Off`.
 - الهاتف يعرف VLAN الصوت من CDP أو LLDP-MED، ويضع CoS 5 على حركته.
 - `show vlan brief` لا يعرض منافذ الـ Trunk، و`show interfaces switchport` هو المرجع لمعرفة الوضع التشغيلي.
 
@@ -271,7 +271,7 @@ C        192.168.10.0/24 is directly connected, GigabitEthernet0/0/1.10
 C        192.168.20.0/24 is directly connected, GigabitEthernet0/0/1.20
 ```
 
-ويجب أن يكون منفذ السويتش المقابل Trunk يسمح بـ VLAN 10 و20.
+المخرجات تمثيلية مختصرة (حُذفت منها أسطر المسارات المحلية `L` لعناوين الواجهات). ويجب أن يكون منفذ السويتش المقابل Trunk يسمح بـ VLAN 10 و20.
 
 **الطريقة نفسها على سويتش طبقة ثالثة DSW1:**
 
@@ -350,10 +350,19 @@ Vlan20                 192.168.20.1    YES manual up                    up
 | `switchport mode trunk` | Trunk دائماً، ويرسل رسائل DTP |
 | `switchport mode dynamic desirable` | يطلب التحول إلى Trunk بنشاط |
 | `switchport mode dynamic auto` | يقبل Trunk إذا طلبه الطرف الآخر فقط |
-| `switchport mode access` | Access دائماً |
-| `switchport nonegotiate` | يوقف رسائل DTP (مع trunk أو access) |
+| `switchport mode access` | Access دائماً، ولا يتحول إلى Trunk مهما طلب الطرف الآخر |
+| `switchport nonegotiate` | يوقف إرسال رسائل DTP كلياً (يُستخدم مع trunk أو access) |
 
-النتيجة المهمة للامتحان: `auto` مع `auto` يعطي **Access**، لأن لا أحد يطلب. أما `desirable` مع `auto` أو مع `desirable` أو مع `trunk` فيعطي Trunk. وأفضل الممارسات تثبيت الوضع يدوياً (`trunk` أو `access`) وإيقاف DTP بالأمر `switchport nonegotiate` على وصلات الـ Trunk.
+النتيجة المهمة للامتحان: `auto` مع `auto` يعطي **Access**، لأن لا أحد يطلب. أما `desirable` مع `auto` أو مع `desirable` أو مع `trunk` فيعطي Trunk. الجدول الكامل لنتائج الوصل بين الأوضاع:
+
+| الطرف الأول \ الطرف الثاني | `trunk` | `dynamic desirable` | `dynamic auto` | `access` |
+|---|---|---|---|---|
+| `trunk` | Trunk | Trunk | Trunk | عدم تطابق: اتصال محدود، لا تستخدمه |
+| `dynamic desirable` | Trunk | Trunk | Trunk | Access |
+| `dynamic auto` | Trunk | Trunk | Access | Access |
+| `access` | عدم تطابق: اتصال محدود، لا تستخدمه | Access | Access | Access |
+
+انتبه: إذا كان طرف `trunk` مع `switchport nonegotiate` فإنه لا يرسل رسائل DTP، فيبقى الطرف المقابل في `dynamic auto` أو `dynamic desirable` منفذ Access، ويحدث عدم تطابق. لذلك يُستخدم `nonegotiate` فقط حين يكون الطرفان مثبتين يدوياً على `trunk`. وأفضل الممارسات تثبيت الوضع يدوياً (`trunk` أو `access`) وإيقاف DTP بالأمر `switchport nonegotiate` على وصلات الـ Trunk.
 
 **قائمة الـ VLANs المسموح بها (Allowed VLAN list).** افتراضياً يحمل الـ Trunk كل الـ VLANs من 1 إلى 4094. يمكن تقييده بالأمر `switchport trunk allowed vlan 10,20,99`. والخطر الكبير هنا أن هذا الأمر **يستبدل** القائمة كاملة، فإذا أردت إضافة VLAN جديدة فاستخدم الكلمة `add`، وإلا حذفت كل ما كان مسموحاً.
 
@@ -412,7 +421,7 @@ SW1(config-if)# switchport trunk allowed vlan add 30
 #### نقاط مهمة للامتحان
 
 - `auto` + `auto` = **Access**. أما `desirable` مع `auto` أو `desirable` أو `trunk` فيعطي Trunk.
-- DTP خاص بـ Cisco، ويوقفه `switchport nonegotiate` أو `switchport mode access`.
+- DTP خاص بـ Cisco؛ `switchport nonegotiate` يوقف إرسال رسائله، و`switchport mode access` يمنع تحوّل المنفذ إلى Trunk.
 - `switchport trunk allowed vlan <list>` **يستبدل** القائمة، و`add` و`remove` يعدلانها.
 - الجداول الأربعة في `show interfaces trunk`: الحالة، المسموح بها، المسموح بها والنشطة، ثم ما يمرره STP.
 - على السويتشات التي تدعم ISL يلزم `switchport trunk encapsulation dot1q` قبل `switchport mode trunk`.
@@ -492,6 +501,8 @@ Administrative Trunking Encapsulation: dot1q
 Operational Trunking Encapsulation: dot1q
 Trunking Native Mode VLAN: 99 (NATIVE)
 ```
+
+المخرجات تمثيلية مختصرة.
 
 #### الأخطاء الشائعة
 
@@ -632,7 +643,7 @@ SW2(config-if)# switchport trunk native vlan 99
 4. لماذا لا يستطيع هجوم الوسم المزدوج أن يعطي المهاجم اتصالاً في الاتجاهين؟
    <details><summary>الإجابة</summary>لأن الرد من الجهاز الهدف يخرج موسوماً بشكل طبيعي في VLAN الهدف ولا يحمل وسماً مزدوجاً يعيده إلى المهاجم، فالهجوم يعمل في اتجاه واحد فقط.</details>
 5. فعّلت `vlan dot1q tag native` على SW1 فقط. ما أثر ذلك على وصلة الـ Trunk مع SW2؟
-   <details><summary>الإجابة</summary>يرسل SW1 إطارات الـ Native موسومة، ويرسل SW2 إطاراتها دون وسم، فيتعطل تبادل حركة الـ Native بين الطرفين. يجب تطبيق الأمر في الطرفين.</details>
+   <details><summary>الإجابة</summary>يرسل SW1 إطارات الـ Native موسومة ويُسقط الإطارات غير الموسومة التي تصله على الـ Trunk، بينما يرسل SW2 إطارات الـ Native دون وسم، فتتعطل حركة المستخدمين في الـ Native VLAN بين الطرفين (على الأقل في اتجاه SW2 نحو SW1). يجب تطبيق الأمر في الطرفين.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -803,7 +814,7 @@ Duplex: full
 
 **EtherChannel في الطبقة الثالثة.** بدلاً من أن يكون الـ Port-channel منفذ سويتش، نجعله **واجهة موجّهة** تحمل عنوان IP، فنستخدم الأمر `no switchport` على المنافذ الأعضاء وعلى واجهة الـ Port-channel، ونضع العنوان على الـ Port-channel فقط. يُستخدم ذلك بين سويتشات التوزيع والنواة، وبين السويتش والراوتر.
 
-**توزيع الحمل (Load balancing).** لا يقسم EtherChannel الإطار الواحد على عدة وصلات، بل يحسب **دالة تجزئة (Hash)** على حقول مثل عناوين MAC أو IP أو المنافذ، فتسلك كل محادثة (Flow) وصلة واحدة دائماً، وبذلك لا تصل الإطارات بترتيب خاطئ. معنى ذلك أن محادثة واحدة لن تتجاوز سرعة وصلة واحدة. تختار الطريقة بالأمر العام `port-channel load-balance` وتعرضها بـ `show etherchannel load-balance`، والقيمة الافتراضية تختلف بحسب المنصة.
+**توزيع الحمل (Load balancing).** لا يقسم EtherChannel الإطار الواحد على عدة وصلات، بل يحسب **دالة تجزئة (Hash)** على حقول مثل عناوين MAC أو IP أو المنافذ، فتسلك كل محادثة (Flow) وصلة واحدة دائماً، وبذلك لا تصل الإطارات بترتيب خاطئ. معنى ذلك أن محادثة واحدة لن تتجاوز سرعة وصلة واحدة. تختار الطريقة بالأمر العام `port-channel load-balance` وتعرضها بـ `show etherchannel load-balance`، والقيمة الافتراضية تختلف بحسب المنصة (مثلاً `src-mac` على سويتشات Catalyst 2960 القديمة، و`src-dst-ip` على Catalyst 9000)، فتحقق منها دائماً بأمر العرض. ويجب أن يُضبط الأمر في كل طرف على حدة، لأن كل سويتش يوزع حركته الصادرة فقط.
 
 #### مثال عملي
 
@@ -832,7 +843,7 @@ Group  Port-channel  Protocol    Ports
 1      Po1(SU)         LACP      Gi1/0/1(P)  Gi1/0/2(P)
 ```
 
-`SU` تعني طبقة ثانية (S) وقيد الاستخدام (U)، و`P` بجانب كل منفذ تعني أنه مجمّع. الإعداد اللاحق يوضع على `Port-channel1` فينتقل إلى الأعضاء.
+المخرجات تمثيلية مختصرة. `SU` تعني طبقة ثانية (S) وقيد الاستخدام (U)، و`P` بجانب كل منفذ تعني أنه مجمّع. الإعداد اللاحق يوضع على `Port-channel1` فينتقل إلى الأعضاء.
 
 **EtherChannel طبقة ثالثة** بين DSW1 والنواة CORE1:
 
@@ -848,9 +859,9 @@ DSW1# show etherchannel summary | include Po2
 2      Po2(RU)         LACP      Gi1/0/47(P) Gi1/0/48(P)
 ```
 
-`RU` تعني طبقة ثالثة وقيد الاستخدام.
+المخرجات تمثيلية. `RU` تعني طبقة ثالثة وقيد الاستخدام.
 
-**حساب توزيع الحمل:** تستخدم كثير من سويتشات Catalyst 8 قيم تجزئة (Buckets) توزعها على الأعضاء. مع 4 وصلات يأخذ كل منها قيمتين (25% لكل وصلة). أما مع 3 وصلات فيكون التوزيع 3 و3 و2، أي 37.5% و37.5% و25%. لذلك يُفضَّل عدد أعضاء من قوى العدد 2: 2 أو 4 أو 8.
+**حساب توزيع الحمل:** تستخدم كثير من سويتشات Catalyst ناتج تجزئة من 3 بتات، أي 8 قيم (Buckets) توزعها على الأعضاء. مع 4 وصلات يأخذ كل منها قيمتين (25% لكل وصلة). أما مع 3 وصلات فيكون التوزيع 3 و3 و2، أي 37.5% و37.5% و25%. لذلك يُفضَّل عدد أعضاء من قوى العدد 2: 2 أو 4 أو 8.
 
 #### الأخطاء الشائعة
 
@@ -942,7 +953,7 @@ DSW1# show etherchannel summary | include Po2
 | 1 جيجابت | 4 | 20,000 |
 | 10 جيجابت | 2 | 2,000 |
 
-الطريقة القصيرة هي المعتمدة في أسئلة الامتحان، ويمكن تغيير الطريقة بالأمر `spanning-tree pathcost method long`، وتغيير تكلفة منفذ بعينه بالأمر `spanning-tree vlan <id> cost <n>`.
+الطريقة القصيرة هي المعتمدة في أسئلة الامتحان ما لم يُذكر غير ذلك. لكن انتبه في الأجهزة الحقيقية: الطريقة الافتراضية ليست واحدة في كل المنصات والإصدارات، فبعض سويتشات IOS XE الحديثة تستخدم الطريقة الطويلة افتراضياً، لذلك تحقق منها بالسطر `Pathcost method used` في `show spanning-tree summary`. ويمكن تغيير الطريقة بالأمر `spanning-tree pathcost method long` (أو `short`)، وتغيير تكلفة منفذ بعينه بالأمر `spanning-tree vlan <id> cost <n>`.
 
 #### مثال عملي
 
@@ -1161,7 +1172,7 @@ Gi1/0/5             Desg FWD 4         128.5    P2p Edge
 | `spanning-tree portfast default` | عام | يفعّله على **كل منافذ Access** دفعة واحدة |
 | `spanning-tree portfast disable` | واجهة | يستثني منفذاً من التفعيل العام |
 
-ملاحظة: بعض إصدارات IOS XE تعرض هذه الأوامر بالكلمة `edge`، مثل `spanning-tree portfast edge`، والمعنى نفسه.
+ملاحظة: في إصدارات IOS الأحدث (مثل IOS 15.2(2)E وما بعده وبعض إصدارات IOS XE) تأخذ هذه الأوامر الكلمة `edge`: على الواجهة `spanning-tree portfast edge` و`spanning-tree portfast edge trunk`، وعاماً `spanning-tree portfast edge default` و`spanning-tree portfast edge bpduguard default`. والمعنى نفسه، وتختلف الصيغة المقبولة والصيغة التي تظهر في `show running-config` بحسب الإصدار، فاستخدم `?` للتأكد.
 
 **أين لا تستخدمه؟** لا تفعّل PortFast أبداً على منفذ نحو سويتش أو Hub أو جسر، لأن المنفذ سيمرر فوراً قبل أن يكتشف STP الحلقة، فتنشأ عاصفة بث قصيرة على الأقل.
 
@@ -1499,7 +1510,7 @@ Number of inconsistent ports (segments) in the system : 1
 
 وعلى المستوى المنطقي، تربط وحدات AireOS كل WLAN بـ **واجهة ديناميكية (Dynamic interface)**، وهي VLAN وعنوان IP على المتحكم، وتوجد **واجهة الإدارة (Management interface)** التي تنضم إليها النقاط، و**الواجهة الافتراضية (Virtual interface)** المستخدمة في إعادة التوجيه لصفحات الويب وDHCP relay، وتُعطى عادة عنواناً غير قابل للتوجيه مثل `192.0.2.1`.
 
-**تجميع الوصلات (LAG)** على المتحكم يجمع منافذ نظام التوزيع في وصلة منطقية واحدة للسعة والتحمل، تماماً مثل EtherChannel. النقطة الحاسمة للامتحان: متحكمات **AireOS لا تتفاوض بـ LACP ولا PAgP**، فيجب أن يكون الطرف المقابل على السويتش **`channel-group <n> mode on`**. أما متحكمات Catalyst 9800 فتدعم LACP أيضاً. ومع LAG تمر كل الحركة على الوصلة المجمعة، فإذا سقط منفذ استمرت الخدمة على الباقي.
+**تجميع الوصلات (LAG)** على المتحكم يجمع منافذ نظام التوزيع في وصلة منطقية واحدة للسعة والتحمل، تماماً مثل EtherChannel. النقطة الحاسمة للامتحان: متحكمات **AireOS لا تتفاوض بـ LACP ولا PAgP**، فيجب أن يكون الطرف المقابل على السويتش **`channel-group <n> mode on`**. أما متحكمات Catalyst 9800 (بنظام IOS XE) فتدعم LACP إلى جانب الوضع الثابت `on`. ومع LAG تمر كل الحركة على الوصلة المجمعة، فإذا سقط منفذ استمرت الخدمة على الباقي.
 
 ```mermaid
 graph LR
@@ -1614,8 +1625,8 @@ DSW1# show etherchannel summary | include Po10
 
 | الخاصية | TACACS+ | RADIUS |
 |---|---|---|
-| المنشأ | Cisco (مفتوح التوثيق الآن) | معيار مفتوح (IETF) |
-| النقل | TCP 49 | UDP 1812 (مصادقة) و1813 (محاسبة) |
+| المنشأ | Cisco (موثّق الآن في RFC 8907) | معيار مفتوح من IETF (RFC 2865) |
+| النقل | TCP 49 | UDP 1812 (مصادقة وتفويض) و1813 (محاسبة)، وفي الأجهزة القديمة 1645 و1646 |
 | التشفير | يشفر **جسم الرسالة كاملاً** | يشفر **كلمة المرور فقط** |
 | فصل وظائف AAA | يفصل المصادقة عن التفويض عن المحاسبة | يجمع المصادقة والتفويض في رد واحد |
 | تفويض الأوامر فرادى | نعم، أمر بأمر | محدود |
@@ -1627,7 +1638,7 @@ DSW1# show etherchannel summary | include Po10
 
 #### مثال عملي
 
-إدارة راوتر بـ SSH مع مصادقة عبر TACACS+، واحتياط محلي، وتأمين الـ Console، وتعطيل HTTP:
+إدارة راوتر بـ SSH مع مصادقة عبر TACACS+، واحتياط محلي، وتأمين الـ Console، وتعطيل HTTP (يُفترض أن متطلبات SSH من اسم نطاق ومفاتيح RSA مضبوطة كما في الموضوع 4.8):
 
 ```text
 R1(config)# username netadmin privilege 15 secret CHANGE_ME_LAB_ONLY
