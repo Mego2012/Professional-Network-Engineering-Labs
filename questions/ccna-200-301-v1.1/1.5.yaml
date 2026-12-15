@@ -1,0 +1,313 @@
+certification: ccna-200-301-v1.1
+topic: "1.5"
+questions:
+  - id: ccna-200-301-v1.1-1.5-q0001
+    difficulty: easy
+    type: single
+    question: "Which statement correctly contrasts TCP and UDP?"
+    choices:
+      - {id: A, text: "TCP is connection-oriented and reliable; UDP is connectionless and best effort", explanation: "Correct. TCP establishes sessions, acknowledges and retransmits; UDP simply sends datagrams."}
+      - {id: B, text: "UDP is connection-oriented; TCP is connectionless", explanation: "Incorrect. This reverses the two protocols."}
+      - {id: C, text: "Both provide retransmission of lost data", explanation: "Incorrect. UDP itself never retransmits."}
+      - {id: D, text: "Both are network layer protocols", explanation: "Incorrect. TCP and UDP are transport layer (Layer 4) protocols."}
+    answer: [A]
+    explanation: "TCP provides a three-way handshake, sequencing, acknowledgements, retransmission, flow control and ordered delivery. UDP adds only ports, length and a checksum to IP, leaving reliability (if any) to the application."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc768"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0002
+    difficulty: easy
+    type: single
+    question: "What is the correct order of the TCP three-way handshake?"
+    choices:
+      - {id: A, text: "SYN, SYN-ACK, ACK", explanation: "Correct. The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK."}
+      - {id: B, text: "SYN, ACK, FIN", explanation: "Incorrect. FIN is used to close connections."}
+      - {id: C, text: "ACK, SYN, SYN-ACK", explanation: "Incorrect. The handshake starts with SYN."}
+      - {id: D, text: "SYN-ACK, SYN, ACK", explanation: "Incorrect. The server's SYN-ACK responds to the client's SYN."}
+    answer: [A]
+    explanation: "The handshake synchronizes initial sequence numbers in both directions and confirms both sides are ready. Data transfer begins after the final ACK (data can also ride on it)."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0003
+    difficulty: easy
+    type: single
+    question: "What is the size of a UDP header?"
+    choices:
+      - {id: A, text: "8 bytes", explanation: "Correct. Source port, destination port, length and checksum, 2 bytes each."}
+      - {id: B, text: "20 bytes", explanation: "Incorrect. 20 bytes is the minimum TCP (and IPv4) header size."}
+      - {id: C, text: "40 bytes", explanation: "Incorrect. 40 bytes is the fixed IPv6 header size."}
+      - {id: D, text: "60 bytes", explanation: "Incorrect. 60 bytes is the maximum TCP header with options."}
+    answer: [A]
+    explanation: "UDP's 8-byte header is much smaller than TCP's 20 to 60 bytes, contributing to UDP's low overhead. TCP needs extra fields for sequence numbers, acknowledgements, flags and window size."
+    references: ["https://www.rfc-editor.org/rfc/rfc768"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which THREE applications or protocols use UDP as their usual transport by default? (Choose three.)"
+    choices:
+      - {id: A, text: "DHCP", explanation: "Correct. DHCP uses UDP ports 67 and 68."}
+      - {id: B, text: "TFTP", explanation: "Correct. TFTP uses UDP port 69."}
+      - {id: C, text: "RTP voice media streams", explanation: "Correct. Real-time voice and video use RTP over UDP."}
+      - {id: D, text: "SSH", explanation: "Incorrect. SSH uses TCP port 22."}
+      - {id: E, text: "SMTP", explanation: "Incorrect. SMTP uses TCP port 25."}
+    answer: [A, B, C]
+    explanation: "UDP suits short request-response exchanges (DHCP, DNS queries, SNMP, NTP), simple transfers with their own acknowledgements (TFTP), and real-time traffic where retransmissions would arrive too late (voice, video)."
+    references: ["https://www.rfc-editor.org/rfc/rfc768", "https://www.rfc-editor.org/rfc/rfc3550"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0005
+    difficulty: medium
+    type: scenario
+    question: "A VoIP call experiences occasional packet loss. Why is UDP still preferred over TCP for the voice media?"
+    choices:
+      - {id: A, text: "Retransmitted voice packets would arrive too late to be useful, and TCP's retransmission and congestion behaviour would add delay and jitter", explanation: "Correct. Real-time media tolerates small loss better than added delay."}
+      - {id: B, text: "UDP guarantees delivery of voice packets", explanation: "Incorrect. UDP provides no delivery guarantee."}
+      - {id: C, text: "TCP cannot carry audio data", explanation: "Incorrect. TCP can carry any data, but it is poorly suited to real-time media."}
+      - {id: D, text: "UDP encrypts voice traffic", explanation: "Incorrect. Encryption is provided by protocols such as SRTP, not UDP."}
+    answer: [A]
+    explanation: "For voice and video, timeliness matters more than completeness. Codecs conceal small losses; waiting for TCP retransmissions would cause audible gaps. QoS is used to minimize loss and delay for UDP media."
+    references: ["https://www.rfc-editor.org/rfc/rfc3550", "https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0006
+    difficulty: medium
+    type: calculation
+    question: "A client's SYN uses initial sequence number 1000. After the handshake, it sends a single segment containing 500 bytes of data. What acknowledgement number does the server send to confirm receipt of that data?"
+    choices:
+      - {id: A, text: "1501", explanation: "Correct. The SYN consumes sequence 1000, so data starts at 1001 and covers 1001 - 1500; the next expected byte is 1501."}
+      - {id: B, text: "1500", explanation: "Incorrect. 1500 is the last byte received; ACK numbers name the next expected byte."}
+      - {id: C, text: "1001", explanation: "Incorrect. That acknowledges only the SYN, not the data."}
+      - {id: D, text: "500", explanation: "Incorrect. ACK numbers are sequence positions, not byte counts."}
+    answer: [A]
+    explanation: "TCP sequence numbers count bytes. The SYN consumes one number (1000), so the first data byte is 1001. 500 bytes occupy 1001 through 1500, and the cumulative ACK is the next expected byte, 1501."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0007
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the TCP window size field?"
+    choices:
+      - {id: A, text: "Flow control: it tells the sender how many bytes the receiver can accept before an acknowledgement", explanation: "Correct. The receive window limits unacknowledged data in flight."}
+      - {id: B, text: "It identifies the application", explanation: "Incorrect. Ports identify applications."}
+      - {id: C, text: "It carries the IP TTL", explanation: "Incorrect. TTL is in the IP header."}
+      - {id: D, text: "It sets the Ethernet MTU", explanation: "Incorrect. MTU is an interface setting."}
+    answer: [A]
+    explanation: "The receiver advertises its window to prevent being overwhelmed. Senders can have at most that much unacknowledged data outstanding; a larger window allows higher throughput on high-latency paths. UDP has no equivalent."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc7323"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0008
+    difficulty: hard
+    type: calculation
+    question: "A TCP connection without window scaling has a 65,535-byte receive window and a 100 ms round-trip time. Ignoring other limits, what is the approximate maximum throughput?"
+    choices:
+      - {id: A, text: "About 5.2 Mbps", explanation: "Correct. 65,535 bytes x 8 / 0.1 s = 5,242,800 bps."}
+      - {id: B, text: "About 655 Mbps", explanation: "Incorrect. This forgets to divide by the round-trip time correctly and confuses bytes and bits."}
+      - {id: C, text: "About 52 Mbps", explanation: "Incorrect. That would require a 10 ms RTT."}
+      - {id: D, text: "About 0.5 Mbps", explanation: "Incorrect. That would require a 1 second RTT."}
+    answer: [A]
+    explanation: "Throughput is limited to window / RTT: 65,535 B / 0.1 s = 655,350 B/s = about 5.24 Mbps. Window scaling (RFC 7323) allows much larger windows for high-bandwidth, high-latency paths."
+    references: ["https://www.rfc-editor.org/rfc/rfc7323", "https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: UDP delivers datagrams in order and retransmits any that are lost."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. UDP provides neither ordering nor retransmission."}
+      - {id: B, text: "False", explanation: "Correct. UDP is best effort; applications must handle loss and ordering if needed."}
+    answer: [B]
+    explanation: "UDP has no sequence numbers or acknowledgements. Datagrams may be lost, duplicated or arrive out of order. Applications like TFTP and QUIC implement their own reliability on top of UDP."
+    references: ["https://www.rfc-editor.org/rfc/rfc768"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0010
+    difficulty: medium
+    type: single
+    question: "Which TCP flag is used to abruptly abort a connection, for example when a client connects to a closed port?"
+    choices:
+      - {id: A, text: "RST", explanation: "Correct. A reset immediately terminates or refuses a connection."}
+      - {id: B, text: "FIN", explanation: "Incorrect. FIN closes a connection gracefully."}
+      - {id: C, text: "PSH", explanation: "Incorrect. PSH asks the receiver to pass data to the application promptly."}
+      - {id: D, text: "URG", explanation: "Incorrect. URG marks urgent data."}
+    answer: [A]
+    explanation: "A host that receives a SYN for a port with no listening application normally answers with RST. Graceful closure uses FIN and ACK exchanges from both sides."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which TWO fields exist in the TCP header but not in the UDP header? (Choose two.)"
+    choices:
+      - {id: A, text: "Sequence number", explanation: "Correct. TCP numbers bytes to order data and detect loss."}
+      - {id: B, text: "Window size", explanation: "Correct. TCP uses it for flow control."}
+      - {id: C, text: "Source port", explanation: "Incorrect. Both headers include source and destination ports."}
+      - {id: D, text: "Checksum", explanation: "Incorrect. Both headers include a checksum."}
+    answer: [A, B]
+    explanation: "UDP's header has only source port, destination port, length and checksum. TCP adds sequence and acknowledgement numbers, data offset, flags, window, urgent pointer and options."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc768"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0012
+    difficulty: medium
+    type: calculation
+    question: "On an Ethernet link with a 1500-byte IP MTU, what is the typical TCP maximum segment size (MSS) for IPv4 without options?"
+    choices:
+      - {id: A, text: "1460 bytes", explanation: "Correct. 1500 - 20 (IPv4 header) - 20 (TCP header) = 1460."}
+      - {id: B, text: "1472 bytes", explanation: "Incorrect. 1472 is the maximum UDP payload (1500 - 20 - 8)."}
+      - {id: C, text: "1500 bytes", explanation: "Incorrect. MSS excludes the IP and TCP headers."}
+      - {id: D, text: "1518 bytes", explanation: "Incorrect. 1518 is the maximum untagged Ethernet frame size including the Ethernet header and FCS."}
+    answer: [A]
+    explanation: "MSS is the largest TCP payload per segment. With a 1500-byte MTU, subtract 20 bytes IPv4 and 20 bytes TCP to get 1460. A UDP datagram's maximum payload without fragmentation is 1472, reflecting UDP's smaller 8-byte header."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc791"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0013
+    difficulty: hard
+    type: cli-output
+    question: "An administrator captures traffic from a host. Based on the exhibit, which statement is correct?"
+    exhibit: |
+      1  10.1.1.20:51544 -> 192.0.2.10:443   TCP  [SYN]      Seq=0
+      2  192.0.2.10:443   -> 10.1.1.20:51544 TCP  [SYN, ACK] Seq=0 Ack=1
+      3  10.1.1.20:51544 -> 192.0.2.10:443   TCP  [ACK]      Seq=1 Ack=1
+      4  10.1.1.20:62001 -> 198.51.100.53:53 UDP  Len=36
+      5  198.51.100.53:53 -> 10.1.1.20:62001 UDP  Len=52
+    choices:
+      - {id: A, text: "Packets 1-3 establish a TCP session to an HTTPS server; packets 4-5 are a UDP DNS query and response with no handshake", explanation: "Correct. TCP uses a three-way handshake; the UDP exchange starts immediately."}
+      - {id: B, text: "Packets 4-5 failed because UDP requires a handshake first", explanation: "Incorrect. UDP is connectionless and needs no handshake."}
+      - {id: C, text: "Port 51544 is the server's well-known port", explanation: "Incorrect. 51544 is the client's ephemeral port; 443 is the server port."}
+      - {id: D, text: "Packet 2 indicates the server refused the connection", explanation: "Incorrect. A refusal would be an RST; SYN-ACK accepts the connection."}
+    answer: [A]
+    explanation: "The capture shows TCP's handshake (relative sequence numbers 0/1) toward port 443, and a UDP request/response to port 53. Clients use ephemeral source ports and servers listen on well-known ports."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293", "https://www.rfc-editor.org/rfc/rfc768", "https://www.rfc-editor.org/rfc/rfc1035"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0014
+    difficulty: easy
+    type: single
+    question: "Which transport protocol and port does HTTPS use by default for traditional web sessions?"
+    choices:
+      - {id: A, text: "TCP 443", explanation: "Correct. HTTPS over TLS runs on TCP port 443."}
+      - {id: B, text: "UDP 53", explanation: "Incorrect. That is DNS."}
+      - {id: C, text: "TCP 23", explanation: "Incorrect. That is Telnet."}
+      - {id: D, text: "UDP 69", explanation: "Incorrect. That is TFTP."}
+    answer: [A]
+    explanation: "HTTP/1.1 and HTTP/2 over TLS use TCP 443. HTTP/3 runs over QUIC, which uses UDP (also on port 443), but traditional HTTPS sessions are TCP."
+    references: ["https://www.rfc-editor.org/rfc/rfc9110", "https://www.rfc-editor.org/rfc/rfc9000"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0015
+    difficulty: medium
+    type: single
+    question: "How does a host keep multiple simultaneous TCP sessions to the same web server separate?"
+    choices:
+      - {id: A, text: "Each session uses a different client source port, so the combination of addresses, protocol and ports (the socket pair) is unique", explanation: "Correct. The client's ephemeral port distinguishes sessions."}
+      - {id: B, text: "Each session uses a different server IP address", explanation: "Incorrect. Sessions to the same server share its address."}
+      - {id: C, text: "TCP uses MAC addresses to separate sessions", explanation: "Incorrect. MAC addresses identify interfaces on the local link, not sessions."}
+      - {id: D, text: "Only one TCP session is allowed per pair of hosts", explanation: "Incorrect. Many concurrent sessions are normal."}
+    answer: [A]
+    explanation: "A TCP connection is identified by source IP, source port, destination IP and destination port. Clients choose different ephemeral source ports (commonly from 49152 - 65535) for each session."
+    references: ["https://www.rfc-editor.org/rfc/rfc6335", "https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0016
+    difficulty: hard
+    type: scenario
+    question: "A file transfer over TCP loses some segments due to congestion. What does TCP do?"
+    choices:
+      - {id: A, text: "Retransmits the missing data and reduces its sending rate (congestion window)", explanation: "Correct. TCP recovers lost data and backs off to relieve congestion."}
+      - {id: B, text: "Ignores the loss, leaving the file incomplete", explanation: "Incorrect. TCP guarantees complete, ordered delivery."}
+      - {id: C, text: "Switches the transfer to UDP", explanation: "Incorrect. Transport protocols do not switch mid-session."}
+      - {id: D, text: "Increases the sending rate to finish faster", explanation: "Incorrect. Loss is a congestion signal, so TCP slows down."}
+    answer: [A]
+    explanation: "Missing acknowledgements (timeouts or duplicate ACKs) trigger retransmission. TCP congestion control then shrinks the congestion window and gradually grows it again, adapting to available bandwidth."
+    references: ["https://www.rfc-editor.org/rfc/rfc5681", "https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0017
+    difficulty: medium
+    type: true-false
+    question: "True or false: DNS normally uses UDP 53 for queries, but can use TCP 53, for example for zone transfers or responses too large for UDP."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. DNS supports both transports on port 53."}
+      - {id: B, text: "False", explanation: "Incorrect. DNS uses TCP when needed, such as for zone transfers or truncated responses."}
+    answer: [A]
+    explanation: "Most DNS lookups fit in a single UDP exchange. Zone transfers (AXFR) and large or truncated responses use TCP. Firewall rules for DNS servers should allow both."
+    references: ["https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc7766"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0018
+    difficulty: medium
+    type: single
+    question: "Which port range does IANA define as dynamic/private (ephemeral) ports, commonly used as client source ports?"
+    choices:
+      - {id: A, text: "49152 - 65535", explanation: "Correct. This is the dynamic/private range."}
+      - {id: B, text: "0 - 1023", explanation: "Incorrect. These are system (well-known) ports."}
+      - {id: C, text: "1024 - 49151", explanation: "Incorrect. These are user (registered) ports."}
+      - {id: D, text: "65536 - 131071", explanation: "Incorrect. Port numbers are 16-bit, so the maximum is 65535."}
+    answer: [A]
+    explanation: "RFC 6335 defines system ports 0 - 1023, user ports 1024 - 49151 and dynamic/private ports 49152 - 65535. Operating systems may use other ephemeral ranges, but this is the IANA-defined one."
+    references: ["https://www.rfc-editor.org/rfc/rfc6335"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0019
+    difficulty: hard
+    type: troubleshooting
+    question: "An extended ACL on a router permits 'tcp any host 10.9.9.53 eq domain'. Users' DNS lookups to 10.9.9.53 through this router time out, but zone transfers from a secondary server succeed. What is wrong?"
+    choices:
+      - {id: A, text: "Normal DNS queries use UDP 53, which the ACL does not permit; add a 'permit udp ... eq domain' entry", explanation: "Correct. The ACL allows only TCP 53, used by zone transfers."}
+      - {id: B, text: "The DNS server must listen on TCP 80", explanation: "Incorrect. DNS does not use port 80."}
+      - {id: C, text: "The ACL must permit ICMP for DNS to work", explanation: "Incorrect. ICMP is not required for DNS resolution."}
+      - {id: D, text: "Zone transfers block user queries", explanation: "Incorrect. Both can run concurrently."}
+    answer: [A]
+    explanation: "ACLs must match the correct transport. DNS clients send queries over UDP 53 (falling back to TCP only for large/truncated responses), while zone transfers use TCP 53. Permitting both is standard for DNS servers."
+    references: ["https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc7766"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0020
+    difficulty: easy
+    type: single
+    question: "Which TCP feature ensures data is delivered to the application in the same order it was sent, even if segments arrive out of order?"
+    choices:
+      - {id: A, text: "Sequence numbers", explanation: "Correct. The receiver reorders segments using sequence numbers."}
+      - {id: B, text: "Source port", explanation: "Incorrect. Ports identify applications, not order."}
+      - {id: C, text: "The IP TTL", explanation: "Incorrect. TTL limits packet lifetime."}
+      - {id: D, text: "The UDP length field", explanation: "Incorrect. That is a UDP field describing datagram size."}
+    answer: [A]
+    explanation: "Every byte has a sequence number. The receiver buffers out-of-order segments, reassembles the stream in order, and acknowledges cumulatively."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0021
+    difficulty: hard
+    type: multiple
+    question: "A developer chooses between TCP and UDP for a new application. Which TWO requirements favour UDP? (Choose two.)"
+    choices:
+      - {id: A, text: "Sending small periodic sensor readings to many receivers via multicast", explanation: "Correct. TCP is unicast only, while UDP supports multicast and broadcast."}
+      - {id: B, text: "Minimal latency for live video where late data is useless", explanation: "Correct. UDP avoids handshake and retransmission delays."}
+      - {id: C, text: "Guaranteed, ordered delivery of financial transactions with no application-level reliability", explanation: "Incorrect. This requires TCP's reliability."}
+      - {id: D, text: "Transferring a large file that must arrive intact without writing retransmission logic", explanation: "Incorrect. TCP provides this automatically."}
+    answer: [A, B]
+    explanation: "UDP suits real-time, loss-tolerant, multicast or broadcast, and simple query/response traffic. TCP suits applications that need reliable, ordered byte streams without implementing reliability themselves."
+    references: ["https://www.rfc-editor.org/rfc/rfc768", "https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
+
+  - id: ccna-200-301-v1.1-1.5-q0022
+    difficulty: medium
+    type: single
+    question: "How does a TCP connection normally end gracefully?"
+    choices:
+      - {id: A, text: "Each side sends a FIN and the other acknowledges it, closing each direction separately", explanation: "Correct. TCP closes the two directions independently with FIN/ACK exchanges."}
+      - {id: B, text: "Either side sends a SYN", explanation: "Incorrect. SYN opens connections."}
+      - {id: C, text: "The router removes the session from its routing table", explanation: "Incorrect. Routers do not track TCP sessions in routing tables."}
+      - {id: D, text: "The connection times out after every segment", explanation: "Incorrect. Connections persist until closed or reset."}
+    answer: [A]
+    explanation: "Graceful closure typically takes four segments (FIN, ACK, FIN, ACK), although the middle two can be combined. RST is used for abrupt termination."
+    references: ["https://www.rfc-editor.org/rfc/rfc9293"]
+    source: original
