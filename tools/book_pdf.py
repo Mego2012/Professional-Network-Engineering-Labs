@@ -221,7 +221,9 @@ def build_chapter(path: Path, index: int | str, ctx: dict, legacy: bool = False)
     label, ar_title, en_title = split_title(heading)
     if legacy:
         label = label or "من المناهج السابقة"
-    domain = {} if legacy else (ctx["domains"][index - 1] if index - 1 < len(ctx["domains"]) else {})
+    # the weight shown is the official domain weight when every section of the chapter is from one domain
+    domain_ids = {ctx["topics"].get(t, {}).get("domain") for t, _ in sections} if not legacy else set()
+    domain = next((d for d in ctx["domains"] if len(domain_ids) == 1 and d["id"] in domain_ids), {})
     weight = domain.get("weight")
     titles = {}
     for tid, body in sections:
@@ -239,8 +241,8 @@ def build_chapter(path: Path, index: int | str, ctx: dict, legacy: bool = False)
     toc_items = "".join(f'<li><a class="toc-link" href="#{prefix}-{t}"><span class="toc-id">{codes[t]}</span>'
                         f'<span class="toc-text">{html.escape(titles[t])}</span></a></li>' for t, _ in sections)
     weight_html = (f'<div class="weight"><div class="weight-label">وزن المجال في الامتحان</div>'
-                   f'<div class="weight-bar"><span style="width:{weight * 4 if weight else 0}%"></span></div>'
-                   f'<div class="weight-value">{weight}%</div></div>') if weight else ""
+                   f'<div class="weight-bar"><span style="width:{min(100, weight / ctx["max_weight"] * 100) if weight else 0:.0f}%"></span></div>'
+                   f'<div class="weight-value">{weight:g}%</div></div>') if weight else ""
     objectives_title = (f"موضوعات هذا الجزء (خارج أهداف الامتحان الحالي) — عددها: {len(sections)}" if legacy
                         else f"الأهداف الرسمية في هذا الفصل — عددها: {len(sections)}")
     opener = (f'<section class="chapter-opener{" legacy-opener" if legacy else ""}" id="file-{path.stem}">'
@@ -343,7 +345,7 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
     <div class="cover-sub">{html.escape(subtitle.strip())}</div>
     <div class="cover-exam" dir="ltr">{html.escape(doc.get("vendor", ""))} {html.escape(doc.get("certification", ""))} · {html.escape(str(doc.get("exam", "")))} · v{html.escape(str(doc.get("version", "")))}</div>
     <ul class="cover-stats">
-      <li><b>{total}</b><span>هدفاً رسمياً مشروحاً</span></li>
+      <li><b>{total}</b><span>{"موضوعاً مشروحاً" if doc.get("status") == "no-public-exam" else "هدفاً رسمياً مشروحاً"}</span></li>
       <li><b>{n_chapters}</b><span>فصول بعدد مجالات الامتحان</span></li>
       <li><b>{n_questions}</b><span>سؤال مراجعة بإجاباتها</span></li>
       {f'<li><b>{len(appendices)}</b><span>ملاحق مرجعية</span></li>' if appendices else ''}
@@ -366,8 +368,8 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
   </tbody></table>
   <div class="notice">
     <p><b>تنبيه أمانة:</b> كُتب هذا الكتاب بالعربية من الصفر، وهو مرتبط بالأهداف الرسمية المنشورة للامتحان، ولا يحتوي أي أسئلة امتحان حقيقية أو مواد منقولة من كتب أو دورات محمية بحقوق النشر.</p>
-    <p>المراجعة نظرية (Static review): الأوامر والمخرجات مكتوبة بصيغة IOS XE الحقيقية، والمخرجات الموسومة بأنها «تمثيلية» قد تختلف في ترتيب الأعمدة بين الإصدارات. نفّذ اللابات المرتبطة بكل هدف لتتحقق بنفسك.</p>
-    <p>Cisco وCCNA وIOS علامات تجارية لشركة Cisco Systems, Inc. وهذا الكتاب مشروع تعليمي مستقل لا ترعاه Cisco ولا تعتمده.</p>
+    <p>المراجعة نظرية (Static review): الأوامر والإعدادات والمخرجات مكتوبة بصيغة المنتج الحقيقية، والمخرجات الموسومة بأنها «تمثيلية» قد تختلف في التفاصيل بين الإصدارات. نفّذ اللابات المرتبطة بكل موضوع لتتحقق بنفسك.</p>
+    <p>{html.escape(doc.get("vendor", ""))} وأسماء منتجاتها وشهاداتها علامات تجارية لأصحابها، وهذا الكتاب مشروع تعليمي مستقل لا ترعاه {html.escape(doc.get("vendor", ""))} ولا تعتمده.</p>
     <p>العناوين المستخدمة في الأمثلة من النطاقات المخصصة للتوثيق والشبكات الخاصة (RFC 5737 وRFC 1918 و2001:db8::/32)، وكلمة المرور الوحيدة في الأمثلة هي <code dir="ltr">CHANGE_ME_LAB_ONLY</code>.</p>
   </div>
 </section>'''
@@ -390,7 +392,7 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
         if ch["prefix"] == "legacy" and not legacy_heading:
             legacy_heading = True
             toc.append('<li class="toc-part">موضوعات من المناهج السابقة — إثراء خارج أهداف الامتحان الحالي</li>')
-        w = f'<span class="toc-weight">{ch["weight"]}%</span>' if ch["weight"] else ""
+        w = f'<span class="toc-weight">{ch["weight"]:g}%</span>' if ch["weight"] else ""
         toc.append(f'<li class="toc-ch"><a class="toc-link" href="#file-{ch["id"]}"><span class="toc-id">{ch["index"]}</span>'
                    f'<span class="toc-text">{html.escape(ch["title"])} {w}</span></a><ol>')
         toc.extend(f'<li><a class="toc-link" href="#{ch["prefix"]}-{t}"><span class="toc-id">{ch["codes"][t]}</span>'
@@ -416,7 +418,9 @@ def font_css() -> str:
 def render_html(book: dict, reg: dict) -> Path:
     folder = book["folder"]
     chapter_files = {p.name for p in book["chapters"]} | set(bk.APPENDICES) | {"README.md"}
-    ctx = {"folder": folder, "chapter_files": chapter_files, "domains": reg["doc"].get("domains", [])}
+    domains = reg["doc"].get("domains", [])
+    ctx = {"folder": folder, "chapter_files": chapter_files, "domains": domains, "topics": reg["topics"],
+           "max_weight": max([d.get("weight") or 0 for d in domains] + [1])}
     chapters_html, metas = [], []
     prologue_html, prologue = "", None
     for i, path in enumerate(book["chapters"], start=1):
@@ -443,10 +447,12 @@ def render_html(book: dict, reg: dict) -> Path:
     css = (PDF_TOOL / "book.css").read_text(encoding="utf-8")
     nm = NODE_MODULES.as_uri()
     title = re.search(r"^# (.+)$", (folder / "README.md").read_text(encoding="utf-8"), re.MULTILINE)
+    short_title = (title.group(1).split("—")[0].strip() if title else folder.name).replace('"', "")
     doc = f'''<!doctype html>
 <html lang="ar"><head><meta charset="utf-8">
 <title>{html.escape(title.group(1) if title else folder.name)}</title>
 <style>{font_css()}</style>
+<style>.cover {{ string-set: booktitle "{html.escape(short_title)}", chapter " "; }}</style>
 <style>{css}</style>
 <script>window.PagedConfig = {{ auto: false }};</script>
 <script src="{nm}/pagedjs/dist/paged.polyfill.js"></script>
