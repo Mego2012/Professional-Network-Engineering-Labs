@@ -156,7 +156,7 @@ router ospf 1
 - لا يوجد في المستودع لاب مخصص لهذا الموضوع التصميمي، والأقرب هو [لاب 12-01: نسيج LISP فوق طبقة تحتية IS-IS](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم، لأنه يبني الوصول الموجّه وطبقة النسيج.
 - [وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md) لمقارنة الحرم التقليدي بالنسيج.
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) لتبعات تصميم الطبقة الثانية.
-- مراجعة CCNA: [1.2.a المعمارية ثنائية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.a)، و[1.2.b المعمارية ثلاثية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.b)، و[1.2.f البنية المحلية والسحابة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.f).
+- مراجعة CCNA: [1.2.a المعمارية ثنائية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.a)، و[1.2.b المعمارية ثلاثية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.b)، و[1.2.c معمارية العمود الفقري والأوراق](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.c)، و[1.2.f البنية المحلية والسحابة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.f).
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 
 <a id="topic-1.1.b"></a>
