@@ -182,14 +182,14 @@
 | تعدد البروتوكولات على راوتر واحد منذ أيام Cisco الأولى | المسافة الإدارية | [1.1](01-layer3-technologies.md#topic-1.1) |
 | فصل IGP عن EGP ثم ربطهما | إعادة التوزيع بين البروتوكولات | [1.4](01-layer3-technologies.md#topic-1.4) |
 | CIDR وتجميع المسارات (1993) | التلخيص اليدوي والتلقائي | [1.5](01-layer3-technologies.md#topic-1.5) |
-| BGP بروتوكول سياسات | خرائط المسارات والسمات والوسوم | [1.2](01-layer3-technologies.md#topic-1.2) و[1.11.e](01z-layer3-part2.md#topic-1.11.e) |
+| BGP بروتوكول سياسات | خرائط المسارات والسمات والوسوم | [1.2](01-layer3-technologies.md#topic-1.2) و[1.11.e](01-layer3-technologies.md#topic-1.11.e) |
 | مقياس IGRP المركب | مقاييس EIGRP | [1.9.f](01-layer3-technologies.md#topic-1.9.f) |
 | خوارزمية DUAL | FD وRD والخلف الممكن وSIA | [1.9.c](01-layer3-technologies.md#topic-1.9.c) |
-| المناطق والـ DR وأنواع شبكات NBMA في OSPF | أنواع الشبكات والمناطق والراوترات | [1.10.c](01z-layer3-part2.md#topic-1.10.c) |
-| OSPFv3 وعائلات العناوين | OSPF لـ IPv4 وIPv6 | [1.10.a](01z-layer3-part2.md#topic-1.10.a) |
-| MP-BGP (RFC 4760) | عائلات عناوين BGP | [1.11.a](01z-layer3-part2.md#topic-1.11.a) |
-| أرقام AS ذات 4 بايتات والأرقام الخاصة | علاقات جوار BGP | [1.11.b](01z-layer3-part2.md#topic-1.11.b) |
-| عاكس المسارات (RFC 4456) | Route reflector | [1.11.d](01z-layer3-part2.md#topic-1.11.d) |
+| المناطق والـ DR وأنواع شبكات NBMA في OSPF | أنواع الشبكات والمناطق والراوترات | [1.10.c](01-layer3-technologies.md#topic-1.10.c) |
+| OSPFv3 وعائلات العناوين | OSPF لـ IPv4 وIPv6 | [1.10.a](01-layer3-technologies.md#topic-1.10.a) |
+| MP-BGP (RFC 4760) | عائلات عناوين BGP | [1.11.a](01-layer3-technologies.md#topic-1.11.a) |
+| أرقام AS ذات 4 بايتات والأرقام الخاصة | علاقات جوار BGP | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
+| عاكس المسارات (RFC 4456) | Route reflector | [1.11.d](01-layer3-technologies.md#topic-1.11.d) |
 | BFD (RFC 5880) | اكتشاف العطل السريع | [1.8](01-layer3-technologies.md#topic-1.8) |
 | Tag Switching ثم MPLS (RFC 3031) | LSR وLDP وLSP | [2.1](02-vpn-technologies.md#topic-2.1) |
 | RFC 2547 ثم RFC 4364 | MPLS L3VPN | [2.2](02-vpn-technologies.md#topic-2.2) |

@@ -38,7 +38,7 @@
 - `debug condition interface <if>`: يعرض أحداث الواجهة المحددة فقط لأنواع debug التي تدعم الشروط.
 - `debug condition ip <address>` و`debug condition username <name>` وغيرها حسب الميزة.
 - `debug ip packet <ACL> [detail]`: مقيد بقائمة وصول تحدد المصدر والوجهة. تذكر أن هذا الأمر يرى الحزم **التي تُعالج بالمعالج** فقط، لا الحزم الممررة بـ CEF.
-- **في IOS XE** على راوترات الحافة (مثل Catalyst 8000) توجد أدوات المنصة: `debug platform condition ipv4 <prefix> both` ثم `debug platform condition start`، مع **متتبع الحزم (Packet Tracer)** `debug platform packet-trace packet <n>`، ثم `show platform packet-trace summary` الذي يعرض لكل حزمة مُطابِقة الواجهة الداخلة والخارجة والقرار (`FWD` أو `DROP` مع السبب). هذه أداة قوية لأنها ترى مسار الحزمة في طبقة التمرير نفسها، وتختلف التفاصيل بحسب المنصة.
+- **في IOS XE** على راوترات الحافة (مثل Catalyst 8000) توجد أدوات المنصة: `debug platform condition ipv4 <prefix> both` (أو مع `access-list <ACL>`، وتطلب بعض الإصدارات تحديد الواجهة: `debug platform condition interface <if> ipv4 ...`) ثم `debug platform condition start`، مع **متتبع الحزم (Packet Trace)** `debug platform packet-trace packet <n>` (عدد الحزم قوة للعدد 2 مثل 64)، ثم `show platform packet-trace summary` الذي يعرض لكل حزمة مُطابِقة الواجهة الداخلة والخارجة والقرار (`FWD` أو `DROP` مع السبب). هذه أداة قوية لأنها ترى مسار الحزمة في طبقة التمرير نفسها، وتختلف التفاصيل بحسب المنصة.
 
 **5. SNMP (Simple Network Management Protocol):** نموذج **مدير (Manager/NMS)** و**وكيل (Agent)** على الجهاز. البيانات منظمة في **MIB**، وكل متغير له **معرّف كائن (OID)** هرمي، مثل عدادات الواجهات في IF-MIB. العمليات: **Get** و**GetNext** و**GetBulk** (من v2c) للقراءة، و**Set** للكتابة، و**Trap** (إشعار بلا تأكيد) و**Inform** (إشعار بتأكيد، من v2c). المنافذ: **UDP 161** للاستعلامات إلى الوكيل، و**UDP 162** للإشعارات إلى المدير.
 
@@ -103,13 +103,13 @@ R1# debug platform packet-trace packet 64
 R1# debug platform condition start
 R1# show platform packet-trace summary
 Pkt   Input             Output            State  Reason
-0     Gi3.10            Gi2               FWD
-1     Gi2               Gi3.10            DROP   (Ipv4Acl)
+0     Gi3.10            Gi1               FWD
+1     Gi1               Gi3.10            DROP   (Ipv4Acl)
 R1# debug platform condition stop
 R1# clear platform condition all
 ```
 
-الحزمة الذاهبة مُررت، والعائدة أُسقطت بقائمة وصول على `Gi2`؛ صار السبب واضحاً دون أي خطر على المعالج.
+(مخرجات تمثيلية؛ يظهر سبب الإسقاط مع رمز رقمي يختلف بحسب الإصدار.) الحزمة الذاهبة مُررت، والعائدة أُسقطت بقائمة وصول داخلة على `Gi1`؛ صار السبب واضحاً دون أي خطر على المعالج.
 
 **SNMPv3 وSyslog نحو المجمّع:**
 
@@ -152,7 +152,7 @@ Dec 16 10:22:42.120 AST: %LINEPROTO-5-UPDOWN: Line protocol on Interface Gigabit
 
 1. `show logging`: حالة كل وجهة ومستواها وعدد الرسائل المرسلة والساقطة إلى الخادم.
 2. `show debugging` و`show debug condition`: ما المفعّل وما الشروط.
-3. `show snmp`, `show snmp user`, `show snmp group`, `show snmp host`: الإحصاءات والمستخدمون والوجهات؛ عدادات «Unknown user names» أو «Wrong digests» تكشف خطأ المستخدم أو كلمة المصادقة.
+3. `show snmp`، و`show snmp user`، و`show snmp group`، و`show snmp host`: الإحصاءات والمستخدمون والوجهات؛ عدادات الأخطاء في `show snmp` (مثل «Unknown community name» في v2c) تكشف خطأ الاعتماد، وفي v3 تكشف عدادات USM (مستخدم غير معروف أو بصمة مصادقة خاطئة، أي usmStatsUnknownUserNames وusmStatsWrongDigests) خطأ اسم المستخدم أو كلمة المصادقة.
 4. من المجمّع: هل يصل UDP 161 من المدير إلى الجهاز، وUDP 162/514 من الجهاز إلى المجمّع؟ وهل عنوان المصدر هو المسموح به؟
 5. `show processes cpu sorted` قبل أي debug ثقيل وأثناءه.
 6. لـ ping وtraceroute: كرر من المضيف ومن الراوتر وبالمصدر نفسه، وفي الاتجاهين، لاكتشاف مسار العودة غير المتماثل.
@@ -211,7 +211,7 @@ SNMP يخبرك أن الرابط ممتلئ بنسبة 95%، لكنه لا يخ
 1. **سجل التدفق (Flow record):** يعرّف التدفق. أوامر `match` تحدد **الحقول المفتاحية**، وأوامر `collect` تحدد **غير المفتاحية**. وتوجد سجلات جاهزة مثل `netflow ipv4 original-input` تحاكي NetFlow التقليدي.
 2. **مُصدِّر التدفق (Flow exporter):** إلى أين تُرسل البيانات وكيف: `destination` (عنوان المجمّع)، و`source` (يُفضل Loopback)، و`transport udp <port>` (المنفذ الشائع 2055، و4739 هو المنفذ القياسي لـ IPFIX)، و`export-protocol` (`netflow-v9` أو `ipfix`)، ومهلة إعادة إرسال القوالب `template data timeout`.
 3. **مراقب التدفق (Flow monitor):** يربط سجلاً بمُصدِّر واحد أو أكثر، ويملك **ذاكرة التخزين (Cache)** ومؤقتاتها: **المهلة النشطة (Active timeout)** تصدّر التدفقات الطويلة دورياً وهي تعمل (الافتراضي 1800 ثانية)، و**مهلة الخمول (Inactive timeout)** تصدّر التدفق وتحذفه بعد توقفه (الافتراضي 15 ثانية)، إضافة إلى انتهاء TCP بـ FIN أو RST. تقليل المهلة النشطة إلى 60 ثانية يعطي رسوماً أدق للتدفقات الطويلة.
-4. **المُعيِّن (Sampler) — اختياري:** يفحص حزمة من كل N حزمة على الروابط عالية السرعة لتخفيف الحمل، على حساب الدقة.
+4. **مُعايِن العينات (Sampler) — اختياري:** يفحص حزمة من كل N حزمة على الروابط عالية السرعة لتخفيف الحمل، على حساب الدقة.
 
 ثم يُطبق المراقب على الواجهة واتجاهها: `ip flow monitor <name> input` أو `output` (و`ipv6 flow monitor` لـ IPv6). والأفضل عادة المراقبة **الداخلة** على كل الواجهات بدل الداخلة والخارجة معاً، كي لا يُحسب التدفق مرتين.
 
@@ -278,7 +278,7 @@ R1# show flow monitor FM-IPV4 cache format table
 IPV4 SRC ADDR    IPV4 DST ADDR    TRNS SRC PORT  TRNS DST PORT  IP PROT  intf input  bytes long  pkts long
 ===============  ===============  =============  =============  =======  ==========  ==========  =========
 10.0.10.10       192.0.2.2                52044            443        6  Gi3.10        48213004      33012
-192.0.2.2        10.0.10.10                 443          52044        6  Gi2          912004112     611234
+192.0.2.2        10.0.10.10                 443          52044        6  Gi1          912004112     611234
 10.0.10.10       192.0.2.2                    0           2048        1  Gi3.10             840         10
 
 R1# show flow exporter FE-COL statistics
@@ -434,6 +434,8 @@ R1(config-mon-erspan-src-dst)# origin ip address 10.0.0.1
 
 لاحظ أن جلسات ERSPAN تُنشأ **معطلة**، فيلزم `no shutdown`. وعلى المجمّع يُلتقط المرور بمرشح `proto gre` فيظهر في Wireshark كإطارات ERSPAN تحمل الإطار الأصلي. واخترنا `Gi1` لا `Gi3`، لأن النسخ تخرج عبر `Gi3` فلو كان مصدراً لنُسخت النسخ نفسها.
 
+(مخرجات تمثيلية:)
+
 ```text
 R1# show monitor session 3
 Session 3
@@ -522,8 +524,8 @@ ERSPAN ID              : 10
    - `frequency <sec>`: فاصل التكرار، الافتراضي **60 ثانية**.
    - `timeout <ms>`: مدة انتظار الرد قبل اعتبار المحاولة فاشلة (الافتراضي 5000 مللي ثانية).
    - `threshold <ms>`: حد RTT الذي يُعد تجاوزه «تجاوزاً للعتبة» (الافتراضي 5000)، ويجب أن يكون ≤ `timeout`.
-   - `tos` أو `dscp` لتمييز المرور كما يُميَّز المرور الحقيقي (مثلاً EF = ToS 184 لاختبار مسار الصوت).
-2. **الجدولة:** العملية لا تعمل حتى تُجدول: `ip sla schedule <id> life forever start-time now`. وبعد الجدولة لا يمكن تعديل العملية في معظم الإصدارات قبل إزالة الجدولة.
+   - `tos <value>` لتمييز المرور كما يُميَّز المرور الحقيقي؛ القيمة هي بايت ToS كاملاً، فـ DSCP EF (46) = 46 × 4 = **ToS 184** لاختبار مسار الصوت.
+2. **الجدولة:** العملية لا تعمل حتى تُجدول: `ip sla schedule <id> life forever start-time now`. وبعد الجدولة يرفض IOS تعديل العملية الجارية؛ يلزم حذفها (`no ip sla <id>`) ثم إعادة تعريفها وجدولتها.
 3. **التتبع (Object tracking):** `track <n> ip sla <id> reachability` (Up إذا نجحت المحاولة، وDown عند الفشل أو انتهاء المهلة) أو `state` (يعتبر تجاوز العتبة فشلاً أيضاً). ومع `delay down <s> up <s>` يُمنع **التأرجح (Flapping)** بانتظار استقرار الحالة قبل تغييرها.
 4. **الاستهلاك:** الكائن المتتبع يُربط بما يغير السلوك: **مسار ثابت** (`ip route ... track <n>`)، أو **PBR** (الموضوع 3.2.d)، أو **HSRP/VRRP** (الموضوع 3.3.c)، أو سكربتات EEM.
 5. **الإشعار:** `ip sla reaction-configuration` لإرسال SNMP trap عند حدث (انتهاء مهلة، تجاوز عتبة)، مع `ip sla logging traps`.
@@ -645,7 +647,7 @@ S*    0.0.0.0/0 [250/0] via 198.51.100.2
 4. لماذا يحتاج `udp-jitter` إلى Responder بينما لا يحتاجه `icmp-echo`؟
    <details><summary>الإجابة</summary>لأن قياس التذبذب في كل اتجاه وطرح زمن المعالجة يتطلبان طوابع زمنية يضيفها الطرف البعيد؛ أما `icmp-echo` فيعتمد على رد ICMP الذي يولده أي مضيف.</details>
 5. اختبار VoIP عبر WAN يجب أن يعكس معاملة QoS نفسها التي يلقاها الصوت. ما الخيار الذي تضيفه؟
-   <details><summary>الإجابة</summary>`tos 184` (أي DSCP EF) أو `dscp ef` حسب الإصدار، حتى تُعامل حزم الاختبار في طوابير الصوت نفسها.</details>
+   <details><summary>الإجابة</summary>`tos 184` (أي DSCP EF = 46، لأن 46 × 4 = 184)، حتى تُعامل حزم الاختبار في طوابير الصوت نفسها.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -663,7 +665,7 @@ S*    0.0.0.0/0 [250/0] via 198.51.100.2
 
 الفعل **الوصف (Describe)**، والموضوع جديد الصياغة في الإصدار 1.2: لا يكفي أن تعرف أن Catalyst Center «متحكم»، بل أن تصف كيف يُستخدم في ثلاثة أعمال — **الإعداد** و**المراقبة** و**الإدارة** — وكيف يختلف **سير العمل التقليدي** عن **سير العمل المعتمد على الذكاء الاصطناعي**.
 
-**ما هو Catalyst Center؟** **Cisco Catalyst Center** (واسمه السابق **Cisco DNA Center** حتى 2023) هو منصة الإدارة والأتمتة والضمان المركزية لشبكات المؤسسات المبنية بأجهزة Catalyst السلكية واللاسلكية. يعمل على عتاد مخصص أو نسخة افتراضية بحسب الإصدار، وهو **المتحكم** في معمارية **SD-Access** (الموضوع 1 في الكتاب)، لكنه يدير أيضاً الشبكات التقليدية غير المبنية على النسيج (Non-fabric). وهو تطبيق عملي لفكرة **الشبكات المبنية على النية (Intent-Based Networking)**: تعبّر عن **ما تريده** (سياسة، تصميم موقع، معيار برمجيات)، ويترجمه المتحكم إلى إعدادات على الأجهزة، ثم يتحقق باستمرار من أن الشبكة تحقق النية.
+**ما هو Catalyst Center؟** **Cisco Catalyst Center** (واسمه السابق **Cisco DNA Center** حتى 2023) هو منصة الإدارة والأتمتة والضمان المركزية لشبكات المؤسسات المبنية بأجهزة Catalyst السلكية واللاسلكية. يعمل على عتاد مخصص أو نسخة افتراضية بحسب الإصدار، وهو **المتحكم** في معمارية **SD-Access** ([الموضوع 1.3](01-architecture.md#topic-1.3.a))، لكنه يدير أيضاً الشبكات التقليدية غير المبنية على النسيج (Non-fabric). وهو تطبيق عملي لفكرة **الشبكات المبنية على النية (Intent-Based Networking)**: تعبّر عن **ما تريده** (سياسة، تصميم موقع، معيار برمجيات)، ويترجمه المتحكم إلى إعدادات على الأجهزة، ثم يتحقق باستمرار من أن الشبكة تحقق النية.
 
 **كيف يتصل بالأجهزة؟** **جنوباً (Southbound)** بالبروتوكولات المعروفة: SSH/CLI، وSNMP، وNETCONF، والقياس عن بعد (Telemetry)، وSyslog، وNetFlow؛ وأيضاً **Plug and Play (PnP)** للأجهزة الجديدة. و**شمالاً (Northbound)** يعرض **Intent API** (واجهات REST بصيغة JSON) للتكامل مع أنظمة تذاكر وأتمتة خارجية، إضافة إلى إشعارات الأحداث (Webhooks وغيرها) والتكامل مع ISE وغيره.
 
@@ -684,7 +686,7 @@ S*    0.0.0.0/0 [250/0] via 198.51.100.2
 - **إعدادات الشبكة من التصميم:** تغيير خادم NTP أو Syslog مرة واحدة في Design ثم تزويده لكل أجهزة الموقع.
 
 **2. المراقبة (Monitoring / Assurance):** يجمع المتحكم القياسات من الأجهزة (Telemetry وSNMP وSyslog وNetFlow) ويحسب:
-- **مؤشرات الصحة (Health scores):** للشبكة وللأجهزة وللعملاء وللتطبيقات، من 1 إلى 10.
+- **مؤشرات الصحة (Health scores):** لكل جهاز ولكل عميل (ولصحة التطبيقات) درجة من 1 إلى 10 (الأعلى أفضل)، وتُعرض صحة الشبكة والعملاء الإجمالية **نسبةً مئوية** من الأجهزة أو العملاء الأصحاء.
 - **Device 360 وClient 360:** خط زمني لكل جهاز أو مستخدم: أين اتصل، وبأي نقطة وصول، وما نتيجة المصادقة وDHCP، وما جودة الإشارة.
 - **المشكلات (Issues):** يكتشفها المتحكم ويرتبها ويقترح خطوات حلها.
 - **تتبع المسار (Path Trace):** يرسم المسار بين مصدر ووجهة قفزة بقفزة ويحلل ACL وQoS على كل جهاز.
@@ -830,7 +832,7 @@ $ curl -s -H "X-Auth-Token: $TOKEN" \
 
 ومن رموز الخطأ: 400 طلب غير صالح للنموذج، و401 فشل المصادقة، و404 المورد غير موجود، و409 تعارض (مثلاً POST لمورد موجود).
 
-**متطلبات التفعيل على IOS XE:** كلاهما يحتاج **AAA** (`aaa new-model` مع مصادقة وتفويض محليين أو عبر خادم) و**مستخدماً بصلاحية 15**. NETCONF يُفعّل بـ `netconf-yang`، وRESTCONF يحتاج **خادم HTTPS** (`ip http secure-server`) مع `restconf`. أول تفعيل يشغّل عمليات واجهة نماذج البيانات (DMI) ويستغرق دقيقة أو دقيقتين قبل أن تقبل الاتصالات. ويُستحسن تقييد المصادر بقوائم وصول، وتعطيل HTTP غير المشفر بـ `no ip http server`.
+**متطلبات التفعيل على IOS XE:** كلاهما يحتاج **AAA** (`aaa new-model` مع مصادقة وتفويض محليين أو عبر خادم) و**مستخدماً بصلاحية 15**. NETCONF يُفعّل بـ `netconf-yang`، وRESTCONF يحتاج **خادم HTTPS** (`ip http secure-server`) مع `restconf`. أول تفعيل يشغّل عمليات واجهة نماذج البيانات (DMI) ويستغرق دقيقة أو دقيقتين قبل أن تقبل الاتصالات. ويُستحسن تقييد المصادر بقوائم وصول — `ip http access-class` لخادم HTTPS، و`netconf-yang ssh ipv4 access-list name <acl>` لـ NETCONF (وفي الإصدارات الحديثة `restconf ipv4 access-list name <acl>` أيضاً) — وتعطيل HTTP غير المشفر بـ `no ip http server`.
 
 | المقارنة | CLI/SSH | NETCONF | RESTCONF |
 |---|---|---|---|
@@ -856,7 +858,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-تفعيل الواجهتين على R1 (`10.0.99.11`) مع تقييد العملاء بشبكة الإدارة:
+تفعيل الواجهتين على R1 (عنوان الإدارة `10.0.99.1` على `Gi3.99`) مع تقييد العملاء بشبكة الإدارة:
 
 ```text
 R1(config)# aaa new-model
@@ -867,6 +869,7 @@ R1(config)# ip access-list standard API-CLIENTS
 R1(config-std-nacl)# permit 10.0.99.0 0.0.0.255
 R1(config)# netconf-yang
 R1(config)# netconf-yang feature candidate-datastore
+R1(config)# netconf-yang ssh ipv4 access-list name API-CLIENTS
 R1(config)# no ip http server
 R1(config)# ip http secure-server
 R1(config)# ip http authentication local
@@ -907,16 +910,16 @@ session-id  transport    username   source-host   global-lock
 ```text
 $ curl -s -u netadmin --cacert r1-ca.pem \
     -H "Accept: application/yang-data+json" \
-    https://10.0.99.11/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+    https://10.0.99.1/restconf/data/ietf-interfaces:interfaces/interface=Loopback0
 Enter host password for user 'netadmin':
 {
   "ietf-interfaces:interface": {
-    "name": "GigabitEthernet1",
-    "description": "MGMT to AUTOMATION host",
-    "type": "iana-if-type:ethernetCsmacd",
+    "name": "Loopback0",
+    "description": "Router-ID and management source",
+    "type": "iana-if-type:softwareLoopback",
     "enabled": true,
     "ietf-ip:ipv4": {
-      "address": [{"ip": "10.0.99.11", "netmask": "255.255.255.0"}]
+      "address": [{"ip": "10.0.0.1", "netmask": "255.255.255.255"}]
     }
   }
 }
@@ -927,22 +930,22 @@ Enter host password for user 'netadmin':
 ```text
 $ curl -s -o /dev/null -w "%{http_code}\n" -u netadmin --cacert r1-ca.pem -X PATCH \
     -H "Content-Type: application/yang-data+json" \
-    -d '{"ietf-interfaces:interface":{"name":"GigabitEthernet1","description":"MGMT via RESTCONF"}}' \
-    https://10.0.99.11/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+    -d '{"ietf-interfaces:interface":{"name":"Loopback0","description":"MGMT via RESTCONF"}}' \
+    https://10.0.99.1/restconf/data/ietf-interfaces:interfaces/interface=Loopback0
 Enter host password for user 'netadmin':
 204
-R1# show running-config interface GigabitEthernet1 | include description
+R1# show running-config interface Loopback0 | include description
  description MGMT via RESTCONF
 ```
 
-**جلسة NETCONF خام** للتعلم: `ssh -p 830 netadmin@10.0.99.11 -s netconf` يعيد رسالة `<hello>` طويلة تعدد القدرات، منها مثلاً `urn:ietf:params:netconf:base:1.1` و`urn:ietf:params:netconf:capability:candidate:1.0`، وهذه أسرع طريقة للتحقق من أن NETCONF يعمل وأن candidate مفعّل.
+**جلسة NETCONF خام** للتعلم: `ssh -p 830 netadmin@10.0.99.1 -s netconf` يعيد رسالة `<hello>` طويلة تعدد القدرات، منها مثلاً `urn:ietf:params:netconf:base:1.1` و`urn:ietf:params:netconf:capability:candidate:1.0`، وهذه أسرع طريقة للتحقق من أن NETCONF يعمل وأن candidate مفعّل.
 
 #### الأخطاء الشائعة
 
 - **تفعيل `netconf-yang` دون `aaa new-model`** أو بمستخدم صلاحيته أقل من 15، فتُرفض المصادقة.
 - **تفعيل `restconf` دون `ip http secure-server`**، فلا يوجد ما يخدم HTTPS.
 - **الاتصال بـ NETCONF على المنفذ 22** بدل 830، أو دون `-s netconf`.
-- **ترويسات خاطئة في RESTCONF**: `application/json` بدل `application/yang-data+json`، فيرد الجهاز بخطأ.
+- **ترويسات خاطئة في RESTCONF**: `application/json` بدل `application/yang-data+json`، فقد يرد الجهاز بخطأ (مثل 406 أو 415) بحسب الإصدار.
 - **عدم ترميز `/` في أسماء الواجهات** داخل URI.
 - **استخدام PUT بدل PATCH** لتعديل ورقة واحدة، فيُستبدل المورد كاملاً ويُحذف ما لم يُرسل.
 - **التعديل على running مباشرة بعد تفعيل candidate**؛ يصبح running للقراءة فقط عبر NETCONF ويجب الاعتماد بـ commit.
@@ -954,7 +957,7 @@ R1# show running-config interface GigabitEthernet1 | include description
 2. `show platform software yang-management process`: هل كل العمليات `Running`؟ بعد التفعيل مباشرة انتظر دقيقتين.
 3. `show ip http server secure status` (أو ما يماثله حسب الإصدار) للتأكد من أن HTTPS يعمل، و`show running-config | include restconf`.
 4. `show netconf-yang sessions` و`show netconf-yang datastores`: من يمسك قفلاً على مخزن؟ قفل عالق يمنع التعديلات الأخرى.
-5. `show netconf-yang statistics`: عدادات `in-bad-rpcs` و`rpc-errors` تكشف رسائل غير صالحة.
+5. `show netconf-yang statistics`: عدادات مثل `in-bad-rpcs` و`out-rpc-errors` تكشف رسائل غير صالحة.
 6. من العميل: رمز HTTP (401 مصادقة، 404 مسار URI أو اسم النموذج، 400 جسم لا يطابق النموذج، 409 تعارض)، ونص `rpc-error` في NETCONF (`error-tag` و`error-message`).
 7. `show logging | include DMI` لرسائل التغييرات المطبقة عبر واجهة النماذج، وتحقق من ACL على 830 و443 ومن قائمة `ip http access-class`.
 

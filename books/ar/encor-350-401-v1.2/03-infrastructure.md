@@ -11,7 +11,7 @@
 
 يندرج هذا الموضوع تحت الهدف 3.1 «الطبقة الثانية (Layer 2)»، والفعل المطلوب فيه هو **استكشاف الأعطال (Troubleshoot)**، أي أن الامتحان يفترض أنك تعرف الإعداد من CCNA، ويريد منك أن تقرأ حالة منفذ Trunk لا يعمل كما يجب وتحدد السبب بدقة.
 
-**المنفذ الجذعي (Trunk)** منفذ يحمل إطارات أكثر من شبكة VLAN على رابط واحد، ويميز بينها بإضافة **وسم (Tag)** إلى الإطار. المعيار المستخدم اليوم هو **IEEE 802.1Q**، أما بروتوكول Cisco القديم **ISL** فقد أُلغي، ولا تدعمه سويتشات Catalyst 9000 أصلاً؛ ولهذا لا يوجد عليها الأمر `switchport trunk encapsulation`، بينما يلزم على بعض السويتشات الأقدم التي تدعم النوعين أن تكتب `switchport trunk encapsulation dot1q` قبل `switchport mode trunk`، وإلا رُفض الأمر.
+**المنفذ الجذعي (Trunk)** منفذ يحمل إطارات أكثر من شبكة VLAN على رابط واحد، ويميز بينها بإضافة **وسم (Tag)** إلى الإطار. المعيار المستخدم اليوم هو **IEEE 802.1Q**، أما بروتوكول Cisco القديم **ISL** فقد أُلغي، ولا تدعمه سويتشات Catalyst 9000؛ ولهذا لا يلزم عليها الأمر `switchport trunk encapsulation` (ولا يقبله أغلب طرازاتها أصلاً)، بينما يلزم على بعض السويتشات الأقدم التي تدعم النوعين أن تكتب `switchport trunk encapsulation dot1q` قبل `switchport mode trunk`، وإلا رُفض الأمر.
 
 **بنية وسم 802.1Q:** يُدرج السويتش 4 بايتات بين عنوان MAC المصدر وحقل النوع (EtherType)، فيزيد حجم الإطار الأقصى من 1518 إلى 1522 بايتاً، ويعيد حساب حقل FCS. والحقول:
 
@@ -37,13 +37,13 @@
 | الطرف A \ الطرف B | access | dynamic auto | dynamic desirable | trunk | trunk + nonegotiate |
 |---|---|---|---|---|---|
 | access | Access | Access | Access | تعارض | تعارض |
-| dynamic auto | Access | **Access** | Trunk | Trunk | Access |
-| dynamic desirable | Access | Trunk | Trunk | Trunk | Access |
+| dynamic auto | Access | **Access** | Trunk | Trunk | تعارض |
+| dynamic desirable | Access | Trunk | Trunk | Trunk | تعارض |
 | trunk | تعارض | Trunk | Trunk | Trunk | Trunk |
 
-الخانة الأشهر في الأسئلة: **auto مع auto = Access**، لأن أحداً لا يبادر. و«تعارض» تعني أن طرفاً يرسل إطارات موسومة والآخر يتوقعها غير موسومة، فلا يعمل إلا مرور الشبكة الأصلية/شبكة الوصول جزئياً، وهذا خطأ تصميمي. ولاحظ أن الطرف الذي ضُبط عليه `nonegotiate` لا يرسل DTP، فلا يستطيع جار ديناميكي أن يتعلم منه شيئاً فيبقى Access.
+الخانة الأشهر في الأسئلة: **auto مع auto = Access**، لأن أحداً لا يبادر. و«تعارض» تعني أن طرفاً يرسل إطارات موسومة والآخر يتوقعها غير موسومة، فلا يعمل إلا مرور الشبكة الأصلية/شبكة الوصول جزئياً، وهذا خطأ تصميمي. ولاحظ أن الطرف الذي ضُبط عليه `trunk` مع `nonegotiate` لا يرسل DTP، فلا يستطيع جار ديناميكي أن يتعلم منه شيئاً فيبقى الجار Access بينما يبقى هو Trunk: وهذا تعارض أيضاً.
 
-**DTP وVTP:** تحمل رسائل DTP اسم **نطاق VTP (VTP domain)**. إذا كان للطرفين اسما نطاق مختلفان، ولم يكن أي منهما مفروضاً على `trunk`، يفشل التفاوض وتظهر رسالة من نوع `%DTP-5-DOMAINMISMATCH`. الحل إما توحيد اسم النطاق أو فرض `mode trunk` على الطرفين.
+**DTP وVTP:** تحمل رسائل DTP اسم **نطاق VTP (VTP domain)**. إذا كان للطرفين اسما نطاق مختلفان، فإن الطرف الذي يعتمد على التفاوض الديناميكي (auto أو desirable) لا يصبح Trunk، وتظهر رسالة `%DTP-5-DOMAINMISMATCH`. الحل إما توحيد اسم النطاق أو فرض `mode trunk` على الطرفين.
 
 **قائمة الشبكات المسموح بها (Allowed VLAN list):** افتراضياً يسمح الـ Trunk بكل الشبكات 1–4094. لكي تمر شبكة VLAN فعلياً عبر Trunk يجب أن تتحقق أربعة شروط، وهي الأقسام الأربعة في مخرجات `show interfaces trunk`: أن تكون في القائمة المسموح بها، وأن تكون **موجودة ونشطة** في قاعدة VLAN على السويتش، وأن تكون في حالة **Forwarding** في الشجرة الممتدة على هذا المنفذ، وألا تكون **مقصوصة (Pruned)** بـ VTP pruning.
 
@@ -64,12 +64,12 @@ flowchart TD
 
 #### مثال عملي
 
-رابط بين DSW1 (`Gi1/0/2`) وASW1 (`Gi1/0/49`). المطلوب Trunk ثابت يحمل 10,20,30,40,99 بشبكة أصلية 999 دون تفاوض:
+رابط بين DSW1 (`Gi1/0/3`) وASW1 (`Gi1/0/49`). المطلوب Trunk ثابت يحمل 10,20,30,40,99 بشبكة أصلية 999 دون تفاوض:
 
 ```text
 DSW1(config)# vlan 999
 DSW1(config-vlan)# name NATIVE-UNUSED
-DSW1(config)# interface GigabitEthernet1/0/2
+DSW1(config)# interface GigabitEthernet1/0/3
 DSW1(config-if)# description TRUNK-TO-ASW1
 DSW1(config-if)# switchport mode trunk
 DSW1(config-if)# switchport nonegotiate
@@ -83,16 +83,16 @@ DSW1(config-if)# switchport trunk allowed vlan 10,20,30,40,99
 DSW1# show interfaces trunk
 
 Port        Mode             Encapsulation  Status        Native vlan
-Gi1/0/2     on               802.1q         trunking      999
+Gi1/0/3     on               802.1q         trunking      999
 
 Port        Vlans allowed on trunk
-Gi1/0/2     10,20,30,40,99
+Gi1/0/3     10,20,30,40,99
 
 Port        Vlans allowed and active in management domain
-Gi1/0/2     10,20,30,40,99
+Gi1/0/3     10,20,30,40,99
 
 Port        Vlans in spanning tree forwarding state and not pruned
-Gi1/0/2     10,20,30,40,99
+Gi1/0/3     10,20,30,40,99
 ```
 
 العمود `Mode` يعرض `on` للوضع الثابت، و`desirable` أو `auto` إذا تكوّن الـ Trunk بالتفاوض. والآن عطل تمثيلي: نسي المهندس إعداد ASW1 فبقي منفذه على الوضع الافتراضي `dynamic auto`، ثم ضبط DSW1 على `nonegotiate`:
@@ -113,8 +113,8 @@ Trunking VLANs Enabled: ALL
 `Operational Mode: static access` يكشف أن التفاوض لم ينجح: ASW1 ينتظر من يبادر، وDSW1 لا يرسل DTP. وفي الوقت نفسه DSW1 يرسل إطارات موسومة والطرف الآخر منفذ وصول على VLAN 1. وإذا صُحح الوضع لكن بقيت الشبكة الأصلية 1 على ASW1، فسيظهر في السجل (تمثيلياً):
 
 ```text
-%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/2 (999), with ASW1 GigabitEthernet1/0/49 (1).
-%SPANTREE-2-RECV_PVID_ERR: Received BPDU with inconsistent peer vlan id 1 on GigabitEthernet1/0/2 VLAN999.
+%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet1/0/3 (999), with ASW1 GigabitEthernet1/0/49 (1).
+%SPANTREE-2-RECV_PVID_ERR: Received BPDU with inconsistent peer vlan id 1 on GigabitEthernet1/0/3 VLAN999.
 ```
 
 رسالة CDP مجرد تنبيه، أما رسالة STP فتعني أن Rapid PVST+ وضع المنفذ في حالة حجب **PVID inconsistent** للشبكتين المعنيتين حماية من الحلقة؛ وتراها في `show spanning-tree inconsistentports`. يعود المرور تلقائياً بعد توحيد الشبكة الأصلية.
