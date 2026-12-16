@@ -979,3 +979,169 @@ if __name__ == "__main__":
 - [وحدة ENCOR 17: واجهات REST](../../../ccnp-enterprise/encor/17-rest-apis/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - أقسام مرتبطة: [6.4 واجهات المتحكمات](#topic-6.4) و[5.3 أمان واجهات REST](05-security.md#topic-5.3).
+
+<a id="topic-6.6"></a>
+### 6.6 — بناء تطبيق EEM لأتمتة الإعداد أو استكشاف الأعطال أو جمع البيانات (Construct an EEM applet to automate configuration, troubleshooting, or data collection)
+
+#### الشرح
+
+**مدير الأحداث المدمج (Embedded Event Manager – EEM)** محرك أتمتة يعمل **داخل** نظام Cisco IOS و IOS XE نفسه، دون خادم خارجي ولا سكربت على حاسوب. يراقب الجهاز حدثاً معيناً، وعندما يقع ينفذ سلسلة إجراءات. قيمته الكبرى أنه يعمل في اللحظة نفسها وفي المكان نفسه: يجمع الأدلة عند وقوع العطل، قبل أن تختفي، ويعمل حتى لو انقطع الاتصال بنظام الإدارة. والهدف 6.6 يطلب **بناء** تطبيق (Applet) لأحد ثلاثة أغراض: أتمتة الإعداد، أو استكشاف الأعطال، أو جمع البيانات.
+
+**المكونات الثلاثة:**
+
+1. **كاشفات الأحداث (Event detectors):** تراقب مصدراً وتعلن الحدث. الأشهر:
+
+| الكاشف | الصيغة | مثال استخدام |
+|---|---|---|
+| Syslog | `event syslog pattern "<regex>"` (مع `occurs` و`period` اختيارياً) | تعطل جار OSPF أو BGP، واجهة تسقط |
+| Timer | `event timer cron cron-entry "<min hour day month weekday>"`، أو `watchdog time <sec>` (دوري)، أو `countdown time <sec>` (مرة واحدة)، أو `absolute` | نسخ احتياطي ليلي، جمع إحصاءات دوري |
+| CLI | `event cli pattern "<regex>" sync yes/no ...` | منع أمر خطير، أو التفاعل عند كتابة أمر |
+| Track | `event track <n> state up/down` | تغير حالة كائن تتبع (IP SLA، واجهة، مسار) |
+| Interface | `event interface name <if> parameter <counter> ...` | تجاوز عداد أخطاء حداً |
+| SNMP | `event snmp oid <oid> ...` | قيمة OID تتجاوز عتبة (مثل استهلاك المعالج) |
+| None | `event none` | تشغيل يدوي بالأمر `event manager run <name>` |
+
+ومن الكاشفات الأخرى حسب الإصدار: `routing` وIP SLA وOIR وغيرها.
+
+2. **الإجراءات (Actions):** خطوات مرقمة بتسميات (Labels) مثل `1.0` و`2.0`. أهمها:
+   - `action <label> cli command "<command>"`: ينفذ أمراً في جلسة CLI خاصة بالتطبيق. أول أمر عادة `enable` ليدخل الوضع المميز، ولأوامر الإعداد `configure terminal` ثم الأوامر ثم `end`.
+   - `action <label> syslog priority <level> msg "<text>"`: يكتب رسالة في السجل.
+   - `action <label> mail server ... to ... from ... subject ... body ...`: يرسل بريداً.
+   - `action <label> set <var> <value>`، و`if`/`else`/`end`، و`foreach`، و`wait <sec>`، و`puts`، و`regexp`، و`counter`، و`reload`.
+   - **المتغيرات المدمجة:** مثل `$_syslog_msg` (نص الرسالة التي أطلقت الحدث)، و`$_cli_result` (مخرجات آخر أمر CLI)، و`$_event_pub_sec` (وقت الحدث بالثواني).
+
+3. **الخادم (EEM server):** يربط الأحداث بالسياسات المسجلة ويشغلها. وإلى جانب التطبيقات (Applets) المكتوبة في الإعداد، توجد **سياسات Tcl** للمنطق المعقد، تُخزن ملفات وتُسجل بالأمر `event manager policy`.
+
+**قواعد مهمة عند البناء:**
+
+- **ترتيب الإجراءات بالترتيب الأبجدي للتسمية كنص**، لا كرقم. لذلك `10.0` تأتي قبل `2.0`. الحل: تسميات بطول ثابت مثل `010` و`020`، أو البقاء ضمن `1.0` إلى `9.9`.
+- **مدة التشغيل القصوى (maxrun)** الافتراضية 20 ثانية؛ إذا كان التطبيق يجمع مخرجات كثيرة يُرفع الحد بالخيار `maxrun` في سطر الحدث.
+- **مع تفويض الأوامر عبر AAA** يجب تحديد مستخدم لجلسات EEM بالأمر `event manager session cli username <user>`، وإلا رُفضت الأوامر.
+- **المطابقة بالتعابير النمطية (Regex):** النمط يجب أن يطابق نص الرسالة الفعلي في `show logging`، مع الانتباه للمحارف الخاصة.
+- **`sync yes` في كاشف CLI:** ينفذ التطبيق قبل الأمر، وقيمة `_exit_status` تحدد هل يُنفذ الأمر الأصلي (`1`) أم يُلغى (`0`). و`sync no` مع `skip yes` يلغي الأمر ويشغل التطبيق بالتوازي.
+- **تجنب الحلقات:** تطبيق يكتب رسالة syslog تطابق نمطه نفسه سيستدعي نفسه بلا نهاية.
+
+```mermaid
+flowchart LR
+    SRC["مصادر الأحداث<br/>syslog، timer، cli، track، interface، snmp"] --> ED["كاشفات الأحداث"]
+    ED --> SRV["EEM server"]
+    SRV --> AP["Applet: أفعال مرتبة بالتسمية"]
+    SRV --> TCL["سياسة Tcl"]
+    AP --> A1["cli command"]
+    AP --> A2["syslog / mail"]
+    AP --> A3["set / if / wait"]
+    A1 --> OUT["ملف في flash، تغيير إعداد، أدلة"]
+```
+
+#### مثال عملي
+
+**التطبيق الأول — جمع البيانات واستكشاف الأعطال:** عند سقوط جار OSPF، اجمع الأدلة فوراً في ملف، ثم اكتب رسالة واضحة.
+
+```text
+event manager applet OSPF-DOWN-EVIDENCE
+ event syslog pattern "%OSPF-5-ADJCHG:.*FULL to DOWN" maxrun 60
+ action 1.0 cli command "enable"
+ action 2.0 cli command "show clock | append flash:ospf-evidence.txt"
+ action 2.1 cli command "show ip ospf neighbor | append flash:ospf-evidence.txt"
+ action 2.2 cli command "show ip ospf interface brief | append flash:ospf-evidence.txt"
+ action 2.3 cli command "show ip route ospf | append flash:ospf-evidence.txt"
+ action 3.0 syslog priority warnings msg "EEM evidence saved to flash:ospf-evidence.txt after: $_syslog_msg"
+```
+
+لاحظ أن الرسالة في الإجراء 3.0 لا تحتوي `%OSPF-5-ADJCHG` فلا تُطلق التطبيق مرة أخرى.
+
+**التطبيق الثاني — أتمتة الإعداد:** عندما يفشل كائن التتبع 10 (IP SLA يراقب الوصول عبر المزود الأساسي)، فعّل واجهة احتياطية مغلقة عادة، وعند عودته أغلقها.
+
+```text
+event manager applet ISP1-DOWN
+ event track 10 state down
+ action 1.0 cli command "enable"
+ action 2.0 cli command "configure terminal"
+ action 2.1 cli command "interface GigabitEthernet0/0/3"
+ action 2.2 cli command "no shutdown"
+ action 2.3 cli command "end"
+ action 3.0 syslog priority critical msg "EEM: ISP1 lost, backup link Gi0/0/3 enabled"
+event manager applet ISP1-UP
+ event track 10 state up
+ action 1.0 cli command "enable"
+ action 2.0 cli command "configure terminal"
+ action 2.1 cli command "interface GigabitEthernet0/0/3"
+ action 2.2 cli command "shutdown"
+ action 2.3 cli command "end"
+ action 3.0 syslog priority notifications msg "EEM: ISP1 restored, backup link Gi0/0/3 shut"
+```
+
+**التطبيق الثالث — الحماية والتوثيق:** منع `write erase` من الجلسات التفاعلية، ونسخ الإعداد ليلياً بملف يحمل وقت الحدث.
+
+```text
+event manager applet BLOCK-WRITE-ERASE
+ event cli pattern "^(write erase|erase startup-config)" sync yes
+ action 1.0 syslog priority alerts msg "EEM blocked: $_cli_msg"
+ action 2.0 set _exit_status "0"
+event manager applet NIGHTLY-BACKUP
+ event timer cron cron-entry "30 1 * * *"
+ action 1.0 cli command "enable"
+ action 2.0 cli command "show running-config | redirect flash:backup-$_event_pub_sec.cfg"
+ action 3.0 syslog priority informational msg "EEM nightly backup written"
+```
+
+`30 1 * * *` تعني الساعة 01:30 كل يوم (دقيقة ساعة يوم-الشهر شهر يوم-الأسبوع). التحقق (مخرجات تمثيلية مختصرة):
+
+```text
+R1# show event manager policy registered
+No.  Class     Type    Event Type          Trap  Time Registered           Name
+1    applet    user    syslog              Off   Wed Dec 16 09:10:02 2026  OSPF-DOWN-EVIDENCE
+2    applet    user    track               Off   Wed Dec 16 09:10:02 2026  ISP1-DOWN
+...
+R1# show event manager history events
+No.  Job Id Proc Status   Time of Event             Event Type   Name
+1    12     Actv success  Wed Dec 16 09:42:17 2026  syslog       applet: OSPF-DOWN-EVIDENCE
+```
+
+#### الأخطاء الشائعة
+
+- **تسميات إجراءات مثل `1` و`2` و`10`** فيُنفذ `10` قبل `2` لأن الترتيب نصي.
+- **نسيان `enable`** فتفشل أوامر الوضع المميز، أو نسيان `configure terminal` قبل أوامر الإعداد.
+- **نمط syslog لا يطابق النص الحقيقي** (مسافة زائدة، أو اختلاف الصيغة بين الإصدارات).
+- **رسالة EEM تطابق نمط الحدث نفسه** فتنشأ حلقة لا تنتهي.
+- **تجاوز `maxrun` الافتراضي (20 ثانية)** عند جمع مخرجات كثيرة فيُقطع التطبيق في منتصفه.
+- **تفويض أوامر AAA مفعل دون `event manager session cli username`** فتُرفض أوامر التطبيق.
+- **الاعتماد على الملفات دون متابعة مساحة flash** فتمتلئ مع الوقت.
+
+#### استكشاف الأعطال
+
+1. `show event manager policy registered` يؤكد تسجيل التطبيق ونوع حدثه.
+2. `show event manager history events` يبين هل أُطلق الحدث ومتى وبأي نتيجة؛ إذا لم يظهر شيء فالمشكلة في الكاشف لا في الإجراءات.
+3. `debug event manager action cli` يعرض كل أمر ينفذه التطبيق ومخرجاته، فيكشف أمراً فاشلاً أو مرفوضاً (في المختبر أو بحذر).
+4. اختبر الإجراءات بمعزل عن الحدث: انسخها إلى تطبيق مؤقت بحدث `event none` وشغله بـ `event manager run <name>`.
+5. قارن نمط التعبير النمطي بنص الرسالة في `show logging` حرفاً بحرف.
+6. `show event manager version` يعرض إصدار EEM والكاشفات المدعومة على المنصة.
+
+#### نقاط مهمة للامتحان
+
+- التطبيق = حدث واحد (`event ...`) + إجراءات مرتبة (`action <label> ...`).
+- الكاشفات الأشهر: syslog وtimer (cron وwatchdog وcountdown) وcli وtrack وinterface وsnmp وnone.
+- الإجراءات مرتبة بالتسمية ترتيباً نصياً؛ `action 1.0 cli command "enable"` بداية معتادة.
+- `$_syslog_msg` و`$_cli_msg` و`$_cli_result` متغيرات مدمجة مفيدة.
+- `sync yes` في كاشف CLI مع `_exit_status 0` يمنع تنفيذ الأمر الأصلي.
+- `maxrun` الافتراضي 20 ثانية، و`event manager session cli username` مطلوب مع تفويض أوامر AAA.
+
+#### أسئلة مراجعة
+
+1. تطبيق EEM فيه الإجراءات `1.0` و`2.0` و`10.0`. بأي ترتيب تُنفذ؟
+   <details><summary>الإجابة</summary>`1.0` ثم `10.0` ثم `2.0`، لأن التسميات تُرتب كنصوص لا كأرقام؛ "10.0" تأتي أبجدياً قبل "2.0".</details>
+2. اكتب سطر الحدث لتطبيق يعمل كل خمس دقائق دورياً.
+   <details><summary>الإجابة</summary>`event timer watchdog time 300`، لأن watchdog مؤقت دوري يعيد الإطلاق كل 300 ثانية، بخلاف `countdown` الذي يعمل مرة واحدة.</details>
+3. تطبيق يُطلق عند رسالة `%LINEPROTO-5-UPDOWN` ويكتب رسالة syslog تبدأ بـ `%LINEPROTO-5-UPDOWN: EEM handled`. ما المشكلة؟
+   <details><summary>الإجابة</summary>رسالة التطبيق تطابق نمط حدثه نفسه، فيُطلق نفسه في حلقة متكررة. يجب أن تكون رسالة الإجراء مختلفة عن النمط.</details>
+4. تطبيق مسجل لكن `show event manager history events` لا يُظهر أي تشغيل رغم ظهور الرسالة المقصودة في السجل. أين المشكلة؟
+   <details><summary>الإجابة</summary>في الكاشف: التعبير النمطي لا يطابق نص الرسالة الفعلي (اختلاف حرف أو مسافة أو صيغة)، فلا يُعلن الحدث أصلاً.</details>
+5. على راوتر مفعل عليه `aaa authorization commands 15`، يُطلق التطبيق لكن أوامره تفشل. ما الحل؟
+   <details><summary>الإجابة</summary>تحديد مستخدم لجلسات EEM بالأمر `event manager session cli username <user>` وتفويض هذا المستخدم على خادم AAA لتنفيذ الأوامر المطلوبة.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 15-01: إدارة إعدادات راوترات IOS بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، ويتضمن جزءاً عن تطبيقات EEM.
+- [وحدة ENCOR 15: أتمتة البنية التحتية وEEM](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية.
+- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- قسم مرتبط: IP SLA وكائنات التتبع التي يستخدمها التطبيق الثاني في [فصل ضمان الشبكة](04-network-assurance.md).
