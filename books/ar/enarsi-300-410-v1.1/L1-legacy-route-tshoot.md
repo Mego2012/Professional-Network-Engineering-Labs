@@ -331,3 +331,115 @@ tcp    198.51.100.10:443     [2001:db8:64::c633:640a]:443
 - لا يوجد في المستودع لاب مخصص لـ NAT64 أو NPTv6؛ أقرب اللابات: [لاب CCNA 12-01: DHCP وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) (fundamentals) و[لاب CCNA 12-03: استكشاف أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) (advanced).
 - وحدة [خدمات IP: DHCP وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md).
 - الأقسام المرتبطة: [4.4 DHCP لـ IPv4 وIPv6](04-infrastructure-services.md#topic-4.4) و[3.2.b مرشح حركة IPv6](03-infrastructure-security.md#topic-3.2.b) و[NAT/PAT في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.3.c).
+
+<a id="legacy-frame-relay-nbma-routing"></a>
+### L1.4 — التوجيه فوق Frame Relay وشبكات NBMA: الأفق المنقسم والـ DR والخرائط (Routing over Frame Relay and NBMA: split horizon, DR placement, mappings)
+
+#### الشرح
+
+> **من المنهج السابق:** كان منهج ROUTE 300-101 يطلب شرح Frame Relay (عملياته، والواجهات نقطة إلى نقطة ومتعددة النقاط)، وكانت مناهج ROUTE الأقدم تتعمق في إعداد OSPF وEIGRP فوقه. خرج Frame Relay من كل المناهج الحالية، وبقيت في ENARSI v1.1 أنواع شبكات OSPF غير البثية ومتعددة النقاط (1.10.c) والأفق المنقسم (1.3) لأن DMVPN يعيد إنتاج المشكلات نفسها. مفاهيم Frame Relay الأساسية (DLCI وLMI وPVC) مشروحة في [القسم L3.5 من كتاب CCNA](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-frame-relay-legacy-wan)، ونركز هنا على مشكلات التوجيه فوقه.
+
+**ما المقصود بـ NBMA؟** الشبكة **متعددة الوصول غير البثية (Non-Broadcast Multi-Access — NBMA)** شبكة يمكن فيها لجهاز واحد أن يصل إلى عدة أجهزة عبر واجهة واحدة، لكنها لا تدعم البث بطبيعتها. في Frame Relay كل اتصال افتراضي دائم (PVC) يُعرَّف محلياً برقم **DLCI**، وإن أرسل الراوتر حزمة بث أو بث متعدد فلا توجد «وسيلة» واحدة تصل إلى الجميع؛ يجب أن **ينسخها** الراوتر على كل PVC. وهذا أصل كل المشكلات.
+
+**تحويل العناوين:** يحتاج الراوتر إلى ربط عنوان IP التالي بـ DLCI المحلي. يتم ذلك ديناميكياً عبر **Inverse ARP**، أو يدوياً بالأمر `frame-relay map ip <address> <dlci> broadcast`. الكلمة **`broadcast`** هنا حاسمة: بدونها لا يرسل الراوتر حزم البث المتعدد على هذا الـ PVC، فلا تصل تحية OSPF أو EIGRP، ولا تتكون الجوارات. (المقابل في DMVPN هو `ip nhrp map multicast`.)
+
+**طوبولوجيا المحور والأطراف (Hub-and-spoke):** التصميم الأشيع كان موقعاً رئيسياً (Hub) له PVC إلى كل فرع (Spoke)، دون PVC بين الفروع. على المحور واجهة واحدة **متعددة النقاط (Multipoint)** تصل إلى كل الفروع. هنا تظهر ثلاث مشكلات كلاسيكية:
+
+1. **الأفق المنقسم في EIGRP**: المحور يتعلم مسار الفرع A على الواجهة المتعددة، ثم يمنعه الأفق المنقسم من إعلانه على الواجهة نفسها، فلا يصل إلى الفرع B. الحل: `no ip split-horizon eigrp <AS>` على واجهة المحور، أو تقسيم الواجهة إلى **واجهات فرعية نقطة إلى نقطة (Point-to-point subinterfaces)** لكل منها PVC واحد، فيصبح كل فرع على «واجهة» مختلفة ولا يتدخل الأفق المنقسم. (أما RIP فالأفق المنقسم يُطفأ افتراضياً على الواجهات الفيزيائية المغلفة بـ Frame Relay في كثير من إصدارات IOS، لكن لا تعتمد على ذلك دون تحقق.)
+2. **انتخاب الـ DR في OSPF**: النوع الافتراضي لشبكة OSPF على واجهة Frame Relay الفيزيائية أو المتعددة هو **غير البثي (Non-broadcast)**؛ لا يرسل التحية إلى `224.0.0.5` بل يحتاج إلى تعريف الجيران يدوياً بالأمر `neighbor`، وينتخب DR وBDR. وإن فاز فرع بدور DR وهو لا يرى بقية الفروع مباشرة، تنهار قاعدة البيانات. لذلك يجب أن يكون **المحور هو الـ DR**، وتُضبط أولوية الفروع على صفر بـ `ip ospf priority 0`.
+3. **القفزة التالية**: في شبكة non-broadcast أو broadcast تبقى القفزة التالية لمسار الفرع A عند الفرع B هي عنوان الفرع A نفسه، فيحتاج B إلى خريطة نحو عنوان A عبر DLCI المحور، وإلا لم يعرف كيف يرسل.
+
+**أنواع شبكات OSPF على Frame Relay:**
+
+| النوع | كيف يُكتشف الجار | DR/BDR | مؤقتا التحية والوفاة | ملاحظة |
+|---|---|---|---|---|
+| Non-broadcast (افتراضي على الفيزيائية والمتعددة) | يدوياً بـ `neighbor` | نعم | 30 / 120 | المحور يجب أن يكون DR |
+| Broadcast | بث متعدد (يحتاج `broadcast` في الخرائط) | نعم | 10 / 40 | يتطلب شبكة كاملة أو ضبط الأولويات |
+| Point-to-multipoint | بث متعدد | لا | 30 / 120 | يعلن مسارات مضيف /32 ويحل مشكلة القفزة التالية |
+| Point-to-multipoint non-broadcast | يدوياً | لا | 30 / 120 | للحالات التي لا يتوفر فيها بث |
+| Point-to-point (افتراضي على الواجهات الفرعية p2p) | بث متعدد | لا | 10 / 40 | أبسط الحلول، بشبكة فرعية لكل PVC |
+
+**عرض النطاق في EIGRP:** يحدد EIGRP افتراضياً سقف ما يستهلكه من عرض نطاق الواجهة لرسائله بـ **50%** من قيمة `bandwidth`. على واجهة متعددة النقاط يُقسم عرض النطاق المضبوط على عدد الجيران، فإن كانت PVCs بسرعات مختلفة احتجت إلى ضبط `bandwidth` بعناية أو استخدام واجهات فرعية لكل منها قيمته.
+
+**لماذا يهمك هذا اليوم؟** واجهة **mGRE** على محور DMVPN هي حرفياً واجهة NBMA متعددة النقاط: الأفق المنقسم في EIGRP، ونوع شبكة OSPF وأولوية الـ DR، والحاجة إلى خرائط البث المتعدد، كلها تتكرر بأسماء جديدة. من فهم Frame Relay فهم نصف مشكلات DMVPN.
+
+```mermaid
+flowchart TB
+    HUB["Hub multipoint interface"] -->|"PVC DLCI 102"| A["Spoke A"]
+    HUB -->|"PVC DLCI 103"| B["Spoke B"]
+    A -.->|"no direct PVC"| B
+```
+
+#### مثال عملي
+
+**محور Frame Relay مع OSPF non-broadcast وEIGRP** (إعداد تاريخي للفهم، مخرجات تمثيلية):
+
+```
+! Hub
+interface Serial0/0
+ encapsulation frame-relay
+ ip address 10.0.0.1 255.255.255.0
+ frame-relay map ip 10.0.0.2 102 broadcast
+ frame-relay map ip 10.0.0.3 103 broadcast
+ no ip split-horizon eigrp 100
+router ospf 1
+ network 10.0.0.0 0.0.0.255 area 0
+ neighbor 10.0.0.2
+ neighbor 10.0.0.3
+! Each spoke
+interface Serial0/0
+ ip ospf priority 0
+ frame-relay map ip 10.0.0.3 201 broadcast
+
+Hub# show ip ospf neighbor
+Neighbor ID   Pri  State        Dead Time  Address    Interface
+10.255.0.2      0  FULL/DROTHER  00:01:52  10.0.0.2   Serial0/0
+10.255.0.3      0  FULL/DROTHER  00:01:47  10.0.0.3   Serial0/0
+```
+
+لاحظ أن الفرع A يضيف خريطة نحو عنوان الفرع B (`10.0.0.3`) عبر DLCI المحور المحلي لديه (201)، لأن القفزة التالية لمسارات B ستكون عنوان B نفسه.
+
+#### الأخطاء الشائعة
+
+- **نسيان كلمة `broadcast`** في الخرائط اليدوية، فلا تتكون جوارات OSPF أو EIGRP.
+- **ترك أولوية الفروع افتراضية**، فيفوز فرع بدور DR في شبكة لا يرى فيها الآخرين.
+- **ترك الأفق المنقسم مفعلاً في EIGRP** على واجهة المحور المتعددة، فلا يرى الفرع مسارات الفروع الأخرى.
+- **اختلاف نوع شبكة OSPF بين المحور والفرع** (مثلاً point-to-multipoint مقابل non-broadcast)، فتختلف المؤقتات ولا يتكون الجوار أو يتكون دون تبادل مسارات صحيح.
+- **غياب خريطة من فرع إلى فرع** فتظهر المسارات في الجدول ولا تصل الحزم.
+
+#### استكشاف الأعطال
+
+1. `show frame-relay pvc` و`show frame-relay map`: هل الـ PVC نشط؟ وهل الخرائط تحمل `broadcast`؟
+2. `show ip ospf interface`: ما نوع الشبكة والمؤقتات ومن هو الـ DR؟
+3. `show ip ospf neighbor`: هل الحالة FULL مع المحور؟ وهل الفروع DROTHER؟
+4. `show ip eigrp interfaces detail` للتحقق من حالة الأفق المنقسم، ثم `show ip route` على فرع للبحث عن مسارات الفروع الأخرى.
+5. اختبر الوصول بين الفروع بـ `ping` وتابع القفزة التالية في جدول التوجيه.
+
+#### نقاط مهمة للامتحان
+
+هذه نقاط للمقابلات ولفهم DMVPN، وليست أهدافاً مستقلة في 300-410 v1.1:
+
+- النوع الافتراضي لـ OSPF على واجهة Frame Relay فيزيائية أو متعددة النقاط هو non-broadcast بمؤقتي 30/120 ويتطلب `neighbor`.
+- في المحور والأطراف يجب أن يكون المحور DR، وأولوية الفروع صفر.
+- الأفق المنقسم في EIGRP على واجهة المحور المتعددة يمنع إعلان مسار فرع لفرع آخر.
+- الواجهات الفرعية نقطة إلى نقطة تحل مشكلتي الأفق المنقسم والـ DR معاً على حساب شبكة فرعية لكل PVC.
+- واجهة mGRE في DMVPN تعيد إنتاج مشكلات NBMA نفسها.
+
+#### أسئلة مراجعة
+
+1. فرعان في Frame Relay hub-and-spoke يشغّلان EIGRP، وكل منهما يرى مسارات المحور ولا يرى مسارات الآخر. ما السبب والحل؟
+   <details><summary>الإجابة</summary>الأفق المنقسم على واجهة المحور المتعددة يمنع إعادة إعلان المسار على الواجهة التي تعلّمه منها. الحل `no ip split-horizon eigrp <AS>` على المحور، أو استخدام واجهات فرعية نقطة إلى نقطة.</details>
+2. لماذا يجب أن يكون المحور هو الـ DR في OSPF non-broadcast على hub-and-spoke؟
+   <details><summary>الإجابة</summary>لأن الـ DR يجب أن يتجاور مع كل الراوترات على الشبكة. المحور وحده يملك PVC إلى الجميع، أما الفرع فلا يرى بقية الفروع، فإن صار DR فشلت الجوارات وانقطع تبادل الإعلانات.</details>
+3. خريطة Frame Relay صحيحة لكن الجوار لا يتكون، رغم أن ping بين العنوانين ينجح. ما أول ما تبحث عنه؟
+   <details><summary>الإجابة</summary>غياب كلمة `broadcast` في الخريطة، فالـ ping أحادي البث ينجح بينما لا تُرسل تحيات OSPF أو EIGRP متعددة البث على الـ PVC.</details>
+4. ما ميزة نوع point-to-multipoint في OSPF على شبكة NBMA؟
+   <details><summary>الإجابة</summary>لا ينتخب DR، ويعامل الشبكة كمجموعة وصلات نقطة إلى نقطة، ويعلن مسارات مضيف للجيران فتُحل مشكلة القفزة التالية بين الفروع عبر المحور.</details>
+5. ما الصلة بين هذا الموضوع وDMVPN؟
+   <details><summary>الإجابة</summary>واجهة mGRE على المحور واجهة NBMA متعددة النقاط، فتظهر المشكلات نفسها: الأفق المنقسم في EIGRP، ونوع شبكة OSPF وانتخاب DR، والحاجة إلى نسخ البث المتعدد عبر `ip nhrp map multicast`.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع لاب Frame Relay؛ المكافئ الحديث: [لاب ENARSI 07-01: DMVPN المرحلة 3](../../../ccnp-enterprise/enarsi/07-vpn-technologies/labs/enarsi-lab-07-01-dmvpn-phase3/README.md) و[لاب ENARSI 01-01: استكشاف أعطال OSPF](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md).
+- وحدتا [OSPF المتقدم](../../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md) و[EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md).
+- الأقسام المرتبطة: [1.10.c أنواع الشبكات والمناطق](01-layer3-technologies.md#topic-1.10.c) و[1.3 آليات منع الحلقات](01-layer3-technologies.md#topic-1.3) و[2.3.b NHRP](02-vpn-technologies.md#topic-2.3.b) و[Frame Relay في كتاب CCNA](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-frame-relay-legacy-wan).
