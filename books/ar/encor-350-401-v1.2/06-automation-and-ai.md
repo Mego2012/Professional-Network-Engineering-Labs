@@ -1145,3 +1145,166 @@ No.  Job Id Proc Status   Time of Event             Event Type   Name
 - [وحدة ENCOR 15: أتمتة البنية التحتية وEEM](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - قسم مرتبط: IP SLA وكائنات التتبع التي يستخدمها التطبيق الثاني في [فصل ضمان الشبكة](04-network-assurance.md).
+
+<a id="topic-6.7"></a>
+### 6.7 — مقارنة أدوات التنسيق ذات الوكيل والخالية منه (Compare agent vs. agentless orchestration tools)
+
+#### الشرح
+
+**إدارة الإعدادات والتنسيق (Configuration management and orchestration):** بدلاً من ضبط كل جهاز يدوياً، تُكتب الحالة المرغوبة مرة واحدة في ملفات نصية تُحفظ في Git (البنية التحتية ككود – Infrastructure as Code)، وتتولى أداة متخصصة تطبيقها على عشرات أو آلاف الأجهزة وضمان بقائها متطابقة، واكتشاف **الانحراف (Configuration drift)** وإصلاحه. والسؤال المعماري الأول عند اختيار الأداة: هل تحتاج **برنامجاً وكيلاً (Agent)** مثبتاً على كل جهاز مُدار، أم تعمل **بلا وكيل (Agentless)** عبر بروتوكولات موجودة أصلاً مثل SSH وNETCONF وHTTPS؟
+
+**الأداة ذات الوكيل (Agent-based):** برنامج يعمل باستمرار على العقدة المدارة، ويتصل بخادم مركزي (Master/Server) دورياً. النموذج الشائع **السحب (Pull)**: الوكيل يسأل الخادم «ما حالتي المرغوبة؟» ثم يطبقها محلياً ويبلغ بالنتيجة.
+
+- **المزايا:** فرض مستمر للحالة حتى لو انقطع الاتصال بالمسؤول؛ قابلية توسع عالية لأن العمل يتوزع على العقد؛ جمع معلومات غنية عن العقدة (Facts)؛ مناسب للخوادم.
+- **العيوب:** يجب تثبيت الوكيل وتحديثه وتأمينه على كل عقدة؛ يحتاج بنية مركزية (خادم وشهادات)؛ و**معظم أجهزة الشبكة لا تسمح بتثبيت وكلاء**، فتُدار عبر وكيل وسيط (Proxy) يتحدث مع الجهاز بـ SSH أو API.
+
+**الأداة الخالية من الوكيل (Agentless):** لا شيء يُثبت على الجهاز. عقدة تحكم (Control node) تتصل بالأجهزة عند التنفيذ عبر SSH أو NETCONF أو REST، وتدفع (Push) التغييرات.
+
+- **المزايا:** بدء سريع وبنية بسيطة؛ مثالية لأجهزة الشبكة لأنها تدعم SSH وNETCONF وRESTCONF أصلاً؛ لا برمجيات إضافية تُصان على الأجهزة.
+- **العيوب:** لا فرض مستمر تلقائياً إلا بجدولة التشغيل؛ عقدة التحكم تتحمل الحمل وتحتاج وصولاً شبكياً إلى كل جهاز؛ تخزين بيانات الاعتماد على عقدة التحكم يتطلب عناية (Vault أو متغيرات بيئة).
+
+**الأدوات الرئيسية:**
+
+| الأداة | الوكيل | النموذج | اللغة / الصيغة | النقل والمنافذ | ملاحظات |
+|---|---|---|---|---|---|
+| Ansible | بلا وكيل | دفع (Push) | Playbooks بصيغة YAML مع قوالب Jinja2، ووحداتها مكتوبة بـ Python | SSH (منفذ 22)، وNETCONF، وHTTPS API | الأكثر انتشاراً في الشبكات؛ اتصالات الشبكة `network_cli` و`netconf` و`httpapi`؛ مجموعات `cisco.ios` و`cisco.nxos` و`cisco.dnac`/Catalyst Center |
+| Puppet | بوكيل | سحب (Pull) | Manifests بلغة Puppet التصريحية (مبنية على Ruby) | الوكيل يتصل بـ Puppet Server عبر HTTPS (منفذ 8140 افتراضياً) | للأجهزة الشبكية: إدارة عبر وكيل وسيط (`puppet device`)؛ وتوجد أداة Bolt للتنفيذ بلا وكيل |
+| Chef | بوكيل | سحب (Pull) | Recipes وCookbooks بلغة Ruby | Chef Infra Client يتصل بـ Chef Infra Server عبر HTTPS | محطة العمل (Workstation) وأداة `knife` لإدارة المحتوى |
+| SaltStack (Salt) | بوكيل في الأصل (Minion) | دفع سريع قائم على الأحداث، ويدعم السحب | ملفات حالة SLS بصيغة YAML مع Jinja2، وبايثون | الـ Master يتواصل مع Minions عبر ZeroMQ على المنفذين 4505 و4506 | `salt-ssh` للعمل بلا وكيل، و**Proxy minion** لإدارة أجهزة الشبكة |
+| Terraform | بلا وكيل | تصريحي عبر APIs | HCL | HTTPS إلى APIs الخاصة بالمزود | يحتفظ بملف حالة (State)، ودورة `plan` ثم `apply`؛ مزودات لـ IOS XE وCatalyst Center وSD-WAN؛ أقوى في التوفير (Provisioning) منه في الإعداد اليومي |
+
+**تصريحي أم إجرائي (Declarative vs Procedural):** Puppet وTerraform تصريحيان: تصف الحالة النهائية والأداة تحسب الخطوات. Ansible يُنفذ المهام بالترتيب المكتوب (إجرائي في التدفق)، لكن وحداته الجيدة **متساوية الأثر (Idempotent)**: التشغيل الثاني لا يغير شيئاً إذا كانت الحالة مطابقة، فيظهر `changed: false`.
+
+**أين يدخل الذكاء الاصطناعي؟** أدوات الذكاء الاصطناعي التوليدي (GenAI) تستطيع اليوم كتابة مسودة Playbook أو قالب أو شرح مخرجات معقدة، والتحليلات التنبؤية في المتحكمات تقترح إجراءات. والمفهوم الأحدث «الوكيل الذكي (AI agent)» برنامج يستدعي الواجهات بنفسه لتحقيق هدف؛ وهذا **لا علاقة له** بمصطلح «الوكيل» في هذا الهدف الذي يعني برنامجاً مثبتاً على الجهاز المدار. والقاعدة المهنية: كل ما يولده الذكاء الاصطناعي يمر بالمراجعة البشرية والتحقق الآلي (`--syntax-check` و`--check --diff` وبيئة اختبار) والتحكم في الصلاحيات، تماماً مثل كود أي مهندس جديد.
+
+```mermaid
+flowchart TB
+    subgraph PULL["بوكيل — سحب (Puppet، Chef)"]
+        S1["Server / Master"]
+        A1["Agent على العقدة 1"] -->|"كل فترة: ما حالتي؟"| S1
+        A2["Agent على العقدة 2"] -->|"HTTPS"| S1
+        S1 -->|"Catalog / Recipes"| A1
+    end
+    subgraph PUSH["بلا وكيل — دفع (Ansible)"]
+        C["Control node<br/>Playbook + Inventory"] -->|"SSH / NETCONF / HTTPS"| R1["Router 1"]
+        C -->|"SSH / NETCONF / HTTPS"| R2["Router 2"]
+    end
+```
+
+#### مثال عملي
+
+**الجزء الأول — Ansible بلا وكيل لفرض خط أساس NTP والسجل على راوترين.** ملف المخزون `inventory/hosts.yml`، وبيانات الاعتماد تُقرأ من متغيرات البيئة لا من الملف:
+
+```yaml
+all:
+  children:
+    ios_routers:
+      hosts:
+        r1:
+          ansible_host: 10.0.99.11
+        r2:
+          ansible_host: 10.0.99.12
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: "{{ lookup('ansible.builtin.env', 'IOS_USER') }}"
+        ansible_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ansible_become: true
+        ansible_become_method: enable
+```
+
+ملف التشغيل `ntp.yml`:
+
+```yaml
+---
+- name: Enforce NTP and logging baseline on IOS XE routers
+  hosts: ios_routers
+  gather_facts: false
+
+  tasks:
+    - name: Configure NTP servers and syslog host
+      cisco.ios.ios_config:
+        lines:
+          - ntp server 192.0.2.123
+          - ntp server 198.51.100.123
+          - logging host 10.0.200.50
+          - logging trap informational
+        save_when: modified
+
+    - name: Verify NTP associations
+      cisco.ios.ios_command:
+        commands: show ntp associations
+      register: ntp_out
+
+    - name: Show result
+      ansible.builtin.debug:
+        var: ntp_out.stdout_lines[0]
+```
+
+خطوات التشغيل الآمن:
+
+```text
+$ export IOS_USER=netadmin
+$ read -rs IOS_PASSWORD && export IOS_PASSWORD
+$ ansible-playbook -i inventory/hosts.yml ntp.yml --syntax-check
+playbook: ntp.yml
+$ ansible-playbook -i inventory/hosts.yml ntp.yml --check --diff
+$ ansible-playbook -i inventory/hosts.yml ntp.yml
+```
+
+فحص `--syntax-check` نُفذ فعلاً على هذين الملفين أثناء إعداد الكتاب وأعاد `playbook: ntp.yml`، أما خطوتا `--check --diff` والتطبيق فتحتاجان أجهزة حية. في التشغيل الحقيقي يظهر في الخلاصة `changed=1` لكل راوتر في المرة الأولى، و`changed=0` في المرة الثانية لأن `ios_config` يقارن الأسطر بالإعداد الحالي ولا يرسل إلا الناقص، وهذا هو تساوي الأثر. ولا يوجد أي برنامج مثبت على الراوترين: يكفي SSH وحساب بصلاحية مناسبة.
+
+**الجزء الثاني — اختيار الأداة لسيناريوهات مختلفة:**
+
+| السيناريو | الاختيار المقترح | السبب |
+|---|---|---|
+| 300 راوتر وسويتش IOS XE، والفريق جديد على الأتمتة | Ansible | بلا وكيل، وSSH متاح أصلاً، وYAML سهل التعلم |
+| 2000 خادم Linux يجب أن تبقى إعداداتها مطابقة باستمرار | Puppet أو Chef | الوكيل يفرض الحالة كل فترة ويصحح الانحراف تلقائياً |
+| آلاف العقد مع حاجة لرد فعل لحظي على الأحداث | Salt | ناقل أحداث سريع عبر ZeroMQ، ودعم Proxy minion للشبكات |
+| إنشاء شبكات افتراضية في السحابة وربطها بمواقع SD-WAN | Terraform | توفير تصريحي عبر APIs مع ملف حالة وخطة قبل التطبيق |
+
+#### الأخطاء الشائعة
+
+- **الظن أن Ansible يحتاج وكيلاً أو Python على الراوتر:** مع `network_cli` تعمل الوحدات على عقدة التحكم وترسل أوامر CLI عبر SSH.
+- **الخلط بين اتجاه Puppet وAnsible:** Puppet سحب بوكيل، وAnsible دفع بلا وكيل.
+- **وضع كلمات المرور في ملف المخزون** أو في Git بدلاً من Ansible Vault أو متغيرات البيئة.
+- **كتابة مهام غير متساوية الأثر** (مثل إرسال أوامر خام في كل تشغيل) فتظهر `changed` دائماً ولا يُعرف الانحراف الحقيقي.
+- **تشغيل مباشر على كل الأجهزة** دون `--check --diff` ودون نشر تدريجي (`serial` أو `--limit`).
+- **الخلط بين «AI agent» و«agent» في أدوات الإعداد.**
+
+#### استكشاف الأعطال
+
+1. **`--syntax-check` أولاً:** يكشف أخطاء YAML وأسماء الوحدات دون الاتصال بالأجهزة؛ و`yamllint` يكشف الإزاحة الخاطئة.
+2. **فشل الاتصال (Ansible):** شغّل بـ `-vvv` لرؤية تفاصيل SSH؛ تأكد من تصدير متغيرات البيئة ومن مفتاح المضيف في `known_hosts` بدلاً من تعطيل التحقق.
+3. **أخطاء الصلاحية:** المستخدم ليس بالمستوى 15 ولا يوجد `ansible_become: true` مع `become_method: enable`.
+4. **المهمة تُظهر `changed` دائماً:** الأسطر لا تطابق صيغة IOS المخزنة (اختصار أوامر، أو صيغة مختلفة)، فيرى `ios_config` فرقاً في كل مرة.
+5. **أداة بوكيل لا تطبق التغيير:** تحقق من أن الوكيل يعمل ويصل إلى الخادم (الشهادات والمنفذ)، ومن سجل آخر تشغيل على العقدة.
+
+#### نقاط مهمة للامتحان
+
+- Ansible: بلا وكيل، دفع، YAML، عبر SSH/NETCONF/HTTPS، وعقدة تحكم واحدة.
+- Puppet: بوكيل، سحب، Manifests بلغة تصريحية مبنية على Ruby، وخادم Puppet على 8140.
+- Chef: بوكيل، سحب، Recipes وCookbooks بلغة Ruby.
+- SaltStack: Master وMinions عبر ZeroMQ (4505 و4506)، ودعم `salt-ssh` بلا وكيل وProxy minion للشبكات.
+- Terraform: بلا وكيل، تصريحي بلغة HCL، مع ملف حالة و`plan`/`apply`.
+- أجهزة الشبكة لا تستضيف وكلاء عادة، فالأدوات بلا وكيل أو بوكيل وسيط هي الأنسب لها.
+
+#### أسئلة مراجعة
+
+1. مؤسسة تريد أداة تصحح أي تعديل يدوي على إعدادات 1500 خادم خلال دقائق دون تدخل المسؤول. هل الأداة ذات الوكيل أم الخالية منه أنسب؟
+   <details><summary>الإجابة</summary>ذات الوكيل بنموذج السحب (Puppet أو Chef)، لأن الوكيل على كل خادم يتحقق دورياً من الحالة المرغوبة ويصحح الانحراف تلقائياً. ويمكن تحقيق نتيجة قريبة بأداة بلا وكيل مع جدولة، لكن الفرض المستمر طبيعي في نموذج الوكيل.</details>
+2. لماذا يُعد Ansible مناسباً لإدارة راوترات Cisco دون تعديل عليها؟
+   <details><summary>الإجابة</summary>لأنه بلا وكيل ويتصل عبر SSH أو NETCONF أو HTTPS الموجودة أصلاً على الراوتر، وتعمل وحداته على عقدة التحكم، فلا يحتاج تثبيت أي برنامج على الجهاز.</details>
+3. ما معنى أن تكون مهمة Ansible متساوية الأثر، وكيف تتحقق منها؟
+   <details><summary>الإجابة</summary>أن تشغيلها مرة ثانية على جهاز مطابق لا يغير شيئاً. تتحقق بتشغيل الـ Playbook مرتين: الثانية يجب أن تُظهر `changed=0`، أو بـ `--check --diff` الذي لا يُظهر فروقاً.</details>
+4. كيف يدير SaltStack سويتشاً لا يمكن تثبيت Minion عليه؟
+   <details><summary>الإجابة</summary>عبر Proxy minion: عملية Minion تعمل على خادم آخر وتتحدث مع السويتش عبر SSH أو API نيابة عنه، أو عبر `salt-ssh` بلا وكيل.</details>
+5. زميل يقول: «سنستخدم AI agent لأتمتة الشبكة، إذن الأداة ذات وكيل». ما الخطأ في هذا الاستنتاج؟
+   <details><summary>الإجابة</summary>«الوكيل» في أدوات إدارة الإعدادات برنامج مثبت على الجهاز المدار، أما «AI agent» فبرنامج ذكاء اصطناعي يستدعي الواجهات لتحقيق هدف، وقد يستخدم أداة بلا وكيل مثل Ansible أو واجهات المتحكم. المصطلحان مختلفان تماماً.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 15-01: إدارة إعدادات راوترات IOS بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، وهو أقرب لاب لهذا الموضوع (Ansible بلا وكيل).
+- [وحدة ENCOR 15: أتمتة البنية التحتية وإدارة الإعدادات](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية، بما في ذلك مقارنة Puppet وChef وSalt.
+- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- للمراجعة من مستوى CCNA: [القسم 6.6 في كتاب CCNA: Ansible وTerraform](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.6) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).

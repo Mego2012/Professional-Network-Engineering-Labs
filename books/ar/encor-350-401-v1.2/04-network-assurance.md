@@ -336,3 +336,160 @@ Flow Exporter FE-COL:
 - لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
 - مكمّل: [SPAN/RSPAN/ERSPAN](#topic-4.3) لالتقاط الحمولة نفسها.
+
+<a id="topic-4.3"></a>
+### 4.3 — إعداد SPAN وRSPAN وERSPAN (Configure SPAN/RSPAN/ERSPAN)
+
+#### الشرح
+
+عندما لا تكفي العدادات والسجلات وNetFlow، تحتاج إلى **الحزم نفسها**: لتحليلها في Wireshark، أو لتغذية نظام كشف التسلل (IDS)، أو أداة مراقبة أداء التطبيقات، أو جهاز تسجيل المكالمات. في شبكة مبنية بالسويتشات لا يرى المحلل المرور بين جهازين آخرين، لأن السويتش يرسل كل إطار إلى منفذ وجهته فقط. الحل هو **نسخ المنافذ (Port mirroring)**، وفي Cisco ثلاثة أشكال تختلف في **مدى بعد** أداة التحليل عن مصدر المرور.
+
+**المفاهيم المشتركة:**
+
+- **الجلسة (Session):** رقم يجمع المصادر والوجهة، ويُضبط بـ `monitor session <n>`. عدد الجلسات المسموح به يختلف حسب المنصة.
+- **المصدر (Source):** منافذ أو قنوات EtherChannel أو **شبكات VLAN** كاملة (VSPAN). ويُحدد الاتجاه: `rx` (الداخل)، أو `tx` (الخارج)، أو `both` (الافتراضي).
+- **الوجهة (Destination):** المنفذ الذي تتصل به أداة التحليل. منفذ الوجهة **يفقد وظيفته العادية**: لا يشارك في STP، ولا يتعلم عناوين MAC، ولا يمرر المرور الداخل إليه افتراضياً (إلا مع خيار `ingress` حيث تدعمه المنصة). ولا يجوز أن يكون منفذ وجهة مصدراً في جلسة أخرى.
+- **الخيارات:** `encapsulation replicate` لنسخ الإطارات بوسوم 802.1Q والبروتوكولات الأخرى كما هي، و`filter vlan` لتقييد المصادر من Trunk إلى شبكات معينة.
+
+**قيود حاسمة:** النسخ عملية أقل أولوية من التمرير العادي؛ إذا كان مجموع مرور المصادر (مثلاً عدة منافذ بالاتجاهين) أكبر من سعة منفذ الوجهة، **تُسقط النسخ** دون أي أثر على المرور الأصلي. والإطارات التالفة (أخطاء CRC) لا تُنسخ عادة. ولهذا فإن البيئات التي تحتاج التقاطاً مضموناً بلا فقد تستخدم **أجهزة TAP** فيزيائية بدل SPAN.
+
+**1. SPAN المحلي (Local SPAN):** المصدر والوجهة على **السويتش نفسه** (أو أعضاء المكدس نفسه). أبسط الأنواع.
+
+**2. RSPAN (Remote SPAN):** المصدر على سويتش والوجهة على سويتش آخر في **الشبكة نفسها من الطبقة الثانية**. تُنقل النسخ عبر **شبكة VLAN خاصة بالنسخ (RSPAN VLAN)** تُنشأ بالأمر `remote-span` تحت VLAN، وتُحمل على الـ Trunks بين السويتشين. خصائصها: لا يُتعلم عليها MAC، ويُعطّل عليها التعلم لأن مرورها نسخ؛ ويجب أن تكون مسموحة على كل Trunk في الطريق؛ وتستهلك عرض نطاق تلك الروابط. على سويتش المصدر: الوجهة هي `remote vlan`؛ وعلى سويتش الوجهة: المصدر هو `remote vlan` والوجهة منفذ الأداة.
+
+**3. ERSPAN (Encapsulated Remote SPAN):** حين تكون أداة التحليل **خلف شبكة موجهة (Layer 3)**، كأن تكون في مركز البيانات والمصدر في فرع. يغلّف الجهاز النسخ في **GRE** مع ترويسة ERSPAN تحمل **معرّف الجلسة (ERSPAN ID)**، ويرسلها كحزم IP عادية إلى عنوان الوجهة. في الطرف الآخر إما جهاز Cisco بجلسة `erspan-destination` يفك التغليف ويخرج الإطارات على منفذ، أو أداة مثل Wireshark تفهم ERSPAN مباشرة. على راوترات IOS XE (مثل Catalyst 8000) وعلى سويتشات Catalyst 9000 تُضبط بجلسة من النوع `erspan-source`، بخيارات: `erspan-id` و`ip address` (الوجهة) و`origin ip address` (المصدر). وللاعتبار: الحزم المغلفة أكبر من الأصلية (ترويسات GRE وERSPAN وIP)، فقد تحتاج إلى MTU أكبر على المسار أو تتجزأ؛ ولا تجعل واجهة يخرج منها مرور ERSPAN نفسه مصدراً للجلسة، وإلا نُسخت النسخ في حلقة.
+
+| المقارنة | SPAN | RSPAN | ERSPAN |
+|---|---|---|---|
+| موقع الأداة | السويتش نفسه | سويتش آخر في نطاق L2 نفسه | أي مكان قابل للتوجيه |
+| النقل | داخلي | RSPAN VLAN على Trunks | GRE فوق IP |
+| أوامر خاصة | — | `remote-span` و`remote vlan` | `type erspan-source` و`erspan-id` |
+| أثر على الشبكة | لا شيء خارج السويتش | عرض نطاق Trunks | عرض نطاق المسار الموجه وMTU |
+
+**بدائل مكملة في IOS XE:** **الالتقاط المضمّن (Embedded Packet Capture, EPC)** بالأمر `monitor capture` يلتقط الحزم على الجهاز نفسه ويحفظها بصيغة pcap، وهو مفيد عندما لا تتوفر أداة متصلة.
+
+```mermaid
+flowchart LR
+    subgraph L["SPAN محلي"]
+        P1["PC1 Gi0/1 — مصدر"] --> SW1["SW1"] --> A1["Gi0/3 — Wireshark"]
+    end
+    subgraph R["RSPAN"]
+        ASW["ASW1 مصدر Gi1/0/5"] -- "RSPAN VLAN 900 على Trunk" --> DSW["DSW1 الوجهة Gi1/0/24"] --> A2["أداة التحليل"]
+    end
+    subgraph E["ERSPAN"]
+        R1["R1 مصدر Gi1<br/>origin 10.0.0.1"] -- "GRE/ERSPAN ID 10 عبر L3" --> COL["10.0.99.50<br/>Wireshark"]
+    end
+```
+
+#### مثال عملي
+
+**SPAN محلي على SW1:** نسخ مرور PC1 (`Gi0/1`) في الاتجاهين إلى منفذ المجمّع `Gi0/3`:
+
+```text
+SW1(config)# monitor session 1 source interface GigabitEthernet0/1 both
+SW1(config)# monitor session 1 destination interface GigabitEthernet0/3
+SW1# show monitor session 1
+Session 1
+---------
+Type                     : Local Session
+Source Ports             :
+    Both                 : Gi0/1
+Destination Ports        : Gi0/3
+    Encapsulation        : Native
+          Ingress        : Disabled
+```
+
+(مخرجات تمثيلية.) `Encapsulation: Native` تعني أن النسخ تخرج دون وسوم، و`Ingress: Disabled` تعني أن المنفذ لا يقبل مرور الأداة.
+
+**RSPAN بين ASW1 وDSW1:** نسخ مرور شبكة الصوت VLAN 20 من ASW1 إلى أداة على DSW1:
+
+```text
+ASW1(config)# vlan 900
+ASW1(config-vlan)# name RSPAN
+ASW1(config-vlan)# remote-span
+ASW1(config)# monitor session 2 source vlan 20 rx
+ASW1(config)# monitor session 2 destination remote vlan 900
+
+DSW1(config)# vlan 900
+DSW1(config-vlan)# name RSPAN
+DSW1(config-vlan)# remote-span
+DSW1(config)# monitor session 2 source remote vlan 900
+DSW1(config)# monitor session 2 destination interface GigabitEthernet1/0/24
+```
+
+ويجب إضافة 900 إلى قائمة الشبكات المسموح بها على الـ Trunk بينهما: `switchport trunk allowed vlan add 900`.
+
+**ERSPAN على R1:** نسخ مرور الرابط الأساسي `Gi1` إلى المجمّع `10.0.99.50` (الموجود خلف `Gi3.99`):
+
+```text
+R1(config)# monitor session 3 type erspan-source
+R1(config-mon-erspan-src)# description ISP1-WAN-to-collector
+R1(config-mon-erspan-src)# source interface GigabitEthernet1 both
+R1(config-mon-erspan-src)# no shutdown
+R1(config-mon-erspan-src)# destination
+R1(config-mon-erspan-src-dst)# erspan-id 10
+R1(config-mon-erspan-src-dst)# ip address 10.0.99.50
+R1(config-mon-erspan-src-dst)# origin ip address 10.0.0.1
+```
+
+لاحظ أن جلسات ERSPAN تُنشأ **معطلة**، فيلزم `no shutdown`. وعلى المجمّع يُلتقط المرور بمرشح `proto gre` فيظهر في Wireshark كإطارات ERSPAN تحمل الإطار الأصلي. واخترنا `Gi1` لا `Gi3`، لأن النسخ تخرج عبر `Gi3` فلو كان مصدراً لنُسخت النسخ نفسها.
+
+```text
+R1# show monitor session 3
+Session 3
+---------
+Type                   : ERSPAN Source Session
+Status                 : Admin Enabled
+Source Ports           :
+    Both               : Gi1
+Destination IP Address : 10.0.99.50
+Origin IP Address      : 10.0.0.1
+ERSPAN ID              : 10
+```
+
+#### الأخطاء الشائعة
+
+- **توقع اتصال شبكي عادي على منفذ الوجهة** (مثلاً حاسوب المحلل يحاول تصفح الإنترنت منه).
+- **مصادر كثيرة بالاتجاهين على منفذ وجهة بسعة واحدة**، فتُسقط النسخ ويُظن أن الحزم مفقودة في الشبكة.
+- **نسيان `remote-span`** على الـ VLAN في أحد السويتشين، أو عدم السماح بها على Trunk وسيط.
+- **نسيان `no shutdown`** في جلسة ERSPAN.
+- **مصدر ERSPAN على الواجهة التي تخرج منها النسخ.**
+- **MTU غير كافٍ على مسار ERSPAN**، فتتجزأ النسخ أو تُسقط.
+- **ترك جلسات SPAN قديمة بعد انتهاء التحليل**، فتستهلك موارد وقد تكشف بيانات حساسة.
+
+#### استكشاف الأعطال
+
+1. `show monitor session <n>` (و`detail`): المصادر والاتجاه والوجهة والحالة.
+2. `show interfaces <dest> status`: منفذ الوجهة يظهر عادة بحالة `monitoring` أو ما يماثلها.
+3. لـ RSPAN: `show vlan remote-span` على كل سويتش، و`show interfaces trunk` للتأكد من مرور VLAN على كل Trunk.
+4. لـ ERSPAN: `ping 10.0.99.50 source Loopback0` للتأكد من الوصول من عنوان المصدر، وفحص ACL على GRE (بروتوكول IP 47) في الطريق.
+5. قارن عدادات مصدر الجلسة بعدد الحزم الملتقطة؛ فرق كبير يعني إسقاطاً بسبب السعة.
+6. على الأداة: هل بطاقة الشبكة في الوضع المختلط (Promiscuous)؟ وهل مرشح الالتقاط صحيح؟
+
+#### نقاط مهمة للامتحان
+
+- SPAN محلي على السويتش نفسه، وRSPAN عبر VLAN خاصة `remote-span` على Trunks، وERSPAN عبر GRE فوق شبكة موجهة.
+- المصدر منافذ أو VLANs بالاتجاه `rx` أو `tx` أو `both` (الافتراضي both)، والوجهة منفذ يفقد وظيفته العادية.
+- RSPAN: على المصدر `destination remote vlan`، وعلى الوجهة `source remote vlan`.
+- ERSPAN: `monitor session <n> type erspan-source` مع `erspan-id` و`ip address` و`origin ip address`، ويحتاج `no shutdown`.
+- النسخ أقل أولوية من التمرير؛ زيادة المصادر على سعة الوجهة تسقط النسخ لا المرور الأصلي.
+
+#### أسئلة مراجعة
+
+1. المحلل في مركز بيانات تفصله عن الفرع شبكة WAN موجهة. أي نوع تستخدم؟
+   <details><summary>الإجابة</summary>ERSPAN، لأنه يغلّف النسخ في GRE فتعبر الشبكة الموجهة؛ SPAN وRSPAN يحتاجان إلى السويتش نفسه أو نطاق الطبقة الثانية نفسه.</details>
+2. جلسة RSPAN مضبوطة على السويتشين، لكن الأداة لا تستقبل شيئاً. ما أول ما تفحصه؟
+   <details><summary>الإجابة</summary>أن RSPAN VLAN معرّفة بـ `remote-span` على السويتشين وكل سويتش وسيط، وأنها مسموحة وفعالة على كل Trunk في الطريق.</details>
+3. نسخت أربعة منافذ 1 Gbps بالاتجاهين إلى منفذ وجهة 1 Gbps. ما الخطر؟
+   <details><summary>الإجابة</summary>قد يصل مجموع النسخ إلى 8 Gbps، فيُسقط السويتش النسخ الزائدة؛ فتبدو الالتقاطات ناقصة رغم سلامة المرور الأصلي.</details>
+4. لماذا لا يجوز جعل الواجهة التي يخرج منها مرور ERSPAN مصدراً للجلسة نفسها؟
+   <details><summary>الإجابة</summary>لأن حزم ERSPAN الخارجة ستُنسخ بدورها وتُغلف وتُرسل مجدداً، فتتكون حلقة تضخم المرور.</details>
+5. ما وظيفة `erspan-id`؟
+   <details><summary>الإجابة</summary>تمييز الجلسة في ترويسة ERSPAN، فيستطيع المستقبل أو جلسة `erspan-destination` فصل التدفقات المنسوخة من عدة مصادر.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم (المهمة 6).
+- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`، ولا لاب RSPAN مستقل؛ راجع إعداده هنا وفي الوحدة.
+- [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
+- ذو صلة: [الـ Trunk والقائمة المسموح بها](03-infrastructure.md#topic-3.1.a) لنقل RSPAN VLAN، و[Flexible NetFlow](#topic-4.2).
