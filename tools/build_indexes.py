@@ -24,6 +24,7 @@ TRACK_TITLES = {
     "veeam": "Veeam Backup & Replication",
     "kaspersky": "Kaspersky Security Center",
     "firewalls": "Firewalls (FortiGate, Sophos)",
+    "security": "Security (CCST Cybersecurity, Security+, CCNA Cybersecurity, CCNP Security SCOR)",
     "platforms": "Lab Platforms (GNS3, CML)",
     "project": "Enterprise Projects",
     "automation": "Network Automation",

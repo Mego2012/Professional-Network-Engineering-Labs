@@ -783,3 +783,277 @@ SW1(config-if)# private-vlan mapping 101,102
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) و[لاب ENCOR 01-01: MST وEtherChannel وحمايات STP](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) — المستوى المتوسط.
 - [لاب CCNA 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - أقسام مرتبطة: [VTP في الجزء الإضافي لكتاب CCNA](../ccna-200-301-v1.1/L1-legacy-switching.md#legacy-vtp) و[3.1.a الـ Trunk في هذا الكتاب](03-infrastructure.md#topic-3.1.a) و[5.2.a قوائم ACL](05-security.md#topic-5.2.a).
+
+<a id="legacy-ipsg-storm-control"></a>
+### L1.7 — حارس مصدر IP والتحكم بالعواصف (IP Source Guard and storm control)
+
+#### الشرح
+
+> **من المنهج السابق:** كانت IP Source Guard وStorm control ضمن «ميزات أمان السويتش» في امتحان CCNP SWITCH 300-115. أما DHCP snooping وDAI وPort security فما زالت في منهج CCNA 200-301 (القسم 5.7)، وأما نظيرات IPv6 (مثل IPv6 Source Guard) فتجدها وصفياً في ENARSI. لا يذكر ENCOR v1.2 أياً منهما.
+
+**أولاً: IP Source Guard (IPSG).** هدفه منع **انتحال عنوان IP (IP spoofing)** على منافذ الوصول: جهاز حصل من DHCP على `10.20.0.15` لا يُسمح له بإرسال حزم بعنوان مصدر `10.20.0.99`. كيف يعرف السويتش العنوان الشرعي؟ من **جدول ربط DHCP snooping (DHCP snooping binding table)** الذي يسجل لكل عميل: عنوان MAC، وعنوان IP المؤجَّر، وVLAN، والمنفذ، ومدة الإيجار. لذلك **IPSG يعتمد على DHCP snooping**، ولا يعمل بدونه إلا بمداخل ربط ثابتة.
+
+عند تفعيل IPSG على منفذ:
+
+1. يبدأ المنفذ بمنع كل حركة IP ما عدا DHCP.
+2. حين يحصل العميل على عنوان، يُبرمج السويتش مرشحاً للمنفذ (**PVACL**) يسمح بالعنوان المسجل فقط.
+3. أي حزمة بعنوان مصدر آخر تُسقط.
+
+**وضعان للتصفية:**
+
+- `ip verify source`: تصفية حسب **عنوان IP المصدر** فقط.
+- `ip verify source port-security` (أو `mac-check` حسب المنصة): تصفية حسب **IP وMAC معاً**، وتتطلب تفعيل Port security للتحقق من MAC.
+
+**الأجهزة ذات العناوين الثابتة** (طابعات، خوادم) لا تظهر في جدول snooping، فتحتاج إلى ربط ثابت بالأمر `ip source binding <mac> vlan <id> <ip> interface <if>`.
+
+**العلاقة بـ DAI:** فحص ARP الديناميكي (DAI) يستخدم الجدول نفسه لمنع انتحال ARP، أما IPSG فيمنع انتحال عنوان المصدر في حزم IP. هما متكاملان.
+
+**ثانياً: Storm control.** «العاصفة» هي فيض من حركة البث (Broadcast) أو البث المتعدد (Multicast) أو البث الأحادي المجهول (Unknown unicast) على منفذ، سببه حلقة في الطبقة الثانية، أو بطاقة شبكة معطوبة، أو هجوم. والفيض يُغرق كل المنافذ في VLAN ويُرهق المعالجات. Storm control يقيس الحركة الواردة على المنفذ في فترات قصيرة (ثانية في المنصات الكلاسيكية) ويقارنها بعتبة:
+
+- **العتبة** تُحدد بنسبة مئوية من عرض نطاق المنفذ (`level`)، أو بالبت في الثانية (`level bps`)، أو بالحزم في الثانية (`level pps`).
+- **عتبة صعود وعتبة نزول (Rising/Falling):** إن تجاوزت الحركة عتبة الصعود يبدأ الإجراء، ولا يتوقف حتى تهبط تحت عتبة النزول، فلا يتذبذب المنفذ.
+- **الإجراء الافتراضي:** **إسقاط (Filter)** الحركة الزائدة من النوع المحدد حتى انتهاء العاصفة. ويمكن إضافة `storm-control action shutdown` لوضع المنفذ في حالة err-disabled، أو `storm-control action trap` لإرسال إشعار SNMP.
+
+انتبه: Storm control **ليس بديلاً عن STP**. STP يمنع الحلقة، وStorm control يحد من أثرها إن حدثت.
+
+| الميزة | ما الذي تحمي منه | تعتمد على | الإجراء |
+|---|---|---|---|
+| IP Source Guard | انتحال عنوان IP (وMAC اختيارياً) | جدول DHCP snooping أو ربط ثابت | إسقاط الحزم المخالفة |
+| Storm control | فيض البث والبث المتعدد والمجهول | قياس معدل الحركة الواردة | إسقاط، أو إغلاق المنفذ، أو إشعار |
+| DAI (للمقارنة، في CCNA) | انتحال ARP | جدول DHCP snooping | إسقاط ARP المخالف |
+
+```mermaid
+flowchart LR
+    C["Client on access port"] -->|"DHCP"| SNP["DHCP snooping builds binding table"]
+    SNP --> IPSG["IPSG programs per-port filter"]
+    C -->|"IP packet"| IPSG
+    IPSG -->|"source matches binding"| OK["Forwarded"]
+    IPSG -->|"spoofed source"| DROP["Dropped"]
+    C -->|"broadcast flood"| STORM["Storm control: level exceeded?"]
+    STORM -->|"yes"| ACT["Filter, shutdown or trap"]
+```
+
+#### مثال عملي
+
+```
+SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 20
+SW1(config)# no ip dhcp snooping information option
+SW1(config)# interface GigabitEthernet1/0/48
+SW1(config-if)# description Uplink to distribution
+SW1(config-if)# ip dhcp snooping trust
+!
+SW1(config)# interface range GigabitEthernet1/0/1 - 24
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 20
+SW1(config-if-range)# ip verify source
+SW1(config-if-range)# storm-control broadcast level 5.00 3.00
+SW1(config-if-range)# storm-control multicast level 10.00
+SW1(config-if-range)# storm-control action trap
+!
+SW1(config)# ip source binding 0000.5e00.5350 vlan 20 10.20.0.200 interface GigabitEthernet1/0/10
+```
+
+هنا: البث يُقيَّد عند تجاوز 5% ويتوقف التقييد تحت 3%، والبث المتعدد عند 10%، مع إشعار SNMP. والطابعة على المنفذ 10 لها ربط ثابت.
+
+التحقق (مخرجات تمثيلية):
+
+```
+SW1# show ip verify source
+Interface  Filter-type  Filter-mode  IP-address     Mac-address     Vlan
+---------  -----------  -----------  -------------  --------------  ----
+Gi1/0/5    ip           active       10.20.0.15                     20
+Gi1/0/10   ip           active       10.20.0.200                    20
+
+SW1# show storm-control GigabitEthernet1/0/5 broadcast
+Interface  Filter State   Upper        Lower        Current
+---------  -------------  -----------  -----------  ----------
+Gi1/0/5    Forwarding        5.00%        3.00%        0.12%
+```
+
+#### الأخطاء الشائعة
+
+- **تفعيل IPSG قبل DHCP snooping أو قبل جعل منفذ الصعود موثوقاً**، فلا يحصل أحد على عنوان ويُمنع الجميع.
+- **نسيان الأجهزة ذات العناوين الثابتة** فتنقطع فور التفعيل.
+- **ضبط عتبة Storm control منخفضة جداً** على منافذ تحمل بثاً متعدداً مشروعاً (فيديو، أو بروتوكولات اكتشاف)، فتُسقط حركة سليمة.
+- **اختيار `action shutdown` على منفذ صعود** فتسقط كتلة كاملة بسبب عاصفة مؤقتة.
+- **الظن أن Storm control يمنع الحلقات**؛ هو يخفف أثرها فقط.
+
+#### استكشاف الأعطال
+
+1. عميل بلا اتصال بعد تفعيل IPSG: `show ip dhcp snooping binding` هل له مدخل؟ ثم `show ip verify source interface <if>`.
+2. DHCP لا يعمل: تأكد أن منفذ الصعود `trust`، وراجع إعداد خيار 82 مع الخادم أو المرحّل.
+3. منفذ في حالة err-disabled: `show interfaces status err-disabled` لمعرفة السبب (`storm-control` مثلاً)، ثم عالج السبب قبل الإعادة.
+4. شكاوى من تقطع فيديو بث متعدد: راجع `show storm-control <if> multicast` والعتبات.
+5. في سجل Syslog ستجد عادة رسالة عند تجاوز العتبة؛ اربطها بوقت الشكوى.
+
+#### نقاط مهمة للامتحان
+
+للمقابلات ولأسئلة أمان الطبقة الثانية:
+
+- IPSG يعتمد على جدول DHCP snooping، أو على `ip source binding` للعناوين الثابتة.
+- `ip verify source` = IP فقط، و`ip verify source port-security` = IP وMAC.
+- Storm control يقيس البث والبث المتعدد والمجهول، والعتبة بالنسبة أو bps أو pps، مع عتبة صعود ونزول.
+- الإجراء الافتراضي لـ Storm control هو الإسقاط، و`shutdown` يجعل المنفذ err-disabled، و`trap` يرسل SNMP.
+- DHCP snooping وDAI وPort security من CCNA، وIPv6 Source Guard وصفياً في ENARSI.
+
+#### أسئلة مراجعة
+
+1. فعّلت IPSG على منافذ المستخدمين ففقد الجميع الاتصال، وجدول snooping فارغ. ما السبب الأرجح؟
+   <details><summary>الإجابة</summary>منفذ الصعود نحو خادم DHCP غير موثوق (`ip dhcp snooping trust`)، فتُسقط ردود DHCP ولا تُبنى أي مداخل، فيمنع IPSG كل حركة IP.</details>
+2. طابعة بعنوان ثابت انقطعت بعد تفعيل IPSG. ما الحل؟
+   <details><summary>الإجابة</summary>إضافة ربط ثابت `ip source binding <mac> vlan <id> <ip> interface <if>` لأن الطابعة لم تمر بـ DHCP فلا مدخل لها.</details>
+3. ما الفرق بين `storm-control broadcast level 5.00` و`storm-control broadcast level 5.00 3.00`؟
+   <details><summary>الإجابة</summary>الأول عتبة واحدة للصعود والنزول، والثاني يبدأ التقييد عند تجاوز 5% ولا يرفعه حتى تنخفض الحركة تحت 3%، فيمنع التذبذب.</details>
+4. متى تفضل `ip verify source port-security` على `ip verify source`؟
+   <details><summary>الإجابة</summary>حين تريد منع انتحال MAC أيضاً، فيُتحقق من زوج IP وMAC معاً، بشرط تفعيل Port security على المنفذ.</details>
+5. هل يغني Storm control عن STP؟
+   <details><summary>الإجابة</summary>لا. STP يمنع تكوّن الحلقة أصلاً، وStorm control يحد من فيض الحركة إن حدث لأي سبب. يُستخدمان معاً.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب CCNA 03-02: معايير منافذ الوصول وStorm control وإدارة جدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
+- [لاب CCNA 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
+- [لاب CCNA 03-03: حالة err-disabled وتذبذب MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
+- أقسام مرتبطة: [CCNA 5.7 DHCP snooping وDAI وPort security](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[ENARSI 3.4 أمان الحافة الأولى في IPv6](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.4) و[3.1.c حمايات STP في هذا الكتاب](03-infrastructure.md#topic-3.1.c).
+
+<a id="legacy-ipv6-transition"></a>
+### L1.8 — آليات الانتقال إلى IPv6: الأنفاق و6to4 وISATAP وNAT64 (IPv6 transition mechanisms: tunnels, 6to4, ISATAP, NAT64)
+
+#### الشرح
+
+> **من المنهج السابق:** كانت آليات انتقال IPv6 (التشغيل المزدوج، والأنفاق اليدوية، و6to4، وISATAP، وNAT64) من موضوعات امتحان CCNP ROUTE 300-101. لا تظهر في ENCOR v1.2 ولا في ENARSI v1.1، اللذين يتعاملان مع IPv6 من خلال OSPFv3 وBGP وأمان الحافة الأولى.
+
+**المشكلة الجوهرية.** IPv6 **غير متوافق مباشرة** مع IPv4: جهاز يعرف IPv4 فقط لا يستطيع التحدث مع جهاز يعرف IPv6 فقط، والراوتر الذي لا يفهم IPv6 لا يمرر حزمه. ولا يمكن تحويل الإنترنت كلها في يوم واحد. فظهرت ثلاث عائلات من الحلول:
+
+**1) التشغيل المزدوج (Dual stack).** كل جهاز وكل واجهة تحمل IPv4 وIPv6 معاً، وتختار التطبيقات البروتوكول حسب DNS وتفضيلات النظام. هو الأسلوب المفضل لأنه الأبسط والأوضح، وعيبه أنه يضاعف عمل الإدارة والأمان (قائمتا ACL، وجدولا توجيه)، ولا يحل مشكلة نقص عناوين IPv4.
+
+**2) الأنفاق (Tunneling).** جزر IPv6 تتصل عبر بحر IPv4 بتغليف حزمة IPv6 داخل حزمة IPv4. رقم البروتوكول في ترويسة IPv4 هو **41** (IPv6 مغلَّف)، أو 47 إن استُخدم GRE.
+
+- **النفق اليدوي (Manual / 6in4):** نقطة إلى نقطة، تُحدد فيه عناوين IPv4 للطرفين صراحة. `tunnel mode ipv6ip`.
+- **GRE:** `tunnel mode gre ip`، يحمل IPv6 وغيره، ويسمح بالبث المتعدد فيصلح لبروتوكولات التوجيه، مقابل ترويسة أكبر.
+- **6to4:** نفق **آلي** متعدد النقاط. كل موقع له عنوان IPv4 عام يحصل تلقائياً على بادئة IPv6 بطول **/48** هي `2002:` متبوعة بعنوان IPv4 بالسادس عشري، أي داخل **`2002::/16`**. والراوتر يستخرج عنوان IPv4 للطرف الآخر من عنوان IPv6 الوجهة نفسه، فلا حاجة لإعداد كل نفق. للوصول إلى الإنترنت الأصلية في IPv6 كان يُستخدم مرحّل (Relay) بعنوان Anycast من `192.88.99.0/24`، وقد أُهمل هذا الأسلوب بـ **RFC 7526** عام 2015 لمشكلات الموثوقية، فصار 6to4 تاريخياً.
+- **ISATAP:** نفق آلي **داخل الموقع (Intra-site)** يتيح لأجهزة ثنائية المكدس في شبكة IPv4 داخلية الوصول إلى راوتر IPv6. معرّف الواجهة فيه مبني على عنوان IPv4: **`0000:5EFE:` ثم عنوان IPv4** (أو `0200:5EFE:` إن كان العنوان عاماً فريداً). يعامل شبكة IPv4 كلها كرابط واحد متعدد الوصول دون بث (NBMA).
+
+**3) الترجمة (Translation).** حين يكون أحد الطرفين IPv6 فقط والآخر IPv4 فقط، لا تكفي الأنفاق.
+
+- **NAT-PT** (المحاولة الأولى، RFC 2766) **أُلغي** وصُنّف تاريخياً بـ **RFC 4966** لمشكلاته.
+- **NAT64** هو البديل الحديث: يترجم ترويسات IPv6 إلى IPv4 وبالعكس. يُمثَّل عالم IPv4 داخل IPv6 ببادئة، أشهرها البادئة المعروفة **`64:ff9b::/96`** (RFC 6052)، فيصبح `203.0.113.10` مثلاً `64:ff9b::cb00:710a`. وله نمطان: **بلا حالة (Stateless)** يربط عنواناً بعنوان، و**بحالة (Stateful)** يشبه PAT ويتيح لآلاف عملاء IPv6 مشاركة عناوين IPv4 قليلة.
+- **DNS64** يرافق NAT64: إن سأل عميل IPv6 فقط عن اسم ليس له سجل AAAA، يصنع DNS64 سجل AAAA بدمج البادئة مع عنوان IPv4 من سجل A، فيرسل العميل إلى المترجم دون أن يعلم.
+
+| الآلية | النوع | متى تستخدم | الحالة اليوم |
+|---|---|---|---|
+| Dual stack | تشغيل مزدوج | الخيار الأول في الشبكات الداخلية | المفضل |
+| 6in4 / GRE يدوي | نفق نقطة إلى نقطة | ربط جزيرتين عبر IPv4 | مستخدم |
+| 6to4 | نفق آلي `2002::/16` | ربط مواقع لها IPv4 عام | مهمل (RFC 7526) |
+| ISATAP | نفق آلي داخل الموقع | أجهزة داخلية إلى راوتر IPv6 | نادر |
+| NAT-PT | ترجمة | — | ملغى (RFC 4966) |
+| NAT64 + DNS64 | ترجمة | عملاء IPv6 فقط إلى خوادم IPv4 | مستخدم، خاصة في شبكات الجوال |
+
+```mermaid
+flowchart LR
+    subgraph S1["IPv6 island A"]
+        H1["IPv6 host"]
+    end
+    subgraph S2["IPv6 island B"]
+        H2["IPv6 host"]
+    end
+    H1 --> R1["R1: dual stack"]
+    R1 -- "IPv6 inside IPv4, protocol 41" --> R2["R2: dual stack"]
+    R2 --> H2
+    H6["IPv6-only client"] --> N64["NAT64 + DNS64"]
+    N64 -- "translated to IPv4" --> V4["IPv4-only server"]
+```
+
+#### مثال عملي
+
+**حساب بادئة 6to4:** موقع عنوانه العام `192.0.2.1`. بالسادس عشري: `c000:0201`، فالبادئة `2002:c000:201::/48`، والموقع يقسمها إلى شبكات /64.
+
+**نفق يدوي بين موقعين (مثال حديث مفضل على 6to4):**
+
+```
+R1(config)# ipv6 unicast-routing
+R1(config)# interface Tunnel0
+R1(config-if)# ipv6 address 2001:db8:ffff::1/64
+R1(config-if)# tunnel source GigabitEthernet0/0
+R1(config-if)# tunnel destination 198.51.100.2
+R1(config-if)# tunnel mode ipv6ip
+R1(config-if)# exit
+R1(config)# ipv6 route 2001:db8:20::/48 2001:db8:ffff::2
+```
+
+**6to4 (للفهم التاريخي، تمثيلي):**
+
+```
+R1(config)# interface Tunnel1
+R1(config-if)# ipv6 address 2002:c000:201::1/64
+R1(config-if)# tunnel source GigabitEthernet0/0
+R1(config-if)# tunnel mode ipv6ip 6to4
+R1(config-if)# exit
+R1(config)# ipv6 route 2002::/16 Tunnel1
+```
+
+لاحظ أن نفق 6to4 بلا `tunnel destination`: الوجهة تُستخرج من عنوان IPv6.
+
+**ISATAP:** راوتر عنوانه الداخلي `198.51.100.10` وبادئة ISATAP `2001:db8:10::/64`. معرّف الواجهة `::5efe:c633:640a`، فعنوانه `2001:db8:10::5efe:c633:640a`. الإعداد التمثيلي:
+
+```
+R1(config)# interface Tunnel2
+R1(config-if)# ipv6 address 2001:db8:10::/64 eui-64
+R1(config-if)# no ipv6 nd ra suppress
+R1(config-if)# tunnel source GigabitEthernet0/1
+R1(config-if)# tunnel mode ipv6ip isatap
+```
+
+(في بعض الإصدارات يكون إرسال إعلانات الراوتر على واجهات الأنفاق معطلاً افتراضياً، فيجب السماح به ليعرف العملاء البادئة.)
+
+**NAT64:** عميل IPv6 فقط يطلب `app.example.com` الذي له سجل A فقط `203.0.113.10`. يعيد DNS64 السجل `64:ff9b::cb00:710a`، فيرسل العميل إليه، ويترجم NAT64 الحزمة إلى IPv4 من عنوان المترجم العام. على IOS XE يُضبط NAT64 بأوامر مثل `nat64 enable` على الواجهات و`nat64 prefix stateful` و`nat64 v4 pool`، وتختلف التفاصيل حسب المنصة والإصدار.
+
+#### الأخطاء الشائعة
+
+- **نسيان `ipv6 unicast-routing`** فلا يمرر الراوتر IPv6 أصلاً.
+- **جدار ناري يحجب البروتوكول 41** فيفشل النفق رغم سلامة IPv4.
+- **استخدام 6to4 في تصميم جديد** رغم إهماله.
+- **حساب خاطئ لبادئة 6to4** (نسيان أن كل بايت من IPv4 خانتان سداسيتان).
+- **غياب DNS64 مع NAT64**: العميل لا يعرف كيف يصل إلى الخوادم التي لا تملك AAAA.
+- **الظن أن الأنفاق تحل الاتصال بين IPv6 فقط وIPv4 فقط**: هذا عمل الترجمة لا الأنفاق.
+
+#### استكشاف الأعطال
+
+1. `show interfaces tunnel <n>` هل النفق up/up؟ في النفق اليدوي يحتاج المصدر واجهة سليمة ومساراً إلى الوجهة.
+2. `ping` بعنوان IPv4 للطرف الآخر من عنوان مصدر النفق، ثم `ping` بعنوان IPv6 عبر النفق.
+3. حجم الحزمة: التغليف يضيف 20 بايت، فقد تظهر مشكلات MTU مع الحزم الكبيرة؛ اختبر بأحجام مختلفة.
+4. في 6to4 تحقق من أن البادئة تطابق عنوان IPv4 الفعلي.
+5. في NAT64: افحص جداول الترجمة (`show nat64 translations` حسب المنصة) وردود DNS64.
+
+#### نقاط مهمة للامتحان
+
+للمقابلات ولفهم تصميم IPv6:
+
+- ثلاث عائلات: التشغيل المزدوج، والأنفاق، والترجمة؛ والمزدوج هو المفضل.
+- IPv6 داخل IPv4 = البروتوكول 41، وGRE = البروتوكول 47.
+- 6to4 داخل `2002::/16` وكل موقع /48 مشتقة من IPv4 العام، وقد أُهمل بـ RFC 7526.
+- ISATAP معرّف واجهته `0000:5EFE:` + عنوان IPv4، ويعمل داخل الموقع.
+- NAT64 + DNS64 بديل NAT-PT الملغى، والبادئة المعروفة `64:ff9b::/96`.
+
+#### أسئلة مراجعة
+
+1. ما بادئة 6to4 لموقع عنوانه العام `203.0.113.10`؟
+   <details><summary>الإجابة</summary>`203.0.113.10` بالسادس عشري `cb00:710a`، فالبادئة `2002:cb00:710a::/48`.</details>
+2. لماذا لا تكفي الأنفاق لربط هاتف IPv6 فقط بخادم IPv4 فقط؟
+   <details><summary>الإجابة</summary>لأن النفق ينقل IPv6 بين جهازين يفهمانه عبر شبكة IPv4، لكن الخادم لا يفهم IPv6 أصلاً. المطلوب ترجمة الترويسات، أي NAT64 مع DNS64.</details>
+3. نفق يدوي بين موقعين حالته down، والجدار الناري بينهما يسمح بـ TCP وUDP فقط. ما المشكلة؟
+   <details><summary>الإجابة</summary>نفق `ipv6ip` يستخدم البروتوكول 41 الذي ليس TCP ولا UDP، فيجب السماح به صراحة. (حالة الواجهة قد تبقى up لأن النفق اليدوي لا يملك آلية keepalive افتراضياً، لكن الحركة لن تمر.)</details>
+4. ما وظيفة DNS64؟
+   <details><summary>الإجابة</summary>يصنع سجل AAAA اصطناعياً لاسم لا يملك إلا سجل A، بدمج بادئة NAT64 مع عنوان IPv4، فيرسل العميل حزمه إلى المترجم.</details>
+5. ما الفرق بين 6to4 وISATAP من حيث النطاق؟
+   <details><summary>الإجابة</summary>6to4 يربط مواقع مختلفة عبر IPv4 العام ويشتق بادئة /48 من عنوان الموقع، أما ISATAP فيعمل داخل الموقع الواحد ويشتق معرّف الواجهة من عنوان IPv4 للجهاز.</details>
+6. لماذا يُعد التشغيل المزدوج الخيار الأول في الشبكات الداخلية؟
+   <details><summary>الإجابة</summary>لأنه لا يضيف تغليفاً ولا ترجمة، فيبقى المسار مباشراً والأداء طبيعياً والتشخيص بسيطاً، وتنتقل التطبيقات إلى IPv6 تدريجياً.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب CCNA 04-01: العناونة بالتشغيل المزدوج](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md) — المستوى الأساسي.
+- [لاب CCNA 04-03: استكشاف أعطال التشغيل المزدوج](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) — المستوى المتقدم.
+- لا يوجد في المستودع لاب لأنفاق 6to4 وISATAP أو NAT64.
+- أقسام مرتبطة: [CCNA 1.8 عناوين IPv6](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.8) و[2.2.b أنفاق GRE وIPsec في هذا الكتاب](02-virtualization.md#topic-2.2.b) و[3.3.b NAT وPAT](03-infrastructure.md#topic-3.3.b).

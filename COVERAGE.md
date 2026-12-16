@@ -11,10 +11,14 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 0 | 0 | 33 | 62 | 0 | **0.0%** | 0 of 62 labs emulator-tested |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 99 | 1968 | **100.0%** | 0 of 99 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 45 | 41 | 0 | 0 | 2 | 92 | 0 | **0.0%** | 0 of 92 labs emulator-tested |
+| [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
+| [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
+| [Fortinet NSE 7 Secure Networking](#fortinet-nse7-secure-networking-76) | Fortinet NSE 7 - Secure Networking 7.6 Architect | 7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6) | current | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | **0.0%** | - |
 | [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 0 | 0 | 0 | 0 | 6 | 0 | **0.0%** | 0 of 6 labs emulator-tested |
+| [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
 | [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 12 | 0 | 0 | 0 | 4 | 6 | 0 | **0.0%** | 0 of 6 labs emulator-tested |
 
@@ -675,6 +679,258 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **5.5** Use configuration management mechanisms such as Ansible to execute commands | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
 | **5.6** Interpret syslog message content, severity levels, and facilities | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 
+<a id="ccnacbr-200-201-v12"></a>
+
+## CCNA Cybersecurity (formerly CyberOps Associate) — 200-201 CCNACBR (1.2)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf) (retrieved 2026-12-16) · Registry: [certifications/ccnacbr-200-201-v1.2.yaml](certifications/ccnacbr-200-201-v1.2.yaml)
+
+> Cisco renamed CyberOps Associate (200-201 CBROPS) to CCNA Cybersecurity (200-201 CCNACBR); the exam number stays 200-201. The official document lists the sub-items of objective 3.6 as 3.7.a, 3.7.b and 3.7.c (there is no objective 3.7); the ids are kept exactly as published. Cisco does not publish the question count or passing score.
+
+
+### 1.0 Security Concepts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Describe the CIA triad | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Network, endpoint, and application security systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Agentless and agent-based protections | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Legacy antivirus and antimalware | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** SIEM, SOAR, and log management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.e (1.2)** Container and virtual environments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.f (1.2)** Cloud security deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Threat intelligence (TI) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Threat hunting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Malware analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Threat actor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Run book automation (RBA) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.f (1.3)** Reverse engineering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.g (1.3)** Sliding window anomaly detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.h (1.3)** Threat modeling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.i (1.3)** DevSecOps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Risk (risk scoring/risk weighting, risk reduction, risk assessment) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** Threat | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Vulnerability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Exploit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Describe the principles of the defense-in-depth strategy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.a (1.6)** Discretionary access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.b (1.6)** Mandatory access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.c (1.6)** Nondiscretionary access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.d (1.6)** Authentication, authorization, accounting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.e (1.6)** Rule-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.f (1.6)** Time-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.g (1.6)** Role-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.h (1.6)** Attribute-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.a (1.7)** Attack vector | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.b (1.7)** Attack complexity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.c (1.7)** Privileges required | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.d (1.7)** User interaction | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.e (1.7)** Scope | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.f (1.7)** Temporal metrics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.g (1.7)** Environmental metrics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8** Identify the challenges of data visibility (network, host, and cloud) in detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.9** Identify potential data loss from traffic profiles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.10** Interpret the 5-tuple approach to isolate a compromised host in a grouped set of logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.11** Compare rule-based detection vs. behavioral and statistical detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Security Monitoring
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Compare attack surface and vulnerability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** TCP dump | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** NetFlow | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Next-gen firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Traditional stateful firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Application visibility and control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.f (2.2)** Web content filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.g (2.2)** Email content filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Access control list | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** NAT/PAT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Tunneling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** TOR | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** P2P | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.g (2.3)** Encapsulation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.h (2.3)** Load balancing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Full packet capture | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Session data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Transaction data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Statistical data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.e (2.4)** Metadata | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.f (2.4)** Alert data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Describe network attacks, such as protocol-based, denial of service, distributed denial of service, and man-in-the-middle | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Describe web application attacks, such as SQL injection, command injections, and cross-site scripting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Describe social engineering attacks (manual and generative AI) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.8** Describe endpoint-based attacks, such as buffer overflows, command and control (C2), malware, and ransomware | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.9** Describe evasion and obfuscation techniques, such as tunneling, encryption, and proxies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.10** Describe the impact of certificates on security (includes PKI, public/private crossing the network, asymmetric/symmetric) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11.a (2.11)** Cipher-suite | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11.b (2.11)** X.509 certificates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11.c (2.11)** Key exchange | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11.d (2.11)** Protocol version | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11.e (2.11)** PKCS | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Host-Based Analysis
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Host-based intrusion detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Antimalware and antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Host-based firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Identify components of an operating system (such as Windows and Linux) in a given scenario | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Assets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Threat actor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Indicators of compromise | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Indicators of attack | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.e (3.3)** Chain of custody | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** Best evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** Corroborative evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** Indirect evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Interpret operating system, SIEM, SOAR platform, application, or command line logs to identify an event | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7.a (3.6)** Hashes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7.b (3.6)** URLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7.c (3.6)** Systems, events, and networking | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Network Intrusion Analysis
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** IDS/IPS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Network application control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Proxy logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.f (4.1)** Transaction data (NetFlow) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** False positive | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** False negative | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** True positive | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** True negative | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Benign | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Compare deep packet inspection with packet filtering and stateful firewall operation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Compare inline traffic interrogation and taps or traffic monitoring | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow) in the analysis of network traffic | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Extract files from a TCP stream when given a PCAP file and Wireshark | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.a (4.7)** Source address | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.b (4.7)** Destination address | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.c (4.7)** Source port | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.d (4.7)** Destination port | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.e (4.7)** Protocols | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.f (4.7)** Payloads | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.a (4.8)** Ethernet frame | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.b (4.8)** IPv4 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.c (4.8)** IPv6 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.d (4.8)** TCP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.e (4.8)** UDP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.f (4.8)** ICMP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.g (4.8)** DNS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.h (4.8)** SMTP/POP3/IMAP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.i (4.8)** HTTP/HTTPS/HTTP2 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.j (4.8)** ARP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.a (4.9)** IP address (source / destination) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.b (4.9)** Client and server port identity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.c (4.9)** Process (file or registry) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.d (4.9)** System (API calls) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.e (4.9)** Hashes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9.f (4.9)** URI / URL | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.10** Interpret basic regular expressions | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Security Policies and Procedures
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Asset management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Configuration management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Mobile device management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Patch management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.e (5.1)** Vulnerability management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Describe the elements in an incident response plan as stated in NIST.SP800-61 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Apply the incident handling process such as NIST.SP800-61 to an event | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.a (5.4)** Preparation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.b (5.4)** Detection and analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.c (5.4)** Containment, eradication, and recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.d (5.4)** Post-incident analysis (lessons learned) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.a (5.5)** Preparation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.b (5.5)** Detection and analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.c (5.5)** Containment, eradication, and recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.d (5.5)** Post-incident analysis (lessons learned) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.a (5.6)** Evidence collection order | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.b (5.6)** Data integrity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.c (5.6)** Data preservation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.d (5.6)** Volatile data collection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.a (5.7)** Total throughput | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.b (5.7)** Session duration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.c (5.7)** Ports used | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.d (5.7)** Critical asset address space | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8.a (5.8)** Listening ports | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8.b (5.8)** Logged in users/service accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8.c (5.8)** Running processes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8.d (5.8)** Running tasks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8.e (5.8)** Applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9.a (5.9)** PII | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9.b (5.9)** PSI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9.c (5.9)** PHI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9.d (5.9)** Intellectual property | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.10** Classify intrusion events into categories as defined by security models, such as Cyber Kill Chain Model and Diamond Model of Intrusion | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.11** Describe the relationship of SOC metrics to scope analysis (time to detect, time to contain, time to respond, time to control) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="ccst-cybersecurity-100-160"></a>
+
+## Cisco Certified Support Technician (CCST) Cybersecurity — 100-160 CCST Cybersecurity (current (version not stated))
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/CCST+Cybersecurity+Objecitve+Domain_Cisco_Final_wCiscoLogo.pdf](https://learningcontent.cisco.com/documents/CCST+Cybersecurity+Objecitve+Domain_Cisco_Final_wCiscoLogo.pdf) (retrieved 2026-12-16) · Registry: [certifications/ccst-cybersecurity-100-160.yaml](certifications/ccst-cybersecurity-100-160.yaml)
+
+> Cisco publishes no domain weights, version number, question count or passing score for 100-160 in the retrieved documents; no weight is recorded.
+
+
+### 1.0 Essential Security Principles
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Define essential security principles: Vulnerabilities, threats, exploits, and risks; attack vectors; hardening; defense-in-depth; confidentiality, integrity, and availability (CIA); types of attackers; reasons for attacks; code of ethics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Explain common threats and vulnerabilities: Malware, ransomware, denial of service, botnets, social engineering attacks (tailgating, spear phishing, phishing, vishing, smishing, etc.), physical attacks, man in the middle, IoT vulnerabilities, insider threats, Advanced Persistent Threat (APT) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Explain access management principles: Authentication, authorization, and accounting (AAA); RADIUS; multifactor authentication (MFA); password policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Explain encryption methods and applications: Types of encryption, hashing, certificates, public key infrastructure (PKI); strong vs. weak encryption algorithms; states of data and appropriate encryption (data in transit, data at rest, data in use); protocols that use encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Basic Network Security Concepts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Describe TCP/IP protocol vulnerabilities: TCP, UDP, HTTP, ARP, ICMP, DHCP, DNS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Explain how network addresses impact network security: IPv4 and IPv6 addresses, MAC addresses, network segmentation, CIDR notation, NAT, public vs. private networks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Describe network infrastructure and technologies: Network security architecture, DMZ, virtualization, cloud, honeypot, proxy server, IDS, IPS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Set up a secure wireless SoHo network: MAC address filtering, encryption standards and protocols, SSID | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Implement secure access technologies: ACL, firewall, VPN, NAC | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Endpoint Security Concepts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Describe operating system security concepts: Windows, macOS, and Linux; security features, including Windows Defender and host-based firewalls; CLI and PowerShell; file and directory permissions; privilege escalation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Demonstrate familiarity with appropriate endpoint tools that gather security assessment information: netstat, nslookup, tcpdump | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Verify that endpoint systems meet security policies and standards: Hardware inventory (asset management), software inventory, program deployment, data backups, regulatory compliance (PCI DSS, HIPAA, GDPR), BYOD (device management, data encryption, app distribution, configuration management) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Implement software and hardware updates: Windows Update, application updates, device drivers, firmware, patching | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Interpret system logs: Event Viewer, audit logs, system and application logs, syslog, identification of anomalies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Demonstrate familiarity with malware removal: Scanning systems, reviewing scan logs, malware remediation | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Vulnerability Assessment and Risk Management
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Explain vulnerability management: Vulnerability identification, management, and mitigation; active and passive reconnaissance; testing (port scanning, automation) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Use threat intelligence techniques to identify potential network vulnerabilities: Uses and limitations of vulnerability databases; industry-standard tools used to assess vulnerabilities and make recommendations, policies, and reports; Common Vulnerabilities and Exposures (CVEs), cybersecurity reports, cybersecurity news, subscription services, and collective intelligence; ad hoc and automated threat intelligence; the importance of updating documentation and other forms of communication proactively before, during, and after cybersecurity incidents; how to secure, share and update documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Explain risk management: Vulnerability vs. risk, ranking risks, approaches to risk management, risk mitigation strategies, levels of risk (low, medium, high, extremely high), risks associated with specific types of data and data classifications, security assessments of IT systems (information security, change management, computer operations, information assurance) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Explain the importance of disaster recovery and business continuity planning: Natural and human-caused disasters, features of disaster recovery plans (DRP) and business continuity plans (BCP), backup, disaster recovery controls (detective, preventive, and corrective) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Incident Handling
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Monitor security events and know when escalation is required: Role of SIEM and SOAR, monitoring network data to identify security incidents (packet captures, various log file entries, etc.), identifying suspicious events as they occur | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Explain digital forensics and attack attribution processes: Cyber Kill Chain, MITRE ATT&CK Matrix, and Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Explain the impact of compliance frameworks on incident handling: Compliance frameworks (GDPR, HIPAA, PCI-DSS, FERPA, FISMA), reporting and notification requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Describe the elements of cybersecurity incident response: Policy, plan, and procedure elements; incident response lifecycle stages (NIST Special Publication 800-61 sections 2.3, 3.1-3.4) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="enarsi-300-410-v11"></a>
 
 ## CCNP Enterprise — 300-410 ENARSI (1.1)
@@ -854,6 +1110,55 @@ Status: **current** · Source: [https://training.fortinet.com/course/index.php/C
 | **1.10** Security profiles: web filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **1.11** Security profiles: application control | — | 0 | 0 | ❌ needs theory, labs, questions |
 
+<a id="fortinet-nse7-secure-networking-76"></a>
+
+## Fortinet NSE 7 Secure Networking — Fortinet NSE 7 - Secure Networking 7.6 Architect (7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6))
+
+Status: **current** · Source: [https://training.fortinet.com/local/staticpage/view.php?page=secure_networking_architect_exam](https://training.fortinet.com/local/staticpage/view.php?page=secure_networking_architect_exam) (retrieved 2026-12-16) · Registry: [certifications/fortinet-nse7-secure-networking-7.6.yaml](certifications/fortinet-nse7-secure-networking-7.6.yaml)
+
+> Fortinet publishes weights as ranges, which the schema cannot hold as a number, so no weight is recorded: 1.0 System configuration and SD-WAN setup 20–30%; 2.0 Central management 15–25%; 3.0 Security profiles 5–15%; 4.0 Rules and routing 25–35%; 5.0 Advanced IPsec 25–35%. This exam is the next level above NSE 4 on the FortiGate track. It is the only exam listed for the NSE 7 Secure Networking certification; no separate Enterprise Firewall exam is listed. The public 'Enterprise Firewall Administrator' course (FortiGate/FortiManager/FortiAnalyzer 7.6.2) is the related preparation course. The former FCSS Network Security certification URL (https://training.fortinet.com/course/index.php/Certification:FCSS_Network_Security) now opens the general course library.
+
+
+### 1.0 System configuration and SD-WAN setup
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Implement the Fortinet Security Fabric: Fabric Connectors versus external connectors; Automation Stitches; Use cases—SAML single sign-on (SSO) in the Security Fabric, automated quarantine with Security Fabric and indicator of compromise (IoC) detection; Use cases—integrating FortiNAC with dynamic firewall addressing, adding FortiNDR (formerly FortiAI) to the Security Fabric; Use cases—FortiGate automation for configuration backups, running CLI scripts for high CPU scenarios | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Configure different operation modes for a high availability (HA) cluster: FortiGate Clustering Protocol (FGCP); Active-active load balancing; Extension of FGCP—virtual clustering; Virtual MAC addresses; Ethernet types and sync optimization; Use cases—VDOM partitioning (high traffic volume); FortiGate Session Life Support Protocol (FGSP); Sample FGSP standalone sync; Standalone sync—coverage and limits; Use cases—session synchronization encryption using IPsec tunnels, inspection with asymmetric traffic―layer 2, inspection with asymmetric traffic for cloud environments; Effective HA: FGCP, FGSP, VRRP insights | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Implement enterprise networks using VLANs and VDOMs: VLANs on FortiGate; Virtual LAN switch; VDOM types; Use cases—segmentation through VLANs, internet access through inter-VDOM routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Deploy an enterprise SD-WAN setup: SD-WAN fundamentals; SD-WAN basic components; Architecture components; Use case identification; SD-WAN direct internet access (DIA): DIA topologies, DIA best practices and recommended settings; Use cases—basic SD-WAN DIA setup; SD-WAN basic monitoring; SD-WAN traffic distribution and member health; SD-WAN widgets; SD-WAN traffic logs and events | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Central management
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Implement branch configuration deployments: Zero-touch provisioning (ZTP) of SD-WAN branches; ZTP basics; Device deployment with ZTP; Device blueprints and using CSV files to import devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Use SD-WAN Manager and overlay orchestration: FortiManager features for SD-WAN; SD-WAN management on FortiManager; Metadata variable configuration and use; SD-WAN core settings on FortiManager; Planning SD-WAN deployment with FortiManager; Key deployment elements; New SD-WAN deployments with a dedicated FortiManager; Converting a topology for SD-WAN with FortiManager; Templates and template groups; IPsec configuration with FortiManager; Describing IPsec templates available on FortiManager; Using IPsec templates to configure hub-and-spoke IPsec VPNs; Configuring IPsec interfaces as SD-WAN members; SD-WAN overlay template—FortiManager SD-WAN overlay template; Use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Security profiles
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Manage SSL/SSH inspection profiles: Multiple clients connecting to multiple servers versus protecting SSL servers; SSL strategies—certificate inspection versus full inspection; Server certificate server name indication (SNI) check feature; Dealing with false positive events; HTTP and HTTPS code injection; Use cases—certificate errors on FortiGate | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Use a combination of web filtering, application control, intrusion prevention system (IPS), and Internet Service Database (ISDB) to secure the network: Impact on firewall performance; Security profiles—device performance; Use cases: protecting server and client targets, false positive events, HTTP and HTTPS code injection, IPS sensors using CVE patterns | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Rules and routing
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Implement OSPF to route enterprise traffic: OSPF overview, access lists, prefix lists, route maps, protocol redistribution; OSPF over IPsec, OSPF equal-cost multi-path (ECMP); Use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Implement BGP to route enterprise traffic: BGP overview; Access lists, prefix lists, route maps, protocol redistribution; ECMP with BGP routes; Loopback interfaces as BGP sources; The neighbor-group command; Optimizing BGP for rapid convergence: BGP convergence, route reflectors, BFD parameter, the graceful-restart command; Use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Design SD-WAN rules: User-defined SD-WAN rules; SD-WAN rule lookup process; SD-WAN for local-out traffic; Implicit SD-WAN rule; Monitoring SD-WAN rule status; SD-WAN rule strategies; SD-WAN rule traffic matching criteria; Application steering and application learning phases; Internet services as destination criteria; Preferred member election based on strategy; Advantage given to higher priority members | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Configure SD-WAN routing: Key routing principles in SD-WAN; Policy routes; Route lookup process; Member static routes; Static routes for zones; Member probe routes; Session tables; Different protocol states; Common session flags; Session reevaluation and triggers; Routing changes in SNAT sessions; Routing designing for SD-WAN; Routing considerations; Determining which type of routing and routing protocols to use | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Advanced IPsec
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Implement IPsec VPN IKE version 2: Mastering IPsec topology design; Best practices—Dead Peer Detection (DPD) modes; Impact of outbound network address translation (NAT) for IPsec interfaces with no IP addresses; OpenSSL for IPsec VPNs; IPsec aggregate for redundancy and traffic load balancing; Overlapping routes in remote VPNs; Maximum transmission unit (MTU) issues in IPsec tunnels; Network performance optimization: MTU, TCP maximum segment size (MSS), and IPsec fragmentation; IPsec networks with FortiManager IPsec templates; IPsec templates; IPsec templates autorouting; Metadata variables in IPsec templates; IPsec template single and dual hub-and-spoke topology; The VPN manager and IPsec templates; Hardware offload with IPsec encryption and decryption, forward error correction (FEC), the session NPU-Flag field; Dual-hub topologies; SD-WAN with dual-hub topologies; Dual-hub options in the SD-WAN overlay template; Configuration specifics for large topologies; BGP routing and self-healing; BGP advanced options for SD-WAN; Routing options for dual-hub topologies; SD-WAN self-healing; Multiregion topologies and large deployments; Use cases for SD-WAN multiregion topologies; Routing specifics for multiregion topologies; MSSP deployments with SD-WAN; VRF-aware overlays; Use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Configure IPsec multihub, multiregion, and large deployments: Dual-hub topologies and use cases; Dual-hub options in the SD-WAN overlay template; Configuration specifics for large topologies; BGP routing and self-healing; BGP advanced options for SD-WAN; Routing options for dual-hub topologies; SD-WAN self-healing; Multiregion topologies and large deployments; Use cases—SD-WAN multiregion topologies; Routing specifics for multiregion topologies; Common MSSP deployments with SD-WAN; VRF-aware overlays | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Implement ADVPN to enable on-demand VPN tunnels between sites: ADVPN operation and requirements; ADVPN in a hub-and-spoke network; ADVPN shortcut negotiation; ADVPN on FortiManager; Fortinet auto-discovery VPN (ADVPN) using FortiGate or FortiManager; Hub-and-spoke topologies using ADVPN with IBGP dual hub-and-spoke topologies using ADVPN with IBGP and EBGP; ADVPN using the FortiManager VPN manager; ADVPN using FortiManager IPsec templates; SD-WAN support for ADVPN; ADVPN 2.0 overlay placeholders; Designing a network with SD-WAN and ADVPN; Shortcut timeout, delay for shortcut failback, dependent shortcuts; Alternative overlay and routing designs for ADVPN; BGP on loopback design; ADVPN without BGP route reflection; Dynamic BGP; Use cases—ADVPN 1.0 challenges, ADVPN 2.0 | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="kaspersky-ksc"></a>
 
 ## Kaspersky Security Center administration (no public exam blueprint) — none published (KSC 15.1 (Windows) / 16.x (Linux))
@@ -877,6 +1182,92 @@ Status: **no-public-exam** · Source: [https://support.kaspersky.com/KSC/15.1/en
 | **1.10** Vulnerability and patch management, application inventory | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 1 | 0 | 🟡 needs labs, questions |
 | **1.11** Monitoring: dashboards, events, notifications, reports and SIEM export | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md) | 1 | 0 | 🟡 needs labs, questions |
 | **1.12** Maintenance: Administration Server backup and restore, upgrade, troubleshooting of connectivity | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md), [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 3 | 0 | 🟡 needs labs, questions |
+
+<a id="scor-350-701-v20"></a>
+
+## CCNP Security (core exam) — 350-701 SCOR (2.0)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/350-701-SCOR-v2.0.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-701-SCOR-v2.0.pdf) (retrieved 2026-12-16) · Registry: [certifications/scor-350-701-v2.0.yaml](certifications/scor-350-701-v2.0.yaml)
+
+> SCOR is the core exam of CCNP Security and the qualifying exam for CCIE Security; it also earns Cisco Certified Specialist - Security Core. Cisco does not publish the question count or passing score.
+
+
+### 1.0 Security Concepts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Explain attack threats against on-premises, hybrid, and cloud environments such as viruses, trojans, DoS/DDoS, phishing, rootkits, man-in-the middle, malware, data breaches, insecure APIs, compromised credentials, PQC, and AI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Describe security vulnerabilities and exploits such as software bugs, weak and/or hardcoded passwords, OWASP top ten, missing encryption ciphers, buffer overflow, path traversal, cross-site scripting/forgery, SQL injection, and identification and prioritization using CVEs and CVSS scores | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Describe vulnerabilities in AI/LLM models such as prompt injection, system prompt leakage, vector and embedding weaknesses, and supply chain | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Describe the controls used to protect against phishing and social engineering attacks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Describe cryptography security components such as hashing, encryption, PKI, SSL, TLS, QUIC, MASQUE, IPsec, NAT-T IPv4 for IPsec, preshared key, certificate-based authorization, and post-quantum cryptography | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Describe site-to-site and remote access VPN deployment types such as virtual tunnel interfaces, standards-based IPsec, SSL VPN, DMVPN, FlexVPN, and GETVPN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7** Describe security intelligence authoring, sharing, and consumption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8** Describe zero trust architecture | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.9** Describe defense in depth strategy such as Secure Architecture for Everyone (SAFE) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.10** Interpret scripts used to call security appliances APIs in a language such as Python | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Network Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Describe network security solutions and deployment models that provide intrusion prevention and firewall capabilities | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Describe security monitoring and telemetry technologies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Configure network infrastructure security methods (network segmentation using VLANs or SGTs; Layer 2 and port security; DHCP snooping; Dynamic ARP inspection; storm control; and defenses against MAC, ARP, VLAN hopping, STP, and DHCP rogue attacks) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Select management options for network security solutions (single vs. multidevice manager, in-band vs. out-of-band, on-premises vs. cloud with Cisco Security Cloud Control) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Describe CIS benchmarks for hardening devices such as Cisco Secure Firewall (FTD) and Cisco IOS XE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Troubleshoot AAA for device and network access such as TACACS+ and RADIUS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Configure secure network management of perimeter security and infrastructure devices such as SNMPv3, NetConf, RestConf, APIs, secure syslog, and NTP with authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.8** Implement access control policies, AVC, URL filtering, malware protection, and intrusion prevention using Cisco Secure Firewall (FTD) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.9** Configure site-to-site and remote access VPN using Cisco Secure Firewall (FTD) and Cisco Secure Client | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.10** Troubleshoot VPN tunnel establishment on Cisco Secure Firewall (FTD) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Cloud Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Describe security responsibility within common Cloud Shared Responsibility Models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Select security capabilities, deployment models, cloud security frameworks, and policy management to secure the cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Select security solutions for cloud environments (public; private; hybrid; community cloud; NIST 800-145 SaaS, PaaS, and IaaS; and Cloud Access Security Broker) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Describe network, application, and data security in cloud environments with solutions such as Cisco Multicloud Defense and Cisco Secure Workload | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Configure Splunk to ingest cloud logging and monitoring data from other security solutions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Describe application and workload security concepts including eBPF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7** Describe DevSecOps (Infrastructure as Code security, CI/CD pipeline, container orchestration, and secure software development) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Secure Service Edge
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Configure Cisco Secure Access Secure Internet Access | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Configure Cisco Secure Access Secure Private Access | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Configure data loss prevention and AI guardrails for secure internet access | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Interpret Cisco Secure Access Investigate scores and indicators | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Endpoint Protection and Detection
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Describe Endpoint Protection Platforms (EPP) and Endpoint Detection and Response (EDR) solutions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Describe endpoint device management and asset inventory systems such as MDM | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Describe endpoint posture assessment solutions to ensure endpoint security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Describe endpoint protection and detection security with solutions such as Cisco Secure Client and Cisco Secure Malware Analytics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5** Configure endpoint antimalware protection using Cisco Secure Endpoint | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6** Interpret Cisco Secure Endpoint malware detection events | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7** Configure email security features with Cisco Security Email Threat Defense | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Network Access, Visibility, and Enforcement
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Describe identity management and secure network access concepts such as guest services, profiling, posture assessment, and BYOD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Describe device compliance and application control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3** Configure network access control mechanisms such as 802.1X and MAB with Cisco Identity Services Engine | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4** Configure network access with CoA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.5** Explain exfiltration techniques such as DNS tunneling, HTTPS, email, FTP/SSH/SCP/SFTP, ICMP, Messenger, IRC, NTP, and cloud storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.6** Describe network visibility and enforcement using telemetry and native AI/ML capabilities with XDR and SIEM/SOAR platforms such as Splunk and Cisco XDR | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.7** Describe Cisco Duo in a zero-trust security architecture (Trust Monitor, MFA, Device Trust, health checks, Adaptive Access policies, SSO, and CII) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.8** Describe managing, orchestrating, and automating security information and events with Splunk | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="sophos-firewall-network-support"></a>
 
