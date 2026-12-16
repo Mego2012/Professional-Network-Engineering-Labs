@@ -20,7 +20,7 @@
 
 ولتسريع ذلك تحتوي المعالجات الحديثة على **امتدادات الافتراضية المدعومة بالعتاد**: **Intel VT-x** و**AMD-V** للمعالج، وVT-d / AMD-Vi (IOMMU) لتمرير الأجهزة. بدونها لا تعمل معظم المشرفات الحديثة أو تعمل ببطء شديد، ولذلك تجدها مطلوبة لتشغيل الراوترات الافتراضية في اللابات.
 
-**النوع الأول — المشرف على العتاد مباشرة (Type 1 / Bare-metal / Native):** يُثبت المشرف مباشرة على الخادم دون نظام تشغيل عام تحته، فهو نفسه نظام التشغيل المصغر الذي يتحكم في العتاد. أمثلة: **VMware ESXi**، و**Microsoft Hyper-V** (يعمل تحت نظام Windows الإداري الذي يصبح نفسه قسماً خاصاً)، و**KVM** (وحدة في نواة Linux تحول النواة نفسها إلى مشرف من النوع الأول)، و**Xen**. وفي عالم Cisco: **NFVIS** على منصات ENCS وCatalyst 8200 uCPE مبني على Linux وKVM لاستضافة وظائف شبكة افتراضية (VNFs) مثل Catalyst 8000V وجدار ناري افتراضي في الفرع.
+**النوع الأول — المشرف على العتاد مباشرة (Type 1 / Bare-metal / Native):** يُثبت المشرف مباشرة على الخادم دون نظام تشغيل عام تحته، فهو نفسه نظام التشغيل المصغر الذي يتحكم في العتاد. أمثلة: **VMware ESXi**، و**Microsoft Hyper-V** (يعمل تحت نظام Windows الإداري الذي يصبح نفسه قسماً خاصاً)، و**KVM** (وحدة في نواة Linux تحول النواة نفسها إلى مشرف؛ يصنفه معظم المراجع، ومنها مواد Cisco، من النوع الأول، وإن وصفه بعضهم بأنه هجين لأن نظام Linux الكامل يبقى قائماً)، و**Xen**. وفي عالم Cisco: **NFVIS** على منصات ENCS وCatalyst 8200 uCPE مبني على Linux وKVM لاستضافة وظائف شبكة افتراضية (VNFs) مثل Catalyst 8000V وجدار ناري افتراضي في الفرع.
 
 **النوع الثاني — المشرف المستضاف (Type 2 / Hosted):** برنامج يُثبت فوق نظام تشغيل عادي (Windows أو macOS أو Linux)، ويطلب الموارد من هذا النظام. أمثلة: **VMware Workstation** و**VMware Fusion** و**Oracle VirtualBox** و**Parallels Desktop**. يكثر استخدامه في أجهزة المهندسين للتجربة وتشغيل اللابات (مثل تشغيل GNS3 VM أو EVE-NG داخل Workstation).
 
@@ -345,11 +345,11 @@ interface TenGigabitEthernet1/0/10
  description ESXi-01 vmnic0
  switchport mode trunk
  switchport trunk allowed vlan 10,20,100
- spanning-tree portfast trunk
+ spanning-tree portfast edge trunk
  spanning-tree bpduguard enable
 ```
 
-في IOS XE الحديث قد تظهر الصيغة `spanning-tree portfast edge trunk`. لم نُعد EtherChannel هنا لأن سياسة التجميع على المضيف «حسب المنفذ الافتراضي الأصلي»؛ لو اختيرت «تجزئة IP» لوجب إعداد `channel-group` بوضع `on` (VMware Standard vSwitch لا يدعم LACP، بينما vDS يدعمه).
+الصيغة `spanning-tree portfast edge trunk` هي صيغة IOS XE على Catalyst 9000، وتقابلها `spanning-tree portfast trunk` في الإصدارات الأقدم. لم نُعد EtherChannel هنا لأن سياسة التجميع على المضيف «حسب المنفذ الافتراضي الأصلي»؛ لو اختيرت «تجزئة IP» لوجب إعداد `channel-group` بوضع `on` (VMware Standard vSwitch لا يدعم LACP، بينما vDS يدعمه).
 
 **ج) التحقق من تعلم MAC:** على السويتش الفيزيائي `show mac address-table interface Te1/0/10` يجب أن يُظهر عناوين MAC الخاصة بالأجهزة الافتراضية في VLANها، وهذا يثبت أن السويتش الافتراضي يمررها.
 
@@ -377,7 +377,7 @@ interface TenGigabitEthernet1/0/10
 - أمثلة: VMware vSS وvDS، وHyper-V Virtual Switch (External/Internal/Private)، وLinux bridge، وOpen vSwitch.
 - vDS سويتش موزع واحد عبر المضيفات بإدارة مركزية.
 - أنماط الوسم: EST وVST وVGT.
-- السويتش الافتراضي القياسي لا يشارك في STP، فالمنفذ المقابل يُعد `portfast trunk`.
+- السويتش الافتراضي القياسي لا يشارك في STP، فالمنفذ المقابل يُعد `portfast edge trunk` (أو `portfast trunk` في الصيغة الأقدم).
 - SR-IOV يتجاوز السويتش الافتراضي للأداء.
 - StackWise Virtual/VSS: سويتشان فيزيائيان كسويتش منطقي واحد، مع SVL وDAD وMEC.
 
@@ -429,7 +429,7 @@ interface TenGigabitEthernet1/0/10
 | إسناد الواجهة | `vrf forwarding NAME` | **يحذف عنوان IP** من الواجهة، فيجب إعادة إدخاله بعده |
 | مسار ثابت | `ip route vrf NAME prefix mask next-hop` | مع الكلمة `global` يمكن أن يشير التالي إلى الجدول العام |
 | OSPF | `router ospf N vrf NAME` | عملية مستقلة لكل VRF |
-| EIGRP | `address-family ipv4 vrf NAME autonomous-system N` | داخل `router eigrp` (بالصيغة المسماة أو الكلاسيكية) |
+| EIGRP | `address-family ipv4 vrf NAME autonomous-system N` | داخل `router eigrp N` الكلاسيكي؛ وفي الصيغة المسماة `address-family ipv4 unicast vrf NAME autonomous-system N` |
 | BGP | `address-family ipv4 vrf NAME` | جيران لكل VRF |
 
 **الخدمات المدركة للـ VRF (VRF-aware):** الأوامر التشخيصية تحتاج إلى ذكر VRF صراحة: `ping vrf NAME` و`traceroute vrf NAME` و`show ip route vrf NAME` و`show ip arp vrf NAME`، وكذلك الخدمات مثل `ip helper-address`، وNTP وSNMP وsyslog وTACACS+ التي يجب أن يُذكر فيها VRF المصدر إن كانت خوادمها داخل VRF. ومن الأخطاء الشائعة أن تختبر بـ `ping` عادي فيبحث في الجدول العام ويفشل رغم سلامة VRF.
@@ -466,7 +466,7 @@ HQ-R1(config-vrf-af)#  exit-address-family
 HQ-R1(config)# interface GigabitEthernet0/2
 HQ-R1(config-if)#  ip address 10.0.10.1 255.255.255.0
 HQ-R1(config-if)#  vrf forwarding CUST-A
-% Interface GigabitEthernet0/2 IP address 10.0.10.1 removed due to enabling VRF CUST-A
+% Interface GigabitEthernet0/2 IPv4 disabled and address(es) removed due to enabling VRF CUST-A
 HQ-R1(config-if)#  ip address 10.0.10.1 255.255.255.0
 HQ-R1(config)# interface GigabitEthernet0/3
 HQ-R1(config-if)#  vrf forwarding CUST-B
@@ -481,7 +481,7 @@ HQ-R1(config-router)#  network 10.0.10.0 0.0.0.255 area 0
 HQ-R1(config-router)#  network 172.16.20.0 0.0.0.3 area 0
 ```
 
-لاحظ أن العنوان حُذف عندما أُسندت الواجهة إلى VRF، فأُعيد إدخاله. لذلك الترتيب الصحيح في الإعداد هو `vrf forwarding` أولاً ثم `ip address`، كما في Gi0/3.
+لاحظ أن العنوان حُذف عندما أُسندت الواجهة إلى VRF (نص الرسالة تمثيلي ويختلف قليلاً بين `vrf forwarding` و`ip vrf forwarding` والإصدارات)، فأُعيد إدخاله. لذلك الترتيب الصحيح في الإعداد هو `vrf forwarding` أولاً ثم `ip address`، كما في Gi0/3.
 
 **التحقق (مخرجات تمثيلية):**
 
@@ -608,7 +608,7 @@ IPsec إطار معايير (RFC 4301 وما يتبعه) يوفر **السرية
 | ميزات لكل نفق (QoS، ACL، VRF، NAT) | صعبة | طبيعية لأنه واجهة |
 | الاستخدام | قديم، أو للتوافق مع أجهزة أخرى | الحديث، وأساس DMVPN وFlexVPN |
 
-وضمن نموذج الحماية خياران: **GRE فوق IPsec** (`tunnel mode gre ip`، وهو الافتراضي، مع `tunnel protection ipsec profile`) ويحمل البث المتعدد وأي بروتوكول؛ و**VTI الأصلي** (`tunnel mode ipsec ipv4`) بلا رأس GRE، فيوفر 4 بايتات ويحمل IPv4 unicast فقط، ويستخدم IPsec بوضع Tunnel.
+وضمن نموذج الحماية خياران: **GRE فوق IPsec** (`tunnel mode gre ip`، وهو الافتراضي، مع `tunnel protection ipsec profile`) ويحمل البث المتعدد وأي بروتوكول؛ و**VTI الأصلي** (`tunnel mode ipsec ipv4`) بلا رأس GRE، فيوفر 4 بايتات ويحمل حزم IPv4 فقط (unicast وmulticast، فتعمل عليه بروتوكولات التوجيه مثل OSPF)، لكنه لا يحمل بروتوكولات أخرى كما يفعل GRE، ويستخدم IPsec بوضع Tunnel.
 
 ```mermaid
 sequenceDiagram
@@ -665,7 +665,7 @@ ip route 0.0.0.0 0.0.0.0 203.0.113.2
 
 لاحظ: النفق في VRF CUST-A، لكن `tunnel source` و`tunnel destination` يُحلان في الجدول العام (المسار الافتراضي الأخير)، وهذا يمنع التوجيه التكراري لأن OSPF الخاص بالعميل لا يعرف شيئاً عن 203.0.113.0. وفي الصيغة القديمة بـ IKEv1 تُستبدل أوامر IKEv2 بـ `crypto isakmp policy` و`crypto isakmp key`.
 
-**VTI الأصلي للعميل B:** يكفي تغيير وضع النفق وملف IPsec بوضع Tunnel:
+**VTI الأصلي للعميل B:** يكفي تغيير وضع النفق وملف IPsec بوضع Tunnel (`PROF-VTI` ملف آخر بمجموعة تحويل بالوضع الافتراضي Tunnel، وملف IKEv2 يطابق النظير 198.51.100.2، بالأسلوب نفسه أعلاه):
 
 ```text
 interface Tunnel20
@@ -742,7 +742,7 @@ Tunnel10 is up, line protocol is up
 4. لماذا يُختار Transport mode غالباً مع GRE فوق IPsec؟
    <details><summary>الإجابة</summary>لأن GRE أضاف رأس IP خارجياً بعنواني طرفي النفق أصلاً، فوضع Tunnel يضيف رأساً ثانياً بلا فائدة (20 بايتاً إضافية).</details>
 5. ما الفرق في الإعداد بين نفق GRE فوق IPsec ونفق VTI الأصلي على IOS XE؟
-   <details><summary>الإجابة</summary>GRE فوق IPsec يبقي الوضع الافتراضي `tunnel mode gre ip` مع `tunnel protection ipsec profile`؛ VTI يستخدم `tunnel mode ipsec ipv4` مع الحماية نفسها، بلا رأس GRE، ويحمل IPv4 unicast فقط.</details>
+   <details><summary>الإجابة</summary>GRE فوق IPsec يبقي الوضع الافتراضي `tunnel mode gre ip` مع `tunnel protection ipsec profile`؛ VTI يستخدم `tunnel mode ipsec ipv4` مع ملف IPsec بوضع Tunnel، بلا رأس GRE، ويحمل IPv4 فقط (unicast وmulticast) دون بروتوكولات أخرى.</details>
 6. فرع خلف NAT لدى مزود الإنترنت. أي منفذ سيستخدمه IPsec بعد الاكتشاف، ولماذا لا يعمل AH؟
    <details><summary>الإجابة</summary>UDP 4500 (NAT-T) يغلف ESP. AH يحمي حقول رأس IP، وNAT يغير العنوان، فيفشل تحقق السلامة.</details>
 
@@ -1003,9 +1003,10 @@ interface GigabitEthernet2
  no ip address
  service instance 10 ethernet
   encapsulation dot1q 10
+  rewrite ingress tag pop 1 symmetric
 ```
 
-قراءة الإعداد: الـ VTEP يستخدم Loopback0 مصدراً، والـ VNI 5010 مرتبط بنطاق الجسر 10 الذي يضم VLAN 10 على المنفذ المحلي، وحركة BUM تُنسخ إلى الـ VTEP البعيد 10.0.0.12. والطبقة التحتية يجب أن توصل بين 10.0.0.11 و10.0.0.12 بـ MTU لا يقل عن 1550.
+قراءة الإعداد: الـ VTEP يستخدم Loopback0 مصدراً، والـ VNI 5010 مرتبط بنطاق الجسر 10 الذي يضم VLAN 10 على المنفذ المحلي (`rewrite ingress tag pop 1 symmetric` ينزع وسم 802.1Q قبل التغليف ويعيده عند الخروج)، وحركة BUM تُنسخ إلى الـ VTEP البعيد 10.0.0.12. والطبقة التحتية يجب أن توصل بين 10.0.0.11 و10.0.0.12 بـ MTU لا يقل عن 1550.
 
 **التحقق (مخرجات تمثيلية):**
 
