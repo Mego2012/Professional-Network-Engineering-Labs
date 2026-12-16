@@ -1274,8 +1274,8 @@ ptp domain 0
 
 ```mermaid
 sequenceDiagram
-    participant M as "Master (GM أو BC)"
-    participant S as "Slave"
+    participant M as Master (GM أو BC)
+    participant S as Slave
     M->>S: Sync (يُرسل في t1، ويُستقبل في t2)
     M->>S: Follow_Up (تحمل t1 الدقيقة)
     S->>M: Delay_Req (يُرسل في t3، ويُستقبل في t4)
@@ -1426,9 +1426,9 @@ Dynamic mappings:
 
 ```mermaid
 sequenceDiagram
-    participant PC as "PC 10.0.10.11"
-    participant R1 as "R1 (NAT/PAT)"
-    participant WEB as "Web 192.0.2.80"
+    participant PC as PC 10.0.10.11
+    participant R1 as R1 (NAT/PAT)
+    participant WEB as Web 192.0.2.80
     PC->>R1: SRC 10.0.10.11:51514 → DST 192.0.2.80:443
     Note over R1: توجيه ثم ترجمة<br/>Inside local → Inside global
     R1->>WEB: SRC 203.0.113.2:51514 → DST 192.0.2.80:443
@@ -1596,9 +1596,9 @@ DSW2# show vrrp brief
 
 ```mermaid
 sequenceDiagram
-    participant PC as "PC1 (gw 10.0.10.254)"
-    participant D1 as "DSW1 Active (110)"
-    participant D2 as "DSW2 Standby (100)"
+    participant PC as PC1 (gw 10.0.10.254)
+    participant D1 as DSW1 Active (110)
+    participant D2 as DSW2 Standby (100)
     D1-->>D2: Hello كل 3 ثوانٍ إلى 224.0.0.102
     Note over D1: سقوط Gi1/0/48 ← track 1 Down<br/>الأولوية 110 − 20 = 90
     D1-->>D2: Hello بأولوية 90

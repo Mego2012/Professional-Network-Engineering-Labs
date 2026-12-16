@@ -175,7 +175,7 @@ PE1# traceroute 10.255.0.2 source Loopback0
 
 **RT (Route Target):** **مجتمع BGP موسع (Extended community)** يُرفق بمسارات VPNv4. لكل VRF قيم **تصدير (export)** تُلصق بالمسارات الخارجة منه، وقيم **استيراد (import)** تحدد أي مسارات VPNv4 تدخل إليه. ولأن الاستيراد والتصدير مستقلان، يمكن بناء طوبولوجيات مرنة: شبكة كاملة لعميل واحد (import = export)، أو **Hub-and-spoke**، أو **Extranet** يشارك فيه عميلان خدمة مشتركة. **RD يجعل المسار فريداً، وRT يحدد من يستورده.**
 
-**MP-BGP بين PE:** جلسات iBGP (عادة بين Loopbacks، أو عبر عاكس مسارات) مع عائلة `address-family vpnv4`، ويجب تفعيل `send-community extended` (أو `both`) حتى تُنقل قيم RT. كل PE يعلن البادئات بعنوان تالٍ هو **Loopback الخاص به**، ومعها **تسمية VPN** يخصصها لهذه البادئة أو لهذا الـ VRF.
+**MP-BGP بين PE:** جلسات iBGP (عادة بين Loopbacks، أو عبر عاكس مسارات) مع عائلة `address-family vpnv4`، ويجب تفعيل `send-community extended` (أو `both`) حتى تُنقل قيم RT. (يضيف IOS هذا الأمر تلقائياً في الغالب عند `neighbor activate` تحت `address-family vpnv4`، لكنه قد يُحذف يدوياً فيجب التحقق منه.) كل PE يعلن البادئات بعنوان تالٍ هو **Loopback الخاص به**، ومعها **تسمية VPN** يخصصها لهذه البادئة أو لهذا الـ VRF.
 
 **مكدس التسميتين في مسار البيانات:**
 
@@ -459,13 +459,13 @@ SPOKE1# ping 172.16.0.1 source Tunnel0
 
 **رسائل NHRP الأساسية:**
 
-| الرسالة | من ← إلى | الغرض |
+| الرسالة | الاتجاه | الغرض |
 |---|---|---|
-| Registration Request/Reply | NHC ← → NHS | الفرع يسجل ربط عنوانيه لدى المحور، ويجدد التسجيل دورياً |
-| Resolution Request/Reply | NHC ← → NHS أو الفرع الهدف | طلب عنوان NBMA لعنوان نفق فرع آخر (المرحلتان 2 و3) |
-| Redirect (Traffic Indication) | NHS ← NHC | في المرحلة 3: المحور ينبه الفرع إلى وجود طريق أقصر |
-| Purge Request/Reply | أي طرف | حذف ربط لم يعد صالحاً |
-| Error Indication | أي طرف | الإبلاغ عن خطأ في رسالة NHRP |
+| Registration Request/Reply | الطلب من NHC إلى NHS، والرد من NHS إلى NHC | الفرع يسجل ربط عنوانيه لدى المحور، ويجدد التسجيل دورياً |
+| Resolution Request/Reply | الطلب من NHC عبر NHS إلى الفرع الهدف، والرد من الفرع الهدف مباشرة | طلب عنوان NBMA لعنوان نفق فرع آخر (المرحلتان 2 و3) |
+| Redirect (Traffic Indication) | من NHS (المحور) إلى NHC الذي أرسل الحركة | في المرحلة 3: المحور ينبه الفرع إلى وجود طريق أقصر |
+| Purge Request/Reply | من أي طرف | حذف ربط لم يعد صالحاً |
+| Error Indication | من أي طرف | الإبلاغ عن خطأ في رسالة NHRP |
 
 رسائل NHRP تُغلف داخل GRE نفسه، لذلك يجب أن يعمل النفق (المفتاح والمصدر) قبل أن يعمل NHRP.
 
@@ -511,7 +511,7 @@ SPOKE1(config-if)#  ip nhrp nhs 172.16.0.1 nbma 203.0.113.2 multicast
 SPOKE1(config-if)#  ip nhrp registration no-unique
 ```
 
-(الكلمة `CHANGE_M` هي أول 8 أحرف من القيمة النائبة `CHANGE_ME_LAB_ONLY`، لأن الحد 8 أحرف.)
+(الكلمة `CHANGE_M` ليست كلمة حقيقية، بل هي أول 8 أحرف من القيمة النائبة للاب `CHANGE_ME_LAB_ONLY` المستخدمة في كل الكتاب، اقتُطعت لأن حد `ip nhrp authentication` هو 8 أحرف. استبدلها في شبكتك بقيمة خاصة بك، وتذكر أنها تُرسل نصاً واضحاً.)
 
 التحقق على المحور (مخرجات تمثيلية):
 
@@ -545,7 +545,7 @@ HUB# show ip nhrp
 #### الأخطاء الشائعة
 
 - **غياب `ip nhrp network-id`** على واجهة: NHRP غير مفعّل أصلاً.
-- **كلمة مصادقة NHRP غير متطابقة** فيُرفض التسجيل (وتتجاوز 8 أحرف فتُقتطع، حسب الإصدار).
+- **كلمة مصادقة NHRP غير متطابقة** فيُرفض التسجيل. وإذا أُدخلت كلمة أطول من 8 أحرف فقد يرفضها الإصدار أو يقتطعها (حسب الإصدار)، فالتزم بـ 8 أحرف أو أقل على كل الأطراف.
 - **عكس عنواني النفق وNBMA** في `ip nhrp map` أو `ip nhrp nhs ... nbma`.
 - **نسيان `ip nhrp map multicast dynamic` على المحور** أو `multicast` على الفرع، فيتكون NHRP لكن لا يتكون جوار بروتوكول التوجيه.
 - **عنوان NBMA للفرع تغيّر** والمحور يرفض التسجيل بسبب علم Unique؛ الحل `no-unique` أو انتظار انتهاء الإدخال أو `clear ip nhrp`.
@@ -560,7 +560,7 @@ HUB# show ip nhrp
 4. **NHRP على المحور:** `show ip nhrp` و`show dmvpn`: هل سُجل الفرع بعنوان NBMA الصحيح (بعد NAT إن وُجد)؟
 5. `show ip nhrp traffic`: عدادات الطلبات والردود المرسلة والمستلمة؛ طلبات بلا ردود تشير إلى رفض أو فقدان.
 6. `debug nhrp packet` و`debug nhrp` في اللاب: سبب رفض التسجيل (مصادقة، Unique، network-id).
-7. إذا كان الحالة `IKE` أو `IPSEC` فانتقل إلى 2.3.c.
+7. إذا كانت الحالة `IKE` أو `IPSEC` فانتقل إلى 2.3.c.
 8. `clear ip nhrp` لإعادة بناء الإدخالات بعد التصحيح.
 
 #### نقاط مهمة للامتحان
@@ -629,7 +629,7 @@ HUB# show ip nhrp
 
 **ترتيب العمل:** حين يحتاج NHRP أو بروتوكول التوجيه إرسال أول حزمة GRE إلى نظير جديد، يُطلق ذلك تفاوض IKE؛ ولا تمر الحركة حتى تكتمل SA. لذلك يظهر النظير في `show dmvpn` بحالة `IKE` ثم `IPSEC` ثم `UP`، ويُعد هذا التتابع أداة تشخيص ممتازة.
 
-**الحمل الإضافي و MTU:** ESP يضيف ترويسة (8 بايت) ومتجه تهيئة (IV، 16 بايت لـ AES-CBC) وحشواً (Padding) ومقطورة وبصمة سلامة (ICV)، فيتراوح الحمل بين نحو 50 و70 بايتاً مع GRE بحسب الخوارزميات. لهذا تُعتمد قيم `ip mtu 1400` و`ip tcp adjust-mss 1360` على النفق.
+**الحمل الإضافي و MTU:** ESP يضيف ترويسة (8 بايت) ومتجه تهيئة (IV، 16 بايت لـ AES-CBC) وحشواً (Padding) ومقطورة وبصمة سلامة (ICV)، فيضيف ESP في Transport mode نحو 35 إلى 57 بايتاً بحسب الخوارزميات والحشو، أي نحو 60 إلى 85 بايتاً مع ترويسة GRE (24 أو 28 بايتاً)، وتزيد 20 بايتاً أخرى في Tunnel mode. لهذا تُعتمد قيم `ip mtu 1400` و`ip tcp adjust-mss 1360` على النفق.
 
 ```mermaid
 sequenceDiagram
@@ -816,10 +816,10 @@ H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  
 
 ```text
 HUB(config)# router bgp 65000
-HUB(config-router)#  bgp listen range 172.16.0.0/24 peer-group SPOKES
-HUB(config-router)#  bgp listen limit 50
 HUB(config-router)#  neighbor SPOKES peer-group
 HUB(config-router)#  neighbor SPOKES remote-as 65000
+HUB(config-router)#  bgp listen range 172.16.0.0/24 peer-group SPOKES
+HUB(config-router)#  bgp listen limit 50
 HUB(config-router)#  address-family ipv4 unicast
 HUB(config-router-af)#   neighbor SPOKES activate
 HUB(config-router-af)#   neighbor SPOKES route-reflector-client

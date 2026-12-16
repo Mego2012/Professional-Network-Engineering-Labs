@@ -787,3 +787,206 @@ $ curl -s -H "X-Auth-Token: $TOKEN" \
 - [لاب ENCOR 17-01: واجهات REST بـ Python requests](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط، لأنماط الاستدعاء نفسها المستخدمة مع Intent API.
 - لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - [وحدة ENCOR 17: واجهات REST](../../../ccnp-enterprise/encor/17-rest-apis/README.md) لواجهات Catalyst Center البرمجية.
+
+<a id="topic-4.6"></a>
+### 4.6 — إعداد NETCONF وRESTCONF والتحقق منهما (Configure and verify NETCONF and RESTCONF)
+
+#### الشرح
+
+الفعل **الإعداد والتحقق (Configure and verify)**: أن تفعّل الواجهتين على IOS XE بشروطهما، وأن تتحقق من عملهما بأوامر `show` وبطلب حقيقي، وأن تفهم ما يكفي من البروتوكولين لتقرأ رسائلهما. ووضع الموضوع في مجال «ضمان الشبكة» له معنى: الواجهتان أساس جمع الحالة التشغيلية والقياس عن بعد المبني على النماذج، لا أداة إعداد فقط.
+
+**المشكلة مع CLI:** واجهة الأوامر مصممة للبشر: نص حر يختلف بين المنصات والإصدارات، وقراءته آلياً تعني تحليل نص (Screen scraping) ينكسر مع أي تغيير في المخرجات، ولا توجد معاملات (Transactions): إذا فشل السطر العاشر من عشرين بقيت الأسطر التسعة الأولى مطبقة. **البرمجة المبنية على النماذج (Model-driven programmability)** تحل ذلك ببيانات منظمة يصفها **نموذج YANG**.
+
+**YANG (RFC 7950):** لغة لنمذجة البيانات تصف بنية الإعداد والحالة شجرياً: **وحدة (Module)** فيها **حاويات (Container)** و**قوائم (List)** بمفاتيح و**أوراق (Leaf)** بأنواع وقيود. على IOS XE ثلاث عائلات نماذج: **النماذج الأصلية لـ Cisco** (`Cisco-IOS-XE-native` وغيرها، وتغطي كل شيء تقريباً)، و**نماذج IETF** (مثل `ietf-interfaces`)، و**نماذج OpenConfig** المحايدة بين المصنعين. البروتوكولان التاليان ينقلان البيانات نفسها المنظمة بهذه النماذج.
+
+**NETCONF (RFC 6241):** بروتوكول إدارة يعمل بـ **XML** فوق **SSH على المنفذ TCP 830** (نظام فرعي `netconf`). طبقاته الأربع:
+
+| الطبقة | المحتوى |
+|---|---|
+| المحتوى (Content) | بيانات الإعداد والحالة وفق نماذج YANG |
+| العمليات (Operations) | `<get>` و`<get-config>` و`<edit-config>` و`<copy-config>` و`<delete-config>` و`<lock>`/`<unlock>` و`<commit>` و`<validate>` و`<discard-changes>` و`<close-session>` و`<kill-session>` |
+| الرسائل (Messages) | `<rpc>` من العميل و`<rpc-reply>` من الخادم (`<ok/>` أو بيانات أو `<rpc-error>`)، و`<notification>` |
+| النقل (Transport) | SSH (أو TLS) |
+
+- **تبادل القدرات (Capabilities):** تبدأ الجلسة برسالة `<hello>` من الطرفين يعلن فيها كل منهما قدراته: إصدار الإطار (`base:1.0` بفاصل `]]>]]>` أو `base:1.1` بالتقطيع Chunked)، والميزات (`:candidate` و`:validate` و`:xpath` و`:confirmed-commit`...)، والنماذج المدعومة.
+- **مخازن البيانات (Datastores):** **running** (الإعداد الفعال)، و**startup** (المحفوظ للإقلاع)، و**candidate** (مسودة تُعدّل ثم تُعتمد بـ `<commit>` دفعة واحدة). على IOS XE يكون running قابلاً للكتابة افتراضياً، ويُفعّل candidate بالأمر `netconf-yang feature candidate-datastore`.
+- **المعاملات الآمنة:** `<lock>` ثم `<edit-config>` على candidate ثم `<validate>` ثم `<commit>` (ويمكن `confirmed` مع مهلة، فيتراجع الجهاز تلقائياً إن لم يُؤكد الاعتماد — حماية من قطع الوصول) ثم `<unlock>`. التغيير كله يُطبق أو لا يُطبق شيء.
+- **المرشحات (Filters):** `subtree` (هيكل XML يحدد الفرع المطلوب) أو `xpath` (إن أُعلنت القدرة).
+- **خاصية `operation`** في `<edit-config>`: `merge` (الافتراضي) و`replace` و`create` و`delete` و`remove`.
+
+**RESTCONF (RFC 8040):** يعرض **نماذج YANG نفسها** عبر **HTTPS (المنفذ 443)** بأسلوب REST، بترميز **JSON** أو **XML**. أبسط للمطورين وأدوات الويب، لكن كل طلب معاملة مستقلة، ولا يوجد مفهوم candidate/commit.
+
+- **عنوان المورد (URI):** `https://<device>/restconf/data/<module>:<container>/<list>=<key>/<leaf>`، مثل `/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1`. وتُرمَّز المحارف الخاصة في المفتاح (مثل `/` في `GigabitEthernet1/0/1` تصبح `%2F`). والجذر يُكتشف بـ `GET /.well-known/host-meta`، والعمليات (RPC) تحت `/restconf/operations`.
+- **أنواع الوسائط:** `application/yang-data+json` و`application/yang-data+xml`، في الترويستين `Accept` و`Content-Type`.
+- **ربط الطرق بعمليات NETCONF:**
+
+| HTTP | المكافئ في NETCONF | الرد الناجح المعتاد |
+|---|---|---|
+| GET | `<get>`/`<get-config>` | 200 OK |
+| POST | `<edit-config>` بعملية create (أو تنفيذ RPC) | 201 Created |
+| PUT | `<edit-config>` بعملية replace (أو create) | 201 Created أو 204 No Content |
+| PATCH | `<edit-config>` بعملية merge | 204 No Content |
+| DELETE | `<edit-config>` بعملية delete | 204 No Content |
+
+ومن رموز الخطأ: 400 طلب غير صالح للنموذج، و401 فشل المصادقة، و404 المورد غير موجود، و409 تعارض (مثلاً POST لمورد موجود).
+
+**متطلبات التفعيل على IOS XE:** كلاهما يحتاج **AAA** (`aaa new-model` مع مصادقة وتفويض محليين أو عبر خادم) و**مستخدماً بصلاحية 15**. NETCONF يُفعّل بـ `netconf-yang`، وRESTCONF يحتاج **خادم HTTPS** (`ip http secure-server`) مع `restconf`. أول تفعيل يشغّل عمليات واجهة نماذج البيانات (DMI) ويستغرق دقيقة أو دقيقتين قبل أن تقبل الاتصالات. ويُستحسن تقييد المصادر بقوائم وصول، وتعطيل HTTP غير المشفر بـ `no ip http server`.
+
+| المقارنة | CLI/SSH | NETCONF | RESTCONF |
+|---|---|---|---|
+| الترميز | نص حر | XML | JSON أو XML |
+| النقل | SSH 22 | SSH 830 | HTTPS 443 |
+| المعاملات | لا | نعم (candidate وcommit وlock) | لكل طلب على حدة |
+| مخازن البيانات | running/startup | running وcandidate وstartup | عرض موحد تحت `/data` |
+| العميل النموذجي | Netmiko | ncclient وAnsible وNSO | curl وrequests وPostman |
+
+```mermaid
+sequenceDiagram
+    participant C as العميل (ncclient)
+    participant R as R1 — NETCONF على TCP 830
+    C->>R: SSH ثم hello مع القدرات
+    R->>C: hello: base:1.1 وcandidate وvalidate والنماذج
+    C->>R: rpc lock target=candidate
+    C->>R: rpc edit-config target=candidate
+    C->>R: rpc validate source=candidate
+    C->>R: rpc commit (confirmed، مهلة 120 ثانية)
+    R->>C: rpc-reply ok
+    C->>R: rpc commit (تأكيد) ثم unlock
+```
+
+#### مثال عملي
+
+تفعيل الواجهتين على R1 (`10.0.99.11`) مع تقييد العملاء بشبكة الإدارة:
+
+```text
+R1(config)# aaa new-model
+R1(config)# aaa authentication login default local
+R1(config)# aaa authorization exec default local
+R1(config)# username netadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+R1(config)# ip access-list standard API-CLIENTS
+R1(config-std-nacl)# permit 10.0.99.0 0.0.0.255
+R1(config)# netconf-yang
+R1(config)# netconf-yang feature candidate-datastore
+R1(config)# no ip http server
+R1(config)# ip http secure-server
+R1(config)# ip http authentication local
+R1(config)# ip http access-class ipv4 API-CLIENTS
+R1(config)# restconf
+```
+
+التحقق على الجهاز (مخرجات تمثيلية ومختصرة):
+
+```text
+R1# show netconf-yang status
+netconf-yang: enabled
+netconf-yang candidate-datastore: enabled
+netconf-yang side-effect-sync: enabled
+netconf-yang ssh port: 830
+
+R1# show platform software yang-management process
+confd            : Running
+nesd             : Running
+syncfd           : Running
+ncsshd           : Running
+dmiauthd         : Running
+nginx            : Running
+ndbmand          : Running
+pubd             : Running
+
+R1# show netconf-yang sessions
+Number of sessions : 1
+session-id  transport    username   source-host   global-lock
+-------------------------------------------------------------
+24          netconf-ssh  netadmin   10.0.99.50    None
+```
+
+العملية `nginx` هي خادم الويب الذي يخدم RESTCONF، و`ncsshd` خادم SSH الخاص بالمنفذ 830. وتختلف قائمة العمليات قليلاً بين الإصدارات.
+
+**طلب RESTCONF للقراءة** من محطة الأتمتة `10.0.99.50` (يطلب `curl` كلمة المرور تفاعلياً، و`--cacert` يتحقق من شهادة الجهاز):
+
+```text
+$ curl -s -u netadmin --cacert r1-ca.pem \
+    -H "Accept: application/yang-data+json" \
+    https://10.0.99.11/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+Enter host password for user 'netadmin':
+{
+  "ietf-interfaces:interface": {
+    "name": "GigabitEthernet1",
+    "description": "MGMT to AUTOMATION host",
+    "type": "iana-if-type:ethernetCsmacd",
+    "enabled": true,
+    "ietf-ip:ipv4": {
+      "address": [{"ip": "10.0.99.11", "netmask": "255.255.255.0"}]
+    }
+  }
+}
+```
+
+**تعديل بـ PATCH** (دمج وصف جديد) والرد `204 No Content`:
+
+```text
+$ curl -s -o /dev/null -w "%{http_code}\n" -u netadmin --cacert r1-ca.pem -X PATCH \
+    -H "Content-Type: application/yang-data+json" \
+    -d '{"ietf-interfaces:interface":{"name":"GigabitEthernet1","description":"MGMT via RESTCONF"}}' \
+    https://10.0.99.11/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+Enter host password for user 'netadmin':
+204
+R1# show running-config interface GigabitEthernet1 | include description
+ description MGMT via RESTCONF
+```
+
+**جلسة NETCONF خام** للتعلم: `ssh -p 830 netadmin@10.0.99.11 -s netconf` يعيد رسالة `<hello>` طويلة تعدد القدرات، منها مثلاً `urn:ietf:params:netconf:base:1.1` و`urn:ietf:params:netconf:capability:candidate:1.0`، وهذه أسرع طريقة للتحقق من أن NETCONF يعمل وأن candidate مفعّل.
+
+#### الأخطاء الشائعة
+
+- **تفعيل `netconf-yang` دون `aaa new-model`** أو بمستخدم صلاحيته أقل من 15، فتُرفض المصادقة.
+- **تفعيل `restconf` دون `ip http secure-server`**، فلا يوجد ما يخدم HTTPS.
+- **الاتصال بـ NETCONF على المنفذ 22** بدل 830، أو دون `-s netconf`.
+- **ترويسات خاطئة في RESTCONF**: `application/json` بدل `application/yang-data+json`، فيرد الجهاز بخطأ.
+- **عدم ترميز `/` في أسماء الواجهات** داخل URI.
+- **استخدام PUT بدل PATCH** لتعديل ورقة واحدة، فيُستبدل المورد كاملاً ويُحذف ما لم يُرسل.
+- **التعديل على running مباشرة بعد تفعيل candidate**؛ يصبح running للقراءة فقط عبر NETCONF ويجب الاعتماد بـ commit.
+- **تعطيل التحقق من الشهادة** (`-k` أو `verify=False`) في الإنتاج.
+
+#### استكشاف الأعطال
+
+1. `show netconf-yang status`: هل الخدمة مفعّلة والمنفذ 830 وcandidate؟
+2. `show platform software yang-management process`: هل كل العمليات `Running`؟ بعد التفعيل مباشرة انتظر دقيقتين.
+3. `show ip http server secure status` (أو ما يماثله حسب الإصدار) للتأكد من أن HTTPS يعمل، و`show running-config | include restconf`.
+4. `show netconf-yang sessions` و`show netconf-yang datastores`: من يمسك قفلاً على مخزن؟ قفل عالق يمنع التعديلات الأخرى.
+5. `show netconf-yang statistics`: عدادات `in-bad-rpcs` و`rpc-errors` تكشف رسائل غير صالحة.
+6. من العميل: رمز HTTP (401 مصادقة، 404 مسار URI أو اسم النموذج، 400 جسم لا يطابق النموذج، 409 تعارض)، ونص `rpc-error` في NETCONF (`error-tag` و`error-message`).
+7. `show logging | include DMI` لرسائل التغييرات المطبقة عبر واجهة النماذج، وتحقق من ACL على 830 و443 ومن قائمة `ip http access-class`.
+
+#### نقاط مهمة للامتحان
+
+- NETCONF: XML فوق SSH على TCP 830، ورسائل `<hello>` و`<rpc>` و`<rpc-reply>`، والطبقات: المحتوى والعمليات والرسائل والنقل.
+- مخازن NETCONF: running وstartup وcandidate؛ وcandidate على IOS XE بـ `netconf-yang feature candidate-datastore` ثم `<commit>`.
+- RESTCONF: HTTPS 443، وJSON أو XML بالأنواع `application/yang-data+json` و`+xml`، والمسار `/restconf/data/...`.
+- GET = get، وPOST = create، وPUT = replace، وPATCH = merge، وDELETE = delete.
+- التفعيل: `aaa new-model` ومستخدم بصلاحية 15، ثم `netconf-yang`، و`ip http secure-server` مع `restconf`.
+- التحقق: `show netconf-yang status` و`sessions` و`show platform software yang-management process`.
+- النماذج على IOS XE: Cisco native وIETF وOpenConfig.
+
+#### أسئلة مراجعة
+
+1. فعّلت `restconf` وأرسلت طلب GET فلم يرد الجهاز على المنفذ 443. ما الناقص غالباً؟
+   <details><summary>الإجابة</summary>خادم HTTPS: `ip http secure-server`. RESTCONF يعمل فوقه، وقد يلزم أيضاً `ip http authentication local` وAAA ومستخدم بصلاحية 15.</details>
+2. ما عملية NETCONF المكافئة لطلب RESTCONF بطريقة PATCH؟ وما الرد الناجح المعتاد؟
+   <details><summary>الإجابة</summary>`<edit-config>` بعملية merge، والرد المعتاد `204 No Content`.</details>
+3. لماذا يُفضل NETCONF مع candidate عند تعديل عشرين جهازاً بتغيير معقد؟
+   <details><summary>الإجابة</summary>لأنه يتيح القفل والتحقق والاعتماد دفعة واحدة، والاعتماد المؤكد مع مهلة يتراجع تلقائياً إن انقطع الوصول؛ بينما كل طلب RESTCONF معاملة منفصلة دون مخزن مسودة.</details>
+4. ما URI لقراءة الواجهة `GigabitEthernet1/0/1` بنموذج `ietf-interfaces`؟
+   <details><summary>الإجابة</summary>`/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1%2F0%2F1`، مع ترميز `/` في المفتاح إلى `%2F`.</details>
+5. كيف تتحقق سريعاً من أن الجهاز يدعم candidate وXPath قبل كتابة سكربت؟
+   <details><summary>الإجابة</summary>بفتح جلسة NETCONF (`ssh -p 830 ... -s netconf` أو `server_capabilities` في ncclient) وقراءة القدرات في رسالة `<hello>` مثل `:candidate` و`:xpath`.</details>
+6. أُرسل طلب PUT بجسم يحتوي الوصف فقط لواجهة لها عنوان IP. ما الخطر؟
+   <details><summary>الإجابة</summary>PUT يستبدل المورد كله بما أُرسل، فقد يُحذف عنوان IP وغيره من الإعدادات غير المذكورة؛ لتعديل جزئي يُستخدم PATCH.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب ENCOR 18-01: NETCONF بـ ncclient وRESTCONF على IOS-XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
+- [لاب ENCOR 17-01: واجهات REST بـ Python requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
+- [لاب ENCOR 19-01: نماذج YANG — أشجار pyang والنماذج الأصلية وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
+- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- [وحدة ENCOR 18: NETCONF وRESTCONF](../../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) للشرح الكامل بالإنجليزية، و[وحدة ENCOR 19: نماذج YANG](../../../ccnp-enterprise/encor/19-yang-models/README.md).
