@@ -562,6 +562,7 @@ aaa group server radius ISE-GRP
  server name ISE1
 aaa authentication dot1x ISE-AUTH group ISE-GRP
 aaa authorization network ISE-AUTHZ group ISE-GRP
+aaa authentication login WEBAUTH-LIST group ISE-GRP
 
 ! 1) Enterprise: WPA2/WPA3 with 802.1X
 wlan CORP 1 CORP-SECURE
@@ -583,7 +584,7 @@ wlan GUEST 3 GUEST-WIFI
  no security wpa wpa2
  no security wpa akm dot1x
  security web-auth
- security web-auth authentication-list ISE-AUTH
+ security web-auth authentication-list WEBAUTH-LIST
  security web-auth parameter-map global
  no shutdown
 ```
@@ -645,7 +646,7 @@ ID   Profile Name   SSID           Status  Security
 - [لاب ENCOR 13-01: WPA3-Enterprise وشبكة الضيوف على Catalyst 9800](../../../ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) — المستوى المتقدم.
 - [لاب CCNA 11-01: WLAN بـ WPA2/WPA3-PSK وشبكة 802.1X](../../../ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) — المستوى الأساسي.
 - [لاب CCNA 14-02: AAA وRADIUS و802.1X](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-02-aaa-radius-8021x/README.md) — المستوى المتوسط.
-- أقسام مرتبطة: [5.1.b AAA في هذا الكتاب](05-security.md#topic-5.1.b) و[5.4.d TrustSec وMACsec](05-security.md#topic-5.4.d) و[CCNA 5.10 بروتوكولات أمان اللاسلكي](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.10).
+- أقسام مرتبطة: [5.1.b AAA في هذا الكتاب](05-security.md#topic-5.1.b) و[5.4.d TrustSec وMACsec](05-security.md#topic-5.4.d) و[CCNA 5.9 بروتوكولات أمان اللاسلكي](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.9).
 
 <a id="legacy-private-vlans"></a>
 ### L1.6 — الشبكات المحلية الافتراضية الخاصة (Private VLANs)
