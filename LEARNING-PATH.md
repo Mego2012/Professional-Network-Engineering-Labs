@@ -7,6 +7,8 @@ to study, what to build, and how to know you are ready to move on.
 > The phase-by-phase order, with Official / Additional / Advanced labels, is in
 > [Networking path: routing before switching](docs/learning-path/NETWORKING-ROUTING-FIRST.md).
 > Progress against the plan is in the [implementation tracker](docs/IMPLEMENTATION-TRACKER.md).
+> **Security track (new):** CCST Cybersecurity → Security+ → CCNA Cybersecurity → CCNP Security SCOR, with Fortinet and
+> Sophos firewall branches — see the [security path](docs/learning-path/SECURITY-PATH.md) (blueprints registered, no content yet).
 
 ```mermaid
 flowchart TB
@@ -43,6 +45,7 @@ flowchart TB
 | **CCNA exam** | Stages 0–2, then [Projects 01–02](projects/README.md) |
 | **CCNP Enterprise** | CCNA, then Stages 5–6, then Projects 03–06 |
 | **Windows Server administrator** | Stages 0, 3, 4, 4b, then Projects 07–09 |
+| **Security analyst / security engineer** | Stage 0, CCNA 01–05, 13, 14, then the [security path](docs/learning-path/SECURITY-PATH.md) (blueprints only so far) |
 | **Backup / endpoint security administrator** | Stages 0, 3, then [Veeam](veeam/README.md) and [Kaspersky](kaspersky/README.md) |
 | **Network automation engineer** | CCNA 17, ENCOR 15–19, Stage 7, then the automation part of Project 10 |
 | **Infrastructure engineer (both worlds)** | All stages in order; finish with Project 10 |

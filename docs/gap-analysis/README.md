@@ -1,6 +1,7 @@
 # Certification Gap Analysis
 
-Snapshot of 2026-12-09, after mapping the existing curriculum to the official blueprints.
+Snapshot of 2026-12-09, after mapping the existing curriculum to the official blueprints. The four security-track rows were added on
+2026-12-16 when those blueprints were registered; the total row is still the 2026-12-09 snapshot of the earlier certifications.
 The live numbers are always in [COVERAGE.md](../../COVERAGE.md) (`python3 tools/coverage.py`).
 
 A **topic** is a leaf of the official blueprint. It is **complete** when a module teaches it and at
@@ -19,6 +20,10 @@ the number of new labs needed is lower than the number of slots.
 | Kaspersky KSC (no public exam) | no-public-exam | 12 | 12 | 12 | 0 | 0 | 21 | 0% | [kaspersky-ksc](kaspersky-ksc.md) |
 | Fortinet NSE 4 FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 11 | 33 | 0% | [fortinet-nse4-fortios-7.6](fortinet-nse4-fortios-7.6.md) |
 | Sophos Firewall support exam | current | 21 | 0 | 0 | 0 | 21 | 63 | 0% | [sophos-firewall-network-support](sophos-firewall-network-support.md) |
+| Cisco CCST Cybersecurity 100-160 | current | 23 | 0 | 0 | 0 | 23 | 69 | 0% | [ccst-cybersecurity-100-160](ccst-cybersecurity-100-160.md) |
+| Cisco CCNA Cybersecurity 200-201 CCNACBR v1.2 | current | 161 | 0 | 0 | 0 | 161 | 483 | 0% | [ccnacbr-200-201-v1.2](ccnacbr-200-201-v1.2.md) |
+| Cisco CCNP Security SCOR 350-701 v2.0 | current | 47 | 0 | 0 | 0 | 47 | 141 | 0% | [scor-350-701-v2.0](scor-350-701-v2.0.md) |
+| Fortinet NSE 7 Secure Networking 7.6 Architect | current | 15 | 0 | 0 | 0 | 15 | 45 | 0% | [fortinet-nse7-secure-networking-7.6](fortinet-nse7-secure-networking-7.6.md) |
 | **Total (active)** | | **416** | **309** | **257** | **61** | **107** | **769** | **14.7%** | |
 
 Retired, kept for reference and not a coverage target: AZ-800 and AZ-801 (retired 2026-09-30).
@@ -38,6 +43,12 @@ had three levelled labs.
 | Fortinet NSE 4 | The detailed exam description needs a Fortinet login. The registry uses the official public topics of the FortiOS 7.6 Administrator course |
 | Sophos | Uses the official public Sophos Firewall support exam topics. The Engineer/Architect outlines need a partner login |
 | Kaspersky | No public certification exam. The registry is the repository's own curriculum, based on the official KSC 15.1 documentation |
+| CCST Cybersecurity | Cisco publishes no domain weights, version number, question count or passing score. The registry uses the official *Objective Domains* PDF on learningcontent.cisco.com; the exam-topics page on learningnetwork.cisco.com could not be reached to check for a newer revision |
+| CCNA Cybersecurity | The official v1.2 document numbers the sub-items of 3.6 as 3.7.a–c; the ids are kept as published |
+| SCOR v2.0 | Cisco's first v2.0 test date (2026-08-27 per Cisco's blog) could not be retrieved from blogs.cisco.com, so `valid_from` is not set |
+| Fortinet NSE 7 | Topics are unnumbered (ids assigned in published order) and weights are ranges, recorded in the registry `notes` |
+| CompTIA Security+ | **Not registered.** The numbered objectives PDF is served from `lecbyo.files.cmp.optimizely.com`, which this environment cannot reach. See the [security path](../learning-path/SECURITY-PATH.md) |
+| Sophos Firewall Engineer / Architect | **Not registered.** No public official outline; course details need the partner portal |
 | AZ-802 | 23 topics need an Azure subscription (Arc, Azure Files, Azure Monitor, Azure VMs, Update Manager). Those labs state the cost and the free-trial options |
 
 ## Implementation order
@@ -48,3 +59,4 @@ had three levelled labs.
 4. **Veeam and Kaspersky:** level the existing labs, then add the missing topics (Software Appliance, NAS backup, Enterprise Manager, plug-ins).
 5. **Fortinet and Sophos:** build the new `firewalls/` track from the module proposals in their gap analyses.
 6. **CCNA v2.0:** close the 8 v2.0-only topics before the exam goes live on 2027-02-03.
+7. **Security track:** follow the [security path](../learning-path/SECURITY-PATH.md) order: CCST Cybersecurity, CCNA Cybersecurity, SCOR; the Fortinet NSE 7 modules come after the NSE 4 modules.
