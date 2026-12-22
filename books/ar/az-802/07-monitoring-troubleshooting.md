@@ -2239,3 +2239,998 @@ Repair-Volume -DriveLetter E -Scan
 - لا يوجد بعد لاب أساسي خاص بالموضوع، ولا بنك أسئلة خاص به. الوحدة: [04-03 تخزين iSCSI](../../../windows-server/04-infrastructure-services/03-iscsi-storage/README.md).
 - أقسام مرتبطة: الفصل 5 [التخزين وخدمات الملفات (5.3.a الأقراص، 5.3.b وStorage Spaces، 5.3.i وiSCSI)](05-storage-and-files.md)، و[7.2.e أعطال الأداء](#topic-7.2.e).
 
+
+<a id="topic-7.3.a"></a>
+### 7.3.a — استعادة الكائنات من سلة محذوفات AD (Restore objects from AD Recycle Bin)
+
+#### الشرح
+
+تحت الهدف 7.3 (استكشاف أعطال Active Directory)، أكثر «عطل» يواجهه مسؤول AD في الواقع ليس انهيار Server بل **حذف خاطئ**: مستخدم مهم، أو مجموعة أمان تحمل صلاحيات مشروع، أو OU كاملة بما فيها من حسابات. **سلة محذوفات Active Directory (AD Recycle Bin)** هي الميزة التي تجعل التراجع عن هذا الحذف عملية دقائق دون إيقاف أي DC ودون Backup.
+
+**ماذا يحدث للكائن عند حذفه؟** بدون السلة يتحول الكائن مباشرة إلى **شاهد (Tombstone)**: تُنزع منه معظم السمات (Attributes)، ومنها عضوية المجموعات ووصف الحساب والهاتف وغيرها، ويُنقل إلى الـ Container المخفية `CN=Deleted Objects`، ويبقى فيها مدة **عمر الشاهد (Tombstone lifetime)** ثم يمسحه جامع المهملات (Garbage collection). إعادة إحياء الشاهد ممكنة تقنياً لكنها تعيد كائناً «عارياً» من معظم سماته. أما مع السلة فتصبح دورة الحياة مرحلتين:
+
+| الحالة | السمة المميزة | السمات المحفوظة | المدة | قابل للاستعادة بالسلة؟ |
+|---|---|---|---|---|
+| حي (Live) | — | كلها | — | — |
+| محذوف (Deleted object) | `isDeleted = TRUE` | كلها تقريباً، ومنها الـ Links مثل عضوية المجموعات | `msDS-deletedObjectLifetime` | نعم، استعادة كاملة |
+| مُعاد تدويره (Recycled object) | `isRecycled = TRUE` | قليل منها فقط (مثل الشاهد القديم) | `tombstoneLifetime` | لا |
+| ممسوح | — | — | — | لا (يلزم Backup) |
+
+القيمتان مخزنتان في الكائن `CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=...`. إذا كانت `msDS-deletedObjectLifetime` فارغة (الافتراضي) فهي تساوي قيمة `tombstoneLifetime`، وهذه 180 يوماً في الـ Forests الحديثة. أي أن لديك افتراضياً نحو 180 يوماً لاستعادة كائن محذوف بكامل سماته.
+
+**المتطلبات والقيود:**
+
+- مستوى وظيفي للـ Forest (Forest functional level) لا يقل عن **Windows Server 2008 R2**. الـ Forests الجديدة على Windows Server 2025 تبدأ بمستوى 2016 على الأقل، فالشرط متحقق، لكن **السلة لا تُفعّل تلقائياً** في أي إصدار.
+- التفعيل على مستوى الـ Forest كلها و**لا يمكن التراجع عنه** (Irreversible).
+- الكائنات التي حُذفت **قبل** التفعيل تبقى شواهد عادية، ولا تعيدها السلة؛ لها الاستعادة الموثوقة من Backup (الموضوع 7.3.b).
+- السلة تحمي من **الحذف**، لا من **التعديل الخاطئ** للسمات. إذا غُيّر وصف مئات الحسابات أو أُفرغت مجموعة من أعضائها فالسلة لا تساعد؛ هنا تفيد **AD Snapshots** بـ `ntdsutil snapshot` مع `dsamain` لقراءة القيم القديمة، أو الاستعادة الموثوقة.
+
+**طرق التفعيل والاستعادة:**
+
+1. **Active Directory Administrative Center (ADAC):** انقر بالزر الأيمن على اسم الـ Domain في جزء التنقل ← **Enable Recycle Bin** ← تأكيد، ثم حدّث العرض (F5). بعدها تظهر الـ Container **Deleted Objects** تحت الـ Domain، وفيها لكل كائن الأمران **Restore** (إلى المكان الأصلي، أي `lastKnownParent`) و**Restore To** (إلى OU أخرى)، مع أعمدة مثل *When Deleted* و*Last known parent*.
+2. **PowerShell (الوحدة ActiveDirectory):** `Enable-ADOptionalFeature` للتفعيل، و`Get-ADObject -IncludeDeletedObjects` للبحث، و`Restore-ADObject` للاستعادة، مع `-TargetPath` لاستعادة الكائن في مكان آخر.
+
+التفعيل تعديل على قسم الإعدادات (Configuration partition) تتولاه الوحدة التي تحمل دور **Domain Naming Master**، ثم يُنسخ إلى باقي الوحدات؛ لذلك انتظر اكتمال النسخ قبل الاعتماد على السلة في كل المواقع.
+
+**ترتيب الاستعادة الهرمي:** إذا حُذفت OU بما فيها، فلا يمكن استعادة الأبناء قبل الأب، لأن الأب نفسه غير موجود. استعد الـ OU أولاً، ثم الكائنات التي `lastKnownParent` لها يساوي الـ OU المستعادة. وفي الشجرة العميقة كرر الخطوة من الأعلى إلى الأسفل.
+
+**ما الذي يعود مع الكائن؟** الـ SID نفسه (فتعود صلاحيات NTFS والمشاركات التي تشير إليه)، والـ objectGUID، وكلمة المرور، وعضوية المجموعات (لأن Links العضوية تبقى في حالة معطلة ثم تُفعّل)، وحالة التمكين. أما ما حذفه المسؤول **خارج** AD، مثل صندوق بريد في نظام آخر أو مجلد المستخدم، فليس من شأن السلة.
+
+```mermaid
+flowchart LR
+    L["كائن حي<br/>Live"] -- "حذف" --> D["Deleted object<br/>isDeleted=TRUE<br/>كل السمات محفوظة"]
+    D -- "Restore-ADObject<br/>أو Restore في ADAC" --> L
+    D -- "بعد msDS-deletedObjectLifetime" --> R["Recycled object<br/>isRecycled=TRUE"]
+    R -- "بعد tombstoneLifetime" --> G["مسح نهائي<br/>Garbage collection"]
+    R -. "لا استعادة إلا من Backup" .-> B["الاستعادة الموثوقة<br/>DSRM + ntdsutil"]
+```
+
+**الوقاية:** خيار **Protect object from accidental deletion** (السمة المقابلة في PowerShell `ProtectedFromAccidentalDeletion`) يضيف إدخال رفض حذف لـ Everyone، وهو مفعل افتراضياً على الـ OUs التي تُنشأ من ADUC أو ADAC. ويُضاف إليه تقليل من يملك صلاحية الحذف عبر التفويض (الموضوع 6.2.h).
+
+#### مثال عملي
+
+حذف مساعد OU باسم `Finance` فيها 40 مستخدماً ومجموعتان. نتحقق أولاً من أن السلة مفعلة في الـ Forest:
+
+```powershell
+Import-Module ActiveDirectory
+Get-ADOptionalFeature -Filter "Name -eq 'Recycle Bin Feature'" |
+    Select-Object Name, EnabledScopes
+```
+
+```text
+Name                EnabledScopes
+----                -------------
+Recycle Bin Feature {CN=Partitions,CN=Configuration,DC=corp,DC=example,DC=com, CN=NTDS Settings,CN=DC01,...}
+```
+
+مخرجات تمثيلية: وجود قيم في `EnabledScopes` يعني أن السلة مفعلة. لو كانت فارغة لكان التفعيل (قبل الحذف وليس بعده):
+
+```powershell
+Enable-ADOptionalFeature -Identity 'Recycle Bin Feature' -Scope ForestOrConfigurationSet `
+    -Target 'corp.example.com' -Server (Get-ADForest).DomainNamingMaster
+```
+
+البحث عن المحذوفات ومعرفة المدة المتبقية:
+
+```powershell
+Get-ADObject -Filter 'isDeleted -eq $true -and Name -like "*Finance*"' -IncludeDeletedObjects `
+    -Properties lastKnownParent, whenChanged |
+    Format-Table Name, ObjectClass, lastKnownParent, whenChanged -AutoSize
+
+# كم يوماً تبقى المحذوفات قابلة للاستعادة؟
+$ds = "CN=Directory Service,CN=Windows NT,CN=Services,$((Get-ADRootDSE).configurationNamingContext)"
+Get-ADObject $ds -Properties tombstoneLifetime, msDS-deletedObjectLifetime
+```
+
+```text
+Name                                              ObjectClass        lastKnownParent                     whenChanged
+----                                              -----------        ---------------                     -----------
+Finance...                                        organizationalUnit OU=Corp,DC=corp,DC=example,DC=com   12/20/2026 09:41
+```
+
+مخرجات تمثيلية ومختصرة؛ اسم الكائن المحذوف يحمل بعد الاسم الأصلي لاحقة `DEL:` ومعرّفه (اختُصرت هنا بالنقاط)، ولذلك يُبحث بـ `-like`. الاستعادة من الأعلى إلى الأسفل:
+
+```powershell
+# 1) الـ OU نفسها
+Get-ADObject -Filter 'isDeleted -eq $true -and msDS-LastKnownRDN -eq "Finance"' -IncludeDeletedObjects |
+    Restore-ADObject
+
+# 2) كل ما كان بداخلها مباشرة
+Get-ADObject -Filter 'isDeleted -eq $true -and lastKnownParent -eq "OU=Finance,OU=Corp,DC=corp,DC=example,DC=com"' `
+    -IncludeDeletedObjects | Restore-ADObject
+
+# 3) التحقق من عودة العضوية لمستخدم
+Get-ADUser 'salma.nasser' -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+
+# 4) حماية الـ OU من تكرار الخطأ
+Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -ProtectedFromAccidentalDeletion $true
+```
+
+ولاستعادة مستخدم واحد إلى OU مؤقتة للمراجعة: `Get-ADObject -Filter 'isDeleted -eq $true -and msDS-LastKnownRDN -eq "Omar Khalil"' -IncludeDeletedObjects | Restore-ADObject -TargetPath 'OU=Quarantine,DC=corp,DC=example,DC=com'`. في ADAC تكافئ ذلك **Restore To**.
+
+#### الأخطاء الشائعة
+
+- تفعيل السلة **بعد** وقوع الحذف ثم توقع استعادة الكائنات؛ ما حُذف قبل التفعيل لا يعود بها.
+- محاولة استعادة المستخدمين قبل استعادة الـ OU الأم، فيفشل الأمر لأن الأب غير موجود.
+- إنشاء حساب جديد بالاسم نفسه بدلاً من الاستعادة: SID جديد، فتضيع كل الصلاحيات والعضويات.
+- الاعتماد على السلة لإصلاح **تعديل** خاطئ على السمات.
+- انتظار أكثر من مدة `msDS-deletedObjectLifetime`؛ بعدها يصبح الكائن Recycled ولا يعود إلا من Backup.
+- تعطيل `ProtectedFromAccidentalDeletion` للنقل ثم نسيان إعادته.
+- الاستعادة على DC في فرع ثم الاستغراب من عدم ظهور الكائن في المقر قبل اكتمال النسخ.
+
+#### استكشاف الأعطال
+
+1. **لا تظهر Container Deleted Objects في ADAC:** تحقق من التفعيل بـ `Get-ADOptionalFeature`، ثم من النسخ إلى الوحدة التي يتصل بها ADAC، ثم حدّث العرض.
+2. **`Restore-ADObject` يفشل بخطأ يخص الأب:** ابحث عن الأب المحذوف بالسمة `lastKnownParent` واستعده أولاً، أو استخدم `-TargetPath` إلى OU موجودة.
+3. **يفشل بسبب تعارض الاسم:** يوجد الآن كائن حي بالاسم نفسه (أنشأه أحدهم بعد الحذف). أعد تسمية الحي أو احذفه بعد التأكد، أو استعد إلى مكان آخر.
+4. **لا يجد البحث الكائن:** نسيت `-IncludeDeletedObjects`، أو الكائن تجاوز المدة فصار Recycled، أو حُذف قبل تفعيل السلة. هنا الحل الاستعادة الموثوقة.
+5. **من حذف ومتى؟** فعّل تدقيق تغييرات خدمة الدليل (Audit Directory Service Changes)، وابحث في سجل Security على الوحدات عن الحدث **5141** (حذف كائن في خدمة الدليل)، و`repadmin /showobjmeta` على الكائن المستعاد لمعرفة الوحدة الأصلية للتغيير.
+
+#### نقاط مهمة للامتحان
+
+- السلة تتطلب Forest functional level ‏Windows Server 2008 R2 أو أعلى، والتفعيل لا رجعة فيه ولا يتم تلقائياً.
+- التفعيل: `Enable-ADOptionalFeature -Identity 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target <forest>` أو **Enable Recycle Bin** في ADAC.
+- الاستعادة: `Get-ADObject -IncludeDeletedObjects` ثم `Restore-ADObject` (و`-TargetPath` لمكان آخر)، أو **Restore**/**Restore To** في ADAC.
+- الاستعادة هرمية: الأب أولاً ثم الأبناء عبر `lastKnownParent`.
+- الكائن المستعاد يحتفظ بالـ SID وكلمة المرور وعضوية المجموعات.
+- المدة الافتراضية تساوي `tombstoneLifetime` (‏180 يوماً) ما لم تُضبط `msDS-deletedObjectLifetime`.
+
+#### أسئلة مراجعة
+
+1. حُذف مستخدم قبل ثلاثة أيام، والسلة مفعلة منذ سنة. أنشأ مكتب الدعم حساباً جديداً بالاسم نفسه فلم يستطع المستخدم فتح ملفاته. لماذا وما الحل الصحيح؟
+   <details><summary>الإجابة</summary>الحساب الجديد له SID جديد لا يظهر في قوائم الصلاحيات. الحل حذف (أو إعادة تسمية) الحساب الجديد ثم استعادة الأصلي بـ `Restore-ADObject` فيعود بالـ SID القديم وعضوياته.</details>
+2. حُذفت OU فيها 200 حساب. نفذت `Restore-ADObject` على كل الكائنات المحذوفة دفعة واحدة فاستُعيد بعضها وفشل الباقي. ما السبب؟
+   <details><summary>الإجابة</summary>الترتيب: الكائنات الأبناء لا تُستعاد قبل أن تعود الـ OU الأم. يجب استعادة الـ OU أولاً ثم الأبناء عبر `lastKnownParent`، وتكرار ذلك لكل مستوى.</details>
+3. غيّر Script خاطئ سمة `department` لكل المستخدمين. هل تساعد السلة؟
+   <details><summary>الإجابة</summary>لا، فهي للكائنات المحذوفة فقط. يُستخدم مصدر بيانات صحيح (HR)، أو AD Snapshot مع `dsamain` لقراءة القيم القديمة وإعادة كتابتها، أو استعادة موثوقة عند الحاجة.</details>
+4. فعّلت السلة اليوم لتستعيد مجموعة حُذفت أمس. ما النتيجة؟
+   <details><summary>الإجابة</summary>لن تظهر المجموعة ككائن قابل للاستعادة الكاملة لأنها حُذفت قبل التفعيل وأصبحت شاهداً بلا عضوية. الحل استعادة موثوقة من Backup للنظام في DSRM.</details>
+5. أين تُعرف المدة التي يبقى فيها الكائن قابلاً للاستعادة، وما قيمتها الافتراضية؟
+   <details><summary>الإجابة</summary>في السمة `msDS-deletedObjectLifetime` على كائن `CN=Directory Service` في قسم الإعدادات؛ إن كانت فارغة فتساوي `tombstoneLifetime`، أي 180 يوماً في الـ Forests الحديثة.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 02-02-01: تصميم الـ OUs والمستخدمين بالجملة ومجموعات AGDLP والتفويض وgMSA وسلة المحذوفات](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) — المستوى الأساسي.
+- [Lab 05-05-01: Backup حالة النظام لـ AD وسلة المحذوفات والاستعادة الموثوقة في DSRM](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) — المستوى الأساسي.
+- لا يوجد بعد بنك أسئلة خاص بالموضوع. الوحدتان: [02-02 الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md)، و[05-05 الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
+- أقسام مرتبطة: [1.3.a المستخدمون والمجموعات](01-ad-ds.md#topic-1.3.a)، و[6.2.h التفويض في AD](06-security.md#topic-6.2.h)، و[7.3.b الاستعادة في DSRM](#topic-7.3.b).
+
+<a id="topic-7.3.b"></a>
+### 7.3.b — استعادة قاعدة بيانات AD بوضع استعادة خدمات الدليل (Recover AD database by using Directory Services Restore Mode)
+
+#### الشرح
+
+تحت الهدف 7.3، عندما لا تكفي سلة المحذوفات (كائنات حُذفت قبل تفعيلها، أو تعديل جماعي خاطئ، أو قاعدة بيانات تالفة على DC) يصبح الحل **استعادة حالة النظام (System state)** للـ Domain Controller. ولأن قاعدة البيانات `NTDS.dit` لا يمكن استبدالها وخدمة الدليل تعمل، يُقلع الـ Server في **وضع استعادة خدمات الدليل (Directory Services Restore Mode, DSRM)**.
+
+**ما هو DSRM؟** وضع إقلاع آمن خاص بالـ Controllers، يعمل فيه الـ Server دون تحميل AD DS، فتكون قاعدة البيانات **غير متصلة (Offline)** ويمكن استعادتها أو فحصها أو ضغطها. ولأن AD غير متاح فلا يمكن تسجيل الدخول بحساب Domain؛ يُستخدم **حساب مسؤول DSRM**، وهو حساب محلي في قاعدة SAM الخاصة بالـ DC، كلمة مروره تُحدد عند الترقية (المعامل `-SafeModeAdministratorPassword` في `Install-ADDSForest` و`Install-ADDSDomainController`). كلمة المرور هذه تختلف لكل DC، وغالباً تُنسى، فيجب توثيقها أو مزامنتها.
+
+**إدارة كلمة مرور DSRM بـ ntdsutil:**
+
+- `ntdsutil "set dsrm password" "reset password on server null" q q` تعيين كلمة جديدة على الـ Server المحلي (يطلبها بشكل تفاعلي).
+- `ntdsutil "set dsrm password" "sync from domain account dsrmsync" q q` مزامنتها مع كلمة مرور حساب Domain مخصص (معطل عادة)، وتُكرر بمهمة مجدولة لتبقى متزامنة.
+
+**طرق الدخول إلى DSRM:**
+
+| الطريقة | الأمر أو المسار | ملاحظة |
+|---|---|---|
+| bcdedit | `bcdedit /set safeboot dsrepair` ثم إعادة التشغيل | يبقى الـ Server يقلع في DSRM حتى `bcdedit /deletevalue safeboot` |
+| System Configuration | `msconfig` ← Boot ← Safe boot ← **Active Directory repair** | الأثر نفسه، وتُلغى العلامة بعد الانتهاء |
+| قائمة الإقلاع المتقدمة | F8 أو Advanced startup ← **Directory Services Repair Mode** | يحتاج وصولاً إلى الشاشة؛ في Azure يُستخدم bcdedit مع Serial Console حسب توفره |
+
+**بديل للصيانة دون DSRM:** منذ Windows Server 2008 يمكن إيقاف خدمة AD DS نفسها (`Stop-Service NTDS -Force`، المسماة **Restartable AD DS**) لعمليات مثل ضغط قاعدة البيانات أو فحصها بـ ntdsutil، بينما تبقى الخدمات الأخرى تعمل. لكن **استعادة حالة النظام لـ DC تتطلب DSRM**. السلوك الافتراضي أن حساب DSRM لا يُستخدم إلا في DSRM؛ ويغيّره السجل `DsrmAdminLogonBehavior` تحت `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` (‏0 الافتراضي في DSRM فقط، و1 عند إيقاف AD DS أيضاً، و2 دائماً وهو غير مستحسن أمنياً).
+
+**Backup حالة النظام:** بميزة **Windows Server Backup** (‏`Install-WindowsFeature Windows-Server-Backup`) والأمر `wbadmin start systemstatebackup -backupTarget:<volume>`. تشمل حالة النظام لـ DC قاعدة `NTDS.dit` وسجلاتها وSYSVOL والسجل (Registry) وملفات الإقلاع وغيرها. **عمر Backup المفيد لا يتجاوز عمر الشاهد** (180 يوماً)؛ استعادة أقدم منه تعيد كائنات انتهت شواهدها لدى الشركاء فتنشئ كائنات متبقية.
+
+**نوعا الاستعادة:**
+
+- **غير موثوقة (Non-authoritative):** تعيد قاعدة البيانات إلى حالة الـ Backup، ثم بعد الإقلاع العادي تحصل الوحدة على **InvocationID** جديد وتستقبل من الشركاء كل ما تغير بعد الـ Backup. مناسبة لقاعدة تالفة على DC واحد بينما الآخرون سليمون. **أي كائن حذفه الشركاء بعد الـ Backup سيُحذف مرة أخرى**، لذلك لا تصلح وحدها لإرجاع المحذوفات.
+- **موثوقة (Authoritative):** بعد الاستعادة غير الموثوقة، **وقبل إعادة التشغيل**، تُعلَّم كائنات محددة بأنها المرجع بـ `ntdsutil "activate instance ntds" "authoritative restore" "restore object <DN>"` أو `"restore subtree <DN>"`. تزيد الأداة رقم إصدار سمات هذه الكائنات بمقدار كبير (100000 افتراضياً)، فتفوز في حل التعارض وتُنسخ إلى كل الوحدات بدلاً من أن يُعاد حذفها. وتنشئ ntdsutil ملفاً نصياً بالكائنات المستعادة، وعند وجود Back-links مثل عضوية المجموعات ملف `.ldf` يُستورد بعد الإقلاع العادي بـ `ldifde -i -f <file>` لإعادة العضويات حسب الحالة. لا تُستعاد الـ Schema استعادة موثوقة.
+
+```mermaid
+flowchart TD
+    A["المشكلة"] --> B{"كائنات محذوفة<br/>والسلة كانت مفعلة؟"}
+    B -- "نعم" --> RB["Restore-ADObject<br/>(7.3.a)"]
+    B -- "لا" --> C{"قاعدة تالفة على DC واحد<br/>والآخرون سليمون؟"}
+    C -- "نعم" --> NA["DSRM + wbadmin systemstaterecovery<br/>استعادة غير موثوقة"]
+    C -- "لا: نريد إرجاع كائنات" --> AU["DSRM + استعادة غير موثوقة<br/>ثم ntdsutil authoritative restore<br/>قبل إعادة التشغيل"]
+    NA --> Z["bcdedit /deletevalue safeboot<br/>إقلاع عادي ثم repadmin /showrepl"]
+    AU --> Z
+```
+
+**صيانة قاعدة البيانات في الوضع غير المتصل:** من ntdsutil: `files` ← `info` (المسارات والأحجام)، و`integrity` (فحص بنية ESE)، و`semantic database analysis` ثم `go` (فحص منطقي)، و`compact to <folder>` لضغط القاعدة ثم نسخها مكان الأصلية. هذه أوامر تُستخدم عند التلف أو الحاجة لاستعادة مساحة، ودائماً بعد Backup.
+
+#### مثال عملي
+
+حُذفت OU باسم `Sales` قبل يومين في Forest لم تُفعّل فيها السلة. يوجد Backup حالة نظام ليلي على DC02 أُخذ قبل الحذف.
+
+```powershell
+# على DC02: معرفة نسخ الـ Backup المتاحة
+wbadmin get versions -backupTarget:E:
+# الدخول إلى DSRM
+bcdedit /set safeboot dsrepair
+Restart-Computer
+```
+
+بعد الإقلاع، سجّل الدخول بـ `.\Administrator` وكلمة مرور DSRM:
+
+```powershell
+wbadmin start systemstaterecovery -version:12/20/2026-01:00 -backupTarget:E: -quiet
+# قبل إعادة التشغيل: تعليم الـ OU وما تحتها كمرجع
+ntdsutil "activate instance ntds" "authoritative restore" "restore subtree OU=Sales,OU=Corp,DC=corp,DC=example,DC=com" q q
+```
+
+تطلب ntdsutil تأكيداً، ثم تعرض عدد السجلات التي حدّثتها ومقدار زيادة أرقام الإصدار (100000 افتراضياً) ونتيجة العملية. سيعرض ntdsutil أيضاً أسماء الملفات التي أنشأها (النص والـ LDF) في المجلد الحالي.
+
+```powershell
+bcdedit /deletevalue safeboot
+Restart-Computer
+# بعد الإقلاع العادي: استيراد الروابط العكسية إن وُجد ملف LDF
+ldifde -i -k -f .\ar_20261222-101247_links_corp.example.com.ldf
+# التحقق من انتشار الكائنات وأرقام الإصدار
+repadmin /syncall DC02 /AdeP
+repadmin /showobjmeta DC01 "OU=Sales,OU=Corp,DC=corp,DC=example,DC=com"
+```
+
+اسم ملف LDF في المثال توضيحي؛ استخدم الاسم الذي تطبعه الأداة. في مخرجات `showobjmeta` ترى رقم الإصدار للسمات قفز فوق 100000 وأن الوحدة الأصلية للتغيير هي DC02.
+
+#### الأخطاء الشائعة
+
+- إعادة التشغيل بعد `wbadmin` ونسيان `authoritative restore`، فتحذف الشركاء الكائنات المستعادة مرة أخرى.
+- نسيان `bcdedit /deletevalue safeboot`، فيعود الـ Server إلى DSRM في كل إقلاع.
+- عدم معرفة كلمة مرور DSRM لحظة الكارثة.
+- استعادة Backup أقدم من عمر الشاهد.
+- تنفيذ `restore subtree` على مستوى أعلى من اللازم (مثل Root الـ Domain)، فتُعاد قيم قديمة لكائنات لم تتضرر.
+- اعتبار استعادة Snapshot لـ VM بديلاً عن Backup حالة النظام على منصة لا تدعم VM-GenerationID، فيقع تراجع USN.
+
+#### استكشاف الأعطال
+
+1. **لا يقبل حساب DSRM:** تأكد من استخدام `.\Administrator` لا حساب Domain، وأعد التعيين من وضع عادي عبر `ntdsutil "set dsrm password"`.
+2. **`wbadmin` لا يجد نسخاً:** تحقق من الهدف بـ `wbadmin get versions -backupTarget:` ومن أن الـ Backup شمل System state.
+3. **عادت الكائنات ثم اختفت:** الاستعادة كانت غير موثوقة؛ كررها مع `authoritative restore`.
+4. **عادت الكائنات بلا عضوية في المجموعات:** استورد ملف LDF الذي أنشأته ntdsutil بـ `ldifde`.
+5. **بعد الاستعادة لا تنسخ الوحدة:** راجع `repadmin /showrepl` وسجل Directory Service؛ الحدث 2095 يعني تراجع USN (استعادة غير مدعومة)، والحدث 2042 تجاوز عمر الشاهد.
+6. **تلف القاعدة:** في DSRM أو مع إيقاف NTDS نفّذ `ntdsutil files integrity` ثم `semantic database analysis`.
+
+#### نقاط مهمة للامتحان
+
+- DSRM يقلع الـ DC دون AD DS؛ الدخول بحساب مسؤول DSRM المحلي.
+- الدخول: `bcdedit /set safeboot dsrepair`، والخروج: `bcdedit /deletevalue safeboot`.
+- Backup: `wbadmin start systemstatebackup`؛ الاستعادة: `wbadmin start systemstaterecovery -version:` في DSRM.
+- غير الموثوقة تُحدّث من الشركاء؛ الموثوقة بـ `ntdsutil "authoritative restore" "restore object|restore subtree"` قبل إعادة التشغيل، وتزيد رقم الإصدار 100000.
+- كلمة مرور DSRM تُغيّر بـ `ntdsutil "set dsrm password"` وتُزامن بـ `sync from domain account`.
+- عمر الـ Backup المفيد لا يتجاوز عمر الشاهد (180 يوماً).
+
+#### أسئلة مراجعة
+
+1. DC واحد من أربعة قاعدة بياناته تالفة، والباقي سليم. أي استعادة تختار؟
+   <details><summary>الإجابة</summary>استعادة غير موثوقة في DSRM (أو إنزال الوحدة وإعادة ترقيتها)؛ فالشركاء يحملون البيانات الحديثة وستتلقاها الوحدة بعد الإقلاع.</details>
+2. بعد استعادة حالة النظام في DSRM وإعادة التشغيل، ظهرت الـ OU المحذوفة دقائق ثم اختفت. ماذا حدث؟
+   <details><summary>الإجابة</summary>كانت الاستعادة غير موثوقة، فنسخ الشركاء إليها الحذف الأحدث. كان يجب تشغيل `ntdsutil "authoritative restore" "restore subtree <DN>"` قبل إعادة التشغيل.</details>
+3. مسؤول لا يعرف كلمة مرور DSRM لـ DC03 الذي يعمل بشكل طبيعي. كيف يصلح ذلك قبل الحاجة إليها؟
+   <details><summary>الإجابة</summary>من الوضع العادي على DC03: `ntdsutil "set dsrm password" "reset password on server null" q q`، أو المزامنة مع حساب Domain مخصص بـ `sync from domain account`.</details>
+4. ما الفرق بين إيقاف خدمة NTDS والإقلاع في DSRM؟
+   <details><summary>الإجابة</summary>إيقاف NTDS يتيح صيانة القاعدة (فحص، ضغط) مع بقاء الـ Server وخدماته الأخرى تعمل، لكن استعادة حالة النظام لـ DC تحتاج DSRM.</details>
+5. Backup حالة النظام الوحيد عمره 200 يوم. هل تستعيده لإرجاع مجموعة محذوفة؟
+   <details><summary>الإجابة</summary>لا؛ هو أقدم من عمر الشاهد (180 يوماً) فقد يعيد كائنات انتهت شواهدها لدى الشركاء فيسبب كائنات متبقية. يُعاد إنشاء المجموعة يدوياً بدلاً من ذلك.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 05-05-01: Backup حالة النظام لـ AD وسلة المحذوفات والاستعادة الموثوقة في DSRM](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) — المستوى الأساسي.
+- [Lab 05-05-02: AD Snapshots واستعادة السمات وBackup الـ GPO ومزامنة كلمة مرور DSRM](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
+- لا يوجد بعد بنك أسئلة خاص بالموضوع. الوحدات: [05-05 الـ Backup والتعافي](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، و[04-06 Backup وWSUS](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/README.md).
+- أقسام مرتبطة: [1.1.a نشر الـ Controllers](01-ad-ds.md#topic-1.1.a)، و[1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[7.3.a سلة المحذوفات](#topic-7.3.a)، و[7.3.c استعادة SYSVOL](#topic-7.3.c).
+
+<a id="topic-7.3.c"></a>
+### 7.3.c — استعادة SYSVOL (Recover SYSVOL)
+
+#### الشرح
+
+تحت الهدف 7.3، **SYSVOL** هو المجلد المشترك على كل DC (افتراضياً `C:\Windows\SYSVOL\sysvol\<domain>`، ويُشارك باسمي `SYSVOL` و`NETLOGON`) الذي يحمل **ملفات الـ Group Policy (Group Policy Template)** في مجلد `Policies`، وScripts تسجيل الدخول في `scripts`. كائن الـ GPO نفسه (Group Policy Container) يعيش في AD ويُنسخ بمحرك AD، أما ملفاته فتُنسخ بخدمة **DFS Replication (DFSR)** في مجموعة النسخ **Domain System Volume** والمجلد المنسوخ **SYSVOL Share**. لذلك قد يكون نسخ AD سليماً وSYSVOL معطلاً، فتظهر GPO بإصدارين مختلفين بين الوحدات.
+
+**FRS أم DFSR؟** خدمة FRS القديمة لم تعد مدعومة، والإصدارات الحديثة من Windows Server لا تقبل الترقية في Domain ما زال SYSVOL فيه على FRS. التحقق بـ `dfsrmig /getglobalstate`؛ الحالة المطلوبة **Eliminated** (الحالة 3). كل ما يلي يخص DFSR.
+
+**أعراض مشكلة SYSVOL:**
+
+- مستخدمون في موقع لا تُطبق عليهم GPO جديدة، و`gpresult` يظهر فشل قراءة `gpt.ini`.
+- في **GPMC** على عقدة الـ Domain تبويب **Status** (‏*Detect Now*) يعرض Controllers غير متزامنة في محتوى SYSVOL أو في صلاحياته مقارنة بالوحدة المرجعية.
+- الحدث **2213** في سجل *DFS Replication*: توقف DFSR بعد إيقاف غير نظيف (Dirty shutdown) لقاعدة بياناته، ونص الحدث نفسه يذكر أمر الاستئناف (استدعاء الأسلوب `ResumeReplication` لصنف WMI ‏`DfsrVolumeConfig` بمعرّف الوحدة التخزينية).
+- الحدث **4012**: انقطع الـ DC عن النسخ مدة أطول من `MaxOfflineTimeInDays` (‏60 يوماً افتراضياً)، فأوقف DFSR المجلد حماية من إعادة محتوى قديم.
+- غياب مشاركة SYSVOL أو NETLOGON (`net share`)، وهو عرض لوحدة لم تكمل التهيئة الأولى (قيمة `SysvolReady` تحت `HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters`).
+
+**الأداتان الرئيسيتان للاستعادة: السمتان على كائن الـ Subscription.** لكل DC كائن `CN=SYSVOL Subscription,CN=Domain System Volume,CN=DFSR-LocalSettings,CN=<DC>,OU=Domain Controllers,DC=...`. عليه سمتان:
+
+| السمة | القيمة | المعنى |
+|---|---|---|
+| `msDFSR-Enabled` | `FALSE` ثم `TRUE` | تعطيل SYSVOL على هذه الوحدة ثم إعادة تفعيله، فتُعيد DFSR تهيئة المجلد |
+| `msDFSR-Options` | `1` | تعليم هذه الوحدة كمصدر **موثوق (Primary)** عند إعادة التهيئة |
+
+**الاستعادة غير الموثوقة (Non-authoritative):** لوحدة واحدة SYSVOL فيها تالف أو قديم بينما الشركاء سليمون. على كائن اشتراكها: `msDFSR-Enabled = FALSE` ← فرض نسخ AD ← `dfsrdiag pollad` على الوحدة ← يظهر الحدث **4114** (عُطل المجلد) ← `msDFSR-Enabled = TRUE` ← نسخ AD ← `dfsrdiag pollad` ← يظهر الحدث **4614** (تهيئة وانتظار النسخ الأولي) ثم **4604** (اكتملت التهيئة وأصبح SYSVOL جاهزاً). أثناءها تأخذ الوحدة المحتوى من شريك، وتنقل ما يتعارض إلى مجلدات `PreExisting` أو `ConflictAndDeleted`.
+
+**الاستعادة الموثوقة (Authoritative):** عندما يكون SYSVOL تالفاً أو محذوفاً على كل الوحدات، أو حُذفت ملفات GPO وانتشر الحذف. تُختار وحدة واحدة (غالباً محاكي PDC) ويُصلح محتواها أولاً (من Backup أو من نسخة صالحة)، ثم:
+
+1. أوقف خدمة DFSR على **كل** الـ Controllers.
+2. على الوحدة المرجعية: `msDFSR-Enabled = FALSE` و`msDFSR-Options = 1`.
+3. على كل الوحدات الأخرى: `msDFSR-Enabled = FALSE`.
+4. فرض نسخ AD وانتظر وصول التغيير إلى كل الوحدات.
+5. شغّل DFSR على المرجعية؛ يظهر **4114**.
+6. على المرجعية: `msDFSR-Enabled = TRUE`، ثم نسخ AD و`dfsrdiag pollad`؛ يظهر **4602** (تهيئة SYSVOL كمصدر موثوق).
+7. شغّل DFSR على الوحدات الأخرى (يظهر 4114)، ثم اجعل `msDFSR-Enabled = TRUE` عليها و`dfsrdiag pollad`؛ يظهر **4614** ثم **4604**.
+
+**طرق أخرى مكملة:**
+
+- **`wbadmin start systemstaterecovery ... -authsysvol`** في DSRM: استعادة حالة النظام مع جعل SYSVOL المستعاد موثوقاً. مناسبة عند استعادة DC كاملة وإرادة SYSVOL من الـ Backup.
+- **Backup-GPO / Restore-GPO** (الوحدة GroupPolicy): لإرجاع GPO واحدة أو عدة GPOs (الكائن والملفات معاً) دون المساس ببقية SYSVOL. هي الأنسب عندما تكون المشكلة في GPO محددة لا في آلية النسخ.
+
+```mermaid
+flowchart TD
+    S["مشكلة SYSVOL"] --> Q1{"DFSR متوقف بحدث 2213<br/>أو 4012؟"}
+    Q1 -- "2213" --> R1["استئناف بـ ResumeReplication<br/>كما في نص الحدث"]
+    Q1 -- "4012" --> NA
+    Q1 -- "لا" --> Q2{"كم وحدة متأثرة؟"}
+    Q2 -- "وحدة واحدة،<br/>والشركاء سليمون" --> NA["غير موثوقة:<br/>msDFSR-Enabled FALSE ثم TRUE<br/>4114 ثم 4614 و4604"]
+    Q2 -- "الكل أو المحتوى<br/>تالف في كل مكان" --> AU["موثوقة:<br/>إصلاح المحتوى على وحدة<br/>msDFSR-Options=1<br/>4602 ثم البقية 4614 و4604"]
+    Q2 -- "GPO واحدة فقط" --> G["Restore-GPO من Backup"]
+```
+
+#### مثال عملي
+
+بعد إيقاف مفاجئ للتيار، DC02 في الفرع لا يحدّث GPO جديدة. في سجل DFS Replication الحدث 2213. الشركاء DC01 وDC03 سليمون.
+
+```powershell
+# الحالة على DC02
+Get-WinEvent -LogName 'DFS Replication' -MaxEvents 20 | Where-Object Id -in 2213,4012,4114,4614,4604 |
+    Format-Table TimeCreated, Id, Message -Wrap
+dfsrdiag replicationstate /member:DC02
+dfsrdiag backlog /rgname:"Domain System Volume" /rfname:"SYSVOL Share" /smem:DC01 /rmem:DC02
+```
+
+نستأنف بالأمر الذي يذكره نص الحدث 2213 (يحتوي معرّف الوحدة التخزينية `volumeGuid`)، ثم نراقب. إذا كان المحتوى على DC02 قد صار غير موثوق بعد الإيقاف، نجري استعادة غير موثوقة:
+
+```powershell
+Import-Module ActiveDirectory
+$sub = 'CN=SYSVOL Subscription,CN=Domain System Volume,CN=DFSR-LocalSettings,CN=DC02,OU=Domain Controllers,DC=corp,DC=example,DC=com'
+
+Set-ADObject $sub -Replace @{'msDFSR-Enabled' = $false} -Server DC01
+repadmin /syncall DC01 /AdeP
+Invoke-Command -ComputerName DC02 { dfsrdiag pollad }
+# انتظر الحدث 4114 على DC02
+
+Set-ADObject $sub -Replace @{'msDFSR-Enabled' = $true} -Server DC01
+repadmin /syncall DC01 /AdeP
+Invoke-Command -ComputerName DC02 { dfsrdiag pollad }
+# انتظر 4614 ثم 4604 على DC02
+
+Get-ADObject $sub -Properties 'msDFSR-Enabled','msDFSR-Options' -Server DC01
+Invoke-Command -ComputerName DC02 { net share | Select-String 'SYSVOL|NETLOGON' }
+```
+
+```text
+DistinguishedName : CN=SYSVOL Subscription,CN=Domain System Volume,CN=DFSR-LocalSettings,CN=DC02,...
+msDFSR-Enabled    : True
+...
+NETLOGON     C:\Windows\SYSVOL\sysvol\corp.example.com\SCRIPTS   Logon server share
+SYSVOL       C:\Windows\SYSVOL\sysvol                            Logon server share
+```
+
+مخرجات تمثيلية. ثم في GPMC ← عقدة `corp.example.com` ← **Status** ← **Detect Now** للتأكد من أن DC02 متطابق مع المرجع. ولو كانت المشكلة أن مسؤولاً حذف مجلد GPO من SYSVOL على كل الوحدات، لكان الأنسب `Restore-GPO -Name 'Branch Security' -Path '\\fs01.corp.example.com\GPOBackups'` من Backup GPO، لا استعادة كل SYSVOL.
+
+#### الأخطاء الشائعة
+
+- نسخ ملفات يدوياً بين مجلدات SYSVOL على الوحدات، فيتعامل DFSR معها كتعارضات أو يعيد ما حُذف.
+- الاستعادة الموثوقة لأجل وحدة واحدة معطلة، فيُفرض محتواها على الجميع بلا داعٍ.
+- تعليم أكثر من وحدة بـ `msDFSR-Options = 1`.
+- نسيان فرض نسخ AD بعد تغيير السمات، فلا ترى DFSR التغيير.
+- تجاهل الحدث 4012 ثم رفع `MaxOfflineTimeInDays` لإجبار وحدة قديمة على العودة.
+- فحص نسخ AD فقط واعتباره دليلاً على سلامة SYSVOL.
+- البقاء على FRS حتى لحظة الترقية إلى إصدار حديث.
+
+#### استكشاف الأعطال
+
+1. `dfsrmig /getglobalstate`: هل الـ Domain على DFSR (Eliminated)؟
+2. على كل DC: `net share` لوجود SYSVOL وNETLOGON، و`dcdiag /test:sysvolcheck /test:netlogons /test:dfsrevent`.
+3. سجل *DFS Replication*: 2213 إيقاف غير نظيف، و4012 تجاوز مدة الانقطاع، و4114 تعطيل المجلد، و4602/4614/4604 مراحل التهيئة.
+4. Backlog والحالة: `dfsrdiag backlog` و`dfsrdiag replicationstate`، أو `Get-DfsrBacklog` من وحدة DFSR.
+5. GPMC ← Status ← Detect Now لمقارنة محتوى SYSVOL والصلاحيات بين الوحدات.
+6. قرر: استئناف، أو غير موثوقة لوحدة، أو موثوقة للكل، أو `Restore-GPO` لـ GPO محددة.
+
+#### نقاط مهمة للامتحان
+
+- SYSVOL يُنسخ بـ DFSR في مجموعة Domain System Volume والمجلد SYSVOL Share.
+- غير الموثوقة: `msDFSR-Enabled = FALSE` ثم `TRUE` على الوحدة المتأثرة؛ الأحداث 4114 ثم 4614 و4604.
+- الموثوقة: `msDFSR-Options = 1` على وحدة واحدة مع تعطيل الكل؛ الحدث 4602 على المرجعية.
+- `dfsrdiag pollad` لإجبار DFSR على قراءة الإعداد من AD بعد النسخ.
+- `wbadmin start systemstaterecovery -authsysvol` يستعيد SYSVOL موثوقاً ضمن حالة النظام.
+- لـ GPO واحدة: `Backup-GPO` و`Restore-GPO`.
+
+#### أسئلة مراجعة
+
+1. مسؤول حذف بالخطأ مجلد `Policies` على DC01، وانتشر الحذف إلى كل الوحدات. لا يوجد Backup GPO لكن يوجد Backup حالة نظام لـ DC01. ما الإجراء؟
+   <details><summary>الإجابة</summary>استعادة موثوقة: استعادة محتوى SYSVOL على DC01 (مثلاً `wbadmin ... -authsysvol` في DSRM أو استعادة الملفات ثم تطبيق إجراء `msDFSR-Options = 1`) ثم تفعيل البقية ليتزامنوا منه.</details>
+2. DC03 وحده يحمل نسخة قديمة من GPO، والبقية سليمة. ما الحل الأبسط؟
+   <details><summary>الإجابة</summary>استعادة غير موثوقة لـ DC03: `msDFSR-Enabled = FALSE`، نسخ AD، `dfsrdiag pollad`، ثم `TRUE`، فيعيد مزامنة SYSVOL من شركائه.</details>
+3. ظهر الحدث 4614 على وحدة ولم يظهر 4604 بعد ساعات. ما الذي تتحقق منه؟
+   <details><summary>الإجابة</summary>الوحدة تنتظر النسخ الأولي من شريك؛ تحقق من الاتصال بالشركاء، ومن أن DFSR يعمل عليهم وأنهم سليمون (لا 2213 أو 4012)، ومن الـ Backlog بـ `dfsrdiag`.</details>
+4. ما معنى الحدث 2213 وما الحل؟
+   <details><summary>الإجابة</summary>توقف DFSR بعد إيقاف غير نظيف لقاعدته، والاسترداد التلقائي معطل. الحل تنفيذ أمر الاستئناف المذكور في نص الحدث، ثم مراقبة استكمال النسخ.</details>
+5. لماذا لا يكفي `repadmin /replsummary` السليم لتأكيد سلامة الـ Group Policy؟
+   <details><summary>الإجابة</summary>لأنه يقيس نسخ AD (الكائنات) فقط، بينما ملفات GPO تُنسخ بـ DFSR؛ يجب فحص DFSR وتبويب Status في GPMC.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 02-03-03: استكشاف أعطال الـ Group Policy: عدم تطابق إصدار SYSVOL وتصفية WMI والـ Loopback](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-03-gpo-troubleshooting/README.md) — المستوى المتقدم.
+- [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وتنظيف البيانات الوصفية واستعادة SYSVOL والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
+- لا يوجد بعد Lab أساسي خاص بالموضوع، ولا بنك أسئلة خاص به. الوحدتان: [02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md)، و[05-05 الـ Backup والتعافي](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
+- أقسام مرتبطة: [1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[1.4.a الـ Group Policy](01-ad-ds.md#topic-1.4.a)، و[5.2.c DFS](05-storage-and-files.md#topic-5.2.c)، و[7.3.b DSRM](#topic-7.3.b)، و[7.3.d أعطال النسخ](#topic-7.3.d).
+
+<a id="topic-7.3.d"></a>
+### 7.3.d — استكشاف أعطال النسخ المتماثل في AD (Troubleshoot AD replication)
+
+#### الشرح
+
+تحت الهدف 7.3، فشل **الـ Replication** بين الـ Controllers يظهر بأعراض لا تبدو مرتبطة به: مستخدم غيّر كلمة مروره فلا يستطيع الدخول في فرع آخر، أو حساب جديد لا يظهر، أو GPO لا تُطبق، أو قفل حساب لا يزول. القسم 1.2.c شرح آلية النسخ (USN، والمتجهات، وKCC، وعمر الشاهد)؛ هنا نبني **منهجية التشخيص**: من الصورة العامة إلى الشريك الفاشل إلى رمز الخطأ إلى السبب.
+
+**الطبقة الأولى: هل يوجد فشل وأين؟**
+
+- `repadmin /replsummary` ملخص لكل الوحدات: أكبر فرق زمني منذ آخر نسخ ناجح (largest delta)، وعدد الإخفاقات، ورمز الخطأ.
+- `repadmin /showrepl <DC>` لكل قسم ولكل شريك وارد: آخر محاولة، وآخر نجاح، والنتيجة. و`repadmin /showrepl * /csv > repl.csv` لتصدير الـ Forest كلها.
+- في PowerShell: `Get-ADReplicationFailure -Target <DC|site|domain>` و`Get-ADReplicationPartnerMetadata -Target <DC> -Partition *`.
+- `dcdiag /test:replications` ضمن فحص الوحدة.
+
+**الطبقة الثانية: رمز الخطأ يدلك على الطبقة الشبكية أو الأمنية أو المنطقية:**
+
+| الرمز | المعنى المختصر | السبب الأرجح |
+|---|---|---|
+| 8524 | فشل البحث في DNS عن الشريك | سجل CNAME للوحدة `<DSA GUID>._msdcs.<forest>` أو سجل A مفقود، أو DNS Client يشير إلى Server خاطئ |
+| 1722 | RPC Server غير متاح | Port 135 أو الـ Ports الديناميكية 49152–65535 محجوبة، أو الشريك متوقف |
+| 1256 | النظام البعيد غير متاح | انقطاع شبكي أو Firewall |
+| 5 | رفض الوصول | قناة آمنة أو كلمة مرور حساب الوحدة، أو فرق الوقت، أو صلاحيات |
+| 8453 | رفض وصول النسخ | صلاحيات *Replicating Directory Changes* أو مشكلة RODC/التفويض |
+| -2146893022 | اسم الكيان المستهدف غير صحيح | الـ KDC لا يستطيع فك التذكرة: كلمة مرور حساب الشريك غير متطابقة أو SPN مكرر |
+| 8606 / 8614 | سمات ناقصة لإنشاء كائن / تجاوز عمر الشاهد | كائنات متبقية أو وحدة انقطعت أكثر من 180 يوماً |
+| 8456 / 8457 | المصدر أو الهدف يرفض النسخ | النسخ معطل عمداً بـ `repadmin /options` أو بسبب حماية مثل تراجع USN |
+
+**الطبقة الثالثة: الأحداث في سجل Directory Service:** ‏**1311** (لا يستطيع KCC بناء Topology تربط المواقع)، و**1925** (فشل إنشاء ارتباط النسخ لقسم)، و**2087/2088** (فشل حل اسم الشريك في DNS؛ 2088 يعني أن النسخ نجح باسم NetBIOS بديلاً)، و**1988** (كائن متبقٍ مع الاتساق الصارم)، و**1388** (كائن متبقٍ أُعيد إنشاؤه لأن الاتساق الصارم معطل)، و**2042** (تجاوز عمر الشاهد منذ آخر نسخ)، و**2095** (تراجع USN).
+
+**الـ Ports اللازمة بين الوحدات:** DNS ‏53، وKerberos ‏88، وRPC Endpoint Mapper ‏135 والمدى الديناميكي 49152–65535، وLDAP ‏389، وSMB ‏445، وGlobal Catalog ‏3268، والوقت UDP 123. وفرق الوقت أكثر من 5 دقائق يكسر Kerberos بين الوحدات (7.2.d).
+
+**أدوات الفرض والتفصيل:**
+
+- `repadmin /syncall <DC> /AdeP` دفع تغييرات وحدة إلى كل شركائها، و`repadmin /replicate <dest> <source> <NC>` قسم محدد بين وحدتين، و`Sync-ADObject` لكائن واحد.
+- `repadmin /queue` الطلبات المعلقة، و`repadmin /showobjmeta` تاريخ سمات كائن، و`repadmin /showutdvec` متجه الحداثة.
+- `repadmin /options <DC>` لكشف `DISABLE_INBOUND_REPL`/`DISABLE_OUTBOUND_REPL`، و`repadmin /regkey <DC> +strict` لتفعيل الاتساق الصارم.
+- `repadmin /kcc <DC>` لإجبار KCC على إعادة الحساب، و`repadmin /bridgeheads`.
+
+```mermaid
+flowchart TD
+    A["repadmin /replsummary"] --> B{"فشل؟"}
+    B -- "لا" --> OK["فحص SYSVOL/DFSR<br/>(7.3.c)"]
+    B -- "نعم" --> C["repadmin /showrepl DC<br/>رمز الخطأ والشريك"]
+    C --> D{"الرمز"}
+    D -- "8524 / 2087" --> DNS["DNS: CNAME _msdcs<br/>وإعداد DNS Client"]
+    D -- "1722 / 1256" --> NET["الشبكة والمنافذ<br/>135 + الديناميكية"]
+    D -- "5 / -2146893022" --> SEC["الوقت + كلمة مرور حساب الشريك<br/>(7.3.f و7.3.g)"]
+    D -- "8606 / 8614 / 2042" --> LO["كائنات متبقية<br/>أو إعادة بناء الوحدة"]
+    D -- "8456 / 8457 / 2095" --> OPT["repadmin /options<br/>أو تراجع USN"]
+```
+
+#### مثال عملي
+
+بعد نقل DNS Server في فرع، توقف DC03 عن النسخ من DC01.
+
+```text
+PS C:\> repadmin /showrepl DC03
+BR1\DC03
+DSA Options: IS_GC
+...
+==== INBOUND NEIGHBORS ======================================
+DC=corp,DC=example,DC=com
+    HQ\DC01 via RPC
+        DSA object GUID: 3f2a9c1e-....
+        Last attempt @ 2026-12-22 09:05:11 failed, result 8524 (0x214c):
+            The DSA operation is unable to proceed because of a DNS lookup failure.
+        27 consecutive failure(s).
+        Last success @ 2026-12-21 18:40:02.
+```
+
+مخرجات تمثيلية ومختصرة. نتحقق من DNS على DC03:
+
+```powershell
+Get-DnsClientServerAddress -InterfaceAlias Ethernet -AddressFamily IPv4
+Resolve-DnsName '3f2a9c1e-....._msdcs.corp.example.com' -Type CNAME   # GUID الكامل من المخرجات
+dcdiag /test:dns /s:DC03 /v
+```
+
+يظهر أن DC03 يشير إلى DNS Server قديم لا يحمل المنطقة `_msdcs.corp.example.com`. نصحح:
+
+```powershell
+Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 10.20.0.10, 10.10.0.10
+Clear-DnsClientCache
+Restart-Service Netlogon        # يعيد تسجيل سجلات الـ DC
+repadmin /replicate DC03 DC01 "DC=corp,DC=example,DC=com"
+repadmin /syncall DC03 /AdeP
+Get-ADReplicationFailure -Target DC03 | Format-Table Partner, FailureCount, LastError
+repadmin /replsummary
+```
+
+لو كان الخطأ 1722 بدلاً من 8524، لاختبرنا الـ Ports: `Test-NetConnection DC01 -Port 135` ثم `portqry` أو قواعد الـ Firewall للمدى الديناميكي. ولو كان -2146893022 على DC بعد استعادة غير مدعومة، لعالجنا كلمة مرور حساب الـ DC (`netdom resetpwd`، الموضوع 7.3.g).
+
+#### الأخطاء الشائعة
+
+- البدء بإعادة تشغيل الوحدات أو KCC قبل قراءة رمز الخطأ.
+- جعل الـ Controllers تشير إلى DNS عام أو Server لا يحمل منطقة `_msdcs`.
+- فتح Port 135 فقط ونسيان المدى الديناميكي.
+- تعطيل الاتساق الصارم لإسكات 1988 بدلاً من إزالة الكائنات المتبقية.
+- محاولة إعادة وحدة انقطعت أكثر من عمر الشاهد بدل إنزالها وإعادة بنائها.
+- ترك `DISABLE_INBOUND_REPL` بعد صيانة سابقة.
+- نسيان أن فشل النسخ قد يكون في اتجاه واحد فقط؛ افحص الوحدتين.
+
+#### استكشاف الأعطال
+
+1. `repadmin /replsummary` لتحديد الوحدات والأخطاء.
+2. `repadmin /showrepl <DC>` لكل وحدة فاشلة: الشريك والقسم والرمز وعدد الإخفاقات المتتالية.
+3. حسب الرمز: DNS (`dcdiag /test:dns`، `Resolve-DnsName` للـ CNAME)، أو الشبكة (`Test-NetConnection`)، أو الأمن (الوقت والقناة الآمنة)، أو المنطق (الكائنات المتبقية والخيارات).
+4. سجل Directory Service: 1311، 1925، 2087/2088، 1988، 2042، 2095.
+5. أصلح ثم فرض النسخ (`repadmin /replicate` أو `/syncall /AdeP`) وراقب حتى يصبح عدد الإخفاقات صفراً.
+6. للمراقبة المستمرة: تنبيه على الأحداث في Azure Monitor أو مهمة مجدولة تشغّل `repadmin /replsummary` (القسم 7.1).
+
+#### نقاط مهمة للامتحان
+
+- `repadmin /replsummary` و`/showrepl` و`/syncall /AdeP` و`/replicate` و`/showobjmeta` و`/options`.
+- `Get-ADReplicationFailure` و`Get-ADReplicationPartnerMetadata` و`Sync-ADObject`.
+- 8524 = DNS، و1722 = RPC/الـ Ports، و5 = رفض وصول، و8614 = تجاوز عمر الشاهد.
+- الأحداث: 2095 تراجع USN، و1988 كائن متبقٍ، و2042 تجاوز عمر الشاهد، و1311 مشكلة KCC.
+- وحدة انقطعت أكثر من 180 يوماً تُنزل وتُعاد ترقيتها.
+- `dcdiag /test:replications` و`/test:dns`.
+
+#### أسئلة مراجعة
+
+1. `repadmin /showrepl` على DC04 يعرض 1722 مع كل الشركاء، وping ناجح. ما الخطوة التالية؟
+   <details><summary>الإجابة</summary>اختبار RPC: Port 135 والمدى الديناميكي 49152–65535 بين الوحدتين، والتأكد من عمل خدمات الشريك؛ ping لا يثبت مرور RPC.</details>
+2. وحدة تسجل 2088. هل النسخ متوقف؟
+   <details><summary>الإجابة</summary>لا، النسخ نجح باسم بديل (NetBIOS) لكن حل DNS للشريك فشل؛ يجب إصلاح سجلات DNS قبل أن يتحول إلى فشل كامل.</details>
+3. بعد صيانة، DC02 لا يستقبل أي تغييرات ولا يظهر خطأ شبكي، والنتيجة 8457. ماذا تفحص؟
+   <details><summary>الإجابة</summary>`repadmin /options DC02`؛ على الأرجح بقي `DISABLE_INBOUND_REPL` مفعلاً، ويُزال بـ `repadmin /options DC02 -DISABLE_INBOUND_REPL`.</details>
+4. وحدة في موقع مغلق عادت للعمل بعد 7 أشهر وتسجل 2042. ما الإجراء الصحيح؟
+   <details><summary>الإجابة</summary>تجاوزت عمر الشاهد؛ لا تُجبر على النسخ. تُنزل قسرياً، وتُنظف بياناتها الوصفية من الـ Domain، ثم تُعاد ترقيتها.</details>
+5. خطأ -2146893022 بين وحدتين بعد استعادة Snapshot لـ VM إحداهما. إلى ماذا يشير؟
+   <details><summary>الإجابة</summary>إلى أن KDC لا يستطيع فك التذكرة لأن كلمة مرور حساب الوحدة لم تعد متطابقة (أو SPN مكرر)؛ يُعاد تعيين كلمة مرور حسابها بـ `netdom resetpwd` بعد إيقاف KDC عليها.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 02-04-01: المواقع والـ Subnets ونقل FSMO وصحة النسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) — المستوى الأساسي.
+- [Lab 02-04-03: التعافي من فشل النسخ: فقد CNAME والنسخ الوارد المعطل والكائنات المتبقية وتراجع USN](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-03-replication-failure-recovery/README.md) — المستوى المتقدم.
+- [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وSYSVOL والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
+- لا يوجد بعد بنك أسئلة خاص بالموضوع. الوحدة: [02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md).
+- أقسام مرتبطة: [1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[4.1.a تكامل DNS مع AD DS](04-networking.md#topic-4.1.a)، و[7.2.b أعطال حل الأسماء](#topic-7.2.b)، و[7.3.e أعطال AD المحلي](#topic-7.3.e).
+
+<a id="topic-7.3.e"></a>
+### 7.3.e — استكشاف أعطال AD المحلي (Troubleshoot on-premises AD)
+
+#### الشرح
+
+تحت الهدف 7.3، هذا الموضوع هو المظلة العامة: **صحة الـ Controllers نفسها وقدرة الـ Clients على العثور عليها واستخدامها**. الأقسام الأخرى من الهدف تعالج أعطالاً محددة (الحذف، والقاعدة، وSYSVOL، والنسخ، وKerberos، والقناة الآمنة)؛ هنا نبني الفحص الشامل الذي يسبقها، ونعالج ما لا يندرج تحتها: تحديد موقع الـ DC، وسجلات SRV، وأدوار FSMO، وإزالة وحدة ميتة، وخدمات الـ DC وقاعدة بياناته.
+
+**1) أداة الفحص الشامل `dcdiag`:** تجري مجموعة اختبارات على وحدة أو أكثر. أهم الخيارات: `/s:<DC>` الوحدة الهدف، و`/v` تفصيلي، و`/c` كل الاختبارات تقريباً (Comprehensive)، و`/e` كل وحدات الـ Forest، و`/q` الأخطاء فقط، و`/test:<name>` اختبار محدد، و`/f:<file>` حفظ في ملف. اختبارات يجب أن تعرفها:
+
+| الاختبار | ما يفحصه |
+|---|---|
+| `Connectivity` | تسجيل DNS للوحدة والوصول إليها عبر LDAP وRPC (يعمل دائماً أولاً) |
+| `Advertising` | هل تعلن الوحدة نفسها DC وGC ومصدر وقت عبر DC Locator |
+| `Services` | الخدمات الأساسية: NTDS وNetlogon وKDC وDNS وW32Time وDFSR وغيرها |
+| `FsmoCheck` و`KnowsOfRoleHolders` | الوصول إلى أصحاب أدوار FSMO ومعرفة الوحدة بهم |
+| `RidManager` | صحة سيد RID ومخزون RID على الوحدة |
+| `MachineAccount` | حساب الوحدة وSPNs الخاصة بها |
+| `NetLogons` و`SysVolCheck` | مشاركتا NETLOGON وSYSVOL والصلاحيات |
+| `Replications` | النسخ مع الشركاء (7.3.d) |
+| `DNS` (يُطلب صراحة) | التفويض والـ Forwarders والتسجيل الديناميكي وسجلات الـ DC |
+
+**2) DC Locator وسجلات SRV:** الـ Client يجد الـ DC بالاستعلام في DNS عن سجلات مثل `_ldap._tcp.dc._msdcs.<domain>` و`_ldap._tcp.<site>._sites.dc._msdcs.<domain>` و`_kerberos._tcp.<domain>`، ثم يرسل ping بـ LDAP عبر UDP ليعرف موقعه. خدمة **Netlogon** على كل DC تسجل هذه السجلات، وتكتب نسخة منها في الملف `%SystemRoot%\System32\config\netlogon.dns`. الأدوات:
+
+- `nltest /dsgetdc:corp.example.com` (مع `/force` لتجاوز الـ Cache، و`/gc` أو `/pdc` لنوع محدد) لمعرفة الـ DC الذي يجده الجهاز وموقعه.
+- `nltest /dclist:corp.example.com` قائمة الوحدات، و`nltest /dsgetsite` موقع الجهاز.
+- `nltest /dsregdns` أو `Restart-Service Netlogon` على الـ DC لإعادة تسجيل السجلات.
+- أحداث Netlogon في System: **5774** و**5781** فشل تسجيل سجلات DNS، و**5719** على العضو تعذر إنشاء Session آمنة مع أي DC.
+
+**3) أدوار FSMO:** `netdom query fsmo` أو `Get-ADDomain | Select PDCEmulator, RIDMaster, InfrastructureMaster` و`Get-ADForest | Select SchemaMaster, DomainNamingMaster`. إذا كان صاحب الدور متاحاً يُنقل (Transfer) بـ `Move-ADDirectoryServerOperationMasterRole`، وإذا مات نهائياً يُستولى عليه (Seize) بالأمر نفسه مع `-Force`. الوحدة التي استُولي على دورها **لا تعود إلى الشبكة أبداً** (القسم 1.1.e).
+
+**4) إزالة DC ميت (Metadata cleanup):** إذا لم يمكن إنزال وحدة بشكل طبيعي، تُحذف بياناتها الوصفية حتى لا يحاول الآخرون النسخ معها:
+
+- في **ADUC** احذف حساب الحاسوب للوحدة من OU ‏`Domain Controllers`؛ يعرض المعالج خياراً لتأكيد أن الوحدة متوقفة ويحذف بياناتها الوصفية، أو في **Active Directory Sites and Services** احذف كائن الـ Server من موقعه.
+- أو بـ `ntdsutil "metadata cleanup" "remove selected server <DN of server object>"`.
+- ثم نظف DNS يدوياً: سجلات A وSRV وNS للوحدة، وسجل CNAME الخاص بها في `_msdcs`.
+- وإذا كانت الوحدة نفسها ما زالت تعمل لكن لا يمكنها الوصول إلى الآخرين: `Uninstall-ADDSDomainController -ForceRemoval` عليها ثم تنظيف بياناتها في الـ Domain.
+
+**5) الخدمات والقاعدة والموارد:** `Get-Service NTDS, Netlogon, KDC, DNS, DFSR, W32Time, IsmServ`، ومساحة القرص الذي يحمل `NTDS.dit` وسجلاته (نفاد المساحة يوقف كتابة AD)، وأداء الوحدة بالكائن `NTDS` في Performance Monitor (مثل `LDAP Searches/sec`) ومجموعة جامعي البيانات الجاهزة **Active Directory Diagnostics** تحت *Data Collector Sets* ← *System* (القسم 7.1.b).
+
+**6) زيادة تفصيل سجل Directory Service:** تحت `HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Diagnostics` قيمة لكل مكون (مثل *Knowledge Consistency Checker* و*Replication Events* و*Field Engineering*) بمستوى من 0 إلى 5. ارفع المستوى مؤقتاً للتشخيص ثم أعده إلى 0، لأن المستويات العليا تملأ السجل.
+
+**7) البيئة الهجينة:** في بيئة متصلة بـ Microsoft Entra ID يمكن أن يراقب Agent **Microsoft Entra Connect Health for AD DS** الـ Controllers (النسخ والأداء والتنبيهات) في الـ Gateway، حسب الـ License المتاح.
+
+```mermaid
+flowchart TD
+    U["شكوى: الدخول بطيء أو يفشل"] --> L["nltest /dsgetdc:domain /force<br/>هل يجد DC؟ وفي أي موقع؟"]
+    L -- "لا" --> D["DNS: سجلات SRV<br/>nltest /dsregdns، أحداث 5774/5781"]
+    L -- "نعم لكن في موقع بعيد" --> S["المواقع والـ Subnets<br/>(1.2.b)"]
+    L -- "نعم" --> H["dcdiag /s:DC /q<br/>ثم /test:dns"]
+    H --> F{"أي اختبار يفشل؟"}
+    F -- "Replications" --> R["7.3.d"]
+    F -- "SysVolCheck / NetLogons" --> V["7.3.c"]
+    F -- "FsmoCheck / RidManager" --> M["netdom query fsmo<br/>نقل أو استيلاء"]
+    F -- "Services" --> SV["الخدمات والقرص والأحداث"]
+```
+
+#### مثال عملي
+
+بعد عطل عتادي دائم في DC02 (كان يحمل دوري RID Master وInfrastructure Master)، يشتكي المسؤولون من فشل إنشاء حسابات جديدة على بعض الوحدات.
+
+```powershell
+dcdiag /e /q
+netdom query fsmo
+```
+
+```text
+Schema master               DC01.corp.example.com
+Domain naming master        DC01.corp.example.com
+PDC                         DC01.corp.example.com
+RID pool manager            DC02.corp.example.com
+Infrastructure master       DC02.corp.example.com
+The command completed successfully.
+```
+
+مخرجات تمثيلية. ‏DC02 لن يعود، فنستولي على دوريه ثم ننظف بياناته:
+
+```powershell
+Move-ADDirectoryServerOperationMasterRole -Identity DC03 -OperationMasterRole RIDMaster, InfrastructureMaster -Force
+
+# تنظيف البيانات الوصفية لـ DC02 (DN كائن الخادم في موقعه)
+ntdsutil "metadata cleanup" "remove selected server CN=DC02,CN=Servers,CN=HQ,CN=Sites,CN=Configuration,DC=corp,DC=example,DC=com" q q
+
+# تنظيف DNS
+Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -RRType A | Where-Object HostName -eq 'DC02'
+Get-DnsServerResourceRecord -ZoneName '_msdcs.corp.example.com' -RRType CName |
+    Where-Object { $_.RecordData.HostNameAlias -like 'DC02.*' }
+# احذف ما يظهر بـ Remove-DnsServerResourceRecord بعد مراجعته، وكذلك سجلات SRV وNS التي تشير إلى DC02
+
+# التحقق
+netdom query fsmo
+dcdiag /s:DC03 /test:RidManager /test:KnowsOfRoleHolders /v
+nltest /dclist:corp.example.com
+repadmin /replsummary
+```
+
+يطلب ntdsutil تأكيد الحذف. والطريقة الرسومية المكافئة حذف حساب الـ DC من ADUC أو كائنه من *Sites and Services* مع تأكيد أن الوحدة متوقفة نهائياً؛ وإن بقي كائن الـ Server فارغاً في موقعه بعد التنظيف فاحذفه من *Sites and Services*. وإذا كان DC02 أيضاً GC أو DNS Server فتأكد من وجود بديل في الموقع، وعدّل إعدادات DNS Client على الـ Clients التي كانت تشير إليه.
+
+#### الأخطاء الشائعة
+
+- تشغيل `dcdiag` دون `/test:dns` ثم الحكم بأن DNS سليم؛ اختبار DNS لا يجري ضمن الافتراضي.
+- الاستيلاء على دور ثم إعادة الوحدة القديمة إلى الشبكة.
+- حذف حساب الـ DC دون تنظيف سجلات DNS، فيستمر الـ Clients في محاولة الوصول إليه.
+- Controllers تشير في DNS Client إلى نفسها فقط أو إلى DNS خارجي.
+- ترك مستويات تفصيل NTDS Diagnostics مرتفعة بعد انتهاء التشخيص.
+- شبكة فرع جديدة دون Subnet معرف في AD Sites، فيسجل الـ Clients الدخول عبر الـ WAN على وحدة بعيدة.
+- نفاد مساحة قرص قاعدة البيانات دون تنبيه.
+
+#### استكشاف الأعطال
+
+1. من الـ Client: `nltest /dsgetdc:<domain> /force` و`nltest /dsgetsite`.
+2. من الـ DC: `dcdiag /s:<DC> /q` ثم `dcdiag /test:dns /v`.
+3. FSMO: `netdom query fsmo` و`dcdiag /test:FsmoCheck`.
+4. السجلات: Directory Service، وDNS Server، وDFS Replication، وSystem (Netlogon 5719/5774/5781).
+5. الخدمات والموارد: `Get-Service`، ومساحة القرص، وعدادات `NTDS`، ومجموعة *Active Directory Diagnostics*.
+6. انتقل إلى القسم المختص حسب الفشل: النسخ 7.3.d، وSYSVOL ‏7.3.c، وKerberos ‏7.3.f، والقناة الآمنة 7.3.g.
+
+#### نقاط مهمة للامتحان
+
+- `dcdiag` بخيارات `/s` و`/v` و`/c` و`/e` و`/q` و`/test:`؛ اختبار DNS يُطلب صراحة.
+- الـ Clients يجدون الوحدات بسجلات SRV في `_msdcs`؛ Netlogon يسجلها و`nltest /dsregdns` يعيد التسجيل.
+- `nltest /dsgetdc` و`/dclist` و`/dsgetsite`.
+- FSMO: `netdom query fsmo`؛ النقل والاستيلاء بـ `Move-ADDirectoryServerOperationMasterRole` (و`-Force` للاستيلاء).
+- DC ميت: تنظيف البيانات الوصفية (ADUC أو Sites and Services أو `ntdsutil metadata cleanup`) ثم تنظيف DNS.
+- مجموعة جامعي البيانات Active Directory Diagnostics لتحليل أداء الـ DC.
+
+#### أسئلة مراجعة
+
+1. مستخدمو فرع جديد يسجلون الدخول ببطء، و`nltest /dsgetsite` على أجهزتهم يعطي اسم موقع المقر. ما السبب؟
+   <details><summary>الإجابة</summary>الـ Subnet الخاص بالفرع غير معرف أو غير مرتبط بموقع الفرع في AD Sites and Services، فيُعامل الـ Clients كأنهم في المقر ويستخدمون وحداته عبر الـ WAN.</details>
+2. أعدت بناء DNS Server وخسرت سجلات SRV. كيف تعيدها دون إعادة تشغيل الوحدات؟
+   <details><summary>الإجابة</summary>على كل DC: `nltest /dsregdns` (أو إعادة تشغيل خدمة Netlogon)، فيعيد تسجيل السجلات من محتوى `netlogon.dns`.</details>
+3. DC يحمل دور PDC مات بلا رجعة. ما الإجراء؟
+   <details><summary>الإجابة</summary>الاستيلاء على الدور لوحدة أخرى بـ `Move-ADDirectoryServerOperationMasterRole -Force`، وتنظيف البيانات الوصفية وDNS، ونقل إعداد مصدر الوقت الخارجي إلى الـ PDC الجديد، وعدم إعادة الوحدة القديمة أبداً.</details>
+4. `dcdiag` يمر بنجاح لكن الـ Clients يفشلون في العثور على الـ DC. ما الذي لم يُفحص؟
+   <details><summary>الإجابة</summary>اختبار DNS لا يجري افتراضياً؛ يجب `dcdiag /test:dns`، وفحص سجلات SRV من جهة الـ Client بـ `nltest /dsgetdc` و`Resolve-DnsName -Type SRV`.</details>
+5. تريد قياس استهلاك LDAP على DC في وقت الذروة. ما الأداة الجاهزة؟
+   <details><summary>الإجابة</summary>مجموعة جامعي البيانات **Active Directory Diagnostics** في Performance Monitor، أو عدادات الكائن `NTDS` في مجموعة مخصصة.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 02-01-01: أول Forest وDomain Controller إضافي بـ PowerShell](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-first-domain-controller/README.md) — المستوى الأساسي.
+- [Lab 02-01-03: فشل DC الدائم: الاستيلاء على الأدوار وتنظيف البيانات الوصفية وDNS وإعادة البناء من IFM](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-03-dc-failure-metadata-cleanup/README.md) — المستوى المتقدم.
+- [Lab 02-03-03: استكشاف أعطال الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-03-gpo-troubleshooting/README.md) — المستوى المتقدم.
+- [Lab 02-04-03: التعافي من فشل النسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-03-replication-failure-recovery/README.md) — المستوى المتقدم.
+- [Lab 05-05-03: تمرين فقد DC](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
+- لا يوجد بعد بنك أسئلة خاص بالموضوع. الوحدتان: [02-01 نشر AD DS](../../../windows-server/02-active-directory/01-adds-deployment/README.md)، و[02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md).
+- أقسام مرتبطة: [1.1.e أدوار FSMO](01-ad-ds.md#topic-1.1.e)، و[1.2.b المواقع](01-ad-ds.md#topic-1.2.b)، و[7.1.b مجموعات جامعي البيانات](#topic-7.1.b)، و[7.3.d أعطال النسخ](#topic-7.3.d).
+
+<a id="topic-7.3.f"></a>
+### 7.3.f — استكشاف أعطال Kerberos والمصادقة (Troubleshoot Kerberos and authentication issues)
+
+#### الشرح
+
+تحت الهدف 7.3، **Kerberos** هو بروتوكول المصادقة الافتراضي في AD DS، و**NTLM** بديل قديم يُستخدم عندما يتعذر Kerberos. معظم أعطال «لا أستطيع الدخول» أو «رفض الوصول إلى المشاركة» أو «يطلب مني كلمة المرور مرة ثانية» تعود إلى أحد خمسة أسباب: **الوقت، أو SPN، أو أنواع التشفير، أو التفويض، أو حالة الحساب**.
+
+**تدفق Kerberos باختصار:** يعمل **مركز توزيع المفاتيح (KDC)** على كل DC على Port ‏88 (TCP وUDP).
+
+1. **AS-REQ/AS-REP:** يطلب الـ Client **تذكرة منح التذاكر (TGT)** بإثبات معرفة كلمة المرور (المصادقة المسبقة، Pre-authentication). يسجل الـ DC الحدث **4768** (نجاحاً أو فشلاً)، وعند فشل المصادقة المسبقة الحدث **4771**.
+2. **TGS-REQ/TGS-REP:** يقدم الـ Client الـ TGT ويطلب **تذكرة خدمة (Service ticket)** لـ **SPN** محدد، مثل `cifs/fs01.corp.example.com` أو `HTTP/web.corp.example.com`. يسجل الـ DC الحدث **4769**.
+3. **AP-REQ:** يقدم الـ Client تذكرة الخدمة للـ Server، الذي يفكها بمفتاح الحساب صاحب الـ SPN.
+
+هذه الأحداث في سجل Security على الـ Controllers، وتتطلب تفعيل التدقيق *Audit Kerberos Authentication Service* و*Audit Kerberos Service Ticket Operations* (فئة Account Logon). ومصادقة NTLM التي يتحقق منها الـ DC تظهر بالحدث **4776**.
+
+**رموز الفشل الأكثر شيوعاً في 4768/4769/4771:**
+
+| الرمز | الاسم | المعنى العملي |
+|---|---|---|
+| `0x6` | KDC_ERR_C_PRINCIPAL_UNKNOWN | اسم المستخدم غير موجود |
+| `0x7` | KDC_ERR_S_PRINCIPAL_UNKNOWN | الـ SPN المطلوب غير مسجل على أي حساب |
+| `0x12` | KDC_ERR_CLIENT_REVOKED | الحساب معطل أو منتهٍ أو مقفل |
+| `0x17` | KDC_ERR_KEY_EXPIRED | كلمة المرور منتهية |
+| `0x18` | KDC_ERR_PREAUTH_FAILED | كلمة مرور خاطئة |
+| `0xE` | KDC_ERR_ETYPE_NOTSUPP | لا يوجد نوع تشفير مشترك |
+| `0x25` | KRB_AP_ERR_SKEW | فرق الوقت أكبر من المسموح |
+
+**الأسباب الخمسة بالتفصيل:**
+
+- **الوقت:** الحد الافتراضي لفرق الساعة 5 دقائق (*Maximum tolerance for computer clock synchronization*). التفاصيل في 7.2.d.
+- **SPN:** إذا لم يُسجل الـ SPN، يعجز الـ Client عن طلب تذكرة فيلجأ إلى NTLM (إن كان مسموحاً) أو يفشل. وإذا سُجل **على حسابين** (مكرر)، قد يُصدر الـ KDC التذكرة بمفتاح الحساب الخطأ فيفشل فكها على الـ Server ويظهر **KRB_AP_ERR_MODIFIED** (حدث Security-Kerberos **4** في System على الـ Client)، ويسجل الـ KDC الحدث **11** بوجود تكرار. الأداة **`setspn`**: `-L <account>` لعرض SPNs حساب، و`-Q <SPN>` للبحث عمن يملك SPN، و`-X` للبحث عن التكرارات في الـ Forest، و`-S` للإضافة مع فحص التكرار (لا تستخدم `-A` القديمة)، و`-D` للحذف. والوصول بعنوان IP بدلاً من الاسم يؤدي عادة إلى NTLM، لأن الـ SPNs تُسجل بالأسماء.
+- **أنواع التشفير:** السمة `msDS-SupportedEncryptionTypes` على الحساب والـ Policy *Network security: Configure encryption types allowed for Kerberos*. تقييد بيئة على AES بينما حساب خدمة قديم ليس لديه مفاتيح AES (لم تتغير كلمة مروره منذ زمن طويل) يعطي `0xE`. إصدارات Windows Server الحديثة تتجه إلى إيقاف RC4، فراجع الحسابات القديمة حسب الإصدار.
+- **التفويض (Delegation):** مشكلة **الـ Double hop**: المستخدم يتصل بـ `SRV01` (مثلاً عبر WinRM) ثم يحاول `SRV01` الوصول إلى `\\FS01` باسم المستخدم فيُرفض. الحلول: **التفويض المقيد المعتمد على المورد (RBCD)** بضبط `PrincipalsAllowedToDelegateToAccount` على حساب المورد `FS01`، أو **التفويض المقيد (KCD)** بقائمة `msDS-AllowedToDelegateTo` على `SRV01`. الحسابات في **Protected Users** أو المعلّمة **Account is sensitive and cannot be delegated** لا تُفوَّض مهما كان الإعداد، وهذا سلوك مقصود.
+- **حالة الحساب وحجم التذكرة:** حساب مقفل أو كلمة مرور منتهية (`0x12`، `0x17`). والمستخدم العضو في مئات المجموعات قد تتجاوز تذكرته الحجم المسموح (**MaxTokenSize**، وافتراضيه 48000 بايت في الإصدارات الحديثة)، فتفشل المصادقة أو تفشل طلبات HTTP بسبب حجم الـ Header.
+
+**أدوات الـ Client:** `klist` (التذاكر الحالية) و`klist tgt` و`klist purge` (حذف التذاكر لتجربة جديدة بعد تغيير عضوية أو SPN) و`klist get <SPN>` (طلب تذكرة لخدمة محددة لاختبار الـ SPN). ولحساب الحاسوب نفسه (SYSTEM): `klist -li 0x3e7 purge`. وسجل Kerberos المفصل على الـ Client بالقيمة `LogLevel = 1` تحت `HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Kerberos\Parameters`، مؤقتاً.
+
+**هل حدثت المصادقة بـ NTLM؟** الحدث **4624** على الـ Server يبين *Authentication Package* (Kerberos أو NTLM)، و`klist` على الـ Client لا يُظهر تذكرة للخدمة. وتدقيق NTLM في السجل `Microsoft-Windows-NTLM/Operational` بعد تفعيل Policies *Restrict NTLM: Audit* يحدد من ما زال يستخدمه قبل حظره.
+
+```mermaid
+sequenceDiagram
+    participant C as العميل
+    participant K as KDC على DC01
+    participant S as FS01 (cifs)
+    C->>K: AS-REQ + مصادقة مسبقة
+    K-->>C: TGT (حدث 4768، أو 4771 عند كلمة مرور خاطئة)
+    C->>K: TGS-REQ لـ cifs/fs01.corp.example.com
+    alt SPN مسجل على حساب واحد
+        K-->>C: تذكرة خدمة (حدث 4769)
+        C->>S: AP-REQ
+        S-->>C: وصول
+    else SPN غير موجود
+        K-->>C: KDC_ERR_S_PRINCIPAL_UNKNOWN (0x7)
+        C->>S: محاولة NTLM إن كانت مسموحة
+    end
+```
+
+#### مثال عملي
+
+تطبيق ويب داخلي `http://intranet.corp.example.com` يعمل بحساب الخدمة `svc-intranet`، وفجأة بدأ يطلب بيانات الدخول من الجميع. على جهاز مستخدم:
+
+```powershell
+klist purge
+Invoke-WebRequest http://intranet.corp.example.com -UseDefaultCredentials | Out-Null
+klist get HTTP/intranet.corp.example.com
+setspn -Q HTTP/intranet.corp.example.com
+setspn -X -F
+```
+
+```text
+Checking domain DC=corp,DC=example,DC=com
+CN=svc-intranet,OU=Service Accounts,DC=corp,DC=example,DC=com
+        HTTP/intranet.corp.example.com
+CN=WEB02,OU=Servers,DC=corp,DC=example,DC=com
+        HTTP/intranet.corp.example.com
+        HOST/WEB02.corp.example.com
+
+Existing SPN found!
+...
+found 1 group of duplicate SPNs.
+```
+
+مخرجات تمثيلية ومختصرة: الـ SPN مسجل على حسابين بعد أن أضافه مسؤول إلى حساب الحاسوب `WEB02`. نزيل التكرار ونختبر:
+
+```powershell
+setspn -D HTTP/intranet.corp.example.com WEB02
+setspn -L svc-intranet
+klist purge
+klist get HTTP/intranet.corp.example.com
+```
+
+وعلى الـ DC نفحص الأحداث حول وقت المشكلة:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769,4771; StartTime=(Get-Date).AddHours(-1)} -MaxEvents 50 |
+    Where-Object { $_.Message -match 'intranet|Failure Code:\s+0x(7|18|25)' } |
+    Select-Object TimeCreated, Id -First 10
+```
+
+وحل الـ Double hop لسيناريو إداري: السماح لـ `SRV01` بالتفويض إلى `FS01`:
+
+```powershell
+Set-ADComputer FS01 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer SRV01)
+Invoke-Command -ComputerName SRV01 { klist -li 0x3e7 purge }   # لتطبيق التغيير دون انتظار انتهاء التذاكر
+```
+
+#### الأخطاء الشائعة
+
+- إضافة SPN بـ `setspn -A` دون فحص التكرار.
+- تشغيل الخدمة بحساب جديد مع ترك الـ SPN على الحساب القديم.
+- إلغاء تفعيل NTLM قبل تدقيق من يستخدمه.
+- تفعيل التفويض غير المقيد (Unconstrained) لحل الـ Double hop.
+- إضافة حسابات الخدمة إلى Protected Users فتتوقف الخدمة لأنها تعتمد على NTLM أو التفويض.
+- تقييد التشفير على AES دون تغيير كلمات مرور الحسابات القديمة لتوليد مفاتيح AES.
+- نسيان `klist purge` بعد تغيير عضوية أو SPN، فتبقى التذكرة القديمة سارية حتى تنتهي (10 ساعات افتراضياً للـ TGT).
+
+#### استكشاف الأعطال
+
+1. **الوقت:** `w32tm /stripchart /computer:<DC>`؛ رمز `0x25` يحسم الأمر.
+2. **الـ Client:** `klist`، ثم `klist purge` و`klist get <SPN>`.
+3. **SPN:** `setspn -Q` و`setspn -X`؛ أحداث KDC 11 وKerberos 4.
+4. **الـ DC:** الأحداث 4768/4769/4771/4776 ورموز الفشل.
+5. **التفويض:** خصائص *Delegation* للحساب، و`Get-ADComputer FS01 -Properties PrincipalsAllowedToDelegateToAccount`، وعضوية Protected Users.
+6. **التشفير:** `msDS-SupportedEncryptionTypes` والـ Policy؛ رمز `0xE`.
+7. **NTLM:** الحدث 4624 (Authentication Package) وسجل NTLM/Operational.
+
+#### نقاط مهمة للامتحان
+
+- 4768 طلب TGT، و4769 طلب تذكرة خدمة، و4771 فشل المصادقة المسبقة، و4776 تحقق NTLM.
+- `0x18` كلمة مرور خاطئة، و`0x12` حساب معطل أو مقفل، و`0x7` SPN غير موجود، و`0x25` فرق الوقت.
+- حد فرق الوقت 5 دقائق، وعمر الـ TGT الافتراضي 10 ساعات.
+- `setspn -Q` و`-X` و`-S` و`-L`؛ SPN مكرر يعطي KRB_AP_ERR_MODIFIED.
+- `klist`، و`klist purge`، و`klist get`، و`klist -li 0x3e7 purge`.
+- الـ Double hop تُحل بـ RBCD أو KCD، لا بالتفويض غير المقيد.
+
+#### أسئلة مراجعة
+
+1. مستخدم يفشل دخوله، والحدث 4771 على الـ DC برمز `0x18`. ما السبب؟
+   <details><summary>الإجابة</summary>كلمة مرور خاطئة في المصادقة المسبقة؛ غالباً كلمة مرور قديمة محفوظة على جهاز أو تطبيق تقفل الحساب، ويُتتبع المصدر من حقل عنوان الـ Client في الحدث.</details>
+2. خدمة SQL تعمل بحساب خدمة، والـ Clients يتصلون بـ NTLM بدلاً من Kerberos. ما أول فحص؟
+   <details><summary>الإجابة</summary>`setspn -L` لحساب الخدمة و`setspn -Q MSSQLSvc/<host>`؛ على الأرجح الـ SPN غير مسجل على حساب الخدمة، فيلجأ الـ Clients إلى NTLM.</details>
+3. مسؤول يتصل بـ PowerShell Remoting إلى SRV01 ثم يفشل في قراءة `\\FS01\share`. ما الحل الموصى به؟
+   <details><summary>الإجابة</summary>مشكلة الـ Double hop؛ يُضبط RBCD على FS01 بالسماح لـ SRV01 (`Set-ADComputer FS01 -PrincipalsAllowedToDelegateToAccount`)، أو يُستخدم KCD، مع تجنب CredSSP والتفويض غير المقيد ما أمكن.</details>
+4. أضفت مستخدماً إلى مجموعة تمنح وصولاً إلى مشاركة، ولا يزال يُرفض. ما السبب الأرجح وكيف تتحقق دون تسجيل خروج؟
+   <details><summary>الإجابة</summary>التذاكر الحالية تحمل العضوية القديمة. `klist purge` ثم إعادة الوصول، أو تسجيل الخروج والدخول لتجديد الـ TGT.</details>
+5. بعد فرض AES فقط في GPO، فشلت خدمة قديمة بالرمز `0xE`. ما الحل؟
+   <details><summary>الإجابة</summary>حساب الخدمة ليس لديه مفاتيح AES (أو `msDS-SupportedEncryptionTypes` لا يتضمنها)؛ تُغيّر كلمة مرور الحساب لتوليد مفاتيح AES وتُضبط السمة، أو يُرحّل إلى gMSA.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 05-02-01: SPNs وklist وRBCD وProtected Users](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) — المستوى الأساسي.
+- [Lab 05-02-02: Policies كلمات المرور وتقييد NTLM وKerberos بـ AES فقط](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) — المستوى المتوسط.
+- [Lab 05-02-03: تتبع فشل المصادقة: SPN والوقت وأنواع التشفير والتفويض والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-03-authentication-failure-hunt/README.md) — المستوى المتقدم.
+- [Lab 01-02-03: أمان الإدارة عن بعد: الـ Double hop وSPNs والرجوع إلى NTLM](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) — المستوى المتقدم.
+- [Lab 02-05-03: أعطال ثقة الـ Forests: توجيه لاحقة الأسماء وفرق الوقت وكلمة مرور الثقة والقناة الآمنة](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
+- لا يوجد بعد بنك أسئلة خاص بالموضوع. الوحدة: [05-02 المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md).
+- أقسام مرتبطة: [1.3.c حسابات الخدمات](01-ad-ds.md#topic-1.3.c)، و[2.1.b الـ Double hop وJEA](02-hybrid-workloads.md#topic-2.1.b)، و[6.2.c المستخدمون المحميون](06-security.md#topic-6.2.c)، و[6.2.i بروتوكولات المصادقة](06-security.md#topic-6.2.i)، و[7.2.d خدمة الوقت](#topic-7.2.d).
+
+<a id="topic-7.3.g"></a>
+### 7.3.g — استكشاف أعطال القناة الآمنة وثقة حساب الحاسوب (Troubleshoot secure channel and computer account trust issues)
+
+#### الشرح
+
+تحت الهدف 7.3، كل حاسوب عضو في الـ Domain له **حساب حاسوب (Computer account)** في AD بكلمة مرور يعرفها الحاسوب نفسه (مخزنة سراً في LSA) ويعرفها AD. بهذه الكلمة تنشئ خدمة **Netlogon** على العضو **قناة آمنة (Secure channel)** مع DC، تُستخدم لمصادقة NTLM المارة (Pass-through) وللتحقق من هوية الحاسوب، ويُشتق منها مفتاح Kerberos للحاسوب. إذا اختلفت الكلمة بين الطرفين انكسرت **علاقة الثقة بين الحاسوب والـ Domain**.
+
+**دورة كلمة مرور الحاسوب:** يغيرها **الحاسوب نفسه** تلقائياً، كل **30 يوماً** افتراضياً (الـ Policy *Domain member: Maximum machine account password age*)، ولا يفرضها الـ DC. لذلك حاسوب مطفأ أشهراً **لا** تنكسر ثقته بمجرد الانقطاع؛ يغير كلمته عند عودته. ما يكسرها فعلاً:
+
+- **استعادة Snapshot أو صورة قديمة** للجهاز (Checkpoint في Hyper-V، أو Backup لـ VM، أو صورة قرص) بعد أن غيّر كلمته في AD.
+- **إعادة تعيين الحساب** في ADUC (‏*Reset Account*) أو حذفه وإعادة إنشائه.
+- **حاسوبان بالاسم نفسه** (استنساخ بلا Sysprep، أو إعادة استخدام اسم)، فيغير كل منهما كلمة الحساب المشترك.
+- **تكرار حساب** في Domain آخر أو OU بعد ترحيل.
+- للـ DC نفسه: استعادة غير مدعومة تجعل كلمة مرور حسابه مختلفة عما لدى الشركاء.
+
+**الأعراض:** الرسالة عند الدخول بحساب Domain: *The trust relationship between this workstation and the primary domain failed.* والأحداث: **NETLOGON 3210** على العضو (تعذرت المصادقة مع DC)، و**5719** (تعذر إنشاء Session آمنة)، و**NETLOGON 5722** على الـ DC (فشل إعداد الـ Session من حاسوب). الحسابات المخزنة مؤقتاً (Cached credentials) قد تسمح بالدخول دون شبكة، فيظن المستخدم أن الجهاز سليم بينما الوصول إلى الموارد يفشل.
+
+**أدوات التحقق والإصلاح:**
+
+| الأداة | الاستخدام | ملاحظة |
+|---|---|---|
+| `Test-ComputerSecureChannel` | يعيد `True`/`False`؛ مع `-Verbose` تفاصيل، و`-Server` DC محدد | في Windows PowerShell 5.1 (غير موجود في PowerShell 7) |
+| `Test-ComputerSecureChannel -Repair -Credential (Get-Credential)` | يعيد تعيين كلمة مرور الحاسوب في الطرفين ويصلح القناة | يحتاج حساباً له حق إعادة تعيين حساب الحاسوب |
+| `Reset-ComputerMachinePassword -Server DC01 -Credential (Get-Credential)` | يعيد تعيين كلمة المرور مع DC محدد | Windows PowerShell 5.1 أيضاً |
+| `nltest /sc_query:corp.example.com` | حالة القناة والـ DC المستخدم | |
+| `nltest /sc_verify:corp.example.com` | يتحقق من القناة ومن ثقة الـ Domain | |
+| `nltest /sc_reset:corp.example.com[\DC01]` | يعيد إنشاء القناة (مع DC محدد اختيارياً) | لا يصلح كلمة مرور خاطئة |
+| `netdom resetpwd /s:<DC> /ud:<domain\user> /pd:*` | إعادة تعيين كلمة مرور الحاسوب؛ الأداة المعتمدة للـ Controllers | `/pd:*` يطلب كلمة المرور تفاعلياً |
+| إعادة الانضمام | الخروج إلى Workgroup ثم الانضمام | الحل الأخير؛ يحتاج حساباً محلياً وإعادتي تشغيل |
+
+**الإصلاح يتطلب الدخول إلى الجهاز:** بحساب مسؤول محلي (ولهذا تفيد **Windows LAPS**، القسم 6.1.g)، أو بحساب Domain مخزن مؤقتاً مع اتصال بالشبكة، ثم تنفيذ الإصلاح ببيانات حساب Domain يملك الحق.
+
+**حالة الـ DC:** إذا انكسرت كلمة مرور حساب DC (يظهر غالباً كخطأ نسخ -2146893022 أو رفض وصول)، فالإجراء المعروف: أوقف خدمة **KDC** على تلك الوحدة واجعل تشغيلها يدوياً، وامسح التذاكر (`klist purge`)، ونفذ `netdom resetpwd /server:<DC سليم، يفضل محاكي PDC> /userd:<domain\admin> /passwordd:*`، ثم أعد التشغيل وأعد KDC إلى التشغيل التلقائي، وتحقق بـ `repadmin /showrepl`.
+
+**الثقة بين Domains أو Forests** شيء مختلف لكنه قريب: حساب الثقة (Trusted Domain Object) له كلمة مرور يتبادلها الطرفان. يُتحقق منها بـ `netdom trust <trusting> /domain:<trusted> /verify` أو `nltest /sc_verify:<trusted domain>` على DC، أو من *Active Directory Domains and Trusts* ← خصائص الثقة ← **Validate**، ويُعاد تعيينها بـ `netdom trust ... /resetOneSide` حسب الحالة (القسم 1.2.a).
+
+```mermaid
+flowchart TD
+    A["رسالة: The trust relationship ... failed"] --> B["دخول بمسؤول محلي (LAPS)"]
+    B --> C["Test-ComputerSecureChannel -Verbose<br/>nltest /sc_verify:domain"]
+    C -- "True" --> D["المشكلة ليست القناة:<br/>DNS أو الوقت أو الحساب (7.3.f)"]
+    C -- "False" --> E{"الحاسوب يجد DC؟<br/>nltest /dsgetdc"}
+    E -- "لا" --> F["DNS والشبكة أولاً"]
+    E -- "نعم" --> G["Test-ComputerSecureChannel -Repair<br/>-Credential (Get-Credential)"]
+    G -- "فشل" --> H["Reset-ComputerMachinePassword<br/>أو netdom resetpwd"]
+    H -- "فشل" --> I["إعادة الانضمام إلى الـ Domain"]
+    G -- "نجاح" --> J["تحقق: nltest /sc_verify + تسجيل دخول"]
+```
+
+#### مثال عملي
+
+Server ملفات افتراضي `FS02` استُعيد من Checkpoint عمرها 45 يوماً، وبعدها يرفض المستخدمون الوصول إلى مشاركاته وتظهر أحداث NETLOGON 3210. سجّل الدخول على `FS02` بحساب المسؤول المحلي، ثم في Windows PowerShell 5.1:
+
+```powershell
+Test-ComputerSecureChannel -Verbose
+nltest /sc_verify:corp.example.com
+```
+
+```text
+VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "FS02".
+VERBOSE: The secure channel between the local computer and the domain corp.example.com is broken.
+False
+```
+
+مخرجات تمثيلية ومختصرة. بما أن 45 يوماً تتجاوز دورة الثلاثين يوماً، فقد غيّر الـ Server كلمته بعد إنشاء الـ Checkpoint، والـ Checkpoint يحمل الكلمة القديمة. الإصلاح دون إعادة الانضمام:
+
+```powershell
+nltest /dsgetdc:corp.example.com /force          # التأكد من أنه يجد DC
+Test-ComputerSecureChannel -Repair -Server DC01.corp.example.com -Credential (Get-Credential CORP\helpdesk-t1) -Verbose
+Test-ComputerSecureChannel
+nltest /sc_verify:corp.example.com
+klist -li 0x3e7 purge                             # تذاكر الحاسوب القديمة
+```
+
+بديل مكافئ: `Reset-ComputerMachinePassword -Server DC01.corp.example.com -Credential (Get-Credential)`، أو من خارج PowerShell: `netdom resetpwd /s:DC01 /ud:CORP\helpdesk-t1 /pd:*`. لا يلزم إعادة التشغيل عادة للعضو بعد `-Repair`، لكنها مفيدة للتأكد من أن الخدمات تعمل بتذاكر جديدة. وللوقاية: لا تُستخدم Checkpoints كوسيلة Backup طويلة الأمد لأعضاء الـ Domain، ويُستخدم بدلاً منها Backup مدرك للتطبيقات.
+
+#### الأخطاء الشائعة
+
+- إعادة الانضمام فوراً بدلاً من `-Repair`، مع ما فيه من إعادة تشغيل وفقد إعدادات محلية مرتبطة أحياناً.
+- استخدام *Reset Account* في ADUC «لإصلاح» القناة؛ هذا يكسرها حتى إعادة الانضمام.
+- تشغيل `Test-ComputerSecureChannel` في PowerShell 7 ثم الظن أن الأمر غير موجود في النظام.
+- محاولة `nltest /sc_reset` وحدها لإصلاح كلمة مرور غير متطابقة.
+- استنساخ جهاز عضو دون Sysprep، فيتشارك جهازان حساباً واحداً.
+- الحكم على المشكلة بأنها قناة آمنة بينما السبب فرق الوقت أو DNS.
+- تعطيل تغيير كلمة مرور الحاسوب (*Disable machine account password changes*) كحل دائم، فيضعف الأمان.
+
+#### استكشاف الأعطال
+
+1. **الأعراض:** رسالة الثقة، وأحداث NETLOGON 3210/5719 على العضو و5722 على الـ DC.
+2. **الأساسيات:** `nltest /dsgetdc:<domain> /force` (يجد DC؟) و`w32tm /stripchart` (الوقت).
+3. **القناة:** `Test-ComputerSecureChannel -Verbose` و`nltest /sc_query` و`/sc_verify`.
+4. **الإصلاح بالترتيب:** `-Repair -Credential (Get-Credential)` ← `Reset-ComputerMachinePassword` أو `netdom resetpwd` ← إعادة الانضمام.
+5. **السبب الجذري:** هل استُعيدت Snapshot؟ هل يوجد جهاز آخر بالاسم نفسه (`Get-ADComputer FS02 -Properties pwdLastSet, whenChanged`)؟ هل أعاد أحد تعيين الحساب؟
+6. **للـ DC:** أوقف KDC ثم `netdom resetpwd` إلى DC سليم وأعد التشغيل.
+7. **للثقة بين Domains:** `netdom trust /verify` أو **Validate** في Domains and Trusts.
+
+#### نقاط مهمة للامتحان
+
+- الحاسوب يغير كلمة مروره كل 30 يوماً افتراضياً؛ الانقطاع الطويل وحده لا يكسر الثقة.
+- `Test-ComputerSecureChannel` للتحقق، و`-Repair -Credential (Get-Credential)` للإصلاح دون إعادة انضمام.
+- `Reset-ComputerMachinePassword` و`netdom resetpwd` بديلان؛ `netdom resetpwd` للـ Controllers بعد إيقاف KDC.
+- `nltest /sc_query` و`/sc_verify` و`/sc_reset`.
+- الأسباب الشائعة: استعادة Snapshot قديمة، وReset Account، وتكرار الاسم.
+- الأحداث: NETLOGON 3210 و5719 على العضو، و5722 على الـ DC.
+
+#### أسئلة مراجعة
+
+1. حاسوب محمول بقي في درج 4 أشهر، وعند تشغيله دخل المستخدم بشكل طبيعي. لماذا لم تنكسر الثقة؟
+   <details><summary>الإجابة</summary>لأن الحاسوب هو الذي يبادر إلى تغيير كلمة مروره، ولم يغيرها أحد في AD أثناء غيابه؛ الكلمتان ما زالتا متطابقتين، فيغيرها عند عودته.</details>
+2. Server افتراضي استُعيد من Checkpoint عمرها شهران، وتظهر رسالة فشل الثقة. ما الحل الأسرع؟
+   <details><summary>الإجابة</summary>الدخول بمسؤول محلي ثم `Test-ComputerSecureChannel -Repair -Credential (Get-Credential)` (أو `Reset-ComputerMachinePassword`)، دون الحاجة لإعادة الانضمام.</details>
+3. فني نفّذ *Reset Account* على حساب حاسوب لأنه «لا يعمل». ما الأثر؟
+   <details><summary>الإجابة</summary>تتغير كلمة المرور في AD إلى قيمة لا يعرفها الحاسوب، فتنكسر القناة الآمنة حتى يُصلح بـ `-Repair` أو يُعاد الانضمام.</details>
+4. DC يفشل في النسخ بالخطأ -2146893022 بعد استعادة غير مدعومة. ما الإجراء؟
+   <details><summary>الإجابة</summary>على الوحدة المتأثرة: إيقاف KDC وجعله يدوياً، و`klist purge`، ثم `netdom resetpwd /server:<DC سليم> /userd:<domain\admin> /passwordd:*`، وإعادة التشغيل، ثم إعادة KDC وفحص `repadmin /showrepl`.</details>
+5. حاسوبان في مكتبين مختلفين ينقطع اتصالهما بالـ Domain بالتناوب كل بضعة أسابيع. ما السبب المرجح؟
+   <details><summary>الإجابة</summary>يحملان الاسم نفسه ويتشاركان حساب الحاسوب، فكلما غيّر أحدهما كلمة المرور كسر ثقة الآخر. الحل إعادة تسمية أحدهما وضمه بحساب مستقل.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [Lab 05-02-03: تتبع فشل المصادقة: SPN والوقت وأنواع التشفير والتفويض والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-03-authentication-failure-hunt/README.md) — المستوى المتقدم.
+- [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وSYSVOL وإصلاح القناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
+- [Lab 02-05-03: أعطال ثقة الـ Forests وكلمة مرور الثقة والقناة الآمنة](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
+- لا يوجد بعد Lab أساسي خاص بالموضوع، ولا بنك أسئلة خاص به. الوحدتان: [05-02 المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md)، و[02-05 الثقة وتكامل DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md).
+- أقسام مرتبطة: [1.2.a علاقات الثقة](01-ad-ds.md#topic-1.2.a)، و[6.1.g Windows LAPS](06-security.md#topic-6.1.g)، و[7.3.d أعطال النسخ](#topic-7.3.d)، و[7.3.f أعطال Kerberos](#topic-7.3.f).
