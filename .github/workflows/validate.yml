@@ -60,6 +60,9 @@ jobs:
       - name: Arabic study books (sections, structure, Arabic text, links)
         if: success() || failure()
         run: python3 tools/books.py --check
+      - name: Combined books place every section exactly once
+        if: success() || failure()
+        run: for plan in books/combined/*.yaml; do python3 tools/book_combined.py "$plan" --check || exit 1; done
       - name: Generated indexes are current
         if: success() || failure()
         run: python3 tools/build_indexes.py --check
