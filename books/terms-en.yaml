@@ -1,0 +1,670 @@
+# Technical terms that Arab network and systems engineers normally SAY IN ENGLISH.
+#
+# The Arabic study books (books/ar/) write these terms in Latin letters, never translated into an Arabic word
+# and never transliterated into Arabic script: «الـ Router» not «الراوتر» or «الموجّه», «الـ Interface
+# المعطلة» not «الواجهة المعطلة». tools/book_terms.py --apply converts the Arabic forms listed here and
+# tools/book_terms.py --check (also a warning count in tools/books.py) reports forms left in the prose.
+#
+# One entry per term:
+#   en          English singular, as written in the books (Title Case; acronyms as usual)
+#   plural      English plural (omit for uncountable terms or acronyms that take no plural)
+#   aliases     other English spellings that count as the same term in a pair «عربي (English)»
+#   ar          Arabic singular forms. A one-word form also matches its definite form with «ال» and its
+#               accusative «ـاً/ـا» (unless no_tanween). A multi-word form is definite when one of its
+#               words starts with «ال» (e.g. «جدول التوجيه» → «الـ Routing Table»).
+#   ar_plural   Arabic plural forms (same rules)
+#   ar_dual     Arabic dual forms (output «اثنين من الـ <plural>»)
+#   exclude     regular expressions; a match that overlaps one of them is left as it is (other meanings)
+#   books       only apply in these book folders (books/ar/<folder>/)
+#   skip_books  never apply in these book folders
+#   context     a regular expression the whole line must match for the term to apply
+#   no_reorder  do not turn «خادم DHCP» style phrases into «DHCP Server»
+#
+# Clitics are handled by the tool: «والراوتر» → «والـ Router», «بالراوتر» → «بالـ Router», «للراوتر» →
+# «للـ Router», «وراوتر» → «وRouter», «براوتر» → «بـ Router». Longer forms win over shorter ones.
+#
+# keep_arabic lists words that were considered and deliberately LEFT IN ARABIC, because Arab engineers
+# normally say them in Arabic (or the Arabic word is ambiguous in the books). It is documentation only.
+
+# An indefinite term followed by an acronym (two or more capitals, e.g. DHCP, OSPF, IPv6) or by one of these
+# words is turned round to English order: «خادم DHCP» → «DHCP Server», «وصلة Trunk» → «Trunk Link».
+# Not when a number follows («واجهة VLAN 10» stays «Interface VLAN 10»).
+reorder_words: [Trunk, Loopback, Ethernet, FastEthernet, GigabitEthernet, Serial, Tunnel, Hello, Native, Voice, Data,
+                Access, Uplink, Cisco, Linux, Windows, Azure, Hyper-V, PowerShell, Python, Ansible, Syslog, Kerberos,
+                Spine, Leaf, Edge, Border, Fabric, Overlay, Underlay, Transit, Stub, Totally, Point-to-point,
+                Broadcast, Multicast, Unicast, Root, Designated, Alternate, Backup, Primary, Secondary, Standby, Active]
+
+terms:
+  # ---------------------------------------------------------------- devices and roles
+  - en: Router
+    plural: Routers
+    ar: [راوتر]
+    ar_plural: [راوترات]
+    ar_dual: [راوتران, راوترين]
+  - en: Switch
+    plural: Switches
+    ar: [سويتش, مبدل, مبدّل]
+    ar_plural: [سويتشات, مبدلات]
+    ar_dual: [سويتشان, سويتشين]
+  - en: Virtual Switch
+    plural: Virtual Switches
+    aliases: [vSwitch, Hyper-V Virtual Switch]
+    ar: [محول افتراضي, المحول الافتراضي, مبدل افتراضي, المبدل الافتراضي, السويتش الافتراضي, سويتش افتراضي]
+    ar_plural: [محولات افتراضية, المحولات الافتراضية, السويتشات الافتراضية]
+  - en: Server
+    plural: Servers
+    ar: [خادم, سيرفر]
+    ar_plural: [خوادم, سيرفرات]
+    ar_dual: [خادمان, خادمين]
+    exclude: ['الخادم الوكيل', 'خادم وكيل']
+  - en: Name Server
+    plural: Name Servers
+    ar: [خادم أسماء, خادم الأسماء]
+    ar_plural: [خوادم أسماء, خوادم الأسماء]
+  - en: Client
+    plural: Clients
+    ar: [عميل]
+    ar_plural: [عملاء]
+    exclude: ['عملاء المزود', 'عملاء الشركة', 'بيانات عملاء', 'عملاء الخدمة', 'العميل الأصلي', 'عملاء قدامى']
+  - en: Host
+    plural: Hosts
+    ar: [مضيف]
+    ar_plural: [مضيفين, مضيفون, مضيفات]
+  - en: Host Route
+    plural: Host Routes
+    ar: [مسار المضيف, مسار مضيف]
+    ar_plural: [مسارات المضيف, مسارات مضيف]
+  - en: Hostname
+    ar: [اسم المضيف, اسم الجهاز المضيف]
+  - en: Access Point
+    plural: Access Points
+    aliases: [AP, APs]
+    ar: [نقطة وصول, نقطة الوصول]
+    ar_plural: [نقاط وصول, نقاط الوصول]
+  - en: Controller
+    plural: Controllers
+    aliases: [WLC]
+    ar: [متحكم, وحدة تحكم, وحدة التحكم]
+    ar_plural: [متحكمات, وحدات تحكم, وحدات التحكم]
+    skip_books: [az-802]
+    exclude: ['وحدة التحكم بالمجال', 'وحدة تحكم بالمجال', 'وحدات التحكم بالمجال']
+  - en: Domain Controller
+    plural: Domain Controllers
+    aliases: [DC, DCs]
+    ar: [متحكم المجال, وحدة تحكم المجال, وحدة التحكم بالمجال, وحدة تحكم بالمجال, وحدة تحكم, وحدة التحكم, متحكم]
+    ar_plural: [متحكمات المجال, وحدات تحكم المجال, وحدات التحكم بالمجال, وحدات تحكم, وحدات التحكم, متحكمات]
+    books: [az-802]
+  - en: Wireless LAN Controller
+    plural: Wireless LAN Controllers
+    aliases: [WLC]
+    ar: [متحكم الشبكة اللاسلكية, وحدة تحكم الشبكة اللاسلكية, متحكم الوايرلس]
+  - en: Firewall
+    plural: Firewalls
+    aliases: [NGFW]
+    ar: [جدار حماية, جدار ناري, الجدار الناري, جدار الحماية]
+    ar_plural: [جدران حماية, جدران نارية, الجدران النارية, جدران الحماية]
+  - en: Hypervisor
+    plural: Hypervisors
+    ar: [مشرف افتراضي, المشرف الافتراضي, هايبرفايزر]
+  - en: VM
+    plural: VMs
+    aliases: [Virtual Machine, Virtual Machines]
+    ar: [جهاز افتراضي, الجهاز الافتراضي, آلة افتراضية, الآلة الافتراضية]
+    ar_plural: [أجهزة افتراضية, الأجهزة الافتراضية, آلات افتراضية, الآلات الافتراضية]
+    exclude: ['جهاز افتراضي (?:للشبكة|شبكي)', 'الأجهزة الافتراضية للشبكة']
+  - en: Container
+    plural: Containers
+    ar: [حاوية]
+    ar_plural: [حاويات]
+  - en: Agent
+    plural: Agents
+    ar: [وكيل]
+    ar_plural: [وكلاء]
+    exclude: ['الخادم الوكيل', 'خادم وكيل', 'الاصطناعي الوكيل', 'الذكاء الوكيل', 'الوكيلي']
+  - en: Relay Agent
+    plural: Relay Agents
+    ar: [وكيل ترحيل, وكيل الترحيل, وكيل مرحل]
+    ar_plural: [وكلاء ترحيل, وكلاء الترحيل]
+  - en: Proxy
+    plural: Proxies
+    ar: [خادم وكيل, الخادم الوكيل]
+    ar_plural: [خوادم وكيلة, الخوادم الوكيلة]
+  - en: Load Balancer
+    plural: Load Balancers
+    ar: [موازن حمل, موازن الحمل, موزع حمل, موزع الحمل]
+    ar_plural: [موازنات حمل, موازنات الحمل]
+  # ---------------------------------------------------------------- interfaces, ports, links
+  - en: Interface
+    plural: Interfaces
+    ar: [واجهة]
+    ar_plural: [واجهات]
+    ar_dual: [واجهتان, واجهتين]
+    exclude: ['واجه(?:ة|ات) (?:برمجة|سطر|المستخدم|الويب|الإدارة الرسومية)', 'الواجه(?:ة|ات) (?:الشمالية|الجنوبية|الرسومية|البرمجية)',
+              'واجه(?:ة|ات) (?:شمالية|جنوبية|رسومية|برمجية)']
+  - en: Northbound API
+    plural: Northbound APIs
+    aliases: [Northbound Interface, NBI]
+    ar: [الواجهة الشمالية, واجهة شمالية, الواجهة البرمجية الشمالية]
+    ar_plural: [الواجهات الشمالية, واجهات شمالية]
+  - en: Southbound API
+    plural: Southbound APIs
+    aliases: [Southbound Interface, SBI]
+    ar: [الواجهة الجنوبية, واجهة جنوبية, الواجهة البرمجية الجنوبية]
+    ar_plural: [الواجهات الجنوبية, واجهات جنوبية]
+  - en: API
+    plural: APIs
+    ar: [واجهة برمجة التطبيقات, واجهة برمجية, الواجهة البرمجية]
+    ar_plural: [واجهات برمجة التطبيقات, واجهات برمجية, الواجهات البرمجية]
+  - en: CLI
+    aliases: [Command Line Interface, Command-line interface]
+    ar: [واجهة سطر الأوامر, سطر الأوامر]
+  - en: GUI
+    aliases: [Graphical User Interface]
+    ar: [الواجهة الرسومية, واجهة رسومية, واجهة المستخدم الرسومية]
+  - en: Web UI
+    aliases: [Web interface, Web GUI]
+    ar: [واجهة الويب, واجهة ويب]
+  - en: Port
+    plural: Ports
+    ar: [منفذ]
+    ar_plural: [منافذ]
+    ar_dual: [منفذان, منفذين]
+    exclude: ['المنفذ (?:للأمر|للمهمة|للسكربت)', 'المنفذون']
+  - en: Access Port
+    plural: Access Ports
+    ar: [منفذ وصول, منفذ الوصول]
+    ar_plural: [منافذ وصول, منافذ الوصول]
+  - en: Root Port
+    plural: Root Ports
+    ar: [منفذ جذري, المنفذ الجذري, منفذ الجذر]
+    ar_plural: [منافذ جذرية, المنافذ الجذرية, منافذ الجذر]
+  - en: Designated Port
+    plural: Designated Ports
+    ar: [منفذ معين, المنفذ المعين, منفذ معيّن, المنفذ المعيّن]
+    ar_plural: [منافذ معينة, المنافذ المعينة, منافذ معيّنة, المنافذ المعيّنة]
+  - en: Console
+    ar: [كونسول]
+  - en: Link
+    plural: Links
+    ar: [وصلة, رابط]
+    ar_plural: [وصلات, روابط]
+    ar_dual: [وصلتان, وصلتين, رابطان, رابطين]
+    exclude: ['روابط? (?:إلى|في كل قسم|النسبية|نسبية|الكتاب|القسم|الملحق|اللاب)', 'الرابط الأول', 'وضع الروابط',
+              'ال?روابط في', 'رابطاً إلى', 'رابطا إلى', 'رابط (?:القسم|اللاب|الملف)']
+  - en: Uplink
+    plural: Uplinks
+    ar: [وصلة صاعدة, الوصلة الصاعدة]
+    ar_plural: [وصلات صاعدة, الوصلات الصاعدة]
+    ar_dual: [وصلتان صاعدتان, وصلتين صاعدتين]
+  - en: Cable
+    plural: Cables
+    ar: [كابل]
+    ar_plural: [كابلات]
+  # ---------------------------------------------------------------- data units
+  - en: Package
+    plural: Packages
+    # a software or license package: only on lines that talk about installing software or licenses
+    context: 'k9|ترخيص|تراخيص|[Ll]icens|[Pp]ackage|MSI|msi|libvirt|تثبيت|[Ii]nstall|GuestConfiguration|كتالوج|التنزيل|Blob|apt|pip'
+    ar: [حزمة]
+    ar_plural: [حزم]
+  - en: Packet
+    plural: Packets
+    ar: [حزمة]
+    ar_plural: [حزم]
+    ar_dual: [حزمتان, حزمتين]
+    exclude: ['حزم(?:ة|ات)? (?:برمجية|برامج|البرامج|التثبيت|الترخيص|التحديث|Python|pip|apt|المكتبات|اللغة)',
+              'الحزم(?:ة)? البرمجية', 'حزمة (?:مزايا|ميزات|الميزات)', 'حزم Python']
+  - en: Frame
+    plural: Frames
+    ar: [إطار]
+    ar_plural: [إطارات]
+    exclude: ['إطار (?:عمل|زمني|قانوني|تنظيمي|مرجعي)', 'في إطار (?:هذا|هذه|ال)', 'ضمن إطار', 'الإطار (?:الزمني|القانوني|التنظيمي|المرجعي)']
+  - en: Header
+    plural: Headers
+    ar: [ترويسة, رأس]
+    ar_plural: [ترويسات, رؤوس]
+    exclude: ['رأس (?:السطر|الصفحة|المال|الجدول|الأولويات|القائمة|الهرم|الشجرة)', 'خوادم الرأس', 'خادم الرأس', 'رأساً على عقب',
+              'على رأس']
+  - en: Payload
+    ar: [حمولة]
+  - en: Tag
+    plural: Tags
+    ar: [وسم]
+    ar_plural: [أوسام, وسوم]
+    exclude: ['الوسم \(Marking', 'وسم (?:الحركة|الحزم)', 'الوسم والتصنيف', 'التصنيف والوسم']
+  - en: Tagged
+    ar: [موسوم, موسومة]
+    no_tanween: true
+    no_reorder: true
+  - en: Untagged
+    ar: [غير موسوم, غير موسومة, دون وسم, بلا وسم]
+    no_reorder: true
+  # ---------------------------------------------------------------- addressing
+  - en: Subnet
+    plural: Subnets
+    ar: [شبكة فرعية, الشبكة الفرعية]
+    ar_plural: [شبكات فرعية, الشبكات الفرعية]
+    ar_dual: [شبكتان فرعيتان, شبكتين فرعيتين]
+  - en: Subnet Mask
+    plural: Subnet Masks
+    ar: [قناع الشبكة الفرعية, قناع الشبكة, قناع شبكة]
+    ar_plural: [أقنعة الشبكة الفرعية, أقنعة الشبكة]
+  - en: Wildcard Mask
+    plural: Wildcard Masks
+    ar: [القناع العكسي, قناع عكسي, القناع البديل, قناع بديل]
+  - en: Mask
+    plural: Masks
+    ar: [قناع]
+    ar_plural: [أقنعة]
+  - en: Prefix
+    plural: Prefixes
+    ar: [بادئة]
+    ar_plural: [بادئات]
+    ar_dual: [بادئتان, بادئتين]
+  - en: Default Gateway
+    plural: Default Gateways
+    ar: [بوابة افتراضية, البوابة الافتراضية]
+    ar_plural: [بوابات افتراضية, البوابات الافتراضية]
+  - en: Gateway
+    plural: Gateways
+    ar: [بوابة]
+    ar_plural: [بوابات]
+    exclude: ['بوابة (?:Azure|الويب|المطورين)']
+  # ---------------------------------------------------------------- routing
+  - en: Routing Table
+    plural: Routing Tables
+    aliases: [RIB]
+    ar: [جدول التوجيه, جدول توجيه]
+    ar_plural: [جداول التوجيه, جداول توجيه]
+  - en: Routing Protocol
+    plural: Routing Protocols
+    ar: [بروتوكول التوجيه, بروتوكول توجيه]
+    ar_plural: [بروتوكولات التوجيه, بروتوكولات توجيه]
+  - en: Routing Loop
+    plural: Routing Loops
+    ar: [حلقة التوجيه, حلقة توجيه]
+    ar_plural: [حلقات التوجيه, حلقات توجيه]
+  - en: Default Route
+    plural: Default Routes
+    ar: [مسار افتراضي, المسار الافتراضي]
+    ar_plural: [مسارات افتراضية, المسارات الافتراضية]
+  - en: Static Route
+    plural: Static Routes
+    ar: [مسار ثابت, المسار الثابت]
+    ar_plural: [مسارات ثابتة, المسارات الثابتة]
+    ar_dual: [مساران ثابتان, مسارين ثابتين]
+  - en: Floating Static Route
+    plural: Floating Static Routes
+    ar: [مسار ثابت عائم, المسار الثابت العائم, مسار عائم, المسار العائم]
+    ar_plural: [مسارات عائمة, المسارات العائمة]
+  - en: Summary Route
+    plural: Summary Routes
+    ar: [مسار ملخص, المسار الملخص, مسار تلخيصي, المسار التلخيصي]
+    ar_plural: [مسارات ملخصة, المسارات الملخصة]
+  - en: Next Hop
+    aliases: [Next-hop]
+    ar: [القفزة التالية]
+  - en: Hop
+    plural: Hops
+    ar: [قفزة]
+    ar_plural: [قفزات]
+    ar_dual: [قفزتان, قفزتين]
+  - en: Neighbor
+    plural: Neighbors
+    ar: [جار]
+    ar_plural: [جيران]
+    ar_dual: [جاران, جارين]
+    exclude: ['جارٍ', 'جار (?:العمل|التنفيذ|التحميل)']
+  - en: Neighbor Table
+    plural: Neighbor Tables
+    ar: [جدول الجيران, جدول الجوار, جدول جيران]
+    ar_plural: [جداول الجيران, جداول الجوار]
+  - en: Neighbor Discovery
+    aliases: [ND, NDP]
+    ar: [اكتشاف الجيران, اكتشاف الجار]
+  - en: Adjacency
+    plural: Adjacencies
+    aliases: [Neighborship, Neighbor adjacency, Neighbor relationship]
+    ar: [جوار, علاقة الجوار, علاقة جوار]
+    ar_plural: [علاقات الجوار, علاقات جوار]
+  - en: Metric
+    plural: Metrics
+    ar: [مقياس]
+    ar_plural: [مقاييس]
+    exclude: ['مقياس (?:الأداء|النجاح)', 'مقاييس (?:الأداء|النجاح|الخدمة)']
+  - en: Cost
+    ar: [تكلفة]
+    no_tanween: true
+    books: [ccna-200-301-v1.1, ccna-200-301-v2.0, encor-350-401-v1.2, enarsi-300-410-v1.1]
+    exclude: ['تكلفة (?:الترخيص|الشراء|التشغيل|مالية|التخزين|السحابة|الاشتراك)', 'التكلفة (?:المالية|الشهرية)', 'تكلفة (?:منخفضة|مرتفعة|عالية|أعلى للمؤسسة)', 'تكلفة أقل على المؤسسة']
+  - en: Administrative Distance
+    aliases: [AD]
+    ar: [المسافة الإدارية, مسافة إدارية]
+  - en: Autonomous System
+    plural: Autonomous Systems
+    aliases: [AS]
+    ar: [نظام ذاتي, النظام الذاتي, نظام مستقل, النظام المستقل]
+    ar_plural: [أنظمة ذاتية, الأنظمة الذاتية, الأنظمة المستقلة]
+  - en: Summarization
+    aliases: [Route summarization]
+    ar: [تلخيص المسارات, التلخيص]
+  - en: Redistribution
+    aliases: [Route redistribution]
+    ar: [إعادة التوزيع]
+  - en: Peer
+    plural: Peers
+    ar: [نظير]
+    ar_plural: [نظراء]
+  - en: Session
+    plural: Sessions
+    ar: [جلسة]
+    ar_plural: [جلسات]
+    ar_dual: [جلستان, جلستين]
+    exclude: ['جلس(?:ة|ات) (?:المراجعة|الدراسة|المذاكرة|عمل|تدريب|التدريب)']
+  - en: Timer
+    plural: Timers
+    # «مؤقت» without «ال» is usually the adjective «temporary» (حل مؤقت، تقييم مؤقت): only «المؤقت» and the plural
+    ar: [المؤقت]
+    ar_plural: [مؤقتات]
+    exclude: ['(?:^|\s)[وفبلك]*ال\S+ المؤقت', '[A-Za-z0-9] المؤقت', 'المؤقت (?:فقط|وليس|بعد|حتى)']
+  - en: Flooding
+    ar: [الإغراق, إغراق]
+    no_tanween: true
+  - en: Loop
+    plural: Loops
+    ar: [حلقة]
+    ar_plural: [حلقات]
+    exclude: ['حلق(?:ة|ات) (?:دراسية|نقاش|وصل)', 'حلقة (?:التحسين|التعلم|التغذية)']
+  - en: Tunnel
+    plural: Tunnels
+    ar: [نفق]
+    ar_plural: [أنفاق]
+    ar_dual: [نفقان, نفقين]
+  - en: Encapsulation
+    ar: [التغليف, تغليف]
+    no_tanween: true
+  - en: Forwarding
+    ar: [التمرير]
+    books: [ccna-200-301-v1.1, ccna-200-301-v2.0, encor-350-401-v1.2, enarsi-300-410-v1.1]
+  - en: Forwarding Table
+    plural: Forwarding Tables
+    ar: [جدول التمرير, جدول تمرير]
+    ar_plural: [جداول التمرير]
+  - en: Area
+    plural: Areas
+    ar: [منطقة, المنطقة]
+    ar_plural: [المناطق, مناطق]
+    books: [ccna-200-301-v1.1, ccna-200-301-v2.0, encor-350-401-v1.2, enarsi-300-410-v1.1]
+    exclude: ['(?:ال)?منطقة (?:الزمنية|زمنية|DNS|البحث|الأمان|أمان|منزوعة|الإرسال|التغطية|تغطية|جغرافية|الجغرافية|التوافر|توافر|الثقة|العرض)',
+              '(?:ال)?مناطق (?:الزمنية|DNS|البحث|الأمان|التوافر|التغطية|جغرافية)', 'منطقة Azure', 'مناطق Azure',
+              '(?:ال)?منطقة (?:المحلية|الخاصة) (?:في|بـ)', 'المنطقة المدمجة', 'منطقة مدمجة', 'منطقة رئيسية',
+              'منطقة ثانوية', '(?:ال)?مناطق (?:ال)?(?:أمنية|داخلية|خارجية)', 'المنطقة الرئيسية', 'المنطقة الثانوية', 'منطقة GlobalNames', 'منطقة العكس',
+              'منطقة البحث', 'المنطقة العكسية', 'منطقة عكسية', 'منطقة (?:أمنية|داخلية|خارجية)', 'المنطقة (?:الأمنية|الداخلية|الخارجية)',
+              'حل كل أسماء المنطقة', 'منطقة رمادية', 'المنطقة الرمادية', 'منطقة الراحة']
+  - en: Backbone Area
+    aliases: [Area 0, Backbone]
+    ar: [منطقة العمود الفقري, المنطقة الفقرية, المنطقة الأساسية, العمود الفقري]
+    books: [ccna-200-301-v1.1, ccna-200-301-v2.0, encor-350-401-v1.2, enarsi-300-410-v1.1]
+  # ---------------------------------------------------------------- switching and LAN
+  - en: Broadcast
+    ar: [بث]
+    no_tanween: true
+    exclude: ['بث (?:مباشر|فيديو)', 'البث (?:المباشر|المرئي)']
+  - en: Multicast
+    ar: [بث متعدد, البث المتعدد, متعدد البث]
+  - en: Unicast
+    ar: [بث أحادي, البث الأحادي, أحادي البث, وحيد البث]
+  - en: Broadcast Domain
+    plural: Broadcast Domains
+    ar: [نطاق البث, نطاق بث, مجال البث]
+    ar_plural: [نطاقات البث, نطاقات بث, مجالات البث]
+  - en: Collision Domain
+    plural: Collision Domains
+    ar: [نطاق التصادم, نطاق تصادم, مجال التصادم, مجال تصادم]
+    ar_plural: [نطاقات التصادم, نطاقات تصادم, مجالات التصادم, مجالات تصادم]
+  - en: Bridge
+    plural: Bridges
+    ar: [جسر]
+    ar_plural: [جسور]
+  - en: Root Bridge
+    plural: Root Bridges
+    ar: [جسر جذري, الجسر الجذري, جسر الجذر]
+  - en: Root
+    ar: [جذر]
+    exclude: ['جذر (?:المشكلة|السبب|المسألة)', 'الجذر التربيعي', 'جذري', 'جذرية']
+  - en: Spanning Tree
+    aliases: [STP]
+    ar: [الشجرة الممتدة, شجرة ممتدة]
+  - en: VLAN
+    plural: VLANs
+    aliases: [Virtual LAN]
+    ar: [شبكة محلية افتراضية, الشبكة المحلية الافتراضية]
+    ar_plural: [شبكات محلية افتراضية, الشبكات المحلية الافتراضية]
+  - en: VLAN
+    plural: VLANs
+    aliases: [Virtual LAN]
+    # in the CCNA books «الشبكة الافتراضية» is a VLAN; in ENCOR it is an SD-Access VN, in AZ-802 an Azure VNet
+    ar: [شبكة افتراضية, الشبكة الافتراضية]
+    ar_plural: [شبكات افتراضية, الشبكات الافتراضية]
+    ar_dual: [شبكتين افتراضيتين, شبكتان افتراضيتان]
+    books: [ccna-200-301-v1.1, ccna-200-301-v2.0]
+  - en: Native VLAN
+    ar: [VLAN الأصلية, الـ VLAN الأصلية, VLAN الأصلي]
+  - en: LAN
+    plural: LANs
+    ar: [شبكة محلية, الشبكة المحلية]
+    ar_plural: [شبكات محلية, الشبكات المحلية]
+  - en: WAN
+    plural: WANs
+    ar: [شبكة واسعة, الشبكة الواسعة]
+    ar_plural: [شبكات واسعة, الشبكات الواسعة]
+  - en: VPN
+    plural: VPNs
+    ar: [شبكة خاصة افتراضية, الشبكة الخاصة الافتراضية, شبكة افتراضية خاصة, الشبكة الافتراضية الخاصة]
+    ar_plural: [شبكات خاصة افتراضية, الشبكات الخاصة الافتراضية, شبكات افتراضية خاصة, الشبكات الافتراضية الخاصة]
+  # ---------------------------------------------------------------- planes and architecture
+  - en: Control Plane
+    ar: [مستوى التحكم, مستوى تحكم]
+  - en: Data Plane
+    ar: [مستوى البيانات]
+  - en: Management Plane
+    ar: [مستوى الإدارة]
+  - en: Forwarding Plane
+    ar: [مستوى التمرير]
+  - en: Fabric
+    ar: [نسيج]
+  - en: Edge Node
+    plural: Edge Nodes
+    ar: [عقدة الحافة, عقدة حافة]
+    ar_plural: [عقد الحافة, عقد حافة]
+  - en: Campus
+    ar: [الحرم الجامعي, حرم جامعي]
+  - en: Core Layer
+    ar: [طبقة النواة, طبقة اللب]
+  - en: Distribution Layer
+    ar: [طبقة التوزيع]
+  - en: Access Layer
+    ar: [طبقة الوصول]
+  - en: Topology
+    plural: Topologies
+    ar: [طوبولوجيا, طوبولوجية]
+  # ---------------------------------------------------------------- QoS and performance
+  - en: Bandwidth
+    ar: [عرض النطاق الترددي, عرض النطاق, عرض الحزمة]
+  - en: Latency
+    ar: [زمن الاستجابة, زمن الانتقال, الكمون]
+  - en: Jitter
+    ar: [تذبذب التأخير, تفاوت التأخير, تباين التأخير, اهتزاز التأخير]
+  - en: Queue
+    plural: Queues
+    ar: [طابور, قائمة انتظار, قائمة الانتظار]
+    ar_plural: [طوابير, قوائم انتظار, قوائم الانتظار]
+  - en: Buffer
+    plural: Buffers
+    ar: [مخزن مؤقت, المخزن المؤقت, ذاكرة وسيطة, الذاكرة الوسيطة]
+    ar_plural: [مخازن مؤقتة, المخازن المؤقتة]
+  - en: QoS
+    aliases: [Quality of Service]
+    ar: [جودة الخدمة]
+  - en: Load Balancing
+    ar: [موازنة الحمل, موازنة حمل, توزيع الحمل, توزيع حمل]
+  - en: Failover
+    ar: [تجاوز الفشل, التحويل عند الفشل, التحول عند الفشل, الانتقال عند الفشل]
+  # ---------------------------------------------------------------- services and security
+  - en: ACL
+    plural: ACLs
+    aliases: [Access Control List, Access List]
+    ar: [قائمة التحكم بالوصول, قائمة تحكم بالوصول, قائمة الوصول, قائمة وصول]
+    ar_plural: [قوائم التحكم بالوصول, قوائم تحكم بالوصول, قوائم الوصول, قوائم وصول]
+  - en: NAT
+    aliases: [Network Address Translation]
+    ar: [ترجمة العناوين, ترجمة عناوين الشبكة]
+  - en: Cache
+    ar: [ذاكرة التخزين المؤقت, الذاكرة المؤقتة, ذاكرة مؤقتة, التخزين المؤقت]
+  - en: Timeout
+    plural: Timeouts
+    ar: [مهلة, انتهاء المهلة]
+    no_tanween: true
+  - en: Handshake
+    aliases: [Three-way handshake, 3-way handshake]
+    ar: [مصافحة, المصافحة الثلاثية]
+  - en: Policy
+    plural: Policies
+    ar: [سياسة]
+    ar_plural: [سياسات]
+    no_tanween: true
+  - en: Group Policy
+    aliases: [GPO]
+    ar: [نهج المجموعة, نهج مجموعة]
+  - en: Malware
+    ar: [البرمجيات الخبيثة, برمجيات خبيثة, البرامج الخبيثة, برامج خبيثة, برمجية خبيثة]
+  - en: Phishing
+    ar: [التصيد الاحتيالي, التصيد]
+  # ---------------------------------------------------------------- systems, automation, operations
+  - en: Hardware
+    ar: [العتاد, عتاد]
+    no_tanween: true
+  - en: Firmware
+    ar: [البرنامج الثابت, برنامج ثابت, البرامج الثابتة]
+  - en: License
+    plural: Licenses
+    ar: [ترخيص]
+    ar_plural: [تراخيص]
+  - en: Flash
+    ar: [فلاش, ذاكرة الفلاش]
+  - en: Script
+    plural: Scripts
+    ar: [سكربت, سكريبت, نص برمجي]
+    ar_plural: [سكربتات, سكريبتات, نصوص برمجية]
+  - en: Template
+    plural: Templates
+    ar: [قالب]
+    ar_plural: [قوالب]
+  - en: Playbook
+    plural: Playbooks
+    ar: [دليل تشغيل Ansible]
+  - en: Snapshot
+    plural: Snapshots
+    ar: [لقطة]
+    ar_plural: [لقطات]
+  - en: Checkpoint
+    plural: Checkpoints
+    ar: [نقطة تفتيش, نقطة التفتيش, نقطة تحقق, نقطة التحقق]
+    ar_plural: [نقاط تفتيش, نقاط التفتيش, نقاط تحقق, نقاط التحقق]
+    books: [az-802]
+  - en: Backup
+    plural: Backups
+    ar: [النسخ الاحتياطي, نسخ احتياطي, نسخة احتياطية, النسخة الاحتياطية]
+    ar_plural: [نسخ احتياطية, النسخ الاحتياطية]
+  - en: Replication
+    ar: [النسخ المتماثل, نسخ متماثل]
+  - en: Cluster
+    plural: Clusters
+    ar: [كتلة, عنقود]
+    ar_plural: [كتل, عناقيد]
+    books: [az-802]
+    exclude: ['كتلة (?:عناوين|العناوين|بيانات|البيانات)', 'كتل (?:العناوين|عناوين)']
+  - en: Failover Cluster
+    plural: Failover Clusters
+    ar: [كتلة تجاوز الفشل, كتلة تجاوز فشل, كتلة تجاوز الأعطال]
+    ar_plural: [كتل تجاوز الفشل]
+  - en: Forest Root
+    ar: [جذر الغابة]
+  - en: Root Domain
+    plural: Root Domains
+    ar: [مجال الجذر, المجال الجذر, مجال جذر, المجال الجذري, مجال جذري]
+    books: [az-802]
+  - en: Forest
+    plural: Forests
+    ar: [غابة]
+    ar_plural: [غابات]
+    ar_dual: [غابتان, غابتين]
+  - en: Domain
+    plural: Domains
+    ar: [مجال]
+    ar_plural: [مجالات]
+    ar_dual: [مجالان, مجالين]
+    books: [az-802]
+    exclude: ['المجال (?:\d|الرسمي)', 'مجال (?:\d|الامتحان|الدراسة)', 'المجالات (?:الرسمية|السبعة|الخمسة|الثلاثة)', 'في هذا المجال']
+  - en: OU
+    plural: OUs
+    aliases: [Organizational Unit, Organizational Units]
+    ar: [وحدة تنظيمية, الوحدة التنظيمية]
+    ar_plural: [وحدات تنظيمية, الوحدات التنظيمية]
+  - en: Tenant
+    plural: Tenants
+    ar: [مستأجر]
+    books: [az-802]
+  - en: Subscription
+    plural: Subscriptions
+    ar: [اشتراك]
+    ar_plural: [اشتراكات]
+    books: [az-802]
+  - en: Resource Group
+    plural: Resource Groups
+    ar: [مجموعة الموارد, مجموعة موارد]
+    ar_plural: [مجموعات الموارد, مجموعات موارد]
+  - en: Dashboard
+    plural: Dashboards
+    ar: [لوحة المعلومات, لوحة القيادة, لوحة معلومات]
+  - en: Wireless
+    ar: [وايرلس]
+  - en: Lab
+    plural: Labs
+    ar: [لاب]
+    ar_plural: [لابات]
+    exclude: ['اللابات وبنك الأسئلة']
+
+keep_arabic:
+  - {ar: الشبكة / شبكة, en: Network, why: يقولها المهندسون بالعربية عادة}
+  - {ar: العنوان / عنوان IP, en: Address, why: «عنوان IP» هو الشائع في الكلام العربي}
+  - {ar: التوجيه, en: Routing (process), why: الفعل والعملية بالعربية؛ أما «جدول التوجيه» و«بروتوكول التوجيه» فمحوّلان}
+  - {ar: المسار (عام), en: Route / Path, why: يعني المسار والطريق معاً في الكتب؛ حُوّلت المركبات فقط (Default/Static/Floating/Summary Route)}
+  - {ar: الجهاز, en: Device, why: شائعة بالعربية}
+  - {ar: البروتوكول, en: Protocol, why: كلمة دخلت العربية الفصحى وتُكتب بالعربية في المعاجم}
+  - {ar: الإنترنت, en: Internet, why: كلمة عربية مستقرة}
+  - {ar: البيانات, en: Data, why: شائعة بالعربية}
+  - {ar: الأمان / الأمن, en: Security, why: شائعة بالعربية}
+  - {ar: المصادقة / التفويض, en: Authentication / Authorization, why: تُقال بالعربية في وثائق الأمن العربية، والكتب تضع الإنجليزية بين قوسين عند أول ذكر}
+  - {ar: التشفير, en: Encryption, why: شائعة بالعربية}
+  - {ar: كلمة المرور, en: Password, why: شائعة بالعربية}
+  - {ar: الشهادة, en: Certificate, why: شائعة بالعربية}
+  - {ar: الطبقة (الثانية/الثالثة), en: Layer, why: «الطبقة الثانية» شائعة؛ أما Core/Distribution/Access Layer فمحوّلة}
+  - {ar: الإعداد / الإعدادات, en: Configuration, why: شائعة جداً بالعربية وكثيرة جداً في الكتب}
+  - {ar: الحركة / حركة المرور, en: Traffic, why: تُقال بالعربية كثيراً وتحويلها يُخل بنسبة العربية في الأقسام}
+  - {ar: التأخير, en: Delay, why: كلمة عامة أيضاً (تأخير التنفيذ)؛ حُوّلت Latency وJitter فقط}
+  - {ar: السحابة, en: Cloud, why: شائعة بالعربية}
+  - {ar: الأتمتة, en: Automation, why: شائعة بالعربية}
+  - {ar: الذكاء الاصطناعي, en: AI, why: شائعة بالعربية}
+  - {ar: المستودع, en: Repository, why: يشير غالباً إلى مستودع هذا المشروع نفسه}
+  - {ar: العقدة / العقد, en: Node, why: «العقد» تعني أيضاً العَقد والعِقد (العقد الحالي)؛ حُوّلت Edge Node فقط}
+  - {ar: الحافة, en: Edge, why: «حافة الشبكة» تُقرأ بالعربية؛ حُوّلت Edge Node فقط}
+  - {ar: السجل / السجلات, en: Log / Record, why: تعني سجلات الأحداث وسجلات DNS معاً}
+  - {ar: المقطع, en: Segment, why: قليلة ومعناها يتغير (مقطع TCP، مقطع شبكة، مقطع اسم)}
+  - {ar: التجزئة, en: Hash / Fragmentation, why: تعني الأمرين في الكتب}
+  - {ar: الإقلاع, en: Boot, why: شائعة بالعربية}
+  - {ar: الموقع, en: Site, why: تعني الموقع الجغرافي والموقع الإلكتروني وموقع AD معاً}
+  - {ar: المعالج, en: CPU / Wizard, why: تعني الأمرين}
+  - {ar: البت / البايت / جيجابت, en: Bit / Byte / Gigabit, why: وحدات قياس عربية مستقرة}
+  - {ar: الإصدار, en: Version, why: شائعة بالعربية}
+  - {ar: اللاسلكي / اللاسلكية, en: Wireless (adjective), why: صفة عربية مستقرة؛ أما «الوايرلس» المكتوبة بحروف عربية فمحوّلة إلى Wireless}

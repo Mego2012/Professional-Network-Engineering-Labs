@@ -1,0 +1,318 @@
+certification: ccna-200-301-v2.0
+topic: "1.4"
+questions:
+  - id: ccna-200-301-v2.0-1.4-q0001
+    difficulty: easy
+    type: single
+    question: "Which prefix identifies IPv6 link-local unicast addresses?"
+    choices:
+      - {id: A, text: "ff02::/16", explanation: "Incorrect. ff02:: addresses are link-scope multicast, not unicast."}
+      - {id: B, text: "2000::/3", explanation: "Incorrect. 2000::/3 is global unicast."}
+      - {id: C, text: "fd00::/8", explanation: "Incorrect. fd00::/8 is the practical unique local (ULA) range."}
+      - {id: D, text: "fe80::/10", explanation: "Correct. Link-local addresses are created automatically on every IPv6-enabled interface."}
+    answer: [D]
+    explanation: "Link-local addresses are valid only on the link and are used by NDP and as next-hop addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0002
+    difficulty: easy
+    type: single
+    question: "What is the correct compressed form of 2001:0db8:0000:0000:0001:0000:0000:0100?"
+    choices:
+      - {id: A, text: "2001:db8:0:0:1::1", explanation: "Incorrect. The last hextet is 0100, which becomes 100, not 1."}
+      - {id: B, text: "2001:db8::1::100", explanation: "Incorrect. :: may appear only once in an address."}
+      - {id: C, text: "2001:db8::1:0:0:1", explanation: "Incorrect. Only leading zeros may be removed; 0100 keeps its trailing zeros."}
+      - {id: D, text: "2001:db8::1:0:0:100", explanation: "Correct. Leading zeros are dropped and one run of zero hextets is replaced by ::."}
+    answer: [D]
+    explanation: "Remove leading zeros in each hextet, and replace only one run of consecutive all-zero hextets with ::. RFC 5952 recommends compressing the longest run (the first if tied)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5952"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0003
+    difficulty: medium
+    type: calculation
+    question: "What modified EUI-64 interface ID is derived from MAC address 001a.2b3c.4d5e?"
+    choices:
+      - {id: A, text: "fe1a:2bff:fe3c:4d5e", explanation: "Incorrect. Only one bit of the first byte is inverted."}
+      - {id: B, text: "001a:2bff:fe3c:4d5e", explanation: "Incorrect. The seventh bit of the first byte must be inverted (00 becomes 02)."}
+      - {id: C, text: "021a:2b3c:fffe:4d5e", explanation: "Incorrect. FFFE goes between the two 24-bit halves, not after the fourth byte."}
+      - {id: D, text: "021a:2bff:fe3c:4d5e", explanation: "Correct. FFFE is inserted in the middle and the U/L bit is inverted."}
+    answer: [D]
+    explanation: "Modified EUI-64: split the MAC into two 24-bit halves, insert FFFE, and flip the seventh bit of the first byte. The result is written 21a:2bff:fe3c:4d5e."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0004
+    difficulty: medium
+    type: calculation
+    question: "An interface with MAC a4b1.c2d3.e4f5 generates its link-local address with modified EUI-64. What is the address?"
+    choices:
+      - {id: A, text: "fe80::a6b1:c2ff:fed3:e4f5", explanation: "Correct. a4 (10100100) with the seventh bit flipped becomes a6 (10100110)."}
+      - {id: B, text: "fe80::a5b1:c2ff:fed3:e4f5", explanation: "Incorrect. Flipping the U/L bit adds or subtracts 2, not 1."}
+      - {id: C, text: "fe80::a6b1:c2d3:fffe:e4f5", explanation: "Incorrect. FFFE is placed after the first three bytes."}
+      - {id: D, text: "fe80::a4b1:c2ff:fed3:e4f5", explanation: "Incorrect. The seventh bit was not flipped; a4 should become a6."}
+    answer: [A]
+    explanation: "Flipping the U/L bit adds 2 to the second hex digit when the bit is 0 and subtracts 2 when it is 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0005
+    difficulty: hard
+    type: calculation
+    question: "Interface Gi0/0 has MAC 0200.5e10.0001 and is configured with 'ipv6 address 2001:db8:acad:10::/64 eui-64'. Which global address results?"
+    choices:
+      - {id: A, text: "2001:db8:acad:10:400:5eff:fe10:1", explanation: "Incorrect. Flipping the seventh bit of 02 does not produce 04."}
+      - {id: B, text: "2001:db8:acad:10:0:5eff:fe10:1", explanation: "Correct. 02 becomes 00, giving 0000:5eff:fe10:0001."}
+      - {id: C, text: "2001:db8:acad:10::5e10:1", explanation: "Incorrect. FFFE must be inserted in the middle of the MAC."}
+      - {id: D, text: "2001:db8:acad:10:200:5eff:fe10:1", explanation: "Incorrect. The U/L bit in 02 is already 1, so it must be flipped to 0."}
+    answer: [B]
+    explanation: "When the seventh bit is already 1 (as in 02), inverting it subtracts 2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0006
+    difficulty: easy
+    type: single
+    question: "Which prefix length should be used on an IPv6 user VLAN that relies on SLAAC?"
+    choices:
+      - {id: A, text: "/48", explanation: "Incorrect. /48 is a typical site allocation, not a LAN prefix."}
+      - {id: B, text: "/56", explanation: "Incorrect. /56 is a typical allocation for a small site or home."}
+      - {id: C, text: "/127", explanation: "Incorrect. /127 is used on point-to-point router links."}
+      - {id: D, text: "/64", explanation: "Correct. SLAAC and EUI-64 require a 64-bit interface ID."}
+    answer: [D]
+    explanation: "A LAN prefix other than /64 prevents clients from autoconfiguring global addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0007
+    difficulty: medium
+    type: calculation
+    question: "A provider assigns a branch 2001:db8:acad:4500::/56. How many /64 subnets can the branch create?"
+    choices:
+      - {id: A, text: "256", explanation: "Correct. 2^(64-56) = 2^8 = 256."}
+      - {id: B, text: "65,536", explanation: "Incorrect. That is the number of /64s in a /48."}
+      - {id: C, text: "64", explanation: "Incorrect. That is not 2 raised to the number of extra bits."}
+      - {id: D, text: "8", explanation: "Incorrect. 8 is the number of extra bits, not the number of subnets."}
+    answer: [A]
+    explanation: "The number of /64 subnets is 2 raised to (64 minus the allocated prefix length)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0008
+    difficulty: medium
+    type: single
+    question: "Which prefix length is recommended for an IPv6 point-to-point link between two routers?"
+    choices:
+      - {id: A, text: "/127, typically from a reserved /64", explanation: "Correct. RFC 6164 recommends /127 on inter-router links."}
+      - {id: B, text: "/128 on both ends", explanation: "Incorrect. /128 is for a single address such as a loopback."}
+      - {id: C, text: "/126 with four addresses", explanation: "Incorrect. /127 is the recommended length per RFC 6164."}
+      - {id: D, text: "/64 configured on the interfaces with SLAAC", explanation: "Incorrect. Router links are statically addressed; SLAAC is for hosts."}
+    answer: [A]
+    explanation: "Reserve a whole /64 for the link in the address plan and configure a /127 from it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6164"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      After configuring IPv6 addresses on a new router's LAN interface, the PCs receive only fe80:: addresses and no default gateway. Based on the output, what is the most likely cause?
+      ```
+      R1# show running-config | include ipv6
+       ipv6 address 2001:DB8:ACAD:20::1/64
+      R1# show ipv6 interface brief
+      GigabitEthernet0/0     [up/up]
+          FE80::E7E:11FF:FE22:3344
+          2001:DB8:ACAD:20::1
+      ```
+    choices:
+      - {id: A, text: "The interface needs the eui-64 keyword", explanation: "Incorrect. A manually configured interface ID is valid."}
+      - {id: B, text: "The prefix must be /48 for SLAAC", explanation: "Incorrect. SLAAC requires /64."}
+      - {id: C, text: "ipv6 unicast-routing is not enabled, so the router sends no RAs", explanation: "Correct. The global command is missing from the configuration."}
+      - {id: D, text: "The link-local address must be configured manually", explanation: "Incorrect. The link-local address is created automatically and is present."}
+    answer: [C]
+    explanation: "Without ipv6 unicast-routing, IOS does not forward IPv6 or send Router Advertisements, so hosts never learn a prefix or gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      An engineer configured a manual IPv6 address on R2, but traffic to it fails. Based on the output, what happened?
+      ```
+      R2# show ipv6 interface GigabitEthernet0/1
+      GigabitEthernet0/1 is up, line protocol is up
+        IPv6 is enabled, link-local address is FE80::5054:FF:FE12:3456
+        Global unicast address(es):
+          2001:DB8:ACAD:30::1, subnet is 2001:DB8:ACAD:30::/64 [DUP]
+      ```
+    choices:
+      - {id: A, text: "The prefix length is invalid for a router interface", explanation: "Incorrect. /64 is valid; the DUP flag is the problem."}
+      - {id: B, text: "The interface is missing the ipv6 enable command", explanation: "Incorrect. IPv6 is enabled and a link-local address exists."}
+      - {id: C, text: "The address is still being validated and will become usable shortly", explanation: "Incorrect. That state is marked [TEN] (tentative), not [DUP]."}
+      - {id: D, text: "Duplicate Address Detection found the address already in use on the link", explanation: "Correct. [DUP] means DAD detected another node with the same address."}
+    answer: [D]
+    explanation: "An IOS log message %IPV6_ND-4-DUPLICATE usually accompanies this. Fix the duplicate assignment and re-enable the address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0011
+    difficulty: medium
+    type: single
+    question: "Which IPv6 address type is comparable in role to IPv4 RFC 1918 private addressing?"
+    choices:
+      - {id: A, text: "Link-local (fe80::/10)", explanation: "Incorrect. Link-local addresses do not cross any router."}
+      - {id: B, text: "Unspecified (::/128)", explanation: "Incorrect. :: means no address yet."}
+      - {id: C, text: "Global unicast (2000::/3)", explanation: "Incorrect. GUAs are globally routable."}
+      - {id: D, text: "Unique local (fc00::/7, in practice fd00::/8)", explanation: "Correct. ULAs route inside the organization but not on the Internet."}
+    answer: [D]
+    explanation: "ULA traffic can cross internal routers, unlike link-local traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4193"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: A DHCPv6 server can provide the default gateway to IPv6 clients."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. DHCPv6 has no default gateway option."}
+      - {id: B, text: "False", explanation: "Correct. Clients always learn the default gateway from Router Advertisements."}
+    answer: [B]
+    explanation: "Even with stateful DHCPv6 (M flag), the gateway is the router's link-local address learned from RA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: A Windows PC with a global IPv6 address whose interface ID does not contain ff:fe is misconfigured."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Windows uses random or stable privacy interface IDs by default."}
+      - {id: B, text: "False", explanation: "Correct. Not seeing EUI-64 on Windows is normal behavior."}
+    answer: [B]
+    explanation: "IOS uses EUI-64 for link-local and eui-64 addresses, but modern client OSs generate other interface IDs for privacy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0014
+    difficulty: medium
+    type: single
+    question: "What does the O flag in a Router Advertisement tell clients?"
+    choices:
+      - {id: A, text: "Use the router's global unicast address, not its link-local address, as the default gateway", explanation: "Incorrect. The gateway is the router's link-local address."}
+      - {id: B, text: "Use SLAAC for the address and obtain other information, such as DNS, from DHCPv6", explanation: "Correct. This is stateless DHCPv6."}
+      - {id: C, text: "Disable Duplicate Address Detection on the link", explanation: "Incorrect. The O flag does not affect DAD."}
+      - {id: D, text: "Obtain the address itself from a stateful DHCPv6 server", explanation: "Incorrect. That is the M (managed) flag."}
+    answer: [B]
+    explanation: "M = managed (stateful DHCPv6 address); O = other configuration (stateless DHCPv6)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0015
+    difficulty: medium
+    type: single
+    question: "Which IOS interface command makes a router interface obtain an IPv6 address through SLAAC and also install a default route from the RA?"
+    choices:
+      - {id: A, text: "ipv6 address autoconfig default", explanation: "Correct. autoconfig uses SLAAC and the default keyword installs a default route from the RA."}
+      - {id: B, text: "ipv6 address eui-64 default", explanation: "Incorrect. eui-64 requires a manually configured prefix."}
+      - {id: C, text: "ipv6 address dhcp rapid-commit default-route", explanation: "Incorrect. That requests an address from DHCPv6, not SLAAC."}
+      - {id: D, text: "ipv6 enable default", explanation: "Incorrect. ipv6 enable only creates a link-local address."}
+    answer: [A]
+    explanation: "ipv6 enable creates only a link-local address; ipv6 address autoconfig makes the interface a SLAAC client."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0016
+    difficulty: hard
+    type: single
+    question: "An ACL applied inbound on a LAN interface denies all ICMPv6. What is the most likely effect?"
+    choices:
+      - {id: A, text: "Clients fall back to IPv4 link-local addresses", explanation: "Incorrect. There is no such automatic fallback."}
+      - {id: B, text: "Neighbor discovery, router advertisements and DAD fail, breaking IPv6 on the link", explanation: "Correct. IPv6 relies on ICMPv6 for core functions."}
+      - {id: C, text: "Only ping fails, while all other IPv6 traffic works normally", explanation: "Incorrect. NDP, RA and DAD also use ICMPv6, so much more than ping fails."}
+      - {id: D, text: "IPv4 ARP stops working on the interface because ARP is carried inside ICMPv6 on dual-stack links", explanation: "Incorrect. IPv6 ACLs do not affect IPv4 ARP."}
+    answer: [B]
+    explanation: "Permit the ICMPv6 types required for NDP (RS, RA, NS, NA) whenever IPv6 ACLs are used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about IPv6 link-local addresses are true? (Choose two.)"
+    choices:
+      - {id: A, text: "They begin with 2001:db8::", explanation: "Incorrect. That is the documentation prefix for global examples."}
+      - {id: B, text: "They must be unique across the whole organization", explanation: "Incorrect. They only need to be unique on the link."}
+      - {id: C, text: "They are created automatically when IPv6 is enabled on an interface", explanation: "Correct. Every IPv6 interface has one."}
+      - {id: D, text: "Routers use them as next-hop and default gateway addresses", explanation: "Correct. Hosts use the router's link-local address from the RA as their gateway."}
+      - {id: E, text: "They can be routed across the enterprise like ULAs", explanation: "Incorrect. Link-local addresses never cross a router."}
+    answer: [C, D]
+    explanation: "Link-local addresses live in fe80::/10 and are scoped to a single link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0018
+    difficulty: hard
+    type: multiple
+    question: "A user VLAN was configured with 2001:db8:acad:10::/80 to save addresses. Which two consequences follow? (Choose two.)"
+    choices:
+      - {id: A, text: "The prefix becomes a unique local address", explanation: "Incorrect. The prefix type is unrelated to its length."}
+      - {id: B, text: "Link-local addresses stop being created", explanation: "Incorrect. Link-local addresses are always created."}
+      - {id: C, text: "The eui-64 option cannot be used with the prefix", explanation: "Correct. EUI-64 also produces a 64-bit interface ID."}
+      - {id: D, text: "Hosts cannot use SLAAC to form global addresses", explanation: "Correct. SLAAC requires a 64-bit interface ID."}
+      - {id: E, text: "The router refuses to bring up the interface", explanation: "Incorrect. The interface comes up; autoconfiguration simply fails."}
+    answer: [C, D]
+    explanation: "Always use /64 on LANs. IPv6 address space is not conserved by using longer LAN prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      A Linux client on VLAN 40 cannot reach remote networks over IPv6. Based on the output, what is the most likely problem?
+      ```
+      $ ip -6 addr show dev eth0
+          inet6 fe80::ba27:ebff:fe12:3456/64 scope link
+      $ ip -6 route
+      fe80::/64 dev eth0 proto kernel metric 256
+      ```
+    choices:
+      - {id: A, text: "The client is receiving no Router Advertisements on its link", explanation: "Correct. With only a link-local address and no default route, RAs are not arriving."}
+      - {id: B, text: "The client has a duplicate global address", explanation: "Incorrect. The client has no global address at all."}
+      - {id: C, text: "The client's link-local address was generated incorrectly", explanation: "Incorrect. A link-local address in fe80::/64 is normal."}
+      - {id: D, text: "The client must disable EUI-64 interface IDs before SLAAC can assign it a global address", explanation: "Incorrect. EUI-64 does not prevent SLAAC."}
+    answer: [A]
+    explanation: "Check ipv6 unicast-routing on the router, the /64 prefix on its interface, RA suppression, and any ACL blocking ICMPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0020
+    difficulty: easy
+    type: single
+    question: "Which prefix length is used for an IPv6 loopback interface address that identifies a single router?"
+    choices:
+      - {id: A, text: "/64", explanation: "Incorrect. /64 is the LAN prefix size."}
+      - {id: B, text: "/127", explanation: "Incorrect. /127 is for point-to-point links."}
+      - {id: C, text: "/128", explanation: "Correct. /128 identifies a single address."}
+      - {id: D, text: "/48", explanation: "Incorrect. /48 is a site allocation."}
+    answer: [C]
+    explanation: "IPv6 loopbacks use /128 just as IPv4 loopbacks use /32."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.4-q0021
+    difficulty: medium
+    type: single
+    question: "Which command shows the IPv6 equivalent of the ARP table on an IOS router?"
+    choices:
+      - {id: A, text: "show ipv6 interface brief", explanation: "Incorrect. That lists interface addresses and status."}
+      - {id: B, text: "show ipv6 neighbors", explanation: "Correct. It shows the neighbor cache built by NDP."}
+      - {id: C, text: "show ipv6 route connected", explanation: "Incorrect. That shows connected prefixes, not neighbor MAC addresses."}
+      - {id: D, text: "show ipv6 arp", explanation: "Incorrect. IPv6 does not use ARP."}
+    answer: [B]
+    explanation: "NDP over ICMPv6 replaces ARP for address resolution in IPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original

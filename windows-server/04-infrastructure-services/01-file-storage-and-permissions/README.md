@@ -60,7 +60,7 @@ The **Effective Access** tab (Advanced Security Settings) evaluates a user or co
 | Setting | Recommendation |
 |---|---|
 | SMB 1.0 | Removed/disabled (`Set-SmbServerConfiguration -EnableSMB1Protocol $false`, feature `FS-SMB1` uninstalled) |
-| Signing | Required by default for outbound and inbound on Windows Server 2025 / Windows 11 24H2; enable `RequireSecuritySignature` on older servers |
+| Signing | Windows Server 2025 requires **outbound** (client) signing by default; inbound (server) signing is required by default only on domain controllers. Windows 11 24H2 Enterprise/Pro/Education requires both. Set `RequireSecuritySignature` on the server (inbound) where you want it enforced, and on older versions |
 | Encryption | Per share (`-EncryptData $true`) or server-wide; SMB 3.1.1 uses AES-128/256-GCM; set `RejectUnencryptedAccess` to refuse SMB 2 clients |
 | Guest/anonymous | Insecure guest logons disabled; no null-session shares |
 | SMB over QUIC | TLS 1.3 over UDP 443 for remote users without VPN (Windows Server 2022 Datacenter: Azure Edition originally; all editions of 2025) |
@@ -100,7 +100,8 @@ Pool → virtual disk (fixed or thin, optionally tiered SSD/HDD) → partition �
 | Max volume | 256 TB (64 KB clusters) practical | 35 PB |
 | Integrity streams / self-healing with Storage Spaces mirror | No | Yes |
 | Block cloning (fast VHDX merge, checkpoint) | No | Yes |
-| Disk quotas, EFS, compression, short names, transactions | Yes | No (compression from 2025 with dedup) |
+| Disk quotas, NTFS file/folder compression, short names, transactions, ODX | Yes | No (space saving on ReFS comes from deduplication; Azure Local also documents ReFS-native dedup and compression with `Enable-ReFSDedup -Type DedupAndCompress`) |
+| EFS (file-system encryption) | Yes | Windows Server 2025 only |
 | Data Deduplication | Yes | Yes (Windows Server 2019+) |
 | Recommended for | General file servers, boot | Hyper-V VHDX storage, S2D/CSV, backup repositories |
 

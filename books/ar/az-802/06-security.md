@@ -9,14 +9,14 @@
 
 #### الشرح
 
-**الحماية من الاستغلال (Exploit protection)** مجموعة من وسائل التخفيف (Mitigations) المدمجة في Windows Server منذ 2016 (الإصدار 1709 فما بعده)، وهي الوريث المدمج لأداة EMET القديمة، وتعد جزءاً من حزمة Microsoft Defender Exploit Guard التي تضم أيضاً قواعد تقليل سطح الهجوم (ASR) وحماية الشبكة (Network protection) والوصول المتحكم به للمجلدات (Controlled folder access). الفكرة أن المهاجم الذي يجد ثغرة في برنامج، مثل تجاوز سعة المخزن المؤقت (Buffer overflow)، يحتاج بعدها إلى تنفيذ شيفرته في الذاكرة؛ ووسائل التخفيف لا تصلح الثغرة نفسها، بل تجعل تحويلها إلى تنفيذ شيفرة صعباً أو مستحيلاً. ولا تحتاج الحماية من الاستغلال إلى أن يكون Microsoft Defender Antivirus هو برنامج الحماية النشط، فهي تعمل حتى مع برنامج مكافحة فيروسات من طرف ثالث.
+**الحماية من الاستغلال (Exploit protection)** مجموعة من وسائل التخفيف (Mitigations) المدمجة في Windows منذ Windows 10 الإصدار 1709، وفي Windows Server منذ 2019 (لا تتوفر في Windows Server 2016)، وهي الوريث المدمج لأداة EMET القديمة، وتعد جزءاً من حزمة Microsoft Defender Exploit Guard التي تضم أيضاً قواعد تقليل سطح الهجوم (ASR) وحماية الشبكة (Network protection) والوصول المتحكم به للمجلدات (Controlled folder access). الفكرة أن المهاجم الذي يجد ثغرة في برنامج، مثل تجاوز سعة المخزن المؤقت (Buffer overflow)، يحتاج بعدها إلى تنفيذ شيفرته في الذاكرة؛ ووسائل التخفيف لا تصلح الثغرة نفسها، بل تجعل تحويلها إلى تنفيذ شيفرة صعباً أو مستحيلاً. ولا تحتاج الحماية من الاستغلال إلى أن يكون Microsoft Defender Antivirus هو برنامج الحماية النشط، فهي تعمل حتى مع برنامج مكافحة فيروسات من طرف ثالث.
 
 **مستويان للإعداد:**
 
-- **إعدادات النظام (System settings):** تطبق على كل العمليات، وفيها ست وسائل فقط: حارس تدفق التحكم (CFG)، ومنع تنفيذ البيانات (DEP)، وفرض العشوائية على الصور (Mandatory ASLR)، وعشوائية تخصيص الذاكرة (Bottom-up ASLR)، والتحقق من سلاسل الاستثناءات (SEHOP)، والتحقق من سلامة الكومة (Heap integrity). ولكل منها قيمة افتراضية: معظمها مفعّل افتراضياً، بينما Mandatory ASLR معطّل افتراضياً لأنه قد يكسر برامج قديمة لم تُبنَ لتقبل إعادة التوطين.
+- **إعدادات النظام (System settings):** تطبق على كل العمليات، وفيها ست وسائل فقط: حارس تدفق التحكم (CFG)، ومنع تنفيذ البيانات (DEP)، وفرض العشوائية على الصور (Mandatory ASLR)، وعشوائية تخصيص الذاكرة (Bottom-up ASLR)، والتحقق من سلاسل الاستثناءات (SEHOP)، والتحقق من سلامة الكومة (Heap integrity). ولكل منها قيمة افتراضية تظهر بجانب الخيار *Use default* في تطبيق Windows Security: معظمها مفعّل افتراضياً، بينما Mandatory ASLR معطّل افتراضياً لأنه قد يكسر برامج قديمة لم تُبنَ لتقبل إعادة التوطين. ومنها ما لا يُضبط إلا لبرامج 32 بت، مثل DEP (مفعّل دائماً لبرامج 64 بت) وSEHOP. ويظهر خيار High-entropy ASLR كخيار فرعي من Bottom-up ASLR لا كوسيلة سابعة.
 - **إعدادات البرامج (Program settings):** تطبق على ملف تنفيذي محدد بالاسم (مثل `w3wp.exe`) أو بالمسار الكامل، وتتجاوز إعداد النظام لهذا البرنامج فقط. وهنا توجد وسائل لا تتوفر إلا على مستوى البرنامج، مثل حارس الشيفرة العشوائية (ACG) الذي يمنع إنشاء صفحات ذاكرة قابلة للتنفيذ، و«منع العمليات الفرعية» (Do not allow child processes)، و«حجب الصور البعيدة» و«حجب الصور منخفضة السلامة»، و«حارس سلامة الشيفرة» (Code integrity guard) الذي لا يسمح إلا بتحميل مكتبات موقعة من Microsoft، و«تعطيل استدعاءات Win32k»، ومرشحات عناوين التصدير والاستيراد (EAF/IAF)، ووسائل ROP مثل التحقق من سلامة المكدس (StackPivot) ومحاكاة التنفيذ (SimExec).
 
-**وضع التدقيق (Audit mode):** بعض وسائل البرامج فقط لها وضع تدقيق، مثل ACG ومنع العمليات الفرعية وحجب الخطوط غير الموثوقة وحارس سلامة الشيفرة وتعطيل Win32k؛ في هذا الوضع يُسجَّل الحدث ولا يُمنع البرنامج، فتعرف أثر الإعداد قبل فرضه. أما وسائل النظام الست وكثير من وسائل ROP فليس لها وضع تدقيق، ولذلك يجب اختبارها على خادم تجريبي.
+**وضع التدقيق (Audit mode):** بعض وسائل البرامج فقط لها وضع تدقيق، مثل ACG (`AuditDynamicCode`) ومنع العمليات الفرعية (`AuditChildProcess`) وحجب الخطوط غير الموثوقة وحجب الصور منخفضة السلامة وحارس سلامة الشيفرة وتعطيل Win32k؛ في هذا الوضع يُسجَّل الحدث ولا يُمنع البرنامج، فتعرف أثر الإعداد قبل فرضه. ووسائل EAF/IAF وROP لها وضع تدقيق في واجهة Windows Security لكن لا تتوفر له أوامر PowerShell. أما وسائل النظام الست وحجب الصور البعيدة وتعطيل نقاط التوسعة فليس لها وضع تدقيق أصلاً، ولذلك يجب اختبارها على خادم تجريبي.
 
 **أدوات الإدارة:**
 
@@ -70,8 +70,9 @@ Get-ProcessMitigation -Name LegacyApp.exe | Select-Object -ExpandProperty ChildP
 ```text
 DisallowChildProcessCreation : ON
 Audit                        : OFF
-EnableAuditOnly              : OFF
 ```
+
+(أسماء الحقول وترتيبها قد تختلف قليلاً بين إصدارات الوحدة.)
 
 ثم في محرر GPO المرتبط بوحدة `OU=Web,OU=Servers`: *Use a common set of exploit protection settings* = **Enabled**، والمسار `\\corp.example.com\NETLOGON\ep-approved.xml`، ثم `gpupdate /force` على الخوادم والتحقق بالأمر نفسه.
 
@@ -126,11 +127,11 @@ EnableAuditOnly              : OFF
 
 #### الشرح
 
-**التحكم بالتطبيقات في Windows (Application Control for Windows)** هو الاسم الحالي لما عُرف سابقاً بـ Windows Defender Application Control (WDAC) ثم App Control for Business. وفكرته «القائمة المسموحة» (Allow-listing): بدلاً من محاولة التعرف على كل برنامج خبيث، لا يُسمح إلا بتشغيل الشيفرة التي تثق بها السياسة، وكل ما عداها يُمنع. ويطبَّق القرار في نواة النظام عبر سلامة الشيفرة (Code Integrity) على برامج التشغيل وعلى شيفرة وضع المستخدم (UMCI)، ويشمل الملفات التنفيذية والمكتبات والسكربتات المدعومة وحزم MSI. وتعده Microsoft حدّاً أمنياً (Security boundary) تعالج ثغراته، بخلاف AppLocker الذي يعد طبقة دفاع إضافية فقط.
+**التحكم بالتطبيقات في Windows (Application Control for Windows)** هو الاسم الجامع الذي تستخدمه Microsoft لتقنيتين: **App Control for Business** (الاسم الحالي لما عُرف سابقاً بـ Windows Defender Application Control أو WDAC) وهي موضوع هذا القسم أساساً، و**AppLocker** الأقدم. وفكرة App Control «القائمة المسموحة» (Allow-listing): بدلاً من محاولة التعرف على كل برنامج خبيث، لا يُسمح إلا بتشغيل الشيفرة التي تثق بها السياسة، وكل ما عداها يُمنع. ويطبَّق القرار في نواة النظام عبر سلامة الشيفرة (Code Integrity) على برامج التشغيل وعلى شيفرة وضع المستخدم (UMCI)، ويشمل الملفات التنفيذية والمكتبات والسكربتات المدعومة وحزم MSI. وتعده Microsoft حدّاً أمنياً (Security boundary) تعالج ثغراته، بخلاف AppLocker الذي يعد طبقة دفاع إضافية فقط.
 
 **مقارنة مع AppLocker:**
 
-| | Application Control for Windows | AppLocker |
+| | App Control for Business | AppLocker |
 |---|---|---|
 | نطاق السياسة | الجهاز كله | لكل مستخدم أو مجموعة |
 | مكان التنفيذ | النواة (Code Integrity) ووضع المستخدم | خدمة Application Identity في وضع المستخدم |
@@ -188,16 +189,16 @@ Friendly Name: BlockUMCI_Microsoft_WS2025_Audit
 Friendly Name: AllowMicrosoft_WS2025_Audit
 ```
 
-ننقل ملف الأحداث إلى جهاز الإدارة، وننشئ منه سياسة تكميلية بـ App Control Wizard (*Policy Editor > Convert Event Logs to a Policy*)، ثم نجهزها على الخادم ونربطها بالسياسة الأساسية وفق معرّفها الذي تذكره وثائق OSConfig، ونطبقها بالأمر `Set-OSConfigDesiredConfiguration -Scenario AppControl -Name Policies -Value <xml>`. وعند الاطمئنان ننتقل إلى الفرض بإزالة سيناريوهات التدقيق وتطبيق `AppControl\WS2025\DefaultPolicy\Enforce` و`AppControl\WS2025\AppBlockList\Enforce`، فتصبح الأسماء المعروضة منتهية بـ `_Enforce`.
+ننقل ملف الأحداث إلى جهاز الإدارة، وننشئ منه سياسة تكميلية بـ App Control Wizard (*Policy Editor > Convert Event Logs to a Policy*)، ثم نجهزها على الخادم ونربطها بالسياسة الأساسية وفق معرّفها الذي تذكره وثائق OSConfig، ونطبقها بالأمر `Set-OSConfigDesiredConfiguration -Scenario AppControl -Name Policies -Value <مسار ملف XML>` (توصي الوثائق قبلها بإعادة تعيين معرّف السياسة وضبط إصدارها بـ `Set-CIPolicyIdInfo` و`Set-CIPolicyVersion`). وعند الاطمئنان ننتقل إلى الفرض بإزالة سيناريوهات التدقيق وتطبيق `AppControl\WS2025\DefaultPolicy\Enforce` و`AppControl\WS2025\AppBlockList\Enforce`، فتصبح الأسماء المعروضة منتهية بـ `_Enforce`.
 
 وعلى خادم لا يستخدم OSConfig، يكون المسار اليدوي بالوحدة ConfigCI:
 
 ```powershell
 Copy-Item C:\Windows\schemas\CodeIntegrity\ExamplePolicies\DefaultWindows_Audit.xml C:\AC\Base.xml
-Set-CIPolicyIdInfo -FilePath C:\AC\Base.xml -ResetPolicyID     # معرّف جديد للسياسة
+Set-CIPolicyIdInfo -FilePath C:\AC\Base.xml -ResetPolicyID     # معرّف جديد، ويحوّل السياسة إلى صيغة السياسات المتعددة
 $id = ([xml](Get-Content C:\AC\Base.xml)).SiPolicy.PolicyID
 ConvertFrom-CIPolicy -XmlFilePath C:\AC\Base.xml -BinaryFilePath "C:\AC\$id.cip"
-CiTool.exe --update-policy "C:\AC\$id.cip"
+CiTool.exe --update-policy "C:\AC\$id.cip"            # اسم الملف {PolicyID}.cip هو المطلوب عند النسخ اليدوي إلى CiPolicies\Active
 # لاحقاً، للفرض: إزالة خيار التدقيق ثم إعادة التحويل والتطبيق
 Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 ```
@@ -219,7 +220,7 @@ Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 
 #### نقاط مهمة للامتحان
 
-- Application Control for Windows (WDAC سابقاً) لكل الجهاز ويعد حداً أمنياً؛ AppLocker لكل مستخدم أو مجموعة وليس حداً أمنياً.
+- Application Control for Windows اسم جامع لـ App Control for Business (WDAC سابقاً) وAppLocker؛ App Control لكل الجهاز ويعد حداً أمنياً؛ AppLocker لكل مستخدم أو مجموعة وليس حداً أمنياً.
 - الخيار 3 *Enabled:Audit Mode*؛ حذفه يعني الفرض. والحدث 3076 للتدقيق و3077 للمنع في *CodeIntegrity/Operational*.
 - السياسة التكميلية تتطلب الخيار 17 في السياسة الأساسية، ولا يمكنها إلا التوسيع.
 - في Windows Server 2025 يطبق OSConfig سياسة Microsoft الافتراضية بسيناريوهات `AppControl\WS2025\DefaultPolicy\Audit|Enforce`، ويتحقق منها بـ `citool -lp`.
@@ -228,7 +229,7 @@ Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 #### أسئلة مراجعة
 
 1. تريد منع أي برنامج غير معتمد على خوادم قاعدة البيانات، وتريد حماية لا يتجاوزها مسؤول محلي بسهولة. أي تقنية تختار؟
-   <details><summary>الإجابة</summary>Application Control for Windows، لأنه يطبق في النواة على مستوى الجهاز وتعده Microsoft حداً أمنياً، بخلاف AppLocker.</details>
+   <details><summary>الإجابة</summary>App Control for Business (WDAC سابقاً)، لأنه يطبق في النواة على مستوى الجهاز وتعده Microsoft حداً أمنياً، بخلاف AppLocker.</details>
 2. طبقت سياسة في وضع التدقيق. ما الحدث الذي تراجعه لمعرفة ما كان سيُمنع؟
    <details><summary>الإجابة</summary>الحدث 3076 في سجل *Microsoft-Windows-CodeIntegrity/Operational*؛ أما 3077 فيظهر بعد الفرض عندما يُمنع الملف فعلاً.</details>
 3. فريق التطبيقات يريد السماح ببرنامج جديد دون تعديل السياسة الأساسية التي يملكها فريق الأمن. كيف؟
@@ -260,9 +261,9 @@ Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 - لا يحمي حسابات المستخدمين المحلية (SAM) ولا حسابات Microsoft، ولا يمنع راصد لوحة المفاتيح (Keylogger) من التقاط كلمة المرور أثناء كتابتها، ولا يحمي قاعدة NTDS على وحدة التحكم بالمجال.
 - بعد تفعيله تتوقف بعض الوظائف القديمة لأنها تتطلب إخراج السر: تشفير DES في Kerberos، والتفويض غير المقيد (Unconstrained delegation)، واستخراج TGT، وNTLMv1. كما أن تطبيقات تستخدم Digest أو CredSSP أو MS-CHAPv2 أو تفويض بيانات الاعتماد لا تستفيد من بيانات الاعتماد المحفوظة ويُطلب من المستخدم إدخالها، مما يعرّضها للخطر أصلاً.
 
-**المتطلبات:** معالج 64 بت مع امتدادات الافتراضية (Intel VT-x أو AMD-V) ودعم SLAT، ويُوصى بشدة بـ Secure Boot وTPM 2.0 (أو 1.2) وحماية DMA. وعلى جهاز افتراضي في Hyper-V يلزم جيل ثانٍ (Generation 2) مع Secure Boot وTPM افتراضي، والافتراضية المتداخلة (Nested virtualization) لأن VBS يحتاج مشرفاً داخل الضيف. ولا يحتاج Credential Guard إلى دور Hyper-V مثبت على الخادم.
+**المتطلبات:** تذكر وثائق Microsoft متطلبين: VBS (معالج 64 بت مع امتدادات الافتراضية Intel VT-x أو AMD-V ودعم SLAT) وSecure Boot؛ ويُوصى إضافةً بـ TPM (1.2 أو 2.0) وبقفل UEFI وحماية DMA. وعلى جهاز افتراضي في Hyper-V تشترط الوثائق أن يكون الجهاز من الجيل الثاني (Generation 2؛ الجيل الأول غير مدعوم) وأن يملك المضيف IOMMU، ويُفعَّل Secure Boot ويُضاف TPM افتراضي للحماية الأقوى؛ ولا تذكر الوثائق الافتراضية المتداخلة شرطاً. والحماية داخل الجهاز الافتراضي تصد الهجمات من داخله فقط، لا من مسؤول المضيف. ولا يحتاج Credential Guard إلى دور Hyper-V مثبت على الخادم. ولا تدعمه Microsoft على Exchange Server.
 
-**التفعيل الافتراضي:** بدءاً من Windows Server 2025 يُفعَّل Credential Guard تلقائياً على الخوادم التي تستوفي المتطلبات والترخيص، وتكون **منضمة إلى مجال، وليست وحدة تحكم بالمجال**، ولم يُعطَّل فيها صراحة من قبل. والتفعيل التلقائي يكون **بلا قفل UEFI** حتى يمكن تعطيله عن بعد. أما Windows Server 2022 وما قبله فيحتاج تفعيلاً صريحاً.
+**التفعيل الافتراضي:** بدءاً من Windows Server 2025 يُفعَّل Credential Guard تلقائياً على الخوادم التي تستوفي المتطلبات والترخيص، وتكون **منضمة إلى مجال، وليست وحدة تحكم بالمجال**، ولم يُعطَّل فيها صراحة من قبل (التعطيل الصريح قبل الترقية يبقى سارياً). والتفعيل التلقائي يكون **بلا قفل UEFI** حتى يمكن تعطيله عن بعد، ولا يشترط Secure Boot لتشغيل VBS في هذه الحالة وإن كان موصى به. أما Windows Server 2022 وما قبله فيحتاج تفعيلاً صريحاً. ويمكن اختيارياً توسيع الحماية لتشمل كلمة مرور حساب الكمبيوتر في AD (وضع تدقيق أو فرض).
 
 **لماذا ليس على وحدات التحكم بالمجال:** Microsoft لا توصي به على DC لأنه لا يضيف حماية هناك (الأسرار موجودة أصلاً في قاعدة NTDS)، وقد يسبب مشكلات توافق. وتُحمى وحدات التحكم بانضباط الطبقة 0 وبحماية LSA (`RunAsPPL`) كما في [6.2.d](#topic-6.2.d).
 
@@ -296,7 +297,6 @@ flowchart LR
 Set-VMFirmware -VMName FS02 -EnableSecureBoot On
 Set-VMKeyProtector -VMName FS02 -NewLocalKeyProtector
 Enable-VMTPM -VMName FS02
-Set-VMProcessor -VMName FS02 -ExposeVirtualizationExtensions $true
 Start-VM -Name FS02
 ```
 
@@ -325,17 +325,18 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 #### الأخطاء الشائعة
 
 - **تفعيله على وحدات التحكم بالمجال** اتباعاً لقاعدة «فعّله في كل مكان»؛ Microsoft لا توصي بذلك.
-- **قراءة «Configured» على أنها «Running»:** إذا كانت `SecurityServicesConfigured` تحوي 1 و`SecurityServicesRunning` فارغة، فالمتطلبات غير مستوفاة (Secure Boot أو الافتراضية المتداخلة أو TPM).
+- **قراءة «Configured» على أنها «Running»:** إذا كانت `SecurityServicesConfigured` تحوي 1 و`SecurityServicesRunning` فارغة، فالمتطلبات غير مستوفاة (VBS أو Secure Boot، أو جهاز افتراضي من الجيل الأول، أو مضيف بلا IOMMU).
+- **تفعيله على Exchange Server:** غير مدعوم وقد يسبب مشكلات أداء.
 - **التفعيل مع قفل UEFI قبل الاختبار** ثم اكتشاف تطبيق يحتاج التفويض غير المقيد؛ التراجع يصبح عملية يدوية مرهقة.
 - **ظن أنه يحمي الحسابات المحلية:** لا يحمي SAM، ولذلك يبقى Windows LAPS ضرورياً ([6.1.g](#topic-6.1.g)).
 - **تطبيقات VPN أو Wi-Fi بـ MS-CHAPv2:** تفقد الدخول الأحادي ويُطلب من المستخدم كلمة المرور كل مرة.
 
 #### استكشاف الأعطال
 
-1. `msinfo32` أو `Win32_DeviceGuard`: قارن المُعد بالعامل. ثم افحص في الجهاز الافتراضي `Get-VMProcessor -VMName X | Select ExposeVirtualizationExtensions` و`Get-VMFirmware`.
+1. `msinfo32` أو `Win32_DeviceGuard`: قارن المُعد بالعامل. ثم افحص في الجهاز الافتراضي جيله (`Get-VM -Name X | Select Generation`) وحالة Secure Boot (`Get-VMFirmware`) ووجود vTPM (`Get-VMSecurity`).
 2. راجع سجل *System* عند الإقلاع لأحداث مصدرها *Wininit* تذكر حالة Credential Guard وأي فشل في تشغيله.
 3. تطبيق توقف عن المصادقة بعد التفعيل: تحقق هل يعتمد على NTLMv1 أو DES أو التفويض غير المقيد، والحل نقله إلى Kerberos مع تفويض مقيد أو مبني على المورد (RBCD).
-4. تريد تعطيله: احذف الإعداد من النهج أو اجعل `LsaCfgFlags = 0` في المسارين (Control\Lsa وPolicies\Microsoft\Windows\DeviceGuard) ثم أعد التشغيل؛ ومع قفل UEFI يلزم الإجراء الخاص الموثق من Microsoft.
+4. تريد تعطيله: احذف الإعداد من النهج أو اجعل `LsaCfgFlags = 0` في المسارين (`HKLM\SYSTEM\CurrentControlSet\Control\Lsa` و`HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard`) ثم أعد التشغيل؛ ومع قفل UEFI يلزم الإجراء الخاص الموثق من Microsoft.
 
 #### نقاط مهمة للامتحان
 
@@ -344,7 +345,7 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 - لا يُوصى به على وحدات التحكم بالمجال، ولا يحمي SAM المحلية.
 - GPO: *System > Device Guard > Turn On Virtualization Based Security*؛ السجل `LsaCfgFlags`: 1 مع القفل، 2 بلا قفل، 0 معطّل.
 - يكسر DES وNTLMv1 والتفويض غير المقيد واستخراج TGT.
-- في Hyper-V: جيل ثانٍ + Secure Boot + vTPM + `ExposeVirtualizationExtensions`.
+- في Hyper-V: جيل ثانٍ إلزامياً ومضيف بـ IOMMU، مع Secure Boot وvTPM للحماية الأقوى.
 
 #### أسئلة مراجعة
 
@@ -353,7 +354,7 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 2. خادم Windows Server 2025 عضو في مجال يستوفي المتطلبات ولم يضبطه أحد. هل Credential Guard يعمل؟
    <details><summary>الإجابة</summary>نعم في الغالب، لأن Windows Server 2025 يفعّله افتراضياً على الخوادم المنضمة إلى مجال غير وحدات التحكم إذا استوفت المتطلبات والترخيص ولم يُعطّل صراحة، وبلا قفل UEFI.</details>
 3. تقرير `Win32_DeviceGuard` يظهر أن Credential Guard مُعد لكنه لا يعمل على جهاز افتراضي. ما أول ما تفحصه؟
-   <details><summary>الإجابة</summary>أن الجهاز من الجيل الثاني مع Secure Boot وTPM افتراضي، وأن الافتراضية المتداخلة مفعلة بـ `Set-VMProcessor -ExposeVirtualizationExtensions $true`، لأن VBS يحتاجها داخل الضيف.</details>
+   <details><summary>الإجابة</summary>أن الجهاز من الجيل الثاني (الجيل الأول غير مدعوم)، وأن المضيف يملك IOMMU، وأن Secure Boot مفعّل وvTPM مضاف، ثم سجل System (أحداث Wininit) لسبب عدم التشغيل.</details>
 4. فريق الأمن يريد تفعيل Credential Guard على وحدات التحكم بالمجال أيضاً. بماذا تنصحه؟
    <details><summary>الإجابة</summary>بعدم ذلك؛ Microsoft لا توصي به على وحدات التحكم لأنه لا يضيف حماية (الأسرار في NTDS) وقد يسبب مشكلات توافق. الحماية هناك بعزل الطبقة 0 وحماية LSA وتقوية DC.</details>
 5. ما الفرق العملي بين «Enabled with UEFI lock» و«Enabled without lock»؟
@@ -375,13 +376,13 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 
 **Microsoft Defender SmartScreen** خدمة حماية تعتمد على السمعة (Reputation-based protection): قبل أن يفتح المستخدم موقعاً أو يشغّل ملفاً نزّله من الإنترنت، يسأل Windows خدمة SmartScreen السحابية عن سمعة هذا الموقع أو الملف، ثم يقرر هل يمرّره أو يعرض تحذيراً أو يمنعه. وهي لا تفحص محتوى الملف كما يفعل برنامج مكافحة الفيروسات، بل تجيب عن سؤالين: هل هذا العنوان أو الملف معروف بأنه خبيث أو تصيّدي؟ وهل هذا الملف شائع ومعروف أصلاً؟ فالملف التنفيذي الجديد النادر الذي لم يره أحد يحصل على تحذير حتى لو لم يكن خبيثاً، لأن قلة الانتشار في حد ذاتها إشارة خطر.
 
-**لماذا يهم على الخادم:** الخادم ليس جهاز تصفح، لكن المسؤولين ينزّلون عليه أدوات وبرامج تشغيل وتحديثات، وكثير من الاختراقات يبدأ بأداة مزيفة نُزّلت من موقع شبيه بالموقع الأصلي. ولأن المسؤول يعمل بصلاحيات عالية، فأي ملف خبيث يشغله يصبح خطيراً جداً. وتتوفر SmartScreen في تثبيتات Windows Server بتجربة سطح المكتب (Desktop Experience) لأنها مرتبطة بمستكشف الملفات (File Explorer) والمتصفح Microsoft Edge؛ أما Server Core فلا يحوي هذه الواجهات.
+**لماذا يهم على الخادم:** الخادم ليس جهاز تصفح، لكن المسؤولين ينزّلون عليه أدوات وبرامج تشغيل وتحديثات، وكثير من الاختراقات يبدأ بأداة مزيفة نُزّلت من موقع شبيه بالموقع الأصلي. ولأن المسؤول يعمل بصلاحيات عالية، فأي ملف خبيث يشغله يصبح خطيراً جداً. ووثائق SmartScreen لدى Microsoft تذكر Windows 10 و11 صراحة، لكن مكوناتها موجودة عملياً في تثبيتات Windows Server بتجربة سطح المكتب (Desktop Experience) لأنها مرتبطة بمستكشف الملفات (File Explorer) والمتصفح Microsoft Edge، وتُضبط بإعدادات النهج نفسها؛ فتحقق من السلوك على إصدارك قبل الاعتماد عليه. أما Server Core فلا يحوي هذه الواجهات.
 
 **مكونات SmartScreen:**
 
 - **سمعة التطبيقات والملفات (Check apps and files):** يعمل في مستكشف الملفات عند تشغيل ملف يحمل «علامة الويب» (Mark of the Web)، وهي تدفق بيانات بديل اسمه `Zone.Identifier` يكتبه المتصفح على الملفات المنزّلة ويحدد منطقتها (Zone 3 = الإنترنت). الملف المنسوخ من مشاركة داخلية أو USB لا يحمل العلامة عادةً فلا يُفحص.
 - **SmartScreen في Microsoft Edge:** يحمي من مواقع التصيد والبرمجيات الخبيثة ومواقع الاحتيال، ويفحص التنزيلات قبل اكتمالها.
-- **حجب التطبيقات غير المرغوب فيها (PUA) وتطبيقات المتجر،** وعلى Windows 11 فقط «الحماية المحسّنة من التصيد» التي تراقب إدخال كلمة مرور Microsoft في أماكن خطرة.
+- **حجب التطبيقات غير المرغوب فيها (PUA) وتطبيقات المتجر،** وعلى Windows 11 فقط «الحماية المحسّنة من التصيد» (Enhanced Phishing Protection) التي تحذّر عند إدخال كلمة مرور Windows في موقع أو تطبيق خطر.
 
 **سلوك التحذير:** افتراضياً يعرض SmartScreen تحذيراً يستطيع المستخدم تجاوزه بالضغط على *More info > Run anyway*. وتوصي Microsoft بمنع هذا التجاوز في المؤسسات، أي ضبط الوضع **Warn and prevent bypass**، لأن المستخدم الذي يريد تشغيل أداة سيضغط «تشغيل على أي حال» دون تفكير.
 
@@ -466,7 +467,7 @@ ZoneId=3
 2. الإعداد لا يُطبق: `gpresult /h` ثم افحص قيم السجل تحت `Policies\Microsoft\Windows\System` وفي Edge صفحة `edge://policy`.
 3. رسالة «SmartScreen can't be reached»: افحص الوكيل والجدار الناري الخارج إلى خدمات Microsoft.
 4. أداة داخلية مشروعة تُمنع: وقّعها بشهادة توقيع شيفرة موثوقة، أو انشرها من مشاركة داخلية أو بأداة نشر، بدلاً من إضعاف السياسة للجميع.
-5. للتشخيص التفصيلي يمكن تفعيل سجل *Microsoft-Windows-SmartScreen/Debug* في عارض الأحداث، وهو معطل افتراضياً.
+5. للتشخيص التفصيلي يمكن تفعيل سجل *Microsoft-Windows-SmartScreen/Debug* في عارض الأحداث (أو بالأمر `wevtutil sl Microsoft-Windows-SmartScreen/Debug /e:true`)، وهو معطل افتراضياً.
 
 #### نقاط مهمة للامتحان
 
@@ -541,7 +542,7 @@ flowchart TD
 استيراد خط أساس Microsoft لخوادم الأعضاء وتجربته على وحدة تجريبية، ثم إضافة إعدادات مخصصة: تعطيل Print Spooler على الخوادم التي لا تطبع، وحرمان مجموعة مسؤولي المجال من الدخول المحلي إلى خوادم الطبقة 1.
 
 ```powershell
-# 1) استيراد النسخة الاحتياطية من حزمة SCT (اسم النسخة كما في المجلد الذي نزّلته)
+# 1) استيراد النسخة الاحتياطية من حزمة SCT (اسم النسخة كما في المجلد الذي نزّلته؛ ولخوادم 2025 استخدم حزمة خط أساس 2025 إن توفرت في SCT)
 Import-GPO -BackupGpoName 'MSFT Windows Server 2022 - Member Server' `
     -Path 'C:\SCT\Windows Server 2022 Security Baseline\GPOs' `
     -TargetName 'SEC-Baseline-MemberServer' -CreateIfNeeded
@@ -586,7 +587,7 @@ SeDenyInteractiveLogonRight = *S-1-5-21-...-512,*S-1-5-21-...-519
 
 1. الإعداد لم يُطبق: `gpresult /h report.html` وابحث عن الكائن في *Applied* أو *Denied* مع السبب (تصفية أمنية، WMI، رابط معطل).
 2. الإعداد طُبق لكن بقيمة أخرى: ابحث في التقرير عن *Winning GPO* لمعرفة الكائن الفائز حسب LSDOU وEnforced.
-3. راجع *Applications and Services Logs > Microsoft > Windows > GroupPolicy > Operational*، وفي سجل Application الحدث 1704 يؤكد تطبيق نهج الأمان، والحدث 1202 من *SceCli* يشير إلى خطأ في تطبيق إعدادات الأمان، غالباً بسبب حساب أو مجموعة لا يمكن تحويلها إلى SID.
+3. راجع *Applications and Services Logs > Microsoft > Windows > GroupPolicy > Operational*، وفي سجل Application الحدث 1704 من المصدر *SceCli* يؤكد تطبيق نهج الأمان بنجاح، والحدث 1202 من المصدر نفسه يشير إلى خطأ في تطبيق إعدادات الأمان، غالباً بسبب حساب أو مجموعة لا يمكن تحويلها إلى SID.
 4. `Get-GPInheritance -Target <OU>` لرؤية ترتيب الروابط والوراثة.
 
 #### نقاط مهمة للامتحان
@@ -645,7 +646,7 @@ SeDenyInteractiveLogonRight = *S-1-5-21-...-512,*S-1-5-21-...-519
 | Windows LAPS (للأعضاء فقط) | `LAPS/WindowsServer/2025/MemberServer` |
 | التحكم بالتطبيقات | `AppControl\WS2025\DefaultPolicy\Audit` أو `Enforce` ([6.1.b](#topic-6.1.b)) |
 
-ملاحظة إصدار: في نسخ أقدم من الوحدة كانت أسماء الخطوط الأساسية بصيغة `SecurityBaseline/WS2025/MemberServer`؛ استخدم الاسم الذي تعرضه الوحدة المثبتة لديك.
+ملاحظة إصدار: الوثائق والإصدارات الأولى من الوحدة (عند صدور Windows Server 2025) استخدمت الصيغة `SecurityBaseline/WS2025/MemberServer`، أما الوثائق الحالية فتستخدم `SecurityBaseline/WindowsServer/2025/<Role>` وهي المعتمدة في هذا الكتاب؛ وإذا وجدت الصيغة القديمة في مرجع أو سكربت قديم فاستبدلها بالحالية. وسيناريوهات التحكم بالتطبيقات ما زالت في الوثائق الحالية بالصيغة `AppControl\WS2025\...`.
 
 **ماذا يفعل خط الأساس:** يضم بضع مئات من الإعدادات موزعة على خمسة محاور: تقليل التعرض الشبكي (تشغيل الجدار الناري بكل ملفاته مع رفض الوارد افتراضياً، وتعطيل SMBv1 وفرض SMB 3.0 حداً أدنى، وتعطيل LLMNR وNetBIOS، وTLS 1.2 فأعلى)، ومقاومة سرقة بيانات الاعتماد (Credential Guard، وتشغيل LSASS عملية محمية PPL، وNTLMv2 فقط)، ومنع التنقل الجانبي (توقيع SMB إلزامي، وفلترة UAC البعيدة للحسابات المحلية، وقفل الحساب)، ومنع الاستمرار والعبث (ميزات Secured-core، وتعطيل AutoRun)، والتدقيق (فئات التدقيق المتقدم وتسجيل سطر الأوامر في الحدث 4688 وتكبير سجل الأمان).
 
@@ -712,7 +713,7 @@ LmCompatibilityLevel                   Compliant
 CredentialGuardConfiguration           NotCompliant  Hardware requirement not met
 ```
 
-السطر الأخير مثال لإعداد لا يتحقق لأن العتاد لا يدعمه، وهو ما يجب توثيقه أو إصلاحه (مثل تفعيل vTPM والافتراضية المتداخلة للجهاز الافتراضي). وعلى خادم معزول عن الإنترنت تُحفظ الوحدة على جهاز متصل بالأمر `Save-Module -Name Microsoft.OSConfig -Path <مجلد>` ثم تُنسخ وتُستورد.
+أسماء الإعدادات والسبب في هذا المقتطع توضيحية؛ اعتمد الأسماء التي تعرضها وحدتك. والسطر الأخير مثال لإعداد لا يتحقق لأن العتاد لا يدعمه، وهو ما يجب توثيقه أو إصلاحه (مثل جيل ثانٍ مع Secure Boot وvTPM للجهاز الافتراضي). وعلى خادم معزول عن الإنترنت تُحفظ الوحدة على جهاز متصل بالأمر `Save-Module -Name Microsoft.OSConfig -Path <مجلد>` ثم تُنسخ وتُستورد.
 
 #### الأخطاء الشائعة
 
@@ -770,7 +771,7 @@ CredentialGuardConfiguration           NotCompliant  Hardware requirement not me
 
 **خطوات النشر في AD:**
 
-1. **توسيع المخطط** بالأمر `Update-LapsADSchema` (عضو Schema Admins) لإضافة السمات `msLAPS-Password` و`msLAPS-EncryptedPassword` و`msLAPS-EncryptedPasswordHistory` و`msLAPS-EncryptedDSRMPassword` و`msLAPS-PasswordExpirationTime`، وفي نسخة 2025 أيضاً `msLAPS-CurrentPasswordVersion`.
+1. **توسيع المخطط** بالأمر `Update-LapsADSchema` (عضو Schema Admins) لإضافة السمات `msLAPS-Password` و`msLAPS-EncryptedPassword` و`msLAPS-EncryptedPasswordHistory` و`msLAPS-EncryptedDSRMPassword` و`msLAPS-EncryptedDSRMPasswordHistory` و`msLAPS-PasswordExpirationTime`، وفي نسخة 2025 أيضاً `msLAPS-CurrentPasswordVersion`.
 2. **إذن الكتابة الذاتية** بالأمر `Set-LapsADComputerSelfPermission -Identity <OU>` حتى يستطيع كل كمبيوتر كتابة كلمته على كائنه.
 3. **أذونات القراءة وإعادة التعيين** بالأمرين `Set-LapsADReadPasswordPermission` و`Set-LapsADResetPasswordPermission` لمجموعة الدعم المناسبة. ومع التشفير يقرر إعداد *Configure authorized password decryptors* من يستطيع فك التشفير (افتراضياً Domain Admins).
 4. **نهج المجموعة** تحت *Computer Configuration > Administrative Templates > System > LAPS*.
@@ -791,7 +792,7 @@ CredentialGuardConfiguration           NotCompliant  Hardware requirement not me
 
 **جديد Windows Server 2025:** إدارة الحساب تلقائياً (Automatic account management) حيث ينشئ LAPS حساباً محلياً باسم تحدده أو باسم عشوائي ويمكنه تعطيله عند عدم الاستخدام؛ وعبارات المرور (Passphrases) من قائمة كلمات بدلاً من الأحرف العشوائية، وخيار «سهولة القراءة» الذي يستبعد الأحرف المتشابهة؛ و**كشف التراجع عن الصورة (Image rollback detection)**: إذا أُعيد الجهاز إلى نقطة استعادة قديمة فإن كلمة المرور المحلية لن تطابق ما في AD، فيقارن LAPS المعرف `msLAPS-CurrentPasswordVersion` ويغيّر الكلمة فوراً. وهذه الميزة تتطلب تشغيل `Update-LapsADSchema` بنسخته الحديثة؛ وإلا يسجل تحذيراً ويستمر في العمل. وفي OSConfig يوجد سيناريو `LAPS/WindowsServer/2025/MemberServer`.
 
-**دورة المعالجة:** يعالج LAPS النهج كل ساعة تقريباً مع دورة نهج المجموعة الخلفية، ويغير الكلمة عند انتهاء عمرها. ويمكن فرض المعالجة بالأمر `Invoke-LapsPolicyProcessing` وفرض تغيير الكلمة بـ `Reset-LapsPassword` محلياً أو بـ `Set-LapsADPasswordExpirationTime` من AD. والأحداث في سجل *Microsoft-Windows-LAPS/Operational*. وفي ADUC يظهر تبويب **LAPS** في خصائص الكمبيوتر لعرض الكلمة وموعد انتهائها.
+**دورة المعالجة:** يعالج LAPS النهج في دورة خلفية خاصة به كل ساعة تقريباً، ويغير الكلمة عند انتهاء عمرها. ويمكن فرض المعالجة بالأمر `Invoke-LapsPolicyProcessing` وفرض تغيير الكلمة بـ `Reset-LapsPassword` محلياً أو بـ `Set-LapsADPasswordExpirationTime` من AD. والأحداث في سجل *Microsoft-Windows-LAPS/Operational*. وفي ADUC يظهر تبويب **LAPS** في خصائص الكمبيوتر لعرض الكلمة وموعد انتهائها.
 
 ```mermaid
 sequenceDiagram
@@ -915,13 +916,14 @@ AuthorizedDecryptor : CORP\GG-Tier1-Helpdesk
 | الوصول في الوقت المحدد للأجهزة الافتراضية (JIT VM access) | — | نعم (Azure وAWS) |
 | تقييم أخطاء إعداد نظام التشغيل مقابل خط أساس Microsoft Cloud Security Benchmark | — | نعم (يتطلب امتداد Machine Configuration) |
 | تنبيهات DNS والطبقة الشبكية في Azure، وخريطة الشبكة | — | نعم |
+| تقييم تحديثات النظام (OS system updates) للخوادم المربوطة بـ Arc | — | نعم |
 | 500 ميغابايت يومياً من استيعاب البيانات المجاني لأنواع محددة في Log Analytics | — | نعم |
 
 **نطاق التفعيل:** يُوصى بتفعيل الخطة على مستوى **الاشتراك (Subscription)** فتشمل كل خادم يُضاف لاحقاً. ويمكن تفعيل Plan 1 أو تعطيله لمورد واحد، أما Plan 2 فلا يُفعّل لمورد واحد، لكن يمكن تعطيله لمورد. وعند تفعيل الخطة تبدأ فترة تجربة 30 يوماً لا يمكن إيقافها أو تمديدها. والتسعير لكل خادم بالساعة، فراجع صفحة التسعير بدلاً من حفظ أرقام.
 
 **ربط Defender for Endpoint تلقائياً:** عند تفعيل الخطة مع إعداد *Endpoint protection* يوزّع Defender for Cloud امتداد Defender for Endpoint على الخوادم المدعومة (Azure VMs وArc-enabled servers) ويربطها بالمستأجر. وعلى Windows Server 2019 و2022 و2025 يكون المستشعر (خدمة `Sense`) مدمجاً في النظام ويحتاج إلى الربط فقط، بينما يستخدم 2012 R2 و2016 الحزمة الموحدة. ولم تعد الخطة تعتمد على وكيل Log Analytics (MMA) أو Azure Monitor Agent لمعظم ميزاتها؛ الفحص بلا وكيل وDefender for Endpoint يقومان بالعمل.
 
-**أين تُدار:** في بوابة Azure: *Microsoft Defender for Cloud > Environment settings > <الاشتراك> > Defender plans > Servers* لتشغيل الخطة واختيار Plan 1 أو Plan 2، و*Settings & monitoring* لمكونات الخطة (Endpoint protection والفحص بلا وكيل وتقييم الثغرات وFIM). والتنبيهات والتوصيات في صفحات *Recommendations* و*Security alerts* و*Inventory*، والتحقيق العميق في بوابة Microsoft Defender. وتظهر الخطة أيضاً في Windows Admin Center للخوادم المتصلة بـ Arc.
+**أين تُدار:** في بوابة Azure: *Microsoft Defender for Cloud > Environment settings > <الاشتراك> > Defender plans > Servers* لتشغيل الخطة واختيار Plan 1 أو Plan 2، ورابط *Settings* بجانب خطة Servers لمكونات الخطة (Endpoint protection والفحص بلا وكيل وتقييم الثغرات وFIM). والتنبيهات والتوصيات في صفحات *Recommendations* و*Security alerts* و*Inventory*، والتحقيق العميق في بوابة Microsoft Defender. وتظهر الخطة أيضاً في Windows Admin Center للخوادم المتصلة بـ Arc.
 
 ```mermaid
 flowchart LR
@@ -1044,7 +1046,7 @@ Normal        True                      12/22/2026 06:10:44
 
 **الإدارة:** وحدة `wf.msc`، وPowerShell (`NetSecurity`: `New-NetFirewallRule` و`Set-NetFirewallProfile` و`New-NetIPsecRule` و`Get-NetIPsecMainModeSA` و`Get-NetIPsecQuickModeSA`)، والأمر القديم `netsh advfirewall`، ونهج المجموعة تحت *Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security*. وفي GPO يقرر إعداد *Rule merging* هل تُدمج القواعد المحلية مع قواعد النهج؛ ضبطه على *No* يجعل النهج المصدر الوحيد. ويمكن كتابة القواعد في GPO مباشرة من PowerShell بالمعامل `-PolicyStore 'corp.example.com\<GPO>'`.
 
-**التسجيل:** لكل ملف تعريف ملف سجل، المسار الافتراضي `%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log` بحجم افتراضي 4096 كيلوبايت، وتسجيل الحزم المرفوضة والاتصالات الناجحة معطّل افتراضياً. ويمكن تدقيق قرارات منصة التصفية (WFP) بأحداث الأمان 5152 (حزمة مرفوضة) و5156 (اتصال مسموح) بتفعيل فئة *Filtering Platform Connection*.
+**التسجيل:** لكل ملف تعريف ملف سجل، المسار الافتراضي `%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log` بحجم افتراضي 4096 كيلوبايت، وتسجيل الحزم المرفوضة والاتصالات الناجحة معطّل افتراضياً. ويمكن تدقيق قرارات منصة التصفية (WFP) بأحداث الأمان: 5156 (اتصال مسموح) و5157 (اتصال محجوب) بتفعيل الفئة الفرعية *Filtering Platform Connection*، و5152 (حزمة مُسقطة) بتفعيل *Filtering Platform Packet Drop*.
 
 ```mermaid
 flowchart TD
@@ -1077,7 +1079,7 @@ New-NetIPsecRule -PolicyStore $gpo -DisplayName 'CSR - App to SQL' `
 $sddl = 'D:(A;;CC;;;S-1-5-21-1111111111-2222222222-3333333333-4101)'   # SID المجموعة GG-AppServers (مثال)
 New-NetFirewallRule -PolicyStore $gpo -DisplayName 'SQL 1433 from App servers (secure)' `
     -Direction Inbound -Protocol TCP -LocalPort 1433 -Profile Domain `
-    -Authentication Required -Encryption Dynamic -RemoteMachine $sddl -Action Allow
+    -Authentication Required -RemoteMachine $sddl -Action Allow
 
 # إدارة WinRM من شبكة الإدارة فقط
 New-NetFirewallRule -PolicyStore $gpo -DisplayName 'WinRM from PAW subnet' `
@@ -1123,7 +1125,7 @@ LocalEndpoint RemoteEndpoint LocalPort
 
 1. `Get-NetConnectionProfile` لمعرفة ملف التعريف الفعلي؛ إذا لم يكن DomainAuthenticated فتحقق من DNS والوصول إلى DC، وأعد تشغيل خدمة NLA إذا لزم.
 2. `Get-NetFirewallRule -PolicyStore ActiveStore` يعرض القواعد الفعلية بعد دمج المحلي والنهج، ومعه `Get-NetFirewallPortFilter` و`Get-NetFirewallAddressFilter` لتفاصيل المنافذ والعناوين.
-3. فعّل `-LogBlocked True` واقرأ `pfirewall.log` لترى المنفذ والعنوان المرفوضين، أو فعّل تدقيق *Filtering Platform Connection* وراجع الأحداث 5152 و5157.
+3. فعّل `-LogBlocked True` واقرأ `pfirewall.log` لترى المنفذ والعنوان المرفوضين، أو فعّل تدقيق *Filtering Platform Packet Drop* و*Filtering Platform Connection* وراجع الأحداث 5152 و5157.
 4. مشكلات IPsec: `Get-NetIPsecMainModeSA` فارغ يعني فشل المصادقة في الوضع الرئيسي (Kerberos أو الشهادات)؛ وجود Main mode دون Quick mode يشير إلى عدم تطابق إعدادات حماية البيانات. وراجع أحداث *Audit IPsec Main Mode* في سجل الأمان.
 5. `Test-NetConnection -ComputerName SQL01 -Port 1433` من المصدر لتأكيد الوصول بعد كل تغيير.
 
@@ -1173,7 +1175,7 @@ LocalEndpoint RemoteEndpoint LocalPort
 | Enforce password history | 24 كلمة | يمنع إعادة استخدام كلمات قديمة |
 | Maximum password age | 42 يوماً | 0 يعني لا تنتهي |
 | Minimum password age | يوم واحد | يمنع تدوير الكلمات سريعاً للعودة إلى القديمة |
-| Minimum password length | 7 أحرف | الحد الأعلى التقليدي 14، ويمكن رفعه إلى 128 في الإصدارات الحديثة بتفعيل *Relax minimum password length limits* |
+| Minimum password length | 7 أحرف | الحد الأعلى التقليدي 14، ويمكن رفعه حتى 128 في الإصدارات الحديثة بتفعيل *Relax minimum password length limits* (في المجال يجب أن تدعمه كل وحدات التحكم قبل تفعيله) |
 | Password must meet complexity requirements | مفعّل | ثلاث فئات من أربع (كبيرة، صغيرة، أرقام، رموز)، وألا تحتوي اسم الحساب أو أجزاء من الاسم الكامل |
 | Store passwords using reversible encryption | معطّل | لا تفعّله إلا لبروتوكول قديم يتطلبه |
 | Account lockout threshold | 0 (لا قفل) | عند ضبطه يقترح المحرر قيم المدة وإعادة العداد |
@@ -1198,7 +1200,7 @@ flowchart TD
 
 #### مثال عملي
 
-المطلوب: الحسابات الإدارية في المجموعة `GG-Tier0-Admins` بطول 16 وتاريخ 24 وقفل بعد 5 محاولات لمدة 30 دقيقة، وحسابات الخدمة القديمة في `GG-Legacy-SvcAccounts` بطول 25 دون انتهاء.
+المطلوب: الحسابات الإدارية في المجموعة `GG-Tier0-Admins` بطول 16 وتاريخ 24 وقفل بعد 5 محاولات لمدة 30 دقيقة، وحسابات الخدمة القديمة في `GG-Legacy-SvcAccounts` بطول 25 وعمر أقصى طويل (سنة).
 
 ```powershell
 New-ADFineGrainedPasswordPolicy -Name 'PSO-Tier0-Admins' -Precedence 10 `
@@ -1209,7 +1211,7 @@ Add-ADFineGrainedPasswordPolicySubject -Identity 'PSO-Tier0-Admins' -Subjects 'G
 
 New-ADFineGrainedPasswordPolicy -Name 'PSO-Legacy-Svc' -Precedence 20 `
     -MinPasswordLength 25 -PasswordHistoryCount 24 -ComplexityEnabled $true `
-    -MaxPasswordAge '0.00:00:00' -LockoutThreshold 0
+    -MaxPasswordAge '365.00:00:00' -LockoutThreshold 0
 Add-ADFineGrainedPasswordPolicySubject -Identity 'PSO-Legacy-Svc' -Subjects 'GG-Legacy-SvcAccounts'
 
 # ما السياسة الفعلية على حساب إداري؟
@@ -1229,13 +1231,13 @@ MinPasswordLength MaxPasswordAge LockoutThreshold
                 7 42.00:00:00                   0
 ```
 
-ويمكن عمل الشيء نفسه من Active Directory Administrative Center: *System > Password Settings Container > New > Password Settings*. والقيمة `0.00:00:00` لعمر كلمة المرور الأقصى تعني أنها لا تنتهي.
+ويمكن عمل الشيء نفسه من Active Directory Administrative Center: *System > Password Settings Container > New > Password Settings*. والقيم غير المحددة في `New-ADFineGrainedPasswordPolicy` تأخذ قيماً افتراضية (مثل عمر أقصى 42 يوماً)، فحدد كل قيمة تهمك صراحة. والقيمة 0 لعمر كلمة المرور الأقصى تعني «لا تنتهي» في سياسة المجال الافتراضية؛ أما في PSO فالأوضح استخدام عمر طويل أو إلغاء خيار *Enforce maximum password age* من ADAC.
 
 #### الأخطاء الشائعة
 
 - **ربط GPO كلمات المرور بوحدة تنظيمية** لتطبيقها على مستخدميها؛ لا يؤثر في حسابات المجال.
 - **تطبيق PSO على وحدة تنظيمية أو مجموعة محلية للمجال (Domain local) أو مجموعة توزيع:** PSO يقبل المستخدمين ومجموعات الأمان العامة فقط.
-- **رقمان متساويان للأسبقية:** يصبح الفائز غير متوقع؛ أعطِ كل PSO رقماً فريداً.
+- **رقمان متساويان للأسبقية:** يفوز عندها الكائن صاحب أصغر GUID، وهذا يصعب توقعه؛ أعطِ كل PSO رقماً فريداً.
 - **قفل منخفض جداً** (مثل 3 محاولات) في مجال كبير، فيتكرر قفل المستخدمين بسبب أجهزة تحفظ كلمات قديمة.
 - **تفعيل التشفير القابل للعكس** لأجل تطبيق قديم، فتصبح الكلمات قابلة للاستعادة.
 
@@ -1287,7 +1289,7 @@ MinPasswordLength MaxPasswordAge LockoutThreshold
 - **القائمة العامة (Global banned password list):** تديرها Microsoft وتحدثها من تحليل الهجمات والكلمات المسربة، ولا يمكن تعديلها أو الاطلاع عليها.
 - **القائمة المخصصة (Custom banned password list):** يضيف فيها المسؤول كلمات خاصة بالمؤسسة، مثل اسم الشركة ومنتجاتها ومدينتها وفريقها الرياضي المحلي (حتى 1000 مصطلح قصير). ولا حاجة لإضافة كل التنويعات، لأن الخوارزمية تعالجها.
 
-**كيف تُقيّم الكلمة:** تُحوّل الكلمة أولاً إلى صورة موحدة: أحرف صغيرة، واستبدال الرموز الشائعة (مثل `0` إلى `o` و`@` إلى `a` و`$` إلى `s`). ثم يُبحث فيها عن الكلمات المحظورة مع مطابقة تقريبية (اختلاف حرف واحد)، ويُفحص أيضاً احتواؤها على اسم المستخدم. ثم تُحسب نقاط: كل كلمة محظورة موجودة تُحسب نقطة واحدة، وكل حرف متبقٍ نقطة، ويجب أن يكون المجموع **5 نقاط على الأقل**. فكلمة `C0ntoso2026!` مع وجود «contoso» في القائمة المخصصة تعطي نقطة للكلمة المحظورة ونقاطاً للأرقام والرمز المتبقية، ويُقرر قبولها أو رفضها حسب المجموع.
+**كيف تُقيّم الكلمة:** تُحوّل الكلمة أولاً إلى صورة موحدة: أحرف صغيرة، واستبدال الرموز الشائعة (مثل `0` إلى `o` و`@` إلى `a` و`$` إلى `s`). ثم يُبحث فيها عن الكلمات المحظورة مع مطابقة تقريبية (اختلاف حرف واحد)، ويُفحص أيضاً احتواؤها على اسم المستخدم. ثم تُحسب نقاط: كل كلمة محظورة موجودة تُحسب نقطة واحدة، وكل حرف متبقٍ نقطة، ويجب أن يكون المجموع **5 نقاط على الأقل**. مثال محسوب مع وجود «contoso» في القائمة المخصصة: `C0ntoso!1` تُطبَّع إلى `contoso!1` فتعطي نقطة للكلمة المحظورة ونقطتين لـ `!` و`1`، المجموع 3 فتُرفض؛ أما `C0ntoso2026!` فتعطي نقطة واحدة و5 نقاط للأحرف المتبقية `2026!`، المجموع 6 فتُقبل. ولذلك تبقى سياسة الطول في AD مهمة إلى جانب هذه الميزة.
 
 **المعمارية المحلية:**
 
@@ -1296,11 +1298,11 @@ MinPasswordLength MaxPasswordAge LockoutThreshold
 | **DC Agent** (خدمة ومرشح كلمات مرور DLL) | على **كل** وحدة تحكم قابلة للكتابة في المجال | يستقبل طلب التحقق من نظام التشغيل عند تغيير أو تعيين كلمة، ويقيّمها مقابل السياسة المحفوظة محلياً، ويرد بقبول أو رفض |
 | **Proxy service** | خادم عضو أو أكثر منضم إلى الغابة (اثنان على الأقل للإتاحة) | يوصل طلبات تنزيل السياسة من وحدات التحكم إلى Entra ID ويعيد الرد |
 
-مبادئ التصميم: **وحدات التحكم لا تتصل بالإنترنت مباشرة** أبداً، ولا تُفتح عليها منافذ جديدة، ولا يُعدّل المخطط، ولا تغادر الكلمة الصريحة وحدة التحكم. يتصل DC Agent بالبروكسي عبر RPC على TCP (المنفذ 135 ثم منفذ ديناميكي أو ثابت يُضبط بـ `Set-AzureADPasswordProtectionProxyConfiguration -StaticPort`)، والبروكسي يتصل بـ Entra ID عبر HTTPS. تُحفظ السياسة المنزّلة في مجلد خاص في SYSVOL فتتكرر إلى كل وحدات التحكم، ويطلب الوكيل سياسة جديدة عند بدء تشغيله ثم يفحص عمرها كل ساعة. وإذا لم تتوفر سياسة بعد، **تُقبل الكلمة** ويُسجل تحذير. ويجب أن يستخدم SYSVOL النسخ المتماثل DFSR لا FRS.
+مبادئ التصميم: **وحدات التحكم لا تتصل بالإنترنت مباشرة** أبداً، ولا تُفتح عليها منافذ جديدة، ولا يُعدّل المخطط، ولا تغادر الكلمة الصريحة وحدة التحكم. يتصل DC Agent بالبروكسي عبر RPC على TCP (المنفذ 135 ثم منفذ ديناميكي من النطاق 49152–65535 أو منفذ ثابت يُضبط بـ `Set-AzureADPasswordProtectionProxyConfiguration -StaticPort <رقم>` مع إعادة تشغيل خدمة البروكسي)، والبروكسي يتصل بـ Entra ID عبر HTTPS. تُحفظ السياسة المنزّلة في مجلد خاص في SYSVOL فتتكرر إلى كل وحدات التحكم، ويطلب الوكيل سياسة جديدة عند بدء تشغيله ثم يفحص عمرها كل ساعة. وإذا لم تتوفر سياسة بعد، **تُقبل الكلمة** ويُسجل تحذير. ويجب أن يستخدم SYSVOL النسخ المتماثل DFSR لا FRS.
 
-**المتطلبات المهمة:** وحدات تحكم بـ Windows Server 2012 R2 فأحدث، و.NET 4.7.2، وتشغيل خدمة Key Distribution Service؛ وترخيص Microsoft Entra ID P1 أو P2 لاستخدام الميزة مع AD المحلي؛ ولا يُثبت البروكسي على RODC؛ ويجب تسجيل الغابة والبروكسي في **مستأجر واحد** فقط. وتثبيت DC Agent يتطلب إعادة تشغيل وحدة التحكم، أما البروكسي فلا.
+**المتطلبات المهمة:** Windows Server 2012 R2 فأحدث (بما فيه Server Core) لأجهزة الوكيل والبروكسي، و.NET 4.7.2، وUniversal C Runtime، وتفعيل خدمة Key Distribution Service على وحدات التحكم؛ وترخيص Microsoft Entra ID P1 أو P2 لاستخدام الميزة مع AD المحلي؛ ولا يُدعم البروكسي على RODC ولا حاجة للوكيل عليها (تُمرر التغييرات إلى وحدة قابلة للكتابة)؛ ويجب منح وحدات التحكم حق *Access this computer from the network* على خادم البروكسي؛ ويجب تسجيل الغابة والبروكسي في **مستأجر واحد** فقط. وأول تسجيل لبروكسي في المستأجر يتطلب دور Global Administrator ثم يكفي Security Administrator، وتسجيل الغابة يتطلب أيضاً صلاحيات Enterprise Admin محلياً. وتثبيت DC Agent أو إزالته يتطلب إعادة تشغيل وحدة التحكم (لأن مرشح كلمات المرور يُحمَّل عند الإقلاع)، أما البروكسي فلا.
 
-**الوضعان:** في بوابة Microsoft Entra (*Protection > Authentication methods > Password protection*) يُفعّل *Enable password protection on Windows Server Active Directory*، ويُختار الوضع **Audit** (الافتراضي: يُسجل ما كان سيُرفض ويُقبل) أو **Enforced** (يُرفض فعلاً). وفي الصفحة نفسها القائمة المخصصة وإعدادات القفل الذكي الخاصة بالسحابة. ابدأ دائماً بالتدقيق، لأن الفرض قد يكشف أن كلمة DSRM أو كلمة المسؤول المحلي في أدوات الترقية ضعيفة فتفشل الترقية.
+**الوضعان:** في مركز إدارة Microsoft Entra، تحت *Authentication methods > Password protection* (تغيّر موقع القائمة العلوية بين إصدارات البوابة)، يُفعّل *Enable password protection on Windows Server Active Directory*، ويُختار الوضع **Audit** (الافتراضي: يُسجل ما كان سيُرفض ويُقبل) أو **Enforced** (يُرفض فعلاً). وفي الصفحة نفسها القائمة المخصصة وإعدادات القفل الذكي الخاصة بالسحابة. ابدأ دائماً بالتدقيق، لأن الفرض قد يكشف أن كلمة DSRM أو كلمة المسؤول المحلي في أدوات الترقية ضعيفة فتفشل الترقية.
 
 **ملاحظة جوهرية:** الميزة **مكملة** لسياسة كلمات المرور في AD وليست بديلاً عنها؛ يجب أن تقبل الكلمة كل المكونات (الطول والتعقيد وأي مرشح آخر). وهي لا تفحص الكلمات الموجودة، بل تعمل **فقط عند تغيير الكلمة أو تعيينها**، فالكلمات الضعيفة القديمة تبقى حتى تتغير.
 
@@ -1329,9 +1331,9 @@ sequenceDiagram
 Import-Module AzureADPasswordProtection           # PowerShell 64 بت
 Get-Service AzureADPasswordProtectionProxy | Format-List Name, Status
 
-# تسجيل البروكسي ثم الغابة في المستأجر (حساب بصلاحية كافية في Entra، تفاعلياً مع MFA)
-Register-AzureADPasswordProtectionProxy -AccountUpn 'admin@contoso.onmicrosoft.com'
-Register-AzureADPasswordProtectionForest -AccountUpn 'admin@contoso.onmicrosoft.com'
+# تسجيل البروكسي ثم الغابة في المستأجر (تفاعلياً مع MFA؛ على Server Core أضف -AuthenticateUsingDeviceCode)
+Register-AzureADPasswordProtectionProxy -AccountUpn 'admin@yourtenant.onmicrosoft.com'
+Register-AzureADPasswordProtectionForest -AccountUpn 'admin@yourtenant.onmicrosoft.com'
 Test-AzureADPasswordProtectionProxyHealth -TestAll
 ```
 
@@ -1339,7 +1341,7 @@ Test-AzureADPasswordProtectionProxyHealth -TestAll
 
 ```powershell
 Get-AzureADPasswordProtectionDCAgent | Select-Object ServerFQDN, SoftwareVersion, HeartbeatUTC
-Get-AzureADPasswordProtectionSummaryReport -Domain corp.example.com
+Get-AzureADPasswordProtectionSummaryReport -Domain corp.example.com   # أوامر الوحدة على خادم البروكسي فقط
 ```
 
 مخرجات تمثيلية:
@@ -1381,7 +1383,7 @@ PasswordSetErrors               : 0
 - القائمة العامة من Microsoft + القائمة المخصصة (حتى 1000 مصطلح)؛ التطبيع والمطابقة التقريبية وحد 5 نقاط.
 - ابدأ بـ Audit ثم Enforced؛ والتسجيل بـ `Register-AzureADPasswordProtectionProxy` و`Register-AzureADPasswordProtectionForest`.
 - مكملة لسياسة AD وتعمل عند التغيير أو التعيين فقط؛ تتطلب DFSR لـ SYSVOL وترخيص Entra ID P1/P2.
-- الحدث 10014 تغيير ناجح، و10016 تغيير مرفوض، و10024 قبول بسبب التدقيق.
+- الحدث 10014 تغيير ناجح (10015 للتعيين)، و10016 تغيير مرفوض (10017 للتعيين)، و10024 قبول بسبب التدقيق (10025 للتعيين)، و30001 قبول لعدم توفر سياسة.
 
 #### أسئلة مراجعة
 
@@ -1429,7 +1431,7 @@ PasswordSetErrors               : 0
 - يُضاف: الحسابات الإدارية البشرية ذات الامتيازات (أعضاء Domain Admins وEnterprise Admins وحسابات الطبقة 0 والطبقة 1 الإدارية) بعد الاختبار.
 - **لا يُضاف:** حسابات الخدمات وحسابات الكمبيوتر وgMSA، لأن الحماية مصممة لمستخدمين يسجلون الدخول تفاعلياً، وتطبيقها على حساب خدمة يكسر المصادقة (لا NTLM، لا تفويض، تذكرة أربع ساعات). كما لا يُنصح بإضافة كل حسابات المسؤولين دفعة واحدة؛ احتفظ بحساب طوارئ (Break-glass) خارجها للتعافي إن انقطعت المصادقة.
 
-**آثار جانبية يجب توقعها:** العضو لا يستطيع الدخول إلى خادم بعنوان IP (لأن ذلك يفرض NTLM)، ولا إلى نظام لا يدعم AES، ويجب أن تكون كلمة مروره قد تغيرت بعد رفع المستوى الوظيفي إلى 2008 حتى توجد مفاتيح AES له. ولا يعمل تحت الحماية الكاملة إذا كان الجهاز أقدم من الإصدارات المذكورة. ولا تستطيع وحدة RODC تخزين كلمات الأعضاء بالمعنى المفيد لأنه لا يُخزن مُحقق دخول مؤقت.
+**آثار جانبية يجب توقعها:** العضو لا يستطيع الوصول إلى خادم بعنوان IP (لأن ذلك يفرض NTLM افتراضياً، ما لم يُسجَّل SPN بعنوان IP ويُفعَّل دعم Kerberos لعناوين IP على العميل)، ولا إلى نظام لا يدعم AES، ويجب أن تكون كلمة مروره قد تغيرت بعد رفع المستوى الوظيفي إلى 2008 حتى توجد مفاتيح AES له. ولا يعمل تحت الحماية الكاملة إذا كان الجهاز أقدم من الإصدارات المذكورة.
 
 **المراقبة:** في *Applications and Services Logs > Microsoft > Windows > Authentication* سجلان على وحدات التحكم: `ProtectedUserFailures-DomainController` و`ProtectedUserSuccesses-DomainController` (يحتاجان تفعيلاً)، وهما يوضحان سبب فشل مصادقة عضو مثل محاولة NTLM.
 
@@ -1513,7 +1515,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 #### أسئلة مراجعة
 
 1. أضفت حساب مسؤول إلى Protected Users، فصار لا يستطيع الاتصال بـ `\\10.10.20.15\c$`، بينما يعمل `\\SQL01.corp.example.com\c$`. لماذا؟
-   <details><summary>الإجابة</summary>الوصول بعنوان IP لا يجد SPN مناسباً فيلجأ إلى NTLM، وNTLM مرفوض لأعضاء Protected Users؛ أما الاسم الكامل فيسمح بـ Kerberos.</details>
+   <details><summary>الإجابة</summary>الوصول بعنوان IP لا يجد افتراضياً SPN مناسباً فيلجأ إلى NTLM، وNTLM مرفوض لأعضاء Protected Users؛ أما الاسم الكامل فيسمح بـ Kerberos.</details>
 2. مدير يريد إضافة حساب خدمة SQL إلى Protected Users لحمايته. ما ردك؟
    <details><summary>الإجابة</summary>لا يُنصح بذلك لأن الحماية مصممة للمستخدمين التفاعليين، وتكسر الخدمات (لا NTLM ولا تفويض وتذكرة أربع ساعات). الأفضل تحويله إلى gMSA وتقييد صلاحياته.</details>
 3. ما مدة TGT لعضو في Protected Users افتراضياً، وهل تُجدد؟
@@ -1550,7 +1552,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 |---|---|
 | *Domain controller: LDAP server signing requirements* = Require signing | منع ربط LDAP غير الموقّع الذي يتيح هجمات الترحيل والتلاعب |
 | *Domain controller: LDAP server channel binding token requirements* = Always (بعد التدقيق) | ربط جلسة LDAPS بقناة TLS لمنع الترحيل |
-| توقيع SMB مطلوب للخادم والعميل | منع ترحيل NTLM إلى SMB (افتراضي على 2025) |
+| توقيع SMB مطلوب للخادم والعميل | منع ترحيل NTLM إلى SMB (على وحدات التحكم مطلوب للوارد افتراضياً منذ زمن، وWindows Server 2025 يطلبه افتراضياً للاتصالات الخارجة أيضاً) |
 | *Network security: LAN Manager authentication level* = NTLMv2 only, refuse LM & NTLM | إسقاط LM وNTLMv1 |
 | تقييد NTLM تدريجياً (تدقيق ثم منع) | تقليل الاعتماد على NTLM |
 | تشغيل LSA كعملية محمية (`RunAsPPL`) | منع قراءة ذاكرة LSASS من عمليات غير محمية |
@@ -1819,7 +1821,7 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 
 **خيارات الأمان في نهج المجموعة المتعلقة بالحسابات:** تحت *Security Options* إعدادات مثل *Accounts: Administrator account status* و*Accounts: Rename administrator account* و*Accounts: Guest account status* (معطل) و*Accounts: Limit local account use of blank passwords to console logon only* (مفعّل)، و*Interactive logon: Do not display last signed-in* و*Machine inactivity limit* و*Message text/title for users attempting to log on*، و*Network security: Do not store LAN Manager hash value on next password change* (مفعّل). وتسري على الحسابات المحلية وجلسات الأجهزة التي يُطبق عليها النهج.
 
-**البطاقة الذكية وتدوير الأسرار:** عند تفعيل *Smart card is required* تُعيّن للحساب كلمة عشوائية لا يعرفها أحد، لكن تجزئتها تبقى ثابتة ويمكن سرقتها. ومنذ مستوى المجال 2016 يمكن تفعيل تدوير هذه الأسرار تلقائياً على مستوى المجال (السمة `msDS-ExpirePasswordsOnSmartCardOnlyAccounts`)، فتنتهي الكلمة العشوائية حسب عمر كلمة المرور وتُولد تجزئة جديدة.
+**البطاقة الذكية وتدوير الأسرار:** عند تفعيل *Smart card is required* تُعيّن للحساب كلمة عشوائية لا يعرفها أحد، لكن تجزئتها تبقى ثابتة ويمكن سرقتها. ومنذ مستوى المجال 2016 يمكن تفعيل تدوير هذه الأسرار تلقائياً على مستوى المجال (السمة `msDS-ExpirePasswordsOnSmartCardOnlyAccounts` على كائن المجال، أو خانة تدوير أسرار NTLM المنتهية في خصائص المجال في ADAC)، فتنتهي الكلمة العشوائية حسب عمر كلمة المرور وتُولد تجزئة جديدة عند الدخول.
 
 **نظافة الحسابات:** الحسابات الخاملة والقديمة هدف سهل. استخدم `Search-ADAccount` للبحث عن الحسابات غير النشطة والمنتهية وذات الكلمات التي لا تنتهي، وعطّلها ثم انقلها قبل الحذف، وفعّل سلة محذوفات AD للتعافي.
 
@@ -1852,7 +1854,7 @@ Set-ADUser -Identity ext-omar -AccountExpirationDate '2027-03-31' -LogonWorkstat
 
 # مراجعة الإعدادات الخطرة
 Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true' | Select-Object SamAccountName
-Get-ADUser -Filter 'AllowReversiblePasswordEncryption -eq $true' | Select-Object SamAccountName
+Get-ADUser -LDAPFilter '(userAccountControl:1.2.840.113556.1.4.803:=128)' | Select-Object SamAccountName   # البت 0x80: Reversible encryption
 Search-ADAccount -PasswordNeverExpires -UsersOnly | Select-Object SamAccountName, Enabled
 Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly | Select-Object SamAccountName, LastLogonDate
 ```
@@ -1939,14 +1941,14 @@ j.doe          8/14/2026 09:12:40
 | Server Operators | Builtin | إدارة وحدات التحكم (خدمات، مشاركات، نسخ، إيقاف) | فارغة |
 | Backup Operators | Builtin | نسخ واستعادة أي ملف على وحدة التحكم، ومنها NTDS.dit | فارغة أو حسابات نسخ محمية كالطبقة 0 |
 | Print Operators | Builtin | إدارة الطابعات وتحميل برامج تشغيل على وحدات التحكم | فارغة |
-| DnsAdmins | محلية للمجال | إدارة خادم DNS، ومنها تحميل مكتبة إضافية تعمل بصلاحيات SYSTEM على DC | أعضاء قليلون ومعاملتهم كطبقة 0 |
+| DnsAdmins | محلية للمجال | إدارة خادم DNS؛ وقد وثّق باحثون أمنيون أنها تستطيع جعل خدمة DNS على DC تحمّل مكتبة إضافية تعمل بصلاحيات SYSTEM | أعضاء قليلون ومعاملتهم كطبقة 0 |
 | Group Policy Creator Owners | عامة | إنشاء كائنات GPO | محدودة، والربط بحاجة إلى صلاحية منفصلة |
 
 والمجموعات المحمية (Protected groups) منها تحمي أعضاءها آلية **AdminSDHolder**: كل 60 دقيقة تقريباً تعيد عملية SDProp قائمة الأذونات على حسابات الأعضاء إلى نسخة القالب، وتضع على الحسابات `adminCount = 1`، فلا يصلح التفويض العادي لإدارتها ([6.2.h](#topic-6.2.h)).
 
-**حساب Administrator المدمج (RID 500):** يملك صلاحيات كاملة ولا يُقفل افتراضياً بسياسة القفل في المجال، ولذلك يصبح هدفاً للتخمين. التوصيات: كلمة طويلة جداً محفوظة بأمان للطوارئ، وتفعيل *Account is sensitive and cannot be delegated*، و*Smart card is required* حيث يمكن، ومنعه بنهج المجموعة من الدخول إلى الخوادم الأعضاء ومحطات العمل، ومراقبة استخدامه. وإعادة تسميته لا تحمي كثيراً لأن الـ SID ثابت، لكنها تقلل الهجمات الآلية البسيطة.
+**حساب Administrator المدمج (RID 500):** يملك صلاحيات كاملة ولا تقفله سياسة قفل الحسابات تقليدياً، ولذلك يصبح هدفاً للتخمين. التوصيات: كلمة طويلة جداً محفوظة بأمان للطوارئ، وتفعيل *Account is sensitive and cannot be delegated*، و*Smart card is required* حيث يمكن، ومنعه بنهج المجموعة من الدخول إلى الخوادم الأعضاء ومحطات العمل، ومراقبة استخدامه. وإعادة تسميته لا تحمي كثيراً لأن الـ SID ثابت، لكنها تقلل الهجمات الآلية البسيطة.
 
-**تقييد أماكن الدخول بنهج المجموعة:** في كائن GPO مرتبط بوحدات الخوادم الأعضاء ومحطات العمل، تُضاف Enterprise Admins وDomain Admins وAdministrators (للمجال) إلى حقوق المستخدم: *Deny access to this computer from the network*، و*Deny log on as a batch job*، و*Deny log on as a service*، و*Deny log on locally*، و*Deny log on through Remote Desktop Services*. بذلك لا تُكتب بيانات اعتماد الطبقة 0 على أجهزة الطبقات الأدنى، ولا يمكن سرقتها منها. وتُدار الأجهزة الأعضاء بمجموعات منفصلة لكل طبقة.
+**تقييد أماكن الدخول بنهج المجموعة:** في كائن GPO مرتبط بوحدات الخوادم الأعضاء ومحطات العمل، تُضاف Enterprise Admins وDomain Admins (ومجموعات الطبقة 0 المخصصة) إلى حقوق المستخدم: *Deny access to this computer from the network*، و*Deny log on as a batch job*، و*Deny log on as a service*، و*Deny log on locally*، و*Deny log on through Remote Desktop Services*. ولا تُضف مجموعة Administrators المدمجة إلى هذه الحقوق في GPO للأجهزة الأعضاء: معرّفها المعروف `S-1-5-32-544` هو نفسه معرّف مجموعة Administrators المحلية على كل جهاز، فيُمنع كل المسؤولين المحليين ومنهم حساب LAPS. بذلك لا تُكتب بيانات اعتماد الطبقة 0 على أجهزة الطبقات الأدنى، ولا يمكن سرقتها منها. وتُدار الأجهزة الأعضاء بمجموعات منفصلة لكل طبقة.
 
 **التحكم بالعضوية:** عضوية المجموعات المحلية على الخوادم (مثل Administrators المحلية) تُفرض بـ *Restricted Groups* (يستبدل العضوية كاملة) أو بتفضيلات *Local Users and Groups* (إضافة وحذف محددان). وعضوية مجموعات المجال الحساسة تراقب بالتدقيق المتقدم (*Audit Security Group Management*): الأحداث 4728 (إضافة إلى مجموعة عامة Global)، و4732 (محلية)، و4756 (Universal)، وما يقابلها للإزالة. ومع ميزة PAM يمكن جعل العضوية مؤقتة ([6.2.e](#topic-6.2.e)). وتُضاف الحسابات البشرية في هذه المجموعات إلى Protected Users ([6.2.c](#topic-6.2.c)).
 
@@ -1957,6 +1959,7 @@ flowchart LR
     OPS["Account/Server/Print/Backup Operators<br/>فارغة"] -.-> DC["وحدات التحكم"]
     ADM --> DC
     DA -.->|"Deny log on (GPO)"| T1["خوادم Tier 1 ومحطات العمل"]
+    EA -.->|"Deny log on (GPO)"| T1
     T1A["GG-Tier1-ServerAdmins"] --> T1
 ```
 
@@ -2000,7 +2003,7 @@ Print Operators       0
 DnsAdmins             1 adm1-dnsteam
 ```
 
-نتائج تحتاج إجراء: `it-ahmed` في Server Operators يُزال، و`svc-backup` يُعامل كأصل من الطبقة 0، و`adm1-dnsteam` من الطبقة 1 في DnsAdmins يمثل طريق تصعيد إلى الطبقة 0 فيُراجع. ثم نضيف المجموعات الثلاث إلى حقوق *Deny* في GPO `SEC-Deny-Tier0-On-Tier1` المرتبط بوحدات الخوادم الأعضاء ومحطات العمل.
+نتائج تحتاج إجراء: `it-ahmed` في Server Operators يُزال، و`svc-backup` يُعامل كأصل من الطبقة 0، و`adm1-dnsteam` من الطبقة 1 في DnsAdmins يمثل طريق تصعيد إلى الطبقة 0 فيُراجع. ثم نضيف Enterprise Admins وDomain Admins إلى حقوق *Deny* في GPO `SEC-Deny-Tier0-On-Tier1` المرتبط بوحدات الخوادم الأعضاء ومحطات العمل.
 
 #### الأخطاء الشائعة
 
@@ -2022,7 +2025,7 @@ DnsAdmins             1 adm1-dnsteam
 
 - Enterprise Admins وSchema Admins في مجال الجذر فقط وتبقى فارغة؛ Domain Admins قليلة جداً.
 - مجموعات المشغلين (Account/Server/Print/Backup Operators) فارغة لأنها تملك وصولاً إلى وحدات التحكم.
-- حقوق *Deny* الخمسة لـ EA وDA وAdministrators على الخوادم الأعضاء ومحطات العمل.
+- حقوق *Deny* الخمسة لـ EA وDA على الخوادم الأعضاء ومحطات العمل (لا تُضف Administrators المدمجة لأن SID‏ S-1-5-32-544 هو نفسه المحلي).
 - الحساب المدمج RID 500: sensitive and cannot be delegated، وبطاقة ذكية، ومنع الدخول خارج وحدات التحكم.
 - AdminSDHolder/SDProp كل 60 دقيقة وadminCount=1؛ وتدقيق 4728/4732/4756.
 
@@ -2062,7 +2065,7 @@ DnsAdmins             1 adm1-dnsteam
 
 **الأدوات:**
 
-- **Delegation of Control Wizard** في ADUC (زر يمين على الوحدة > *Delegate Control*): مهام جاهزة مثل *Reset user passwords and force password change at next logon*، و*Create, delete, and manage user accounts*، و*Modify the membership of a group*، و*Join a computer to the domain*، و*Manage Group Policy links*، أو مهمة مخصصة. لكن المعالج **لا يملك زر تراجع**؛ إزالة التفويض تكون من *Properties > Security > Advanced* (مع تفعيل *View > Advanced Features*).
+- **Delegation of Control Wizard** في ADUC (زر يمين على الوحدة > *Delegate Control*): مهام جاهزة مثل *Reset user passwords and force password change at next logon*، و*Create, delete, and manage user accounts*، و*Modify the membership of a group*، و*Manage Group Policy links*، و*Join a computer to the domain* (تظهر عند تشغيل المعالج على جذر المجال)، أو مهمة مخصصة. لكن المعالج **لا يملك زر تراجع**؛ إزالة التفويض تكون من *Properties > Security > Advanced* (مع تفعيل *View > Advanced Features*).
 - **dsacls** في سطر الأوامر لعرض الأذونات ومنحها وإزالتها بدقة.
 - **PowerShell** عبر محرك `AD:` مع `Get-Acl` و`Set-Acl` وفئة `ActiveDirectoryAccessRule` للأتمتة والمراجعة.
 - **تفويض نهج المجموعة** من تبويب *Delegation* في GPMC: من ينشئ GPO، ومن يعدّل كائناً محدداً، ومن يربط النهج بوحدة، ومن يشغّل RSoP.
@@ -2181,11 +2184,11 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 
 يدعم AD DS بروتوكولين رئيسيين للمصادقة: **Kerberos** وهو الافتراضي والمفضل، و**NTLM** وهو البديل القديم الذي يُستخدم عندما لا يمكن استخدام Kerberos. وفوقهما طرق لإثبات الهوية: كلمة المرور، والبطاقة الذكية والشهادات، وWindows Hello for Business، والمصادقة الهجينة مع Microsoft Entra ID. وإدارة هذا الموضوع تعني: فهم متى يُستخدم كل بروتوكول، وتقوية Kerberos، وتقليص NTLM حتى إيقافه، واختيار طرق مصادقة أقوى من كلمة المرور.
 
-**Kerberos v5:** يعتمد على طرف ثالث موثوق هو مركز توزيع المفاتيح (KDC) على كل وحدة تحكم. الخطوات: (1) **AS-REQ/AS-REP**: يثبت المستخدم معرفة كلمته بالمصادقة المسبقة (طابع زمني مشفر بمفتاحه)، فيحصل على **TGT** مشفر بمفتاح `krbtgt`؛ (2) **TGS-REQ/TGS-REP**: يقدم TGT ويطلب تذكرة خدمة لاسم خدمة (**SPN**) مثل `MSSQLSvc/sql01.corp.example.com:1433`؛ (3) **AP-REQ**: يقدم تذكرة الخدمة للخادم. شروطه: وجود SPN صحيح ووحيد لحساب الخدمة، وفارق ساعة لا يتجاوز 5 دقائق، والوصول بالاسم لا بعنوان IP، وتوافق أنواع التشفير. وأنواع التشفير تُضبط بالإعداد *Network security: Configure encryption types allowed for Kerberos* والسمة `msDS-SupportedEncryptionTypes`؛ والهدف AES فقط. وفي Windows Server 2025 لم يعد KDC يصدر TGT بتشفير RC4، ولم يعد يحترم مفتاح السجل القديم لأنواع التشفير، فيُضبط ذلك بنهج المجموعة. **درع Kerberos (FAST)** يحمي تبادل AS بقناة مشفرة ويلزم للمطالبات وسياسات المصادقة ([6.2.e](#topic-6.2.e)).
+**Kerberos v5:** يعتمد على طرف ثالث موثوق هو مركز توزيع المفاتيح (KDC) على كل وحدة تحكم. الخطوات: (1) **AS-REQ/AS-REP**: يثبت المستخدم معرفة كلمته بالمصادقة المسبقة (طابع زمني مشفر بمفتاحه)، فيحصل على **TGT** مشفر بمفتاح `krbtgt`؛ (2) **TGS-REQ/TGS-REP**: يقدم TGT ويطلب تذكرة خدمة لاسم خدمة (**SPN**) مثل `MSSQLSvc/sql01.corp.example.com:1433`؛ (3) **AP-REQ**: يقدم تذكرة الخدمة للخادم. شروطه: وجود SPN صحيح ووحيد لحساب الخدمة، وفارق ساعة لا يتجاوز 5 دقائق، والوصول بالاسم لا بعنوان IP (افتراضياً؛ دعم Kerberos لعناوين IP يحتاج SPN بالعنوان وإعداداً على العميل)، وتوافق أنواع التشفير. وأنواع التشفير تُضبط بالإعداد *Network security: Configure encryption types allowed for Kerberos* والسمة `msDS-SupportedEncryptionTypes`؛ والهدف AES فقط. وفي Windows Server 2025 لم يعد KDC يصدر TGT بتشفير RC4، ولم يعد يحترم مفتاح السجل القديم لأنواع التشفير، فيُضبط ذلك بنهج المجموعة. **درع Kerberos (FAST)** يحمي تبادل AS بقناة مشفرة ويلزم للمطالبات وسياسات المصادقة ([6.2.e](#topic-6.2.e)).
 
 **تفويض Kerberos:** يسمح لخدمة بانتحال المستخدم أمام خدمة أخرى. **غير المقيد (Unconstrained)** خطير لأن الخدمة تتلقى TGT المستخدم؛ **المقيد (Constrained)** يحدد الخدمات الهدف على حساب الخدمة الأمامية؛ **المبني على المورد (RBCD)** يُضبط على الخدمة الخلفية (`PrincipalsAllowedToDelegateToAccount`) ولا يحتاج صلاحيات Domain Admin، وهو المفضل حديثاً.
 
-**NTLM:** بروتوكول تحدٍ واستجابة لا يحتاج وحدة تحكم وسيطة للتذكرة، ويُستخدم عند الوصول بعنوان IP، أو لأجهزة خارج المجال، أو عند غياب SPN. ضعفه أنه عرضة لتمرير التجزئة والترحيل (Relay). يُضبط مستواه بالإعداد *Network security: LAN Manager authentication level* (القيم 0 إلى 5، والمطلوب **5: Send NTLMv2 response only. Refuse LM & NTLM**)، ويُمنع تخزين تجزئة LM. وحسب ما أعلنته Microsoft أُزيل NTLMv1 من Windows 11 24H2 وWindows Server 2025، وNTLM عموماً في طريق الإيقاف التدريجي.
+**NTLM:** بروتوكول تحدٍ واستجابة لا يحتاج وحدة تحكم وسيطة للتذكرة، ويُستخدم عند الوصول بعنوان IP، أو لأجهزة خارج المجال، أو عند غياب SPN. ضعفه أنه عرضة لتمرير التجزئة والترحيل (Relay). يُضبط مستواه بالإعداد *Network security: LAN Manager authentication level* (القيم 0 إلى 5، والمطلوب **5: Send NTLMv2 response only. Refuse LM & NTLM**)، ويُمنع تخزين تجزئة LM. وتذكر قائمة الميزات المزالة لدى Microsoft أن NTLMv1 أزيل بدءاً من Windows 11 24H2 وWindows Server 2025، وأن NTLM عموماً (v1 وv2) ميزة مُهملة (Deprecated) في طريق الإيقاف التدريجي؛ لذلك لا تبنِ أي اعتماد جديد عليه.
 
 **خطة تقليص NTLM (تدقيق ← تقييد ← منع):** تحت *Security Options > Network security: Restrict NTLM*: (1) على وحدات التحكم *Audit NTLM authentication in this domain* = Enable all، وعلى الخوادم *Audit Incoming NTLM Traffic* = Enable auditing for all accounts؛ (2) جمع الأحداث من سجل *Microsoft-Windows-NTLM/Operational* أسابيع؛ (3) إصلاح التطبيقات (SPN، الأسماء بدل العناوين)؛ (4) إضافة استثناءات *Add server exceptions in this domain*، ثم *Restrict NTLM: NTLM authentication in this domain* = Deny بالنطاق المطلوب. ويمنع توقيع SMB وتوقيع LDAP وربط القناة هجمات الترحيل في الأثناء.
 
@@ -2194,7 +2197,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 | الطريقة | آلية العمل في AD | ملاحظات |
 |---|---|---|
 | كلمة المرور | Kerberos أو NTLM | الأضعف؛ تُقوّى بالطول والحظر ([6.2.a](#topic-6.2.a)، [6.2.b](#topic-6.2.b)) |
-| البطاقة الذكية / الشهادة | Kerberos PKINIT بشهادة من AD CS | خيار *Smart card is required*؛ مع تحديثات ربط الشهادات القوي يجب أن تُربط الشهادة بالحساب بطريقة قوية |
+| البطاقة الذكية / الشهادة | Kerberos PKINIT بشهادة من AD CS | خيار *Smart card is required*؛ وبعد تحديثات ربط الشهادات القوي (Strong certificate mapping، KB5014754) أصبحت وحدات التحكم تفرض ربطاً قوياً للشهادة بالحساب (مثل امتداد SID في الشهادة) |
 | Windows Hello for Business | مفتاح أو شهادة مرتبطة بالجهاز (TPM)؛ في البيئة الهجينة نموذج Cloud Kerberos trust أو Key trust أو Certificate trust | بلا كلمة مرور، مقاوم للتصيد |
 | هجين مع Entra ID | مزامنة تجزئة كلمة المرور (PHS) أو المصادقة العابرة (PTA) أو الاتحاد (AD FS) | تتيح MFA والوصول المشروط للتطبيقات السحابية |
 | حسابات الخدمات المُدارة (gMSA) | كلمة 240 بايت يديرها AD | بديل حسابات الخدمة بكلمة ثابتة ([1.3.c](01-ad-ds.md#topic-1.3.c)) |
@@ -2265,7 +2268,7 @@ found 0 group of duplicate SPNs.
 #### استكشاف الأعطال
 
 1. `klist` على العميل: هل توجد تذكرة للخدمة؟ ما نوع تشفيرها؟ غيابها مع نجاح الاتصال يعني NTLM.
-2. سجل *Microsoft-Windows-NTLM/Operational* (الأحداث 8001–8004 للتدقيق، و4001–4004 عند المنع) يحدد الخادم والعميل والحساب.
+2. سجل *Microsoft-Windows-NTLM/Operational* (أحداث التدقيق 8001–8004، وأحداث المنع من سلسلة 400x) يحدد الخادم والعميل والحساب.
 3. على وحدة التحكم: الحدث 4768 (طلب TGT) و4769 (طلب تذكرة خدمة) مع نوع التشفير، و4771 لفشل المصادقة المسبقة، و4776 للتحقق بـ NTLM.
 4. `setspn -X` و`setspn -Q` للمكرر والمفقود، و`w32tm /query /status` لفارق الوقت، و`nltest /sc_verify:corp.example.com` لسلامة القناة الآمنة.
 5. فشل التفويض: تحقق من نوعه وإعداده على الحساب الصحيح (الأمامي للمقيد، الخلفي لـ RBCD)، ومن أن المستخدم ليس في Protected Users أو *sensitive and cannot be delegated*.

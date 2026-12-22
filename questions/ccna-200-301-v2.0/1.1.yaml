@@ -1,0 +1,332 @@
+certification: ccna-200-301-v2.0
+topic: "1.1"
+questions:
+  - id: ccna-200-301-v2.0-1.1-q0001
+    difficulty: easy
+    type: single
+    question: "What is the maximum length of a copper twisted-pair Ethernet channel defined for 1000BASE-T?"
+    choices:
+      - {id: A, text: "185 meters", explanation: "Incorrect. 185 m is the old 10BASE2 thin coax segment length."}
+      - {id: B, text: "55 meters", explanation: "Incorrect. Around 37-55 m is the reduced reach of 10GBASE-T on Cat6, not 1000BASE-T."}
+      - {id: C, text: "550 meters", explanation: "Incorrect. About 550 m is 1000BASE-SX reach on 50-micron multimode fiber."}
+      - {id: D, text: "100 meters", explanation: "Correct. 90 m of permanent cable plus up to 10 m of patch cords."}
+    answer: [D]
+    explanation: "Twisted-pair Ethernet channels are limited to 100 m regardless of category; exceeding it often produces CRC errors or a lower negotiated speed rather than a dead link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0002
+    difficulty: easy
+    type: single
+    question: "Which cable category supports 10GBASE-T over the full 100-meter channel?"
+    choices:
+      - {id: A, text: "Cat6a", explanation: "Correct. Cat6a was specified to carry 10GBASE-T to 100 m."}
+      - {id: B, text: "Cat5e", explanation: "Incorrect. Cat5e is rated for 1 Gbps (and 2.5GBASE-T), not 10GBASE-T at 100 m."}
+      - {id: C, text: "Cat5", explanation: "Incorrect. Cat5 predates Gigabit-grade testing and does not support 10GBASE-T."}
+      - {id: D, text: "Cat6", explanation: "Incorrect. Cat6 carries 10GBASE-T only over a shorter distance, roughly 37-55 m depending on alien crosstalk."}
+    answer: [A]
+    explanation: "Cat6a is the category that supports 10GBASE-T at 100 m; Cat6 reaches only part of that distance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0003
+    difficulty: easy
+    type: single
+    question: "Which wavelength is typically used by multimode short-reach optics such as 1000BASE-SX and 10GBASE-SR?"
+    choices:
+      - {id: A, text: "850 nm", explanation: "Correct. Short-reach multimode optics usually use 850 nm sources."}
+      - {id: B, text: "1310 nm", explanation: "Incorrect. 1310 nm is typical of single-mode optics such as LX and LR."}
+      - {id: C, text: "2400 nm", explanation: "Incorrect. This is not an Ethernet optical wavelength; 2.4 GHz is a Wi-Fi band, not a wavelength."}
+      - {id: D, text: "1550 nm", explanation: "Incorrect. 1550 nm is used for long single-mode reaches such as ER."}
+    answer: [A]
+    explanation: "Multimode fiber (50 or 62.5 micron core) with 850 nm sources serves short in-building distances; single-mode (about 9 micron core) uses 1310/1550 nm lasers for kilometers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0004
+    difficulty: medium
+    type: single
+    question: "A switch port set to auto/auto connects to a printer hard-coded to 100 Mbps full duplex. What does the switch port end up using?"
+    choices:
+      - {id: A, text: "100 Mbps, half duplex", explanation: "Correct. Speed is sensed from the signal; duplex falls back to half at 10/100 Mbps."}
+      - {id: B, text: "100 Mbps, full duplex", explanation: "Incorrect. Without negotiation the switch cannot learn the duplex, so it does not choose full at 100 Mbps."}
+      - {id: C, text: "1000 Mbps, full duplex", explanation: "Incorrect. The switch senses the 100 Mbps signal, so it cannot run at 1000 Mbps."}
+      - {id: D, text: "The port stays down/down", explanation: "Incorrect. A speed match is achieved by sensing, so the link comes up."}
+    answer: [A]
+    explanation: "When autonegotiation fails, the auto side detects speed by parallel detection but defaults to half duplex at 10/100 Mbps (full at 1000 Mbps), causing a duplex mismatch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0005
+    difficulty: medium
+    type: single
+    question: "Which counter pattern is most typical of a duplex mismatch?"
+    choices:
+      - {id: A, text: "Late collisions on the half-duplex side and CRC/runts on the full-duplex side", explanation: "Correct. The half side sees collisions after 64 bytes; the full side receives damaged frames."}
+      - {id: B, text: "Only output drops on the full-duplex side and no input errors", explanation: "Incorrect. Output drops indicate congestion, not a duplex problem."}
+      - {id: C, text: "Zero errors anywhere but the interface flaps every few seconds", explanation: "Incorrect. Flapping without errors suggests a physical or power issue, not duplex."}
+      - {id: D, text: "Giants on both sides and the line protocol down", explanation: "Incorrect. Giants point to MTU or tagging problems, and a duplex mismatch keeps the link up."}
+    answer: [A]
+    explanation: "A duplex mismatch keeps the link up/up but slow; late collisions are never normal and are a classic sign of the half-duplex end."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0006
+    difficulty: medium
+    type: single
+    question: "Two switches have their connecting copper ports hard-coded, one to speed 100 and the other to speed 1000. What is the state of the link?"
+    choices:
+      - {id: A, text: "up/up at 100 Mbps with collisions", explanation: "Incorrect. A manual speed mismatch on copper does not bring the link up."}
+      - {id: B, text: "down/down on both ends", explanation: "Correct. With manually mismatched speeds on copper there is no common signal, so the link stays down."}
+      - {id: C, text: "up/up at 1000 Mbps with CRC errors", explanation: "Incorrect. The speeds cannot interoperate, so the link stays down."}
+      - {id: D, text: "err-disabled on both ends", explanation: "Incorrect. A speed mismatch is not an err-disable cause."}
+    answer: [B]
+    explanation: "A duplex mismatch leaves the link up but slow; a manual speed mismatch on copper leaves it down/down (notconnect)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      A user reports slow file transfers. Based on the output, what is the most likely cause?
+      ```
+      SW1# show interfaces GigabitEthernet1/0/7
+      GigabitEthernet1/0/7 is up, line protocol is up (connected)
+        Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+        ...
+           0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+           148773 packets output, 98234412 bytes, 0 underruns
+           0 output errors, 2711 collisions, 0 interface resets
+           0 babbles, 412 late collision, 0 deferred
+      ```
+    choices:
+      - {id: A, text: "A duplex mismatch with the connected device", explanation: "Correct. Late collisions on a half-duplex port that is otherwise up are the classic sign."}
+      - {id: B, text: "An MTU mismatch between the two ends that is producing giant frames on the receiving side", explanation: "Incorrect. There are no giants or input errors shown."}
+      - {id: C, text: "The interface was err-disabled by a protection feature and must be bounced", explanation: "Incorrect. The port is up/up (connected)."}
+      - {id: D, text: "An open pair in the cable", explanation: "Incorrect. An open pair typically causes 100 Mbps negotiation but not late collisions."}
+    answer: [A]
+    explanation: "Late collisions should never occur; together with half duplex they indicate the other end is running full duplex. Set both ends to auto, or both to the same fixed values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      A 1 Gbps desktop now links at 100 Mbps after an office move. The engineer runs the following. What is the cause?
+      ```
+      SW2# show cable-diagnostics tdr interface GigabitEthernet1/0/20
+      Interface Speed Local pair Pair length        Remote pair Pair status
+      --------- ----- ---------- ------------------ ----------- -----------
+      Gi1/0/20  100M  Pair A     33   +/- 5  meters Pair A      Normal
+                      Pair B     33   +/- 5  meters Pair B      Normal
+                      Pair C     33   +/- 5  meters Pair C      Normal
+                      Pair D     12   +/- 5  meters Pair D      Open
+      ```
+    choices:
+      - {id: A, text: "Auto-MDIX is disabled so the port selected 100 Mbps", explanation: "Incorrect. Auto-MDIX corrects crossover; it does not change speed."}
+      - {id: B, text: "A duplex mismatch forced the switch down to 100 Mbps", explanation: "Incorrect. Duplex mismatch does not reduce speed, and TDR shows a physical fault."}
+      - {id: C, text: "Pair D is open about 12 m away, and 1000BASE-T needs all four pairs", explanation: "Correct. With one pair open, the link can only use the two-pair 100 Mbps mode."}
+      - {id: D, text: "The cable run is longer than the 100 m copper channel limit, which forces the link to a lower speed", explanation: "Incorrect. The pairs measure about 33 m, well within the limit."}
+    answer: [C]
+    explanation: "10/100 Mbps uses pins 1, 2, 3 and 6 (two pairs), while 1000BASE-T uses all four pairs in both directions. Reterminate or replace the cable at the fault distance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      A fiber uplink between two buildings is up but CRC errors keep increasing. Based on the output, what is the best next step?
+      ```
+      DSW1# show interfaces transceiver detail | begin Optical Receive
+                                      High Alarm  High Warn  Low Warn   Low Alarm
+                 Optical Receive Power  Threshold   Threshold  Threshold  Threshold
+      Port       (dBm)                  (dBm)       (dBm)      (dBm)      (dBm)
+      ---------  -----------------      ----------  ---------  ---------  ---------
+      Te1/1/2     -15.2          -        2.5        0.5       -14.1      -18.1
+      ```
+    choices:
+      - {id: A, text: "Add an optical attenuator because the received light is strong enough to saturate the receiver", explanation: "Incorrect. Saturation occurs when Rx is above the high thresholds; here it is below the low warning."}
+      - {id: B, text: "Hard-code speed and duplex on both ends", explanation: "Incorrect. Optical loss is a physical-layer problem; speed/duplex settings do not fix it."}
+      - {id: C, text: "Swap the Tx and Rx strands because they are crossed", explanation: "Incorrect. Crossed strands give no light and a down/down link, but this link is up."}
+      - {id: D, text: "Clean the connectors and check patch panels and bends for excess loss", explanation: "Correct. Rx power is below the low warning threshold, indicating excess loss on the path."}
+    answer: [D]
+    explanation: "The single minus sign marks a low warning (below -14.1 dBm but above the -18.1 dBm alarm). Compare readings against the thresholds the module reports, then fix dirty connectors, tight bends or excessive splices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      A newly installed fiber link stays down. The output is from one end; the other end shows almost identical values. What should be checked first?
+      ```
+      SW5# show interfaces transceiver
+                                           Optical   Optical
+                 Temperature  Voltage  Current   Tx Power  Rx Power
+      Port       (Celsius)    (Volts)  (mA)      (dBm)     (dBm)
+      ---------  -----------  -------  --------  --------  --------
+      Gi1/1/1      31.0       3.30     7.1       -5.4      -40.0 --
+      ```
+    choices:
+      - {id: A, text: "Whether the switch needs a software upgrade", explanation: "Incorrect. Normal Tx with no received light points at cabling, not software."}
+      - {id: B, text: "Whether the manually configured speed and duplex settings match on both ends of the fiber link", explanation: "Incorrect. Fiber optics run at a fixed speed for the module and duplex is not the issue here."}
+      - {id: C, text: "Whether the port has the shutdown command applied", explanation: "Incorrect. The transmitter is active at -5.4 dBm, so the port is not shut down."}
+      - {id: D, text: "Whether the Tx and Rx strands are crossed so each Tx reaches the far Rx", explanation: "Correct. Both ends transmit normally but receive almost nothing, typical of Tx connected to Tx."}
+    answer: [D]
+    explanation: "Normal Tx power on both ends with Rx at the floor on both ends usually means reversed strands. After that, verify both modules are the same type and match the fiber type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0011
+    difficulty: medium
+    type: single
+    question: "An engineer connects a 10GBASE-LR SFP+ on one end and a 10GBASE-SR SFP+ on the other end of the same fiber run. What is the expected result?"
+    choices:
+      - {id: A, text: "The link comes up only after Auto-MDIX is enabled", explanation: "Incorrect. Auto-MDIX applies to copper pin pairs, not fiber modules."}
+      - {id: B, text: "The link works at 10 Gbps because both modules are 10 Gbps", explanation: "Incorrect. Matching speed is not enough; wavelength and fiber type must also match."}
+      - {id: C, text: "The link stays down or shows very weak/erratic light", explanation: "Correct. SR (850 nm, multimode) and LR (1310 nm, single-mode) do not interoperate."}
+      - {id: D, text: "The link negotiates down to 1 Gbps", explanation: "Incorrect. Optics do not negotiate down because of a module type mismatch."}
+    answer: [C]
+    explanation: "Both ends must use the same optic type (SR with SR, LR with LR) and fiber suitable for that optic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0012
+    difficulty: easy
+    type: single
+    question: "Which counter on a Cisco interface counts frames shorter than 64 bytes?"
+    choices:
+      - {id: A, text: "giants", explanation: "Incorrect. Giants exceed the maximum size (1518 bytes for an untagged frame)."}
+      - {id: B, text: "runts", explanation: "Correct. Runts are frames below the 64-byte minimum."}
+      - {id: C, text: "output drops", explanation: "Incorrect. Output drops are frames discarded due to queue congestion."}
+      - {id: D, text: "throttles", explanation: "Incorrect. Throttles count times the receiver was disabled due to buffer or CPU overload."}
+    answer: [B]
+    explanation: "Runts are under 64 bytes and often appear on the full-duplex side of a duplex mismatch; giants exceed 1518 bytes for untagged frames."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0013
+    difficulty: easy
+    type: true-false
+    question: "True or false: Late collisions are normal on a half-duplex Ethernet interface."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Ordinary collisions are expected in half duplex, but late collisions are never normal."}
+      - {id: B, text: "False", explanation: "Correct. Late collisions (after the first 64 bytes) indicate a duplex mismatch or excessive cable length."}
+    answer: [B]
+    explanation: "Only regular collisions are normal in half duplex. Late collisions always indicate a fault."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0014
+    difficulty: easy
+    type: true-false
+    question: "True or false: With Auto-MDIX enabled on a modern switch port, either a straight-through or a crossover cable can be used to connect another switch."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Auto-MDIX detects the wiring and swaps transmit/receive pairs as needed."}
+      - {id: B, text: "False", explanation: "Incorrect. That is the purpose of Auto-MDIX; it is false only when the feature is disabled or unsupported."}
+    answer: [A]
+    explanation: "Without Auto-MDIX, like devices (switch-switch, PC-PC, router-router) traditionally need a crossover cable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: A copper cable that exceeds 100 meters always results in an interface that is down/down."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The link often still comes up."}
+      - {id: B, text: "False", explanation: "Correct. An overlong cable frequently works with rising CRC errors or a lower negotiated speed."}
+    answer: [B]
+    explanation: "A working link does not prove a healthy cable; check CRC counters and negotiated speed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two conditions commonly cause CRC errors to increase on a copper interface whose duplex settings match? (Choose two.)"
+    choices:
+      - {id: A, text: "Electromagnetic interference near the cable run", explanation: "Correct. Noise corrupts frames in transit."}
+      - {id: B, text: "A missing VLAN on the trunk", explanation: "Incorrect. VLAN pruning drops traffic but does not create CRC errors."}
+      - {id: C, text: "A damaged or poorly terminated cable", explanation: "Correct. Bad terminations and damaged pairs corrupt frames."}
+      - {id: D, text: "An incorrect default gateway on the host", explanation: "Incorrect. Gateway errors are a Layer 3 issue."}
+      - {id: E, text: "Port security in restrict mode", explanation: "Incorrect. Port security drops frames without creating CRC errors."}
+    answer: [A, C]
+    explanation: "With duplex ruled out, CRC errors point to the physical layer - cabling, connectors, length or interference."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about single-mode fiber compared with multimode fiber are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It typically uses 1310 nm or 1550 nm lasers and reaches tens of kilometers", explanation: "Correct. Single-mode optics such as LR and ER cover long distances."}
+      - {id: B, text: "It is limited to about 300 m at 10 Gbps", explanation: "Incorrect. That is 10GBASE-SR over OM3 multimode."}
+      - {id: C, text: "It has a narrower core of about 9 microns", explanation: "Correct. Single-mode core is about 9 microns versus 50 or 62.5 for multimode."}
+      - {id: D, text: "It normally uses 850 nm LED or VCSEL sources", explanation: "Incorrect. 850 nm sources are used with multimode fiber."}
+      - {id: E, text: "It is susceptible to electromagnetic interference", explanation: "Incorrect. No optical fiber is affected by EMI."}
+    answer: [A, C]
+    explanation: "Multimode serves short in-building runs; single-mode is used for long campus and metro distances."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0018
+    difficulty: hard
+    type: multiple
+    question: "An interface is down/down. Which three causes are possible? (Choose three.)"
+    choices:
+      - {id: A, text: "The far-end interface is shut down", explanation: "Correct. The local side sees no signal from the shut far end."}
+      - {id: B, text: "The local interface has the shutdown command", explanation: "Incorrect. That shows administratively down, not down/down."}
+      - {id: C, text: "Fiber strands are reversed (Tx to Tx)", explanation: "Correct. No light reaches either receiver."}
+      - {id: D, text: "A duplex mismatch", explanation: "Incorrect. A duplex mismatch leaves the link up/up but slow."}
+      - {id: E, text: "The cable is disconnected or broken", explanation: "Correct. No signal means no link."}
+    answer: [A, C, E]
+    explanation: "Administratively down means a local shutdown; down/down (notconnect) means no signal at Layer 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0019
+    difficulty: hard
+    type: single
+    question: "A 10GBASE-SR link over OM4 fiber between two buildings 900 m apart flaps and logs high CRC counts. What is the best fix?"
+    choices:
+      - {id: A, text: "Clean the SR connectors and keep the existing optics in place", explanation: "Incorrect. Cleaning cannot extend reach beyond the optic's specification."}
+      - {id: B, text: "Replace the fiber with Cat6a, which supports 10GBASE-T", explanation: "Incorrect. Copper is limited to 100 m."}
+      - {id: C, text: "Configure duplex full on both interfaces", explanation: "Incorrect. Duplex is not the problem on a 10 Gbps optical link."}
+      - {id: D, text: "Replace the SR optics with 10GBASE-LR optics on single-mode fiber", explanation: "Correct. 900 m exceeds the roughly 400 m reach of 10GBASE-SR on OM4."}
+    answer: [D]
+    explanation: "10GBASE-SR reaches about 300 m on OM3 and 400 m on OM4; 10GBASE-LR reaches 10 km on single-mode fiber."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0020
+    difficulty: hard
+    type: single
+    question: "A short single-mode patch connects two long-reach optics in the same rack, and the receiver shows power above its high warning threshold with input errors. What should be done?"
+    choices:
+      - {id: A, text: "Replace the cable with multimode fiber", explanation: "Incorrect. Long-reach optics need single-mode fiber."}
+      - {id: B, text: "Enable Auto-MDIX on the interfaces", explanation: "Incorrect. Auto-MDIX only applies to copper."}
+      - {id: C, text: "Disable DOM monitoring", explanation: "Incorrect. Hiding the reading does not fix the saturation."}
+      - {id: D, text: "Insert an optical attenuator", explanation: "Correct. Excessive received power can saturate the receiver; an attenuator reduces it."}
+    answer: [D]
+    explanation: "Rx power marked + or ++ (above high warning or alarm) can saturate the receiver; reduce it with an attenuator or use optics suited to the distance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.1-q0021
+    difficulty: medium
+    type: single
+    question: "Which cable is used to connect a PC serial/USB adapter to the RJ-45 console port of a Cisco switch?"
+    choices:
+      - {id: A, text: "A straight-through cable", explanation: "Incorrect. Straight-through cables carry Ethernet data."}
+      - {id: B, text: "A rollover (console) cable", explanation: "Correct. The rollover cable reverses pins 1-8 and is used only for management."}
+      - {id: C, text: "A shielded Cat6a cable terminated with T568B on both ends", explanation: "Incorrect. Category describes performance, not console pinout."}
+      - {id: D, text: "A crossover cable", explanation: "Incorrect. Crossover cables connect like Ethernet devices."}
+    answer: [B]
+    explanation: "A rollover cable is for console management, not for data transfer between devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

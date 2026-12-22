@@ -1,0 +1,318 @@
+certification: ccna-200-301-v2.0
+topic: "1.3"
+questions:
+  - id: ccna-200-301-v2.0-1.3-q0001
+    difficulty: easy
+    type: single
+    question: "Which address range is a private range defined by RFC 1918?"
+    choices:
+      - {id: A, text: "169.254.0.0/16", explanation: "Incorrect. This is the IPv4 link-local (APIPA) range."}
+      - {id: B, text: "100.64.0.0/10", explanation: "Incorrect. This is shared address space for carrier-grade NAT (RFC 6598), not RFC 1918."}
+      - {id: C, text: "198.51.100.0/24", explanation: "Incorrect. This is a documentation range (RFC 5737)."}
+      - {id: D, text: "172.16.0.0/12", explanation: "Correct. It covers 172.16.0.0 through 172.31.255.255."}
+    answer: [D]
+    explanation: "The RFC 1918 ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16; they require NAT to reach the Internet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0002
+    difficulty: medium
+    type: true-false
+    question: "True or false: The network 172.31.200.0/24 is a private RFC 1918 network."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. 172.16.0.0/12 spans 172.16.0.0 to 172.31.255.255."}
+      - {id: B, text: "False", explanation: "Incorrect. The private block is not limited to 172.16.x.x; it extends through 172.31.255.255."}
+    answer: [A]
+    explanation: "A /12 mask covers sixteen /16 networks, 172.16 through 172.31."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0003
+    difficulty: easy
+    type: single
+    question: "A Windows client shows the address 169.254.23.7 with mask 255.255.0.0 and no default gateway. What does this indicate?"
+    choices:
+      - {id: A, text: "NAT on the edge router is translating the client's private address to a public one", explanation: "Incorrect. NAT does not assign client addresses."}
+      - {id: B, text: "The client received a private RFC 1918 address", explanation: "Incorrect. 169.254.0.0/16 is link-local, not RFC 1918."}
+      - {id: C, text: "The client has a duplicate static address", explanation: "Incorrect. A duplicate address would show a conflict, not a link-local address."}
+      - {id: D, text: "The client failed to obtain an address from a DHCP server", explanation: "Correct. APIPA/link-local addressing is used when DHCP fails."}
+    answer: [D]
+    explanation: "A 169.254.0.0/16 address (RFC 3927) without a gateway points to a DHCP reachability problem - wrong VLAN, missing relay or exhausted pool."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3927"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0004
+    difficulty: easy
+    type: calculation
+    question: "What is the broadcast address of the subnet that contains host 172.16.45.130/26?"
+    choices:
+      - {id: A, text: "172.16.45.255", explanation: "Incorrect. That would be the broadcast for a /24."}
+      - {id: B, text: "172.16.45.191", explanation: "Correct. The /26 block size is 64, so the subnet is .128 and the broadcast is .191."}
+      - {id: C, text: "172.16.45.192", explanation: "Incorrect. That is the start of the next subnet."}
+      - {id: D, text: "172.16.45.127", explanation: "Incorrect. That is the broadcast of the previous block (.64/26)."}
+    answer: [B]
+    explanation: "256 - 192 = 64, so blocks start at 0, 64, 128, 192. .130 falls in .128-.191; valid hosts are .129-.190."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0005
+    difficulty: easy
+    type: calculation
+    question: "How many /27 subnets can be created from 192.168.10.0/24, and how many usable hosts does each have?"
+    choices:
+      - {id: A, text: "8 subnets with 32 hosts each", explanation: "Incorrect. Network and broadcast addresses are not usable."}
+      - {id: B, text: "4 subnets with 62 hosts each", explanation: "Incorrect. That describes /26."}
+      - {id: C, text: "16 subnets with 14 hosts each", explanation: "Incorrect. That describes /28."}
+      - {id: D, text: "8 subnets with 30 hosts each", explanation: "Correct. 3 borrowed bits give 2^3 = 8 subnets; 5 host bits give 2^5 - 2 = 30 hosts."}
+    answer: [D]
+    explanation: "Subnets = 2^s for s borrowed bits; usable hosts = 2^h - 2 for h host bits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0006
+    difficulty: medium
+    type: single
+    question: "An engineer assigns 192.168.50.15/28 to a printer. Why is this a problem?"
+    choices:
+      - {id: A, text: "It is outside the 192.168.0.0/16 private range", explanation: "Incorrect. It is inside that range."}
+      - {id: B, text: "It is the network address of 192.168.50.16/28", explanation: "Incorrect. .16 is the network address of the next block; .15 belongs to the .0/28 block."}
+      - {id: C, text: "A /28 mask cannot be used with RFC 1918 addresses", explanation: "Incorrect. Any mask can be used with private addresses."}
+      - {id: D, text: "It is the broadcast address of 192.168.50.0/28", explanation: "Correct. With a block size of 16, .15 is the broadcast; valid hosts are .1-.14."}
+    answer: [D]
+    explanation: "Calculate block boundaries before assigning addresses so that network and broadcast addresses are never given to hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      PC1 cannot reach any remote network but can ping hosts on its own segment. What is wrong?
+      ```
+      C:\> ipconfig
+         IPv4 Address. . . . . . . . . . . : 10.20.30.200
+         Subnet Mask . . . . . . . . . . . : 255.255.255.128
+         Default Gateway . . . . . . . . . : 10.20.30.1
+      ```
+    choices:
+      - {id: A, text: "The gateway 10.20.30.1 is outside the host's subnet 10.20.30.128/25", explanation: "Correct. Valid addresses are .129-.254, so the gateway must be inside that range."}
+      - {id: B, text: "The subnet mask should be 255.255.255.0", explanation: "Incorrect. Changing the host mask would not fix a gateway outside its real subnet and could break local decisions."}
+      - {id: C, text: "The host address is the broadcast address of its subnet", explanation: "Incorrect. The broadcast for .128/25 is .255, not .200."}
+      - {id: D, text: "The address is public and needs NAT", explanation: "Incorrect. 10.0.0.0/8 is private, and NAT would not stop local-segment pings."}
+    answer: [A]
+    explanation: "The default gateway must be in the same subnet as the host. Here the correct router interface address lies in 10.20.30.128/25."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 Gi0/0 is 172.16.45.129/26 and Gi0/1 is 172.16.45.65/26. PC3 is configured as shown and can reach 172.16.45.100 only while proxy ARP is enabled on R1. What is the misconfiguration?
+      ```
+      PC3: IP 172.16.45.140  Mask 255.255.255.0  Gateway 172.16.45.129
+      ```
+    choices:
+      - {id: A, text: "PC3's mask should be /26; with /24 it treats 172.16.45.100 as local and ARPs for it directly", explanation: "Correct. The wrong mask breaks the local-versus-remote decision; proxy ARP on R1 hides the error."}
+      - {id: B, text: "The gateway address is outside PC3's subnet", explanation: "Incorrect. .129 is inside the real .128/26 subnet."}
+      - {id: C, text: "R1 has overlapping networks on Gi0/0 and Gi0/1", explanation: "Incorrect. .64/26 and .128/26 do not overlap."}
+      - {id: D, text: "PC3 is using the broadcast address of its subnet", explanation: "Incorrect. .140 is a valid host in .128/26."}
+    answer: [A]
+    explanation: "The host ANDs its mask with the destination. With /24, .100 looks local, so PC3 ARPs directly; only R1's proxy ARP reply makes it work by accident."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      An engineer configures a router as shown. What is the result?
+      ```
+      R1# show ip interface brief | exclude unassigned
+      Interface              IP-Address      OK? Method Status    Protocol
+      GigabitEthernet0/0     192.168.20.1    YES manual up        up
+      R1(config)# interface GigabitEthernet0/2
+      R1(config-if)# ip address 192.168.20.130 255.255.255.0
+      ```
+    choices:
+      - {id: A, text: "IOS replaces the Gi0/0 address with the new one", explanation: "Incorrect. IOS never moves addresses between interfaces automatically."}
+      - {id: B, text: "The command is accepted and both interfaces share the subnet", explanation: "Incorrect. IOS does not allow overlapping subnets on two interfaces of the same router."}
+      - {id: C, text: "The command is rejected with a message that 192.168.20.0 overlaps with GigabitEthernet0/0", explanation: "Correct. Gi0/0 is already in 192.168.20.0/24."}
+      - {id: D, text: "The command is accepted but Gi0/2 stays administratively down", explanation: "Incorrect. The address is rejected, so the shutdown state is not the issue."}
+    answer: [C]
+    explanation: "Assume Gi0/0 uses /24 (as in its connected route). IOS refuses an address whose subnet overlaps another interface on the same router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: A router accepts 'ip address 10.1.1.0 255.255.255.254' on a point-to-point link."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A /31 on a point-to-point link has two usable addresses with no network or broadcast address (RFC 3021)."}
+      - {id: B, text: "False", explanation: "Incorrect. /31 is valid on point-to-point links, so .0 and .1 can both be used."}
+    answer: [A]
+    explanation: "/31 saves addresses on point-to-point links; /32 is used for a single host such as a loopback."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3021"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0011
+    difficulty: easy
+    type: single
+    question: "Which mask is normally used for a loopback interface address that identifies a single router?"
+    choices:
+      - {id: A, text: "/31", explanation: "Incorrect. /31 is for point-to-point links."}
+      - {id: B, text: "/24", explanation: "Incorrect. A /24 would waste addresses for one loopback."}
+      - {id: C, text: "/30", explanation: "Incorrect. /30 gives two usable host addresses, used historically on point-to-point links."}
+      - {id: D, text: "/32", explanation: "Correct. A /32 is a host address representing a single interface."}
+    answer: [D]
+    explanation: "Loopbacks commonly use /32 because only one address is needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0012
+    difficulty: medium
+    type: single
+    question: "What does a host do before sending a packet to 192.168.1.70 when its own address is 192.168.1.20/26?"
+    choices:
+      - {id: A, text: "It drops the packet because no route exists", explanation: "Incorrect. Hosts use the default gateway for remote destinations."}
+      - {id: B, text: "It sends the frame to its default gateway because the destination is remote", explanation: "Correct. ANDing both addresses with /26 gives different networks."}
+      - {id: C, text: "It sends an ARP request for 192.168.1.70 because the destination is local", explanation: "Incorrect. With /26, .20 is in .0-.63 and .70 is in .64-.127, so the destination is remote."}
+      - {id: D, text: "It broadcasts the packet to 192.168.1.255 so that every host on the segment receives it and the owner answers", explanation: "Incorrect. Hosts do not broadcast unicast packets."}
+    answer: [B]
+    explanation: "The host compares network portions using its own mask; different networks mean it must ARP for the gateway and forward to it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0013
+    difficulty: medium
+    type: single
+    question: "On a Layer 2 Cisco switch, which pair of commands lets the switch be managed from another subnet?"
+    choices:
+      - {id: A, text: "An IP address on an SVI and 'ip default-gateway'", explanation: "Correct. A Layer 2 switch needs a management IP on an SVI and a default gateway to answer remote hosts."}
+      - {id: B, text: "'ip address dhcp' on every access port", explanation: "Incorrect. Access ports do not carry management addresses."}
+      - {id: C, text: "An IP address on a physical access port and 'ip route 0.0.0.0 0.0.0.0'", explanation: "Incorrect. Layer 2 access ports cannot hold an IP address."}
+      - {id: D, text: "'ip routing' and an IP address on VLAN 1 only", explanation: "Incorrect. 'ip routing' turns the switch into a Layer 3 router, which is not what a pure Layer 2 switch uses."}
+    answer: [A]
+    explanation: "Without ip default-gateway, the switch can only answer hosts in the management VLAN's own subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0014
+    difficulty: easy
+    type: single
+    question: "Which IOS interface command makes a router interface obtain its address from a DHCP server?"
+    choices:
+      - {id: A, text: "ip address auto", explanation: "Incorrect. This is not a valid IOS command."}
+      - {id: B, text: "ip dhcp client enable", explanation: "Incorrect. This is not the IOS command for a DHCP client interface."}
+      - {id: C, text: "ip address dhcp", explanation: "Correct. It makes the interface a DHCP client."}
+      - {id: D, text: "ip helper-address dhcp", explanation: "Incorrect. ip helper-address configures a relay toward a server."}
+    answer: [C]
+    explanation: "Static, DHCP and link-local are the three main assignment methods covered by this objective."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two addresses are valid host addresses in 10.10.8.0/22? (Choose two.)"
+    choices:
+      - {id: A, text: "10.10.11.255", explanation: "Incorrect. That is the broadcast address."}
+      - {id: B, text: "10.10.11.254", explanation: "Correct. It is the last usable address before the broadcast 10.10.11.255."}
+      - {id: C, text: "10.10.9.255", explanation: "Correct. The /22 spans 10.10.8.0-10.10.11.255, so .9.255 is an ordinary host address."}
+      - {id: D, text: "10.10.8.0", explanation: "Incorrect. That is the network address."}
+      - {id: E, text: "10.10.12.1", explanation: "Incorrect. That belongs to the next /22 block."}
+    answer: [B, C]
+    explanation: "The /22 block size in the third octet is 4 (8, 12, 16...). Addresses ending in .255 or .0 can be valid hosts when the subnet crosses octet boundaries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two problems can a duplicate IPv4 address cause or be indicated by? (Choose two.)"
+    choices:
+      - {id: A, text: "The router rejects the address as overlapping", explanation: "Incorrect. The overlap check applies to interfaces on the same router."}
+      - {id: B, text: "The host receives a 169.254.0.0/16 address immediately", explanation: "Incorrect. That indicates DHCP failure, not a duplicate."}
+      - {id: C, text: "The interface goes err-disabled", explanation: "Incorrect. Duplicate IPs do not err-disable ports."}
+      - {id: D, text: "A static address was not excluded from the DHCP pool and later leased to another host", explanation: "Correct. This is a common source of duplicates."}
+      - {id: E, text: "The IOS log shows %IP-4-DUPADDR for the interface address", explanation: "Correct. IOS reports another device using its address."}
+    answer: [D, E]
+    explanation: "Use show ip arp and show mac address-table address to locate which device owns the conflicting MAC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0017
+    difficulty: hard
+    type: calculation
+    question: "A branch needs subnets of at least 50 hosts each, carved from 192.168.40.0/24. Which mask provides the most subnets while meeting the requirement?"
+    choices:
+      - {id: A, text: "255.255.255.224", explanation: "Incorrect. /27 gives only 30 usable hosts."}
+      - {id: B, text: "255.255.255.240", explanation: "Incorrect. /28 gives only 14 usable hosts."}
+      - {id: C, text: "255.255.255.128", explanation: "Incorrect. /25 meets the host requirement but produces only 2 subnets."}
+      - {id: D, text: "255.255.255.192", explanation: "Correct. /26 gives 62 usable hosts and 4 subnets."}
+    answer: [D]
+    explanation: "50 hosts need 6 host bits (2^6 - 2 = 62), leaving 2 subnet bits in the last octet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users on 192.168.30.0/24 can reach internal servers but no Internet sites. Interface addressing is correct on all hosts and the edge router. Which command output is most useful next on the edge router?
+      ```
+      Edge# show ip interface brief | exclude unassigned
+      Interface            IP-Address      OK? Method Status   Protocol
+      GigabitEthernet0/0   192.168.30.1    YES manual up       up
+      GigabitEthernet0/1   203.0.113.2     YES manual up       up
+      ```
+    choices:
+      - {id: A, text: "show cdp neighbors", explanation: "Incorrect. CDP does not reveal whether private sources are translated."}
+      - {id: B, text: "show ip nat translations", explanation: "Correct. Private sources must be translated to reach the Internet; missing NAT is a classic cause."}
+      - {id: C, text: "show spanning-tree", explanation: "Incorrect. Local Layer 2 connectivity already works."}
+      - {id: D, text: "show vlan brief", explanation: "Incorrect. VLAN membership is not the issue when internal servers are reachable."}
+    answer: [B]
+    explanation: "RFC 1918 addresses are not routed on the Internet; without NAT, packets leave but replies never return."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0019
+    difficulty: hard
+    type: single
+    question: "A user's laptop shows 169.254.88.4 while colleagues on the same access switch obtain DHCP addresses normally. What is the most likely area to investigate?"
+    choices:
+      - {id: A, text: "The DHCP server pool scope on the central server", explanation: "Incorrect. Colleagues using the same server receive addresses, so the pool is probably fine."}
+      - {id: B, text: "The NAT configuration on the Internet edge", explanation: "Incorrect. NAT does not affect DHCP address assignment."}
+      - {id: C, text: "The user's access port, such as a wrong VLAN, a port security shutdown or cabling", explanation: "Correct. The fault is local to that client path."}
+      - {id: D, text: "The ip helper-address relay agent on the distribution switch SVI for that VLAN", explanation: "Incorrect. Colleagues behind the same relay work."}
+    answer: [C]
+    explanation: "Isolate by comparison - if neighbors work, focus on what is unique to the failing client."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0020
+    difficulty: medium
+    type: single
+    question: "Which address can be used by a host in 192.168.7.64/27?"
+    choices:
+      - {id: A, text: "192.168.7.95", explanation: "Incorrect. That is the broadcast address."}
+      - {id: B, text: "192.168.7.94", explanation: "Correct. Usable addresses are .65 through .94."}
+      - {id: C, text: "192.168.7.96", explanation: "Incorrect. That is the network address of the next /27."}
+      - {id: D, text: "192.168.7.64", explanation: "Incorrect. That is the network address."}
+    answer: [B]
+    explanation: "The /27 block size is 32 (64, 96, 128...), so .64/27 runs from .64 to .95."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.3-q0021
+    difficulty: easy
+    type: true-false
+    question: "True or false: Addresses in 100.64.0.0/10 are part of the RFC 1918 private ranges."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. 100.64.0.0/10 is shared address space for carrier-grade NAT (RFC 6598)."}
+      - {id: B, text: "False", explanation: "Correct. RFC 1918 defines only 10/8, 172.16/12 and 192.168/16."}
+    answer: [B]
+    explanation: "Do not confuse CGNAT shared space or documentation ranges with RFC 1918 private ranges."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1918", "https://www.rfc-editor.org/rfc/rfc6598"]
+    source: original

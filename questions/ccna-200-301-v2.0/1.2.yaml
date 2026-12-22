@@ -1,0 +1,318 @@
+certification: ccna-200-301-v2.0
+topic: "1.2"
+questions:
+  - id: ccna-200-301-v2.0-1.2-q0001
+    difficulty: easy
+    type: single
+    question: "What is the primary role of a hypervisor?"
+    choices:
+      - {id: A, text: "To package an application with its libraries so that it runs on a shared host kernel", explanation: "Incorrect. That describes a container image and container engine."}
+      - {id: B, text: "To route traffic between VLANs on a physical Layer 3 switch", explanation: "Incorrect. Inter-VLAN routing is a network function, not the hypervisor's role."}
+      - {id: C, text: "To orchestrate containers across a cluster of hosts, scale them with load and restart them automatically when they fail", explanation: "Incorrect. That is the job of an orchestrator such as Kubernetes."}
+      - {id: D, text: "To divide physical CPU, memory, storage and network resources among isolated virtual machines", explanation: "Correct. The hypervisor allocates hardware resources, isolates VMs and schedules their access to the hardware."}
+    answer: [D]
+    explanation: "A hypervisor abstracts the physical server so several operating systems can run side by side, each in its own virtual machine."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0002
+    difficulty: easy
+    type: single
+    question: "Which hypervisor is a Type 2 (hosted) hypervisor?"
+    choices:
+      - {id: A, text: "Microsoft Hyper-V", explanation: "Incorrect. Hyper-V is a Type 1 hypervisor."}
+      - {id: B, text: "Linux KVM", explanation: "Incorrect. KVM turns the Linux kernel into a Type 1 hypervisor."}
+      - {id: C, text: "Oracle VirtualBox", explanation: "Correct. VirtualBox runs as an application on top of a host operating system."}
+      - {id: D, text: "VMware ESXi", explanation: "Incorrect. ESXi is installed directly on the hardware (Type 1)."}
+    answer: [C]
+    explanation: "Type 1 (bare-metal) examples include ESXi, Hyper-V and KVM; Type 2 (hosted) examples include VirtualBox and VMware Workstation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0003
+    difficulty: easy
+    type: single
+    question: "Which statement correctly describes a container compared with a virtual machine?"
+    choices:
+      - {id: A, text: "It includes its own full guest operating system and kernel", explanation: "Incorrect. That describes a virtual machine."}
+      - {id: B, text: "It always provides stronger isolation than a virtual machine because each container has a separate hardware partition", explanation: "Incorrect. Sharing the kernel makes container isolation weaker than VM isolation."}
+      - {id: C, text: "It shares the host kernel and isolates only the application processes", explanation: "Correct. Containers use namespaces and cgroups on a shared kernel."}
+      - {id: D, text: "It must always run directly on bare-metal hardware without any VM", explanation: "Incorrect. Containers commonly run inside virtual machines in the cloud."}
+    answer: [C]
+    explanation: "Containers are lighter (megabytes) and start in seconds because they do not boot their own kernel; the trade-off is weaker isolation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0004
+    difficulty: easy
+    type: true-false
+    question: "True or false: Each virtual machine has its own virtual NIC with its own MAC address."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The hypervisor generates a MAC address for every vNIC."}
+      - {id: B, text: "False", explanation: "Incorrect. VMs appear on the network with their own MAC addresses behind the host's physical port."}
+    answer: [A]
+    explanation: "This is why a single physical switch port facing a hypervisor host learns many MAC addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0005
+    difficulty: medium
+    type: true-false
+    question: "True or false: A Linux host running Docker can run a container image built for a Windows kernel directly."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Containers use the host kernel, so a Windows-kernel container cannot run on a Linux kernel directly."}
+      - {id: B, text: "False", explanation: "Correct. A Windows guest needs a virtual machine with its own kernel."}
+    answer: [B]
+    explanation: "A KVM host can run a Windows VM because the VM carries its own kernel; a container cannot."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0006
+    difficulty: medium
+    type: single
+    question: "A company wants to run twenty Windows and Linux servers on three physical servers in its data center with the best performance and stability. What should it use?"
+    choices:
+      - {id: A, text: "A separate physical server for every workload", explanation: "Incorrect. That gives up the consolidation benefit the company wants."}
+      - {id: B, text: "Containers on one shared Linux kernel", explanation: "Incorrect. Windows workloads cannot share a Linux kernel."}
+      - {id: C, text: "A Type 1 hypervisor such as ESXi, Hyper-V or KVM", explanation: "Correct. Bare-metal hypervisors are efficient and stable and can host mixed guest operating systems."}
+      - {id: D, text: "A Type 2 hypervisor installed on a desktop operating system", explanation: "Incorrect. Type 2 adds a host OS layer and suits labs and developer machines."}
+    answer: [C]
+    explanation: "Mixed guest operating systems require VMs, and data centers use Type 1 hypervisors for efficiency."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0007
+    difficulty: medium
+    type: single
+    question: "A development team deploys a microservice dozens of times per day and wants extra copies to start automatically when load rises. Which approach fits best?"
+    choices:
+      - {id: A, text: "A Type 2 hypervisor on each developer laptop", explanation: "Incorrect. That serves local testing, not production scaling."}
+      - {id: B, text: "Dedicated physical servers added during peak hours", explanation: "Incorrect. Physical provisioning takes far too long for this scaling pattern."}
+      - {id: C, text: "Containers managed by an orchestrator such as Kubernetes", explanation: "Correct. Small images start in seconds and orchestration scales and restarts them."}
+      - {id: D, text: "New full virtual machines cloned for every release", explanation: "Incorrect. VMs are larger and slower to boot, which suits this pattern poorly."}
+    answer: [C]
+    explanation: "Container engines such as Docker or containerd run the containers; orchestrators distribute, restart and scale them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0008
+    difficulty: medium
+    type: single
+    question: "What connects the vNICs of virtual machines to the physical network inside a hypervisor host?"
+    choices:
+      - {id: A, text: "A virtual switch (vSwitch) with uplinks to the host's physical NICs", explanation: "Correct. The vSwitch learns MAC addresses, supports VLANs and uses physical NICs as uplinks."}
+      - {id: B, text: "A router-on-a-stick subinterface configured inside each guest operating system for its own VLAN tag", explanation: "Incorrect. Guests do not need router subinterfaces to reach the network."}
+      - {id: C, text: "A container bridge that performs NAT for every VM", explanation: "Incorrect. docker0-style bridging with NAT is container networking, not standard VM switching."}
+      - {id: D, text: "A dedicated physical switch port for every VM", explanation: "Incorrect. Many VMs share the host's physical uplinks."}
+    answer: [A]
+    explanation: "Port groups on the vSwitch usually map to VLAN IDs, and the physical switch port facing the host is typically an 802.1Q trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0009
+    difficulty: medium
+    type: single
+    question: "A hypervisor host has VMs in VLANs 10 and 20 using port groups on its vSwitch. How should the physical switch port facing the host normally be configured?"
+    choices:
+      - {id: A, text: "As an access port in VLAN 10", explanation: "Incorrect. Only VLAN 10 VMs would work; VLAN 20 VMs would be cut off."}
+      - {id: B, text: "As an 802.1Q trunk allowing VLANs 10 and 20", explanation: "Correct. The trunk carries tagged frames for each port group's VLAN."}
+      - {id: C, text: "As a voice VLAN port with VLAN 20 as the voice VLAN", explanation: "Incorrect. Voice VLAN is designed for IP phones, not for virtual switch port groups."}
+      - {id: D, text: "As a routed port with an IP address", explanation: "Incorrect. The VMs need Layer 2 VLAN access, not a routed link."}
+    answer: [B]
+    explanation: "The vSwitch tags frames per port group, so the physical port must be a trunk permitting those VLANs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      A new VM in VLAN 30 on host HV01 receives no DHCP address, while VMs in VLANs 10 and 20 on the same host work. Based on the output, what is the cause?
+      ```
+      ASW1# show interfaces GigabitEthernet1/0/5 trunk
+      Port        Mode         Encapsulation  Status        Native vlan
+      Gi1/0/5     on           802.1q         trunking      1
+
+      Port        Vlans allowed on trunk
+      Gi1/0/5     10,20
+
+      Port        Vlans allowed and active in management domain
+      Gi1/0/5     10,20
+      ```
+    choices:
+      - {id: A, text: "The port must be changed to access mode in VLAN 30", explanation: "Incorrect. That would break VLANs 10 and 20."}
+      - {id: B, text: "VLAN 30 is not in the allowed list on the host trunk", explanation: "Correct. Only VLANs 10 and 20 are allowed, so VLAN 30 frames are dropped."}
+      - {id: C, text: "The native VLAN must be changed to 30", explanation: "Incorrect. VMs in VLAN 30 send tagged frames; the native VLAN is not the issue."}
+      - {id: D, text: "The vNIC of the new VM has a duplicate MAC address", explanation: "Incorrect. Nothing in the output suggests a MAC conflict, and the other VLANs are fine."}
+    answer: [B]
+    explanation: "Add the VLAN with 'switchport trunk allowed vlan add 30' and confirm the port group on the vSwitch uses VLAN 30."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      After an administrator cloned a virtual machine, both VMs lose connectivity intermittently and the switch logs the following. What is the most likely cause?
+      ```
+      %SW_MATM-4-MACFLAP_NOTIF: Host 5254.00ab.1201 in vlan 10 is flapping
+      between port Gi1/0/5 and port Gi1/0/6
+      ```
+    choices:
+      - {id: A, text: "DHCP snooping has blocked the cloned VM", explanation: "Incorrect. DHCP snooping does not generate MAC flap notifications."}
+      - {id: B, text: "A Spanning Tree topology change on the uplinks", explanation: "Incorrect. A topology change flushes MAC entries, but it does not make one MAC move repeatedly between two host ports."}
+      - {id: C, text: "The clone kept the original VM's MAC address", explanation: "Correct. Two vNICs with the same MAC on different hosts make the address move between ports."}
+      - {id: D, text: "The hypervisor hosts have a duplex mismatch", explanation: "Incorrect. Duplex mismatch causes collisions and errors, not MAC flapping."}
+    answer: [C]
+    explanation: "Generate a new MAC for the clone in the hypervisor settings. MAC flap can also result from a loop between host NICs, so check both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0012
+    difficulty: medium
+    type: single
+    question: "Which MAC address prefix commonly identifies a virtual NIC created by KVM/QEMU?"
+    choices:
+      - {id: A, text: "01:00:5E", explanation: "Incorrect. 01:00:5E is the IPv4 multicast MAC prefix."}
+      - {id: B, text: "FF:FF:FF", explanation: "Incorrect. All ones is the broadcast MAC address."}
+      - {id: C, text: "52:54:00", explanation: "Correct. KVM/QEMU commonly assigns vNIC MAC addresses beginning with 52:54:00."}
+      - {id: D, text: "33:33:00", explanation: "Incorrect. 33:33 is the IPv6 multicast MAC prefix."}
+    answer: [C]
+    explanation: "Seeing a 5254.00xx.xxxx address in the MAC table is a quick hint that the endpoint is a KVM virtual machine."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      A web container is running on a Linux host, but external clients cannot reach it on TCP 80. Based on the output, what is missing?
+      ```
+      $ docker run -d --name web nginx
+      $ docker ps --format '{{.Names}} {{.Ports}}'
+      web 80/tcp
+      $ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' web
+      172.17.0.2
+      ```
+    choices:
+      - {id: A, text: "A trunk port on the physical switch facing the host", explanation: "Incorrect. The switch never sees the container; its traffic leaves with the host address."}
+      - {id: B, text: "A second vNIC added to the container", explanation: "Incorrect. Containers on a bridge do not use hypervisor vNICs."}
+      - {id: C, text: "A port mapping such as -p 8080:80 to publish the service on the host", explanation: "Correct. No host port is published, so outside clients have nothing to connect to."}
+      - {id: D, text: "The container needs a public IP address on the docker0 bridge", explanation: "Incorrect. Containers on the default bridge use private addresses and reach the outside through NAT on the host."}
+    answer: [C]
+    explanation: "Without port publishing the container runs but is unreachable from outside; with -p 8080:80 clients connect to the host on 8080."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0014
+    difficulty: medium
+    type: single
+    question: "On a default Docker bridge network, how does traffic from a container reach a server outside the host?"
+    choices:
+      - {id: A, text: "It is sent through a hypervisor vSwitch port group", explanation: "Incorrect. Containers on a Linux host do not use a hypervisor port group."}
+      - {id: B, text: "It is tagged into an 802.1Q VLAN chosen by the container", explanation: "Incorrect. Default bridge networking does not tag frames toward the physical switch."}
+      - {id: C, text: "It uses the container's private bridge address translated by NAT to the host address", explanation: "Correct. The docker0 bridge uses private addressing and the host performs NAT."}
+      - {id: D, text: "It always receives a public address from the upstream DHCP server", explanation: "Incorrect. Default bridge containers are addressed internally by Docker, not by the upstream DHCP server."}
+    answer: [C]
+    explanation: "This is why the physical switch does not see container MAC addresses in bridge mode. In host mode, the container uses the host's network stack directly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two items are characteristics of virtual machines rather than containers? (Choose two.)"
+    choices:
+      - {id: A, text: "Usually scaled by an orchestrator such as Kubernetes", explanation: "Incorrect. Kubernetes orchestrates containers."}
+      - {id: B, text: "Typically sized in megabytes and started in seconds", explanation: "Incorrect. That describes container images."}
+      - {id: C, text: "Isolated with Linux namespaces and cgroups on a shared kernel", explanation: "Incorrect. That is container isolation."}
+      - {id: D, text: "Each runs its own guest OS kernel", explanation: "Correct. A VM includes a complete guest operating system."}
+      - {id: E, text: "Can run a different OS family than the host, such as Windows on a Linux KVM host", explanation: "Correct. The VM's own kernel makes this possible."}
+    answer: [D, E]
+    explanation: "VMs offer stronger isolation and OS flexibility at the cost of size and boot time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about Type 1 hypervisors are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They install directly on server hardware", explanation: "Correct. Type 1 is bare-metal."}
+      - {id: B, text: "They share a single kernel among all guests", explanation: "Incorrect. Each VM has its own kernel."}
+      - {id: C, text: "VMware Workstation is a common example", explanation: "Incorrect. Workstation is Type 2."}
+      - {id: D, text: "They are the usual choice in production data centers", explanation: "Correct. They are more efficient and stable."}
+      - {id: E, text: "They require a desktop operating system to run first", explanation: "Incorrect. That describes Type 2."}
+    answer: [A, D]
+    explanation: "ESXi, Hyper-V and KVM are Type 1 examples."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0017
+    difficulty: hard
+    type: multiple
+    question: "A VM on a hypervisor host cannot reach its gateway, while other VMs on the same host can. Which three items should be verified? (Choose three.)"
+    choices:
+      - {id: A, text: "The VLAN ID configured on the VM's port group", explanation: "Correct. A wrong VLAN on the port group isolates the VM."}
+      - {id: B, text: "The PoE budget of the physical switch", explanation: "Incorrect. Servers are not powered by PoE."}
+      - {id: C, text: "That the VLAN is allowed and active on the physical trunk to the host", explanation: "Correct. A missing VLAN on the trunk drops the traffic."}
+      - {id: D, text: "The IP address, mask and gateway inside the guest OS", explanation: "Correct. Treat the guest like any other client."}
+      - {id: E, text: "The container image version on the host", explanation: "Incorrect. The problem is with a VM, not a container."}
+    answer: [A, C, D]
+    explanation: "Determine whether the fault is inside the host (vSwitch, port group, vNIC), on the physical switch, or in the guest configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0018
+    difficulty: easy
+    type: true-false
+    question: "True or false: Containers and virtual machines are always alternatives, so containers are never run inside VMs."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Running containers inside VMs is common practice."}
+      - {id: B, text: "False", explanation: "Correct. In the cloud, containers commonly run inside virtual machines."}
+    answer: [B]
+    explanation: "VMs and containers are often combined, with VMs providing isolation and containers providing fast deployment."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0019
+    difficulty: hard
+    type: single
+    question: "Why does a container start much faster than a virtual machine?"
+    choices:
+      - {id: A, text: "Because it does not boot its own kernel and only starts application processes", explanation: "Correct. Containers reuse the running host kernel."}
+      - {id: B, text: "Because it runs on a Type 2 hypervisor", explanation: "Incorrect. Containers do not need a hypervisor."}
+      - {id: C, text: "Because the container's network stack uses NAT", explanation: "Incorrect. Networking mode does not determine start time."}
+      - {id: D, text: "Because the container image always contains a full, pre-booted operating system and kernel snapshot", explanation: "Incorrect. Images contain the application and its libraries, not a full OS."}
+    answer: [A]
+    explanation: "A container is an isolated process on an already-running kernel, so starting it takes seconds or less."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0020
+    difficulty: hard
+    type: single
+    question: "Which component of a container platform is responsible for actually running containers on a single host?"
+    choices:
+      - {id: A, text: "The container image registry that stores, versions and distributes images to every host in the cluster", explanation: "Incorrect. A registry stores and distributes images."}
+      - {id: B, text: "The Type 1 hypervisor", explanation: "Incorrect. Containers do not require a hypervisor."}
+      - {id: C, text: "The container engine or runtime, such as Docker or containerd", explanation: "Correct. The engine/runtime creates and runs containers on the host."}
+      - {id: D, text: "The vSwitch port group", explanation: "Incorrect. A port group is a VM networking construct."}
+    answer: [C]
+    explanation: "The engine runs containers on a host; an orchestrator such as Kubernetes coordinates many hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.2-q0021
+    difficulty: medium
+    type: single
+    question: "Which item was part of this objective in CCNA v1.1 but is no longer included in the v2.0 virtualization objective 1.2?"
+    choices:
+      - {id: A, text: "Type 1 and Type 2 hypervisors", explanation: "Incorrect. Hypervisors remain in v2.0."}
+      - {id: B, text: "Virtual machines", explanation: "Incorrect. VMs remain in v2.0."}
+      - {id: C, text: "Containers", explanation: "Incorrect. Containers remain in v2.0."}
+      - {id: D, text: "VRF", explanation: "Correct. v2.0 objective 1.2 covers hypervisors, VMs and containers only."}
+    answer: [D]
+    explanation: "The v2.0 wording is 'Describe the role and function of hypervisors, virtual machines, and containers'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
