@@ -1,0 +1,370 @@
+certification: enarsi-300-410-v1.1
+topic: "1.6"
+questions:
+  - id: enarsi-300-410-v1.1-1.6-q0001
+    difficulty: easy
+    type: single
+    question: "Where is a policy-based routing route map applied so that it affects traffic arriving from a LAN?"
+    choices:
+      - {id: A, text: "ip policy route-map NAME on the LAN-facing interface", explanation: "Correct. PBR is applied to packets received on an interface."}
+      - {id: B, text: "ip policy route-map NAME on the WAN interface, outbound", explanation: "Incorrect. PBR has no outbound direction; the forwarding decision is made at ingress."}
+      - {id: C, text: "route-map NAME under router ospf", explanation: "Incorrect. A route map under a routing protocol filters routes, not packets."}
+      - {id: D, text: "ip access-group NAME in on the LAN interface", explanation: "Incorrect. This applies an ACL, not a route map."}
+    answer: [A]
+    explanation: "PBR changes how received packets are forwarded, before the normal destination lookup."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0002
+    difficulty: easy
+    type: single
+    question: "Which command applies a PBR route map to packets that the router itself generates, such as pings and syslog messages?"
+    choices:
+      - {id: A, text: "ip policy route-map NAME on Loopback0", explanation: "Incorrect. Locally generated packets are not received on an interface."}
+      - {id: B, text: "ip local policy route-map NAME in global configuration", explanation: "Correct. Local PBR is configured globally."}
+      - {id: C, text: "ip route-cache policy on every interface", explanation: "Incorrect. That is an old switching option, not local PBR."}
+      - {id: D, text: "ip policy local route-map NAME on the egress interface", explanation: "Incorrect. This command does not exist."}
+    answer: [B]
+    explanation: "Interface PBR does not affect traffic sourced by the router, which often confuses tests with ping from the router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0003
+    difficulty: easy
+    type: single
+    question: "A packet matches a deny sequence in a PBR route map. How is it forwarded?"
+    choices:
+      - {id: A, text: "It is dropped", explanation: "Incorrect. PBR deny does not drop packets."}
+      - {id: B, text: "It is sent to Null0", explanation: "Incorrect. Only an explicit set interface Null0 does that."}
+      - {id: C, text: "It is forwarded using the normal routing table", explanation: "Correct. deny means 'do not policy-route'."}
+      - {id: D, text: "It is sent to the next hop of the first permit sequence", explanation: "Incorrect. A matched deny stops route map processing."}
+    answer: [C]
+    explanation: "Use an ACL on the interface when traffic must actually be blocked."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0004
+    difficulty: easy
+    type: single
+    question: "A packet received on an interface with ip policy matches no sequence of the PBR route map. What happens?"
+    choices:
+      - {id: A, text: "It is dropped by the implicit deny", explanation: "Incorrect. In PBR the implicit deny means normal routing."}
+      - {id: B, text: "It is forwarded using the normal routing table", explanation: "Correct. Unmatched packets are routed normally."}
+      - {id: C, text: "It is sent to the default next hop of the last sequence", explanation: "Incorrect. Set clauses apply only to matched packets."}
+      - {id: D, text: "It is punted to the CPU and logged", explanation: "Incorrect. No logging happens by default."}
+    answer: [B]
+    explanation: "Only packets that match a permit sequence are policy routed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0005
+    difficulty: medium
+    type: single
+    question: "What does set ip default next-hop 192.0.2.9 do for a matched packet?"
+    choices:
+      - {id: A, text: "It always sends the packet to 192.0.2.9", explanation: "Incorrect. That is set ip next-hop."}
+      - {id: B, text: "It sends the packet to 192.0.2.9 only when the next hop is reachable through a tracked object", explanation: "Incorrect. That describes verify-availability with track."}
+      - {id: C, text: "It adds 192.0.2.9 as a default route in the routing table", explanation: "Incorrect. PBR does not change the routing table."}
+      - {id: D, text: "It uses 192.0.2.9 only if the routing table has no explicit route to the destination", explanation: "Correct. The routing table is checked first."}
+    answer: [D]
+    explanation: "A default route (0.0.0.0/0) does not count as an explicit route for this check."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1's routing table has only connected routes and a static default route to 198.51.100.1. A matched packet is destined to 203.0.113.50. Which next hop is used?
+      ```
+      route-map BACKUP permit 10
+       match ip address 110
+       set ip default next-hop 192.0.2.9
+      ```
+    choices:
+      - {id: A, text: "198.51.100.1, because the default route matches the destination", explanation: "Incorrect. The default route is not an explicit route for set ip default next-hop."}
+      - {id: B, text: "192.0.2.9, because no explicit route exists for 203.0.113.50", explanation: "Correct. The policy next hop is used before the default route."}
+      - {id: C, text: "Both, with per-packet load sharing", explanation: "Incorrect. PBR does not load-share with the routing table."}
+      - {id: D, text: "None; the packet is dropped", explanation: "Incorrect. A valid next hop exists."}
+    answer: [B]
+    explanation: "This makes set ip default next-hop useful for sending 'unknown' destinations to a different exit than the global default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0007
+    difficulty: medium
+    type: single
+    question: "A matched packet has both a specific OSPF route and a PBR action set ip next-hop 192.0.2.5 (directly connected and reachable). Which path does it take?"
+    choices:
+      - {id: A, text: "The OSPF route, because routing protocols override PBR", explanation: "Incorrect. set ip next-hop is applied before the routing table."}
+      - {id: B, text: "The path with the lower administrative distance", explanation: "Incorrect. PBR does not use administrative distance."}
+      - {id: C, text: "Through 192.0.2.5", explanation: "Correct. set ip next-hop overrides the routing table for matched packets."}
+      - {id: D, text: "Both paths, alternating per packet", explanation: "Incorrect. PBR does not split traffic with the routing table."}
+    answer: [C]
+    explanation: "set ip next-hop and set interface take priority over the RIB; the default variants are used only after it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two commands help verify that PBR is applied and matching traffic? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip policy", explanation: "Correct. It lists interfaces with a policy route map."}
+      - {id: B, text: "show ip protocols", explanation: "Incorrect. It shows routing processes, not PBR."}
+      - {id: C, text: "show route-map", explanation: "Correct. It shows 'Policy routing matches' counters per sequence."}
+      - {id: D, text: "show ip ospf neighbor", explanation: "Incorrect. Unrelated to PBR."}
+      - {id: E, text: "show ip bgp summary", explanation: "Incorrect. Unrelated to PBR."}
+    answer: [A, C]
+    explanation: "debug ip policy shows the per-packet decision, but use it carefully on a busy router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      Guest traffic from 10.30.0.0/24 (behind Gi0/0) must use ISP B at 203.0.113.1 (via Gi0/2). The counters stay at 0. Refer to the configuration. What is wrong?
+      ```
+      access-list 130 permit ip 10.30.0.0 0.0.0.255 any
+      route-map GUEST permit 10
+       match ip address 130
+       set ip next-hop 203.0.113.1
+      !
+      interface GigabitEthernet0/2
+       ip policy route-map GUEST
+      ```
+    choices:
+      - {id: A, text: "The ACL must be a standard ACL", explanation: "Incorrect. Extended ACLs are normal for PBR."}
+      - {id: B, text: "The policy is on the exit interface; it must be on Gi0/0 where guest traffic arrives", explanation: "Correct. PBR acts on received packets."}
+      - {id: C, text: "set ip next-hop must name the interface instead", explanation: "Incorrect. A directly connected next hop is fine."}
+      - {id: D, text: "The route map needs a final empty permit sequence so that the guest traffic can match", explanation: "Incorrect. Unmatched traffic is routed normally anyway."}
+    answer: [B]
+    explanation: "show ip policy lists which interface each route map is applied to."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      The ISP B router at 203.0.113.1 fails, but the switch port toward it stays up. Guest traffic is black-holed. Which change makes PBR fall back to normal routing?
+      ```
+      route-map GUEST permit 10
+       match ip address 130
+       set ip next-hop 203.0.113.1
+      ```
+    choices:
+      - {id: A, text: "Replace the set clause with set ip default next-hop 203.0.113.1", explanation: "Incorrect. This changes when PBR is used, not how a failed next hop is detected."}
+      - {id: B, text: "Add set interface Null0 as a second set clause", explanation: "Incorrect. That would drop the traffic."}
+      - {id: C, text: "Lower the ARP timeout on the interface", explanation: "Incorrect. It does not reliably detect the failure."}
+      - {id: D, text: "Use set ip next-hop verify-availability 203.0.113.1 10 track 1 with an IP SLA track", explanation: "Correct. When the track is down, PBR ignores the next hop."}
+    answer: [D]
+    explanation: "Without tracking, PBR only notices interface or adjacency loss; an IP SLA probe tests the real next hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-16/sla-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      A packet from 10.30.0.25 to 192.0.2.80 arrives on the interface with the PBR policy. How is it forwarded?
+      ```
+      access-list 131 deny   ip host 10.30.0.25 any
+      access-list 131 permit ip 10.30.0.0 0.0.0.255 any
+      route-map GUEST permit 10
+       match ip address 131
+       set ip next-hop 203.0.113.1
+      ```
+    choices:
+      - {id: A, text: "It is dropped by the ACL", explanation: "Incorrect. The ACL is only used as a match condition here."}
+      - {id: B, text: "It is sent to 203.0.113.1", explanation: "Incorrect. The deny entry means the packet does not match sequence 10."}
+      - {id: C, text: "It is sent to the default gateway of 10.30.0.25", explanation: "Incorrect. The router uses its own routing table."}
+      - {id: D, text: "It is forwarded using the normal routing table", explanation: "Correct. No sequence matches, so normal routing applies."}
+    answer: [D]
+    explanation: "An ACL deny inside a route map means 'not matched', never 'drop'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0012
+    difficulty: medium
+    type: single
+    question: "Which PBR match clause selects packets by their size, for example to send small packets over a low-latency link?"
+    choices:
+      - {id: A, text: "match length 0 400", explanation: "Correct. It matches packets between the minimum and maximum length."}
+      - {id: B, text: "match ip address prefix-list SMALL", explanation: "Incorrect. Prefix lists match addresses, not sizes."}
+      - {id: C, text: "match mtu 400", explanation: "Incorrect. This is not a PBR match clause."}
+      - {id: D, text: "match metric 400", explanation: "Incorrect. match metric is for routes, not packets."}
+    answer: [A]
+    explanation: "The two common PBR match types are match ip address (ACL) and match length."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      The engineer tests PBR by pinging from R1 with source Gi0/0, the interface where the policy is applied. Refer to the output. Why are the counters zero?
+      ```
+      R1# show ip policy
+      Interface      Route map
+      Gi0/0          GUEST
+      R1# show route-map GUEST | include matches
+        Policy routing matches: 0 packets, 0 bytes
+      ```
+    choices:
+      - {id: A, text: "Packets generated by R1 are not policy routed by interface PBR", explanation: "Correct. Test from a host behind Gi0/0, or use ip local policy route-map."}
+      - {id: B, text: "The counters are only updated after clear route-map counters", explanation: "Incorrect. Counters update as packets match."}
+      - {id: C, text: "PBR works only after CEF is disabled with no ip cef, so the packets are process switched", explanation: "Incorrect. PBR works with CEF on IOS XE."}
+      - {id: D, text: "ICMP packets are never matched by PBR", explanation: "Incorrect. Any IP packet can match an ACL."}
+    answer: [A]
+    explanation: "Choosing a source interface for a ping does not make the packet arrive on that interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0014
+    difficulty: hard
+    type: single
+    question: "A PBR sequence uses set ip next-hop 10.255.0.9, an address reached through OSPF and not on a connected subnet. Matched packets follow the normal routing table. Which change makes the policy work?"
+    choices:
+      - {id: A, text: "Add a static host route to 10.255.0.9 with distance 1", explanation: "Incorrect. set ip next-hop still requires an adjacent next hop."}
+      - {id: B, text: "Use set ip next-hop recursive 10.255.0.9", explanation: "Correct. recursive lets PBR resolve a non-adjacent next hop through the RIB."}
+      - {id: C, text: "Use set ip default next-hop 10.255.0.9", explanation: "Incorrect. It has the same adjacency requirement and is used only without an explicit route."}
+      - {id: D, text: "Apply the policy with ip local policy route-map", explanation: "Incorrect. That is for router-generated traffic."}
+    answer: [B]
+    explanation: "Plain set ip next-hop is ignored when the address is not directly connected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0015
+    difficulty: medium
+    type: single
+    question: "Which commands configure PBR for IPv6 traffic arriving on an interface?"
+    choices:
+      - {id: A, text: "ip policy route-map with match ip address and set ip next-hop", explanation: "Incorrect. These are IPv4 commands."}
+      - {id: B, text: "ipv6 local policy route-map with set ipv6 default next-hop only", explanation: "Incorrect. Local policy is for router-generated traffic."}
+      - {id: C, text: "ipv6 policy route-map with match ipv6 address and set ipv6 next-hop", explanation: "Correct. IPv6 PBR uses the ipv6 versions of the commands."}
+      - {id: D, text: "ipv6 traffic-filter with a route map name", explanation: "Incorrect. traffic-filter applies an IPv6 ACL."}
+    answer: [C]
+    explanation: "The logic is the same as IPv4: permit sequences with set actions, others are routed normally."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0016
+    difficulty: medium
+    type: config-task
+    question: "On R1, traffic from 10.10.10.0/24 arriving on GigabitEthernet0/0 must be sent to 203.0.113.1, while all other traffic keeps using the routing table. Configure and name the verification commands."
+    model_answer: |-
+      ip access-list extended PBR-SALES
+       permit ip 10.10.10.0 0.0.0.255 any
+      !
+      route-map PBR-SALES permit 10
+       match ip address PBR-SALES
+       set ip next-hop 203.0.113.1
+      !
+      interface GigabitEthernet0/0
+       ip policy route-map PBR-SALES
+      !
+      ! Verify: show ip policy; show route-map PBR-SALES (match counters increase);
+      ! traceroute from a host in 10.10.10.0/24 shows 203.0.113.1 as the first hop after R1.
+    explanation: "Apply the policy on the ingress interface. 203.0.113.1 must be on a directly connected subnet for set ip next-hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0017
+    difficulty: hard
+    type: single
+    question: "A PBR sequence contains set ip next-hop 192.0.2.1 192.0.2.5. How does IOS XE use the two addresses?"
+    choices:
+      - {id: A, text: "It load-balances per flow between them", explanation: "Incorrect. The list is an ordered preference."}
+      - {id: B, text: "It uses 192.0.2.5 first because it is the last one entered", explanation: "Incorrect. The first listed address is tried first."}
+      - {id: C, text: "It sends a copy of each matched packet to both next-hop addresses at the same time", explanation: "Incorrect. PBR does not duplicate packets."}
+      - {id: D, text: "It uses 192.0.2.1, and 192.0.2.5 only if the first is not available", explanation: "Correct. The next hops are tried in order."}
+    answer: [D]
+    explanation: "Availability here means an up adjacency; add tracking to detect a failed router on a live link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the debug output on R1. What happened to the packet?
+      ```
+      IP: s=10.10.10.5 (GigabitEthernet0/0), d=198.51.100.20, len 100, FIB policy match
+      IP: s=10.10.10.5 (GigabitEthernet0/0), d=198.51.100.20, g=203.0.113.1, len 100, FIB policy routed
+      ```
+    choices:
+      - {id: A, text: "It matched the policy and was sent to 203.0.113.1", explanation: "Correct. g= shows the policy next hop."}
+      - {id: B, text: "It matched a deny sequence and was routed normally", explanation: "Incorrect. That would show 'FIB policy rejected' and normal forwarding."}
+      - {id: C, text: "It was dropped because 198.51.100.20 is unreachable", explanation: "Incorrect. 'policy routed' means it was forwarded."}
+      - {id: D, text: "It was generated by R1 and sent by local policy", explanation: "Incorrect. It arrived on Gi0/0 from 10.10.10.5."}
+    answer: [A]
+    explanation: "debug ip policy shows match, the chosen gateway (g=) and the result for each packet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0019
+    difficulty: easy
+    type: true-false
+    question: "True or false: PBR can forward packets based on their source address instead of only the destination address."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. An extended ACL can match source, destination, protocol and ports."}
+      - {id: B, text: "False", explanation: "Incorrect. Matching on source is the most common use of PBR."}
+    answer: [A]
+    explanation: "Normal routing uses only the destination; PBR adds other criteria."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two criteria can an IPv4 PBR route map use to select packets? (Choose two.)"
+    choices:
+      - {id: A, text: "The OSPF cost of the destination route", explanation: "Incorrect. PBR does not read routing metrics."}
+      - {id: B, text: "Source address and TCP/UDP port through an extended ACL", explanation: "Correct. match ip address references the ACL."}
+      - {id: C, text: "The BGP community of the destination prefix", explanation: "Incorrect. Communities are matched on routes, not packets."}
+      - {id: D, text: "Packet length with match length", explanation: "Correct. Minimum and maximum sizes are given."}
+      - {id: E, text: "The route tag of the destination prefix", explanation: "Incorrect. match tag is used on routes, not in PBR."}
+    answer: [B, D]
+    explanation: "PBR acts on packets; match clauses for routes (tag, community, metric) do not apply."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Matched traffic to 172.20.5.10 does not go to 192.0.2.9. Refer to the output. Why?
+      ```
+      route-map BACKUP permit 10
+       match ip address 110
+       set ip default next-hop 192.0.2.9
+      !
+      R1# show ip route 172.20.5.10
+      Routing entry for 172.20.0.0/16
+        Known via "eigrp 100", distance 90, metric 3072
+      ```
+    choices:
+      - {id: A, text: "The ACL does not match the traffic", explanation: "Incorrect. The question states the traffic is matched."}
+      - {id: B, text: "192.0.2.9 is not directly connected", explanation: "Incorrect. Nothing shows that; the explicit route is the reason."}
+      - {id: C, text: "An explicit EIGRP route exists, so the default next hop is not used", explanation: "Correct. set ip default next-hop applies only without an explicit route."}
+      - {id: D, text: "EIGRP routes always override PBR", explanation: "Incorrect. set ip next-hop would override the EIGRP route."}
+    answer: [C]
+    explanation: "Use set ip next-hop when the policy must win over the routing table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.6-q0022
+    difficulty: easy
+    type: single
+    question: "Which set clause is best suited to send matched packets out a point-to-point serial or tunnel link without naming a next-hop address?"
+    choices:
+      - {id: A, text: "set ip next-hop", explanation: "Incorrect. It needs a next-hop address."}
+      - {id: B, text: "set ip precedence", explanation: "Incorrect. It marks packets; it does not choose a path."}
+      - {id: C, text: "set tag", explanation: "Incorrect. Tags are for routes, not packets."}
+      - {id: D, text: "set interface", explanation: "Correct. It sends matched packets out the named interface."}
+    answer: [D]
+    explanation: "On multi-access interfaces like Ethernet, a next-hop address is preferred so the router can resolve the right MAC address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book/iri-pbr.html"]
+    source: original

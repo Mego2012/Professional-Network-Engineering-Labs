@@ -1,0 +1,357 @@
+certification: enarsi-300-410-v1.1
+topic: "1.7"
+questions:
+  - id: enarsi-300-410-v1.1-1.7-q0001
+    difficulty: easy
+    type: single
+    question: "What does VRF-Lite provide on a router?"
+    choices:
+      - {id: A, text: "MPLS label switching between provider routers", explanation: "Incorrect. VRF-Lite works without MPLS."}
+      - {id: B, text: "Several separate routing and forwarding tables without MPLS or MP-BGP", explanation: "Correct. Each VRF has its own RIB and FIB."}
+      - {id: C, text: "Encryption of traffic between virtual networks", explanation: "Incorrect. VRFs separate routing; they do not encrypt."}
+      - {id: D, text: "One shared routing table in which per-interface ACLs keep the user groups apart", explanation: "Incorrect. VRFs create separate tables, not filters on one table."}
+    answer: [B]
+    explanation: "VRF-Lite extends each VRF hop by hop, usually with one 802.1Q subinterface or SVI per VRF on each link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0002
+    difficulty: easy
+    type: single
+    question: "VRF RED was created with vrf definition RED. Which interface command places GigabitEthernet0/1.10 into it?"
+    choices:
+      - {id: A, text: "vrf forwarding RED", explanation: "Correct. This is the command for multi-address-family VRFs."}
+      - {id: B, text: "ip vrf RED", explanation: "Incorrect. ip vrf is the legacy global command to create a VRF."}
+      - {id: C, text: "vrf member RED", explanation: "Incorrect. This is NX-OS syntax."}
+      - {id: D, text: "ip routing vrf RED", explanation: "Incorrect. This command does not exist."}
+    answer: [A]
+    explanation: "With the legacy ip vrf RED definition, the interface command is ip vrf forwarding RED."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0003
+    difficulty: easy
+    type: single
+    question: "An engineer enters vrf forwarding RED on an interface that already has an IPv4 address. What happens to the address?"
+    choices:
+      - {id: A, text: "It moves into VRF RED automatically", explanation: "Incorrect. The address is not kept."}
+      - {id: B, text: "It stays in the global table as a secondary address", explanation: "Incorrect. The interface can belong to only one table."}
+      - {id: C, text: "It is removed and must be configured again", explanation: "Correct. IOS removes the IP address when the VRF changes."}
+      - {id: D, text: "The command is rejected until the address is removed", explanation: "Incorrect. The command is accepted and the address is cleared."}
+    answer: [C]
+    explanation: "Always enter vrf forwarding first, then the IP address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0004
+    difficulty: easy
+    type: single
+    question: "Which command shows the IPv4 routing table of VRF RED?"
+    choices:
+      - {id: A, text: "show ip route", explanation: "Incorrect. This shows only the global table."}
+      - {id: B, text: "show vrf RED", explanation: "Incorrect. It shows VRF settings and interfaces, not routes."}
+      - {id: C, text: "show ip protocols vrf RED", explanation: "Incorrect. It shows the routing processes running in the VRF, not the routes."}
+      - {id: D, text: "show ip route vrf RED", explanation: "Correct. Each VRF has its own routing table."}
+    answer: [D]
+    explanation: "show ip protocols vrf RED shows the routing processes of the VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0005
+    difficulty: easy
+    type: single
+    question: "Which command tests reachability of 10.10.20.5 inside VRF BLUE?"
+    choices:
+      - {id: A, text: "ping 10.10.20.5 source vrf BLUE", explanation: "Incorrect. The vrf keyword comes right after ping."}
+      - {id: B, text: "ping vrf BLUE 10.10.20.5", explanation: "Correct. The ping uses the VRF BLUE routing table."}
+      - {id: C, text: "ping 10.10.20.5", explanation: "Incorrect. This uses the global table."}
+      - {id: D, text: "ping ip vrf-table BLUE 10.10.20.5", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "traceroute vrf BLUE and telnet with /vrf follow the same idea."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: two VRFs on the same router can use the same subnet, such as 10.1.1.0/24, on different interfaces."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Each VRF has its own table, so overlapping addresses are allowed."}
+      - {id: B, text: "False", explanation: "Incorrect. Overlap is rejected only inside the same table."}
+    answer: [A]
+    explanation: "Overlapping customer or tenant address space is a main use case for VRFs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0007
+    difficulty: medium
+    type: single
+    question: "R1 and R2 share one physical Ethernet link and must carry VRFs RED and BLUE with VRF-Lite. What is the usual design?"
+    choices:
+      - {id: A, text: "One 802.1Q subinterface per VRF on each router, each in its own VRF", explanation: "Correct. Each VRF needs its own logical link."}
+      - {id: B, text: "One interface in the global table with route targets for both VRFs", explanation: "Incorrect. Route targets need MP-BGP, which VRF-Lite does not use."}
+      - {id: C, text: "One interface that belongs to both VRFs at the same time", explanation: "Incorrect. An interface can be in only one VRF."}
+      - {id: D, text: "A GRE tunnel per VRF with the same source and destination in the global table", explanation: "Incorrect. Possible in special designs, but not the usual hop-by-hop VRF-Lite design over Ethernet."}
+    answer: [A]
+    explanation: "Example: Gi0/1.10 dot1Q 10 in RED and Gi0/1.20 dot1Q 20 in BLUE on both routers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0008
+    difficulty: medium
+    type: single
+    question: "Which command starts an OSPF process for VRF RED?"
+    choices:
+      - {id: A, text: "router ospf 1 then address-family ipv4 vrf RED", explanation: "Incorrect. OSPFv2 does not use a VRF address family; that is BGP and EIGRP style."}
+      - {id: B, text: "ip ospf vrf RED under the interface", explanation: "Incorrect. This command does not exist."}
+      - {id: C, text: "router ospf 10 vrf RED", explanation: "Correct. Each VRF gets its own OSPFv2 process."}
+      - {id: D, text: "router ospf RED", explanation: "Incorrect. OSPFv2 process IDs are numbers."}
+    answer: [C]
+    explanation: "Interfaces are added with network statements or ip ospf 10 area 0 on interfaces in VRF RED."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0009
+    difficulty: medium
+    type: single
+    question: "Which command adds a default route to VRF BLUE through 10.20.0.1?"
+    choices:
+      - {id: A, text: "ip route 0.0.0.0 0.0.0.0 10.20.0.1 vrf BLUE", explanation: "Incorrect. The vrf keyword comes before the prefix."}
+      - {id: B, text: "ip route vrf BLUE 0.0.0.0 0.0.0.0 10.20.0.1", explanation: "Correct. The route is added to the BLUE table."}
+      - {id: C, text: "ip default-gateway vrf BLUE 10.20.0.1", explanation: "Incorrect. ip default-gateway is for hosts with routing disabled."}
+      - {id: D, text: "vrf BLUE ip route 0.0.0.0 0.0.0.0 10.20.0.1", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "The next hop is resolved inside VRF BLUE unless the global keyword is added."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0010
+    difficulty: hard
+    type: single
+    question: "Users in VRF GUEST must reach the Internet through 198.51.100.1, which is reachable only in the global routing table. Which static route does this without MP-BGP?"
+    choices:
+      - {id: A, text: "ip route 0.0.0.0 0.0.0.0 198.51.100.1 vrf GUEST", explanation: "Incorrect. The syntax is wrong, and the next hop would be looked up in the wrong table."}
+      - {id: B, text: "ip route vrf GUEST 0.0.0.0 0.0.0.0 198.51.100.1", explanation: "Incorrect. The next hop would be looked up in VRF GUEST, where it does not exist."}
+      - {id: C, text: "ip route 0.0.0.0 0.0.0.0 vrf GUEST global", explanation: "Incorrect. This syntax does not exist."}
+      - {id: D, text: "ip route vrf GUEST 0.0.0.0 0.0.0.0 198.51.100.1 global", explanation: "Correct. The global keyword resolves the next hop in the global table."}
+    answer: [D]
+    explanation: "Return traffic also needs a path back: a global route toward the GUEST subnet (for example ip route 10.50.0.0 255.255.255.0 GigabitEthernet0/3 10.50.0.2, with the interface in VRF GUEST), often combined with NAT."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show vrf
+        Name                             Default RD            Protocols   Interfaces
+        BLUE                             <not set>             ipv4        Gi0/1.20
+                                                                           Gi0/2
+        RED                              <not set>             ipv4,ipv6   Gi0/1.10
+      ```
+    choices:
+      - {id: A, text: "Gi0/2 is in the global table because it has no subinterface", explanation: "Incorrect. Gi0/2 is listed under BLUE."}
+      - {id: B, text: "RED and BLUE cannot work because no RD is set", explanation: "Incorrect. VRF-Lite does not need an RD; it is used with BGP."}
+      - {id: C, text: "BLUE has IPv4 and IPv6 address families", explanation: "Incorrect. Only RED shows ipv4,ipv6."}
+      - {id: D, text: "RED has both IPv4 and IPv6 enabled and contains Gi0/1.10", explanation: "Correct. The Protocols column lists the address families."}
+    answer: [D]
+    explanation: "show vrf is the quickest way to check VRF membership and address families."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0012
+    difficulty: hard
+    type: scenario
+    question: "A multi-VRF CE router runs router ospf 10 vrf RED toward a provider PE. The OSPF database on the CE shows the PE's Type 3 and Type 5 LSAs with the DN bit set, but the routes are not installed in VRF RED. Which command fixes this on the CE?"
+    choices:
+      - {id: A, text: "area 0 virtual-link under router ospf 10 vrf RED", explanation: "Incorrect. A virtual link does not change DN bit handling."}
+      - {id: B, text: "redistribute bgp under router ospf 10 vrf RED", explanation: "Incorrect. The CE has no BGP routes to redistribute."}
+      - {id: C, text: "capability vrf-lite under router ospf 10 vrf RED", explanation: "Correct. It turns off the PE-style DN bit check on a VRF-Lite router."}
+      - {id: D, text: "ip ospf network point-to-point on the CE interface", explanation: "Incorrect. The network type does not change DN bit checks."}
+    answer: [C]
+    explanation: "An OSPF process in a VRF acts like a PE and ignores LSAs with the DN bit (RFC 4576) unless capability vrf-lite is set."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4576", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0013
+    difficulty: hard
+    type: single
+    question: "Which EIGRP named mode configuration runs AS 100 in VRF RED?"
+    choices:
+      - {id: A, text: "router eigrp CORP, address-family ipv4 unicast vrf RED autonomous-system 100", explanation: "Correct. Named mode uses one address family per VRF."}
+      - {id: B, text: "router eigrp 100 vrf RED", explanation: "Incorrect. That form exists for OSPF, not EIGRP."}
+      - {id: C, text: "router eigrp CORP, vrf RED, autonomous-system 100", explanation: "Incorrect. VRF is a parameter of the address-family command."}
+      - {id: D, text: "ip eigrp vrf RED 100 under each interface that belongs to VRF RED on the router", explanation: "Incorrect. This command does not exist."}
+    answer: [A]
+    explanation: "Classic mode uses router eigrp 1 and address-family ipv4 vrf RED with autonomous-system 100 inside it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      The engineer configured the subinterface below. Gi0/1.10 shows no IP address. Refer to the configuration. Why?
+      ```
+      interface GigabitEthernet0/1.10
+       encapsulation dot1Q 10
+       ip address 10.10.10.1 255.255.255.0
+       vrf forwarding RED
+      R1# show ip interface brief | include 0/1.10
+      GigabitEthernet0/1.10  unassigned      YES manual up                    up
+      ```
+    choices:
+      - {id: A, text: "VRF RED has no IPv4 address family", explanation: "Incorrect. The address was removed because of the order of commands."}
+      - {id: B, text: "vrf forwarding removed the address; it must be entered again", explanation: "Correct. Enter vrf forwarding first, then ip address."}
+      - {id: C, text: "Subinterfaces cannot be placed in a VRF", explanation: "Incorrect. Subinterfaces are commonly used for VRF-Lite."}
+      - {id: D, text: "The dot1Q tag must match the VRF name", explanation: "Incorrect. VLAN tags and VRF names are independent."}
+    answer: [B]
+    explanation: "IOS shows a message that the IP address was removed when the interface changes VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0015
+    difficulty: medium
+    type: single
+    question: "Where is an eBGP neighbor configured so that its routes go into VRF RED?"
+    choices:
+      - {id: A, text: "Under router bgp, in the global neighbor list with the vrf keyword", explanation: "Incorrect. Global neighbors belong to the global table."}
+      - {id: B, text: "Under router bgp, address-family ipv4 unicast with a route map", explanation: "Incorrect. That is the global IPv4 address family."}
+      - {id: C, text: "Under a separate router bgp process for VRF RED", explanation: "Incorrect. IOS XE runs only one BGP process."}
+      - {id: D, text: "Under router bgp, address-family ipv4 vrf RED", explanation: "Correct. Neighbors in that address family use the VRF table."}
+    answer: [D]
+    explanation: "Example: router bgp 65001, address-family ipv4 vrf RED, neighbor 10.10.10.2 remote-as 65002."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 and R2 are connected by a trunk. The VRF RED OSPF neighbor between them does not come up. Refer to the configuration. What is the cause?
+      ```
+      R1:
+      interface GigabitEthernet0/1.10
+       encapsulation dot1Q 10
+       vrf forwarding RED
+       ip address 10.255.10.1 255.255.255.252
+      R2:
+      interface GigabitEthernet0/1.11
+       encapsulation dot1Q 11
+       vrf forwarding RED
+       ip address 10.255.10.2 255.255.255.252
+      ```
+    choices:
+      - {id: A, text: "The subinterface numbers must be the same on both routers", explanation: "Incorrect. Subinterface numbers are local; the VLAN tag matters."}
+      - {id: B, text: "The VLAN tags differ (10 and 11), so the frames never reach the other VRF interface", explanation: "Correct. Both ends of the link must use the same dot1Q tag."}
+      - {id: C, text: "A /30 cannot be used inside a VRF", explanation: "Incorrect. Any mask is allowed."}
+      - {id: D, text: "OSPF cannot form neighbors on subinterfaces", explanation: "Incorrect. OSPF works on subinterfaces."}
+    answer: [B]
+    explanation: "Check Layer 2 first: matching VLAN tags, then addressing, then the OSPF process in the VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about VRF-Lite are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Each VRF has its own routing table and forwarding table", explanation: "Correct. This is the core of a VRF."}
+      - {id: B, text: "It requires LDP to distribute labels between routers", explanation: "Incorrect. VRF-Lite does not use MPLS."}
+      - {id: C, text: "A Layer 3 interface belongs to only one VRF at a time", explanation: "Correct. Use subinterfaces to carry several VRFs on one link."}
+      - {id: D, text: "Route targets are required on every VRF", explanation: "Incorrect. Route targets are used with MP-BGP."}
+      - {id: E, text: "All VRFs share one ARP table", explanation: "Incorrect. ARP entries are kept per VRF."}
+    answer: [A, C]
+    explanation: "Without route leaking, traffic cannot move between VRFs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0018
+    difficulty: medium
+    type: config-task
+    question: "On R1, create VRF RED for IPv4 using the multi-address-family syntax. Put GigabitEthernet0/0.10 (802.1Q tag 10, address 10.10.10.1/24) into it, run OSPF process 10 for RED in area 0 on that interface, and add a default route for RED through 10.10.10.254."
+    model_answer: |-
+      vrf definition RED
+       address-family ipv4
+       exit-address-family
+      !
+      interface GigabitEthernet0/0.10
+       encapsulation dot1Q 10
+       vrf forwarding RED
+       ip address 10.10.10.1 255.255.255.0
+      !
+      router ospf 10 vrf RED
+       network 10.10.10.0 0.0.0.255 area 0
+      !
+      ip route vrf RED 0.0.0.0 0.0.0.0 10.10.10.254
+      !
+      ! Verify: show vrf; show ip route vrf RED; show ip ospf 10 neighbor; ping vrf RED 10.10.10.254
+    explanation: "vrf forwarding comes before ip address. The OSPF process and the static route both name the VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0019
+    difficulty: medium
+    type: scenario
+    question: |-
+      Gi0/2 (10.30.0.1/24) is in VRF BLUE and up. Refer to the output. Why does the ping fail?
+      ```
+      R1# ping 10.30.0.20
+      Type escape sequence to abort.
+      Sending 5, 100-byte ICMP Echos to 10.30.0.20, timeout is 2 seconds:
+      .....
+      Success rate is 0 percent (0/5)
+      ```
+    choices:
+      - {id: A, text: "The ping uses the global table, which has no route to 10.30.0.0/24", explanation: "Correct. Use ping vrf BLUE 10.30.0.20."}
+      - {id: B, text: "Hosts in a VRF cannot answer ICMP", explanation: "Incorrect. VRF membership does not block ICMP."}
+      - {id: C, text: "The VRF needs an RD before it forwards traffic", explanation: "Incorrect. VRF-Lite works without an RD."}
+      - {id: D, text: "Pings sourced by the router itself are blocked by VRF BLUE unless an ACL permits them", explanation: "Incorrect. Router-sourced pings work with the vrf keyword."}
+    answer: [A]
+    explanation: "Most show, ping and traceroute commands need the vrf keyword to look inside a VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0020
+    difficulty: hard
+    type: single
+    question: "What is a key difference between the legacy ip vrf command and vrf definition?"
+    choices:
+      - {id: A, text: "ip vrf supports IPv4 only; vrf definition supports IPv4 and IPv6 address families", explanation: "Correct. vrf definition is the multi-address-family syntax."}
+      - {id: B, text: "ip vrf works without MPLS; vrf definition requires MPLS", explanation: "Incorrect. Both work for VRF-Lite."}
+      - {id: C, text: "vrf definition supports only one VRF per router", explanation: "Incorrect. Many VRFs can be defined."}
+      - {id: D, text: "ip vrf creates VRFs that cannot run OSPF or EIGRP, only static routing and BGP", explanation: "Incorrect. OSPF runs in either kind of VRF."}
+    answer: [A]
+    explanation: "With vrf definition, each address family is enabled under the VRF, and interfaces use vrf forwarding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0021
+    difficulty: medium
+    type: single
+    question: "Which command shows the ARP entries learned on interfaces in VRF RED?"
+    choices:
+      - {id: A, text: "show arp", explanation: "Incorrect. It shows the global ARP table."}
+      - {id: B, text: "show ip arp vrf RED", explanation: "Correct. ARP is kept per VRF."}
+      - {id: C, text: "show vrf RED detail arp", explanation: "Incorrect. This syntax does not exist."}
+      - {id: D, text: "show ip route vrf RED arp", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "A missing ARP entry in the VRF points to a Layer 2 or addressing problem on that VRF's link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.7-q0022
+    difficulty: easy
+    type: single
+    question: "Which item is NOT required to extend two VRFs between two directly connected routers with VRF-Lite?"
+    choices:
+      - {id: A, text: "A VRF definition on each router", explanation: "Incorrect. Both routers need the VRFs."}
+      - {id: B, text: "A separate Layer 3 interface or subinterface per VRF", explanation: "Incorrect. Each VRF needs its own interface on the link."}
+      - {id: C, text: "MP-BGP with route targets", explanation: "Correct. That is needed for MPLS L3VPN, not VRF-Lite."}
+      - {id: D, text: "Routing (static or dynamic) inside each VRF", explanation: "Incorrect. Each VRF needs its own routes."}
+    answer: [C]
+    explanation: "VRF-Lite is simple but configured hop by hop, so it scales less well than MPLS L3VPN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original

@@ -1,0 +1,354 @@
+certification: enarsi-300-410-v1.1
+topic: "1.4"
+questions:
+  - id: enarsi-300-410-v1.1-1.4-q0001
+    difficulty: easy
+    type: single
+    question: "EIGRP routes are redistributed into OSPF without a metric or metric-type. How do they appear in OSPF?"
+    choices:
+      - {id: A, text: "As E1 routes with metric 1", explanation: "Incorrect. E1 is not the default, and 1 is the default only for BGP routes."}
+      - {id: B, text: "As E2 routes with metric 20", explanation: "Correct. OSPF uses E2 and seed metric 20 for most sources."}
+      - {id: C, text: "As inter-area routes with the EIGRP metric", explanation: "Incorrect. Redistributed routes are external, and EIGRP metrics are not copied."}
+      - {id: D, text: "They are not advertised until a metric is set", explanation: "Incorrect. That is the EIGRP and RIP behavior, not OSPF."}
+    answer: [B]
+    explanation: "OSPF always has a default seed metric: 20 for IGP, static and connected sources, and 1 for BGP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0002
+    difficulty: easy
+    type: single
+    question: "An engineer enters redistribute ospf 1 under classic router eigrp 100 with no metric and no default-metric. What happens?"
+    choices:
+      - {id: A, text: "OSPF routes are advertised with the OSPF cost copied into the EIGRP delay value", explanation: "Incorrect. EIGRP does not convert OSPF cost."}
+      - {id: B, text: "OSPF routes are advertised with a metric of 1", explanation: "Incorrect. There is no default value of 1."}
+      - {id: C, text: "The command is rejected", explanation: "Incorrect. It is accepted but has no useful effect."}
+      - {id: D, text: "OSPF routes are not advertised because the metric is infinite", explanation: "Correct. EIGRP needs a seed metric for routes from another protocol."}
+    answer: [D]
+    explanation: "Set the metric on the redistribute command, in a route map, or with default-metric bandwidth delay reliability load MTU."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0003
+    difficulty: easy
+    type: single
+    question: "Which route code shows that an OSPF route was redistributed by an ASBR as external type 2?"
+    choices:
+      - {id: A, text: "O E2", explanation: "Correct. E2 is the default external type."}
+      - {id: B, text: "O IA", explanation: "Incorrect. IA marks inter-area routes."}
+      - {id: C, text: "D EX", explanation: "Incorrect. D EX is an external EIGRP route."}
+      - {id: D, text: "O N1", explanation: "Incorrect. N1 is an NSSA external type 1 route."}
+    answer: [A]
+    explanation: "External codes: E1, E2 (Type 5) and N1, N2 (Type 7 in an NSSA)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 redistributes OSPF into BGP. Intra-area and inter-area routes appear in BGP, but the OSPF E2 routes do not. Which change fixes this?
+      ```
+      router bgp 65001
+       redistribute ospf 1
+      ```
+    choices:
+      - {id: A, text: "Add the subnets keyword to the redistribute command", explanation: "Incorrect. subnets is used when redistributing into OSPF, not into BGP."}
+      - {id: B, text: "Set a seed metric with default-metric 20", explanation: "Incorrect. BGP does not need a seed metric to accept routes."}
+      - {id: C, text: "Use redistribute ospf 1 match internal external 1 external 2", explanation: "Correct. By default BGP takes only internal OSPF routes."}
+      - {id: D, text: "Add bgp redistribute-internal", explanation: "Incorrect. That allows iBGP routes into an IGP, the opposite direction."}
+    answer: [C]
+    explanation: "The match keyword selects OSPF route types: internal, external 1, external 2, nssa-external."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0005
+    difficulty: medium
+    type: single
+    question: "R1 redistributes BGP into OSPF. Routes learned from eBGP appear in OSPF, but routes learned from iBGP do not. What is the cause?"
+    choices:
+      - {id: A, text: "iBGP routes are not redistributed into an IGP unless bgp redistribute-internal is set", explanation: "Correct. The default protects against routing loops."}
+      - {id: B, text: "OSPF accepts only routes with an AS_PATH length of 1", explanation: "Incorrect. OSPF does not check AS_PATH."}
+      - {id: C, text: "iBGP routes have distance 200 and are filtered by OSPF", explanation: "Incorrect. OSPF does not filter by distance."}
+      - {id: D, text: "The subnets keyword excludes iBGP routes", explanation: "Incorrect. subnets allows subnetted routes; it does not filter by BGP type."}
+    answer: [A]
+    explanation: "Use bgp redistribute-internal only with filtering, because injecting the full iBGP table into an IGP is risky."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to R2's configuration. RIP routes appear in OSPF but not in EIGRP. Why?
+      ```
+      router rip
+       version 2
+       network 10.0.0.0
+      router ospf 1
+       redistribute rip subnets
+      router eigrp 100
+       redistribute ospf 1 metric 100000 10 255 1 1500
+      ```
+    choices:
+      - {id: A, text: "EIGRP needs the subnets keyword too", explanation: "Incorrect. EIGRP has no subnets keyword."}
+      - {id: B, text: "Redistribution is not transitive on the same router; add redistribute rip under EIGRP", explanation: "Correct. RIP routes are still RIP routes in R2's RIB, so redistribute ospf does not include them."}
+      - {id: C, text: "The EIGRP metric is too high for the routes to be accepted", explanation: "Incorrect. The metric is valid."}
+      - {id: D, text: "RIP version 2 routes cannot be redistributed into EIGRP", explanation: "Incorrect. RIPv2 can be redistributed into any protocol."}
+    answer: [B]
+    explanation: "A router redistributes routes that the source protocol installed in its RIB. Routes it redistributed into OSPF are not OSPF routes on that same router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0007
+    difficulty: medium
+    type: single
+    question: "R1 has ip route 0.0.0.0 0.0.0.0 198.51.100.1 and redistribute static subnets under router ospf 1. Other OSPF routers do not get a default route. What is needed?"
+    choices:
+      - {id: A, text: "redistribute static subnets metric-type 1", explanation: "Incorrect. The metric type does not change whether the default is sent."}
+      - {id: B, text: "area 0 default-cost 10", explanation: "Incorrect. default-cost applies to stub areas."}
+      - {id: C, text: "A static default route to Null0 so that OSPF has a local default to redistribute", explanation: "Incorrect. A Null0 default would black-hole traffic and still not be advertised."}
+      - {id: D, text: "default-information originate under router ospf 1", explanation: "Correct. OSPF does not redistribute a default route with redistribute."}
+    answer: [D]
+    explanation: "default-information originate uses the existing default route; add always to send it even when R1 has none."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0008
+    difficulty: hard
+    type: single
+    question: "R1 redistributes OSPFv3 into EIGRP for IPv6. Prefixes learned from OSPFv3 appear in EIGRP, but the prefixes of R1's own OSPFv3 interfaces do not. Which keyword fixes this?"
+    choices:
+      - {id: A, text: "subnets", explanation: "Incorrect. subnets is an OSPF-for-IPv4 keyword."}
+      - {id: B, text: "include-connected", explanation: "Correct. IPv6 redistribution leaves out the source's connected prefixes unless this is added."}
+      - {id: C, text: "match internal external 1 external 2", explanation: "Incorrect. This selects OSPF route types for redistribution into BGP; it does not add connected prefixes."}
+      - {id: D, text: "metric-type 1", explanation: "Incorrect. This is for redistributing into OSPF."}
+    answer: [B]
+    explanation: "This is a common difference between IPv4 and IPv6 redistribution on Cisco IOS XE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0009
+    difficulty: hard
+    type: scenario
+    question: "R1 learns 10.9.0.0/24 from RIP and from OSPF; the OSPF route is installed. R1 has redistribute rip under router eigrp 100 with a metric. Is 10.9.0.0/24 redistributed into EIGRP through RIP?"
+    choices:
+      - {id: A, text: "Yes, because the prefix is in the RIP database", explanation: "Incorrect. Redistribution uses the RIB, not the RIP database."}
+      - {id: B, text: "Yes, but only with metric infinity", explanation: "Incorrect. The route is not taken from RIP at all."}
+      - {id: C, text: "No, because RIP did not install the route in the RIB", explanation: "Correct. Only routes RIP installed (and RIP-enabled connected networks) are redistributed."}
+      - {id: D, text: "No, because EIGRP rejects any prefix also known by OSPF", explanation: "Incorrect. EIGRP does not check OSPF."}
+    answer: [C]
+    explanation: "If a route is missing after redistribution, check which protocol owns it in show ip route."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0010
+    difficulty: medium
+    type: single
+    question: "An OSPF router has an E1 route and an E2 route to the same prefix. The E2 route has a lower total cost. Which route is installed?"
+    choices:
+      - {id: A, text: "The E2 route, because its cost is lower", explanation: "Incorrect. OSPF compares route types before cost."}
+      - {id: B, text: "Both, because OSPF load-balances external routes", explanation: "Incorrect. Different external types are not load-balanced."}
+      - {id: C, text: "The route from the ASBR with the higher router ID", explanation: "Incorrect. Router ID is not a tie-breaker here."}
+      - {id: D, text: "The E1 route, because E1 is preferred over E2", explanation: "Correct. Order: intra-area, inter-area, E1/N1, then E2/N2."}
+    answer: [D]
+    explanation: "Route type preference is applied inside OSPF before metrics are compared."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      R5 learns 192.0.2.0/24 from two ASBRs as E2 with metric 20. Refer to the output. Which value decides the path?
+      ```
+      R5# show ip route 192.0.2.0
+      Routing entry for 192.0.2.0/24
+        Known via "ospf 1", distance 110, metric 20, type extern 2, forward metric 3
+        Last update from 10.0.35.3 on GigabitEthernet0/1, 00:02:17 ago
+      ```
+    choices:
+      - {id: A, text: "The forward metric, the cost to the ASBR", explanation: "Correct. With equal E2 metrics, the lower cost to the ASBR wins."}
+      - {id: B, text: "The OSPF router ID of each ASBR", explanation: "Incorrect. Router ID is not used for this choice."}
+      - {id: C, text: "The external route tag", explanation: "Incorrect. Tags are not used in path selection."}
+      - {id: D, text: "The age of each LSA", explanation: "Incorrect. LSA age does not influence path selection."}
+    answer: [A]
+    explanation: "E2 metrics stay at the seed value; the forward metric is the internal cost to reach the ASBR (or forwarding address)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0012
+    difficulty: easy
+    type: single
+    question: "What seed metric does OSPF assign by default to routes redistributed from BGP?"
+    choices:
+      - {id: A, text: "20", explanation: "Incorrect. 20 is used for other sources."}
+      - {id: B, text: "The MED value", explanation: "Incorrect. MED is not copied automatically."}
+      - {id: C, text: "1", explanation: "Correct. BGP routes get seed metric 1, type E2."}
+      - {id: D, text: "Infinity", explanation: "Incorrect. OSPF always has a default seed metric."}
+    answer: [C]
+    explanation: "In the other direction, BGP copies the IGP metric into the MED of redistributed routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R2# show ip ospf | include boundary|Redistributing
+       It is an autonomous system boundary router
+       Redistributing External Routes from,
+          eigrp 100, includes subnets in redistribution
+      ```
+    choices:
+      - {id: A, text: "R2 is an ABR that summarizes EIGRP routes", explanation: "Incorrect. The output shows an ASBR, not an ABR."}
+      - {id: B, text: "R2 redistributes EIGRP 100 routes into OSPF", explanation: "Correct. R2 is an ASBR for EIGRP routes."}
+      - {id: C, text: "R2 redistributes OSPF routes into EIGRP 100", explanation: "Incorrect. This output is about what OSPF receives."}
+      - {id: D, text: "R2 only redistributes classful EIGRP networks", explanation: "Incorrect. 'includes subnets' means subnets are included."}
+    answer: [B]
+    explanation: "show ip protocols shows the same information for every routing process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0014
+    difficulty: easy
+    type: single
+    question: "R1 redistributes EIGRP AS 100 into EIGRP AS 200. What metric do the routes get in AS 200 if none is configured?"
+    choices:
+      - {id: A, text: "Infinity, so a metric must be set", explanation: "Incorrect. This is true for other protocols, not EIGRP to EIGRP."}
+      - {id: B, text: "The original EIGRP metric components are kept", explanation: "Correct. EIGRP processes share the same metric, so it carries over."}
+      - {id: C, text: "A fixed metric of 20", explanation: "Incorrect. 20 is the OSPF default."}
+      - {id: D, text: "A new metric calculated from the outgoing interface of the redistributing router", explanation: "Incorrect. Hop count is not the EIGRP metric."}
+    answer: [B]
+    explanation: "The routes become external (D EX, distance 170) in AS 200."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0015
+    difficulty: medium
+    type: single
+    question: "A router in an OSPF NSSA redistributes static routes. How are they carried to area 0?"
+    choices:
+      - {id: A, text: "As Type 5 LSAs flooded directly into area 0 by the ASBR", explanation: "Incorrect. Type 5 LSAs are not allowed inside an NSSA."}
+      - {id: B, text: "As Type 3 LSAs created by the ASBR", explanation: "Incorrect. Type 3 LSAs are created by ABRs."}
+      - {id: C, text: "As Type 7 LSAs that the ABR translates into Type 5", explanation: "Correct. They show as N1/N2 in the NSSA and E1/E2 elsewhere."}
+      - {id: D, text: "They cannot leave the NSSA", explanation: "Incorrect. Translation is the purpose of NSSA."}
+    answer: [C]
+    explanation: "NSSA (RFC 3101) blocks external Type 5 LSAs but allows local redistribution through Type 7."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3101"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0016
+    difficulty: hard
+    type: multiple
+    question: "R1 runs OSPF on Gi0/0 (10.0.12.0/24) and Gi0/1 (10.0.13.0/24) and has redistribute ospf 1 metric 100000 10 255 1 1500 under router eigrp 100. Which two kinds of networks does EIGRP receive? (Choose two.)"
+    choices:
+      - {id: A, text: "Routes R1 learned from OSPF and installed in its RIB", explanation: "Correct. These are the OSPF routes in the RIB."}
+      - {id: B, text: "Connected networks of R1's OSPF-enabled interfaces, such as 10.0.12.0/24", explanation: "Correct. IPv4 redistribution includes connected networks covered by the OSPF process."}
+      - {id: C, text: "All connected networks of R1, even those not in OSPF", explanation: "Incorrect. That needs redistribute connected."}
+      - {id: D, text: "OSPF routes that lost to a lower-distance source", explanation: "Incorrect. Only RIB routes owned by OSPF are taken."}
+      - {id: E, text: "Static routes on R1", explanation: "Incorrect. That needs redistribute static."}
+    answer: [A, B]
+    explanation: "IPv6 differs: there the connected prefixes need include-connected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0017
+    difficulty: medium
+    type: config-task
+    question: "On R4, redistribute EIGRP AS 100 (classic) into OSPF process 1. The routes must be external type 1 with seed metric 50, and subnetted routes must be included."
+    model_answer: |-
+      router ospf 1
+       redistribute eigrp 100 subnets metric 50 metric-type 1
+      !
+      ! Verify: show ip ospf | include boundary  (R4 is an ASBR)
+      !         show ip route ospf on another router shows O E1 routes whose cost is 50 plus the path cost to R4
+      !         show ip ospf database external shows Metric Type: 1, Metric: 50
+    explanation: "E1 adds the internal path cost to the seed metric, so routers choose the closest ASBR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      R3 redistributes OSPF into RIP. The RIP neighbors do not receive any OSPF routes. Refer to the configuration. Which change fixes this?
+      ```
+      router rip
+       version 2
+       network 10.0.0.0
+       no auto-summary
+       redistribute ospf 1
+      ```
+    choices:
+      - {id: A, text: "Add default-metric 3 under router rip", explanation: "Correct. RIP needs a seed metric for routes from OSPF; otherwise they are infinite."}
+      - {id: B, text: "Add the subnets keyword to the redistribute command", explanation: "Incorrect. subnets is used only when redistributing into OSPF."}
+      - {id: C, text: "Change to version 1", explanation: "Incorrect. RIPv1 also needs a seed metric and cannot carry subnet masks."}
+      - {id: D, text: "Add passive-interface default", explanation: "Incorrect. This stops RIP updates."}
+    answer: [A]
+    explanation: "A metric on the redistribute command (redistribute ospf 1 metric 3) works as well."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0019
+    difficulty: medium
+    type: single
+    question: "In EIGRP named mode, where is the redistribute command configured?"
+    choices:
+      - {id: A, text: "Directly under router eigrp NAME", explanation: "Incorrect. Named mode needs an address family."}
+      - {id: B, text: "Under af-interface default", explanation: "Incorrect. af-interface holds interface settings."}
+      - {id: C, text: "Under the address family's topology base", explanation: "Correct. Redistribution, distance and variance live there."}
+      - {id: D, text: "On the interface with ip redistribute eigrp", explanation: "Incorrect. That command does not exist."}
+    answer: [C]
+    explanation: "router eigrp NAME > address-family ipv4 unicast autonomous-system 100 > topology base > redistribute ..."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0020
+    difficulty: easy
+    type: true-false
+    question: "True or false: with default settings, routes redistributed into EIGRP have administrative distance 170 on the other EIGRP routers."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. They are external EIGRP routes (D EX)."}
+      - {id: B, text: "False", explanation: "Incorrect. External EIGRP routes default to 170, not 90."}
+    answer: [A]
+    explanation: "This higher distance often decides which path wins when the same prefix is also known through OSPF (110)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0021
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the outputs. R6 is three hops farther from the ASBR than R5, yet both show the same metric. Why?
+      ```
+      R5# show ip route | include 172.20.0.0
+      O E2     172.20.0.0/16 [110/20] via 10.0.25.2, 00:10:02, GigabitEthernet0/0
+      R6# show ip route | include 172.20.0.0
+      O E2     172.20.0.0/16 [110/20] via 10.0.56.5, 00:10:02, GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "R5 and R6 use different auto-cost reference bandwidth values", explanation: "Incorrect. Reference bandwidth would change internal costs, not hide them."}
+      - {id: B, text: "The route is summarized at the ABR", explanation: "Incorrect. Summarization does not keep the metric fixed."}
+      - {id: C, text: "The route is E2, so the metric stays at the seed value", explanation: "Correct. E2 metrics do not add the internal cost."}
+      - {id: D, text: "OSPF adds internal costs only for routes that stay inside area 0", explanation: "Incorrect. Costs add up in every area."}
+    answer: [C]
+    explanation: "Use metric-type 1 when routers should see the full cost, or check the forward metric in show ip route <prefix>."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.4-q0022
+    difficulty: medium
+    type: single
+    question: "Which BGP origin code do routes injected with the redistribute command receive?"
+    choices:
+      - {id: A, text: "i (IGP)", explanation: "Incorrect. i is set for routes injected with the network command."}
+      - {id: B, text: "e (EGP)", explanation: "Incorrect. e refers to the historic EGP protocol."}
+      - {id: C, text: "r (RIB-failure)", explanation: "Incorrect. r is a status code, not an origin code."}
+      - {id: D, text: "? (incomplete)", explanation: "Correct. Redistributed routes have origin incomplete."}
+    answer: [D]
+    explanation: "Origin is a BGP best-path step: IGP is preferred over EGP, which is preferred over incomplete."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original

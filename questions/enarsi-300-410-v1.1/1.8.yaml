@@ -1,0 +1,337 @@
+certification: enarsi-300-410-v1.1
+topic: "1.8"
+questions:
+  - id: enarsi-300-410-v1.1-1.8-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main purpose of Bidirectional Forwarding Detection (BFD)?"
+    choices:
+      - {id: A, text: "To exchange routes faster than OSPF or EIGRP", explanation: "Incorrect. BFD carries no routing information."}
+      - {id: B, text: "To detect a failed forwarding path between two neighbors quickly", explanation: "Correct. It tells its client protocols when the path fails, often in under a second."}
+      - {id: C, text: "To encrypt routing protocol control-plane traffic between two neighboring routers", explanation: "Incorrect. BFD does not encrypt."}
+      - {id: D, text: "To discover neighbors on a multi-access segment", explanation: "Incorrect. BFD relies on its clients to know the neighbors."}
+    answer: [B]
+    explanation: "BFD (RFC 5880) is a light hello protocol that many clients (OSPF, EIGRP, BGP, static routes, FHRPs) can share."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0002
+    difficulty: easy
+    type: true-false
+    question: "True or false: BFD discovers its neighbors on its own and then tells routing protocols about them."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. BFD has no discovery mechanism."}
+      - {id: B, text: "False", explanation: "Correct. A client such as OSPF or BGP asks BFD to create a session to a neighbor it already knows."}
+    answer: [B]
+    explanation: "If no client registers a neighbor, no BFD session is created, even with BFD timers on the interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0003
+    difficulty: easy
+    type: single
+    question: "Which BFD operating mode do Cisco IOS XE routers normally use, where both sides send control packets periodically?"
+    choices:
+      - {id: A, text: "Demand mode", explanation: "Incorrect. In demand mode periodic control packets stop once the session is up."}
+      - {id: B, text: "Passive mode", explanation: "Incorrect. Passive is a role (waiting for the peer to send first), not the operating mode."}
+      - {id: C, text: "Asynchronous mode", explanation: "Correct. Each side sends control packets at the negotiated interval."}
+      - {id: D, text: "Echo-only mode, where each side loops its own packets through the neighbor", explanation: "Incorrect. Echo is a function used alongside asynchronous mode."}
+    answer: [C]
+    explanation: "RFC 5880 defines asynchronous and demand modes, plus the optional echo function."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0004
+    difficulty: easy
+    type: single
+    question: "Which destination port do single-hop BFD control packets use?"
+    choices:
+      - {id: A, text: "UDP 3785", explanation: "Incorrect. 3785 is used for echo packets."}
+      - {id: B, text: "TCP 179", explanation: "Incorrect. That is BGP."}
+      - {id: C, text: "UDP 4784", explanation: "Incorrect. 4784 is for multihop BFD."}
+      - {id: D, text: "UDP 3784", explanation: "Correct. RFC 5881 assigns 3784 to single-hop control packets."}
+    answer: [D]
+    explanation: "Single-hop control 3784, echo 3785, multihop control 4784."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5881"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0005
+    difficulty: medium
+    type: single
+    question: "How does the BFD echo function test the forwarding path?"
+    choices:
+      - {id: A, text: "The router sends packets addressed to itself, and the neighbor forwards them back without processing them", explanation: "Correct. The packets test the neighbor's forwarding plane."}
+      - {id: B, text: "The neighbor replies to each control packet with an ICMP echo reply", explanation: "Incorrect. Echo packets are not ICMP."}
+      - {id: C, text: "The neighbor's CPU reads each echo packet and sends a new one", explanation: "Incorrect. The point is that the neighbor's CPU is not involved."}
+      - {id: D, text: "Both routers stop sending packets and poll each other only on demand", explanation: "Incorrect. That describes demand mode."}
+    answer: [A]
+    explanation: "When echo is active, Cisco slows the control packets to the slow timer, because echo packets do the fast detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0006
+    difficulty: medium
+    type: calculation
+    question: "Both neighbors use bfd interval 300 min_rx 300 multiplier 3. About how long does it take to detect a failure?"
+    choices:
+      - {id: A, text: "300 ms", explanation: "Incorrect. One missed packet is not enough to declare a failure."}
+      - {id: B, text: "900 ms", explanation: "Correct. 3 x 300 ms."}
+      - {id: C, text: "3 seconds", explanation: "Incorrect. Timers are in milliseconds."}
+      - {id: D, text: "600 ms", explanation: "Incorrect. That would be a multiplier of 2."}
+    answer: [B]
+    explanation: "Detection time = remote multiplier x the negotiated interval of packets from the remote side."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0007
+    difficulty: hard
+    type: calculation
+    question: |-
+      Refer to the configuration. What is the detection time on R1 for failures of the path from R2?
+      ```
+      R1: interface GigabitEthernet0/0
+           bfd interval 200 min_rx 200 multiplier 3
+      R2: interface GigabitEthernet0/0
+           bfd interval 50 min_rx 50 multiplier 4
+      ```
+    choices:
+      - {id: A, text: "200 ms", explanation: "Incorrect. That is R2's negotiated interval toward R1 without the multiplier."}
+      - {id: B, text: "600 ms", explanation: "Incorrect. That is R2's detection time (R1's multiplier 3 x 200)."}
+      - {id: C, text: "800 ms", explanation: "Correct. R2 sends every max(50, 200) = 200 ms, and R1 uses R2's multiplier 4: 4 x 200."}
+      - {id: D, text: "150 ms", explanation: "Incorrect. R2 cannot send faster than R1's min_rx of 200 ms."}
+    answer: [C]
+    explanation: "The transmit interval is the larger of the sender's desired TX and the receiver's required RX; the detecting side multiplies by the sender's multiplier."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0008
+    difficulty: hard
+    type: calculation
+    question: "With the same configuration (R1: interval 200 min_rx 200 multiplier 3; R2: interval 50 min_rx 50 multiplier 4), what is R2's detection time for failures of the path from R1?"
+    choices:
+      - {id: A, text: "600 ms", explanation: "Correct. R1 sends every max(200, 50) = 200 ms, and R2 uses R1's multiplier 3."}
+      - {id: B, text: "200 ms", explanation: "Incorrect. One interval is not the detection time."}
+      - {id: C, text: "800 ms", explanation: "Incorrect. That is R1's detection time."}
+      - {id: D, text: "150 ms", explanation: "Incorrect. R1 does not send faster than its own 200 ms."}
+    answer: [A]
+    explanation: "Asymmetric settings give different detection times in each direction; matching timers keep behavior predictable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0009
+    difficulty: easy
+    type: single
+    question: "Which command makes the BGP session to 192.0.2.2 go down as soon as BFD detects a failure?"
+    choices:
+      - {id: A, text: "neighbor 192.0.2.2 timers 1 3", explanation: "Incorrect. This tunes BGP timers, not BFD."}
+      - {id: B, text: "neighbor 192.0.2.2 bfd interval 50", explanation: "Incorrect. This syntax does not exist."}
+      - {id: C, text: "bfd all-interfaces under router bgp", explanation: "Incorrect. That is the OSPF and EIGRP style command."}
+      - {id: D, text: "neighbor 192.0.2.2 fall-over bfd", explanation: "Correct. BGP registers the neighbor with BFD."}
+    answer: [D]
+    explanation: "Without BFD, BGP waits for its hold time (180 seconds by default) unless the interface goes down."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0010
+    difficulty: medium
+    type: single
+    question: "Which command enables BFD for OSPF on every OSPF interface of the process at once?"
+    choices:
+      - {id: A, text: "bfd all-interfaces under router ospf 1", explanation: "Correct. ip ospf bfd enables it on a single interface instead."}
+      - {id: B, text: "ip ospf fast-hello under every interface", explanation: "Incorrect. That is not a BFD command."}
+      - {id: C, text: "ospf bfd enable in global configuration", explanation: "Incorrect. This command does not exist."}
+      - {id: D, text: "neighbor all fall-over bfd under router ospf 1", explanation: "Incorrect. fall-over bfd is a BGP command."}
+    answer: [A]
+    explanation: "The interfaces still need BFD timers (bfd interval ... min_rx ... multiplier ...)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0011
+    difficulty: medium
+    type: single
+    question: "Which interface command sets BFD to send every 50 ms, accept packets every 50 ms and declare failure after three missed packets?"
+    choices:
+      - {id: A, text: "bfd timers 50 50 3", explanation: "Incorrect. This syntax does not exist."}
+      - {id: B, text: "bfd interval 50 min_rx 50 multiplier 3", explanation: "Correct. This is the interface BFD timer command."}
+      - {id: C, text: "bfd echo 50 3", explanation: "Incorrect. bfd echo only enables or disables the echo function."}
+      - {id: D, text: "ip bfd hello 50 dead 150 on the interface, then bfd enable under the process", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "IOS XE also supports BFD templates (bfd-template single-hop) with the same values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0012
+    difficulty: medium
+    type: single
+    question: "Which list contains the BFD session states defined in RFC 5880?"
+    choices:
+      - {id: A, text: "Idle, Connect, Active, Established", explanation: "Incorrect. These are BGP states."}
+      - {id: B, text: "Init, 2-Way, ExStart, Full", explanation: "Incorrect. These are OSPF neighbor states."}
+      - {id: C, text: "AdminDown, Down, Init, Up", explanation: "Correct. A three-way handshake moves the session from Down to Up."}
+      - {id: D, text: "Listen, Speak, Standby, Active", explanation: "Incorrect. These are HSRP states."}
+    answer: [C]
+    explanation: "AdminDown means the session is disabled by configuration and does not signal a failure to clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show bfd neighbors
+
+      IPv4 Sessions
+      NeighAddr                              LD/RD         RH/RS     State     Int
+      10.0.12.2                               1/4          Up        Up        Gi0/0
+      ```
+    choices:
+      - {id: A, text: "The session is still negotiating and has not reached Up", explanation: "Incorrect. Both RH/RS and State show Up."}
+      - {id: B, text: "10.0.12.2 is R1's own address on Gi0/0", explanation: "Incorrect. NeighAddr is the neighbor's address."}
+      - {id: C, text: "LD/RD are the local and remote multipliers", explanation: "Incorrect. LD/RD are the local and remote discriminators."}
+      - {id: D, text: "R1 has an Up session with 10.0.12.2 on Gi0/0, using local discriminator 1", explanation: "Correct. The discriminators identify the session on each side."}
+    answer: [D]
+    explanation: "show bfd neighbors details also lists the registered clients (for example OSPF) and the negotiated timers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two are advantages of BFD over tuning routing protocol hello timers to sub-second values? (Choose two.)"
+    choices:
+      - {id: A, text: "One BFD session can serve several client protocols toward the same neighbor", explanation: "Correct. OSPF, BGP and others share the same failure detection."}
+      - {id: B, text: "BFD replaces the routing protocol adjacency", explanation: "Incorrect. The routing protocol still forms its own adjacency."}
+      - {id: C, text: "BFD is light and can be handled in hardware or the data plane on many platforms", explanation: "Correct. This lowers CPU load compared with fast hellos."}
+      - {id: D, text: "BFD authenticates routing updates", explanation: "Incorrect. Routing protocols have their own authentication."}
+      - {id: E, text: "BFD reduces the size of the routing table", explanation: "Incorrect. BFD carries no routes."}
+    answer: [A, C]
+    explanation: "Fast hellos load each protocol's control plane separately; BFD centralizes and lightens detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0015
+    difficulty: hard
+    type: single
+    question: "Two routers run iBGP between loopbacks several hops apart and want BFD protection for that session. Which BFD variant applies?"
+    choices:
+      - {id: A, text: "Single-hop BFD with the echo function", explanation: "Incorrect. Single-hop BFD and echo are for directly connected neighbors."}
+      - {id: B, text: "Multihop BFD, which uses UDP port 4784", explanation: "Correct. RFC 5883 defines BFD for multihop paths."}
+      - {id: C, text: "Demand mode over UDP 3784", explanation: "Incorrect. 3784 is single-hop, and demand mode does not solve multihop."}
+      - {id: D, text: "BFD cannot protect sessions that are not directly connected", explanation: "Incorrect. Multihop BFD exists for this case."}
+    answer: [B]
+    explanation: "On IOS XE multihop BFD is set up with a multi-hop template and a BFD map for the peer addresses; exact support depends on platform and release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5883"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0016
+    difficulty: medium
+    type: single
+    question: "OSPF is registered with BFD on Gi0/0. The far-end router's forwarding fails, but the link stays up. What happens?"
+    choices:
+      - {id: A, text: "OSPF waits for its dead interval before removing the neighbor", explanation: "Incorrect. BFD notifies OSPF before the dead interval expires."}
+      - {id: B, text: "The interface is shut down automatically", explanation: "Incorrect. BFD does not change the interface state."}
+      - {id: C, text: "BFD itself reroutes the traffic to the next best path in the routing table", explanation: "Incorrect. BFD only reports; the routing protocol reconverges."}
+      - {id: D, text: "BFD detects the failure and OSPF brings the neighbor down at once", explanation: "Correct. OSPF then runs SPF and uses another path."}
+    answer: [D]
+    explanation: "This is the main use of BFD: fast failure detection when the link light stays on, such as across a switch or provider."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0017
+    difficulty: easy
+    type: single
+    question: "Which RFC defines the base Bidirectional Forwarding Detection protocol?"
+    choices:
+      - {id: A, text: "RFC 5880", explanation: "Correct. RFC 5880 is the base specification."}
+      - {id: B, text: "RFC 4271", explanation: "Incorrect. That is BGP-4."}
+      - {id: C, text: "RFC 2328", explanation: "Incorrect. That is OSPFv2."}
+      - {id: D, text: "RFC 5798", explanation: "Incorrect. That is VRRPv3."}
+    answer: [A]
+    explanation: "RFC 5881 covers single-hop IPv4/IPv6, RFC 5882 generic client use, RFC 5883 multihop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0018
+    difficulty: hard
+    type: single
+    question: "A static route to 10.90.0.0/16 via 10.0.12.2 out Gi0/0 must be removed as soon as BFD detects that 10.0.12.2 is unreachable. Which command enables this?"
+    choices:
+      - {id: A, text: "ip route 10.90.0.0 255.255.0.0 10.0.12.2 bfd", explanation: "Incorrect. BFD is not a keyword at the end of the static route."}
+      - {id: B, text: "ip route static bfd GigabitEthernet0/0 10.0.12.2", explanation: "Correct. It creates a BFD session used by static routes through that interface and next hop."}
+      - {id: C, text: "bfd all-interfaces in global configuration", explanation: "Incorrect. bfd all-interfaces is a routing process command."}
+      - {id: D, text: "track 1 bfd 10.0.12.2 GigabitEthernet0/0, then add track 1 to the static route", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "The static route itself must use the same interface and next hop, for example ip route 10.90.0.0 255.255.0.0 GigabitEthernet0/0 10.0.12.2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0019
+    difficulty: medium
+    type: single
+    question: "Why are single-hop BFD packets sent with an IP TTL of 255 and checked on receipt?"
+    choices:
+      - {id: A, text: "To let the packets cross up to 255 routers", explanation: "Incorrect. Single-hop BFD is only for directly connected neighbors."}
+      - {id: B, text: "To mark the packets for priority queuing", explanation: "Incorrect. TTL is not a QoS marking."}
+      - {id: C, text: "To ensure the packets came from a directly connected system and not from a remote attacker", explanation: "Correct. A packet that crossed a router would arrive with TTL below 255."}
+      - {id: D, text: "To make the neighbor loop every control packet back toward the sender as an echo packet", explanation: "Incorrect. Echo uses the destination address, not the TTL."}
+    answer: [C]
+    explanation: "RFC 5881 applies this GTSM-style check (RFC 5082) to single-hop sessions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5881"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      No BFD session forms between R1 and R2 on their shared link. OSPF is up. Refer to the configuration. What is missing?
+      ```
+      R1: interface GigabitEthernet0/0
+           bfd interval 100 min_rx 100 multiplier 3
+           ip ospf bfd
+      R2: interface GigabitEthernet0/0
+           bfd interval 100 min_rx 100 multiplier 3
+      ```
+    choices:
+      - {id: A, text: "R2 has no BFD client; it needs ip ospf bfd or bfd all-interfaces under OSPF", explanation: "Correct. Timers alone do not create a session."}
+      - {id: B, text: "The multiplier must be at least 5 on both sides", explanation: "Incorrect. 3 is a normal multiplier."}
+      - {id: C, text: "BFD requires the OSPF network type to be point-to-point", explanation: "Incorrect. BFD works on broadcast networks too."}
+      - {id: D, text: "The echo function must be disabled before a session forms", explanation: "Incorrect. Echo does not prevent a session from forming."}
+    answer: [A]
+    explanation: "Both sides need a client that registers the neighbor; show bfd neighbors details lists the registered protocols."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0021
+    difficulty: medium
+    type: config-task
+    question: "R1 Gi0/0 connects to R2 (10.0.12.2), which is both an OSPF neighbor and an eBGP neighbor in AS 65002. Configure R1 so that OSPF on Gi0/0 and the BGP session both use BFD with 100 ms intervals and a multiplier of 3. R1 is in AS 65001."
+    model_answer: |-
+      interface GigabitEthernet0/0
+       bfd interval 100 min_rx 100 multiplier 3
+       ip ospf bfd
+      !
+      router bgp 65001
+       neighbor 10.0.12.2 remote-as 65002
+       neighbor 10.0.12.2 fall-over bfd
+      !
+      ! R2 needs matching configuration.
+      ! Verify: show bfd neighbors details (clients OSPF and BGP, session Up, about 300 ms detection).
+    explanation: "One BFD session to 10.0.12.2 is shared by both clients; the interface command sets the timers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880", "https://www.rfc-editor.org/rfc/rfc5882"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.8-q0022
+    difficulty: medium
+    type: single
+    question: "What is characteristic of BFD demand mode?"
+    choices:
+      - {id: A, text: "Control packets are sent only when the client protocol changes state", explanation: "Incorrect. Demand mode is not tied to client state changes."}
+      - {id: B, text: "Echo packets replace control packets entirely and are always required", explanation: "Incorrect. Echo is an optional function, not demand mode."}
+      - {id: C, text: "Each side sends control packets at a faster rate than in asynchronous mode", explanation: "Incorrect. Demand mode sends fewer packets, not more."}
+      - {id: D, text: "Periodic control packets stop after the session is up; a Poll sequence checks the peer when needed", explanation: "Correct. Connectivity is verified by other means or on demand."}
+    answer: [D]
+    explanation: "Demand mode is defined in RFC 5880 but is rarely used; asynchronous mode is the normal choice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original

@@ -1,0 +1,349 @@
+certification: enarsi-300-410-v1.1
+topic: "1.9.d"
+questions:
+  - id: enarsi-300-410-v1.1-1.9.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which route types does a router advertise after eigrp stub is entered with no options?"
+    choices:
+      - {id: A, text: "Connected and static routes", explanation: "Incorrect. Static is not part of the default."}
+      - {id: B, text: "No routes at all", explanation: "Incorrect. That is receive-only."}
+      - {id: C, text: "Connected and summary routes", explanation: "Correct. The default is eigrp stub connected summary."}
+      - {id: D, text: "All EIGRP routes it has learned", explanation: "Incorrect. A stub does not pass on learned routes unless a leak map allows it."}
+    answer: [C]
+    explanation: "The running configuration shows the default as 'eigrp stub connected summary'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0002
+    difficulty: easy
+    type: single
+    question: "What is the main benefit of configuring branch routers as EIGRP stubs?"
+    choices:
+      - {id: A, text: "The hub does not send Queries to them, which limits the query scope", explanation: "Correct. This reduces stuck-in-active risk."}
+      - {id: B, text: "They can form adjacencies with the hub even when their K values do not match", explanation: "Incorrect. K values must still match."}
+      - {id: C, text: "They use OSPF areas instead of EIGRP", explanation: "Incorrect. Stub is an EIGRP feature."}
+      - {id: D, text: "They no longer need a default route", explanation: "Incorrect. Stubs usually rely on a default or summary route from the hub."}
+    answer: [A]
+    explanation: "Stubs also cannot become transit paths between other parts of the network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0003
+    difficulty: easy
+    type: single
+    question: "What does eigrp stub receive-only do?"
+    choices:
+      - {id: A, text: "The router advertises only its connected routes", explanation: "Incorrect. That is eigrp stub connected."}
+      - {id: B, text: "The router receives routes but advertises none", explanation: "Correct. It can be used only alone, not with other stub keywords."}
+      - {id: C, text: "The router receives only a default route", explanation: "Incorrect. Filtering what it receives is done on the hub."}
+      - {id: D, text: "The router stops sending Hellos", explanation: "Incorrect. Hellos are still needed for the adjacency."}
+    answer: [B]
+    explanation: "Remote LANs then need static routes on the hub, so receive-only is rarely used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0004
+    difficulty: easy
+    type: single
+    question: "Where is eigrp stub configured in EIGRP named mode?"
+    choices:
+      - {id: A, text: "Under af-interface for the WAN interface", explanation: "Incorrect. Stub is a router-level setting of the address family."}
+      - {id: B, text: "Under topology base", explanation: "Incorrect. Stub is not a topology setting."}
+      - {id: C, text: "On the WAN interface with ip eigrp stub, followed by the address family name and AS number", explanation: "Incorrect. This command does not exist."}
+      - {id: D, text: "Under the address family, such as address-family ipv4 unicast autonomous-system 100", explanation: "Correct. Stub applies to the whole address family."}
+    answer: [D]
+    explanation: "In classic mode it is entered directly under router eigrp <as>."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on the hub. Which statement is correct?
+      ```
+      HUB# show ip eigrp neighbors detail | include Address|Stub|Suppress
+      H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+      0   10.0.0.2                Tu0                      12 01:02:10   20   120  0  55
+         Stub Peer Advertising (CONNECTED SUMMARY ) Routes
+         Suppressing queries
+      ```
+    choices:
+      - {id: A, text: "The hub is configured as a stub router", explanation: "Incorrect. The output describes the neighbor 10.0.0.2."}
+      - {id: B, text: "10.0.0.2 is a stub, and the hub will not send it Queries", explanation: "Correct. It advertises connected and summary routes only."}
+      - {id: C, text: "10.0.0.2 advertises its static routes", explanation: "Incorrect. Static is not listed."}
+      - {id: D, text: "The adjacency is down because the hub does not accept stub peers by default", explanation: "Incorrect. The neighbor is up with a normal hold time."}
+    answer: [B]
+    explanation: "The stub setting is learned from the neighbor's Hello; the hub needs no configuration for it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Branch router BR1 has the configuration below. The hub does not learn BR1's static route to 192.168.50.0/24. What is missing?
+      ```
+      ip route 192.168.50.0 255.255.255.0 10.1.1.254
+      router eigrp 100
+       network 10.0.0.0
+       eigrp stub connected static
+      ```
+    choices:
+      - {id: A, text: "redistribute static under router eigrp 100", explanation: "Correct. The static keyword allows static routes, but they still have to be redistributed."}
+      - {id: B, text: "The summary keyword on the stub command", explanation: "Incorrect. Summary allows summaries, not static routes."}
+      - {id: C, text: "A network statement for 192.168.50.0 so that EIGRP includes the static route", explanation: "Incorrect. Network statements enable interfaces; a static route is not an interface."}
+      - {id: D, text: "The receive-only keyword", explanation: "Incorrect. That would stop all advertisements."}
+    answer: [A]
+    explanation: "Stub keywords only allow route types to be advertised; they do not inject routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0007
+    difficulty: hard
+    type: scenario
+    question: "A branch has two routers, BR1 and BR2, each with its own WAN link to the hub and a link between them. Both are configured with eigrp stub. BR1's WAN link fails, and the hub loses reachability to a LAN that only BR1 connects. Why?"
+    choices:
+      - {id: A, text: "BR2 learns the LAN from BR1 but, as a stub, does not advertise EIGRP-learned routes to the hub", explanation: "Correct. Stubs do not act as transit; a leak map on BR2 can allow it."}
+      - {id: B, text: "The hub stops sending Hellos to stub routers after a WAN failure", explanation: "Incorrect. Hellos are exchanged normally."}
+      - {id: C, text: "Stub routers cannot form neighbors with each other", explanation: "Incorrect. BR1 and BR2 can be neighbors."}
+      - {id: D, text: "The hub must also be configured as a stub", explanation: "Incorrect. The hub must not be a stub."}
+    answer: [A]
+    explanation: "Example on BR2: eigrp stub connected summary leak-map BR1-LANS, with the route map matching BR1's LAN prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0008
+    difficulty: medium
+    type: single
+    question: "Which stub keyword lets a stub router advertise selected routes it learned from other EIGRP neighbors?"
+    choices:
+      - {id: A, text: "redistributed", explanation: "Incorrect. It allows routes redistributed from other sources."}
+      - {id: B, text: "summary", explanation: "Incorrect. It allows summary routes created on the stub."}
+      - {id: C, text: "leak-map", explanation: "Correct. Routes permitted by the route map are advertised even though they were learned from EIGRP."}
+      - {id: D, text: "connected", explanation: "Incorrect. It allows connected routes only."}
+    answer: [C]
+    explanation: "leak-map is used for dual-homed branches where the stub routers need to cover for each other."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: the hub router must be configured with a special command before it can peer with EIGRP stub routers."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The hub learns the stub status from the stub's Hello."}
+      - {id: B, text: "False", explanation: "Correct. Only the remote router is configured as a stub."}
+    answer: [B]
+    explanation: "Configuring the hub as a stub would be a mistake: it would stop advertising the routes the branches need."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0010
+    difficulty: hard
+    type: scenario
+    question: "After a change window, branches lose routes to each other and to the data center, but their neighbors with the hub are up. The hub configuration now includes eigrp stub connected summary. What is the effect?"
+    choices:
+      - {id: A, text: "Only the branches' query handling changes", explanation: "Incorrect. Advertisements also change."}
+      - {id: B, text: "The hub drops all of its EIGRP neighbors until the stub command is removed again", explanation: "Incorrect. Neighbors stay up, as described."}
+      - {id: C, text: "The hub advertises everything, but branches stop sending Queries", explanation: "Incorrect. A stub hub stops advertising learned routes."}
+      - {id: D, text: "The hub advertises only its connected and summary routes, so learned routes are not passed to branches", explanation: "Correct. Remove the stub configuration from the hub."}
+    answer: [D]
+    explanation: "Stub belongs on routers at the edge, never on transit routers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two keywords can be combined in one eigrp stub command? (Choose two.)"
+    choices:
+      - {id: A, text: "connected", explanation: "Correct. It can be combined with static, summary, redistributed and leak-map."}
+      - {id: B, text: "receive-only together with connected", explanation: "Incorrect. receive-only cannot be combined with other keywords."}
+      - {id: C, text: "static", explanation: "Correct. For example eigrp stub connected static."}
+      - {id: D, text: "transit", explanation: "Incorrect. There is no transit keyword."}
+      - {id: E, text: "passive", explanation: "Incorrect. passive is a separate interface concept."}
+    answer: [A, C]
+    explanation: "Valid keywords: connected, static, summary, redistributed, leak-map, and receive-only (alone)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0012
+    difficulty: medium
+    type: single
+    question: "A stub router has eigrp stub connected. Which connected networks does it advertise?"
+    choices:
+      - {id: A, text: "Every connected interface on the router, whether or not it is enabled for EIGRP", explanation: "Incorrect. The networks must be in EIGRP."}
+      - {id: B, text: "Only the WAN interface network", explanation: "Incorrect. LAN networks in EIGRP are advertised too."}
+      - {id: C, text: "Connected networks covered by network statements or redistribute connected", explanation: "Correct. The stub keyword allows them; EIGRP must still include them."}
+      - {id: D, text: "Only loopback networks", explanation: "Incorrect. Any EIGRP-enabled connected network qualifies."}
+    answer: [C]
+    explanation: "Like static, the connected keyword is a permission, not a way to add networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0013
+    difficulty: medium
+    type: single
+    question: "The hub loses a route and has no feasible successor. Which neighbors receive a Query?"
+    choices:
+      - {id: A, text: "All neighbors, including stubs", explanation: "Incorrect. Stub neighbors are skipped."}
+      - {id: B, text: "Only non-stub neighbors", explanation: "Correct. Stub neighbors cannot provide a transit path, so they are not queried."}
+      - {id: C, text: "Only stub neighbors", explanation: "Incorrect. It is the other way around."}
+      - {id: D, text: "No neighbors; the route is removed", explanation: "Incorrect. Non-stub neighbors are still queried."}
+    answer: [B]
+    explanation: "In a hub-and-spoke design with all spokes as stubs, a Query from the hub goes nowhere, so the hub replies or removes the route quickly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      BR1 summarizes its LANs toward the hub but the hub receives only BR1's WAN network. Refer to the configuration. What is the cause?
+      ```
+      interface GigabitEthernet0/0
+       description WAN to hub
+       ip summary-address eigrp 100 10.31.0.0 255.255.252.0
+      router eigrp 100
+       network 10.0.0.0
+       eigrp stub connected
+      ```
+    choices:
+      - {id: A, text: "The summary keyword is missing from eigrp stub, so the summary is not advertised", explanation: "Correct. Use eigrp stub connected summary (the default)."}
+      - {id: B, text: "A summary cannot be configured on the WAN interface of an EIGRP stub router", explanation: "Incorrect. Summaries are normally configured on the WAN interface."}
+      - {id: C, text: "The summary mask is wrong for four /24 networks", explanation: "Incorrect. 255.255.252.0 is /22."}
+      - {id: D, text: "The hub must be configured with the same summary", explanation: "Incorrect. The summary is created on the branch."}
+    answer: [A]
+    explanation: "Because the summary suppresses the LAN components and the stub blocks the summary, only the WAN network remains."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0015
+    difficulty: medium
+    type: single
+    question: "A branch router redistributes OSPF from a local site network into EIGRP. Which stub keyword allows these routes to be advertised to the hub?"
+    choices:
+      - {id: A, text: "connected", explanation: "Incorrect. That covers connected routes only."}
+      - {id: B, text: "static", explanation: "Incorrect. That covers static routes only."}
+      - {id: C, text: "summary", explanation: "Incorrect. That covers summaries only."}
+      - {id: D, text: "redistributed", explanation: "Correct. It allows routes redistributed into EIGRP."}
+    answer: [D]
+    explanation: "Combine it with other keywords as needed, for example eigrp stub connected summary redistributed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0016
+    difficulty: easy
+    type: single
+    question: "Which statement about an EIGRP stub router is true?"
+    choices:
+      - {id: A, text: "It cannot form an adjacency with a hub router", explanation: "Incorrect. Stubs form normal adjacencies."}
+      - {id: B, text: "It does not act as a transit path for other EIGRP routers", explanation: "Correct. It advertises only the route types allowed by its keywords."}
+      - {id: C, text: "It uses a different AS number from the hub", explanation: "Incorrect. The AS must match."}
+      - {id: D, text: "It ignores all routes that the hub sends except the default route", explanation: "Incorrect. A stub receives routes normally."}
+    answer: [B]
+    explanation: "This is why stubs fit remote sites with one or two WAN links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0017
+    difficulty: medium
+    type: config-task
+    question: "BR2 runs classic EIGRP AS 100 as a stub with the default route types. Allow BR2 to also advertise BR1's LAN 10.31.8.0/24, learned from BR1 over the branch link, to the hub."
+    model_answer: |-
+      ip prefix-list BR1-LAN seq 5 permit 10.31.8.0/24
+      !
+      route-map LEAK-BR1 permit 10
+       match ip address prefix-list BR1-LAN
+      !
+      router eigrp 100
+       eigrp stub connected summary leak-map LEAK-BR1
+      !
+      ! Verify on the hub: show ip eigrp neighbors detail (BR2 shows a leak-map in its stub flags)
+      ! and show ip eigrp topology 10.31.8.0/24 (a path via BR2).
+    explanation: "The leak map keeps the stub behavior but lets the named prefix pass as a transit route, so the hub can reach BR1's LAN if BR1's WAN fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0018
+    difficulty: hard
+    type: single
+    question: "A DMVPN hub has 300 spokes running EIGRP. When a data center prefix fails, the hub's route goes stuck in active. Which change most directly fixes the design problem?"
+    choices:
+      - {id: A, text: "Increase the active timer to 10 minutes", explanation: "Incorrect. It hides the symptom; Queries still reach every spoke."}
+      - {id: B, text: "Configure eigrp stub on the spokes", explanation: "Correct. The hub stops querying 300 spokes."}
+      - {id: C, text: "Disable split horizon on the hub tunnel", explanation: "Incorrect. That affects route advertisement, not Queries."}
+      - {id: D, text: "Lower the hello interval on the tunnel", explanation: "Incorrect. Hellos do not limit Queries."}
+    answer: [B]
+    explanation: "Stub spokes plus a summary or default from the hub keep the query domain small."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0019
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the running configuration on BR3. The engineer typed only eigrp stub. Which statement is correct?
+      ```
+      router eigrp 100
+       network 10.0.0.0
+       eigrp stub connected summary
+      ```
+    choices:
+      - {id: A, text: "IOS added connected summary because that is the default stub setting", explanation: "Correct. eigrp stub alone equals eigrp stub connected summary."}
+      - {id: B, text: "The router is receive-only", explanation: "Incorrect. receive-only would be shown explicitly."}
+      - {id: C, text: "The router advertises static routes too", explanation: "Incorrect. Static is not in the list."}
+      - {id: D, text: "The configuration is invalid because the keywords were not typed, so stub is ignored", explanation: "Incorrect. IOS fills in the default keywords."}
+    answer: [A]
+    explanation: "Check the running configuration and the hub's neighbor detail to see the real stub flags."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0020
+    difficulty: easy
+    type: single
+    question: "Does the EIGRP stub feature work for EIGRP for IPv6?"
+    choices:
+      - {id: A, text: "No, it is limited to IPv4", explanation: "Incorrect. Stub works for both address families."}
+      - {id: B, text: "Only in classic mode", explanation: "Incorrect. Named mode also supports it."}
+      - {id: C, text: "Yes, with the same eigrp stub keywords", explanation: "Correct. It is configured in the IPv6 process or address family."}
+      - {id: D, text: "Only with receive-only, because IPv6 stubs cannot advertise connected prefixes", explanation: "Incorrect. All keywords are available."}
+    answer: [C]
+    explanation: "In named mode it is set separately per address family."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      BR4 has eigrp stub receive-only. Users at BR4 can reach the data center, but return traffic fails. Refer to the hub output. What is needed?
+      ```
+      HUB# show ip route 10.44.0.0
+      % Subnet not in table
+      ```
+    choices:
+      - {id: A, text: "Nothing; the hub will learn 10.44.0.0 after the next Update", explanation: "Incorrect. A receive-only stub never advertises its networks."}
+      - {id: B, text: "A static route on the hub for BR4's LAN, or change BR4 to eigrp stub connected", explanation: "Correct. The hub has no route to BR4's LAN."}
+      - {id: C, text: "A default route on BR4", explanation: "Incorrect. BR4 already reaches the data center; the return path is missing."}
+      - {id: D, text: "Disable split horizon on the hub interface that faces BR4 so the LAN route can return", explanation: "Incorrect. The hub never receives the route at all."}
+    answer: [B]
+    explanation: "Receive-only fits cases where the hub already has static routes for the branch; otherwise use connected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.d-q0022
+    difficulty: medium
+    type: single
+    question: "Which hub command shows that a neighbor is a stub and which route types it advertises?"
+    choices:
+      - {id: A, text: "show ip eigrp topology", explanation: "Incorrect. It shows routes, not neighbor flags."}
+      - {id: B, text: "show ip eigrp interfaces", explanation: "Incorrect. It shows interfaces and peer counts."}
+      - {id: C, text: "show ip protocols, which lists each neighbor with its stub flags", explanation: "Incorrect. It shows the local stub setting, not the neighbor's."}
+      - {id: D, text: "show ip eigrp neighbors detail", explanation: "Correct. It shows 'Stub Peer Advertising (...) Routes' and 'Suppressing queries'."}
+    answer: [D]
+    explanation: "On the branch, show ip protocols confirms the local stub configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original

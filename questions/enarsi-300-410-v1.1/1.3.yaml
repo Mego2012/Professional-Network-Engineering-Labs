@@ -1,0 +1,365 @@
+certification: enarsi-300-410-v1.1
+topic: "1.3"
+questions:
+  - id: enarsi-300-410-v1.1-1.3-q0001
+    difficulty: easy
+    type: single
+    question: "What does split horizon prevent in a distance vector protocol?"
+    choices:
+      - {id: A, text: "Advertising a route out of the interface on which it was learned", explanation: "Correct. This stops a neighbor from learning back its own route."}
+      - {id: B, text: "Advertising routes to neighbors in a different autonomous system", explanation: "Incorrect. That is controlled by redistribution, not split horizon."}
+      - {id: C, text: "Installing two equal-cost paths to the same prefix", explanation: "Incorrect. Load balancing is controlled by maximum-paths."}
+      - {id: D, text: "Sending updates faster than the configured update timer", explanation: "Incorrect. Timers are not related to split horizon."}
+    answer: [A]
+    explanation: "Split horizon is enabled by default for RIP and EIGRP on most interface types."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0002
+    difficulty: easy
+    type: single
+    question: "A RIP router loses a directly connected network. What does route poisoning do?"
+    choices:
+      - {id: A, text: "Removes the route silently and waits for neighbors to time it out", explanation: "Incorrect. Poisoning actively tells neighbors."}
+      - {id: B, text: "Advertises the route with metric 16 so neighbors mark it unreachable", explanation: "Correct. 16 is infinity in RIP."}
+      - {id: C, text: "Advertises the route with metric 15 so neighbors keep it only as a last-resort backup path", explanation: "Incorrect. 15 is still a valid metric."}
+      - {id: D, text: "Sends the route to Null0 on all neighbors", explanation: "Incorrect. RIP does not install Null0 routes on neighbors."}
+    answer: [B]
+    explanation: "Poisoning speeds up convergence compared with waiting for the invalid timer (180 seconds by default)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0003
+    difficulty: easy
+    type: single
+    question: "Which statement describes poison reverse?"
+    choices:
+      - {id: A, text: "A router stops sending any routing updates on an interface for a while after a link failure", explanation: "Incorrect. That is closer to a passive interface."}
+      - {id: B, text: "A router doubles the metric of routes learned from a neighbor", explanation: "Incorrect. There is no metric doubling."}
+      - {id: C, text: "A router sends a learned route back to its source with an infinite metric", explanation: "Correct. It overrides split horizon with an explicit 'unreachable through me'."}
+      - {id: D, text: "A router ignores updates for a route during a hold-down period", explanation: "Incorrect. That is the hold-down timer."}
+    answer: [C]
+    explanation: "Poison reverse is stronger than plain split horizon because the neighbor receives an explicit infinite metric."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0004
+    difficulty: easy
+    type: single
+    question: "Which hop count does RIP treat as unreachable?"
+    choices:
+      - {id: A, text: "15", explanation: "Incorrect. 15 is the highest reachable hop count."}
+      - {id: B, text: "255", explanation: "Incorrect. 255 is the maximum EIGRP hop count setting."}
+      - {id: C, text: "100", explanation: "Incorrect. 100 is the EIGRP default maximum hop count."}
+      - {id: D, text: "16", explanation: "Correct. A metric of 16 means infinity."}
+    answer: [D]
+    explanation: "The small infinity limits counting to infinity but also limits RIP networks to 15 hops."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      In a DMVPN network the hub runs classic EIGRP AS 100 on Tunnel0. Spokes learn the hub's LAN but not the other spokes' LANs. Which command on the hub fixes this?
+      ```
+      HUB# show ip eigrp neighbors
+      EIGRP-IPv4 Neighbors for AS(100)
+      H   Address         Interface    Hold Uptime   SRTT   RTO  Q  Seq
+      1   172.16.0.3      Tu0            13 00:21:40   12   100  0  41
+      0   172.16.0.2      Tu0            11 00:21:44   15   100  0  38
+      ```
+    choices:
+      - {id: A, text: "ip summary-address eigrp 100 0.0.0.0 0.0.0.0 on Tunnel0", explanation: "Incorrect. This only sends a default route to spokes."}
+      - {id: B, text: "no ip split-horizon eigrp 100 on Tunnel0", explanation: "Correct. Spoke routes learned on Tunnel0 can then be sent back out Tunnel0."}
+      - {id: C, text: "ip hello-interval eigrp 100 1 on Tunnel0", explanation: "Incorrect. Timers do not affect which routes are advertised."}
+      - {id: D, text: "eigrp stub connected on each spoke", explanation: "Incorrect. Stub limits what spokes advertise, not what the hub relays."}
+    answer: [B]
+    explanation: "All spokes are reached through one multipoint interface, so split horizon blocks spoke-to-spoke route updates."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0006
+    difficulty: medium
+    type: single
+    question: "The DMVPN hub uses EIGRP named mode. Where is split horizon disabled for the tunnel?"
+    choices:
+      - {id: A, text: "no ip split-horizon eigrp under interface Tunnel0", explanation: "Incorrect. That is the classic mode interface command."}
+      - {id: B, text: "no split-horizon under topology base", explanation: "Incorrect. topology base holds route-level settings such as redistribution and distance."}
+      - {id: C, text: "no split-horizon under af-interface Tunnel0", explanation: "Correct. Named mode keeps interface settings under af-interface."}
+      - {id: D, text: "no auto-summary under address-family ipv4", explanation: "Incorrect. This is unrelated to split horizon."}
+    answer: [C]
+    explanation: "Named mode: router eigrp NAME > address-family ipv4 autonomous-system 100 > af-interface Tunnel0 > no split-horizon."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0007
+    difficulty: medium
+    type: single
+    question: "How does eBGP prevent routing loops between autonomous systems?"
+    choices:
+      - {id: A, text: "It limits the AS_PATH length to 15", explanation: "Incorrect. There is no default AS_PATH length limit."}
+      - {id: B, text: "It applies split horizon to every eBGP session so routes never return to the sending AS", explanation: "Incorrect. The eBGP mechanism is based on AS_PATH."}
+      - {id: C, text: "It rejects updates whose AS_PATH contains its own AS number", explanation: "Correct. A route that already passed through the local AS is discarded."}
+      - {id: D, text: "It sets the next hop to itself on every advertisement", explanation: "Incorrect. Next-hop changes do not stop loops."}
+    answer: [C]
+    explanation: "neighbor allowas-in relaxes this check when the same AS number is used at several sites."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0008
+    difficulty: medium
+    type: single
+    question: "R1, R2 and R3 are in AS 65001. R1 peers with R2, and R2 peers with R3, using iBGP; R1 and R3 do not peer. R3 lacks routes that R1 advertises. Why?"
+    choices:
+      - {id: A, text: "R2 does not advertise iBGP-learned routes to another iBGP peer", explanation: "Correct. This iBGP split horizon rule prevents loops inside the AS."}
+      - {id: B, text: "iBGP sessions can only form between directly connected routers", explanation: "Incorrect. iBGP peers are often loopback-to-loopback across the IGP."}
+      - {id: C, text: "R3 rejects the routes because its AS is in the AS_PATH", explanation: "Incorrect. iBGP does not add the AS to the AS_PATH."}
+      - {id: D, text: "R2 must set next-hop-self for the routes to be sent", explanation: "Incorrect. next-hop-self affects reachability, not whether routes are sent."}
+    answer: [A]
+    explanation: "Use a full iBGP mesh, route reflectors or confederations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0009
+    difficulty: hard
+    type: multiple
+    question: "Which two BGP attributes does a route reflector use to prevent loops? (Choose two.)"
+    choices:
+      - {id: A, text: "ORIGINATOR_ID", explanation: "Correct. A router drops a reflected route that carries its own router ID."}
+      - {id: B, text: "LOCAL_PREF", explanation: "Incorrect. Local preference is for path selection."}
+      - {id: C, text: "CLUSTER_LIST", explanation: "Correct. A route reflector drops a route that already lists its cluster ID."}
+      - {id: D, text: "MULTI_EXIT_DISC", explanation: "Incorrect. MED influences entry points from a neighbor AS."}
+      - {id: E, text: "ATOMIC_AGGREGATE", explanation: "Incorrect. It signals that aggregation lost path detail."}
+    answer: [A, C]
+    explanation: "RFC 4456 defines both optional non-transitive attributes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4456"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      R2 and R3 both perform mutual redistribution between RIP and OSPF with the same route maps. What is the purpose of sequence 10 in OSPF-TO-RIP?
+      ```
+      route-map RIP-TO-OSPF deny 10
+       match tag 110
+      route-map RIP-TO-OSPF permit 20
+       set tag 120
+      !
+      route-map OSPF-TO-RIP deny 10
+       match tag 120
+      route-map OSPF-TO-RIP permit 20
+       set tag 110
+      ```
+    choices:
+      - {id: A, text: "It stops OSPF-native routes from entering RIP", explanation: "Incorrect. OSPF-native routes carry no tag and pass sequence 20."}
+      - {id: B, text: "It blocks routes that came from RIP from being fed back into RIP", explanation: "Correct. Routes tagged 120 entered OSPF from RIP at R2 or R3."}
+      - {id: C, text: "It sets tag 120 on every route sent to RIP", explanation: "Incorrect. Sequence 10 is a deny and has no set clause."}
+      - {id: D, text: "It removes routes with metric 120 from the RIP domain", explanation: "Incorrect. match tag compares tags, not metrics."}
+    answer: [B]
+    explanation: "Each direction tags what it injects and denies what the other direction tagged, which stops route feedback at the second redistribution point."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two kinds of routes can carry a route tag that a remote router can match? (Choose two.)"
+    choices:
+      - {id: A, text: "RIPv1 routes", explanation: "Incorrect. RIPv1 has no tag field; RIPv2 added one."}
+      - {id: B, text: "OSPF external routes (Type 5 and Type 7 LSAs)", explanation: "Correct. External LSAs have an External Route Tag field."}
+      - {id: C, text: "OSPF intra-area routes from Type 1 LSAs", explanation: "Incorrect. Router LSAs have no tag field."}
+      - {id: D, text: "EIGRP external routes", explanation: "Correct. They carry an administrator tag."}
+      - {id: E, text: "Connected routes on the local router", explanation: "Incorrect. A tag is set when a route is redistributed."}
+    answer: [B, D]
+    explanation: "Tags let a downstream redistribution point recognize where a route entered the domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0012
+    difficulty: medium
+    type: single
+    question: "What is the default maximum hop count for EIGRP routes on Cisco IOS XE?"
+    choices:
+      - {id: A, text: "15", explanation: "Incorrect. 15 is the RIP limit."}
+      - {id: B, text: "255", explanation: "Incorrect. 255 is the highest value that can be configured."}
+      - {id: C, text: "16", explanation: "Incorrect. 16 is RIP infinity."}
+      - {id: D, text: "100", explanation: "Correct. It can be changed with metric maximum-hops."}
+    answer: [D]
+    explanation: "Hop count is not part of the EIGRP composite metric; it only limits how far a route can propagate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0013
+    difficulty: hard
+    type: scenario
+    question: "R5 has interfaces only in OSPF area 1 and area 2; no router in area 2 connects to area 0. Area 2 routers do not learn area 0 or area 1 prefixes. Which OSPF rule explains this?"
+    choices:
+      - {id: A, text: "Inter-area routes must pass through area 0, so summaries from a non-backbone area are not passed on", explanation: "Correct. This rule prevents inter-area loops; a virtual link through area 1 is the usual fix."}
+      - {id: B, text: "OSPF split horizon blocks LSAs from going back into a different area", explanation: "Incorrect. OSPF does not use split horizon; it uses area rules."}
+      - {id: C, text: "Area 2 must be configured as a stub area first", explanation: "Incorrect. Stub areas still need a path to area 0."}
+      - {id: D, text: "R5 needs a higher router priority to become an ABR", explanation: "Incorrect. Priority decides the DR, not the ABR role."}
+    answer: [A]
+    explanation: "OSPF is loop-free inside an area because of SPF; between areas it relies on the hub-and-spoke design around area 0."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0014
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the RIP hold-down timer?"
+    choices:
+      - {id: A, text: "To delay the first update after an interface comes up", explanation: "Incorrect. That is not the hold-down timer."}
+      - {id: B, text: "To remove a route from the routing table completely after it has stopped being refreshed", explanation: "Incorrect. That is the flush timer."}
+      - {id: C, text: "To ignore worse updates for a route that just became unreachable", explanation: "Correct. Old information still moving through the network cannot restore the route."}
+      - {id: D, text: "To control how often periodic updates are sent", explanation: "Incorrect. That is the update timer (30 seconds)."}
+    answer: [C]
+    explanation: "Cisco RIP defaults: update 30, invalid 180, hold-down 180, flush 240 seconds."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0015
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the debug output from R1 just after GigabitEthernet0/2 failed. What is R1 doing?
+      ```
+      RIP: sending v2 flash update to 224.0.0.9 via GigabitEthernet0/0 (10.0.12.1)
+      RIP: build flash update entries
+              10.5.5.0/24 via 0.0.0.0, metric 16, tag 0
+      ```
+    choices:
+      - {id: A, text: "Poisoning 10.5.5.0/24 in a triggered update", explanation: "Correct. Metric 16 marks the lost network as unreachable."}
+      - {id: B, text: "Advertising 10.5.5.0/24 as a backup route", explanation: "Incorrect. Metric 16 is infinity, not a backup."}
+      - {id: C, text: "Sending a periodic update with a tagged route", explanation: "Incorrect. A flash update is a triggered update, and tag 0 means no tag."}
+      - {id: D, text: "Requesting the route from the neighbor at 10.0.12.1", explanation: "Incorrect. 10.0.12.1 is R1's own address used as the source."}
+    answer: [A]
+    explanation: "A flash (triggered) update is sent at once instead of waiting for the 30-second update."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0016
+    difficulty: hard
+    type: scenario
+    question: "Two customer sites both use AS 65010 and connect to the same provider over eBGP. Site B receives site A's prefixes in its BGP session but does not install them. Which change on site B's router accepts them?"
+    choices:
+      - {id: A, text: "neighbor 203.0.113.1 next-hop-self", explanation: "Incorrect. The routes are rejected before next-hop processing."}
+      - {id: B, text: "neighbor 203.0.113.1 send-community", explanation: "Incorrect. Communities do not affect the AS_PATH check."}
+      - {id: C, text: "neighbor 203.0.113.1 remove-private-as", explanation: "Incorrect. This changes outbound updates, not the inbound check."}
+      - {id: D, text: "neighbor 203.0.113.1 allowas-in", explanation: "Correct. It accepts routes that contain the local AS in the AS_PATH."}
+    answer: [D]
+    explanation: "The provider can instead use as-override. Either way, only relax the check when the design really needs it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0017
+    difficulty: medium
+    type: single
+    question: "How does the EIGRP feasibility condition prevent loops when a backup path is chosen?"
+    choices:
+      - {id: A, text: "A backup is used only if its reported distance is lower than the current feasible distance", explanation: "Correct. Such a neighbor cannot be routing through the local router."}
+      - {id: B, text: "A backup is used only if its hop count is lower than 15", explanation: "Incorrect. Hop count is not part of the condition."}
+      - {id: C, text: "A backup path is used only after every neighbor has answered a Query for the lost route", explanation: "Incorrect. A feasible successor is used without a Query."}
+      - {id: D, text: "A backup is used only if its metric equals the successor's metric", explanation: "Incorrect. Unequal metrics are normal for feasible successors."}
+    answer: [A]
+    explanation: "DUAL's feasibility condition is the core of EIGRP loop prevention, together with split horizon and poison reverse."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0018
+    difficulty: medium
+    type: single
+    question: "Two routers redistribute between EIGRP and OSPF. Which filtering approach prevents route feedback without using tags?"
+    choices:
+      - {id: A, text: "Use passive-interface on the redistribution routers' links", explanation: "Incorrect. This breaks adjacencies, not just feedback."}
+      - {id: B, text: "Set a higher seed metric on both redistribute commands", explanation: "Incorrect. A metric does not stop a route from being re-injected."}
+      - {id: C, text: "Permit only each domain's own prefixes, using prefix lists, at each redistribution point", explanation: "Correct. Routes that came from the other domain are not sent back."}
+      - {id: D, text: "Disable split horizon on the redistribution routers", explanation: "Incorrect. That increases loop risk."}
+    answer: [C]
+    explanation: "Prefix lists work when address blocks are well known; tags scale better when they are not."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0019
+    difficulty: easy
+    type: true-false
+    question: "True or false: EIGRP split horizon is enabled by default on an Ethernet interface."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. It must be disabled manually where needed, such as a DMVPN hub tunnel."}
+      - {id: B, text: "False", explanation: "Incorrect. Split horizon is on by default for EIGRP on Ethernet."}
+    answer: [A]
+    explanation: "show ip eigrp interfaces detail shows 'Split-horizon is enabled' for the interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0020
+    difficulty: hard
+    type: config-task
+    question: "R3 is one of two routers that redistribute between EIGRP AS 100 (classic) and OSPF process 1. Configure tag-based loop prevention on R3: routes from EIGRP get tag 90 in OSPF, routes from OSPF get tag 110 in EIGRP, and no route is redistributed back into the domain it came from. Use seed metric 100000 10 255 1 1500 for EIGRP."
+    model_answer: |-
+      route-map EIGRP-TO-OSPF deny 10
+       match tag 110
+      route-map EIGRP-TO-OSPF permit 20
+       set tag 90
+      !
+      route-map OSPF-TO-EIGRP deny 10
+       match tag 90
+      route-map OSPF-TO-EIGRP permit 20
+       set tag 110
+      !
+      router ospf 1
+       redistribute eigrp 100 subnets route-map EIGRP-TO-OSPF
+      router eigrp 100
+       redistribute ospf 1 metric 100000 10 255 1 1500 route-map OSPF-TO-EIGRP
+      !
+      ! Apply the same configuration on the second redistribution router.
+      ! Verify: show ip route <prefix> shows 'Tag 90' / 'Tag 110' on the redistributed routes.
+    explanation: "Each route map denies the tag that the other direction set. Both redistribution routers must use the same tag values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      R2 and R3 use the configuration below for EIGRP/OSPF mutual redistribution. EIGRP routes still come back into EIGRP as external routes. What is wrong?
+      ```
+      route-map E2O deny 10
+       match tag 110
+      route-map E2O permit 20
+       set tag 90
+      route-map O2E deny 10
+       match tag 110
+      route-map O2E permit 20
+       set tag 110
+      !
+      router ospf 1
+       redistribute eigrp 100 subnets route-map E2O
+      router eigrp 100
+       redistribute ospf 1 metric 100000 10 255 1 1500 route-map O2E
+      ```
+    choices:
+      - {id: A, text: "E2O must deny tag 90 instead of tag 110", explanation: "Incorrect. E2O correctly blocks routes that came from OSPF (tag 110)."}
+      - {id: B, text: "O2E must deny tag 90, the tag set on routes that came from EIGRP", explanation: "Correct. O2E currently checks the wrong tag, so EIGRP-origin routes pass."}
+      - {id: C, text: "The subnets keyword prevents tags from being set", explanation: "Incorrect. subnets only allows non-classful networks to be redistributed."}
+      - {id: D, text: "EIGRP routes cannot be tagged when entering OSPF", explanation: "Incorrect. OSPF external LSAs carry the tag."}
+    answer: [B]
+    explanation: "Write down which tag means 'came from EIGRP' and which means 'came from OSPF', then check that each deny uses the other direction's tag."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.3-q0022
+    difficulty: easy
+    type: multiple
+    question: "Which two mechanisms does RIP use to prevent routing loops? (Choose two.)"
+    choices:
+      - {id: A, text: "The DUAL feasibility condition", explanation: "Incorrect. DUAL belongs to EIGRP."}
+      - {id: B, text: "Split horizon", explanation: "Correct. Routes are not sent back out their learning interface."}
+      - {id: C, text: "AS_PATH checking", explanation: "Incorrect. That is BGP."}
+      - {id: D, text: "Hold-down timers", explanation: "Correct. They stop old information from restoring a failed route."}
+      - {id: E, text: "SPF calculation over a full topology map", explanation: "Incorrect. That is link-state routing (OSPF, IS-IS)."}
+    answer: [B, D]
+    explanation: "RIP also uses route poisoning, poison reverse, triggered updates and the 15-hop limit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2453"]
+    source: original

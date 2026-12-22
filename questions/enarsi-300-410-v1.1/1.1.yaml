@@ -1,0 +1,345 @@
+certification: enarsi-300-410-v1.1
+topic: "1.1"
+questions:
+  - id: enarsi-300-410-v1.1-1.1-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default administrative distance of an internal EIGRP route on Cisco IOS XE?"
+    choices:
+      - {id: A, text: "110", explanation: "Incorrect. 110 is the default for OSPF."}
+      - {id: B, text: "90", explanation: "Correct. Internal EIGRP routes (code D) use 90."}
+      - {id: C, text: "170", explanation: "Incorrect. 170 is the default for external EIGRP routes (D EX)."}
+      - {id: D, text: "100", explanation: "Incorrect. 100 was the distance of the legacy IGRP protocol."}
+    answer: [B]
+    explanation: "EIGRP uses two defaults: 90 for internal routes and 170 for routes redistributed into EIGRP (external)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0002
+    difficulty: easy
+    type: single
+    question: "A route appears in the routing table with the code D EX. Which administrative distance does it have by default?"
+    choices:
+      - {id: A, text: "90", explanation: "Incorrect. 90 applies to internal EIGRP routes only."}
+      - {id: B, text: "20", explanation: "Incorrect. 20 is the default for eBGP."}
+      - {id: C, text: "170", explanation: "Correct. D EX marks an external EIGRP route, which defaults to 170."}
+      - {id: D, text: "200", explanation: "Incorrect. 200 is the default for iBGP and locally originated BGP routes."}
+    answer: [C]
+    explanation: "External EIGRP routes were redistributed into EIGRP somewhere in the domain and are trusted less than internal ones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0003
+    difficulty: easy
+    type: single
+    question: "What are the default administrative distances of eBGP and iBGP routes?"
+    choices:
+      - {id: A, text: "200 and 20", explanation: "Incorrect. The values are reversed; eBGP is trusted more."}
+      - {id: B, text: "20 and 110", explanation: "Incorrect. 110 is the OSPF default."}
+      - {id: C, text: "90 and 170", explanation: "Incorrect. These are the EIGRP internal and external defaults."}
+      - {id: D, text: "20 and 200", explanation: "Correct. eBGP uses 20; iBGP and local BGP routes use 200."}
+    answer: [D]
+    explanation: "The low eBGP value makes routes from another AS preferred over IGP routes, which matters for backdoor links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0004
+    difficulty: easy
+    type: single
+    question: "What happens to a route whose administrative distance is 255?"
+    choices:
+      - {id: A, text: "It is never installed in the routing table", explanation: "Correct. 255 means the source is not trusted at all."}
+      - {id: B, text: "It is installed only as a floating backup", explanation: "Incorrect. A floating route uses a high but valid value such as 250."}
+      - {id: C, text: "It is installed with the highest priority", explanation: "Incorrect. Lower administrative distance is preferred, not higher."}
+      - {id: D, text: "It is advertised but never used for forwarding", explanation: "Incorrect. Distance does not control advertisement; the route simply is not installed."}
+    answer: [A]
+    explanation: "Setting the distance to 255 for a source is a local way to keep its routes out of the RIB."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0005
+    difficulty: easy
+    type: scenario
+    question: |-
+      Refer to the routing table entry. What does the value 110 represent?
+      ```
+      O IA     10.40.8.0/24 [110/30] via 10.0.12.2, 00:14:11, GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "The OSPF cost to reach 10.40.8.0/24", explanation: "Incorrect. The cost (metric) is the second value, 30."}
+      - {id: B, text: "The OSPF area number in which the route was learned", explanation: "Incorrect. The area is not shown in this line."}
+      - {id: C, text: "The administrative distance of the route", explanation: "Correct. The format is [distance/metric]."}
+      - {id: D, text: "The age of the route in seconds", explanation: "Incorrect. The age is shown as 00:14:11."}
+    answer: [C]
+    explanation: "Every learned route shows [administrative distance/metric]; connected routes do not show the bracket."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: a router advertises the administrative distance of its routes to its neighbors so they can compare routing sources."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. No routing protocol carries the administrative distance in its updates."}
+      - {id: B, text: "False", explanation: "Correct. Administrative distance is a local value on each router."}
+    answer: [B]
+    explanation: "Changing the distance on one router changes only that router's RIB choice; neighbors keep their own values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0007
+    difficulty: easy
+    type: scenario
+    question: "R1 learns 10.1.0.0/16 from OSPF and 10.1.1.0/24 from RIP. Both are installed. Which route does R1 use to forward a packet to 10.1.1.5?"
+    choices:
+      - {id: A, text: "The OSPF route, because distance 110 is lower than RIP distance 120", explanation: "Incorrect. Administrative distance only compares routes to the same prefix and length."}
+      - {id: B, text: "The RIP route, because it is the longest match", explanation: "Correct. Forwarding always uses the most specific installed prefix."}
+      - {id: C, text: "Both routes, with load balancing between them", explanation: "Incorrect. Different prefixes are separate entries; the /24 is chosen."}
+      - {id: D, text: "Neither route, because the prefixes overlap", explanation: "Incorrect. Overlapping prefixes are normal; the longest match wins."}
+    answer: [B]
+    explanation: "Administrative distance decides which source installs a given prefix/length; longest match then decides forwarding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 receives a default route from OSPF (O*E2). The engineer adds a backup default route toward a second ISP, but traffic now always uses the second ISP. What is the cause?
+      ```
+      R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1 5
+      ```
+    choices:
+      - {id: A, text: "The static route needs the permanent keyword so that it acts only as a backup path", explanation: "Incorrect. permanent keeps a route installed even if the interface fails; it does not make it a backup."}
+      - {id: B, text: "OSPF external routes have a distance of 170 and always lose", explanation: "Incorrect. All OSPF routes default to 110."}
+      - {id: C, text: "A static default route always overrides any dynamic default", explanation: "Incorrect. A static route can be made a backup by giving it a higher distance."}
+      - {id: D, text: "Distance 5 is lower than OSPF's 110, so the static route is preferred", explanation: "Correct. A floating static route needs a distance above 110, for example 250."}
+    answer: [D]
+    explanation: "A floating static route must have a higher administrative distance than the dynamic route it backs up."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0009
+    difficulty: medium
+    type: scenario
+    question: "R1 learns 172.16.20.0/24 as an external EIGRP route and the same prefix as an OSPF E2 route. Default distances are used. Which route is installed?"
+    choices:
+      - {id: A, text: "The OSPF route, because 110 is lower than 170", explanation: "Correct. External EIGRP routes use 170 and lose to OSPF."}
+      - {id: B, text: "The EIGRP route, because EIGRP always uses 90", explanation: "Incorrect. 90 is only for internal EIGRP routes."}
+      - {id: C, text: "The route with the lower metric", explanation: "Incorrect. Metrics of different protocols are not compared."}
+      - {id: D, text: "Both routes, because they come from different protocols", explanation: "Incorrect. Only the lowest-distance source is installed for one prefix."}
+    answer: [A]
+    explanation: "The RIB first compares administrative distance between sources; metrics are only compared within one protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0010
+    difficulty: medium
+    type: single
+    question: "Which command under router ospf 1 changes the administrative distance of OSPF external routes only?"
+    choices:
+      - {id: A, text: "distance 175", explanation: "Incorrect. This changes the distance of all OSPF routes in the process."}
+      - {id: B, text: "distance ospf external 175", explanation: "Correct. intra-area and inter-area routes keep 110."}
+      - {id: C, text: "distance eigrp 110 175", explanation: "Incorrect. This is the EIGRP command for internal and external routes."}
+      - {id: D, text: "ip ospf distance external 175", explanation: "Incorrect. There is no interface-level OSPF distance command."}
+    answer: [B]
+    explanation: "distance ospf accepts intra-area, inter-area and external keywords, each with its own value."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0011
+    difficulty: medium
+    type: single
+    question: "An engineer enters distance eigrp 95 165 under router eigrp 100. What is the result?"
+    choices:
+      - {id: A, text: "Routes from neighbor 95 get distance 165", explanation: "Incorrect. The command takes two distances, not a neighbor."}
+      - {id: B, text: "Summary routes get 95 and external routes get 165", explanation: "Incorrect. The first value is for internal routes."}
+      - {id: C, text: "Internal routes get 95 and external routes get 165", explanation: "Correct. The order is internal, then external."}
+      - {id: D, text: "EIGRP rejects routes with a hop count between 95 and 165", explanation: "Incorrect. Hop limits are set with metric maximum-hops."}
+    answer: [C]
+    explanation: "In named mode the same command is entered under topology base inside the address family."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0012
+    difficulty: medium
+    type: single
+    question: "In the command distance bgp 20 200 200, what do the three values set, in order?"
+    choices:
+      - {id: A, text: "Internal, external and local BGP routes", explanation: "Incorrect. External comes first."}
+      - {id: B, text: "eBGP, iBGP and confederation routes", explanation: "Incorrect. The third value is for local routes."}
+      - {id: C, text: "Local, internal and external BGP routes", explanation: "Incorrect. The order starts with external."}
+      - {id: D, text: "External, internal and local BGP routes", explanation: "Correct. Local means routes originated on this router, such as aggregates."}
+    answer: [D]
+    explanation: "The defaults are 20 (external), 200 (internal) and 200 (local)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on R5. The engineer wants routes originated by R7 to get distance 95. R7's router ID is 192.0.2.7 and its link to R5 uses 10.0.57.7. Routes from R7 still show [110/x]. What is wrong?
+      ```
+      router ospf 1
+       distance 95 10.0.57.7 0.0.0.0
+      ```
+    choices:
+      - {id: A, text: "The wildcard must be 255.255.255.255 to match one host", explanation: "Incorrect. 0.0.0.0 is the correct wildcard to match one exact address."}
+      - {id: B, text: "OSPF matches the router ID of the originating router, so 192.0.2.7 must be used", explanation: "Correct. For OSPF the address in the distance command is the advertising router's router ID."}
+      - {id: C, text: "OSPF does not support per-source distance", explanation: "Incorrect. OSPF accepts distance with a source address and an optional ACL."}
+      - {id: D, text: "The new distance takes effect only after clear ip ospf process is entered on R5", explanation: "Incorrect. The match is wrong, so a reset would not help."}
+    answer: [B]
+    explanation: "OSPF routes come from LSAs, so the source is the router ID that originated the LSA, not the neighbor's interface address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0014
+    difficulty: hard
+    type: scenario
+    question: "R2 and R3 both redistribute RIP into OSPF and OSPF into RIP. R3 has a direct RIP path to 10.50.0.0/24, but it forwards that traffic through R2 over the OSPF domain. Which change on R3 fixes the path while keeping redistribution?"
+    choices:
+      - {id: A, text: "distance ospf external 130 under router ospf", explanation: "Correct. OSPF externals then lose to the native RIP route (120)."}
+      - {id: B, text: "distance ospf intra-area 130 under router ospf", explanation: "Incorrect. The competing route is an OSPF external (E2) route, which keeps 110."}
+      - {id: C, text: "default-metric 1 under router ospf", explanation: "Incorrect. A seed metric does not change the RIB choice between protocols."}
+      - {id: D, text: "passive-interface default under router rip", explanation: "Incorrect. This stops RIP updates and removes the RIP route."}
+    answer: [A]
+    explanation: "R3 sees the prefix from RIP (120) and as an OSPF E2 from R2 (110); raising OSPF external distance above 120 restores the native path. Tags are the other common fix."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0015
+    difficulty: hard
+    type: single
+    question: "Two sites have an internal OSPF link and also learn each other's prefix 10.10.0.0/16 over eBGP from a provider. Traffic uses the provider. Which BGP command makes R1 prefer the OSPF path for this prefix?"
+    choices:
+      - {id: A, text: "neighbor 198.51.100.1 weight 0", explanation: "Incorrect. Weight changes BGP best path, not the distance against OSPF."}
+      - {id: B, text: "aggregate-address 10.10.0.0 255.255.0.0", explanation: "Incorrect. This creates a local aggregate; it does not change the eBGP route distance."}
+      - {id: C, text: "network 10.10.0.0 mask 255.255.0.0 backdoor", explanation: "Correct. backdoor gives the eBGP route distance 200, so OSPF (110) wins."}
+      - {id: D, text: "bgp bestpath igp-metric ignore under router bgp, then clear the eBGP session", explanation: "Incorrect. This affects BGP best path, not the RIB choice."}
+    answer: [C]
+    explanation: "eBGP (20) beats any IGP; network ... backdoor treats that eBGP prefix like a local route with distance 200 without advertising it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two default administrative distances are correct on Cisco IOS XE? (Choose two.)"
+    choices:
+      - {id: A, text: "IS-IS: 115", explanation: "Correct. IS-IS defaults to 115."}
+      - {id: B, text: "RIP: 100", explanation: "Incorrect. RIP defaults to 120."}
+      - {id: C, text: "EIGRP summary route: 90", explanation: "Incorrect. The locally created EIGRP summary to Null0 uses 5."}
+      - {id: D, text: "Default route learned from DHCP: 254", explanation: "Correct. A DHCP-learned default route uses 254."}
+      - {id: E, text: "Static route to an interface: 0", explanation: "Incorrect. Static routes use 1 whether they point to an interface or a next hop."}
+    answer: [A, D]
+    explanation: "Connected 0, static 1, EIGRP summary 5, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, EIGRP external 170, iBGP 200, DHCP default 254."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0017
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show ip route 10.20.0.0
+      Routing entry for 10.20.0.0/16
+        Known via "static", distance 1, metric 0 (connected)
+        Routing Descriptor Blocks:
+        * directly connected, via GigabitEthernet0/1
+            Route metric is 0, traffic share count is 1
+      ```
+    choices:
+      - {id: A, text: "It is a connected route with distance 0", explanation: "Incorrect. The route is known via static; connected routes use 0 but this one shows 1."}
+      - {id: B, text: "It is a static route to an interface and an EIGRP route (90) for the same prefix would lose", explanation: "Correct. Static routes to an interface still use distance 1."}
+      - {id: C, text: "It is a floating static route that is not used", explanation: "Incorrect. A floating route has a high distance and would not be installed while a better route exists."}
+      - {id: D, text: "The route is installed only because metric 0 is lower than any IGP metric", explanation: "Incorrect. Metrics are not compared between sources."}
+    answer: [B]
+    explanation: "IOS shows a static route to an interface as 'directly connected' but its distance is 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      On R4 an engineer applies the configuration below. 192.0.2.9 is the router ID of R9 in the same area. What is the effect?
+      ```
+      router ospf 1
+       distance 255 192.0.2.9 0.0.0.0
+      ```
+    choices:
+      - {id: A, text: "R4 drops R9's LSAs and stops flooding them to other routers", explanation: "Incorrect. The LSDB and flooding are not changed."}
+      - {id: B, text: "R4 tears down its adjacency with R9 and marks R9 as unreachable in the area", explanation: "Incorrect. Distance does not affect adjacencies."}
+      - {id: C, text: "All routers in the area stop using routes from R9", explanation: "Incorrect. The command is local to R4."}
+      - {id: D, text: "R4 does not install routes originated by R9, but its LSDB still holds R9's LSAs", explanation: "Correct. The filter affects only R4's routing table."}
+    answer: [D]
+    explanation: "Distance-based filtering in a link-state protocol is local; other routers can still forward through R4 toward R9's prefixes, so check for black holes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0019
+    difficulty: medium
+    type: single
+    question: "Which command shows the administrative distance values currently used by each routing process on a router?"
+    choices:
+      - {id: A, text: "show ip protocols", explanation: "Correct. Each process lists its Distance line, for example 'internal 90 external 170'."}
+      - {id: B, text: "show ip interface brief", explanation: "Incorrect. It shows interface addresses and status only."}
+      - {id: C, text: "show ip cef summary", explanation: "Incorrect. CEF shows forwarding entries, not protocol distances."}
+      - {id: D, text: "show running-config | include metric", explanation: "Incorrect. Default distances are not shown in the configuration."}
+    answer: [A]
+    explanation: "show ip route <prefix> shows the distance of one installed route; show ip protocols shows the configured defaults per process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about administrative distance are true? (Choose two.)"
+    choices:
+      - {id: A, text: "It is compared only between routes to the same prefix and prefix length", explanation: "Correct. Different prefix lengths are separate RIB entries."}
+      - {id: B, text: "It decides between OSPF intra-area and external routes in the OSPF process", explanation: "Incorrect. OSPF uses its own route-type order before the RIB is involved."}
+      - {id: C, text: "The lower value is preferred", explanation: "Correct. Lower distance means a more trusted source."}
+      - {id: D, text: "It is carried in BGP updates as a path attribute", explanation: "Incorrect. Distance is never sent to neighbors."}
+      - {id: E, text: "Changing it requires restarting the routing process", explanation: "Incorrect. The RIB recalculates; no restart is needed."}
+    answer: [A, C]
+    explanation: "Administrative distance chooses between sources for one prefix/length; the metric chooses within one source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0021
+    difficulty: medium
+    type: config-task
+    question: "R1 learns its default route from EIGRP AS 100 as an external route (D*EX). Configure a backup static default route through 198.51.100.1 that is used only when the EIGRP default route is gone."
+    model_answer: |-
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 200
+      ! Any value from 171 to 254 works: it must be higher than 170 (EIGRP external)
+      ! and lower than 255. Verify with: show ip route 0.0.0.0 (EIGRP, distance 170)
+      ! and, after the EIGRP route is removed, the static route with distance 200.
+    explanation: "A floating static route must use a distance above the dynamic route it backs up. An external EIGRP default route has 170, not 90, so 100 or 150 would replace it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.1-q0022
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 runs EIGRP 100 and OSPF 1. The engineer expected EIGRP to provide 10.30.0.0/24 because EIGRP has a lower distance. Refer to the outputs. Why is OSPF used?
+      ```
+      R1# show ip route 10.30.0.0
+      Routing entry for 10.30.0.0/24
+        Known via "ospf 1", distance 110, metric 20, type extern 2, forward metric 2
+      R1# show ip eigrp topology 10.30.0.0/24 | include External|Originating
+        External data:
+          Originating router is 10.255.0.6
+      ```
+    choices:
+      - {id: A, text: "OSPF has a lower metric (20) than EIGRP", explanation: "Incorrect. Metrics are not compared between protocols."}
+      - {id: B, text: "The EIGRP route is external and has distance 170, which loses to 110", explanation: "Correct. External EIGRP routes do not get 90."}
+      - {id: C, text: "EIGRP routes are never installed when OSPF runs on the same router", explanation: "Incorrect. Both can install routes for different prefixes."}
+      - {id: D, text: "The EIGRP route failed the feasibility condition", explanation: "Incorrect. The topology table shows the route; the RIB choice is about distance."}
+    answer: [B]
+    explanation: "Check whether a route is internal or external before assuming EIGRP wins; 'distance eigrp 90 105' or tags can change the result if needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original

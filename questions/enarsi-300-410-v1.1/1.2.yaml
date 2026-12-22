@@ -1,0 +1,389 @@
+certification: enarsi-300-410-v1.1
+topic: "1.2"
+questions:
+  - id: enarsi-300-410-v1.1-1.2-q0001
+    difficulty: easy
+    type: single
+    question: "A route map is applied to a redistribute command. What happens to a route that matches none of the route map's sequences?"
+    choices:
+      - {id: A, text: "It is redistributed with the default seed metric", explanation: "Incorrect. Unmatched routes are not passed."}
+      - {id: B, text: "It is redistributed without any set clauses applied", explanation: "Incorrect. That would require a final permit sequence with no match clause."}
+      - {id: C, text: "It is denied", explanation: "Correct. Every route map ends with an implicit deny."}
+      - {id: D, text: "It is passed to the next route map in the configuration", explanation: "Incorrect. Only one route map is applied per redistribute command."}
+    answer: [C]
+    explanation: "Add a final empty permit sequence (for example route-map NAME permit 100) when unmatched routes must pass."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0002
+    difficulty: easy
+    type: single
+    question: "A route map sequence contains set clauses but no match clause. Which routes does that sequence match?"
+    choices:
+      - {id: A, text: "All routes that reach this sequence", explanation: "Correct. A sequence without a match clause matches everything."}
+      - {id: B, text: "No routes, so the sequence is skipped", explanation: "Incorrect. An empty match list is a match-all."}
+      - {id: C, text: "Only connected routes on the local router", explanation: "Incorrect. There is no implied connected filter."}
+      - {id: D, text: "Only routes that already carry a tag value", explanation: "Incorrect. Tags must be matched explicitly with match tag."}
+    answer: [A]
+    explanation: "This is why a final permit sequence with no match clause works as a 'permit everything else' line."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0003
+    difficulty: easy
+    type: single
+    question: "In a route map used for redistribution, what does a route that matches a deny sequence do?"
+    choices:
+      - {id: A, text: "It is redistributed with metric infinity", explanation: "Incorrect. The route is not redistributed at all."}
+      - {id: B, text: "It continues to the next sequence", explanation: "Incorrect. A match ends processing; the deny action applies."}
+      - {id: C, text: "It is removed from the source protocol's routing table", explanation: "Incorrect. Redistribution filters only what is injected into the target protocol."}
+      - {id: D, text: "It is not redistributed", explanation: "Correct. deny means 'do not redistribute' in this context."}
+    answer: [D]
+    explanation: "The meaning of permit/deny depends on where the route map is used: redistribution, distribute-list, BGP neighbor or PBR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Which routes match sequence 10?
+      ```
+      route-map TO-EIGRP permit 10
+       match ip address prefix-list BRANCH
+       match tag 50
+      ```
+    choices:
+      - {id: A, text: "Routes permitted by BRANCH or carrying tag 50", explanation: "Incorrect. Different match types in one sequence are combined with AND."}
+      - {id: B, text: "Routes permitted by BRANCH that also carry tag 50", explanation: "Correct. Both conditions must be true."}
+      - {id: C, text: "Only routes carrying tag 50; the prefix list is ignored", explanation: "Incorrect. Both clauses are evaluated."}
+      - {id: D, text: "Only routes in BRANCH; IOS keeps the first match line", explanation: "Incorrect. IOS keeps and evaluates both lines."}
+    answer: [B]
+    explanation: "Different match statements in one sequence are ANDed; several values in one match statement are ORed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0005
+    difficulty: medium
+    type: single
+    question: "A sequence contains match ip address prefix-list HQ DC. Which routes match it?"
+    choices:
+      - {id: A, text: "Routes permitted by both HQ and DC", explanation: "Incorrect. Values in one match statement are ORed, not ANDed."}
+      - {id: B, text: "Routes permitted by HQ only; DC is used as a fallback", explanation: "Incorrect. There is no fallback concept; either list can match."}
+      - {id: C, text: "Routes permitted by HQ or by DC", explanation: "Correct. Multiple values in one match statement use OR logic."}
+      - {id: D, text: "No routes, because two prefix lists cannot be combined", explanation: "Incorrect. Several prefix lists can be listed in one statement."}
+    answer: [C]
+    explanation: "Remember: same statement = OR, different statements = AND."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. How is the route 10.9.1.0/24 handled when OSPF is redistributed into EIGRP?
+      ```
+      access-list 20 deny   10.9.1.0 0.0.0.255
+      access-list 20 permit 10.9.0.0 0.0.255.255
+      !
+      route-map O2E permit 10
+       match ip address 20
+       set tag 90
+      route-map O2E permit 20
+      !
+      router eigrp 100
+       redistribute ospf 1 metric 100000 10 255 1 1500 route-map O2E
+      ```
+    choices:
+      - {id: A, text: "It is not redistributed because the ACL denies it", explanation: "Incorrect. An ACL deny inside a permit sequence means 'no match', not 'drop'."}
+      - {id: B, text: "It is redistributed with tag 90", explanation: "Incorrect. It does not match sequence 10, so the tag is not set."}
+      - {id: C, text: "It is redistributed by sequence 20 without a tag", explanation: "Correct. It falls through to the empty permit sequence 20."}
+      - {id: D, text: "It is redistributed with metric infinity and is unreachable", explanation: "Incorrect. The metric is set on the redistribute command."}
+    answer: [C]
+    explanation: "To drop a route, match it with a permit ACL entry in a deny sequence of the route map."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0007
+    difficulty: medium
+    type: multiple
+    question: "The prefix list entry ip prefix-list P1 permit 10.0.0.0/8 ge 16 le 24 is used. Which two routes match it? (Choose two.)"
+    choices:
+      - {id: A, text: "10.0.0.0/8", explanation: "Incorrect. The length must be from 16 to 24."}
+      - {id: B, text: "10.20.0.0/16", explanation: "Correct. Inside 10.0.0.0/8 with length 16."}
+      - {id: C, text: "10.20.30.0/24", explanation: "Correct. Inside 10.0.0.0/8 with length 24."}
+      - {id: D, text: "10.20.30.0/25", explanation: "Incorrect. 25 is longer than the le 24 limit."}
+      - {id: E, text: "172.16.0.0/16", explanation: "Incorrect. Not inside 10.0.0.0/8."}
+    answer: [B, C]
+    explanation: "The first 8 bits must match 10.0.0.0, and the prefix length must be within the ge/le range."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0008
+    difficulty: easy
+    type: single
+    question: "Which routes does ip prefix-list ANY permit 0.0.0.0/0 le 32 match?"
+    choices:
+      - {id: A, text: "Only the default route", explanation: "Incorrect. That would be 0.0.0.0/0 without le."}
+      - {id: B, text: "Only host routes (/32)", explanation: "Incorrect. That would need ge 32."}
+      - {id: C, text: "All routes except the default route", explanation: "Incorrect. That would need ge 1 le 32."}
+      - {id: D, text: "Every IPv4 route", explanation: "Correct. Any prefix with any length from 0 to 32."}
+    answer: [D]
+    explanation: "0.0.0.0/0 le 32 is the common 'permit any' entry at the end of a filtering prefix list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0009
+    difficulty: easy
+    type: single
+    question: "Which route map clause marks redistributed routes with the value 100 so other routers can identify them later?"
+    choices:
+      - {id: A, text: "set tag 100", explanation: "Correct. A route tag travels with the route in OSPF, EIGRP, RIPv2 and IS-IS."}
+      - {id: B, text: "set metric 100", explanation: "Incorrect. This sets the metric, not an identifier."}
+      - {id: C, text: "match tag 100", explanation: "Incorrect. match reads an existing tag; it does not set one."}
+      - {id: D, text: "set community 100", explanation: "Incorrect. Communities are BGP attributes, not IGP tags."}
+    answer: [A]
+    explanation: "Routers further away use match tag to filter or treat the routes differently."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on an OSPF router. Which statement is correct?
+      ```
+      R4# show ip ospf database external 10.60.0.0
+        LS Type: AS External Link
+        Link State ID: 10.60.0.0 (External Network Number )
+        Advertising Router: 192.0.2.2
+        Network Mask: /24
+              Metric Type: 2 (Larger than any link state path)
+              Metric: 20
+              Forward Address: 0.0.0.0
+              External Route Tag: 300
+      ```
+    choices:
+      - {id: A, text: "The route was summarized by an ABR with tag 300", explanation: "Incorrect. This is a Type 5 external LSA from an ASBR."}
+      - {id: B, text: "The ASBR 192.0.2.2 set tag 300 when it redistributed the route", explanation: "Correct. The tag is carried in the external LSA."}
+      - {id: C, text: "The route has a cost of 300 from R4", explanation: "Incorrect. The metric is 20; 300 is the tag."}
+      - {id: D, text: "Tag 300 tells every OSPF router in the domain not to install the route", explanation: "Incorrect. Tags have no effect unless a policy matches them."}
+    answer: [B]
+    explanation: "show ip route 10.60.0.0 also shows 'Tag 300' for the installed route."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0011
+    difficulty: medium
+    type: single
+    question: "An engineer adds an inbound route map that sets local preference 200 on an existing BGP session to 192.0.2.1. The BGP table does not change. What is the least disruptive way to apply it?"
+    choices:
+      - {id: A, text: "clear ip bgp 192.0.2.1 soft in", explanation: "Correct. A route refresh re-applies inbound policy without resetting the session."}
+      - {id: B, text: "clear ip bgp 192.0.2.1", explanation: "Incorrect. A hard reset works but drops the session."}
+      - {id: C, text: "clear ip route *", explanation: "Incorrect. This refreshes the RIB, not the BGP Adj-RIB-In policy."}
+      - {id: D, text: "no neighbor 192.0.2.1 shutdown", explanation: "Incorrect. The session is already up; this does nothing."}
+    answer: [A]
+    explanation: "BGP applies changed policy only to new updates; a soft reset (route refresh) re-processes the routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2918"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      After the configuration below, the provider receives only the CUST prefixes from R1. What is the cause?
+      ```
+      route-map TO-ISP permit 10
+       match ip address prefix-list CUST
+       set as-path prepend 65010 65010
+      !
+      router bgp 65010
+       neighbor 203.0.113.1 route-map TO-ISP out
+      ```
+    choices:
+      - {id: A, text: "AS-path prepending removes all other prefixes", explanation: "Incorrect. Prepending changes the path; it does not filter."}
+      - {id: B, text: "The route map must be applied inbound", explanation: "Incorrect. Outbound is right for prepending toward the provider."}
+      - {id: C, text: "Other prefixes hit the implicit deny; add route-map TO-ISP permit 20", explanation: "Correct. An empty permit sequence lets the remaining prefixes out unchanged."}
+      - {id: D, text: "The prepend must use the provider's AS number", explanation: "Incorrect. The local AS is normally prepended."}
+    answer: [C]
+    explanation: "Any route map on a BGP neighbor also filters; plan a final permit sequence when only some prefixes should be changed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0013
+    difficulty: easy
+    type: single
+    question: "Which set clause makes routes redistributed into OSPF become E1 routes that add the internal cost to the ASBR?"
+    choices:
+      - {id: A, text: "set metric-type internal", explanation: "Incorrect. internal sets the IS-IS metric type or, toward BGP, sets MED from the IGP metric; it does not create OSPF E1 routes."}
+      - {id: B, text: "set metric-type type-1", explanation: "Correct. OSPF then advertises the route as external type 1."}
+      - {id: C, text: "set origin igp", explanation: "Incorrect. origin is a BGP attribute."}
+      - {id: D, text: "set level level-1", explanation: "Incorrect. set level is for IS-IS."}
+    answer: [B]
+    explanation: "The default for redistribution into OSPF is E2, whose metric does not grow inside the OSPF domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Branch prefixes are redistributed into EIGRP but show 'Administrator tag is 0' instead of 200. Refer to the configuration. Why?
+      ```
+      ip prefix-list ALL seq 5 permit 0.0.0.0/0 le 32
+      ip prefix-list BRANCH seq 5 permit 10.80.0.0/16 le 24
+      !
+      route-map S2E permit 10
+       match ip address prefix-list ALL
+      route-map S2E permit 20
+       match ip address prefix-list BRANCH
+       set tag 200
+      ```
+    choices:
+      - {id: A, text: "EIGRP does not support route tags", explanation: "Incorrect. EIGRP external routes carry an administrator tag."}
+      - {id: B, text: "Tags can only be set on internal EIGRP routes", explanation: "Incorrect. Tags are set on redistributed (external) routes."}
+      - {id: C, text: "BRANCH needs ge 16 to match the routes", explanation: "Incorrect. le 24 already matches /16 to /24 inside 10.80.0.0/16."}
+      - {id: D, text: "Sequence 10 matches every route first, so sequence 20 is never reached", explanation: "Correct. The first matching sequence wins."}
+    answer: [D]
+    explanation: "Order sequences from specific to general; swap the sequence numbers or move the catch-all to a higher number."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0015
+    difficulty: medium
+    type: single
+    question: "In a BGP route map, what does the continue clause allow?"
+    choices:
+      - {id: A, text: "Evaluation goes on to another sequence after a match, so more set clauses can apply", explanation: "Correct. Without continue, processing stops at the first match."}
+      - {id: B, text: "Routes that match no sequence are permitted instead of hitting the implicit deny", explanation: "Incorrect. That needs an empty permit sequence."}
+      - {id: C, text: "The route map is re-applied after a BGP soft reset", explanation: "Incorrect. continue has nothing to do with resets."}
+      - {id: D, text: "Denied routes are kept in the BGP table as inactive", explanation: "Incorrect. That is soft-reconfiguration inbound, not continue."}
+    answer: [A]
+    explanation: "continue [sequence] is used, for example, to set a community in one sequence and local preference in another."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0016
+    difficulty: medium
+    type: scenario
+    question: |-
+      The route map is applied inbound on a BGP neighbor. Refer to the output. What happens to prefixes that are not in ISP-A?
+      ```
+      R1# show route-map SET-LP
+      route-map SET-LP, permit, sequence 10
+        Match clauses:
+          ip address prefix-lists: ISP-A
+        Set clauses:
+          local-preference 200
+        Policy routing matches: 0 packets, 0 bytes
+      route-map SET-LP, permit, sequence 20
+        Match clauses:
+        Set clauses:
+        Policy routing matches: 0 packets, 0 bytes
+      ```
+    choices:
+      - {id: A, text: "They are denied by the implicit deny", explanation: "Incorrect. Sequence 20 has no match clause and permits them."}
+      - {id: B, text: "They receive local preference 200 as well", explanation: "Incorrect. The set clause belongs to sequence 10 only."}
+      - {id: C, text: "They are accepted with the default local preference", explanation: "Correct. Sequence 20 permits them without changes, so they keep 100."}
+      - {id: D, text: "They are accepted but marked as not best", explanation: "Incorrect. Best-path selection is not forced by this route map."}
+    answer: [C]
+    explanation: "The 'Policy routing matches' counters apply to PBR; for BGP, check the result with show ip bgp."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0017
+    difficulty: hard
+    type: single
+    question: "On an OSPF router an engineer applies distribute-list route-map BLOCK in under router ospf 1 to deny 10.70.0.0/24. What is the result?"
+    choices:
+      - {id: A, text: "The LSA for 10.70.0.0/24 is removed from the area", explanation: "Incorrect. OSPF LSAs are still flooded; the LSDB is unchanged."}
+      - {id: B, text: "The route is not installed on this router only", explanation: "Correct. An inbound distribute list in OSPF filters what goes into the local RIB."}
+      - {id: C, text: "Neighbors stop installing the route", explanation: "Incorrect. Neighbors calculate from their own LSDB."}
+      - {id: D, text: "The adjacency to the originating router goes down", explanation: "Incorrect. Filtering does not affect adjacencies."}
+    answer: [B]
+    explanation: "To stop the prefix from spreading, filter at the ABR (area filter-list) or ASBR (redistribution) instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0018
+    difficulty: medium
+    type: single
+    question: "An engineer must redistribute only the connected network of Loopback0 into OSPF. Which match clause fits the route map used with redistribute connected?"
+    choices:
+      - {id: A, text: "match route-type local", explanation: "Incorrect. local refers to locally generated BGP routes."}
+      - {id: B, text: "match ip next-hop Loopback0", explanation: "Incorrect. match ip next-hop takes an ACL or prefix list, and connected routes have no next hop."}
+      - {id: C, text: "match tag 0", explanation: "Incorrect. Connected routes are not tagged; this would match all of them."}
+      - {id: D, text: "match interface Loopback0", explanation: "Correct. It matches routes whose outgoing interface is Loopback0."}
+    answer: [D]
+    explanation: "match interface is a simple way to pick connected networks without writing a prefix list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which two set clauses change BGP path attributes? (Choose two.)"
+    choices:
+      - {id: A, text: "set local-preference 150", explanation: "Correct. Local preference is a well-known BGP attribute."}
+      - {id: B, text: "set metric-type type-1", explanation: "Incorrect. This sets the OSPF external type."}
+      - {id: C, text: "set ip next-hop verify-availability", explanation: "Incorrect. This is a PBR action."}
+      - {id: D, text: "set level level-2", explanation: "Incorrect. This is for IS-IS."}
+      - {id: E, text: "set as-path prepend 65020", explanation: "Correct. It lengthens the AS_PATH attribute."}
+    answer: [A, E]
+    explanation: "Other common BGP set clauses are weight (Cisco local value), community, origin and MED (set metric)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0020
+    difficulty: hard
+    type: config-task
+    question: "On R2, redistribute OSPF process 1 into EIGRP AS 100 (classic mode). Routes that carry tag 300 must not be redistributed. All other routes must get tag 100 and the seed metric bandwidth 100000, delay 10, reliability 255, load 1, MTU 1500."
+    model_answer: |-
+      route-map OSPF-TO-EIGRP deny 10
+       match tag 300
+      route-map OSPF-TO-EIGRP permit 20
+       set tag 100
+      !
+      router eigrp 100
+       redistribute ospf 1 metric 100000 10 255 1 1500 route-map OSPF-TO-EIGRP
+      !
+      ! Verify: show ip eigrp topology <prefix> shows 'Administrator tag is 100'
+      ! and tag-300 prefixes are absent from the EIGRP topology table.
+    explanation: "EIGRP needs a seed metric for routes from OSPF; without it they are not advertised. The deny sequence must come before the catch-all permit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      The route map is used for redistribution. The route 172.16.5.0/24 is not redistributed. Refer to the configuration. Why?
+      ```
+      ip prefix-list LAN seq 5 permit 172.16.0.0/16
+      !
+      route-map LAN-ONLY permit 10
+       match ip address prefix-list LAN
+      ```
+    choices:
+      - {id: A, text: "Prefix lists cannot be used for redistribution", explanation: "Incorrect. They are the preferred match tool."}
+      - {id: B, text: "The entry matches only 172.16.0.0/16 exactly; add le 24", explanation: "Correct. Without ge or le the length must be exactly /16."}
+      - {id: C, text: "Sequence numbers must start at 10", explanation: "Incorrect. Any sequence number is valid."}
+      - {id: D, text: "The route needs a set clause to be permitted", explanation: "Incorrect. A permit sequence permits even without set clauses."}
+    answer: [B]
+    explanation: "ip prefix-list LAN permit 172.16.0.0/16 le 24 matches the /16 and every subnet up to /24 inside it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.2-q0022
+    difficulty: medium
+    type: single
+    question: "A route map uses match ip address 15, and access-list 15 permit 10.0.0.0 0.255.255.255. Which routes match?"
+    choices:
+      - {id: A, text: "Only the route 10.0.0.0/8", explanation: "Incorrect. A standard ACL checks only the network address, not the length."}
+      - {id: B, text: "Only routes with a /8 mask", explanation: "Incorrect. The wildcard applies to the address bits, not the mask."}
+      - {id: C, text: "Any route whose network address starts with 10", explanation: "Correct. 10.1.0.0/16 and 10.2.3.0/24 both match."}
+      - {id: D, text: "No routes, because ACLs cannot be used in route maps", explanation: "Incorrect. ACLs are a valid match type."}
+    answer: [C]
+    explanation: "Prefix lists are preferred because they can match the prefix length as well as the address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-16/iri-xe-16-book.html"]
+    source: original

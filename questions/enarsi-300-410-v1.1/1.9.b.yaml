@@ -1,0 +1,366 @@
+certification: enarsi-300-410-v1.1
+topic: "1.9.b"
+questions:
+  - id: enarsi-300-410-v1.1-1.9.b-q0001
+    difficulty: easy
+    type: multiple
+    question: "Which two parameters must match for two EIGRP for IPv4 routers to become neighbors? (Choose two.)"
+    choices:
+      - {id: A, text: "Autonomous system number", explanation: "Correct. Hellos from another AS are ignored."}
+      - {id: B, text: "Hello and hold timers", explanation: "Incorrect. Timers can differ; each side uses the hold time the neighbor advertises."}
+      - {id: C, text: "K values", explanation: "Correct. A K-value mismatch prevents the adjacency."}
+      - {id: D, text: "Router ID", explanation: "Incorrect. Router IDs should be unique, not equal."}
+      - {id: E, text: "Interface MTU", explanation: "Incorrect. Unlike OSPF, EIGRP does not check MTU for the adjacency."}
+    answer: [A, C]
+    explanation: "Also required: a common primary subnet (IPv4) and matching authentication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0002
+    difficulty: easy
+    type: single
+    question: "What are the default EIGRP hello and hold times on an Ethernet interface?"
+    choices:
+      - {id: A, text: "10 and 40 seconds", explanation: "Incorrect. These are OSPF broadcast defaults."}
+      - {id: B, text: "60 and 180 seconds", explanation: "Incorrect. These apply to slow NBMA links (T1 or slower)."}
+      - {id: C, text: "3 and 10 seconds", explanation: "Incorrect. These are HSRP defaults."}
+      - {id: D, text: "5 and 15 seconds", explanation: "Correct. The hold time is three times the hello by default."}
+    answer: [D]
+    explanation: "The hold time is advertised inside the Hello; the neighbor uses that value, not its own."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which EIGRP packet types are sent reliably and must be acknowledged?"
+    choices:
+      - {id: A, text: "Update, Query and Reply", explanation: "Correct. RTP makes these reliable; SIA-Query and SIA-Reply are reliable too."}
+      - {id: B, text: "Hello and ACK", explanation: "Incorrect. These are unreliable."}
+      - {id: C, text: "Hello, Update and ACK, each confirmed by the receiving neighbor", explanation: "Incorrect. Hello and ACK are not acknowledged."}
+      - {id: D, text: "Only Update", explanation: "Incorrect. Query and Reply are also reliable."}
+    answer: [A]
+    explanation: "An ACK is a Hello packet with no data and an acknowledgment number."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which authentication methods does EIGRP named mode support?"
+    choices:
+      - {id: A, text: "Plain text and MD5, set with ip authentication mode", explanation: "Incorrect. EIGRP does not support plain text."}
+      - {id: B, text: "MD5 and HMAC-SHA-256", explanation: "Correct. Classic mode supports only MD5."}
+      - {id: C, text: "HMAC-SHA-1 only", explanation: "Incorrect. SHA-256 is used, not SHA-1."}
+      - {id: D, text: "IPsec only", explanation: "Incorrect. That is OSPFv3, not EIGRP."}
+    answer: [B]
+    explanation: "SHA-256 is configured with authentication mode hmac-sha-256 under af-interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0005
+    difficulty: easy
+    type: single
+    question: "Which command lists EIGRP neighbors with their hold time, uptime, SRTT and queue count?"
+    choices:
+      - {id: A, text: "show ip eigrp interfaces", explanation: "Incorrect. It lists EIGRP interfaces and peer counts."}
+      - {id: B, text: "show ip eigrp topology", explanation: "Incorrect. It lists routes and successors."}
+      - {id: C, text: "show ip eigrp neighbors", explanation: "Correct. It shows H, Address, Interface, Hold, Uptime, SRTT, RTO, Q Cnt and Seq Num."}
+      - {id: D, text: "show ip protocols", explanation: "Incorrect. It shows process settings and routing sources."}
+    answer: [C]
+    explanation: "A Q Cnt that stays above zero suggests the neighbor is not acknowledging reliable packets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log on R1. What is the cause and fix?
+      ```
+      %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.12.2 (GigabitEthernet0/0) is down: K-value mismatch
+      ```
+    choices:
+      - {id: A, text: "The AS numbers differ; change R2 to AS 100", explanation: "Incorrect. Different AS numbers do not produce this message."}
+      - {id: B, text: "The hello timers differ; set them to 5 seconds", explanation: "Incorrect. Timers do not have to match."}
+      - {id: C, text: "The routers have the same router ID, so DUAL refuses to bring up the neighbor", explanation: "Incorrect. Router IDs are not checked for the adjacency."}
+      - {id: D, text: "metric weights differ; make them the same on both routers", explanation: "Correct. K values are set with metric weights and must match."}
+    answer: [D]
+    explanation: "Defaults are K1=1, K2=0, K3=1, K4=0, K5=0 (and K6=0 in named mode)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 Gi0/0 is 10.0.12.1/24 and R2 Gi0/0 is 10.0.21.2/24 on the same VLAN. Refer to the message. What is the problem?
+      ```
+      %EIGRP-IPv4 100: Neighbor 10.0.21.2 not on common subnet for GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "The primary IPv4 addresses are in different subnets", explanation: "Correct. EIGRP for IPv4 requires neighbors on the same primary subnet."}
+      - {id: B, text: "Authentication is missing on R2", explanation: "Incorrect. That would show an authentication error."}
+      - {id: C, text: "The interfaces are passive on both routers, so Hellos are ignored", explanation: "Incorrect. A passive interface sends no Hellos, so no message about the neighbor appears."}
+      - {id: D, text: "The K values are different", explanation: "Incorrect. That produces a K-value mismatch message."}
+    answer: [A]
+    explanation: "Fix the addressing so both primary addresses are in one subnet; secondary addresses do not help."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which classic-mode interface commands enable MD5 authentication for EIGRP AS 100 with key chain EIGRP-KEYS?"
+    choices:
+      - {id: A, text: "authentication mode md5 and authentication key-chain EIGRP-KEYS", explanation: "Incorrect. These are the named mode commands under af-interface."}
+      - {id: B, text: "ip ospf authentication message-digest and ip ospf message-digest-key 1 md5", explanation: "Incorrect. These are OSPF commands."}
+      - {id: C, text: "eigrp authentication md5 key-chain EIGRP-KEYS autonomous-system 100", explanation: "Incorrect. This syntax does not exist."}
+      - {id: D, text: "ip authentication mode eigrp 100 md5 and ip authentication key-chain eigrp 100 EIGRP-KEYS", explanation: "Correct. Both lines are needed on the interface."}
+    answer: [D]
+    explanation: "The key chain is defined globally: key chain EIGRP-KEYS, key 1, key-string."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0009
+    difficulty: medium
+    type: single
+    question: "In named mode, where is HMAC-SHA-256 authentication configured for every EIGRP interface of the IPv4 address family?"
+    choices:
+      - {id: A, text: "Under af-interface default with authentication mode hmac-sha-256", explanation: "Correct. af-interface default applies to all interfaces of the address family."}
+      - {id: B, text: "Under topology base with authentication mode hmac-sha-256", explanation: "Incorrect. Authentication is an interface setting."}
+      - {id: C, text: "Under each physical interface with ip authentication mode eigrp sha256", explanation: "Incorrect. Classic interface commands support only MD5."}
+      - {id: D, text: "In the key chain with cryptographic-algorithm hmac-sha-256", explanation: "Incorrect. EIGRP SHA-256 is set in the EIGRP configuration."}
+    answer: [A]
+    explanation: "Example: af-interface default, authentication mode hmac-sha-256 CHANGE_ME_LAB_ONLY."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      MD5 authentication fails between R1 and R2. Refer to the key chains. Why?
+      ```
+      R1:
+      key chain EIGRP-KEYS
+       key 1
+        key-string CHANGE_ME_LAB_ONLY
+      R2:
+      key chain EIGRP-KEYS
+       key 2
+        key-string CHANGE_ME_LAB_ONLY
+      ```
+    choices:
+      - {id: A, text: "The key chain names must differ", explanation: "Incorrect. Names are local and may be equal or different."}
+      - {id: B, text: "MD5 needs the key-string to be encrypted with service password-encryption", explanation: "Incorrect. Encryption of the display does not affect authentication."}
+      - {id: C, text: "The key IDs differ, and EIGRP MD5 includes the key ID in the packet", explanation: "Correct. The receiver looks up the key with the same ID."}
+      - {id: D, text: "The key strings are too short for MD5", explanation: "Incorrect. The strings are the same and valid."}
+    answer: [C]
+    explanation: "Use the same key ID and string on both sides; check validity with show key chain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      The EIGRP neighbor between R1 and R2 flaps about every 15 seconds. Refer to R1's interface configuration (classic mode, AS 100). R2 uses defaults. What is the cause?
+      ```
+      interface GigabitEthernet0/0
+       ip hello-interval eigrp 100 20
+      ```
+    choices:
+      - {id: A, text: "Hello timers must match, so R2 rejects R1's Hellos", explanation: "Incorrect. Hello timers do not have to match."}
+      - {id: B, text: "R1 still advertises a 15-second hold time but sends Hellos every 20 seconds", explanation: "Correct. R2's hold timer for R1 expires before the next Hello."}
+      - {id: C, text: "The hello interval is longer than the SIA timer", explanation: "Incorrect. The SIA timer is unrelated to Hellos."}
+      - {id: D, text: "R2 needs passive-interface on Gi0/0 so that it stops resetting the neighbor", explanation: "Incorrect. That would remove the adjacency entirely."}
+    answer: [B]
+    explanation: "In classic mode the hold time does not follow the hello interval; set ip hold-time eigrp 100 60 as well."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0012
+    difficulty: medium
+    type: single
+    question: "An engineer configures passive-interface GigabitEthernet0/1 under router eigrp 100. What happens on Gi0/1?"
+    choices:
+      - {id: A, text: "Hellos are sent but updates are not", explanation: "Incorrect. EIGRP stops sending and processing Hellos."}
+      - {id: B, text: "The interface's network is removed from EIGRP", explanation: "Incorrect. The connected network is still advertised on other interfaces."}
+      - {id: C, text: "No Hellos are sent, so no neighbor forms, but the network is still advertised", explanation: "Correct. This is the usual setting for user-facing LANs."}
+      - {id: D, text: "Neighbors still form on Gi0/1, but EIGRP filters every route learned from them", explanation: "Incorrect. No neighbor can form on a passive interface."}
+    answer: [C]
+    explanation: "A passive interface on one side is a frequent cause of a missing EIGRP neighbor."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on R1. What does it suggest?
+      ```
+      R1# show ip eigrp neighbors
+      EIGRP-IPv4 Neighbors for AS(100)
+      H   Address        Interface   Hold Uptime   SRTT   RTO  Q  Seq
+                                     (sec)         (ms)       Cnt Num
+      0   10.0.12.2      Gi0/0         13 00:00:38    0  5000  1   0
+      ```
+    choices:
+      - {id: A, text: "The neighbor is healthy and fully synchronized", explanation: "Incorrect. SRTT 0, RTO 5000 and Seq 0 show nothing has been acknowledged."}
+      - {id: B, text: "Hellos are received, but reliable packets are not acknowledged, often due to a unicast or multicast path problem", explanation: "Correct. The neighbor will be reset after the retry limit."}
+      - {id: C, text: "The hold time is too short and must be increased", explanation: "Incorrect. Hold 13 shows Hellos arrive normally."}
+      - {id: D, text: "The neighbor is a stub router", explanation: "Incorrect. Stub status is shown in the detail output, not by these values."}
+    answer: [B]
+    explanation: "Look for 'retry limit exceeded' messages and check ACLs, MTU or one-way multicast issues on the path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: an MTU mismatch between two EIGRP neighbors prevents the adjacency from forming, as it does with OSPF."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. EIGRP does not compare MTU in its Hellos."}
+      - {id: B, text: "False", explanation: "Correct. The adjacency forms, although large updates can still have problems."}
+    answer: [B]
+    explanation: "OSPF compares MTU in DBD packets and can get stuck in ExStart/Exchange; EIGRP has no such check."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0015
+    difficulty: hard
+    type: single
+    question: "R1 has neighbor 10.0.12.2 GigabitEthernet0/0 under router eigrp 100. Another router, 10.0.12.3, on the same segment stops being a neighbor. Why?"
+    choices:
+      - {id: A, text: "A static neighbor disables multicast EIGRP on that interface, so 10.0.12.3 must also be configured", explanation: "Correct. All neighbors on that interface must then be static, and they must use unicast too."}
+      - {id: B, text: "Only one EIGRP neighbor is allowed per interface", explanation: "Incorrect. Many neighbors can share a segment."}
+      - {id: C, text: "The neighbor command makes Gi0/0 passive for every router except 10.0.12.2", explanation: "Incorrect. The interface still sends unicast Hellos to the listed neighbor."}
+      - {id: D, text: "10.0.12.3 has a higher router ID", explanation: "Incorrect. Router ID does not decide adjacencies."}
+    answer: [A]
+    explanation: "Static neighbors are used where multicast is not possible; they change how the whole interface works."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0016
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 and R2 have no EIGRP adjacency. Refer to the debug on R1. What is the cause?
+      ```
+      R1# debug eigrp packets hello
+      EIGRP: Gi0/0: ignored packet from 10.0.12.2, opcode = 5 (authentication off or key-chain missing)
+      ```
+    choices:
+      - {id: A, text: "The neighbors use different AS numbers", explanation: "Incorrect. A different AS is ignored silently, without this reason."}
+      - {id: B, text: "R1 and R2 have a K-value mismatch", explanation: "Incorrect. That produces a K-value message."}
+      - {id: C, text: "R1 does not have authentication or a valid key chain for this interface, while R2 sends authenticated packets", explanation: "Correct. Both sides must use the same mode and key."}
+      - {id: D, text: "R2's hold time expired", explanation: "Incorrect. The packets arrive; they are ignored for authentication."}
+    answer: [C]
+    explanation: "Verify with show ip eigrp interfaces detail (authentication mode and key chain) and show key chain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Authentication worked until today. Refer to the key chain on R1. R2 still has only key 1. Which statement explains the failure?
+      ```
+      key chain EIGRP-KEYS
+       key 1
+        key-string CHANGE_ME_LAB_ONLY
+        send-lifetime 00:00:00 Jan 1 2026 00:00:00 Dec 22 2026
+       key 2
+        key-string CHANGE_ME_LAB_ONLY
+        send-lifetime 00:00:00 Dec 22 2026 infinite
+      ```
+    choices:
+      - {id: A, text: "Key 1 is still sent because it has the lower ID", explanation: "Incorrect. A key outside its send lifetime is not used to send."}
+      - {id: B, text: "R1 now sends with key 2, which R2 does not have", explanation: "Correct. R2 cannot find key ID 2, so R1's packets fail authentication."}
+      - {id: C, text: "Lifetimes require NTP, and without NTP all keys are invalid", explanation: "Incorrect. Lifetimes use the local clock; NTP is recommended, not required."}
+      - {id: D, text: "Two keys in one chain are not allowed for EIGRP", explanation: "Incorrect. Key rollover with several keys is the normal use of key chains."}
+    answer: [B]
+    explanation: "For a clean rollover, add the new key to both routers before the old key's send lifetime ends, and keep clocks in sync with NTP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0018
+    difficulty: easy
+    type: single
+    question: "R1 is in EIGRP AS 100 and R2 is in EIGRP AS 200 on the same link. What happens?"
+    choices:
+      - {id: A, text: "They form an adjacency and exchange external routes", explanation: "Incorrect. Different AS numbers do not form an adjacency."}
+      - {id: B, text: "They form an adjacency but exchange no routes", explanation: "Incorrect. There is no adjacency at all."}
+      - {id: C, text: "The router with the lower AS changes to the higher AS", explanation: "Incorrect. AS numbers are never negotiated."}
+      - {id: D, text: "No adjacency forms", explanation: "Correct. The AS number must match."}
+    answer: [D]
+    explanation: "To exchange routes between two EIGRP AS numbers, redistribute on a router that runs both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0019
+    difficulty: medium
+    type: config-task
+    question: "R1 uses EIGRP named mode instance CORP, IPv4 AS 100. Configure MD5 authentication on GigabitEthernet0/0 only, using key chain EIGRP-KEYS with key 1 and the lab key string CHANGE_ME_LAB_ONLY."
+    model_answer: |-
+      key chain EIGRP-KEYS
+       key 1
+        key-string CHANGE_ME_LAB_ONLY
+      !
+      router eigrp CORP
+       address-family ipv4 unicast autonomous-system 100
+        af-interface GigabitEthernet0/0
+         authentication mode md5
+         authentication key-chain EIGRP-KEYS
+        exit-af-interface
+       exit-address-family
+      !
+      ! Configure the same key ID and string on the neighbor.
+      ! Verify: show eigrp address-family ipv4 interfaces detail GigabitEthernet0/0
+      !         (Authentication mode is md5, key-chain is EIGRP-KEYS) and show key chain.
+    explanation: "Named mode places authentication under af-interface. The key ID and key string must match on both neighbors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which named-mode command changes the EIGRP hello interval to 2 seconds on GigabitEthernet0/0?"
+    choices:
+      - {id: A, text: "ip hello-interval eigrp 100 2 under the interface", explanation: "Incorrect. That is the classic mode command."}
+      - {id: B, text: "hello-interval 2 under af-interface GigabitEthernet0/0", explanation: "Correct. Named mode timers are set under af-interface."}
+      - {id: C, text: "timers hello 2 under topology base", explanation: "Incorrect. Timers are not set per topology."}
+      - {id: D, text: "eigrp hello-interval 2 seconds under the address family for interface Gi0/0", explanation: "Incorrect. This syntax does not exist."}
+    answer: [B]
+    explanation: "Set hold-time under the same af-interface, usually three times the hello interval."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0021
+    difficulty: hard
+    type: single
+    question: "R1 runs classic EIGRP with MD5 on Gi0/0. R2 runs named mode with authentication mode hmac-sha-256 on the same link. What is the result?"
+    choices:
+      - {id: A, text: "They negotiate MD5 because it is common to both", explanation: "Incorrect. EIGRP does not negotiate authentication."}
+      - {id: B, text: "They form an adjacency but do not exchange routes", explanation: "Incorrect. The Hellos themselves fail authentication."}
+      - {id: C, text: "They form an adjacency because authentication is only checked on Updates", explanation: "Incorrect. Hellos are authenticated too."}
+      - {id: D, text: "No adjacency forms, because the authentication modes differ", explanation: "Correct. R2 would need MD5 with the same key, since classic mode cannot do SHA-256."}
+    answer: [D]
+    explanation: "When mixing classic and named routers, use MD5 key chains, or migrate both to named mode for SHA-256."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.b-q0022
+    difficulty: easy
+    type: single
+    question: "What is the default EIGRP hold time on a multipoint interface of a slow NBMA link (T1 or lower)?"
+    choices:
+      - {id: A, text: "15 seconds", explanation: "Incorrect. That is the default for LAN and fast links."}
+      - {id: B, text: "40 seconds", explanation: "Incorrect. That is the OSPF broadcast dead interval."}
+      - {id: C, text: "180 seconds", explanation: "Correct. The hello is 60 seconds and the hold is 180 seconds."}
+      - {id: D, text: "240 seconds", explanation: "Incorrect. That is the RIP flush timer."}
+    answer: [C]
+    explanation: "Defaults are tied to interface type and bandwidth, not negotiated between neighbors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original

@@ -1,0 +1,343 @@
+certification: enarsi-300-410-v1.1
+topic: "1.9.c"
+questions:
+  - id: enarsi-300-410-v1.1-1.9.c-q0001
+    difficulty: easy
+    type: single
+    question: "In EIGRP, what is the feasible distance (FD) for a destination?"
+    choices:
+      - {id: A, text: "The metric a neighbor advertises for the destination", explanation: "Incorrect. That is the reported distance."}
+      - {id: B, text: "The lowest metric the local router has calculated to the destination", explanation: "Correct. It is the best total metric through the successor."}
+      - {id: C, text: "The number of hops to the destination", explanation: "Incorrect. Hop count is not the EIGRP metric."}
+      - {id: D, text: "The metric of the second-best path, kept as a backup value in the topology table", explanation: "Incorrect. Backup paths are compared against the FD; they do not define it."}
+    answer: [B]
+    explanation: "show ip eigrp topology prints 'FD is <value>' on each route line."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the reported distance (RD) of a path in EIGRP?"
+    choices:
+      - {id: A, text: "The neighbor's own metric to the destination, as it advertises it", explanation: "Correct. It is also called the advertised distance."}
+      - {id: B, text: "The metric of the local link between the router and the advertising neighbor", explanation: "Incorrect. That is added to the RD to get the computed distance."}
+      - {id: C, text: "The local router's best metric", explanation: "Incorrect. That is the feasible distance."}
+      - {id: D, text: "The delay reported by the interface", explanation: "Incorrect. Delay is one metric component, not the RD."}
+    answer: [A]
+    explanation: "In 'via 10.0.12.2 (3072/2816)', 3072 is the computed distance and 2816 is the RD."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0003
+    difficulty: easy
+    type: single
+    question: "What is the EIGRP feasibility condition?"
+    choices:
+      - {id: A, text: "A neighbor's RD must be equal to or lower than the current FD", explanation: "Incorrect. Equal is not enough; it must be strictly lower."}
+      - {id: B, text: "A neighbor's computed distance must be lower than the FD", explanation: "Incorrect. The condition uses the reported distance."}
+      - {id: C, text: "A neighbor's RD must be strictly lower than the current FD", explanation: "Correct. Such a neighbor cannot be routing through the local router."}
+      - {id: D, text: "A neighbor must have the same metric as the successor", explanation: "Incorrect. Equal metrics are about load balancing, not feasibility."}
+    answer: [C]
+    explanation: "Neighbors that meet the condition, other than the successor, are feasible successors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0004
+    difficulty: easy
+    type: single
+    question: "Which neighbor is the successor for a destination?"
+    choices:
+      - {id: A, text: "The neighbor with the lowest reported distance", explanation: "Incorrect. The total (computed) distance decides, not the RD alone."}
+      - {id: B, text: "The neighbor with the highest router ID", explanation: "Incorrect. Router ID is not used."}
+      - {id: C, text: "The first neighbor that sent an update for the prefix after the adjacency came up", explanation: "Incorrect. Timing does not decide."}
+      - {id: D, text: "The neighbor on the loop-free path with the lowest computed distance", explanation: "Correct. Its path is installed in the routing table."}
+    answer: [D]
+    explanation: "A low RD with an expensive local link can still lose to another path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which neighbors are feasible successors?
+      ```
+      R1# show ip eigrp topology all-links | section 10.9.9.0
+      P 10.9.9.0/24, 1 successors, FD is 3072, serno 41
+              via 10.0.12.2 (3072/2816), GigabitEthernet0/0
+              via 10.0.13.3 (5632/2560), GigabitEthernet0/1
+              via 10.0.14.4 (4096/3328), GigabitEthernet0/2
+      ```
+    choices:
+      - {id: A, text: "10.0.13.3 only", explanation: "Correct. Its RD 2560 is lower than the FD 3072."}
+      - {id: B, text: "10.0.14.4 only", explanation: "Incorrect. RD 3328 is higher than the FD."}
+      - {id: C, text: "Both 10.0.13.3 and 10.0.14.4", explanation: "Incorrect. 10.0.14.4 fails the feasibility condition."}
+      - {id: D, text: "None, because both have a higher total metric", explanation: "Incorrect. The total metric does not matter for feasibility."}
+    answer: [A]
+    explanation: "Compare each RD (second number) with the FD; the higher total metric of 10.0.13.3 does not matter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0006
+    difficulty: medium
+    type: scenario
+    question: "The FD for 10.20.0.0/24 is 3072. A second neighbor reports an RD of exactly 3072. Is it a feasible successor?"
+    choices:
+      - {id: A, text: "Yes, because the RD equals the FD", explanation: "Incorrect. The RD must be strictly lower."}
+      - {id: B, text: "No, because the RD is not lower than the FD", explanation: "Correct. An equal RD could mean a path back through the local router."}
+      - {id: C, text: "Yes, but only if variance is configured", explanation: "Incorrect. Variance does not change feasibility."}
+      - {id: D, text: "No, because only one feasible successor is allowed", explanation: "Incorrect. There can be several."}
+    answer: [B]
+    explanation: "The strict comparison keeps the condition safe."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0007
+    difficulty: medium
+    type: single
+    question: "The successor for a route fails and a feasible successor exists. What does R1 do?"
+    choices:
+      - {id: A, text: "It sends Queries to all neighbors and waits for Replies", explanation: "Incorrect. That happens only without a feasible successor."}
+      - {id: B, text: "It removes the route from the routing table and waits for the next periodic update", explanation: "Incorrect. EIGRP has no periodic updates."}
+      - {id: C, text: "It installs the feasible successor at once and the route stays passive", explanation: "Correct. This local computation is why EIGRP converges fast."}
+      - {id: D, text: "It marks the route stuck in active", explanation: "Incorrect. The route does not even go active."}
+    answer: [C]
+    explanation: "R1 then sends an Update with its new metric to its neighbors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0008
+    difficulty: medium
+    type: single
+    question: "The successor for a route fails and no feasible successor exists. What does R1 do?"
+    choices:
+      - {id: A, text: "It installs the path with the next lowest metric without asking anyone", explanation: "Incorrect. Non-feasible paths may loop, so DUAL must check first."}
+      - {id: B, text: "It puts the route in the active state and sends Queries to its neighbors", explanation: "Correct. It waits for Replies before choosing a new successor."}
+      - {id: C, text: "It removes the route permanently and tells its neighbors with an infinite metric", explanation: "Incorrect. It searches for an alternative first."}
+      - {id: D, text: "It floods an LSA to the whole AS", explanation: "Incorrect. EIGRP does not use LSAs."}
+    answer: [B]
+    explanation: "When all Replies arrive, the route goes passive with a new successor, or is removed if none exists."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0009
+    difficulty: hard
+    type: single
+    question: "On Cisco IOS XE, how does EIGRP handle a neighbor that has not answered a Query for a long time?"
+    choices:
+      - {id: A, text: "It resets the neighbor after 15 seconds", explanation: "Incorrect. 15 seconds is the default hold time, not the active timer."}
+      - {id: B, text: "It keeps waiting forever until the Reply arrives", explanation: "Incorrect. The active timer limits the wait."}
+      - {id: C, text: "It removes the route but keeps the neighbor", explanation: "Incorrect. The neighbor is reset if it stays silent."}
+      - {id: D, text: "It sends SIA-Queries during the active timer (3 minutes by default) and resets the neighbor if no SIA-Reply arrives", explanation: "Correct. SIA-Replies show the neighbor is alive but still waiting itself."}
+    answer: [D]
+    explanation: "The first SIA-Query is sent at half the active timer; a neighbor that answers with SIA-Reply is kept."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does the code A mean?
+      ```
+      R1# show ip eigrp topology | include 10.70
+      A 10.70.0.0/24, 0 successors, FD is 3072, Q
+      ```
+    choices:
+      - {id: A, text: "The route is learned from another autonomous system through redistribution", explanation: "Incorrect. External routes are shown in the detail output, not with A."}
+      - {id: B, text: "The route is advertised to all neighbors", explanation: "Incorrect. A does not describe advertisement."}
+      - {id: C, text: "The route is a summary created by R1", explanation: "Incorrect. Summaries are passive routes to Null0."}
+      - {id: D, text: "The route is active and R1 is waiting for Replies", explanation: "Correct. Q shows that a Query is pending."}
+    answer: [D]
+    explanation: "A route that stays in A for minutes is a candidate for stuck in active."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0011
+    difficulty: medium
+    type: single
+    question: "Why does show ip eigrp topology sometimes show only one path, while show ip eigrp topology all-links shows three?"
+    choices:
+      - {id: A, text: "The default output lists only successors and feasible successors", explanation: "Correct. all-links also lists paths that fail the feasibility condition."}
+      - {id: B, text: "The default output lists only internal routes", explanation: "Incorrect. Internal and external routes are both shown."}
+      - {id: C, text: "all-links also includes paths that were learned from other routing protocols on R1", explanation: "Incorrect. Only EIGRP paths are shown."}
+      - {id: D, text: "The other paths are in a different AS", explanation: "Incorrect. They are in the same topology table."}
+    answer: [A]
+    explanation: "Use all-links when checking why a backup is not a feasible successor."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0012
+    difficulty: hard
+    type: calculation
+    question: "With classic EIGRP default K values, a path has a minimum bandwidth of 100 Mbps and a total delay of 300 microseconds. What is the composite metric?"
+    choices:
+      - {id: A, text: "33280", explanation: "Correct. 256 x (10^7/100000 + 300/10) = 256 x (100 + 30) = 33280."}
+      - {id: B, text: "28160", explanation: "Incorrect. That would be 256 x 110, using a delay of 100 microseconds."}
+      - {id: C, text: "130", explanation: "Incorrect. The sum must be multiplied by 256."}
+      - {id: D, text: "102400", explanation: "Incorrect. This adds delay in microseconds instead of tens of microseconds."}
+    answer: [A]
+    explanation: "Classic metric = 256 x (10^7 / min bandwidth in kbps + total delay in tens of microseconds)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0013
+    difficulty: hard
+    type: scenario
+    question: "R2 receives a Query from R1 for 10.9.9.0/24. R2's successor for that prefix is R1, and R2 has no feasible successor. What does R2 do?"
+    choices:
+      - {id: A, text: "It replies at once with an infinite metric and removes the route", explanation: "Incorrect. R2 first looks for an alternative."}
+      - {id: B, text: "It goes active itself and queries its other neighbors before replying", explanation: "Correct. The Query spreads until routers can answer."}
+      - {id: C, text: "It ignores the Query because it came from its successor", explanation: "Incorrect. Every Query must be answered."}
+      - {id: D, text: "It resets its adjacency with R1", explanation: "Incorrect. Queries do not reset neighbors."}
+    answer: [B]
+    explanation: "A neighbor with a successor or feasible successor that does not use R1 replies immediately; otherwise the Query propagates, which is why scope limits matter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two designs limit the scope of EIGRP Queries and reduce stuck-in-active risk? (Choose two.)"
+    choices:
+      - {id: A, text: "Configuring remote routers as EIGRP stubs", explanation: "Correct. Stub routers are not queried."}
+      - {id: B, text: "Lowering the hello interval on all links", explanation: "Incorrect. Faster hellos do not limit queries."}
+      - {id: C, text: "Summarizing routes toward the remote parts of the network", explanation: "Correct. Routers that know only the summary answer at once."}
+      - {id: D, text: "Configuring variance 2", explanation: "Incorrect. Variance controls unequal-cost load balancing."}
+      - {id: E, text: "Disabling split horizon", explanation: "Incorrect. This can add loops; it does not limit queries."}
+    answer: [A, C]
+    explanation: "Queries stop at stub routers and at routers that do not have the specific prefix."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the log on R1. What is the best first step to find the root cause?
+      ```
+      %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.13.3 (GigabitEthernet0/1) is down: stuck in active
+      ```
+    choices:
+      - {id: A, text: "Increase the hold time on Gi0/1", explanation: "Incorrect. The neighbor was reset by the SIA process, not the hold timer."}
+      - {id: B, text: "Change the K values on R1 and 10.0.13.3", explanation: "Incorrect. K values do not cause SIA."}
+      - {id: C, text: "Follow the Query path with show ip eigrp topology active to find which router is not replying", explanation: "Correct. The slow router is often several hops away."}
+      - {id: D, text: "Disable EIGRP authentication", explanation: "Incorrect. Authentication would stop the adjacency, not cause SIA."}
+    answer: [C]
+    explanation: "Common causes are congested or lossy links, overloaded routers and very large query domains."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0016
+    difficulty: easy
+    type: scenario
+    question: |-
+      Refer to the line from the topology table. What is the reported distance of this path?
+      ```
+              via 10.0.12.2 (3072/2816), GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "3072", explanation: "Incorrect. 3072 is the computed distance through this neighbor."}
+      - {id: B, text: "5888", explanation: "Incorrect. The values are not added."}
+      - {id: C, text: "256", explanation: "Incorrect. 256 is the classic metric multiplier."}
+      - {id: D, text: "2816", explanation: "Correct. The second number is what the neighbor reports."}
+    answer: [D]
+    explanation: "Format: (computed distance / reported distance)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0017
+    difficulty: easy
+    type: true-false
+    question: "True or false: a path through a feasible successor is guaranteed to be loop-free."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Its RD is lower than the local FD, so it cannot be using the local router."}
+      - {id: B, text: "False", explanation: "Incorrect. The feasibility condition guarantees a loop-free path."}
+    answer: [A]
+    explanation: "Some loop-free paths fail the condition, so it is safe but conservative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0018
+    difficulty: medium
+    type: single
+    question: "Why does an RD lower than the local FD prove that the neighbor's path does not loop back through the local router?"
+    choices:
+      - {id: A, text: "Because the neighbor's metric would be at least the local FD if it routed through the local router", explanation: "Correct. A path through us would cost our FD plus a link."}
+      - {id: B, text: "Because the neighbor has a lower router ID", explanation: "Incorrect. Router IDs are not part of the logic."}
+      - {id: C, text: "Because split horizon on the link stops the neighbor from learning the route back from us", explanation: "Incorrect. Split horizon helps, but the proof is about metrics."}
+      - {id: D, text: "Because hop count decreases on every hop", explanation: "Incorrect. The proof uses the composite metric, not hops."}
+    answer: [A]
+    explanation: "This is the core idea of DUAL's feasibility condition."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. R1 loses its link to 10.0.12.2. What happens next?
+      ```
+      R1# show ip eigrp topology all-links | section 10.30.0.0
+      P 10.30.0.0/24, 1 successors, FD is 3072, serno 77
+              via 10.0.12.2 (3072/2816), GigabitEthernet0/0
+              via 10.0.13.3 (3840/3328), GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "R1 switches to 10.0.13.3 at once without Queries", explanation: "Incorrect. 10.0.13.3 is not a feasible successor (3328 is not lower than 3072)."}
+      - {id: B, text: "R1 removes the route because no other path exists", explanation: "Incorrect. Another path exists; it must be confirmed first."}
+      - {id: C, text: "R1 goes active, queries 10.0.13.3, and installs that path after the Reply", explanation: "Correct. Without a feasible successor DUAL must use the Query process."}
+      - {id: D, text: "R1 load-balances over both paths", explanation: "Incorrect. One path has failed."}
+    answer: [C]
+    explanation: "The final route will likely use 10.0.13.3, but only after the diffusing computation finishes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0020
+    difficulty: medium
+    type: config-task
+    question: "R1 runs classic EIGRP AS 100. Change the active timer to 2 minutes and name the command that shows routes currently in the active state."
+    model_answer: |-
+      router eigrp 100
+       timers active-time 2
+      !
+      ! Verify routes in the active state and which neighbors have not replied:
+      ! show ip eigrp topology active
+    explanation: "The active timer (3 minutes by default) bounds how long a route may stay active before SIA handling resets silent neighbors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0021
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does '2 successors' mean?
+      ```
+      P 10.40.0.0/24, 2 successors, FD is 3072
+              via 10.0.12.2 (3072/2816), GigabitEthernet0/0
+              via 10.0.13.3 (3072/2816), GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "One path is the successor and the other is a feasible successor", explanation: "Incorrect. A feasible successor is not counted as a successor."}
+      - {id: B, text: "Two equal-cost paths are installed and traffic is load-shared", explanation: "Correct. Both paths have the same lowest metric."}
+      - {id: C, text: "The route is flapping between two neighbors", explanation: "Incorrect. P shows a stable passive route."}
+      - {id: D, text: "Variance is configured on R1", explanation: "Incorrect. Equal-cost load sharing needs no variance."}
+    answer: [B]
+    explanation: "EIGRP installs up to four equal-cost paths by default (maximum-paths)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.c-q0022
+    difficulty: easy
+    type: single
+    question: "Where does EIGRP keep feasible successors?"
+    choices:
+      - {id: A, text: "In the routing table, marked as backup", explanation: "Incorrect. Only successors are installed in the routing table."}
+      - {id: B, text: "In the neighbor table", explanation: "Incorrect. The neighbor table lists adjacencies."}
+      - {id: C, text: "In the topology table", explanation: "Correct. It holds all paths with their computed and reported distances."}
+      - {id: D, text: "In the link-state database", explanation: "Incorrect. EIGRP has no link-state database."}
+    answer: [C]
+    explanation: "EIGRP keeps three tables: neighbor, topology and routing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original

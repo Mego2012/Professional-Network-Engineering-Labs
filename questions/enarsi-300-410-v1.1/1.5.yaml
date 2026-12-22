@@ -1,0 +1,348 @@
+certification: enarsi-300-410-v1.1
+topic: "1.5"
+questions:
+  - id: enarsi-300-410-v1.1-1.5-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default state of EIGRP automatic summarization on current Cisco IOS XE releases?"
+    choices:
+      - {id: A, text: "Enabled for IPv4 and IPv6", explanation: "Incorrect. EIGRP for IPv6 has no auto-summary at all."}
+      - {id: B, text: "Enabled only in named mode", explanation: "Incorrect. Named mode also starts with auto-summary off."}
+      - {id: C, text: "Enabled only on classful network boundaries", explanation: "Incorrect. That describes how it works when enabled, not the default."}
+      - {id: D, text: "Disabled", explanation: "Correct. Since IOS 15.0 auto-summary is off by default."}
+    answer: [D]
+    explanation: "When enabled with auto-summary, EIGRP summarizes to the classful network at major network boundaries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0002
+    difficulty: easy
+    type: single
+    question: "Which OSPF router can summarize intra-area routes of area 1 into a single Type 3 LSA?"
+    choices:
+      - {id: A, text: "The ABR between area 1 and area 0, with area 1 range", explanation: "Correct. Only an ABR creates Type 3 summary LSAs."}
+      - {id: B, text: "Any router in area 1, with summary-address", explanation: "Incorrect. summary-address summarizes external routes on an ASBR."}
+      - {id: C, text: "The DR of each segment in area 1", explanation: "Incorrect. The DR creates Type 2 LSAs, not summaries."}
+      - {id: D, text: "Any router in area 0, with area 0 range entered for the area 1 prefixes", explanation: "Incorrect. The range must name the area whose routes are summarized, on its ABR."}
+    answer: [A]
+    explanation: "OSPF summarizes only at area borders (ABR) and at the AS border (ASBR)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0003
+    difficulty: easy
+    type: single
+    question: "Which command summarizes external routes that an OSPF ASBR redistributes?"
+    choices:
+      - {id: A, text: "area 0 range 192.0.2.0 255.255.255.0", explanation: "Incorrect. area range summarizes intra-area routes on an ABR."}
+      - {id: B, text: "summary-address 192.0.2.0 255.255.255.0", explanation: "Correct. It is entered under router ospf on the ASBR."}
+      - {id: C, text: "aggregate-address 192.0.2.0 255.255.255.0", explanation: "Incorrect. That is a BGP command."}
+      - {id: D, text: "ip summary-address ospf 1 192.0.2.0 255.255.255.0", explanation: "Incorrect. OSPF has no interface summary command."}
+    answer: [B]
+    explanation: "An NSSA ABR that translates Type 7 to Type 5 can also use summary-address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0004
+    difficulty: easy
+    type: calculation
+    question: "Which single summary covers exactly 10.4.0.0/24 through 10.4.7.0/24?"
+    choices:
+      - {id: A, text: "10.4.0.0/22", explanation: "Incorrect. A /22 covers only 10.4.0.0 to 10.4.3.255."}
+      - {id: B, text: "10.4.0.0/20", explanation: "Incorrect. A /20 also covers 10.4.8.0 to 10.4.15.255."}
+      - {id: C, text: "10.4.0.0/21", explanation: "Correct. Eight /24 networks need 3 bits: /21, mask 255.255.248.0."}
+      - {id: D, text: "10.4.0.0/23", explanation: "Incorrect. A /23 covers only two /24 networks."}
+    answer: [C]
+    explanation: "8 = 2^3 networks, so 24 - 3 = 21, and 0 is a multiple of 8 in the third octet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0005
+    difficulty: medium
+    type: calculation
+    question: "An ABR must advertise one summary for 172.16.32.0/24 through 172.16.47.0/24. Which area range command is correct?"
+    choices:
+      - {id: A, text: "area 1 range 172.16.32.0 255.255.248.0", explanation: "Incorrect. /21 covers only 172.16.32.0 to 172.16.39.255."}
+      - {id: B, text: "area 1 range 172.16.0.0 255.255.192.0", explanation: "Incorrect. /18 also covers 172.16.0.0 to 172.16.31.255 and 48 to 63."}
+      - {id: C, text: "area 1 range 172.16.32.0 255.255.224.0", explanation: "Incorrect. /19 starts at 172.16.32.0 but also covers up to 172.16.63.255."}
+      - {id: D, text: "area 1 range 172.16.32.0 255.255.240.0", explanation: "Correct. 16 networks = /20, and 32 is a multiple of 16."}
+    answer: [D]
+    explanation: "Check two things: the block size (16 networks, /20) and that the start (32) is on a block boundary."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0006
+    difficulty: medium
+    type: single
+    question: "When an EIGRP manual summary is configured, the router installs the summary pointing to Null0 with distance 5. Why?"
+    choices:
+      - {id: A, text: "To drop traffic for addresses in the summary that have no more specific route", explanation: "Correct. This prevents loops toward a default route for unused parts of the summary."}
+      - {id: B, text: "To advertise the summary with a lower distance to neighbors", explanation: "Incorrect. Distance is local and never advertised."}
+      - {id: C, text: "To keep the component routes from being installed", explanation: "Incorrect. Component routes stay in the RIB because they are more specific."}
+      - {id: D, text: "To make the summary win over the connected component routes on the summarizing router", explanation: "Incorrect. Connected routes are more specific and use distance 0."}
+    answer: [A]
+    explanation: "The local discard route plus longest match keeps real subnets reachable and drops traffic for missing ones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0007
+    difficulty: medium
+    type: single
+    question: "In classic EIGRP AS 100, which command advertises 10.4.0.0/21 instead of its components out GigabitEthernet0/1?"
+    choices:
+      - {id: A, text: "summary-address 10.4.0.0 255.255.248.0 under router eigrp 100", explanation: "Incorrect. In classic mode the summary is configured on the interface."}
+      - {id: B, text: "ip summary-address eigrp 100 10.4.0.0 255.255.248.0 under Gi0/1", explanation: "Correct. The summary applies to updates sent out that interface."}
+      - {id: C, text: "area 100 range 10.4.0.0 255.255.248.0 under router eigrp 100", explanation: "Incorrect. area range is an OSPF command."}
+      - {id: D, text: "aggregate-address 10.4.0.0 255.255.248.0 under router eigrp 100", explanation: "Incorrect. aggregate-address is a BGP command."}
+    answer: [B]
+    explanation: "EIGRP can summarize on any interface of any router, not only at area borders."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0008
+    difficulty: medium
+    type: single
+    question: "In EIGRP named mode, where is an interface summary configured?"
+    choices:
+      - {id: A, text: "Under topology base with summary-address", explanation: "Incorrect. Summaries are per interface, not per topology."}
+      - {id: B, text: "Under the interface with ip summary-address eigrp", explanation: "Incorrect. That is classic mode."}
+      - {id: C, text: "Under af-interface with summary-address", explanation: "Correct. Named mode places interface settings under af-interface."}
+      - {id: D, text: "Directly under router eigrp NAME", explanation: "Incorrect. An address family must be selected first."}
+    answer: [C]
+    explanation: "Example: af-interface GigabitEthernet0/1, summary-address 10.4.0.0 255.255.248.0."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0009
+    difficulty: hard
+    type: single
+    question: "R1 advertises the EIGRP summary 10.4.0.0/21. A remote site must also receive 10.4.5.0/24 so traffic to it takes a specific path. Which option keeps the summary and adds the /24?"
+    choices:
+      - {id: A, text: "A leak-map on the summary-address that permits 10.4.5.0/24", explanation: "Correct. The leak map lets selected components pass alongside the summary."}
+      - {id: B, text: "A distribute list that permits 10.4.5.0/24 inbound", explanation: "Incorrect. Inbound filtering does not add the route to outbound updates."}
+      - {id: C, text: "A second summary-address for 10.4.5.0/24 on the same interface", explanation: "Incorrect. A /24 'summary' of one network would still be suppressed by the /21."}
+      - {id: D, text: "The auto-summary command under the EIGRP process", explanation: "Incorrect. auto-summary summarizes to classful networks, the opposite goal."}
+    answer: [A]
+    explanation: "Syntax (classic): ip summary-address eigrp 100 10.4.0.0 255.255.248.0 leak-map LEAK; the route map matches the routes to leak."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 should advertise 10.50.0.0/16 to its eBGP neighbor, but the aggregate does not appear in show ip bgp. Refer to the configuration and output. Why?
+      ```
+      router bgp 65001
+       aggregate-address 10.50.0.0 255.255.0.0 summary-only
+      R1# show ip route | include 10.50
+      O        10.50.1.0/24 [110/2] via 10.0.12.2, 00:20:11, GigabitEthernet0/0
+      O        10.50.2.0/24 [110/2] via 10.0.12.2, 00:20:11, GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "summary-only prevents the aggregate from being advertised", explanation: "Incorrect. summary-only suppresses the components, not the aggregate."}
+      - {id: B, text: "BGP needs at least one component in the BGP table, and none is there", explanation: "Correct. The /24s are only in the RIB; use network statements or redistribution."}
+      - {id: C, text: "aggregate-address requires a Null0 static route first", explanation: "Incorrect. That is the method for the network command, not aggregate-address."}
+      - {id: D, text: "The mask must be written in prefix-length form", explanation: "Incorrect. IPv4 aggregate-address uses a dotted mask."}
+    answer: [B]
+    explanation: "aggregate-address works on prefixes already in the BGP table; network with a Null0 route is the alternative method."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from R1 after aggregate-address 10.50.0.0 255.255.0.0 summary-only. What does the s mean?
+      ```
+      R1# show ip bgp | begin Network
+           Network          Next Hop            Metric LocPrf Weight Path
+       *>  10.50.0.0/16     0.0.0.0                            32768 i
+       s>  10.50.1.0/24     10.0.12.2                2         32768 ?
+       s>  10.50.2.0/24     10.0.12.2                2         32768 ?
+      ```
+    choices:
+      - {id: A, text: "The prefixes are stale after a graceful restart", explanation: "Incorrect. Stale routes are marked S (uppercase)."}
+      - {id: B, text: "The prefixes were learned from a route server and are shared with other peers", explanation: "Incorrect. There is no such status code."}
+      - {id: C, text: "The prefixes are suppressed and not advertised to neighbors", explanation: "Correct. summary-only suppresses the components."}
+      - {id: D, text: "The prefixes failed to install in the RIB", explanation: "Incorrect. That is r (RIB-failure)."}
+    answer: [C]
+    explanation: "Use suppress-map instead of summary-only to suppress only some components."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0012
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about BGP aggregate-address options are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Without as-set, the aggregate carries ATOMIC_AGGREGATE to show that path detail was lost", explanation: "Correct. The component AS paths are not kept."}
+      - {id: B, text: "as-set keeps the AS numbers of the components in the aggregate's AS_PATH", explanation: "Correct. This keeps loop prevention information."}
+      - {id: C, text: "summary-only also removes the components from the local RIB", explanation: "Incorrect. Components stay installed; they are only not advertised."}
+      - {id: D, text: "as-set makes the aggregate an iBGP-only route", explanation: "Incorrect. It does not limit who receives the aggregate."}
+      - {id: E, text: "The aggregate is advertised even when no component exists", explanation: "Incorrect. At least one component must be in the BGP table."}
+    answer: [A, B]
+    explanation: "With as-set, a change in a component's path changes the aggregate, so use it with care."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 and R3 each connect subnets of 172.16.0.0/16 and both connect to R2 over 10.0.0.0/8 links. Users report that traffic to 172.16.x.x hosts works only part of the time. Refer to R2's output. What is the cause?
+      ```
+      R2# show ip route 172.16.0.0
+      Routing entry for 172.16.0.0/16
+        Known via "eigrp 100", distance 90, metric 3072
+        Routing Descriptor Blocks:
+        * 10.0.12.1, from 10.0.12.1, via GigabitEthernet0/0
+          10.0.23.3, from 10.0.23.3, via GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "auto-summary is enabled on R1 and R3 with a discontiguous 172.16.0.0 network", explanation: "Correct. Both send 172.16.0.0/16, so R2 load-balances to the wrong side half the time."}
+      - {id: B, text: "R2 has variance configured", explanation: "Incorrect. The metrics are equal; this is equal-cost load balancing."}
+      - {id: C, text: "The EIGRP K values differ between R2 and its neighbors", explanation: "Incorrect. Mismatched K values prevent the adjacency entirely."}
+      - {id: D, text: "R1 and R3 use the same router ID", explanation: "Incorrect. A duplicate router ID affects external routes, not this summary."}
+    answer: [A]
+    explanation: "Disable auto-summary (no auto-summary) or configure manual summaries that do not overlap."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      The ABR has the configuration below. Area 0 routers still receive 10.8.0.0/24 through 10.8.3.0/24 as separate O IA routes. On the ABR these networks show as O routes learned in area 2. What is wrong?
+      ```
+      router ospf 1
+       area 1 range 10.8.0.0 255.255.252.0
+      ```
+    choices:
+      - {id: A, text: "The mask should be 255.255.248.0", explanation: "Incorrect. /22 is correct for four /24 networks starting at 10.8.0.0."}
+      - {id: B, text: "The range must be entered on the area 2 internal routers", explanation: "Incorrect. Only the ABR summarizes."}
+      - {id: C, text: "OSPF needs summary-address for inter-area routes", explanation: "Incorrect. summary-address is for external routes."}
+      - {id: D, text: "The range names area 1, but the networks are in area 2", explanation: "Correct. Use area 2 range 10.8.0.0 255.255.252.0."}
+    answer: [D]
+    explanation: "area X range summarizes only routes from Type 1 and Type 2 LSAs of area X."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0015
+    difficulty: medium
+    type: single
+    question: "What is the effect of area 1 range 10.30.0.0 255.255.0.0 not-advertise on an ABR?"
+    choices:
+      - {id: A, text: "Neither the summary nor its components are advertised into other areas", explanation: "Correct. not-advertise turns the range into a filter."}
+      - {id: B, text: "The summary is advertised, but only inside area 1", explanation: "Incorrect. Summaries are created for other areas, not the source area."}
+      - {id: C, text: "The components are advertised, but the summary is not", explanation: "Incorrect. Components inside the range are also suppressed."}
+      - {id: D, text: "The summary is advertised to other areas, but no Null0 discard route is installed", explanation: "Incorrect. Nothing is advertised."}
+    answer: [A]
+    explanation: "This is a simple way to hide a block of intra-area networks from the rest of the OSPF domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0016
+    difficulty: hard
+    type: single
+    question: "R1 sends the EIGRP summary 10.4.0.0/21. Each time 10.4.1.0/24 flaps, neighbors receive a summary update with a different metric. What causes this?"
+    choices:
+      - {id: A, text: "Split horizon is disabled on the summary interface", explanation: "Incorrect. Split horizon controls where routes are sent, not the summary metric."}
+      - {id: B, text: "The summary takes the lowest metric of its components, and 10.4.1.0/24 has the lowest", explanation: "Correct. A fixed summary metric (summary-metric in named mode) avoids this."}
+      - {id: C, text: "The summary uses the average metric of all components", explanation: "Incorrect. EIGRP does not average component metrics."}
+      - {id: D, text: "EIGRP summaries are always withdrawn when any component goes down", explanation: "Incorrect. A summary stays while at least one component exists."}
+    answer: [B]
+    explanation: "Changes in the best component ripple to neighbors as summary updates; a fixed metric or a stable loopback component keeps it constant."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0017
+    difficulty: easy
+    type: scenario
+    question: |-
+      Refer to the output on R1. What is this route?
+      ```
+      D        10.4.0.0/21 is a summary, 00:03:12, Null0
+      ```
+    choices:
+      - {id: A, text: "A route learned from a neighbor that summarized 10.4.0.0/21", explanation: "Incorrect. A learned route would show a next hop and an interface, not Null0."}
+      - {id: B, text: "A static route to Null0 created by the administrator", explanation: "Incorrect. A static route would show code S."}
+      - {id: C, text: "A route that failed and is waiting to be flushed", explanation: "Incorrect. The route is active and used as a discard route."}
+      - {id: D, text: "The local discard route that R1 created for its own summary", explanation: "Correct. EIGRP installs it with distance 5."}
+    answer: [D]
+    explanation: "show ip route 10.4.0.0 255.255.248.0 shows 'distance 5' for this entry."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0018
+    difficulty: hard
+    type: calculation
+    question: "An engineer must summarize 10.6.4.0/24 through 10.6.9.0/24 with one route. What is the smallest single summary that covers all of them?"
+    choices:
+      - {id: A, text: "10.6.4.0/21", explanation: "Incorrect. 10.6.4.0 is not on a /21 boundary; the /21 block is 10.6.0.0 to 10.6.7.255."}
+      - {id: B, text: "10.6.0.0/21", explanation: "Incorrect. It ends at 10.6.7.255 and misses 10.6.8.0 and 10.6.9.0."}
+      - {id: C, text: "10.6.0.0/20", explanation: "Correct. The range crosses the /21 boundary at 10.6.8.0, so a /20 is needed."}
+      - {id: D, text: "10.6.4.0/22", explanation: "Incorrect. It covers only 10.6.4.0 to 10.6.7.255."}
+    answer: [C]
+    explanation: "The /20 also covers unused space (10.6.0-3 and 10.6.10-15); two summaries (10.6.4.0/22 and 10.6.8.0/23) would be exact."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which two are benefits of route summarization? (Choose two.)"
+    choices:
+      - {id: A, text: "Smaller routing tables on routers that receive the summary", explanation: "Correct. Many prefixes become one."}
+      - {id: B, text: "More specific path selection to every subnet", explanation: "Incorrect. Summaries hide detail and can cause less optimal paths."}
+      - {id: C, text: "Flapping subnets inside the summary are hidden from remote routers", explanation: "Correct. It also bounds the scope of EIGRP queries."}
+      - {id: D, text: "Traffic to unused addresses in the summary is always delivered", explanation: "Incorrect. It is dropped by the discard route."}
+      - {id: E, text: "Redistribution no longer needs a seed metric", explanation: "Incorrect. Seed metrics are unrelated to summarization."}
+    answer: [A, C]
+    explanation: "Summaries work best with a hierarchical address plan."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0020
+    difficulty: medium
+    type: config-task
+    question: "R2 is the ABR between area 0 and area 1 and also an ASBR that redistributes static routes 192.168.100.0/24 through 192.168.103.0/24. Configure R2 to advertise area 1 networks 10.20.0.0/24 through 10.20.3.0/24 into area 0 as one summary, and the static routes as one external summary."
+    model_answer: |-
+      router ospf 1
+       area 1 range 10.20.0.0 255.255.252.0
+       summary-address 192.168.100.0 255.255.252.0
+       redistribute static subnets
+      !
+      ! Verify: show ip ospf database summary 10.20.0.0 and
+      !         show ip ospf database external 192.168.100.0 on an area 0 router;
+      !         R2 shows 'O 10.20.0.0/22 is a summary, Null0' and
+      !         'O 192.168.100.0/22 is a summary, Null0' discard routes.
+    explanation: "Four /24 networks starting on a multiple of 4 summarize to a /22 (255.255.252.0). area range is for intra-area routes, summary-address for external routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0021
+    difficulty: hard
+    type: calculation
+    question: "Which classic EIGRP for IPv6 interface command summarizes 2001:db8:10::/64 through 2001:db8:10:f::/64 into one exact summary for AS 100?"
+    choices:
+      - {id: A, text: "ipv6 summary-address eigrp 100 2001:db8:10::/48", explanation: "Incorrect. A /48 also covers 2001:db8:10:10:: and above."}
+      - {id: B, text: "ipv6 summary-address eigrp 100 2001:db8:10::/56", explanation: "Incorrect. A /56 covers 256 /64 networks, not 16."}
+      - {id: C, text: "ipv6 summary-address eigrp 100 2001:db8:10::/64", explanation: "Incorrect. That is just the first network."}
+      - {id: D, text: "ipv6 summary-address eigrp 100 2001:db8:10::/60", explanation: "Correct. 16 /64 networks need 4 bits: /60."}
+    answer: [D]
+    explanation: "The fourth hextet runs from 0 to f, which is exactly the last 4 bits before /64."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.5-q0022
+    difficulty: easy
+    type: true-false
+    question: "True or false: an internal OSPF router (not an ABR or ASBR) can summarize intra-area routes before flooding them in its area."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. All routers in an area must have the same LSDB, so internal routers cannot summarize."}
+      - {id: B, text: "False", explanation: "Correct. OSPF summarizes only on ABRs (area range) and ASBRs (summary-address)."}
+    answer: [B]
+    explanation: "This is a key design difference from EIGRP, which can summarize on any interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original

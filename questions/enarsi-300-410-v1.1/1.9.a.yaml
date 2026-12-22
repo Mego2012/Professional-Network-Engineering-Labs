@@ -1,0 +1,347 @@
+certification: enarsi-300-410-v1.1
+topic: "1.9.a"
+questions:
+  - id: enarsi-300-410-v1.1-1.9.a-q0001
+    difficulty: easy
+    type: single
+    question: "To which multicast address does EIGRP for IPv6 send its Hello packets?"
+    choices:
+      - {id: A, text: "FF02::5", explanation: "Incorrect. FF02::5 is used by OSPFv3 (all SPF routers)."}
+      - {id: B, text: "FF02::9", explanation: "Incorrect. FF02::9 is used by RIPng."}
+      - {id: C, text: "FF02::A", explanation: "Correct. FF02::A is the all-EIGRP-routers address for IPv6."}
+      - {id: D, text: "FF02::1", explanation: "Incorrect. FF02::1 is all nodes on the link."}
+    answer: [C]
+    explanation: "The IPv4 equivalent is 224.0.0.10; 0xA = 10."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which multicast address does EIGRP for IPv4 use for Hello packets?"
+    choices:
+      - {id: A, text: "224.0.0.10", explanation: "Correct. This is the all-EIGRP-routers group."}
+      - {id: B, text: "224.0.0.5", explanation: "Incorrect. That is OSPF all SPF routers."}
+      - {id: C, text: "224.0.0.9", explanation: "Incorrect. That is RIPv2."}
+      - {id: D, text: "224.0.0.18", explanation: "Incorrect. That is VRRP."}
+    answer: [A]
+    explanation: "EIGRP runs directly over IP with protocol number 88."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which address does show ipv6 eigrp neighbors list for each EIGRP for IPv6 neighbor?"
+    choices:
+      - {id: A, text: "The neighbor's global unicast address", explanation: "Incorrect. EIGRP for IPv6 peers using link-local addresses."}
+      - {id: B, text: "The neighbor's link-local address", explanation: "Correct. Hellos are sourced from the link-local address."}
+      - {id: C, text: "The neighbor's router ID", explanation: "Incorrect. The router ID is a 32-bit value, not an IPv6 address."}
+      - {id: D, text: "The multicast group FF02::A", explanation: "Incorrect. That is the destination of Hellos, not a neighbor."}
+    answer: [B]
+    explanation: "Routes learned over EIGRP for IPv6 also use the neighbor's link-local address as next hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0004
+    difficulty: easy
+    type: single
+    question: "In EIGRP named mode, which interfaces take part in the IPv6 address family by default?"
+    choices:
+      - {id: A, text: "Only interfaces listed with network statements", explanation: "Incorrect. The IPv6 address family has no network statements."}
+      - {id: B, text: "Only interfaces with ipv6 eigrp configured", explanation: "Incorrect. That is how classic mode works."}
+      - {id: C, text: "Only interfaces that also run EIGRP for IPv4", explanation: "Incorrect. The address families are independent."}
+      - {id: D, text: "Every interface with IPv6 enabled", explanation: "Correct. They join automatically; shutdown under af-interface removes one."}
+    answer: [D]
+    explanation: "This difference from IPv4 named mode, which needs network statements, is a common exam trap."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0005
+    difficulty: medium
+    type: single
+    question: "EIGRP named mode runs the IPv6 address family. How is GigabitEthernet0/3 excluded from it?"
+    choices:
+      - {id: A, text: "no ipv6 eigrp under interface Gi0/3", explanation: "Incorrect. That is classic mode and does not apply to named mode."}
+      - {id: B, text: "af-interface GigabitEthernet0/3, then shutdown", explanation: "Correct. It disables EIGRP on that interface for this address family."}
+      - {id: C, text: "no network under the IPv6 address family", explanation: "Incorrect. The IPv6 address family has no network command."}
+      - {id: D, text: "shutdown under interface Gi0/3, then no shutdown after EIGRP has started", explanation: "Incorrect. This disables the whole interface, not just EIGRP."}
+    answer: [B]
+    explanation: "passive-interface under af-interface keeps the prefix advertised but stops Hellos; shutdown removes the interface from EIGRP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0006
+    difficulty: medium
+    type: single
+    question: "A router has only IPv6 addresses. EIGRP for IPv6 does not start. What is the likely fix?"
+    choices:
+      - {id: A, text: "Configure eigrp router-id with a 32-bit value such as 192.0.2.11", explanation: "Correct. Without an IPv4 address the router cannot pick a router ID."}
+      - {id: B, text: "Add ipv6 enable to every interface so that link-local addresses can be used as the router ID", explanation: "Incorrect. Interfaces with global addresses already have IPv6 enabled."}
+      - {id: C, text: "Enable auto-summary under the IPv6 process", explanation: "Incorrect. EIGRP for IPv6 has no auto-summary."}
+      - {id: D, text: "Configure a 128-bit router ID from the loopback IPv6 address", explanation: "Incorrect. The EIGRP router ID is always 32 bits."}
+    answer: [A]
+    explanation: "The router ID is written in dotted-decimal form even for IPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0007
+    difficulty: medium
+    type: single
+    question: "In classic mode, how is EIGRP for IPv6 AS 100 enabled on GigabitEthernet0/0?"
+    choices:
+      - {id: A, text: "network 2001:db8:1::/64 under ipv6 router eigrp 100", explanation: "Incorrect. EIGRP for IPv6 does not use network statements."}
+      - {id: B, text: "ipv6 router eigrp 100 under the interface", explanation: "Incorrect. That is the global process command."}
+      - {id: C, text: "ipv6 eigrp 100 under the interface", explanation: "Correct. Classic IPv6 is enabled per interface."}
+      - {id: D, text: "af-interface GigabitEthernet0/0 under ipv6 router eigrp 100", explanation: "Incorrect. af-interface is a named mode command."}
+    answer: [C]
+    explanation: "The process itself is created with ipv6 router eigrp 100 in global configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0008
+    difficulty: easy
+    type: single
+    question: "Which global command must be present before a router can route IPv6 and run EIGRP for IPv6?"
+    choices:
+      - {id: A, text: "ipv6 cef", explanation: "Incorrect. CEF for IPv6 is not what enables IPv6 routing."}
+      - {id: B, text: "ipv6 enable", explanation: "Incorrect. ipv6 enable is an interface command that creates a link-local address."}
+      - {id: C, text: "ip routing with the ipv6 keyword added in global configuration", explanation: "Incorrect. ip routing enables IPv4 routing; it has no IPv6 keyword."}
+      - {id: D, text: "ipv6 unicast-routing", explanation: "Correct. It enables IPv6 forwarding and routing protocols."}
+    answer: [D]
+    explanation: "Without ipv6 unicast-routing the router acts as an IPv6 host."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0009
+    difficulty: medium
+    type: single
+    question: "Which command lists the neighbors of the IPv6 address family of a named-mode EIGRP instance?"
+    choices:
+      - {id: A, text: "show eigrp address-family ipv6 neighbors", explanation: "Correct. This is the named-mode form."}
+      - {id: B, text: "show ip eigrp neighbors ipv6", explanation: "Incorrect. This syntax does not exist."}
+      - {id: C, text: "show eigrp neighbors 2001:db8::/32", explanation: "Incorrect. The command does not take a prefix."}
+      - {id: D, text: "show ipv6 route eigrp neighbors, filtered by the instance name", explanation: "Incorrect. This syntax does not exist."}
+    answer: [A]
+    explanation: "show ipv6 eigrp neighbors also works and shows the same peers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: two EIGRP for IPv6 neighbors on the same link can form an adjacency even if their global unicast prefixes on that link are different."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The adjacency uses link-local addresses, so global prefixes do not need to match."}
+      - {id: B, text: "False", explanation: "Incorrect. The same-subnet check applies to EIGRP for IPv4, not IPv6."}
+    answer: [A]
+    explanation: "For IPv4, neighbors must share a primary subnet, or EIGRP logs 'not on common subnet'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 has no EIGRP IPv4 neighbors, although R2 is configured correctly on 10.0.12.0/24. Refer to R1's configuration. What is missing?
+      ```
+      router eigrp CORP
+       address-family ipv4 unicast autonomous-system 100
+        af-interface default
+         hello-interval 5
+        exit-af-interface
+        topology base
+        exit-af-topology
+        eigrp router-id 192.0.2.1
+       exit-address-family
+      ```
+    choices:
+      - {id: A, text: "ipv4 unicast-routing in global configuration", explanation: "Incorrect. IPv4 routing is on by default with ip routing."}
+      - {id: B, text: "A network statement, such as network 10.0.12.0 0.0.0.255", explanation: "Correct. The IPv4 address family needs network statements to enable interfaces."}
+      - {id: C, text: "The hello interval must be the default 5 seconds", explanation: "Incorrect. 5 seconds is already the default on Ethernet."}
+      - {id: D, text: "The router ID must match the neighbor's router ID", explanation: "Incorrect. Router IDs must be unique, not equal."}
+    answer: [B]
+    explanation: "In named mode only IPv6 enables interfaces automatically; IPv4 still uses network statements."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0012
+    difficulty: hard
+    type: single
+    question: "R1 uses EIGRP named mode with address-family ipv4 autonomous-system 100. R2 uses classic router eigrp 100 with default K values. Can they become neighbors?"
+    choices:
+      - {id: A, text: "No, named and classic mode use different packet formats", explanation: "Incorrect. The packets on the wire are the same EIGRP protocol."}
+      - {id: B, text: "No, because named mode uses wide metrics", explanation: "Incorrect. Wide metrics are negotiated and do not block the adjacency."}
+      - {id: C, text: "Yes, if the AS numbers, K values, subnet and authentication match", explanation: "Correct. The configuration style is local to each router."}
+      - {id: D, text: "Yes, but only after R1 is set to the classic AS number 0", explanation: "Incorrect. AS 0 is not valid; both use AS 100."}
+    answer: [C]
+    explanation: "Named and classic mode are different CLI styles for the same protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0013
+    difficulty: medium
+    type: single
+    question: "Can one EIGRP named-mode instance run IPv4 in AS 100 and IPv6 in AS 200?"
+    choices:
+      - {id: A, text: "No, all address families in one instance must use the same AS", explanation: "Incorrect. Each address family has its own AS number."}
+      - {id: B, text: "No, IPv6 requires a separate classic process", explanation: "Incorrect. Named mode supports IPv6 directly."}
+      - {id: C, text: "Yes, but only in a VRF", explanation: "Incorrect. It also works in the global table."}
+      - {id: D, text: "Yes, each address family has its own AS number and topology", explanation: "Correct. Address families are independent inside the instance."}
+    answer: [D]
+    explanation: "The instance name (for example CORP) is local; neighbors only see the AS number of each address family."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0014
+    difficulty: medium
+    type: single
+    question: "How does automatic summarization work in EIGRP for IPv6?"
+    choices:
+      - {id: A, text: "It summarizes to /48 boundaries by default", explanation: "Incorrect. There is no automatic summarization for IPv6."}
+      - {id: B, text: "It does not exist; only manual summaries are possible", explanation: "Correct. IPv6 has no classful boundaries to summarize to."}
+      - {id: C, text: "It is enabled by auto-summary like IPv4", explanation: "Incorrect. The command has no effect on IPv6."}
+      - {id: D, text: "It summarizes each interface prefix to its /64 boundary at major network borders", explanation: "Incorrect. Nothing is summarized automatically."}
+    answer: [B]
+    explanation: "Use ipv6 summary-address eigrp (classic) or summary-address under af-interface (named) for IPv6 summaries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0015
+    difficulty: easy
+    type: single
+    question: "Which IP protocol (next header) number does EIGRP use for both IPv4 and IPv6?"
+    choices:
+      - {id: A, text: "89", explanation: "Incorrect. 89 is OSPF."}
+      - {id: B, text: "112", explanation: "Incorrect. 112 is VRRP."}
+      - {id: C, text: "88", explanation: "Correct. EIGRP runs directly over IP with protocol 88."}
+      - {id: D, text: "UDP 520", explanation: "Incorrect. That is RIP; EIGRP does not use UDP."}
+    answer: [C]
+    explanation: "ACLs that filter control-plane traffic must permit protocol 88 (eigrp keyword) for EIGRP to work."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0016
+    difficulty: medium
+    type: single
+    question: "In classic EIGRP, how is AS 100 run inside VRF BLUE?"
+    choices:
+      - {id: A, text: "router eigrp 100 vrf BLUE", explanation: "Incorrect. This syntax is not used for EIGRP."}
+      - {id: B, text: "router eigrp 1, address-family ipv4 vrf BLUE, autonomous-system 100", explanation: "Correct. The AS for the VRF is set inside the address family."}
+      - {id: C, text: "ip vrf BLUE, router eigrp 100", explanation: "Incorrect. The VRF must be named in the EIGRP configuration."}
+      - {id: D, text: "router eigrp 100, then vrf forwarding BLUE under the process and the VRF interfaces", explanation: "Incorrect. vrf forwarding is an interface command."}
+    answer: [B]
+    explanation: "Named mode uses address-family ipv4 unicast vrf BLUE autonomous-system 100."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0017
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Why is the next hop a link-local address?
+      ```
+      R1# show ipv6 route eigrp
+      D   2001:DB8:20::/64 [90/3072]
+           via FE80::2, GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "R2 has no global unicast address configured on the shared link toward R1", explanation: "Incorrect. Link-local next hops are used even when global addresses exist."}
+      - {id: B, text: "The route is a summary created by R1", explanation: "Incorrect. A local summary would point to Null0."}
+      - {id: C, text: "EIGRP for IPv6 uses the neighbor's link-local address as next hop", explanation: "Correct. This is normal behavior."}
+      - {id: D, text: "The route is external and points to the ASBR", explanation: "Incorrect. The code is D, not EX, and the next hop is the neighbor."}
+    answer: [C]
+    explanation: "Because link-local addresses repeat on each link, the outgoing interface is always shown with them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about EIGRP for IPv6 are true? (Choose two.)"
+    choices:
+      - {id: A, text: "Packets are sourced from the interface's link-local address", explanation: "Correct. Peering uses link-local addresses."}
+      - {id: B, text: "The router ID is a 32-bit value written like an IPv4 address", explanation: "Correct. It must be set manually if the router has no IPv4 address."}
+      - {id: C, text: "Hellos are sent to 224.0.0.10", explanation: "Incorrect. IPv6 uses FF02::A."}
+      - {id: D, text: "Automatic summarization is on by default", explanation: "Incorrect. It does not exist for IPv6."}
+      - {id: E, text: "Interfaces are enabled with network statements in classic mode", explanation: "Incorrect. Classic mode uses ipv6 eigrp on each interface."}
+    answer: [A, B]
+    explanation: "DUAL, metrics and the packet types are the same for IPv4 and IPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0019
+    difficulty: hard
+    type: config-task
+    question: "Configure EIGRP named mode instance CORP on R1, whose IPv4 interfaces all use 10.0.0.0/8: IPv4 in AS 100 on all 10.0.0.0/8 interfaces, IPv6 in AS 100 on all IPv6 interfaces except GigabitEthernet0/3, and router ID 192.0.2.1 for both address families."
+    model_answer: |-
+      ipv6 unicast-routing
+      !
+      router eigrp CORP
+       address-family ipv4 unicast autonomous-system 100
+        network 10.0.0.0 0.255.255.255
+        eigrp router-id 192.0.2.1
+       exit-address-family
+       !
+       address-family ipv6 unicast autonomous-system 100
+        eigrp router-id 192.0.2.1
+        af-interface GigabitEthernet0/3
+         shutdown
+        exit-af-interface
+       exit-address-family
+      !
+      ! Verify: show eigrp address-family ipv4 neighbors
+      !         show eigrp address-family ipv6 neighbors
+      !         show eigrp address-family ipv6 interfaces (Gi0/3 absent)
+    explanation: "IPv4 uses network statements; IPv6 enables all IPv6 interfaces and excludes one with shutdown under af-interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0020
+    difficulty: hard
+    type: single
+    question: "In named mode, how are all interfaces of the IPv4 address family made passive except GigabitEthernet0/0?"
+    choices:
+      - {id: A, text: "passive-interface default under router eigrp, then no passive-interface Gi0/0", explanation: "Incorrect. That is the classic mode method."}
+      - {id: B, text: "af-interface default with passive-interface, then af-interface Gi0/0 with no passive-interface", explanation: "Correct. af-interface default sets the default for all interfaces."}
+      - {id: C, text: "shutdown under af-interface default, then no shutdown under Gi0/0", explanation: "Incorrect. shutdown removes interfaces from EIGRP rather than making them passive."}
+      - {id: D, text: "ip passive eigrp under every interface except Gi0/0", explanation: "Incorrect. This command does not exist."}
+    answer: [B]
+    explanation: "Passive interfaces are still advertised but send no Hellos and form no neighbors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      EIGRP for IPv6 neighbors stopped forming on Gi0/0 after the ACL below was applied inbound with ipv6 traffic-filter. What is the cause?
+      ```
+      ipv6 access-list EDGE-IN
+       permit icmp any any
+       permit tcp any any eq 22
+       deny ipv6 any any log
+      ```
+    choices:
+      - {id: A, text: "ICMPv6 neighbor discovery is blocked by the ACL", explanation: "Incorrect. permit icmp any any allows ND."}
+      - {id: B, text: "The ACL denies UDP port 520", explanation: "Incorrect. EIGRP does not use UDP."}
+      - {id: C, text: "The ACL blocks link-local source addresses", explanation: "Incorrect. 'any' includes link-local addresses."}
+      - {id: D, text: "EIGRP (protocol 88) is not permitted, so Hellos to FF02::A are dropped", explanation: "Correct. Add permit eigrp any any before the deny."}
+    answer: [D]
+    explanation: "The log keyword on the deny line shows the dropped EIGRP packets, which helps confirm the cause."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-1.9.a-q0022
+    difficulty: medium
+    type: single
+    question: "Which command shows the AS number, router ID and K values for every address family of a named-mode EIGRP instance?"
+    choices:
+      - {id: A, text: "show eigrp protocols", explanation: "Correct. It lists each address family with its AS, router ID, K values and settings."}
+      - {id: B, text: "show ip eigrp traffic", explanation: "Incorrect. It shows packet counters."}
+      - {id: C, text: "show eigrp address-family ipv4 neighbors", explanation: "Incorrect. It shows neighbors, not protocol settings."}
+      - {id: D, text: "show running-config | section interface", explanation: "Incorrect. EIGRP settings are under the router section."}
+    answer: [A]
+    explanation: "show ip protocols and show ipv6 protocols show similar information per address family."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"]
+    source: original
