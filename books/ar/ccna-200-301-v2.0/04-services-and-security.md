@@ -1,15 +1,15 @@
 ## الفصل 4 — خدمات الشبكة والأمان (Network Services and Security)
 
-يجمع هذا الفصل الخدمات التي تجعل الشبكة قابلة للإدارة والاستخدام بأمان، ووزنه في المخطط 20%. يبدأ بحماية الـ Management Plane نفسه: من يدخل إلى الجهاز وكيف يُتحقق من هويته محلياً أو عبر AAA Server بـ TACACS+ وRADIUS (4.1)، وكيف تُنقل ملفات الإعدادات والصور بأمان عبر SFTP وSCP بدلاً من TFTP وFTP (4.2). ثم ينتقل إلى خدمتين يعتمد عليهما كل مستخدم: الـ NAT NAT/PAT على موجهات IOS XE (4.3)، وسجلات DNS التي تجعل الوصول إلى الأجهزة والمواقع وServers البريد بالاسم ممكناً، مع طريقة تشخيص أعطالها (4.4).
+يجمع هذا الفصل الخدمات التي تجعل الشبكة قابلة للإدارة والاستخدام بأمان، ووزنه في المخطط 20%. يبدأ بحماية الـ Management Plane نفسه: من يدخل إلى الجهاز وكيف يُتحقق من هويته محلياً أو عبر AAA Server بـ TACACS+ وRADIUS (4.1)، وكيف تُنقل ملفات الإعدادات والصور بأمان عبر SFTP وSCP بدلاً من TFTP وFTP (4.2). ثم ينتقل إلى خدمتين يعتمد عليهما كل مستخدم: الـ NAT/PAT على موجهات IOS XE (4.3)، وسجلات DNS التي تجعل الوصول إلى الأجهزة والمواقع والـ Servers الخاصة بالبريد ممكناً بالاسم، مع طريقة تشخيص أعطالها (4.4).
 
-النصف الثاني من الفصل أمني بالكامل: شبكات IPsec الافتراضية الخاصة بنوعيها وبروتوكولاتها ووضعي النقل والـ Tunnel (4.5)، والـ ACLs في IPv4 بأنواعها القياسية والموسعة والمرقمة والمسماة (4.6)، ثم خمس ميزات لأمان الطبقة الثانية على Switch الوصول: DHCP Snooping وDAI والتحكم بالعواصف (Storm control) وحارس إعلانات الـ Router في IPv6 (RA Guard) وأمان الـ Ports (4.7.a إلى 4.7.e). لاحظ أن أفعال المخطط هنا عملية في الغالب (Configure وManage وDiagnose)، فالمطلوب أن تكتب الإعدادات وتقرأ مخرجات التحقق وتحدد سبب العطل، لا أن تحفظ التعريفات فقط. والموضوع الوحيد الوصفي هو 4.5.
+النصف الثاني من الفصل أمني بالكامل: شبكات IPsec الافتراضية الخاصة بنوعيها وبروتوكولاتها ووضعي النقل والـ Tunnel (4.5)، والـ ACLs في IPv4 بأنواعها القياسية والموسعة والمرقمة والمسماة (4.6)، ثم خمس ميزات لأمان الطبقة الثانية على الـ Access Switch: DHCP Snooping وDAI والتحكم بالعواصف (Storm control) وحارس إعلانات الـ Router في IPv6 (RA Guard) وأمان الـ Ports (4.7.a إلى 4.7.e). لاحظ أن أفعال المخطط هنا عملية في الغالب (Configure وManage وDiagnose)، فالمطلوب أن تكتب الإعدادات وتقرأ مخرجات التحقق وتحدد سبب العطل، لا أن تحفظ التعريفات فقط. والموضوع الوحيد الوصفي هو 4.5.
 
 <a id="topic-4.1"></a>
 ### 4.1 — إعداد أجهزة الشبكة بأسماء مستخدمين محلية وكعميل AAA عبر TACACS+ وRADIUS للإدارة (Configure network devices with local usernames and as an AAA client (TACACS+ and RADIUS) for management)
 
 #### الشرح
 
-هذا الموضوع يخص **الوصول الإداري (Management access)**: المهندس الذي يدخل إلى الـ Router أو الـ Switch عبر الـ Console أو SSH ليقرأ الحالة أو يغير الإعدادات. وفي الإصدار 2.0 دُمج فيه ما كان موزعاً في الإصدار 1.1 بين كلمات المرور المحلية ومفاهيم AAA، وأصبح الفعل **Configure**، فالمطلوب أن تكتب الإعدادات بنفسك في الحالتين: قاعدة مستخدمين محلية على الجهاز، وجهاز يعمل **Client لـ AAA Server** مركزي.
+هذا الموضوع يخص **الوصول الإداري (Management access)**: المهندس الذي يدخل إلى الـ Router أو الـ Switch عبر الـ Console أو SSH ليقرأ الحالة أو يغير الإعدادات. وفي الإصدار 2.0 دُمج فيه ما كان موزعاً في الإصدار 1.1 بين كلمات المرور المحلية ومفاهيم AAA، وأصبح الفعل **Configure**، فالمطلوب أن تكتب الإعدادات بنفسك في الحالتين: قاعدة مستخدمين محلية على الجهاز، وجهاز يعمل كـ **Client لـ AAA Server** مركزي.
 
 **أولاً: أسماء المستخدمين المحلية (Local usernames).** كلمة مرور مشتركة على خطوط VTY (`password` مع `login`) لا تعرف من دخل، ولا يمكن سحبها من شخص واحد. البديل حساب لكل مهندس بالأمر `username <name> privilege <0-15> secret <password>`، ثم إلزام الخطوط باستخدام هذه القاعدة بالأمر `login local`. نقاط يجب ضبطها:
 
@@ -17,14 +17,14 @@
 - **مستوى الامتياز (Privilege level):** من 0 إلى 15. المستوى 1 هو وضع المستخدم `>`، والمستوى 15 هو الوضع المميز `#`. الحساب الذي ليس له مستوى صريح يدخل بالمستوى 1، ثم يحتاج إلى `enable secret` ليرتقي.
 - **حماية الخطوط:** `transport input ssh` على `line vty 0 15` يمنع Telnet، و`exec-timeout` ينهي الـ Sessions الخاملة، و`login block-for` يوقف محاولات الدخول مؤقتاً بعد عدد من الإخفاقات، و`security passwords min-length` يفرض طولاً أدنى لكلمات المرور الجديدة.
 
-**ثانياً: الجهاز كـ AAA Client.** عندما يكبر عدد الأجهزة يصبح إنشاء حساب على كل جهاز وحذفه عند مغادرة موظف أمراً غير عملي. الحل أن تُحفظ الهويات في **AAA Server** (مثل Cisco ISE أو Server RADIUS/TACACS+ آخر)، ويكون الجهاز **Client (AAA client)** يرسل إليه بيانات الدخول ويطبق قراره. ويُسمى الجهاز في مصطلحات الـ Server Network Access Device أو Network Device. خطوات الإعداد المنطقية دائماً:
+**ثانياً: الجهاز كـ AAA Client.** عندما يكبر عدد الأجهزة يصبح إنشاء حساب على كل جهاز وحذفه عند مغادرة موظف أمراً غير عملي. الحل أن تُحفظ الهويات في **AAA Server** (مثل Cisco ISE أو أي RADIUS/TACACS+ Server آخر)، ويكون الجهاز **Client (AAA client)** يرسل إليه بيانات الدخول ويطبق قراره. ويُسمى الجهاز في مصطلحات الـ Server Network Access Device أو Network Device. خطوات الإعداد المنطقية دائماً:
 
 1. إنشاء حساب محلي احتياطي بالمستوى 15 **قبل** أي شيء آخر.
-2. `aaa new-model` لتفعيل AAA Frame. بعد هذا الأمر يتوقف `login local` و`password` على الخطوط عن العمل، وتحكم قوائم الطرق (Method lists) عملية الدخول. وإذا لم توجد قائمة `default` يطبق IOS المصادقة المحلية على الخطوط غير الـ Console.
+2. `aaa new-model` لتفعيل إطار عمل AAA. بعد هذا الأمر يتوقف `login local` و`password` على الخطوط عن العمل، وتحكم قوائم الطرق (Method lists) عملية الدخول. وإذا لم توجد قائمة `default` يطبق IOS المصادقة المحلية على الخطوط غير الـ Console.
 3. تعريف الـ Server: `tacacs server <name>` أو `radius server <name>`، وتحته `address ipv4` والمفتاح المشترك `key` الذي يجب أن يطابق ما سُجل للجهاز في الـ Server.
 4. تجميع الـ Servers في مجموعة `aaa group server tacacs+|radius <group>`.
 5. كتابة قوائم الطرق: `aaa authentication login`، و`aaa authorization exec` (ليعطي الـ Server مستوى الامتياز مباشرة)، و`aaa accounting`.
-6. ربط القوائم بالخطوط إن كانت مسماة (`login authentication <list>`)، وتحديد Interface المصدر بـ `ip tacacs source-interface` أو `ip radius source-interface` حتى يصل الطلب بالعنوان المسجل في الـ Server.
+6. ربط القوائم بالخطوط إن كانت مسماة (`login authentication <list>`)، وتحديد الـ Interface المصدر بـ `ip tacacs source-interface` أو `ip radius source-interface` حتى يصل الطلب بالعنوان المسجل في الـ Server.
 
 **قائمة الطرق تعمل بالترتيب:** في `group TAC-GRP local` يُسأل الـ Server أولاً، ولا يُنتقل إلى `local` إلا إذا **لم يرد أي Server** (خطأ أو Timeout). أما إذا رد الـ Server بالرفض (FAIL) فالدخول مرفوض نهائياً.
 
@@ -58,7 +58,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-Router IOS XE اسمه R1، وInterface الإدارة `Loopback0` بالعنوان `10.0.99.1`. المطلوب: TACACS+ للمهندسين مع RADIUS Server ثانياً لمجموعة أخرى من الأجهزة، والـ Console يعمل محلياً دائماً حتى لو تعطلت الـ Servers.
+Router يعمل بـ IOS XE اسمه R1، والـ Interface المخصصة للإدارة فيه هي `Loopback0` بالعنوان `10.0.99.1`. المطلوب: TACACS+ للمهندسين مع RADIUS Server ثانٍ لمجموعة أخرى من الأجهزة، والـ Console يعمل محلياً دائماً حتى لو تعطلت الـ Servers.
 
 ```text
 R1(config)# username netadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
@@ -87,7 +87,7 @@ R1(config-line)# transport input ssh
 R1(config-line)# exec-timeout 10 0
 ```
 
-يفترض المثال أن SSH مُعد مسبقاً على R1 (اسم Host واسم نطاق ومفتاح RSA و`ip ssh version 2`) كما في القسم 4.2. وعرّفنا `RAD1` هنا لترى صيغة RADIUS، ولو أردنا استخدامه لأنشأنا له `aaa group server radius RAD-GRP` وأشرنا إليه في قائمة طرق. التحقق (مخرجات تمثيلية ومختصرة):
+يفترض المثال أن SSH مُعد مسبقاً على R1 (Hostname واسم نطاق ومفتاح RSA و`ip ssh version 2`) كما في القسم 4.2. وعرّفنا `RAD1` هنا لترى صيغة RADIUS، ولو أردنا استخدامه لأنشأنا له `aaa group server radius RAD-GRP` وأشرنا إليه في قائمة طرق. التحقق (مخرجات تمثيلية ومختصرة):
 
 ```text
 R1# show aaa servers
@@ -105,7 +105,7 @@ R1# show users
 
 #### الأخطاء الشائعة
 
-- **تفعيل `aaa new-model` من SSH Session قبل إنشاء حساب محلي:** تطلب خطوط VTY فوراً اسم مستخدم من القاعدة المحلية الفارغة، فتُغلق على نفسك.
+- **تفعيل `aaa new-model` من داخل SSH Session قبل إنشاء حساب محلي:** تطلب خطوط VTY فوراً اسم مستخدم من القاعدة المحلية الفارغة، فتُغلق على نفسك.
 - **وضع `local` قبل الـ Server في القائمة:** عندها لا يُسأل الـ Server أبداً لمن له حساب محلي، وتفقد السجل المركزي.
 - **الظن أن رفض الـ Server يؤدي إلى تجربة الحساب المحلي.** الانتقال يحدث عند عدم الرد فقط.
 - **مفتاح مشترك مختلف بين الجهاز والـ Server:** مع TACACS+ لا يستطيع الطرفان فك تشفير الرسائل فتظهر أخطاء أو مهلات، ومع RADIUS يتجاهل بعض الـ Servers الطلب ويرفضه بعضها لأن كلمة المرور تُفك بشكل خاطئ، حسب الـ Server وإعداداته. وفي الحالتين يسجل الـ Server عادة خطأ «shared secret» يدل على السبب.
@@ -117,7 +117,7 @@ R1# show users
 1. `show aaa servers` يوضح حالة كل Server (UP أو DEAD) وعدادات الطلبات والقبول والرفض والمهلات. مهلات متزايدة دون ردود تعني مشكلة وصول أو Port أو مفتاح.
 2. `test aaa group TAC-GRP netadmin CHANGE_ME_LAB_ONLY legacy` (الصيغة حسب الإصدار) يختبر الـ Server دون الخروج من الـ Session الحالية.
 3. `debug aaa authentication` و`debug tacacs` أو `debug radius` في بيئة الاختبار تعرض الطريقة التي جُربت والانتقال إلى `local`.
-4. `ping 10.0.100.21 source Loopback0` يتحقق من المسار من Interface المصدر نفسها.
+4. `ping 10.0.100.21 source Loopback0` يتحقق من المسار انطلاقاً من الـ Interface المصدر نفسها.
 5. إذا دخل المستخدم لكنه في المستوى الخطأ فالمشكلة في التفويض أو في السمة التي يعيدها الـ Server، لا في المصادقة.
 
 #### نقاط مهمة للامتحان
@@ -147,9 +147,9 @@ R1# show users
 - [Lab 20-01: الإعداد الأولي للـ Router والتقوية وSSH](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-01-initial-router-setup/README.md) — المستوى الأساسي.
 - [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - [Lab 14-02: AAA مركزي مع RADIUS واحتياط محلي و802.1X](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-02-aaa-radius-8021x/README.md) — المستوى المتوسط.
-- [Lab 14-07: Policy كلمات المرور وTACACS+ مقابل RADIUS مع تفويض الأوامر](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-07-password-policy-aaa-tacacs-radius/README.md) — المستوى المتقدم.
+- [Lab 14-07: سياسة كلمات المرور وTACACS+ مقابل RADIUS مع تفويض الأوامر](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-07-password-policy-aaa-tacacs-radius/README.md) — المستوى المتقدم.
 - [Lab 15-03: استعادة الـ Management Plane بعد انقطاعه](../../../ccna/15-device-management/labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.1.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.3](../../../questions/ccna-200-301-v1.1/5.3.yaml) و[بنك أسئلة 5.8](../../../questions/ccna-200-301-v1.1/5.8.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.1.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.3](../../../questions/ccna-200-301-v1.1/5.3.yaml) و[بنك أسئلة 5.8](../../../questions/ccna-200-301-v1.1/5.8.yaml).
 - أقسام مرتبطة: [5.3 كلمات المرور المحلية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.3) و[5.8 مفاهيم AAA](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.8) و[4.8 SSH](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8) في كتاب الإصدار 1.1، و[3.1 استكشاف أعطال AAA](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.1) في كتاب ENARSI.
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -174,9 +174,9 @@ R1# show users
 **الفرق بين SCP وSFTP:** SCP بروتوكول قديم بسيط وظيفته نسخ ملف في اتجاه واحد عبر قناة SSH. وSFTP **نظام فرعي (Subsystem)** من SSH يتيح عمليات ملفات كاملة. من جهة الامتحان كلاهما آمن، والمهم أن تعرف متى يكون الجهاز **Client** ومتى يكون **Server**:
 
 - **الجهاز Client:** يكتب المهندس على الـ Router `copy` ومصدر أو وجهة بصيغة `scp://user@server/path` أو `sftp://user@server/path`، والـ Server جهاز Linux أو Windows يشغل SSH Server. هذا الأسلوب لا يحتاج إلى إعداد خاص على الـ Router غير الوصول إلى الـ Server، ويُسأل المهندس عن كلمة المرور إن لم تُكتب.
-- **الجهاز Server:** يسحب المهندس الملفات من حاسوبه بأمر `scp`. يحتاج الـ Router هنا إلى SSH Server يعمل (اسم Host واسم نطاق ومفتاح RSA و`ip ssh version 2`)، وإلى `aaa new-model` مع `aaa authentication login` و`aaa authorization exec`، لأن SCP Server في IOS يتطلب أن يحصل المستخدم على المستوى 15 مباشرة عبر التفويض، ثم الأمر `ip scp server enable`. أما SFTP Server على الجهاز نفسه فيختلف دعمه وطريقة تفعيله حسب المنصة والإصدار، فراجع وثائق إصدارك قبل الاعتماد عليه.
+- **الجهاز Server:** يسحب المهندس الملفات من حاسوبه بأمر `scp`. يحتاج الـ Router هنا إلى SSH Server يعمل (Hostname واسم نطاق ومفتاح RSA و`ip ssh version 2`)، وإلى `aaa new-model` مع `aaa authentication login` و`aaa authorization exec`، لأن SCP Server في IOS يتطلب أن يحصل المستخدم على المستوى 15 مباشرة عبر التفويض، ثم الأمر `ip scp server enable`. أما SFTP Server على الجهاز نفسه فيختلف دعمه وطريقة تفعيله حسب المنصة والإصدار، فراجع وثائق إصدارك قبل الاعتماد عليه.
 
-**إدارة الملفات على الجهاز:** `dir bootflash:` يعرض الملفات والمساحة الحرة، و`show file systems` يعرض أنظمة الملفات المتاحة (`bootflash:` و`nvram:` و`system:` وغيرها). بعد نقل صورة جديدة تحقق من سلامتها بمقارنة بصمتها بما نشرته Cisco: `verify /md5 bootflash:<file>` (وتدعم إصدارات أحدث خوارزميات SHA أقوى). وعلى IOS XE توجد طريقتان للإقلاع: **وضع الـ Package الواحدة (Bundle mode)** حيث يشير `boot system` إلى ملف `.bin`، و**وضع التثبيت (Install mode)** في Switches Catalyst 9000 حيث تُستخدم أوامر `install add file ... activate commit`. والقاعدة الذهبية قبل أي ترقية: Backup من الإعدادات خارج الجهاز، ومساحة كافية، وبصمة صحيحة، وخطة رجوع.
+**إدارة الملفات على الجهاز:** `dir bootflash:` يعرض الملفات والمساحة الحرة، و`show file systems` يعرض أنظمة الملفات المتاحة (`bootflash:` و`nvram:` و`system:` وغيرها). بعد نقل صورة جديدة تحقق من سلامتها بمقارنة بصمتها بما نشرته Cisco: `verify /md5 bootflash:<file>` (وتدعم إصدارات أحدث خوارزميات SHA أقوى). وعلى IOS XE توجد طريقتان للإقلاع: **وضع الـ Package الواحدة (Bundle mode)** حيث يشير `boot system` إلى ملف `.bin`، و**وضع التثبيت (Install mode)** في الـ Switches من سلسلة Catalyst 9000 حيث تُستخدم أوامر `install add file ... activate commit`. والقاعدة الذهبية قبل أي ترقية: Backup من الإعدادات خارج الجهاز، ومساحة كافية، وبصمة صحيحة، وخطة رجوع.
 
 ```mermaid
 sequenceDiagram
@@ -192,7 +192,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-**1. Backup للإعدادات من R1 إلى Linux Server عبر SCP** (R1 Client؛ مخرجات تمثيلية، وتسلسل الأسئلة يختلف قليلاً حسب الإصدار):
+**1. Backup للإعدادات من R1 إلى Linux Server عبر SCP** (يعمل R1 هنا كـ Client؛ مخرجات تمثيلية، وتسلسل الأسئلة يختلف قليلاً حسب الإصدار):
 
 ```text
 R1# copy running-config scp://netadmin@10.0.99.10/backups/R1-2026-12-22.cfg
@@ -221,7 +221,7 @@ verify /md5 (bootflash:new-image.SPA.bin) = <md5-hash>
 
 قارن القيمة الناتجة بالقيمة المنشورة للملف، ولا تغير `boot system` قبل تطابقهما.
 
-**3. R1 SCP Server** يسحب منه المهندس الإعدادات من حاسوبه (مع الحساب المحلي `netadmin` بالمستوى 15 من القسم 4.1):
+**3. R1 بوصفه SCP Server** يسحب منه المهندس الإعدادات من حاسوبه (مع الحساب المحلي `netadmin` بالمستوى 15 من القسم 4.1):
 
 ```text
 R1(config)# ip domain name corp.example.com
@@ -246,8 +246,8 @@ R1(config)# ip scp server enable
 
 #### استكشاف الأعطال
 
-1. **فشل الاتصال من البداية:** تحقق من الوصول إلى TCP 22 (قوائم ACL وFirewalls)، ومن أن خدمة SSH تعمل على الـ Server. على الـ Router يعرض `show ip ssh` الإصدار والحالة عندما يكون Server.
-2. **فشل تبادل المفاتيح أو الخوارزميات:** SSH Clients الحديثون عطلوا خوارزميات قديمة مثل توقيعات `ssh-rsa` المبنية على SHA-1، فقد يفشل الاتصال مع إصدار IOS قديم. الحل الصحيح ترقية الجهاز أو ضبط الخوارزميات المدعومة، لا إضعاف الـ Client بشكل دائم.
+1. **فشل الاتصال من البداية:** تحقق من الوصول إلى TCP 22 (قوائم ACL وFirewalls)، ومن أن خدمة SSH تعمل على الـ Server. على الـ Router يعرض `show ip ssh` الإصدار والحالة عندما يعمل كـ Server.
+2. **فشل تبادل المفاتيح أو الخوارزميات:** الـ SSH Clients الحديثة عطلت خوارزميات قديمة مثل توقيعات `ssh-rsa` المبنية على SHA-1، فقد يفشل الاتصال مع إصدار IOS قديم. الحل الصحيح ترقية الجهاز أو ضبط الخوارزميات المدعومة، لا إضعاف الـ Client بشكل دائم.
 3. **نجح الدخول وفشل النسخ:** راجع مستوى الامتياز و`aaa authorization exec` و`ip scp server enable`، واستخدم `debug ip scp` في بيئة الاختبار.
 4. **النقل يتوقف:** `dir bootflash:` للمساحة، و`show logging` لرسائل الأخطاء، وجرب SFTP بدل SCP على الـ Links غير المستقرة لأنه يدعم الاستكمال في كثير من الـ Clients.
 5. **بعد الاسترجاع لم تعمل الإعدادات كما يجب:** النسخ إلى `running-config` يدمج الأسطر ولا يستبدل الإعدادات، فاستخدم `configure replace` إذا أردت استبدالاً كاملاً.
@@ -255,19 +255,19 @@ R1(config)# ip scp server enable
 #### نقاط مهمة للامتحان
 
 - SCP وSFTP يعملان فوق SSH على TCP 22 ويوفران التشفير والسلامة والمصادقة؛ TFTP على UDP 69 بلا مصادقة، وFTP على TCP 21 بكلمات مرور واضحة.
-- الـ Router Client: `copy <source> scp://user@host/path` أو `copy sftp://user@host/path bootflash:`.
-- الـ Router SCP Server يحتاج: SSH مفعلاً، و`aaa new-model` مع مصادقة وتفويض exec، ومستخدماً بالمستوى 15، و`ip scp server enable`.
+- الـ Router كـ Client: `copy <source> scp://user@host/path` أو `copy sftp://user@host/path bootflash:`.
+- الـ Router كـ SCP Server يحتاج: SSH مفعلاً، و`aaa new-model` مع مصادقة وتفويض exec، ومستخدماً بالمستوى 15، و`ip scp server enable`.
 - SFTP يقدم عمليات ملفات كاملة (سرد وحذف واستكمال)، وSCP نسخ فقط.
 - تحقق من الصورة بـ `verify /md5` ومن المساحة بـ `dir` قبل تغيير `boot system`.
 
 #### أسئلة مراجعة
 
 1. تدقيق أمني وجد أن الـ Backup الليلي للإعدادات يتم عبر TFTP. ما الخطر، وما البديل الذي لا يتطلب إعداداً خاصاً على الـ Routers؟
-   <details><summary>الإجابة</summary>الخطر أن الملف يمر دون تشفير ودون مصادقة فيمكن قراءته أو استبداله. البديل أن يكون الـ Router Client يرسل الملف بـ `copy running-config scp://...` أو `sftp://` إلى SSH Server، فلا يحتاج الـ Router إلى SCP Server مفعّل.</details>
+   <details><summary>الإجابة</summary>الخطر أن الملف يمر دون تشفير ودون مصادقة فيمكن قراءته أو استبداله. البديل أن يعمل الـ Router كـ Client يرسل الملف بـ `copy running-config scp://...` أو `sftp://` إلى SSH Server، فلا يحتاج الـ Router إلى SCP Server مفعّل.</details>
 2. مهندس يدخل إلى R1 عبر SSH بنجاح، لكن الأمر `scp netadmin@R1:running-config .` من حاسوبه يفشل. اذكر ثلاثة أسباب محتملة على R1.
    <details><summary>الإجابة</summary>عدم تفعيل `ip scp server enable`، أو غياب `aaa new-model` مع `aaa authorization exec`، أو أن المستخدم لا يحصل على المستوى 15 مباشرة. ومن جهة الـ Client قد يحتاج OpenSSH الحديث إلى `-O`.</details>
 3. ما الميزة التي يقدمها SFTP ولا يقدمها SCP؟
-   <details><summary>الإجابة</summary>SFTP نظام ملفات كامل فوق SSH: سرد المجلدات وحذف الملفات وإعادة تسميتها واستكمال النقل المنقطع في الـ Clients الداعمين، أما SCP فينسخ الملف فقط.</details>
+   <details><summary>الإجابة</summary>SFTP نظام ملفات كامل فوق SSH: سرد المجلدات وحذف الملفات وإعادة تسميتها واستكمال النقل المنقطع في الـ Clients الداعمة، أما SCP فينسخ الملف فقط.</details>
 4. نُقلت صورة جديدة إلى `bootflash:` عبر SCP بنجاح. ما الخطوتان قبل تعديل `boot system` وإعادة التشغيل؟
    <details><summary>الإجابة</summary>التحقق من سلامة الملف بـ `verify /md5` ومقارنة البصمة بالقيمة المنشورة، وأخذ Backup من الإعدادات خارج الجهاز مع حفظها (`copy running-config startup-config`) وخطة رجوع إلى الصورة القديمة.</details>
 5. لماذا يُعد استرجاع الإعدادات بالأمر `copy scp://... running-config` غير كافٍ أحياناً؟
@@ -279,7 +279,7 @@ R1(config)# ip scp server enable
 - [Lab 15-02: أرشيف الإعدادات ودورة حياة الصورة](../../../ccna/15-device-management/labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) — المستوى المتوسط.
 - [Lab 20-02: الـ Backup والاسترجاع عبر TFTP وSCP والرجوع](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-02-config-backup-restore-rollback/README.md) — المستوى المتوسط.
 - [Lab 15-05: مقارنة TFTP وFTP وSCP بالالتقاط والسلامة](../../../ccna/15-device-management/labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.2 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.2.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.9 (TFTP/FTP)](../../../questions/ccna-200-301-v1.1/4.9.yaml) و[بنك أسئلة 4.8 (SSH)](../../../questions/ccna-200-301-v1.1/4.8.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.2 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.2.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 4.9 (TFTP/FTP)](../../../questions/ccna-200-301-v1.1/4.9.yaml) و[بنك أسئلة 4.8 (SSH)](../../../questions/ccna-200-301-v1.1/4.8.yaml).
 - أقسام مرتبطة: [4.9 TFTP وFTP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.9) و[4.8 SSH](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8) في كتاب الإصدار 1.1، و[4.1.b بروتوكولات الإدارة وSCP](../enarsi-300-410-v1.1/04-infrastructure-services.md#topic-4.1.b) في كتاب ENARSI.
 - [وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md) للشرح الكامل بالإنجليزية.
 
@@ -288,7 +288,7 @@ R1(config)# ip scp server enable
 
 #### الشرح
 
-**الـ NAT (Network Address Translation, NAT)** تغير عنوان IP في Header الـ Packet أثناء مرورها بالـ Router. السبب الأساسي أن عناوين RFC 1918 الخاصة (`10.0.0.0/8` و`172.16.0.0/12` و`192.168.0.0/16`) لا تُوجه على الإنترنت، وأن عناوين IPv4 العامة قليلة، فتُترجم عناوين الأجهزة الداخلية إلى عنوان عام واحد أو أكثر عند الخروج. ويذكر المخطط **IOS XE** تحديداً لأنه نظام الموجهات الحالية (Catalyst 8000 وISR 4000 والموجه الافتراضي Catalyst 8000V). صيغة أوامر NAT فيه هي صيغة IOS التقليدية نفسها، والفرق العملي الذي ستلاحظه أسماء الـ Interfaces (`GigabitEthernet1` على الموجه الافتراضي، و`GigabitEthernet0/0/0` على كثير من الموجهات المادية)، وأن الترجمة تُنفذ في الـ Data Plane بالـ Hardware أو بالمعالج المخصص للـ Packets في كثير من المنصات.
+**الـ NAT (Network Address Translation)** تغير عنوان IP في الـ Header الخاص بالـ Packet أثناء مرورها بالـ Router. السبب الأساسي أن عناوين RFC 1918 الخاصة (`10.0.0.0/8` و`172.16.0.0/12` و`192.168.0.0/16`) لا تُوجه على الإنترنت، وأن عناوين IPv4 العامة قليلة، فتُترجم عناوين الأجهزة الداخلية إلى عنوان عام واحد أو أكثر عند الخروج. ويذكر المخطط **IOS XE** تحديداً لأنه نظام الموجهات الحالية (Catalyst 8000 وISR 4000 والموجه الافتراضي Catalyst 8000V). صيغة أوامر NAT فيه هي صيغة IOS التقليدية نفسها، والفرق العملي الذي ستلاحظه أسماء الـ Interfaces (`GigabitEthernet1` على الموجه الافتراضي، و`GigabitEthernet0/0/0` على كثير من الموجهات المادية)، وأن الترجمة تُنفذ في الـ Data Plane بالـ Hardware أو بالمعالج المخصص للـ Packets في كثير من المنصات.
 
 **المصطلحات الأربعة** تُقرأ من منظور الـ Router: «Inside/Outside» تعني لمن ينتمي الجهاز، و«Local/Global» تعني من أي جهة نرى العنوان.
 
@@ -306,11 +306,11 @@ R1(config)# ip scp server enable
 - **NAT الثابت (Static NAT):** ربط دائم واحد إلى واحد بين عنوان داخلي وعنوان عام، بالأمر `ip nat inside source static <local> <global>`. يُستخدم لـ Server يجب أن يصل إليه الخارج، ويعمل في الاتجاهين.
 - **ترجمة الـ Ports الثابتة (Static PAT أو Port forwarding):** ربط Port محدد على العنوان العام بـ Port على جهاز داخلي: `ip nat inside source static tcp <local> <port> <global> <port>`. مفيد عندما لا تملك إلا عنواناً عاماً واحداً.
 - **NAT الديناميكي (Dynamic NAT):** مجمّع عناوين عامة `ip nat pool` تُعطى منه العناوين للأجهزة الداخلية واحداً لكل جهاز ما دامت الترجمة نشطة. إذا نفد المجمّع تُرفض الاتصالات الجديدة.
-- **PAT أو التحميل الزائد (Overload):** عدة أجهزة داخلية تشترك في عنوان عام واحد، ويميز الـ Router بين جلساتها برقم الـ Port (أو معرف ICMP). يُكتب بإضافة `overload` إلى الأمر، إما مع `interface <outside-if>` لاستخدام عنوان الـ Interface الخارجية (الحالة الأشهر، وتناسب العنوان المأخوذ من DHCP)، أو مع `pool`. والـ Router يحاول أولاً الإبقاء على Port المصدر الأصلي، ولا يغيره إلا عند التعارض.
+- **PAT أو التحميل الزائد (Overload):** عدة أجهزة داخلية تشترك في عنوان عام واحد، ويميز الـ Router بين جلساتها برقم الـ Port (أو معرف ICMP). يُكتب بإضافة `overload` إلى الأمر، إما مع `interface <outside-if>` لاستخدام عنوان الـ Interface الخارجية (الحالة الأشهر، وتناسب العنوان المأخوذ من DHCP)، أو مع `pool`. والـ Router يحاول أولاً الإبقاء على الـ Port المصدر الأصلي، ولا يغيره إلا عند التعارض.
 
 **خطوات الإعداد الثلاث في كل الأنواع:**
 
-1. تحديد الـ Interfaces: `ip nat inside` على Interfaces الشبكة الداخلية، و`ip nat outside` على الـ Interface نحو الإنترنت.
+1. تحديد الـ Interfaces: `ip nat inside` على الـ Interfaces المتصلة بالشبكة الداخلية، و`ip nat outside` على الـ Interface نحو الإنترنت.
 2. تحديد ما يُترجم: قائمة ACL قياسية تطابق العناوين الداخلية للترجمة الديناميكية، أو العناوين مباشرة في الترجمة الثابتة.
 3. أمر الربط `ip nat inside source ...` الذي يجمع القائمة مع المجمّع أو الـ Interface.
 
@@ -327,7 +327,7 @@ flowchart LR
 
 #### مثال عملي
 
-موجه حافة IOS XE اسمه R-EDGE. حصلنا من مزود الخدمة على الشبكة `203.0.113.0/29`: الـ Gateway `.1`، والـ Interface الخارجية `.2`، وServer الويب يُنشر بالعنوان `.3`. المستخدمون في `10.1.10.0/24` و`10.1.20.0/24`، والـ Servers في `10.1.50.0/24`.
+موجه حافة IOS XE اسمه R-EDGE. حصلنا من مزود الخدمة على الشبكة `203.0.113.0/29`: الـ Gateway `.1`، والـ Interface الخارجية `.2`، والـ Web Server يُنشر بالعنوان `.3`. المستخدمون في `10.1.10.0/24` و`10.1.20.0/24`، والـ Servers في `10.1.50.0/24`.
 
 ```text
 R-EDGE(config)# interface GigabitEthernet1
@@ -346,7 +346,7 @@ R-EDGE(config)# ip nat inside source static 10.1.50.10 203.0.113.3
 R-EDGE(config)# ip nat inside source static tcp 10.1.50.20 22 203.0.113.2 2222
 ```
 
-الـ Interface `GigabitEthernet2` متصلة بـ Switch داخلي من الطبقة الثالثة، وحُذف عنوانها ومساراتها إلى الشبكات الداخلية للاختصار. السطر الأخير ينشر SSH Server الداخلي `10.1.50.20` على الـ Port 2222 من عنوان الـ Interface الخارجية. التحقق (مخرجات تمثيلية):
+الـ Interface `GigabitEthernet2` متصلة بـ Switch داخلي من الطبقة الثالثة، وحُذف عنوانها ومساراتها إلى الشبكات الداخلية للاختصار. السطر الأخير ينشر الـ SSH Server الداخلي `10.1.50.20` على الـ Port 2222 من عنوان الـ Interface الخارجية. التحقق (مخرجات تمثيلية):
 
 ```text
 R-EDGE# show ip nat translations
@@ -395,14 +395,14 @@ Hits: 1520  Misses: 12
 #### أسئلة مراجعة
 
 1. أي مصطلح يصف العنوان `203.0.113.3` في المثال، وأيها يصف `10.1.50.10`؟
-   <details><summary>الإجابة</summary>`203.0.113.3` هو Inside global لـ Server الويب، و`10.1.50.10` هو Inside local له.</details>
+   <details><summary>الإجابة</summary>`203.0.113.3` هو Inside global للـ Web Server، و`10.1.50.10` هو Inside local له.</details>
 2. شركة لديها عنوان عام واحد مأخوذ بـ DHCP من المزود و200 مستخدم. ما أمر الترجمة المناسب؟
    <details><summary>الإجابة</summary>`ip nat inside source list <ACL> interface <outside-if> overload`، لأنه يستخدم عنوان الـ Interface أياً كان، ويسمح لكل المستخدمين بمشاركته عبر الـ Ports.</details>
 3. بعد إعداد NAT ديناميكي بمجمّع من أربعة عناوين، يصل أربعة مستخدمين فقط إلى الإنترنت. ما السبب والحل؟
    <details><summary>الإجابة</summary>NAT الديناميكي دون `overload` يعطي عنواناً لكل جهاز، فنفد المجمّع. الحل إضافة `overload` إلى أمر `ip nat inside source list ... pool ...`.</details>
 4. لا تظهر أي ترجمة في `show ip nat translations` رغم صحة القائمة وأمر الربط، و`show ip nat statistics` لا يعرض أي Interface خارجية. ما العطل؟
    <details><summary>الإجابة</summary>لم يُكتب `ip nat outside` على الـ Interface المتجهة إلى الإنترنت، والترجمة تحتاج إلى Interface داخلية وInterface خارجية معاً.</details>
-5. تريد السماح من الإنترنت بـ HTTPS فقط إلى Server الويب المنشور بـ NAT ثابت، بقائمة ACL داخلة على الـ Interface الخارجية. بأي عنوان وجهة تكتب القاعدة ولماذا؟
+5. تريد السماح من الإنترنت بـ HTTPS فقط إلى الـ Web Server المنشور بـ NAT ثابت، بقائمة ACL داخلة على الـ Interface الخارجية. بأي عنوان وجهة تكتب القاعدة ولماذا؟
    <details><summary>الإجابة</summary>بالعنوان العام `203.0.113.3`، لأن الحركة القادمة من الخارج تُفحص بالقائمة الداخلة على الـ Interface الخارجية قبل أن تُترجم ثم تُوجه.</details>
 
 #### اللابات وبنك الأسئلة
@@ -412,7 +412,7 @@ Hits: 1520  Misses: 12
 - [Lab 13-02: حماية الحافة وDMZ والـ Management Plane بالقوائم](../../../ccna/13-access-control-lists/labs/ccna-lab-13-02-mgmt-plane-dmz-acls/README.md) — المستوى المتوسط.
 - [Lab 12-03: البحث عن أعطال خدمات IP ومنها قائمة NAT](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — المستوى المتقدم.
 - الـ Labs تستخدم IOS التقليدي، والصيغة مطابقة لـ IOS XE؛ إن توفر لديك Catalyst 8000V فأعد الـ Lab عليه بأسماء الـ Interfaces الجديدة.
-- [بنك أسئلة الموضوع 4.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.3.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.1 (NAT)](../../../questions/ccna-200-301-v1.1/4.1.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.3.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 4.1 (NAT)](../../../questions/ccna-200-301-v1.1/4.1.yaml).
 - أقسام مرتبطة: [4.1 NAT في كتاب الإصدار 1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.1) و[3.3.b NAT وPAT في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.3.b).
 - [وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 
@@ -423,7 +423,7 @@ Hits: 1520  Misses: 12
 
 المستخدم لا يكتب عناوين IP، بل يكتب اسماً مثل `www.corp.example.com`، ونظام **أسماء النطاقات (Domain Name System, DNS)** يحول الاسم إلى عنوان. كثير من أعطال «الموقع لا يعمل» أو «البريد لا يصل» ليست أعطال توجيه، بل سجل DNS خاطئ أو ناقص. الفعل في المخطط **Diagnose**، فالمطلوب أن تعرف ما يجب أن يحتويه كل سجل، وأن تقرأ نتيجة استعلام فتحدد السجل المسؤول عن العطل.
 
-**كيف يعمل الحل (Resolution) باختصار:** يرسل جهاز المستخدم (الـ Client أو Stub resolver) استعلامه إلى **DNS Server تكراري (Recursive resolver)** معرّف في إعداداته، عادة عبر DHCP. إذا لم يكن الجواب في ذاكرته المؤقتة (Cache) يسأل الـ Server التكراري Servers الـ Root، ثم Servers النطاق الأعلى مثل `.com`، ثم **الـ Authoritative server** للـ Area (Zone) التي تحتوي الاسم. ولكل سجل **مدة بقاء (TTL)** بالثواني يحدد كم يبقى الجواب في الـ Cache، فإذا صححت سجلاً خاطئاً سيستمر بعض المستخدمين في رؤية القديم حتى تنتهي هذه المدة. يعمل DNS على الـ Port 53 عبر UDP للاستعلامات العادية، وعبر TCP لنقل الـ Areas (Zone transfer) وللردود الكبيرة.
+**كيف يعمل الحل (Resolution) باختصار:** يرسل جهاز المستخدم (الـ Client أو Stub resolver) استعلامه إلى **DNS Server تكراري (Recursive resolver)** معرّف في إعداداته، عادة عبر DHCP. إذا لم يكن الجواب في ذاكرته المؤقتة (Cache) يسأل الـ Server التكراري الـ Root Servers، ثم الـ Servers المسؤولة عن النطاق الأعلى مثل `.com`، ثم **الـ Authoritative server** للمنطقة (Zone) التي تحتوي الاسم. ولكل سجل **مدة بقاء (TTL)** بالثواني يحدد كم يبقى الجواب في الـ Cache، فإذا صححت سجلاً خاطئاً سيستمر بعض المستخدمين في رؤية القديم حتى تنتهي هذه المدة. يعمل DNS على الـ Port 53 عبر UDP للاستعلامات العادية، وعبر TCP لنقل المناطق (Zone transfer) وللردود الكبيرة.
 
 **السجلات الستة المطلوبة:**
 
@@ -432,19 +432,19 @@ Hits: 1520  Misses: 12
 | A | اسم إلى عنوان IPv4 | `www  A  203.0.113.10` | الوصول إلى الجهاز أو الموقع عبر IPv4 |
 | AAAA | اسم إلى عنوان IPv6 | `www  AAAA  2001:db8:10::10` | الوصول عبر IPv6، أو بطء إذا كان العنوان غير قابل للوصول |
 | CNAME | اسم مستعار يشير إلى اسم آخر (الاسم القانوني) | `portal  CNAME  www.corp.example.com.` | الأسماء البديلة للتطبيقات |
-| MX | Server البريد الذي يستقبل رسائل النطاق، مع رقم أفضلية | `corp.example.com.  MX  10 mail.corp.example.com.` | وصول البريد الوارد إلى النطاق |
-| NS | الـ Servers الموثوقة للـ Area، وبها يتم تفويض النطاقات الفرعية | `corp.example.com.  NS  ns1.corp.example.com.` | حل كل أسماء المنطقة |
+| MX | الـ Mail Server الذي يستقبل رسائل النطاق، مع رقم أفضلية | `corp.example.com.  MX  10 mail.corp.example.com.` | وصول البريد الوارد إلى النطاق |
+| NS | الـ Servers الموثوقة للمنطقة، وبها يتم تفويض النطاقات الفرعية | `corp.example.com.  NS  ns1.corp.example.com.` | حل كل أسماء المنطقة |
 | PTR | الحل العكسي: عنوان إلى اسم، في `in-addr.arpa` أو `ip6.arpa` | `25.113.0.203.in-addr.arpa.  PTR  mail.corp.example.com.` | قبول البريد من Servers أخرى، والسجلات والتتبع |
 
 **قواعد مهمة لكل سجل:**
 
-- **CNAME** لا يجوز أن يجتمع مع أي سجل آخر بالاسم نفسه، ولذلك لا يوضع على قمة الـ Area (Zone apex) مثل `corp.example.com` لأنها تحمل NS وSOA. والسلسلة الطويلة من CNAME تبطئ الحل، والـ Loop (A يشير إلى B وB إلى A) تكسره.
-- **MX** يشير إلى **اسم** له سجل A أو AAAA، لا إلى عنوان IP، ويجب ألا يكون هذا الاسم اسماً مستعاراً (CNAME) وفق RFC 2181، مع أن بعض Servers البريد تتسامح مع ذلك. الرقم الأصغر **أفضلية أعلى**: Server بالرقم 10 يُجرب قبل Server بالرقم 20 الذي يكون احتياطياً.
-- **NS** يجب أن تكون خوادمه موجودة وتجيب فعلاً بإجابات موثوقة. إذا فوضت Area إلى Server لا يعرفها نحصل على ما يُسمى **التفويض الأعرج (Lame delegation)**. وإذا كان اسم NS Server داخل الـ Area نفسها تحتاج الـ Area الأم إلى **سجلات الربط (Glue records)** التي تعطي عنوانه.
-- **PTR** يُكتب بعكس أجزاء العنوان: `203.0.113.25` يصبح `25.113.0.203.in-addr.arpa`. وفي IPv6 يُكتب كل رقم ست عشري (Nibble) منفصلاً بالعكس تحت `ip6.arpa`. كثير من Servers البريد ترفض أو تعلّم كبريد مزعج رسائل قادمة من عنوان ليس له PTR، أو له PTR لا يتطابق اسمه مع سجل A يعود إلى العنوان نفسه (التحقق الأمامي والعكسي).
-- **النقطة الأخيرة:** في ملفات الـ Areas الاسم المكتوب دون نقطة في آخره يُكمل باسم الـ Area، فيصبح `mail.corp.example.com` المكتوب دون نقطة `mail.corp.example.com.corp.example.com.`، وهو خطأ شائع جداً.
+- **CNAME** لا يجوز أن يجتمع مع أي سجل آخر بالاسم نفسه، ولذلك لا يوضع على قمة المنطقة (Zone apex) مثل `corp.example.com` لأنها تحمل NS وSOA. والسلسلة الطويلة من CNAME تبطئ الحل، والـ Loop (A يشير إلى B وB إلى A) تكسره.
+- **MX** يشير إلى **اسم** له سجل A أو AAAA، لا إلى عنوان IP، ويجب ألا يكون هذا الاسم اسماً مستعاراً (CNAME) وفق RFC 2181، مع أن بعض الـ Mail Servers تتسامح مع ذلك. الرقم الأصغر **أفضلية أعلى**: Server بالرقم 10 يُجرب قبل Server بالرقم 20 الذي يكون احتياطياً.
+- **NS** يجب أن تكون خوادمه موجودة وتجيب فعلاً بإجابات موثوقة. إذا فوضت منطقة إلى Server لا يعرفها نحصل على ما يُسمى **التفويض الأعرج (Lame delegation)**. وإذا كان اسم الـ NS Server داخل المنطقة نفسها تحتاج المنطقة الأم إلى **سجلات الربط (Glue records)** التي تعطي عنوانه.
+- **PTR** يُكتب بعكس أجزاء العنوان: `203.0.113.25` يصبح `25.113.0.203.in-addr.arpa`. وفي IPv6 يُكتب كل رقم ست عشري (Nibble) منفصلاً بالعكس تحت `ip6.arpa`. كثير من الـ Mail Servers ترفض أو تعلّم كبريد مزعج رسائل قادمة من عنوان ليس له PTR، أو له PTR لا يتطابق اسمه مع سجل A يعود إلى العنوان نفسه (التحقق الأمامي والعكسي).
+- **النقطة الأخيرة:** في ملفات المناطق يُكمل الاسم المكتوب دون نقطة في آخره باسم المنطقة، فيصبح `mail.corp.example.com` المكتوب دون نقطة `mail.corp.example.com.corp.example.com.`، وهو خطأ شائع جداً.
 
-**أدوات التشخيص:** `nslookup` على كل الأنظمة، و`dig` على Linux وmacOS، و`Resolve-DnsName` في PowerShell. وعلى أجهزة Cisco يكون الجهاز Client بالأوامر `ip domain lookup` و`ip name-server <ip>` و`ip domain name`، ويمكن تعريف أسماء محلية بـ `ip host`. وتذكر ذاكرة الـ Client المؤقتة: `ipconfig /displaydns` و`ipconfig /flushdns` على Windows.
+**أدوات التشخيص:** `nslookup` على كل الأنظمة، و`dig` على Linux وmacOS، و`Resolve-DnsName` في PowerShell. وعلى أجهزة Cisco يعمل الجهاز كـ Client بالأوامر `ip domain lookup` و`ip name-server <ip>` و`ip domain name`، ويمكن تعريف أسماء محلية بـ `ip host`. وتذكر ذاكرة الـ Client المؤقتة: `ipconfig /displaydns` و`ipconfig /flushdns` على Windows.
 
 ```mermaid
 flowchart TD
@@ -461,7 +461,7 @@ flowchart TD
 
 ثلاث شكاوى في شركة نطاقها `corp.example.com`. نشخص كل منها باستعلام واحد (المخرجات تمثيلية).
 
-**1. الـ Gateway `portal` تفتح ببطء شديد عند بعض المستخدمين:**
+**1. البوابة `portal` تفتح ببطء شديد عند بعض المستخدمين:**
 
 ```text
 $ dig +noall +answer portal.corp.example.com AAAA
@@ -487,53 +487,53 @@ $ dig -x 203.0.113.25 +noall +comments | grep status
 
 سجل MX وسجل A سليمان، لكن العنوان `203.0.113.25` ليس له PTR، فترفض بعض الـ Servers البريد الصادر. يُطلب من مالك نطاق العناوين العكسي (غالباً مزود الخدمة) إضافة `25.113.0.203.in-addr.arpa. PTR mail.corp.example.com.`. ولو كان الـ Server يرسل عبر IPv6 من `2001:db8:10::25` لاحتاج إلى سجل تحت الاسم `5.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.0.0.8.b.d.0.1.0.0.2.ip6.arpa`.
 
-**3. البريد الوارد لا يصل بعد نقل الـ Server:** `Resolve-DnsName corp.example.com -Type MX` يعرض `NameExchange: 203.0.113.25` أي أن أحدهم كتب عنواناً مكان الاسم في سجل MX. حقل MX يحمل اسماً دائماً، فيعامل Server الإرسال هذه الأرقام كاسم ويبحث له عن سجل A فلا يجده، ويفشل التسليم عند معظم Servers البريد. والصحيح أن يشير MX إلى `mail.corp.example.com.` الذي يحمل سجل A.
+**3. البريد الوارد لا يصل بعد نقل الـ Server:** `Resolve-DnsName corp.example.com -Type MX` يعرض `NameExchange: 203.0.113.25` أي أن أحدهم كتب عنواناً مكان الاسم في سجل MX. حقل MX يحمل اسماً دائماً، فيعامل الـ Server المرسل هذه الأرقام كاسم ويبحث له عن سجل A فلا يجده، ويفشل التسليم عند معظم الـ Mail Servers. والصحيح أن يشير MX إلى `mail.corp.example.com.` الذي يحمل سجل A.
 
 #### الأخطاء الشائعة
 
-- **تصحيح السجل ثم الاختبار فوراً** دون انتظار انتهاء TTL القديم أو مسح الـ Cache للـ Client والـ Server التكراري.
+- **تصحيح السجل ثم الاختبار فوراً** دون انتظار انتهاء TTL القديم أو مسح الـ Cache في الـ Client وفي الـ Server التكراري.
 - **سجل AAAA لخدمة لا تعمل على IPv6،** فيظهر العطل بطئاً لا انقطاعاً.
-- **CNAME على قمة الـ Area أو بجانب سجلات أخرى** بالاسم نفسه.
+- **CNAME على قمة المنطقة أو بجانب سجلات أخرى** بالاسم نفسه.
 - **MX يشير إلى عنوان IP أو إلى CNAME،** أو ترتيب أفضلية معكوس يجعل الـ Server الاحتياطي أساسياً.
-- **غياب PTR أو عدم تطابقه** مع اسم Server البريد.
-- **نسيان النقطة الأخيرة** في ملف الـ Area، فيتضاعف اسم النطاق.
-- **اختبار من Server خاطئ:** `nslookup` يسأل Server الـ Client الافتراضي، وقد يختلف جوابه عن الـ Server الموثوق.
+- **غياب PTR أو عدم تطابقه** مع اسم الـ Mail Server.
+- **نسيان النقطة الأخيرة** في ملف المنطقة، فيتضاعف اسم النطاق.
+- **اختبار من Server خاطئ:** `nslookup` يسأل الـ DNS Server الافتراضي المعرّف في الـ Client، وقد يختلف جوابه عن الـ Server الموثوق.
 
 #### استكشاف الأعطال
 
 1. تأكد أن المشكلة في الاسم لا في الشبكة: هل يعمل `ping 203.0.113.10` بالعنوان بينما يفشل بالاسم؟
-2. اسأل الـ Server التكراري ثم الـ Server الموثوق مباشرة: `dig @ns1.corp.example.com www.corp.example.com A` يبين هل الخطأ في المصدر أم في Cache قديمة.
+2. اسأل الـ Server التكراري ثم الـ Server الموثوق مباشرة: `dig @ns1.corp.example.com www.corp.example.com A` يبين هل الخطأ في المصدر أم في Cache قديم.
 3. اقرأ رمز الحالة: NXDOMAIN (لا يوجد الاسم)، وNOERROR بلا إجابة (الاسم موجود والنوع غير موجود)، وSERVFAIL (فشل في التفويض أو الـ Server الموثوق)، أو Timeout (لا وصول إلى الـ Server).
 4. تتبع السلسلة: CNAME ثم A/AAAA، وMX ثم A/AAAA، وNS ثم وجود الـ Server وسجلات الربط.
-5. للبريد افحص الثلاثي: MX للوارد، وA للـ Server، وPTR متطابقاً للصادر.
+5. للبريد افحص الثلاثي: MX للوارد، وA لعنوان الـ Server، وPTR متطابقاً للصادر.
 6. على جهاز Cisco: `show hosts` يعرض الأسماء المحلولة والـ Name Servers المعرفة، وتأكد من `ip domain lookup` و`ip name-server`.
 
 #### نقاط مهمة للامتحان
 
-- A لـ IPv4، وAAAA لـ IPv6، وCNAME اسم مستعار، وMX لـ Server البريد بأفضلية (الأصغر أولاً)، وNS للـ Servers الموثوقة والتفويض، وPTR للحل العكسي.
+- A لـ IPv4، وAAAA لـ IPv6، وCNAME اسم مستعار، وMX للـ Mail Server بأفضلية (الأصغر أولاً)، وNS للـ Servers الموثوقة والتفويض، وPTR للحل العكسي.
 - PTR في `in-addr.arpa` بعكس أجزاء IPv4، وفي `ip6.arpa` بعكس كل رقم ست عشري.
 - MX وNS يشيران إلى أسماء لا عناوين، وCNAME لا يجتمع مع سجلات أخرى بالاسم نفسه.
 - TTL يحدد مدة الـ Cache، ولذلك تتأخر التصحيحات في الظهور.
-- DNS يستخدم الـ Port 53 عبر UDP للاستعلامات وعبر TCP لنقل الـ Areas والردود الكبيرة.
+- DNS يستخدم الـ Port 53 عبر UDP للاستعلامات وعبر TCP لنقل المناطق (Zone transfer) والردود الكبيرة.
 
 #### أسئلة مراجعة
 
-1. لدى الشركة Server بريد: `mx1` بأفضلية 10 و`mx2` بأفضلية 50. أيهما يستقبل البريد عادة، ومتى يُستخدم الآخر؟
+1. لدى الشركة اثنان من الـ Mail Servers: `mx1` بأفضلية 10 و`mx2` بأفضلية 50. أيهما يستقبل البريد عادة، ومتى يُستخدم الآخر؟
    <details><summary>الإجابة</summary>`mx1` لأن الرقم الأصغر أفضل، ويُستخدم `mx2` عندما لا يمكن الوصول إلى `mx1`.</details>
 2. مهندس ينفذ `dig intranet.corp.example.com AAAA` فيحصل على الحالة NOERROR دون أي سجل في قسم الإجابة، بينما يفتح الموقع عند الزملاء عبر IPv4. ما التفسير؟
-   <details><summary>الإجابة</summary>NOERROR بلا إجابة يعني أن الاسم موجود لكن نوع السجل المطلوب غير موجود: للاسم سجل A وليس له AAAA. هذا ليس عطلاً ما دام الموقع غير منشور على IPv6، والـ Clients ثنائيو المكدس سيستخدمون A تلقائياً.</details>
+   <details><summary>الإجابة</summary>NOERROR بلا إجابة يعني أن الاسم موجود لكن نوع السجل المطلوب غير موجود: للاسم سجل A وليس له AAAA. هذا ليس عطلاً ما دام الموقع غير منشور على IPv6، والـ Clients ثنائية المكدس (Dual-stack) ستستخدم A تلقائياً.</details>
 3. ما الاسم الذي يُكتب له سجل PTR للعنوان `192.0.2.80`؟
    <details><summary>الإجابة</summary>`80.2.0.192.in-addr.arpa`، بعكس ترتيب الأجزاء الأربعة وإضافة `in-addr.arpa`.</details>
 4. صُحح سجل A لموقع داخلي قبل خمس دقائق، وما زال بعض المستخدمين يصلون إلى العنوان القديم. ما السبب وكيف تتحقق؟
    <details><summary>الإجابة</summary>الـ Cache حسب TTL القديم في الـ Server التكراري أو في الـ Client. تتحقق بسؤال الـ Server الموثوق مباشرة بـ `dig @<authoritative>` ومقارنته بجواب الـ Server التكراري، ويمكن مسح ذاكرة الـ Client بـ `ipconfig /flushdns`.</details>
 5. أراد مدير أن يجعل `corp.example.com` نفسه اسماً مستعاراً لموقع مستضاف خارجياً بسجل CNAME. لماذا يرفض الـ Server ذلك؟
-   <details><summary>الإجابة</summary>لأن قمة الـ Area تحمل حتماً سجلي SOA وNS، وCNAME لا يجوز أن يجتمع مع أي سجل آخر بالاسم نفسه. يُستخدم بدلاً منه سجل A/AAAA أو ميزة خاصة يقدمها مزود DNS.</details>
+   <details><summary>الإجابة</summary>لأن قمة المنطقة تحمل حتماً سجلي SOA وNS، وCNAME لا يجوز أن يجتمع مع أي سجل آخر بالاسم نفسه. يُستخدم بدلاً منه سجل A/AAAA أو ميزة خاصة يقدمها مزود DNS.</details>
 
 #### اللابات وبنك الأسئلة
 
 - [Lab 02-03: عزل عطل المسار طبقة بطبقة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-03-layered-path-isolation/README.md) — المستوى المتقدم، وفيه عطل في حل الأسماء ضمن السلسلة.
 - لا يوجد بعد Lab أساسي أو متوسط مخصص لسجلات DNS؛ الأقرب [Lab 12-01: DHCP وDNS Client وNAT](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) و[Lab 12-03: البحث عن أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md).
-- [بنك أسئلة الموضوع 4.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.4.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.3 (DHCP وDNS)](../../../questions/ccna-200-301-v1.1/4.3.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.4.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 4.3 (DHCP وDNS)](../../../questions/ccna-200-301-v1.1/4.3.yaml).
 - أقسام مرتبطة: [4.3 دور DHCP وDNS في كتاب الإصدار 1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.3).
 - [وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 
@@ -542,7 +542,7 @@ $ dig -x 203.0.113.25 +noall +comments | grep status
 
 #### الشرح
 
-**الـ VPN (Virtual Private Network, VPN)** تنقل حركة خاصة عبر شبكة غير موثوقة مثل الإنترنت كأنها تمر في Link خاص، وذلك بـ Encapsulation الـ Packets وحمايتها. و**IPsec** مجموعة معايير تحمي IP Packets في الطبقة الثالثة وتقدم أربع خدمات: **السرية (Confidentiality)** بالتشفير مثل AES، و**سلامة البيانات (Integrity)** بدوال مثل HMAC-SHA-256، و**مصادقة المصدر (Origin authentication)** بمفتاح مشترك مسبقاً (Pre-shared key) أو بشهادات رقمية، و**منع إعادة الإرسال (Anti-replay)** بأرقام تسلسل. الفعل في المخطط **Describe**، والجديد في صياغة الإصدار 2.0 أنه يذكر صراحة **البروتوكولات** و**أوضاع النقل**، فهذا القسم يركز عليهما.
+**الـ VPN (Virtual Private Network)** تنقل حركة خاصة عبر شبكة غير موثوقة مثل الإنترنت كأنها تمر في Link خاص، وذلك بعمل Encapsulation للـ Packets وحمايتها. و**IPsec** مجموعة معايير تحمي IP Packets في الطبقة الثالثة وتقدم أربع خدمات: **السرية (Confidentiality)** بالتشفير مثل AES، و**سلامة البيانات (Integrity)** بدوال مثل HMAC-SHA-256، و**مصادقة المصدر (Origin authentication)** بمفتاح مشترك مسبقاً (Pre-shared key) أو بشهادات رقمية، و**منع إعادة الإرسال (Anti-replay)** بأرقام تسلسل. الفعل في المخطط **Describe**، والجديد في صياغة الإصدار 2.0 أنه يذكر صراحة **البروتوكولات** و**أوضاع النقل**، فهذا القسم يركز عليهما.
 
 **النوعان حسب الاستخدام:**
 
@@ -550,9 +550,9 @@ $ dig -x 203.0.113.25 +noall +comments | grep status
 |---|---|---|
 | طرفا الـ Tunnel | بوابتان: Router أو Firewall في كل موقع | برنامج على جهاز المستخدم وGateway في المقر (Headend) |
 | معرفة الأجهزة به | الأجهزة خلف البوابتين لا تعرف بوجوده | المستخدم يشغل الـ Client ويصادق بنفسه |
-| مدة العمل | دائم غالباً، يُنشأ عند أول حركة مطابقة | عند الطلب، لـ Session المستخدم |
-| الوضع المعتاد | الـ Tunnel (Tunnel mode) | الـ Tunnel، ويحصل الجهاز على عنوان داخلي من مجمّع |
-| أمثلة | ربط فرع بالمقر الرئيسي، أو بشبكة سحابية | موظف من المنزل عبر Cisco Secure Client (AnyConnect سابقاً) أو IKEv2 Client المدمج في نظام التشغيل |
+| مدة العمل | دائم غالباً، يُنشأ عند أول حركة مطابقة | عند الطلب، طوال Session المستخدم |
+| الوضع المعتاد | وضع الـ Tunnel (Tunnel mode) | وضع الـ Tunnel، ويحصل الجهاز على عنوان داخلي من مجمّع |
+| أمثلة | ربط فرع بالمقر الرئيسي، أو بشبكة سحابية | موظف من المنزل عبر Cisco Secure Client (AnyConnect سابقاً) أو الـ IKEv2 Client المدمج في نظام التشغيل |
 
 في الوصول عن بعد يحدد المسؤول أيضاً هل تمر كل حركة المستخدم في الـ Tunnel (**Full tunnel**) أم حركة الشبكات الداخلية فقط (**Split tunnel**). ولاحظ أن الوصول عن بعد قد يُبنى أيضاً على TLS/DTLS بدلاً من IPsec (ما يُسمى SSL VPN)، والـ Client نفسه قد يدعم الطريقتين، لكن موضوعنا هو IPsec.
 
@@ -560,14 +560,14 @@ $ dig -x 203.0.113.25 +noall +comments | grep status
 
 1. **IKE (Internet Key Exchange):** يتفاوض فيه الطرفان على الخوارزميات، ويصادق كل منهما الآخر، ويولدان المفاتيح بتبادل **Diffie-Hellman**. يعمل على UDP 500، وعلى UDP 4500 عند وجود NAT. في **IKEv1** مرحلتان: الأولى (Phase 1) تبني قناة إدارة آمنة بالوضع الرئيسي (Main mode، ست رسائل) أو العدواني (Aggressive mode، ثلاث رسائل)، والثانية (Phase 2 أو Quick mode) تبني اتحادات IPsec الأمنية. أما **IKEv2** فأبسط وأحدث: تبادلان أوليان من أربع رسائل (`IKE_SA_INIT` ثم `IKE_AUTH`) ينشئان اتحاد IKE وأول اتحاد IPsec (Child SA) معاً، ويدعم اكتشاف NAT ومصادقة EAP للمستخدمين البعيدين.
 2. **ESP (Encapsulating Security Payload):** بروتوكول IP رقم **50**. يشفر الـ Payload ويوفر السلامة والمصادقة ومنع إعادة الإرسال. هو المستخدم عملياً في كل الشبكات الحديثة.
-3. **AH (Authentication Header):** بروتوكول IP رقم **51**. يوفر السلامة والمصادقة دون أي تشفير، ويحمي أيضاً الحقول الثابتة في IP Header الخارجي، ولهذا **لا يعمل عبر NAT** الذي يغير هذا الـ Header. نادر الاستخدام اليوم.
+3. **AH (Authentication Header):** بروتوكول IP رقم **51**. يوفر السلامة والمصادقة دون أي تشفير، ويحمي أيضاً الحقول الثابتة في الـ IP Header الخارجي، ولهذا **لا يعمل عبر NAT** الذي يغير هذا الـ Header. نادر الاستخدام اليوم.
 
-**الاتحاد الأمني (Security Association, SA)** اتفاق باتجاه واحد على الخوارزميات والمفاتيح، ويُعرف برقم **SPI** في ESP Header، فلكل Tunnel اتحادان على الأقل، واحد لكل اتجاه.
+**الاتحاد الأمني (Security Association, SA)** اتفاق باتجاه واحد على الخوارزميات والمفاتيح، ويُعرف برقم **SPI** في الـ ESP Header، فلكل Tunnel اتحادان على الأقل، واحد لكل اتجاه.
 
 **وضعا النقل (Modes):** هذا هو الجزء الذي أضافه الإصدار 2.0 صراحة.
 
-- **وضع الـ Tunnel (Tunnel mode):** تُغلف IP Packet الأصلية **كاملة** برأسها، ويُضاف IP Header **جديد** عنواناه هما عنوانا البوابتين. العناوين الداخلية الحقيقية مخفية ومشفرة. هو الافتراضي في Cisco IOS، وهو الوضع الطبيعي بين المواقع وللوصول عن بعد، لأن الـ Gateway تحمي حركة أجهزة أخرى.
-- **وضع النقل (Transport mode):** يبقى IP Header **الأصلي** كما هو، ويُحمى ما بعده فقط (Header TCP/UDP والبيانات). أصغر حجماً، لكنه لا يصلح إلا عندما يكون طرفا IPsec هما نفسيهما طرفي الاتصال، مثل حماية Session بين Hosts، أو حماية Tunnel **GRE فوق IPsec** حيث أضاف GRE رأسه الخاص أصلاً فلا داعي لـ Header ثالث.
+- **وضع الـ Tunnel (Tunnel mode):** تُغلف الـ IP Packet الأصلية **كاملة** برأسها، ويُضاف IP Header **جديد** عنواناه هما عنوانا البوابتين. العناوين الداخلية الحقيقية مخفية ومشفرة. هو الافتراضي في Cisco IOS، وهو الوضع الطبيعي بين المواقع وللوصول عن بعد، لأن الـ Gateway يحمي حركة أجهزة أخرى.
+- **وضع النقل (Transport mode):** يبقى الـ IP Header **الأصلي** كما هو، ويُحمى ما بعده فقط (الـ TCP/UDP Header والبيانات). أصغر حجماً، لكنه لا يصلح إلا عندما يكون طرفا IPsec هما نفسيهما طرفي الاتصال، مثل حماية Session بين اثنين من الـ Hosts، أو حماية GRE Tunnel (**GRE فوق IPsec**) حيث أضاف GRE رأسه الخاص أصلاً فلا داعي لـ Header ثالث.
 
 ```mermaid
 flowchart TB
@@ -581,11 +581,11 @@ flowchart TB
   end
 ```
 
-**لماذا GRE أو VTI؟** IPsec وحده بقائمة تطابق (Crypto map) لا ينقل حركة الـ Multicast، فلا تعمل عليه الـ Routing Protocols مثل OSPF. الحل إما **GRE فوق IPsec** أو **Interface Tunnel افتراضية (Virtual Tunnel Interface, VTI)** وهي Interface توجيه عادية محمية بـ IPsec. أما عبور NAT فيعالجه **NAT-T** الذي يكتشف وجود NAT أثناء IKE ثم يغلف ESP داخل UDP 4500.
+**لماذا GRE أو VTI؟** IPsec وحده بقائمة تطابق (Crypto map) لا ينقل حركة الـ Multicast، فلا تعمل عليه الـ Routing Protocols مثل OSPF. الحل إما **GRE فوق IPsec** أو **Tunnel Interface افتراضية (Virtual Tunnel Interface, VTI)** وهي Interface عادية قابلة للتوجيه ومحمية بـ IPsec. أما عبور NAT فيعالجه **NAT-T** الذي يكتشف وجود NAT أثناء IKE ثم يغلف ESP داخل UDP 4500.
 
 #### مثال عملي
 
-**1. حساب الحجم الإضافي (Overhead):** Packet أصلية حجمها 1400 بايت تُحمى بـ ESP بخوارزمية AES-GCM (Header ESP 8 بايت، وقيمة تهيئة IV 8 بايت، وكود سلامة ICV بطول 16 بايت، وذيل ESP بايتان، والحشو يكمل الطول إلى مضاعف 4):
+**1. حساب الحجم الإضافي (Overhead):** Packet أصلية حجمها 1400 بايت تُحمى بـ ESP بخوارزمية AES-GCM (الـ ESP Header 8 بايت، وقيمة تهيئة IV 8 بايت، وكود سلامة ICV بطول 16 بايت، وذيل ESP بايتان، والحشو يكمل الطول إلى مضاعف 4):
 
 | البند | وضع الـ Tunnel | وضع النقل |
 |---|---|---|
@@ -596,9 +596,9 @@ flowchart TB
 | ICV | 16 | 16 |
 | **الحجم النهائي** | **1456 (زيادة 56)** | **1436 (زيادة 36)** |
 
-ومع NAT-T يضاف UDP Header من 8 بايت فيصبح حجم وضع الـ Tunnel 1464. لهذا يُخفض MTU أو MSS على Interfaces الـ Tunnels تجنباً للتجزئة.
+ومع NAT-T يضاف UDP Header من 8 بايت فيصبح حجم وضع الـ Tunnel 1464. لهذا يُخفض MTU أو MSS على الـ Tunnel Interfaces تجنباً للتجزئة.
 
-**2. قراءة حالة Tunnel بين موقعين** (مخرجات تمثيلية ومختصرة من Router IOS XE):
+**2. قراءة حالة Tunnel بين موقعين** (مخرجات تمثيلية ومختصرة من Router يعمل بـ IOS XE):
 
 ```text
 R1# show crypto ikev2 sa
@@ -635,7 +635,7 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 
 - ESP = بروتوكول 50 ويشفر ويصادق، وAH = بروتوكول 51 ويصادق فقط ولا يعبر NAT.
 - IKE على UDP 500، وNAT-T على UDP 4500.
-- وضع الـ Tunnel يضيف IP Header جديداً ويحمي الـ Packet كاملة (بين المواقع والوصول عن بعد)، ووضع النقل يحمي الـ Payload ويبقي الـ Header الأصلي (بين Hosts أو مع GRE).
+- وضع الـ Tunnel يضيف IP Header جديداً ويحمي الـ Packet كاملة (بين المواقع والوصول عن بعد)، ووضع النقل يحمي الـ Payload ويبقي الـ Header الأصلي (بين الـ Hosts مباشرة أو مع GRE).
 - بين المواقع: بوابتان والأجهزة لا تعلم؛ الوصول عن بعد: Client على جهاز المستخدم وGateway في المقر.
 - IKEv1 بمرحلتين (Main ست رسائل أو Aggressive ثلاث، ثم Quick mode)، وIKEv2 بأربع رسائل أولية.
 
@@ -644,9 +644,9 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 1. فرع يتصل بالمقر عبر الإنترنت، والأجهزة في الفرع تستخدم `10.20.0.0/16`. أي وضع IPsec يجب أن تستخدمه البوابتان، ولماذا؟
    <details><summary>الإجابة</summary>وضع الـ Tunnel، لأن البوابتين تحميان حركة أجهزة أخرى، والعناوين الخاصة يجب أن تُغلف داخل IP Header جديد بعنواني البوابتين العامين حتى تُوجه عبر الإنترنت.</details>
 2. مهندس اقترح AH بدل ESP «لأنه أخف». بماذا ترد إذا كان بين الموقعين جهاز NAT؟
-   <details><summary>الإجابة</summary>AH يحمي حقول IP Header الخارجي التي يغيرها NAT، فيفشل التحقق ولا يعمل. كما أنه لا يشفر البيانات أصلاً، وESP مع NAT-T هو الخيار الصحيح.</details>
+   <details><summary>الإجابة</summary>AH يحمي حقول الـ IP Header الخارجي التي يغيرها NAT، فيفشل التحقق ولا يعمل. كما أنه لا يشفر البيانات أصلاً، وESP مع NAT-T هو الخيار الصحيح.</details>
 3. GRE Tunnel بين اثنين من الـ Routers يحمل OSPF، ويراد حمايته بـ IPsec. أي وضع يكفي ولماذا؟
-   <details><summary>الإجابة</summary>وضع النقل يكفي، لأن GRE أضاف IP Header خارجياً بعنواني الـ Routers الاثنين، فيحمي IPsec ما بعد هذا الـ Header دون إضافة Header ثالث، فيقل الحجم الإضافي.</details>
+   <details><summary>الإجابة</summary>وضع النقل يكفي، لأن GRE أضاف IP Header خارجياً بعنواني جهازي الـ Router، فيحمي IPsec ما بعد هذا الـ Header دون إضافة Header ثالث، فيقل الحجم الإضافي.</details>
 4. في `show crypto ipsec sa` يزداد `#pkts encaps` بينما يبقى `#pkts decaps` صفراً. ماذا تستنتج؟
    <details><summary>الإجابة</summary>الـ Tunnel قائم والحركة تُشفر وتخرج، لكن لا يعود شيء من الطرف الآخر: إما أن الطرف الآخر لا يرى الحركة مطابقة لقائمته، أو لا يملك مساراً عائداً، أو أن ESP أو UDP 4500 محجوب في الاتجاه العائد.</details>
 5. ما الفرق في العدد بين رسائل التفاوض الأولية في IKEv1 بالوضع الرئيسي وفي IKEv2؟
@@ -654,10 +654,10 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 14-05: Tunnel IPsec بين موقعين بـ Crypto map والتحقق بالالتقاط](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-05-site-to-site-ipsec-crypto-map/README.md) — المستوى الأساسي.
+- [Lab 14-05: IPsec Tunnel بين موقعين بـ Crypto map والتحقق بالالتقاط](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-05-site-to-site-ipsec-crypto-map/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع IKEv2 VTI وOSPF](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-08: استكشاف أعطال IPsec وتصميم الوصول عن بعد](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-08-ipsec-vpn-troubleshooting-remote-access/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.5 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.5.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.5 (IPsec VPN)](../../../questions/ccna-200-301-v1.1/5.5.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.5 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.5.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.5 (IPsec VPN)](../../../questions/ccna-200-301-v1.1/5.5.yaml).
 - أقسام مرتبطة: [5.5 IPsec في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.5) و[2.2.b GRE Tunnels وIPsec في كتاب ENCOR](../encor-350-401-v1.2/02-virtualization.md#topic-2.2.b) و[2.3.c حماية DMVPN بـ IPsec في كتاب ENARSI](../enarsi-300-410-v1.1/02-vpn-technologies.md#topic-2.3.c).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -666,7 +666,7 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 
 #### الشرح
 
-**الـ ACL (Access Control List, ACL)** قائمة مرتبة من **مدخلات (ACEs)**، كل مدخل `permit` أو `deny` مع شروط مطابقة. يستخدمها الـ Router لتصفية الـ Packets المارة بواجهاته، ولتقييد من يدخل إلى خطوط الإدارة، ولتحديد الحركة في ميزات أخرى مثل NAT. حصر الإصدار 2.0 الموضوع في **IPv4** وطلب الأنواع الأربعة بالاسم، وهي في الحقيقة محوران مستقلان: **ماذا تفحص القائمة** (قياسية أو موسعة)، و**كيف تُعرّف** (برقم أو باسم).
+**الـ ACL (Access Control List)** قائمة مرتبة من **مدخلات (ACEs)**، كل مدخل `permit` أو `deny` مع شروط مطابقة. يستخدمها الـ Router لتصفية الـ Packets المارة بواجهاته، ولتقييد من يدخل إلى خطوط الإدارة، ولتحديد الحركة في ميزات أخرى مثل NAT. حصر الإصدار 2.0 الموضوع في **IPv4** وطلب الأنواع الأربعة بالاسم، وهي في الحقيقة محوران مستقلان: **ماذا تفحص القائمة** (قياسية أو موسعة)، و**كيف تُعرّف** (برقم أو باسم).
 
 **منطق المعالجة (يُسأل عنه دائماً):**
 
@@ -680,7 +680,7 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 
 | المعيار | القياسية (Standard) | الموسعة (Extended) |
 |---|---|---|
-| ما تطابقه | عنوان المصدر فقط | البروتوكول (`ip` و`tcp` و`udp` و`icmp`...)، والمصدر، والوجهة، وPorts المصدر والوجهة، وخيارات مثل `established` |
+| ما تطابقه | عنوان المصدر فقط | البروتوكول (`ip` و`tcp` و`udp` و`icmp`...)، والمصدر، والوجهة، والـ Ports في المصدر والوجهة، وخيارات مثل `established` |
 | نطاق الأرقام | 1–99 و1300–1999 | 100–199 و2000–2699 |
 | مكان التطبيق المفضل | أقرب ما يمكن إلى **الوجهة** | أقرب ما يمكن إلى **المصدر** |
 | الاستخدامات الأخرى | `access-class` على VTY، وتحديد العناوين لـ NAT | التصفية الدقيقة على الـ Interfaces |
@@ -694,9 +694,9 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 - **أرقام التسلسل (Sequence numbers):** كل مدخل في القائمتين يأخذ رقماً (10 ثم 20 ثم 30 افتراضياً). من وضع `ip access-list` تستطيع إدراج مدخل برقم بين رقمين، أو حذف مدخل بـ `no <seq>`، وهذا يعمل أيضاً على القوائم المرقمة إذا دخلت إليها بـ `ip access-list extended 110`. وعند امتلاء الفراغات يعيد `ip access-list resequence <name> 10 10` الترقيم.
 - **التوثيق:** `remark` يضيف سطراً وصفياً داخل القائمة لا يؤثر على المطابقة.
 
-**الـ Wildcard mask:** البت 0 يعني «يجب أن يطابق»، والبت 1 يعني «لا يهم». لشبكة كاملة اطرح الـ Mask من `255.255.255.255`: `/26` يعطي `0.0.0.63`، و`/23` يعطي `0.0.1.255`، و`/19` يعطي `0.0.31.255`. الاختصار `host A.B.C.D` يعني Mask `0.0.0.0`، و`any` يعني كل العناوين.
+**الـ Wildcard mask:** البت 0 يعني «يجب أن يطابق»، والبت 1 يعني «لا يهم». لشبكة كاملة اطرح الـ Mask من `255.255.255.255`: `/26` يعطي `0.0.0.63`، و`/23` يعطي `0.0.1.255`، و`/19` يعطي `0.0.31.255`. الاختصار `host A.B.C.D` يعني الـ Mask `0.0.0.0`، و`any` يعني كل العناوين.
 
-**مطابقة الـ Ports في الموسعة:** المشغلات `eq` و`neq` و`lt` و`gt` و`range`، ومكانها مهم: الـ Port بعد عنوان المصدر يعني Port المصدر، وبعد عنوان الوجهة يعني Port الوجهة. والكلمة `established` تطابق مقاطع TCP التي فيها العلم ACK أو RST، أي ردود Sessions بدأت من الجهة الأخرى.
+**مطابقة الـ Ports في الموسعة:** المشغلات `eq` و`neq` و`lt` و`gt` و`range`، ومكانها مهم: الـ Port بعد عنوان المصدر يعني الـ Port المصدر، وبعد عنوان الوجهة يعني الـ Port الوجهة. والكلمة `established` تطابق مقاطع TCP التي فيها العلم ACK أو RST، أي الردود على Sessions بدأت من الجهة الأخرى.
 
 **التطبيق:** `ip access-group <ACL> in|out` على الـ Interface، قائمة واحدة لكل Interface ولكل اتجاه ولكل بروتوكول؛ و`access-class <ACL> in` على `line vty`. والاتجاه يُقرأ من منظور الـ Router: `in` لما يدخل إليه من الـ Interface، و`out` لما يخرج منها.
 
@@ -714,7 +714,7 @@ flowchart TD
 
 #### مثال عملي
 
-فرع فيه VLAN للضيوف `192.168.50.64/26` على الـ Interface الفرعية `Gi0/0/1.50` في R-BR، وDNS Server داخلي `10.0.50.53`، وشبكة الإدارة `10.0.99.0/24`. المطلوب: الضيوف يصلون إلى الإنترنت وإلى DNS Server فقط، ولا يصلون إلى أي شبكة داخلية `10.0.0.0/8`؛ وإدارة الـ Router من شبكة الإدارة فقط بقائمة مرقمة.
+فرع فيه VLAN للضيوف `192.168.50.64/26` على الـ Interface الفرعية `Gi0/0/1.50` في R-BR، وDNS Server داخلي `10.0.50.53`، وشبكة الإدارة `10.0.99.0/24`. المطلوب: الضيوف يصلون إلى الإنترنت وإلى الـ DNS Server فقط، ولا يصلون إلى أي شبكة داخلية `10.0.0.0/8`؛ وإدارة الـ Router من شبكة الإدارة فقط بقائمة مرقمة.
 
 ```text
 R-BR(config)# ip access-list extended GUEST-IN
@@ -733,7 +733,7 @@ R-BR(config)# line vty 0 15
 R-BR(config-line)# access-class 15 in
 ```
 
-وُضعت `GUEST-IN` الموسعة في اتجاه `in` على Interface الضيوف، أي أقرب نقطة إلى المصدر. التحقق بعد الاستخدام (مخرجات تمثيلية):
+وُضعت `GUEST-IN` الموسعة في اتجاه `in` على الـ Interface الخاصة بالضيوف، أي أقرب نقطة إلى المصدر. التحقق بعد الاستخدام (مخرجات تمثيلية):
 
 ```text
 R-BR# show ip access-lists
@@ -746,9 +746,9 @@ Extended IP access list GUEST-IN
     40 permit ip 192.168.50.64 0.0.0.63 any (2840 matches)
 ```
 
-انتبه: إذا كان R-BR DHCP Server للضيوف أو Relay Agent لهم (`ip helper-address`) فإن طلب DISCOVER يصل من `0.0.0.0` ولا يطابق شبكة الضيوف، فيُسقطه الرفض الضمني في هذه القائمة الداخلة. الحل مدخل في أولها مثل `5 permit udp any eq bootpc any eq bootps`.
+انتبه: إذا كان R-BR يعمل كـ DHCP Server للضيوف أو Relay Agent لهم (`ip helper-address`) فإن طلب DISCOVER يصل من `0.0.0.0` ولا يطابق شبكة الضيوف، فيُسقطه الرفض الضمني في هذه القائمة الداخلة. الحل مدخل في أولها مثل `5 permit udp any eq bootpc any eq bootps`.
 
-ثم طُلب السماح للضيوف بالوصول إلى Gateway تسجيل داخلية `10.0.60.10` عبر HTTPS. نُدرج المدخل برقم 25 قبل الرفض دون إعادة كتابة القائمة:
+ثم طُلب السماح للضيوف بالوصول إلى بوابة تسجيل داخلية `10.0.60.10` عبر HTTPS. نُدرج المدخل برقم 25 قبل الرفض دون إعادة كتابة القائمة:
 
 ```text
 R-BR(config)# ip access-list extended GUEST-IN
@@ -763,7 +763,7 @@ R-BR(config-ext-nacl)# 25 permit tcp 192.168.50.64 0.0.0.63 host 10.0.60.10 eq 4
 - **الاتجاه المعكوس** `in` بدل `out` أو العكس.
 - **تطبيق قائمة موسعة بالأمر `access-class`** دون انتباه إلى أن الوجهة هي الـ Router، أو استخدام `ip access-group` على خطوط VTY.
 - **حذف مدخل من قائمة مرقمة بالأمر `no access-list 110 ...`** من الإعداد العام، فتُحذف القائمة كلها. الحذف الآمن يكون برقم التسلسل من وضع `ip access-list`.
-- **نسيان أن Port المصدر غير Port الوجهة،** فتُكتب `eq 443` بعد المصدر.
+- **نسيان أن الـ Port المصدر غير الـ Port الوجهة،** فتُكتب `eq 443` بعد المصدر.
 
 #### استكشاف الأعطال
 
@@ -802,7 +802,7 @@ R-BR(config-ext-nacl)# 25 permit tcp 192.168.50.64 0.0.0.63 host 10.0.60.10 eq 4
 - [Lab 13-03: البحث عن أعطال القوائم: الترتيب والاتجاه والـ Masks](../../../ccna/13-access-control-lists/labs/ccna-lab-13-03-acl-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 02-03: عزل عطل المسار طبقة بطبقة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-03-layered-path-isolation/README.md) — المستوى المتقدم.
 - [Lab 16-01: استكشاف أعطال متعددة من الطبقة 1 إلى 4](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.6 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.6.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.6 (ACL)](../../../questions/ccna-200-301-v1.1/5.6.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.6 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.6.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.6 (ACL)](../../../questions/ccna-200-301-v1.1/5.6.yaml).
 - أقسام مرتبطة: [5.6 الـ ACLs في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.6) و[5.2.a قوائم ACL في كتاب ENCOR](../encor-350-401-v1.2/05-security.md#topic-5.2.a) و[3.2.a قوائم IPv4 في كتاب ENARSI](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.2.a).
 - [وحدة CCNA 13: الـ ACLs](../../../ccna/13-access-control-lists/README.md) للشرح الكامل بالإنجليزية.
 
@@ -811,22 +811,22 @@ R-BR(config-ext-nacl)# 25 permit tcp 192.168.50.64 0.0.0.63 host 10.0.60.10 eq 4
 
 #### الشرح
 
-الهدف الأم 4.7 هو **إعداد ميزات أمان الطبقة الثانية (Configure Layer 2 security features)**، أي حماية Switch الوصول من أجهزة موصولة بـ Ports المستخدمين تتصرف بشكل ضار أو خاطئ. أول هذه الميزات وأساس بعضها هو **DHCP Snooping**.
+الهدف الأم 4.7 هو **إعداد ميزات أمان الطبقة الثانية (Configure Layer 2 security features)**، أي حماية الـ Access Switch من أجهزة موصولة بالـ Ports المخصصة للمستخدمين تتصرف بشكل ضار أو خاطئ. أول هذه الميزات وأساس بعضها هو **DHCP Snooping**.
 
-**المشكلة:** DHCP Client يقبل أول عرض (OFFER) يصله، ولا يستطيع التمييز بين الـ Server الحقيقي وServer آخر. فإذا وصل أحدهم بالشبكة **DHCP Server مزيفاً (Rogue DHCP server)**، سواء كان مهاجماً أو Router منزلياً وصله موظف دون قصد، تحصل الأجهزة على عناوين خاطئة، أو على Default Gateway وDNS Server يتحكم فيهما المهاجم فيرى كل حركتها (رجل في المنتصف). وهناك هجوم ثانٍ هو **استنزاف DHCP (DHCP starvation)**: جهاز يرسل آلاف طلبات DISCOVER بعناوين MAC وهمية حتى ينفد مجمّع العناوين فلا يحصل المستخدمون الحقيقيون على عناوين.
+**المشكلة:** الـ DHCP Client يقبل أول عرض (OFFER) يصله، ولا يستطيع التمييز بين الـ Server الحقيقي وServer آخر. فإذا وصل أحدهم بالشبكة **DHCP Server مزيفاً (Rogue DHCP server)**، سواء كان مهاجماً أو Router منزلياً وصله موظف دون قصد، تحصل الأجهزة على عناوين خاطئة، أو على Default Gateway وDNS Server يتحكم فيهما المهاجم فيرى كل حركتها (رجل في المنتصف). وهناك هجوم ثانٍ هو **استنزاف DHCP (DHCP starvation)**: جهاز يرسل آلاف طلبات DISCOVER بعناوين MAC وهمية حتى ينفد مجمّع العناوين فلا يحصل المستخدمون الحقيقيون على عناوين.
 
-**الحل: تصنيف الـ Ports.** بعد تفعيل الميزة يصبح كل Port **غير موثوق (Untrusted)** افتراضياً، ويُعرّف المسؤول الـ Ports **الموثوقة (Trusted)** يدوياً: الـ Port المتجه نحو DHCP Server الحقيقي، والـ Uplinks نحو الـ Switches الأعلى أو الـ Router الذي يعمل Relay Agent (Relay). القواعد على الـ Port غير الموثوق:
+**الحل: تصنيف الـ Ports.** بعد تفعيل الميزة يصبح كل Port **غير موثوق (Untrusted)** افتراضياً، ويُعرّف المسؤول الـ Ports **الموثوقة (Trusted)** يدوياً: الـ Port المتجه نحو الـ DHCP Server الحقيقي، والـ Uplinks نحو الـ Switches الأعلى أو الـ Router الذي يعمل كـ Relay Agent. القواعد على الـ Port غير الموثوق:
 
-- **رسائل الـ Server تُسقط:** DHCPOFFER وDHCPACK وDHCPNAK، فلا يستطيع Server مزيف خلف Port مستخدم أن يرد.
+- **رسائل الـ Server تُسقط:** DHCPOFFER وDHCPACK وDHCPNAK، فلا يستطيع Server مزيف خلف Port مخصص لمستخدم أن يرد.
 - **فحص رسائل الـ Client:** يتحقق الـ Switch افتراضياً من أن عنوان MAC المصدر في إطار الإيثرنت يطابق حقل عنوان الـ Client `chaddr` داخل رسالة DHCP، فيكشف كثيراً من رسائل الاستنزاف المزيفة. ورسائل DHCPRELEASE وDHCPDECLINE تُقبل فقط إذا جاءت من الـ Port المسجل للـ Client في جدول الربط، فلا يستطيع جهاز آخر أن يحرر عنوان ضحية.
 - **رسائل تحمل الخيار 82 أو حقل giaddr غير صفري** تُسقط افتراضياً على الـ Port غير الموثوق، لأن جهاز المستخدم لا يُفترض أن يكون Relay Agent.
 - **تحديد المعدل (Rate limiting):** `ip dhcp snooping limit rate <pps>` على الـ Port غير الموثوق؛ إذا تجاوز الـ Port الحد ينتقل إلى حالة **err-disabled** بالسبب `dhcp-rate-limit`. لا يوجد حد افتراضي، فيجب ضبطه صراحة.
 
 **جدول الربط (Binding table):** أهم ناتج للميزة. عندما يكتمل تبادل DHCP عبر Port غير موثوق، يسجل الـ Switch: عنوان MAC، وعنوان IP المعطى، ومدة الإيجار، ونوع الإدخال، وVLAN، والـ Port. هذا الجدول تعتمد عليه ميزتان أخريان: **DAI** (الموضوع 4.7.b) و**IP Source Guard**. والجدول في الذاكرة يضيع عند إعادة التشغيل، ويمكن حفظه في ملف بالأمر `ip dhcp snooping database <url>`.
 
-**الخيار 82 (Relay Agent Information):** عند تفعيل DHCP Snooping تضيف Cisco Switches افتراضياً الخيار 82 إلى طلبات الـ Clients، وفيه معلومات الـ Port وVLAN. لكن الـ Switch لا يملأ حقل giaddr لأنه ليس Relay Agent، فإذا كان الـ Server IOS Router قد يرفض الطلب لأنه يحمل الخيار 82 مع giaddr صفري. الحلول: إيقاف الإدراج على Switch الوصول بـ `no ip dhcp snooping information option`، أو جعل الـ Router يقبل هذه الطلبات (`ip dhcp relay information trust-all` على الـ Router الذي يرحل)، أو السماح بها على Switch تجميع يستقبلها من Port غير موثوق بـ `ip dhcp snooping information option allow-untrusted`.
+**الخيار 82 (Relay Agent Information):** عند تفعيل DHCP Snooping تضيف الـ Cisco Switches افتراضياً الخيار 82 إلى طلبات الـ Clients، وفيه معلومات الـ Port وVLAN. لكن الـ Switch لا يملأ حقل giaddr لأنه ليس Relay Agent، فإذا كان الـ Server عبارة عن Router يعمل بـ IOS فقد يرفض الطلب لأنه يحمل الخيار 82 مع giaddr صفري. الحلول: إيقاف الإدراج على الـ Access Switch بـ `no ip dhcp snooping information option`، أو جعل الـ Router يقبل هذه الطلبات (`ip dhcp relay information trust-all` على الـ Router الذي يرحل)، أو السماح بها على الـ Aggregation Switch الذي يستقبلها من Port غير موثوق بـ `ip dhcp snooping information option allow-untrusted`.
 
-**ثلاثة شروط حتى تعمل الميزة:** تفعيلها عالمياً `ip dhcp snooping`، وتحديد VLANs بـ `ip dhcp snooping vlan <list>`، وتعريف الـ Ports الموثوقة. نسيان أي شرط يجعلها لا تعمل أو تقطع DHCP عن الجميع.
+**ثلاثة شروط حتى تعمل الميزة:** تفعيلها عالمياً `ip dhcp snooping`، وتحديد الـ VLANs بـ `ip dhcp snooping vlan <list>`، وتعريف الـ Ports الموثوقة. نسيان أي شرط يجعلها لا تعمل أو تقطع DHCP عن الجميع.
 
 ```mermaid
 sequenceDiagram
@@ -846,7 +846,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-Switch وصول SW-ACC عليه VLAN 10 للموظفين وVLAN 20 للهواتف، ووصلته الصاعدة `Gi1/0/48` (Trunk) تتجه إلى Switch توزيع يرحّل طلبات DHCP إلى Server مركزي.
+SW-ACC هو Access Switch عليه VLAN 10 للموظفين وVLAN 20 للهواتف، والـ Uplink فيه `Gi1/0/48` (Trunk) يتجه إلى Distribution Switch يرحّل طلبات DHCP إلى Server مركزي.
 
 ```text
 SW-ACC(config)# ip dhcp snooping
@@ -895,16 +895,16 @@ Total number of bindings: 1
 
 - **نسيان `ip dhcp snooping trust` على الـ Uplink،** فتُسقط كل ردود الـ Server ولا يحصل أي Client على عنوان بعد التفعيل مباشرة.
 - **تفعيل الميزة عالمياً دون `ip dhcp snooping vlan`،** فلا تعمل على أي VLAN ولا يُبنى جدول ربط.
-- **مشكلة الخيار 82 مع IOS Server** كما شُرحت أعلاه، فيبدو أن الميزة «كسرت» DHCP.
-- **حد معدل منخفض جداً** على Port عليه هاتف وحاسوب أو على Port Access Point لاسلكية، فينتقل إلى err-disabled عند عودة التيار وطلب الأجهزة عناوينها معاً.
-- **جعل Ports المستخدمين موثوقة** «لحل المشكلة»، فيضيع الهدف من الميزة.
+- **مشكلة الخيار 82 مع Server يعمل بـ IOS** كما شُرحت أعلاه، فيبدو أن الميزة «كسرت» DHCP.
+- **حد معدل منخفض جداً** على Port عليه هاتف وحاسوب أو على Port موصول بـ Access Point لاسلكي، فينتقل إلى err-disabled عند عودة التيار وطلب الأجهزة عناوينها معاً.
+- **جعل الـ Ports الخاصة بالمستخدمين موثوقة** «لحل المشكلة»، فيضيع الهدف من الميزة.
 - **عدم حفظ جدول الربط،** فبعد إعادة تشغيل الـ Switch يفقد DAI مرجعيته حتى تجدد الأجهزة إيجاراتها.
 
 #### استكشاف الأعطال
 
-1. **الـ Clients لا يحصلون على عناوين:** `show ip dhcp snooping` للتأكد من VLANs العاملة والـ Ports الموثوقة، ثم راجع الخيار 82 وسجل الـ Server.
+1. **الـ Clients لا يحصلون على عناوين:** `show ip dhcp snooping` للتأكد من الـ VLANs العاملة والـ Ports الموثوقة، ثم راجع الخيار 82 وسجل الـ Server.
 2. **Port أصبح err-disabled:** `show interfaces status err-disabled` يعرض السبب `dhcp-rate-limit`؛ ارفع الحد أو ابحث عن مصدر الـ Flooding، ثم `shutdown` و`no shutdown`.
-3. **الـ Client حصل على عنوان من شبكة غريبة:** `show ip dhcp snooping binding` لا يحتوي الـ Client، وسجلات `DHCP_SNOOPING_UNTRUSTED_PORT` تكشف Port الـ Server المزيف.
+3. **الـ Client حصل على عنوان من شبكة غريبة:** `show ip dhcp snooping binding` لا يحتوي الـ Client، وسجلات `DHCP_SNOOPING_UNTRUSTED_PORT` تكشف الـ Port الذي يتصل به الـ Server المزيف.
 4. **الإحصاءات:** `show ip dhcp snooping statistics` يعرض أعداد الرسائل المسقطة حسب السبب، حسب المنصة.
 
 #### نقاط مهمة للامتحان
@@ -918,12 +918,12 @@ Total number of bindings: 1
 #### أسئلة مراجعة
 
 1. بعد تفعيل DHCP Snooping على Switch وصول وVLAN 10، توقف كل المستخدمين عن الحصول على عناوين. ما أول ما تتحقق منه؟
-   <details><summary>الإجابة</summary>أن الـ Uplink نحو الـ Server أو الـ Relay Agent معرّفة `ip dhcp snooping trust`، ثم مسألة الخيار 82 مع الـ Server إذا كانت الـ Link موثوقة.</details>
+   <details><summary>الإجابة</summary>أن الـ Uplink نحو الـ Server أو الـ Relay Agent معرّف بـ `ip dhcp snooping trust`، ثم مسألة الخيار 82 مع الـ Server إذا كان الـ Link موثوقاً.</details>
 2. موظف وصل Router منزلياً بـ Port مكتبه. ما الذي يحدث لرسائل OFFER التي يرسلها بعد تفعيل الميزة؟
    <details><summary>الإجابة</summary>تُسقط لأنها رسائل Server وصلت على Port غير موثوق، ويُسجل حدث في السجل، فلا تصل إلى أي Client.</details>
 3. لماذا يقال إن DHCP Snooping «أساس» لميزات أخرى؟
    <details><summary>الإجابة</summary>لأنه يبني جدول الربط بين MAC وIP وVLAN والـ Port من تبادلات DHCP الحقيقية، وتعتمد عليه DAI للتحقق من رسائل ARP وIP Source Guard للتحقق من عناوين المصدر.</details>
-4. Port عليه Access Point لاسلكية تخدم 40 جهازاً أصبح err-disabled صباحاً بالسبب `dhcp-rate-limit`. ما التفسير وما الحل؟
+4. Port عليه Access Point لاسلكي يخدم 40 جهازاً أصبح err-disabled صباحاً بالسبب `dhcp-rate-limit`. ما التفسير وما الحل؟
    <details><summary>الإجابة</summary>عدد كبير من الأجهزة طلب عناوين في الوقت نفسه فتجاوز الـ Port الحد المضبوط. الحل رفع الحد على هذا الـ Port بما يناسب عدد الأجهزة، وتفعيل `errdisable recovery cause dhcp-rate-limit` إذا أردت استعادة تلقائية.</details>
 5. ما الهجوم الذي يواجهه فحص تطابق MAC المصدر مع الحقل `chaddr` وتحديد المعدل؟
    <details><summary>الإجابة</summary>استنزاف DHCP (DHCP starvation)، حيث يرسل المهاجم طلبات كثيرة بعناوين Clients وهمية لاستنفاد مجمّع العناوين.</details>
@@ -933,7 +933,7 @@ Total number of bindings: 1
 - [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-03: الاستجابة لحادثة DHCP Server مزيف وتسميم ARP](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.7.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml).
 - أقسام مرتبطة: [5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[4.7.b DAI في هذا الفصل](#topic-4.7.b) و[4.4 استكشاف أعطال DHCP في كتاب ENARSI](../enarsi-300-410-v1.1/04-infrastructure-services.md#topic-4.4).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -946,8 +946,8 @@ Total number of bindings: 1
 
 **كيف تعمل DAI:** تعمل لكل VLAN، وتقسم الـ Ports مثل DHCP Snooping إلى موثوقة وغير موثوقة (كل الـ Ports غير موثوقة افتراضياً).
 
-- على **الـ Port الموثوق** لا تُفحص رسائل ARP، ويُجعل كذلك على الـ Uplinks بين الـ Switches وعلى Port الـ Router، لأن الـ Switch المجاور يفحص ما يدخل من منافذه هو.
-- على **الـ Port غير الموثوق** يعترض الـ Switch كل طلب ورد ARP، ويقارن الزوج (عنوان IP المرسل، عنوان MAC المرسل) الموجود داخل رسالة ARP بمرجعيتين بالترتيب: أولاً **قوائم ARP ACL** إن وُجدت، ثم **جدول ربط DHCP Snooping**. إذا سمحت بها القائمة تُمرر، وإذا رفضتها القائمة بمدخل `deny` صريح تُسقط دون الرجوع إلى الجدول، وإذا لم تطابق أي مدخل يُرجع إلى الجدول: تطابق يعني الـ Forwarding، وعدمه يعني الإسقاط والتسجيل.
+- على **الـ Port الموثوق** لا تُفحص رسائل ARP، ويُجعل كذلك على الـ Uplinks بين الـ Switches وعلى الـ Port المتصل بالـ Router، لأن الـ Switch المجاور يفحص ما يدخل من منافذه هو.
+- على **الـ Port غير الموثوق** يعترض الـ Switch كل طلب ورد ARP، ويقارن الزوج (عنوان IP المرسل، عنوان MAC المرسل) الموجود داخل رسالة ARP بمرجعيتين بالترتيب: أولاً **قوائم ARP ACL** إن وُجدت، ثم **جدول ربط DHCP Snooping**. إذا سمحت بها القائمة تُمرر، وإذا رفضتها القائمة بمدخل `deny` صريح تُسقط دون الرجوع إلى الجدول، وإذا لم تطابق أي مدخل يُرجع إلى الجدول: التطابق يعني الـ Forwarding، وعدمه يعني الإسقاط والتسجيل.
 
 لهذا تعتمد DAI عملياً على **DHCP Snooping**: بدونه لا يوجد جدول ربط، فتُسقط رسائل ARP لكل الأجهزة على الـ Ports غير الموثوقة. أما الأجهزة ذات العناوين **الثابتة** (طابعات، Servers، كاميرات) فليست في الجدول لأنها لم تمر بـ DHCP، فتحتاج إلى **ARP ACL** تسمح بزوجها صراحة وتُربط بـ VLAN بالأمر `ip arp inspection filter <acl> vlan <id>`. وإذا أُضيفت الكلمة `static` إلى هذا الأمر فإن عدم التطابق مع القائمة ينهي الفحص بالرفض دون الرجوع إلى جدول الربط.
 
@@ -955,8 +955,8 @@ Total number of bindings: 1
 
 | الخيار | ما يتحقق منه |
 |---|---|
-| `src-mac` | عنوان MAC المصدر في Header الإيثرنت يطابق عنوان MAC المرسل داخل رسالة ARP (في الطلبات والردود) |
-| `dst-mac` | عنوان MAC الوجهة في Header الإيثرنت يطابق عنوان MAC الهدف داخل رد ARP |
+| `src-mac` | عنوان MAC المصدر في الـ Ethernet Header يطابق عنوان MAC المرسل داخل رسالة ARP (في الطلبات والردود) |
+| `dst-mac` | عنوان MAC الوجهة في الـ Ethernet Header يطابق عنوان MAC الهدف داخل رد ARP |
 | `ip` | رفض عناوين IP غير منطقية مثل `0.0.0.0` و`255.255.255.255` وعناوين الـ Multicast |
 
 تُكتب الخيارات في أمر واحد، لأن كل أمر جديد يستبدل السابق.
@@ -981,7 +981,7 @@ flowchart TD
 
 #### مثال عملي
 
-نكمل على SW-ACC من القسم السابق، حيث DHCP Snooping يعمل على VLAN 10. في VLAN 10 طابعة بعنوان ثابت `10.10.10.5` وعنوان MAC `0050.5600.0105` على `Gi1/0/20`، وAccess Point على `Gi1/0/30` تخدم عدداً كبيراً من الأجهزة.
+نكمل على SW-ACC من القسم السابق، حيث DHCP Snooping يعمل على VLAN 10. في VLAN 10 طابعة بعنوان ثابت `10.10.10.5` وعنوان MAC `0050.5600.0105` على `Gi1/0/20`، وAccess Point على `Gi1/0/30` يخدم عدداً كبيراً من الأجهزة.
 
 ```text
 SW-ACC(config)# arp access-list STATIC-HOSTS
@@ -1023,10 +1023,10 @@ SW-ACC# show ip arp inspection statistics vlan 10
 #### الأخطاء الشائعة
 
 - **تفعيل DAI قبل DHCP Snooping أو دونه،** فتنقطع كل الأجهزة على الـ Ports غير الموثوقة.
-- **نسيان الأجهزة ذات العناوين الثابتة** (الـ Gateway إن كانت خلف Port غير موثوق، والطابعات والـ Servers)، فتنقطع بعد التفعيل.
+- **نسيان الأجهزة ذات العناوين الثابتة** (الـ Gateway إن كان خلف Port غير موثوق، والطابعات والـ Servers)، فتنقطع بعد التفعيل.
 - **عدم جعل الـ Uplinks موثوقة،** فتُفحص رسائل ARP القادمة من Switches أخرى ولا توجد في جدول هذا الـ Switch فتُسقط، وقد يتجاوز الـ Port حد 15 رسالة فيتوقف الـ Link كله.
 - **كتابة `validate` في أوامر متتالية** ظناً أنها تتراكم، بينما الأمر الأخير يستبدل ما قبله.
-- **إبقاء الحد الافتراضي على Ports مزدحمة** مثل Ports الـ Access Points أو الـ Servers الافتراضية.
+- **إبقاء الحد الافتراضي على Ports مزدحمة** مثل الـ Ports الموصولة بالـ Access Points أو بالـ Servers الافتراضية.
 
 #### استكشاف الأعطال
 
@@ -1050,10 +1050,10 @@ SW-ACC# show ip arp inspection statistics vlan 10
    <details><summary>الإجابة</summary>لأن DAI لا تجد جدول ربط تقارن به، فتُسقط رسائل ARP من كل الـ Ports غير الموثوقة، ولا يستطيع أي جهاز حل عنوان الـ Gateway.</details>
 2. Server بعنوان ثابت `10.10.10.200` انقطع بعد تفعيل DAI بينما بقيت أجهزة DHCP تعمل. ما الحل؟
    <details><summary>الإجابة</summary>إنشاء `arp access-list` تسمح بزوج IP وMAC للـ Server وربطها بالـ VLAN بالأمر `ip arp inspection filter <acl> vlan 10`.</details>
-3. الـ Uplink بين اثنين من الـ Switches أصبحت err-disabled بعد تفعيل DAI. ما السبب الأرجح؟
-   <details><summary>الإجابة</summary>لم تُعرف الـ Link كـ Port موثوق، فطُبق عليها الحد الافتراضي 15 رسالة ARP في الثانية، وتجاوزته الحركة المجمعة من Switch آخر. الحل `ip arp inspection trust` على الـ Link.</details>
+3. الـ Uplink بين اثنين من الـ Switches أصبح err-disabled بعد تفعيل DAI. ما السبب الأرجح؟
+   <details><summary>الإجابة</summary>لم يُعرّف الـ Link كـ Port موثوق، فطُبق عليه الحد الافتراضي 15 رسالة ARP في الثانية، وتجاوزته الحركة المجمعة من Switch آخر. الحل `ip arp inspection trust` على الـ Link.</details>
 4. ما الفرق بين ما يفحصه خيار `src-mac` وما تفحصه DAI أساساً؟
-   <details><summary>الإجابة</summary>الفحص الأساسي يقارن زوج IP/MAC داخل رسالة ARP بالجدول، أما `src-mac` فيقارن عنوان MAC في Header الإيثرنت بعنوان MAC المرسل داخل رسالة ARP، فيكشف الـ Frames التي يختلف فيها الـ Header عن المحتوى.</details>
+   <details><summary>الإجابة</summary>الفحص الأساسي يقارن زوج IP/MAC داخل رسالة ARP بالجدول، أما `src-mac` فيقارن عنوان MAC في الـ Ethernet Header بعنوان MAC المرسل داخل رسالة ARP، فيكشف الـ Frames التي يختلف فيها الـ Header عن المحتوى.</details>
 5. هل تحمي DAI من مهاجم يرسل IP Packets عادية بعنوان مصدر مزيف دون ARP؟
    <details><summary>الإجابة</summary>لا، DAI تفحص رسائل ARP فقط. انتحال عنوان المصدر في IP Packets تعالجه ميزة IP Source Guard التي تعتمد على جدول الربط نفسه.</details>
 
@@ -1062,7 +1062,7 @@ SW-ACC# show ip arp inspection statistics vlan 10
 - [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-03: الاستجابة لحادثة DHCP Server مزيف وتسميم ARP](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.7.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml).
 - أقسام مرتبطة: [4.7.a DHCP Snooping في هذا الفصل](#topic-4.7.a) و[5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[حارس مصدر IP والتحكم بالعواصف في كتاب ENCOR](../encor-350-401-v1.2/L1-legacy-ccnp-rs.md#legacy-ipsg-storm-control).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1071,7 +1071,7 @@ SW-ACC# show ip arp inspection statistics vlan 10
 
 #### الشرح
 
-ضمن الهدف الأم **إعداد ميزات أمان الطبقة الثانية**، يحمي **التحكم بالعواصف (Storm control)** الشبكة من **عاصفة الـ Packets (Packet storm)**: سيل من الـ Frames يُغرق VLAN كاملة فيستهلك الـ Bandwidth ومعالجات الأجهزة. أشهر أسبابها **Loop في الطبقة الثانية (Layer 2 loop)** عندما يوصل أحدهم Cable بين اثنين من الـ Ports أو Switch صغيراً بطريقة خاطئة وSTP غير قادر على منعها، فتدور Frames الـ Broadcast بلا نهاية لأن Header الإيثرنت لا يحتوي TTL. ومن الأسباب أيضاً بطاقة شبكة معطلة ترسل بلا توقف، أو برمجية ضارة، أو تطبيق Multicast خاطئ الإعداد. وهذا موضوع جديد في الإصدار 2.0 بصفته هدفاً مستقلاً.
+ضمن الهدف الأم **إعداد ميزات أمان الطبقة الثانية**، يحمي **التحكم بالعواصف (Storm control)** الشبكة من **عاصفة الـ Packets (Packet storm)**: سيل من الـ Frames يُغرق VLAN كاملة فيستهلك الـ Bandwidth ومعالجات الأجهزة. أشهر أسبابها **Loop في الطبقة الثانية (Layer 2 loop)** عندما يوصل أحدهم Cable بين اثنين من الـ Ports أو Switch صغيراً بطريقة خاطئة وSTP غير قادر على منعها، فتدور الـ Broadcast Frames بلا نهاية لأن الـ Ethernet Header لا يحتوي على TTL. ومن الأسباب أيضاً بطاقة شبكة معطلة ترسل بلا توقف، أو برمجية ضارة، أو تطبيق Multicast خاطئ الإعداد. وهذا موضوع جديد في الإصدار 2.0 بصفته هدفاً مستقلاً.
 
 **كيف يعمل:** يُضبط على كل Port لكل نوع من الحركة على حدة: **الـ Broadcast**، و**الـ Multicast**، و**الـ Unicast**، ويختلف بحسب المنصة هل يقيس هذا الأخير كل حركة unicast أم المجهولة منها فقط. يقيس الـ Switch في الـ Hardware كمية الحركة من هذا النوع الداخلة إلى الـ Port خلال **فترة ثانية واحدة**، ويقارنها بحدين:
 
@@ -1086,7 +1086,7 @@ SW-ACC# show ip arp inspection statistics vlan 10
 | بتات في الثانية | `storm-control broadcast level bps 10m 5m` | صعود عند 10 ميغابت/ث |
 | Packets في الثانية | `storm-control broadcast level pps 2k 1k` | صعود عند 2000 Packet/ث |
 
-النسبة المئوية هي الأشهر في الامتحان. وصيغة الـ Packets في الثانية أدق عندما تكون Frames العاصفة صغيرة، لأن Frames الـ Broadcast الصغيرة تشكل عدداً ضخماً من الـ Packets بحجم بيانات قليل.
+النسبة المئوية هي الأشهر في الامتحان. وصيغة الـ Packets في الثانية أدق عندما تكون الـ Frames في العاصفة صغيرة، لأن الـ Broadcast Frames الصغيرة تشكل عدداً ضخماً من الـ Packets بحجم بيانات قليل.
 
 **الإجراء عند التجاوز (`storm-control action`):**
 
@@ -1113,11 +1113,11 @@ flowchart LR
 **1. الحساب:** Port بسرعة 1 جيجابت/ث وحد Broadcast 1%:
 
 - الـ Bandwidth المسموح للـ Broadcast = 1,000,000,000 × 0.01 = **10 ميغابت/ث**.
-- أصغر Frame إيثرنت 64 بايت، ويضاف على السلك 20 بايت (المقدمة Preamble وفاصل الـ Frames IFG) فيصبح 84 بايت = 672 بت. أقصى معدل على السلك = 1,000,000,000 ÷ 672 ≈ 1,488,095 Frame/ث، و1% منه ≈ **14,881 Frame/ث**.
+- أصغر Ethernet Frame حجمه 64 بايت، ويضاف على السلك 20 بايت (المقدمة Preamble والفاصل بين الـ Frames IFG) فيصبح 84 بايت = 672 بت. أقصى معدل على السلك = 1,000,000,000 ÷ 672 ≈ 1,488,095 Frame/ث، و1% منه ≈ **14,881 Frame/ث**.
 
-يعني ذلك أن حد 1% يسمح بآلاف Frames الـ Broadcast في الثانية، وهو أكثر بكثير مما يحتاجه حاسوب عادي (عشرات قليلة)، لكنه يقطع العاصفة التي تصل إلى مئات الآلاف.
+يعني ذلك أن حد 1% يسمح بآلاف الـ Broadcast Frames في الثانية، وهو أكثر بكثير مما يحتاجه حاسوب عادي (عشرات قليلة)، لكنه يقطع العاصفة التي تصل إلى مئات الآلاف.
 
-**2. الإعداد** على Ports المستخدمين في Switch IOS XE:
+**2. الإعداد** على الـ Ports الخاصة بالمستخدمين في Switch يعمل بـ IOS XE:
 
 ```text
 SW-ACC(config)# interface range GigabitEthernet1/0/1 - 46
@@ -1188,7 +1188,7 @@ SW-ACC# show logging | include STORM
 #### اللابات وبنك الأسئلة
 
 - [Lab 03-02: معايير الـ Access Ports والتحكم بالعواصف وجدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط، وهو الـ Lab الوحيد المرتبط بالموضوع حالياً.
-- للتدريب الأساسي والمتقدم، الأقرب [Lab 03-03: الـ Ports المتوقفة ومعالجة الانتهاكات وتنقل عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) لأحداث err-disabled وتنقل MAC، و[Lab 03-04: تحليل Flooding الـ Unicast المجهول](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-04-unknown-unicast-flooding-analysis/README.md) وفيه أثر جانبي للتحكم بالعواصف.
+- للتدريب الأساسي والمتقدم، الأقرب [Lab 03-03: الـ Ports المتوقفة ومعالجة الانتهاكات وتنقل عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) لأحداث err-disabled وتنقل MAC، و[Lab 03-04: تحليل الـ Flooding للـ Unicast المجهول](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-04-unknown-unicast-flooding-analysis/README.md) وفيه أثر جانبي للتحكم بالعواصف.
 - [بنك أسئلة الموضوع 4.7.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). لم يكن لهذا الموضوع بنك في الإصدار 1.1.
 - أقسام مرتبطة: [حارس مصدر IP والتحكم بالعواصف في كتاب ENCOR](../encor-350-401-v1.2/L1-legacy-ccnp-rs.md#legacy-ipsg-storm-control).
 - [وحدة CCNA 03: الإيثرنت والـ Switches](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.
@@ -1200,30 +1200,30 @@ SW-ACC# show logging | include STORM
 
 ضمن الهدف الأم **إعداد ميزات أمان الطبقة الثانية**، يضيف الإصدار 2.0 ميزة خاصة بـ IPv6 لم تكن في الإصدار 1.1: **RA Guard**. لفهمها نحتاج إلى تذكر كيف يعرف جهاز IPv6 بوابته.
 
-**إعلان الـ Router (Router Advertisement, RA):** في IPv6 لا يأتي عنوان الـ Default Gateway من DHCP كما في IPv4، بل من رسائل **بروتوكول الـ Neighbor Discovery (Neighbor Discovery Protocol, NDP)** المبني على ICMPv6. الـ Router يرسل دورياً رسالة RA (ICMPv6 النوع 134) إلى العنوان `ff02::1` (كل العقد)، ويرد بها على **طلب الـ Router (Router Solicitation, RS)** (النوع 133) الذي يرسله الجهاز عند تشغيله. وتحمل الرسالة: عنوان المصدر المحلي للـ Link (Link-local) للـ Router الذي يصبح Default Gateway، و**مدة صلاحية الـ Router (Router lifetime)** حيث القيمة 0 تعني «لا تستخدمني Gateway»، و**الـ Prefixes (Prefix information)** التي يبني منها الجهاز عنوانه بـ SLAAC، وأولوية الـ Router (High أو Medium أو Low)، والعلمين **M** و**O** اللذين يوجهان الجهاز إلى DHCPv6، وأحياناً MTU وDNS Servers.
+**إعلان الـ Router (Router Advertisement, RA):** في IPv6 لا يأتي عنوان الـ Default Gateway من DHCP كما في IPv4، بل من رسائل **بروتوكول الـ Neighbor Discovery (Neighbor Discovery Protocol, NDP)** المبني على ICMPv6. الـ Router يرسل دورياً رسالة RA (ICMPv6 النوع 134) إلى العنوان `ff02::1` (كل العقد)، ويرد بها على **طلب الـ Router (Router Solicitation, RS)** (النوع 133) الذي يرسله الجهاز عند تشغيله. وتحمل الرسالة: عنوان المصدر المحلي للـ Link (Link-local) للـ Router الذي يصبح Default Gateway، و**مدة صلاحية الـ Router (Router lifetime)** حيث القيمة 0 تعني «لا تستخدمني كـ Gateway»، و**الـ Prefixes (Prefix information)** التي يبني منها الجهاز عنوانه بـ SLAAC، وأولوية الـ Router (High أو Medium أو Low)، والعلمين **M** و**O** اللذين يوجهان الجهاز إلى DHCPv6، وأحياناً MTU وDNS Servers.
 
-**المشكلة:** الأجهزة تقبل أي RA تصلها دون تحقق. فأي جهاز على Port مستخدم يستطيع إرسال RA مزيفة (**Rogue RA**)، سواء كان مهاجماً، أو حاسوباً فُعلت فيه مشاركة الاتصال، أو Router منزلياً وُصل خطأً. النتائج:
+**المشكلة:** الأجهزة تقبل أي RA تصلها دون تحقق. فأي جهاز على Port مخصص للمستخدمين يستطيع إرسال RA مزيفة (**Rogue RA**)، سواء كان مهاجماً، أو حاسوباً فُعلت فيه مشاركة الاتصال، أو Router منزلياً وُصل خطأً. النتائج:
 
-- **رجل في المنتصف:** RA بأولوية `High` تجعل الأجهزة تفضل المهاجم Gateway لها.
-- **انقطاع الخدمة:** RA تحمل عنوان الـ Router الحقيقي المنتحل ومدة صلاحية 0، فتحذف الأجهزة بوابتها الصحيحة؛ أو Prefix خاطئة فتبني الأجهزة عناوين لا تُوجه.
+- **رجل في المنتصف:** RA بأولوية `High` تجعل الأجهزة تفضل المهاجم كـ Gateway لها.
+- **انقطاع الخدمة:** RA تحمل عنوان الـ Router الحقيقي المنتحل ومدة صلاحية 0، فتحذف الأجهزة بوابتها الصحيحة؛ أو Prefix خاطئ فتبني الأجهزة عناوين لا تُوجه.
 - **Flooding بالإعلانات:** آلاف رسائل RA بـ Prefixes عشوائية ترهق الأجهزة.
 
-**الحل: RA Guard** ميزة على **Switch الوصول** (وصفها RFC 6105) تفحص رسائل RA الداخلة إلى كل Port وتقرر بحسب **دور الجهاز (Device role)** المضبوط للـ Port:
+**الحل: RA Guard** ميزة على **الـ Access Switch** (وصفها RFC 6105) تفحص رسائل RA الداخلة إلى كل Port وتقرر بحسب **دور الجهاز (Device role)** المضبوط للـ Port:
 
 | دور الـ Port | ما يحدث لرسائل RA الداخلة | أين يُستخدم |
 |---|---|---|
-| `host` (الافتراضي في الـ Policy) | تُسقط، ومعها رسائل ICMPv6 Redirect | كل Ports المستخدمين والطابعات والـ Access Points |
+| `host` (الافتراضي في الـ Policy) | تُسقط، ومعها رسائل ICMPv6 Redirect | كل الـ Ports الخاصة بالمستخدمين والطابعات والـ Access Points |
 | `router` | تُقبل، ويمكن على بعض المنصات التحقق من محتواها (الـ Prefixes المسموحة، وأقصى أولوية، والأعلام، وحد الـ Hops) | الـ Link إلى الـ Router الحقيقي، والـ Uplinks نحوه |
 
-الفكرة نفسها التي رأيتها في DHCP Snooping: الجهاز الطرفي لا يجوز أن يتصرف كـ Server أو كـ Router، فتُسقط رسائل «الـ Server» على منافذه. وفي IOS XE يُضبط RA Guard بـ Policy: `ipv6 nd raguard policy <name>` ثم `device-role host|router`، ثم تُربط بالـ Port بالأمر `ipv6 nd raguard attach-policy <name>`. وفي Switches Catalyst الحديثة أصبحت هذه الميزة جزءاً من مجموعة **أمان الحافة الأولى في IPv6 (IPv6 First Hop Security)** التي تضم أيضاً **DHCPv6 Guard** وND Inspection وSource Guard.
+الفكرة نفسها التي رأيتها في DHCP Snooping: الجهاز الطرفي لا يجوز أن يتصرف كـ Server أو كـ Router، فتُسقط رسائل «الـ Server» على منافذه. وفي IOS XE يُضبط RA Guard بـ Policy: `ipv6 nd raguard policy <name>` ثم `device-role host|router`، ثم تُربط بالـ Port بالأمر `ipv6 nd raguard attach-policy <name>`. وفي الـ Catalyst Switches الحديثة أصبحت هذه الميزة جزءاً من مجموعة **أمان الحافة الأولى في IPv6 (IPv6 First Hop Security)** التي تضم أيضاً **DHCPv6 Guard** وND Inspection وSource Guard.
 
 **حدود الميزة:**
 
-- تحمي من RA القادمة عبر Ports `host` فقط؛ إذا كان المهاجم على Port مضبوط `router` فلا تحمي.
+- تحمي من RA القادمة عبر Ports `host` فقط؛ إذا كان المهاجم على Port مضبوط بالدور `router` فلا تحمي.
 - محاولات قديمة للتهرب منها بإخفاء RA خلف Extension headers أو بتجزئتها عالجها RFC 7113، والمنصات الحديثة تتعامل معها، لكن مستوى الدعم يختلف بين المنصات.
 - لا تمنع DHCPv6 Server مزيفاً، فهذا عمل DHCPv6 Guard.
 
-**تمييز مهم:** الأمر `ipv6 nd ra suppress` يُكتب على **Interface الـ Router** ليمنعه هو من إرسال RA الدورية (والصيغة `ipv6 nd ra suppress all` تمنعه أيضاً من الرد على RS)، أما RA Guard فيُضبط على **Port الـ Switch** ليمنع الآخرين. الأول قد يسبب أن يفقد المستخدمون بوابتهم إذا كُتب خطأً على LAN Interface، والثاني لا يمس رسائل الـ Router الحقيقي ما دام منفذه `router`.
+**تمييز مهم:** الأمر `ipv6 nd ra suppress` يُكتب على **الـ Interface في الـ Router** ليمنعه هو من إرسال RA الدورية (والصيغة `ipv6 nd ra suppress all` تمنعه أيضاً من الرد على RS)، أما RA Guard فيُضبط على **الـ Port في الـ Switch** ليمنع الآخرين. الأول قد يسبب أن يفقد المستخدمون بوابتهم إذا كُتب خطأً على LAN Interface، والثاني لا يمس رسائل الـ Router الحقيقي ما دام منفذه `router`.
 
 ```mermaid
 flowchart LR
@@ -1244,7 +1244,7 @@ default via fe80::1 dev eth0 proto ra metric 1024 expires 1790sec pref medium
 default via fe80::a8bb:ccff:fedd:eeff dev eth0 proto ra metric 1024 expires 1795sec pref high
 ```
 
-الـ Gateway الثانية بأولوية `high` ليست R1، فهي RA مزيفة من جهاز داخل الـ VLAN. الإعداد على SW-ACC:
+الـ Gateway الثاني بأولوية `high` ليس R1، فهي RA مزيفة من جهاز داخل الـ VLAN. الإعداد على SW-ACC:
 
 ```text
 SW-ACC(config)# ipv6 nd raguard policy HOSTS
@@ -1273,43 +1273,43 @@ Gi1/0/2              PORT  HOSTS                RA guard       vlan all
 ...
 ```
 
-بعد انتهاء مدة صلاحية الإعلان المزيف (أو تجديد اتصال الأجهزة) يختفي المسار الثاني من الأجهزة، ويبقى `fe80::1` وحده. ثم يُتتبع Port الجهاز المخالف من عنوان MAC المشتق من العنوان المحلي `fe80::a8bb:ccff:fedd:eeff` (أي `aabb.ccdd.eeff` بعد قلب البت السابع في صيغة EUI-64) بالأمر `show mac address-table address aabb.ccdd.eeff`.
+بعد انتهاء مدة صلاحية الإعلان المزيف (أو تجديد اتصال الأجهزة) يختفي المسار الثاني من الأجهزة، ويبقى `fe80::1` وحده. ثم يُتتبع الـ Port الذي يتصل به الجهاز المخالف من عنوان MAC المشتق من العنوان المحلي `fe80::a8bb:ccff:fedd:eeff` (أي `aabb.ccdd.eeff` بعد قلب البت السابع في صيغة EUI-64) بالأمر `show mac address-table address aabb.ccdd.eeff`.
 
 #### الأخطاء الشائعة
 
-- **ربط Policy `host` بالـ Link المتجهة إلى الـ Router الحقيقي،** فتُسقط إعلاناته ويفقد الجميع IPv6 Gateway وعناوين SLAAC بعد انتهاء صلاحيتها.
+- **ربط Policy بالدور `host` بالـ Link المتجه إلى الـ Router الحقيقي،** فتُسقط إعلاناته ويفقد الجميع IPv6 Gateway وعناوين SLAAC بعد انتهاء صلاحيتها.
 - **الخلط بين RA Guard و`ipv6 nd ra suppress`** على الـ Router، وهما شيئان مختلفان في المكان والغرض.
-- **نسيان الـ Uplinks في تصميم متعدد الـ Switches:** إذا كان الـ Router خلف Switch توزيع، فالـ Uplink في Switch الوصول يجب أن تكون `router` أيضاً.
+- **نسيان الـ Uplinks في تصميم متعدد الـ Switches:** إذا كان الـ Router خلف Distribution Switch، فالـ Uplink في الـ Access Switch يجب أن يُضبط بالدور `router` أيضاً.
 - **الاكتفاء بـ RA Guard** وترك DHCPv6 دون حماية في شبكة تستخدم العلم M.
 - **افتراض أن المحاكي يدعم الميزة:** كثير من صور الـ Virtual Switches تدعمها جزئياً أو لا تدعمها.
 
 #### استكشاف الأعطال
 
 1. **الأجهزة لها IPv6 Gateways متعددة أو غريبة:** على الجهاز `ip -6 route` أو `route print -6` أو `netsh interface ipv6 show route`، وقارن عنوان الـ Gateway بعنوان الـ Router المحلي الحقيقي.
-2. **بعد التفعيل فقد الجميع IPv6:** `show ipv6 nd raguard policy <name>` لكل Policy؛ تأكد أن Port الـ Router مرتبط بـ Policy `router`. وعلى R1 تأكد أن `show ipv6 interface` لا يذكر أن الإعلانات مكبوتة.
+2. **بعد التفعيل فقد الجميع IPv6:** `show ipv6 nd raguard policy <name>` لكل Policy؛ تأكد أن الـ Port المتصل بالـ Router مرتبط بـ Policy بالدور `router`. وعلى R1 تأكد أن `show ipv6 interface` لا يذكر أن الإعلانات مكبوتة.
 3. **تتبع المصدر:** التقاط الـ Packets (ICMPv6 النوع 134) على Port مراقبة يبين عنوان MAC المرسل، ثم `show mac address-table` يحدد الـ Port.
 4. **عدادات الإسقاط:** بحسب المنصة توجد أوامر عرض لعدادات أمان الحافة الأولى، فراجع وثائق إصدارك.
 
 #### نقاط مهمة للامتحان
 
 - RA هي ICMPv6 النوع 134 وRS النوع 133، وRA تعطي الـ Default Gateway والـ Prefix لـ SLAAC والعلمين M وO.
-- RA Guard يعمل على Switch الطبقة الثانية ويُسقط رسائل RA الداخلة من الـ Ports ذات الدور `host` ويقبلها من `router`.
+- RA Guard يعمل على الـ Switch في الطبقة الثانية ويُسقط رسائل RA الداخلة من الـ Ports ذات الدور `host` ويقبلها من `router`.
 - الإعداد: `ipv6 nd raguard policy` ثم `device-role`، ثم `ipv6 nd raguard attach-policy` على الـ Port.
-- يحمي من الـ Gateway المزيفة وهجمات رجل في المنتصف وانقطاع الخدمة عبر RA، ولا يحمي من DHCPv6 المزيف (DHCPv6 Guard).
+- يحمي من الـ Gateway المزيف وهجمات رجل في المنتصف وانقطاع الخدمة عبر RA، ولا يحمي من DHCPv6 المزيف (DHCPv6 Guard).
 - `ipv6 nd ra suppress` على الـ Router يمنعه من الإعلان، وليس ميزة حماية على الـ Switch.
 
 #### أسئلة مراجعة
 
 1. ما المعادل في IPv4 للدور الذي يمنعه RA Guard عن الأجهزة الطرفية، ولماذا التشابه؟
-   <details><summary>الإجابة</summary>DHCP Snooping الذي يمنع رسائل DHCP Server على الـ Ports غير الموثوقة. في IPv4 تأتي الـ Gateway من DHCP، وفي IPv6 تأتي من RA، فكلتا الميزتين تمنع الجهاز الطرفي من انتحال دور مصدر الـ Gateway.</details>
-2. بعد ربط Policy `HOSTS` بكل Ports Switch الوصول بما فيها `Gi1/0/48` المتجهة إلى الـ Router، توقف IPv6 تدريجياً. لماذا تدريجياً، وما الحل؟
+   <details><summary>الإجابة</summary>DHCP Snooping الذي يمنع رسائل الـ DHCP Server على الـ Ports غير الموثوقة. في IPv4 يأتي الـ Gateway من DHCP، وفي IPv6 يأتي من RA، فكلتا الميزتين تمنع الجهاز الطرفي من انتحال دور مصدر الـ Gateway.</details>
+2. بعد ربط الـ Policy `HOSTS` بكل الـ Ports في الـ Access Switch بما فيها `Gi1/0/48` المتجه إلى الـ Router، توقف IPv6 تدريجياً. لماذا تدريجياً، وما الحل؟
    <details><summary>الإجابة</summary>لأن رسائل RA الحقيقية أصبحت تُسقط، والأجهزة تحتفظ بالـ Gateway والـ Prefix حتى تنتهي مدة صلاحيتهما فتفقدهما واحداً بعد الآخر. الحل ربط Policy بدور `router` بالـ Port `Gi1/0/48`.</details>
 3. مهاجم أرسل RA بعنوان الـ Router الحقيقي المحلي ومدة صلاحية 0. ما أثرها على الأجهزة دون RA Guard؟
    <details><summary>الإجابة</summary>تحذف الأجهزة الـ Router الحقيقي من قائمة بواباتها الافتراضية، فينقطع اتصالها بخارج الشبكة عبر IPv6 (هجوم حرمان من الخدمة).</details>
-4. لماذا لا تكفي RA Guard لحماية شبكة يضبط راوترها العلم M في الإعلانات؟
+4. لماذا لا تكفي RA Guard لحماية شبكة يضبط الـ Router فيها العلم M في الإعلانات؟
    <details><summary>الإجابة</summary>لأن العلم M يوجه الأجهزة إلى طلب عناوينها من DHCPv6، وDHCPv6 Server مزيف يمكنه أن يرد عليها. حماية ذلك تحتاج DHCPv6 Guard، فـ RA Guard لا يفحص رسائل DHCPv6.</details>
 5. ما الفرق في المكان والغرض بين `ipv6 nd ra suppress` و`ipv6 nd raguard attach-policy`؟
-   <details><summary>الإجابة</summary>الأول على Interface الـ Router ويمنع الـ Router نفسه من إرسال RA، والثاني على Port الـ Switch ويُسقط رسائل RA الواردة من الأجهزة الموصولة بهذا الـ Port حسب دوره.</details>
+   <details><summary>الإجابة</summary>الأول على الـ Interface في الـ Router ويمنع الـ Router نفسه من إرسال RA، والثاني على الـ Port في الـ Switch ويُسقط رسائل RA الواردة من الأجهزة الموصولة بهذا الـ Port حسب دوره.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -1324,7 +1324,7 @@ Gi1/0/2              PORT  HOSTS                RA guard       vlan all
 
 #### الشرح
 
-ضمن الهدف الأم **إعداد ميزات أمان الطبقة الثانية**، يتحكم **أمان الـ Ports (Port security)** في **عناوين MAC المصدر** المسموح لها بإرسال Frames عبر Port Switch. الـ Switch العادي يتعلم أي عنوان MAC يظهر على أي Port دون حد، وهذا يفتح ثلاث مشكلات: **Flooding جدول MAC (MAC flooding)** حيث يرسل جهاز آلاف الـ Frames بعناوين مصدر عشوائية حتى يمتلئ الجدول فيبدأ الـ Switch Flooding الحركة على كل الـ Ports فيراها المهاجم؛ ووصل **أجهزة غير مصرح بها** بـ Port في مكتب أو قاعة اجتماعات؛ ووصل **Switch صغير** يضاعف عدد الأجهزة خلف Port مخصص لجهاز واحد.
+ضمن الهدف الأم **إعداد ميزات أمان الطبقة الثانية**، يتحكم **أمان الـ Ports (Port security)** في **عناوين MAC المصدر** المسموح لها بإرسال Frames عبر Port في الـ Switch. الـ Switch العادي يتعلم أي عنوان MAC يظهر على أي Port دون حد، وهذا يفتح ثلاث مشكلات: **هجوم الـ Flooding على جدول MAC (MAC flooding)** حيث يرسل جهاز آلاف الـ Frames بعناوين مصدر عشوائية حتى يمتلئ الجدول فيبدأ الـ Switch بعمل Flooding للحركة على كل الـ Ports فيراها المهاجم؛ ووصل **أجهزة غير مصرح بها** بـ Port في مكتب أو قاعة اجتماعات؛ ووصل **Switch صغير** يضاعف عدد الأجهزة خلف Port مخصص لجهاز واحد.
 
 **ما يضبطه المسؤول:**
 
@@ -1336,7 +1336,7 @@ Gi1/0/2              PORT  HOSTS                RA guard       vlan all
 3. **الشيخوخة (Aging):** `switchport port-security aging time <minutes>` يحذف العناوين الآمنة الديناميكية بعد مدة، والنوع `absolute` (بعد المدة أياً كان النشاط) أو `inactivity` (بعد المدة دون حركة). مفيد في الـ Ports التي يتبدل عليها الأشخاص مثل قاعات الاجتماعات. القيمة الافتراضية 0، أي دون شيخوخة.
 4. **وضع الانتهاك (Violation mode):** ماذا يحدث عندما يصل Frame من عنوان جديد بعد بلوغ الحد، أو عندما يظهر عنوان آمن مسجل على Port آمن آخر (عليه Port Security) في VLAN نفسها:
 
-| الوضع | يُسقط Frames المخالف | رسالة سجل وSNMP | يزيد عداد الانتهاكات | حالة الـ Port |
+| الوضع | يُسقط الـ Frames المخالفة | رسالة سجل وSNMP | يزيد عداد الانتهاكات | حالة الـ Port |
 |---|---|---|---|---|
 | `protect` | نعم | لا | لا | يبقى يعمل |
 | `restrict` | نعم | نعم | نعم | يبقى يعمل |
@@ -1360,7 +1360,7 @@ flowchart TD
 
 #### مثال عملي
 
-مكتب فيه هاتف IP وخلفه حاسوب على الـ Port `Gi1/0/12`: VLAN 10 للبيانات وVLAN 20 للصوت. نريد عنواناً واحداً في كل VLAN، يُحفظ لاصقاً، مع تسجيل المخالفات دون إيقاف الهاتف. وعلى Ports قاعة الاجتماعات `Gi1/0/30 - 33` نريد حاسوباً واحداً في كل مرة مع شيخوخة بعد 30 دقيقة دون نشاط.
+مكتب فيه هاتف IP وخلفه حاسوب على الـ Port `Gi1/0/12`: VLAN 10 للبيانات وVLAN 20 للصوت. نريد عنواناً واحداً في كل VLAN، يُحفظ لاصقاً، مع تسجيل المخالفات دون إيقاف الهاتف. وعلى الـ Ports في قاعة الاجتماعات `Gi1/0/30 - 33` نريد حاسوباً واحداً في كل مرة مع شيخوخة بعد 30 دقيقة دون نشاط.
 
 ```text
 SW-ACC(config)# interface GigabitEthernet1/0/12
@@ -1384,7 +1384,7 @@ SW-ACC(config-if-range)# exit
 SW-ACC(config)# errdisable recovery cause psecure-violation
 ```
 
-Ports القاعة تبقى على الوضع الافتراضي `shutdown`. بعد تشغيل الهاتف والحاسوب يظهر التعلم اللاصق في الإعدادات الجارية (مخرجات تمثيلية):
+الـ Ports في القاعة تبقى على الوضع الافتراضي `shutdown`. بعد تشغيل الهاتف والحاسوب يظهر التعلم اللاصق في الإعدادات الجارية (مخرجات تمثيلية):
 
 ```text
 SW-ACC# show running-config interface GigabitEthernet1/0/12 | include sticky
@@ -1405,7 +1405,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 
 - **نسيان الأمر `switchport port-security` نفسه** بعد كتابة الحد والوضع، فلا تعمل الميزة.
 - **ترك الـ Port ديناميكياً** فيُرفض أمر التفعيل.
-- **حد أقصى 1 على Port هاتف وحاسوب،** فيُعد الجهاز الثاني انتهاكاً.
+- **حد أقصى 1 على Port يتصل به هاتف وحاسوب،** فيُعد الجهاز الثاني انتهاكاً.
 - **الاعتماد على العناوين اللاصقة دون حفظ الإعدادات،** فتضيع بعد إعادة التشغيل ويتعلم الـ Port أي جهاز يُوصل أولاً.
 - **نقل جهاز بعنوان آمن إلى Port آمن آخر في VLAN نفسها** بينما عنوانه ما زال مسجلاً على الـ Port القديم، فيُعد انتهاكاً على الـ Port الجديد.
 - **استخدام `protect` في بيئة تحتاج تدقيقاً،** فلا يبقى أي أثر للمخالفات.
@@ -1428,8 +1428,8 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 
 #### أسئلة مراجعة
 
-1. أي وضع انتهاك تختار لـ Port هاتف وحاسوب يجب ألا يتوقف أبداً، مع ضرورة معرفة المخالفات؟ ولماذا لا تختار `protect`؟
-   <details><summary>الإجابة</summary>`restrict`، لأنه يسقط Frames المخالف ويسجل الحدث ويزيد العداد مع بقاء الـ Port يعمل. `protect` يسقط بصمت فلا يترك أثراً للمخالفات.</details>
+1. أي وضع انتهاك تختار لـ Port يتصل به هاتف وحاسوب يجب ألا يتوقف أبداً، مع ضرورة معرفة المخالفات؟ ولماذا لا تختار `protect`؟
+   <details><summary>الإجابة</summary>`restrict`، لأنه يسقط الـ Frames المخالفة ويسجل الحدث ويزيد العداد مع بقاء الـ Port يعمل. `protect` يسقط بصمت فلا يترك أثراً للمخالفات.</details>
 2. كتب مسؤول `switchport port-security maximum 2` و`switchport port-security violation restrict` على Port، ثم وصل ثلاثة أجهزة فعملت كلها. لماذا؟
    <details><summary>الإجابة</summary>لأنه لم يكتب الأمر `switchport port-security` الذي يفعل الميزة، فالأوامر الأخرى مخزنة بلا أثر. وقد يكون الـ Port أيضاً في وضع ديناميكي يمنع التفعيل.</details>
 3. Switch أُعيد تشغيله بعد انقطاع الكهرباء، وصار الـ Port اللاصق يقبل جهازاً غير الجهاز الأصلي. ما الخطأ؟
@@ -1437,7 +1437,7 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 4. Port في قاعة اجتماعات يتوقف كلما وصل موظف جديد حاسوبه بعد آخر. كيف تعالج ذلك مع إبقاء حد جهاز واحد؟
    <details><summary>الإجابة</summary>استخدام عناوين ديناميكية (لا لاصقة) مع `switchport port-security aging time` ونوع `inactivity`، فيُحذف عنوان الجهاز السابق بعد مدة دون نشاط ويتعلم الـ Port الجهاز الجديد، ويمكن إضافة `errdisable recovery` للاستعادة التلقائية.</details>
 5. ما الهجوم الذي يمنعه الحد الأقصى لعناوين MAC، وما أثره لو نجح؟
-   <details><summary>الإجابة</summary>Flooding جدول MAC (MAC flooding). لو نجح لامتلأ الجدول فيبدأ الـ Switch Flooding الـ Frames ذات الوجهة غير المعروفة على كل الـ Ports في الـ VLAN، فيرى المهاجم حركة الآخرين.</details>
+   <details><summary>الإجابة</summary>هجوم الـ Flooding على جدول MAC (MAC flooding). لو نجح لامتلأ الجدول فيبدأ الـ Switch بعمل Flooding للـ Frames ذات الوجهة غير المعروفة على كل الـ Ports في الـ VLAN، فيرى المهاجم حركة الآخرين.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -1446,6 +1446,6 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 03-03: الـ Ports المتوقفة ومعالجة الانتهاكات وتنقل عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
 - [Lab 14-03: الاستجابة لحادثة في الطبقة الثانية](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- [بنك أسئلة الموضوع 4.7.e في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.e.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.e في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.e.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي على هذا الموضوع من الإصدار 1.1: تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml).
 - أقسام مرتبطة: [5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[4.7.c التحكم بالعواصف في هذا الفصل](#topic-4.7.c).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) و[وحدة CCNA 03: الإيثرنت والـ Switches](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.
