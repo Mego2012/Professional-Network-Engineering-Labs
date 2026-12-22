@@ -1,0 +1,605 @@
+certification: encor-350-401-v1.2
+topic: '4.6'
+questions:
+- id: encor-350-401-v1.2-4.6-q0001
+  difficulty: easy
+  type: single
+  question: "Which transport and default port does NETCONF use on Cisco IOS XE?"
+  choices:
+  - id: A
+    text: HTTPS on TCP 443
+    explanation: Incorrect. That is RESTCONF.
+  - id: B
+    text: SSH on TCP 830
+    explanation: Correct. NETCONF over SSH uses TCP port 830 (RFC 6242).
+  - id: C
+    text: SNMP on UDP 161
+    explanation: Incorrect. That is SNMP polling.
+  - id: D
+    text: Telnet on TCP 23
+    explanation: Incorrect. NETCONF does not run over Telnet.
+  answer:
+  - B
+  explanation: Enable NETCONF with the global command netconf-yang and verify with show netconf-yang status.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0002
+  difficulty: easy
+  type: single
+  question: "Which data modeling language describes the configuration and operational data used by NETCONF and RESTCONF?"
+  choices:
+  - id: A
+    text: JSON
+    explanation: Incorrect. JSON is an encoding, not a modeling language.
+  - id: B
+    text: XML
+    explanation: Incorrect. XML is an encoding used by NETCONF.
+  - id: C
+    text: YANG
+    explanation: Correct. YANG (RFC 7950) models define the structure of the data.
+  - id: D
+    text: SMIv2
+    explanation: Incorrect. SMIv2 defines SNMP MIBs.
+  answer:
+  - C
+  explanation: 'Common model families: IETF, OpenConfig and Cisco native (Cisco-IOS-XE-native) models.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0003
+  difficulty: easy
+  type: single
+  question: "Which global commands enable RESTCONF on an IOS XE device?"
+  choices:
+  - id: A
+    text: restconf and ip http secure-server
+    explanation: Correct. RESTCONF runs over the HTTPS server.
+  - id: B
+    text: netconf-yang and ip ssh version 2
+    explanation: Incorrect. These enable NETCONF over SSH.
+  - id: C
+    text: restconf and ip http server only, without HTTPS
+    explanation: Incorrect. RESTCONF requires HTTPS, not plain HTTP.
+  - id: D
+    text: snmp-server enable traps restconf
+    explanation: Incorrect. This is not how RESTCONF is enabled.
+  answer:
+  - A
+  explanation: Also configure local or AAA authentication for HTTP, for example ip http authentication local.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0004
+  difficulty: easy
+  type: single
+  question: "Which NETCONF operation retrieves only configuration data from a datastore?"
+  choices:
+  - id: A
+    text: <get>
+    explanation: Incorrect. <get> retrieves configuration and operational state.
+  - id: B
+    text: <edit-config>
+    explanation: Incorrect. <edit-config> changes configuration.
+  - id: C
+    text: <lock>
+    explanation: Incorrect. <lock> prevents other sessions from changing a datastore.
+  - id: D
+    text: <get-config>
+    explanation: Correct. It returns configuration from the specified datastore, such as running.
+  answer:
+  - D
+  explanation: 'Other operations: <copy-config>, <delete-config>, <unlock>, <close-session>, <kill-session>, and <commit> for the candidate datastore.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0005
+  difficulty: easy
+  type: single
+  question: "Which RESTCONF HTTP method retrieves data?"
+  choices:
+  - id: A
+    text: GET
+    explanation: Correct. GET reads configuration or operational data.
+  - id: B
+    text: POST
+    explanation: Incorrect. POST creates a new resource.
+  - id: C
+    text: PATCH
+    explanation: Incorrect. PATCH merges changes into a resource.
+  - id: D
+    text: DELETE
+    explanation: Incorrect. DELETE removes a resource.
+  answer:
+  - A
+  explanation: 'RESTCONF maps CRUD to HTTP: GET read, POST create, PUT create or replace, PATCH merge, DELETE remove.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0006
+  difficulty: medium
+  type: single
+  question: "What happens first when a NETCONF client connects to a server?"
+  choices:
+  - id: A
+    text: The client sends an <edit-config> to lock the running datastore
+    explanation: Incorrect. Locking uses <lock>, and it is optional.
+  - id: B
+    text: Both sides exchange <hello> messages that list their capabilities
+    explanation: Correct. Capabilities include supported YANG modules and NETCONF versions.
+  - id: C
+    text: The server sends an SNMP trap announcing the new session
+    explanation: Incorrect. SNMP is not part of NETCONF.
+  - id: D
+    text: The client downloads all YANG models over HTTP
+    explanation: Incorrect. Models can be retrieved later with <get-schema>.
+  answer:
+  - B
+  explanation: The hello exchange also decides between base:1.0 end-of-message framing and base:1.1 chunked framing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0007
+  difficulty: medium
+  type: single
+  question: "Which RESTCONF URI retrieves interface GigabitEthernet1 from the IETF interfaces model?"
+  choices:
+  - id: A
+    text: https://10.0.0.1/netconf/data/ietf-interfaces/interface/GigabitEthernet1
+    explanation: Incorrect. The RESTCONF root is /restconf, and module names use a colon prefix.
+  - id: B
+    text: https://10.0.0.1/restconf/operations/ietf-interfaces:interface?name=GigabitEthernet1
+    explanation: Incorrect. operations is for RPCs, and keys are not query parameters.
+  - id: C
+    text: https://10.0.0.1/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+    explanation: Correct. data is the root for datastore resources and = identifies the list key.
+  - id: D
+    text: http://10.0.0.1:830/restconf/ietf-interfaces:interfaces/GigabitEthernet1
+    explanation: Incorrect. Port 830 is NETCONF, and data is missing from the path.
+  answer:
+  - C
+  explanation: Interface names containing slashes must be URL-encoded, for example GigabitEthernet1%2F0%2F1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0008
+  difficulty: medium
+  type: single
+  question: "Which HTTP Accept header asks a RESTCONF server for JSON-encoded YANG data?"
+  choices:
+  - id: A
+    text: application/vnd.yang.data+json
+    explanation: Incorrect. This is a pre-standard media type, not the one defined in RFC 8040.
+  - id: B
+    text: text/yang
+    explanation: Incorrect. This is not a valid RESTCONF media type.
+  - id: C
+    text: application/netconf+xml
+    explanation: Incorrect. This is not the RESTCONF media type.
+  - id: D
+    text: application/yang-data+json
+    explanation: Correct. RFC 8040 defines application/yang-data+json and application/yang-data+xml.
+  answer:
+  - D
+  explanation: Send the same media type in Content-Type when the request has a body (POST, PUT, PATCH).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0009
+  difficulty: medium
+  type: single
+  question: "Which RESTCONF method merges new values into an existing resource without replacing the rest of it?"
+  choices:
+  - id: A
+    text: PATCH
+    explanation: Correct. PATCH performs a merge of the supplied data.
+  - id: B
+    text: PUT
+    explanation: Incorrect. PUT replaces the target resource with the supplied content.
+  - id: C
+    text: POST
+    explanation: Incorrect. POST creates a child resource and fails if it already exists.
+  - id: D
+    text: MERGE
+    explanation: Incorrect. MERGE is not an HTTP method used by RESTCONF.
+  answer:
+  - A
+  explanation: 'Typical success codes: 200 OK (GET), 201 Created (POST/PUT create), 204 No Content (PATCH/PUT/DELETE).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0010
+  difficulty: medium
+  type: multiple
+  question: "Which two NETCONF datastores are defined in the base protocol and commonly available on IOS XE? (Choose two.)"
+  choices:
+  - id: A
+    text: candidate
+    explanation: Correct. When the candidate capability is enabled, changes are staged and applied with <commit>.
+  - id: B
+    text: archive
+    explanation: Incorrect. This is not a NETCONF datastore.
+  - id: C
+    text: nvram-backup
+    explanation: Incorrect. This is not a NETCONF datastore.
+  - id: D
+    text: running
+    explanation: Correct. The running datastore is always present.
+  - id: E
+    text: flash
+    explanation: Incorrect. flash is a file system, not a datastore.
+  answer:
+  - A
+  - D
+  explanation: The startup datastore is another optional capability; on IOS XE, saving is often done with an RPC that writes memory.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0011
+  difficulty: medium
+  type: single
+  question: "Which IOS XE command shows active NETCONF sessions?"
+  choices:
+  - id: A
+    text: show restconf sessions
+    explanation: Incorrect. This is not a valid command.
+  - id: B
+    text: show ip ssh netconf
+    explanation: Incorrect. This is not a valid command.
+  - id: C
+    text: show netconf-yang sessions
+    explanation: Correct. It lists session IDs, transport, user and source host.
+  - id: D
+    text: show yang datastore running
+    explanation: Incorrect. This is not a valid command.
+  answer:
+  - C
+  explanation: show netconf-yang status confirms that netconf-yang and its SSH port 830 listener are enabled.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0012
+  difficulty: medium
+  type: single
+  question: "What does the NETCONF <lock> operation do?"
+  choices:
+  - id: A
+    text: It encrypts the NETCONF session with a stronger cipher
+    explanation: Incorrect. Encryption comes from SSH.
+  - id: B
+    text: It saves the running configuration to the startup configuration
+    explanation: Incorrect. That is a different action.
+  - id: C
+    text: It disables the CLI on the device
+    explanation: Incorrect. Other management access remains, though CLI changes may be blocked by the lock.
+  - id: D
+    text: It prevents other sessions from modifying the target datastore until it is unlocked
+    explanation: Correct. It protects multi-step changes from conflicting edits.
+  answer:
+  - D
+  explanation: Release locks with <unlock> or by closing the session.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0013
+  difficulty: medium
+  type: single
+  question: "In a YANG model, which statement defines a single value such as an interface description?"
+  choices:
+  - id: A
+    text: container
+    explanation: Incorrect. A container groups related nodes.
+  - id: B
+    text: leaf
+    explanation: Correct. A leaf contains one value of a specific type.
+  - id: C
+    text: list
+    explanation: Incorrect. A list holds multiple entries identified by keys.
+  - id: D
+    text: grouping
+    explanation: Incorrect. A grouping defines reusable sets of nodes.
+  answer:
+  - B
+  explanation: leaf-list holds multiple values of the same type, without keys.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the request and response. What does the result mean?
+    ```
+    PATCH https://10.0.0.1/restconf/data/ietf-interfaces:interfaces/interface=Loopback100
+    Content-Type: application/yang-data+json
+    {"ietf-interfaces:interface": {"name": "Loopback100", "description": "MGMT"}}
+
+    HTTP/1.1 204 No Content
+    ```
+  choices:
+  - id: A
+    text: The request failed because no body was returned
+    explanation: Incorrect. 204 indicates success without a response body.
+  - id: B
+    text: Loopback100 was deleted and recreated with only a description
+    explanation: Incorrect. That would be closer to PUT, and PATCH merges.
+  - id: C
+    text: The description was merged into Loopback100 successfully
+    explanation: Correct. PATCH succeeded and the server returned no content.
+  - id: D
+    text: The server needs authentication before applying the change
+    explanation: Incorrect. That would be 401 Unauthorized.
+  answer:
+  - C
+  explanation: Verify with GET on the same URI or show running-config interface Loopback100.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. A NETCONF client cannot connect to R1. What should be checked?
+    ```
+    R1# show netconf-yang status
+    netconf-yang: disabled
+    netconf-yang candidate-datastore: disabled
+    netconf-yang side-effect-sync: enabled
+    netconf-yang ssh port: 830
+    ```
+  choices:
+  - id: A
+    text: The RESTCONF HTTPS server must be enabled first
+    explanation: Incorrect. NETCONF does not depend on the HTTPS server.
+  - id: B
+    text: NETCONF is disabled; configure netconf-yang in global configuration
+    explanation: Correct. The service itself is not running.
+  - id: C
+    text: The SSH port must be changed to 22
+    explanation: Incorrect. 830 is the standard NETCONF port.
+  - id: D
+    text: The candidate datastore must be enabled for any session
+    explanation: Incorrect. Sessions work with the running datastore.
+  answer:
+  - B
+  explanation: Also ensure aaa new-model with a local or AAA user that has privilege 15, and that ACLs permit TCP 830.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0016
+  difficulty: hard
+  type: single
+  question: "A RESTCONF POST to create an interface returns 409 Conflict. What is the most likely reason?"
+  choices:
+  - id: A
+    text: The credentials are wrong
+    explanation: Incorrect. Wrong credentials return 401.
+  - id: B
+    text: The URI path does not exist in any YANG model
+    explanation: Incorrect. That typically returns 404 or 400.
+  - id: C
+    text: The server successfully created the interface
+    explanation: Incorrect. Success would be 201 Created.
+  - id: D
+    text: The resource already exists, so POST cannot create it
+    explanation: Correct. Use PATCH to modify or PUT to replace an existing resource.
+  answer:
+  - D
+  explanation: Status codes are the first troubleshooting clue for RESTCONF automation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0017
+  difficulty: hard
+  type: multiple
+  question: "Which two statements compare NETCONF and RESTCONF correctly? (Choose two.)"
+  choices:
+  - id: A
+    text: NETCONF supports a candidate datastore with commit, while RESTCONF works on the unified datastore directly
+    explanation: Correct. RESTCONF does not expose the candidate and commit model.
+  - id: B
+    text: RESTCONF does not use YANG models
+    explanation: Incorrect. RESTCONF is YANG-driven, like NETCONF.
+  - id: C
+    text: RESTCONF uses HTTP methods over HTTPS, while NETCONF uses RPC operations over SSH
+    explanation: Correct. They are different transports and interaction styles.
+  - id: D
+    text: NETCONF uses UDP for faster delivery
+    explanation: Incorrect. NETCONF runs over SSH/TCP.
+  - id: E
+    text: NETCONF supports only JSON encoding
+    explanation: Incorrect. NETCONF uses XML.
+  answer:
+  - A
+  - C
+  explanation: RESTCONF supports both XML and JSON encoding; NETCONF uses XML.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0018
+  difficulty: hard
+  type: single
+  question: "Which AAA configuration is typically required on IOS XE for NETCONF users to log in with full access?"
+  choices:
+  - id: A
+    text: aaa new-model, aaa authentication login default local, aaa authorization exec default local, and a privilege 15 user
+    explanation: Correct. NETCONF sessions need authenticated, authorized users with privilege 15.
+  - id: B
+    text: Only enable secret, without any username or AAA
+    explanation: Incorrect. NETCONF authenticates users over SSH.
+  - id: C
+    text: snmp-server community with RW access
+    explanation: Incorrect. SNMP communities are not NETCONF credentials.
+  - id: D
+    text: line console 0 with login local and no other AAA settings
+    explanation: Incorrect. Console settings do not affect NETCONF over SSH.
+  answer:
+  - A
+  explanation: 'Example user: username netadmin privilege 15 secret CHANGE_ME_LAB_ONLY.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0019
+  difficulty: medium
+  type: single
+  question: "Which RESTCONF resource lets a client discover the RESTCONF root path on the server?"
+  choices:
+  - id: A
+    text: /restconf/discovery-root
+    explanation: Incorrect. This is not defined by RFC 8040.
+  - id: B
+    text: /api/v1/root
+    explanation: Incorrect. This is not a RESTCONF resource.
+  - id: C
+    text: /.well-known/host-meta
+    explanation: Correct. RFC 8040 uses host-meta to point to the RESTCONF root, normally /restconf.
+  - id: D
+    text: /netconf/hello
+    explanation: Incorrect. Hello exchange is a NETCONF concept.
+  answer:
+  - C
+  explanation: /restconf/data holds datastore resources, and /restconf/operations holds RPC operations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0020
+  difficulty: medium
+  type: single
+  question: "Which YANG model family is vendor-neutral and maintained by an operator-led working group?"
+  choices:
+  - id: A
+    text: OpenConfig
+    explanation: Correct. OpenConfig models aim for consistent configuration across vendors.
+  - id: B
+    text: Cisco-IOS-XE-native
+    explanation: Incorrect. Native models are Cisco specific and closely follow the CLI.
+  - id: C
+    text: Cisco-IOS-XE-oper only
+    explanation: Incorrect. These are Cisco operational models.
+  - id: D
+    text: SNMP MIB-II
+    explanation: Incorrect. MIB-II is defined in SMI for SNMP, not YANG.
+  answer:
+  - A
+  explanation: IETF models are also standard, while native models cover features not yet in standard models.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0021
+  difficulty: medium
+  type: single
+  question: "Which NETCONF operation is used to apply staged changes from the candidate datastore to running?"
+  choices:
+  - id: A
+    text: <copy-config> to startup
+    explanation: Incorrect. This copies a datastore, not specifically candidate to running.
+  - id: B
+    text: <commit>
+    explanation: Correct. <commit> makes the candidate configuration the running configuration.
+  - id: C
+    text: <close-session>
+    explanation: Incorrect. This ends the session; uncommitted changes are not applied.
+  - id: D
+    text: <get>
+    explanation: Incorrect. This reads data.
+  answer:
+  - B
+  explanation: <discard-changes> reverts the candidate to the running configuration. Confirmed commits can roll back automatically.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0022
+  difficulty: hard
+  type: config-task
+  question: "Enable NETCONF and RESTCONF on R1 for user netadmin (privilege 15, local database), then verify both services and give a sample RESTCONF request that reads the IETF interface list in JSON."
+  model_answer: |-
+    R1(config)# username netadmin privilege 15 secret CHANGE_ME_LAB_ONLY
+    R1(config)# aaa new-model
+    R1(config)# aaa authentication login default local
+    R1(config)# aaa authorization exec default local
+    R1(config)# netconf-yang
+    R1(config)# ip http secure-server
+    R1(config)# ip http authentication local
+    R1(config)# restconf
+    R1(config)# end
+    R1# show netconf-yang status
+    R1# show platform software yang-management process
+    (Expect netconf-yang: enabled, port 830, and the confd, nesd, syncfd, pubd and nginx processes running.)
+
+    Sample request:
+    GET https://10.0.0.1/restconf/data/ietf-interfaces:interfaces
+    Accept: application/yang-data+json
+    (HTTP basic authentication as netadmin; expect 200 OK with the interface list.)
+  explanation: NETCONF needs netconf-yang and AAA with a privilege 15 user; RESTCONF needs restconf plus the HTTPS server with local authentication.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original
+- id: encor-350-401-v1.2-4.6-q0023
+  difficulty: medium
+  type: single
+  question: "Which NETCONF operation changes part of the running configuration, for example adding a description to an interface?"
+  choices:
+  - id: A
+    text: <get-config>
+    explanation: Incorrect. It only reads configuration.
+  - id: B
+    text: <kill-session>
+    explanation: Incorrect. It forcibly ends another session.
+  - id: C
+    text: <hello>
+    explanation: Incorrect. It exchanges capabilities when the session starts.
+  - id: D
+    text: <edit-config>
+    explanation: Correct. It applies a change, with operation attributes such as merge, replace, create or delete.
+  answer:
+  - D
+  explanation: The default operation of <edit-config> is merge.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc6241
+  - https://www.rfc-editor.org/rfc/rfc8040
+  source: original

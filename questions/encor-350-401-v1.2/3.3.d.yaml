@@ -1,0 +1,587 @@
+certification: encor-350-401-v1.2
+topic: 3.3.d
+questions:
+- id: encor-350-401-v1.2-3.3.d-q0001
+  difficulty: easy
+  type: single
+  question: "What does a multicast router check during the RPF (reverse path forwarding) check?"
+  choices:
+  - id: A
+    text: Whether the destination group has at least one receiver on the incoming interface
+    explanation: Incorrect. Receivers are tracked in the outgoing interface list, not by RPF.
+  - id: B
+    text: Whether the source address is in the RFC 1918 private ranges used inside the network
+    explanation: Incorrect. RPF is not an address-range filter.
+  - id: C
+    text: Whether the TTL of the packet is higher than the interface multicast threshold value
+    explanation: Incorrect. TTL thresholds are a separate, optional check.
+  - id: D
+    text: Whether it arrived on the interface that the unicast route to the source uses
+    explanation: Correct. Packets that fail RPF are dropped to prevent loops.
+  answer:
+  - D
+  explanation: For a shared tree, RPF is checked toward the RP; for a source tree, toward the source. Use show ip rpf <address> to verify.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0002
+  difficulty: easy
+  type: single
+  question: "Which IP range is reserved by default for Source-Specific Multicast (SSM)?"
+  choices:
+  - id: A
+    text: 232.0.0.0/8
+    explanation: Correct. 232/8 is the SSM range; ip pim ssm default enables it.
+  - id: B
+    text: 224.0.0.0/24
+    explanation: Incorrect. This is the link-local control block, for example 224.0.0.5 for OSPF.
+  - id: C
+    text: 239.0.0.0/8
+    explanation: Incorrect. This is the administratively scoped range.
+  - id: D
+    text: 233.0.0.0/8
+    explanation: Incorrect. This is GLOP addressing.
+  answer:
+  - A
+  explanation: In SSM, receivers subscribe to (S,G) channels, so no RP or shared tree is required.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0003
+  difficulty: easy
+  type: single
+  question: "Which IGMP version allows a receiver to request traffic only from specific sources for a group?"
+  choices:
+  - id: A
+    text: IGMPv1
+    explanation: Incorrect. IGMPv1 has no leave messages and no source filtering.
+  - id: B
+    text: IGMPv3
+    explanation: Correct. IGMPv3 adds INCLUDE and EXCLUDE source lists, which SSM relies on.
+  - id: C
+    text: IGMPv2
+    explanation: Incorrect. IGMPv2 added leave messages but joins whole groups (*,G).
+  - id: D
+    text: MLDv1
+    explanation: Incorrect. MLDv1 is the IPv6 equivalent of IGMPv2.
+  answer:
+  - B
+  explanation: IGMPv3 membership reports are sent to 224.0.0.22. MLDv2 is the IPv6 equivalent of IGMPv3.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0004
+  difficulty: easy
+  type: single
+  question: "In PIM sparse mode, what is the role of the rendezvous point (RP)?"
+  choices:
+  - id: A
+    text: It floods multicast traffic to every router and then waits for prune messages
+    explanation: Incorrect. That describes PIM dense mode.
+  - id: B
+    text: It translates multicast traffic into unicast for each receiver
+    explanation: Incorrect. The RP forwards multicast; it does not convert it.
+  - id: C
+    text: It is the root of the shared tree where sources and receivers first meet
+    explanation: Correct. Receivers join toward the RP, and sources register with it.
+  - id: D
+    text: It assigns multicast group addresses to sources dynamically
+    explanation: Incorrect. Group addresses are chosen by applications, not by the RP.
+  answer:
+  - C
+  explanation: The RP can be configured statically (ip pim rp-address) or learned dynamically through Auto-RP or BSR.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0005
+  difficulty: easy
+  type: single
+  question: "Which multicast address do PIMv2 routers use to send hello messages?"
+  choices:
+  - id: A
+    text: 224.0.0.13
+    explanation: Correct. 224.0.0.13 is All PIM Routers; PIM hellos are sent every 30 seconds by default.
+  - id: B
+    text: 224.0.0.5
+    explanation: Incorrect. That is OSPF AllSPFRouters.
+  - id: C
+    text: 224.0.0.1
+    explanation: Incorrect. That is the all-hosts address used by IGMP general queries.
+  - id: D
+    text: 224.0.0.22
+    explanation: Incorrect. That is the IGMPv3 report address.
+  answer:
+  - A
+  explanation: PIM uses IP protocol 103. Neighbors are seen with show ip pim neighbor.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0006
+  difficulty: medium
+  type: single
+  question: "Which Ethernet MAC address does a host use for multicast group 239.1.1.10?"
+  choices:
+  - id: A
+    text: 01:00:5e:81:01:0a
+    explanation: Incorrect. The second octet of the group is 1, so the fourth MAC octet is 01, not 81.
+  - id: B
+    text: 01:00:5e:ef:01:0a
+    explanation: Incorrect. The first octet 239 (0xef) is not copied into the MAC.
+  - id: C
+    text: ff:ff:ff:01:01:0a
+    explanation: Incorrect. ff:ff:ff is part of the broadcast address, not the multicast prefix.
+  - id: D
+    text: 01:00:5e:01:01:0a
+    explanation: Correct. 01:00:5e followed by the low 23 bits of the group address (1.1.10).
+  answer:
+  - D
+  explanation: Because 5 bits are lost, 32 IP groups map to each MAC. 225.129.1.10 and 239.129.1.10 also map to 01:00:5e:01:01:0a.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0007
+  difficulty: medium
+  type: single
+  question: "What is the main difference between a shared tree (*,G) and a source tree (S,G) in PIM-SM?"
+  choices:
+  - id: A
+    text: The shared tree is used only for IPv6, while the source tree is used for IPv4 multicast
+    explanation: Incorrect. Both trees exist for IPv4 and IPv6.
+  - id: B
+    text: The shared tree carries control traffic only, while the source tree carries the data packets
+    explanation: Incorrect. Both trees carry multicast data.
+  - id: C
+    text: The shared tree is rooted at the RP; the source tree is rooted at the source
+    explanation: Correct. The shortest-path tree follows the best unicast path to the source.
+  - id: D
+    text: The shared tree requires IGMPv3, while the source tree needs only IGMPv2 receivers
+    explanation: Incorrect. SSM requires IGMPv3; ordinary PIM-SM switchover works with IGMPv2.
+  answer:
+  - C
+  explanation: By default, Cisco last-hop routers switch from the shared tree to the SPT after the first packet (spt-threshold 0).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0008
+  difficulty: medium
+  type: single
+  question: "How does the first-hop router (source DR) notify the RP about a new multicast source in PIM-SM?"
+  choices:
+  - id: A
+    text: It sends IGMP membership reports to 224.0.0.22
+    explanation: Incorrect. IGMP is used by receivers, not routers that serve sources.
+  - id: B
+    text: It sends PIM Register messages carrying the data in unicast
+    explanation: Correct. The RP later sends Register-Stop once it receives the traffic natively.
+  - id: C
+    text: It floods the traffic out of all interfaces until it is pruned
+    explanation: Incorrect. That is dense mode behaviour.
+  - id: D
+    text: It sends MSDP Source-Active messages to the RP over TCP 639
+    explanation: Incorrect. MSDP is used between RPs, typically in different domains.
+  answer:
+  - B
+  explanation: Register encapsulation is why traffic can initially reach receivers through the RP even before the RP has joined the source tree.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0009
+  difficulty: medium
+  type: single
+  question: "Which PIM mode builds only shared trees, forwards traffic both up and down the tree, and keeps no (S,G) state?"
+  choices:
+  - id: A
+    text: PIM dense mode
+    explanation: Incorrect. Dense mode uses flood and prune with (S,G) state.
+  - id: B
+    text: Bidirectional PIM
+    explanation: Correct. Bidir-PIM uses a designated forwarder (DF) per link and scales well for many-to-many applications.
+  - id: C
+    text: PIM source-specific multicast
+    explanation: Incorrect. SSM uses only (S,G) source trees.
+  - id: D
+    text: PIM sparse-dense mode
+    explanation: Incorrect. This lets groups use sparse or dense mode depending on RP availability.
+  answer:
+  - B
+  explanation: Bidir-PIM requires ip pim bidir-enable on some platforms and an RP defined with the bidir keyword.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0010
+  difficulty: medium
+  type: single
+  question: "Which protocol shares information about active multicast sources between RPs in different PIM-SM domains?"
+  choices:
+  - id: A
+    text: MP-BGP
+    explanation: Incorrect. MP-BGP can carry multicast routes for RPF, but it does not announce active sources.
+  - id: B
+    text: IGMP
+    explanation: Incorrect. IGMP runs between hosts and their first router.
+  - id: C
+    text: MSDP
+    explanation: Correct. MSDP peers exchange Source-Active messages over TCP port 639.
+  - id: D
+    text: Auto-RP
+    explanation: Incorrect. Auto-RP distributes RP-to-group mappings inside a domain.
+  answer:
+  - C
+  explanation: MSDP is also used inside a domain for Anycast RP, where several RPs share the same address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0011
+  difficulty: medium
+  type: multiple
+  question: "Which two statements about IGMPv2 are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: IGMPv2 queriers are elected by the highest IP address
+    explanation: Incorrect. The lowest IP address becomes the querier.
+  - id: B
+    text: The router sends a group-specific query after receiving a leave
+    explanation: Correct. It checks whether other receivers remain on the segment.
+  - id: C
+    text: IGMPv2 runs between routers to build distribution trees
+    explanation: Incorrect. PIM builds trees; IGMP runs between hosts and routers.
+  - id: D
+    text: Hosts can specify the list of sources they want to receive
+    explanation: Incorrect. Source filtering was added in IGMPv3.
+  - id: E
+    text: Hosts send a Leave Group message to 224.0.0.2 when they leave a group
+    explanation: Correct. Leave messages reduce leave latency compared with IGMPv1.
+  answer:
+  - B
+  - E
+  explanation: General queries go to 224.0.0.1. IGMPv2 reports are sent to the group address itself.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0012
+  difficulty: medium
+  type: single
+  question: "Which global and interface commands are required to enable PIM sparse mode routing on an IOS XE router?"
+  choices:
+  - id: A
+    text: ip routing globally and ip igmp join-group on each interface
+    explanation: Incorrect. join-group makes the router itself a receiver; it does not enable multicast routing.
+  - id: B
+    text: ip pim rp-address globally and ip igmp snooping on each interface
+    explanation: Incorrect. The RP is needed, but multicast routing must still be enabled.
+  - id: C
+    text: router pim globally and network 0.0.0.0 under the process
+    explanation: Incorrect. PIM is not configured as a routing process.
+  - id: D
+    text: ip multicast-routing globally and ip pim sparse-mode on each interface
+    explanation: Correct. Both are needed; on some platforms the global command uses the distributed keyword.
+  answer:
+  - D
+  explanation: ip pim sparse-mode also enables IGMP on the interface. Add ip pim rp-address for groups that use the shared tree.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0013
+  difficulty: medium
+  type: single
+  question: "What does IGMP snooping do on a Layer 2 switch?"
+  choices:
+  - id: A
+    text: It forwards multicast frames only to ports where IGMP shows receivers
+    explanation: Correct. Without snooping, multicast is flooded to all ports in the VLAN.
+  - id: B
+    text: It converts IGMP reports into PIM join messages for the upstream routers
+    explanation: Incorrect. Converting to PIM is a router function.
+  - id: C
+    text: It blocks all multicast traffic that is not from an SSM source
+    explanation: Incorrect. Snooping restricts flooding; it does not enforce SSM.
+  - id: D
+    text: It elects the RP for each VLAN based on the lowest MAC address
+    explanation: Incorrect. Switches do not elect RPs.
+  answer:
+  - A
+  explanation: IGMP snooping is enabled by default on Catalyst switches. Multicast router ports are learned from PIM and IGMP query traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Why is traffic from 10.10.10.5 to 239.1.1.1 dropped on R3?
+    ```
+    R3# show ip rpf 10.10.10.5
+    RPF information for ? (10.10.10.5)
+      RPF interface: GigabitEthernet0/2
+      RPF neighbor: ? (10.0.23.2)
+      RPF route/mask: 10.10.10.0/24
+      RPF type: unicast (ospf 1)
+    R3# show ip mroute 239.1.1.1 10.10.10.5 | include Incoming
+      Incoming interface: GigabitEthernet0/2, RPF nbr 10.0.23.2
+    R3# debug ip mpacket
+    IP(0): s=10.10.10.5 (GigabitEthernet0/1) d=239.1.1.1 ... not RPF interface
+    ```
+  choices:
+  - id: A
+    text: The source is not registered with the RP
+    explanation: Incorrect. The message states an RPF failure on the incoming interface.
+  - id: B
+    text: No receivers have joined the group on R3
+    explanation: Incorrect. That would not produce a 'not RPF interface' message.
+  - id: C
+    text: IGMPv3 is required for this group
+    explanation: Incorrect. 239.1.1.1 is not in the SSM range.
+  - id: D
+    text: The packets arrive on Gi0/1, but the unicast route to the source points out Gi0/2
+    explanation: Correct. The RPF check fails, so the packets are dropped.
+  answer:
+  - D
+  explanation: Fix by aligning the multicast and unicast paths (enable PIM on the right links) or by adding a static mroute (ip mroute) toward the source.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Which statement is correct?
+    ```
+    R2# show ip mroute 239.10.10.10
+    (*, 239.10.10.10), 00:05:12/00:02:47, RP 10.255.0.1, flags: SJC
+      Incoming interface: GigabitEthernet0/1, RPF nbr 10.0.12.1
+      Outgoing interface list:
+        GigabitEthernet0/3, Forward/Sparse, 00:05:12/00:02:47
+
+    (10.20.20.5, 239.10.10.10), 00:04:58/00:02:59, flags: JT
+      Incoming interface: GigabitEthernet0/2, RPF nbr 10.0.24.4
+      Outgoing interface list:
+        GigabitEthernet0/3, Forward/Sparse, 00:04:58/00:02:47
+    ```
+  choices:
+  - id: A
+    text: R2 forwards the group only through the RP on Gi0/1
+    explanation: Incorrect. The (S,G) entry with the T flag shows traffic on the source tree via Gi0/2.
+  - id: B
+    text: R2 has switched to the shortest-path tree toward source 10.20.20.5
+    explanation: Correct. The T flag means SPT; the incoming interface is the RPF interface toward the source.
+  - id: C
+    text: R2 is the RP for 239.10.10.10
+    explanation: Incorrect. The RP is 10.255.0.1, reached through Gi0/1.
+  - id: D
+    text: R2 runs bidirectional PIM for this group
+    explanation: Incorrect. Bidir groups have no (S,G) entries and show the B flag.
+  answer:
+  - B
+  explanation: 'Flags: S sparse, C connected receiver, J join SPT, T SPT-bit set. The C flag shows a directly connected IGMP receiver on Gi0/3.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0016
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about Source-Specific Multicast are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: Receivers must signal the source address, for example with IGMPv3
+    explanation: Correct. SSM subscriptions are (S,G) channels.
+  - id: B
+    text: SSM requires MSDP between domains to learn sources
+    explanation: Incorrect. Receivers already know the source, so MSDP is not needed.
+  - id: C
+    text: No RP is needed for SSM groups
+    explanation: Correct. Last-hop routers join the source tree directly.
+  - id: D
+    text: SSM uses bidirectional shared trees
+    explanation: Incorrect. Bidirectional shared trees are bidir-PIM.
+  - id: E
+    text: SSM groups are taken from 224.0.0.0/24
+    explanation: Incorrect. The default SSM range is 232.0.0.0/8.
+  answer:
+  - A
+  - C
+  explanation: SSM avoids RP placement and source discovery problems, which is why IPTV and financial data feeds often use it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0017
+  difficulty: hard
+  type: single
+  question: "In bidirectional PIM, what is the role of the designated forwarder (DF)?"
+  choices:
+  - id: A
+    text: It registers each new source with the RP using unicast PIM Register messages
+    explanation: Incorrect. Bidir-PIM does not use register messages.
+  - id: B
+    text: It is the IGMP querier, elected for the subnet as the router with the lowest IP address
+    explanation: Incorrect. That is IGMP querier election.
+  - id: C
+    text: It is the one router per link that forwards traffic toward the RP and to receivers
+    explanation: Correct. The DF is elected per link and per RP, replacing RPF checks on the source.
+  - id: D
+    text: It is the MSDP peer that sends Source-Active messages to other domains
+    explanation: Incorrect. Bidir-PIM does not depend on MSDP.
+  answer:
+  - C
+  explanation: The DF election uses the best unicast metric to the RP address, so only one router forwards per link.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0018
+  difficulty: hard
+  type: single
+  question: "Two RPs share the address 10.255.0.1 (Anycast RP) in one PIM-SM domain. Why is MSDP configured between them?"
+  choices:
+  - id: A
+    text: To exchange Source-Active messages so each RP learns sources registered at the other
+    explanation: Correct. Each RP only sees registrations from nearby sources.
+  - id: B
+    text: To elect which RP owns the shared address
+    explanation: Incorrect. Unicast routing decides which RP each router uses.
+  - id: C
+    text: To synchronize the IGMP group membership tables of both RPs so receivers are known twice
+    explanation: Incorrect. RPs do not exchange IGMP tables.
+  - id: D
+    text: To replace PIM on the links between the RPs
+    explanation: Incorrect. PIM still runs on all links.
+  answer:
+  - A
+  explanation: Anycast RP with MSDP provides RP redundancy and load sharing. PIM Anycast RP (RFC 4610) is an alternative without MSDP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0019
+  difficulty: medium
+  type: single
+  question: "Which statement about PIM being 'protocol independent' is correct?"
+  choices:
+  - id: A
+    text: PIM has its own topology table and computes routes with SPF
+    explanation: Incorrect. PIM has no own routing protocol.
+  - id: B
+    text: PIM works independently of IP and can carry non-IP traffic
+    explanation: Incorrect. PIM is an IP multicast routing protocol.
+  - id: C
+    text: PIM can operate without any unicast routing on the network
+    explanation: Incorrect. RPF needs routes to sources and RPs.
+  - id: D
+    text: PIM uses whatever unicast routing table exists (OSPF, EIGRP, static and so on) for RPF checks
+    explanation: Correct. It relies on the unicast RIB, or a multicast RIB if configured.
+  answer:
+  - D
+  explanation: This is why multicast problems often turn out to be unicast routing problems.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0020
+  difficulty: medium
+  type: single
+  question: "Which command shows the IGMP groups that receivers have joined on a router interface?"
+  choices:
+  - id: A
+    text: show ip pim neighbor
+    explanation: Incorrect. This lists PIM neighbors, not receivers.
+  - id: B
+    text: show ip mroute count
+    explanation: Incorrect. This shows packet counters per entry.
+  - id: C
+    text: show ip igmp groups
+    explanation: Correct. It lists groups, interfaces, uptime and the last reporter.
+  - id: D
+    text: show ip igmp snooping mrouter
+    explanation: Incorrect. This shows multicast router ports on a switch.
+  answer:
+  - C
+  explanation: Combine with show ip pim rp mapping and show ip mroute to follow a group from receiver to source.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0021
+  difficulty: hard
+  type: single
+  question: "In PIM-SM, when does the RP send a Register-Stop message to the first-hop router?"
+  choices:
+  - id: A
+    text: When the first IGMP report for the group arrives at the last-hop router
+    explanation: Incorrect. IGMP reports trigger joins toward the RP, not Register-Stop.
+  - id: B
+    text: When it receives the source traffic natively on the (S,G) tree, or when it has no receivers for the group
+    explanation: Correct. Encapsulated registers are then no longer needed.
+  - id: C
+    text: When the RP's MSDP peer sends a Source-Active message for the group
+    explanation: Incorrect. MSDP does not trigger Register-Stop.
+  - id: D
+    text: Every 30 seconds as a keepalive for the shared tree
+    explanation: Incorrect. Register-Stop is not periodic.
+  answer:
+  - B
+  explanation: The first-hop router periodically sends null registers to check whether it should resume registering.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original
+- id: encor-350-401-v1.2-3.3.d-q0022
+  difficulty: medium
+  type: single
+  question: "What does PIM dense mode do when a router has no downstream receivers for a group?"
+  choices:
+  - id: A
+    text: It sends a prune upstream, and the prune state times out so traffic is flooded again later
+    explanation: Correct. Dense mode is flood and prune, with periodic reflooding.
+  - id: B
+    text: It sends a join to the RP to request the traffic
+    explanation: Incorrect. Dense mode has no RP.
+  - id: C
+    text: It sends an IGMPv3 leave to the source
+    explanation: Incorrect. IGMP is not used between routers.
+  - id: D
+    text: It sends an MSDP Source-Active message
+    explanation: Incorrect. MSDP is used between PIM-SM RPs.
+  answer:
+  - A
+  explanation: Dense mode suits networks where most subnets want the traffic; sparse mode is preferred in enterprise networks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7761
+  - https://www.rfc-editor.org/rfc/rfc3376
+  source: original

@@ -1,0 +1,608 @@
+certification: encor-350-401-v1.2
+topic: '4.2'
+questions:
+- id: encor-350-401-v1.2-4.2-q0001
+  difficulty: easy
+  type: single
+  question: "In Flexible NetFlow, which component defines the key and non-key fields of a flow?"
+  choices:
+  - id: A
+    text: Flow record
+    explanation: Correct. match statements define key fields and collect statements define non-key fields.
+  - id: B
+    text: Flow exporter
+    explanation: Incorrect. The exporter defines where and how records are sent.
+  - id: C
+    text: Flow monitor
+    explanation: Incorrect. The monitor ties a record and exporters to the cache and is applied to interfaces.
+  - id: D
+    text: Flow sampler
+    explanation: Incorrect. A sampler reduces how many packets are analysed.
+  answer:
+  - A
+  explanation: 'Order of configuration: record, exporter, monitor (referencing both), then apply the monitor to an interface.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0002
+  difficulty: easy
+  type: single
+  question: "Which flow record command creates a key field?"
+  choices:
+  - id: A
+    text: collect counter bytes
+    explanation: Incorrect. collect defines non-key fields that are only gathered.
+  - id: B
+    text: export ipv4 source address
+    explanation: Incorrect. There is no export statement in a flow record.
+  - id: C
+    text: match ipv4 source address
+    explanation: Correct. match statements are key fields that separate one flow from another.
+  - id: D
+    text: key ipv4 source address
+    explanation: Incorrect. This is not valid syntax.
+  answer:
+  - C
+  explanation: Packets with identical values in all key fields belong to the same flow; non-key fields such as counters and timestamps are accumulated.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0003
+  difficulty: easy
+  type: single
+  question: "Which interface command applies flow monitor FM-WAN to traffic received on the interface?"
+  choices:
+  - id: A
+    text: flow monitor FM-WAN direction ingress
+    explanation: Incorrect. This is not valid interface syntax.
+  - id: B
+    text: ip flow monitor FM-WAN input
+    explanation: Correct. Monitors are applied per direction with input or output.
+  - id: C
+    text: ip flow ingress FM-WAN
+    explanation: Incorrect. ip flow ingress is traditional NetFlow without a named monitor.
+  - id: D
+    text: ip flow-export FM-WAN input
+    explanation: Incorrect. ip flow-export is a traditional NetFlow global command.
+  answer:
+  - B
+  explanation: Use ipv6 flow monitor <name> input for IPv6 traffic; the record must use IPv6 fields.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0004
+  difficulty: easy
+  type: single
+  question: "Which export format is the IETF standard based on NetFlow version 9?"
+  choices:
+  - id: A
+    text: NetFlow v5
+    explanation: Incorrect. v5 is a fixed Cisco format without templates.
+  - id: B
+    text: sFlow
+    explanation: Incorrect. sFlow is a different, packet-sampling technology.
+  - id: C
+    text: SNMP
+    explanation: Incorrect. SNMP is a management protocol, not a flow export format.
+  - id: D
+    text: IPFIX
+    explanation: Correct. IPFIX (RFC 7011) is often called NetFlow v10.
+  answer:
+  - D
+  explanation: Flexible NetFlow exports with export-protocol netflow-v9 or ipfix in the exporter.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0005
+  difficulty: easy
+  type: single
+  question: "Which command displays the flows currently stored by a flow monitor?"
+  choices:
+  - id: A
+    text: show flow exporter FM-WAN statistics
+    explanation: Incorrect. Exporters and monitors are different objects.
+  - id: B
+    text: show ip cache flow
+    explanation: Incorrect. This is traditional NetFlow output.
+  - id: C
+    text: show flow monitor FM-WAN cache
+    explanation: Correct. It displays the cache entries of the monitor.
+  - id: D
+    text: show flow record FM-WAN
+    explanation: Incorrect. This shows record definitions.
+  answer:
+  - C
+  explanation: show flow monitor <name> statistics and show flow interface are also useful for verification.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0006
+  difficulty: medium
+  type: single
+  question: "Which configuration item belongs in a flow exporter?"
+  choices:
+  - id: A
+    text: match ipv4 destination address
+    explanation: Incorrect. This is a record key field.
+  - id: B
+    text: destination 192.0.2.50 and transport udp 2055
+    explanation: Correct. The exporter defines the collector address and transport.
+  - id: C
+    text: cache timeout active 60
+    explanation: Incorrect. Cache timeouts are configured in the monitor.
+  - id: D
+    text: record netflow ipv4 original-input under the exporter
+    explanation: Incorrect. The record is referenced in the monitor.
+  answer:
+  - B
+  explanation: Exporter options also include source interface, export-protocol and template data timeout.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0007
+  difficulty: medium
+  type: single
+  question: "Why does a Flexible NetFlow exporter using version 9 or IPFIX send templates to the collector?"
+  choices:
+  - id: A
+    text: To authenticate the exporter to the collector with a shared key
+    explanation: Incorrect. Templates do not provide authentication.
+  - id: B
+    text: To compress the flow records before transmission over UDP
+    explanation: Incorrect. Templates are not a compression mechanism.
+  - id: C
+    text: To open a TCP session with the collector so every data record is delivered reliably
+    explanation: Incorrect. Templates do not open sessions.
+  - id: D
+    text: To describe the fields and their order so the collector can decode the data records
+    explanation: Correct. Template-based export allows custom records.
+  answer:
+  - D
+  explanation: If the collector misses the template, it cannot decode data until the template is resent (template data timeout).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0008
+  difficulty: medium
+  type: single
+  question: "What are the default active and inactive cache timeouts of a Flexible NetFlow monitor on IOS XE?"
+  choices:
+  - id: A
+    text: 1800 seconds active, 15 seconds inactive
+    explanation: Correct. Long-lived flows are exported every 30 minutes; idle flows after 15 seconds.
+  - id: B
+    text: 60 seconds active, 15 seconds inactive
+    explanation: Incorrect. 60 seconds is a common tuned value, not the default.
+  - id: C
+    text: 300 seconds active, 60 seconds inactive
+    explanation: Incorrect. These are not the defaults.
+  - id: D
+    text: 15 seconds active, 1800 seconds inactive
+    explanation: Incorrect. The values are reversed.
+  answer:
+  - A
+  explanation: Many deployments set cache timeout active 60 so long flows appear on the collector more quickly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0009
+  difficulty: medium
+  type: multiple
+  question: "Which two fields are key fields in the traditional 7-tuple that defines a NetFlow flow? (Choose two.)"
+  choices:
+  - id: A
+    text: Next-hop router address
+    explanation: Incorrect. The next hop is collected but is not part of the 7-tuple.
+  - id: B
+    text: Layer 4 source and destination ports
+    explanation: Correct. Ports are key fields.
+  - id: C
+    text: First and last packet timestamps
+    explanation: Incorrect. Timestamps are non-key fields.
+  - id: D
+    text: Source and destination IP addresses
+    explanation: Correct. Both addresses are part of the 7-tuple.
+  - id: E
+    text: Byte and packet counters
+    explanation: Incorrect. Counters are non-key fields that are collected.
+  answer:
+  - B
+  - D
+  explanation: 'The 7-tuple: source IP, destination IP, source port, destination port, protocol, ToS, input interface.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0010
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the configuration. No flows appear at the collector. What is missing?
+    ```
+    flow record FR-BASIC
+     match ipv4 source address
+     match ipv4 destination address
+     collect counter bytes long
+    flow exporter FE-COLL
+     destination 192.0.2.50
+     transport udp 2055
+    flow monitor FM-WAN
+     record FR-BASIC
+    !
+    interface GigabitEthernet0/0
+     ip flow monitor FM-WAN input
+    ```
+  choices:
+  - id: A
+    text: The monitor does not reference the exporter with exporter FE-COLL
+    explanation: Correct. Without an exporter, flows stay only in the local cache.
+  - id: B
+    text: The record needs collect counter packets to be valid
+    explanation: Incorrect. Records do not require a packet counter.
+  - id: C
+    text: The interface must apply the monitor with output instead of input
+    explanation: Incorrect. Either direction is valid.
+  - id: D
+    text: The exporter must use TCP instead of UDP
+    explanation: Incorrect. NetFlow export uses UDP.
+  answer:
+  - A
+  explanation: show flow monitor FM-WAN cache would show flows locally, but nothing is sent until an exporter is attached.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0011
+  difficulty: medium
+  type: single
+  question: "Which predefined Flexible NetFlow record provides the same key fields as traditional NetFlow?"
+  choices:
+  - id: A
+    text: netflow-v9 ipv4 standard-record
+    explanation: Incorrect. This is not a predefined record name.
+  - id: B
+    text: ipfix ipv4 default
+    explanation: Incorrect. This is not a predefined record name.
+  - id: C
+    text: flow record traditional
+    explanation: Incorrect. This is not a predefined record name.
+  - id: D
+    text: netflow ipv4 original-input
+    explanation: Correct. It mirrors traditional ingress NetFlow fields.
+  answer:
+  - D
+  explanation: Predefined records let you deploy Flexible NetFlow quickly; custom records offer specific fields such as DSCP or application name.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0012
+  difficulty: medium
+  type: single
+  question: "What is the purpose of a Flexible NetFlow sampler?"
+  choices:
+  - id: A
+    text: To send flow records to several collectors at the same time
+    explanation: Incorrect. Multiple exporters do that.
+  - id: B
+    text: To encrypt flow records before they are exported
+    explanation: Incorrect. Samplers do not encrypt.
+  - id: C
+    text: To analyse only a subset of packets, reducing CPU and memory load on busy interfaces
+    explanation: Correct. For example mode random 1 out-of 100.
+  - id: D
+    text: To store packets for later analysis like a packet capture
+    explanation: Incorrect. NetFlow stores flow summaries, not packets.
+  answer:
+  - C
+  explanation: Apply with ip flow monitor <name> sampler <sampler> input. Collectors must scale results by the sampling rate.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0013
+  difficulty: medium
+  type: single
+  question: "Which command shows which monitors are applied to which interfaces and directions?"
+  choices:
+  - id: A
+    text: show flow record
+    explanation: Incorrect. This lists record definitions.
+  - id: B
+    text: show flow interface
+    explanation: Correct. It lists the monitors per interface and direction.
+  - id: C
+    text: show ip interface brief
+    explanation: Incorrect. This shows IP and status only.
+  - id: D
+    text: show running-config flow exporter
+    explanation: Incorrect. This shows exporter configuration only.
+  answer:
+  - B
+  explanation: show flow exporter <name> statistics confirms that packets are being sent to the collector.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. What does it show?
+    ```
+    R1# show flow monitor FM-WAN cache format table
+    IPV4 SRC ADDR    IPV4 DST ADDR    TRNS SRC PORT  TRNS DST PORT  IP PROT  bytes long  pkts long
+    ===============  ===============  =============  =============  =======  ==========  =========
+    10.1.1.10        198.51.100.80            51544            443        6      184320        140
+    10.1.1.11        198.51.100.53            60001             53       17         152          2
+    ```
+  choices:
+  - id: A
+    text: 'Two flows: an HTTPS (TCP 443) session and a DNS (UDP 53) query, with byte and packet counters'
+    explanation: Correct. Protocol 6 is TCP, 17 is UDP; ports identify HTTPS and DNS.
+  - id: B
+    text: Two exported templates waiting for the collector to acknowledge them
+    explanation: Incorrect. The cache shows flows, and NetFlow export is not acknowledged.
+  - id: C
+    text: Two packets captured with their full payloads for later analysis
+    explanation: Incorrect. NetFlow keeps flow summaries, not payloads.
+  - id: D
+    text: Two SNMP traps sent from 10.1.1.10 and 10.1.1.11 to a manager
+    explanation: Incorrect. These are cache entries, not SNMP traps.
+  answer:
+  - A
+  explanation: The columns before the counters are the key fields of the record; bytes and packets are collected non-key fields.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0015
+  difficulty: hard
+  type: single
+  question: "An engineer adds match ipv4 dscp to a record. What is the effect on the cache?"
+  choices:
+  - id: A
+    text: The DSCP is collected but does not change the number of flows
+    explanation: Incorrect. That would be collect ipv4 dscp.
+  - id: B
+    text: Traffic with different DSCP values between the same hosts and ports creates separate flows
+    explanation: Correct. Each new key field splits flows by that value.
+  - id: C
+    text: Packets without DSCP marking are dropped by the monitor
+    explanation: Incorrect. NetFlow monitoring never drops traffic.
+  - id: D
+    text: The exporter re-marks DSCP on traffic sent to the collector
+    explanation: Incorrect. NetFlow does not change packet markings.
+  answer:
+  - B
+  explanation: Adding key fields increases cache size; choose keys based on what you need to report.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0016
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about Flexible NetFlow compared with traditional NetFlow are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: Flexible NetFlow requires a SPAN session to copy traffic to the CPU
+    explanation: Incorrect. Monitoring is done in the forwarding path.
+  - id: B
+    text: Flexible NetFlow works only for outbound traffic
+    explanation: Incorrect. Input and output are both supported.
+  - id: C
+    text: Flexible NetFlow can export only in v5 format
+    explanation: Incorrect. v5 cannot carry custom fields; v9 or IPFIX are used.
+  - id: D
+    text: Users can define custom records with chosen key and non-key fields
+    explanation: Correct. Flexible records are the main difference.
+  - id: E
+    text: Several monitors with different records can run on the same interface
+    explanation: Correct. For example security and capacity monitors at the same time.
+  answer:
+  - D
+  - E
+  explanation: Flexible NetFlow is the IOS XE implementation; traditional ip flow ingress commands are legacy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0017
+  difficulty: hard
+  type: single
+  question: "Which exporter command keeps the export source address stable even if a physical interface goes down?"
+  choices:
+  - id: A
+    text: transport udp 2055
+    explanation: Incorrect. This sets the destination port.
+  - id: B
+    text: dscp 46
+    explanation: Incorrect. This marks export packets but does not set the source.
+  - id: C
+    text: source Loopback0
+    explanation: Correct. A loopback source keeps the collector's device identification consistent.
+  - id: D
+    text: template data timeout 60
+    explanation: Incorrect. This controls how often templates are resent.
+  answer:
+  - C
+  explanation: Collectors often identify devices by source IP, so a stable loopback avoids duplicate device entries.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0018
+  difficulty: hard
+  type: single
+  question: "A collector shows that long video sessions appear only every 30 minutes. Which change makes them appear every minute?"
+  choices:
+  - id: A
+    text: cache timeout inactive 60 in the flow monitor
+    explanation: Incorrect. The inactive timer only affects idle flows.
+  - id: B
+    text: template data timeout 60 in the flow exporter
+    explanation: Incorrect. This affects templates, not flow records.
+  - id: C
+    text: collect timestamp absolute first in the record
+    explanation: Incorrect. Timestamps do not change export timing.
+  - id: D
+    text: cache timeout active 60 in the flow monitor
+    explanation: Correct. Active flows are exported every 60 seconds instead of 1800.
+  answer:
+  - D
+  explanation: Shorter active timeouts improve visibility at the cost of more export traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0019
+  difficulty: medium
+  type: single
+  question: "What can Flexible NetFlow data be used for in network assurance?"
+  choices:
+  - id: A
+    text: Replacing routing protocols by learning paths from flows
+    explanation: Incorrect. NetFlow does not influence routing.
+  - id: B
+    text: Encrypting user traffic between two branches
+    explanation: Incorrect. That is an IPsec function.
+  - id: C
+    text: Identifying top talkers, applications and traffic patterns for capacity planning and security analysis
+    explanation: Correct. Flow data shows who talks to whom, how much and when.
+  - id: D
+    text: Assigning IP addresses to new hosts on the network
+    explanation: Incorrect. That is DHCP.
+  answer:
+  - C
+  explanation: Flow data complements SNMP interface counters, which show volume but not conversations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0020
+  difficulty: medium
+  type: single
+  question: "Which export-protocol option should be configured to send records in IPFIX format?"
+  choices:
+  - id: A
+    text: export-protocol netflow-v5
+    explanation: Incorrect. v5 is a fixed legacy format.
+  - id: B
+    text: export-protocol netflow-v9
+    explanation: Incorrect. v9 is Cisco's template-based format.
+  - id: C
+    text: export-protocol sflow
+    explanation: Incorrect. sFlow is not an export option of Flexible NetFlow.
+  - id: D
+    text: export-protocol ipfix
+    explanation: Correct. This exports using the IETF IPFIX format.
+  answer:
+  - D
+  explanation: The collector must support the chosen format and port.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0021
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. What does the high number of 'Flows not added' indicate?
+    ```
+    R1# show flow monitor FM-WAN statistics
+      Cache type:                               Normal (Platform cache)
+      Cache size:                                 4096
+      Current entries:                            4096
+      Flows added:                              912341
+      Flows aged:                               908245
+        - Active timeout      (  1800 secs)       1022
+        - Inactive timeout    (    15 secs)     890113
+      Flows not added:                           18233
+    ```
+  choices:
+  - id: A
+    text: The collector rejected the exported flows
+    explanation: Incorrect. These counters refer to the local cache.
+  - id: B
+    text: The cache is full, so new flows cannot be added until entries are aged out
+    explanation: Correct. Increase the cache size, use sampling, or shorten timeouts.
+  - id: C
+    text: The exporter is not configured, so flows are not added
+    explanation: Incorrect. Flows are added to the cache regardless of exporters.
+  - id: D
+    text: The record has no key fields defined
+    explanation: Incorrect. Flows are being created, so key fields exist.
+  answer:
+  - B
+  explanation: Current entries equals the cache size, which explains the failures.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: encor-350-401-v1.2-4.2-q0022
+  difficulty: hard
+  type: config-task
+  question: "On R1, configure Flexible NetFlow to record IPv4 source/destination addresses, protocol and ports as key fields with byte and packet counters, export it in IPFIX to collector 192.0.2.50 UDP 4739 from Loopback0, use a 60-second active timeout, apply it to inbound traffic on Gi0/0, and verify."
+  model_answer: |-
+    R1(config)# flow record FR-WAN
+    R1(config-flow-record)# match ipv4 source address
+    R1(config-flow-record)# match ipv4 destination address
+    R1(config-flow-record)# match ipv4 protocol
+    R1(config-flow-record)# match transport source-port
+    R1(config-flow-record)# match transport destination-port
+    R1(config-flow-record)# collect counter bytes long
+    R1(config-flow-record)# collect counter packets long
+    R1(config-flow-record)# exit
+    R1(config)# flow exporter FE-COLL
+    R1(config-flow-exporter)# destination 192.0.2.50
+    R1(config-flow-exporter)# source Loopback0
+    R1(config-flow-exporter)# transport udp 4739
+    R1(config-flow-exporter)# export-protocol ipfix
+    R1(config-flow-exporter)# exit
+    R1(config)# flow monitor FM-WAN
+    R1(config-flow-monitor)# record FR-WAN
+    R1(config-flow-monitor)# exporter FE-COLL
+    R1(config-flow-monitor)# cache timeout active 60
+    R1(config-flow-monitor)# exit
+    R1(config)# interface GigabitEthernet0/0
+    R1(config-if)# ip flow monitor FM-WAN input
+    R1(config-if)# end
+    R1# show flow monitor FM-WAN cache
+    R1# show flow exporter FE-COLL statistics
+    R1# show flow interface GigabitEthernet0/0
+  explanation: Build the record, exporter and monitor, attach the monitor to the interface, then verify the cache and exporter statistics.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original

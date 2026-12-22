@@ -1,0 +1,587 @@
+certification: encor-350-401-v1.2
+topic: '4.3'
+questions:
+- id: encor-350-401-v1.2-4.3-q0001
+  difficulty: easy
+  type: single
+  question: "Which feature copies traffic from a source port to a destination port on the same switch for analysis?"
+  choices:
+  - id: A
+    text: RSPAN
+    explanation: Incorrect. RSPAN carries mirrored traffic to another switch over a VLAN.
+  - id: B
+    text: ERSPAN
+    explanation: Incorrect. ERSPAN carries mirrored traffic over a routed network in GRE.
+  - id: C
+    text: Flexible NetFlow
+    explanation: Incorrect. NetFlow exports flow summaries, not copies of packets.
+  - id: D
+    text: Local SPAN
+    explanation: Correct. Source and destination are on the same switch.
+  answer:
+  - D
+  explanation: SPAN is configured with monitor session commands; verify with show monitor session.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0002
+  difficulty: easy
+  type: single
+  question: "How does RSPAN transport mirrored traffic to a remote switch?"
+  choices:
+  - id: A
+    text: In GRE tunnels across a routed network
+    explanation: Incorrect. That is ERSPAN.
+  - id: B
+    text: In NetFlow v9 export packets
+    explanation: Incorrect. NetFlow does not carry full packets.
+  - id: C
+    text: In a dedicated RSPAN VLAN carried over trunks
+    explanation: Correct. The VLAN is configured with the remote-span command.
+  - id: D
+    text: In syslog messages to a server
+    explanation: Incorrect. Syslog does not carry mirrored traffic.
+  answer:
+  - C
+  explanation: Every switch along the path must have the RSPAN VLAN defined and allowed on the trunks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0003
+  difficulty: easy
+  type: single
+  question: "Which encapsulation does ERSPAN use to carry mirrored traffic across Layer 3 networks?"
+  choices:
+  - id: A
+    text: GRE (IP protocol 47)
+    explanation: Correct. ERSPAN encapsulates mirrored frames in GRE with an ERSPAN header.
+  - id: B
+    text: IPsec ESP (protocol 50)
+    explanation: Incorrect. ERSPAN does not encrypt traffic.
+  - id: C
+    text: VXLAN on UDP 4789
+    explanation: Incorrect. VXLAN is an overlay data plane, not the ERSPAN transport.
+  - id: D
+    text: 802.1Q tagging only
+    explanation: Incorrect. 802.1Q tags do not cross routed boundaries.
+  answer:
+  - A
+  explanation: Because of the added headers, ensure the path MTU can carry the larger GRE packets or expect truncation/fragmentation issues.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0004
+  difficulty: easy
+  type: single
+  question: "What is the default traffic direction monitored when a SPAN source interface is configured without a direction keyword?"
+  choices:
+  - id: A
+    text: rx only
+    explanation: Incorrect. rx must be specified explicitly to monitor received traffic only.
+  - id: B
+    text: both
+    explanation: Correct. Both received and transmitted traffic are mirrored by default.
+  - id: C
+    text: tx only
+    explanation: Incorrect. tx must be specified explicitly.
+  - id: D
+    text: none until enabled
+    explanation: Incorrect. Mirroring starts in both directions.
+  answer:
+  - B
+  explanation: 'Example: monitor session 1 source interface Gi1/0/1 rx.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0005
+  difficulty: easy
+  type: single
+  question: "Which command verifies the sources, destination and state of SPAN session 1?"
+  choices:
+  - id: A
+    text: show span 1
+    explanation: Incorrect. This is not valid IOS XE syntax.
+  - id: B
+    text: show monitor session 1
+    explanation: Correct. It lists type, sources, destination and filters.
+  - id: C
+    text: show monitor capture 1
+    explanation: Incorrect. This applies to Embedded Packet Capture.
+  - id: D
+    text: show interfaces monitor
+    explanation: Incorrect. This is not a valid command.
+  answer:
+  - B
+  explanation: Add detail for the full list of options, such as encapsulation and ingress settings.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0006
+  difficulty: medium
+  type: single
+  question: "Which configuration mirrors both directions of Gi1/0/1 to an analyser on Gi1/0/24?"
+  choices:
+  - id: A
+    text: monitor session 1 source interface Gi1/0/24 both, then monitor session 1 destination interface Gi1/0/1
+    explanation: Incorrect. Source and destination are reversed.
+  - id: B
+    text: monitor session 1 source interface Gi1/0/1, then monitor session 2 destination interface Gi1/0/24
+    explanation: Incorrect. Source and destination must belong to the same session.
+  - id: C
+    text: span session 1 source Gi1/0/1 both, then span session 1 destination Gi1/0/24 encapsulation
+    explanation: Incorrect. The command keyword is monitor session, not span session.
+  - id: D
+    text: monitor session 1 source interface Gi1/0/1 both, then monitor session 1 destination interface Gi1/0/24
+    explanation: Correct. Same session number for source and destination.
+  answer:
+  - D
+  explanation: By default, the destination port stops forwarding normal traffic and is used only for monitoring.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0007
+  difficulty: medium
+  type: single
+  question: "What normally happens to a port when it is configured as a local SPAN destination?"
+  choices:
+  - id: A
+    text: It stops normal forwarding and receives only the mirrored traffic
+    explanation: Correct. It does not participate in STP or forward user traffic unless options like ingress are used.
+  - id: B
+    text: It continues to forward normal user traffic and also sends mirrored frames
+    explanation: Incorrect. Normal traffic forwarding stops on a SPAN destination.
+  - id: C
+    text: It becomes an 802.1Q trunk that carries the RSPAN VLAN
+    explanation: Incorrect. That applies to RSPAN transport trunks, not destinations.
+  - id: D
+    text: It is err-disabled until the analyser sends a BPDU to the switch
+    explanation: Incorrect. SPAN destinations are not err-disabled for this reason.
+  answer:
+  - A
+  explanation: Do not use a port that carries production traffic as a SPAN destination.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0008
+  difficulty: medium
+  type: single
+  question: "Which VLAN configuration is required for RSPAN?"
+  choices:
+  - id: A
+    text: vlan 900, then private-vlan primary
+    explanation: Incorrect. Private VLANs are unrelated to RSPAN.
+  - id: B
+    text: vlan 900, then state suspend
+    explanation: Incorrect. A suspended VLAN does not carry any traffic.
+  - id: C
+    text: vlan 900, then remote-span
+    explanation: Correct. The remote-span command marks the VLAN for RSPAN use, which disables MAC learning on it.
+  - id: D
+    text: vlan 900, then name RSPAN
+    explanation: Incorrect. The name alone does not make it an RSPAN VLAN.
+  answer:
+  - C
+  explanation: Define the RSPAN VLAN on all switches in the path, and allow it on trunks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0009
+  difficulty: medium
+  type: single
+  question: "Which command on the source switch sends mirrored traffic into RSPAN VLAN 900?"
+  choices:
+  - id: A
+    text: monitor session 1 source remote vlan 900
+    explanation: Incorrect. This is used on the destination switch.
+  - id: B
+    text: monitor session 1 destination interface vlan 900
+    explanation: Incorrect. The destination must be the remote VLAN keyword, not an SVI.
+  - id: C
+    text: monitor session 1 destination remote vlan 900
+    explanation: Correct. On the source switch, the destination is the RSPAN VLAN.
+  - id: D
+    text: monitor session 1 type erspan-source vlan 900
+    explanation: Incorrect. ERSPAN sessions do not use RSPAN VLANs.
+  answer:
+  - C
+  explanation: 'On the destination switch: monitor session 1 source remote vlan 900 and monitor session 1 destination interface Gi1/0/24.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0010
+  difficulty: medium
+  type: multiple
+  question: "Which two can be used as sources in a local SPAN session on a Catalyst switch? (Choose two.)"
+  choices:
+  - id: A
+    text: A VLAN, which mirrors traffic of all ports in that VLAN (VSPAN)
+    explanation: Correct. VLAN sources monitor the VLAN's traffic.
+  - id: B
+    text: A NetFlow exporter
+    explanation: Incorrect. NetFlow exporters send flow data, not packets to mirror.
+  - id: C
+    text: An SNMP community string
+    explanation: Incorrect. Communities are SNMP credentials.
+  - id: D
+    text: A physical switch port
+    explanation: Correct. Ports are the most common source.
+  - id: E
+    text: A remote syslog server
+    explanation: Incorrect. Syslog servers are not traffic sources.
+  answer:
+  - A
+  - D
+  explanation: Port and VLAN sources cannot be mixed in the same session on many platforms.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0011
+  difficulty: medium
+  type: single
+  question: "A SPAN session mirrors both directions of a fully loaded 1 Gbps port to a 1 Gbps destination. What is the likely result?"
+  choices:
+  - id: A
+    text: The switch automatically compresses the mirrored packets to fit
+    explanation: Incorrect. SPAN does not compress traffic.
+  - id: B
+    text: The source port is slowed down to match the destination
+    explanation: Incorrect. SPAN never affects production forwarding this way.
+  - id: C
+    text: The session fails to start until the destination is faster
+    explanation: Incorrect. The session runs; drops happen at the destination.
+  - id: D
+    text: The destination is oversubscribed and some mirrored packets are dropped
+    explanation: Correct. Up to 2 Gbps of mirrored traffic cannot fit into a 1 Gbps port.
+  answer:
+  - D
+  explanation: Use a faster destination port, monitor one direction, or filter VLANs to reduce mirrored volume.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0012
+  difficulty: medium
+  type: single
+  question: "Which option makes the SPAN destination port send frames with their original encapsulation, including 802.1Q tags and Layer 2 protocols such as CDP?"
+  choices:
+  - id: A
+    text: ingress vlan 10
+    explanation: Incorrect. This lets the destination port accept incoming traffic in VLAN 10.
+  - id: B
+    text: encapsulation replicate
+    explanation: Correct. It preserves the source encapsulation on mirrored frames.
+  - id: C
+    text: filter vlan 10
+    explanation: Incorrect. This limits which VLANs are mirrored from a trunk source.
+  - id: D
+    text: erspan-id 10 under destination
+    explanation: Incorrect. This applies to ERSPAN sessions.
+  answer:
+  - B
+  explanation: 'Example: monitor session 1 destination interface Gi1/0/24 encapsulation replicate.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0013
+  difficulty: medium
+  type: single
+  question: "A trunk source carries VLANs 10-50, but only VLAN 20 traffic should be mirrored. Which command achieves this?"
+  choices:
+  - id: A
+    text: monitor session 1 filter vlan 20
+    explanation: Correct. VLAN filtering restricts mirrored traffic from a trunk source.
+  - id: B
+    text: monitor session 1 source vlan 20 rx only
+    explanation: Incorrect. This changes the source to the VLAN; rx only is not valid syntax.
+  - id: C
+    text: switchport trunk allowed vlan 20 on the source port
+    explanation: Incorrect. This changes production forwarding.
+  - id: D
+    text: monitor session 1 destination interface Gi1/0/24 vlan 20
+    explanation: Incorrect. The destination does not filter by VLAN.
+  answer:
+  - A
+  explanation: Filtering reduces destination oversubscription and analyser load.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration on the source switch. The ERSPAN collector at 192.0.2.50 receives nothing. What is missing?
+    ```
+    monitor session 10 type erspan-source
+     source interface GigabitEthernet1/0/5 both
+     destination
+      erspan-id 100
+      ip address 192.0.2.50
+      origin ip address 10.0.0.11
+    ```
+  choices:
+  - id: A
+    text: ERSPAN requires an RSPAN VLAN on the trunk
+    explanation: Incorrect. ERSPAN is routed and does not use RSPAN VLANs.
+  - id: B
+    text: The session is shut down by default and needs no shutdown
+    explanation: Correct. ERSPAN source sessions are created in the shutdown state.
+  - id: C
+    text: The erspan-id must match the session number 10
+    explanation: Incorrect. The ERSPAN ID must match the receiver, not the session number.
+  - id: D
+    text: The origin address must be the collector address
+    explanation: Incorrect. The origin is the local source of the GRE packets.
+  answer:
+  - B
+  explanation: Verify with show monitor session 10 detail; the state should be up.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0015
+  difficulty: hard
+  type: single
+  question: "On an ERSPAN destination (receiver) switch, which parameter must match the sending switch for the traffic to be decapsulated into the session?"
+  choices:
+  - id: A
+    text: The ERSPAN ID
+    explanation: Correct. The receiver matches GRE packets by ERSPAN ID and destination IP.
+  - id: B
+    text: The SPAN session number
+    explanation: Incorrect. Session numbers are local to each switch.
+  - id: C
+    text: The RSPAN VLAN
+    explanation: Incorrect. ERSPAN does not use RSPAN VLANs.
+  - id: D
+    text: The spanning tree priority
+    explanation: Incorrect. STP is unrelated to ERSPAN.
+  answer:
+  - A
+  explanation: 'Receiver: monitor session N type erspan-destination, destination interface, source with erspan-id and ip address (local receiving address).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0016
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about RSPAN are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: The RSPAN VLAN must be allowed on every trunk between the source and destination switches
+    explanation: Correct. Mirrored frames travel inside that VLAN.
+  - id: B
+    text: RSPAN traffic can be routed between subnets
+    explanation: Incorrect. RSPAN is Layer 2 only; use ERSPAN across Layer 3.
+  - id: C
+    text: RSPAN encrypts mirrored traffic
+    explanation: Incorrect. RSPAN provides no encryption.
+  - id: D
+    text: MAC address learning is disabled on the RSPAN VLAN
+    explanation: Correct. This prevents mirrored frames from polluting MAC tables.
+  - id: E
+    text: An access port in the RSPAN VLAN can be used as a normal user port
+    explanation: Incorrect. Do not place user ports in the RSPAN VLAN.
+  answer:
+  - A
+  - D
+  explanation: Plan RSPAN VLAN bandwidth carefully, because mirrored traffic competes with production traffic on trunks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0017
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Why does the analyser on Gi1/0/24 see no traffic?
+    ```
+    DSW1# show monitor session 1
+    Session 1
+    ---------
+    Type                     : Local Session
+    Source Ports             :
+        Both                 : Gi1/0/5
+    Destination Ports        : Gi1/0/5
+    ```
+  choices:
+  - id: A
+    text: The source direction must be rx only
+    explanation: Incorrect. Both is valid.
+  - id: B
+    text: Local sessions require an RSPAN VLAN
+    explanation: Incorrect. Local SPAN does not use a VLAN.
+  - id: C
+    text: Gi1/0/24 must be configured as a trunk
+    explanation: Incorrect. The issue is the wrong destination port.
+  - id: D
+    text: The destination is configured as Gi1/0/5 instead of Gi1/0/24
+    explanation: Correct. The analyser port is not the session destination; also, a port cannot be both source and destination.
+  answer:
+  - D
+  explanation: Correct with no monitor session 1 destination interface Gi1/0/5, then monitor session 1 destination interface Gi1/0/24.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0018
+  difficulty: hard
+  type: single
+  question: "Why might an engineer choose ERSPAN instead of RSPAN?"
+  choices:
+  - id: A
+    text: The source and destination ports are on the same switch
+    explanation: Incorrect. Local SPAN is enough.
+  - id: B
+    text: The network has no IP routing at all
+    explanation: Incorrect. ERSPAN requires IP reachability.
+  - id: C
+    text: The analyser is in a different site reachable only across routed links
+    explanation: Correct. ERSPAN's GRE encapsulation crosses Layer 3 boundaries.
+  - id: D
+    text: Mirrored traffic must be encrypted in transit
+    explanation: Incorrect. ERSPAN does not encrypt; protect it separately if needed.
+  answer:
+  - C
+  explanation: ERSPAN headers add overhead, so verify MTU along the path.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0019
+  difficulty: medium
+  type: single
+  question: "Which IOS XE feature captures packets on the device itself and can export them as a .pcap file, without a SPAN destination port?"
+  choices:
+  - id: A
+    text: Flexible NetFlow
+    explanation: Incorrect. NetFlow records summaries, not packets.
+  - id: B
+    text: Embedded Packet Capture (monitor capture)
+    explanation: Correct. EPC stores packets in a buffer and can export them as pcap.
+  - id: C
+    text: IP SLA
+    explanation: Incorrect. IP SLA generates synthetic test traffic.
+  - id: D
+    text: Conditional debugging with debug ip packet
+    explanation: Incorrect. Debugs print events, not packet captures.
+  answer:
+  - B
+  explanation: 'Example: monitor capture CAP interface Gi1/0/1 both match any, monitor capture CAP start, then monitor capture CAP export flash:cap.pcap.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0020
+  difficulty: medium
+  type: single
+  question: "Which ERSPAN source session command sets the IP address used as the source of the GRE packets?"
+  choices:
+  - id: A
+    text: ip address 10.0.0.11 under destination
+    explanation: Incorrect. Under destination, ip address is the remote collector or receiver address.
+  - id: B
+    text: source interface Loopback0
+    explanation: Incorrect. source interface selects the monitored traffic.
+  - id: C
+    text: erspan-id 10.0.0.11
+    explanation: Incorrect. The ERSPAN ID is a number, not an address.
+  - id: D
+    text: origin ip address 10.0.0.11
+    explanation: Correct. The origin is the local address placed in the outer IP header.
+  answer:
+  - D
+  explanation: The receiver must be able to route back to the origin address, and ACLs must permit GRE.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0021
+  difficulty: hard
+  type: config-task
+  question: "Configure RSPAN: on ASW1 mirror received traffic of Gi1/0/10 into RSPAN VLAN 900; on DSW1 deliver VLAN 900 to the analyser on Gi1/0/48. The trunk between them is Gi1/0/1 on both sides. Verify the sessions."
+  model_answer: |-
+    ASW1(config)# vlan 900
+    ASW1(config-vlan)# remote-span
+    ASW1(config-vlan)# exit
+    ASW1(config)# interface GigabitEthernet1/0/1
+    ASW1(config-if)# switchport trunk allowed vlan add 900
+    ASW1(config-if)# exit
+    ASW1(config)# monitor session 1 source interface GigabitEthernet1/0/10 rx
+    ASW1(config)# monitor session 1 destination remote vlan 900
+
+    DSW1(config)# vlan 900
+    DSW1(config-vlan)# remote-span
+    DSW1(config-vlan)# exit
+    DSW1(config)# interface GigabitEthernet1/0/1
+    DSW1(config-if)# switchport trunk allowed vlan add 900
+    DSW1(config-if)# exit
+    DSW1(config)# monitor session 1 source remote vlan 900
+    DSW1(config)# monitor session 1 destination interface GigabitEthernet1/0/48
+
+    ASW1# show monitor session 1
+    DSW1# show monitor session 1
+    ASW1# show vlan remote-span
+  explanation: Define the RSPAN VLAN on both switches, allow it on the trunk, use the remote VLAN as destination on the source switch and as source on the destination switch.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: encor-350-401-v1.2-4.3-q0022
+  difficulty: medium
+  type: single
+  question: "In a local SPAN session, which port is not allowed to be the session destination?"
+  choices:
+  - id: A
+    text: Any port that is already a source of that session
+    explanation: Correct. A port cannot be source and destination at the same time.
+  - id: B
+    text: A port that has never been configured before
+    explanation: Incorrect. Unused ports are ideal destinations.
+  - id: C
+    text: A port in a different VLAN than the source
+    explanation: Incorrect. The destination VLAN does not matter for local SPAN.
+  - id: D
+    text: A port connected to a packet analyser
+    explanation: Incorrect. That is exactly what destinations are for.
+  answer:
+  - A
+  explanation: Choose a dedicated, otherwise unused port with sufficient speed as the SPAN destination.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original

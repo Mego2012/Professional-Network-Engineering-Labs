@@ -1,0 +1,594 @@
+certification: encor-350-401-v1.2
+topic: '4.4'
+questions:
+- id: encor-350-401-v1.2-4.4-q0001
+  difficulty: easy
+  type: single
+  question: "What does Cisco IP SLA do?"
+  choices:
+  - id: A
+    text: It passively summarizes real user traffic into flow records that are exported to a collector
+    explanation: Incorrect. That is NetFlow.
+  - id: B
+    text: It copies user traffic to a dedicated monitoring port so that a protocol analyser can decode it
+    explanation: Incorrect. That is SPAN.
+  - id: C
+    text: It generates synthetic test traffic to measure availability and performance such as delay, jitter and loss
+    explanation: Correct. IP SLA actively probes the network from the device.
+  - id: D
+    text: It enforces bandwidth contracts with service providers by policing traffic
+    explanation: Incorrect. Policing is a QoS function.
+  answer:
+  - C
+  explanation: IP SLA results can feed object tracking, which drives static routes, HSRP priorities or PBR decisions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0002
+  difficulty: easy
+  type: single
+  question: "Which IP SLA operation type sends ICMP echo requests to test reachability and round-trip time?"
+  choices:
+  - id: A
+    text: udp-jitter
+    explanation: Incorrect. udp-jitter sends UDP packet streams and needs a responder.
+  - id: B
+    text: tcp-connect
+    explanation: Incorrect. tcp-connect measures TCP connection setup time.
+  - id: C
+    text: http
+    explanation: Incorrect. http measures web response time.
+  - id: D
+    text: icmp-echo
+    explanation: Correct. icmp-echo needs no responder on the target.
+  answer:
+  - D
+  explanation: 'Example: ip sla 1, icmp-echo 198.51.100.1 source-interface Gi0/0, frequency 10.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0003
+  difficulty: easy
+  type: single
+  question: "Which command starts IP SLA operation 1 immediately and keeps it running indefinitely?"
+  choices:
+  - id: A
+    text: ip sla operation 1 start-time now life forever
+    explanation: Incorrect. This is not valid syntax.
+  - id: B
+    text: ip sla schedule 1 life forever start-time now
+    explanation: Correct. An operation does nothing until it is scheduled.
+  - id: C
+    text: ip sla enable 1
+    explanation: Incorrect. This is not valid syntax.
+  - id: D
+    text: track 1 ip sla 1 start
+    explanation: Incorrect. Tracking reads results but does not start the operation.
+  answer:
+  - B
+  explanation: Without a schedule, show ip sla statistics shows no results for the operation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0004
+  difficulty: easy
+  type: single
+  question: "Which command is needed on the target device for a udp-jitter operation?"
+  choices:
+  - id: A
+    text: ip sla responder
+    explanation: Correct. The responder answers and timestamps the UDP test packets.
+  - id: B
+    text: ip sla server
+    explanation: Incorrect. This is not the correct command.
+  - id: C
+    text: ip sla schedule responder
+    explanation: Incorrect. Scheduling applies to the source operation.
+  - id: D
+    text: snmp-server enable traps ipsla
+    explanation: Incorrect. This enables notifications, not the responder.
+  answer:
+  - A
+  explanation: The responder adds timestamps so processing delay on the target is removed from the measurement.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0005
+  difficulty: easy
+  type: single
+  question: "Which command shows the latest return code and RTT of IP SLA operations?"
+  choices:
+  - id: A
+    text: show ip sla summary-statistics
+    explanation: Incorrect. This is not the standard command name.
+  - id: B
+    text: show ip sla statistics
+    explanation: Correct. It shows the latest RTT, return code and success and failure counts.
+  - id: C
+    text: show track brief
+    explanation: Incorrect. This shows the state of tracked objects.
+  - id: D
+    text: show ip route track-table
+    explanation: Incorrect. This shows routes linked to track objects.
+  answer:
+  - B
+  explanation: show ip sla configuration displays configured parameters such as frequency and timeout.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0006
+  difficulty: medium
+  type: single
+  question: "Which IP SLA operation measures jitter, one-way delay and packet loss for voice-like traffic?"
+  choices:
+  - id: A
+    text: udp-jitter
+    explanation: Correct. It sends a stream of UDP packets and can calculate MOS and ICPIF with a codec option.
+  - id: B
+    text: icmp-echo
+    explanation: Incorrect. It measures round-trip time and reachability only.
+  - id: C
+    text: dns
+    explanation: Incorrect. It measures DNS resolution time.
+  - id: D
+    text: path-jitter
+    explanation: Incorrect. path-jitter probes hop by hop with ICMP and does not provide the voice scoring of udp-jitter.
+  answer:
+  - A
+  explanation: One-way delay measurements require synchronized clocks (for example NTP) between source and responder.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0007
+  difficulty: medium
+  type: single
+  question: "A static default route should be removed when 198.51.100.1 is no longer reachable. Which elements are required?"
+  choices:
+  - id: A
+    text: An icmp-echo IP SLA operation and an HSRP group referencing it directly with standby track
+    explanation: Incorrect. A track object is needed between IP SLA and the route.
+  - id: B
+    text: A static route with administrative distance 255 and no tracking configured at all
+    explanation: Incorrect. AD 255 makes the route unusable.
+  - id: C
+    text: An icmp-echo IP SLA operation, a track object referencing it, and ip route 0.0.0.0 0.0.0.0 198.51.100.1 track 1
+    explanation: Correct. The static route is withdrawn when the track goes down.
+  - id: D
+    text: A NetFlow monitor that removes the route when flows stop toward the next hop
+    explanation: Incorrect. NetFlow does not control routing.
+  answer:
+  - C
+  explanation: Add a floating static route with a higher AD toward a backup provider so traffic fails over.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0008
+  difficulty: medium
+  type: single
+  question: "What is the default frequency of an IP SLA operation?"
+  choices:
+  - id: A
+    text: 5 seconds
+    explanation: Incorrect. This is not the default.
+  - id: B
+    text: 300 seconds
+    explanation: Incorrect. This is not the default.
+  - id: C
+    text: 1 second
+    explanation: Incorrect. This would be very aggressive as a default.
+  - id: D
+    text: 60 seconds
+    explanation: Correct. Operations run every 60 seconds unless frequency is configured.
+  answer:
+  - D
+  explanation: The timeout should be lower than the frequency; the default timeout is 5000 ms.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement is correct?
+    ```
+    R1# show ip sla statistics 1
+    IPSLAs Latest Operation Statistics
+
+    IPSLA operation id: 1
+            Latest RTT: NoConnection/Busy/Timeout
+    Latest operation start time: 10:15:02 UTC Tue Dec 22 2026
+    Latest operation return code: Timeout
+    Number of successes: 152
+    Number of failures: 3
+    Operation time to live: Forever
+    ```
+  choices:
+  - id: A
+    text: The operation is not scheduled
+    explanation: Incorrect. It has run 155 times and lives forever.
+  - id: B
+    text: The responder is missing on the target, which is required for icmp-echo
+    explanation: Incorrect. icmp-echo needs no responder.
+  - id: C
+    text: The latest probe received no reply within the timeout, so a tracking object using it would go down
+    explanation: Correct. Return code Timeout means the last probe failed.
+  - id: D
+    text: The operation measured an RTT above the threshold
+    explanation: Incorrect. That would show OverThreshold with an RTT value.
+  answer:
+  - C
+  explanation: Check reachability to the target, the source interface used by the probe and any ACLs dropping ICMP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0010
+  difficulty: medium
+  type: single
+  question: "What is the difference between track 1 ip sla 1 reachability and track 1 ip sla 1 state?"
+  choices:
+  - id: A
+    text: Reachability uses ICMP and state uses UDP
+    explanation: Incorrect. Both read the same operation results.
+  - id: B
+    text: Reachability is up for OK and OverThreshold; state is up only for OK
+    explanation: Correct. OverThreshold still means the target replied.
+  - id: C
+    text: Reachability works only with HSRP, and state works only with static routes
+    explanation: Incorrect. Both can be used by any tracking client.
+  - id: D
+    text: State is up for OK and Timeout; reachability is up only for OK
+    explanation: Incorrect. Timeout means down for both.
+  answer:
+  - B
+  explanation: Use state when exceeding the threshold should also trigger failover.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0011
+  difficulty: medium
+  type: multiple
+  question: "Which two IP SLA operations require ip sla responder on the target Cisco device? (Choose two.)"
+  choices:
+  - id: A
+    text: dns
+    explanation: Incorrect. A DNS server answers the query.
+  - id: B
+    text: http
+    explanation: Incorrect. A web server answers the request.
+  - id: C
+    text: udp-echo to a port with no service
+    explanation: Correct. The responder listens on the configured UDP port.
+  - id: D
+    text: icmp-echo
+    explanation: Incorrect. Any IP host answers ICMP echo.
+  - id: E
+    text: udp-jitter
+    explanation: Correct. The responder reflects and timestamps the UDP stream.
+  answer:
+  - C
+  - E
+  explanation: tcp-connect also uses the responder when the target port has no listening service.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0012
+  difficulty: medium
+  type: single
+  question: "Which track option prevents a flapping IP SLA result from causing repeated route changes?"
+  choices:
+  - id: A
+    text: delay down 10 up 30 under the track object
+    explanation: Correct. The track state changes only after the condition persists.
+  - id: B
+    text: frequency 1 under the IP SLA operation itself
+    explanation: Incorrect. A shorter frequency would detect flaps faster, not dampen them.
+  - id: C
+    text: threshold 1 under the IP SLA operation
+    explanation: Incorrect. A 1 ms threshold would trigger OverThreshold constantly.
+  - id: D
+    text: ip route ... permanent
+    explanation: Incorrect. permanent keeps the route even when the interface is down and ignores tracking intent.
+  answer:
+  - A
+  explanation: Delays smooth the reaction of tracking clients such as static routes and HSRP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0013
+  difficulty: medium
+  type: single
+  question: "Why should an IP SLA icmp-echo probe for a primary ISP use source-interface or a specific source address?"
+  choices:
+  - id: A
+    text: To encrypt the probe packets toward the target
+    explanation: Incorrect. Source selection does not encrypt anything.
+  - id: B
+    text: To make the probes count as NetFlow flows
+    explanation: Incorrect. NetFlow is unrelated.
+  - id: C
+    text: Because icmp-echo operations fail without a source
+    explanation: Incorrect. A source is chosen automatically if not configured.
+  - id: D
+    text: To ensure probes leave through the primary path and test it, rather than following the backup route
+    explanation: Correct. Otherwise, after failover the probe could succeed over the backup and restore the failed path.
+  answer:
+  - D
+  explanation: A host route to the probe target through the primary next hop is another common safeguard.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration. When ISP-A fails, traffic does not move to ISP-B. Why?
+    ```
+    ip sla 1
+     icmp-echo 198.51.100.1 source-interface GigabitEthernet0/0
+     frequency 10
+    track 1 ip sla 1 reachability
+    ip route 0.0.0.0 0.0.0.0 198.51.100.1 track 1
+    ip route 0.0.0.0 0.0.0.0 203.0.113.1 250
+    ```
+  choices:
+  - id: A
+    text: The floating route must have AD 1
+    explanation: Incorrect. Then it would always be preferred or shared with the primary.
+  - id: B
+    text: ip sla schedule 1 is missing, so the track never goes down after the failure
+    explanation: Correct. An unscheduled operation produces no results, so the route is never withdrawn.
+  - id: C
+    text: The track object must use state instead of reachability
+    explanation: Incorrect. Either option goes down on Timeout.
+  - id: D
+    text: The source-interface keyword prevents failover
+    explanation: Incorrect. It ensures the primary path is tested.
+  answer:
+  - B
+  explanation: Add ip sla schedule 1 life forever start-time now, then verify with show track 1 and show ip route static.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0015
+  difficulty: hard
+  type: single
+  question: "An icmp-echo operation has threshold 100 and timeout 500. A reply arrives after 250 ms. What is the return code?"
+  choices:
+  - id: A
+    text: OK
+    explanation: Incorrect. The RTT exceeded the threshold.
+  - id: B
+    text: Timeout
+    explanation: Incorrect. The reply arrived before the 500 ms timeout.
+  - id: C
+    text: NoConnection/Busy
+    explanation: Incorrect. A reply was received.
+  - id: D
+    text: OverThreshold
+    explanation: Correct. A reply above the threshold but within the timeout is OverThreshold.
+  answer:
+  - D
+  explanation: track ... reachability stays up for OverThreshold; track ... state goes down.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0016
+  difficulty: hard
+  type: single
+  question: "How can IP SLA influence which HSRP router is active?"
+  choices:
+  - id: A
+    text: A track object referencing the IP SLA operation is used with standby <group> track <object> decrement <value>
+    explanation: Correct. Failed probes lower the HSRP priority.
+  - id: B
+    text: IP SLA sends HSRP coup messages directly when probes fail
+    explanation: Incorrect. IP SLA does not speak HSRP.
+  - id: C
+    text: HSRP uses IP SLA as its hello mechanism instead of multicast
+    explanation: Incorrect. HSRP hellos are independent of IP SLA.
+  - id: D
+    text: IP SLA changes the virtual IP address of the group
+    explanation: Incorrect. The virtual IP does not change.
+  answer:
+  - A
+  explanation: The peer must have preemption enabled to take over when the priority drops.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0017
+  difficulty: hard
+  type: multiple
+  question: "Which two measurements can a udp-jitter operation report? (Choose two.)"
+  choices:
+  - id: A
+    text: CPU utilization of the target router
+    explanation: Incorrect. Use SNMP for CPU statistics.
+  - id: B
+    text: Packet loss and out-of-sequence packets
+    explanation: Correct. The stream reveals loss and reordering.
+  - id: C
+    text: Source-to-destination and destination-to-source jitter
+    explanation: Correct. Jitter is measured in both directions.
+  - id: D
+    text: DNS resolution time
+    explanation: Incorrect. That is the dns operation.
+  - id: E
+    text: Number of BGP prefixes received
+    explanation: Incorrect. IP SLA does not measure routing tables.
+  answer:
+  - B
+  - C
+  explanation: With the codec option, udp-jitter also calculates MOS and ICPIF voice quality scores.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. What happened?
+    ```
+    R1# show track 1
+    Track 1
+      IP SLA 1 reachability
+      Reachability is Down
+        3 changes, last change 00:00:42
+      Latest operation return code: Timeout
+      Tracked by:
+        Static IP Routing 0
+    ```
+  choices:
+  - id: A
+    text: HSRP lowered its priority because of the probe failure
+    explanation: Incorrect. The client listed is static routing, not HSRP.
+  - id: B
+    text: The track object is waiting for the operation to be scheduled
+    explanation: Incorrect. A return code of Timeout shows the operation is running.
+  - id: C
+    text: The tracked static route was withdrawn because the IP SLA probe timed out
+    explanation: Correct. Static IP Routing is the client; down state removes the route.
+  - id: D
+    text: The tracked route is still installed because reachability ignores timeouts
+    explanation: Incorrect. Reachability goes down on Timeout.
+  answer:
+  - C
+  explanation: show ip route static would now show the floating backup route if one is configured.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0019
+  difficulty: medium
+  type: single
+  question: "Which IP SLA operation measures the time to establish a TCP session to a server port?"
+  choices:
+  - id: A
+    text: udp-echo
+    explanation: Incorrect. udp-echo measures UDP round-trip time.
+  - id: B
+    text: icmp-jitter
+    explanation: Incorrect. It measures ICMP-based jitter, not TCP setup time.
+  - id: C
+    text: http raw
+    explanation: Incorrect. http measures web transactions, including DNS and TCP phases.
+  - id: D
+    text: tcp-connect
+    explanation: Correct. It times the TCP three-way handshake to the target port.
+  answer:
+  - D
+  explanation: 'Example: tcp-connect 192.0.2.80 443. A Cisco responder is needed only when no real service listens on the port.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0020
+  difficulty: medium
+  type: single
+  question: "Which command shows the configured frequency, timeout, threshold and target of operation 1?"
+  choices:
+  - id: A
+    text: show ip sla configuration 1
+    explanation: Correct. It lists all parameters, including defaults.
+  - id: B
+    text: show ip sla statistics 1
+    explanation: Incorrect. This shows results, not configuration details.
+  - id: C
+    text: show running-config | section ip sla 1 brief
+    explanation: Incorrect. brief is not valid in that pipe form, and this is not the dedicated command.
+  - id: D
+    text: show track 1 detail
+    explanation: Incorrect. This shows the track object.
+  answer:
+  - A
+  explanation: Defaults (60 s frequency, 5000 ms timeout and threshold) appear in this output even if not configured.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0021
+  difficulty: hard
+  type: config-task
+  question: "On R1, configure an IP SLA probe every 5 seconds to ISP-A next hop 198.51.100.1 from Gi0/0, track its reachability with a 10-second down and 20-second up delay, make the default route through 198.51.100.1 depend on it, and add a floating default route via ISP-B 203.0.113.1. Verify."
+  model_answer: |-
+    R1(config)# ip sla 10
+    R1(config-ip-sla)# icmp-echo 198.51.100.1 source-interface GigabitEthernet0/0
+    R1(config-ip-sla-echo)# frequency 5
+    R1(config-ip-sla-echo)# exit
+    R1(config)# ip sla schedule 10 life forever start-time now
+    R1(config)# track 10 ip sla 10 reachability
+    R1(config-track)# delay down 10 up 20
+    R1(config-track)# exit
+    R1(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1 track 10
+    R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1 250
+    R1(config)# end
+    R1# show ip sla statistics 10
+    R1# show track 10
+    R1# show ip route static
+  explanation: IP SLA plus object tracking plus a tracked static route and a floating static route give automatic ISP failover.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original
+- id: encor-350-401-v1.2-4.4-q0022
+  difficulty: medium
+  type: single
+  question: "A PBR route map must send traffic to 192.0.2.9 only while an IP SLA probe to that next hop succeeds. Which set command uses tracking for this?"
+  choices:
+  - id: A
+    text: set ip next-hop 192.0.2.9 track 5
+    explanation: Incorrect. The track keyword is used with verify-availability, not directly like this.
+  - id: B
+    text: set ip next-hop verify-availability 192.0.2.9 1 track 5
+    explanation: Correct. When track 5 (fed by IP SLA) is down, this next hop is skipped.
+  - id: C
+    text: set ip default next-hop 192.0.2.9 sla 5 verify-availability
+    explanation: Incorrect. There is no sla keyword on this command.
+  - id: D
+    text: set ip sla 5 next-hop 192.0.2.9
+    explanation: Incorrect. This is not valid route-map syntax.
+  answer:
+  - B
+  explanation: If the tracked next hop is unavailable and no other set clause applies, packets are routed normally using the routing table.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  - https://www.rfc-editor.org/rfc/rfc792
+  source: original

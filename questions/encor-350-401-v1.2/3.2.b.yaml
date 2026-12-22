@@ -145,7 +145,7 @@ questions:
     explanation: Incorrect. Network type does not create a router ID.
   answer:
   - C
-  explanation: 'Example: router ospfv3 1 then router-id 1.1.1.1 (or ipv6 router ospf 1 in traditional mode).'
+  explanation: 'Example: router ospfv3 1 then router-id 10.255.255.1 (or ipv6 router ospf 1 in traditional mode).'
   references:
   - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
   - https://www.rfc-editor.org/rfc/rfc2328
@@ -209,7 +209,7 @@ questions:
     ```
     R1# show ip ospf neighbor
     Neighbor ID     Pri   State           Dead Time   Address         Interface
-    2.2.2.2           1   EXSTART/DR      00:00:37    10.0.12.2       GigabitEthernet0/1
+    10.255.255.2      1   EXSTART/DR      00:00:37    10.0.12.2       GigabitEthernet0/1
 
     R1# show interfaces Gi0/1 | include MTU
       MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
@@ -373,9 +373,9 @@ questions:
     Refer to the outputs. Both routers reach FULL, but neither installs the other's LAN routes. What is the cause?
     ```
     R1# show ip ospf interface Gi0/1 | include Network Type
-      Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1
+      Process ID 1, Router ID 10.255.255.1, Network Type BROADCAST, Cost: 1
     R2# show ip ospf interface Gi0/1 | include Network Type
-      Process ID 1, Router ID 2.2.2.2, Network Type POINT_TO_POINT, Cost: 1
+      Process ID 1, Router ID 10.255.255.2, Network Type POINT_TO_POINT, Cost: 1
     ```
   choices:
   - id: A
@@ -406,9 +406,9 @@ questions:
     ```
     R3# show ip ospf neighbor
     Neighbor ID     Pri   State           Dead Time   Address         Interface
-    1.1.1.1           1   FULL/DR         00:00:33    10.0.0.1        GigabitEthernet0/0
-    2.2.2.2           1   FULL/BDR        00:00:39    10.0.0.2        GigabitEthernet0/0
-    4.4.4.4           1   2WAY/DROTHER    00:00:31    10.0.0.4        GigabitEthernet0/0
+    10.255.255.1      1   FULL/DR         00:00:33    10.0.0.1        GigabitEthernet0/0
+    10.255.255.2      1   FULL/BDR        00:00:39    10.0.0.2        GigabitEthernet0/0
+    10.255.255.4      1   2WAY/DROTHER    00:00:31    10.0.0.4        GigabitEthernet0/0
     ```
   choices:
   - id: A
@@ -463,7 +463,7 @@ questions:
     Refer to the configuration. R1 Gi0/2 faces users in 10.1.10.0/24. No OSPF neighbor should form on Gi0/2, but the network must be advertised. What is wrong?
     ```
     router ospf 1
-     router-id 1.1.1.1
+     router-id 10.255.255.1
      passive-interface default
      network 10.0.12.0 0.0.0.3 area 0
      network 10.1.10.0 0.0.0.255 area 1
@@ -549,10 +549,10 @@ questions:
 - id: encor-350-401-v1.2-3.2.b-q0021
   difficulty: hard
   type: config-task
-  question: "Configure R1 as an ABR: Gi0/1 (10.0.12.1/30) is in area 0 as a point-to-point link; Gi0/2 (10.1.0.1/24) and Gi0/3 (10.1.1.1/24) are user LANs in area 1 with no neighbors. Use router ID 1.1.1.1, advertise area 1 to the backbone as 10.1.0.0/23, and verify."
+  question: "Configure R1 as an ABR: Gi0/1 (10.0.12.1/30) is in area 0 as a point-to-point link; Gi0/2 (10.1.0.1/24) and Gi0/3 (10.1.1.1/24) are user LANs in area 1 with no neighbors. Use router ID 10.255.255.1, advertise area 1 to the backbone as 10.1.0.0/23, and verify."
   model_answer: |-
     R1(config)# router ospf 1
-    R1(config-router)# router-id 1.1.1.1
+    R1(config-router)# router-id 10.255.255.1
     R1(config-router)# passive-interface default
     R1(config-router)# no passive-interface GigabitEthernet0/1
     R1(config-router)# area 1 range 10.1.0.0 255.255.254.0

@@ -1,0 +1,581 @@
+certification: encor-350-401-v1.2
+topic: '4.1'
+questions:
+- id: encor-350-401-v1.2-4.1-q0001
+  difficulty: easy
+  type: single
+  question: "A syslog server filters on numeric severity. Which number does Cisco IOS XE assign to warnings messages?"
+  choices:
+  - id: A
+    text: '2'
+    explanation: Incorrect. 2 is critical.
+  - id: B
+    text: '3'
+    explanation: Incorrect. 3 is errors.
+  - id: C
+    text: '5'
+    explanation: Incorrect. 5 is notifications.
+  - id: D
+    text: '4'
+    explanation: Correct. Level 4 is warnings.
+  answer:
+  - D
+  explanation: 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0002
+  difficulty: easy
+  type: single
+  question: "A router is configured with logging trap warnings. Which messages are sent to the syslog server?"
+  choices:
+  - id: A
+    text: Only messages of severity 4
+    explanation: Incorrect. The configured level includes all more severe levels.
+  - id: B
+    text: Messages of severity 0 through 4
+    explanation: Correct. The configured level and all more severe (lower-numbered) levels are sent.
+  - id: C
+    text: Messages of severity 4 through 7
+    explanation: Incorrect. Higher numbers are less severe and are excluded.
+  - id: D
+    text: All messages except debugging
+    explanation: Incorrect. That would be logging trap informational.
+  answer:
+  - B
+  explanation: logging host <ip> defines the server; logging trap <level> sets the threshold for remote syslog.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0003
+  difficulty: easy
+  type: single
+  question: "What does the character U mean in Cisco ping output?"
+  choices:
+  - id: A
+    text: A reply was received
+    explanation: Incorrect. Success is shown as !.
+  - id: B
+    text: The request timed out
+    explanation: Incorrect. A timeout is shown as a period.
+  - id: C
+    text: A destination unreachable message was received
+    explanation: Correct. A device on the path returned ICMP unreachable.
+  - id: D
+    text: The packet needs fragmenting but the DF bit is set
+    explanation: Incorrect. That is shown as M.
+  answer:
+  - C
+  explanation: 'Other codes: Q source quench, M could not fragment, ? unknown packet type, & TTL exceeded.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0004
+  difficulty: easy
+  type: single
+  question: "Which UDP ports are used by SNMP agents for queries and by managers to receive traps?"
+  choices:
+  - id: A
+    text: 161 for queries and 162 for traps
+    explanation: Correct. Managers poll agents on UDP 161; agents send notifications to UDP 162.
+  - id: B
+    text: 162 for queries and 161 for traps
+    explanation: Incorrect. The ports are reversed.
+  - id: C
+    text: 514 for queries and 515 for traps
+    explanation: Incorrect. UDP 514 is syslog.
+  - id: D
+    text: 123 for queries and 124 for traps
+    explanation: Incorrect. UDP 123 is NTP.
+  answer:
+  - A
+  explanation: SNMPv2c and v3 also support informs, which are acknowledged notifications.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0005
+  difficulty: easy
+  type: single
+  question: "An SNMPv3 group must reject any request that is not both authenticated and encrypted. Which security level should it use?"
+  choices:
+  - id: A
+    text: noAuthNoPriv
+    explanation: Incorrect. Neither authentication nor encryption.
+  - id: B
+    text: authPriv
+    explanation: Correct. Messages are authenticated (for example SHA) and encrypted (for example AES).
+  - id: C
+    text: authNoPriv
+    explanation: Incorrect. Authentication only, no encryption.
+  - id: D
+    text: community
+    explanation: Incorrect. Community strings are the v1/v2c model, sent in clear text.
+  answer:
+  - B
+  explanation: On IOS XE, snmp-server group <name> v3 priv requires authPriv for users in that group.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0006
+  difficulty: medium
+  type: single
+  question: "What does the syslog message %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down tell you?"
+  choices:
+  - id: A
+    text: An error of severity 5 caused by the line card
+    explanation: Incorrect. Severity 5 is notifications, not errors.
+  - id: B
+    text: A debugging message generated by debug ip packet
+    explanation: Incorrect. Debug messages are severity 7.
+  - id: C
+    text: A facility LINEPROTO event of severity 5 (notifications)
+    explanation: 'Correct. The format is %FACILITY-SEVERITY-MNEMONIC: description.'
+  - id: D
+    text: A message that only appears with logging trap debugging set
+    explanation: Incorrect. Severity 5 is sent at the default informational trap level.
+  answer:
+  - C
+  explanation: Use service timestamps log datetime msec so messages can be correlated across devices.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0007
+  difficulty: medium
+  type: single
+  question: "An administrator connected with SSH does not see log messages in the session. Which command displays them for that session?"
+  choices:
+  - id: A
+    text: terminal monitor
+    explanation: Correct. It enables logging to the current vty session (subject to logging monitor level).
+  - id: B
+    text: logging console
+    explanation: Incorrect. This controls the console port only.
+  - id: C
+    text: logging buffered 64000
+    explanation: Incorrect. This stores logs in memory but does not display them in the session.
+  - id: D
+    text: show logging
+    explanation: Incorrect. This shows the buffer contents once; it does not stream new messages.
+  answer:
+  - A
+  explanation: terminal monitor is per session and is lost when the session closes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0008
+  difficulty: medium
+  type: single
+  question: "Which feature of Cisco traceroute on IOS XE identifies each router along the path?"
+  choices:
+  - id: A
+    text: It sends ICMP echo requests with the record-route option and reads the stored list of hops
+    explanation: Incorrect. That is extended ping with record route, limited to nine hops.
+  - id: B
+    text: It queries each router with SNMP for the next-hop toward the destination address
+    explanation: Incorrect. Traceroute does not use SNMP.
+  - id: C
+    text: It sends TCP SYN packets to port 179 on each router to discover the BGP path
+    explanation: Incorrect. Traceroute does not use BGP sessions.
+  - id: D
+    text: It sends probes with increasing TTL and lists the source of each ICMP time-exceeded reply
+    explanation: Correct. Each router that decrements TTL to zero reveals itself.
+  answer:
+  - D
+  explanation: Cisco IOS traceroute uses UDP probes to high ports (starting at 33434) and stops when it receives port unreachable from the destination.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. What does the result indicate?
+    ```
+    R1# traceroute 198.51.100.10
+    Type escape sequence to abort.
+    Tracing the route to 198.51.100.10
+      1 10.0.12.2 1 msec 1 msec 1 msec
+      2 10.0.23.3 2 msec 1 msec 2 msec
+      3 10.0.34.4 !A  *  !A
+    ```
+  choices:
+  - id: A
+    text: 10.0.34.4 is administratively prohibiting the traffic, for example with an ACL
+    explanation: Correct. !A means administratively prohibited ICMP unreachable.
+  - id: B
+    text: The destination host is down
+    explanation: Incorrect. A down host typically produces timeouts or !H, not !A.
+  - id: C
+    text: The TTL of the probes is too low to reach the destination
+    explanation: Incorrect. Traceroute increases TTL automatically.
+  - id: D
+    text: There is a routing loop between hops 2 and 3
+    explanation: Incorrect. A loop would show alternating repeated hops.
+  answer:
+  - A
+  explanation: 'Traceroute codes: * timeout, !H host unreachable, !N network unreachable, !A administratively prohibited, !P protocol unreachable.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0010
+  difficulty: medium
+  type: single
+  question: "Why should debug ip packet be limited with an access list on a production router?"
+  choices:
+  - id: A
+    text: Without an ACL the debug does not start
+    explanation: Incorrect. It starts, but shows all process-switched packets.
+  - id: B
+    text: The ACL encrypts the debug output
+    explanation: Incorrect. ACLs do not encrypt anything.
+  - id: C
+    text: It can generate large volumes of output and CPU load, so the ACL restricts it to relevant traffic
+    explanation: Correct. For example debug ip packet 100 detail limits output to ACL 100 matches.
+  - id: D
+    text: The ACL makes CEF-switched packets visible
+    explanation: Incorrect. The ACL limits output; CEF-switched traffic is still not shown.
+  answer:
+  - C
+  explanation: Prefer logging buffered and no logging console during debugs, and stop debugs with undebug all.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0011
+  difficulty: medium
+  type: single
+  question: "Which command limits debugging output to events related to interface GigabitEthernet0/1 only?"
+  choices:
+  - id: A
+    text: debug interface GigabitEthernet0/1 all-events detail
+    explanation: Incorrect. This is not valid syntax.
+  - id: B
+    text: debug condition interface GigabitEthernet0/1
+    explanation: Correct. Conditional debugging filters supported debugs by the interface.
+  - id: C
+    text: logging filter GigabitEthernet0/1
+    explanation: Incorrect. This is not a valid command.
+  - id: D
+    text: terminal monitor GigabitEthernet0/1
+    explanation: Incorrect. terminal monitor takes no interface.
+  answer:
+  - B
+  explanation: Verify with show debug condition and remove with undebug condition or no debug condition all.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0012
+  difficulty: medium
+  type: multiple
+  question: "Which two SNMP versions use community strings for access control? (Choose two.)"
+  choices:
+  - id: A
+    text: SNMPv3 with authNoPriv
+    explanation: Incorrect. This is still user-based, with authentication.
+  - id: B
+    text: NETCONF
+    explanation: Incorrect. NETCONF is not an SNMP version.
+  - id: C
+    text: SNMPv1
+    explanation: Correct. Community strings are sent in clear text.
+  - id: D
+    text: SNMPv3
+    explanation: Incorrect. SNMPv3 uses the user-based security model.
+  - id: E
+    text: SNMPv2c
+    explanation: Correct. The c stands for community-based.
+  answer:
+  - C
+  - E
+  explanation: SNMPv2c added GetBulk and informs. Restrict communities with ACLs and prefer SNMPv3 authPriv.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0013
+  difficulty: medium
+  type: single
+  question: "Which SNMP operation lets a manager retrieve a large table efficiently in SNMPv2c and SNMPv3?"
+  choices:
+  - id: A
+    text: GetNext
+    explanation: Incorrect. GetNext returns one object at a time.
+  - id: B
+    text: Set
+    explanation: Incorrect. Set changes values on the agent.
+  - id: C
+    text: Trap
+    explanation: Incorrect. Traps are sent by the agent without a request.
+  - id: D
+    text: GetBulk
+    explanation: Correct. GetBulk returns many variables in a single response.
+  answer:
+  - D
+  explanation: GetBulk was introduced with SNMPv2 and does not exist in SNMPv1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0014
+  difficulty: medium
+  type: single
+  question: "Which extended ping option helps find the path MTU between two routers?"
+  choices:
+  - id: A
+    text: Increasing the repeat count to 1000
+    explanation: Incorrect. A higher count does not test MTU.
+  - id: B
+    text: Changing the type of service field to 0xB8 (EF) marking
+    explanation: Incorrect. This tests QoS marking, not MTU.
+  - id: C
+    text: Setting the DF bit and sweeping the datagram size
+    explanation: Correct. Packets larger than the path MTU fail with M (could not fragment).
+  - id: D
+    text: Using a loopback as the source interface
+    explanation: Incorrect. This tests reachability of the loopback, not MTU.
+  answer:
+  - C
+  explanation: Extended ping also tests return routing by setting the source address to a specific interface.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Why does pinging from R1's Loopback0 fail while a normal ping succeeds?
+    ```
+    R1# ping 198.51.100.10
+    !!!!!
+    R1# ping 198.51.100.10 source Loopback0
+    .....
+    Success rate is 0 percent (0/5)
+    ```
+  choices:
+  - id: A
+    text: The remote host has no route back to R1's Loopback0 network
+    explanation: Correct. Sourcing from the loopback tests the return path for that prefix.
+  - id: B
+    text: Loopback interfaces cannot source ICMP packets
+    explanation: Incorrect. Loopbacks are commonly used as ping sources.
+  - id: C
+    text: The destination blocks ICMP from all sources
+    explanation: Incorrect. The first ping succeeded.
+  - id: D
+    text: The DF bit is set on packets from a loopback
+    explanation: Incorrect. The DF bit is not set by default.
+  answer:
+  - A
+  explanation: Check that the loopback prefix is advertised (for example in OSPF or BGP) and allowed through NAT or ACLs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0016
+  difficulty: hard
+  type: single
+  question: "Which IOS XE commands capture the forwarding decisions for packets from 10.1.1.10 in the data plane?"
+  choices:
+  - id: A
+    text: debug ip packet 10 detail, then terminal monitor
+    explanation: Incorrect. debug ip packet shows only process-switched packets.
+  - id: B
+    text: debug platform condition ipv4 10.1.1.10/32 both, debug platform packet-trace packet 128, debug platform condition start
+    explanation: Correct. Packet trace records the path and verdict of matching packets.
+  - id: C
+    text: monitor capture CAP interface Gi0/1 both, then show logging
+    explanation: Incorrect. A capture stores packets but does not explain forwarding decisions, and show logging does not display it.
+  - id: D
+    text: logging trap debugging, then logging host 10.1.1.10
+    explanation: Incorrect. This only sends syslog to a server.
+  answer:
+  - B
+  explanation: Review results with show platform packet-trace summary and stop with debug platform condition stop.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0017
+  difficulty: hard
+  type: single
+  question: "A network management station must receive notifications that the router retransmits until they are acknowledged. Which option should be configured?"
+  choices:
+  - id: A
+    text: snmp-server host 192.0.2.50 traps version 2c
+    explanation: Incorrect. Traps are not acknowledged.
+  - id: B
+    text: logging host 192.0.2.50 transport udp
+    explanation: Incorrect. UDP syslog is not acknowledged.
+  - id: C
+    text: snmp-server community CHANGE_ME_LAB_ONLY RO 10
+    explanation: Incorrect. Community strings grant polling access; they do not configure notifications.
+  - id: D
+    text: snmp-server host 192.0.2.50 informs version 2c
+    explanation: Correct. Informs are acknowledged by the receiver and retransmitted if needed.
+  answer:
+  - D
+  explanation: Informs require SNMPv2c or SNMPv3; SNMPv1 supports only traps.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0018
+  difficulty: hard
+  type: multiple
+  question: "Which two SNMPv3 commands are needed to create a user with SHA authentication and AES encryption on IOS XE? (Choose two.)"
+  choices:
+  - id: A
+    text: snmp-server enable traps snmp authentication v3
+    explanation: Incorrect. This enables notifications, not a user.
+  - id: B
+    text: snmp-server user nms-user NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+    explanation: Correct. The user binds the authentication and privacy keys to the group.
+  - id: C
+    text: snmp-server community CHANGE_ME_LAB_ONLY RW
+    explanation: Incorrect. Communities are SNMPv1/v2c.
+  - id: D
+    text: snmp-server group NMS-GROUP v3 priv
+    explanation: Correct. The group defines the authPriv security level.
+  - id: E
+    text: username nms-user secret CHANGE_ME_LAB_ONLY
+    explanation: Incorrect. Local login users are separate from SNMP users.
+  answer:
+  - B
+  - D
+  explanation: SNMPv3 users are not shown in show running-config; verify with show snmp user.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0019
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration. The syslog server 192.0.2.50 receives no messages from R1. What is the most likely cause?
+    ```
+    logging host 192.0.2.50
+    logging trap emergencies
+    logging source-interface Loopback0
+    service timestamps log datetime msec
+    ```
+  choices:
+  - id: A
+    text: logging source-interface must be a physical interface
+    explanation: Incorrect. Loopbacks are recommended as stable sources.
+  - id: B
+    text: The trap level is emergencies, so only severity 0 messages are sent
+    explanation: Correct. Normal events like interface changes (severity 3-5) are filtered.
+  - id: C
+    text: service timestamps blocks remote logging
+    explanation: Incorrect. Timestamps only change the message format.
+  - id: D
+    text: logging host must also specify transport tcp
+    explanation: Incorrect. UDP 514 is the default and works.
+  answer:
+  - B
+  explanation: The default trap level is informational (6). Set an appropriate level such as logging trap notifications.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0020
+  difficulty: medium
+  type: single
+  question: "Which command shows logging configuration and the messages stored in the local buffer?"
+  choices:
+  - id: A
+    text: show syslog
+    explanation: Incorrect. This is not a valid IOS XE command.
+  - id: B
+    text: show debugging
+    explanation: Incorrect. This lists active debugs.
+  - id: C
+    text: show snmp
+    explanation: Incorrect. This shows SNMP counters.
+  - id: D
+    text: show logging
+    explanation: Correct. It shows destinations, levels, counters and the buffer.
+  answer:
+  - D
+  explanation: Set the buffer size and level with logging buffered <size> <level>.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0021
+  difficulty: medium
+  type: single
+  question: "A traceroute shows asterisks at hop 4, but later hops reply and the destination is reached. What is the most likely explanation?"
+  choices:
+  - id: A
+    text: The destination is unreachable
+    explanation: Incorrect. The trace completes successfully.
+  - id: B
+    text: Hop 4 is a routing loop
+    explanation: Incorrect. A loop shows repeating addresses.
+  - id: C
+    text: The router at hop 4 does not send or rate-limits ICMP time-exceeded messages
+    explanation: Correct. Forwarding works, but the device hides itself from traceroute.
+  - id: D
+    text: The MTU at hop 4 is too small for the probe
+    explanation: Incorrect. Small UDP probes are not affected by typical MTU limits.
+  answer:
+  - C
+  explanation: Many devices rate-limit ICMP generation (for example ip icmp rate-limit unreachable), so missing hops are not necessarily failures.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
+- id: encor-350-401-v1.2-4.1-q0022
+  difficulty: hard
+  type: config-task
+  question: "Configure R1 to send syslog messages of severity notifications and more severe to 192.0.2.50 from Loopback0 with millisecond timestamps, keep warnings and more severe messages in a 64 KB local buffer, and stop log messages on the console. Then verify."
+  model_answer: |-
+    R1(config)# service timestamps log datetime msec
+    R1(config)# logging host 192.0.2.50
+    R1(config)# logging trap notifications
+    R1(config)# logging source-interface Loopback0
+    R1(config)# logging buffered 65536 warnings
+    R1(config)# no logging console
+    R1(config)# end
+    R1# show logging
+    (Expect: Console logging disabled; Buffer logging level warnings, 65536 bytes;
+    Trap logging level notifications; logging to 192.0.2.50 with source Loopback0.)
+  explanation: Syslog destinations each have their own severity threshold. Disabling console logging protects the CPU during heavy logging or debugging.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://www.rfc-editor.org/rfc/rfc3411
+  source: original
