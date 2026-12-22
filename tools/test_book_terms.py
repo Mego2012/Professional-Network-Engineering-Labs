@@ -128,3 +128,12 @@ def test_idempotent_and_check(lex, tmp_path):
     assert bt.main(["--check", str(book)]) == 0
     assert conv(lex, once) == once
     assert (book / "REVIEW.md").read_text(encoding="utf-8") == "الراوتر\n"
+
+
+def test_keep_snippet_leaves_line_unchanged():
+    lex = bt.load_lexicon()
+    text = "اقرأ سياسة إعادة الاختبار قبل الحجز.\nالراوتر يعمل."
+    out = bt.convert_text(text, lex, keep=["سياسة إعادة الاختبار"])
+    first, second = out.split("\n")
+    assert first == "اقرأ سياسة إعادة الاختبار قبل الحجز."
+    assert "Router" in second

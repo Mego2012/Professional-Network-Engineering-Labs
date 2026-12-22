@@ -29,6 +29,7 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TERMS_FILE = REPO_ROOT / "books" / "terms-en.yaml"
+KEEP_FILE = REPO_ROOT / "books" / "terms-keep.yaml"
 BOOKS_DIR = REPO_ROOT / "books" / "ar"
 
 AR_LETTER = "\u0621-\u063a\u0641-\u064a\u0671-\u06d3"
@@ -263,9 +264,19 @@ def convert_line(line: str, lex: Lexicon, book: str | None, found: list | None =
     return "".join(out)
 
 
+def load_keep(path: Path = KEEP_FILE) -> dict[str, list[str]]:
+    """Lines reviewed by an editor where the Arabic word is meant in another sense (books/terms-keep.yaml)."""
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {k: [str(x) for x in v or []] for k, v in data.items()}
+
+
 def convert_text(text: str, lex: Lexicon, book: str | None = None, glossary: bool = False,
-                 report: list | None = None) -> str:
-    """Convert a whole Markdown file. `report` collects (line number, Arabic form, replacement)."""
+                 report: list | None = None, keep: list[str] | None = None) -> str:
+    """Convert a whole Markdown file. `report` collects (line number, Arabic form, replacement).
+    A line that contains one of the `keep` snippets is left as it is."""
+    keep = keep or []
     lines = text.split("\n")
     fence = None
     for n, line in enumerate(lines):
@@ -280,6 +291,8 @@ def convert_text(text: str, lex: Lexicon, book: str | None = None, glossary: boo
         stripped = line.lstrip()
         # headings, topic checklists that repeat the section titles, and glossary rows stay as written
         if stripped.startswith(("#", "- ☐", "- [ ]", "- [x]")) or (glossary and stripped.startswith("|")):
+            continue
+        if any(k in line for k in keep):
             continue
         found: list = []
         lines[n] = convert_line(line, lex, book, found)
@@ -301,10 +314,12 @@ def iter_markdown(paths: list[Path]) -> list[Path]:
 def scan(paths: list[Path], lex: Lexicon | None = None) -> list[tuple[Path, int, str, str]]:
     """Return (file, line, Arabic form, English replacement) for every listed form left in the prose."""
     lex = lex or load_lexicon()
+    keep = load_keep()
     hits = []
     for f in iter_markdown(paths):
         report: list = []
-        convert_text(f.read_text(encoding="utf-8"), lex, book_of(f), f.name.startswith("A1-"), report)
+        convert_text(f.read_text(encoding="utf-8"), lex, book_of(f), f.name.startswith("A1-"), report,
+                     keep.get(_rel(f), []))
         hits.extend((f, line, ar, en) for line, ar, en in report)
     return hits
 
@@ -325,6 +340,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("paths", nargs="*", type=Path, help="files or folders (default: books/ar)")
     args = ap.parse_args(argv)
     lex = load_lexicon()
+    keep = load_keep()
     paths = args.paths or [BOOKS_DIR]
     if args.check:
         hits = scan(paths, lex)
@@ -336,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
     for f in iter_markdown(paths):
         old = f.read_text(encoding="utf-8")
         report: list = []
-        new = convert_text(old, lex, book_of(f), f.name.startswith("A1-"), report)
+        new = convert_text(old, lex, book_of(f), f.name.startswith("A1-"), report, keep.get(_rel(f), []))
         total += len(report)
         if new == old:
             continue
