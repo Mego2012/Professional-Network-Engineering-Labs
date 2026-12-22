@@ -1408,7 +1408,7 @@ Add-DnsServerConditionalForwarderZone -Name file.core.windows.net `
 
 **جانب WSUS والـ Server:** امتلاء قرص محتوى WSUS، وقاعدة بيانات WID متضخمة تحتاج صيانة، ومجموعة تطبيقات `WsusPool` في IIS تتوقف بسبب حد الذاكرة (فتظهر أخطاء 503)، ومعالج تنظيف WSUS Server (*Server Cleanup Wizard*) لإزالة التحديثات المستبدلة. وللعلم: أعلنت Microsoft سنة 2024 إهمال (Deprecation) خدمة WSUS؛ فهي باقية ومدعومة في Windows Server 2025 لكن دون ميزات جديدة، والتوجه المعلن إلى Azure Update Manager وحلول السحابة.
 
-**Windows Server 2025 والتحديث الساخن (Hotpatch):** يطبق تحديثات أمنية دون إعادة تشغيل في أشهر محددة، مع إعادة تشغيل في أشهر «الخط الأساسي» (Baseline، كل ربع سنة عادةً). على Windows Server 2025 Datacenter: Azure Edition في Azure يتوفر مباشرة، وعلى Standard/Datacenter في المقر يتطلب Azure Arc وتفعيل خدمة Hotpatch المدفوعة حسب شروط Microsoft الحالية. إذا لم تُطبق تحديثات Hotpatch فتحقق من الأهلية (الإصدار، وتفعيل VBS، واتصال Arc وتفعيل خدمة Hotpatch) ومن أن الجهاز على الخط الأساسي الصحيح.
+**Windows Server 2025 والتحديث الساخن (Hotpatch):** يطبق تحديثات أمنية دون إعادة تشغيل في أشهر محددة، مع إعادة تشغيل في أشهر «الخط الأساسي» (Baseline، كل ربع سنة عادةً). على Windows Server 2025 Datacenter: Azure Edition في Azure يتوفر مباشرة، وعلى Standard/Datacenter في المقر يتطلب Azure Arc وتفعيل خدمة Hotpatch، وهي اليوم دون تكلفة إضافية وفق صفحات Microsoft Learn الحالية. إذا لم تُطبق تحديثات Hotpatch فتحقق من الأهلية (الإصدار، وتفعيل VBS، واتصال Arc وتفعيل خدمة Hotpatch) ومن أن الجهاز على الخط الأساسي الصحيح.
 
 ```mermaid
 flowchart LR
@@ -1470,7 +1470,7 @@ Start-Service wuauserv
 - استنساخ Servers دون Sysprep ثم الاستغراب من ظهورها جهازاً واحداً في WSUS.
 - تجاهل إعادة التشغيل المعلقة لأسابيع.
 - الخلط بين فشل الكشف (شبكة أو مصدر) وفشل التثبيت (CBS ومخزن المكونات).
-- افتراض أن Hotpatch يعمل على أي Server 2025 في المقر دون Arc وتفعيل خدمة Hotpatch المدفوعة.
+- افتراض أن Hotpatch يعمل على أي Server 2025 في المقر دون Arc ودون تفعيل خدمة Hotpatch عليه.
 
 #### استكشاف الأعطال
 
