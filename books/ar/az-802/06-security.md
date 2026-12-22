@@ -167,7 +167,7 @@ flowchart TD
 
 #### مثال عملي
 
-Server تطبيقات جديد `APP01` يعمل بـ Windows Server 2025. نطبق الـ Policy الافتراضية من Microsoft عبر OSConfig في وضع التدقيق، ونجمع الأحداث، ثم نضيف Policy تكميلية لتطبيق داخلي، ثم نفرض.
+Application Server جديد `APP01` يعمل بـ Windows Server 2025. نطبق الـ Policy الافتراضية من Microsoft عبر OSConfig في وضع التدقيق، ونجمع الأحداث، ثم نضيف Policy تكميلية لتطبيق داخلي، ثم نفرض.
 
 ```powershell
 # OSConfig مثبت مسبقاً (انظر 6.1.f). سياسة الخادم الافتراضية في وضع التدقيق:
@@ -364,7 +364,7 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 05-01-02: عزل الطبقة 0 بصومعة Policies المصادقة وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
+- [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 5 للشرح بالإنجليزية.
 - أقسام مرتبطة: [3.1.c الافتراضية المتداخلة](03-virtual-machines.md#topic-3.1.c)، و[6.2.c مجموعة Protected Users](#topic-6.2.c)، و[6.2.d تقوية الـ Domain Controllers](#topic-6.2.d).
@@ -1424,7 +1424,7 @@ PasswordSetErrors               : 0
 - **رفض مصادقة NTLM** للعضو بالكامل.
 - **رفض DES وRC4** في المصادقة المسبقة لـ Kerberos، أي AES فقط.
 - **لا تفويض** للعضو: لا غير مقيد ولا مقيد.
-- **عمر TGT أربع ساعات** لا يُجدد بعدها، بدلاً من 10 ساعات وتجديد 7 أيام؛ ويمكن تغيير ذلك بـ Policies المصادقة (Authentication policies).
+- **عمر TGT أربع ساعات** لا يُجدد بعدها، بدلاً من 10 ساعات وتجديد 7 أيام؛ ويمكن تغيير ذلك بالـ Authentication Policies.
 
 **من يضاف ومن لا يضاف:**
 
@@ -1435,7 +1435,7 @@ PasswordSetErrors               : 0
 
 **المراقبة:** في *Applications and Services Logs > Microsoft > Windows > Authentication* سجلان على الـ Domain Controllers: `ProtectedUserFailures-DomainController` و`ProtectedUserSuccesses-DomainController` (يحتاجان تفعيلاً)، وهما يوضحان سبب فشل مصادقة عضو مثل محاولة NTLM.
 
-**علاقة بميزات أخرى:** Protected Users يكمل Credential Guard ([6.1.c](#topic-6.1.c)): الأول يمنع إنشاء الأسرار الضعيفة أصلاً، والثاني يعزل ما يُنشأ. ومع Policies المصادقة وصوامعها ([6.2.e](#topic-6.2.e)) نحدد أيضاً **أين** يستطيع العضو الدخول. ويُوصى أيضاً بخيار *Account is sensitive and cannot be delegated* للحسابات الإدارية ([6.2.f](#topic-6.2.f)).
+**علاقة بميزات أخرى:** Protected Users يكمل Credential Guard ([6.1.c](#topic-6.1.c)): الأول يمنع إنشاء الأسرار الضعيفة أصلاً، والثاني يعزل ما يُنشأ. ومع الـ Authentication Policies وصوامعها ([6.2.e](#topic-6.2.e)) نحدد أيضاً **أين** يستطيع العضو الدخول. ويُوصى أيضاً بخيار *Account is sensitive and cannot be delegated* للحسابات الإدارية ([6.2.f](#topic-6.2.f)).
 
 | الحماية | المكان | الشرط |
 |---|---|---|
@@ -1502,7 +1502,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 1. عضو لا يستطيع الدخول: راجع سجل `ProtectedUserFailures-DomainController` على الـ Domain Controller لمعرفة السبب (NTLM أو تشفير غير مدعوم).
 2. تطبيق إداري توقف عن العمل للعضو: ابحث هل يستخدم NTLM أو التفويض، وجرب تشغيله بحساب ليس عضواً للمقارنة.
 3. `klist` يُظهر RC4 لحساب عضو: كلمته لم تُغير منذ رفع المستوى الوظيفي، أو `msDS-SupportedEncryptionTypes` على الخدمة لا يشمل AES.
-4. انقطاع الـ Session بعد أربع ساعات: سلوك متوقع لعمر TGT؛ اضبطه بـ Policy مصادقة إن لزم.
+4. انقطاع الـ Session بعد أربع ساعات: سلوك متوقع لعمر TGT؛ اضبطه بـ Authentication Policy إن لزم.
 
 #### نقاط مهمة للامتحان
 
@@ -1510,7 +1510,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 - العضو: لا NTLM، لا DES/RC4، لا تفويض، لا تخزين مؤقت للدخول، لا CredSSP/Digest، TGT أربع ساعات بلا تجديد.
 - لا تُضف حسابات الخدمات أو الكمبيوتر أو gMSA، واحتفظ بحساب طوارئ خارجها.
 - سجلات التشخيص: `ProtectedUserFailures-DomainController` و`ProtectedUserSuccesses-DomainController`.
-- مكملة لـ Credential Guard وPolicies المصادقة وخيار *Account is sensitive and cannot be delegated*.
+- مكملة لـ Credential Guard والـ Authentication Policies وخيار *Account is sensitive and cannot be delegated*.
 
 #### أسئلة مراجعة
 
@@ -1519,7 +1519,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 2. مدير يريد إضافة حساب خدمة SQL إلى Protected Users لحمايته. ما ردك؟
    <details><summary>الإجابة</summary>لا يُنصح بذلك لأن الحماية مصممة للمستخدمين التفاعليين، وتكسر الخدمات (لا NTLM ولا تفويض وتذكرة أربع ساعات). الأفضل تحويله إلى gMSA وتقييد صلاحياته.</details>
 3. ما مدة TGT لعضو في Protected Users افتراضياً، وهل تُجدد؟
-   <details><summary>الإجابة</summary>أربع ساعات ولا تُجدد بعدها، فيجب الحصول على TGT جديد؛ ويمكن تغيير المدة بـ Policies المصادقة.</details>
+   <details><summary>الإجابة</summary>أربع ساعات ولا تُجدد بعدها، فيجب الحصول على TGT جديد؛ ويمكن تغيير المدة بالـ Authentication Policies.</details>
 4. مسؤول يعمل على حاسوب محمول عضو في Protected Users ويسافر دون اتصال. ماذا يحدث عند محاولة الدخول؟
    <details><summary>الإجابة</summary>يفشل الدخول لأن مُحقق الدخول المؤقت لا يُخزن للأعضاء، فلا يمكن الدخول دون الوصول إلى Domain Controller.</details>
 5. ما الشرط لكي يرفض الـ Domain Controller NTLM للأعضاء؟
@@ -1673,7 +1673,7 @@ TimeCreated          Message
 
 #### الشرح
 
-إذا كانت التقوية ([6.2.d](#topic-6.2.d)) تحمي الـ Domain Controller من الداخل، فتقييد الوصول يحدد **من** يستطيع الوصول إليها و**من أين** و**متى**. والقاعدة الحاكمة في نموذج الوصول المؤسسي (Enterprise access model) وريث نموذج الطبقات: بيانات اعتماد الطبقة 0 لا تُكتب إلا على أجهزة من الطبقة 0، وأجهزة الطبقات الأدنى لا تملك طريقاً لإدارة الـ Domain Controllers.
+إذا كانت التقوية ([6.2.d](#topic-6.2.d)) تحمي الـ Domain Controller من الداخل، فتقييد الوصول يحدد **من** يستطيع الوصول إليه و**من أين** و**متى**. والقاعدة الحاكمة في نموذج الوصول المؤسسي (Enterprise access model) وريث نموذج الطبقات: بيانات اعتماد الطبقة 0 لا تُكتب إلا على أجهزة من الطبقة 0، وأجهزة الطبقات الأدنى لا تملك طريقاً لإدارة الـ Domain Controllers.
 
 **1) حقوق المستخدم على الـ Domain Controllers:** تُضبط في *Default Domain Controllers Policy* (أو كائن مرتبط بوحدة `Domain Controllers`) تحت *User Rights Assignment*:
 
@@ -1685,15 +1685,15 @@ TimeCreated          Message
 | Deny log on locally / through RDS / as a batch job / as a service | للحسابات التي لا يجب أن تدخل الـ Domain Controllers، مثل حسابات الخدمات وحسابات الطبقة 1 و2 |
 | Backup files and directories / Restore | محدود، لأنه يتيح قراءة NTDS.dit |
 
-**2) Policies المصادقة وصوامعها (Authentication Policies and Silos):** منذ مستوى المجال 2012 R2 يمكن إنشاء **Policy مصادقة** تحدد لحساب ما: عمر TGT، ومن أين يُسمح له بطلب TGT (شرط على الجهاز)، وإلى أي خدمات. و**الصومعة (Silo)** Container تضم مستخدمين وأجهزة وحسابات خدمة، وتربطهم بـ Policy مصادقة. النتيجة الأقوى: حسابات الطبقة 0 لا تستطيع الحصول على TGT إلا من أجهزة داخل الصومعة (الـ Domain Controllers وأجهزة PAW)، فحتى لو سُرقت كلمة مرور مسؤول، لا يستطيع المهاجم استخدامها من جهاز موظف عادي.
+**2) الـ Authentication Policies وصوامعها (Authentication Policies and Silos):** منذ مستوى المجال 2012 R2 يمكن إنشاء **Authentication Policy** تحدد لحساب ما: عمر TGT، ومن أين يُسمح له بطلب TGT (شرط على الجهاز)، وإلى أي خدمات. و**الصومعة (Silo)** حاوية تضم مستخدمين وأجهزة وحسابات خدمة، وتربطهم بـ Authentication Policy. النتيجة الأقوى: حسابات الطبقة 0 لا تستطيع الحصول على TGT إلا من أجهزة داخل الصومعة (الـ Domain Controllers وأجهزة PAW)، فحتى لو سُرقت كلمة مرور مسؤول، لا يستطيع المهاجم استخدامها من جهاز موظف عادي.
 
 المتطلبات: تفعيل إعداد GPO *KDC support for claims, compound authentication and Kerberos armoring* = Supported على الـ Domain Controllers (*System > KDC*)، و*Kerberos client support for claims, compound authentication and Kerberos armoring* على الأجهزة (*System > Kerberos*)، لأن الشرط يعتمد على مطالبة (Claim) ودرع Kerberos (FAST). وتبدأ الـ Policy والصومعة في **وضع التدقيق** (دون `-Enforce`) ثم تُفرض. والأحداث في *Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController*.
 
-**3) أجهزة الوصول المميز (PAW) وServers القفز:** إدارة الـ Domain Controllers تتم من أجهزة مخصصة مقواة (Credential Guard، تحكم بالتطبيقات، بلا بريد أو تصفح). ويُستخدم جدار Windows الناري على الـ Domain Controllers لقصر Ports الإدارة (RDP 3389 وWinRM 5985/5986) على شبكة PAW فقط ([6.1.i](#topic-6.1.i))، مع ترك Ports خدمات AD (DNS وKerberos وLDAP وSMB وRPC) مفتوحة للـ Clients.
+**3) أجهزة الوصول المميز (PAW) والـ Jump Servers:** إدارة الـ Domain Controllers تتم من أجهزة مخصصة مقواة (Credential Guard، تحكم بالتطبيقات، بلا بريد أو تصفح). ويُستخدم جدار Windows الناري على الـ Domain Controllers لقصر Ports الإدارة (RDP 3389 وWinRM 5985/5986) على شبكة PAW فقط ([6.1.i](#topic-6.1.i))، مع ترك الـ Ports الخاصة بخدمات AD (DNS وKerberos وLDAP وSMB وRPC) مفتوحة للـ Clients.
 
 **4) الوصول في الوقت المحدد (JIT):** ميزة **Privileged Access Management** في AD (تتطلب مستوى الـ Forest 2016) تسمح بعضوية مجموعة محددة المدة (Time-to-live)، فيُضاف المسؤول إلى Domain Admins لساعتين ثم يُزال تلقائياً وتنتهي تذاكره. وتفعيلها لا رجعة فيه. والفكرة نفسها في السحابة: Microsoft Entra PIM، وJIT VM access في Defender for Servers للـ Domain Controllers في Azure ([6.1.h](#topic-6.1.h)).
 
-**5) طبقات الوصول غير المباشر:** من يدير Host الافتراضية أو وحدة التخزين أو نظام الـ Backup أو Azure Subscription الذي يحوي الـ Domain Controllers يملك وصولاً فعلياً إليها؛ يجب أن تُقيَّد هذه الأدوار بالمستوى نفسه. وفي Azure: Azure Bastion أو JIT بدلاً من فتح RDP، وRBAC بأقل صلاحية على الجهاز والـ Resource Group.
+**5) طبقات الوصول غير المباشر:** من يدير الـ Virtualization Host أو وحدة التخزين أو نظام الـ Backup أو Azure Subscription الذي يحوي الـ Domain Controllers يملك وصولاً فعلياً إليها؛ يجب أن تُقيَّد هذه الأدوار بالمستوى نفسه. وفي Azure: Azure Bastion أو JIT بدلاً من فتح RDP، وRBAC بأقل صلاحية على الجهاز والـ Resource Group.
 
 ```mermaid
 flowchart LR
@@ -1765,7 +1765,7 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 #### نقاط مهمة للامتحان
 
 - حقوق المستخدم على الـ Domain Controllers في Default Domain Controllers Policy؛ أفرغ مجموعات المشغلين وقيّد RDP.
-- Policies المصادقة وصوامعها: مستوى المجال 2012 R2، ودعم KDC والـ Client للمطالبات ودرع Kerberos، والتدقيق قبل `-Enforce`.
+- الـ Authentication Policies وصوامعها: مستوى المجال 2012 R2، ودعم KDC والـ Client للمطالبات ودرع Kerberos، والتدقيق قبل `-Enforce`.
 - PAM: عضوية مؤقتة بـ `-MemberTimeToLive`، تتطلب مستوى الـ Forest 2016، وتفعيلها لا رجعة فيه.
 - الإدارة من PAW فقط، وقصر Ports الإدارة بالـ Firewall على شبكة PAW.
 - مسؤولو الـ Host والـ Backup وAzure Subscription الحاوي للـ Domain Controllers هم Tier 0 فعلياً.
@@ -1773,7 +1773,7 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 #### أسئلة مراجعة
 
 1. سُرقت كلمة مرور مسؤول من الطبقة 0 عبر الـ Phishing. أي إعداد كان سيمنع استخدامها من حاسوب المهاجم داخل الشبكة؟
-   <details><summary>الإجابة</summary>صومعة Policy مصادقة مفروضة تسمح لحساب المسؤول بطلب TGT من أجهزة الصومعة فقط (الـ Domain Controllers وPAW)، فيُرفض طلبه من أي جهاز آخر.</details>
+   <details><summary>الإجابة</summary>صومعة Authentication Policy مفروضة تسمح لحساب المسؤول بطلب TGT من أجهزة الصومعة فقط (الـ Domain Controllers وPAW)، فيُرفض طلبه من أي جهاز آخر.</details>
 2. أنشأت صومعة وفرضتها مباشرة، فلم يستطع أي مسؤول الدخول. ما الخطأ المحتمل؟
    <details><summary>الإجابة</summary>عدم تفعيل *KDC support for claims, compound authentication and Kerberos armoring* على الـ Domain Controllers ودعم الـ Client على الأجهزة، أو عدم إضافة الـ Domain Controllers وPAW إلى الصومعة، أو تخطي وضع التدقيق الذي يكشف ذلك.</details>
 3. تريد أن يكون المسؤول عضواً في Enterprise Admins لساعة واحدة فقط لتنفيذ تغيير. ما الطريقة في AD؟
@@ -1781,11 +1781,11 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 4. لماذا يُعد عضو Server Operators خطراً على الـ Domain Controllers؟
    <details><summary>الإجابة</summary>لأن المجموعة تملك افتراضياً حق الدخول المحلي إلى الـ Domain Controllers وإدارة خدماتها وإيقافها، ما يتيح التصعيد إلى صلاحيات الطبقة 0؛ لذلك يُوصى بإبقائها فارغة.</details>
 5. كيف تسمح بإدارة الـ Domain Controllers عن بعد من أجهزة PAW فقط دون تعطيل خدمات AD للـ Clients؟
-   <details><summary>الإجابة</summary>بقواعد Firewall على الـ Domain Controllers تقصر Ports الإدارة (3389 و5985/5986) على شبكة PAW، مع ترك DNS Ports وKerberos وLDAP وSMB وRPC مفتوحة، إضافة إلى حق RDP لمجموعة إدارية واحدة.</details>
+   <details><summary>الإجابة</summary>بقواعد Firewall على الـ Domain Controllers تقصر Ports الإدارة (3389 و5985/5986) على شبكة PAW، مع ترك الـ Ports الخاصة بـ DNS وKerberos وLDAP وSMB وRPC مفتوحة، إضافة إلى حق RDP لمجموعة إدارية واحدة.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 05-01-02: عزل الطبقة 0 بصومعة Policies المصادقة وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
+- [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 4 (نموذج الطبقات) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.2.d تقوية الـ Domain Controllers](#topic-6.2.d)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g)، و[2.1.d الوصول بسطح المكتب البعيد](02-hybrid-workloads.md#topic-2.1.d).
@@ -1905,7 +1905,7 @@ j.doe          8/14/2026 09:12:40
 
 1. أداة اختبار اختراق استخرجت بيانات قابلة للكسر لحساب دون معرفة كلمته ودون أي صلاحيات. أي خيار في الحساب مسؤول غالباً؟
    <details><summary>الإجابة</summary>*Do not require Kerberos preauthentication*، الذي يسمح بطلب رد AS مشفر بمفتاح المستخدم دون إثبات معرفة الكلمة، فيُكسر دون اتصال (AS-REP roasting).</details>
-2. تريد منع Server تطبيقات بتفويض غير مقيد من انتحال حسابات المسؤولين. ما الإعداد على الحسابات؟
+2. تريد منع Application Server بتفويض غير مقيد من انتحال حسابات المسؤولين. ما الإعداد على الحسابات؟
    <details><summary>الإجابة</summary>*Account is sensitive and cannot be delegated*، أو إضافتها إلى Protected Users التي تمنع التفويض أيضاً.</details>
 3. متعاقد يعمل ستة أشهر من جهازين فقط. ما الخيارات المناسبة؟
    <details><summary>الإجابة</summary>*Account expires* بتاريخ نهاية العقد، و*Log On To* بالجهازين، ويمكن إضافة *Logon Hours* لساعات العمل.</details>
@@ -1933,7 +1933,7 @@ j.doe          8/14/2026 09:12:40
 
 | المجموعة | النطاق والمكان | الصلاحية | التوصية |
 |---|---|---|---|
-| Enterprise Admins | عامة (Universal) في Root Domain الـ Forest فقط | تحكم كامل في الـ Forest كلها | فارغة دائماً، يُضاف إليها مؤقتاً عند الحاجة (إضافة Domain، تغيير على مستوى الـ Forest) |
+| Enterprise Admins | عامة (Universal) في الـ Forest Root Domain فقط | تحكم كامل في الـ Forest كلها | فارغة دائماً، يُضاف إليها مؤقتاً عند الحاجة (إضافة Domain، تغيير على مستوى الـ Forest) |
 | Schema Admins | عامة في الـ Root Domain فقط | تعديل المخطط | فارغة دائماً إلا أثناء توسيع المخطط |
 | Domain Admins | عامة على مستوى الـ Domain (Global) | تحكم كامل في الـ Domain، وعضو في Administrators على كل جهاز منضم | عدد قليل جداً من حسابات الطبقة 0، يفضل بعضوية مؤقتة |
 | Administrators (Builtin) | محلية للـ Domain (Domain local) | تحكم كامل في الـ Domain Controllers والدليل | تحتوي DA وEA وحساب المسؤول المدمج فقط |
@@ -1946,7 +1946,7 @@ j.doe          8/14/2026 09:12:40
 
 والمجموعات المحمية (Protected groups) منها تحمي أعضاءها آلية **AdminSDHolder**: كل 60 دقيقة تقريباً تعيد عملية SDProp قائمة الأذونات على حسابات الأعضاء إلى نسخة الـ Template، وتضع على الحسابات `adminCount = 1`، فلا يصلح التفويض العادي لإدارتها ([6.2.h](#topic-6.2.h)).
 
-**حساب Administrator المدمج (RID 500):** يملك صلاحيات كاملة ولا تقفله Policy قفل الحسابات تقليدياً، ولذلك يصبح هدفاً للتخمين. التوصيات: كلمة طويلة جداً محفوظة بأمان للطوارئ، وتفعيل *Account is sensitive and cannot be delegated*، و*Smart card is required* حيث يمكن، ومنعه بالـ Group Policy من الدخول إلى الـ Servers الأعضاء ومحطات العمل، ومراقبة استخدامه. وإعادة تسميته لا تحمي كثيراً لأن الـ SID ثابت، لكنها تقلل الهجمات الآلية البسيطة.
+**حساب Administrator المدمج (RID 500):** يملك صلاحيات كاملة ولا تقفله الـ Account Lockout Policy تقليدياً، ولذلك يصبح هدفاً للتخمين. التوصيات: كلمة طويلة جداً محفوظة بأمان للطوارئ، وتفعيل *Account is sensitive and cannot be delegated*، و*Smart card is required* حيث يمكن، ومنعه بالـ Group Policy من الدخول إلى الـ Servers الأعضاء ومحطات العمل، ومراقبة استخدامه. وإعادة تسميته لا تحمي كثيراً لأن الـ SID ثابت، لكنها تقلل الهجمات الآلية البسيطة.
 
 **تقييد أماكن الدخول بالـ Group Policy:** في كائن GPO مرتبط بوحدات الـ Servers الأعضاء ومحطات العمل، تُضاف Enterprise Admins وDomain Admins (ومجموعات الطبقة 0 المخصصة) إلى حقوق المستخدم: *Deny access to this computer from the network*، و*Deny log on as a batch job*، و*Deny log on as a service*، و*Deny log on locally*، و*Deny log on through Remote Desktop Services*. ولا تُضف مجموعة Administrators المدمجة إلى هذه الحقوق في GPO للأجهزة الأعضاء: معرّفها المعروف `S-1-5-32-544` هو نفسه معرّف مجموعة Administrators المحلية على كل جهاز، فيُمنع كل المسؤولين المحليين ومنهم حساب LAPS. بذلك لا تُكتب بيانات اعتماد الطبقة 0 على أجهزة الطبقات الأدنى، ولا يمكن سرقتها منها. وتُدار الأجهزة الأعضاء بمجموعات منفصلة لكل طبقة.
 
@@ -2036,7 +2036,7 @@ DnsAdmins             1 adm1-dnsteam
 2. ما الإعدادات التي تمنع أعضاء Domain Admins من الدخول إلى محطات العمل؟
    <details><summary>الإجابة</summary>حقوق المستخدم في GPO مرتبط بوحدة محطات العمل: Deny access from network، وDeny log on as batch job، وas a service، وlocally، وthrough Remote Desktop Services.</details>
 3. فوّضت مكتب الدعم بإعادة تعيين كلمات المرور في OU، لكنه لا يستطيع ذلك لحساب في الوحدة نفسها. ما السبب المحتمل؟
-   <details><summary>الإجابة</summary>الحساب عضو (أو كان عضواً) في مجموعة محمية، فتعيد SDProp أذوناته إلى Template AdminSDHolder وتعطل الوراثة، فلا يصل إليه التفويض الموروث من الوحدة.</details>
+   <details><summary>الإجابة</summary>الحساب عضو (أو كان عضواً) في مجموعة محمية، فتعيد SDProp أذوناته إلى الـ AdminSDHolder Template وتعطل الوراثة، فلا يصل إليه التفويض الموروث من الوحدة.</details>
 4. فريق DNS من الطبقة 1 عضو في DnsAdmins. ما المشكلة؟
    <details><summary>الإجابة</summary>DnsAdmins تستطيع جعل خدمة DNS على الـ Domain Controller تحمّل مكتبة بصلاحيات SYSTEM، فهي طريق تصعيد إلى الطبقة 0؛ يجب معاملة أعضائها كطبقة 0 أو تقليصها.</details>
 5. أي أحداث تراقب إضافة عضو إلى Domain Admins؟
@@ -2044,7 +2044,7 @@ DnsAdmins             1 adm1-dnsteam
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 05-01-02: عزل الطبقة 0 بصومعة Policies المصادقة وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
+- [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - [Lab 02-02-03: تدقيق الوصول المميز: التفويض وPSO وProtected Users وAdminSDHolder](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-03-privileged-access-audit/README.md) — المستوى المتقدم.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 02-02: المستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
@@ -2061,11 +2061,11 @@ DnsAdmins             1 adm1-dnsteam
 
 - **الإذن:** عام (Read وWrite وCreate/Delete child وFull Control)، أو على سمة محددة (Write `telephoneNumber`)، أو **حق موسّع (Extended right)** مثل *Reset Password*.
 - **نوع الكائن المستهدف:** كل الكائنات، أو كائنات المستخدم فقط، أو الكمبيوتر، أو المجموعة.
-- **Domain الوراثة:** هذا الكائن فقط، أو هذا الكائن وكل ما تحته، أو الكائنات الفرعية من نوع معين فقط.
+- **مجال الوراثة:** هذا الكائن فقط، أو هذا الكائن وكل ما تحته، أو الكائنات الفرعية من نوع معين فقط.
 
 **الأدوات:**
 
-- **Delegation of Control Wizard** في ADUC (زر يمين على الوحدة > *Delegate Control*): مهام جاهزة مثل *Reset user passwords and force password change at next logon*، و*Create, delete, and manage user accounts*، و*Modify the membership of a group*، و*Manage Group Policy links*، و*Join a computer to the domain* (تظهر عند تشغيل المعالج على Root الـ Domain)، أو مهمة مخصصة. لكن المعالج **لا يملك زر تراجع**؛ إزالة التفويض تكون من *Properties > Security > Advanced* (مع تفعيل *View > Advanced Features*).
+- **Delegation of Control Wizard** في ADUC (زر يمين على الوحدة > *Delegate Control*): مهام جاهزة مثل *Reset user passwords and force password change at next logon*، و*Create, delete, and manage user accounts*، و*Modify the membership of a group*، و*Manage Group Policy links*، و*Join a computer to the domain* (تظهر عند تشغيل المعالج على جذر الـ Domain)، أو مهمة مخصصة. لكن المعالج **لا يملك زر تراجع**؛ إزالة التفويض تكون من *Properties > Security > Advanced* (مع تفعيل *View > Advanced Features*).
 - **dsacls** في الـ CLI لعرض الأذونات ومنحها وإزالتها بدقة.
 - **PowerShell** عبر محرك `AD:` مع `Get-Acl` و`Set-Acl` وفئة `ActiveDirectoryAccessRule` للأتمتة والمراجعة.
 - **تفويض الـ Group Policy** من تبويب *Delegation* في GPMC: من ينشئ GPO، ومن يعدّل كائناً محدداً، ومن يربط النهج بوحدة، ومن يشغّل RSoP.
@@ -2075,8 +2075,8 @@ DnsAdmins             1 adm1-dnsteam
 
 - فوّض لمجموعات لا لأفراد، وفق AGDLP: مجموعة محلية للـ Domain تحمل الإذن (`DL-Helpdesk-Sales-ResetPwd`) وتضم مجموعة عامة للأشخاص.
 - امنح الحد الأدنى: إعادة تعيين كلمة المرور تحتاج الحق الموسّع *Reset Password* وكتابة `pwdLastSet` (لإجبار التغيير عند الدخول)؛ وفتح القفل يحتاج كتابة `lockoutTime`. لا داعي لـ Full Control.
-- لا تفوّض على Root الـ Domain أو على Containers النظام إلا لضرورة.
-- **AdminSDHolder:** الحسابات الأعضاء في المجموعات المحمية لا ترث التفويض من وحداتها، لأن SDProp يعيد أذوناتها كل 60 دقيقة إلى Template `CN=AdminSDHolder,CN=System`. وهذا مقصود: مكتب الدعم لا يجب أن يعيد تعيين كلمة مرور Domain Admin. ولا تعدّل Template AdminSDHolder لتوسيع الصلاحيات.
+- لا تفوّض على جذر الـ Domain أو على الـ Containers الخاصة بالنظام إلا لضرورة.
+- **AdminSDHolder:** الحسابات الأعضاء في المجموعات المحمية لا ترث التفويض من وحداتها، لأن SDProp يعيد أذوناتها كل 60 دقيقة إلى الـ Template في `CN=AdminSDHolder,CN=System`. وهذا مقصود: مكتب الدعم لا يجب أن يعيد تعيين كلمة مرور Domain Admin. ولا تعدّل الـ AdminSDHolder Template لتوسيع الصلاحيات.
 - راجع التفويضات دورياً: التفويضات القديمة المنسية طرق تصعيد مفضلة للمهاجمين، وكذلك أذونات مثل *GenericAll* و*WriteDACL* و*WriteOwner* على كائنات حساسة.
 
 | الصلاحية المطلوبة | الإدخال الأدنى |
@@ -2136,7 +2136,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 - **منح Full Control على الوحدة** لأنه «أسرع».
 - **التفويض لأفراد** بدلاً من مجموعات، فتصعب المراجعة عند تغير الوظائف.
 - **استخدام المعالج ثم البحث عن «إلغاء التفويض»:** لا يوجد؛ يجب إزالة الإدخالات يدوياً، ولذلك وثّق كل تفويض.
-- **تعديل Template AdminSDHolder** ليستطيع مكتب الدعم إدارة المسؤولين، فيُمنح فعلياً طريقاً إلى الطبقة 0.
+- **تعديل الـ AdminSDHolder Template** ليستطيع مكتب الدعم إدارة المسؤولين، فيُمنح فعلياً طريقاً إلى الطبقة 0.
 - **وضع حسابات إدارية في وحدات المستخدمين العاديين** ثم التفاجؤ بسلوك مختلف بسبب AdminSDHolder؛ ضعها في وحدة إدارية منفصلة.
 - **نسيان أن «Join a computer to the domain» مسموح افتراضياً لكل مستخدم موثق حتى 10 أجهزة** (السمة `ms-DS-MachineAccountQuota`)؛ اجعلها 0 وفوّض الضم صراحةً.
 
@@ -2145,7 +2145,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 1. التفويض لا يعمل: في *Advanced Security Settings* > *Effective Access* اختر المستخدم وتحقق من الإذن الفعلي على الكائن الهدف.
 2. يعمل مع معظم الحسابات ويفشل مع بعضها: افحص `adminCount` والوراثة على الحساب المستهدف.
 3. `dsacls <DN>` لعرض كل الأذونات، وابحث عن إدخالات Deny أو وراثة معطلة.
-4. التغييرات لا تظهر فوراً في فرع بعيد: انتظر الـ Replication أو نفّذ على الـ Domain Controller نفسها.
+4. التغييرات لا تظهر فوراً في فرع بعيد: انتظر الـ Replication أو نفّذ على الـ Domain Controller نفسه.
 5. للمراجعة الشاملة صدّر قوائم ACL للوحدات بـ Script وقارنها بالتوثيق دورياً.
 
 #### نقاط مهمة للامتحان
@@ -2163,7 +2163,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 2. استخدمت المعالج لتفويض خاطئ لمجموعة. كيف تتراجع؟
    <details><summary>الإجابة</summary>من ADUC مع *Advanced Features*: خصائص الوحدة > Security > Advanced، وحذف الإدخالات التي تخص المجموعة، أو بالأمر `dsacls <DN> /R <group>`؛ لا يوجد تراجع في المعالج.</details>
 3. لماذا لا يستطيع مكتب الدعم المفوض على `OU=IT` إعادة تعيين كلمة حساب عضو في Domain Admins موجود في الوحدة نفسها؟
-   <details><summary>الإجابة</summary>لأن SDProp يطبق Template AdminSDHolder على أعضاء المجموعات المحمية ويعطل الوراثة، فلا يصل التفويض الموروث من الوحدة إلى هذا الحساب، وهذا سلوك أمني مقصود.</details>
+   <details><summary>الإجابة</summary>لأن SDProp يطبق الـ AdminSDHolder Template على أعضاء المجموعات المحمية ويعطل الوراثة، فلا يصل التفويض الموروث من الوحدة إلى هذا الحساب، وهذا سلوك أمني مقصود.</details>
 4. مستخدم عادي ضم 8 أجهزة إلى الـ Domain دون أي تفويض. كيف أمكنه ذلك وكيف تمنعه؟
    <details><summary>الإجابة</summary>لأن `ms-DS-MachineAccountQuota` يسمح افتراضياً لكل مستخدم موثق بإنشاء 10 حسابات كمبيوتر؛ اضبطه على 0 وفوّض الضم لمجموعة محددة على وحدة الأجهزة.</details>
 5. ما الأداة التي تريك هل يملك مستخدم معين فعلاً إذن تعديل سمة على كائن؟
@@ -2184,11 +2184,11 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 
 يدعم AD DS بروتوكولين رئيسيين للمصادقة: **Kerberos** وهو الافتراضي والمفضل، و**NTLM** وهو البديل القديم الذي يُستخدم عندما لا يمكن استخدام Kerberos. وفوقهما طرق لإثبات الهوية: كلمة المرور، والبطاقة الذكية والشهادات، وWindows Hello for Business، والمصادقة الهجينة مع Microsoft Entra ID. وإدارة هذا الموضوع تعني: فهم متى يُستخدم كل بروتوكول، وتقوية Kerberos، وتقليص NTLM حتى إيقافه، واختيار طرق مصادقة أقوى من كلمة المرور.
 
-**Kerberos v5:** يعتمد على طرف ثالث موثوق هو مركز توزيع المفاتيح (KDC) على كل Domain Controller. الخطوات: (1) **AS-REQ/AS-REP**: يثبت المستخدم معرفة كلمته بالمصادقة المسبقة (طابع زمني مشفر بمفتاحه)، فيحصل على **TGT** مشفر بمفتاح `krbtgt`؛ (2) **TGS-REQ/TGS-REP**: يقدم TGT ويطلب تذكرة خدمة لاسم خدمة (**SPN**) مثل `MSSQLSvc/sql01.corp.example.com:1433`؛ (3) **AP-REQ**: يقدم تذكرة الخدمة للـ Server. شروطه: وجود SPN صحيح ووحيد لحساب الخدمة، وفارق ساعة لا يتجاوز 5 دقائق، والوصول بالاسم لا بعنوان IP (افتراضياً؛ دعم Kerberos لعناوين IP يحتاج SPN بالعنوان وإعداداً على الـ Client)، وتوافق أنواع التشفير. وأنواع التشفير تُضبط بالإعداد *Network security: Configure encryption types allowed for Kerberos* والسمة `msDS-SupportedEncryptionTypes`؛ والهدف AES فقط. وفي Windows Server 2025 لم يعد KDC يصدر TGT بتشفير RC4، ولم يعد يحترم مفتاح السجل القديم لأنواع التشفير، فيُضبط ذلك بالـ Group Policy. **درع Kerberos (FAST)** يحمي تبادل AS بقناة مشفرة ويلزم للمطالبات وPolicies المصادقة ([6.2.e](#topic-6.2.e)).
+**Kerberos v5:** يعتمد على طرف ثالث موثوق هو مركز توزيع المفاتيح (KDC) على كل Domain Controller. الخطوات: (1) **AS-REQ/AS-REP**: يثبت المستخدم معرفة كلمته بالمصادقة المسبقة (طابع زمني مشفر بمفتاحه)، فيحصل على **TGT** مشفر بمفتاح `krbtgt`؛ (2) **TGS-REQ/TGS-REP**: يقدم TGT ويطلب تذكرة خدمة لاسم خدمة (**SPN**) مثل `MSSQLSvc/sql01.corp.example.com:1433`؛ (3) **AP-REQ**: يقدم تذكرة الخدمة للـ Server. شروطه: وجود SPN صحيح ووحيد لحساب الخدمة، وفارق ساعة لا يتجاوز 5 دقائق، والوصول بالاسم لا بعنوان IP (افتراضياً؛ دعم Kerberos لعناوين IP يحتاج SPN بالعنوان وإعداداً على الـ Client)، وتوافق أنواع التشفير. وأنواع التشفير تُضبط بالإعداد *Network security: Configure encryption types allowed for Kerberos* والسمة `msDS-SupportedEncryptionTypes`؛ والهدف AES فقط. وفي Windows Server 2025 لم يعد KDC يصدر TGT بتشفير RC4، ولم يعد يحترم مفتاح السجل القديم لأنواع التشفير، فيُضبط ذلك بالـ Group Policy. **درع Kerberos (FAST)** يحمي تبادل AS بقناة مشفرة ويلزم للمطالبات والـ Authentication Policies ([6.2.e](#topic-6.2.e)).
 
 **تفويض Kerberos:** يسمح لخدمة بانتحال المستخدم أمام خدمة أخرى. **غير المقيد (Unconstrained)** خطير لأن الخدمة تتلقى TGT المستخدم؛ **المقيد (Constrained)** يحدد الخدمات الهدف على حساب الخدمة الأمامية؛ **المبني على المورد (RBCD)** يُضبط على الخدمة الخلفية (`PrincipalsAllowedToDelegateToAccount`) ولا يحتاج صلاحيات Domain Admin، وهو المفضل حديثاً.
 
-**NTLM:** بروتوكول تحدٍ واستجابة لا يحتاج Domain Controller وسيطة للتذكرة، ويُستخدم عند الوصول بعنوان IP، أو لأجهزة خارج الـ Domain، أو عند غياب SPN. ضعفه أنه عرضة لتمرير التجزئة والترحيل (Relay). يُضبط مستواه بالإعداد *Network security: LAN Manager authentication level* (القيم 0 إلى 5، والمطلوب **5: Send NTLMv2 response only. Refuse LM & NTLM**)، ويُمنع تخزين تجزئة LM. وتذكر قائمة الميزات المزالة لدى Microsoft أن NTLMv1 أزيل بدءاً من Windows 11 24H2 وWindows Server 2025، وأن NTLM عموماً (v1 وv2) ميزة مُهملة (Deprecated) في طريق الإيقاف التدريجي؛ لذلك لا تبنِ أي اعتماد جديد عليه.
+**NTLM:** بروتوكول تحدٍ واستجابة لا يحتاج Domain Controller وسيطاً للتذكرة، ويُستخدم عند الوصول بعنوان IP، أو لأجهزة خارج الـ Domain، أو عند غياب SPN. ضعفه أنه عرضة لتمرير التجزئة والترحيل (Relay). يُضبط مستواه بالإعداد *Network security: LAN Manager authentication level* (القيم 0 إلى 5، والمطلوب **5: Send NTLMv2 response only. Refuse LM & NTLM**)، ويُمنع تخزين تجزئة LM. وتذكر قائمة الميزات المزالة لدى Microsoft أن NTLMv1 أزيل بدءاً من Windows 11 24H2 وWindows Server 2025، وأن NTLM عموماً (v1 وv2) ميزة مُهملة (Deprecated) في طريق الإيقاف التدريجي؛ لذلك لا تبنِ أي اعتماد جديد عليه.
 
 **خطة تقليص NTLM (تدقيق ← تقييد ← منع):** تحت *Security Options > Network security: Restrict NTLM*: (1) على الـ Domain Controllers *Audit NTLM authentication in this domain* = Enable all، وعلى الـ Servers *Audit Incoming NTLM Traffic* = Enable auditing for all accounts؛ (2) جمع الأحداث من سجل *Microsoft-Windows-NTLM/Operational* أسابيع؛ (3) إصلاح التطبيقات (SPN، الأسماء بدل العناوين)؛ (4) إضافة استثناءات *Add server exceptions in this domain*، ثم *Restrict NTLM: NTLM authentication in this domain* = Deny بالنطاق المطلوب. ويمنع توقيع SMB وتوقيع LDAP وربط القناة هجمات الترحيل في الأثناء.
 
@@ -2302,7 +2302,7 @@ found 0 group of duplicate SPNs.
 - [Lab 05-02-02: الـ Password Policies وخيارات أمان الحسابات وتقييد NTLM وKerberos بـ AES فقط](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) — المستوى المتوسط.
 - [Lab 05-01-02: عزل الطبقة 0 وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - [Lab 05-02-03: البحث عن أعطال المصادقة: SPN والوقت وأنواع التشفير والتفويض والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-03-authentication-failure-hunt/README.md) — المستوى المتقدم.
-- [Lab 01-02-03: استكشاف أعطال أمان الإدارة عن بعد: الـ Hop الثانية وSPN والرجوع إلى NTLM وJEA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) — المستوى المتقدم.
+- [Lab 01-02-03: استكشاف أعطال أمان الإدارة عن بعد: الـ Hop الثاني وSPN والرجوع إلى NTLM وJEA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 05-01-03: انحراف خط الأساس وOSConfig والحماية من الاستغلال](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) للشرح بالإنجليزية.
