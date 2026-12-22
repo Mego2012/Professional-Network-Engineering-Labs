@@ -186,7 +186,7 @@
 |---|---|---|---|
 | `vlan <id>` | Global | إنشاء VLAN ودخول وضعها | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `name <name>` | VLAN | اسم الـ VLAN | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport mode access` | Interface | منفذ وصول ثابت وتعطيل DTP | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
+| `switchport mode access` | Interface | منفذ وصول ثابت لا يتفاوض عبر DTP ليصبح Trunk؛ أضف switchport nonegotiate لإيقاف رسائل DTP صراحة | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | `switchport access vlan <id>` | Interface | VLAN البيانات لمنفذ الوصول | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | `switchport mode trunk` | Interface | منفذ Trunk ثابت | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport mode dynamic desirable` | Interface | DTP يبادر بطلب Trunk | [2.1.b](02-switching-and-access.md#topic-2.1.b) |

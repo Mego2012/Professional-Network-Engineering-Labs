@@ -197,12 +197,12 @@
 | dBm | dBm | وحدة قدرة لوغاريتمية نسبة إلى 1 mW: 0 dBm = 1 mW، وكل +3 dB تضاعف القدرة و+10 dB تضربها في 10. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | DCA | DCA | تعيين القنوات الديناميكي في RRM: يختار المتحكم قنوات نقاط الوصول تلقائياً. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | Dead interval | — | مدة انتظار OSPF قبل إعلان سقوط الجار (افتراضياً 40 ثانية على Ethernet)؛ يجب أن تتطابق مع الجار. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
-| Debugging (level 7) | — | أعلى مستوى في Syslog وأكثرها تفصيلاً؛ استخدامه على الكونسول في الإنتاج قد يثقل المعالج. | [5.6](05-ai-operations-management.md#topic-5.6) |
+| Debugging (level 7) | — | أعلى رقم في مستويات Syslog (أقلها خطورة) وأكثرها تفصيلاً؛ استخدامه على الكونسول في الإنتاج قد يثقل المعالج. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | Declarative | — | أسلوب تصف فيه الحالة المطلوبة لا الخطوات، وتتكفل الأداة بالوصول إليها؛ أساس IaC. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Default gateway | — | عنوان الراوتر الذي يرسل إليه المضيف كل حركة خارج شبكته؛ يجب أن يكون داخل شبكة المضيف. | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | Default route | — | المسار 0.0.0.0/0 أو ::/0 الذي يطابق كل الوجهات بأقصر بادئة، ويُستخدم عندما لا يوجد مسار أدق. | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | Deprecated | — | مهمل: معيار لم يعد مقبولاً أمنياً مثل WEP وTKIP، ولا يُستخدم في تصميم جديد. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
-| Designated port | Desg | دور منفذ STP: المنفذ الذي يرسل BPDUs ويمرر الحركة نحو مقطع ما؛ لكل مقطع منفذ معيّن واحد، وكل منافذ الجذر معيّنة. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
+| Designated port | Desg | دور منفذ STP: المنفذ الذي يرسل BPDUs ويمرر الحركة نحو مقطع ما؛ لكل مقطع منفذ معيّن واحد، وكل منافذ جسر الجذر معيّنة. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | Designated router | DR | الراوتر المنتخب على شبكة OSPF متعددة الوصول؛ يبني علاقة كاملة مع الجميع ويصدر LSA الشبكة، والانتخاب غير استباقي. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Desired state | — | الحالة المطلوبة المكتوبة في مستودع الكود، التي تسعى أداة الأتمتة لجعل الأجهزة تطابقها. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Device-based management | — | الإدارة التقليدية: الدخول إلى كل جهاز على حدة بـ SSH أو الكونسول وإعداده يدوياً. | [5.3](05-ai-operations-management.md#topic-5.3) |
@@ -287,7 +287,7 @@
 | Firewall/NGFW | NGFW | جدار ناري من الجيل التالي يفحص التطبيقات والتهديدات؛ يتصل بالسويتش عادة عبر Port-channel Trunk. | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | Flapping | — | تذبذب الواجهة صعوداً وهبوطاً بشكل متكرر، غالباً بسبب كابل أو وحدة ضوئية سيئة. | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
 | Floating static route | — | مسار ثابت بمسافة إدارية أعلى من المسار الأساسي، يبقى خارج الجدول حتى يختفي الأساسي. | [3.2.d](03-ip-routing.md#topic-3.2.d) |
-| Flooding | — | إرسال إطار من كل المنافذ في VLAN عدا منفذ الوصول؛ يحدث للبث وللعناوين غير المعروفة، وتغيير الطوبولوجيا يزيده. | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
+| Flooding | — | إرسال إطار من كل منافذ الـ VLAN عدا المنفذ الذي وصل منه؛ يحدث للبث وللعناوين غير المعروفة، وتغيير الطوبولوجيا يزيده. | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
 | Follow the path | — | تتبع مسار الحزمة جهازاً بجهاز من المصدر إلى الوجهة لإيجاد نقطة التوقف. | [2.4](02-switching-and-access.md#topic-2.4) |
 | Forward Delay | — | مؤقت STP الكلاسيكي (15 ثانية) لكل من Listening وLearning؛ RSTP لا يعتمد عليه على الروابط نقطة إلى نقطة. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | Forwarding (STP state) | FWD | حالة منفذ يمرر البيانات ويتعلم عناوين MAC. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
@@ -304,7 +304,7 @@
 | المصطلح (English) | الاختصار | المعنى بالعربية | انظر القسم |
 |---|---|---|---|
 | Gateway of last resort | — | السطر في show ip route الذي يبين المسار الافتراضي المختار، أو «is not set» عند غيابه. | [3.1](03-ip-routing.md#topic-3.1) |
-| GCMP | GCMP | تشفير AES بوضع GCM، يُستخدم في WPA3 ووضع 192-bit وWi-Fi 7. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| GCMP | GCMP | تشفير AES بوضع GCM؛ GCMP-256 هو تشفير وضع WPA3-Enterprise بقوة 192 بت، وتدعمه أجهزة Wi-Fi 6 وWi-Fi 7 كثيرة، بينما يبقى CCMP هو الأساس في WPA2 وWPA3-Personal. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | GenAI assistant | — | مساعد محادثة يجيب ويقترح فقط ولا ينفذ شيئاً بنفسه، بخلاف الوكيل. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Generative AI | GenAI | نماذج تنتج نصاً أو كوداً جديداً من الطلب، مثل شرح مخرجات أو مسودة إعداد؛ تحتاج مراجعة لأنها قد تخطئ بثقة. | [5.2](05-ai-operations-management.md#topic-5.2) |
 | GetBulk | — | عملية SNMPv2c/v3 لجلب كمية كبيرة من الكائنات في طلب واحد. | [5.4](05-ai-operations-management.md#topic-5.4) |
@@ -492,7 +492,7 @@
 | NETCONF | NETCONF | بروتوكول إدارة يعتمد على نماذج YANG ورسائل XML فوق SSH (المنفذ 830). | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Netmiko | — | مكتبة Python للاتصال بالأجهزة عبر SSH وتنفيذ الأوامر. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Network appliance | — | جهاز شبكة متخصص كالجدار الناري أو موازن الأحمال أو المستشعر، يتصل بالسويتش بمتطلبات خاصة. | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
-| Network LSA | Type 2 | إعلان يصدره DR يصف شبكة البث ومن عليها. | [3.3.b](03-ip-routing.md#topic-3.3.b) |
+| Network LSA | Type 2 | إعلان يصدره DR يصف شبكة البث ومن عليها. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Network Policy TLV | — | حقل في LLDP-MED يعلن للهاتف VLAN الصوت وأولوية CoS/DSCP. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | Network route | — | مسار ثابت لشبكة فرعية كاملة بقناعها. | [3.2.b](03-ip-routing.md#topic-3.2.b) |
 | Network type (OSPF) | — | نوع الشبكة على الواجهة (Broadcast أو Point-to-point)، يحدد الانتخاب والمؤقتات. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
@@ -555,7 +555,7 @@
 | PMF (802.11w) | PMF | حماية إطارات الإدارة من التزوير (مثل فك الارتباط المزيف)؛ إلزامية في WPA3. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | PMK | PMK | المفتاح الرئيسي الناتج من 802.1X أو PSK أو SAE، ومنه تشتق المصافحة الرباعية PTK. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | PoE | PoE | تغذية الجهاز بالكهرباء عبر كابل Ethernet نفسه؛ لكل سويتش ميزانية قدرة إجمالية. | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| PoE+ / UPOE | — | PoE+ (802.3at) حتى 30 W للمنفذ، وUPOE/802.3bt حتى 60 أو 90 W لنقاط الوصول الحديثة. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
+| PoE+ / UPOE | — | PoE+ (802.3at) حتى 30 W للمنفذ؛ وUPOE من Cisco حتى 60 W، و802.3bt (Type 3 وType 4) وUPOE+ حتى 60 أو 90 W لنقاط الوصول الحديثة. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | Point-to-point network type | — | نوع شبكة OSPF بين راوترين فقط: لا انتخاب DR/BDR وتظهر الحالة FULL/ -. | [3.3.b](03-ip-routing.md#topic-3.3.b) |
 | Polarization | — | اتجاه المجال الكهربائي للموجة؛ عدم تطابقه بين الهوائيين يضعف الإشارة. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Policy (RA guard) | — | سياسة تحدد دور الجهاز على المنفذ وتُربط بالأمر ipv6 nd raguard attach-policy. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
@@ -727,7 +727,7 @@
 | Temporary (privacy) address | — | عنوان IPv6 عشوائي مؤقت يستخدمه المضيف للخروج بدل EUI-64 حمايةً للخصوصية. | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | Terraform | — | أداة IaC تصريحية تعرض الخطة (plan) قبل التطبيق (apply). | [5.3](05-ai-operations-management.md#topic-5.3) |
 | TFTP/FTP | — | بروتوكولا نقل ملفات قديمان بلا تشفير (TFTP على UDP 69 دون مصادقة)؛ يحل محلهما SCP/SFTP. | [4.2](04-services-and-security.md#topic-4.2) |
-| Timestamps (service timestamps) | — | إضافة التاريخ والوقت بالمللي ثانية إلى كل رسالة سجل؛ بدونه لا يمكن ترتيب الأحداث. | [5.6](05-ai-operations-management.md#topic-5.6) |
+| Timestamps (service timestamps) | — | إضافة التاريخ والوقت (واختيارياً بالمللي ثانية مع الكلمة msec) إلى كل رسالة سجل؛ بدونه لا يمكن ترتيب الأحداث. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | TKIP | TKIP | آلية تشفير قديمة من WPA الأول؛ مهملة ولا تُستخدم. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | TLS VPN | — | VPN وصول عن بعد يعتمد على TLS (يسمى أحياناً SSL VPN)، بديل IPsec للمستخدمين. | [4.5](04-services-and-security.md#topic-4.5) |
 | Tool allow-list | — | قائمة صريحة بالأدوات والأوامر المسموح للوكيل باستدعائها، وكل ما عداها مرفوض. | [5.1](05-ai-operations-management.md#topic-5.1) |
@@ -795,7 +795,7 @@
 
 | المصطلح (English) | الاختصار | المعنى بالعربية | انظر القسم |
 |---|---|---|---|
-| Wait timer | — | مؤقت OSPF على شبكات البث (يساوي Dead) ينتظر فيه الراوتر قبل انتخاب DR. | [3.3.b](03-ip-routing.md#topic-3.3.b) |
+| Wait timer | — | مؤقت OSPF على شبكات البث (يساوي Dead) ينتظر فيه الراوتر قبل انتخاب DR. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Wavelength | — | المسافة بين قمتين في الموجة؛ تقصر كلما ارتفع التردد. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Wi-Fi 6E | — | Wi-Fi 6 مع نطاق 6 GHz. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | Wildcard mask | — | قناع عكسي في ACL وOSPF: 0 يجب أن يطابق و1 لا يهم؛ يساوي 255.255.255.255 ناقص القناع. | [4.6](04-services-and-security.md#topic-4.6) |
