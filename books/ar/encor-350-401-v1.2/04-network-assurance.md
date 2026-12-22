@@ -561,7 +561,7 @@ R1(config-ip-sla-jitter)# frequency 60
 R1(config)# ip sla schedule 20 life forever start-time now
 R1(config)# track 10 ip sla 10 reachability
 R1(config-track)# delay down 10 up 30
-R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.2 track 10 name ISP1-PRIMARY
+R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.2 name ISP1-PRIMARY track 10
 R1(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.2 250 name ISP2-FLOATING
 R1(config)# ip route 192.0.2.1 255.255.255.255 203.0.113.2 name PIN-SLA-PROBE
 R1(config)# ip sla reaction-configuration 10 react timeout threshold-type immediate action-type trapOnly
@@ -873,7 +873,7 @@ R1(config)# netconf-yang ssh ipv4 access-list name API-CLIENTS
 R1(config)# no ip http server
 R1(config)# ip http secure-server
 R1(config)# ip http authentication local
-R1(config)# ip http access-class ipv4 API-CLIENTS
+R1(config)# ip http access-class ipv4 name API-CLIENTS
 R1(config)# restconf
 ```
 

@@ -1,6 +1,6 @@
 ## الملحق A2 — مرجع الأوامر والاستدعاءات (Command Reference)
 
-يجمع هذا الملحق أوامر Cisco IOS XE وأوامر Linux واستدعاءات REST وPython وAnsible المستخدمة في فصول الكتاب، مرتبة حسب الموضوع لا حسب الفصل، لأنك عند العمل على جهاز تبحث عن «أوامر NAT» أو «أوامر IP SLA» لا عن «الفصل الثالث». لكل أمر: صيغته، والوضع الذي يُكتب فيه، ووظيفته بالعربية، ورابط إلى القسم الذي يشرحه. عدد البنود في هذا الإصدار: **726** بنداً في **22** مجموعة.
+يجمع هذا الملحق أوامر Cisco IOS XE وأوامر Linux واستدعاءات REST وPython وAnsible المستخدمة في فصول الكتاب، مرتبة حسب الموضوع لا حسب الفصل، لأنك عند العمل على جهاز تبحث عن «أوامر NAT» أو «أوامر IP SLA» لا عن «الفصل الثالث». لكل أمر: صيغته، والوضع الذي يُكتب فيه، ووظيفته بالعربية، ورابط إلى القسم الذي يشرحه. عدد البنود في هذا الإصدار: **728** بنداً في **22** مجموعة.
 
 **قبل أن تبدأ:**
 
@@ -100,7 +100,7 @@
 | `itr / etr` | service ipv4 | يفعّل دوري ITR وETR على الراوتر. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | `map-server / map-resolver` | service ipv4 | يفعّل دوري MS وMR على Control-plane node. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | `instance-id 4099` | router lisp | يعرّف نسخة LISP (IID) تقابل VN أو VRF. | [2.3.a](02-virtualization.md#topic-2.3.a) |
-| `eid-table default` | instance-id | يربط IID بجدول التوجيه العام أو بـ VRF (eid-table vrf NAME). | [2.3.a](02-virtualization.md#topic-2.3.a) |
+| `eid-table default` | instance-id service | يربط IID بجدول التوجيه العام أو بـ VRF (eid-table vrf NAME). | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | `database-mapping 10.0.10.0/24 locator-set RLOC` | instance-id service | يعلن بادئة EID المحلية مرتبطة بمجموعة RLOC. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | `site FABRIC-SITE` | router lisp | يعرّف موقعاً على Map-Server يقبل تسجيلات ETRs. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | `authentication-key CHANGE_ME_LAB_ONLY` | lisp site | مفتاح المصادقة الذي يجب أن يطابق مفتاح ETR. | [2.3.a](02-virtualization.md#topic-2.3.a) |
@@ -192,7 +192,7 @@
 | `show mac address-table interface Te1/0/10` | EXEC | يعرض عناوين VMs المتعلمة على منفذ المضيف. | [2.1.c](02-virtualization.md#topic-2.1.c) |
 | `vrf definition CUST-A` | global | ينشئ VRF متعددة العائلات (الأسلوب الحديث). | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | `ip vrf CUST-A` | global | الأسلوب القديم لإنشاء VRF لـ IPv4 فقط. † | [2.2.a](02-virtualization.md#topic-2.2.a) |
-| `rd 65001:10` | config-vrf | يضبط Route Distinguisher (لازم في الأسلوب الحديث لتفعيل العائلة على بعض الإصدارات). | [2.2.a](02-virtualization.md#topic-2.2.a) |
+| `rd 65001:10` | config-vrf | يضبط Route Distinguisher؛ لازم لنقل مسارات VRF في MP-BGP، وغير مطلوب في VRF-Lite دون BGP لكنه لا يضر. | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | `address-family ipv4` | config-vrf | يفعّل عائلة IPv4 داخل VRF (ثم exit-address-family). | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | `route-target export 65001:10` | config-vrf-af | يصدر مسارات VRF بهذا الوسم في MP-BGP أو التسريب. | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | `vrf forwarding CUST-A` | if | يضع الواجهة في VRF؛ يمسح عنوان IP فيجب إعادة كتابته بعده. | [2.2.a](02-virtualization.md#topic-2.2.a) |
@@ -312,7 +312,7 @@
 |---|---|---|---|
 | `router eigrp 100` | global | ينشئ EIGRP بالنمط الكلاسيكي برقم AS. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | `router eigrp CORP` | global | ينشئ EIGRP بالنمط المسمى (Named mode) ثم address-family ipv4 unicast autonomous-system 100. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
-| `variance 2` | router / af-topology | يسمح بالتحميل غير المتساوي على Feasible successors حتى ضعف FD. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
+| `variance 2` | router / af-topology | يسمح بالتحميل غير المتساوي على Feasible successors التي مقياسها أصغر من ضعف FD. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | `maximum-paths 4` | router | عدد المسارات المتساوية أو المقبولة المثبتة في الجدول. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | `metric rib-scale 128` | af (named EIGRP) | يقسم المقياس الواسع ليناسب حقل RIB ذي 32 بت. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | `eigrp stub connected summary` | router / af | يجعل الراوتر Stub فلا يُستعلم عبره. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
@@ -443,7 +443,7 @@
 | `ip nat inside source list NAT-USERS pool PUB overload` | global | PAT على عناوين المجمع. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | `ip nat inside source list NAT-USERS interface GigabitEthernet0/2 overload` | global | PAT على عنوان الواجهة الخارجية (الأكثر شيوعاً). | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | `ip nat outside source static 192.0.2.80 10.99.0.80` | global | يترجم عنوان مضيف خارجي كما يراه الداخل. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
-| `ip nat enable` | if | NAT Virtual Interface (NVI) بلا inside/outside. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
+| `ip nat enable` | if | NAT Virtual Interface (NVI) بلا inside/outside في IOS التقليدي؛ غير مدعوم على منصات IOS XE (ISR 4000 وCatalyst 8000)، فاستخدم ip nat inside/outside. † | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | `ip nat translation tcp-timeout 3600` | global | يغير مدة بقاء ترجمات TCP. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | `show ip nat translations` | EXEC | جدول الترجمات بالعناوين الأربعة (verbose للتفاصيل). | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | `show ip nat statistics` | EXEC | الواجهات الداخلية والخارجية وHits وMisses والربط الديناميكي. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
@@ -595,7 +595,7 @@
 | `ip sla schedule 10 life forever start-time now` | global | يبدأ العملية الآن وإلى الأبد؛ بدونه لا تعمل. | [4.4](04-network-assurance.md#topic-4.4) |
 | `track 10 ip sla 10 reachability` | global | كائن تتبع لنجاح العملية (state يتبع رمز العودة). | [4.4](04-network-assurance.md#topic-4.4) |
 | `delay down 10 up 30` | config-track | يؤخر تغير الحالة لمنع التأرجح. | [4.4](04-network-assurance.md#topic-4.4) |
-| `ip route 0.0.0.0 0.0.0.0 203.0.113.2 track 10 name ISP1-PRIMARY` | global | مسار افتراضي يُسحب عند سقوط التتبع. | [4.4](04-network-assurance.md#topic-4.4) |
+| `ip route 0.0.0.0 0.0.0.0 203.0.113.2 name ISP1-PRIMARY track 10` | global | مسار افتراضي يُسحب عند سقوط التتبع. | [4.4](04-network-assurance.md#topic-4.4) |
 | `ip route 0.0.0.0 0.0.0.0 198.51.100.2 250 name ISP2-FLOATING` | global | مسار احتياطي عائم بمسافة إدارية 250. | [4.4](04-network-assurance.md#topic-4.4) |
 | `ip route 192.0.2.1 255.255.255.255 203.0.113.2 name PIN-SLA-PROBE` | global | مسار مضيف يثبت هدف القياس على الوصلة الأساسية. | [4.4](04-network-assurance.md#topic-4.4) |
 | `ip sla reaction-configuration 10 react timeout threshold-type immediate action-type trapOnly` | global | يرسل إشعاراً عند المهلة. † | [4.4](04-network-assurance.md#topic-4.4) |
@@ -621,23 +621,25 @@
 | `ip http secure-server` | global | يفعّل خادم HTTPS الذي يخدم RESTCONF. | [4.6](04-network-assurance.md#topic-4.6) |
 | `no ip http server` | global | يعطل HTTP غير المشفر. | [4.6](04-network-assurance.md#topic-4.6) |
 | `ip http authentication local` | global | مصادقة HTTPS بقاعدة المستخدمين المحلية (aaa لاستخدام AAA). | [4.6](04-network-assurance.md#topic-4.6) |
-| `ip http access-class ipv4 API-CLIENTS` | global | يقيد عملاء HTTPS بقائمة وصول. | [4.6](04-network-assurance.md#topic-4.6) |
+| `ip http access-class ipv4 name API-CLIENTS` | global | يقيد عملاء HTTPS بقائمة وصول. | [4.6](04-network-assurance.md#topic-4.6) |
+| `netconf-yang ssh ipv4 access-list name API-CLIENTS` | global | يقيد عملاء NETCONF (المنفذ 830) بقائمة وصول. | [4.6](04-network-assurance.md#topic-4.6) |
+| `restconf ipv4 access-list name API-CLIENTS` | global | يقيد عملاء RESTCONF بقائمة وصول في الإصدارات الحديثة. † | [4.6](04-network-assurance.md#topic-4.6) |
 | `restconf` | global | يفعّل RESTCONF. | [4.6](04-network-assurance.md#topic-4.6) |
 | `show netconf-yang status` | EXEC | يعرض تفعيل NETCONF والمنفذ والمخزن المرشح. | [4.6](04-network-assurance.md#topic-4.6) |
 | `show netconf-yang sessions` | EXEC | الجلسات المفتوحة ومستخدموها والأقفال. | [4.6](04-network-assurance.md#topic-4.6) |
 | `show netconf-yang datastores` | EXEC | المخازن المتاحة وأقفالها. | [4.6](04-network-assurance.md#topic-4.6) |
-| `show netconf-yang statistics` | EXEC | عدادات rpc والأخطاء (in-bad-rpcs وrpc-errors). | [4.6](04-network-assurance.md#topic-4.6) |
+| `show netconf-yang statistics` | EXEC | عدادات rpc والأخطاء (مثل in-bad-rpcs وout-rpc-errors). | [4.6](04-network-assurance.md#topic-4.6) |
 | `show platform software yang-management process` | EXEC | يتحقق من أن عمليات DMI تعمل (confd وnginx وncsshd وغيرها). | [4.6](04-network-assurance.md#topic-4.6) |
 | `show ip http server secure status` | EXEC | حالة خادم HTTPS والـ Trustpoint والشيفرات. | [4.6](04-network-assurance.md#topic-4.6) |
 | `show running-config \| include restconf` | EXEC | تحقق سريع من التفعيل. | [4.6](04-network-assurance.md#topic-4.6) |
 | `show logging \| include DMI` | EXEC | رسائل DMI عند فشل تطبيق إعداد نموذجي. | [4.6](04-network-assurance.md#topic-4.6) |
-| `ssh -p 830 netadmin@10.0.99.11 -s netconf` | Linux | يفتح جلسة NETCONF يدوياً ويعرض رسالة hello والقدرات. | [4.6](04-network-assurance.md#topic-4.6) |
-| `curl -s -u netadmin --cacert r1-ca.pem -H "Accept: application/yang-data+json" https://10.0.99.11/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1` | Linux | قراءة RESTCONF لواجهة واحدة بصيغة JSON مع التحقق من الشهادة. | [4.6](04-network-assurance.md#topic-4.6) |
+| `ssh -p 830 netadmin@10.0.99.1 -s netconf` | Linux | يفتح جلسة NETCONF يدوياً ويعرض رسالة hello والقدرات. | [4.6](04-network-assurance.md#topic-4.6) |
+| `curl -s -u netadmin --cacert r1-ca.pem -H "Accept: application/yang-data+json" https://10.0.99.1/restconf/data/ietf-interfaces:interfaces/interface=Loopback0` | Linux | قراءة RESTCONF لواجهة واحدة بصيغة JSON مع التحقق من الشهادة. | [4.6](04-network-assurance.md#topic-4.6) |
 | `curl ... -X PATCH -H "Content-Type: application/yang-data+json" -d '{...}'` | Linux | تعديل جزئي عبر RESTCONF؛ النجاح يعيد 204. | [4.6](04-network-assurance.md#topic-4.6) |
 | `curl -s -o /dev/null -w "%{http_code}\n" ...` | Linux | يطبع رمز الحالة فقط للتحقق السريع. | [4.6](04-network-assurance.md#topic-4.6) |
 | `GET /.well-known/host-meta` | HTTP | يكشف جذر RESTCONF على الجهاز. | [4.6](04-network-assurance.md#topic-4.6) |
 | `GET /restconf/data/ietf-interfaces:interfaces` | HTTP | يقرأ الإعداد والحالة لنموذج كامل. | [4.6](04-network-assurance.md#topic-4.6) |
-| `GET /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1%2F0%2F1` | HTTP | اسم واجهة فيه / يجب ترميزه %2F في URI. | [4.6](04-network-assurance.md#topic-4.6) |
+| `GET /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1%2F0%2F1` | HTTP | اسم واجهة فيه / يجب ترميزه %2F في URI (مثلاً منفذ سويتش Gi1/0/1). | [4.6](04-network-assurance.md#topic-4.6) |
 | `GET /restconf/operations` | HTTP | يعرض عمليات RPC المتاحة. | [4.6](04-network-assurance.md#topic-4.6) |
 | `PUT / PATCH / POST / DELETE /restconf/data/...` | HTTP | استبدال كامل، ودمج جزئي، وإنشاء جديد، وحذف. | [4.6](04-network-assurance.md#topic-4.6) |
 | `<get> / <get-config> / <edit-config>` | NETCONF RPC | قراءة الإعداد والحالة، وقراءة الإعداد فقط، وتعديله بعمليات merge أو replace أو create أو delete أو remove. | [4.6](04-network-assurance.md#topic-4.6) |
@@ -812,7 +814,7 @@
 | `event timer watchdog time 300` | config-applet | يُطلق كل 300 ثانية (countdown لمرة واحدة، absolute لوقت محدد). | [6.6](06-automation-and-ai.md#topic-6.6) |
 | `event track 10 state down` | config-applet | يُطلق عند سقوط كائن التتبع (state up للعودة). | [6.6](06-automation-and-ai.md#topic-6.6) |
 | `event cli pattern "^(write erase\|erase startup-config)" sync yes` | config-applet | يعترض أمر CLI قبل تنفيذه؛ مع sync yes يقرر _exit_status تنفيذه أو منعه. | [6.6](06-automation-and-ai.md#topic-6.6) |
-| `event interface name GigabitEthernet1 parameter input_errors entry-op ge entry-val 100 entry-type increment poll-interval 60` | config-applet | يُطلق عند تزايد عداد واجهة. † | [6.6](06-automation-and-ai.md#topic-6.6) |
+| `event interface name GigabitEthernet1 parameter input_errors entry-op ge entry-val 100 entry-val-is-increment true poll-interval 60` | config-applet | يُطلق عندما يزداد عداد الواجهة بمقدار 100 أو أكثر بين فحصين (entry-val-is-increment true). † | [6.6](06-automation-and-ai.md#topic-6.6) |
 | `event snmp oid 1.3.6.1.4.1.9.9.109.1.1.1.1.5.1 get-type exact entry-op ge entry-val 80 poll-interval 60` | config-applet | يُطلق عند تجاوز قيمة OID (هنا حمل المعالج). † | [6.6](06-automation-and-ai.md#topic-6.6) |
 | `event none` | config-applet | لا حدث تلقائي؛ يُشغَّل يدوياً بـ event manager run. | [6.6](06-automation-and-ai.md#topic-6.6) |
 | `action 1.0 cli command "enable"` | config-applet | أول فعل لأي Applet ينفذ أوامر show أو إعداد. | [6.6](06-automation-and-ai.md#topic-6.6) |
@@ -920,7 +922,7 @@
 | PAT على عنوان الواجهة | `ip nat inside source list ACL interface Gi0/2 overload` | نسيان `ip nat inside` و`ip nat outside` على الواجهات |
 | تفعيل IP SLA | `ip sla schedule 10 life forever start-time now` | تعريف العملية دون جدولة فلا تعمل أبداً |
 | اتجاه CoPP | `service-policy input` تحت `control-plane` | محاولة تطبيق التشكيل أو الاتجاه output |
-| RESTCONF بصيغة JSON | `Accept/Content-Type: application/yang-data+json` | `application/json` الذي قد يعيد 415 |
+| RESTCONF بصيغة JSON | `Accept/Content-Type: application/yang-data+json` | `application/json` الذي قد يعيد 415 (أو 406 حسب الإصدار) |
 | NETCONF يدوياً | `ssh -p 830 user@host -s netconf` | الاتصال بالمنفذ 22 دون النظام الفرعي netconf |
 | Applet ينفذ أوامر | `action 1.0 cli command "enable"` أولاً | تنفيذ أوامر show أو الإعداد دون enable، أو ترقيم التسميات بحيث يأتي 10.0 قبل 2.0 أبجدياً |
 

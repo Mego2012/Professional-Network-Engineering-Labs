@@ -701,7 +701,7 @@ R1(config)# no ip http server
 R1(config)# ip http secure-server
 R1(config)# ip http secure-trustpoint CORP-CA-TP
 R1(config)# ip http authentication local
-R1(config)# ip http access-class ipv4 API-CLIENTS
+R1(config)# ip http access-class ipv4 name API-CLIENTS
 R1(config)# restconf
 ```
 

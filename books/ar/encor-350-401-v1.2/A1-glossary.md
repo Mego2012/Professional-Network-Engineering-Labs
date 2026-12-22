@@ -99,8 +99,8 @@
 | Baseline (CoPP) | — | قياس معدلات الحركة الطبيعية الموجهة إلى المعالج قبل وضع حدود CoPP، حتى لا تُسقط بروتوكولات التحكم المشروعة. | [5.2.b](05-security.md#topic-5.2.b) |
 | Basic authentication | — | إرسال اسم المستخدم وكلمة المرور بترميز Base64 في ترويسة Authorization؛ مقبول فقط فوق TLS، ويُستخدم للحصول على رمز Catalyst Center. | [6.4](06-automation-and-ai.md#topic-6.4) |
 | Best effort | BE | صنف الخدمة الافتراضي بلا أي ضمان (DSCP 0)؛ يحصل على ما يتبقى من عرض النطاق. | [1.4](01-architecture.md#topic-1.4) |
-| Best Master Clock Algorithm | BMCA | خوارزمية PTP لاختيار الساعة الرئيسية بمقارنة priority1 ثم clockClass ثم الدقة ثم priority2 ثم هوية الساعة. | [3.3.a](03-infrastructure.md#topic-3.3.a) |
-| Best path selection (BGP) | — | خطوات BGP المرتبة لاختيار أفضل مسار: Weight ثم Local Preference ثم المنشأ المحلي ثم AS path الأقصر ثم Origin ثم MED ثم eBGP قبل iBGP. | [3.2.c](03-infrastructure.md#topic-3.2.c) |
+| Best Master Clock Algorithm | BMCA | خوارزمية PTP لاختيار الساعة الرئيسية بمقارنة priority1 ثم clockClass ثم الدقة (clockAccuracy) ثم التباين (offsetScaledLogVariance) ثم priority2 ثم هوية الساعة؛ الأدنى أفضل. | [3.3.a](03-infrastructure.md#topic-3.3.a) |
+| Best path selection (BGP) | — | خطوات BGP المرتبة لاختيار أفضل مسار: Weight ثم Local Preference ثم المنشأ المحلي ثم AIGP (إن وُجدت) ثم AS path الأقصر ثم Origin ثم MED ثم eBGP قبل iBGP. | [3.2.c](03-infrastructure.md#topic-3.2.c) |
 | BFD | BFD | بروتوكول كشف أعطال سريع؛ في SD-WAN يعمل داخل كل نفق IPsec لقياس الفقد والتأخير والارتجاف ولكشف سقوط النفق. | [1.2.a](01-architecture.md#topic-1.2.a) |
 | BGP neighbor relationship | — | جلسة TCP 179 بين جارين يجب أن يتطابق فيها remote-as مع ASN الطرف الآخر وأن يكون الوصول متاحاً. | [3.2.c](03-infrastructure.md#topic-3.2.c) |
 | Bidirectional PIM | PIM-BIDIR | نوع من PIM يبني شجرة مشتركة ثنائية الاتجاه فقط (بلا أشجار مصدر)، مناسب لكثرة المصادر والمستقبلين، ويعتمد على Designated Forwarder. | [3.3.d](03-infrastructure.md#topic-3.3.d) |
@@ -174,7 +174,7 @@
 | Control Plane Policing | CoPP | سياسة MQC تُطبق على control-plane لتحديد معدل الحركة الموجهة إلى المعالج وحمايته من الإغراق. | [5.2.b](05-security.md#topic-5.2.b) |
 | Control Plane Protection | CPPr | امتداد لـ CoPP يقسم مستوى التحكم إلى واجهات فرعية (host وtransit وcef-exception) بسياسة لكل منها. | [5.2.b](05-security.md#topic-5.2.b) |
 | Core layer | — | طبقة النواة: عمود فقري سريع من الطبقة الثالثة يربط كتل التوزيع، بلا سياسات ثقيلة. | [1.1.a](01-architecture.md#topic-1.1.a) |
-| CoS | CoS | قيمة أولوية من 3 بت (0–7) في وسم 802.1Q، تُستخدم لـ QoS في الطبقة الثانية. | [3.1.a](03-infrastructure.md#topic-3.1.a) |
+| CoS | CoS | قيمة أولوية من 3 بت (0–7) في وسم 802.1Q، تُستخدم لـ QoS في الطبقة الثانية. | [1.4](01-architecture.md#topic-1.4) |
 | Cost (OSPF) | — | مقياس OSPF = عرض النطاق المرجعي ÷ عرض نطاق الواجهة؛ المسار ذو مجموع التكلفة الأقل يُفضَّل. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | CPU pinning | — | ربط vCPU بنواة فيزيائية محددة لضمان أداء ثابت للأجهزة الافتراضية الحساسة مثل راوترات VNF. | [2.1.b](02-virtualization.md#topic-2.1.b) |
 | CPU ready | — | الوقت الذي ينتظره vCPU جاهزاً للعمل دون نواة فيزيائية متاحة؛ ارتفاعه علامة على الإفراط في التخصيص. | [2.1.b](02-virtualization.md#topic-2.1.b) |
@@ -205,9 +205,9 @@
 | dict / list / tuple / set | — | أنواع بيانات Python: قاموس بمفاتيح، وقائمة مرتبة قابلة للتعديل، وصف غير قابل للتعديل، ومجموعة بلا تكرار. | [6.1](06-automation-and-ai.md#topic-6.1) |
 | Diffusing Update Algorithm | DUAL | خوارزمية EIGRP التي تضمن مسارات خالية من الحلقات وتحسب Successor وFeasible successor. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | Digest (MST) | — | خلاصة حسابية لجدول ربط الـ VLANs بالنسخ؛ اختلافها يعني أن السويتشين في منطقتين مختلفتين. | [3.1.c](03-infrastructure.md#topic-3.1.c) |
-| Direct Internet Access | DIA | خروج حركة الإنترنت والسحابة من الفرع مباشرة بدلاً من إرجاعها إلى المركز. | [1.1.a](01-architecture.md#topic-1.1.a) |
+| Direct Internet Access | DIA | خروج حركة الإنترنت والسحابة من الفرع مباشرة بدلاً من إرجاعها إلى المركز. | [1.2.b](01-architecture.md#topic-1.2.b) |
 | Discard route | — | مسار إلى Null0 ينشئه الراوتر تلقائياً للعنوان الملخَّص لمنع الحلقات. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
-| Discard route (BGP aggregate) | — | مسار Null0 ثابت يجعل بادئة BGP المُعلنة بـ network موجودة في جدول التوجيه. | [3.2.c](03-infrastructure.md#topic-3.2.c) |
+| Discard route (BGP network) | — | مسار ثابت إلى Null0 للبادئة المجمعة يجعلها موجودة بالضبط في جدول التوجيه، فيعلنها أمر network في BGP. | [3.2.c](03-infrastructure.md#topic-3.2.c) |
 | Discovery (Catalyst Center) | — | اكتشاف الأجهزة القائمة وإضافتها إلى المخزون عبر CDP/LLDP أو نطاق عناوين، باستخدام SSH وSNMP. | [4.5](04-network-assurance.md#topic-4.5) |
 | Distribution layer | — | طبقة التوزيع: تجمع سويتشات الوصول وتوفر البوابات والتلخيص والسياسات وحدود نطاقات الفشل. | [1.1.a](01-architecture.md#topic-1.1.a) |
 | Divide and conquer | — | منهج استكشاف أعطال يبدأ من الطبقة الوسطى (مثل ping) ثم يتجه صعوداً أو نزولاً حسب النتيجة. | [4.1](04-network-assurance.md#topic-4.1) |
@@ -219,7 +219,7 @@
 | DR / BDR | — | الراوتر المعيّن والاحتياطي على شبكات OSPF من نوع Broadcast؛ لا يُنتخبان على Point-to-point. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
 | DSCP | DSCP | حقل من 6 بت في ترويسة IP لتعليم الأولوية (مثل EF=46 للصوت، AF41=34 للفيديو، CS1=8 للحركة الدنيا). | [1.4](01-architecture.md#topic-1.4) |
 | DTLS | DTLS | TLS فوق UDP؛ النقل الافتراضي لاتصالات التحكم في SD-WAN. | [1.2.a](01-architecture.md#topic-1.2.a) |
-| Dual-active detection | DAD | آلية في StackWise Virtual أو VSS تكشف انفصال الرابط بين العضوين وتمنع بقاء نشطين معاً. | [1.1.b](01-architecture.md#topic-1.1.b) |
+| Dual-active detection | DAD | آلية في StackWise Virtual أو VSS تكشف انفصال الرابط بين العضوين وتمنع بقاء نشطين معاً. | [2.1.c](02-virtualization.md#topic-2.1.c) |
 | Dynamic baselines | — | خطوط أساس تتعلمها الخدمة لكل مقياس حسب الوقت والموقع بدلاً من عتبة ثابتة. | [4.5](04-network-assurance.md#topic-4.5) |
 | Dynamic NAT | — | ترجمة العناوين الداخلية إلى عناوين من مجمع (pool) عند الطلب، واحد لواحد دون overload. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | Dynamic Trunking Protocol | DTP | بروتوكول Cisco للتفاوض على تشكيل Trunk؛ أوضاعه dynamic auto وdynamic desirable، ويُعطَّل بـ switchport nonegotiate. | [3.1.a](03-infrastructure.md#topic-3.1.a) |
@@ -237,7 +237,7 @@
 | ECMP | ECMP | موازنة الحمل على عدة مسارات متساوية التكلفة؛ أساس تصميم Spine-leaf والوصول الموجَّه. | [1.1.a](01-architecture.md#topic-1.1.a) |
 | Edge node | — | سويتش الوصول في نسيج SD-Access: يصادق الأجهزة ويعمل ITR/ETR ويغلف الحركة في VXLAN ويطبق SGACL. | [1.3.a](01-architecture.md#topic-1.3.a) |
 | edit-config / get-config / get | — | عمليات NETCONF: تعديل الإعداد، وقراءة الإعداد فقط، وقراءة الإعداد والحالة. | [4.6](04-network-assurance.md#topic-4.6) |
-| EDR | EDR | كشف التهديدات على الأجهزة الطرفية والاستجابة لها بتسجيل السلوك والعزل والتحقيق. | [5.4.a](05-security.md#topic-5.4.a) |
+| EDR | EDR | كشف التهديدات على الأجهزة الطرفية والاستجابة لها بتسجيل السلوك والعزل والتحقيق. | [5.4.b](05-security.md#topic-5.4.b) |
 | EEM server | — | المكوّن في IOS الذي يربط كاشفات الأحداث بالسياسات (Applets أو Tcl) ويشغلها. | [6.6](06-automation-and-ai.md#topic-6.6) |
 | Egress Tunnel Router | ETR | في LISP: الراوتر الذي يسجل EIDs لدى Map-Server ويفك تغليف الحركة الواصلة إليها. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | Embedded Event Manager | EEM | محرك أتمتة داخل IOS يراقب الأحداث (syslog، مؤقت، تتبع، أمر) وينفذ أفعالاً تلقائياً. | [6.6](06-automation-and-ai.md#topic-6.6) |
@@ -347,12 +347,12 @@
 | HTTP 403 Forbidden | — | المستخدم مُصادَق عليه لكنه لا يملك صلاحية العملية المطلوبة (access-denied). | [6.5](06-automation-and-ai.md#topic-6.5) |
 | HTTP 404 Not Found | — | المسار (URI) خاطئ أو المورد غير موجود، مثل واجهة غير موجودة أو اسم واجهة بشرطة مائلة غير مرمّزة. | [6.5](06-automation-and-ai.md#topic-6.5) |
 | HTTP 409 Conflict | — | تعارض مع الحالة الحالية، مثل إنشاء مورد موجود أصلاً (error-tag: data-exists). | [6.5](06-automation-and-ai.md#topic-6.5) |
-| HTTP 415 Unsupported Media Type | — | ترويسة Content-Type لا يقبلها الخادم، مثل إرسال application/json إلى RESTCONF بدلاً من application/yang-data+json. | [6.5](06-automation-and-ai.md#topic-6.5) |
+| HTTP 415 Unsupported Media Type | — | ترويسة Content-Type لا يقبلها الخادم، مثل إرسال application/json إلى RESTCONF بدلاً من application/yang-data+json (وقد يرد بعض الإصدارات بـ 406 لترويسة Accept خاطئة). | [6.5](06-automation-and-ai.md#topic-6.5) |
 | HTTP 429 Too Many Requests | — | تجاوز العميل حد المعدل (Rate limit)؛ انتظر المدة في ترويسة Retry-After. | [5.3](05-security.md#topic-5.3) |
 | HTTP 500 Internal Server Error | — | خطأ داخلي في الخادم أو الجهاز؛ ليس خطأ في صيغة طلبك بالضرورة. | [6.5](06-automation-and-ai.md#topic-6.5) |
 | Hub-and-spoke | — | طوبولوجيا تمر فيها حركة الفروع عبر موقع مركزي؛ يمكن فرضها في SD-WAN بسياسة تحكم. | [1.2.a](01-architecture.md#topic-1.2.a) |
 | Hybrid cloud | — | مزيج من مركز بيانات خاص وسحابة عامة متصلين ويعملان معاً. | [1.1.a](01-architecture.md#topic-1.1.a) |
-| Hyper-V | — | المشرف الافتراضي من Microsoft من النوع الأول، يعمل فيه نظام Windows كقسم أب (Parent partition). | [2.1.b](02-virtualization.md#topic-2.1.b) |
+| Hyper-V | — | المشرف الافتراضي من Microsoft من النوع الأول، يعمل فيه نظام Windows كقسم أب (Parent partition). | [2.1.a](02-virtualization.md#topic-2.1.a) |
 | Hypervisor | — | المشرف الافتراضي: طبقة برمجية تقسم موارد العتاد بين أجهزة افتراضية معزولة. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 | Hypervisor overhead | — | الموارد التي يستهلكها المشرف نفسه، وتُطرح من المتاح للأجهزة الافتراضية. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 
@@ -410,7 +410,7 @@
 
 | المصطلح (English) | الاختصار | المعنى بالعربية | انظر القسم |
 |---|---|---|---|
-| Jitter | — | الارتجاف: التغير في التأخير بين الحزم المتتالية؛ يضر الصوت والفيديو. | [1.4](01-architecture.md#topic-1.4) |
+| Jitter | — | الارتجاف: التغير في التأخير بين الحزم المتتالية؛ يضر الصوت والفيديو، ويقيسه IP SLA udp-jitter. | [4.4](04-network-assurance.md#topic-4.4) |
 | JSESSIONID | — | كوكي الجلسة الذي يعيده SD-WAN Manager بعد تسجيل الدخول في /j_security_check ويُرسل مع كل طلب لاحق. | [6.4](06-automation-and-ai.md#topic-6.4) |
 | JSON | JSON | صيغة نصية لتبادل البيانات تتكون من كائنات { } ومصفوفات [ ] وقيم؛ المفاتيح والنصوص بعلامات تنصيص مزدوجة فقط. | [6.2](06-automation-and-ai.md#topic-6.2) |
 | json.load / json.loads | — | تحويل JSON إلى كائنات Python من ملف أو من نص؛ وعكسهما json.dump وjson.dumps. | [6.2](06-automation-and-ai.md#topic-6.2) |
@@ -424,7 +424,7 @@
 |---|---|---|---|
 | Keepalives (GRE) | — | رسائل اختيارية تجعل حالة بروتوكول نفق GRE تسقط عند انقطاع الطرف البعيد. | [2.2.b](02-virtualization.md#topic-2.2.b) |
 | Key fields / Non-key fields | — | في FNF: الحقول المفتاحية (match) تميز التدفقات عن بعضها، وغير المفتاحية (collect) تُجمع فقط كالعدادات. | [4.2](04-network-assurance.md#topic-4.2) |
-| KVM | KVM | مشرف افتراضي من النوع الأول مدمج في نواة Linux، يُدار عادة بـ libvirt وvirsh. | [2.1.b](02-virtualization.md#topic-2.1.b) |
+| KVM | KVM | مشرف افتراضي مدمج في نواة Linux يصنفه معظم المراجع (ومنها مواد Cisco) من النوع الأول، ويصفه بعضهم بالهجين؛ يُدار عادة بـ libvirt وvirsh. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 
 <a id="gl-l"></a>
 
@@ -516,7 +516,7 @@
 | Native model | — | نموذج Cisco-IOS-XE-native الذي يغطي إعداد IOS XE كله، مقابل النماذج المعيارية ietf وopenconfig. | [6.3](06-automation-and-ai.md#topic-6.3) |
 | Native VLAN | — | الـ VLAN التي تمر بلا وسم على Trunk 802.1Q؛ يجب أن تتطابق بين الطرفين وأن تكون غير مستخدمة. | [3.1.a](03-infrastructure.md#topic-3.1.a) |
 | NAT Traversal | NAT-T | تغليف ESP داخل UDP 4500 حتى يعبر IPsec أجهزة NAT. | [2.2.b](02-virtualization.md#topic-2.2.b) |
-| NAT Virtual Interface | NVI | أسلوب NAT بلا تمييز inside وoutside (ip nat enable)، مفيد مع VRFs. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
+| NAT Virtual Interface | NVI | أسلوب NAT في IOS التقليدي بلا تمييز inside وoutside (ip nat enable)؛ غير مدعوم على منصات IOS XE، فالمطلوب فيها ip nat inside/outside. | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | ncclient | — | مكتبة Python لعميل NETCONF. | [4.6](04-network-assurance.md#topic-4.6) |
 | Negative map-cache entry | — | إدخال LISP لبادئة غير مسجلة يوجّه حركتها إلى Proxy ETR أو يُسقطها. | [1.3.a](01-architecture.md#topic-1.3.a) |
 | Neighbor adjacency (OSPF) | — | علاقة الجوار الكاملة؛ تتطلب تطابق المنطقة والشبكة الفرعية والمؤقتات والمصادقة وMTU ونوع المنطقة. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
@@ -599,7 +599,7 @@
 | Policy map | — | في MQC: يحدد ما يُفعل بكل صنف (priority أو bandwidth أو police أو shape أو set). | [1.4](01-architecture.md#topic-1.4) |
 | Policy plane | — | مستوى السياسة في SD-Access: SGTs ومصفوفة SGACL من ISE. | [1.3.a](01-architecture.md#topic-1.3.a) |
 | Polling | — | استعلام العميل دورياً عن حالة مورد أو مهمة؛ أبسط من Webhooks لكنه أثقل. | [6.4](06-automation-and-ai.md#topic-6.4) |
-| Port ACL | PACL | قائمة وصول على منفذ طبقة ثانية في اتجاه الدخول. | [5.2.a](05-security.md#topic-5.2.a) |
+| Port ACL | PACL | قائمة وصول على منفذ طبقة ثانية (access أو trunk) في اتجاه الدخول أساساً؛ دعم الاتجاه الخارج يختلف حسب المنصة. | [5.2.a](05-security.md#topic-5.2.a) |
 | Port Address Translation | PAT | ترجمة عدة عناوين داخلية إلى عنوان عام واحد مع تمييز الجلسات بأرقام المنافذ (overload). | [3.3.b](03-infrastructure.md#topic-3.3.b) |
 | Port Aggregation Protocol | PAgP | بروتوكول Cisco للتفاوض على EtherChannel بالأوضاع desirable وauto. | [3.1.b](03-infrastructure.md#topic-3.1.b) |
 | PortFast | — | ميزة تنقل المنفذ الطرفي إلى التمرير مباشرة وتعامله كمنفذ Edge في RSTP. | [3.1.c](03-infrastructure.md#topic-3.1.c) |
@@ -646,7 +646,7 @@
 | Rapid Spanning Tree Protocol | RSTP | معيار IEEE 802.1w لتقارب سريع بمصافحة Proposal/Agreement وأدوار Alternate وBackup. | [3.1.c](03-infrastructure.md#topic-3.1.c) |
 | Rapid Threat Containment | RTC | عزل الجهاز المصاب تلقائياً بتغيير تفويضه عبر ISE عندما تكتشفه أداة أمنية أخرى. | [5.4.a](05-security.md#topic-5.4.a) |
 | Rate limiting | — | حد عدد الطلبات المسموح به لكل عميل خلال فترة، ويرد الخادم عند تجاوزه بـ 429. | [5.3](05-security.md#topic-5.3) |
-| RBAC | RBAC | التحكم بالوصول القائم على الأدوار: صلاحيات المستخدم تحددها أدواره. | [4.5](04-network-assurance.md#topic-4.5) |
+| RBAC | RBAC | التحكم بالوصول القائم على الأدوار: صلاحيات المستخدم تحددها أدواره، مثل Observer للقراءة فقط في Catalyst Center. | [5.3](05-security.md#topic-5.3) |
 | Recursive routing | — | عطل نفق GRE حين يُتعلَّم الطريق إلى وجهة النفق عبر النفق نفسه، فيسقط برسالة TUN-5-RECURDOWN. | [2.2.b](02-virtualization.md#topic-2.2.b) |
 | Redundancy | — | التكرار: مكونات احتياطية (وصلات، مصادر طاقة، مشرفون، بوابات) تحل محل الفاشلة. | [1.1.b](01-architecture.md#topic-1.1.b) |
 | Reference bandwidth | — | القيمة التي يقسمها OSPF على عرض نطاق الواجهة لحساب التكلفة؛ الافتراضية 100 Mbps ويجب رفعها لتمييز السرعات العالية. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
@@ -673,7 +673,7 @@
 | Route map | — | أداة سياسة بتسلسلات permit/deny وشروط match وأفعال set؛ تُستخدم في PBR وBGP وإعادة التوزيع. | [3.2.d](03-infrastructure.md#topic-3.2.d) |
 | Route Processor Redundancy | RPR | تكرار مشرف قديم يعيد فيه الاحتياطي التهيئة عند التحول فيتوقف التمرير مدة أطول من SSO. | [1.1.b](01-architecture.md#topic-1.1.b) |
 | Router ACL | RACL | قائمة وصول على واجهة طبقة ثالثة (منفذ موجه أو SVI) في اتجاه in أو out. | [5.2.a](05-security.md#topic-5.2.a) |
-| Router ID | RID | معرّف الراوتر من 32 بت في OSPF وBGP وEIGRP؛ يجب أن يكون فريداً ويُضبط يدوياً. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
+| Router ID | RID | معرّف الراوتر من 32 بت في OSPF وBGP وEIGRP؛ يجب أن يكون فريداً في OSPF، ويُفضَّل ضبطه يدوياً بدلاً من اختياره تلقائياً من عناوين الواجهات. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
 | Route Target | RT | مجتمع BGP ممتد يحدد أي VRF تستورد المسار أو تصدّره. | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | Routing Locator | RLOC | في LISP: عنوان الراوتر (عادة Loopback) الذي يقع خلفه المضيف، وهو عنوان الطبقة السفلية. | [2.3.a](02-virtualization.md#topic-2.3.a) |
 | RPC | RPC | استدعاء إجراء بعيد؛ كل عملية NETCONF هي رسالة rpc يرد عليها الجهاز بـ rpc-reply. | [4.6](04-network-assurance.md#topic-4.6) |
@@ -751,7 +751,7 @@
 | String (JSON) | — | نص بين علامتي تنصيص مزدوجتين فقط؛ المفردة غير مسموحة في JSON. | [6.2](06-automation-and-ai.md#topic-6.2) |
 | Stub area | — | منطقة OSPF تمنع LSA الخارجية وتستبدلها بمسار افتراضي؛ Totally stubby تمنع المسارات بين المناطق أيضاً. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
 | Stub (EIGRP) | — | راوتر EIGRP لا يُستعلم عبره عن مسارات بديلة، فيحد من نطاق الاستعلامات ويقلل SIA. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
-| Stuck-In-Active | SIA | حالة EIGRP حين لا يرد جار على استعلام خلال المدة فتُهدم علاقة الجوار. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
+| Stuck-In-Active | SIA | حالة EIGRP حين لا يرد جار على استعلام خلال مؤقت Active (3 دقائق افتراضياً) فيُعاد تشغيل الجوار معه؛ وفي IOS الحديث تُرسل SIA-Query عند منتصف المدة لتجنب الهدم إن كان الجار ما زال ينتظر غيره. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | Successor | — | في EIGRP: الجار الذي يمثل أفضل مسار حالي، ويُثبَّت في جدول التوجيه. | [3.2.a](03-infrastructure.md#topic-3.2.a) |
 | Summarization | — | التلخيص: الإعلان عن بادئة واحدة تغطي عدة شبكات؛ في OSPF على ABR بـ area range وعلى ASBR بـ summary-address. | [3.2.b](03-infrastructure.md#topic-3.2.b) |
 | Supervisor | — | وحدة المعالجة والتحكم في السويتش المعياري؛ وجود اثنتين يتيح SSO. | [1.1.b](01-architecture.md#topic-1.1.b) |
@@ -800,7 +800,7 @@
 | Trustpoint | — | إعداد PKI في IOS يربط الجهاز بجهة إصدار وشهادة، ويستخدمه خادم HTTPS. | [5.3](05-security.md#topic-5.3) |
 | TrustSec | — | إطار Cisco للتقسيم بحسب الهوية: تصنيف بـ SGT ونقله وفرض SGACL. | [5.4.d](05-security.md#topic-5.4.d) |
 | Tunnel | — | نفق: تغليف حزمة داخل أخرى لنقلها عبر شبكة وسيطة، مثل GRE وIPsec وVXLAN. | [2.2.b](02-virtualization.md#topic-2.2.b) |
-| Type 1 hypervisor | — | مشرف يعمل مباشرة على العتاد (Bare-metal) مثل ESXi وKVM وHyper-V؛ للخوادم والإنتاج. | [2.1.a](02-virtualization.md#topic-2.1.a) |
+| Type 1 hypervisor | — | مشرف يعمل مباشرة على العتاد (Bare-metal) مثل ESXi وHyper-V وKVM (في تصنيف معظم المراجع)؛ للخوادم والإنتاج. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 | Type 2 hypervisor | — | مشرف يعمل كتطبيق فوق نظام تشغيل مضيف (Hosted) مثل VMware Workstation وVirtualBox؛ للمعامل والتعلم. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 | Typedef (YANG) | — | تعريف نوع جديد في YANG مبني على نوع أساسي مع قيود مثل range وpattern. | [6.3](06-automation-and-ai.md#topic-6.3) |
 
@@ -839,7 +839,7 @@
 | Virtual MAC address | — | عنوان MAC الافتراضي للبوابة: HSRPv1 0000.0c07.acXX وHSRPv2 0000.0c9f.fXXX وVRRP 0000.5e00.01XX. | [3.3.c](03-infrastructure.md#topic-3.3.c) |
 | Virtual machine | VM | حاسوب افتراضي بموارد افتراضية (vCPU وذاكرة وأقراص وبطاقات) ونظام تشغيل ضيف. | [2.1.b](02-virtualization.md#topic-2.1.b) |
 | Virtual Network | VN | شبكة افتراضية في SD-Access تقابل VRF؛ أساس التقسيم الكبير. | [1.3.a](01-architecture.md#topic-1.3.a) |
-| Virtual Router Redundancy Protocol | VRRP | بروتوكول IEEE مفتوح لتكرار البوابة (RFC 5798 للإصدار 3)؛ Master وBackup، العنوان 224.0.0.18. | [3.3.c](03-infrastructure.md#topic-3.3.c) |
+| Virtual Router Redundancy Protocol | VRRP | بروتوكول IETF مفتوح لتكرار البوابة (RFC 5798 للإصدار 3)؛ Master وBackup، العنوان 224.0.0.18. | [3.3.c](03-infrastructure.md#topic-3.3.c) |
 | Virtual Routing and Forwarding | VRF | جداول توجيه وتمرير منفصلة داخل الراوتر الواحد، تسمح بتداخل العناوين والتقسيم. | [2.2.a](02-virtualization.md#topic-2.2.a) |
 | Virtual switch | — | سويتش برمجي داخل المضيف يربط vNICs ببعضها وبالمنافذ الفيزيائية، مثل vSS وvDS وOVS. | [2.1.c](02-virtualization.md#topic-2.1.c) |
 | Virtual Switch Tagging | VST | أسلوب يضيف فيه السويتش الافتراضي الوسم ويزيله حسب Port group، والوصلة الصاعدة Trunk. | [2.1.c](02-virtualization.md#topic-2.1.c) |
@@ -855,7 +855,7 @@
 | VSPAN | — | استخدام VLAN كاملة مصدراً لجلسة SPAN. | [4.3](04-network-assurance.md#topic-4.3) |
 | vSS / vDS | — | السويتش القياسي في VMware لكل مضيف، والسويتش الموزع المُدار مركزياً من vCenter عبر عدة مضيفين. | [2.1.c](02-virtualization.md#topic-2.1.c) |
 | VTI | VTI | واجهة نفق افتراضية مع tunnel mode ipsec ipv4، تجعل IPsec مبنياً على التوجيه. | [2.2.b](02-virtualization.md#topic-2.2.b) |
-| VTP domain | VTP | اسم نطاق بروتوكول VTP؛ اختلافه يمنع DTP من تشكيل Trunk (DTP-5-DOMAINMISMATCH). | [3.1.a](03-infrastructure.md#topic-3.1.a) |
+| VTP domain | VTP | اسم نطاق بروتوكول VTP تحمله رسائل DTP؛ اختلافه يمنع تشكيل Trunk بالتفاوض (auto/desirable) وتظهر DTP-5-DOMAINMISMATCH، أما mode trunk على الطرفين فلا يتأثر. | [3.1.a](03-infrastructure.md#topic-3.1.a) |
 | VT-x / AMD-V | — | امتدادات المعالج للافتراضية العتادية التي تحتاجها المشرفات الحديثة. | [2.1.a](02-virtualization.md#topic-2.1.a) |
 | VXLAN | VXLAN | تغليف إطارات الطبقة الثانية في UDP 4789 مع معرّف VNI من 24 بت (16 مليون شبكة)، وفق RFC 7348. | [2.3.b](02-virtualization.md#topic-2.3.b) |
 | VXLAN Network Identifier | VNI | معرّف الشبكة في VXLAN من 24 بت، يقابل VLAN أو VRF. | [2.3.b](02-virtualization.md#topic-2.3.b) |
