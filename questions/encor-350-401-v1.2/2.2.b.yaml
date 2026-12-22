@@ -1,0 +1,361 @@
+certification: encor-350-401-v1.2
+topic: "2.2.b"
+questions:
+  - id: encor-350-401-v1.2-2.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which IP protocol number does GRE use?"
+    choices:
+      - {id: A, text: "51", explanation: "Incorrect. Protocol 51 is AH."}
+      - {id: B, text: "47", explanation: "Correct. GRE packets are carried directly in IP with protocol 47."}
+      - {id: C, text: "50", explanation: "Incorrect. Protocol 50 is ESP."}
+      - {id: D, text: "17", explanation: "Incorrect. Protocol 17 is UDP."}
+    answer: [B]
+    explanation: "GRE = IP protocol 47; ESP = 50; AH = 51; IKE = UDP 500; NAT-T = UDP 4500."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which statement describes a plain GRE tunnel?"
+    choices:
+      - {id: A, text: "It encrypts traffic with AES but cannot carry multicast routing protocol packets", explanation: "Incorrect. GRE has no encryption and does carry multicast."}
+      - {id: B, text: "It carries only unicast IPv4 packets and authenticates every packet with SHA-256", explanation: "Incorrect. GRE carries many protocols and has no built-in authentication."}
+      - {id: C, text: "It can carry multicast and routing protocol traffic but provides no encryption", explanation: "Correct. GRE encapsulates but does not protect confidentiality."}
+      - {id: D, text: "It requires IKEv2 to negotiate keys before the tunnel can come up", explanation: "Incorrect. Plain GRE needs no key exchange."}
+    answer: [C]
+    explanation: "Combine GRE with IPsec (GRE over IPsec) or use a VTI when both routing protocol support and encryption are needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0003
+    difficulty: medium
+    type: single
+    question: "How many bytes of overhead does a basic GRE header with a new outer IPv4 header add to each packet?"
+    choices:
+      - {id: A, text: "20 bytes", explanation: "Incorrect. That is only the outer IPv4 header."}
+      - {id: B, text: "50 bytes", explanation: "Incorrect. 50 bytes is the usual VXLAN overhead."}
+      - {id: C, text: "28 bytes", explanation: "Incorrect. That would be IPv4 + UDP, which GRE does not use."}
+      - {id: D, text: "24 bytes", explanation: "Correct. 20-byte outer IPv4 header + 4-byte basic GRE header."}
+    answer: [D]
+    explanation: "With a 1500-byte transport MTU, a basic GRE tunnel can carry inner IPv4 packets of up to 1476 bytes without fragmentation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration on R1. R2 has the mirror configuration. What is needed for Tunnel0 to pass traffic?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.1 255.255.255.252
+       tunnel source GigabitEthernet0/0/0
+       tunnel destination 203.0.113.2
+      !
+      interface GigabitEthernet0/0/0
+       ip address 198.51.100.1 255.255.255.252
+      ```
+    choices:
+      - {id: A, text: "A route on R1 to 203.0.113.2 through the physical transport network", explanation: "Correct. The tunnel destination must be reachable outside the tunnel."}
+      - {id: B, text: "A route to 172.16.0.2 through the physical interface instead of the tunnel", explanation: "Incorrect. 172.16.0.2 is the tunnel peer address and is connected through Tunnel0."}
+      - {id: C, text: "The command 'tunnel mode ipsec ipv4', because GRE must always be encrypted", explanation: "Incorrect. GRE is the default mode and works unencrypted."}
+      - {id: D, text: "An IKEv2 profile, because tunnel interfaces need key negotiation to come up", explanation: "Incorrect. Plain GRE does not use IKE."}
+    answer: [A]
+    explanation: "A GRE tunnel interface is up/up when its source is up and the router has a route to the destination (unless keepalives are configured)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0005
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the log message. What is the cause?
+      ```
+      %TUN-5-RECURDOWN: Tunnel0 temporarily disabled due to recursive routing
+      ```
+    choices:
+      - {id: A, text: "GRE keepalives from the peer have not been received in the last 30 seconds", explanation: "Incorrect. Keepalive failure gives a different reason."}
+      - {id: B, text: "The IPsec transform sets on the two routers do not match each other", explanation: "Incorrect. This message is not an IPsec negotiation error."}
+      - {id: C, text: "The best route to the tunnel destination points through the tunnel itself", explanation: "Correct. The router would have to tunnel the tunnel packets."}
+      - {id: D, text: "The tunnel source interface is administratively shut down on the router", explanation: "Incorrect. That makes the tunnel down, not recursive."}
+    answer: [C]
+    explanation: "Keep the transport (underlay) route to the tunnel destination out of the routing protocol that runs over the tunnel, for example with a static route or route filtering."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0006
+    difficulty: easy
+    type: single
+    question: "Which IPsec protocol provides encryption of the payload?"
+    choices:
+      - {id: A, text: "ESP", explanation: "Correct. ESP (IP protocol 50) provides confidentiality, integrity and authentication."}
+      - {id: B, text: "AH", explanation: "Incorrect. AH provides integrity and authentication only, no encryption."}
+      - {id: C, text: "GRE", explanation: "Incorrect. GRE is an encapsulation without security."}
+      - {id: D, text: "IKE", explanation: "Incorrect. IKE negotiates keys and security associations; it does not carry user data."}
+    answer: [A]
+    explanation: "In practice ESP is used almost exclusively; AH also breaks with NAT because it protects the outer IP header."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4303"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which ports must be allowed through a firewall for an IKEv2 IPsec tunnel between two peers when one of them is behind NAT?"
+    choices:
+      - {id: A, text: "TCP 443 and TCP 22", explanation: "Incorrect. These are HTTPS and SSH."}
+      - {id: B, text: "UDP 500 and UDP 4500", explanation: "Correct. IKE starts on UDP 500 and moves to UDP 4500 when NAT is detected; ESP is then UDP-encapsulated."}
+      - {id: C, text: "UDP 4789 and UDP 4341", explanation: "Incorrect. These are VXLAN and LISP data."}
+      - {id: D, text: "IP protocol 47 and UDP 1701", explanation: "Incorrect. These are GRE and L2TP."}
+    answer: [B]
+    explanation: "Without NAT: UDP 500 plus IP protocol 50 (ESP). With NAT-T: UDP 500 and 4500 (RFC 3948)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3948", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0008
+    difficulty: medium
+    type: single
+    question: "What is the difference between IPsec tunnel mode and transport mode?"
+    choices:
+      - {id: A, text: "Transport mode works only with AH, while tunnel mode works only with ESP", explanation: "Incorrect. Both modes work with ESP and AH."}
+      - {id: B, text: "Tunnel mode works only on GRE tunnel interfaces, while transport mode works only with crypto maps on physical interfaces", explanation: "Incorrect. The mode is independent of GRE and crypto maps."}
+      - {id: C, text: "Tunnel mode encrypts only the TCP header, while transport mode encrypts the full packet", explanation: "Incorrect. This reverses and misstates the modes."}
+      - {id: D, text: "Tunnel mode adds a new IP header and protects the whole original packet; transport mode protects only the payload", explanation: "Correct. Transport mode keeps the original IP header."}
+    answer: [D]
+    explanation: "GRE over IPsec often uses transport mode because GRE already adds the outer header between the tunnel endpoints."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "How many messages does a basic IKEv2 exchange need to establish the IKE SA and the first child SA?"
+    choices:
+      - {id: A, text: "3", explanation: "Incorrect. Three messages is IKEv1 aggressive mode or quick mode."}
+      - {id: B, text: "4", explanation: "Correct. IKE_SA_INIT (2 messages) plus IKE_AUTH (2 messages)."}
+      - {id: C, text: "6", explanation: "Incorrect. Six messages is IKEv1 main mode for phase 1 only."}
+      - {id: D, text: "9", explanation: "Incorrect. This would be IKEv1 main mode plus quick mode."}
+    answer: [B]
+    explanation: "IKEv2 (RFC 7296) is faster and more robust than IKEv1, with built-in NAT traversal and dead peer detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0010
+    difficulty: medium
+    type: single
+    question: "Which configuration creates a static virtual tunnel interface (sVTI) that carries IPsec-protected IPv4 traffic without GRE?"
+    choices:
+      - {id: A, text: "'tunnel mode ipsec ipv4' and 'tunnel protection ipsec profile NAME' on the tunnel interface", explanation: "Correct. This builds a native IPsec VTI."}
+      - {id: B, text: "'tunnel mode ipip' with 'ip ospf authentication message-digest' configured on the tunnel interface", explanation: "Incorrect. IP-in-IP has no IPsec, and OSPF authentication is not encryption."}
+      - {id: C, text: "'tunnel mode gre ip' and a crypto map applied to the tunnel interface", explanation: "Incorrect. This is GRE, and crypto maps are applied to physical interfaces."}
+      - {id: D, text: "A crypto map on the physical interface with an ACL that matches GRE traffic", explanation: "Incorrect. This is legacy GRE over IPsec with a crypto map."}
+    answer: [A]
+    explanation: "VTIs are routable interfaces: anything routed into the tunnel is encrypted, with no crypto ACLs to maintain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two advantages does a VTI-based IPsec design have over a crypto map design? (Choose two.)"
+    choices:
+      - {id: A, text: "Routing protocols can run over the tunnel interface", explanation: "Correct. The VTI is a routed interface."}
+      - {id: B, text: "It avoids encrypting traffic, which reduces overhead", explanation: "Incorrect. VTI traffic is encrypted."}
+      - {id: C, text: "It removes the need for IKE to negotiate keys", explanation: "Incorrect. IKE is still used."}
+      - {id: D, text: "Traffic is selected by routing instead of by crypto ACLs", explanation: "Correct. No interesting-traffic ACL needs to be mirrored on both peers."}
+      - {id: E, text: "It does not need any IP address on the physical interface", explanation: "Incorrect. The transport still needs addressing."}
+    answer: [A, D]
+    explanation: "Crypto maps are policy-based (ACL-driven); VTIs are route-based and simpler to scale and troubleshoot."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from R1. Which statement is correct?
+      ```
+      R1# show crypto ipsec sa | include local|remote|pkts
+          local  ident (addr/mask/prot/port): (198.51.100.1/255.255.255.255/47/0)
+          remote ident (addr/mask/prot/port): (203.0.113.2/255.255.255.255/47/0)
+          #pkts encaps: 1530, #pkts encrypt: 1530, #pkts digest: 1530
+          #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+      ```
+    choices:
+      - {id: A, text: "The IKE SA failed, so no IPsec SA exists between the peers", explanation: "Incorrect. An IPsec SA with counters exists."}
+      - {id: B, text: "The tunnel protects only UDP traffic between the two public tunnel endpoint addresses", explanation: "Incorrect. Protocol 47 is GRE."}
+      - {id: C, text: "R1 encrypts and sends GRE traffic but receives no protected traffic back", explanation: "Correct. Encaps are increasing while decaps are zero."}
+      - {id: D, text: "R1 receives traffic but drops it before it is encrypted", explanation: "Incorrect. Encryption counters are increasing."}
+    answer: [C]
+    explanation: "One-way counters point to the remote side: return routing, a filter dropping ESP, or the peer not sending through the tunnel."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0013
+    difficulty: hard
+    type: config-task
+    question: "R1 (Gi0/0/0 198.51.100.1) and R2 (203.0.113.2) need an encrypted GRE tunnel. On R1, configure IKEv2 with pre-shared key CHANGE_ME_LAB_ONLY, an IPsec transform set with AES-256 and SHA-256 in transport mode, and Tunnel0 172.16.0.1/30 protected by an IPsec profile. Add MTU and MSS settings and verification commands."
+    model_answer: |-
+      configure terminal
+      crypto ikev2 proposal PROP
+       encryption aes-cbc-256
+       integrity sha256
+       group 19
+      crypto ikev2 policy POL
+       proposal PROP
+      crypto ikev2 keyring KR
+       peer R2
+        address 203.0.113.2
+        pre-shared-key CHANGE_ME_LAB_ONLY
+      crypto ikev2 profile IKEV2-PROF
+       match identity remote address 203.0.113.2 255.255.255.255
+       authentication remote pre-share
+       authentication local pre-share
+       keyring local KR
+      crypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac
+       mode transport
+      crypto ipsec profile IPSEC-PROF
+       set transform-set TS
+       set ikev2-profile IKEV2-PROF
+      interface Tunnel0
+       ip address 172.16.0.1 255.255.255.252
+       ip mtu 1400
+       ip tcp adjust-mss 1360
+       tunnel source GigabitEthernet0/0/0
+       tunnel destination 203.0.113.2
+       tunnel protection ipsec profile IPSEC-PROF
+      end
+      show crypto ikev2 sa
+      show crypto ipsec sa
+      show interfaces Tunnel0
+    explanation: "The tunnel stays in GRE mode (default) and 'tunnel protection' encrypts it; transport mode avoids a second outer IP header. 'show crypto ikev2 sa' should show READY, and 'show crypto ipsec sa' should show increasing encaps and decaps. R2 needs the mirror configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0014
+    difficulty: medium
+    type: single
+    question: "Why are 'ip mtu 1400' and 'ip tcp adjust-mss 1360' commonly configured on GRE over IPsec tunnel interfaces?"
+    choices:
+      - {id: A, text: "To limit the tunnel to 1400 packets per second of user traffic in each direction of the link", explanation: "Incorrect. MTU is a size in bytes, not a rate."}
+      - {id: B, text: "To make the tunnel use jumbo frames on the Internet transport links", explanation: "Incorrect. These commands lower the MTU, not raise it."}
+      - {id: C, text: "To enable IKEv2 fragmentation for the key exchange messages", explanation: "Incorrect. These commands affect user traffic, not IKE."}
+      - {id: D, text: "To leave room for tunnel and IPsec headers so packets are not fragmented after encryption", explanation: "Correct. The MSS is set 40 bytes below the IP MTU for TCP/IP headers."}
+    answer: [D]
+    explanation: "Fragmentation after encryption hurts performance; MSS clamping makes TCP endpoints send smaller segments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0015
+    difficulty: easy
+    type: single
+    question: "Which IKE version uses Main Mode or Aggressive Mode for its first phase?"
+    choices:
+      - {id: A, text: "IKEv3", explanation: "Incorrect. There is no IKEv3."}
+      - {id: B, text: "IKEv1", explanation: "Correct. IKEv1 phase 1 uses Main Mode (6 messages) or Aggressive Mode (3 messages)."}
+      - {id: C, text: "IKEv2", explanation: "Incorrect. IKEv2 uses IKE_SA_INIT and IKE_AUTH exchanges."}
+      - {id: D, text: "GRE keepalive", explanation: "Incorrect. GRE keepalives are unrelated to IKE."}
+    answer: [B]
+    explanation: "IKEv1 phase 2 uses Quick Mode to build IPsec SAs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0016
+    difficulty: hard
+    type: single
+    question: "Why does AH not work through a device that performs NAT?"
+    choices:
+      - {id: A, text: "AH encrypts the outer IP header, so the NAT device cannot read or rewrite the original addresses", explanation: "Incorrect. AH does not encrypt anything."}
+      - {id: B, text: "AH requires IKEv2, which cannot pass through NAT", explanation: "Incorrect. IKEv2 supports NAT traversal."}
+      - {id: C, text: "AH uses TCP port 4500, which NAT devices block", explanation: "Incorrect. AH is IP protocol 51, not a TCP port."}
+      - {id: D, text: "AH authenticates the outer IP header, so changing the address breaks the integrity check", explanation: "Correct. NAT modifies fields protected by AH."}
+    answer: [D]
+    explanation: "ESP with NAT-T (UDP 4500) is the solution for IPsec through NAT."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301", "https://www.rfc-editor.org/rfc/rfc3948"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two commands verify that an IKEv2-based IPsec tunnel is established and passing traffic? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip nat translations", explanation: "Incorrect. This shows NAT entries, not IPsec SAs."}
+      - {id: B, text: "show crypto ipsec sa", explanation: "Correct. Shows the IPsec SAs with encaps and decaps counters."}
+      - {id: C, text: "show standby brief", explanation: "Incorrect. This shows HSRP status."}
+      - {id: D, text: "show crypto ikev2 sa", explanation: "Correct. Shows the IKE SA and its status, for example READY."}
+      - {id: E, text: "show ip ospf database", explanation: "Incorrect. This shows OSPF LSAs."}
+    answer: [B, D]
+    explanation: "'show crypto session' gives a summary of the session state per peer."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0018
+    difficulty: medium
+    type: single
+    question: "Which GRE feature lets a router detect that the far end of a point-to-point GRE tunnel is no longer reachable and bring the tunnel interface down?"
+    choices:
+      - {id: A, text: "GRE keepalives configured with the 'keepalive' command", explanation: "Correct. Without keepalives the tunnel stays up as long as the route to the destination exists."}
+      - {id: B, text: "A larger 'bandwidth' value on the tunnel interface", explanation: "Incorrect. Bandwidth only changes routing metrics and QoS."}
+      - {id: C, text: "The 'tunnel path-mtu-discovery' command on the tunnel interface", explanation: "Incorrect. PMTUD adjusts MTU; it does not detect a dead peer."}
+      - {id: D, text: "The 'ip tcp adjust-mss' command on the tunnel interface", explanation: "Incorrect. MSS clamping does not test reachability."}
+    answer: [A]
+    explanation: "Alternatively, a routing protocol over the tunnel or IPsec DPD detects peer loss."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0019
+    difficulty: hard
+    type: single
+    question: "A site-to-site design must carry OSPF and multicast between sites and encrypt all traffic. Which tunnel design is appropriate?"
+    choices:
+      - {id: A, text: "A crypto map with an ACL that matches only unicast traffic", explanation: "Incorrect. Legacy crypto maps cannot carry multicast routing protocols."}
+      - {id: B, text: "A plain GRE tunnel without IPsec protection", explanation: "Incorrect. This is not encrypted."}
+      - {id: C, text: "GRE over IPsec, or an IPsec VTI that supports the required traffic", explanation: "Correct. Both give a routed interface for OSPF and encryption."}
+      - {id: D, text: "A static route to the remote LAN over the Internet without any tunneling or encryption", explanation: "Incorrect. This neither encrypts nor supports private routing."}
+    answer: [C]
+    explanation: "Routing protocols and multicast need a tunnel interface; IPsec adds confidentiality."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book/sec-ipsec-virt-tunnl.html", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0020
+    difficulty: medium
+    type: single
+    question: "In a crypto map (policy-based) IPsec configuration, what defines which traffic is encrypted?"
+    choices:
+      - {id: A, text: "The DSCP value set by the QoS policy on the LAN", explanation: "Incorrect. QoS markings do not select IPsec traffic."}
+      - {id: B, text: "The routing table entry for the destination subnet", explanation: "Incorrect. That is how VTIs select traffic."}
+      - {id: C, text: "The VLAN ID of the incoming frame on the access switch", explanation: "Incorrect. VLANs do not select crypto map traffic."}
+      - {id: D, text: "A crypto ACL referenced with 'match address' in the crypto map", explanation: "Correct. Traffic matching the ACL is protected."}
+    answer: [D]
+    explanation: "Crypto ACLs on both peers must mirror each other, a common source of errors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0021
+    difficulty: easy
+    type: single
+    question: "Which statement describes IPsec?"
+    choices:
+      - {id: A, text: "A Layer 2 protocol that bundles several Ethernet links into one", explanation: "Incorrect. That is EtherChannel."}
+      - {id: B, text: "A framework of protocols that provide confidentiality, integrity and authentication for IP traffic", explanation: "Correct. IPsec includes ESP, AH and IKE."}
+      - {id: C, text: "A tunneling protocol that is identified by IP protocol 47", explanation: "Incorrect. That is GRE."}
+      - {id: D, text: "A routing protocol that exchanges prefixes between sites", explanation: "Incorrect. IPsec does not exchange routes."}
+    answer: [B]
+    explanation: "IPsec architecture: RFC 4301; ESP: RFC 4303; IKEv2: RFC 7296."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.b-q0022
+    difficulty: hard
+    type: single
+    question: "A GRE tunnel runs over an Internet transport with a 1500-byte MTU. What is the largest inner IPv4 packet that fits without fragmentation, ignoring IPsec?"
+    choices:
+      - {id: A, text: "1450 bytes", explanation: "Incorrect. That subtracts VXLAN overhead."}
+      - {id: B, text: "1480 bytes", explanation: "Incorrect. That subtracts only the outer IPv4 header."}
+      - {id: C, text: "1476 bytes", explanation: "Correct. 1500 - 20 (outer IPv4) - 4 (GRE) = 1476."}
+      - {id: D, text: "1496 bytes", explanation: "Incorrect. That subtracts only the GRE header."}
+    answer: [C]
+    explanation: "Adding IPsec reduces the usable size further, which is why 1400 is a common tunnel IP MTU."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original

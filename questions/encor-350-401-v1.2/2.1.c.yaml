@@ -7,7 +7,7 @@ questions:
     question: "What is the main function of a virtual switch on a hypervisor host?"
     choices:
       - {id: A, text: "It assigns IP addresses to VMs", explanation: "Incorrect. That is DHCP."}
-      - {id: B, text: "It routes between VLANs using OSPF", explanation: "Incorrect. Basic virtual switches are Layer 2 devices."}
+      - {id: B, text: "It routes between all VLANs using OSPF adjacencies with the physical core switches", explanation: "Incorrect. Basic virtual switches are Layer 2 devices."}
       - {id: C, text: "It forwards frames between VM vNICs and the host's physical uplinks", explanation: "Correct. It is the Layer 2 access layer for VMs."}
       - {id: D, text: "It stores the virtual disks of the VMs", explanation: "Incorrect. Storage is separate from switching."}
     answer: [C]
@@ -50,7 +50,7 @@ questions:
     choices:
       - {id: A, text: "A vSS supports VLANs, but a vDS does not", explanation: "Incorrect. Both support VLANs."}
       - {id: B, text: "A vDS is managed centrally by vCenter and spans many hosts with one configuration", explanation: "Correct. A vSS is configured separately on each host."}
-      - {id: C, text: "A vDS runs on the physical access switch", explanation: "Incorrect. The vDS data plane runs in each host."}
+      - {id: C, text: "A vDS runs entirely on the physical access switch instead of inside each hypervisor host", explanation: "Incorrect. The vDS data plane runs in each host."}
       - {id: D, text: "A vSS can only connect one VM", explanation: "Incorrect. A vSS connects many VMs."}
     answer: [B]
     explanation: "Central configuration avoids mismatched port groups that break VM mobility."
@@ -76,7 +76,7 @@ questions:
     type: single
     question: "On a vSphere Standard Switch, a port group is set to VLAN ID 4095. What does this do?"
     choices:
-      - {id: A, text: "It uses the native VLAN of the uplink trunk", explanation: "Incorrect. VLAN 0 or the native VLAN means untagged behavior."}
+      - {id: A, text: "It sends the VM's frames untagged in the native VLAN of the uplink trunk", explanation: "Incorrect. VLAN 0 or the native VLAN means untagged behavior."}
       - {id: B, text: "It blocks all traffic for the port group", explanation: "Incorrect. Traffic is passed, not blocked."}
       - {id: C, text: "It places the VM in VLAN 4095 on the physical network", explanation: "Incorrect. VLAN 4095 is reserved and used here as a special value."}
       - {id: D, text: "It passes 802.1Q tags to the guest, which does its own tagging (VGT)", explanation: "Correct. The VM sees tagged frames, for example a virtual router with subinterfaces."}
@@ -137,7 +137,7 @@ questions:
       - {id: A, text: "It disables the second uplink until the first fails", explanation: "Incorrect. Uplinks can be active-active."}
       - {id: B, text: "It does not forward frames received on one uplink out of another uplink", explanation: "Correct. Uplink-to-uplink forwarding is blocked, so no loop forms without STP."}
       - {id: C, text: "It runs Rapid PVST+ and blocks one uplink", explanation: "Incorrect. The standard switch does not run STP."}
-      - {id: D, text: "It relies on the physical switch to send BPDUs that block it", explanation: "Incorrect. The host does not process BPDUs to block uplinks."}
+      - {id: D, text: "It relies on the physical switch to send BPDUs that block one of the host uplinks", explanation: "Incorrect. The host does not process BPDUs to block uplinks."}
     answer: [B]
     explanation: "This behavior is why the physical port can safely be an edge (PortFast) trunk."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
@@ -151,7 +151,7 @@ questions:
       - {id: A, text: "Route based on originating virtual port", explanation: "Correct. Each vNIC is pinned to one uplink based on its virtual port ID."}
       - {id: B, text: "Route based on IP hash", explanation: "Incorrect. IP hash requires a static EtherChannel on the physical switch."}
       - {id: C, text: "Use explicit failover order only", explanation: "Incorrect. This is not the default."}
-      - {id: D, text: "Route based on physical NIC load", explanation: "Incorrect. This option is available on a vDS, not the default on a vSS."}
+      - {id: D, text: "Route based on physical NIC load across uplinks", explanation: "Incorrect. This option is available on a vDS, not the default on a vSS."}
     answer: [A]
     explanation: "Port-ID based teaming needs no special switch configuration; IP hash needs a matching static port channel (mode on)."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
@@ -191,7 +191,7 @@ questions:
     type: single
     question: "Traffic between two VMs in the same VLAN on the same host and the same virtual switch never appears on the physical network. Why?"
     choices:
-      - {id: A, text: "The hypervisor encrypts it and drops the copy", explanation: "Incorrect. No encryption or drop takes place."}
+      - {id: A, text: "The hypervisor encrypts it and drops the copy sent to the uplink", explanation: "Incorrect. No encryption or drop takes place."}
       - {id: B, text: "The physical switch filters it with port security", explanation: "Incorrect. It never reaches the physical switch."}
       - {id: C, text: "The VMs use a routing protocol to reach each other", explanation: "Incorrect. Same-VLAN traffic is bridged."}
       - {id: D, text: "The virtual switch forwards it locally in host memory", explanation: "Correct. Same-host, same-VLAN traffic is switched internally."}
@@ -206,7 +206,7 @@ questions:
     question: "Which component connects the virtual switch to the physical network?"
     choices:
       - {id: A, text: "A VM snapshot", explanation: "Incorrect. Snapshots store VM state."}
-      - {id: B, text: "A port group with no uplink", explanation: "Incorrect. Without an uplink, traffic stays inside the host."}
+      - {id: B, text: "An internal-only port group that has no physical uplink adapter", explanation: "Incorrect. Without an uplink, traffic stays inside the host."}
       - {id: C, text: "A physical NIC (pNIC) used as an uplink", explanation: "Correct. Uplinks carry traffic between the virtual switch and the physical switch."}
       - {id: D, text: "A vNIC inside the guest OS", explanation: "Incorrect. vNICs connect VMs to the virtual switch."}
     answer: [C]
@@ -219,7 +219,7 @@ questions:
     type: single
     question: "In Cisco campus networking, what does StackWise Virtual provide?"
     choices:
-      - {id: A, text: "A dedicated stacking cable that joins up to eight access switches", explanation: "Incorrect. That describes StackWise stacking, not StackWise Virtual."}
+      - {id: A, text: "A dedicated stacking cable that joins up to eight access switches into one stack", explanation: "Incorrect. That describes StackWise stacking, not StackWise Virtual."}
       - {id: B, text: "A tunnel that extends VLANs across the WAN", explanation: "Incorrect. That is not StackWise Virtual."}
       - {id: C, text: "A software switch running inside a hypervisor", explanation: "Incorrect. That describes a hypervisor virtual switch."}
       - {id: D, text: "Two physical switches that operate as one logical switch with one control plane", explanation: "Correct. One switch is active and the other is hot standby (SSO)."}
@@ -245,7 +245,7 @@ questions:
       ```
     choices:
       - {id: A, text: "An MEC member toward an access switch", explanation: "Incorrect. MEC members are port-channel members."}
-      - {id: B, text: "The management port for the standby switch", explanation: "Incorrect. This is not a management configuration."}
+      - {id: B, text: "The out-of-band management port for the standby switch of the pair", explanation: "Incorrect. This is not a management configuration."}
       - {id: C, text: "A dedicated dual-active detection link in case the SVL fails", explanation: "Correct. It lets the pair detect a split where both switches become active."}
       - {id: D, text: "A second member of the StackWise Virtual Link", explanation: "Incorrect. SVL members use 'stackwise-virtual link 1'."}
     answer: [C]
@@ -317,7 +317,7 @@ questions:
       - {id: A, text: "A template of port settings, such as VLAN and security policy, that vNICs attach to", explanation: "Correct. VMs connect to port groups on the virtual switch."}
       - {id: B, text: "A group of hosts managed by vCenter", explanation: "Incorrect. That is a cluster."}
       - {id: C, text: "A set of VMs that share one IP address", explanation: "Incorrect. VMs have their own addresses."}
-      - {id: D, text: "A group of physical switch ports bundled in an EtherChannel", explanation: "Incorrect. That is a port channel."}
+      - {id: D, text: "A group of physical switch ports bundled into an EtherChannel toward the hypervisor host", explanation: "Incorrect. That is a port channel."}
     answer: [A]
     explanation: "Port groups carry VLAN ID, teaming and security settings."
     references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]

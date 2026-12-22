@@ -1,0 +1,328 @@
+certification: encor-350-401-v1.2
+topic: "2.3.a"
+questions:
+  - id: encor-350-401-v1.2-2.3.a-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main idea of LISP (Locator/ID Separation Protocol)?"
+    choices:
+      - {id: A, text: "It encrypts traffic between sites with keys exchanged through IKEv2", explanation: "Incorrect. LISP is not an encryption protocol."}
+      - {id: B, text: "It replaces IP addresses with MAC addresses for routing across the WAN core", explanation: "Incorrect. LISP still uses IP addresses for EIDs and RLOCs."}
+      - {id: C, text: "It splits an IP address into an endpoint identity (EID) and a location (RLOC)", explanation: "Correct. Identity stays the same when the location changes."}
+      - {id: D, text: "It builds a spanning tree over routed links to prevent forwarding loops", explanation: "Incorrect. LISP has nothing to do with STP."}
+    answer: [C]
+    explanation: "EID = who the endpoint is; RLOC = where it attaches (the address of the xTR). A mapping system links them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0002
+    difficulty: easy
+    type: single
+    question: "In LISP, what is an RLOC?"
+    choices:
+      - {id: A, text: "The instance ID that separates virtual networks", explanation: "Incorrect. Instance IDs are segmentation values."}
+      - {id: B, text: "The shared key used by the map-server to authenticate map-register messages", explanation: "Incorrect. That is the site authentication key."}
+      - {id: C, text: "The address of an endpoint inside the site", explanation: "Incorrect. That is an EID."}
+      - {id: D, text: "The routable address of the LISP router behind which an EID is located", explanation: "Correct. RLOCs are reachable in the underlay."}
+    answer: [D]
+    explanation: "Packets are encapsulated from the ITR's RLOC to the ETR's RLOC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which LISP device encapsulates packets from a local site toward a remote EID?"
+    choices:
+      - {id: A, text: "Ingress Tunnel Router (ITR)", explanation: "Correct. The ITR looks up the destination EID and encapsulates to the RLOC."}
+      - {id: B, text: "Map-Resolver (MR)", explanation: "Incorrect. The MR receives map-requests from ITRs."}
+      - {id: C, text: "Map-Server (MS) of the domain", explanation: "Incorrect. The MS receives registrations; it does not encapsulate site traffic."}
+      - {id: D, text: "Egress Tunnel Router (ETR)", explanation: "Incorrect. The ETR decapsulates packets arriving for its site."}
+    answer: [A]
+    explanation: "A router that performs both roles is an xTR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0004
+    difficulty: medium
+    type: single
+    question: "Which message does an ETR send to the map-server to announce the EID prefixes it is responsible for?"
+    choices:
+      - {id: A, text: "Map-Reply", explanation: "Incorrect. ETRs send map-replies to ITRs in answer to requests."}
+      - {id: B, text: "Map-Register", explanation: "Correct. The ETR registers its EID-to-RLOC mappings with the MS."}
+      - {id: C, text: "Map-Request", explanation: "Incorrect. ITRs send map-requests to resolve EIDs."}
+      - {id: D, text: "Solicit-Map-Request", explanation: "Incorrect. SMR tells an ITR to refresh a stale mapping."}
+    answer: [B]
+    explanation: "Registrations are authenticated with a shared key configured per site on the map-server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0005
+    difficulty: medium
+    type: single
+    question: "An ITR needs the RLOC for a destination EID that is not in its map-cache. Where does it send the map-request?"
+    choices:
+      - {id: A, text: "To the proxy ETR, which owns all EIDs", explanation: "Incorrect. The PETR handles traffic to non-LISP sites."}
+      - {id: B, text: "Directly to every ETR in the domain as a broadcast", explanation: "Incorrect. LISP does not broadcast map-requests."}
+      - {id: C, text: "To the map-resolver", explanation: "Correct. The MR forwards the request through the mapping system to the MS and on to the ETR."}
+      - {id: D, text: "To the map-server through a map-register message", explanation: "Incorrect. Map-register is sent by ETRs."}
+    answer: [C]
+    explanation: "The authoritative ETR (or the MS acting as proxy) answers with a map-reply that the ITR caches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0006
+    difficulty: medium
+    type: single
+    question: "Which UDP ports does LISP use?"
+    choices:
+      - {id: A, text: "4789 for control plane messages and 4341 for encapsulated data", explanation: "Incorrect. 4789 is VXLAN."}
+      - {id: B, text: "500 for control plane messages and 4500 for encapsulated data", explanation: "Incorrect. These are IKE and NAT-T."}
+      - {id: C, text: "4341 for control plane messages and 4342 for encapsulated data", explanation: "Incorrect. The two numbers are reversed."}
+      - {id: D, text: "4342 for control plane messages and 4341 for encapsulated data", explanation: "Correct. These are the IANA-assigned LISP ports."}
+    answer: [D]
+    explanation: "LISP data encapsulation over IPv4 adds 36 bytes: outer IPv4 20 + UDP 8 + LISP header 8."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0007
+    difficulty: medium
+    type: single
+    question: "How does LISP differ from a traditional routing protocol in the way it distributes reachability?"
+    choices:
+      - {id: A, text: "It floods link-state advertisements throughout the domain", explanation: "Incorrect. LISP is not link state."}
+      - {id: B, text: "It uses a pull model: mappings are requested on demand and cached", explanation: "Correct. Routers learn only the mappings they need."}
+      - {id: C, text: "It relies on BGP to push all EID prefixes to every ITR in the domain", explanation: "Incorrect. BGP may route RLOCs, but EIDs are resolved through the mapping system."}
+      - {id: D, text: "It pushes every EID prefix to every router periodically", explanation: "Incorrect. That is how many routing protocols behave."}
+    answer: [B]
+    explanation: "On-demand resolution keeps state small and scales well for mobility and multihoming."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the ETR configuration. How does traffic toward EID prefix 10.1.0.0/16 enter the site?
+      ```
+      router lisp
+       database-mapping 10.1.0.0/16 192.0.2.1 priority 1 weight 50
+       database-mapping 10.1.0.0/16 198.51.100.1 priority 1 weight 50
+      ```
+    choices:
+      - {id: A, text: "Remote ITRs load-share it evenly across both RLOCs", explanation: "Correct. Equal priority means both are used; equal weight splits the load evenly."}
+      - {id: B, text: "All traffic uses 198.51.100.1, because the last RLOC configured wins", explanation: "Incorrect. Order of configuration does not decide."}
+      - {id: C, text: "Traffic is dropped because the prefix is registered twice", explanation: "Incorrect. Multiple RLOCs per EID prefix are normal for multihoming."}
+      - {id: D, text: "All traffic uses 192.0.2.1, and 198.51.100.1 is only a backup", explanation: "Incorrect. That would need a lower priority value on 192.0.2.1."}
+    answer: [A]
+    explanation: "Lower priority is preferred; among RLOCs with the same priority, weight gives the load-sharing ratio. Priority 255 means do not use."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0009
+    difficulty: hard
+    type: single
+    question: "A LISP site has two RLOCs: 192.0.2.1 with priority 1 and 198.51.100.1 with priority 2. What happens?"
+    choices:
+      - {id: A, text: "Both RLOCs are used at the same time with a 1:2 traffic load-sharing ratio", explanation: "Incorrect. Load sharing uses weight among equal priorities."}
+      - {id: B, text: "198.51.100.1 is used because the higher priority value wins", explanation: "Incorrect. In LISP, the lower value is preferred."}
+      - {id: C, text: "192.0.2.1 is used while it is up, and 198.51.100.1 is the backup", explanation: "Correct. Lower priority values are preferred."}
+      - {id: D, text: "Neither RLOC is used until the priorities are made equal", explanation: "Incorrect. Different priorities create a primary/backup design."}
+    answer: [C]
+    explanation: "This lets a site control ingress traffic engineering from its own ETR registrations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0010
+    difficulty: medium
+    type: single
+    question: "What is the role of a proxy ITR (PITR)?"
+    choices:
+      - {id: A, text: "It stores all EID registrations in the mapping database for the domain", explanation: "Incorrect. That is the map-server."}
+      - {id: B, text: "It attracts traffic from non-LISP sites to LISP EIDs and encapsulates it toward the right RLOC", explanation: "Correct. It advertises EID prefixes into the non-LISP network."}
+      - {id: C, text: "It decapsulates traffic from LISP sites that is going to non-LISP destinations on the Internet", explanation: "Incorrect. That is the proxy ETR (PETR)."}
+      - {id: D, text: "It answers ARP requests for hosts in every LISP site of the domain", explanation: "Incorrect. That is not the PITR role."}
+    answer: [B]
+    explanation: "PITR: non-LISP to LISP. PETR: LISP to non-LISP. A device doing both is a PxTR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0011
+    difficulty: easy
+    type: single
+    question: "What does an ETR do with a LISP-encapsulated packet it receives?"
+    choices:
+      - {id: A, text: "It removes the outer header and forwards the inner packet to the EID", explanation: "Correct. Decapsulation happens at the destination site."}
+      - {id: B, text: "It drops the packet unless it has a map-cache entry for the source", explanation: "Incorrect. The ETR does not need a cache entry to decapsulate."}
+      - {id: C, text: "It re-encapsulates the packet toward the map-resolver", explanation: "Incorrect. The MR is a control plane device."}
+      - {id: D, text: "It sends a map-register for the source EID", explanation: "Incorrect. Map-registers advertise the ETR's own EIDs."}
+    answer: [A]
+    explanation: "The ITR encapsulates toward the RLOC; the ETR decapsulates and delivers to the EID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two benefits does LISP provide? (Choose two.)"
+    choices:
+      - {id: A, text: "Multihoming and ingress traffic engineering without injecting more-specific prefixes into BGP", explanation: "Correct. Priorities and weights control ingress."}
+      - {id: B, text: "Endpoint mobility without changing the endpoint's IP address", explanation: "Correct. The EID stays the same; only the RLOC mapping changes."}
+      - {id: C, text: "Elimination of IP addressing for endpoints", explanation: "Incorrect. Endpoints still use IP addresses (EIDs)."}
+      - {id: D, text: "Removal of any need for an underlay routing protocol", explanation: "Incorrect. RLOCs must be reachable in the underlay."}
+      - {id: E, text: "Built-in strong encryption of all site-to-site traffic", explanation: "Incorrect. LISP does not encrypt."}
+    answer: [A, B]
+    explanation: "LISP is also used for IPv6 transition (IPv6 EIDs over IPv4 RLOCs) and for segmentation with instance IDs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0013
+    difficulty: medium
+    type: single
+    question: "What is a LISP instance ID used for?"
+    choices:
+      - {id: A, text: "To set the priority of an RLOC for incoming traffic engineering decisions", explanation: "Incorrect. Priority is a separate field."}
+      - {id: B, text: "To identify the AS number of the map-server in a BGP-based mapping system", explanation: "Incorrect. Instance IDs are not AS numbers."}
+      - {id: C, text: "To number the map-requests so that duplicate replies can be detected", explanation: "Incorrect. Nonces are used for that."}
+      - {id: D, text: "To keep EID spaces of different VRFs or virtual networks separate", explanation: "Correct. It is a 24-bit segmentation identifier carried in control and data messages."}
+    answer: [D]
+    explanation: "In SD-Access, each virtual network uses its own LISP instance ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0014
+    difficulty: hard
+    type: single
+    question: "An ITR sends a map-request for an EID that no site has registered. What does it receive?"
+    choices:
+      - {id: A, text: "A map-reply with the map-resolver's own address as the RLOC", explanation: "Incorrect. The MR does not become the RLOC for unknown EIDs."}
+      - {id: B, text: "No answer, so the ITR keeps the packet queued until a registration appears", explanation: "Incorrect. The mapping system answers with a negative reply."}
+      - {id: C, text: "A negative map-reply, after which it forwards natively or to a PETR", explanation: "Correct. Negative replies tell the ITR that the destination is not a LISP EID."}
+      - {id: D, text: "A map-notify from the map-server to the ITR to say the EID is missing", explanation: "Incorrect. Map-notify is sent to ETRs to acknowledge registrations."}
+    answer: [C]
+    explanation: "Negative map-replies are cached too, so the ITR does not ask repeatedly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration of a LISP router. Which roles does it perform?
+      ```
+      router lisp
+       site BRANCH1
+        authentication-key CHANGE_ME_LAB_ONLY
+        eid-prefix 10.1.0.0/16
+        exit
+       ipv4 map-server
+       ipv4 map-resolver
+      ```
+    choices:
+      - {id: A, text: "A plain router that only forwards LISP data on UDP 4341", explanation: "Incorrect. The map-server and map-resolver commands enable control plane roles."}
+      - {id: B, text: "Map-server and map-resolver for the 10.1.0.0/16 site", explanation: "Correct. It accepts registrations for BRANCH1 and resolves map-requests."}
+      - {id: C, text: "Proxy ITR and proxy ETR for non-LISP sites only", explanation: "Incorrect. No proxy roles are configured."}
+      - {id: D, text: "ITR and ETR for the 10.1.0.0/16 site of BRANCH1", explanation: "Incorrect. No ITR or ETR commands or database mappings are configured."}
+    answer: [B]
+    explanation: "The site definition holds the accepted EID prefixes and the key that ETRs must use in map-registers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0016
+    difficulty: medium
+    type: single
+    question: "Which LISP feature is used when an endpoint moves to a new site and remote ITRs still have the old RLOC in their map-cache?"
+    choices:
+      - {id: A, text: "Solicit-map-request (SMR), which prompts ITRs to refresh the mapping", explanation: "Correct. ITRs then send new map-requests and learn the new RLOC."}
+      - {id: B, text: "Map-register messages sent to every ITR in the domain to update their caches", explanation: "Incorrect. Map-registers go to the map-server only."}
+      - {id: C, text: "Waiting for the BGP table to reconverge after the host moves to the new site", explanation: "Incorrect. EID mobility does not depend on BGP."}
+      - {id: D, text: "A flood of gratuitous ARP packets across the underlay to every LISP router", explanation: "Incorrect. LISP does not flood ARP in the underlay."}
+    answer: [A]
+    explanation: "Mobility is handled by updating the mapping system and correcting stale caches, not by re-addressing hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0017
+    difficulty: easy
+    type: single
+    question: "Which LISP component maintains the database of EID-to-RLOC registrations?"
+    choices:
+      - {id: A, text: "Ingress tunnel router", explanation: "Incorrect. ITRs keep a cache, not the registration database."}
+      - {id: B, text: "Underlay core router", explanation: "Incorrect. Core routers only route RLOC addresses."}
+      - {id: C, text: "Proxy ETR", explanation: "Incorrect. It forwards traffic to non-LISP sites."}
+      - {id: D, text: "Map-server", explanation: "Correct. ETRs register their EIDs with it."}
+    answer: [D]
+    explanation: "The map-server and map-resolver are often colocated, as in the SD-Access control plane node."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0018
+    difficulty: medium
+    type: single
+    question: "How many bytes of encapsulation overhead does LISP add to an IPv4 packet when the RLOCs are IPv4?"
+    choices:
+      - {id: A, text: "50 bytes", explanation: "Incorrect. That is VXLAN overhead including the inner Ethernet header."}
+      - {id: B, text: "36 bytes", explanation: "Correct. Outer IPv4 20 + UDP 8 + LISP header 8 = 36."}
+      - {id: C, text: "24 bytes", explanation: "Incorrect. That is GRE overhead."}
+      - {id: D, text: "28 bytes", explanation: "Incorrect. That is only IPv4 plus UDP."}
+    answer: [B]
+    explanation: "Plan the underlay MTU for the encapsulation overhead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about LISP map-cache entries on an ITR are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They contain the MAC address of the remote endpoint only", explanation: "Incorrect. Entries map EID prefixes to RLOCs."}
+      - {id: B, text: "They are created on demand when traffic for a remote EID needs forwarding", explanation: "Correct. LISP is a pull model."}
+      - {id: C, text: "They are permanent once installed", explanation: "Incorrect. Entries have a TTL."}
+      - {id: D, text: "They are pushed by the map-server to every ITR at startup", explanation: "Incorrect. The MS does not push the full database."}
+      - {id: E, text: "They expire after a TTL unless they are refreshed", explanation: "Correct. Cached mappings age out."}
+    answer: [B, E]
+    explanation: "Check them with 'show lisp instance-id <iid> ipv4 map-cache' (or 'show ip lisp map-cache' on older releases)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which LISP role is played by the SD-Access control plane node?"
+    choices:
+      - {id: A, text: "Underlay intermediate router", explanation: "Incorrect. Intermediate nodes do not run LISP."}
+      - {id: B, text: "ITR and ETR for connected endpoints", explanation: "Incorrect. That is the fabric edge node."}
+      - {id: C, text: "Map-server and map-resolver", explanation: "Correct. It holds the host tracking database and answers requests."}
+      - {id: D, text: "Proxy ITR toward the Internet", explanation: "Incorrect. That role is on the border node."}
+    answer: [C]
+    explanation: "SD-Access maps LISP roles onto fabric roles: edge = xTR, border = PxTR, control plane node = MS/MR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0021
+    difficulty: hard
+    type: single
+    question: "In LISP, what does an RLOC priority value of 255 mean?"
+    choices:
+      - {id: A, text: "The RLOC must not be used for unicast forwarding", explanation: "Correct. 255 marks an RLOC as unusable."}
+      - {id: B, text: "The RLOC is used only for map-server registration", explanation: "Incorrect. Priority does not select registration paths."}
+      - {id: C, text: "The RLOC receives 255 times more traffic", explanation: "Incorrect. Traffic ratio is controlled by weight."}
+      - {id: D, text: "The RLOC is the most preferred locator", explanation: "Incorrect. Lower values are preferred, and 255 is special."}
+    answer: [A]
+    explanation: "Priority: lower is better; 255 = do not use. Weight: percentage share among equal priorities."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.a-q0022
+    difficulty: easy
+    type: single
+    question: "Which address in LISP identifies an endpoint and does not change when the endpoint moves?"
+    choices:
+      - {id: A, text: "Nonce", explanation: "Incorrect. A nonce matches requests with replies."}
+      - {id: B, text: "RLOC (routing locator)", explanation: "Incorrect. The RLOC changes with the location."}
+      - {id: C, text: "Map-server address of the site", explanation: "Incorrect. This is the mapping system address."}
+      - {id: D, text: "EID (endpoint identifier)", explanation: "Correct. EIDs identify hosts."}
+    answer: [D]
+    explanation: "Separating identity from location is the core of LISP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9300", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original

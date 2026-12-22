@@ -1,0 +1,330 @@
+certification: encor-350-401-v1.2
+topic: "2.3.b"
+questions:
+  - id: encor-350-401-v1.2-2.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "What does VXLAN encapsulate, and in which transport?"
+    choices:
+      - {id: A, text: "IP packets inside GRE with IP protocol number 47", explanation: "Incorrect. That is GRE."}
+      - {id: B, text: "Layer 2 Ethernet frames inside UDP/IP packets", explanation: "Correct. VXLAN is a MAC-in-UDP encapsulation."}
+      - {id: C, text: "Layer 2 frames inside TCP sessions on port 179", explanation: "Incorrect. VXLAN does not use TCP; port 179 is BGP."}
+      - {id: D, text: "IP packets inside ESP with AES encryption", explanation: "Incorrect. That is IPsec."}
+    answer: [B]
+    explanation: "VXLAN (RFC 7348) extends Layer 2 segments over a routed Layer 3 underlay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which UDP destination port is assigned to VXLAN by IANA?"
+    choices:
+      - {id: A, text: "4341", explanation: "Incorrect. 4341 is the LISP data port."}
+      - {id: B, text: "4500", explanation: "Incorrect. 4500 is IPsec NAT-T."}
+      - {id: C, text: "8472", explanation: "Incorrect. 8472 is an older port used by some Linux implementations before IANA assignment."}
+      - {id: D, text: "4789", explanation: "Correct. VXLAN uses UDP destination port 4789."}
+    answer: [D]
+    explanation: "The source port is usually a hash of the inner headers to give the underlay ECMP entropy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0003
+    difficulty: easy
+    type: single
+    question: "How many bits long is the VXLAN Network Identifier (VNI)?"
+    choices:
+      - {id: A, text: "24 bits", explanation: "Correct. 2^24 gives about 16 million segments."}
+      - {id: B, text: "16 bits", explanation: "Incorrect. 16 bits is the size of the group policy ID in VXLAN-GPO."}
+      - {id: C, text: "12 bits", explanation: "Incorrect. 12 bits is the 802.1Q VLAN ID."}
+      - {id: D, text: "32 bits", explanation: "Incorrect. The VNI is 24 bits."}
+    answer: [A]
+    explanation: "VLAN ID: 12 bits, 4094 usable VLANs. VNI: 24 bits, 16,777,216 values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0004
+    difficulty: medium
+    type: single
+    question: "Why does VXLAN scale better than 802.1Q VLANs for multitenant networks?"
+    choices:
+      - {id: A, text: "It lets every tenant run its own spanning tree instance across the whole data center fabric", explanation: "Incorrect. VXLAN avoids extending STP across the fabric."}
+      - {id: B, text: "It removes the need for any routed underlay between the switches", explanation: "Incorrect. VXLAN depends on a routed IP underlay."}
+      - {id: C, text: "Its 24-bit VNI allows about 16 million segments instead of about 4000 VLANs", explanation: "Correct. Large clouds need more than 4094 segments."}
+      - {id: D, text: "It encrypts every segment, so segments can safely share one VLAN", explanation: "Incorrect. VXLAN has no encryption."}
+    answer: [C]
+    explanation: "VXLAN also lets Layer 2 segments stretch across a Layer 3 fabric with ECMP instead of STP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0005
+    difficulty: medium
+    type: single
+    question: "By how many bytes does VXLAN encapsulation increase the size of a host IP packet when the underlay uses IPv4?"
+    choices:
+      - {id: A, text: "24 bytes", explanation: "Incorrect. That is GRE overhead."}
+      - {id: B, text: "36 bytes", explanation: "Incorrect. That is LISP overhead without an outer Ethernet header."}
+      - {id: C, text: "50 bytes", explanation: "Correct. Encapsulated Ethernet header 14 + outer IPv4 20 + UDP 8 + VXLAN 8 = 50 bytes more than the original IP packet."}
+      - {id: D, text: "70 bytes", explanation: "Incorrect. That is the increase with an IPv6 underlay."}
+    answer: [C]
+    explanation: "Underlay links need an IP MTU of at least 1550 bytes to carry 1500-byte host packets; jumbo MTU (for example 9100) is typical."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0006
+    difficulty: medium
+    type: single
+    question: "What is a VTEP?"
+    choices:
+      - {id: A, text: "The router that runs the mapping database for every VXLAN segment", explanation: "Incorrect. That describes a LISP map-server."}
+      - {id: B, text: "The VLAN that carries VXLAN control traffic", explanation: "Incorrect. VTEP is a function, not a VLAN."}
+      - {id: C, text: "The multicast group used for broadcast traffic", explanation: "Incorrect. Multicast groups can carry BUM traffic, but they are not VTEPs."}
+      - {id: D, text: "The device that encapsulates and decapsulates VXLAN traffic", explanation: "Correct. VTEPs sit at the edge of the VXLAN overlay."}
+    answer: [D]
+    explanation: "On Cisco switches, the VTEP is represented by an NVE (network virtualization edge) interface with a loopback source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two methods can a VXLAN fabric use to deliver broadcast, unknown unicast and multicast (BUM) traffic? (Choose two.)"
+    choices:
+      - {id: A, text: "Spanning tree flooding across the underlay", explanation: "Incorrect. The underlay is routed, not bridged."}
+      - {id: B, text: "Sending BUM traffic to the DHCP server for distribution", explanation: "Incorrect. DHCP does not distribute frames."}
+      - {id: C, text: "Ingress (head-end) replication, sending a unicast copy to each remote VTEP", explanation: "Correct. No underlay multicast is needed."}
+      - {id: D, text: "Encrypting BUM traffic with IPsec", explanation: "Incorrect. Encryption is unrelated to BUM delivery."}
+      - {id: E, text: "Underlay IP multicast, with a multicast group per VNI or group of VNIs", explanation: "Correct. BUM frames are sent to the group that all VTEPs of the VNI join."}
+    answer: [C, E]
+    explanation: "With BGP EVPN, type 3 routes advertise which VTEPs want BUM traffic for a VNI when ingress replication is used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348", "https://www.rfc-editor.org/rfc/rfc8365"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which control plane is widely used with VXLAN in data center fabrics to distribute MAC and IP reachability instead of flood-and-learn?"
+    choices:
+      - {id: A, text: "BGP EVPN", explanation: "Correct. EVPN advertises MAC/IP bindings and VTEP membership."}
+      - {id: B, text: "RIP version 2", explanation: "Incorrect. RIP is a distance-vector IPv4 routing protocol."}
+      - {id: C, text: "HSRP version 2", explanation: "Incorrect. HSRP is a first hop redundancy protocol."}
+      - {id: D, text: "VTP version 3", explanation: "Incorrect. VTP propagates VLAN definitions."}
+    answer: [A]
+    explanation: "VXLAN control planes: flood and learn (data plane learning), BGP EVPN (RFC 8365), and LISP in Cisco SD-Access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8365"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0009
+    difficulty: hard
+    type: single
+    question: "In Cisco SD-Access, which VXLAN variant is used and what extra information does it carry?"
+    choices:
+      - {id: A, text: "Standard VXLAN, which carries the VLAN ID of every tenant", explanation: "Incorrect. The VNI identifies the segment; the SGT needs GPO."}
+      - {id: B, text: "VXLAN-GPO, which carries the 16-bit scalable group tag", explanation: "Correct. The group policy ID field carries the SGT."}
+      - {id: C, text: "VXLAN-EVPN, which carries the BGP route target in each packet", explanation: "Incorrect. Route targets are control plane attributes."}
+      - {id: D, text: "VXLAN-GPE, which carries the IPsec security parameter index", explanation: "Incorrect. GPE identifies the next protocol; it does not carry IPsec data."}
+    answer: [B]
+    explanation: "SD-Access: LISP control plane + VXLAN-GPO data plane + SGT policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0010
+    difficulty: hard
+    type: single
+    question: "Why does a VTEP set the outer UDP source port based on a hash of the inner frame headers?"
+    choices:
+      - {id: A, text: "To give underlay routers entropy for ECMP load balancing across paths", explanation: "Correct. Different flows get different source ports."}
+      - {id: B, text: "To mark the frame for QoS in the underlay", explanation: "Incorrect. QoS uses DSCP, not the UDP source port."}
+      - {id: C, text: "To identify the VNI of the encapsulated frame to the receiving VTEP and its neighbors", explanation: "Incorrect. The VNI is carried in the VXLAN header."}
+      - {id: D, text: "To encrypt the inner frame with a per-flow key", explanation: "Incorrect. VXLAN does not encrypt."}
+    answer: [A]
+    explanation: "Underlay switches hash on outer headers; varying the source port spreads flows across equal-cost links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration on a Catalyst switch. Which statement is correct?
+      ```
+      vlan configuration 100
+       member evpn-instance 100 vni 10100
+      !
+      interface nve1
+       no ip address
+       source-interface Loopback1
+       host-reachability protocol bgp
+       member vni 10100 mcast-group 239.1.1.100
+      ```
+    choices:
+      - {id: A, text: "VNI 10100 uses ingress replication, so no multicast routing is needed anywhere in the underlay", explanation: "Incorrect. mcast-group configures underlay multicast for BUM."}
+      - {id: B, text: "The VTEP source address is the IP of VLAN 100's SVI on this switch", explanation: "Incorrect. The source interface is Loopback1."}
+      - {id: C, text: "Host reachability is learned only by flooding and data plane learning", explanation: "Incorrect. 'host-reachability protocol bgp' enables BGP EVPN."}
+      - {id: D, text: "VLAN 100 maps to VNI 10100, and BUM traffic for it uses multicast group 239.1.1.100", explanation: "Correct. The NVE interface defines the VNI and its BUM group."}
+    answer: [D]
+    explanation: "Key elements of a VTEP: NVE interface, loopback source, VNI membership and a BUM replication method."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348", "https://www.rfc-editor.org/rfc/rfc8365"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the design data. What is the minimum IP MTU that the underlay links must support?
+      ```
+      Host IP MTU:     1500 bytes (standard Ethernet)
+      Overlay:         VXLAN, IPv4 underlay
+      Outer 802.1Q:    none
+      Encapsulation:   inner Ethernet header 14 + outer IPv4 20 + UDP 8 + VXLAN 8
+      ```
+    choices:
+      - {id: A, text: "1600 bytes", explanation: "Incorrect. This works but is more than the minimum."}
+      - {id: B, text: "1550 bytes", explanation: "Correct. 1500 + 14 (carried Ethernet header) + 20 + 8 + 8 = 1550-byte outer IP packet."}
+      - {id: C, text: "1524 bytes", explanation: "Incorrect. That adds only GRE-sized overhead."}
+      - {id: D, text: "1500 bytes", explanation: "Incorrect. This leaves no room for the encapsulation."}
+    answer: [B]
+    explanation: "In practice, use jumbo MTU (for example 9100 or 9216) on underlay links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0013
+    difficulty: easy
+    type: single
+    question: "Which network type is VXLAN's underlay?"
+    choices:
+      - {id: A, text: "A Frame Relay network with permanent virtual circuits", explanation: "Incorrect. Not used for VXLAN."}
+      - {id: B, text: "A Layer 2 switched network protected by spanning tree, with redundant links blocked", explanation: "Incorrect. VXLAN fabrics use a routed underlay."}
+      - {id: C, text: "A routed IP network that provides reachability between VTEP addresses", explanation: "Correct. The overlay rides on IP routing."}
+      - {id: D, text: "A Token Ring network", explanation: "Incorrect. Not used for VXLAN."}
+    answer: [C]
+    explanation: "Underlay = IP routing (OSPF, IS-IS, eBGP) between VTEP loopbacks; overlay = VXLAN segments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0014
+    difficulty: hard
+    type: single
+    question: "In flood-and-learn VXLAN without a control plane, how does a VTEP learn which remote VTEP a MAC address is behind?"
+    choices:
+      - {id: A, text: "From LISP map-replies that are sent by the map-resolver on request", explanation: "Incorrect. That is the LISP control plane."}
+      - {id: B, text: "From a static MAC table that must be configured by hand on every VTEP for each host", explanation: "Incorrect. Flood and learn is dynamic."}
+      - {id: C, text: "From the outer source IP of decapsulated frames, together with the inner source MAC", explanation: "Correct. Learning happens in the data plane, like a switch."}
+      - {id: D, text: "From BGP EVPN type 2 routes that are advertised by every VTEP in the fabric", explanation: "Incorrect. That is EVPN, not flood and learn."}
+    answer: [C]
+    explanation: "Flood and learn needs BUM flooding (usually multicast) and scales less well than EVPN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which Cisco interface type represents a VTEP on NX-OS and IOS XE switches?"
+    choices:
+      - {id: A, text: "Tunnel interface in GRE point-to-point mode", explanation: "Incorrect. GRE tunnels are a different encapsulation."}
+      - {id: B, text: "VLAN SVI", explanation: "Incorrect. SVIs are Layer 3 VLAN interfaces, not VTEPs."}
+      - {id: C, text: "Port-channel interface", explanation: "Incorrect. Port channels bundle links."}
+      - {id: D, text: "NVE interface (for example nve1)", explanation: "Correct. The NVE interface holds the VNI memberships and source loopback."}
+    answer: [D]
+    explanation: "The VTEP source is usually a loopback advertised in the underlay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which two fields are part of the 8-byte VXLAN header defined in RFC 7348? (Choose two.)"
+    choices:
+      - {id: A, text: "The inner source MAC address", explanation: "Incorrect. The inner MAC belongs to the encapsulated frame."}
+      - {id: B, text: "The 24-bit VXLAN Network Identifier", explanation: "Correct. The VNI identifies the segment."}
+      - {id: C, text: "The outer source IP address", explanation: "Incorrect. That is in the outer IP header."}
+      - {id: D, text: "The UDP destination port", explanation: "Incorrect. That is in the UDP header."}
+      - {id: E, text: "A flags field with the I bit that marks the VNI as valid", explanation: "Correct. The I flag must be set."}
+    answer: [B, E]
+    explanation: "VXLAN header: 8 bits flags, 24 bits reserved, 24 bits VNI, 8 bits reserved."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0017
+    difficulty: medium
+    type: single
+    question: "How does VXLAN avoid the need to run spanning tree across a data center fabric?"
+    choices:
+      - {id: A, text: "Each VNI runs its own MST instance, which is mapped to the VLAN on the VTEP", explanation: "Incorrect. VXLAN does not run STP across the fabric."}
+      - {id: B, text: "Layer 2 segments are carried over a routed underlay that uses ECMP", explanation: "Correct. Loops in the underlay are handled by routing."}
+      - {id: C, text: "VXLAN encapsulation never floods traffic", explanation: "Incorrect. BUM traffic still exists and is handled by multicast or replication."}
+      - {id: D, text: "VTEPs block all redundant links until a failure occurs", explanation: "Incorrect. Underlay links are all active."}
+    answer: [B]
+    explanation: "Removing STP from the core lets all links forward and improves convergence."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0018
+    difficulty: hard
+    type: single
+    question: "Which BGP EVPN route type advertises a host's MAC address (and optionally IP address) in a VXLAN fabric?"
+    choices:
+      - {id: A, text: "Route type 2", explanation: "Correct. Type 2 is the MAC/IP advertisement route."}
+      - {id: B, text: "Route type 1", explanation: "Incorrect. Type 1 is the Ethernet auto-discovery route."}
+      - {id: C, text: "Route type 3", explanation: "Incorrect. Type 3 is the inclusive multicast route for BUM handling."}
+      - {id: D, text: "Route type 5", explanation: "Incorrect. Type 5 advertises IP prefixes."}
+    answer: [A]
+    explanation: "EVPN with VXLAN is described in RFC 8365."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8365"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0019
+    difficulty: easy
+    type: single
+    question: "What does a VNI identify?"
+    choices:
+      - {id: A, text: "A Layer 2 segment or Layer 3 VRF in the VXLAN overlay", explanation: "Correct. VNIs separate tenants or segments."}
+      - {id: B, text: "The BGP autonomous system of the fabric", explanation: "Incorrect. ASNs are not VNIs."}
+      - {id: C, text: "The physical port of the VTEP", explanation: "Incorrect. Ports are not identified by VNIs."}
+      - {id: D, text: "The multicast group that the underlay uses for flooding", explanation: "Incorrect. Groups may map to VNIs but are separate values."}
+    answer: [A]
+    explanation: "Layer 2 VNIs map to VLANs; Layer 3 VNIs map to VRFs for routing between segments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0020
+    difficulty: medium
+    type: single
+    question: "By how many bytes does VXLAN encapsulation increase the size of a host IP packet when the underlay uses IPv6?"
+    choices:
+      - {id: A, text: "50 bytes", explanation: "Incorrect. That is for an IPv4 underlay."}
+      - {id: B, text: "62 bytes", explanation: "Incorrect. This does not match any standard combination."}
+      - {id: C, text: "70 bytes", explanation: "Correct. Encapsulated Ethernet header 14 + outer IPv6 40 + UDP 8 + VXLAN 8 = 70."}
+      - {id: D, text: "54 bytes", explanation: "Incorrect. That adds 4 bytes to the IPv4 figure, as if an extra 802.1Q tag were carried."}
+    answer: [C]
+    explanation: "Choose underlay MTU based on the outer IP version and any tags."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0021
+    difficulty: hard
+    type: single
+    question: "A VM moves from a server behind VTEP1 to a server behind VTEP2 in the same VNI. In a BGP EVPN fabric, how do other VTEPs learn the new location?"
+    choices:
+      - {id: A, text: "All VTEPs flush their tables every minute", explanation: "Incorrect. Learning is event driven."}
+      - {id: B, text: "VTEP2 advertises a type 2 route for the MAC with a higher sequence number", explanation: "Correct. EVPN MAC mobility uses sequence numbers to pick the newest location."}
+      - {id: C, text: "VTEP1 keeps forwarding traffic indefinitely", explanation: "Incorrect. Traffic follows the newest advertisement."}
+      - {id: D, text: "The VM changes its IP address so that routing converges", explanation: "Incorrect. The VM keeps its addresses."}
+    answer: [B]
+    explanation: "MAC mobility extended community sequence numbers resolve moves (RFC 7432 procedures used by RFC 8365)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8365"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.3.b-q0022
+    difficulty: medium
+    type: single
+    question: "Which statement correctly compares VXLAN with LISP data encapsulation?"
+    choices:
+      - {id: A, text: "VXLAN encrypts the payload, while LISP only authenticates it", explanation: "Incorrect. Neither encrypts."}
+      - {id: B, text: "VXLAN uses TCP, while LISP uses UDP for its data encapsulation", explanation: "Incorrect. Both use UDP."}
+      - {id: C, text: "VXLAN requires MPLS in the underlay, while LISP runs over IP", explanation: "Incorrect. Both run over IP."}
+      - {id: D, text: "VXLAN carries full Ethernet frames, while LISP data encapsulation carries IP packets", explanation: "Correct. That is why SD-Access uses VXLAN to support Layer 2 services."}
+    answer: [D]
+    explanation: "VXLAN = MAC-in-UDP (4789); LISP data plane = IP-in-UDP (4341)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original

@@ -1,0 +1,368 @@
+certification: encor-350-401-v1.2
+topic: "2.2.a"
+questions:
+  - id: encor-350-401-v1.2-2.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "What does a VRF provide on a router?"
+    choices:
+      - {id: A, text: "A backup copy of the global routing table for fast failover", explanation: "Incorrect. A VRF is an independent table, not a backup."}
+      - {id: B, text: "An encrypted tunnel between two sites over the public Internet", explanation: "Incorrect. That is IPsec, not a VRF."}
+      - {id: C, text: "A separate MAC address table for each VLAN on a Layer 2 switch", explanation: "Incorrect. That describes VLAN-based switching, not VRFs."}
+      - {id: D, text: "A separate routing table and forwarding table for a set of interfaces", explanation: "Correct. Each VRF has its own RIB and FIB."}
+    answer: [D]
+    explanation: "VRFs virtualize the Layer 3 data path: interfaces in different VRFs cannot reach each other unless routes are leaked."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Two VRFs on the same router both contain the subnet 10.1.1.0/24 on different interfaces. What happens?"
+    choices:
+      - {id: A, text: "The second interface is shut down because of an overlapping address", explanation: "Incorrect. Overlap is only rejected inside the same VRF."}
+      - {id: B, text: "It works, because each VRF has its own independent routing table", explanation: "Correct. Overlapping addresses are allowed across VRFs."}
+      - {id: C, text: "Both subnets are merged into the global routing table automatically", explanation: "Incorrect. VRF routes stay in their VRF tables."}
+      - {id: D, text: "The router load-balances between the two subnets with ECMP", explanation: "Incorrect. The tables are separate; there is no ECMP across VRFs."}
+    answer: [B]
+    explanation: "Overlapping address support is a key reason to use VRFs, for example for tenants or after mergers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which command places an interface into VRF RED on Cisco IOS XE when the VRF was created with 'vrf definition RED'?"
+    choices:
+      - {id: A, text: "ip routing vrf RED", explanation: "Incorrect. This is not a valid interface command."}
+      - {id: B, text: "ip vrf forwarding RED", explanation: "Incorrect. This is the legacy command used with 'ip vrf RED' definitions."}
+      - {id: C, text: "vrf forwarding RED", explanation: "Correct. This is the interface command for multiprotocol VRF definitions."}
+      - {id: D, text: "vrf member RED", explanation: "Incorrect. This syntax is used on NX-OS, not IOS XE."}
+    answer: [C]
+    explanation: "'vrf definition' (multiprotocol, with address families) pairs with 'vrf forwarding'; legacy 'ip vrf' pairs with 'ip vrf forwarding'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0004
+    difficulty: medium
+    type: single
+    question: "An engineer enters 'vrf forwarding BLUE' on an interface that already has 'ip address 10.2.2.1 255.255.255.0'. What happens?"
+    choices:
+      - {id: A, text: "The IP address is removed, so it must be configured again", explanation: "Correct. IOS XE removes addresses when the interface changes VRF."}
+      - {id: B, text: "The command is rejected until the address is removed by hand", explanation: "Incorrect. The command is accepted and removes the address."}
+      - {id: C, text: "The interface is placed in both the global table and VRF BLUE", explanation: "Incorrect. An interface belongs to only one VRF."}
+      - {id: D, text: "The address is kept and is moved into VRF BLUE automatically", explanation: "Incorrect. The address is removed, not moved."}
+    answer: [A]
+    explanation: "Always re-enter the IP address after assigning the VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show vrf
+        Name                             Default RD            Protocols   Interfaces
+        BLUE                             <not set>             ipv4        Gi0/0/1.20
+        RED                              <not set>             ipv4        Gi0/0/1.10
+      ```
+    choices:
+      - {id: A, text: "Subinterfaces Gi0/0/1.10 and Gi0/0/1.20 share one routing table in this design", explanation: "Incorrect. Each subinterface is in its own VRF table."}
+      - {id: B, text: "Both VRFs support IPv6 because 'vrf definition' always enables every address family", explanation: "Incorrect. Only ipv4 is listed under Protocols."}
+      - {id: C, text: "Both VRFs are IPv4-enabled VRF-lite instances, each with one subinterface", explanation: "Correct. No RD is set, which is normal for VRF-lite without MP-BGP."}
+      - {id: D, text: "Neither VRF works, because a route distinguisher must be set for any VRF to forward", explanation: "Incorrect. With 'vrf definition', VRF-lite works without an RD."}
+    answer: [C]
+    explanation: "The RD is needed when VRF routes are carried in MP-BGP (VPNv4/VPNv6), not for local VRF-lite separation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0006
+    difficulty: easy
+    type: single
+    question: "Which command shows the routing table of VRF RED?"
+    choices:
+      - {id: A, text: "show ip route vrf RED", explanation: "Correct. VRF routes are not shown in the global 'show ip route'."}
+      - {id: B, text: "show ip route | include RED", explanation: "Incorrect. This filters the global table, which does not contain VRF routes."}
+      - {id: C, text: "show vrf RED routes detail", explanation: "Incorrect. This is not a valid IOS XE command."}
+      - {id: D, text: "show ip route RED", explanation: "Incorrect. This syntax is not valid for VRF tables."}
+    answer: [A]
+    explanation: "Most verification commands need the VRF keyword: show ip route vrf, ping vrf, traceroute vrf, show ip protocols vrf."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "From R1, a ping to 10.10.0.2 fails, although 10.10.0.2 is a neighbor on Gi0/0/1.10 in VRF RED. Which command tests the reachability correctly?"
+    choices:
+      - {id: A, text: "ping 10.10.0.2 vlan 10", explanation: "Incorrect. There is no VLAN option that selects a VRF."}
+      - {id: B, text: "ping vrf RED 10.10.0.2", explanation: "Correct. Without the VRF keyword, the ping uses the global table."}
+      - {id: C, text: "ping ip 10.10.0.2 repeat 100 size 1500 df-bit", explanation: "Incorrect. This also uses the global table."}
+      - {id: D, text: "ping 10.10.0.2 source GigabitEthernet0/0/1.10 global", explanation: "Incorrect. This still uses the global routing table for lookup."}
+    answer: [B]
+    explanation: "A ping in the wrong table is a common false negative when verifying VRF connectivity."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "Which description matches a VRF-lite deployment between two campus routers?"
+    choices:
+      - {id: A, text: "A licensing tier that limits a router to two VRFs", explanation: "Incorrect. VRF-lite is a design, not a license."}
+      - {id: B, text: "VRFs carried over MPLS with labels and MP-BGP route targets", explanation: "Incorrect. That is MPLS Layer 3 VPN."}
+      - {id: C, text: "A Layer 2 feature that bridges VLANs between routers", explanation: "Incorrect. VRFs are Layer 3 instances."}
+      - {id: D, text: "VRFs used without MPLS, with separate Layer 3 interfaces or subinterfaces per VRF between devices", explanation: "Correct. Each VRF needs its own link or subinterface hop by hop."}
+    answer: [D]
+    explanation: "VRF-lite scales poorly across many hops because every link needs a subinterface per VRF; MPLS L3VPN or an overlay scales better."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show ip route vrf RED
+
+      Routing Table: RED
+      Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+      ...
+      Gateway of last resort is 10.10.0.2 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 10.10.0.2
+            10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+      C        10.10.0.0/30 is directly connected, GigabitEthernet0/0/1.10
+      L        10.10.0.1/32 is directly connected, GigabitEthernet0/0/1.10
+      ```
+    choices:
+      - {id: A, text: "The global routing table uses 10.10.0.2 as its default gateway", explanation: "Incorrect. This output is the RED table only."}
+      - {id: B, text: "VRF RED has a static default route to 10.10.0.2", explanation: "Correct. The S* entry is the gateway of last resort for this VRF."}
+      - {id: C, text: "Gi0/0/1.10 is in the global table and RED learns it by redistribution", explanation: "Incorrect. The connected route shows the subinterface is in RED."}
+      - {id: D, text: "The default route was learned dynamically from an OSPF neighbor", explanation: "Incorrect. The code S means static, configured with 'ip route vrf RED'."}
+    answer: [B]
+    explanation: "The static route was configured with 'ip route vrf RED 0.0.0.0 0.0.0.0 10.10.0.2'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0010
+    difficulty: medium
+    type: single
+    question: "Which command creates a static default route inside VRF BLUE pointing to next hop 10.20.0.2?"
+    choices:
+      - {id: A, text: "vrf BLUE ip route 0.0.0.0 0.0.0.0 10.20.0.2", explanation: "Incorrect. This syntax does not exist in IOS XE."}
+      - {id: B, text: "ip default-gateway 10.20.0.2 vrf BLUE", explanation: "Incorrect. ip default-gateway is for hosts without routing."}
+      - {id: C, text: "ip route 0.0.0.0 0.0.0.0 10.20.0.2 vrf BLUE", explanation: "Incorrect. The vrf keyword must come right after 'ip route'."}
+      - {id: D, text: "ip route vrf BLUE 0.0.0.0 0.0.0.0 10.20.0.2", explanation: "Correct. The vrf keyword places the route in BLUE."}
+    answer: [D]
+    explanation: "Static routes per VRF: ip route vrf NAME prefix mask next-hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0011
+    difficulty: hard
+    type: single
+    question: "Which configuration starts an OSPF process for VRF RED on IOS XE?"
+    choices:
+      - {id: A, text: "router ospf vrf RED 10", explanation: "Incorrect. The process ID comes before the vrf keyword."}
+      - {id: B, text: "router ospf 10 followed by 'address-family ipv4 vrf RED'", explanation: "Incorrect. OSPFv2 does not use per-VRF address families this way."}
+      - {id: C, text: "router ospf 10 vrf RED", explanation: "Correct. OSPFv2 uses one process per VRF."}
+      - {id: D, text: "ip ospf vrf RED area 0 on the interface only", explanation: "Incorrect. This is not valid syntax."}
+    answer: [C]
+    explanation: "OSPFv2: one process per VRF. BGP and EIGRP use per-VRF address families inside a single process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0012
+    difficulty: hard
+    type: single
+    question: "In BGP on IOS XE, how is an eBGP neighbor in VRF CUST-A configured?"
+    choices:
+      - {id: A, text: "Under 'address-family ipv4 vrf CUST-A' inside the router bgp process", explanation: "Correct. BGP uses per-VRF address families in one process."}
+      - {id: B, text: "With 'neighbor x.x.x.x vrf CUST-A' in the global address family", explanation: "Incorrect. This is not valid IOS XE syntax."}
+      - {id: C, text: "With 'bgp vrf CUST-A' in global configuration mode", explanation: "Incorrect. This command does not exist."}
+      - {id: D, text: "Under a separate 'router bgp' process for each VRF with its own AS number", explanation: "Incorrect. IOS XE allows only one BGP process; VRFs are address families."}
+    answer: [A]
+    explanation: "router bgp 65001 / address-family ipv4 vrf CUST-A / neighbor 172.16.1.2 remote-as 65002 / neighbor 172.16.1.2 activate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about VRF interfaces are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Interfaces not assigned to any VRF stay in the global routing table", explanation: "Correct. The global table is the default VRF."}
+      - {id: B, text: "Loopback interfaces cannot be placed into a VRF", explanation: "Incorrect. Loopbacks can be assigned to VRFs."}
+      - {id: C, text: "A physical interface must be in every VRF that its subinterfaces use", explanation: "Incorrect. Each subinterface is assigned on its own."}
+      - {id: D, text: "An interface or subinterface can belong to only one VRF at a time", explanation: "Correct. Membership is exclusive."}
+      - {id: E, text: "Assigning a VRF keeps the existing IP address on the interface", explanation: "Incorrect. The address is removed when the VRF changes."}
+    answer: [A, D]
+    explanation: "Use subinterfaces (802.1Q) to place one physical link into several VRFs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0014
+    difficulty: medium
+    type: single
+    question: "What is the purpose of a route distinguisher (RD)?"
+    choices:
+      - {id: A, text: "It controls which VRFs import a route, like a community-based import filter", explanation: "Incorrect. That is the route target (RT)."}
+      - {id: B, text: "It selects the outgoing interface for VRF traffic during CEF lookups", explanation: "Incorrect. Forwarding uses the VRF FIB, not the RD."}
+      - {id: C, text: "It encrypts VRF traffic between two provider edge routers", explanation: "Incorrect. RDs have no security function."}
+      - {id: D, text: "It makes overlapping VRF prefixes unique when they are carried in MP-BGP", explanation: "Correct. RD + IPv4 prefix forms a VPNv4 prefix."}
+    answer: [D]
+    explanation: "RD = uniqueness; RT = import/export policy (RFC 4364)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0015
+    difficulty: hard
+    type: single
+    question: "Which value controls which VRFs receive a route that is exported from VRF RED in MP-BGP?"
+    choices:
+      - {id: A, text: "The route distinguisher (RD)", explanation: "Incorrect. The RD only makes prefixes unique."}
+      - {id: B, text: "The route target (RT)", explanation: "Correct. VRFs import routes whose export RT matches their import RT."}
+      - {id: C, text: "The BGP local preference attribute", explanation: "Incorrect. Local preference influences path selection, not VRF membership."}
+      - {id: D, text: "The OSPF process ID of the VRF", explanation: "Incorrect. Process IDs are local and do not control import."}
+    answer: [B]
+    explanation: "Matching import and export RTs is also the standard way to leak routes between VRFs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      Hosts in VRF GUEST must reach the Internet through the global routing table. Refer to the configuration. What does the route achieve?
+      ```
+      ip route vrf GUEST 0.0.0.0 0.0.0.0 203.0.113.1 global
+      ```
+    choices:
+      - {id: A, text: "It leaks a default route into GUEST whose next hop is resolved in the global table", explanation: "Correct. The 'global' keyword resolves the next hop outside the VRF."}
+      - {id: B, text: "It copies the whole global routing table into VRF GUEST", explanation: "Incorrect. Only one default route is created."}
+      - {id: C, text: "It creates a default route in the global table that points to VRF GUEST", explanation: "Incorrect. The route is installed in GUEST."}
+      - {id: D, text: "It moves interface 203.0.113.1 into VRF GUEST so the next hop is local", explanation: "Incorrect. No interface changes VRF."}
+    answer: [A]
+    explanation: "Return traffic also needs a path back into the VRF (for example NAT with a VRF-aware rule or a global static route pointing into the VRF interface)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0017
+    difficulty: medium
+    type: config-task
+    question: "On R1, create VRF-lite instances RED and BLUE for IPv4. Use subinterface Gi0/0/1.10 (VLAN 10, 10.10.0.1/30) for RED and Gi0/0/1.20 (VLAN 20, 10.10.0.1/30) for BLUE. Add a static default route in each VRF to next hop 10.10.0.2 and give two verification commands."
+    model_answer: |-
+      configure terminal
+      vrf definition RED
+       address-family ipv4
+       exit-address-family
+      vrf definition BLUE
+       address-family ipv4
+       exit-address-family
+      interface GigabitEthernet0/0/1.10
+       encapsulation dot1Q 10
+       vrf forwarding RED
+       ip address 10.10.0.1 255.255.255.252
+      interface GigabitEthernet0/0/1.20
+       encapsulation dot1Q 20
+       vrf forwarding BLUE
+       ip address 10.10.0.1 255.255.255.252
+      exit
+      ip route vrf RED 0.0.0.0 0.0.0.0 10.10.0.2
+      ip route vrf BLUE 0.0.0.0 0.0.0.0 10.10.0.2
+      end
+      show vrf
+      show ip route vrf RED
+      ping vrf BLUE 10.10.0.2
+    explanation: "Overlapping addresses are valid because each subinterface is in a different VRF. Assign the VRF before the IP address, because 'vrf forwarding' removes an existing address. Verify per VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0018
+    difficulty: easy
+    type: single
+    question: "On a Catalyst 9000 switch, which VRF contains the dedicated out-of-band management port GigabitEthernet0/0 by default?"
+    choices:
+      - {id: A, text: "The global routing table, together with all of the SVIs", explanation: "Incorrect. The management port is placed in its own VRF."}
+      - {id: B, text: "Mgmt-intf, the same name used on every ISR platform", explanation: "Incorrect. Mgmt-intf is used on some routers; Catalyst 9000 uses Mgmt-vrf."}
+      - {id: C, text: "Mgmt-vrf", explanation: "Correct. The management port is isolated from the data plane routing table."}
+      - {id: D, text: "A VRF named default that is shared with the data plane", explanation: "Incorrect. The management VRF is separate from data-plane routing."}
+    answer: [C]
+    explanation: "Management services such as SSH, TFTP or NTP through Gi0/0 must reference the management VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0019
+    difficulty: medium
+    type: single
+    question: "A router uses VRF-lite toward a neighbor that carries three VRFs. What is needed on the link between them?"
+    choices:
+      - {id: A, text: "One physical interface shared by all three VRFs without any tagging", explanation: "Incorrect. An untagged interface can belong to only one VRF."}
+      - {id: B, text: "A route distinguisher configured on the physical interface", explanation: "Incorrect. RDs are configured per VRF, not on interfaces."}
+      - {id: C, text: "A single MPLS label-switched path that carries all three VRFs", explanation: "Incorrect. That is MPLS L3VPN, not VRF-lite."}
+      - {id: D, text: "One Layer 3 subinterface (or SVI) per VRF on each side", explanation: "Correct. VRF-lite needs a separate hop-by-hop interface per VRF."}
+    answer: [D]
+    explanation: "Typical VRF-lite links use 802.1Q subinterfaces, one VLAN per VRF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0020
+    difficulty: hard
+    type: single
+    question: "Router R1 runs EIGRP classic mode. Which configuration enables EIGRP AS 100 for VRF RED?"
+    choices:
+      - {id: A, text: "router eigrp 100 vrf RED in global configuration mode", explanation: "Incorrect. This syntax is not valid for EIGRP on IOS XE."}
+      - {id: B, text: "router eigrp 1, then 'address-family ipv4 vrf RED autonomous-system 100'", explanation: "Correct. Classic EIGRP configures VRFs as address families with an AS number."}
+      - {id: C, text: "ip eigrp vrf RED 100 on every interface in VRF RED", explanation: "Incorrect. This interface command does not exist."}
+      - {id: D, text: "router eigrp RED followed by 'network 0.0.0.0' only", explanation: "Incorrect. A named instance still needs an address family for the VRF."}
+    answer: [B]
+    explanation: "Named mode equivalent: router eigrp NAME / address-family ipv4 unicast vrf RED autonomous-system 100."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0021
+    difficulty: medium
+    type: single
+    question: "Why are VRFs used in enterprise networks?"
+    choices:
+      - {id: A, text: "To separate traffic such as guest, corporate and IoT into isolated routing domains", explanation: "Correct. VRFs provide Layer 3 segmentation."}
+      - {id: B, text: "To replace the need for VLANs on all access switches", explanation: "Incorrect. VLANs are still used at Layer 2."}
+      - {id: C, text: "To encrypt all traffic between campus distribution switches", explanation: "Incorrect. VRFs do not encrypt."}
+      - {id: D, text: "To increase the routing table size limit of the router hardware", explanation: "Incorrect. VRFs do not increase hardware limits."}
+    answer: [A]
+    explanation: "VRFs are the building block for SD-Access VNs and SD-WAN service VPNs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0022
+    difficulty: medium
+    type: multiple
+    question: "Which two commands display information that belongs to VRF RED only? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip route vrf RED", explanation: "Correct. Shows the RED routing table."}
+      - {id: B, text: "show interfaces trunk", explanation: "Incorrect. Trunk status is not VRF-specific."}
+      - {id: C, text: "show ip arp vrf RED", explanation: "Correct. Shows ARP entries learned on interfaces in RED."}
+      - {id: D, text: "show vlan brief", explanation: "Incorrect. VLANs are Layer 2 and not VRF-specific."}
+      - {id: E, text: "show ip route", explanation: "Incorrect. This shows the global routing table."}
+    answer: [A, C]
+    explanation: "Add the vrf keyword to Layer 3 show, ping and traceroute commands; without it they use the global table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.2.a-q0023
+    difficulty: medium
+    type: single
+    question: "A user in VRF RED reports that 10.50.0.9 is unreachable. Which command shows the hop-by-hop path inside that VRF?"
+    choices:
+      - {id: A, text: "debug ip packet detail for all interfaces in RED", explanation: "Incorrect. Debugging is not a path trace and is risky in production."}
+      - {id: B, text: "traceroute 10.50.0.9 source Loopback0 numeric timeout 2", explanation: "Incorrect. This traces the path using the global routing table."}
+      - {id: C, text: "traceroute vrf RED 10.50.0.9", explanation: "Correct. The traceroute uses the RED routing table."}
+      - {id: D, text: "show ip cef 10.50.0.9 detail without a VRF keyword", explanation: "Incorrect. This looks up the global FIB and does not trace hops."}
+    answer: [C]
+    explanation: "ping vrf and traceroute vrf are the basic tests of VRF data path reachability."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
