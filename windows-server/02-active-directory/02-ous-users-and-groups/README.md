@@ -117,7 +117,7 @@ users. Token size grows with group count — keep nesting purposeful (Kerberos
 |---|---|---|---|
 | Regular user account | Human-managed (often never changed) | Any | Avoid — the classic Kerberoasting target |
 | **sMSA** (standalone MSA, 2008 R2) | Auto, 30 days | **One** computer | Legacy; superseded by gMSA |
-| **gMSA** (2012+) | Auto, computed by DCs from the **KDS root key**; 240-bit random, rotated every 30 days | Many computers listed in `PrincipalsAllowedToRetrieveManagedPassword` | Services, scheduled tasks, IIS app pools, SQL Server; not for interactive logon |
+| **gMSA** (2012+) | Auto, computed by DCs from the **KDS root key**; 240-byte random, rotated every 30 days | Many computers listed in `PrincipalsAllowedToRetrieveManagedPassword` | Services, scheduled tasks, IIS app pools, SQL Server; not for interactive logon |
 | **dMSA** (delegated MSA, Windows Server 2025) | Auto, machine-bound | Replaces/migrates an existing service account | Disables the old account's password; requires 2025 DCs |
 
 gMSA prerequisites: a **KDS root key** (`Add-KdsRootKey -EffectiveImmediately`
