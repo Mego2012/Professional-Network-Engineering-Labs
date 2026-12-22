@@ -1,0 +1,362 @@
+certification: encor-350-401-v1.2
+topic: "5.2.a"
+questions:
+  - id: encor-350-401-v1.2-5.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "What happens to an IPv4 packet that does not match any entry in an ACL applied to a router interface?"
+    choices:
+      - {id: A, text: "It is permitted, because ACLs only block what they list", explanation: "Incorrect. Every IPv4 ACL ends with an implicit deny."}
+      - {id: B, text: "It is sent to the CPU for a second lookup against the next ACL", explanation: "Incorrect. Only one ACL is applied per interface, direction and protocol."}
+      - {id: C, text: "It is dropped by the implicit 'deny any' at the end of the list", explanation: "Correct. Unmatched traffic is denied without a counter unless an explicit 'deny any log' is added."}
+      - {id: D, text: "It is permitted but logged so the administrator can review it", explanation: "Incorrect. Logging happens only on entries that include the 'log' keyword."}
+    answer: [C]
+    explanation: "Add an explicit 'deny ip any any log' at the end when you need counters or log messages for dropped traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which fields can a standard IPv4 ACL match?"
+    choices:
+      - {id: A, text: "Only the source IP address", explanation: "Correct. Standard ACLs (1-99, 1300-1999 or named standard) match the source address only."}
+      - {id: B, text: "Source and destination IP addresses only", explanation: "Incorrect. Matching the destination requires an extended ACL."}
+      - {id: C, text: "Source address, destination address and ports", explanation: "Incorrect. That is an extended ACL."}
+      - {id: D, text: "Only the destination IP address and the protocol number", explanation: "Incorrect. Standard ACLs never match the destination or protocol."}
+    answer: [A]
+    explanation: "Because they match only the source, standard ACLs are placed close to the destination; extended ACLs are placed close to the source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which wildcard mask matches every address in 172.16.32.0/20?"
+    choices:
+      - {id: A, text: "0.0.31.255", explanation: "Incorrect. That matches a /19 block (8192 addresses)."}
+      - {id: B, text: "0.0.15.255", explanation: "Correct. A /20 leaves 12 host bits: 0.0.15.255 covers 172.16.32.0 to 172.16.47.255."}
+      - {id: C, text: "255.255.240.0", explanation: "Incorrect. That is the subnet mask, not the wildcard."}
+      - {id: D, text: "0.0.16.255", explanation: "Incorrect. Wildcards for a prefix must be contiguous ones; 16 is not 2^n - 1."}
+    answer: [B]
+    explanation: "Wildcard = 255.255.255.255 minus the subnet mask: 255.255.255.255 - 255.255.240.0 = 0.0.15.255."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which command applies the named IPv4 ACL EDGE-IN to traffic entering GigabitEthernet0/0/0?"
+    choices:
+      - {id: A, text: "access-class EDGE-IN in", explanation: "Incorrect. 'access-class' applies ACLs to lines such as VTY."}
+      - {id: B, text: "ip traffic-filter EDGE-IN in", explanation: "Incorrect. 'traffic-filter' is the IPv6 interface keyword."}
+      - {id: C, text: "service-policy input EDGE-IN", explanation: "Incorrect. This applies an MQC policy map, not an ACL."}
+      - {id: D, text: "ip access-group EDGE-IN in", explanation: "Correct. Under the interface, 'ip access-group <acl> in|out' applies an IPv4 ACL."}
+    answer: [D]
+    explanation: "IPv4: 'ip access-group'. IPv6: 'ipv6 traffic-filter'. Lines: 'access-class' / 'ipv6 access-class'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0005
+    difficulty: easy
+    type: single
+    question: "How many IPv4 ACLs can be applied to one router interface in the inbound direction?"
+    choices:
+      - {id: A, text: "One", explanation: "Correct. One ACL per interface, per direction, per protocol (IPv4 and IPv6 are separate)."}
+      - {id: B, text: "Two, one standard and one extended", explanation: "Incorrect. Applying a second ACL replaces the first."}
+      - {id: C, text: "Up to eight, processed in configuration order", explanation: "Incorrect. ACLs are not chained on an interface."}
+      - {id: D, text: "Unlimited, as long as their sequence numbers differ", explanation: "Incorrect. Sequence numbers order entries inside one ACL, not multiple ACLs."}
+    answer: [A]
+    explanation: "Combine all rules for a direction in one ACL, using sequence numbers to keep it editable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0006
+    difficulty: easy
+    type: single
+    question: "Which statement about ACL processing order is correct?"
+    choices:
+      - {id: A, text: "The most specific entry wins, regardless of its position", explanation: "Incorrect. ACLs do not use longest match; order matters."}
+      - {id: B, text: "Deny entries are always evaluated before permit entries", explanation: "Incorrect. Entries are evaluated strictly in sequence order."}
+      - {id: C, text: "Entries are checked top-down and the first match decides", explanation: "Correct. Once a packet matches an entry, later entries are not checked."}
+      - {id: D, text: "All entries are checked and the last matching entry decides", explanation: "Incorrect. Processing stops at the first match."}
+    answer: [C]
+    explanation: "Place specific entries before general ones; a broad permit near the top can hide later denies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the ACL. Which source address is permitted?
+      ```
+      ip access-list standard BRANCH
+       10 permit 10.1.16.0 0.0.7.255
+       20 deny any
+      ```
+    choices:
+      - {id: A, text: "10.1.24.1", explanation: "Incorrect. The range ends at 10.1.23.255."}
+      - {id: B, text: "10.1.15.254", explanation: "Incorrect. The range starts at 10.1.16.0."}
+      - {id: C, text: "10.1.32.10", explanation: "Incorrect. This is outside 10.1.16.0/21."}
+      - {id: D, text: "10.1.23.200", explanation: "Correct. 0.0.7.255 covers 10.1.16.0 to 10.1.23.255."}
+    answer: [D]
+    explanation: "A wildcard of 0.0.7.255 equals a /21 prefix: eight consecutive third-octet values starting at a multiple of 8."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "A named extended ACL has entries 10, 20 and 30. How do you add a new entry between 10 and 20 without rewriting the list?"
+    choices:
+      - {id: A, text: "Enter the ACL configuration mode and type the entry with sequence number 15", explanation: "Correct. Named and numbered ACLs edited in ACL mode accept explicit sequence numbers."}
+      - {id: B, text: "Remove the ACL from the interface, delete it and enter all entries again", explanation: "Incorrect. That was needed on very old releases, not with sequence numbers."}
+      - {id: C, text: "Use 'ip access-list insert EDGE 15' from privileged EXEC mode", explanation: "Incorrect. There is no 'insert' command."}
+      - {id: D, text: "Add the entry at the end, then move it with 'ip access-list move'", explanation: "Incorrect. There is no 'move' command."}
+    answer: [A]
+    explanation: "'ip access-list resequence <name> 10 10' renumbers entries when gaps run out."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the ACL, applied inbound on the LAN interface. Hosts in 192.168.10.0/24 cannot browse to the web server 198.51.100.80 over HTTPS. Why?
+      ```
+      ip access-list extended LAN-IN
+       10 permit tcp 192.168.10.0 0.0.0.255 any eq www
+       20 deny   ip 192.168.10.0 0.0.0.255 host 198.51.100.80
+       30 permit tcp 192.168.10.0 0.0.0.255 host 198.51.100.80 eq 443
+       40 permit ip any any
+      ```
+    choices:
+      - {id: A, text: "Entry 30 should use 'eq https' because numeric ports are invalid", explanation: "Incorrect. Numeric ports and keywords are both valid."}
+      - {id: B, text: "Entry 20 matches the HTTPS traffic first and denies it", explanation: "Correct. First match wins, so entry 30 is never reached for that host."}
+      - {id: C, text: "Entry 40 overrides entry 20 because it is more general", explanation: "Incorrect. Generality does not matter; order does."}
+      - {id: D, text: "Entry 10 already permits HTTPS, so entry 30 is ignored", explanation: "Incorrect. 'eq www' matches TCP port 80 only."}
+    answer: [B]
+    explanation: "Move the HTTPS permit above the deny, for example as sequence 15, or remove entry 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0010
+    difficulty: medium
+    type: single
+    question: "Which statement about the 'established' keyword in an extended ACL is correct?"
+    choices:
+      - {id: A, text: "It tracks connections in a state table like a stateful firewall", explanation: "Incorrect. Router ACLs are stateless; no session table is created."}
+      - {id: B, text: "It matches UDP replies to DNS queries sent from inside", explanation: "Incorrect. UDP has no flags; 'established' applies to TCP only."}
+      - {id: C, text: "It permits a packet only if a matching outbound packet was seen first", explanation: "Incorrect. That describes reflexive ACLs or stateful inspection."}
+      - {id: D, text: "It matches TCP segments with the ACK or RST bit set", explanation: "Correct. It blocks new inbound TCP connections (SYN only) but can be bypassed by crafted packets."}
+    answer: [D]
+    explanation: "Use Zone-Based Firewall or a dedicated firewall for real stateful inspection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two entries does every IPv6 ACL on IOS XE contain implicitly, before the final implicit deny? (Choose two.)"
+    choices:
+      - {id: A, text: "permit icmp any any nd-na", explanation: "Correct. Neighbor Advertisements are permitted so address resolution keeps working."}
+      - {id: B, text: "permit icmp any any nd-ns", explanation: "Correct. Neighbor Solicitations are permitted for the same reason."}
+      - {id: C, text: "permit icmp any any router-advertisement", explanation: "Incorrect. RAs are not implicitly permitted."}
+      - {id: D, text: "permit udp any any eq 546", explanation: "Incorrect. DHCPv6 is not implicitly permitted."}
+      - {id: E, text: "permit ipv6 fe80::/10 any", explanation: "Incorrect. Link-local traffic is not implicitly permitted as a whole."}
+    answer: [A, B]
+    explanation: "An explicit 'deny ipv6 any any' at the end removes these implicit ND permits, so add 'permit icmp any any nd-na/nd-ns' above it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0012
+    difficulty: medium
+    type: single
+    question: "Which ACL type filters traffic between hosts in the same VLAN on a Catalyst switch, including bridged traffic that never reaches an SVI?"
+    choices:
+      - {id: A, text: "A router ACL on the SVI", explanation: "Incorrect. A RACL filters only routed traffic entering or leaving the SVI."}
+      - {id: B, text: "A VLAN access map (VACL) applied with 'vlan filter'", explanation: "Correct. VACLs apply to all packets bridged within or routed into or out of the VLAN."}
+      - {id: C, text: "A standard ACL applied with 'access-class' on the console", explanation: "Incorrect. 'access-class' filters management sessions only."}
+      - {id: D, text: "An ACL applied on the uplink trunk port toward the router", explanation: "Incorrect. Traffic between two hosts in the VLAN may never cross the uplink."}
+    answer: [B]
+    explanation: "PACLs filter at one Layer 2 port; VACLs filter the whole VLAN; RACLs filter routed traffic at a Layer 3 interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. What happens to SSH traffic from 10.10.10.5 to another host in VLAN 10?
+      ```
+      ip access-list extended SSH-FROM-ADMIN
+       permit tcp host 10.10.10.5 any eq 22
+      vlan access-map V10 10
+       match ip address SSH-FROM-ADMIN
+       action drop
+      vlan access-map V10 20
+       action forward
+      vlan filter V10 vlan-list 10
+      ```
+    choices:
+      - {id: A, text: "It is forwarded, because the ACL uses permit", explanation: "Incorrect. In a VACL, 'permit' means 'match this map entry'; the action decides the result."}
+      - {id: B, text: "It is forwarded by map entry 20 because map entries are checked bottom-up", explanation: "Incorrect. Map entries are checked in sequence order, 10 before 20."}
+      - {id: C, text: "It is dropped, because entry 10 matches it and its action is drop", explanation: "Correct. The ACL permit selects the traffic, and the map action drops it."}
+      - {id: D, text: "It is dropped by the implicit deny of the ACL", explanation: "Incorrect. The traffic matches the permit entry, so the implicit deny is not involved."}
+    answer: [C]
+    explanation: "Entry 20 with no match clause forwards everything else; without it, IP traffic not matched by entry 10 would be dropped."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0014
+    difficulty: medium
+    type: single
+    question: "Where should an extended ACL that blocks one host from one server normally be placed?"
+    choices:
+      - {id: A, text: "Close to the destination, outbound on the server interface", explanation: "Incorrect. That carries unwanted traffic across the network before dropping it."}
+      - {id: B, text: "On the core switches, because they see the most traffic", explanation: "Incorrect. Core devices should focus on fast switching, not filtering."}
+      - {id: C, text: "Anywhere, because the location does not affect bandwidth use", explanation: "Incorrect. Placement decides how far unwanted packets travel."}
+      - {id: D, text: "Close to the source, so unwanted traffic is dropped early", explanation: "Correct. Extended ACLs can match source and destination precisely, so they belong near the source."}
+    answer: [D]
+    explanation: "Standard ACLs, which match the source only, go near the destination so they do not block the source from other destinations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "What does an infrastructure ACL (iACL) at the network edge protect?"
+    choices:
+      - {id: A, text: "End-user laptops from malware downloaded over HTTPS", explanation: "Incorrect. Content inspection needs a firewall, proxy or endpoint protection."}
+      - {id: B, text: "The network devices' own addresses from unauthorized direct traffic", explanation: "Correct. iACLs deny traffic from outside to infrastructure addresses while allowing transit traffic."}
+      - {id: C, text: "Wireless clients from rogue access points in the same building", explanation: "Incorrect. Rogue detection is a WLAN controller function."}
+      - {id: D, text: "Routing tables from routes with longer prefixes than expected", explanation: "Incorrect. Prefix filtering uses prefix lists and route maps."}
+    answer: [B]
+    explanation: "Typical order: deny spoofed sources, permit required protocols (BGP from peers, for example), deny the rest to infrastructure space, permit transit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0016
+    difficulty: medium
+    type: single
+    question: "Which command shows ACL entries with their hit counters on IOS XE?"
+    choices:
+      - {id: A, text: "show ip access-lists LAN-IN", explanation: "Correct. Each entry shows '(n matches)' when it has been hit."}
+      - {id: B, text: "show ip interface access-group", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "show running-config | include access", explanation: "Incorrect. The configuration does not contain counters."}
+      - {id: D, text: "show access-group counters", explanation: "Incorrect. This command does not exist on IOS XE."}
+    answer: [A]
+    explanation: "'show ip interface <intf>' shows which ACL is applied in each direction; 'clear ip access-list counters' resets counters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the IPv6 ACL applied inbound on the LAN interface. Shortly after it is applied, hosts lose IPv6 connectivity to their default gateway even though their HTTP traffic matches entry 10. Why?
+      ```
+      ipv6 access-list LAN6-IN
+       sequence 10 permit tcp 2001:db8:10::/64 any eq www
+       sequence 20 permit tcp 2001:db8:10::/64 any eq 443
+       sequence 30 deny ipv6 any any log
+      ```
+    choices:
+      - {id: A, text: "IPv6 ACLs require the 'established' keyword for return traffic", explanation: "Incorrect. The ACL is inbound from the hosts; return traffic is not filtered by it."}
+      - {id: B, text: "The explicit deny drops ND messages before the implicit ND permits", explanation: "Correct. The explicit 'deny ipv6 any any' is matched before the implicit nd-na/nd-ns permits."}
+      - {id: C, text: "IPv6 ACLs are applied with 'ip access-group', so the ACL is misapplied", explanation: "Incorrect. IPv6 ACLs use 'ipv6 traffic-filter', and the scenario says the ACL is applied."}
+      - {id: D, text: "Port 443 cannot be matched in IPv6 ACLs, so all HTTPS traffic is dropped", explanation: "Incorrect. Port matching works the same in IPv6 ACLs."}
+    answer: [B]
+    explanation: "Add 'permit icmp any any nd-na' and 'permit icmp any any nd-ns' above the explicit deny (and router solicitations if needed)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0018
+    difficulty: hard
+    type: single
+    question: "An ACL applied outbound on a router interface must also filter SSH sessions that the router itself initiates. What is the result?"
+    choices:
+      - {id: A, text: "The ACL filters them, because outbound ACLs check all packets leaving the interface", explanation: "Incorrect. Locally generated packets bypass outbound interface ACLs by default."}
+      - {id: B, text: "The router drops all its own traffic, including routing protocol packets", explanation: "Incorrect. Router-originated traffic is not checked by the outbound ACL."}
+      - {id: C, text: "The ACL does not filter router-originated traffic, so the sessions are not filtered", explanation: "Correct. Outbound ACLs on IOS XE do not apply to packets generated by the router itself."}
+      - {id: D, text: "The ACL filters them only if it contains the 'log' keyword", explanation: "Incorrect. The 'log' keyword affects logging, not which traffic is filtered."}
+    answer: [C]
+    explanation: "Use 'transport output' on lines or a local policy to restrict router-originated sessions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0019
+    difficulty: hard
+    type: multiple
+    question: "An engineer must allow 192.168.100.64/27 to reach a syslog server at 10.50.0.20 only during business hours. Which two features or values are needed? (Choose two.)"
+    choices:
+      - {id: A, text: "A wildcard mask of 0.0.0.31 for the source network", explanation: "Correct. A /27 has 5 host bits: 0.0.0.31 covers .64 to .95."}
+      - {id: B, text: "A 'time-range' referenced by the ACL entry", explanation: "Correct. Time-based ACLs activate an entry only during the periodic or absolute range."}
+      - {id: C, text: "A wildcard mask of 0.0.0.32", explanation: "Incorrect. 32 is not of the form 2^n - 1."}
+      - {id: D, text: "The 'established' keyword on the UDP entry", explanation: "Incorrect. 'established' applies to TCP only, and syslog uses UDP 514."}
+      - {id: E, text: "A standard ACL with a destination port", explanation: "Incorrect. Standard ACLs cannot match a destination or port."}
+    answer: [A, B]
+    explanation: "Example: 'permit udp 192.168.100.64 0.0.0.31 host 10.50.0.20 eq syslog time-range WORKDAY'. Time ranges depend on correct device time (NTP)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which conclusion is correct?
+      ```
+      R1# show ip access-lists EDGE-IN
+      Extended IP access list EDGE-IN
+          10 deny ip 10.0.0.0 0.255.255.255 any (1520 matches)
+          20 deny ip 192.168.0.0 0.0.255.255 any
+          30 permit tcp any host 198.51.100.10 eq 443 (88213 matches)
+          40 permit ospf host 203.0.113.1 any
+          50 deny ip any any log (311 matches)
+      ```
+    choices:
+      - {id: A, text: "OSPF from 203.0.113.1 is broken because entry 40 has no matches", explanation: "Incorrect. No counter can also mean the entry has not been hit since counters were cleared, or OSPF does not run on this interface."}
+      - {id: B, text: "Entry 30 is never reached because entry 10 matches first", explanation: "Incorrect. Entry 30 has a large match count."}
+      - {id: C, text: "Spoofed packets with 10.0.0.0/8 sources are arriving on the edge interface", explanation: "Correct. Entry 10 has 1520 matches, so RFC 1918 sources are arriving from outside."}
+      - {id: D, text: "The implicit deny has dropped 311 packets", explanation: "Incorrect. The 311 matches belong to the explicit 'deny ip any any log' entry."}
+    answer: [C]
+    explanation: "Anti-spoofing entries at the edge deny private, bogon and internal source ranges arriving from outside (see RFC 2827 / BCP 38)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2827"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0021
+    difficulty: hard
+    type: single
+    question: "Which statement about port ACLs (PACLs) on Catalyst switches is correct?"
+    choices:
+      - {id: A, text: "They use 'ip access-group' on a Layer 2 switch port", explanation: "Correct. A PACL filters traffic at the switch port regardless of VLAN routing."}
+      - {id: B, text: "They are configured with 'vlan access-map' and 'vlan filter'", explanation: "Incorrect. That configures a VACL."}
+      - {id: C, text: "They can be applied only to routed interfaces and SVIs", explanation: "Incorrect. Those are router ACLs (RACLs)."}
+      - {id: D, text: "They filter only management traffic to the switch CPU", explanation: "Incorrect. They filter data traffic entering the port."}
+    answer: [A]
+    explanation: "PACLs suit per-port policies; downloadable ACLs from ISE (dACLs) are a dynamic form of port filtering after 802.1X."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.a-q0022
+    difficulty: hard
+    type: config-task
+    question: "On R1, create a named extended ACL WEB-IN applied inbound on GigabitEthernet0/0/1 (LAN 192.168.20.0/24) that permits HTTPS and DNS (UDP and TCP) from the LAN to any destination, permits ICMP echo to 10.0.0.0/8, denies and logs everything else, and leaves a gap for future entries. Include verification commands."
+    model_answer: |
+      configure terminal
+      ip access-list extended WEB-IN
+       10 remark LAN egress policy
+       20 permit tcp 192.168.20.0 0.0.0.255 any eq 443
+       30 permit udp 192.168.20.0 0.0.0.255 any eq domain
+       40 permit tcp 192.168.20.0 0.0.0.255 any eq domain
+       50 permit icmp 192.168.20.0 0.0.0.255 10.0.0.0 0.255.255.255 echo
+       100 deny ip any any log
+      interface GigabitEthernet0/0/1
+       ip access-group WEB-IN in
+      end
+      show ip access-lists WEB-IN
+      show ip interface GigabitEthernet0/0/1 | include access list
+    explanation: "Entries 60-90 remain free for later additions. The explicit 'deny ip any any log' provides counters and log messages for denied traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original

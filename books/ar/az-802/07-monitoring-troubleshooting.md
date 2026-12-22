@@ -1,8 +1,8 @@
 ## الفصل 7 — المراقبة واستكشاف الأعطال (Monitor and troubleshoot Windows Server environments)
 
-هذا الفصل هو الأثقل في المخطط بعد فصل AD DS، لأنه يختبر ما يفعله المسؤول يومياً: أن يعرف حال خوادمه قبل أن يشتكي المستخدمون، وأن يصل إلى سبب العطل بسرعة ومنهجية عندما يقع. ينقسم الفصل إلى ثلاثة أهداف. الهدف 7.1 عن **المراقبة** بأدوات Windows Server المدمجة (Performance Monitor ومجموعات جامعي البيانات وسجلات الأحداث وSystem Insights وWindows Admin Center) وبخدمات Azure (قواعد جمع البيانات في Azure Monitor والتنبيهات وVM Insights). والهدف 7.2 عن **استكشاف أعطال الخادم** نفسه: الاتصال الشبكي وحل الأسماء وWindows Update وخدمة الوقت والأداء وامتدادات الأجهزة الافتراضية وAzure Arc والتشفير والتخزين. والهدف 7.3 عن **استكشاف أعطال Active Directory**: سلة المحذوفات ووضع استعادة خدمات الدليل وSYSVOL والنسخ المتماثل والمصادقة والقناة الآمنة.
+هذا الفصل هو الأثقل في المخطط بعد فصل AD DS، لأنه يختبر ما يفعله المسؤول يومياً: أن يعرف حال خوادمه قبل أن يشتكي المستخدمون، وأن يصل إلى سبب العطل بسرعة ومنهجية عندما يقع. ينقسم الفصل إلى ثلاثة أهداف. الهدف 7.1 عن **المراقبة** بأدوات Windows Server المدمجة (Performance Monitor ومجموعات جامعي البيانات وسجلات الأحداث وSystem Insights وWindows Admin Center) وبخدمات Azure (قواعد جمع البيانات في Azure Monitor والتنبيهات وVM Insights). والهدف 7.2 عن **استكشاف أعطال الـ Server** نفسه: الاتصال الشبكي وحل الأسماء وWindows Update وخدمة الوقت والأداء وامتدادات الـ VMs وAzure Arc والتشفير والتخزين. والهدف 7.3 عن **استكشاف أعطال Active Directory**: سلة المحذوفات ووضع استعادة خدمات الدليل وSYSVOL والـ Replication والمصادقة والقناة الآمنة.
 
-الفكرة الجامعة للفصل منهجية واحدة تتكرر في كل قسم: حدد الأعراض ونطاقها، واجمع الأدلة (عدادات أداء، أحداث، سجلات وكيل، مخرجات أوامر تشخيص)، وافترض سبباً واحداً واختبره، ثم أصلح ووثّق وأضف مراقبة تكشف تكرار المشكلة مبكراً. لذلك ستجد أن أقسام المراقبة (7.1) تغذي أقسام استكشاف الأعطال (7.2 و7.3): خط الأساس الذي تبنيه في Performance Monitor هو ما تقارن به عند شكوى البطء، والتنبيه الذي تنشئه في Azure Monitor هو ما يخبرك بتوقف النسخ المتماثل أو امتلاء القرص قبل أن يتحول إلى انقطاع.
+الفكرة الجامعة للفصل منهجية واحدة تتكرر في كل قسم: حدد الأعراض ونطاقها، واجمع الأدلة (عدادات أداء، أحداث، سجلات Agent، مخرجات أوامر تشخيص)، وافترض سبباً واحداً واختبره، ثم أصلح ووثّق وأضف مراقبة تكشف تكرار المشكلة مبكراً. لذلك ستجد أن أقسام المراقبة (7.1) تغذي أقسام استكشاف الأعطال (7.2 و7.3): خط الأساس الذي تبنيه في Performance Monitor هو ما تقارن به عند شكوى البطء، والتنبيه الذي تنشئه في Azure Monitor هو ما يخبرك بتوقف الـ Replication أو امتلاء القرص قبل أن يتحول إلى انقطاع.
 
 <a id="topic-7.1.a"></a>
 ### 7.1.a — المراقبة باستخدام Performance Monitor (Monitor by using Performance Monitor)
@@ -13,11 +13,11 @@
 
 **بنية العداد:** كل عداد له مسار بالصيغة `\\Computer\Object(Instance)\Counter`. **الكائن (Object)** هو المورد، مثل `Processor` أو `Memory` أو `LogicalDisk` أو `Network Interface`. و**المثيل (Instance)** نسخة محددة منه، مثل المعالج `0` أو القرص `C:` أو `_Total` للمجموع. و**العداد (Counter)** هو القياس نفسه، مثل `% Processor Time`. عند إضافة عداد من نافذة *Add Counters* تختار الحاسوب (المحلي أو بعيد)، ثم الكائن، ثم العدادات والمثيلات، ويمكن تفعيل *Show description* لقراءة شرح كل عداد.
 
-**طرق العرض:** ثلاث طرق يُبدَّل بينها بزر في شريط الأدوات أو بـ Ctrl+G: **الخط (Line)** وهو الافتراضي ويرسم القيم عبر الزمن، و**الأعمدة (Histogram bar)** للمقارنة السريعة بين مثيلات كثيرة، و**التقرير (Report)** الذي يعرض القيمة الحالية نصاً وهو الأنسب مع عشرات العدادات. في العرض الحي تكون فترة أخذ العينات (Sample interval) الافتراضية ثانية واحدة، ويعرض الرسم آخر 100 عينة، وتُغيّر من *Properties* ← *General*. ويمكن تغيير مقياس كل عداد (Scale) حتى تظهر عدادات ذات مدى مختلف على الرسم نفسه، وتمييز عداد بـ Ctrl+H.
+**طرق العرض:** ثلاث طرق يُبدَّل بينها بزر في شريط الأدوات أو بـ Ctrl+G: **الخط (Line)** وهو الافتراضي ويرسم القيم عبر الزمن، و**الأعمدة (Histogram bar)** للمقارنة السريعة بين مثيلات كثيرة، و**التقرير (Report)** الذي يعرض القيمة الحالية نصاً وهو الأنسب مع عشرات العدادات. في العرض الحي تكون فترة أخذ العينات (Sample interval) الافتراضية ثانية واحدة، ويعرض الرسم آخر 100 عينة، وتُغيّر من *Properties* ← *General*. ويمكن تغيير مقياس الرسم لكل عداد (Scale) حتى تظهر عدادات ذات مدى مختلف على الرسم نفسه، وتمييز عداد بـ Ctrl+H.
 
-**المراقبة عن بعد:** يكفي كتابة اسم الخادم في *Select counters from computer*. يحتاج ذلك أن يكون الحساب عضواً في المجموعة المحلية **Performance Monitor Users** (للقراءة الحية) أو **Performance Log Users** (لإنشاء السجلات)، أو مسؤولاً، وأن تسمح قواعد جدار الحماية على الخادم الهدف بالاتصال؛ وفي كثير من البيئات تلزم خدمة Remote Registry على الخادم الهدف للقراءة الحية عن بعد.
+**المراقبة عن بعد:** يكفي كتابة اسم الـ Server في *Select counters from computer*. يحتاج ذلك أن يكون الحساب عضواً في المجموعة المحلية **Performance Monitor Users** (للقراءة الحية) أو **Performance Log Users** (لإنشاء السجلات)، أو مسؤولاً، وأن تسمح قواعد الـ Firewall على الـ Server الهدف بالاتصال؛ وفي كثير من البيئات تلزم خدمة Remote Registry على الـ Server الهدف للقراءة الحية عن بعد.
 
-**خط الأساس (Baseline):** لا معنى لرقم واحد دون مقارنة. خط الأساس تسجيل لعدادات الخادم في ظروف عمله الطبيعية (أيام عمل وساعات ذروة ونهاية أسبوع)، يُحفظ ثم يُقارن به عند أي شكوى. ويُعاد بعد كل تغيير كبير (ترقية عتاد، دور جديد، ترحيل حمل). المراقبة الحية تجيب عن «ماذا يحدث الآن؟»، وخط الأساس يجيب عن «هل هذا طبيعي لهذا الخادم؟».
+**خط الأساس (Baseline):** لا معنى لرقم واحد دون مقارنة. خط الأساس تسجيل لعدادات الـ Server في ظروف عمله الطبيعية (أيام عمل وساعات ذروة ونهاية أسبوع)، يُحفظ ثم يُقارن به عند أي شكوى. ويُعاد بعد كل تغيير كبير (ترقية Hardware، دور جديد، ترحيل حمل). المراقبة الحية تجيب عن «ماذا يحدث الآن؟»، وخط الأساس يجيب عن «هل هذا طبيعي لهذا الـ Server؟».
 
 **العدادات الأساسية وحدودها الإرشادية** (قيم إرشادية شائعة في الصناعة وليست حدوداً رسمية، والأهم هو الاستمرار والمقارنة بخط الأساس):
 
@@ -28,17 +28,17 @@
 | الذاكرة | `\Memory\Available MBytes` | الذاكرة المتاحة فوراً | أقل من نحو 10% من الذاكرة الكلية |
 | الذاكرة | `\Memory\Pages/sec` | قراءة وكتابة صفحات من القرص لحل أخطاء الصفحات | ارتفاع مستمر مع انخفاض الذاكرة المتاحة |
 | الذاكرة | `\Memory\% Committed Bytes In Use` | نسبة الالتزام إلى الحد | فوق 80% بشكل مستمر |
-| القرص | `\LogicalDisk(*)\Avg. Disk sec/Read` و`Avg. Disk sec/Write` | زمن الاستجابة | فوق 0.020 ثانية (20 ms) بشكل مستمر |
+| القرص | `\LogicalDisk(*)\Avg. Disk sec/Read` و`Avg. Disk sec/Write` | الـ Latency | فوق 0.020 ثانية (20 ms) بشكل مستمر |
 | القرص | `\LogicalDisk(*)\Current Disk Queue Length` | طلبات تنتظر القرص | ارتفاع مستمر مع زمن استجابة مرتفع |
 | القرص | `\LogicalDisk(*)\% Free Space` | المساحة الحرة | أقل من 10–15% |
 | الشبكة | `\Network Interface(*)\Bytes Total/sec` | الحركة الكلية | فوق 70% من `Current Bandwidth` |
-| الشبكة | `\Network Interface(*)\Output Queue Length` | حزم تنتظر الإرسال | أكثر من 2 بشكل مستمر |
+| الشبكة | `\Network Interface(*)\Output Queue Length` | Packets تنتظر الإرسال | أكثر من 2 بشكل مستمر |
 
 لاحظ أن `Avg. Disk sec/Read` يُعرض بالثواني وليس بالميلي ثانية، فالقيمة 0.025 تعني 25 ms. ولاحظ أن `Current Bandwidth` بالبت في الثانية بينما `Bytes Total/sec` بالبايت، فاضرب في 8 قبل حساب النسبة.
 
-**داخل الأجهزة الافتراضية:** عداد `% Processor Time` داخل ضيف Hyper-V يقيس المعالجات الافتراضية فقط ولا يرى تنافس المضيف. على المضيف استخدم عدادات `Hyper-V Hypervisor Logical Processor` و`Hyper-V Hypervisor Virtual Processor` لمعرفة الحمل الحقيقي.
+**داخل الـ VMs:** عداد `% Processor Time` داخل ضيف Hyper-V يقيس المعالجات الافتراضية فقط ولا يرى تنافس الـ Host. على الـ Host استخدم عدادات `Hyper-V Hypervisor Logical Processor` و`Hyper-V Hypervisor Virtual Processor` لمعرفة الحمل الحقيقي.
 
-**بدائل سطر الأوامر:** `Get-Counter` في PowerShell يقرأ العدادات محلياً وعن بعد (`-ComputerName`) مع `-SampleInterval` و`-MaxSamples` أو `-Continuous`، و`Export-Counter` يحفظ النتائج بصيغة `.blg` أو `.csv` (في Windows PowerShell 5.1)، و`typeperf` يطبع القيم في نافذة الأوامر، و`relog` يحوّل ملفات `.blg` إلى CSV أو يقتطع منها فترة زمنية. ومن المفيد أيضاً **Resource Monitor** (`resmon.exe`) الذي يربط استهلاك المعالج والقرص والشبكة بالعملية والملف والمنفذ.
+**بدائل الـ CLI:** `Get-Counter` في PowerShell يقرأ العدادات محلياً وعن بعد (`-ComputerName`) مع `-SampleInterval` و`-MaxSamples` أو `-Continuous`، و`Export-Counter` يحفظ النتائج بصيغة `.blg` أو `.csv` (في Windows PowerShell 5.1)، و`typeperf` يطبع القيم في نافذة الأوامر، و`relog` يحوّل ملفات `.blg` إلى CSV أو يقتطع منها فترة زمنية. ومن المفيد أيضاً **Resource Monitor** (`resmon.exe`) الذي يربط استهلاك المعالج والقرص والشبكة بالعملية والملف والـ Port.
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ flowchart LR
 
 #### مثال عملي
 
-خادم ملفات `FS01.corp.example.com` يشتكي مستخدموه من البطء بعد الظهر. نقرأ أربعة عدادات عشر مرات بفاصل 5 ثوانٍ من محطة الإدارة:
+Server ملفات `FS01.corp.example.com` يشتكي مستخدموه من البطء بعد الظهر. نقرأ أربعة عدادات عشر مرات بفاصل 5 ثوانٍ من محطة الإدارة:
 
 ```powershell
 $counters = '\Processor(_Total)\% Processor Time',
@@ -75,7 +75,7 @@ Name                                                             Avg
 
 مخرجات تمثيلية. القراءة: المعالج والذاكرة مريحان، لكن زمن القراءة على `D:` يبلغ 0.034 ثانية أي 34 ms، وهو فوق الحد الإرشادي 20 ms. والشبكة: 41,250,000 بايت/ث × 8 = 330 Mbps، أي 33% من بطاقة 1 Gbps، فهي ليست الاختناق. الاستنتاج المبدئي: اختناق في القرص، والخطوة التالية تسجيل أطول بمجموعة جامعي بيانات وفتح *Resource Monitor* ← *Disk* لمعرفة العملية والملفات الأعلى نشاطاً.
 
-لحفظ لقطة للمقارنة لاحقاً (Windows PowerShell 5.1):
+لحفظ Snapshot للمقارنة لاحقاً (Windows PowerShell 5.1):
 
 ```powershell
 Get-Counter -ComputerName FS01 -Counter $counters -SampleInterval 15 -MaxSamples 240 |
@@ -90,16 +90,16 @@ relog C:\PerfLogs\FS01-baseline.blg -f CSV -o C:\PerfLogs\FS01-baseline.csv
 - الحكم من قمة لحظية: المعالج يصل إلى 100% لثوانٍ في الحالة الطبيعية؛ المهم الاستمرار.
 - قراءة `Avg. Disk sec/Read` كأنها ميلي ثانية، فتبدو القيمة 0.034 «صفراً تقريباً».
 - مقارنة `Bytes Total/sec` بـ `Current Bandwidth` دون التحويل من بايت إلى بت.
-- الاعتماد على `% Processor Time` داخل جهاز افتراضي للحكم على ضغط المضيف.
-- غياب خط الأساس، فلا يُعرف هل القيمة الحالية طبيعية لهذا الخادم أم لا.
+- الاعتماد على `% Processor Time` داخل VM للحكم على ضغط الـ Host.
+- غياب خط الأساس، فلا يُعرف هل القيمة الحالية طبيعية لهذا الـ Server أم لا.
 - ترك العرض الحي مفتوحاً لساعات بفاصل ثانية واحدة بدلاً من مجموعة جامعي بيانات تسجل إلى ملف.
 
 #### استكشاف الأعطال
 
-1. **لا تظهر عدادات الخادم البعيد أو رسالة رفض الوصول:** تحقق من عضوية الحساب في Performance Monitor Users أو Administrators، ومن قواعد جدار الحماية، ومن خدمة Remote Registry على الهدف.
+1. **لا تظهر عدادات الـ Server البعيد أو رسالة رفض الوصول:** تحقق من عضوية الحساب في Performance Monitor Users أو Administrators، ومن قواعد الـ Firewall، ومن خدمة Remote Registry على الهدف.
 2. **عدادات مفقودة أو تظهر أرقاماً بدل الأسماء:** قد تكون مكتبة العدادات تالفة؛ يعيد الأمر `lodctr /R` من نافذة أوامر مرفوعة الصلاحيات بناءها من ملفات النظام، ثم `winmgmt /resyncperf` لمزامنة WMI.
 3. **عداد لتطبيق محدد غير موجود:** عدادات الأدوار والتطبيقات (مثل SQL Server وIIS) تُسجل عند تثبيتها؛ أعد تسجيلها حسب وثائق التطبيق.
-4. **قيم غير منطقية داخل VM:** قارن بعدادات Hyper-V على المضيف.
+4. **قيم غير منطقية داخل VM:** قارن بعدادات Hyper-V على الـ Host.
 5. **`Get-Counter` يفشل عن بعد:** جرّب `Test-NetConnection FS01 -Port 445` و`135` للتحقق من الوصول، ثم الصلاحيات.
 
 #### نقاط مهمة للامتحان
@@ -108,27 +108,27 @@ relog C:\PerfLogs\FS01-baseline.blg -f CSV -o C:\PerfLogs\FS01-baseline.csv
 - طرق العرض: Line (افتراضي) وHistogram bar وReport؛ العينة الافتراضية ثانية واحدة.
 - المجموعتان المحليتان: Performance Monitor Users للقراءة، وPerformance Log Users للتسجيل وإنشاء مجموعات جامعي البيانات.
 - عدادات الاختناق: `% Processor Time` و`Processor Queue Length` و`Available MBytes` و`Pages/sec` و`Avg. Disk sec/Read|Write` و`Output Queue Length`.
-- `Get-Counter` و`Export-Counter` و`typeperf` و`relog` بدائل سطر الأوامر، و`lodctr /R` لإصلاح العدادات.
+- `Get-Counter` و`Export-Counter` و`typeperf` و`relog` بدائل الـ CLI، و`lodctr /R` لإصلاح العدادات.
 - خط الأساس شرط لتفسير أي قيمة.
 
 #### أسئلة مراجعة
 
 1. يظهر `\LogicalDisk(E:)\Avg. Disk sec/Write` بقيمة 0.045 بشكل مستمر. هل هذا طبيعي؟
    <details><summary>الإجابة</summary>لا. القيمة بالثواني، أي 45 ms، وهي أعلى بكثير من الحد الإرشادي الشائع نحو 20 ms. يشير ذلك إلى اختناق في التخزين يحتاج تحقيقاً في العملية المسببة أو في طبقة التخزين.</details>
-2. مساعد في فريق الدعم يحتاج أن يرى عدادات خوادم الإنتاج حياً دون أن يكون مسؤولاً. ما أقل صلاحية تكفي؟
-   <details><summary>الإجابة</summary>عضوية المجموعة المحلية Performance Monitor Users على الخوادم (ويمكن توزيعها بـ Restricted Groups أو تفضيلات GPO)، مع السماح بالاتصال في جدار الحماية.</details>
+2. مساعد في فريق الدعم يحتاج أن يرى عدادات Servers الإنتاج حياً دون أن يكون مسؤولاً. ما أقل صلاحية تكفي؟
+   <details><summary>الإجابة</summary>عضوية المجموعة المحلية Performance Monitor Users على الـ Servers (ويمكن توزيعها بـ Restricted Groups أو تفضيلات GPO)، مع السماح بالاتصال في الـ Firewall.</details>
 3. بطاقة شبكة 10 Gbps والعداد `Bytes Total/sec` يبلغ 250,000,000. ما نسبة الاستخدام؟
    <details><summary>الإجابة</summary>250,000,000 × 8 = 2,000,000,000 bit/s = 2 Gbps، أي 20% من 10 Gbps. الشبكة ليست الاختناق.</details>
-4. مسؤول يرى `% Processor Time` داخل VM عند 40% لكن التطبيق بطيء ومضيف Hyper-V مزدحم. ماذا يقيس؟
-   <details><summary>الإجابة</summary>عدادات `Hyper-V Hypervisor Logical Processor\% Total Run Time` على المضيف، لأن عداد الضيف لا يرى انتظار المعالجات الافتراضية لوقت المعالج الفعلي.</details>
+4. مسؤول يرى `% Processor Time` داخل VM عند 40% لكن التطبيق بطيء وHyper-V Host مزدحم. ماذا يقيس؟
+   <details><summary>الإجابة</summary>عدادات `Hyper-V Hypervisor Logical Processor\% Total Run Time` على الـ Host، لأن عداد الضيف لا يرى انتظار المعالجات الافتراضية لوقت المعالج الفعلي.</details>
 5. فتحت Performance Monitor فوجدت أسماء العدادات أرقاماً. ما الإجراء؟
    <details><summary>الإجابة</summary>إعادة بناء مكتبة العدادات بـ `lodctr /R` من موجه أوامر مرفوع الصلاحيات، ثم `winmgmt /resyncperf`، ثم إعادة فتح الأداة.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 05-04-02: خط أساس PerfMon وتنبيهات مجموعات جامعي البيانات وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
-- [لاب 05-04-03: التحقيق في حادثة اختراق وحادثة أداء من الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-03-incident-timeline-investigation/README.md) — المستوى المتقدم.
-- لا يوجد بعد لاب أساسي (Fundamentals) خاص بالموضوع، ولا بنك أسئلة خاص به في `questions/az-802/`.
+- [Lab 05-04-02: خط أساس PerfMon وتنبيهات مجموعات جامعي البيانات وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
+- [Lab 05-04-03: التحقيق في حادثة اختراق وحادثة أداء من الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-03-incident-timeline-investigation/README.md) — المستوى المتقدم.
+- لا يوجد بعد Lab أساسي (Fundamentals) خاص بالموضوع، ولا بنك أسئلة خاص به في `questions/az-802/`.
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [7.1.b مجموعات جامعي البيانات](#topic-7.1.b)، و[7.2.e استكشاف أعطال الأداء](#topic-7.2.e).
 
@@ -137,7 +137,7 @@ relog C:\PerfLogs\FS01-baseline.blg -f CSV -o C:\PerfLogs\FS01-baseline.csv
 
 #### الشرح
 
-تحت الهدف 7.1، العرض الحي في Performance Monitor (الموضوع 7.1.a) لا يكفي لمشكلة تظهر ليلاً أو لبناء خط أساس أسبوعي. هنا تأتي **مجموعة جامعي البيانات (Data Collector Set, DCS)**: كائن يجمع عدة **جامعي بيانات (Data collectors)** بإعدادات مشتركة (مكان الحفظ، الجدول، شرط التوقف، الحساب المنفذ)، ويعمل في الخلفية عبر خدمة **Performance Logs & Alerts** (المكوّن المسمى PLA) حتى لو لم يكن أحد مسجلاً للدخول.
+تحت الهدف 7.1، العرض الحي في Performance Monitor (الموضوع 7.1.a) لا يكفي لمشكلة تظهر ليلاً أو لبناء خط أساس أسبوعي. هنا تأتي **مجموعة جامعي البيانات (Data Collector Set, DCS)**: كائن يجمع عدة **جامعي بيانات (Data collectors)** بإعدادات مشتركة (مكان الحفظ، الجدول، شرط التوقف، الحساب الذي تعمل به عبر Run As)، ويعمل في الخلفية عبر خدمة **Performance Logs & Alerts** (المكوّن المسمى PLA) حتى لو لم يكن أحد مسجلاً للدخول.
 
 **أنواع جامعي البيانات:**
 
@@ -145,33 +145,33 @@ relog C:\PerfLogs\FS01-baseline.blg -f CSV -o C:\PerfLogs\FS01-baseline.csv
 |---|---|---|
 | **Performance counter** | قيم عدادات الأداء على فاصل زمني | `.blg` ثنائي افتراضياً، أو CSV/TSV، أو SQL عبر DSN |
 | **Event trace data** | أحداث تتبع ETW من موفرين (Providers) مثل موفر النواة | `.etl` |
-| **System configuration information** | قيم مفاتيح سجل النظام (Registry) في لحظة التشغيل | ضمن مجلد الناتج |
+| **System configuration information** | قيم مفاتيح الـ Registry (ومعلومات إعداد أخرى) في لحظة التشغيل | ضمن مجلد الناتج |
 | **Performance counter alert** | يراقب عداداً ويقارنه بحد (أعلى أو أقل من) | لا ملف؛ ينفذ إجراءات |
 
 نوع التنبيه لا يجتمع مع الأنواع الأخرى في المجموعة نفسها، فالمجموعة إما «سجل بيانات» أو «تنبيه».
 
-**المجموعات الجاهزة:** تحت *Data Collector Sets* ← *System* توجد **System Diagnostics** و**System Performance**، وعلى وحدة التحكم بالمجال **Active Directory Diagnostics**. تشغيلها ينتج تقريراً جاهزاً تحت *Reports* ← *System*. لا تُعدل مباشرة، لكن يمكن إنشاء مجموعة مستخدم منها كقالب. وتحت *Event Trace Sessions* و*Startup Event Trace Sessions* جلسات التتبع التي يشغلها النظام والتطبيقات.
+**المجموعات الجاهزة:** تحت *Data Collector Sets* ← *System* توجد **System Diagnostics** و**System Performance**، وعلى الـ Domain Controller **Active Directory Diagnostics**. تشغيلها ينتج تقريراً جاهزاً تحت *Reports* ← *System*. لا تُعدل مباشرة، لكن يمكن إنشاء مجموعة مستخدم منها كـ Template. وتحت *Event Trace Sessions* و*Startup Event Trace Sessions* تظهر Trace Sessions التي يشغلها النظام والتطبيقات.
 
 **إنشاء مجموعة مستخدم (User Defined):** النقر الأيمن على *User Defined* ← *New* ← *Data Collector Set*، ثم اختيار:
 
-- **Create from a template:** قوالب Basic وSystem Diagnostics وSystem Performance، أو ملف XML مُصدَّر من خادم آخر.
+- **Create from a template:** الـ Templates الجاهزة Basic وSystem Diagnostics وSystem Performance، أو ملف XML مُصدَّر من Server آخر.
 - **Create manually (Advanced):** تختار *Create data logs* (عدادات وتتبع وإعدادات) أو *Performance Counter Alert*.
 
 بعد الإنشاء، خصائص المجموعة (Properties) فيها التبويبات المهمة:
 
-- **General:** الاسم والوصف والكلمات المفتاحية و**Run As** (الحساب المنفذ؛ الافتراضي `<Default>` أي حساب النظام). استخدم حساباً له صلاحية القراءة عند جمع عدادات خوادم بعيدة.
-- **Directory:** المجلد الجذر، والافتراضي `%systemdrive%\PerfLogs\Admin\<اسم المجموعة>`، وصيغة اسم المجلد الفرعي لكل تشغيل (مثلاً بالتاريخ ورقم تسلسلي).
+- **General:** الاسم والوصف والكلمات المفتاحية و**Run As** (الحساب الذي تعمل به المجموعة؛ الافتراضي `<Default>` أي حساب النظام). استخدم حساباً له صلاحية القراءة عند جمع عدادات Servers بعيدة.
+- **Directory:** المجلد الـ Root، والافتراضي `%systemdrive%\PerfLogs\Admin\<اسم المجموعة>`، وصيغة اسم المجلد الفرعي لكل تشغيل (مثلاً بالتاريخ ورقم تسلسلي).
 - **Schedule:** تاريخ البداية والنهاية والأيام والساعة.
 - **Stop Condition:** المدة الكلية (Overall duration)، والحدود (Limits) بالحجم الأقصى أو المدة، مع خيار **Restart the data collector set at limits** لبدء ملف جديد عند الوصول للحد، وهذا ما يمنع ملفاً واحداً عملاقاً.
 - **Task:** مهمة من Task Scheduler تُشغَّل عند توقف المجموعة (مثل نسخ الملفات إلى مشاركة مركزية).
 
 وفي خصائص جامع العدادات نفسه: العدادات، وفاصل أخذ العينات (Sample interval، الافتراضي 15 ثانية في جامعي البيانات)، وصيغة السجل (Log format: Binary أو Comma Separated أو Tab Separated أو SQL)، ونوع الملف الثنائي الدائري (Binary circular) الذي يكتب فوق أقدم البيانات عند الوصول إلى حجم محدد.
 
-**إدارة البيانات (Data Manager):** النقر الأيمن على المجموعة ← *Data Manager* يحدد الحد الأدنى للمساحة الحرة والحد الأقصى لعدد المجلدات وحجم الجذر، وسياسة الحذف (الأقدم أو الأكبر)، وتوليد التقرير (Report). بهذا لا تملأ مجموعة تعمل لأشهر القرص.
+**إدارة البيانات (Data Manager):** النقر الأيمن على المجموعة ← *Data Manager* يحدد الحد الأدنى للمساحة الحرة والحد الأقصى لعدد المجلدات وحجم الـ Root، وPolicy الحذف (الأقدم أو الأكبر)، وتوليد التقرير (Report). بهذا لا تملأ مجموعة تعمل لأشهر القرص.
 
 **تنبيهات العدادات (Performance counter alerts):** تحدد العداد والحد (*Alert when: Above/Below*) وفاصل الفحص. في *Properties* ← *Alert Action* تختار **Log an entry in the application event log** (يُكتب الحدث فعلياً في القناة `Microsoft-Windows-Diagnosis-PLA/Operational`)، و**Start a data collector set** لتشغيل مجموعة تسجيل تفصيلية فور تجاوز الحد. وفي *Alert Task* تحدد مهمة من Task Scheduler تُشغَّل مع تمرير قيم التنبيه كوسائط. هذا هو أسلوب «التسجيل عند الحاجة»: تنبيه خفيف يعمل دائماً، يطلق تسجيلاً ثقيلاً فقط عندما تقع المشكلة.
 
-**سطر الأوامر `logman`:** يُنشئ المجموعات ويديرها محلياً وعن بعد (`-s <server>`)، ويصدّرها ويستوردها بصيغة XML (`logman export` و`logman import`) لتوحيد الإعداد على عشرات الخوادم.
+**الـ CLI `logman`:** يُنشئ المجموعات ويديرها محلياً وعن بعد (`-s <server>`)، ويصدّرها ويستوردها بصيغة XML (`logman export` و`logman import`) لتوحيد الإعداد على عشرات الـ Servers.
 
 ```mermaid
 flowchart TB
@@ -207,9 +207,9 @@ The command completed successfully.
 
 مخرجات تمثيلية. حساب سريع للحجم: سبعة عدادات (بعضها متعدد المثيلات) كل 15 ثانية تعطي 4 عينات في الدقيقة × 1440 دقيقة = 5760 عينة يومياً؛ والملف الدائري 512 MB يحتفظ بأيام كثيرة قبل الكتابة فوق الأقدم، فيبقى خط الأساس متاحاً دون ملء القرص.
 
-إنشاء تنبيه عبر الواجهة: *User Defined* ← *New* ← *Data Collector Set* ← الاسم `FS01-CPU-Alert` ← *Create manually* ← *Performance Counter Alert* ← إضافة `\Processor(_Total)\% Processor Time` و*Above* `90` ← إنهاء. ثم *Properties* على جامع التنبيه ← *Alert Action*: تفعيل *Log an entry in the application event log* واختيار *Start a data collector set: FS01-Detail* ← تشغيل المجموعة.
+إنشاء تنبيه عبر الـ GUI: *User Defined* ← *New* ← *Data Collector Set* ← الاسم `FS01-CPU-Alert` ← *Create manually* ← *Performance Counter Alert* ← إضافة `\Processor(_Total)\% Processor Time` و*Above* `90` ← إنهاء. ثم *Properties* على جامع التنبيه ← *Alert Action*: تفعيل *Log an entry in the application event log* واختيار *Start a data collector set: FS01-Detail* ← تشغيل المجموعة.
 
-نقل الإعداد إلى خوادم أخرى:
+نقل الإعداد إلى Servers أخرى:
 
 ```powershell
 logman export FS01-Baseline -s FS01 -xml C:\Temp\baseline.xml
@@ -225,21 +225,21 @@ foreach ($s in 'FS02','FS03') {
 - اختيار فاصل ثانية واحدة لتسجيل يمتد أياماً، فينتج ملف ضخم صعب التحليل.
 - توقع أن التنبيه يرسل بريداً بنفسه: هو يكتب حدثاً أو يشغل مجموعة أو مهمة؛ الإرسال يحتاج مهمة أو أداة مراقبة.
 - تعديل المجموعات الجاهزة تحت *System* بدلاً من نسخها إلى *User Defined*.
-- وضع عدادات خادم بعيد مع `Run As` افتراضي لا يملك صلاحية على الخادم البعيد.
+- وضع عدادات Server بعيد مع `Run As` افتراضي لا يملك صلاحية على الـ Server البعيد.
 - نسيان أن المستخدم يحتاج عضوية Performance Log Users (أو مسؤول) لإنشاء المجموعات وجدولتها.
 
 #### استكشاف الأعطال
 
 1. **المجموعة لا تبدأ أو تتوقف فوراً:** راجع القناة `Microsoft-Windows-Diagnosis-PLA/Operational` في Event Viewer، وتحقق من وجود مساحة ومن صلاحية الكتابة على المجلد.
-2. **الملف فارغ أو بلا عدادات:** عداد غير موجود على الخادم (مثل مثيل قرص محذوف) أو مكتبة العدادات تالفة؛ جرّب `typeperf -q` لعرض العدادات المتاحة.
+2. **الملف فارغ أو بلا عدادات:** عداد غير موجود على الـ Server (مثل مثيل قرص محذوف) أو مكتبة العدادات تالفة؛ جرّب `typeperf -q` لعرض العدادات المتاحة.
 3. **التنبيه لا يطلق شيئاً:** تأكد أن مجموعة التنبيه نفسها في حالة *Running*، وأن الحد واتجاهه صحيحان، وأن المجموعة الهدف موجودة.
 4. **فشل المجدولة:** المجموعات المجدولة تعتمد على Task Scheduler تحت `\Microsoft\Windows\PLA`؛ راجع سجل المهمة وحسابها.
-5. **فشل `logman -s` عن بعد:** صلاحيات الحساب واتصال RPC وجدار الحماية (قاعدة *Performance Logs and Alerts*).
+5. **فشل `logman -s` عن بعد:** صلاحيات الحساب واتصال RPC والـ Firewall (قاعدة *Performance Logs and Alerts*).
 
 #### نقاط مهمة للامتحان
 
 - أنواع جامعي البيانات الأربعة: Performance counter وEvent trace data وSystem configuration information وPerformance counter alert.
-- المسار الافتراضي `%systemdrive%\PerfLogs\Admin\<الاسم>`، والصيغة الافتراضية للعدادات ثنائية `.blg`.
+- المجلد الافتراضي `%systemdrive%\PerfLogs\Admin\<الاسم>`، والصيغة الافتراضية للعدادات ثنائية `.blg`.
 - إجراءات التنبيه: تسجيل حدث، وتشغيل مجموعة جامعي بيانات، وتشغيل مهمة مجدولة.
 - Stop Condition وData Manager يمنعان امتلاء القرص؛ `bincirc` ملف دائري.
 - `logman create counter|trace|alert` و`start` و`stop` و`query` و`export`/`import`.
@@ -250,18 +250,18 @@ foreach ($s in 'FS02','FS03') {
 1. تريد تسجيلاً تفصيلياً كل 5 ثوانٍ فقط عندما يتجاوز المعالج 90%، دون تشغيل التسجيل الثقيل دائماً. كيف؟
    <details><summary>الإجابة</summary>مجموعة تنبيه (Performance Counter Alert) على `% Processor Time` بحد 90، وفي *Alert Action* اختيار *Start a data collector set* يشير إلى مجموعة تسجيل تفصيلية بفاصل 5 ثوانٍ وشرط توقف بمدة محددة.</details>
 2. مجموعة خط أساس تعمل منذ شهرين وامتلأ القرص `C:`. ما الإعدادان اللذان كانا سيمنعان ذلك؟
-   <details><summary>الإجابة</summary>حد في *Stop Condition* مع إعادة التشغيل عند الحد أو ملف دائري `bincirc` بحجم أقصى، وإعدادات *Data Manager* للحد الأدنى للمساحة الحرة وسياسة حذف الأقدم. ويمكن أيضاً نقل المجلد الجذر إلى قرص بيانات.</details>
-3. أنشأت مجموعة على خادم مرجعي وتريدها على 30 خادماً مماثلاً. ما الطريقة الأسرع؟
-   <details><summary>الإجابة</summary>تصديرها بـ `logman export -xml` ثم استيرادها بـ `logman import -s <server> -xml` في حلقة، أو استخدام ملف XML كقالب في المعالج.</details>
+   <details><summary>الإجابة</summary>حد في *Stop Condition* مع إعادة التشغيل عند الحد أو ملف دائري `bincirc` بحجم أقصى، وإعدادات *Data Manager* للحد الأدنى للمساحة الحرة وPolicy حذف الأقدم. ويمكن أيضاً نقل المجلد الـ Root إلى قرص بيانات.</details>
+3. أنشأت مجموعة على Server مرجعي وتريدها على 30 Server مماثلاً. ما الطريقة الأسرع؟
+   <details><summary>الإجابة</summary>تصديرها بـ `logman export -xml` ثم استيرادها بـ `logman import -s <server> -xml` في Loop، أو استخدام ملف XML كـ Template في المعالج.</details>
 4. أين تبحث عن سبب فشل مجموعة جامعي بيانات في البدء؟
    <details><summary>الإجابة</summary>في قناة `Microsoft-Windows-Diagnosis-PLA/Operational`، ثم في صلاحيات المجلد ومساحته وصحة العدادات وحساب Run As.</details>
-5. على وحدة تحكم بالمجال تريد تقريراً جاهزاً عن أداء LDAP وKerberos دون تحديد العدادات بنفسك. ماذا تشغّل؟
+5. على Domain Controller تريد تقريراً جاهزاً عن أداء LDAP وKerberos دون تحديد العدادات بنفسك. ماذا تشغّل؟
    <details><summary>الإجابة</summary>المجموعة الجاهزة **Active Directory Diagnostics** تحت *Data Collector Sets* ← *System*، ثم قراءة تقريرها تحت *Reports* ← *System*.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 05-04-02: خط أساس PerfMon وتنبيهات مجموعات جامعي البيانات وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
-- لا يوجد بعد لاب أساسي أو متقدم آخر خاص بالموضوع، ولا بنك أسئلة خاص به.
+- [Lab 05-04-02: خط أساس PerfMon وتنبيهات مجموعات جامعي البيانات وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
+- لا يوجد بعد Lab أساسي أو متقدم آخر خاص بالموضوع، ولا بنك أسئلة خاص به.
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [7.1.a Performance Monitor](#topic-7.1.a)، و[7.1.g إنشاء التنبيهات](#topic-7.1.g)، و[7.2.e أعطال الأداء](#topic-7.2.e).
 
@@ -270,33 +270,33 @@ foreach ($s in 'FS02','FS03') {
 
 #### الشرح
 
-تحت الهدف 7.1، **مركز إدارة Windows (Windows Admin Center, WAC)** يجمع أدوات المراقبة المتفرقة في واجهة ويب واحدة، ويضيف إليها جسراً إلى Azure Monitor للتنبيهات المركزية. نشر WAC نفسه موضوعه 2.1.a؛ هنا نركز على ما يقدمه للمراقبة والتنبيه.
+تحت الهدف 7.1، **مركز إدارة Windows (Windows Admin Center, WAC)** يجمع أدوات المراقبة المتفرقة في Web UI واحدة، ويضيف إليها Bridge إلى Azure Monitor للتنبيهات المركزية. نشر WAC نفسه موضوعه 2.1.a؛ هنا نركز على ما يقدمه للمراقبة والتنبيه.
 
-**أدوات المراقبة داخل اتصال الخادم (Server connection):**
+**أدوات المراقبة داخل اتصال الـ Server (Server connection):**
 
 - **Overview:** رسوم حية للمعالج والذاكرة والشبكة مع معلومات النظام (وقت التشغيل، الإصدار، النطاق). مفيدة لنظرة سريعة، لكنها لا تحفظ تاريخاً.
-- **Performance Monitor:** نسخة حديثة من مراقب الأداء داخل WAC. تبدأ بـ *Blank workspace*، وتضيف عدادات من الخادم المتصل أو من عدة عقد في عنقود (*Sources*)، وتختار نوع الرسم: **Line** و**Report** و**Min-max** و**Heatmap**. الخريطة الحرارية تُظهر بسرعة أي مثيل (قرص أو نواة) يسخن. ومساحات العمل (Workspaces) تُحفظ لكل خادم ويمكن تنزيلها ملف JSON ومشاركتها مع زملاء ليرفعوها على خوادم أخرى.
+- **Performance Monitor:** نسخة حديثة من مراقب الأداء داخل WAC. تبدأ بـ *Blank workspace*، وتضيف عدادات من الـ Server المتصل أو من عدة عقد في Cluster (*Sources*)، وتختار نوع الرسم: **Line** و**Report** و**Min-max** و**Heatmap**. الخريطة الحرارية تُظهر بسرعة أي مثيل (قرص أو نواة) يسخن. ومساحات العمل (Workspaces) تُحفظ ويمكن تنزيلها ملف JSON ومشاركتها مع زملاء ليرفعوها في WAC ويستخدموها مع Servers أخرى.
 - **Events:** عارض سجلات الأحداث مع التصفية والتصدير (الموضوع 7.1.e).
 - **Processes** و**Services:** العمليات واستهلاكها وإنهاؤها، وحالة الخدمات وتشغيلها.
 - **Storage** و**Networks:** حالة الأقراص والأحجام والمحولات.
 - **System Insights:** امتداد يعرض تنبؤات القدرات ويضبط جداولها وإجراءاتها (الموضوع 7.1.d).
-- في اتصال العنقود (Cluster) وStorage Spaces Direct تظهر لوحة **Health** و**الأعطال (Faults)** التي تولدها خدمة الصحة (Health Service).
+- في اتصال الـ Cluster وStorage Spaces Direct تظهر لوحة **Health** و**الأعطال (Faults)** التي تولدها خدمة الصحة (Health Service).
 
-**التنبيهات: لماذا Azure Monitor؟** WAC بوابة إدارة وليس نظام مراقبة دائم: لا يعمل في الخلفية ليرسل إشعاراً عند الثالثة فجراً. لذلك صُمم ليُلحق الخادم بـ **Azure Monitor** الذي يحفظ البيانات في **مساحة عمل Log Analytics (Log Analytics workspace)** ويقيّم قواعد التنبيه ويرسل الإشعارات عبر **مجموعات الإجراءات (Action groups)**.
+**التنبيهات: لماذا Azure Monitor؟** WAC أداة إدارة وليس نظام مراقبة دائماً: لا يعمل في الخلفية ليرسل إشعاراً عند الثالثة فجراً. لذلك صُمم ليُلحق الـ Server بـ **Azure Monitor** الذي يحفظ البيانات في **مساحة عمل Log Analytics (Log Analytics workspace)** ويقيّم قواعد التنبيه ويرسل الإشعارات عبر **مجموعات الإجراءات (Action groups)**.
 
-**المسار في WAC:** من صفحة الخادم ← *Tools* ← **Azure Monitor** (يتطلب أولاً تسجيل WAC في Azure: *Register with Azure*). يتولى المعالج إنشاء مساحة عمل أو اختيار موجودة، وتثبيت الوكيل على الخادم، وتفعيل جمع عدادات الأداء الخاصة بـ **VM Insights**. بعدها يظهر في الصفحة نفسها رابط لإنشاء التنبيهات في بوابة Azure (*Configure monitoring and alerts from the Azure portal*)، حيث تبني **تنبيه بحث في السجلات (Log search alert)** من استعلام جاهز أو من استعلام KQL تكتبه أنت (الموضوع 7.1.g). أي أن **التنبيه يُعرَّف ويُقيَّم في Azure** بينما WAC هو نقطة البداية.
+**المسار في WAC:** من صفحة الـ Server ← *Tools* ← **Azure Monitor** (يتطلب أولاً تسجيل WAC في Azure: *Register with Azure*). يتولى المعالج إنشاء مساحة عمل أو اختيار موجودة، وتثبيت الـ Agent على الـ Server، وتفعيل جمع عدادات الأداء الخاصة بـ **VM Insights**. بعدها يظهر في الصفحة نفسها Link ينقلك لإنشاء التنبيهات في بوابة Azure (*Configure monitoring and alerts from the Azure portal*)، حيث تبني **تنبيه بحث في السجلات (Log search alert)** من استعلام جاهز أو من استعلام KQL تكتبه أنت (الموضوع 7.1.g). أي أن **التنبيه يُعرَّف ويُقيَّم في Azure** بينما WAC هو نقطة البداية.
 
-**تغير الوكيل:** وثائق WAC القديمة تذكر **Microsoft Monitoring Agent (MMA)**، وهو الوكيل الذي أوقفت Microsoft دعمه في 31 أغسطس 2024. المسار الحالي المدعوم لخادم في المقر هو: ربطه بـ **Azure Arc** (الموضوع 2.2.a) ثم تثبيت **Azure Monitor Agent (AMA)** وربطه بـ **قاعدة جمع بيانات (DCR)** (الموضوع 7.1.f). ومعالج WAC يختلف حسب الإصدار؛ فإذا عرض عليك تثبيت MMA في بيئة حديثة فالأصح الانتقال إلى Arc وAMA. وفي الوقت نفسه يمكن فتح **Windows Admin Center في بوابة Azure** لخادم ممكّن بـ Arc أو لجهاز Azure، فتدير الخادم وتراقبه من البوابة دون بوابة WAC محلية.
+**تغير الـ Agent:** وثائق WAC القديمة تذكر **Microsoft Monitoring Agent (MMA)**، وهو الـ Agent الذي أوقفت Microsoft دعمه في 31 أغسطس 2024. المسار الحالي المدعوم لـ Server في المقر هو: ربطه بـ **Azure Arc** (الموضوع 2.2.a) ثم تثبيت **Azure Monitor Agent (AMA)** وربطه بـ **قاعدة جمع بيانات (DCR)** (الموضوع 7.1.f). ومعالج WAC يختلف حسب الإصدار؛ فإذا عرض عليك تثبيت MMA في بيئة حديثة فالأصح الانتقال إلى Arc وAMA. وفي الوقت نفسه يمكن فتح **Windows Admin Center في بوابة Azure** لـ Server ممكّن بـ Arc أو لجهاز Azure، فتدير الـ Server وتراقبه من بوابة Azure دون WAC Gateway محلي.
 
-**تنبيهات محلية دون Azure:** إن لم يتوفر اشتراك Azure، فالبدائل المدمجة هي تنبيهات مجموعات جامعي البيانات (7.1.b)، وإرفاق مهمة بحدث في Event Viewer (*Attach Task To This Event*)، وإجراءات System Insights التصحيحية (7.1.d). هذه تعمل لكل خادم على حدة ولا تعطي لوحة مركزية.
+**تنبيهات محلية دون Azure:** إن لم يتوفر Azure Subscription، فالبدائل المدمجة هي تنبيهات مجموعات جامعي البيانات (7.1.b)، وإرفاق مهمة بحدث في Event Viewer (*Attach Task To This Event*)، وإجراءات System Insights التصحيحية (7.1.d). هذه تعمل لكل Server على حدة ولا تعطي لوحة مركزية.
 
 | الحاجة | الأداة في WAC | أين يُحفظ أو يُقيَّم |
 |---|---|---|
 | نظرة حية سريعة | Overview | لا تاريخ |
-| تحليل عدادات مخصص | Performance Monitor (Line/Report/Min-max/Heatmap) | مساحة عمل محفوظة لكل خادم، تُصدَّر JSON |
-| تنبؤ بالسعة | System Insights | محلياً على الخادم |
+| تحليل عدادات مخصص | Performance Monitor (Line/Report/Min-max/Heatmap) | مساحة عمل محفوظة، تُصدَّر JSON |
+| تنبؤ بالسعة | System Insights | محلياً على الـ Server |
 | تنبيه مركزي بالبريد أو SMS | Azure Monitor (ثم بوابة Azure) | Log Analytics وقواعد تنبيه Azure |
-| صحة S2D | Cluster ← Health/Faults | خدمة الصحة في العنقود |
+| صحة S2D | Cluster ← Health/Faults | خدمة الصحة في الـ Cluster |
 
 ```mermaid
 sequenceDiagram
@@ -317,7 +317,7 @@ sequenceDiagram
 
 **1. مساحة عمل أداء في WAC:** اتصل بـ `FS01.corp.example.com` ← *Performance Monitor* ← *Blank workspace* ← *Add counter*: Object = `LogicalDisk`، Instance = `D:`، Counter = `Avg. Disk sec/Read`، Graph type = `Line`. أضف عداداً ثانياً `Processor Information` / `_Total` / `% Processor Time`. ثم *Save* باسم `FS01-Disk`، ثم *Download* لملف JSON يرفعه زميل على `FS02` بـ *Upload*.
 
-**2. إلحاق الخادم بالمراقبة السحابية:** *Tools* ← *Azure Monitor* ← *Set up*، واختيار الاشتراك ومنطقة مساحة العمل `law-corp-monitor` في مجموعة الموارد `rg-monitor`. بعد اكتمال الإعداد تحقق من وصول البيانات من بوابة Azure ← مساحة العمل ← *Logs*:
+**2. إلحاق الـ Server بالمراقبة السحابية:** *Tools* ← *Azure Monitor* ← *Set up*، واختيار الـ Subscription ومنطقة مساحة العمل `law-corp-monitor` في الـ Resource Group `rg-monitor`. بعد اكتمال الإعداد تحقق من وصول البيانات من بوابة Azure ← مساحة العمل ← *Logs*:
 
 ```kusto
 Heartbeat
@@ -330,9 +330,9 @@ Computer                 Category               LastSeen
 FS01.corp.example.com    Azure Monitor Agent    2026-12-22T09:41:07Z
 ```
 
-مخرجات تمثيلية. حقل `Category` يبين أن الوكيل AMA هو الذي يرسل نبضات القلب.
+مخرجات تمثيلية. حقل `Category` يبين أن الـ Agent AMA هو الذي يرسل نبضات القلب.
 
-**3. تنبيه انقطاع الخادم:** من رابط WAC إلى البوابة ← *Alerts* ← *Create* ← *Alert rule*، النطاق مساحة العمل، والإشارة *Custom log search* بالاستعلام:
+**3. تنبيه انقطاع الـ Server:** من الـ Link في WAC إلى بوابة Azure ← *Alerts* ← *Create* ← *Alert rule*، النطاق مساحة العمل، والإشارة *Custom log search* بالاستعلام:
 
 ```kusto
 Heartbeat
@@ -340,57 +340,56 @@ Heartbeat
 | where LastHeartbeat < ago(10m)
 ```
 
-القياس *Table rows*، والشرط *Greater than 0*، والتقييم كل 5 دقائق، ثم ربط مجموعة إجراءات `ag-ops-email` بإرسال بريد إلى `ops@corp.example.com`، والخطورة `Sev1`.
+القياس *Table rows*، والشرط *Greater than 0*، والتقييم كل 5 دقائق مع فترة بحث (Lookback) أطول بكثير من 10 دقائق (مثل ساعة أو أكثر) حتى يبقى الـ Server الصامت ظاهراً في نتيجة الاستعلام، ثم ربط مجموعة إجراءات `ag-ops-email` بإرسال بريد إلى `ops@corp.example.com`، والخطورة `Sev1`.
 
 #### الأخطاء الشائعة
 
 - الظن أن WAC يرسل التنبيهات بنفسه وهو مغلق؛ التنبيه المستمر يحتاج Azure Monitor أو أداة مراقبة أخرى.
 - اتباع خطوات قديمة تثبت MMA بعد إيقاف دعمه بدلاً من Arc وAMA وDCR.
-- عدم تسجيل بوابة WAC في Azure (*Register with Azure*) قبل محاولة استخدام أدوات Azure.
-- إنشاء مساحة عمل جديدة لكل خادم بدلاً من مساحة مشتركة، فتتشتت الاستعلامات والتنبيهات.
-- توقع ظهور تبويب الصحة (Health) في VM Insights لخوادم المقر؛ لخوادم المقر تعمل طرق عرض الأداء أساساً.
-- نسيان أن مساحات عمل Performance Monitor تُحفظ لكل خادم، فلا تظهر تلقائياً على خادم آخر دون تصدير ورفع.
+- عدم تسجيل WAC Gateway في Azure (*Register with Azure*) قبل محاولة استخدام أدوات Azure.
+- إنشاء مساحة عمل جديدة لكل Server بدلاً من مساحة مشتركة، فتتشتت الاستعلامات والتنبيهات.
+- توقع أن يجد الزميل مساحة عمل Performance Monitor التي حفظتها دون أن تنزّلها له ملف JSON ليرفعها.
 
 #### استكشاف الأعطال
 
-1. **أداة Azure Monitor في WAC تفشل في الإعداد:** تحقق من تسجيل البوابة في Azure ومن صلاحيات حسابك (إنشاء موارد في مجموعة الموارد) ومن خروج البوابة والخادم إلى الإنترنت أو عبر وكيل (Proxy).
-2. **لا بيانات في مساحة العمل:** استعلم جدول `Heartbeat`؛ إن غاب الخادم فراجع حالة الوكيل والامتداد على مورد Arc (الموضوع 7.2.f) وارتباطه بقاعدة جمع البيانات (7.1.f).
-3. **عدادات Performance Monitor في WAC لا تظهر:** نفس أسباب 7.1.a (مكتبة العدادات، الصلاحيات)، بالإضافة إلى اتصال WinRM بين البوابة والخادم.
+1. **أداة Azure Monitor في WAC تفشل في الإعداد:** تحقق من تسجيل الـ Gateway في Azure ومن صلاحيات حسابك (إنشاء موارد في الـ Resource Group) ومن خروج الـ Gateway والـ Server إلى الإنترنت مباشرة أو عبر Proxy.
+2. **لا بيانات في مساحة العمل:** استعلم جدول `Heartbeat`؛ إن غاب الـ Server فراجع حالة الـ Agent والامتداد على مورد Arc (الموضوع 7.2.f) وارتباطه بقاعدة جمع البيانات (7.1.f).
+3. **عدادات Performance Monitor في WAC لا تظهر:** نفس أسباب 7.1.a (مكتبة العدادات، الصلاحيات)، بالإضافة إلى اتصال WinRM بين الـ Gateway والـ Server.
 4. **التنبيه لا يصل:** راجع سجل التنبيهات (*Alerts* ← حالة Fired)، ثم مجموعة الإجراءات (البريد مؤكد؟)، ثم قواعد معالجة التنبيهات التي قد تكتم الإشعار.
 
 #### نقاط مهمة للامتحان
 
 - WAC: أدوات Overview وPerformance Monitor (Line/Report/Min-max/Heatmap، مساحات عمل JSON) وEvents وSystem Insights.
-- التنبيهات من WAC تُبنى في Azure Monitor: *Tools* ← *Azure Monitor* يلحق الخادم بمساحة عمل Log Analytics، ثم تُنشأ قاعدة التنبيه في البوابة.
+- التنبيهات من WAC تُبنى في Azure Monitor: *Tools* ← *Azure Monitor* يلحق الـ Server بمساحة عمل Log Analytics، ثم تُنشأ قاعدة التنبيه في بوابة Azure.
 - MMA متوقف منذ 31 أغسطس 2024؛ الحالي Azure Arc + Azure Monitor Agent + DCR.
-- VM Insights يعمل مع خوادم المقر أيضاً (عرض الأداء)، رغم اسمه.
+- VM Insights يعمل مع Servers المقر أيضاً (عرض الأداء)، رغم اسمه.
 - البدائل المحلية: تنبيهات DCS، والمهام المرفقة بالأحداث، وإجراءات System Insights.
 
 #### أسئلة مراجعة
 
-1. مديرك يريد بريداً عند توقف أي خادم ملفات في المقر عن الاستجابة أكثر من 10 دقائق، وتستخدم WAC. ما المكونات اللازمة؟
-   <details><summary>الإجابة</summary>إلحاق الخوادم بـ Azure (Arc + AMA أو عبر أداة Azure Monitor في WAC) لإرسال نبضات القلب إلى مساحة عمل Log Analytics، ثم قاعدة تنبيه بحث في السجلات على جدول `Heartbeat` ومجموعة إجراءات ترسل البريد.</details>
+1. مديرك يريد بريداً عند توقف أي Server ملفات في المقر عن الاستجابة أكثر من 10 دقائق، وتستخدم WAC. ما المكونات اللازمة؟
+   <details><summary>الإجابة</summary>إلحاق الـ Servers بـ Azure (Arc + AMA أو عبر أداة Azure Monitor في WAC) لإرسال نبضات القلب إلى مساحة عمل Log Analytics، ثم قاعدة تنبيه بحث في السجلات على جدول `Heartbeat` ومجموعة إجراءات ترسل البريد.</details>
 2. زميل بنى في WAC مساحة عمل عدادات مفيدة على FS01 ويريدها على FS02. كيف؟
-   <details><summary>الإجابة</summary>تنزيل مساحة العمل ملف JSON من FS01 ثم رفعها في Performance Monitor على FS02؛ المساحات تُحفظ لكل خادم.</details>
+   <details><summary>الإجابة</summary>تنزيل مساحة العمل ملف JSON (*Download*) ثم رفعها (*Upload*) في أداة Performance Monitor في WAC وهو متصل بـ FS02، مع التأكد أن العدادات والمثيلات نفسها موجودة على FS02.</details>
 3. أي نوع رسم في Performance Monitor داخل WAC يكشف أسرع قرصاً واحداً ساخناً بين عشرين قرصاً؟
    <details><summary>الإجابة</summary>الخريطة الحرارية (Heatmap)، لأنها تلوّن كل مثيل حسب قيمته فيبرز الشاذ فوراً.</details>
 4. معالج قديم في WAC يعرض تثبيت Microsoft Monitoring Agent. ماذا تفعل في بيئة 2026؟
-   <details><summary>الإجابة</summary>لا تعتمد على MMA لأنه متوقف الدعم؛ اربط الخادم بـ Azure Arc وثبّت Azure Monitor Agent واربطه بقاعدة جمع بيانات، ثم ابنِ التنبيهات على البيانات الواردة.</details>
-5. شركة بلا اشتراك Azure تريد تنبيهاً محلياً عند امتلاء قرص خادم واحد. ما الخيارات المدمجة؟
+   <details><summary>الإجابة</summary>لا تعتمد على MMA لأنه متوقف الدعم؛ اربط الـ Server بـ Azure Arc وثبّت Azure Monitor Agent واربطه بقاعدة جمع بيانات، ثم ابنِ التنبيهات على البيانات الواردة.</details>
+5. شركة بلا Azure Subscription تريد تنبيهاً محلياً عند امتلاء قرص Server واحد. ما الخيارات المدمجة؟
    <details><summary>الإجابة</summary>تنبيه مجموعة جامعي بيانات على `% Free Space` مع مهمة مجدولة، أو مهمة مرفقة بحدث امتلاء القرص في Event Viewer، أو إجراء تصحيحي في System Insights لقدرة استهلاك الحجم.</details>
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد بعد في المستودع لاب مرتبط مباشرة بهذا الموضوع، ولا بنك أسئلة خاص به؛ أقرب لاب هو [لاب 05-04-02: خط أساس PerfMon وتنبيهات DCS وSystem Insights](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
+- لا يوجد بعد في المستودع Lab مرتبط مباشرة بهذا الموضوع، ولا بنك أسئلة خاص به؛ أقرب Lab هو [Lab 05-04-02: خط أساس PerfMon وتنبيهات DCS وSystem Insights](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
 - [الوحدة 01-02: الإدارة بـ PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md)، و[الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
-- أقسام مرتبطة: [2.1.a نشر Windows Admin Center](02-hybrid-workloads.md#topic-2.1.a)، و[2.2.a خوادم Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.g التنبيهات](#topic-7.1.g).
+- أقسام مرتبطة: [2.1.a نشر Windows Admin Center](02-hybrid-workloads.md#topic-2.1.a)، و[2.2.a Servers Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.g التنبيهات](#topic-7.1.g).
 
 <a id="topic-7.1.d"></a>
 ### 7.1.d — التحليل بميزة System Insights في Windows Server (Analyze by using the System Insights feature of Windows Server)
 
 #### الشرح
 
-تحت الهدف 7.1، **System Insights** ميزة في Windows Server (منذ 2019، ومتاحة في 2022 و2025) تضيف **تحليلاً تنبؤياً (Predictive analytics)** محلياً على الخادم. بدلاً من أن تنتظر امتلاء القرص ثم تتلقى تنبيهاً، تتعلم الميزة من البيانات التاريخية للخادم نفسه وتتوقع متى سيتجاوز الاستهلاك السعة المتاحة. كل شيء يجري على الخادم نفسه، فلا يحتاج اتصالاً بالسحابة، والبيانات لا تغادر الجهاز.
+تحت الهدف 7.1، **System Insights** ميزة في Windows Server (منذ 2019، ومتاحة في 2022 و2025) تضيف **تحليلاً تنبؤياً (Predictive analytics)** محلياً على الـ Server. بدلاً من أن تنتظر امتلاء القرص ثم تتلقى تنبيهاً، تتعلم الميزة من البيانات التاريخية للـ Server نفسه وتتوقع متى سيتجاوز الاستهلاك السعة المتاحة. كل شيء يجري على الـ Server نفسه، فلا يحتاج اتصالاً بالسحابة، والبيانات لا تغادر الجهاز.
 
 **القدرة (Capability):** نموذج إحصائي أو نموذج تعلم آلي يحلل بيانات النظام ويخرج نتيجة. القدرات الافتراضية أربع:
 
@@ -403,7 +402,7 @@ Heartbeat
 
 لماذا «أعلى متوسط لساعتين» للمعالج والشبكة؟ لأن القمم اللحظية لا تعني نقص سعة، أما الضغط المستمر لساعات فيؤثر فعلاً في الأحمال. وللتخزين يؤخذ الأقصى لأن القرص لا يحتمل تجاوز سعته ولو لحظة. وكل القدرات الافتراضية تتنبأ **بالاتجاه طويل المدى** بالاعتماد على بيانات يومية، لا بسلوك الساعات القادمة.
 
-**النموذج ومدة التنبؤ:** يُدرَّب النموذج محلياً على بيانات كل خادم عند كل تنبؤ. يستخدم نموذج انحدار ذاتي (Autoregressive) يحتاج ثلاثة أسابيع من البيانات، وقبلها يستخدم اتجاهاً خطياً بسيطاً. وطول التنبؤ يعتمد على حجم البيانات المتاحة:
+**النموذج ومدة التنبؤ:** يُدرَّب النموذج محلياً على بيانات كل Server عند كل تنبؤ، ويختلف نوع النموذج المستخدم حسب كمية البيانات المتاحة. وطول التنبؤ (أفق التنبؤ) يعتمد على حجم البيانات المجمعة:
 
 | أيام البيانات المجمعة | طول التنبؤ |
 |---|---|
@@ -428,25 +427,25 @@ Heartbeat
 - `Invoke-InsightsCapability`: تشغيل فوري للتنبؤ.
 - `Get-InsightsCapabilityResult`: آخر نتيجة، ومع `-History` آخر 30 نتيجة، والخاصية `Output` تشير إلى ملف JSON بالتفاصيل.
 - `Get-InsightsCapabilitySchedule` و`Set-InsightsCapabilitySchedule` و`Enable-/Disable-InsightsCapabilitySchedule`: الجدولة. **الجدول الافتراضي لكل قدرة يومياً عند الساعة 3 صباحاً**، ويُنصح بجداول يومية لأن البيانات يومية.
-- `Set-InsightsCapabilityAction` و`Get-InsightsCapabilityAction` و`Remove-InsightsCapabilityAction`: **الإجراءات التصحيحية (Remediation actions)**، أي سكربت PowerShell يُشغَّل تلقائياً لحالة محددة (مثل Warning أو Critical) بحساب يُمرَّر في `-ActionCredential`.
+- `Set-InsightsCapabilityAction` و`Get-InsightsCapabilityAction` و`Remove-InsightsCapabilityAction`: **الإجراءات التصحيحية (Remediation actions)**، أي PowerShell Script يُشغَّل تلقائياً لحالة محددة (مثل Warning أو Critical) بحساب يُمرَّر في `-ActionCredential`.
 - `Add-InsightsCapability` و`Remove-InsightsCapability`: إضافة قدرات جديدة (من Microsoft أو جهات أخرى) دون تحديث النظام.
 
-**الأحداث:** كل تنبؤ يكتب حدثاً في القناة **`Microsoft-Windows-System-Insights/Admin`** برقم مختلف لكل حالة: OK = 151، Warning = 148، Critical = 150، Error = 149، None = 132. هذه الأحداث هي الجسر إلى المراقبة المركزية: اجمعها بقاعدة جمع بيانات في Azure Monitor (الموضوع 7.1.f) وابنِ عليها تنبيهاً (7.1.g)، فترى تنبؤات كل الخوادم في مكان واحد.
+**الأحداث:** كل تنبؤ يكتب حدثاً في القناة **`Microsoft-Windows-System-Insights/Admin`**، ولكل حالة معرّف حدث (Event ID) خاص بها؛ اقرأ المعرفات الفعلية من القناة على الـ Server (`Get-WinEvent`) قبل بناء مرشح عليها. هذه الأحداث هي الجسر إلى المراقبة المركزية: اجمعها بقاعدة جمع بيانات في Azure Monitor (الموضوع 7.1.f) وابنِ عليها تنبيهاً (7.1.g)، فترى تنبؤات كل الـ Servers في مكان واحد.
 
 ```mermaid
 flowchart LR
     A["بيانات يومية محلية<br/>CPU / Network / Volumes"] --> B["Capability<br/>(تدريب محلي)"]
     B -- "كل يوم 3:00 ص أو Invoke" --> C{"Status"}
-    C -- "OK" --> D["حدث 151"]
-    C -- "Warning (خلال 30 يوماً)" --> E["حدث 148 + سكربت Warning"]
-    C -- "Critical (خلال 7 أيام)" --> F["حدث 150 + سكربت Critical"]
+    C -- "OK" --> D["حدث في القناة Admin"]
+    C -- "Warning (خلال 30 يوماً)" --> E["حدث Warning + سكربت Warning"]
+    C -- "Critical (خلال 7 أيام)" --> F["حدث Critical + سكربت Critical"]
     E --> G["Azure Monitor DCR + تنبيه"]
     F --> G
 ```
 
 #### مثال عملي
 
-على خادم الملفات `FS01` نثبت الميزة ونقرأ تنبؤ الأحجام ونربط إجراءً تصحيحياً:
+على Server الملفات `FS01` نثبت الميزة ونقرأ تنبؤ الأحجام ونربط إجراءً تصحيحياً:
 
 ```powershell
 Install-WindowsFeature System-Insights -IncludeManagementTools
@@ -474,7 +473,7 @@ Status      : Warning
 Description : ...
 ```
 
-مخرجات تمثيلية؛ نص الوصف يختلف حسب الإصدار، ويذكر أن التنبؤ يتجاوز السعة خلال 30 يوماً، والتفاصيل لكل حجم (هنا `D:`) في `$json`. الآن نربط سكربت تنظيف بحالة Warning وسكربت توسيع حجم بحالة Critical، بحساب يُطلب تفاعلياً:
+مخرجات تمثيلية؛ نص الوصف يختلف حسب الإصدار، ويذكر أن التنبؤ يتجاوز السعة خلال 30 يوماً، والتفاصيل لكل حجم (هنا `D:`) في `$json`. الآن نربط Script تنظيف بحالة Warning وScript توسيع حجم بحالة Critical، بحساب يُطلب تفاعلياً:
 
 ```powershell
 $cred = Get-Credential CORP\svc-insights
@@ -493,17 +492,17 @@ Get-WinEvent -LogName 'Microsoft-Windows-System-Insights/Admin' -MaxEvents 3 |
 
 - توقع تنبؤ في الأيام الأولى بعد التثبيت؛ أقل من 6 أيام بيانات يعطي None.
 - معاملة System Insights كأداة إنذار لحظي؛ هي للاتجاه طويل المدى وتخطيط السعة.
-- تشغيل الإجراءات التصحيحية بحساب مسؤول مجال كامل بدلاً من حساب بأقل صلاحية لازمة.
+- تشغيل الإجراءات التصحيحية بحساب مسؤول Domain كامل بدلاً من حساب بأقل صلاحية لازمة.
 - جدولة القدرات كل دقيقة؛ البيانات يومية فلا فائدة، والتوصية جدول يومي.
 - قراءة الحالة الإجمالية وحدها وإغفال أن حجماً واحداً فقط هو الذي في Warning؛ التفاصيل في JSON أو WAC.
-- نسيان جمع أحداث القناة Admin مركزياً، فتبقى التحذيرات محبوسة على كل خادم.
+- نسيان جمع أحداث القناة Admin مركزياً، فتبقى التحذيرات محبوسة على كل Server.
 
 #### استكشاف الأعطال
 
-1. **الحالة None باستمرار:** قلة أيام البيانات، أو انقطاع جمعها (خادم أُعيد بناؤه، ساعة خاطئة)؛ تحقق من `Get-InsightsCapabilityResult -History`.
-2. **الحالة Error:** راجع القناة `Microsoft-Windows-System-Insights/Admin` لرسالة الخطأ (حدث 149)، وتحقق من سلامة عدادات الأداء.
-3. **الإجراء التصحيحي لا يعمل:** صلاحيات الحساب في `-ActionCredential`، ومسار السكربت، وسياسة تنفيذ PowerShell، واختبار السكربت يدوياً بالحساب نفسه.
-4. **الامتداد لا يظهر في WAC:** تأكد من تثبيت الميزة على الخادم ومن تثبيت امتداد System Insights في بوابة WAC.
+1. **الحالة None باستمرار:** قلة أيام البيانات، أو انقطاع جمعها (Server أُعيد بناؤه، ساعة خاطئة)؛ تحقق من `Get-InsightsCapabilityResult -History`.
+2. **الحالة Error:** راجع القناة `Microsoft-Windows-System-Insights/Admin` لرسالة الخطأ، وتحقق من سلامة عدادات الأداء.
+3. **الإجراء التصحيحي لا يعمل:** صلاحيات الحساب في `-ActionCredential`، ومسار الـ Script، والـ Execution Policy في PowerShell، واختبار الـ Script يدوياً بالحساب نفسه.
+4. **الامتداد لا يظهر في WAC:** تأكد من تثبيت الميزة على الـ Server ومن تثبيت امتداد System Insights في WAC Gateway.
 
 #### نقاط مهمة للامتحان
 
@@ -520,17 +519,17 @@ Get-WinEvent -LogName 'Microsoft-Windows-System-Insights/Admin' -MaxEvents 3 |
    <details><summary>الإجابة</summary>لا. القدرات الافتراضية لا تتنبأ قبل توفر 6 أيام على الأقل من البيانات اليومية.</details>
 2. تنبؤ CPU في حالة Warning. ماذا يعني بالضبط؟
    <details><summary>الإجابة</summary>أن النموذج يتوقع أن يتجاوز الاستخدام (أعلى متوسط ساعتين يومياً) السعة المتاحة خلال 30 يوماً؛ Critical تعني خلال 7 أيام.</details>
-3. تريد أن يُشغَّل سكربت ينقل ملفات قديمة إلى أرشيف تلقائياً عندما يتوقع النظام امتلاء حجم خلال أسبوع. ما الأمر؟
+3. تريد أن يُشغَّل Script ينقل ملفات قديمة إلى أرشيف تلقائياً عندما يتوقع النظام امتلاء حجم خلال أسبوع. ما الأمر؟
    <details><summary>الإجابة</summary>`Set-InsightsCapabilityAction -Name 'Volume consumption forecasting' -Type Critical -Action <مسار السكربت> -ActionCredential (Get-Credential)`.</details>
-4. لديك 200 خادم وتريد لوحة واحدة لكل تحذيرات System Insights. كيف؟
-   <details><summary>الإجابة</summary>جمع أحداث القناة `Microsoft-Windows-System-Insights/Admin` (مثل 148 و150) بقاعدة جمع بيانات عبر Azure Monitor Agent إلى مساحة عمل Log Analytics، ثم استعلام أو تنبيه عليها.</details>
-5. خادم جُمعت له بيانات 120 يوماً. كم يوماً يغطي التنبؤ؟
+4. لديك 200 Server وتريد لوحة واحدة لكل تحذيرات System Insights. كيف؟
+   <details><summary>الإجابة</summary>جمع أحداث القناة `Microsoft-Windows-System-Insights/Admin` (أحداث حالتي Warning وCritical) بقاعدة جمع بيانات عبر Azure Monitor Agent إلى مساحة عمل Log Analytics، ثم استعلام أو تنبيه عليها.</details>
+5. Server جُمعت له بيانات 120 يوماً. كم يوماً يغطي التنبؤ؟
    <details><summary>الإجابة</summary>ثلث 120 = 40 يوماً، لأن البيانات بين 6 و180 يوماً.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 05-04-02: خط أساس PerfMon وتنبيهات DCS وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
-- لا يوجد بعد لاب أساسي أو متقدم آخر، ولا بنك أسئلة خاص بالموضوع.
+- [Lab 05-04-02: خط أساس PerfMon وتنبيهات DCS وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
+- لا يوجد بعد Lab أساسي أو متقدم آخر، ولا بنك أسئلة خاص بالموضوع.
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [7.1.c المراقبة بـ WAC](#topic-7.1.c)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f).
 
@@ -539,24 +538,24 @@ Get-WinEvent -LogName 'Microsoft-Windows-System-Insights/Admin' -MaxEvents 3 |
 
 #### الشرح
 
-تحت الهدف 7.1، **سجلات الأحداث (Event logs)** هي الذاكرة الرسمية للخادم: كل خدمة ودور ومكون يكتب فيها ما حدث ومتى ولماذا. إدارتها تعني أربعة أشياء: أن تعرف أين تبحث، وأن تضبط أحجامها وسياسة الاحتفاظ حتى لا يضيع الدليل، وأن تصفّي الضجيج لترى المهم، وأن تجمعها مركزياً.
+تحت الهدف 7.1، **سجلات الأحداث (Event logs)** هي الذاكرة الرسمية للـ Server: كل خدمة ودور ومكون يكتب فيها ما حدث ومتى ولماذا. إدارتها تعني أربعة أشياء: أن تعرف أين تبحث، وأن تضبط أحجامها وPolicy الاحتفاظ حتى لا يضيع الدليل، وأن تصفّي الضجيج لترى المهم، وأن تجمعها مركزياً.
 
 **هيكل السجلات في Event Viewer (`eventvwr.msc`):**
 
-- **Windows Logs:** السجلات الكلاسيكية: **Application** (أحداث التطبيقات)، و**Security** (أحداث التدقيق: دخول، تغيير حسابات، وصول لكائنات؛ تحتاج سياسة تدقيق مفعلة)، و**Setup** (تثبيت الأدوار والتحديثات)، و**System** (برامج التشغيل والخدمات ومكونات النظام)، و**Forwarded Events** (ما يصل من خوادم أخرى عبر الاشتراكات).
+- **Windows Logs:** السجلات الكلاسيكية: **Application** (أحداث التطبيقات)، و**Security** (أحداث التدقيق: دخول، تغيير حسابات، وصول لكائنات؛ تحتاج Policy تدقيق مفعلة)، و**Setup** (تثبيت الأدوار والتحديثات)، و**System** (برامج التشغيل والخدمات ومكونات النظام)، و**Forwarded Events** (ما يصل من Servers أخرى عبر الـ Subscriptions).
 - **Applications and Services Logs:** قنوات خاصة بكل مكون، مثل `Directory Service` و`DNS Server` و`DFS Replication` على DC، و`Microsoft\Windows\<مكون>\Operational`. وأنواع القنوات: **Admin** (أحداث موجهة للمسؤول مع إجراء)، و**Operational** (تشغيلية للتحليل)، و**Analytic** و**Debug** (كثيفة ومخفية ومعطلة افتراضياً؛ تُظهرها من *View* ← *Show Analytic and Debug Logs* وتفعلها عند الحاجة فقط).
 
 **مكونات الحدث:** Log Name، وSource (المصدر)، وEvent ID، و**Level** (المستوى: Critical = 1، Error = 2، Warning = 3، Information = 4، Verbose = 5؛ وفي Security تظهر Audit Success وAudit Failure)، وUser، وComputer، وTask Category، وKeywords، والتفاصيل في تبويب XML.
 
-**الحجم وسياسة الاحتفاظ:** من *Properties* لكل سجل: **Maximum log size (KB)** و**When maximum event log size is reached** بثلاثة خيارات: **Overwrite events as needed (oldest events first)** (الافتراضي)، و**Archive the log when full, do not overwrite events** (يحفظ ملف `.evtx` مؤرشفاً ويبدأ جديداً)، و**Do not overwrite events (Clear logs manually)** (يتوقف التسجيل عند الامتلاء). الحجم الافتراضي للسجلات الكلاسيكية الثلاثة 20 MB في الإصدارات الحديثة، وهو صغير لخادم مزدحم أو وحدة تحكم بالمجال؛ سجل Security على DC قد يمتلئ في ساعات. يُضبط مركزياً بـ GPO في *Computer Configuration* ← *Policies* ← *Administrative Templates* ← *Windows Components* ← *Event Log Service* ← *<اسم السجل>* ← *Specify the maximum log file size (KB)* ومعه إعدادات الاحتفاظ. ومن سطر الأوامر: `wevtutil gl <log>` لقراءة الإعداد و`wevtutil sl <log> /ms:<bytes>` لتغيير الحجم. الملفات في `%SystemRoot%\System32\winevt\Logs\`.
+**الحجم وPolicy الاحتفاظ:** من *Properties* لكل سجل: **Maximum log size (KB)** و**When maximum event log size is reached** بثلاثة خيارات: **Overwrite events as needed (oldest events first)** (الافتراضي)، و**Archive the log when full, do not overwrite events** (يحفظ ملف `.evtx` مؤرشفاً ويبدأ جديداً)، و**Do not overwrite events (Clear logs manually)** (يتوقف التسجيل عند الامتلاء). الحجم الافتراضي للسجلات الكلاسيكية الثلاثة 20 MB في الإصدارات الحديثة، وهو صغير لـ Server مزدحم أو Domain Controller؛ سجل Security على DC قد يمتلئ في ساعات. يُضبط مركزياً بـ GPO في *Computer Configuration* ← *Policies* ← *Administrative Templates* ← *Windows Components* ← *Event Log Service* ← *<اسم السجل>* ← *Specify the maximum log file size (KB)* ومعه إعدادات الاحتفاظ. ومن الـ CLI: `wevtutil gl <log>` لقراءة الإعداد و`wevtutil sl <log> /ms:<bytes>` لتغيير الحجم. الملفات في `%SystemRoot%\System32\winevt\Logs\`.
 
-**التصفية والعروض المخصصة:** *Filter Current Log* يصفّي سجلاً واحداً بالمستوى والمصدر والمعرف والوقت والكلمات المفتاحية والمستخدم. و**Custom Views** تحفظ مرشحاً يمتد عبر عدة سجلات (مثلاً كل Critical وError من System وApplication وDirectory Service في آخر 24 ساعة)، ويمكن تصديرها XML واستيرادها على خوادم أخرى. وتحت *Custom Views* ← *Server Roles* عروض جاهزة لكل دور مثبت. وفي تبويب XML للمرشح ترى استعلام XPath نفسه الذي تستخدمه في `Get-WinEvent -FilterXPath` وفي قواعد جمع البيانات في Azure Monitor (7.1.f).
+**التصفية والعروض المخصصة:** *Filter Current Log* يصفّي سجلاً واحداً بالمستوى والمصدر والمعرف والوقت والكلمات المفتاحية والمستخدم. و**Custom Views** تحفظ مرشحاً يمتد عبر عدة سجلات (مثلاً كل Critical وError من System وApplication وDirectory Service في آخر 24 ساعة)، ويمكن تصديرها XML واستيرادها على Servers أخرى. وتحت *Custom Views* ← *Server Roles* عروض جاهزة لكل دور مثبت. وفي تبويب XML للمرشح ترى استعلام XPath نفسه الذي تستخدمه في `Get-WinEvent -FilterXPath` وفي قواعد جمع البيانات في Azure Monitor (7.1.f).
 
-**المهام المرفقة بالأحداث:** النقر الأيمن على حدث ← *Attach Task To This Event* ينشئ مهمة في Task Scheduler تُطلق عند تكرار الحدث نفسه (السجل والمصدر والمعرف)، فتشغّل برنامجاً أو سكربتاً. هذا شكل بسيط من التنبيه المحلي.
+**المهام المرفقة بالأحداث:** النقر الأيمن على حدث ← *Attach Task To This Event* ينشئ مهمة في Task Scheduler تُطلق عند تكرار الحدث نفسه (السجل والمصدر والمعرف)، فتشغّل برنامجاً أو Script. هذا شكل بسيط من التنبيه المحلي.
 
 **PowerShell:** `Get-WinEvent` هو الأمر الحديث ويعمل مع كل القنوات وملفات `.evtx` المحفوظة (`-Path`) وعن بعد (`-ComputerName`)، والتصفية الأسرع بـ `-FilterHashtable` (المفاتيح: LogName وId وLevel وProviderName وStartTime وEndTime)، لأنها تُنفذ في خدمة السجل بدلاً من جلب كل شيء ثم التصفية بـ `Where-Object`. الأمر القديم `Get-EventLog` يعمل مع السجلات الكلاسيكية فقط وغير موجود في PowerShell 7. ولمسح سجل: `wevtutil cl <log> /bu:<backup.evtx>` يحفظ نسخة قبل المسح. ومسح سجل Security نفسه يُسجَّل بالحدث 1102.
 
-**الجمع المركزي (Windows Event Forwarding, WEF):** خادم **جامع (Collector)** يشغّل خدمة Windows Event Collector (`wecsvc`) ويستقبل الأحداث عبر WinRM (المنفذ 5985 HTTP أو 5986 HTTPS) في سجل Forwarded Events. نوعا الاشتراك (Subscription):
+**الجمع المركزي (Windows Event Forwarding, WEF):** Server **جامع (Collector)** يشغّل خدمة Windows Event Collector (`wecsvc`) ويستقبل الأحداث عبر WinRM (الـ Port 5985 HTTP أو 5986 HTTPS) في سجل Forwarded Events. نوعا الـ Subscription:
 
 | المقارنة | Collector initiated (يبدأه الجامع) | Source computer initiated (يبدأه المصدر) |
 |---|---|---|
@@ -564,7 +563,7 @@ Get-WinEvent -LogName 'Microsoft-Windows-System-Insights/Admin' -MaxEvents 3 |
 | الإعداد | `wecutil qc` على الجامع، و`winrm quickconfig` على المصادر، وإضافة حساب الجامع إلى Event Log Readers | GPO: *Configure target Subscription Manager* بعنوان الجامع، وWinRM على المصادر |
 | التوسع | مناسب لعدد صغير ثابت | مناسب لمئات وآلاف الأجهزة ومجموعات حواسيب |
 
-ولقراءة سجل Security على المصدر في الاشتراك المبدوء من المصدر يُضاف حساب **NETWORK SERVICE** إلى مجموعة **Event Log Readers** (أو تُمنح صلاحية القناة)، لأن خدمة WinRM تقرأ به. خيارات تحسين التسليم: Normal وMinimize Bandwidth وMinimize Latency. والبديل السحابي الحديث هو Azure Monitor Agent مع قاعدة جمع بيانات.
+ولقراءة سجل Security على المصدر في الـ Subscription المبدوء من المصدر يُضاف حساب **NETWORK SERVICE** إلى مجموعة **Event Log Readers** (أو تُمنح صلاحية القناة)، لأن خدمة WinRM تقرأ به. خيارات تحسين التسليم: Normal وMinimize Bandwidth وMinimize Latency. والبديل السحابي الحديث هو Azure Monitor Agent مع قاعدة جمع بيانات.
 
 ```mermaid
 flowchart LR
@@ -599,7 +598,7 @@ logging:
 
 مخرجات تمثيلية. `1073741824` بايت = 1024 × 1024 × 1024 = 1 GB. والخياران `/rt:true` مع `/ab:true` يقابلان *Archive the log when full*.
 
-**2. أخطاء آخر 24 ساعة من System على ثلاثة خوادم:**
+**2. أخطاء آخر 24 ساعة من System على ثلاثة Servers:**
 
 ```powershell
 $f = @{ LogName = 'System'; Level = 1,2; StartTime = (Get-Date).AddDays(-1) }
@@ -609,7 +608,7 @@ $f = @{ LogName = 'System'; Level = 1,2; StartTime = (Get-Date).AddDays(-1) }
     Select-Object -First 5 Count, Name
 ```
 
-**3. اشتراك يبدأه المصدر لأحداث القفل (4740) من وحدات التحكم:** على `WEC01`: `wecutil qc /q`، ثم في Event Viewer ← *Subscriptions* ← *Create Subscription* ← *Source computer initiated* ← مجموعة الحواسيب `Domain Controllers` ← *Select Events* ← سجل Security والمعرف `4740`. وفي GPO مرتبط بـ OU وحدات التحكم:
+**3. Subscription يبدأه المصدر لأحداث القفل (4740) من الـ Domain Controllers:** على `WEC01`: `wecutil qc /q`، ثم في Event Viewer ← *Subscriptions* ← *Create Subscription* ← *Source computer initiated* ← مجموعة الحواسيب `Domain Controllers` ← *Select Events* ← سجل Security والمعرف `4740`. وفي GPO مرتبط بـ OU الـ Domain Controllers:
 
 ```text
 Computer Configuration > Policies > Administrative Templates > Windows Components >
@@ -617,23 +616,23 @@ Computer Configuration > Policies > Administrative Templates > Windows Component
   Server=http://wec01.corp.example.com:5985/wsman/SubscriptionManager/WEC,Refresh=60
 ```
 
-ثم إضافة `NETWORK SERVICE` إلى Event Log Readers على وحدات التحكم، والتحقق على الجامع بـ `wecutil gr <اسم الاشتراك>` الذي يعرض حالة كل مصدر.
+ثم إضافة `NETWORK SERVICE` إلى Event Log Readers على الـ Domain Controllers، والتحقق على الجامع بـ `wecutil gr <اسم الاشتراك>` الذي يعرض حالة كل مصدر.
 
 #### الأخطاء الشائعة
 
-- ترك سجل Security بحجمه الافتراضي على وحدة تحكم مزدحمة، فتُكتب الأحداث فوق أدلة حادثة قبل التحقيق.
+- ترك سجل Security بحجمه الافتراضي على Domain Controller مزدحم، فتُكتب الأحداث فوق أدلة حادثة قبل التحقيق.
 - اختيار *Do not overwrite events* دون مراقبة، فيتوقف التسجيل بصمت عند الامتلاء.
 - تصفية `Get-WinEvent` بـ `Where-Object` على عشرات آلاف الأحداث بدلاً من `-FilterHashtable`.
 - استخدام `Get-EventLog` لقنوات Applications and Services أو في PowerShell 7.
 - تفعيل قنوات Analytic/Debug وتركها، فتستهلك موارد وتملأ القرص.
 - في WEF: نسيان إضافة NETWORK SERVICE إلى Event Log Readers لسجل Security، أو غياب WinRM على المصادر.
-- مسح السجلات دون نسخة احتياطية، مع أن المسح نفسه دليل (1102) يثير الشك في التحقيق.
+- مسح السجلات دون Backup، مع أن المسح نفسه دليل (1102) يثير الشك في التحقيق.
 
 #### استكشاف الأعطال
 
-1. **حدث متوقع غير موجود في Security:** راجع سياسة التدقيق المتقدمة بـ `auditpol /get /category:*`؛ الحدث لا يُكتب إن لم تُفعل الفئة الفرعية.
-2. **السجل يمتلئ بسرعة:** `wevtutil gl` لمعرفة الحجم والسياسة، وابحث عن مصدر يكتب بكثافة بـ `Group-Object ProviderName`.
-3. **مصادر WEF لا تظهر في `wecutil gr`:** تحقق من وصول GPO (`gpresult /r`)، ومن `winrm enumerate winrm/config/listener` على المصدر، ومن قناة `Microsoft-Windows-Forwarding/Operational` على المصدر، وجدار الحماية للمنفذ 5985.
+1. **حدث متوقع غير موجود في Security:** راجع Policy التدقيق المتقدمة بـ `auditpol /get /category:*`؛ الحدث لا يُكتب إن لم تُفعل الفئة الفرعية.
+2. **السجل يمتلئ بسرعة:** `wevtutil gl` لمعرفة الحجم والـ Policy، وابحث عن مصدر يكتب بكثافة بـ `Group-Object ProviderName`.
+3. **مصادر WEF لا تظهر في `wecutil gr`:** تحقق من وصول GPO (`gpresult /r`)، ومن `winrm enumerate winrm/config/listener` على المصدر، ومن قناة `Microsoft-Windows-Forwarding/Operational` على المصدر، والـ Firewall للـ Port 5985.
 4. **أحداث Security لا تصل عبر WEF مع وصول System:** صلاحية NETWORK SERVICE على قناة Security.
 5. **Event Viewer بطيء جداً مع ملف كبير:** استخدم `Get-WinEvent -Path <file.evtx> -FilterHashtable` أو *Filter Current Log* بدلاً من التمرير.
 
@@ -649,26 +648,26 @@ Computer Configuration > Policies > Administrative Templates > Windows Component
 #### أسئلة مراجعة
 
 1. محقق أمني يكتشف أن أقدم حدث في سجل Security على DC01 عمره 6 ساعات فقط. ما الإصلاح؟
-   <details><summary>الإجابة</summary>رفع الحجم الأقصى لسجل Security عبر GPO أو `wevtutil sl`، واختيار الأرشفة عند الامتلاء إن لزم الاحتفاظ، والأفضل جمع الأحداث مركزياً بـ WEF أو Azure Monitor حتى لا يعتمد الدليل على الخادم نفسه.</details>
+   <details><summary>الإجابة</summary>رفع الحجم الأقصى لسجل Security عبر GPO أو `wevtutil sl`، واختيار الأرشفة عند الامتلاء إن لزم الاحتفاظ، والأفضل جمع الأحداث مركزياً بـ WEF أو Azure Monitor حتى لا يعتمد الدليل على الـ Server نفسه.</details>
 2. تريد عرضاً واحداً في Event Viewer لكل أخطاء System وDNS Server وDirectory Service على DC. ما الأداة؟
-   <details><summary>الإجابة</summary>Custom View بمرشح يشمل السجلات الثلاثة والمستويين Critical وError، ثم تصديره XML لاستخدامه على باقي وحدات التحكم.</details>
-3. اشتراك Source initiated يستقبل أحداث System من وحدات التحكم لكن لا يستقبل أحداث Security. ما السبب الأرجح؟
+   <details><summary>الإجابة</summary>Custom View بمرشح يشمل السجلات الثلاثة والمستويين Critical وError، ثم تصديره XML لاستخدامه على باقي الـ Domain Controllers.</details>
+3. Subscription Source initiated يستقبل أحداث System من الـ Domain Controllers لكن لا يستقبل أحداث Security. ما السبب الأرجح؟
    <details><summary>الإجابة</summary>حساب NETWORK SERVICE الذي تعمل به خدمة WinRM لا يملك صلاحية قراءة قناة Security؛ يُضاف إلى Event Log Readers على المصادر.</details>
-4. سكربت PowerShell 7 يستخدم `Get-EventLog -LogName 'DFS Replication'` ويفشل. لماذا وما البديل؟
+4. Script PowerShell 7 يستخدم `Get-EventLog -LogName 'DFS Replication'` ويفشل. لماذا وما البديل؟
    <details><summary>الإجابة</summary>`Get-EventLog` غير موجود في PowerShell 7 ولا يدعم إلا السجلات الكلاسيكية بشكل كامل؛ البديل `Get-WinEvent -FilterHashtable @{LogName='DFS Replication'; ...}`.</details>
-5. تريد تشغيل سكربت يرسل إشعاراً محلياً كلما ظهر الحدث 2042 في سجل Directory Service. ما الطريقة الأسرع في الواجهة؟
-   <details><summary>الإجابة</summary>النقر الأيمن على حدث 2042 ← *Attach Task To This Event*، وتحديد السكربت كإجراء للمهمة المجدولة.</details>
+5. تريد تشغيل Script يرسل إشعاراً محلياً كلما ظهر الحدث 2042 في سجل Directory Service. ما الطريقة الأسرع في الـ GUI؟
+   <details><summary>الإجابة</summary>النقر الأيمن على حدث 2042 ← *Attach Task To This Event*، وتحديد الـ Script كإجراء للمهمة المجدولة.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 05-04-01: سياسة التدقيق المتقدمة والتحقيق في القفل وWindows Event Forwarding](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) — المستوى الأساسي.
-- [لاب 01-02-01: PowerShell Remoting ونقطة JEA وتسجيل التدقيق](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) — المستوى الأساسي.
-- [لاب 05-04-02: PerfMon وDCS وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
-- [لاب 03-04-02: سياسة جدار حماية حسب الدور مع التسجيل](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-02-role-based-firewall-policy/README.md) — المستوى المتوسط.
-- [لاب 01-02-02: وحدة جرد CIM وتقارير HTML/CSV](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-02-cim-inventory-reporting/README.md) — المستوى المتوسط.
-- [لاب 04-06-02: حلقات تحديث WSUS والتقارير](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-02-wsus-rings-and-reporting/README.md) — المستوى المتوسط.
-- [لاب 05-04-03: إعادة بناء خط زمني لاختراق وحادثة أداء](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-03-incident-timeline-investigation/README.md) — المستوى المتقدم.
-- لابات متقدمة تستخدم السجلات أداةَ تشخيص: [03-04-03 انقطاع جدار الحماية](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-03-firewall-outage-hunt/README.md)، و[01-02-03 أعطال أمان Remoting](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md)، و[02-03-03 أعطال نهج المجموعة](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-03-gpo-troubleshooting/README.md)، و[04-01-03 رفض الوصول وتدقيق SMB](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md)، و[04-06-03 الاستعادة وإصلاح عميل WSUS](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-03-bmr-recovery-and-wsus-client-repair/README.md)، و[04-05-03 أعطال العنقود](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-03-cluster-failure-recovery/README.md).
+- [Lab 05-04-01: Policy التدقيق المتقدمة والتحقيق في القفل وWindows Event Forwarding](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) — المستوى الأساسي.
+- [Lab 01-02-01: PowerShell Remoting ونقطة JEA وتسجيل التدقيق](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) — المستوى الأساسي.
+- [Lab 05-04-02: PerfMon وDCS وSystem Insights وتسجيل PowerShell](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
+- [Lab 03-04-02: Policy للـ Firewall حسب الدور مع التسجيل](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-02-role-based-firewall-policy/README.md) — المستوى المتوسط.
+- [Lab 01-02-02: وحدة جرد CIM وتقارير HTML/CSV](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-02-cim-inventory-reporting/README.md) — المستوى المتوسط.
+- [Lab 04-06-02: حلقات النشر (Rings) في WSUS والتقارير](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-02-wsus-rings-and-reporting/README.md) — المستوى المتوسط.
+- [Lab 05-04-03: إعادة بناء خط زمني لاختراق وحادثة أداء](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-03-incident-timeline-investigation/README.md) — المستوى المتقدم.
+- Labs متقدمة تستخدم السجلات أداةَ تشخيص: [03-04-03 انقطاع الـ Firewall](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-03-firewall-outage-hunt/README.md)، و[01-02-03 أعطال أمان Remoting](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md)، و[02-03-03 أعطال الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-03-gpo-troubleshooting/README.md)، و[04-01-03 رفض الوصول وتدقيق SMB](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md)، و[04-06-03 الاستعادة وإصلاح WSUS Client](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-03-bmr-recovery-and-wsus-client-repair/README.md)، و[04-05-03 أعطال الـ Cluster](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-03-cluster-failure-recovery/README.md).
 - لا يوجد بنك أسئلة خاص بالموضوع بعد. الوحدة: [05-04 التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.3.f أعطال Kerberos والمصادقة](#topic-7.3.f).
 
@@ -677,25 +676,25 @@ Computer Configuration > Policies > Administrative Templates > Windows Component
 
 #### الشرح
 
-تحت الهدف 7.1، عندما تنتقل المراقبة من الخادم الواحد إلى السحابة يصبح السؤال: من يقرر **ماذا** يُجمع من كل خادم و**إلى أين** يُرسل؟ في Azure Monitor الحديث يجيب عن ذلك كائن مستقل اسمه **قاعدة جمع البيانات (Data Collection Rule, DCR)**، وينفذها **وكيل Azure Monitor (Azure Monitor Agent, AMA)** على الخادم.
+تحت الهدف 7.1، عندما تنتقل المراقبة من الـ Server الواحد إلى السحابة يصبح السؤال: من يقرر **ماذا** يُجمع من كل Server و**إلى أين** يُرسل؟ في Azure Monitor الحديث يجيب عن ذلك كائن مستقل اسمه **قاعدة جمع البيانات (Data Collection Rule, DCR)**، وينفذها **Azure Monitor Agent (AMA)** على الـ Server.
 
 **المكونات الأربعة للمنظومة:**
 
-1. **AMA:** وكيل يُثبت كامتداد (Extension): `AzureMonitorWindowsAgent` على Windows. على جهاز Azure يحتاج هوية مُدارة (Managed identity) يفعّلها المعالج في البوابة تلقائياً، وعلى خادم المقر يحتاج أن يكون الخادم **ممكّناً بـ Azure Arc** أولاً (الموضوع 2.2.a)، لأن الامتداد يُنشر عبر وكيل Arc. AMA يحل محل الوكيلين القديمين MMA (Log Analytics agent) وWAD (Diagnostics extension).
-2. **DCR:** مورد Azure مستقل في مجموعة موارد، يعرّف:
-   - **مصادر البيانات (Data sources):** عدادات أداء، أحداث Windows، Syslog (لـ Linux)، سجلات نصية مخصصة، سجلات IIS، سجلات جدار حماية Windows، وغيرها.
+1. **AMA:** Agent يُثبت كامتداد (Extension): `AzureMonitorWindowsAgent` على Windows. على جهاز Azure يحتاج هوية مُدارة (Managed identity) يفعّلها المعالج في بوابة Azure تلقائياً، وعلى Server المقر يحتاج أن يكون الـ Server **ممكّناً بـ Azure Arc** أولاً (الموضوع 2.2.a)، لأن الامتداد يُنشر عبر الـ Connected Machine Agent الخاص بـ Arc. AMA يحل محل الوكيلين القديمين MMA (Log Analytics agent) وWAD (Diagnostics extension).
+2. **DCR:** مورد Azure مستقل في Resource Group، يعرّف:
+   - **مصادر البيانات (Data sources):** عدادات أداء، أحداث Windows، Syslog (لـ Linux)، سجلات نصية مخصصة، سجلات IIS، سجلات Windows Firewall، وغيرها.
    - **الوجهات (Destinations):** مساحة عمل **Log Analytics** (الجدول `Event` للأحداث و`Perf` للعدادات)، و**Azure Monitor Metrics** للعدادات (تظهر في Metrics explorer تحت مساحة الأسماء *Virtual Machine Guest*).
    - **تدفقات البيانات (Data flows):** أي مصدر يذهب إلى أي وجهة.
    - **التحويلات (Transformations):** استعلام KQL اختياري (`transformKql`) يصفّي الصفوف أو يحذف أعمدة قبل التخزين، لتقليل التكلفة أو إزالة بيانات حساسة.
    - **نوع المنصة:** Windows أو Linux أو الاثنين، حتى لا تُجمع عدادات لنظام خاطئ.
-3. **ارتباط قاعدة جمع البيانات (Data Collection Rule Association, DCRA):** يربط القاعدة بجهاز. **العلاقة متعدد إلى متعدد:** جهاز واحد يرتبط بعدة قواعد (قاعدة أساسية للجميع وقاعدة إضافية لوحدات التحكم)، وقاعدة واحدة تُطبق على مئات الأجهزة. هذه أهم ميزة مقارنة بالوكيل القديم الذي كان يُضبط على مستوى مساحة العمل كلها.
-4. **نقطة نهاية جمع البيانات (Data Collection Endpoint, DCE):** مطلوبة في سيناريوهات محددة مثل السجلات النصية المخصصة وPrivate Link، وليست لازمة للعدادات والأحداث العادية.
+3. **ارتباط قاعدة جمع البيانات (Data Collection Rule Association, DCRA):** يربط القاعدة بجهاز. **العلاقة متعدد إلى متعدد:** جهاز واحد يرتبط بعدة قواعد (قاعدة أساسية للجميع وقاعدة إضافية للـ Domain Controllers)، وقاعدة واحدة تُطبق على مئات الأجهزة. هذه أهم ميزة مقارنة بالـ Agent القديم الذي كان يُضبط على مستوى مساحة العمل كلها.
+4. **نقطة نهاية جمع البيانات (Data Collection Endpoint, DCE):** مطلوبة في سيناريوهات محددة، أبرزها Azure Monitor Private Link (وتطلبها بعض أنواع السجلات المخصصة حسب الوثائق الحالية)، وليست لازمة للعدادات والأحداث العادية.
 
-**مصدر أحداث Windows:** في الوضع **Basic** تختار السجل (Application وSecurity وSystem) والمستويات (Critical وError وWarning وInformation وVerbose، والتدقيق Audit success وAudit failure لسجل Security). وفي الوضع **Custom** تكتب استعلامات **XPath** بالصيغة `LogName!XPathQuery`، مثل `System!*[System[(Level=1 or Level=2)]]` أو `Directory Service!*[System[(EventID=2042)]]`. قيود مهمة: لا يُدعم في استعلامات XPath إلا جزء من دوال XPath 1.0 (تعمل `band` و`position` و`timediff`، ولا تعمل مثلاً `contains` و`starts-with`)؛ والقاعدة تدعم حتى 20 تعبيراً في الاستعلام الواحد؛ وقنوات Analytic وDebug لا يمكن جمعها؛ والسجلات المخزنة على مشاركة شبكية غير مدعومة. اختبر الاستعلام محلياً أولاً: الجزء قبل `!` يذهب إلى `-LogName` والباقي إلى `-FilterXPath` في `Get-WinEvent`. وأحداث Security المجمعة بقاعدة عادية تذهب إلى الجدول `Event`؛ أما موصل Microsoft Sentinel فيرسلها إلى `SecurityEvent`.
+**مصدر أحداث Windows:** في الوضع **Basic** تختار السجل (Application وSecurity وSystem) والمستويات (Critical وError وWarning وInformation وVerbose، والتدقيق Audit success وAudit failure لسجل Security). وفي الوضع **Custom** تكتب استعلامات **XPath** بالصيغة `LogName!XPathQuery`، مثل `System!*[System[(Level=1 or Level=2)]]` أو `Directory Service!*[System[(EventID=2042)]]`. قيود مهمة: سجل أحداث Windows لا يدعم إلا جزءاً من XPath 1.0 (تعمل `band` و`position` و`timediff`، ولا تعمل مثلاً `contains` و`starts-with`)، ولعدد التعبيرات في الاستعلام حد أعلى؛ وقنوات Analytic وDebug غير مدعومة للجمع. اختبر الاستعلام محلياً أولاً: الجزء قبل `!` يذهب إلى `-LogName` والباقي إلى `-FilterXPath` في `Get-WinEvent`. وأحداث Security المجمعة بقاعدة عادية تذهب إلى الجدول `Event`؛ أما موصل Microsoft Sentinel فيرسلها إلى `SecurityEvent`.
 
-**مصدر عدادات الأداء:** في Basic تختار فئات جاهزة (CPU وMemory وDisk وNetwork) وفاصل أخذ العينات (Sample rate) بالثواني، والقيمة الافتراضية في البوابة 60 ثانية؛ وفي Custom تكتب المسار `\Object(Instance)\Counter`. وإذا احتوى الاسم على `&` يُكتب `&amp;`.
+**مصدر عدادات الأداء:** في Basic تختار فئات جاهزة (CPU وMemory وDisk وNetwork) وفاصل أخذ العينات (Sample rate) بالثواني، والقيمة الافتراضية في بوابة Azure 60 ثانية؛ وفي Custom تكتب المسار `\Object(Instance)\Counter`.
 
-**مسار البوابة:** *Monitor* ← *Settings* ← *Data Collection Rules* ← *Create*. تبويب **Basics** (الاسم والمنطقة ونوع المنصة)، ثم **Resources** (إضافة أجهزة Azure أو خوادم Arc؛ يُثبت AMA تلقائياً على ما ينقصه، ويُنشأ ارتباط لكل جهاز)، ثم **Collect and deliver** (إضافة مصدر بيانات ووجهته)، ثم **Review + create**. وعلى نطاق واسع تُستخدم **Azure Policy** (مبادرات جاهزة تثبت AMA وتنشئ الارتباط لكل خادم جديد) أو قوالب ARM/Bicep أو الأمر `az monitor data-collection rule`.
+**المسار في بوابة Azure:** *Monitor* ← *Settings* ← *Data Collection Rules* ← *Create*. تبويب **Basics** (الاسم والمنطقة ونوع المنصة)، ثم **Resources** (إضافة أجهزة Azure أو Servers Arc؛ يُثبت AMA تلقائياً على ما ينقصه، ويُنشأ ارتباط لكل جهاز)، ثم **Collect and deliver** (إضافة مصدر بيانات ووجهته)، ثم **Review + create**. وعلى نطاق واسع تُستخدم **Azure Policy** (مبادرات جاهزة تثبت AMA وتنشئ الارتباط لكل Server جديد) أو قوالب ARM/Bicep (Templates) أو الأمر `az monitor data-collection rule`.
 
 **التكلفة والتصميم:** كل حدث يُجمع يُدفع ثمن إدخاله وحفظه في Log Analytics. لذلك صمم القواعد بمبدأ «اجمع ما ستستعلم عنه أو تنبه عليه فقط»: Critical وError بدلاً من Information، ومعرفات محددة من Security بدلاً من كل التدقيق، وفاصل 60 ثانية للعدادات بدلاً من 10. ووجّه البيانات إلى مساحة عمل واحدة مركزية ما أمكن؛ إضافة مساحتين كوجهة يكرر البيانات ويضاعف التكلفة.
 
@@ -769,7 +768,7 @@ Get-WinEvent -LogName 'Directory Service' -MaxEvents 5 `
 
 إذا ظهرت أحداث أو رسالة «No events were found…» فالصيغة صحيحة؛ أما «The specified query is invalid» فخطأ صيغة.
 
-إنشاء القاعدة وربطها بخادم Arc عبر Azure CLI:
+إنشاء القاعدة وربطها بـ Server Arc عبر Azure CLI:
 
 ```bash
 az monitor data-collection rule create --resource-group rg-monitor \
@@ -789,21 +788,20 @@ Event
 | order by Count desc
 ```
 
-ملاحظة: إنشاء الارتباط وحده لا يثبت الوكيل؛ إذا أُنشئ بالأوامر فتأكد أن امتداد `AzureMonitorWindowsAgent` مثبت على مورد Arc (البوابة تثبته تلقائياً من تبويب Resources).
+ملاحظة: إنشاء الارتباط وحده لا يثبت الـ Agent؛ إذا أُنشئ بالأوامر فتأكد أن امتداد `AzureMonitorWindowsAgent` مثبت على مورد Arc (بوابة Azure تثبته تلقائياً عند إضافة الجهاز من تبويب Resources).
 
 #### الأخطاء الشائعة
 
-- إنشاء DCR وارتباط دون تثبيت AMA على الخادم، أو محاولة ربط خادم في المقر غير ممكّن بـ Arc.
-- نسيان البادئة `LogName!` في استعلام XPath المخصص، أو استخدام دوال غير مدعومة مثل `contains`.
+- إنشاء DCR وارتباط دون تثبيت AMA على الـ Server، أو محاولة ربط Server في المقر غير ممكّن بـ Arc.
+- نسيان الـ Prefix `LogName!` في استعلام XPath المخصص، أو استخدام دوال غير مدعومة مثل `contains`.
 - جمع كل أحداث Information وكل Security، فترتفع فاتورة الإدخال دون فائدة.
 - إضافة مساحتي عمل كوجهتين دون حاجة، فتُكرر البيانات والتكلفة.
-- خلط عدادات Windows وLinux في قاعدة نوعها «الاثنين»، فيُجمع بعضها مرتين.
 - البحث عن أحداث Security في الجدول `SecurityEvent` بينما القاعدة العادية ترسلها إلى `Event`.
-- توقع أن DCR تُطبق على مستوى مساحة العمل تلقائياً كما في الوكيل القديم؛ لا بيانات دون ارتباط بكل جهاز.
+- توقع أن DCR تُطبق على مستوى مساحة العمل تلقائياً كما في الـ Agent القديم؛ لا بيانات دون ارتباط بكل جهاز.
 
 #### استكشاف الأعطال
 
-1. **لا بيانات إطلاقاً من الخادم:** استعلم `Heartbeat` بعامل `Category`؛ إن غاب الخادم فالوكيل لا يعمل أو لا يصل: تحقق من حالة الامتداد في البوابة (*Extensions*) ومن اتصال Arc (`azcmagent show`) ومن الوصول إلى نقاط النهاية `global.handler.control.monitor.azure.com` ونقطة المنطقة ونقطة مساحة العمل `*.ods.opinsights.azure.com` عبر الوكيل (Proxy) إن وجد.
+1. **لا بيانات إطلاقاً من الـ Server:** استعلم `Heartbeat` واقرأ العمود `Category`؛ إن غاب الـ Server فالـ Agent لا يعمل أو لا يصل: تحقق من حالة الامتداد في بوابة Azure (*Extensions*) ومن اتصال Arc (`azcmagent show`) ومن الوصول إلى نقاط النهاية `global.handler.control.monitor.azure.com` ونقطة المنطقة ونقطة مساحة العمل `<workspace-id>.ods.opinsights.azure.com`، مباشرة أو عبر الـ Proxy إن وجد.
 2. **نبضات القلب موجودة لكن لا أحداث:** الارتباط غير موجود أو يشير لقاعدة أخرى (`az monitor data-collection rule association list --resource <id>`)، أو استعلام XPath لا يطابق شيئاً.
 3. **عدادات مفقودة:** مسار العداد خاطئ أو المثيل غير موجود؛ اختبره بـ `Get-Counter`.
 4. **تأخير:** الإدخال يتأخر عادة دقائق؛ لا تحكم بالفشل في أول دقيقة.
@@ -812,20 +810,20 @@ Event
 #### نقاط مهمة للامتحان
 
 - DCR تعرّف المصادر والوجهات والتدفقات والتحويلات؛ DCRA تربطها بالجهاز بعلاقة متعدد إلى متعدد.
-- AMA هو الوكيل الحالي؛ خوادم المقر تحتاج Azure Arc أولاً؛ MMA متوقف.
+- AMA هو الـ Agent الحالي؛ Servers المقر تحتاج Azure Arc أولاً؛ MMA متوقف.
 - الأحداث إلى الجدول `Event`، والعدادات إلى `Perf` و/أو Azure Monitor Metrics.
-- XPath بصيغة `LogName!XPath`، حتى 20 تعبيراً، دون Analytic/Debug، واختباره بـ `Get-WinEvent -FilterXPath`.
-- DCE ليست مطلوبة للأحداث والعدادات العادية؛ تلزم للسجلات النصية المخصصة وPrivate Link.
+- XPath بصيغة `LogName!XPath`، بجزء محدود من XPath 1.0، دون Analytic/Debug، واختباره بـ `Get-WinEvent -FilterXPath`.
+- DCE ليست مطلوبة للأحداث والعدادات العادية؛ تلزم أساساً مع Private Link.
 - النشر على نطاق واسع بـ Azure Policy، والتحويلات KQL لتقليل التكلفة.
 
 #### أسئلة مراجعة
 
-1. 40 خادماً في المقر، وتريد جمع أحداث Error من System إلى Log Analytics. ما الترتيب الصحيح للخطوات؟
-   <details><summary>الإجابة</summary>تمكين الخوادم بـ Azure Arc، ثم إنشاء DCR بمصدر أحداث Windows ووجهة مساحة العمل، وإضافة الخوادم في تبويب Resources (فيُثبت AMA ويُنشأ الارتباط)، أو استخدام Azure Policy للتثبيت والربط تلقائياً.</details>
-2. تريد جمع الحدث 4740 فقط من سجل Security على وحدات التحكم. ما استعلام XPath؟
+1. 40 Server في المقر، وتريد جمع أحداث Error من System إلى Log Analytics. ما الترتيب الصحيح للخطوات؟
+   <details><summary>الإجابة</summary>تمكين الـ Servers بـ Azure Arc، ثم إنشاء DCR بمصدر أحداث Windows ووجهة مساحة العمل، وإضافة الـ Servers في تبويب Resources (فيُثبت AMA ويُنشأ الارتباط)، أو استخدام Azure Policy للتثبيت والربط تلقائياً.</details>
+2. تريد جمع الحدث 4740 فقط من سجل Security على الـ Domain Controllers. ما استعلام XPath؟
    <details><summary>الإجابة</summary>`Security!*[System[(EventID=4740)]]` في الوضع Custom، بعد اختباره بـ `Get-WinEvent -LogName Security -FilterXPath '*[System[(EventID=4740)]]'`.</details>
-3. وحدات التحكم تحتاج كل ما تجمعه القاعدة العامة إضافة إلى سجل Directory Service. هل تنسخ القاعدة العامة؟
-   <details><summary>الإجابة</summary>لا حاجة؛ أنشئ قاعدة إضافية لسجل Directory Service واربط وحدات التحكم بالقاعدتين معاً، لأن الجهاز يمكن أن يرتبط بعدة قواعد.</details>
+3. الـ Domain Controllers تحتاج كل ما تجمعه القاعدة العامة إضافة إلى سجل Directory Service. هل تنسخ القاعدة العامة؟
+   <details><summary>الإجابة</summary>لا حاجة؛ أنشئ قاعدة إضافية لسجل Directory Service واربط الـ Domain Controllers بالقاعدتين معاً، لأن الجهاز يمكن أن يرتبط بعدة قواعد.</details>
 4. نبضات القلب تصل من FS01 لكن الجدول `Perf` فارغ له. ما أول ما تتحقق منه؟
    <details><summary>الإجابة</summary>وجود ارتباط بين FS01 وقاعدة فيها مصدر عدادات الأداء بوجهة مساحة العمل نفسها، ثم صحة مسارات العدادات ونوع المنصة في القاعدة.</details>
 5. فريق الأمن يبحث عن أحداث Security في `SecurityEvent` ولا يجدها مع أن القاعدة تجمعها. لماذا؟
@@ -833,42 +831,42 @@ Event
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد بعد في المستودع لاب يغطي قواعد جمع البيانات في Azure Monitor، ولا بنك أسئلة خاص بالموضوع؛ أقرب مادة هي [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) التي تشرح WEF بوصفه البديل المحلي، و[لاب 05-04-01: التدقيق المتقدم وWindows Event Forwarding](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) — المستوى الأساسي.
-- أقسام مرتبطة: [2.2.a خوادم Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c امتدادات الأجهزة على خوادم خارج Azure](02-hybrid-workloads.md#topic-2.2.c)، و[7.1.e سجلات الأحداث](#topic-7.1.e)، و[7.1.g التنبيهات](#topic-7.1.g)، و[7.1.h VM Insights](#topic-7.1.h).
+- لا يوجد بعد في المستودع Lab يغطي قواعد جمع البيانات في Azure Monitor، ولا بنك أسئلة خاص بالموضوع؛ أقرب مادة هي [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) التي تشرح WEF بوصفه البديل المحلي، و[Lab 05-04-01: التدقيق المتقدم وWindows Event Forwarding](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) — المستوى الأساسي.
+- أقسام مرتبطة: [2.2.a Servers Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c امتدادات الأجهزة على Servers خارج Azure](02-hybrid-workloads.md#topic-2.2.c)، و[7.1.e سجلات الأحداث](#topic-7.1.e)، و[7.1.g التنبيهات](#topic-7.1.g)، و[7.1.h VM Insights](#topic-7.1.h).
 
 <a id="topic-7.1.g"></a>
 ### 7.1.g — إنشاء التنبيهات (Create alerts)
 
 #### الشرح
 
-تحت الهدف 7.1، المراقبة التي لا تنبّه أحداً تبقى سجلاً تاريخياً فقط. **التنبيه (Alert)** يحوّل البيانات إلى فعل: يقيّم شرطاً على فترات، وعندما يتحقق يُطلق إشعاراً أو إجراءً آلياً. في سياق AZ-802 يغطي الموضوع جانبين: تنبيهات **Azure Monitor** لأجهزة Azure وخوادم Arc (الجانب الأهم)، والتنبيهات **المحلية** في Windows Server.
+تحت الهدف 7.1، المراقبة التي لا تنبّه أحداً تبقى سجلاً تاريخياً فقط. **التنبيه (Alert)** يحوّل البيانات إلى فعل: يقيّم شرطاً على فترات، وعندما يتحقق يُطلق إشعاراً أو إجراءً آلياً. في سياق AZ-802 يغطي الموضوع جانبين: تنبيهات **Azure Monitor** لأجهزة Azure وServers Arc (الجانب الأهم)، والتنبيهات **المحلية** في Windows Server.
 
 **مكونات قاعدة التنبيه (Alert rule) في Azure Monitor:**
 
-- **النطاق (Scope):** المورد المراقَب: جهاز افتراضي، أو مجموعة موارد أو اشتراك (للتنبيهات المترية على عدة أجهزة في المنطقة نفسها)، أو مساحة عمل Log Analytics.
+- **النطاق (Scope):** المورد المراقَب: VM، أو Resource Group أو Subscription (للتنبيهات المترية على عدة أجهزة في المنطقة نفسها)، أو مساحة عمل Log Analytics.
 - **الإشارة والشرط (Signal / Condition):** ما يُقاس ومتى يُعد مخالفة.
 - **الإجراءات (Actions):** **مجموعة إجراءات (Action group)** أو أكثر.
 - **التفاصيل:** الاسم، و**الخطورة (Severity)** من **Sev0 (Critical)** وSev1 (Error) وSev2 (Warning) وSev3 (Informational) إلى **Sev4 (Verbose)**، وخيار الحل التلقائي.
 
-**أنواع التنبيهات الأهم للخوادم:**
+**أنواع التنبيهات الأهم للـ Servers:**
 
-| النوع | الإشارة | مثال للخادم | ملاحظات |
+| النوع | الإشارة | مثال للـ Server | ملاحظات |
 |---|---|---|---|
-| **Metric alert** | مقاييس المنصة أو مقاييس الضيف | `Percentage CPU` لجهاز Azure فوق 85% لمدة 15 دقيقة | سريع، عتبات ثابتة (Static) أو ديناميكية (Dynamic) يتعلمها من التاريخ؛ متعدد الموارد للأجهزة في منطقة واحدة |
-| **Log search alert** | استعلام KQL على Log Analytics | لا نبض قلب من خادم Arc منذ 10 دقائق؛ الحدث 2042 على DC | مرن جداً؛ يحدد تكرار التقييم وفترة البيانات وعدد المخالفات |
-| **Activity log alert** | سجل النشاط في الاشتراك | حذف جهاز افتراضي أو إيقافه؛ تنبيهات Service Health وResource Health | لعمليات الإدارة وصحة الخدمة لا لأداء الضيف |
+| **Metric alert** | Metrics المنصة أو Metrics الضيف | `Percentage CPU` لجهاز Azure فوق 85% لمدة 15 دقيقة | سريع، عتبات ثابتة (Static) أو ديناميكية (Dynamic) يتعلمها من التاريخ؛ متعدد الموارد للأجهزة في منطقة واحدة |
+| **Log search alert** | استعلام KQL على Log Analytics | لا نبض قلب من Server Arc منذ 10 دقائق؛ الحدث 2042 على DC | مرن جداً؛ يحدد تكرار التقييم وفترة البيانات وعدد المخالفات |
+| **Activity log alert** | سجل النشاط في الـ Subscription | حذف VM أو إيقافه؛ تنبيهات Service Health وResource Health | لعمليات الإدارة وصحة الخدمة لا لأداء الضيف |
 
-**ملاحظة لخوادم Arc:** مورد الخادم الممكّن بـ Arc لا يملك مقاييس منصة للمعالج والذاكرة كجهاز Azure، فتنبيهات أداء خوادم المقر تُبنى عادة على **سجلات** (`Perf` أو `InsightsMetrics` أو `Heartbeat` أو `Event`) بقواعد Log search. ومقاييس الضيف المرسلة إلى Azure Monitor Metrics عبر DCR يمكن قراءتها برمجياً، لكن Metrics explorer لا يعرض موارد Arc حالياً حسب الوثائق.
+**ملاحظة لـ Servers Arc:** مورد الـ Server الممكّن بـ Arc لا يملك Metrics منصة للمعالج والذاكرة كجهاز Azure، فتنبيهات أداء Servers المقر تُبنى عادة على **سجلات** (`Perf` أو `InsightsMetrics` أو `Heartbeat` أو `Event`) بقواعد Log search. ودعم إرسال Metrics الضيف من Servers Arc إلى Azure Monitor Metrics محدود ويختلف حسب الوثائق الحالية، لذلك فالأسلوب المضمون لها هو تنبيهات Log search.
 
-**مجموعة الإجراءات (Action group):** مورد قابل لإعادة الاستخدام عبر قواعد كثيرة، فيه **الإشعارات** (بريد إلكتروني، SMS، إشعار تطبيق Azure، مكالمة صوتية، أو بريد لدور Azure Resource Manager) و**الإجراءات** (Automation runbook، Azure Function، Logic App، Webhook وSecure webhook، ITSM، Event Hub). مثال: تنبيه امتلاء قرص يرسل بريداً ويشغّل كتيب Automation على Hybrid Runbook Worker ينظف الملفات المؤقتة (الموضوع 2.2.e).
+**مجموعة الإجراءات (Action group):** مورد قابل لإعادة الاستخدام عبر قواعد كثيرة، فيه **الإشعارات** (بريد إلكتروني، SMS، إشعار تطبيق Azure، مكالمة صوتية، أو بريد لدور Azure Resource Manager) و**الإجراءات** (Automation runbook، Azure Function، Logic App، Webhook وSecure webhook، ITSM، Event Hub). مثال: تنبيه امتلاء قرص يرسل بريداً ويشغّل Automation runbook على Hybrid Runbook Worker ينظف الملفات المؤقتة (الموضوع 2.2.e).
 
 **قواعد معالجة التنبيهات (Alert processing rules):** تطبَّق على التنبيهات بعد إطلاقها: **كتم الإشعارات (Suppression)** أثناء نافذة صيانة مجدولة (مثلاً ليلة التحديثات الشهرية)، أو **إضافة مجموعة إجراءات** لكل التنبيهات في نطاق دون تعديل كل قاعدة. الكتم لا يمنع إطلاق التنبيه نفسه، بل يمنع الإجراءات.
 
 **حالة التنبيه:** لكل تنبيه **حالة الشرط (Monitor condition)**: *Fired* ثم *Resolved* عند زوال الشرط في القواعد ذات الحالة (Stateful)، و**حالة المعالجة (Alert state)** التي يغيرها الفريق: *New* ثم *Acknowledged* ثم *Closed*. والقواعد عديمة الحالة (Stateless) تُطلق في كل تقييم يتحقق فيه الشرط، فقد تكرر الإشعار.
 
-**التنبيهات الموصى بها:** عند تفعيل المراقبة المحسنة لجهاز Azure تعرض البوابة مجموعة **Recommended alert rules** جاهزة (معالج، ذاكرة متاحة، مساحة قرص، توفر الجهاز) قابلة للتعديل، وهي بداية جيدة.
+**التنبيهات الموصى بها:** عند تفعيل المراقبة المحسنة لجهاز Azure تعرض بوابة Azure مجموعة **Recommended alert rules** جاهزة (معالج، ذاكرة متاحة، مساحة قرص، توفر الجهاز) قابلة للتعديل، وهي بداية جيدة.
 
-**التنبيهات المحلية في Windows Server** (عند غياب السحابة أو بجانبها): تنبيهات **مجموعات جامعي البيانات** (7.1.b)، و**المهام المرفقة بالأحداث** في Event Viewer (7.1.e)، و**إجراءات System Insights** (7.1.d)، وتنبيهات **مدير موارد خادم الملفات (FSRM)** للحصص (بريد وحدث وأمر). هذه تعمل لكل خادم على حدة.
+**التنبيهات المحلية في Windows Server** (عند غياب السحابة أو بجانبها): تنبيهات **مجموعات جامعي البيانات** (7.1.b)، و**المهام المرفقة بالأحداث** في Event Viewer (7.1.e)، و**إجراءات System Insights** (7.1.d)، وتنبيهات **مدير موارد Server الملفات (FSRM)** للحصص (بريد وحدث وأمر). هذه تعمل لكل Server على حدة.
 
 ```mermaid
 flowchart LR
@@ -902,7 +900,7 @@ az monitor metrics alert create --resource-group rg-app --name "VM-APP01 CPU > 8
   --action "$AGID" --description "CPU sustained above 85 percent"
 ```
 
-**3. تنبيه سجلات لانخفاض مساحة القرص على خوادم Arc** (البوابة: *Monitor* ← *Alerts* ← *Create* ← *Alert rule* ← النطاق مساحة العمل `law-corp-monitor` ← *Custom log search*):
+**3. تنبيه سجلات لانخفاض مساحة القرص على Servers Arc** (بوابة Azure: *Monitor* ← *Alerts* ← *Create* ← *Alert rule* ← النطاق مساحة العمل `law-corp-monitor` ← *Custom log search*):
 
 ```kusto
 Perf
@@ -914,17 +912,17 @@ Perf
 
 الإعداد: *Measure* = Table rows، *Aggregation granularity* = 15 دقيقة، والتقسيم بالأبعاد (*Split by dimensions*) على `Computer` و`InstanceName` حتى يُطلق تنبيه مستقل لكل قرص، والشرط *Greater than 0*، و*Frequency of evaluation* = 15 دقيقة، والخطورة Sev2، ومجموعة الإجراءات `ag-ops-email`.
 
-**4. كتم ليلة التحديث:** *Alerts* ← *Alert processing rules* ← *Create* ← النطاق مجموعة الموارد `rg-arc` ← *Rule type*: *Suppress notifications* ← الجدول: نافذة لمرة واحدة (Specific time) تغطي ليلة التحديث من 22:00 إلى 02:00 بالتوقيت المحلي، أو تكرار أسبوعي إن كانت الصيانة أسبوعية (التكرار الشهري يُحدد بأيام من الشهر لا بـ «الثلاثاء الثاني»).
+**4. كتم ليلة التحديث:** *Alerts* ← *Alert processing rules* ← *Create* ← النطاق الـ Resource Group `rg-arc` ← *Rule type*: *Suppress notifications* ← الجدول: نافذة لمرة واحدة (Specific time) تغطي ليلة التحديث من 22:00 إلى 02:00 بالتوقيت المحلي، أو تكرار أسبوعي إن كانت الصيانة أسبوعية (التكرار الشهري يُحدد بأيام من الشهر لا بـ «الثلاثاء الثاني»).
 
 حساب مدة الإنذار: مع نافذة 15 دقيقة وتقييم كل 5 دقائق، أقصى تأخير بين بدء الحمل المستمر وإطلاق التنبيه نحو 15 + 5 = 20 دقيقة، إضافة إلى تأخر الإدخال في التنبيهات المبنية على السجلات.
 
 #### الأخطاء الشائعة
 
-- إنشاء تنبيه بلا مجموعة إجراءات، فيظهر في البوابة فقط ولا يصل لأحد.
-- البحث عن مقياس `Percentage CPU` لمورد خادم Arc كما لجهاز Azure؛ تنبيهات أداء Arc تُبنى على السجلات.
+- إنشاء تنبيه بلا مجموعة إجراءات، فيظهر في بوابة Azure فقط ولا يصل لأحد.
+- البحث عن Metric `Percentage CPU` لمورد Server Arc كما لجهاز Azure؛ تنبيهات أداء Arc تُبنى على السجلات.
 - نافذة قصيرة جداً (دقيقة) لعداد المعالج، فتتوالى الإنذارات الكاذبة من القمم اللحظية.
 - تعطيل القواعد يدوياً أثناء الصيانة ثم نسيان إعادتها؛ الأصح قاعدة معالجة تكتم في نافذة محددة.
-- عدم تقسيم تنبيه السجلات بالأبعاد، فيُطلق تنبيه واحد لكل الخوادم ويُحل عندما يتعافى أحدها.
+- عدم تقسيم تنبيه السجلات بالأبعاد، فيُطلق تنبيه واحد لكل الـ Servers، ولا يُطلق تنبيه جديد لـ Server ثانٍ يتعطل ما دام التنبيه الأول قائماً.
 - إعطاء كل التنبيهات Sev0 فيفقد الفريق القدرة على ترتيب الأولويات.
 
 #### استكشاف الأعطال
@@ -932,7 +930,7 @@ Perf
 1. **التنبيه لم يُطلق رغم تحقق الشرط ظاهرياً:** شغّل استعلام KQL يدوياً على الفترة نفسها؛ تحقق من النطاق والتجميع وعدد المخالفات المطلوب وتأخر الإدخال.
 2. **أُطلق ولم يصل إشعار:** صفحة التنبيه تعرض سجل الإجراءات؛ تحقق من قواعد المعالجة (كتم؟)، ومن عنوان البريد في مجموعة الإجراءات، ومن حدود معدل الإشعارات (مثل حدود SMS والبريد في فترة زمنية).
 3. **إنذارات متكررة:** القاعدة عديمة الحالة أو العتبة قريبة من القيمة الطبيعية؛ استخدم عتبات ديناميكية أو نافذة أطول أو «عدد المخالفات من آخر N تقييمات».
-4. **تنبيهات Activity log لا تظهر:** تأكد أن النطاق هو الاشتراك أو المجموعة الصحيحة وأن نوع العملية (Operation name) مطابق.
+4. **تنبيهات Activity log لا تظهر:** تأكد أن النطاق هو الـ Subscription أو المجموعة الصحيحة وأن نوع العملية (Operation name) مطابق.
 
 #### نقاط مهمة للامتحان
 
@@ -940,26 +938,26 @@ Perf
 - الخطورة من Sev0 (Critical) إلى Sev4 (Verbose).
 - Action group قابلة لإعادة الاستخدام: إشعارات (Email/SMS/Push/Voice) وإجراءات (Runbook/Function/Logic App/Webhook/ITSM/Event Hub).
 - Alert processing rules: كتم الإشعارات في نوافذ الصيانة أو إضافة مجموعات إجراءات على نطاق.
-- خوادم Arc: التنبيه على الأداء والتوفر عبر Log search على `Heartbeat` و`Perf`.
+- Servers Arc: التنبيه على الأداء والتوفر عبر Log search على `Heartbeat` و`Perf`.
 - التنبيهات المحلية: DCS alerts، وAttach Task To This Event، وإجراءات System Insights، وFSRM.
 
 #### أسئلة مراجعة
 
-1. تريد تنبيهاً واحداً يغطي كل الأجهزة الافتراضية الحالية والمستقبلية في مجموعة موارد عند ارتفاع المعالج. ما نوع القاعدة ونطاقها؟
-   <details><summary>الإجابة</summary>Metric alert متعدد الموارد نطاقه مجموعة الموارد ونوع المورد Virtual machines في منطقة واحدة؛ تُضم الأجهزة الجديدة في المجموعة تلقائياً.</details>
-2. خوادم المقر ممكّنة بـ Arc وترسل `Heartbeat`. كيف تنبه إذا توقف أحدها؟
+1. تريد تنبيهاً واحداً يغطي كل الـ VMs الحالية والمستقبلية في Resource Group عند ارتفاع المعالج. ما نوع القاعدة ونطاقها؟
+   <details><summary>الإجابة</summary>Metric alert متعدد الموارد نطاقه الـ Resource Group ونوع المورد Virtual machines في منطقة واحدة؛ تُضم الأجهزة الجديدة في المجموعة تلقائياً.</details>
+2. Servers المقر ممكّنة بـ Arc وترسل `Heartbeat`. كيف تنبه إذا توقف أحدها؟
    <details><summary>الإجابة</summary>Log search alert على مساحة العمل باستعلام يحسب آخر `Heartbeat` لكل `Computer` ويرشح ما هو أقدم من الحد (مثل 10 دقائق)، مع التقسيم بـ `Computer` ومجموعة إجراءات.</details>
-3. التحديثات الشهرية تعيد تشغيل كل الخوادم فتنهال تنبيهات التوقف. كيف تمنع الإشعارات دون حذف القواعد؟
+3. التحديثات الشهرية تعيد تشغيل كل الـ Servers فتنهال تنبيهات التوقف. كيف تمنع الإشعارات دون حذف القواعد؟
    <details><summary>الإجابة</summary>Alert processing rule بنوع Suppress notifications على النطاق المعني مع جدول متكرر يغطي نافذة الصيانة.</details>
-4. تريد عند امتلاء قرص أن يُشغَّل سكربت تنظيف على الخادم في المقر تلقائياً. ما الإجراء في مجموعة الإجراءات؟
-   <details><summary>الإجابة</summary>Automation runbook يعمل على Hybrid Runbook Worker المثبت على الخادم أو على خادم قريب منه، فيصل إلى الموارد المحلية.</details>
+4. تريد عند امتلاء قرص أن يُشغَّل Script تنظيف على الـ Server في المقر تلقائياً. ما الإجراء في مجموعة الإجراءات؟
+   <details><summary>الإجابة</summary>Automation runbook يعمل على Hybrid Runbook Worker المثبت على الـ Server أو على Server قريب منه، فيصل إلى الموارد المحلية.</details>
 5. ما الفرق بين حالة *Resolved* وحالة *Closed* في تنبيه؟
    <details><summary>الإجابة</summary>*Resolved* حالة الشرط يضعها النظام عند زوال الشرط في القواعد ذات الحالة؛ *Closed* حالة معالجة يضعها الفريق يدوياً بعد التعامل مع التنبيه.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 05-04-02: تنبيهات مجموعات جامعي البيانات وSystem Insights](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط، ويغطي الجانب المحلي من التنبيهات.
-- لا يوجد بعد لاب لتنبيهات Azure Monitor، ولا بنك أسئلة خاص بالموضوع.
+- [Lab 05-04-02: تنبيهات مجموعات جامعي البيانات وSystem Insights](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط، ويغطي الجانب المحلي من التنبيهات.
+- لا يوجد بعد Lab لتنبيهات Azure Monitor، ولا بنك أسئلة خاص بالموضوع.
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [2.2.e كتيبات Azure Automation](02-hybrid-workloads.md#topic-2.2.e)، و[7.1.c WAC والتنبيهات](#topic-7.1.c)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.h VM Insights](#topic-7.1.h).
 
@@ -968,34 +966,33 @@ Perf
 
 #### الشرح
 
-تحت الهدف 7.1، **VM Insights** حل جاهز داخل Azure Monitor يجمع أداء نظام التشغيل الضيف في الأجهزة الافتراضية (وفي خوادم Arc أيضاً رغم الاسم) ويعرضه في لوحات وكتب عمل (Workbooks) جاهزة، فلا تحتاج أن تصمم الاستعلامات والرسوم بنفسك. لفهمه يجب التمييز بين نوعين من البيانات:
+تحت الهدف 7.1، **VM Insights** حل جاهز داخل Azure Monitor يجمع أداء نظام التشغيل الضيف في الـ VMs (وفي Servers Arc أيضاً رغم الاسم) ويعرضه في لوحات وكتب عمل (Workbooks) جاهزة، فلا تحتاج أن تصمم الاستعلامات والرسوم بنفسك. لفهمه يجب التمييز بين نوعين من البيانات:
 
-- **مقاييس المضيف (Host metrics):** يجمعها Azure تلقائياً ومجاناً لكل جهاز Azure من خارج الضيف: `Percentage CPU`، وحركة الشبكة، وعمليات القرص على مستوى المنصة، و`Available Memory Bytes` في بعض الحالات حسب نوع الجهاز. تظهر في *Metrics* وفي صفحة *Overview*. لا تحتاج وكيلاً، لكنها لا ترى ما داخل النظام (مساحة القرص المنطقية، ذاكرة العمليات، الخدمات).
+- **Metrics الـ Host (Host metrics):** يجمعها Azure تلقائياً ومجاناً لكل جهاز Azure من خارج الضيف: `Percentage CPU`، وحركة الشبكة، وعمليات القرص على مستوى المنصة، و`Available Memory Bytes` في بعض الحالات حسب نوع الجهاز. تظهر في *Metrics* وفي صفحة *Overview*. لا تحتاج Agent، لكنها لا ترى ما داخل النظام (مساحة القرص المنطقية، ذاكرة العمليات، الخدمات).
 - **بيانات الضيف (Guest data):** من داخل نظام التشغيل، وتحتاج **Azure Monitor Agent (AMA)** وقاعدة جمع بيانات. هذا ما يضيفه VM Insights.
 
-**تجربتان للأداء في الواجهة الحالية:** تطورت تجربة المراقبة في البوابة، فعند *Enable* (أو «المراقبة المحسنة») يُعرض خياران:
+**تجربتان للأداء في بوابة Azure الحالية:** تطورت تجربة المراقبة في بوابة Azure، فعند *Enable* (أو «المراقبة المحسنة») يُعرض خياران (أسماء الخيارات وتفاصيلها تتغير مع تحديثات البوابة):
 
-| المقارنة | المقاييس عبر OpenTelemetry (الأحدث والموصى به للنشر الجديد) | المعتمدة على السجلات (VM Insights الكلاسيكي) |
+| المقارنة | الـ Metrics عبر OpenTelemetry (التجربة الأحدث) | المعتمدة على السجلات (VM Insights الكلاسيكي) |
 |---|---|---|
 | مكان التخزين | Azure Monitor workspace | Log Analytics workspace |
 | لغة الاستعلام | PromQL | KQL |
-| الجداول | مقاييس OpenTelemetry بأسماء موحدة لـ Windows وLinux | `InsightsMetrics` للمقاييس الافتراضية، و`Perf` للعدادات الإضافية |
-| التكلفة | المقاييس الافتراضية بلا تكلفة حسب الوثائق | تكلفة إدخال وحفظ Log Analytics |
-| اللوحات متعددة الأجهزة | لوحة Grafana للمقاييس الافتراضية | لوحات وكتب عمل VM Insights الكاملة |
-| ربط المقاييس بالسجلات | استعلامات منفصلة | استعلام KQL واحد |
-| Scale sets | غير مدعوم حالياً | مدعوم |
+| الجداول | Metrics OpenTelemetry بأسماء موحدة لـ Windows وLinux | `InsightsMetrics` للـ Metrics الافتراضية، و`Perf` للعدادات الإضافية |
+| التكلفة | حسب تسعير Azure Monitor workspace الحالي (راجع صفحة التسعير) | تكلفة إدخال وحفظ Log Analytics |
+| اللوحات متعددة الأجهزة | لوحة Grafana للـ Metrics الافتراضية | لوحات وكتب عمل VM Insights الكاملة |
+| ربط الـ Metrics بالسجلات | استعلامات منفصلة | استعلام KQL واحد |
 
-وثائق Microsoft الحالية توصي بتفعيل تجربة المقاييس دائماً، وإضافة التجربة المعتمدة على السجلات عند الحاجة إلى كتب عمل VM Insights الكاملة أو Scale sets أو الربط مع السجلات في استعلام واحد أو وجود استعلامات وتنبيهات قائمة على `InsightsMetrics`. وما يُختبر في AZ-802 غالباً هو التجربة الكلاسيكية وواجهتها، فافهمها جيداً.
+توجّه وثائق Microsoft الحالية نحو تجربة الـ Metrics المعتمدة على OpenTelemetry، وتبقى التجربة المعتمدة على السجلات لازمة عند الحاجة إلى كتب عمل VM Insights الكاملة أو الربط مع السجلات في استعلام KQL واحد أو وجود استعلامات وتنبيهات قائمة على `InsightsMetrics`. ومعظم مواد التدريب الحالية تشرح التجربة الكلاسيكية، فافهمها جيداً.
 
-**ما يحدث عند تفعيل VM Insights الكلاسيكي:** يُثبت امتداد AMA على الجهاز، وتُنشأ (أو تُختار) **قاعدة جمع بيانات خاصة بـ VM Insights**، يبدأ اسمها عادة بـ `MSVMI-`، ترسل مجموعة ثابتة من مقاييس الأداء إلى الجدول `InsightsMetrics` كل دقيقة تقريباً، ويُربط الجهاز بها. ويمكن تفعيله من صفحة الجهاز (*Monitoring* ← *Insights* في الواجهة الكلاسيكية، أو *Monitor* في الواجهة الحديثة)، أو مركزياً من *Monitor* ← *Insights* ← *Virtual Machines*، أو على نطاق واسع بـ **Azure Policy** (مبادرات Enable Azure Monitor for VMs with AMA).
+**ما يحدث عند تفعيل VM Insights الكلاسيكي:** يُثبت امتداد AMA على الجهاز، وتُنشأ (أو تُختار) **قاعدة جمع بيانات خاصة بـ VM Insights**، يبدأ اسمها عادة بـ `MSVMI-`، ترسل مجموعة ثابتة من مقاييس الأداء إلى الجدول `InsightsMetrics` كل دقيقة تقريباً، ويُربط الجهاز بها. ويمكن تفعيله من صفحة الجهاز (*Monitoring* ← *Insights* في تصميم البوابة الأقدم، أو *Monitor* في التصميم الأحدث)، أو مركزياً من *Monitor* ← *Insights* ← *Virtual Machines*، أو على نطاق واسع بـ **Azure Policy** (مبادرات Enable Azure Monitor for VMs with AMA).
 
 **عرض الأداء (Performance):** في *Monitor* ← *Virtual Machines* ← *Performance* تُعرض لوحات «أعلى N» (Top N) عبر كل الأجهزة، ورسوم لكل جهاز تشمل: **CPU Utilization %**، و**Available Memory**، و**Logical Disk IOPS**، و**Logical Disk MB/s**، و**Logical Disk Latency (ms)**، و**Max Logical Disk Used %**، و**Bytes Sent Rate** و**Bytes Received Rate**. لكل رسم تختار المئين (Percentile): Avg وP50 وP90 وP95 وMax وMin، فترى مثلاً أن P95 لزمن القرص مرتفع رغم أن المتوسط طبيعي. وتعرض قائمة الأجهزة جدولاً قابلاً للترتيب يحدد الجهاز الأكثر ضغطاً بسرعة، ومنه تقفز إلى صفحة الجهاز أو إلى السجلات.
 
-**الخريطة (Map) والاعتماديات:** ميزة Map تعرض العمليات والاتصالات الواردة والصادرة بين الأجهزة وتحتاج **Dependency agent** إضافة إلى AMA، وتكتب في جداول مثل `VMProcess` و`VMConnection`. أعلنت Microsoft إيقاف ميزة Map وDependency agent في **30 يونيو 2028**، وأوقفت تفعيلها لأجهزة جديدة من البوابة منذ 30 سبتمبر 2025، وتوصي بعدم استخدامها في نشر جديد. اعرفها للامتحان ولا تبنِ عليها تصميماً جديداً.
+**الخريطة (Map) والاعتماديات:** ميزة Map تعرض العمليات والاتصالات الواردة والصادرة بين الأجهزة وتحتاج **Dependency agent** إضافة إلى AMA، وتكتب في جداول مثل `VMProcess` و`VMConnection`. أعلنت Microsoft إيقاف (Retirement) ميزة Map وDependency agent في **30 يونيو 2028**، وتقلّص إتاحة تفعيلها لأجهزة جديدة قبل ذلك، وتوصي بعدم استخدامها في نشر جديد. اعرفها للامتحان ولا تبنِ عليها تصميماً جديداً.
 
 **كتب العمل (Workbooks):** VM Insights يأتي بكتب عمل جاهزة للأداء ولمقارنة الأجهزة، قابلة للنسخ والتعديل، وكلها مبنية على KQL فوق `InsightsMetrics`.
 
-**التنبيهات:** على بيانات VM Insights تُنشأ قواعد Log search (الموضوع 7.1.g)، وعند تفعيل المراقبة المحسنة تقترح البوابة تنبيهات موصى بها. **أداة تشخيص الأداء (Performance Diagnostics)** لأجهزة Azure تكمل VM Insights عندما تحتاج جمعاً تفصيلياً لمرة واحدة لمشكلة قائمة.
+**التنبيهات:** على بيانات VM Insights تُنشأ قواعد Log search (الموضوع 7.1.g)، وعند تفعيل المراقبة المحسنة تقترح بوابة Azure تنبيهات موصى بها. **أداة تشخيص الأداء (Performance Diagnostics)** لأجهزة Azure تكمل VM Insights عندما تحتاج جمعاً تفصيلياً لمرة واحدة لمشكلة قائمة.
 
 ```mermaid
 flowchart LR
@@ -1010,7 +1007,7 @@ flowchart LR
 
 #### مثال عملي
 
-تفعيل VM Insights الكلاسيكي لجهاز `VM-APP01` من البوابة: صفحة الجهاز ← *Monitoring* ← *Insights* (أو *Monitor* ← *Configure*/*Enable* حسب الواجهة) ← اختيار التجربة المعتمدة على السجلات ← *Data collection rule*: إنشاء قاعدة جديدة بمساحة العمل `law-corp-monitor` ودون تفعيل *Processes and dependencies (Map)* ← *Configure*. بعد 10–15 دقيقة تقريباً تبدأ البيانات بالظهور.
+تفعيل VM Insights الكلاسيكي لجهاز `VM-APP01` من بوابة Azure: صفحة الجهاز ← *Monitoring* ← *Insights* (أو *Monitor* ← *Configure*/*Enable* حسب تصميم البوابة) ← اختيار التجربة المعتمدة على السجلات ← *Data collection rule*: إنشاء قاعدة جديدة بمساحة العمل `law-corp-monitor` ودون تفعيل *Processes and dependencies (Map)* ← *Configure*. بعد 10–15 دقيقة تقريباً تبدأ البيانات بالظهور.
 
 استعلام يقارن المعالج والذاكرة المتاحة لكل الأجهزة في آخر 24 ساعة:
 
@@ -1042,45 +1039,45 @@ az monitor data-collection rule association list --resource "$VMID" -o table
 
 #### الأخطاء الشائعة
 
-- الظن أن `Percentage CPU` في *Metrics* يغني عن VM Insights؛ هو مقياس مضيف لا يرى مساحة القرص المنطقية ولا تفاصيل الضيف.
+- الظن أن `Percentage CPU` في *Metrics* يغني عن VM Insights؛ هو Metric على مستوى الـ Host لا يرى مساحة القرص المنطقية ولا تفاصيل الضيف.
 - تفعيل Map وDependency agent في نشر جديد رغم إعلان الإيقاف.
-- البحث عن بيانات VM Insights في `Perf` بينما المقاييس الافتراضية في `InsightsMetrics`.
+- البحث عن بيانات VM Insights في `Perf` بينما الـ Metrics الافتراضية في `InsightsMetrics`.
 - الحكم بالمتوسط وحده؛ P95 وMax تكشف الذروات التي يعاني منها المستخدمون.
-- نسيان أن خوادم المقر تحتاج Arc قبل أن تظهر في VM Insights.
+- نسيان أن Servers المقر تحتاج Arc قبل أن تظهر في VM Insights.
 - تفعيل الجهاز بقاعدة تشير إلى مساحة عمل مختلفة عن مساحة الفريق، فلا تظهر الأجهزة معاً في اللوحة.
 
 #### استكشاف الأعطال
 
 1. **الجهاز يظهر «Not monitored» أو بلا بيانات:** تحقق من امتداد `AzureMonitorWindowsAgent` (حالة *Provisioning succeeded*)، ومن الهوية المُدارة، ومن ارتباط قاعدة `MSVMI-`، ومن `Heartbeat`.
 2. **بيانات أداء تظهر لكن الخريطة فارغة:** Map يحتاج Dependency agent والخيار مفعّل في القاعدة، وهي ميزة في طور الإيقاف.
-3. **فجوات في الرسوم:** انقطاع الوكيل أو إعادة تشغيل؛ قارن بـ `Heartbeat` وسجل النشاط (Activity log) للجهاز.
-4. **امتداد AMA فاشل على جهاز Azure:** راجع وكيل الجهاز (Azure VM Agent) وسجلاته (الموضوع 7.2.f).
+3. **فجوات في الرسوم:** انقطاع الـ Agent أو إعادة تشغيل؛ قارن بـ `Heartbeat` وسجل النشاط (Activity log) للجهاز.
+4. **امتداد AMA فاشل على جهاز Azure:** راجع Azure VM Agent على الجهاز وسجلاته (الموضوع 7.2.f).
 
 #### نقاط مهمة للامتحان
 
-- مقاييس المضيف تلقائية ومجانية؛ بيانات الضيف تحتاج AMA وDCR.
-- VM Insights الكلاسيكي: قاعدة `MSVMI-*`، والجدول `InsightsMetrics`، وKQL، ويعمل مع أجهزة Azure وScale sets وخوادم Arc.
+- Metrics الـ Host تلقائية ومجانية؛ بيانات الضيف تحتاج AMA وDCR.
+- VM Insights الكلاسيكي: قاعدة `MSVMI-*`، والجدول `InsightsMetrics`، وKQL، ويعمل مع أجهزة Azure وScale sets وServers Arc.
 - عرض Performance: CPU Utilization % وAvailable Memory وLogical Disk IOPS/MB/s/Latency وMax Logical Disk Used % وBytes Sent/Received، مع المئين (P50/P90/P95/Max).
-- Map وDependency agent: يتوقفان في 30 يونيو 2028، ولا تفعيل جديد من البوابة منذ 30 سبتمبر 2025.
-- التجربة الحديثة: مقاييس OpenTelemetry في Azure Monitor workspace مع PromQL.
+- Map وDependency agent: يتوقفان في 30 يونيو 2028، ولا يُبنى عليهما نشر جديد.
+- التجربة الحديثة: Metrics OpenTelemetry في Azure Monitor workspace مع PromQL.
 - التفعيل على نطاق واسع بـ Azure Policy.
 
 #### أسئلة مراجعة
 
 1. فريق التطبيقات يشكو أن صفحة *Overview* للجهاز لا تعرض مساحة القرص `D:` الحرة. ماذا تفعل؟
-   <details><summary>الإجابة</summary>تفعيل VM Insights (أو المراقبة المحسنة) لتثبيت AMA وجمع مقاييس الضيف؛ مساحة القرص المنطقية لا تظهر في مقاييس المضيف.</details>
-2. تريد أن تُضم كل الأجهزة الجديدة في الاشتراك إلى VM Insights تلقائياً. ما الأداة؟
+   <details><summary>الإجابة</summary>تفعيل VM Insights (أو المراقبة المحسنة) لتثبيت AMA وجمع Metrics الضيف؛ مساحة القرص المنطقية لا تظهر في Metrics الـ Host.</details>
+2. تريد أن تُضم كل الأجهزة الجديدة في الـ Subscription إلى VM Insights تلقائياً. ما الأداة؟
    <details><summary>الإجابة</summary>Azure Policy بمبادرة تفعيل VM Insights مع AMA وقاعدة جمع البيانات، مع مهمة معالجة (Remediation task) للأجهزة الموجودة.</details>
 3. متوسط زمن القرص طبيعي لكن المستخدمين يشكون بطئاً متقطعاً. أي إعداد في عرض Performance يساعد؟
    <details><summary>الإجابة</summary>تغيير المئين إلى P95 أو Max لرسم Logical Disk Latency، لأن المتوسط يخفي الذروات المتقطعة.</details>
-4. مهندس جديد يريد تفعيل Map لتوثيق الاعتماديات بين خوادم التطبيق. بماذا تنصحه؟
-   <details><summary>الإجابة</summary>Map وDependency agent في طريقهما للإيقاف (30 يونيو 2028) ولا يُفعَّلان لأجهزة جديدة من البوابة؛ يُبحث عن بديل لتوثيق الاعتماديات بدلاً من البناء عليهما.</details>
+4. مهندس جديد يريد تفعيل Map لتوثيق الاعتماديات بين Servers التطبيق. بماذا تنصحه؟
+   <details><summary>الإجابة</summary>Map وDependency agent في طريقهما للإيقاف (30 يونيو 2028) وMicrosoft توصي بعدم استخدامهما في نشر جديد؛ يُبحث عن بديل لتوثيق الاعتماديات بدلاً من البناء عليهما.</details>
 5. استعلام على `Perf` لا يعيد بيانات VM Insights الافتراضية. لماذا؟
    <details><summary>الإجابة</summary>لأن VM Insights الكلاسيكي يكتب مقاييسه الافتراضية في `InsightsMetrics`؛ الجدول `Perf` للعدادات الإضافية المعرفة في قواعد أخرى.</details>
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد بعد في المستودع لاب يغطي VM Insights، ولا بنك أسئلة خاص بالموضوع؛ أقرب مادة هي [الوحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) لمفاهيم أداء الأجهزة الافتراضية، و[لاب 05-04-02: خط أساس PerfMon](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط — لمفاهيم العدادات نفسها.
+- لا يوجد بعد في المستودع Lab يغطي VM Insights، ولا بنك أسئلة خاص بالموضوع؛ أقرب مادة هي [الوحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) لمفاهيم أداء الـ VMs، و[Lab 05-04-02: خط أساس PerfMon](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط — لمفاهيم العدادات نفسها.
 - أقسام مرتبطة: [3.2.b إدارة السعة وتغيير الحجم](03-virtual-machines.md#topic-3.2.b)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.g التنبيهات](#topic-7.1.g)، و[7.2.e أعطال الأداء](#topic-7.2.e).
 
 <a id="topic-7.2.a"></a>
@@ -2285,7 +2282,7 @@ flowchart LR
     R -. "لا استعادة إلا من Backup" .-> B["الاستعادة الموثوقة<br/>DSRM + ntdsutil"]
 ```
 
-**الوقاية:** خيار **Protect object from accidental deletion** (السمة المقابلة في PowerShell `ProtectedFromAccidentalDeletion`) يضيف إدخال رفض حذف لـ Everyone، وهو مفعل افتراضياً على الـ OUs التي تُنشأ من ADUC أو ADAC. ويُضاف إليه تقليل من يملك صلاحية الحذف عبر التفويض (الموضوع 6.2.h).
+**الوقاية:** خيار **Protect object from accidental deletion** (السمة المقابلة في PowerShell `ProtectedFromAccidentalDeletion`) يضيف إلى الكائن إدخالات رفض (Deny) لـ Everyone على *Delete* و*Delete subtree*، وهو مفعل افتراضياً على الـ OUs التي تُنشأ من ADUC أو ADAC أو بـ `New-ADOrganizationalUnit`، أما المستخدمون والمجموعات فلا يُحمَون افتراضياً. ويُضاف إليه تقليل من يملك صلاحية الحذف عبر التفويض (الموضوع 6.2.h).
 
 #### مثال عملي
 
@@ -2332,7 +2329,7 @@ Finance...                                        organizationalUnit OU=Corp,DC=
 
 ```powershell
 # 1) الـ OU نفسها
-Get-ADObject -Filter 'isDeleted -eq $true -and msDS-LastKnownRDN -eq "Finance"' -IncludeDeletedObjects |
+Get-ADObject -LDAPFilter '(&(isDeleted=TRUE)(msDS-LastKnownRDN=Finance))' -IncludeDeletedObjects |
     Restore-ADObject
 
 # 2) كل ما كان بداخلها مباشرة
@@ -2346,7 +2343,7 @@ Get-ADUser 'salma.nasser' -Properties MemberOf | Select-Object -ExpandProperty M
 Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -ProtectedFromAccidentalDeletion $true
 ```
 
-ولاستعادة مستخدم واحد إلى OU مؤقتة للمراجعة: `Get-ADObject -Filter 'isDeleted -eq $true -and msDS-LastKnownRDN -eq "Omar Khalil"' -IncludeDeletedObjects | Restore-ADObject -TargetPath 'OU=Quarantine,DC=corp,DC=example,DC=com'`. في ADAC تكافئ ذلك **Restore To**.
+ولاستعادة مستخدم واحد إلى OU مؤقتة للمراجعة: `Get-ADObject -LDAPFilter '(&(isDeleted=TRUE)(msDS-LastKnownRDN=Omar Khalil))' -IncludeDeletedObjects | Restore-ADObject -TargetPath 'OU=Quarantine,DC=corp,DC=example,DC=com'`. السمة `msDS-LastKnownRDN` تحفظ الاسم الأصلي (RDN) للكائن المحذوف، والبحث بها أدق من `-like` على الاسم المعدّل. وبعد استعادة الأب في الخطوة 1 تعود قيمة `lastKnownParent` للأبناء لتشير إلى الـ DN الحي للـ OU، ولذلك تنجح الخطوة 2. في ADAC تكافئ ذلك **Restore To**.
 
 #### الأخطاء الشائعة
 
@@ -2364,7 +2361,7 @@ Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -Protect
 2. **`Restore-ADObject` يفشل بخطأ يخص الأب:** ابحث عن الأب المحذوف بالسمة `lastKnownParent` واستعده أولاً، أو استخدم `-TargetPath` إلى OU موجودة.
 3. **يفشل بسبب تعارض الاسم:** يوجد الآن كائن حي بالاسم نفسه (أنشأه أحدهم بعد الحذف). أعد تسمية الحي أو احذفه بعد التأكد، أو استعد إلى مكان آخر.
 4. **لا يجد البحث الكائن:** نسيت `-IncludeDeletedObjects`، أو الكائن تجاوز المدة فصار Recycled، أو حُذف قبل تفعيل السلة. هنا الحل الاستعادة الموثوقة.
-5. **من حذف ومتى؟** فعّل تدقيق تغييرات خدمة الدليل (Audit Directory Service Changes)، وابحث في سجل Security على الوحدات عن الحدث **5141** (حذف كائن في خدمة الدليل)، و`repadmin /showobjmeta` على الكائن المستعاد لمعرفة الوحدة الأصلية للتغيير.
+5. **من حذف ومتى؟** فعّل تدقيق تغييرات خدمة الدليل (Audit Directory Service Changes)، وابحث في سجل Security عن الحدث **5141** (حذف كائن في خدمة الدليل). يُسجَّل الحدث على الـ DC الذي نُفذ عليه الحذف فقط، وبشرط وجود SACL تدقيق على الكائن أو أحد آبائه يدقق عملية الحذف (راجعه في تبويب *Security* ← *Advanced* ← *Auditing* للـ Domain أو الـ OU). واستخدم `repadmin /showobjmeta` على الكائن المستعاد لمعرفة الوحدة الأصلية للتغيير.
 
 #### نقاط مهمة للامتحان
 
@@ -2407,7 +2404,7 @@ Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -Protect
 **إدارة كلمة مرور DSRM بـ ntdsutil:**
 
 - `ntdsutil "set dsrm password" "reset password on server null" q q` تعيين كلمة جديدة على الـ Server المحلي (يطلبها بشكل تفاعلي).
-- `ntdsutil "set dsrm password" "sync from domain account dsrmsync" q q` مزامنتها مع كلمة مرور حساب Domain مخصص (معطل عادة)، وتُكرر بمهمة مجدولة لتبقى متزامنة.
+- `ntdsutil "set dsrm password" "sync from domain account dsrmsync" q q` مزامنتها مع كلمة مرور حساب Domain مخصص (يمكن أن يبقى معطلاً)، وهي نسخ لمرة واحدة لا ربط دائم، لذلك تُكرر بمهمة مجدولة لتبقى متزامنة.
 
 **طرق الدخول إلى DSRM:**
 
@@ -2424,7 +2421,7 @@ Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -Protect
 **نوعا الاستعادة:**
 
 - **غير موثوقة (Non-authoritative):** تعيد قاعدة البيانات إلى حالة الـ Backup، ثم بعد الإقلاع العادي تحصل الوحدة على **InvocationID** جديد وتستقبل من الشركاء كل ما تغير بعد الـ Backup. مناسبة لقاعدة تالفة على DC واحد بينما الآخرون سليمون. **أي كائن حذفه الشركاء بعد الـ Backup سيُحذف مرة أخرى**، لذلك لا تصلح وحدها لإرجاع المحذوفات.
-- **موثوقة (Authoritative):** بعد الاستعادة غير الموثوقة، **وقبل إعادة التشغيل**، تُعلَّم كائنات محددة بأنها المرجع بـ `ntdsutil "activate instance ntds" "authoritative restore" "restore object <DN>"` أو `"restore subtree <DN>"`. تزيد الأداة رقم إصدار سمات هذه الكائنات بمقدار كبير (100000 افتراضياً)، فتفوز في حل التعارض وتُنسخ إلى كل الوحدات بدلاً من أن يُعاد حذفها. وتنشئ ntdsutil ملفاً نصياً بالكائنات المستعادة، وعند وجود Back-links مثل عضوية المجموعات ملف `.ldf` يُستورد بعد الإقلاع العادي بـ `ldifde -i -f <file>` لإعادة العضويات حسب الحالة. لا تُستعاد الـ Schema استعادة موثوقة.
+- **موثوقة (Authoritative):** بعد الاستعادة غير الموثوقة، **وقبل إعادة التشغيل**، تُعلَّم كائنات محددة بأنها المرجع بـ `ntdsutil "activate instance ntds" "authoritative restore" "restore object <DN>"` أو `"restore subtree <DN>"`. تزيد الأداة رقم إصدار سمات هذه الكائنات بمقدار كبير (100000 افتراضياً، ويمكن تحديده بالخيار `verinc <n>` بعد الـ DN)، فتفوز في حل التعارض وتُنسخ إلى كل الوحدات بدلاً من أن يُعاد حذفها. وتنشئ ntdsutil ملفاً نصياً بالكائنات المستعادة، وعند وجود Back-links مثل عضوية المجموعات ملف `.ldf` يُستورد على الوحدة نفسها بعد الإقلاع العادي واكتمال النسخ الوارد بـ `ldifde -i -k -f <file>` (الخيار `-k` يتجاهل أخطاء مثل وجود القيمة مسبقاً) لإعادة العضويات. لا تُستعاد الـ Schema استعادة موثوقة.
 
 ```mermaid
 flowchart TD
@@ -2489,7 +2486,7 @@ repadmin /showobjmeta DC01 "OU=Sales,OU=Corp,DC=corp,DC=example,DC=com"
 3. **عادت الكائنات ثم اختفت:** الاستعادة كانت غير موثوقة؛ كررها مع `authoritative restore`.
 4. **عادت الكائنات بلا عضوية في المجموعات:** استورد ملف LDF الذي أنشأته ntdsutil بـ `ldifde`.
 5. **بعد الاستعادة لا تنسخ الوحدة:** راجع `repadmin /showrepl` وسجل Directory Service؛ الحدث 2095 يعني تراجع USN (استعادة غير مدعومة)، والحدث 2042 تجاوز عمر الشاهد.
-6. **تلف القاعدة:** في DSRM أو مع إيقاف NTDS نفّذ `ntdsutil files integrity` ثم `semantic database analysis`.
+6. **تلف القاعدة:** في DSRM أو مع إيقاف NTDS نفّذ `ntdsutil "activate instance ntds" files integrity q q` ثم `ntdsutil "activate instance ntds" "semantic database analysis" go q q`.
 
 #### نقاط مهمة للامتحان
 

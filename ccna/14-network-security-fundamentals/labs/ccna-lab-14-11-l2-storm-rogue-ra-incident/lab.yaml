@@ -1,0 +1,55 @@
+id: ccna-lab-14-11-l2-storm-rogue-ra-incident
+title: "Layer 2 incident: broadcast storm, err-disable flapping and rogue IPv6 routers"
+track: ccna
+module: 14-network-security-fundamentals
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.7.c Storm control (confirm on the official exam page)"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.7.d RA guard (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml, physical]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 x2 (CML reference platform image) - CML-Free substitutes IOL-L2; physical Catalyst 2960-X/9200 to see storm-control enforcement"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1 - CML-Free substitutes IOL-XE"
+  - "An unmanaged switch/hub node that forwards BPDUs for HUB1 (GNS3 built-in Ethernet hub or CML unmanaged switch)"
+  - "Ubuntu 22.04/24.04 containers (free) for PC10, PC11 and ROGUE; ROGUE needs thc-ipv6 (atk6-fake_router6)"
+  - "7 nodes: exceeds the CML-Free 5-node limit - use GNS3, EVE-NG Community or CML Personal, or drop PC11 and HUB1 (see section 3)"
+summary: >-
+  A floor of two access switches suffers a broadcast storm from a looped meeting-room hub, a trunk that err-disables
+  and flaps every 30 seconds, and IPv6 hosts that alternately lose their default router or adopt a rogue one. Learners
+  preserve evidence, contain the storm, then find six faults in storm-control thresholds, units and actions, BPDU
+  protection, and RA guard roles, prefix lists and trusted ports, and finish with a verified access-port standard.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Router-on-a-stick, VLAN 10 and 99 gateway, legitimate RA source fe80::1"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW1.cfg
+    role: "Access switch with router uplink and STP root"
+  - name: SW2
+    type: switch
+    image: "IOSvL2 15.2"
+    config: configs/final/SW2.cfg
+    role: "Access switch with desk ports and the meeting-room hub"
+  - {name: HUB1, type: switch, image: "GNS3 Ethernet hub / CML unmanaged switch", role: "Meeting-room hub, both cables plugged into SW2 (loop)"}
+  - {name: PC10, type: workstation, image: "Ubuntu 22.04 container", role: "Desk host on SW2, 10.1.10.10 + SLAAC"}
+  - {name: PC11, type: workstation, image: "Ubuntu 22.04 container", role: "Desk host on SW1, 10.1.10.11 + SLAAC"}
+  - {name: ROGUE, type: workstation, image: "Ubuntu 22.04 container with thc-ipv6", role: "Hot-desk laptop sending rogue RAs, 10.1.10.66"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", note: "802.1Q trunk VLAN 10,99"}
+  - {a: "SW1:GigabitEthernet0/1", b: "SW2:GigabitEthernet0/1", note: "802.1Q trunk VLAN 10,99"}
+  - {a: "SW1:GigabitEthernet0/2", b: "PC11:eth0", subnet: "10.1.10.0/24"}
+  - {a: "SW2:GigabitEthernet0/2", b: "PC10:eth0", subnet: "10.1.10.0/24"}
+  - {a: "SW2:GigabitEthernet0/3", b: "HUB1:port1", note: "Meeting-room cable 1"}
+  - {a: "SW2:GigabitEthernet1/0", b: "HUB1:port2", note: "Meeting-room cable 2 - creates the loop"}
+  - {a: "SW2:GigabitEthernet1/1", b: "ROGUE:eth0", subnet: "10.1.10.0/24"}
+objectives:
+  - "ccna-200-301-v2.0:4.7.c"
+  - "ccna-200-301-v2.0:4.7.d"

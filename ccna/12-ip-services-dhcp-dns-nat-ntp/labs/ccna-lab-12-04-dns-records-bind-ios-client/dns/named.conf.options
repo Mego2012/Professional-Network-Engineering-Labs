@@ -1,0 +1,13 @@
+// NS1 - /etc/bind/named.conf.options for ccna-lab-12-04 (BIND 9.18, Ubuntu 22.04/24.04)
+acl "lab" { 10.0.0.0/16; 2001:db8::/32; 127.0.0.1; ::1; };
+
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { any; };
+    recursion yes;                 // PC1 and R1 use NS1 as their resolver
+    allow-recursion { lab; };
+    allow-query { lab; };
+    allow-transfer { none; };
+    dnssec-validation no;          // isolated lab: no path to the Internet root
+};

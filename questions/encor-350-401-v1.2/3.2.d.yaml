@@ -1,0 +1,603 @@
+certification: encor-350-401-v1.2
+topic: 3.2.d
+questions:
+- id: encor-350-401-v1.2-3.2.d-q0001
+  difficulty: easy
+  type: single
+  question: "What does policy-based routing (PBR) allow a router to do?"
+  choices:
+  - id: A
+    text: Exchange routes with neighbors using a policy-aware routing protocol
+    explanation: Incorrect. PBR is not a routing protocol and exchanges no routes.
+  - id: B
+    text: Filter routing updates received from OSPF or EIGRP neighbors on one specific ingress interface
+    explanation: Incorrect. That is route filtering with distribute lists or prefix lists.
+  - id: C
+    text: Translate private source addresses into public addresses on the way out
+    explanation: Incorrect. That is NAT.
+  - id: D
+    text: Forward packets based on criteria such as source address instead of only the destination
+    explanation: Correct. PBR overrides the normal destination-based lookup for matched traffic.
+  answer:
+  - D
+  explanation: PBR uses a route map with match conditions (usually an ACL) and set actions (next hop or interface).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0002
+  difficulty: easy
+  type: single
+  question: "Where is a PBR route map applied to affect transit traffic?"
+  choices:
+  - id: A
+    text: Inbound on the interface where the traffic arrives, with ip policy route-map
+    explanation: Correct. PBR is applied to packets received on that interface.
+  - id: B
+    text: Outbound on the interface facing the new next hop, with ip policy route-map out
+    explanation: Incorrect. PBR decisions are made when packets arrive.
+  - id: C
+    text: Under the routing protocol process with distribute-list
+    explanation: Incorrect. That filters routes, not packets.
+  - id: D
+    text: Globally with ip route-map policy
+    explanation: Incorrect. That is not a valid command; local traffic uses ip local policy route-map.
+  answer:
+  - A
+  explanation: PBR is always an ingress feature for transit traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0003
+  difficulty: easy
+  type: single
+  question: "Which route-map set command sends matched packets to 198.51.100.1 even when the routing table has a more specific route to the destination?"
+  choices:
+  - id: A
+    text: set ip default next-hop 198.51.100.1
+    explanation: Incorrect. The default form is used only when no explicit route exists.
+  - id: B
+    text: set ip precedence 198.51.100.1
+    explanation: Incorrect. Precedence is a QoS marking, not an IP address.
+  - id: C
+    text: set ip next-hop 198.51.100.1
+    explanation: Correct. set ip next-hop is applied before the normal routing table lookup.
+  - id: D
+    text: set metric 198.51.100.1
+    explanation: Incorrect. set metric applies to route redistribution, not packet forwarding.
+  answer:
+  - C
+  explanation: set ip next-hop takes priority over the RIB if the next hop is reachable on a connected network.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0004
+  difficulty: easy
+  type: single
+  question: "What happens to a packet that arrives on a PBR-enabled interface but matches no permit statement in the route map?"
+  choices:
+  - id: A
+    text: It is dropped
+    explanation: Incorrect. PBR does not drop unmatched traffic.
+  - id: B
+    text: It is routed normally using the routing table
+    explanation: Correct. Unmatched traffic falls back to destination-based routing.
+  - id: C
+    text: It is sent to the default next hop of the route map
+    explanation: Incorrect. There is no automatic default in the route map.
+  - id: D
+    text: It is sent to the CPU for process switching
+    explanation: Incorrect. Unmatched packets are switched normally.
+  answer:
+  - B
+  explanation: A route-map deny clause or no match means 'do not policy-route this packet', not 'drop it'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0005
+  difficulty: easy
+  type: single
+  question: "Which command applies a route map to packets generated by the router itself, such as pings sourced from the router?"
+  choices:
+  - id: A
+    text: ip policy route-map LOCAL on the loopback
+    explanation: Incorrect. Interface policies affect received transit packets.
+  - id: B
+    text: ip local policy route-map LOCAL
+    explanation: Correct. The global command applies PBR to locally originated traffic.
+  - id: C
+    text: route-map LOCAL local-traffic
+    explanation: Incorrect. This is not valid syntax.
+  - id: D
+    text: ip route local route-map LOCAL
+    explanation: Incorrect. Static routes do not reference route maps this way.
+  answer:
+  - B
+  explanation: Locally generated traffic is not received on any interface, so it needs the global local policy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0006
+  difficulty: medium
+  type: single
+  question: "When is set ip default next-hop used for a matched packet?"
+  choices:
+  - id: A
+    text: Always, before the routing table is consulted
+    explanation: Incorrect. That describes set ip next-hop.
+  - id: B
+    text: Only when the packet is generated by the router itself
+    explanation: Incorrect. That depends on ip local policy, not the set command.
+  - id: C
+    text: Only if the next hop is learned through BGP
+    explanation: Incorrect. The next hop can be any reachable address.
+  - id: D
+    text: Only if the routing table has no explicit route for the destination (a default route does not count)
+    explanation: Correct. The policy next hop is used only as a fallback.
+  answer:
+  - D
+  explanation: 'set ip next-hop: policy first, then RIB. set ip default next-hop: RIB first (excluding the default route), then policy.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the configuration. Traffic from 10.10.20.0/24 entering Gi0/1 should leave through 203.0.113.1, but it still follows the routing table. What is wrong?
+    ```
+    ip access-list extended GUESTS
+     permit ip 10.10.20.0 0.0.0.255 any
+    !
+    route-map PBR-GUEST permit 10
+     match ip address GUESTS
+     set ip next-hop 203.0.113.1
+    !
+    interface GigabitEthernet0/2
+     description Uplink to ISP-B (203.0.113.2/30)
+     ip policy route-map PBR-GUEST
+    ```
+  choices:
+  - id: A
+    text: The policy is applied on the uplink instead of Gi0/1 where the traffic arrives
+    explanation: Correct. PBR must be applied inbound on the ingress interface.
+  - id: B
+    text: The ACL must be a standard access list because PBR matches only source addresses
+    explanation: Incorrect. Extended ACLs are fully supported and common.
+  - id: C
+    text: The route map must be a deny statement to redirect traffic
+    explanation: Incorrect. permit with a match is required to apply the set action.
+  - id: D
+    text: set ip default next-hop must be used instead
+    explanation: Incorrect. That would make the policy weaker, not fix it.
+  answer:
+  - A
+  explanation: Move ip policy route-map PBR-GUEST to interface Gi0/1 and verify with show ip policy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0008
+  difficulty: medium
+  type: single
+  question: "Which command shows which interfaces have a PBR route map applied?"
+  choices:
+  - id: A
+    text: show ip route policy
+    explanation: Incorrect. This is not a valid command.
+  - id: B
+    text: show ip protocols
+    explanation: Incorrect. This shows routing protocol information.
+  - id: C
+    text: show ip policy
+    explanation: Correct. It lists interfaces and the route maps applied to them.
+  - id: D
+    text: show access-lists policy
+    explanation: Incorrect. This is not valid; show access-lists shows ACL counters only.
+  answer:
+  - C
+  explanation: 'Use show route-map to see match counters (policy routing matches: N packets) for each sequence.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0009
+  difficulty: medium
+  type: multiple
+  question: "Which two are valid match criteria commonly used in a PBR route map? (Choose two.)"
+  choices:
+  - id: A
+    text: match as-path to select packets by BGP AS path
+    explanation: Incorrect. AS path matching applies to BGP routes, not forwarded packets.
+  - id: B
+    text: match tag to select packets by OSPF route tag
+    explanation: Incorrect. Route tags apply to routes during redistribution.
+  - id: C
+    text: match length to select packets by Layer 3 packet size
+    explanation: Correct. PBR can match on packet length.
+  - id: D
+    text: match ip address with an ACL that matches source, destination or ports
+    explanation: Correct. ACL matching is the most common PBR criterion.
+  - id: E
+    text: match community to select packets by BGP community
+    explanation: Incorrect. Communities are route attributes, not packet fields.
+  answer:
+  - C
+  - D
+  explanation: PBR matches packet properties. Route attributes such as AS path, tag and community apply to routing policy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0010
+  difficulty: medium
+  type: single
+  question: "Which design need is a typical use case for PBR?"
+  choices:
+  - id: A
+    text: Advertise a default route into OSPF from the edge router
+    explanation: Incorrect. That uses default-information originate.
+  - id: B
+    text: Elect a single active gateway among two routers for a VLAN
+    explanation: Incorrect. That is an FHRP function.
+  - id: C
+    text: Prevent loops in a switched Layer 2 network that has many redundant uplinks between switches
+    explanation: Incorrect. That is spanning tree.
+  - id: D
+    text: Send guest traffic out of a cheaper Internet link while corporate traffic uses MPLS
+    explanation: Correct. Source-based path selection is a classic PBR use.
+  answer:
+  - D
+  explanation: PBR lets traffic of different classes take different paths even when destinations are the same.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0011
+  difficulty: medium
+  type: single
+  question: "Which statement about the order of PBR route-map sequences is correct?"
+  choices:
+  - id: A
+    text: All sequences are evaluated and the last match wins
+    explanation: Incorrect. Evaluation stops at the first match.
+  - id: B
+    text: Sequences are evaluated from the lowest number; the first matching sequence is applied
+    explanation: Correct. Route maps are processed top-down by sequence number.
+  - id: C
+    text: Deny sequences are always evaluated before permit sequences
+    explanation: Incorrect. Order depends only on the sequence number.
+  - id: D
+    text: Sequences are evaluated in the order they were typed
+    explanation: Incorrect. The sequence number determines the order.
+  answer:
+  - B
+  explanation: A matching deny sequence means the packet is routed normally; a matching permit sequence applies its set actions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0012
+  difficulty: medium
+  type: single
+  question: "A PBR next hop must only be used while it is reachable, otherwise traffic should use the routing table. Which feature supports this?"
+  choices:
+  - id: A
+    text: set ip next-hop recursive without any tracking object
+    explanation: Incorrect. Recursive next hops allow non-connected addresses but do not track reachability alone.
+  - id: B
+    text: ip policy route-map with the backup keyword on the interface
+    explanation: Incorrect. There is no backup keyword for ip policy.
+  - id: C
+    text: set ip next-hop verify-availability combined with an IP SLA track object
+    explanation: Correct. The policy is ignored when the tracked object is down.
+  - id: D
+    text: A floating static route with AD 250 toward the next hop
+    explanation: Incorrect. Static routes do not influence PBR next-hop validity.
+  answer:
+  - C
+  explanation: 'Example: set ip next-hop verify-availability 203.0.113.1 10 track 1, where track 1 follows an IP SLA probe.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0013
+  difficulty: medium
+  type: single
+  question: "What does set ip next-hop recursive allow in a PBR route map?"
+  choices:
+  - id: A
+    text: A next hop that is not directly connected, resolved through the routing table
+    explanation: Correct. The router looks up a route to that address and forwards accordingly.
+  - id: B
+    text: Multiple next hops that are used in round-robin order
+    explanation: Incorrect. Multiple next hops are tried in order, not round-robin.
+  - id: C
+    text: The route map to call itself again after modifying the packet
+    explanation: Incorrect. Route maps do not recurse.
+  - id: D
+    text: The router to forward the packet after rewriting it with a different source address
+    explanation: Incorrect. PBR does not translate addresses.
+  answer:
+  - A
+  explanation: Without recursive, set ip next-hop requires a directly connected next-hop address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Which statement is correct?
+    ```
+    R1# show route-map PBR-VOICE
+    route-map PBR-VOICE, permit, sequence 10
+      Match clauses:
+        ip address (access-lists): VOICE
+      Set clauses:
+        ip default next-hop 192.0.2.6
+      Policy routing matches: 0 packets, 0 bytes
+    R1# show ip route 10.200.0.0
+    Routing entry for 10.200.0.0/16
+      Known via "ospf 1", distance 110, metric 3
+    ```
+  choices:
+  - id: A
+    text: PBR is not applied on any interface, which is the only reason the counters are zero
+    explanation: Incorrect. Even with PBR applied, the counter would stay zero here.
+  - id: B
+    text: Voice traffic to 10.200.0.0/16 follows OSPF because an explicit route exists
+    explanation: Correct. default next-hop is used only when there is no explicit route.
+  - id: C
+    text: The ACL VOICE must permit 192.0.2.6 for the policy to work
+    explanation: Incorrect. The ACL matches the traffic, not the next hop.
+  - id: D
+    text: The route map is a deny statement, so traffic is dropped
+    explanation: Incorrect. The route map is permit, and PBR never drops by itself.
+  answer:
+  - B
+  explanation: To force the path, change to set ip next-hop 192.0.2.6.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0015
+  difficulty: hard
+  type: single
+  question: "A route map applied with ip policy has sequence 10 with set ip next-hop 192.0.2.1 192.0.2.5. 192.0.2.1 is unreachable (its interface is down). What happens to matched packets?"
+  choices:
+  - id: A
+    text: They are dropped because the first next hop failed
+    explanation: Incorrect. PBR tries the next address in the list.
+  - id: B
+    text: They are load-shared between both next hops
+    explanation: Incorrect. The list is an ordered failover list.
+  - id: C
+    text: They are sent to the CPU for process switching
+    explanation: Incorrect. The issue is resolved by the list order.
+  - id: D
+    text: They use 192.0.2.5, the next address in the list
+    explanation: Correct. The first available next hop in the list is used.
+  answer:
+  - D
+  explanation: With all listed next hops unavailable, the packet falls back to normal routing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0016
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about PBR are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: PBR affects only packets received on interfaces where the policy is applied, plus local traffic with ip local policy
+    explanation: Correct. It is an ingress, per-interface feature.
+  - id: B
+    text: PBR does not change the routing table; it overrides the forwarding decision for matched packets
+    explanation: Correct. The RIB stays the same.
+  - id: C
+    text: PBR advertises the policy next hop to neighbors through the IGP
+    explanation: Incorrect. PBR has no control-plane advertisement.
+  - id: D
+    text: PBR requires a routing protocol to be running on the router
+    explanation: Incorrect. PBR works with static or connected routes too.
+  - id: E
+    text: PBR changes the destination IP address of matched packets
+    explanation: Incorrect. PBR changes only the forwarding path.
+  answer:
+  - A
+  - B
+  explanation: Return traffic is not affected unless a policy is applied where it enters as well, which can create asymmetric paths.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0017
+  difficulty: hard
+  type: single
+  question: "Why can PBR create asymmetric routing?"
+  choices:
+  - id: A
+    text: Because return traffic follows the normal routing table unless a policy also steers it
+    explanation: Correct. Outbound and return paths can differ, which can break stateful firewalls.
+  - id: B
+    text: Because PBR changes the IP checksum of packets
+    explanation: Incorrect. PBR does not modify the packet.
+  - id: C
+    text: Because PBR only works on IPv6 packets
+    explanation: Incorrect. PBR supports IPv4 and IPv6.
+  - id: D
+    text: Because PBR disables CEF on the router
+    explanation: Incorrect. Modern platforms perform PBR in the CEF/hardware path.
+  answer:
+  - A
+  explanation: When using PBR with stateful devices or NAT, plan the return path explicitly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0018
+  difficulty: medium
+  type: single
+  question: "Which IPv6 command applies a PBR route map to packets entering an interface?"
+  choices:
+  - id: A
+    text: ip policy route-map V6-PBR
+    explanation: Incorrect. This applies to IPv4 traffic.
+  - id: B
+    text: ipv6 traffic-filter V6-PBR in
+    explanation: Incorrect. This applies an IPv6 ACL for filtering.
+  - id: C
+    text: ipv6 policy route-map V6-PBR
+    explanation: Correct. IPv6 PBR is applied with ipv6 policy route-map.
+  - id: D
+    text: ipv6 route-map V6-PBR input
+    explanation: Incorrect. This is not valid syntax.
+  answer:
+  - C
+  explanation: IPv6 PBR uses match ipv6 address and set ipv6 next-hop in the route map.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0019
+  difficulty: medium
+  type: single
+  question: "A PBR route-map sequence contains set ip next-hop 192.0.2.9 but no match statement. Which packets does the sequence apply to?"
+  choices:
+  - id: A
+    text: All packets that reach this sequence
+    explanation: Correct. A route-map sequence without match statements matches everything.
+  - id: B
+    text: No packets, because a sequence without match is ignored
+    explanation: Incorrect. A missing match clause does not disable the sequence.
+  - id: C
+    text: Only packets that match the implicit deny of the route map
+    explanation: Incorrect. The implicit deny applies only after the last sequence.
+  - id: D
+    text: Only packets sourced from the router itself
+    explanation: Incorrect. Local traffic is selected by ip local policy, not by a missing match.
+  answer:
+  - A
+  explanation: Omitting match statements is a quick way to policy-route all traffic arriving on an interface, but it is easy to do by mistake.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0020
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration. What happens to traffic from 10.1.1.0/24 to 10.2.2.0/24 entering Gi0/0?
+    ```
+    ip access-list extended WEB
+     permit tcp 10.1.1.0 0.0.0.255 any eq 443
+    !
+    route-map STEER deny 5
+     match ip address INTERNAL
+    route-map STEER permit 10
+     match ip address WEB
+     set ip next-hop 192.0.2.9
+    !
+    ip access-list extended INTERNAL
+     permit ip any 10.2.0.0 0.0.255.255
+    !
+    interface GigabitEthernet0/0
+     ip policy route-map STEER
+    ```
+  choices:
+  - id: A
+    text: HTTPS traffic is sent to 192.0.2.9 because sequence 10 matches it
+    explanation: Incorrect. Sequence 5 matches first.
+  - id: B
+    text: All of it is dropped because sequence 5 is a deny
+    explanation: Incorrect. A PBR deny does not drop packets.
+  - id: C
+    text: It is routed normally because sequence 5 matches and denies policy routing
+    explanation: Correct. The deny clause excludes internal destinations from PBR.
+  - id: D
+    text: Only non-HTTPS traffic is routed normally; HTTPS is dropped
+    explanation: Incorrect. Nothing is dropped by the route map.
+  answer:
+  - C
+  explanation: A deny sequence early in the route map is a common way to exclude internal traffic from PBR.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0021
+  difficulty: medium
+  type: single
+  question: "Which troubleshooting command shows real-time PBR decisions for packets?"
+  choices:
+  - id: A
+    text: debug ip routing
+    explanation: Incorrect. This shows RIB changes, not per-packet policy decisions.
+  - id: B
+    text: debug ip packet detail only
+    explanation: Incorrect. It is not policy specific and is not a valid keyword combination.
+  - id: C
+    text: show ip cef policy
+    explanation: Incorrect. This is not a valid command.
+  - id: D
+    text: debug ip policy
+    explanation: Correct. It shows whether packets are policy routed or rejected (normal forwarding).
+  answer:
+  - D
+  explanation: Use debug ip policy with care, ideally restricted by a conditional debug or ACL, because it can be very verbose.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.2.d-q0022
+  difficulty: hard
+  type: config-task
+  question: "On R1, traffic from the guest subnet 10.10.20.0/24 enters Gi0/1. Send it to ISP-B next hop 203.0.113.1 while all other traffic follows the routing table, and verify the policy."
+  model_answer: |-
+    R1(config)# ip access-list extended GUEST-NET
+    R1(config-ext-nacl)# permit ip 10.10.20.0 0.0.0.255 any
+    R1(config-ext-nacl)# exit
+    R1(config)# route-map PBR-GUEST permit 10
+    R1(config-route-map)# match ip address GUEST-NET
+    R1(config-route-map)# set ip next-hop 203.0.113.1
+    R1(config-route-map)# exit
+    R1(config)# interface GigabitEthernet0/1
+    R1(config-if)# ip policy route-map PBR-GUEST
+    R1(config-if)# end
+    R1# show ip policy
+    R1# show route-map PBR-GUEST
+    (Policy routing matches counter increases as guest traffic flows; other traffic is routed normally.)
+  explanation: Use an extended ACL for the match, a permit route-map sequence with set ip next-hop, and apply it inbound on the ingress interface.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc1812
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original

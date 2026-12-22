@@ -1,0 +1,358 @@
+certification: encor-350-401-v1.2
+topic: "5.3"
+questions:
+  - id: encor-350-401-v1.2-5.3-q0001
+    difficulty: easy
+    type: single
+    question: "Why must HTTP Basic authentication to a REST API always be used over HTTPS?"
+    choices:
+      - {id: A, text: "Base64 is a reversible encoding, not encryption", explanation: "Correct. 'Authorization: Basic ...' carries username:password in Base64, which is trivially reversible."}
+      - {id: B, text: "Basic authentication hashes the password with MD5, which is weak", explanation: "Incorrect. Basic does not hash; that is closer to Digest authentication."}
+      - {id: C, text: "HTTP servers refuse Basic authentication on port 80 by protocol design", explanation: "Incorrect. Nothing in HTTP prevents Basic over plain HTTP; that is why it is dangerous."}
+      - {id: D, text: "Basic authentication only works with TLS 1.3 cipher suites", explanation: "Incorrect. Basic authentication is independent of the TLS version."}
+    answer: [A]
+    explanation: "TLS provides confidentiality and server authentication; Basic itself provides neither (RFC 7617)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7617"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0002
+    difficulty: easy
+    type: single
+    question: "Which HTTP header carries the token that a Cisco Catalyst Center client sends with Intent API requests?"
+    choices:
+      - {id: A, text: "Authorization: Token", explanation: "Incorrect. Catalyst Center uses its own header name."}
+      - {id: B, text: "X-XSRF-TOKEN", explanation: "Incorrect. That header is used by SD-WAN Manager for write operations."}
+      - {id: C, text: "X-Auth-Token", explanation: "Correct. The token returned by the authentication API is sent in X-Auth-Token."}
+      - {id: D, text: "Cookie: JSESSIONID", explanation: "Incorrect. The session cookie is the SD-WAN Manager login mechanism."}
+    answer: [C]
+    explanation: "The token is obtained with POST /dna/system/api/v1/auth/token using Basic authentication, then reused until it expires."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0003
+    difficulty: easy
+    type: single
+    question: "Which HTTP status code indicates that a REST request lacked valid authentication credentials?"
+    choices:
+      - {id: A, text: "403 Forbidden", explanation: "Incorrect. 403 means the identity is known but not allowed to perform the action."}
+      - {id: B, text: "401 Unauthorized", explanation: "Correct. Missing, expired or invalid credentials return 401."}
+      - {id: C, text: "404 Not Found", explanation: "Incorrect. 404 means the resource does not exist (some APIs also use it to hide resources)."}
+      - {id: D, text: "500 Internal Server Error", explanation: "Incorrect. 5xx codes indicate server-side failures."}
+    answer: [B]
+    explanation: "Despite its name, 401 is about authentication; 403 is about authorization."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0004
+    difficulty: easy
+    type: single
+    question: "A read-only API user tries to delete a device through Catalyst Center. Which status code is expected?"
+    choices:
+      - {id: A, text: "201 Created", explanation: "Incorrect. Nothing is created."}
+      - {id: B, text: "401 Unauthorized", explanation: "Incorrect. The user is authenticated; the problem is permission."}
+      - {id: C, text: "409 Conflict", explanation: "Incorrect. 409 indicates a conflict with the current resource state."}
+      - {id: D, text: "403 Forbidden", explanation: "Correct. The authenticated identity lacks the role needed for this operation."}
+    answer: [D]
+    explanation: "Role-based access control (RBAC) maps each API user to the least privilege needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0005
+    difficulty: easy
+    type: single
+    question: "Which practice best protects an API key used by an automation script?"
+    choices:
+      - {id: A, text: "Keep it in a secrets vault, outside the code", explanation: "Correct. Secrets stay out of version control and can be rotated without code changes."}
+      - {id: B, text: "Hard-code it in the script and make the repository private", explanation: "Incorrect. Private repositories are cloned, forked and leaked; secrets in code persist in history."}
+      - {id: C, text: "Send it as a URL query parameter so it is easy to change", explanation: "Incorrect. URLs are recorded in proxy, browser and server logs."}
+      - {id: D, text: "Encode it in Base64 inside the script to hide its value", explanation: "Incorrect. Base64 is reversible encoding, not protection."}
+    answer: [A]
+    explanation: "Rotate keys regularly and scope them to the minimum permissions required."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://owasp.org/API-Security/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0006
+    difficulty: easy
+    type: single
+    question: "Which status code tells an API client that it has sent too many requests in a given period?"
+    choices:
+      - {id: A, text: "408 Request Timeout", explanation: "Incorrect. 408 means the server timed out waiting for the request."}
+      - {id: B, text: "503 Service Unavailable", explanation: "Incorrect. 503 indicates a server-side overload or maintenance, not a per-client limit."}
+      - {id: C, text: "429 Too Many Requests", explanation: "Correct. Rate limiting returns 429, often with a Retry-After header."}
+      - {id: D, text: "413 Content Too Large", explanation: "Incorrect. 413 concerns the size of the request body."}
+    answer: [C]
+    explanation: "Rate limiting protects controllers from abuse and runaway scripts; clients should back off and retry later."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6585"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the Python code. What is the security problem?
+      ```python
+      import requests
+
+      resp = requests.post(
+          "https://catc.corp.example.com/dna/system/api/v1/auth/token",
+          auth=("apiuser", "CHANGE_ME_LAB_ONLY"),
+          verify=False,
+      )
+      token = resp.json()["Token"]
+      ```
+    choices:
+      - {id: A, text: "Basic authentication cannot be used to obtain a token", explanation: "Incorrect. This endpoint expects Basic authentication."}
+      - {id: B, text: "The URL must use HTTP so the token can be read by monitoring tools", explanation: "Incorrect. HTTPS is required to protect credentials and tokens."}
+      - {id: C, text: "The token must be read from a response header, not from the JSON body", explanation: "Incorrect. The token is returned in the JSON body under 'Token'."}
+      - {id: D, text: "Certificate verification is disabled", explanation: "Correct. 'verify=False' accepts any certificate, so an attacker can impersonate the controller."}
+    answer: [D]
+    explanation: "Install the controller certificate chain in a trust store and pass 'verify=True' or a CA bundle path; also move the password out of the code."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0008
+    difficulty: medium
+    type: single
+    question: "How does a script authenticate to Cisco Catalyst SD-WAN Manager using the session-based method?"
+    choices:
+      - {id: A, text: "It POSTs credentials to /j_security_check and reuses the JSESSIONID cookie", explanation: "Correct. Subsequent requests carry the session cookie; write operations also need the XSRF token."}
+      - {id: B, text: "It sends an X-Auth-Token obtained from /dna/system/api/v1/auth/token", explanation: "Incorrect. That is Catalyst Center."}
+      - {id: C, text: "It opens an SSH session and runs commands over the NETCONF subsystem", explanation: "Incorrect. That describes NETCONF, not the SD-WAN Manager REST API."}
+      - {id: D, text: "It sends a client certificate only, with no username or password", explanation: "Incorrect. The session login uses form-encoded j_username and j_password."}
+    answer: [A]
+    explanation: "After login, GET /dataservice/client/token returns the value sent in the X-XSRF-TOKEN header for POST, PUT and DELETE requests."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0009
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the X-XSRF-TOKEN header required by SD-WAN Manager for state-changing requests?"
+    choices:
+      - {id: A, text: "It replaces the session cookie so the login is not needed", explanation: "Incorrect. The cookie is still required; the token is an additional check."}
+      - {id: B, text: "It encrypts the JSON payload before it is sent over HTTPS", explanation: "Incorrect. TLS already encrypts the payload; the token does not."}
+      - {id: C, text: "It defends against cross-site request forgery", explanation: "Correct. A forged request from another site cannot know the token value tied to the session."}
+      - {id: D, text: "It identifies the tenant in a multitenant deployment", explanation: "Incorrect. Tenant selection uses other mechanisms."}
+    answer: [C]
+    explanation: "CSRF tokens prove that a request came from a client that legitimately obtained the session, not from a malicious page in the same browser."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about bearer tokens such as those defined for OAuth 2.0 are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Any party holding the token can use it, so it must be protected in transit and at rest", explanation: "Correct. Bearer means possession is enough (RFC 6750)."}
+      - {id: B, text: "Short lifetimes limit the damage if a token is stolen", explanation: "Correct. Expiry and refresh reduce the window of misuse."}
+      - {id: C, text: "They are bound to the client's IP address by the protocol", explanation: "Incorrect. Plain bearer tokens are not bound to the client."}
+      - {id: D, text: "They are always encrypted so their content cannot be read", explanation: "Incorrect. A signed JWT, for example, is Base64url-encoded and readable."}
+      - {id: E, text: "They make TLS unnecessary because the token is a one-time value", explanation: "Incorrect. Tokens are reusable until expiry and must travel over TLS."}
+    answer: [A, B]
+    explanation: "Send bearer tokens in the 'Authorization: Bearer' header over TLS and never in URLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6750"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0011
+    difficulty: medium
+    type: single
+    question: "A JSON Web Token (JWT) is signed but not encrypted. What does that mean for its claims?"
+    choices:
+      - {id: A, text: "They can be read by anyone, but changes are detected by signature checks", explanation: "Correct. Signing gives integrity and authenticity, not confidentiality."}
+      - {id: B, text: "They are hidden from everyone except the issuing server", explanation: "Incorrect. Only encryption (JWE) hides the claims."}
+      - {id: C, text: "They can be modified freely because the signature covers only the header", explanation: "Incorrect. The signature covers the header and the payload."}
+      - {id: D, text: "They are valid forever because JWTs cannot carry an expiry", explanation: "Incorrect. The 'exp' claim sets an expiry time."}
+    answer: [A]
+    explanation: "Do not place secrets inside JWT claims; validate the signature, issuer, audience and expiry on every request (RFC 7519)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7519"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration of an IOS XE router used with RESTCONF. Which statement is correct?
+      ```
+      aaa new-model
+      aaa authentication login default local
+      aaa authorization exec default local
+      username api-ro privilege 1 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      ip http secure-server
+      ip http authentication local
+      no ip http server
+      restconf
+      ```
+    choices:
+      - {id: A, text: "RESTCONF runs over plain HTTP on port 80 because of 'restconf'", explanation: "Incorrect. 'no ip http server' disables plain HTTP; RESTCONF is served over HTTPS."}
+      - {id: B, text: "api-ro is refused because RESTCONF needs privilege 15", explanation: "Correct. IOS XE RESTCONF access requires a privilege-15 user."}
+      - {id: C, text: "api-ro can read operational data but not configuration", explanation: "Incorrect. IOS XE does not map privilege 1 to a read-only RESTCONF role; the user is refused."}
+      - {id: D, text: "RESTCONF ignores AAA and uses a separate API key", explanation: "Incorrect. RESTCONF on IOS XE authenticates through HTTP authentication and AAA."}
+    answer: [B]
+    explanation: "Restrict RESTCONF further with NACM rules, an ACL on the HTTPS server and a dedicated user with a strong secret."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0013
+    difficulty: medium
+    type: single
+    question: "Which control limits what an authenticated API account can change on a controller?"
+    choices:
+      - {id: A, text: "TLS 1.3 with forward secrecy", explanation: "Incorrect. TLS protects the channel; it does not decide what an account may change."}
+      - {id: B, text: "Role-based access control with least-privilege roles", explanation: "Correct. RBAC limits each account to the operations its role allows."}
+      - {id: C, text: "Rate limiting with 429 responses", explanation: "Incorrect. Rate limiting controls volume, not permissions."}
+      - {id: D, text: "Base64 encoding of the request body", explanation: "Incorrect. Encoding is not a security control."}
+    answer: [B]
+    explanation: "Create separate accounts for monitoring scripts (read-only) and provisioning workflows (write), and audit both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://owasp.org/API-Security/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0014
+    difficulty: medium
+    type: single
+    question: "Why should tokens and API keys never be placed in the URL query string?"
+    choices:
+      - {id: A, text: "Query strings are limited to 64 characters", explanation: "Incorrect. URL length limits are far larger and not the security concern."}
+      - {id: B, text: "TLS does not encrypt query strings, only headers", explanation: "Incorrect. TLS encrypts the whole HTTP request, including the URL path and query."}
+      - {id: C, text: "REST APIs ignore query parameters on POST requests", explanation: "Incorrect. Query parameters are valid on any method."}
+      - {id: D, text: "URLs are written to logs and browser history", explanation: "Correct. Secrets in URLs leak through logs and Referer headers even when TLS is used."}
+    answer: [D]
+    explanation: "Send credentials in headers (Authorization, X-Auth-Token) or bodies, over TLS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6750"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two measures harden the HTTPS server that exposes RESTCONF on an IOS XE device? (Choose two.)"
+    choices:
+      - {id: A, text: "no ip http server", explanation: "Correct. It disables plain HTTP so credentials are never sent in clear text."}
+      - {id: B, text: "ip http access-class ipv4 MGMT-ONLY", explanation: "Correct. Only management subnets permitted by the ACL can reach the web server."}
+      - {id: C, text: "ip http authentication enable", explanation: "Incorrect. Using the enable password gives everyone the same shared secret."}
+      - {id: D, text: "ip http max-connections 0", explanation: "Incorrect. This would not secure the server; it would disable its use."}
+      - {id: E, text: "service password-encryption", explanation: "Incorrect. It obfuscates stored passwords and does not affect the HTTPS service."}
+    answer: [A, B]
+    explanation: "Combine with 'ip http secure-server', a trusted certificate (trustpoint), AAA authentication and privilege-15 API users."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0016
+    difficulty: medium
+    type: single
+    question: "A controller sends webhook notifications to an external automation server. How can the receiver confirm that a notification really came from the controller?"
+    choices:
+      - {id: A, text: "Accept only requests whose User-Agent string matches the controller", explanation: "Incorrect. The User-Agent header is trivially forged."}
+      - {id: B, text: "Check that the JSON body contains the expected field names", explanation: "Incorrect. Anyone can send a body with the same structure."}
+      - {id: C, text: "Validate a shared secret or signature sent over HTTPS", explanation: "Correct. An authentication header or HMAC signature, plus TLS, proves the sender."}
+      - {id: D, text: "Reply with 202 Accepted so the controller resends real events", explanation: "Incorrect. Response codes do not authenticate the sender."}
+    answer: [C]
+    explanation: "Also restrict source addresses and reject replayed events with timestamps or IDs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exchange. A script ran for 70 minutes against Catalyst Center. Its early requests succeeded and the later ones failed. What should the script do?
+      ```
+      GET /dna/intent/api/v1/network-device   -> 200 OK      (t = 5 min)
+      GET /dna/intent/api/v1/network-device   -> 200 OK      (t = 40 min)
+      GET /dna/intent/api/v1/network-device   -> 401 Unauthorized (t = 65 min)
+      ```
+    choices:
+      - {id: A, text: "Request a new token when a 401 is returned, then retry once", explanation: "Correct. The token has expired; the client should re-authenticate and retry."}
+      - {id: B, text: "Retry the same request every second until it succeeds", explanation: "Incorrect. An expired token will never become valid again, and aggressive retries can trigger rate limiting."}
+      - {id: C, text: "Ask the administrator to grant the account a higher role", explanation: "Incorrect. Permission problems return 403, and the same request worked earlier."}
+      - {id: D, text: "Switch from HTTPS to HTTP so the token does not expire", explanation: "Incorrect. Transport has no effect on token lifetime, and HTTP would expose credentials."}
+    answer: [A]
+    explanation: "Catalyst Center tokens are short-lived (60 minutes by default). Robust scripts handle 401 by refreshing the token."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0018
+    difficulty: hard
+    type: single
+    question: "An API returns any site's devices when a user changes the site ID in the URL, even for sites the user is not allowed to see. Which API security weakness is this?"
+    choices:
+      - {id: A, text: "Excessive rate of requests from one client", explanation: "Incorrect. The issue occurs with a single request."}
+      - {id: B, text: "Broken object level authorization", explanation: "Correct. The server does not check that the caller may access the specific object ID requested."}
+      - {id: C, text: "Weak TLS cipher suites on the API endpoint", explanation: "Incorrect. Strong encryption does not prevent an authorized user from requesting the wrong object."}
+      - {id: D, text: "Cross-site request forgery through a malicious web page", explanation: "Incorrect. The user sends the request intentionally."}
+    answer: [B]
+    explanation: "BOLA tops the OWASP API Security Top 10: every request must be authorized against the specific object, not only against the endpoint."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://owasp.org/API-Security/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0019
+    difficulty: hard
+    type: multiple
+    question: "A team builds a pipeline that pushes changes through the SD-WAN Manager and Catalyst Center APIs. Which three controls reduce the risk of credential compromise? (Choose three.)"
+    choices:
+      - {id: A, text: "Dedicated service accounts with only the roles the pipeline needs", explanation: "Correct. Least privilege limits the impact of a stolen credential."}
+      - {id: B, text: "Credentials injected at run time from a secrets vault", explanation: "Correct. Secrets never appear in code or logs and can be rotated centrally."}
+      - {id: C, text: "Certificate verification enabled against the internal CA bundle", explanation: "Correct. It prevents credentials from being sent to an impersonating server."}
+      - {id: D, text: "One shared administrator account for all scripts and engineers", explanation: "Incorrect. Shared accounts remove accountability and maximize privilege."}
+      - {id: E, text: "Printing the token in the job log for troubleshooting", explanation: "Incorrect. Logs are widely readable; tokens in logs can be replayed until they expire."}
+    answer: [A, B, C]
+    explanation: "Add audit logging on the controllers and alerting on unusual API activity."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://owasp.org/API-Security/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0020
+    difficulty: hard
+    type: single
+    question: "Which mechanism authenticates an API client with a certificate during the TLS handshake instead of a password?"
+    choices:
+      - {id: A, text: "HTTP Digest authentication", explanation: "Incorrect. Digest is a challenge-response scheme based on a password."}
+      - {id: B, text: "Mutual TLS (mTLS)", explanation: "Correct. The server requests a client certificate and validates it against a trusted CA."}
+      - {id: C, text: "HTTP Strict Transport Security", explanation: "Incorrect. HSTS tells browsers to always use HTTPS; it does not authenticate clients."}
+      - {id: D, text: "An X-XSRF-TOKEN header", explanation: "Incorrect. That is a CSRF protection token."}
+    answer: [B]
+    explanation: "mTLS removes shared passwords from automation and binds identity to a private key that can be protected in hardware."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8446"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the response from a RESTCONF request. Which conclusion is correct?
+      ```
+      HTTP/1.1 403 Forbidden
+      Content-Type: application/yang-data+json
+
+      {
+        "ietf-restconf:errors": {
+          "error": [
+            {
+              "error-type": "protocol",
+              "error-tag": "access-denied",
+              "error-message": "access denied"
+            }
+          ]
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "The username or password was wrong", explanation: "Incorrect. Failed authentication returns 401."}
+      - {id: B, text: "The requested resource path does not exist", explanation: "Incorrect. A missing resource returns 404 with 'invalid-value' or similar."}
+      - {id: C, text: "The JSON body was malformed", explanation: "Incorrect. Malformed input returns 400 with 'malformed-message'."}
+      - {id: D, text: "The authenticated user is not authorized for this operation", explanation: "Correct. 403 with 'access-denied' indicates an authorization failure, for example by NACM rules."}
+    answer: [D]
+    explanation: "RFC 8040 maps the 'access-denied' error-tag to 401 or 403 and 'malformed-message' to 400; a 403 means the identity was established but the operation is not permitted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.3-q0022
+    difficulty: hard
+    type: single
+    question: "Which statement about API audit logging on network controllers is most accurate?"
+    choices:
+      - {id: A, text: "It is unnecessary when every API call already uses HTTPS", explanation: "Incorrect. Encryption protects transport but records nothing about who changed what."}
+      - {id: B, text: "It should capture the account and the changes made, but never secrets", explanation: "Correct. Audit trails support accountability and incident response without leaking credentials."}
+      - {id: C, text: "It should include full request headers so tokens can be replayed in tests", explanation: "Incorrect. Logging tokens creates a new credential leak."}
+      - {id: D, text: "It replaces the need for role-based access control", explanation: "Incorrect. Logging detects misuse after the fact; RBAC prevents it."}
+    answer: [B]
+    explanation: "Forward controller audit logs to a SIEM and alert on unusual write operations or failed authentication bursts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://owasp.org/API-Security/"]
+    source: original

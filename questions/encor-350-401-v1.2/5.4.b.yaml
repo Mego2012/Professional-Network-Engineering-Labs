@@ -1,0 +1,364 @@
+certification: encor-350-401-v1.2
+topic: "5.4.b"
+questions:
+  - id: encor-350-401-v1.2-5.4.b-q0001
+    difficulty: easy
+    type: single
+    question: "In an 802.1X deployment, which role does the access switch play?"
+    choices:
+      - {id: A, text: "Supplicant", explanation: "Incorrect. The supplicant is the endpoint requesting access."}
+      - {id: B, text: "Authenticator", explanation: "Correct. The switch relays EAP between the endpoint and the server and enforces the result on the port."}
+      - {id: C, text: "Authentication server", explanation: "Incorrect. That is the RADIUS server, such as Cisco ISE."}
+      - {id: D, text: "Certificate authority", explanation: "Incorrect. A CA issues certificates; it is not an 802.1X role."}
+    answer: [B]
+    explanation: "Supplicant (endpoint) - EAPoL - Authenticator (switch or WLC) - RADIUS - Authentication server (ISE)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which protocol carries EAP messages between the supplicant and the authenticator on a wired port?"
+    choices:
+      - {id: A, text: "RADIUS over UDP", explanation: "Incorrect. RADIUS is used between the authenticator and the server."}
+      - {id: B, text: "TACACS+ over TCP", explanation: "Incorrect. TACACS+ is for device administration."}
+      - {id: C, text: "LLDP with security TLVs", explanation: "Incorrect. LLDP is a discovery protocol."}
+      - {id: D, text: "EAP over LAN (EAPoL)", explanation: "Correct. EAPoL frames (EtherType 0x888E) carry EAP on the link before the port is authorized."}
+    answer: [D]
+    explanation: "Until authentication succeeds, an 802.1X port typically allows only EAPoL (and CDP/LLDP), so the endpoint has no IP connectivity."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3748"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which method authenticates a printer that has no 802.1X supplicant?"
+    choices:
+      - {id: A, text: "MAC Authentication Bypass (MAB)", explanation: "Correct. The switch sends the device MAC address to RADIUS as its identity."}
+      - {id: B, text: "EAP-TLS with machine certificates", explanation: "Incorrect. EAP-TLS needs a supplicant and a certificate."}
+      - {id: C, text: "PEAP with MSCHAPv2", explanation: "Incorrect. PEAP also requires a supplicant."}
+      - {id: D, text: "TACACS+ command authorization", explanation: "Incorrect. It controls CLI commands on network devices."}
+    answer: [A]
+    explanation: "MAC addresses are easy to spoof, so combine MAB with profiling and restrictive authorization (dACL or VLAN)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which EAP method uses certificates on both the client and the server and is considered the strongest common choice?"
+    choices:
+      - {id: A, text: "PEAP-MSCHAPv2", explanation: "Incorrect. Only the server uses a certificate; the client uses a password inside the tunnel."}
+      - {id: B, text: "EAP-MD5", explanation: "Incorrect. EAP-MD5 has no server authentication and is weak."}
+      - {id: C, text: "EAP-TLS", explanation: "Correct. Mutual certificate authentication removes passwords from the process."}
+      - {id: D, text: "LEAP", explanation: "Incorrect. LEAP is a legacy Cisco method with known weaknesses."}
+    answer: [C]
+    explanation: "EAP-TLS requires a PKI to issue and manage client certificates; PEAP is simpler to deploy but relies on passwords."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5216"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0005
+    difficulty: easy
+    type: single
+    question: "What is the main difference between EPP and EDR endpoint products?"
+    choices:
+      - {id: A, text: "EPP encrypts the disk, while EDR encrypts network traffic", explanation: "Incorrect. Neither is defined by encryption."}
+      - {id: B, text: "EPP runs only on servers, while EDR runs only on laptops", explanation: "Incorrect. Both run on many endpoint types."}
+      - {id: C, text: "EDR replaces the firewall, while EPP replaces the IPS", explanation: "Incorrect. Neither replaces network controls."}
+      - {id: D, text: "EPP prevents known threats; EDR records activity to detect and investigate", explanation: "Correct. EDR continuously records process, file and network activity for detection, hunting and response."}
+    answer: [D]
+    explanation: "Cisco Secure Endpoint combines prevention (EPP) with detection and response (EDR), including retrospective file analysis."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/207/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0006
+    difficulty: easy
+    type: single
+    question: "Which Cisco product acts as the RADIUS policy server for 802.1X, MAB, profiling and posture?"
+    choices:
+      - {id: A, text: "Cisco Identity Services Engine (ISE)", explanation: "Correct. ISE authenticates endpoints and returns authorization results such as VLANs, dACLs and SGTs."}
+      - {id: B, text: "Cisco Catalyst SD-WAN Validator orchestrator", explanation: "Incorrect. The Validator orchestrates SD-WAN control connections."}
+      - {id: C, text: "Cisco Umbrella", explanation: "Incorrect. Umbrella provides DNS and web security."}
+      - {id: D, text: "Cisco Secure Network Analytics", explanation: "Incorrect. It analyses flow telemetry."}
+    answer: [A]
+    explanation: "ISE also provides guest portals (WebAuth), TrustSec SGT assignment and TACACS+ for device administration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0007
+    difficulty: medium
+    type: single
+    question: "What is the purpose of RADIUS Change of Authorization (CoA)?"
+    choices:
+      - {id: A, text: "To let the switch change the RADIUS shared secret automatically", explanation: "Incorrect. Shared secrets are configured, not negotiated by CoA."}
+      - {id: B, text: "To let the policy server change an existing session's authorization", explanation: "Correct. ISE can reauthenticate, bounce the port or apply a new policy after posture or a threat event."}
+      - {id: C, text: "To convert a RADIUS session into a TACACS+ session", explanation: "Incorrect. The protocols are independent."}
+      - {id: D, text: "To change the VLAN of a trunk port without authentication", explanation: "Incorrect. CoA acts on authenticated sessions."}
+    answer: [B]
+    explanation: "CoA is defined in RFC 5176. On IOS XE it requires 'aaa server radius dynamic-author' with the ISE nodes as clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5176"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0008
+    difficulty: medium
+    type: single
+    question: "What does ISE posture assessment check?"
+    choices:
+      - {id: A, text: "The physical location of the switch port", explanation: "Incorrect. Location may be used in policy, but posture is about the endpoint state."}
+      - {id: B, text: "The VLAN ID assigned by DHCP", explanation: "Incorrect. DHCP does not assign VLANs."}
+      - {id: C, text: "Endpoint compliance such as antivirus, patches and disk encryption", explanation: "Correct. Non-compliant endpoints can be given restricted access until remediated."}
+      - {id: D, text: "The MAC address vendor prefix of the endpoint", explanation: "Incorrect. That is a profiling attribute."}
+    answer: [C]
+    explanation: "Posture is typically evaluated by the Secure Client posture module, and CoA moves the endpoint to full access when it becomes compliant."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5176"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which 802.1X host mode lets an IP phone and a PC behind it authenticate separately on one access port, in the voice and data domains?"
+    choices:
+      - {id: A, text: "single-host", explanation: "Incorrect. Only one endpoint is allowed on the port."}
+      - {id: B, text: "multi-host", explanation: "Incorrect. After the first device authenticates, all others are allowed without authentication."}
+      - {id: C, text: "multi-auth with no voice VLAN", explanation: "Incorrect. multi-auth allows several data devices; the phone and voice domain are not the point here."}
+      - {id: D, text: "multi-domain", explanation: "Correct. One device is allowed in the data domain and one in the voice domain, each authenticated individually."}
+    answer: [D]
+    explanation: "multi-auth allows multiple authenticated data clients (plus one voice client); multi-host trusts all after the first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two authorization results can ISE return to a switch after a successful 802.1X authentication? (Choose two.)"
+    choices:
+      - {id: A, text: "A downloadable ACL (dACL) applied to the session", explanation: "Correct. dACLs filter the endpoint's traffic at the port."}
+      - {id: B, text: "A Security Group Tag (SGT) for TrustSec", explanation: "Correct. The SGT classifies the endpoint for group-based policy."}
+      - {id: C, text: "A new IOS XE software image for the switch", explanation: "Incorrect. Image management is not an authorization result."}
+      - {id: D, text: "An OSPF area assignment for the port", explanation: "Incorrect. Routing protocols are not configured by RADIUS authorization."}
+      - {id: E, text: "The switch's enable secret", explanation: "Incorrect. Credentials are never pushed this way."}
+    answer: [A, B]
+    explanation: "Other common results are a dynamic VLAN and a URL redirect for posture or guest portals."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0011
+    difficulty: medium
+    type: single
+    question: "Which 802.1X deployment mode lets every endpoint connect while authentication results are only logged?"
+    choices:
+      - {id: A, text: "Monitor mode", explanation: "Correct. Open authentication allows all traffic so administrators can see who would fail before enforcing."}
+      - {id: B, text: "Closed mode", explanation: "Incorrect. Closed mode allows only EAPoL before successful authentication."}
+      - {id: C, text: "Low-impact mode", explanation: "Incorrect. Low-impact mode applies a pre-authentication ACL that allows limited traffic."}
+      - {id: D, text: "Multi-domain mode", explanation: "Incorrect. Multi-domain is a host mode, not a deployment phase."}
+    answer: [A]
+    explanation: "Typical rollout: monitor, then low-impact, then closed mode, reducing the risk of blocking legitimate users."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What is the status of the endpoint?
+      ```
+      Switch# show access-session interface GigabitEthernet1/0/10 details
+                  Interface:  GigabitEthernet1/0/10
+                MAC Address:  0050.56aa.1b2c
+               IPv4 Address:  10.30.10.25
+                  User-Name:  00-50-56-AA-1B-2C
+                     Status:  Authorized
+                     Domain:  DATA
+             Oper host mode:  multi-auth
+      Server Policies:
+                  ACS ACL:  xACSACLx-IP-PRINTERS-63f1c2a0
+      Method status list:
+             Method           State
+             dot1x            Stopped
+             mab              Authc Success
+      ```
+    choices:
+      - {id: A, text: "It passed 802.1X with a certificate and received a VLAN", explanation: "Incorrect. dot1x is stopped and no VLAN is listed; MAB succeeded."}
+      - {id: B, text: "It failed both methods and is in the guest VLAN", explanation: "Incorrect. The status is Authorized and MAB succeeded."}
+      - {id: C, text: "It is authorized by MAB and filtered with a downloadable ACL", explanation: "Correct. The user name is the MAC address, MAB succeeded and a dACL was applied."}
+      - {id: D, text: "It is in the voice domain because of the multi-auth host mode", explanation: "Incorrect. The Domain line shows DATA."}
+    answer: [C]
+    explanation: "dot1x 'Stopped' after timeouts plus a successful MAB is typical for devices without supplicants, such as printers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which global command enables 802.1X on a Catalyst switch?"
+    choices:
+      - {id: A, text: "aaa authentication dot1x enable", explanation: "Incorrect. The method list syntax is 'aaa authentication dot1x default group <group>'."}
+      - {id: B, text: "dot1x system-auth-control", explanation: "Correct. It enables 802.1X globally; ports also need 'dot1x pae authenticator' and port control."}
+      - {id: C, text: "ip dot1x enable", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "authentication global 802.1x", explanation: "Incorrect. This is not valid syntax."}
+    answer: [B]
+    explanation: "Also required: AAA with a dot1x method list, RADIUS servers and, per port, 'authentication port-control auto' or 'access-session port-control auto'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0014
+    difficulty: medium
+    type: single
+    question: "Which ISE capability identifies device types, such as IP phones or cameras, from attributes like DHCP options, CDP/LLDP and the MAC OUI?"
+    choices:
+      - {id: A, text: "Posture assessment", explanation: "Incorrect. Posture checks compliance, not device type."}
+      - {id: B, text: "Guest sponsorship", explanation: "Incorrect. Sponsors approve guest accounts."}
+      - {id: C, text: "TACACS+ command sets", explanation: "Incorrect. They control CLI command authorization."}
+      - {id: D, text: "Profiling", explanation: "Correct. Probes collect attributes and match them against profiling policies."}
+    answer: [D]
+    explanation: "Profiles drive authorization for MAB devices, for example permitting only camera traffic to the video server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about PEAP are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The server presents a certificate to build a TLS tunnel", explanation: "Correct. The tunnel protects the inner authentication."}
+      - {id: B, text: "The user commonly authenticates with a password inside the tunnel, using MSCHAPv2", explanation: "Correct. PEAP-MSCHAPv2 is widely used with Active Directory."}
+      - {id: C, text: "Every client must have its own certificate", explanation: "Incorrect. That is EAP-TLS."}
+      - {id: D, text: "It runs between the switch and ISE without RADIUS", explanation: "Incorrect. EAP is still carried in RADIUS to the server."}
+      - {id: E, text: "It does not require the client to validate the server certificate", explanation: "Incorrect. Skipping server validation exposes credentials to rogue servers."}
+    answer: [A, B]
+    explanation: "Clients must validate the server certificate; otherwise an attacker's fake RADIUS server can capture MSCHAPv2 exchanges."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3748"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which method is commonly used to give visitors temporary network access through a browser portal?"
+    choices:
+      - {id: A, text: "MAB with a static MAC list", explanation: "Incorrect. Visitor MAC addresses are unknown in advance."}
+      - {id: B, text: "Web authentication (WebAuth)", explanation: "Correct. Guests are redirected to a portal where they log in or accept terms."}
+      - {id: C, text: "EAP-TLS with corporate certificates", explanation: "Incorrect. Visitors do not have corporate certificates."}
+      - {id: D, text: "MACsec with a pre-shared key", explanation: "Incorrect. MACsec encrypts links; it is not a guest login method."}
+    answer: [B]
+    explanation: "Central WebAuth on ISE uses MAB first, then a URL redirect to the guest portal, followed by CoA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5176"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. ISE sends a CoA after a posture change, but the switch ignores it. What is missing?
+      ```
+      aaa new-model
+      radius server ISE1
+       address ipv4 10.20.0.30 auth-port 1812 acct-port 1813
+       key CHANGE_ME_LAB_ONLY
+      aaa group server radius ISE-GRP
+       server name ISE1
+      aaa authentication dot1x default group ISE-GRP
+      aaa authorization network default group ISE-GRP
+      dot1x system-auth-control
+      ```
+    choices:
+      - {id: A, text: "An accounting method list for the dot1x sessions", explanation: "Incorrect. Accounting is recommended, but its absence does not stop CoA processing."}
+      - {id: B, text: "'aaa server radius dynamic-author' with ISE as a client", explanation: "Correct. Without it, the switch does not accept CoA requests."}
+      - {id: C, text: "A TACACS+ server for the CoA messages", explanation: "Incorrect. CoA is a RADIUS extension."}
+      - {id: D, text: "'ip radius source-interface' on the uplink", explanation: "Incorrect. Source interface matters for matching, but CoA still needs the dynamic-author configuration."}
+    answer: [B]
+    explanation: "Example: 'aaa server radius dynamic-author' / 'client 10.20.0.30 server-key CHANGE_ME_LAB_ONLY'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5176"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0018
+    difficulty: hard
+    type: single
+    question: "An access port uses 'authentication order dot1x mab' and 'authentication priority dot1x mab'. A laptop with a supplicant connects after a printer was authorized by MAB on the same multi-auth port. What happens?"
+    choices:
+      - {id: A, text: "The laptop is blocked because MAB already succeeded", explanation: "Incorrect. multi-auth authenticates each MAC session separately."}
+      - {id: B, text: "The laptop is authorized by MAB because it is tried first", explanation: "Incorrect. dot1x is first in the order."}
+      - {id: C, text: "The printer is disconnected because dot1x has higher priority", explanation: "Incorrect. Priority applies within a session, not between different MAC sessions."}
+      - {id: D, text: "The laptop gets its own session and authenticates with dot1x", explanation: "Correct. Each MAC has its own session; the laptop answers EAPoL and authenticates with 802.1X."}
+    answer: [D]
+    explanation: "Order decides which method is tried first; priority lets a higher-priority method interrupt a lower one for the same endpoint."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0019
+    difficulty: hard
+    type: multiple
+    question: "Why should network access control be combined with endpoint protection rather than used alone? (Choose two.)"
+    choices:
+      - {id: A, text: "802.1X verifies identity at connect time but does not detect malware running later", explanation: "Correct. An authenticated device can still be compromised."}
+      - {id: B, text: "EDR detections can trigger ISE to quarantine the endpoint through CoA", explanation: "Correct. The integration turns detection into network containment."}
+      - {id: C, text: "Endpoint agents replace the need for RADIUS servers", explanation: "Incorrect. RADIUS is still needed for network authentication."}
+      - {id: D, text: "802.1X encrypts all endpoint traffic end to end", explanation: "Incorrect. 802.1X authenticates; MACsec or IPsec encrypts."}
+      - {id: E, text: "MAB provides strong cryptographic identity for IoT devices", explanation: "Incorrect. MAC addresses can be spoofed."}
+    answer: [A, B]
+    explanation: "Identity, posture and behaviour together provide continuous trust evaluation, a core zero trust idea."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/207/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0020
+    difficulty: hard
+    type: single
+    question: "A camera authenticated by MAB is unplugged, and an attacker connects a laptop spoofing the camera's MAC address. Which control limits the damage most?"
+    choices:
+      - {id: A, text: "A longer reauthentication timer on the port", explanation: "Incorrect. Reauthentication would succeed again with the spoofed MAC."}
+      - {id: B, text: "Switching the port to multi-host mode", explanation: "Incorrect. multi-host would allow even more devices without authentication."}
+      - {id: C, text: "A camera-only dACL plus profiling that flags changed device attributes", explanation: "Correct. The dACL limits access to the video server, and profiling can detect that the device no longer looks like a camera."}
+      - {id: D, text: "PEAP on the port", explanation: "Incorrect. The camera has no supplicant."}
+    answer: [C]
+    explanation: "MAB should always be paired with least-privilege authorization and profiling-based anomaly detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0021
+    difficulty: hard
+    type: single
+    question: "In low-impact mode, what is the role of the static ACL configured on the access port?"
+    choices:
+      - {id: A, text: "It permits limited traffic such as DHCP before authentication", explanation: "Correct. After authorization, a dACL from ISE replaces or overrides that access for the session."}
+      - {id: B, text: "It blocks EAPoL frames so MAB is used instead", explanation: "Incorrect. EAPoL must not be blocked."}
+      - {id: C, text: "It encrypts traffic until authentication completes", explanation: "Incorrect. ACLs do not encrypt."}
+      - {id: D, text: "It replaces the need for RADIUS authorization on that port", explanation: "Incorrect. RADIUS authorization still decides the final access."}
+    answer: [A]
+    explanation: "Low-impact mode balances security and usability: devices boot (PXE, DHCP) while full access waits for authentication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3580"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.b-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure access switch SW1 for 802.1X with MAB fallback against ISE at 10.20.0.30 (RADIUS key CHANGE_ME_LAB_ONLY): define the server and group ISE-GRP, AAA lists for dot1x, network authorization and accounting, CoA from ISE, enable 802.1X globally, and on GigabitEthernet1/0/10 (access VLAN 10, voice VLAN 110) use multi-domain host mode with dot1x first and MAB second. Include verification commands."
+    model_answer: |
+      configure terminal
+      aaa new-model
+      radius server ISE1
+       address ipv4 10.20.0.30 auth-port 1812 acct-port 1813
+       key CHANGE_ME_LAB_ONLY
+      aaa group server radius ISE-GRP
+       server name ISE1
+      aaa authentication dot1x default group ISE-GRP
+      aaa authorization network default group ISE-GRP
+      aaa accounting dot1x default start-stop group ISE-GRP
+      aaa server radius dynamic-author
+       client 10.20.0.30 server-key CHANGE_ME_LAB_ONLY
+      dot1x system-auth-control
+      interface GigabitEthernet1/0/10
+       switchport mode access
+       switchport access vlan 10
+       switchport voice vlan 110
+       authentication host-mode multi-domain
+       authentication order dot1x mab
+       authentication priority dot1x mab
+       authentication port-control auto
+       mab
+       dot1x pae authenticator
+       spanning-tree portfast
+      end
+      show access-session interface GigabitEthernet1/0/10 details
+      show aaa servers
+    explanation: "This uses the legacy authentication commands; on IBNS 2.0 the same intent is expressed with access-session commands and a policy-map of type control subscriber."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original

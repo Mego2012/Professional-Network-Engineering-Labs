@@ -1,0 +1,352 @@
+certification: encor-350-401-v1.2
+topic: "1.3.b"
+questions:
+  - id: encor-350-401-v1.2-1.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which SD-Access fabric role connects the fabric to the traditional (non-fabric) part of the network?"
+    choices:
+      - {id: A, text: "Fabric edge node", explanation: "Incorrect. Edges connect endpoints inside the fabric."}
+      - {id: B, text: "Control plane node", explanation: "Incorrect. It tracks endpoint locations; it is not a handoff point by itself."}
+      - {id: C, text: "Intermediate node", explanation: "Incorrect. Intermediate nodes only route underlay traffic."}
+      - {id: D, text: "Border node", explanation: "Correct. Borders hand off traffic between the fabric and external or legacy networks."}
+    answer: [D]
+    explanation: "Border handoffs can be Layer 3 (VRF-lite with BGP per VN) or Layer 2 (VN to VLAN) for migration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0002
+    difficulty: medium
+    type: single
+    question: "How is a Layer 3 handoff from an SD-Access border node to a traditional network usually built?"
+    choices:
+      - {id: A, text: "A single trunk with all VNs merged into the global routing table", explanation: "Incorrect. That would break macro-segmentation."}
+      - {id: B, text: "A VXLAN tunnel built from every fabric edge node directly to the legacy core switches", explanation: "Incorrect. Edges do not tunnel to legacy devices."}
+      - {id: C, text: "VRF-lite with one 802.1Q subinterface or SVI per VN and an eBGP session per VRF", explanation: "Correct. This keeps each VN separated outside the fabric."}
+      - {id: D, text: "A Layer 2 port channel carrying every user VLAN of the fabric", explanation: "Incorrect. That is a Layer 2 handoff, not Layer 3."}
+    answer: [C]
+    explanation: "Catalyst Center automates the border side of the IP handoff; the peer (often a fusion router) is configured to match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0003
+    difficulty: medium
+    type: single
+    question: "What is the main purpose of a fusion router in an SD-Access deployment?"
+    choices:
+      - {id: A, text: "To leak routes between VNs and shared services such as DHCP, DNS and ISE", explanation: "Correct. Fusion routing gives each VN controlled access to common services."}
+      - {id: B, text: "To build the IS-IS underlay between all fabric nodes during LAN automation", explanation: "Incorrect. The underlay is built by the fabric switches."}
+      - {id: C, text: "To act as the LISP map-server for every fabric site", explanation: "Incorrect. That is the control plane node."}
+      - {id: D, text: "To provide the anycast gateway for wireless clients", explanation: "Incorrect. Gateways are on fabric edges."}
+    answer: [A]
+    explanation: "The fusion device sits outside the fabric, peers per VRF with the border and leaks only the required prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0004
+    difficulty: medium
+    type: single
+    question: "What does a Layer 2 handoff (Layer 2 border) provide during a migration to SD-Access?"
+    choices:
+      - {id: A, text: "It routes between the fabric and the WAN with BGP", explanation: "Incorrect. That is a Layer 3 handoff."}
+      - {id: B, text: "It bridges a fabric IP pool to a traditional VLAN so hosts in the same subnet can communicate", explanation: "Correct. Hosts can move gradually while keeping their addresses."}
+      - {id: C, text: "It replaces IS-IS with STP in the underlay", explanation: "Incorrect. The underlay stays routed."}
+      - {id: D, text: "It converts scalable group tags into VLAN IDs so that the legacy access switches can enforce policy", explanation: "Incorrect. VLANs do not carry SGTs."}
+    answer: [B]
+    explanation: "With a Layer 2 handoff the default gateway for the subnet must exist only in the fabric (anycast gateway); the legacy SVI is removed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0005
+    difficulty: hard
+    type: scenario
+    question: |-
+      A subnet is being migrated with a Layer 2 handoff. Hosts on the traditional side intermittently lose their gateway. Refer to the configuration that is still present on the legacy distribution switch. What is the fix?
+      ```
+      interface Vlan300
+       description USERS-BLDG-B (fabric anycast gateway is 10.30.0.1/24)
+       ip address 10.30.0.1 255.255.255.0
+       no shutdown
+      ```
+    choices:
+      - {id: A, text: "Move the VLAN to an extended node attached to the border", explanation: "Incorrect. This does not remove the conflicting gateway."}
+      - {id: B, text: "Change the HSRP priority on the legacy distribution switch to 200", explanation: "Incorrect. The problem is a duplicate gateway, not HSRP priority."}
+      - {id: C, text: "Add a second Layer 2 border node for the same VLAN so that the gateway load is shared", explanation: "Incorrect. Multiple Layer 2 borders for one VLAN can create loops."}
+      - {id: D, text: "Shut down or remove the legacy SVI so the fabric anycast gateway is the only gateway", explanation: "Correct. Two gateways with the same IP cause ARP conflicts."}
+    answer: [D]
+    explanation: "During a Layer 2 migration, the gateway for the subnet lives in the fabric; traditional hosts reach it through the Layer 2 border."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0006
+    difficulty: easy
+    type: single
+    question: "Which protocol shares IP-to-SGT bindings with devices that cannot receive inline SGT tags, such as some firewalls or legacy switches?"
+    choices:
+      - {id: A, text: "SXP (SGT Exchange Protocol)", explanation: "Correct. SXP sends IP-SGT mappings over TCP to peers that enforce policy."}
+      - {id: B, text: "OMP", explanation: "Incorrect. OMP is the SD-WAN control plane."}
+      - {id: C, text: "VTP", explanation: "Incorrect. VTP propagates VLAN information."}
+      - {id: D, text: "LISP (Locator/ID Separation Protocol)", explanation: "Incorrect. LISP carries location mappings, not SGT bindings to legacy devices."}
+    answer: [A]
+    explanation: "Group policy can extend outside the fabric through SXP or inline tagging on TrustSec-capable links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two migration approaches are commonly used when moving a traditional campus to SD-Access? (Choose two.)"
+    choices:
+      - {id: A, text: "Parallel: build the fabric on new hardware next to the existing network and move users over", explanation: "Correct. Lower risk, but needs new hardware and space."}
+      - {id: B, text: "Disable all VLANs and use only static routes", explanation: "Incorrect. This is not a migration approach."}
+      - {id: C, text: "Run SD-Access on the WAN routers only", explanation: "Incorrect. SD-Access is a campus fabric."}
+      - {id: D, text: "Incremental: convert existing supported switches into fabric roles in place", explanation: "Correct. Lower cost, but higher risk and more careful planning."}
+      - {id: E, text: "Flash-cut: replace the whole campus and the WAN in one maintenance window", explanation: "Incorrect. This is not a recommended SD-Access migration approach."}
+    answer: [A, D]
+    explanation: "Both approaches typically use border handoffs (Layer 3 and Layer 2) to keep the old and new networks connected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on the device that peers with an SD-Access border node. What does it implement?
+      ```
+      interface GigabitEthernet0/0/1.3001
+       encapsulation dot1Q 3001
+       vrf forwarding CAMPUS
+       ip address 172.16.1.2 255.255.255.252
+      !
+      router bgp 65002
+       address-family ipv4 vrf CAMPUS
+        neighbor 172.16.1.1 remote-as 65001
+        neighbor 172.16.1.1 activate
+      ```
+    choices:
+      - {id: A, text: "A LISP map-server registration sent from the border node to the control plane", explanation: "Incorrect. BGP is used for the handoff, not LISP registration."}
+      - {id: B, text: "A per-VN VRF-lite handoff with eBGP from the border (AS 65001)", explanation: "Correct. The subinterface and VRF-aware BGP carry one VN outside the fabric."}
+      - {id: C, text: "A Layer 2 handoff that bridges VLAN 3001 into the fabric", explanation: "Incorrect. The interface is routed with an IP address in a VRF."}
+      - {id: D, text: "An iBGP session inside the fabric underlay", explanation: "Incorrect. The AS numbers differ, so it is eBGP, and the underlay uses IS-IS."}
+    answer: [B]
+    explanation: "Each VN gets its own VLAN, subinterface, VRF and BGP address family on the peer (often a fusion router)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc4364"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which SD-Access border type is used when the border connects to known networks, such as a data center or shared services, rather than to the Internet?"
+    choices:
+      - {id: A, text: "Anywhere border", explanation: "Incorrect. This combines internal and external behavior."}
+      - {id: B, text: "External border", explanation: "Incorrect. External borders provide the default exit to unknown destinations."}
+      - {id: C, text: "Internal border", explanation: "Correct. It imports and advertises specific known prefixes."}
+      - {id: D, text: "Extended border", explanation: "Incorrect. This is not an SD-Access border type."}
+    answer: [C]
+    explanation: "External = default route to unknown destinations, internal = specific known networks, anywhere = both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0010
+    difficulty: hard
+    type: single
+    question: "Endpoints in the fabric request addresses from a DHCP server in a shared services network outside the fabric. What is required for this to work?"
+    choices:
+      - {id: A, text: "The DHCP server must be connected directly to every fabric edge", explanation: "Incorrect. Edges relay DHCP; the server can be remote."}
+      - {id: B, text: "DHCP must be disabled in favor of static IP addresses inside the fabric", explanation: "Incorrect. DHCP is fully supported in SD-Access."}
+      - {id: C, text: "The DHCP server must be registered as a LISP EID with the control plane node of each fabric site", explanation: "Incorrect. Servers outside the fabric are reached via the border."}
+      - {id: D, text: "The DHCP server must be reachable from the VN, normally via route leaking on a fusion router", explanation: "Correct. The edge relays DHCP, and the reply returns through the border."}
+    answer: [D]
+    explanation: "Shared services reachability per VN is a common interoperability task; the edge adds option 82 information so replies reach the right edge."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0011
+    difficulty: medium
+    type: single
+    question: "What is an IP-based transit between SD-Access sites?"
+    choices:
+      - {id: A, text: "Running one large fabric site with all switches in one IS-IS area", explanation: "Incorrect. That is not a transit."}
+      - {id: B, text: "Fabric sites joined by a traditional routed WAN or MPLS VPN through border handoffs", explanation: "Correct. VXLAN is terminated at each site border."}
+      - {id: C, text: "Bridging every VLAN between sites through Layer 2 borders", explanation: "Incorrect. Transits are routed."}
+      - {id: D, text: "Extending VXLAN encapsulation from site to site using dedicated transit control plane nodes", explanation: "Incorrect. That is SD-Access transit."}
+    answer: [B]
+    explanation: "SD-Access transit keeps VXLAN and SGT end to end; IP-based transit uses VRF-lite or similar and needs SXP or inline tagging to keep SGTs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0012
+    difficulty: medium
+    type: single
+    question: "Which statement about SD-Access transit compared with IP-based transit is correct?"
+    choices:
+      - {id: A, text: "IP-based transit requires LISP on every WAN router", explanation: "Incorrect. The WAN routers are ordinary IP routers."}
+      - {id: B, text: "SD-Access transit removes the need for any border nodes", explanation: "Incorrect. Sites still connect through borders."}
+      - {id: C, text: "SD-Access transit keeps VXLAN encapsulation, VN and SGT information between sites", explanation: "Correct. Native fabric encapsulation spans the transit."}
+      - {id: D, text: "IP-based transit automatically carries the SGT inside VXLAN headers across the WAN provider", explanation: "Incorrect. VXLAN ends at the border with IP-based transit."}
+    answer: [C]
+    explanation: "Choose SD-Access transit where the transport supports the MTU and latency needs (for example a metro network), IP-based transit across a WAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0013
+    difficulty: easy
+    type: single
+    question: "Which device type lets traditional Layer 2 switches that are not fabric-capable connect endpoints into SD-Access VNs?"
+    choices:
+      - {id: A, text: "Extended node", explanation: "Correct. Extended nodes attach to a fabric edge over a trunk."}
+      - {id: B, text: "Fusion router", explanation: "Incorrect. Fusion routers leak routes outside the fabric."}
+      - {id: C, text: "Intermediate node", explanation: "Incorrect. Intermediate nodes do not attach endpoints."}
+      - {id: D, text: "Map resolver", explanation: "Incorrect. This is a control plane function."}
+    answer: [A]
+    explanation: "Extended nodes bring industrial or outdoor switches into the fabric policy domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0014
+    difficulty: hard
+    type: single
+    question: "A customer keeps its existing centralized WLC and CAPWAP tunnels while the wired network moves to SD-Access. What is this wireless design called?"
+    choices:
+      - {id: A, text: "Mesh wireless", explanation: "Incorrect. Mesh is about wireless backhaul."}
+      - {id: B, text: "Over-the-top (OTT) wireless", explanation: "Correct. CAPWAP tunnels cross the fabric as ordinary traffic."}
+      - {id: C, text: "FlexConnect local switching", explanation: "Incorrect. FlexConnect is a separate AP mode, not an SD-Access integration model."}
+      - {id: D, text: "Fabric-enabled wireless", explanation: "Incorrect. Fabric wireless uses VXLAN from AP to edge."}
+    answer: [B]
+    explanation: "OTT is a migration or compatibility option; client traffic does not get fabric policy until fabric wireless is used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0015
+    difficulty: medium
+    type: single
+    question: "How does an SD-Access fabric reach destinations that are not registered in the control plane, such as the Internet?"
+    choices:
+      - {id: A, text: "Edges flood the packets to all other edge nodes", explanation: "Incorrect. There is no flooding for unknown IP destinations."}
+      - {id: B, text: "The control plane node routes the packets to the ISP", explanation: "Incorrect. The control plane node does not forward data."}
+      - {id: C, text: "The packets are dropped unless a static default route is configured on every edge node", explanation: "Incorrect. The default map-cache entry points to the border."}
+      - {id: D, text: "Edges send that traffic to the external border, which acts as the proxy ETR", explanation: "Correct. The border advertises the default route outside the fabric."}
+    answer: [D]
+    explanation: "Unknown destinations go to the border (PETR), which connects to the external routing domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0016
+    difficulty: hard
+    type: single
+    question: "Why should a Layer 2 handoff be used carefully and for a limited time?"
+    choices:
+      - {id: A, text: "It disables the anycast gateway on every fabric edge", explanation: "Incorrect. Anycast gateways keep working."}
+      - {id: B, text: "It forces the fabric underlay to change from IS-IS to OSPF", explanation: "Incorrect. The underlay protocol is not affected."}
+      - {id: C, text: "It extends a Layer 2 domain into the traditional network, which brings back loop and flooding risks", explanation: "Correct. It is meant mainly for migration."}
+      - {id: D, text: "It prevents ISE from assigning SGTs to fabric endpoints", explanation: "Incorrect. SGT assignment continues."}
+    answer: [C]
+    explanation: "Keep Layer 2 handoffs small, avoid multiple Layer 2 borders for the same VLAN, and remove them after migration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two methods can carry group policy information from an SD-Access fabric to non-fabric TrustSec devices? (Choose two.)"
+    choices:
+      - {id: A, text: "SXP sessions that advertise IP-to-SGT bindings", explanation: "Correct. SXP works with devices that cannot tag inline."}
+      - {id: B, text: "VTP advertisements on the trunk", explanation: "Incorrect. VTP carries VLAN information only."}
+      - {id: C, text: "Native LISP map-replies sent to the firewall", explanation: "Incorrect. LISP carries location data, not SGT policy for firewalls."}
+      - {id: D, text: "Inline SGT tagging (Cisco Metadata) on the handoff links", explanation: "Correct. Capable devices receive the SGT in each frame."}
+      - {id: E, text: "HSRP authentication strings", explanation: "Incorrect. HSRP is unrelated to group policy."}
+    answer: [A, D]
+    explanation: "Keeping SGTs consistent across domains lets firewalls and legacy switches enforce group-based policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which component automates the creation of the border handoff VLANs, VRFs and BGP sessions on the border node?"
+    choices:
+      - {id: A, text: "Cisco Catalyst Center", explanation: "Correct. It provisions the border side of the IP handoff."}
+      - {id: B, text: "Cisco ISE", explanation: "Incorrect. ISE handles identity and policy."}
+      - {id: C, text: "The control plane node", explanation: "Incorrect. It tracks endpoints; it does not push configuration."}
+      - {id: D, text: "The fusion router", explanation: "Incorrect. The fusion side is often configured manually."}
+    answer: [A]
+    explanation: "Catalyst Center generates the border configuration; the external peer must be configured to match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0019
+    difficulty: easy
+    type: single
+    question: "In a traditional campus being connected to SD-Access, where does inter-VN traffic flow if a policy allows it?"
+    choices:
+      - {id: A, text: "Out of the fabric through the border to a fusion router or firewall, and back in", explanation: "Correct. VNs are separate VRFs inside the fabric."}
+      - {id: B, text: "Through the control plane node", explanation: "Incorrect. The control plane node does not forward data."}
+      - {id: C, text: "Directly between two fabric edge nodes without leaving the fabric", explanation: "Incorrect. VRFs do not route between each other without leaking."}
+      - {id: D, text: "Through the Catalyst Center appliance", explanation: "Incorrect. Catalyst Center is not in the data path."}
+    answer: [A]
+    explanation: "Inter-VN communication is a deliberate policy decision, usually through a fusion device or firewall."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0020
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the migration status. Which border handoff connects the two user groups?
+      ```
+      Traditional users:  VLAN 120, 10.12.0.0/24, gateway on legacy distribution
+      Fabric users:       IP pool 10.40.0.0/24 in VN CORP, anycast gateway 10.40.0.1
+      Requirement:        both groups must communicate
+      ```
+    choices:
+      - {id: A, text: "A GRE tunnel from each access switch", explanation: "Incorrect. Not part of the SD-Access interoperability model."}
+      - {id: B, text: "Layer 3 handoff from the border node", explanation: "Correct. Routed handoff connects different subnets."}
+      - {id: C, text: "Layer 2 handoff for every VLAN", explanation: "Incorrect. Layer 2 handoff is for the same subnet."}
+      - {id: D, text: "An extended node for each traditional VLAN", explanation: "Incorrect. Extended nodes add endpoints to the fabric, not routed handoffs."}
+    answer: [B]
+    explanation: "Different subnets: Layer 3 handoff. Same subnet split between fabric and legacy: Layer 2 handoff."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0021
+    difficulty: hard
+    type: single
+    question: "A border node learns a default route from the upstream network for a VN. How do fabric edges use it?"
+    choices:
+      - {id: A, text: "The default route is converted into an SGT", explanation: "Incorrect. Routes are not converted to SGTs."}
+      - {id: B, text: "The control plane node advertises it through OSPF to the edges", explanation: "Incorrect. The overlay uses LISP, not OSPF."}
+      - {id: C, text: "Every edge installs the default route in its global routing table", explanation: "Incorrect. VN routing is inside VRFs and LISP, not the global table."}
+      - {id: D, text: "The border registers or advertises the external reachability, and edges forward unknown traffic to it", explanation: "Correct. The edge map-cache default entry points toward the proxy ETR."}
+    answer: [D]
+    explanation: "External borders are the exit for unknown destinations; internal borders register specific prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0022
+    difficulty: medium
+    type: single
+    question: "Why is a firewall commonly placed at the border or fusion layer in an SD-Access design that connects to the traditional network?"
+    choices:
+      - {id: A, text: "To replace the control plane node", explanation: "Incorrect. The control plane must run LISP."}
+      - {id: B, text: "To build VXLAN tunnels to every fabric edge", explanation: "Incorrect. Firewalls are outside the fabric."}
+      - {id: C, text: "To inspect and control traffic between VNs and between the fabric and outside networks", explanation: "Correct. Firewalls add stateful control at the handoff."}
+      - {id: D, text: "To act as the anycast gateway for wired users", explanation: "Incorrect. Gateways are on fabric edges."}
+    answer: [C]
+    explanation: "Firewalls can also learn SGTs via SXP or inline tagging for group-based rules."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.b-q0023
+    difficulty: medium
+    type: multiple
+    question: "A Layer 2 handoff is used to migrate VLAN 300 into the fabric. Which two conditions apply? (Choose two.)"
+    choices:
+      - {id: A, text: "Every fabric edge must have a trunk to the legacy switch", explanation: "Incorrect. Only the Layer 2 border connects to the legacy VLAN."}
+      - {id: B, text: "The handoff must use eBGP between the border and the legacy switch", explanation: "Incorrect. BGP is for the Layer 3 handoff."}
+      - {id: C, text: "The subnet is the same on both sides of the handoff", explanation: "Correct. The handoff bridges one subnet between the fabric and the traditional VLAN."}
+      - {id: D, text: "The default gateway for the subnet exists only in the fabric as the anycast gateway", explanation: "Correct. A second gateway on the legacy side would conflict."}
+      - {id: E, text: "The traditional VLAN must use a different subnet from the fabric IP pool", explanation: "Incorrect. That would require a Layer 3 handoff."}
+    answer: [C, D]
+    explanation: "Layer 2 handoff = same subnet, VLAN mapped to the fabric pool, gateway in the fabric, and it is removed when migration ends."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original

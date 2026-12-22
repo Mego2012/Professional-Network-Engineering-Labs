@@ -1,0 +1,63 @@
+id: ccna-lab-06-08-edge-host-fault-hunt
+title: Edge-Host Fault Hunt - IP Phones, a Hypervisor and a Bonded Firewall Appliance
+track: ccna
+module: 06-vlans-and-trunking
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v2.0: 2.2 Layer 2 switch port attributes for edge hosts (2.2.c VoIP phone, 2.2.d virtualized hosts, 2.2.e appliances)"
+  - "CCNA 200-301 v2.0: 2.4 Troubleshoot basic L2/L3 connectivity; 2.5.d BPDU guard"
+  - "CCNA 200-301 v1.1: 2.1.a Access ports (data and voice); 2.2.a Trunk ports; 2.2.c Native VLAN"
+  - "CCNA 200-301 v1.1: 2.4 EtherChannel (LACP); 2.5.d BPDU guard"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "Three Linux nodes with iproute2 (free): Ubuntu 22.04/24.04 cloud image recommended; FW1 needs 2 NICs and the bonding module"
+  - "Optional, physical gear: PoE Catalyst and a real IP phone for the CDP/LLDP-MED and PoE checks in section 11 (optional Fault 7)"
+  - "Packet Tracer is not suitable for the full hunt (no LACP bond or VLAN-tagging hosts)"
+  - "5 nodes - fits the CML-Free limit"
+summary: >-
+  Six planted edge-port faults across three device types: voice VLAN set to dot1p and pruned from the uplink, a hypervisor
+  trunk with a missing VM VLAN, a native-VLAN mismatch for host management and a BPDU-guard shutdown caused by the vSwitch,
+  and a static bundle facing an LACP firewall. Diagnose from switch and host evidence, fix, and prove each profile.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Gateways (SVIs), no planted fault"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Access switch with the planted faults"}
+  - name: DESK1
+    type: workstation
+    image: "Ubuntu 22.04 cloud image or Alpine Linux (iproute2)"
+    os: "Linux"
+    config: "scripts/DESK1.sh"
+    role: "IP phone (tagged VLAN 20) + PC (untagged VLAN 10)"
+  - name: HV1
+    type: server
+    image: "Ubuntu 22.04 cloud image (Linux, iproute2)"
+    os: "Linux"
+    config: "scripts/HV1.sh"
+    role: "Virtualization host: VM1 VLAN 110, VM2 VLAN 130, management VLAN 120"
+  - name: FW1
+    type: firewall
+    image: "Ubuntu 22.04 cloud image (Linux, bonding) as appliance stand-in"
+    os: "Linux"
+    config: "scripts/FW1.sh"
+    role: "Routed firewall, bond0 LACP in VLAN 100"
+links:
+  - {a: "DSW1:Gi0/0", b: "ASW1:Gi0/0", note: "802.1Q trunk, native 999"}
+  - {a: "ASW1:Gi0/1", b: "DESK1:eth0", subnet: "10.0.10.0/24, 10.0.20.0/24", note: "access 10, voice 20"}
+  - {a: "ASW1:Gi0/2", b: "HV1:eth0", subnet: "10.0.110.0/24, 10.0.120.0/24, 10.0.130.0/24", note: "edge trunk"}
+  - {a: "ASW1:Gi1/0", b: "FW1:eth1", subnet: "10.0.100.0/24", note: "Po1 member"}
+  - {a: "ASW1:Gi1/1", b: "FW1:eth2", subnet: "10.0.100.0/24", note: "Po1 member"}
+objectives:
+  - "ccna-200-301-v1.1:2.1.a"
+  - "ccna-200-301-v1.1:2.2.a"
+  - "ccna-200-301-v1.1:2.2.c"
+  - "ccna-200-301-v1.1:2.4"
+  - "ccna-200-301-v1.1:2.5.d"
+  - "ccna-200-301-v2.0:2.2.c"
+  - "ccna-200-301-v2.0:2.2.d"
+  - "ccna-200-301-v2.0:2.2.e"
+  - "ccna-200-301-v2.0:2.4"
+  - "ccna-200-301-v2.0:2.5.d"

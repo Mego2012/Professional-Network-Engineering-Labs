@@ -1,0 +1,46 @@
+id: ccna-lab-07-04-l2-l3-physical-interfaces
+title: Layer 2 and Layer 3 Physical Interfaces on a Multilayer Switch and a Router
+track: ccna
+module: 07-inter-vlan-routing
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 60
+exam_mapping:
+  - "CCNA 200-301 v2.0: 2.1.a Configure network infrastructure connectivity - Layer 2/Layer 3 physical interfaces"
+  - "CCNA 200-301 v2.0: 2.1.d Switch virtual interface (SVI)"
+  - "CCNA 200-301 v1.1: 1.1.b Explain the role and function of Layer 2 and Layer 3 switches"
+scope: exam
+platforms: [packet-tracer, gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image) - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "Alternative: Cisco Packet Tracer 8.x (free, Networking Academy account) - 3650-24PS (add a power supply), 2960, ISR 4331"
+  - "5 nodes - fits the CML-Free limit"
+summary: >-
+  Convert a multilayer-switch port from Layer 2 to a routed port, compare it with access/trunk ports, SVIs and a
+  router's native Layer 3 interface, and prove each interface type with show commands and end-to-end pings.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9 / ISR 4331 (Packet Tracer)"
+    config: configs/final/R1.cfg
+    role: "Upstream router; Loopback0 10.0.0.1 stands in for the data centre"
+  - name: DSW1
+    type: multilayer-switch
+    image: "IOSvL2 15.2 / Catalyst 3650 (Packet Tracer)"
+    config: configs/final/DSW1.cfg
+    role: "Distribution switch: routed port, trunk, access port, SVIs"
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2 / Catalyst 2960 (Packet Tracer)", config: configs/final/ASW1.cfg, role: "Layer 2 access switch"}
+  - {name: PC1, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 host on ASW1"}
+  - {name: PC2, type: workstation, image: "VPCS / PT PC", role: "VLAN 10 host directly on a DSW1 access port"}
+links:
+  - {a: "R1:Gi0/0", b: "DSW1:Gi0/0", subnet: "10.255.4.0/30", note: "Layer 3 on both ends: router interface and DSW1 routed port"}
+  - {a: "DSW1:Gi0/1", b: "ASW1:Gi0/0", note: "Layer 2 802.1Q trunk, native 999, allowed 10,99"}
+  - {a: "DSW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.10.0/24", note: "Layer 2 access port VLAN 10"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "Layer 2 access port VLAN 10"}
+objectives:
+  - "ccna-200-301-v1.1:1.1.b"
+  - "ccna-200-301-v2.0:2.1.a"
+  - "ccna-200-301-v2.0:2.1.d"

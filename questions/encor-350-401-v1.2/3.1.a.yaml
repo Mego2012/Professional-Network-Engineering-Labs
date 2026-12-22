@@ -1,0 +1,584 @@
+certification: encor-350-401-v1.2
+topic: 3.1.a
+questions:
+- id: encor-350-401-v1.2-3.1.a-q0001
+  difficulty: easy
+  type: single
+  question: "Two Catalyst switches are connected and both ports are left in switchport mode dynamic auto. What is the operational mode of the link?"
+  choices:
+  - id: A
+    text: Trunk, because both sides are willing to accept trunking requests
+    explanation: Incorrect. Accepting requests is not enough; one side must actively request a trunk.
+  - id: B
+    text: Err-disabled, because the DTP modes conflict
+    explanation: Incorrect. Auto/auto is not a conflict and does not err-disable the port.
+  - id: C
+    text: Access, because neither side initiates DTP negotiation
+    explanation: Correct. Dynamic auto only responds to DTP; with two passive sides, no trunk forms.
+  - id: D
+    text: Trunk on one side of the link and access on the other side
+    explanation: Incorrect. Both sides agree on access; there is no mismatch.
+  answer:
+  - C
+  explanation: Dynamic auto is passive and dynamic desirable is active. A trunk forms only when at least one side is desirable or trunk (with DTP still enabled).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0002
+  difficulty: easy
+  type: single
+  question: "Which DTP mode actively sends negotiation frames to convert the link into a trunk but still becomes an access port if the neighbor refuses?"
+  choices:
+  - id: A
+    text: dynamic auto
+    explanation: Incorrect. Dynamic auto waits for the neighbor to start negotiation.
+  - id: B
+    text: trunk with nonegotiate
+    explanation: Incorrect. With nonegotiate, the port sends no DTP frames at all.
+  - id: C
+    text: access
+    explanation: Incorrect. Access mode never forms a trunk, though DTP frames may still be sent unless nonegotiate is set.
+  - id: D
+    text: dynamic desirable
+    explanation: Correct. Desirable actively tries to form a trunk and falls back to access if the peer is in access mode.
+  answer:
+  - D
+  explanation: 'DTP modes: access, trunk, dynamic auto (passive), dynamic desirable (active). nonegotiate disables DTP frames on a static trunk or access port.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0003
+  difficulty: easy
+  type: single
+  question: "How many bytes does an 802.1Q tag insert into an Ethernet frame?"
+  choices:
+  - id: A
+    text: 2 bytes
+    explanation: Incorrect. The TPID alone is 2 bytes; the tag also carries 2 bytes of tag control information.
+  - id: B
+    text: 4 bytes
+    explanation: Correct. 2 bytes of TPID (0x8100) plus 2 bytes of TCI (PCP, DEI, VLAN ID).
+  - id: C
+    text: 8 bytes
+    explanation: Incorrect. 8 bytes would be two stacked tags (QinQ).
+  - id: D
+    text: 26 bytes
+    explanation: Incorrect. 26 bytes is the header size of the legacy Cisco ISL encapsulation.
+  answer:
+  - B
+  explanation: 'The 802.1Q tag is 4 bytes: TPID 0x8100, 3-bit PCP, 1-bit DEI and a 12-bit VLAN ID, inserted after the source MAC address.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0004
+  difficulty: easy
+  type: single
+  question: "How are frames that belong to the native VLAN sent on an 802.1Q trunk by default?"
+  choices:
+  - id: A
+    text: Untagged
+    explanation: Correct. Native VLAN frames are sent without an 802.1Q tag unless native tagging is enabled.
+  - id: B
+    text: Tagged with VLAN ID 0
+    explanation: Incorrect. VLAN ID 0 is a priority tag, not the native VLAN behaviour.
+  - id: C
+    text: Tagged with VLAN ID 1 regardless of configuration
+    explanation: Incorrect. The native VLAN can be changed and is not tagged by default.
+  - id: D
+    text: Encapsulated in an ISL header
+    explanation: Incorrect. ISL is a different legacy trunking protocol and is not used with 802.1Q.
+  answer:
+  - A
+  explanation: By default the native VLAN (VLAN 1 unless changed) is untagged. The global command vlan dot1q tag native forces tagging of native VLAN traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0005
+  difficulty: easy
+  type: single
+  question: "Which command on a Catalyst switch port stops it from sending DTP frames?"
+  choices:
+  - id: A
+    text: switchport mode dynamic auto
+    explanation: Incorrect. Dynamic auto still participates in DTP.
+  - id: B
+    text: switchport nonegotiate
+    explanation: Correct. It disables DTP frames; the port must be statically access or trunk.
+  - id: C
+    text: no switchport trunk negotiate
+    explanation: Incorrect. This is not a valid IOS XE interface command.
+  - id: D
+    text: spanning-tree bpdufilter enable
+    explanation: Incorrect. BPDU filter suppresses STP BPDUs, not DTP.
+  answer:
+  - B
+  explanation: switchport nonegotiate is used with switchport mode trunk or switchport mode access. It cannot be combined with dynamic modes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0006
+  difficulty: easy
+  type: single
+  question: "Which operating system message is a strong hint that the two ends of an 802.1Q trunk use different native VLANs?"
+  choices:
+  - id: A
+    text: '%SPANTREE-2-BLOCK_BPDUGUARD'
+    explanation: Incorrect. That message reports a BPDU received on a BPDU-guard port.
+  - id: B
+    text: '%LINK-3-UPDOWN'
+    explanation: Incorrect. That message only reports an interface state change.
+  - id: C
+    text: '%CDP-4-NATIVE_VLAN_MISMATCH'
+    explanation: Correct. CDP compares the native VLAN advertised by each side and logs a mismatch.
+  - id: D
+    text: '%DTP-5-TRUNKPORTON'
+    explanation: Incorrect. That message reports that a port became a trunk; it does not identify a mismatch.
+  answer:
+  - C
+  explanation: CDP advertises the native VLAN, so a mismatch produces %CDP-4-NATIVE_VLAN_MISMATCH. STP can also block the inconsistent VLANs (PVID inconsistency).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0007
+  difficulty: medium
+  type: single
+  question: "SW1 Gi1/0/1 is configured with switchport mode trunk and switchport nonegotiate. SW2 Gi1/0/1 is left in dynamic desirable. What is the result?"
+  choices:
+  - id: A
+    text: Both sides become trunks because SW1 is a static trunk
+    explanation: Incorrect. SW2 never receives DTP from SW1, so it does not agree to trunk.
+  - id: B
+    text: Both sides become access ports because SW1 sends no DTP frames at all
+    explanation: Incorrect. SW1 is statically a trunk; nonegotiate does not change its own mode.
+  - id: C
+    text: The link is err-disabled by DTP
+    explanation: Incorrect. DTP does not err-disable ports on a negotiation failure.
+  - id: D
+    text: SW1 is a trunk and SW2 stays an access port, which is a mismatch
+    explanation: Correct. SW2 hears no DTP reply, falls back to access, while SW1 keeps trunking.
+  answer:
+  - D
+  explanation: A static trunk with nonegotiate must face another static trunk. Facing a dynamic port, it creates a trunk/access mismatch.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0008
+  difficulty: medium
+  type: single
+  question: "An engineer wants to permit VLAN 30 on a trunk that already allows VLANs 10 and 20, without removing them. Which command does this?"
+  choices:
+  - id: A
+    text: switchport trunk allowed vlan add 30
+    explanation: Correct. The add keyword appends VLAN 30 to the existing list.
+  - id: B
+    text: switchport trunk allowed vlan 30
+    explanation: Incorrect. Without a keyword, this replaces the list so only VLAN 30 is allowed.
+  - id: C
+    text: switchport trunk allowed vlan except 30
+    explanation: Incorrect. This allows every VLAN except 30.
+  - id: D
+    text: switchport trunk native vlan 30
+    explanation: Incorrect. This changes the native VLAN; it does not edit the allowed list.
+  answer:
+  - A
+  explanation: The allowed list keywords are add, remove, except, all and none. Omitting the keyword overwrites the list, a common cause of outages.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Users in VLAN 40 on the access switch cannot reach their gateway across this trunk. What is the most likely cause?
+    ```
+    DSW1# show interfaces Gi1/0/24 trunk
+
+    Port        Mode         Encapsulation  Status        Native vlan
+    Gi1/0/24    on           802.1q         trunking      1
+
+    Port        Vlans allowed on trunk
+    Gi1/0/24    1-39,41-4094
+
+    Port        Vlans allowed and active in management domain
+    Gi1/0/24    1,10,20,30
+
+    Port        Vlans in spanning tree forwarding state and not pruned
+    Gi1/0/24    1,10,20,30
+    ```
+  choices:
+  - id: A
+    text: The trunk is negotiating with DTP and is in dynamic auto
+    explanation: Incorrect. Mode 'on' means a static trunk, and the status is trunking.
+  - id: B
+    text: VTP pruning has pruned VLAN 40 from the trunk
+    explanation: Incorrect. Pruning only affects the last column; VLAN 40 is already absent from the allowed list.
+  - id: C
+    text: VLAN 40 is removed from the allowed list and is also not created on DSW1
+    explanation: Correct. 40 is missing from the allowed range, and the active list shows that VLAN 40 does not exist locally either.
+  - id: D
+    text: The native VLAN must be changed to 40
+    explanation: Incorrect. The native VLAN does not control which VLANs are carried.
+  answer:
+  - C
+  explanation: 'Read show interfaces trunk top to bottom: allowed list, then VLANs that exist locally (active), then VLANs forwarding in STP and not pruned. A VLAN must appear in all three.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0010
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement about this port is correct?
+    ```
+    ASW1# show interfaces Gi1/0/1 switchport
+    Name: Gi1/0/1
+    Switchport: Enabled
+    Administrative Mode: dynamic auto
+    Operational Mode: static access
+    Administrative Trunking Encapsulation: dot1q
+    Negotiation of Trunking: On
+    Access Mode VLAN: 1 (default)
+    Trunking Native Mode VLAN: 1 (default)
+    ```
+  choices:
+  - id: A
+    text: The port is a trunk because trunking negotiation is on
+    explanation: Incorrect. Negotiation is enabled, but the operational mode is static access.
+  - id: B
+    text: The port was configured with switchport nonegotiate
+    explanation: 'Incorrect. ''Negotiation of Trunking: On'' shows DTP is still running.'
+  - id: C
+    text: The port is err-disabled because of a DTP mismatch
+    explanation: Incorrect. The output shows an operational access port, not an error state.
+  - id: D
+    text: The neighbor did not request a trunk, so the port operates in access mode in VLAN 1
+    explanation: Correct. Dynamic auto waits for the neighbor; with no request it stays access in VLAN 1.
+  answer:
+  - D
+  explanation: Compare Administrative Mode (configured) with Operational Mode (actual). Dynamic auto ends up as access unless the neighbor is desirable or trunk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0011
+  difficulty: medium
+  type: single
+  question: "Two switches use dynamic desirable on their connecting ports, but no trunk forms. VTP domain names are different (CAMPUS-A and CAMPUS-B). Why is this relevant?"
+  choices:
+  - id: A
+    text: DTP frames carry the VTP domain name, and trunk negotiation fails when the names differ
+    explanation: Correct. Dynamic trunk negotiation requires matching VTP domain names (or one side with a null domain).
+  - id: B
+    text: VTP domain names only matter in VTP server mode
+    explanation: Incorrect. DTP checks the domain regardless of VTP server, client or transparent mode.
+  - id: C
+    text: Different VTP domains force the native VLAN to change
+    explanation: Incorrect. VTP domain names have no effect on the native VLAN.
+  - id: D
+    text: VTP domain names are carried in CDP, which blocks the trunk
+    explanation: Incorrect. CDP is not the mechanism that blocks trunk negotiation here.
+  answer:
+  - A
+  explanation: When VTP domains differ, dynamic trunking does not form. Fix the domain names or configure static trunks with switchport mode trunk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0012
+  difficulty: medium
+  type: single
+  question: "Which configuration on a user-facing port best prevents a switch-spoofing attack that uses DTP?"
+  choices:
+  - id: A
+    text: switchport mode dynamic desirable and switchport port-security
+    explanation: Incorrect. Desirable actively tries to form a trunk with the attacker.
+  - id: B
+    text: switchport mode access and switchport nonegotiate
+    explanation: Correct. A static access port with DTP disabled cannot be negotiated into a trunk.
+  - id: C
+    text: switchport mode dynamic auto and spanning-tree portfast
+    explanation: Incorrect. Dynamic auto still forms a trunk if the attacker sends desirable DTP frames.
+  - id: D
+    text: switchport trunk native vlan 999 and switchport mode trunk
+    explanation: Incorrect. Making the user port a trunk is the opposite of the goal.
+  answer:
+  - B
+  explanation: Switch spoofing relies on a dynamic port. Hard-code access mode and disable DTP on all edge ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0013
+  difficulty: medium
+  type: single
+  question: "Which condition is required for a double-tagging VLAN hopping attack to reach another VLAN?"
+  choices:
+  - id: A
+    text: The trunk uses VTP version 3
+    explanation: Incorrect. The VTP version does not affect double tagging.
+  - id: B
+    text: The attacker port is in dynamic desirable mode
+    explanation: Incorrect. That enables switch spoofing, a different attack.
+  - id: C
+    text: The attacker's access VLAN is the same as the native VLAN of the trunk
+    explanation: Correct. The first switch strips the outer native tag and forwards the inner tag across the trunk.
+  - id: D
+    text: The trunk carries only the native VLAN
+    explanation: Incorrect. The target VLAN must be allowed on the trunk for the inner tag to be forwarded.
+  answer:
+  - C
+  explanation: 'Mitigation: use an unused native VLAN that no access port belongs to, or tag the native VLAN with vlan dot1q tag native.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0014
+  difficulty: medium
+  type: multiple
+  question: "Which two DTP mode combinations result in an operational trunk? (Choose two.)"
+  choices:
+  - id: A
+    text: trunk with nonegotiate on one side and dynamic auto on the other
+    explanation: Incorrect. No DTP is sent, so the auto side stays access and a mismatch results.
+  - id: B
+    text: dynamic auto on both sides
+    explanation: Incorrect. Neither side initiates, so the link stays access.
+  - id: C
+    text: dynamic desirable on one side and dynamic auto on the other
+    explanation: Correct. The desirable side requests the trunk and the auto side accepts.
+  - id: D
+    text: access on one side and dynamic desirable on the other
+    explanation: Incorrect. The access side refuses, so the desirable side becomes access.
+  - id: E
+    text: trunk (DTP enabled) on one side and dynamic auto on the other
+    explanation: Correct. The static trunk still sends DTP, which the auto side accepts.
+  answer:
+  - C
+  - E
+  explanation: At least one side must actively request (desirable or trunk with DTP), and neither side may be access.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0015
+  difficulty: medium
+  type: single
+  question: "On a Catalyst 9300 running IOS XE 17.x, why does the command switchport trunk encapsulation dot1q fail?"
+  choices:
+  - id: A
+    text: The command is required but must be entered after switchport mode trunk
+    explanation: Incorrect. The order is not the problem.
+  - id: B
+    text: dot1q must first be enabled globally with the vlan dot1q tag native command
+    explanation: Incorrect. That command tags the native VLAN; it does not enable 802.1Q.
+  - id: C
+    text: The port must be in dynamic desirable mode to accept the command
+    explanation: Incorrect. DTP mode does not change which encapsulations exist.
+  - id: D
+    text: The platform supports only 802.1Q, so there is no encapsulation to choose
+    explanation: Correct. Catalyst 9000 switches do not support ISL, so the encapsulation command is not needed.
+  answer:
+  - D
+  explanation: Older platforms such as the Catalyst 3560 supported ISL and 802.1Q and required this command before switchport mode trunk. Catalyst 9000 supports 802.1Q only.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0016
+  difficulty: medium
+  type: single
+  question: "A router subinterface must receive the untagged native VLAN 99 traffic from a switch trunk. Which command is correct on the subinterface?"
+  choices:
+  - id: A
+    text: encapsulation dot1Q 99 native
+    explanation: Correct. The native keyword tells the router to treat untagged frames as VLAN 99.
+  - id: B
+    text: switchport trunk native vlan 99
+    explanation: Incorrect. This is a switch port command, not a router subinterface command.
+  - id: C
+    text: encapsulation isl 99
+    explanation: Incorrect. ISL is not 802.1Q and does not have an untagged native VLAN.
+  - id: D
+    text: vlan dot1q tag native 99
+    explanation: Incorrect. This global switch command takes no VLAN ID and enables native tagging.
+  answer:
+  - A
+  explanation: On router-on-a-stick, the native VLAN is either set with encapsulation dot1Q <vlan> native on a subinterface or configured on the physical interface.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0017
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the outputs. Hosts in VLAN 10 on both switches can communicate, but traffic in VLAN 1 and VLAN 99 behaves unexpectedly. What is the problem?
+    ```
+    SW1# show interfaces Gi1/0/48 trunk
+    Port        Mode         Encapsulation  Status        Native vlan
+    Gi1/0/48    on           802.1q         trunking      99
+
+    SW2# show interfaces Gi1/0/48 trunk
+    Port        Mode         Encapsulation  Status        Native vlan
+    Gi1/0/48    on           802.1q         trunking      1
+    ```
+  choices:
+  - id: A
+    text: The trunk is not formed because the modes differ
+    explanation: Incorrect. Both sides show mode on and status trunking.
+  - id: B
+    text: 'Native VLAN mismatch: untagged frames from VLAN 99 on SW1 enter VLAN 1 on SW2'
+    explanation: Correct. Untagged traffic leaks between VLAN 99 and VLAN 1, and STP may block them as PVID-inconsistent.
+  - id: C
+    text: SW2 must be set to dynamic desirable to learn the native VLAN
+    explanation: Incorrect. DTP does not synchronize the native VLAN.
+  - id: D
+    text: VLAN 10 must be the native VLAN for both sides
+    explanation: Incorrect. The native VLAN only has to match; it does not have to be a data VLAN.
+  answer:
+  - B
+  explanation: Tagged VLANs still work during a native mismatch. Only the untagged (native) VLANs are merged, and PVST+ detects this as an inconsistency.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. VLAN 50 exists on both switches and is in the allowed list, but VLAN 50 frames are not sent across Gi1/0/24. What explains this?
+    ```
+    DSW1# show interfaces Gi1/0/24 trunk
+    Port        Vlans allowed on trunk
+    Gi1/0/24    1-4094
+
+    Port        Vlans allowed and active in management domain
+    Gi1/0/24    1,10,20,50
+
+    Port        Vlans in spanning tree forwarding state and not pruned
+    Gi1/0/24    1,10,20
+    ```
+  choices:
+  - id: A
+    text: VLAN 50 is missing from the allowed list
+    explanation: Incorrect. The allowed list is 1-4094, which includes 50.
+  - id: B
+    text: STP is blocking VLAN 50 on this port, or VTP pruning has pruned it
+    explanation: Correct. The third section lists only VLANs that are forwarding and not pruned.
+  - id: C
+    text: VLAN 50 is not created on DSW1
+    explanation: Incorrect. It appears in the active list, so it exists locally.
+  - id: D
+    text: The native VLAN must be changed to 50
+    explanation: Incorrect. The native VLAN setting does not remove one VLAN from forwarding.
+  answer:
+  - B
+  explanation: When a VLAN is allowed and active but absent from the last section, check show spanning-tree vlan 50 and show interfaces pruning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0019
+  difficulty: hard
+  type: single
+  question: "A port is configured with switchport mode dynamic desirable and switchport nonegotiate. What happens?"
+  choices:
+  - id: A
+    text: The command combination is rejected because nonegotiate requires a static access or trunk mode
+    explanation: Correct. IOS XE refuses nonegotiate on a dynamic port with a conflict error.
+  - id: B
+    text: The switch accepts both commands and sends DTP only when the link comes up
+    explanation: Incorrect. nonegotiate cannot coexist with a dynamic mode.
+  - id: C
+    text: The port becomes a static trunk with DTP disabled
+    explanation: Incorrect. A static trunk requires switchport mode trunk.
+  - id: D
+    text: The port silently becomes an access port in VLAN 1 with DTP still enabled
+    explanation: Incorrect. The issue is the rejected configuration, not an access result.
+  answer:
+  - A
+  explanation: Dynamic modes need DTP to work, so disabling DTP on them is contradictory. Use nonegotiate only with mode access or mode trunk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0020
+  difficulty: hard
+  type: single
+  question: "Which part of the 802.1Q tag limits the number of usable VLAN IDs, and what is the usable range?"
+  choices:
+  - id: A
+    text: The 16-bit TPID field; usable IDs 1-65534 because 0 and 65535 are reserved
+    explanation: Incorrect. The TPID identifies the frame as tagged (0x8100); it is not the VLAN ID.
+  - id: B
+    text: The 3-bit PCP field; usable IDs 0-7
+    explanation: Incorrect. PCP carries the 802.1p class of service, not the VLAN.
+  - id: C
+    text: The 12-bit VID field; usable IDs 1-4094 because 0 and 4095 are reserved
+    explanation: Correct. 2^12 = 4096 values; 0 is a priority tag and 4095 is reserved.
+  - id: D
+    text: The 12-bit VID field; usable IDs 1-1005 because 1006-4094 are extended
+    explanation: Incorrect. Extended VLANs 1006-4094 are valid 802.1Q VLANs.
+  answer:
+  - C
+  explanation: VID is 12 bits (0-4095). 0 and 4095 are reserved, leaving 1-4094. 1002-1005 are reserved legacy VLANs on Catalyst switches.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0021
+  difficulty: medium
+  type: single
+  question: "Which command shows the DTP state of an interface, including its negotiated status and neighbor DTP type?"
+  choices:
+  - id: A
+    text: show vtp status
+    explanation: Incorrect. This shows VTP domain, mode and revision information.
+  - id: B
+    text: show spanning-tree interface Gi1/0/1
+    explanation: Incorrect. This shows STP roles and states, not DTP.
+  - id: C
+    text: show cdp neighbors Gi1/0/1 detail
+    explanation: Incorrect. CDP shows the native VLAN of the peer, not the DTP state.
+  - id: D
+    text: show dtp interface Gi1/0/1
+    explanation: Correct. It shows the DTP TOS/TAS/TNS states and statistics of the port.
+  answer:
+  - D
+  explanation: 'Useful trunk troubleshooting commands: show interfaces trunk, show interfaces <if> switchport and show dtp interface <if>.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.a-q0022
+  difficulty: hard
+  type: config-task
+  question: "Configure Gi1/0/48 on DSW1 as a static 802.1Q trunk toward ASW1 that does not negotiate with DTP, uses unused VLAN 999 as the native VLAN, and carries only VLANs 10, 20 and 30. Then list the commands to verify the result."
+  model_answer: |-
+    DSW1(config)# vlan 999
+    DSW1(config-vlan)# name NATIVE-UNUSED
+    DSW1(config-vlan)# exit
+    DSW1(config)# interface GigabitEthernet1/0/48
+    DSW1(config-if)# switchport mode trunk
+    DSW1(config-if)# switchport nonegotiate
+    DSW1(config-if)# switchport trunk native vlan 999
+    DSW1(config-if)# switchport trunk allowed vlan 10,20,30
+    DSW1(config-if)# end
+    DSW1# show interfaces GigabitEthernet1/0/48 trunk
+    DSW1# show interfaces GigabitEthernet1/0/48 switchport
+    (Expect Mode 'on', Status 'trunking', Native vlan 999, allowed 10,20,30; Negotiation of Trunking: Off.
+    Apply the same native VLAN and allowed list on ASW1 to avoid a native VLAN mismatch.)
+  explanation: Static trunks with DTP disabled, an unused native VLAN and an explicit allowed list are the recommended baseline. The same native VLAN and allowed list must be configured on ASW1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original

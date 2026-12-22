@@ -1,0 +1,57 @@
+id: ccna-lab-06-07-appliance-lacp-uplinks
+title: Network Appliance Uplinks - LACP Bundle, Tagged Zones, Out-of-Band Management and a SPAN Sensor
+track: ccna
+module: 06-vlans-and-trunking
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA 200-301 v2.0: 2.2.e Configure Layer 2 switch port attributes for edge-host connectivity - network appliances"
+  - "CCNA 200-301 v1.1: 2.4 Configure and verify (Layer 2/Layer 3) EtherChannel (LACP)"
+  - "CCNA 200-301 v1.1: 2.2.a Trunk ports"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "FW1: Ubuntu 22.04/24.04 cloud image (free) with 3 NICs - kernel bonding, VRF and nftables (appliance stand-in)"
+  - "DMZ1, IDS1, PC1: Linux nodes (free) - python3 on DMZ1, tcpdump on IDS1, curl on PC1"
+  - "Optional: a licensed virtual firewall (Cisco FTDv/ASAv, FortiGate-VM, pfSense CE free) instead of the Linux stand-in"
+  - "Packet Tracer is not suitable: its end devices cannot run LACP bonds"
+  - "5 nodes - fits the CML-Free limit"
+summary: >-
+  Attach a firewall appliance the way production networks do: two NICs in an LACP bundle carrying tagged inside and DMZ
+  VLANs, a separate out-of-band management port in its own VRF, and a passive IDS sensor on a SPAN port; then fail a
+  bundle member and measure the impact.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Distribution switch"}
+  - name: FW1
+    type: firewall
+    image: "Ubuntu 22.04 cloud image (Linux) as firewall appliance stand-in"
+    os: "Linux"
+    config: "scripts/FW1.sh"
+    role: "bond0 LACP (VLAN 100 inside, 200 DMZ gateway), eth0 OOB management VRF"
+  - name: DMZ1
+    type: server
+    image: "Ubuntu 22.04 cloud image or Alpine Linux (python3)"
+    os: "Linux"
+    config: "scripts/DMZ1.sh"
+    role: "DMZ web server 10.0.200.10"
+  - name: IDS1
+    type: server
+    image: "Ubuntu 22.04 cloud image or Alpine Linux (tcpdump)"
+    os: "Linux"
+    config: "scripts/IDS1.sh"
+    role: "Passive IDS sensor on the SPAN destination port"
+  - {name: PC1, type: workstation, image: "Alpine Linux (curl)", os: "Linux", role: "User 10.0.10.21 in VLAN 10"}
+links:
+  - {a: "DSW1:Gi0/0", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "access 10"}
+  - {a: "DSW1:Gi0/1", b: "FW1:eth1", note: "Po1 member, LACP, trunk 100,200"}
+  - {a: "DSW1:Gi0/2", b: "FW1:eth2", note: "Po1 member, LACP, trunk 100,200"}
+  - {a: "DSW1:Gi0/3", b: "FW1:eth0", subnet: "10.0.99.0/24", note: "access 99, appliance OOB management"}
+  - {a: "DSW1:Gi1/0", b: "DMZ1:eth0", subnet: "10.0.200.0/24", note: "access 200"}
+  - {a: "DSW1:Gi1/1", b: "IDS1:eth0", note: "SPAN destination (source Gi1/0)"}
+objectives:
+  - "ccna-200-301-v1.1:2.2.a"
+  - "ccna-200-301-v1.1:2.4"
+  - "ccna-200-301-v2.0:2.2.e"

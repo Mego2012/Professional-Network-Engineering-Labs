@@ -1,0 +1,351 @@
+certification: encor-350-401-v1.2
+topic: "1.1.b"
+questions:
+  - id: encor-350-401-v1.2-1.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "What does stateful switchover (SSO) provide on a switch or router with redundant route processors or supervisors?"
+    choices:
+      - {id: A, text: "Routing neighbors are kept up by a first hop redundancy protocol", explanation: "Incorrect. FHRPs protect the host gateway, not routing adjacencies on one chassis."}
+      - {id: B, text: "The standby supervisor boots its software image only after the active supervisor has failed", explanation: "Incorrect. That describes a cold standby, not SSO."}
+      - {id: C, text: "Both supervisors forward traffic at the same time and share the load", explanation: "Incorrect. Only one supervisor is active; the other is standby."}
+      - {id: D, text: "The standby is fully initialized and state-synchronized, so it can take over without a reload", explanation: "Correct. SSO keeps configuration and runtime state synchronized to the standby."}
+    answer: [D]
+    explanation: "SSO protects the control plane inside one device; combined with NSF the data plane keeps forwarding during switchover."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which feature works with SSO so that packets keep being forwarded using the existing FIB while routing protocols restart after a switchover?"
+    choices:
+      - {id: A, text: "Unidirectional Link Detection (UDLD)", explanation: "Incorrect. UDLD detects one-way links; it does not preserve forwarding."}
+      - {id: B, text: "Nonstop Forwarding (NSF)", explanation: "Correct. NSF keeps CEF forwarding while the new active supervisor rebuilds routing state with graceful restart."}
+      - {id: C, text: "HSRP preemption", explanation: "Incorrect. Preemption only decides which router becomes HSRP active."}
+      - {id: D, text: "Rapid PVST+", explanation: "Incorrect. Spanning tree has nothing to do with route processor switchover."}
+    answer: [B]
+    explanation: "SSO + NSF: hardware keeps forwarding, while routing protocols use graceful restart so neighbors do not tear down adjacencies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3623"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0003
+    difficulty: medium
+    type: single
+    question: "What must be true of the routing neighbors of a router that performs an NSF graceful restart?"
+    choices:
+      - {id: A, text: "They must be NSF-aware (graceful-restart helper capable)", explanation: "Correct. Helpers keep the adjacency and routes while the restarting router resynchronizes."}
+      - {id: B, text: "They must use static routes toward the restarting router", explanation: "Incorrect. Graceful restart applies to dynamic routing protocols."}
+      - {id: C, text: "They must also have dual route processors running SSO", explanation: "Incorrect. Neighbors only need to be NSF-aware, not NSF-capable."}
+      - {id: D, text: "They must run HSRP version 2 on the shared segment", explanation: "Incorrect. FHRP version has nothing to do with graceful restart."}
+    answer: [A]
+    explanation: "NSF-capable = can restart gracefully (needs redundant RPs); NSF-aware = can help a neighbor through its restart."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3623"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      Switch# show redundancy states
+             my state = 13 -ACTIVE
+           peer state = 8  -STANDBY HOT
+                 Mode = Duplex
+                 Unit = Primary
+              Unit ID = 3
+
+      Redundancy Mode (Operational) = sso
+      Redundancy Mode (Configured)  = sso
+      Redundancy State              = sso
+      ```
+    choices:
+      - {id: A, text: "The system has fallen back to RPR mode because of a software version mismatch between supervisors", explanation: "Incorrect. The operational mode is sso, not rpr."}
+      - {id: B, text: "The standby supervisor is still booting and cannot take over", explanation: "Incorrect. A booting standby would not show STANDBY HOT."}
+      - {id: C, text: "The standby supervisor is synchronized and ready for a stateful switchover", explanation: "Correct. STANDBY HOT with operational mode sso means it can take over statefully."}
+      - {id: D, text: "Both supervisors are forwarding because the mode is Duplex", explanation: "Incorrect. Duplex only means a peer is present."}
+    answer: [C]
+    explanation: "Check 'show redundancy' for the operational mode and STANDBY HOT before relying on SSO."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0005
+    difficulty: hard
+    type: scenario
+    question: |-
+      A supervisor was replaced. Refer to the output. What is the most likely cause?
+      ```
+      Switch# show redundancy states
+             my state = 13 -ACTIVE
+           peer state = 4  -STANDBY COLD
+                 Mode = Duplex
+
+      Redundancy Mode (Operational) = rpr
+      Redundancy Mode (Configured)  = sso
+      ```
+    choices:
+      - {id: A, text: "The new supervisor runs a different software version, so the pair fell back to RPR", explanation: "Correct. SSO requires compatible images; with a mismatch the system uses RPR."}
+      - {id: B, text: "The configured mode is RPR, so SSO never started", explanation: "Incorrect. The configured mode is sso."}
+      - {id: C, text: "NSF is not enabled under the routing process, which prevents the pair from entering SSO mode", explanation: "Incorrect. NSF is optional; it does not select SSO or RPR."}
+      - {id: D, text: "The FHRP on the user VLANs is not configured for preemption", explanation: "Incorrect. FHRP settings do not affect supervisor redundancy modes."}
+    answer: [A]
+    explanation: "Configured sso but operational rpr and STANDBY COLD points to an image/version mismatch; upgrade the standby to the same release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0006
+    difficulty: medium
+    type: config-task
+    question: "Configure supervisor redundancy so that a Catalyst switch with two supervisors uses stateful switchover, enable Cisco NSF for OSPF process 1, and give the verification command."
+    model_answer: |-
+      configure terminal
+      redundancy
+       mode sso
+      exit
+      router ospf 1
+       nsf
+      end
+      show redundancy
+    explanation: "'mode sso' under 'redundancy' selects SSO (the default on most current platforms). 'nsf' (Cisco NSF) or 'nsf ietf' (RFC 3623 graceful restart) under OSPF lets the router restart gracefully. 'show redundancy' must show the peer in STANDBY HOT and operational mode sso."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html", "https://www.rfc-editor.org/rfc/rfc3623"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0007
+    difficulty: easy
+    type: single
+    question: "Which first hop redundancy protocol is an open standard?"
+    choices:
+      - {id: A, text: "GLBP", explanation: "Incorrect. GLBP is Cisco proprietary."}
+      - {id: B, text: "HSRP", explanation: "Incorrect. HSRP is Cisco proprietary (RFC 2281 is informational)."}
+      - {id: C, text: "StackWise Virtual", explanation: "Incorrect. StackWise Virtual is a Cisco switch clustering technology, not an FHRP."}
+      - {id: D, text: "VRRP", explanation: "Correct. VRRP is defined by the IETF (VRRPv3 in RFC 5798)."}
+    answer: [D]
+    explanation: "HSRP and GLBP are Cisco protocols; VRRP is the IETF standard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0008
+    difficulty: easy
+    type: single
+    question: "HSRP timers have not been changed on a gateway pair. How long does the standby router wait without receiving hellos before it declares the active router down?"
+    choices:
+      - {id: A, text: "3 seconds, the default hello interval", explanation: "Incorrect. The hello interval is 3 seconds, but failure is declared when the hold time expires."}
+      - {id: B, text: "15 seconds, three times the hello interval", explanation: "Incorrect. 15 seconds is the EIGRP LAN hold time."}
+      - {id: C, text: "10 seconds, the default hold time", explanation: "Correct. HSRP sends hellos every 3 seconds and uses a 10-second hold time by default."}
+      - {id: D, text: "40 seconds, four times the hello interval", explanation: "Incorrect. 40 seconds is the OSPF dead interval on broadcast networks."}
+    answer: [C]
+    explanation: "Default HSRP timers: hello 3 s, hold 10 s. Tune them with 'standby <group> timers' (msec values allowed) or use BFD."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which FHRP can load-balance traffic from hosts in one subnet across several gateways while all hosts use the same default gateway address?"
+    choices:
+      - {id: A, text: "HSRP version 2 with preemption", explanation: "Incorrect. Preemption changes who is active; it does not load-share."}
+      - {id: B, text: "GLBP", explanation: "Correct. The AVG answers ARP with different virtual MACs that belong to up to four AVFs."}
+      - {id: C, text: "VRRP with a single group", explanation: "Incorrect. One VRRP group has only one master."}
+      - {id: D, text: "HSRP with a single group", explanation: "Incorrect. One HSRP group has only one active forwarder."}
+    answer: [B]
+    explanation: "GLBP: one Active Virtual Gateway (AVG) and up to four Active Virtual Forwarders (AVF), each with a virtual MAC 0007.b400.XXYY."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "By default, which FHRP preempts so that a router with a higher priority takes over the forwarding role as soon as it comes online?"
+    choices:
+      - {id: A, text: "HSRP", explanation: "Incorrect. HSRP needs 'standby <group> preempt'."}
+      - {id: B, text: "VRRP", explanation: "Correct. VRRP preemption is enabled by default."}
+      - {id: C, text: "GLBP AVG election", explanation: "Incorrect. GLBP AVG preemption is disabled by default."}
+      - {id: D, text: "HSRP version 2", explanation: "Incorrect. Version 2 keeps the same default: no preemption."}
+    answer: [B]
+    explanation: "Missing HSRP preemption is a common reason a recovered primary router stays standby."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5798", "https://www.rfc-editor.org/rfc/rfc2281"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about HSRP version 2 are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It uses virtual MAC 0000.0c07.acXX", explanation: "Incorrect. That is the HSRPv1 virtual MAC format; v2 uses 0000.0c9f.fXXX."}
+      - {id: B, text: "It runs over IP protocol 112", explanation: "Incorrect. IP protocol 112 is VRRP; HSRP uses UDP 1985."}
+      - {id: C, text: "It uses multicast address 224.0.0.102", explanation: "Correct. HSRPv1 uses 224.0.0.2."}
+      - {id: D, text: "It supports group numbers 0 to 4095", explanation: "Correct. HSRPv1 supports 0 to 255."}
+      - {id: E, text: "It enables preemption by default", explanation: "Incorrect. Preemption is disabled by default in both HSRP versions."}
+    answer: [C, D]
+    explanation: "HSRPv2 also supports IPv6 groups and millisecond timers; v1 and v2 are not compatible on the same group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. Uplink GigabitEthernet1/0/48 on DSW1 fails. What happens?
+      ```
+      track 10 interface GigabitEthernet1/0/48 line-protocol
+      interface Vlan20
+       ip address 10.20.0.2 255.255.255.0
+       standby version 2
+       standby 20 ip 10.20.0.1
+       standby 20 priority 110
+       standby 20 preempt
+       standby 20 track 10 decrement 20
+      ! DSW2 uses priority 100 and preempt for group 20
+      ```
+    choices:
+      - {id: A, text: "DSW1 priority drops to 90 and DSW2 preempts to become active", explanation: "Correct. 110 - 20 = 90, which is below 100, and DSW2 preempts."}
+      - {id: B, text: "Both switches become active because the priorities are now equal", explanation: "Incorrect. 90 and 100 are not equal, and HSRP never elects two actives by design."}
+      - {id: C, text: "DSW1 shuts down VLAN 20 until the uplink recovers", explanation: "Incorrect. Tracking changes priority only."}
+      - {id: D, text: "DSW1 stays active because its configured priority is still 110", explanation: "Incorrect. Tracking lowers the current priority to 90."}
+    answer: [A]
+    explanation: "Object tracking + decrement + preemption on the peer moves the gateway away from a router that lost its uplink."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two technologies provide redundancy at the device or link level in a campus network rather than at the first hop gateway? (Choose two.)"
+    choices:
+      - {id: A, text: "HSRP", explanation: "Incorrect. HSRP is a first hop redundancy protocol."}
+      - {id: B, text: "StackWise Virtual", explanation: "Correct. Two physical switches act as one logical switch with SSO between them."}
+      - {id: C, text: "VRRP", explanation: "Incorrect. VRRP is a first hop redundancy protocol."}
+      - {id: D, text: "GLBP", explanation: "Incorrect. GLBP is a first hop redundancy protocol."}
+      - {id: E, text: "EtherChannel with links on two line cards", explanation: "Correct. Bundled links survive the loss of one link or one module."}
+    answer: [B, E]
+    explanation: "Redundancy layers: power supplies and supervisors (SSO), links (EtherChannel/MEC), devices (StackWise Virtual) and gateways (FHRP)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0014
+    difficulty: medium
+    type: single
+    question: "A pair of distribution switches is configured as one StackWise Virtual domain and each access switch uses a Multichassis EtherChannel (MEC) to the pair. Why is an FHRP no longer needed for the access VLANs?"
+    choices:
+      - {id: A, text: "MEC automatically runs VRRP inside the port channel", explanation: "Incorrect. MEC does not run an FHRP."}
+      - {id: B, text: "Each access switch automatically becomes the default gateway for the VLANs it carries locally", explanation: "Incorrect. That would be a routed access design, not StackWise Virtual."}
+      - {id: C, text: "The pair has one control plane, so the SVI is a single logical gateway on both switches", explanation: "Correct. The logical switch owns the gateway address; SSO protects it."}
+      - {id: D, text: "Spanning tree elects the default gateway on the root bridge", explanation: "Incorrect. STP does not provide gateway redundancy."}
+    answer: [C]
+    explanation: "StackWise Virtual: one active and one hot-standby supervisor across two chassis, joined by the StackWise Virtual Link (SVL), with dual-active detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0015
+    difficulty: hard
+    type: single
+    question: "In a StackWise Virtual pair, what is the purpose of dual-active detection (DAD)?"
+    choices:
+      - {id: A, text: "To detect unidirectional fiber links on access ports", explanation: "Incorrect. That is UDLD."}
+      - {id: B, text: "To synchronize the running configuration and state to the standby supervisor over the SVL", explanation: "Incorrect. Configuration sync is done over the SVL by SSO."}
+      - {id: C, text: "To elect the HSRP active router on each VLAN", explanation: "Incorrect. StackWise Virtual does not need HSRP."}
+      - {id: D, text: "To detect a dual-active condition after SVL loss and disable one switch", explanation: "Correct. Without DAD, two actives would use the same IP and MAC addresses."}
+    answer: [D]
+    explanation: "If the SVL is lost, DAD (over a dedicated link or enhanced PAgP) puts one of the two switches into recovery mode, shutting its interfaces except excluded ones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "What is the main benefit of running BFD on links between redundant routers?"
+    choices:
+      - {id: A, text: "It replaces the routing protocol hello mechanism and routing updates on the link entirely", explanation: "Incorrect. BFD only notifies clients such as OSPF, EIGRP, BGP or HSRP."}
+      - {id: B, text: "It load-balances traffic across unequal-cost paths", explanation: "Incorrect. Load balancing is done by the routing protocol and CEF."}
+      - {id: C, text: "It encrypts routing protocol packets between neighbors", explanation: "Incorrect. BFD provides detection, not encryption."}
+      - {id: D, text: "Failures are detected in well under a second, faster than routing protocol hello timers", explanation: "Correct. BFD sends lightweight control packets at short intervals."}
+    answer: [D]
+    explanation: "BFD (RFC 5880) gives fast, protocol-independent failure detection to registered clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0017
+    difficulty: hard
+    type: single
+    question: "Two distribution switches run HSRP with default timers, and an access switch connects to each one. Users see about 10 seconds of loss when the active switch fails. Which change reduces gateway failover time most?"
+    choices:
+      - {id: A, text: "Change the HSRP virtual MAC address with 'standby 1 mac-address'", explanation: "Incorrect. The virtual MAC does not affect failure detection."}
+      - {id: B, text: "Raise the HSRP priority on the active switch to 150", explanation: "Incorrect. Priority decides who is active, not how quickly failure is detected."}
+      - {id: C, text: "Configure subsecond HSRP timers, such as 'standby 1 timers msec 250 msec 750'", explanation: "Correct. Failover is driven by the hold timer, which is 10 seconds by default."}
+      - {id: D, text: "Enable 'standby 1 preempt' on the active switch only", explanation: "Incorrect. Preemption matters when the failed switch returns, not at failure time."}
+    answer: [C]
+    explanation: "Detection time equals the hold time: default 10 s. Use millisecond timers (or BFD) to shorten it, keeping the hold at least 3 x hello."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which design element removes single points of failure for power in a modular switch?"
+    choices:
+      - {id: A, text: "Two Layer 3 uplinks from the chassis toward two different core switches", explanation: "Incorrect. Uplinks protect the network path, not chassis power."}
+      - {id: B, text: "Redundant power supplies fed from different power sources", explanation: "Correct. One supply or one feed can fail without an outage."}
+      - {id: C, text: "A first hop redundancy protocol", explanation: "Incorrect. FHRPs protect the default gateway, not power."}
+      - {id: D, text: "A second VLAN for management traffic", explanation: "Incorrect. VLANs do not provide power redundancy."}
+    answer: [B]
+    explanation: "High availability is layered: power, supervisors, links, devices, gateways and paths."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two statements correctly compare SSO with RPR? (Choose two.)"
+    choices:
+      - {id: A, text: "RPR is required for NSF to work", explanation: "Incorrect. NSF works with SSO."}
+      - {id: B, text: "SSO switchover is faster because line cards do not need to be reset", explanation: "Correct. RPR switchover reloads line cards, causing a longer outage."}
+      - {id: C, text: "In SSO the standby is fully initialized and synchronized; in RPR it is only partly initialized", explanation: "Correct. RPR must finish initialization during switchover."}
+      - {id: D, text: "SSO requires the two supervisors to run different software releases", explanation: "Incorrect. SSO needs compatible (normally identical) releases."}
+      - {id: E, text: "RPR keeps routing protocol adjacencies up by default", explanation: "Incorrect. RPR switchover causes a longer outage and adjacencies drop."}
+    answer: [B, C]
+    explanation: "Redundancy modes on IOS XE: SSO (preferred, hot standby) and RPR (cold standby, slower)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which virtual MAC address format does VRRP use for IPv4 virtual router ID 15?"
+    choices:
+      - {id: A, text: "0000.5e00.010f", explanation: "Correct. VRRP for IPv4 uses 0000.5e00.01XX, and 15 = 0x0f."}
+      - {id: B, text: "0000.0c9f.f00f", explanation: "Incorrect. That is the HSRPv2 format."}
+      - {id: C, text: "0007.b400.0f01", explanation: "Incorrect. That is the GLBP format."}
+      - {id: D, text: "0000.0c07.ac0f", explanation: "Incorrect. That is the HSRPv1 format."}
+    answer: [A]
+    explanation: "Virtual MACs: HSRPv1 0000.0c07.acXX, HSRPv2 0000.0c9f.fXXX, VRRP (IPv4) 0000.5e00.01XX, GLBP 0007.b400.XXYY."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0021
+    difficulty: hard
+    type: single
+    question: "In VRRP, which router always has priority 255?"
+    choices:
+      - {id: A, text: "The router configured with 'vrrp 1 preempt'", explanation: "Incorrect. Preemption is a behavior, not a priority value."}
+      - {id: B, text: "The router with the highest interface IP address", explanation: "Incorrect. IP address only breaks ties between equal priorities."}
+      - {id: C, text: "The backup router that has the largest number of tracked objects configured", explanation: "Incorrect. Tracking lowers priority; it never sets 255."}
+      - {id: D, text: "The router that owns the virtual IP address on a real interface", explanation: "Correct. The address owner uses priority 255 and is always master when it is up."}
+    answer: [D]
+    explanation: "Configurable VRRP priorities are 1-254; 255 is reserved for the IP address owner, and 0 signals that the master is leaving."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.b-q0022
+    difficulty: medium
+    type: single
+    question: "Why is it recommended to connect each access switch to both distribution switches?"
+    choices:
+      - {id: A, text: "So that losing one uplink or one distribution switch does not isolate the access switch", explanation: "Correct. Dual-homing removes a single point of failure."}
+      - {id: B, text: "So that HSRP can run on the access switch", explanation: "Incorrect. HSRP runs on the gateways, typically the distribution switches."}
+      - {id: C, text: "So that the access switch can run SSO with the distribution switches", explanation: "Incorrect. SSO runs between supervisors in one logical system."}
+      - {id: D, text: "So that the access switch can become the spanning-tree root bridge for all of its local VLANs", explanation: "Incorrect. The root belongs at the distribution layer."}
+    answer: [A]
+    explanation: "Redundant uplinks combined with FHRP (or StackWise Virtual with MEC, or routed access with ECMP) give fast recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original

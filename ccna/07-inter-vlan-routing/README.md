@@ -292,6 +292,8 @@ The default SDM template does not allocate resources for routing. Use `sdm prefe
 | [ccna-lab-07-01-router-on-a-stick](labs/ccna-lab-07-01-router-on-a-stick/README.md) | Fundamentals | Extend Lab 06-01 with a router-on-a-stick: 802.1Q subinterfaces, native VLAN subinterface, dual stack | Beginner |
 | [ccna-lab-07-02-multilayer-switch-svi](labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | Intermediate | Multilayer switch with `ip routing`, SVIs, routed uplink and default routes | Intermediate |
 | [ccna-lab-07-03-inter-vlan-fault-hunt](labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) | Advanced | Five-fault hunt across a ROAS building and an SVI building with DHCP relay (tags, trunks, helper, return route, pool options) | Advanced |
+| [ccna-lab-07-04-l2-l3-physical-interfaces](labs/ccna-lab-07-04-l2-l3-physical-interfaces/README.md) | Fundamentals | Layer 2 vs Layer 3 physical interfaces: convert a switchport to a routed port, compare it with access/trunk ports, SVIs and a router interface, prove each type with show commands | Beginner |
+| [ccna-lab-07-05-routed-port-fault-hunt](labs/ccna-lab-07-05-routed-port-fault-hunt/README.md) | Advanced | Audit every link against a Layer 2/Layer 3 design sheet; six faults: switchport uplink, dot1Q subinterface facing a routed port, host port made routed, MTU mismatch (extended ping), /31 next hop, SVI workaround | Advanced |
 
 Previous: [06 — VLANs and Trunking](../06-vlans-and-trunking/README.md) · Next: [08 — STP and EtherChannel](../08-stp-and-etherchannel/README.md)
 

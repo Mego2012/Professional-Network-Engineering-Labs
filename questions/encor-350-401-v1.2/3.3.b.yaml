@@ -1,0 +1,593 @@
+certification: encor-350-401-v1.2
+topic: 3.3.b
+questions:
+- id: encor-350-401-v1.2-3.3.b-q0001
+  difficulty: easy
+  type: single
+  question: "In Cisco NAT terminology, what is the inside local address?"
+  choices:
+  - id: A
+    text: The public address that represents an inside host on the Internet
+    explanation: Incorrect. That is the inside global address.
+  - id: B
+    text: The address of an outside host as seen from the outside network
+    explanation: Incorrect. That is the outside global address.
+  - id: C
+    text: The address of an outside host as seen from the inside network
+    explanation: Incorrect. That is the outside local address.
+  - id: D
+    text: The address actually assigned to a host on the inside network
+    explanation: Correct. Usually an RFC 1918 address before translation.
+  answer:
+  - D
+  explanation: Local = as seen from the inside; global = as seen from the outside. Inside/outside = where the host lives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0002
+  difficulty: easy
+  type: single
+  question: "Which keyword turns dynamic NAT into PAT, allowing many inside hosts to share one public address?"
+  choices:
+  - id: A
+    text: extendable
+    explanation: Incorrect. extendable allows several static mappings for the same local address.
+  - id: B
+    text: reversible
+    explanation: Incorrect. reversible relates to route-map based NAT for outside-initiated sessions.
+  - id: C
+    text: overload
+    explanation: Correct. overload adds port translation so many sessions share an address.
+  - id: D
+    text: no-alias
+    explanation: Incorrect. no-alias stops the router from answering ARP for the global address.
+  answer:
+  - C
+  explanation: 'Example: ip nat inside source list 1 interface GigabitEthernet0/0 overload.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0003
+  difficulty: easy
+  type: single
+  question: "Which interface commands are required on the router for NAT to work?"
+  choices:
+  - id: A
+    text: ip nat inside on the LAN interface and ip nat outside on the WAN interface
+    explanation: Correct. NAT translates only between interfaces marked inside and outside.
+  - id: B
+    text: ip nat enable on the WAN interface only
+    explanation: Incorrect. ip nat enable is for NAT Virtual Interface, a different model, and still needs all interfaces.
+  - id: C
+    text: ip nat outside on the LAN interface and ip nat inside on the WAN interface
+    explanation: Incorrect. The roles are reversed.
+  - id: D
+    text: ip nat pool on both interfaces
+    explanation: Incorrect. ip nat pool is a global command.
+  answer:
+  - A
+  explanation: Forgetting ip nat inside or ip nat outside is one of the most common NAT problems.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0004
+  difficulty: easy
+  type: single
+  question: "Which command creates a one-to-one static translation of inside host 10.1.1.50 to 203.0.113.10?"
+  choices:
+  - id: A
+    text: ip nat outside source static 10.1.1.50 203.0.113.10
+    explanation: Incorrect. outside source translates outside hosts.
+  - id: B
+    text: ip nat inside source static 10.1.1.50 203.0.113.10
+    explanation: Correct. Static NAT maps a local address to a fixed global address.
+  - id: C
+    text: ip nat inside source list 50 pool 203.0.113.10
+    explanation: Incorrect. This is not valid syntax and would be dynamic NAT.
+  - id: D
+    text: ip nat pool STATIC 10.1.1.50 203.0.113.10 netmask 255.255.255.255
+    explanation: Incorrect. A pool defines global addresses for dynamic NAT.
+  answer:
+  - B
+  explanation: Static NAT is used for servers that must be reachable from the outside at a fixed address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0005
+  difficulty: easy
+  type: single
+  question: "Which command shows the active NAT table entries?"
+  choices:
+  - id: A
+    text: show ip nat statistics
+    explanation: Incorrect. This shows counters, interfaces and pool usage, not each translation.
+  - id: B
+    text: show ip nat pool
+    explanation: Incorrect. This is not a valid command.
+  - id: C
+    text: show ip nat translations
+    explanation: Correct. It lists inside/outside local and global addresses for each entry.
+  - id: D
+    text: show ip nat translation-table
+    explanation: Incorrect. This is not valid IOS XE syntax.
+  answer:
+  - C
+  explanation: Use show ip nat statistics for hit/miss counters and to confirm which interfaces are inside or outside.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement is correct?
+    ```
+    R1# show ip nat translations
+    Pro  Inside global         Inside local          Outside local         Outside global
+    tcp  203.0.113.2:4012      10.1.1.10:51000       198.51.100.80:443     198.51.100.80:443
+    tcp  203.0.113.2:4013      10.1.1.11:49152       198.51.100.80:443     198.51.100.80:443
+    ---  203.0.113.10          10.1.1.50             ---                   ---
+    ```
+  choices:
+  - id: A
+    text: 10.1.1.10 and 10.1.1.11 are translated to 198.51.100.80
+    explanation: Incorrect. 198.51.100.80 is the outside server, not a translated address.
+  - id: B
+    text: Two inside hosts share 203.0.113.2 using different source ports, and 10.1.1.50 has a static mapping
+    explanation: Correct. The first two entries are PAT; the third is a static one-to-one entry.
+  - id: C
+    text: 10.1.1.50 is using PAT with port 0 on 203.0.113.10
+    explanation: Incorrect. Entries without protocol and ports are simple (static or dynamic) one-to-one NAT.
+  - id: D
+    text: The router performs outside source NAT for 198.51.100.80
+    explanation: Incorrect. Outside local and outside global are identical, so outside addresses are not translated.
+  answer:
+  - B
+  explanation: Read the columns as inside global, inside local, outside local and outside global. Ports in the global address show PAT.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0007
+  difficulty: medium
+  type: single
+  question: "A NAT pool defined as ip nat pool PUB 203.0.113.20 203.0.113.30 prefix-length 27 is used without overload. How many inside hosts can be translated at the same time?"
+  choices:
+  - id: A
+    text: '11'
+    explanation: Correct. The range .20 through .30 contains 11 addresses, one per inside host.
+  - id: B
+    text: '10'
+    explanation: Incorrect. Both the first and last addresses are counted.
+  - id: C
+    text: '30'
+    explanation: Incorrect. A /27 has 30 usable hosts, but only the configured range is in the pool.
+  - id: D
+    text: '65535'
+    explanation: Incorrect. That would apply to port translation, not to dynamic NAT without overload.
+  answer:
+  - A
+  explanation: When the pool is exhausted, new inside hosts fail to get a translation and show ip nat statistics reports misses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0008
+  difficulty: medium
+  type: single
+  question: "Which configuration translates all hosts in 10.1.1.0/24 to the address of Gi0/0 using PAT?"
+  choices:
+  - id: A
+    text: access-list 1 permit 10.1.1.0 0.0.0.255 and ip nat outside source list 1 interface Gi0/0 overload
+    explanation: Incorrect. outside source translates outside hosts.
+  - id: B
+    text: access-list 1 deny 10.1.1.0 0.0.0.255 and ip nat inside source list 1 interface Gi0/0 overload
+    explanation: Incorrect. Denied addresses are not translated.
+  - id: C
+    text: ip nat inside source static 10.1.1.0 interface Gi0/0 overload with no ACL needed at all
+    explanation: Incorrect. Static NAT does not translate a whole subnet this way.
+  - id: D
+    text: access-list 1 permit 10.1.1.0 0.0.0.255 and ip nat inside source list 1 interface Gi0/0 overload
+    explanation: Correct. The ACL selects the inside locals; the interface address is the shared global.
+  answer:
+  - D
+  explanation: Also mark the LAN interface with ip nat inside and Gi0/0 with ip nat outside.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0009
+  difficulty: medium
+  type: single
+  question: "Which command publishes inside web server 10.1.1.80 TCP port 80 on the public address 203.0.113.5 port 8080?"
+  choices:
+  - id: A
+    text: ip nat inside source static tcp 10.1.1.80 80 203.0.113.5 8080
+    explanation: Correct. Static PAT maps local IP and port to global IP and port.
+  - id: B
+    text: ip nat inside source static tcp 10.1.1.80 8080 203.0.113.5 80
+    explanation: Incorrect. The local port comes first and the global port second; these are reversed.
+  - id: C
+    text: ip nat outside source static tcp 203.0.113.5 8080 10.1.1.80 80
+    explanation: Incorrect. outside source is not used to publish an inside server.
+  - id: D
+    text: ip nat inside source list 80 pool WEB overload
+    explanation: Incorrect. Dynamic PAT does not create a fixed inbound mapping.
+  answer:
+  - A
+  explanation: 'Order: inside local IP, local port, inside global IP, global port. Add extendable when the same local address has several mappings.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0010
+  difficulty: medium
+  type: multiple
+  question: "Users behind PAT cannot reach the Internet. Which two items should be checked first? (Choose two.)"
+  choices:
+  - id: A
+    text: The NAT ACL is applied inbound on the LAN interface
+    explanation: Incorrect. The NAT ACL is referenced by the NAT rule, not applied to an interface.
+  - id: B
+    text: CDP is enabled on the WAN interface
+    explanation: Incorrect. CDP is unrelated to NAT.
+  - id: C
+    text: The NAT pool contains at least one address per user
+    explanation: Incorrect. PAT shares addresses; a per-user address is not required.
+  - id: D
+    text: ip nat inside and ip nat outside are on the correct interfaces
+    explanation: Correct. Wrong or missing interface roles stop translation.
+  - id: E
+    text: The NAT ACL matches the users' inside local addresses
+    explanation: Correct. If the ACL does not permit the source, no translation occurs.
+  answer:
+  - D
+  - E
+  explanation: Then check routing to the outside, show ip nat statistics for hits and misses, and debug ip nat in a lab.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0011
+  difficulty: medium
+  type: single
+  question: "What is the default timeout of dynamic NAT translations on Cisco IOS XE when no protocol-specific timer applies?"
+  choices:
+  - id: A
+    text: 60 seconds
+    explanation: Incorrect. 60 seconds is the default DNS translation timeout.
+  - id: B
+    text: 86400 seconds
+    explanation: Correct. The generic translation timeout is 24 hours.
+  - id: C
+    text: 300 seconds
+    explanation: Incorrect. 300 seconds is the default UDP timeout.
+  - id: D
+    text: 43200 seconds
+    explanation: Incorrect. This is not the default.
+  answer:
+  - B
+  explanation: Timers can be changed with ip nat translation timeout and protocol-specific options such as udp-timeout and dns-timeout.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0012
+  difficulty: medium
+  type: single
+  question: "In which order does a Cisco router perform NAT and routing for a packet going from an inside host to the outside?"
+  choices:
+  - id: A
+    text: NAT first, then routing
+    explanation: Incorrect. That is the order for outside-to-inside traffic.
+  - id: B
+    text: NAT is performed only after the ACL on the outside interface
+    explanation: Incorrect. Inbound ACLs on the inside interface come before routing and NAT.
+  - id: C
+    text: Routing and NAT happen at the same time in one lookup
+    explanation: Incorrect. They are separate steps in a defined order.
+  - id: D
+    text: Routing first, then NAT
+    explanation: Correct. The router routes the packet to the outside interface, then translates the source.
+  answer:
+  - D
+  explanation: 'Inside-to-outside: route then translate. Outside-to-inside: translate the destination then route. An outbound ACL on the outside interface sees translated addresses.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0013
+  difficulty: medium
+  type: single
+  question: "Which command removes all dynamic NAT translations so that a changed NAT ACL takes effect immediately?"
+  choices:
+  - id: A
+    text: no ip nat inside source list 1 pool PUB
+    explanation: Incorrect. This removes the NAT rule itself.
+  - id: B
+    text: clear ip nat statistics
+    explanation: Incorrect. This resets counters only.
+  - id: C
+    text: clear ip nat translation *
+    explanation: Correct. It clears dynamic entries; static entries stay.
+  - id: D
+    text: reload in 1
+    explanation: Incorrect. A reload is unnecessary and disruptive.
+  answer:
+  - C
+  explanation: Existing translations stay until they time out, so clear them after changing NAT rules in a maintenance window.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration and output. Why are no translations created?
+    ```
+    interface GigabitEthernet0/0
+     description WAN
+     ip address 203.0.113.2 255.255.255.252
+     ip nat inside
+    interface GigabitEthernet0/1
+     description LAN
+     ip address 10.1.1.1 255.255.255.0
+     ip nat outside
+    access-list 1 permit 10.1.1.0 0.0.0.255
+    ip nat inside source list 1 interface GigabitEthernet0/0 overload
+
+    R1# show ip nat statistics | include Total
+    Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+    ```
+  choices:
+  - id: A
+    text: The ACL wildcard mask must be 255.255.255.0
+    explanation: Incorrect. ACLs use wildcard masks, and 0.0.0.255 is correct.
+  - id: B
+    text: overload cannot be used with an interface address
+    explanation: Incorrect. Interface overload is the most common PAT form.
+  - id: C
+    text: A NAT pool is always required when PAT is configured
+    explanation: Incorrect. PAT can use the interface address.
+  - id: D
+    text: The inside and outside interface roles are reversed
+    explanation: Correct. The LAN must be ip nat inside and the WAN ip nat outside.
+  answer:
+  - D
+  explanation: With reversed roles, user packets arrive on an outside interface and the inside source rule never matches.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0015
+  difficulty: hard
+  type: single
+  question: "Dynamic NAT uses pool PUB (without overload) and all addresses are in use. What happens to a new inside host?"
+  choices:
+  - id: A
+    text: Its packets are not translated, and the misses counter in show ip nat statistics increases
+    explanation: Correct. Its traffic is dropped until an entry times out or is cleared.
+  - id: B
+    text: It shares an address from the pool using port translation
+    explanation: Incorrect. Without overload, there is no port translation.
+  - id: C
+    text: The router automatically extends the pool with the interface address
+    explanation: Incorrect. The pool is not extended automatically.
+  - id: D
+    text: It is translated to 0.0.0.0
+    explanation: Incorrect. That would not be a valid global address.
+  answer:
+  - A
+  explanation: Adding overload to the dynamic NAT rule lets the pool addresses be shared.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0016
+  difficulty: hard
+  type: single
+  question: "Which feature allows a host on the outside to appear with a different address to inside hosts, for example when two networks use overlapping addresses?"
+  choices:
+  - id: A
+    text: ip nat inside source static
+    explanation: Incorrect. That translates inside hosts.
+  - id: B
+    text: ip nat pool with type rotary
+    explanation: Incorrect. Rotary pools provide TCP load distribution for inside servers.
+  - id: C
+    text: ip nat outside source static
+    explanation: Correct. It translates outside global to outside local addresses.
+  - id: D
+    text: ip nat translation max-entries
+    explanation: Incorrect. This limits the number of translations.
+  answer:
+  - C
+  explanation: Overlapping networks often need both inside and outside NAT on the same router.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0017
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about PAT on Cisco IOS XE are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: Translations are tracked by protocol and port, so many inside sessions can share one global IP
+    explanation: Correct. Each session gets a unique global port where needed.
+  - id: B
+    text: PAT tries to preserve the original source port and changes it only if it is already in use
+    explanation: Correct. Cisco PAT keeps the port when possible.
+  - id: C
+    text: PAT works only for TCP; UDP is dropped
+    explanation: Incorrect. UDP and ICMP are also translated.
+  - id: D
+    text: PAT translates the destination address of outbound packets
+    explanation: Incorrect. Inside source PAT changes source address and port.
+  - id: E
+    text: PAT can only be used with a NAT pool, never with an interface
+    explanation: Incorrect. Interface overload is common.
+  answer:
+  - A
+  - B
+  explanation: ICMP uses the query ID in place of ports for PAT.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0018
+  difficulty: medium
+  type: single
+  question: "Which ACL problem commonly causes unexpected NAT behaviour on an edge router?"
+  choices:
+  - id: A
+    text: Using a standard ACL instead of an extended ACL, which NAT cannot evaluate
+    explanation: Incorrect. Standard ACLs are valid for source-based NAT.
+  - id: B
+    text: Using permit any in the NAT ACL, which can translate traffic that should not be translated
+    explanation: Correct. A broad NAT ACL may translate routing protocol or VPN traffic.
+  - id: C
+    text: Using a numbered ACL instead of a named ACL
+    explanation: Incorrect. Both are supported.
+  - id: D
+    text: Applying the NAT ACL to the inside interface with ip access-group
+    explanation: Incorrect. It is not applied to interfaces at all; this would simply filter traffic.
+  answer:
+  - B
+  explanation: Match only the inside subnets that need translation, and exclude VPN traffic with deny entries or route maps.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0019
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. A packet from 198.51.100.80:443 arrives at R1's outside interface for 203.0.113.2:4013. What does R1 do?
+    ```
+    R1# show ip nat translations
+    Pro  Inside global         Inside local          Outside local         Outside global
+    tcp  203.0.113.2:4012      10.1.1.10:51000       198.51.100.80:443     198.51.100.80:443
+    tcp  203.0.113.2:4013      10.1.1.11:49152       198.51.100.80:443     198.51.100.80:443
+    ---  203.0.113.10          10.1.1.50             ---                   ---
+    ```
+  choices:
+  - id: A
+    text: Drops it because the destination is the router's own address
+    explanation: Incorrect. The NAT entry matches, so it is translated.
+  - id: B
+    text: Translates the destination to 10.1.1.11:49152 and routes it to the inside
+    explanation: Correct. Global port 4013 maps to inside local 10.1.1.11:49152.
+  - id: C
+    text: Translates the destination to 10.1.1.10:51000
+    explanation: Incorrect. That host uses global port 4012.
+  - id: D
+    text: Forwards it to 10.1.1.50 because of the static entry
+    explanation: Incorrect. The static entry uses global address 203.0.113.10.
+  answer:
+  - B
+  explanation: For outside-to-inside traffic, the router translates the destination first, then routes based on the inside local address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0020
+  difficulty: medium
+  type: single
+  question: "Which addresses should normally be used as inside local addresses according to RFC 1918?"
+  choices:
+  - id: A
+    text: 10.0.0.0/8, 172.16.0.0/16 and 192.168.0.0/24
+    explanation: Incorrect. The 172.16 and 192.168 blocks are larger.
+  - id: B
+    text: 100.64.0.0/10, 169.254.0.0/16 and 192.0.2.0/24
+    explanation: Incorrect. These are shared, link-local and documentation ranges.
+  - id: C
+    text: 127.0.0.0/8, 224.0.0.0/4 and 240.0.0.0/4
+    explanation: Incorrect. These are loopback, multicast and reserved ranges.
+  - id: D
+    text: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16
+    explanation: Correct. These private ranges are not routed on the Internet.
+  answer:
+  - D
+  explanation: 172.16.0.0/12 covers 172.16.0.0 through 172.31.255.255.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0021
+  difficulty: hard
+  type: config-task
+  question: "R1 connects LAN 10.1.1.0/24 on Gi0/1 and the ISP on Gi0/0 (203.0.113.2/30). Configure PAT for the LAN using the Gi0/0 address, publish inside server 10.1.1.80 TCP 443 on 203.0.113.2 TCP 443, and verify."
+  model_answer: |-
+    R1(config)# interface GigabitEthernet0/1
+    R1(config-if)# ip nat inside
+    R1(config-if)# interface GigabitEthernet0/0
+    R1(config-if)# ip nat outside
+    R1(config-if)# exit
+    R1(config)# ip access-list standard NAT-LAN
+    R1(config-std-nacl)# permit 10.1.1.0 0.0.0.255
+    R1(config-std-nacl)# exit
+    R1(config)# ip nat inside source list NAT-LAN interface GigabitEthernet0/0 overload
+    R1(config)# ip nat inside source static tcp 10.1.1.80 443 interface GigabitEthernet0/0 443
+    R1(config)# end
+    R1# show ip nat translations
+    R1# show ip nat statistics
+    (Expect dynamic PAT entries for LAN hosts and a static tcp entry 203.0.113.2:443 -> 10.1.1.80:443.)
+  explanation: Mark interfaces, define the ACL for translated hosts, configure PAT with interface overload, add static PAT for the server, and verify with show ip nat translations and statistics.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: encor-350-401-v1.2-3.3.b-q0022
+  difficulty: medium
+  type: single
+  question: "What is the purpose of the extendable keyword on a static NAT entry?"
+  choices:
+  - id: A
+    text: It extends the translation timeout of the static entry to 24 hours
+    explanation: Incorrect. Static entries do not time out.
+  - id: B
+    text: It allows the static entry to be used as a PAT pool for other hosts
+    explanation: Incorrect. Static entries are not shared as pools.
+  - id: C
+    text: It allows the same inside local address to be mapped to several global addresses or ports
+    explanation: Correct. It is needed when one server has multiple static mappings.
+  - id: D
+    text: It enables NAT for IPv6 addresses on the same entry
+    explanation: Incorrect. IPv6 translation uses NAT64 or NPTv6 features.
+  answer:
+  - C
+  explanation: IOS XE often adds extendable automatically when a second static mapping for the same local address is configured.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original

@@ -1,0 +1,580 @@
+certification: encor-350-401-v1.2
+topic: 3.1.b
+questions:
+- id: encor-350-401-v1.2-3.1.b-q0001
+  difficulty: easy
+  type: single
+  question: "Between two Catalyst switches, which combination of LACP modes on the connecting ports leaves the links unbundled?"
+  choices:
+  - id: A
+    text: active and active
+    explanation: Incorrect. Both sides send LACPDUs, so the bundle forms.
+  - id: B
+    text: active and passive
+    explanation: Incorrect. The active side starts negotiation and the passive side responds.
+  - id: C
+    text: passive and passive
+    explanation: Correct. Both sides wait for LACPDUs, so no negotiation ever starts.
+  - id: D
+    text: active and active with lacp rate fast
+    explanation: Incorrect. The LACPDU rate does not prevent the bundle from forming.
+  answer:
+  - C
+  explanation: 'LACP: active initiates, passive only responds. PAgP: desirable initiates, auto only responds. At least one side must initiate.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0002
+  difficulty: easy
+  type: single
+  question: "Which EtherChannel negotiation protocol is an IEEE standard?"
+  choices:
+  - id: A
+    text: LACP
+    explanation: Correct. LACP was defined in IEEE 802.3ad and is now part of IEEE 802.1AX.
+  - id: B
+    text: PAgP
+    explanation: Incorrect. PAgP is Cisco proprietary.
+  - id: C
+    text: DTP
+    explanation: Incorrect. DTP negotiates trunking, not link aggregation, and is Cisco proprietary.
+  - id: D
+    text: UDLD
+    explanation: Incorrect. UDLD detects unidirectional links; it does not build bundles.
+  answer:
+  - A
+  explanation: LACP (802.3ad/802.1AX) is the standards-based choice for multivendor bundles; PAgP works only between Cisco devices.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0003
+  difficulty: easy
+  type: single
+  question: "In show etherchannel summary, what does the flag P next to a member port mean?"
+  choices:
+  - id: A
+    text: The port uses the PAgP protocol
+    explanation: Incorrect. The protocol appears in its own column, not as a port flag.
+  - id: B
+    text: The port is in passive LACP mode
+    explanation: Incorrect. The negotiation mode is not shown with the P flag.
+  - id: C
+    text: The port is suspended because of a mismatch
+    explanation: Incorrect. Suspended ports are flagged with a lowercase s.
+  - id: D
+    text: The port is bundled in the port-channel
+    explanation: Correct. P marks an active, bundled member.
+  answer:
+  - D
+  explanation: 'Common flags: P bundled, s suspended, I stand-alone, D down, H hot-standby (LACP), S layer 2, R layer 3, U in use.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0004
+  difficulty: easy
+  type: single
+  question: "Which mode bundles the ports unconditionally without any negotiation protocol?"
+  choices:
+  - id: A
+    text: desirable
+    explanation: Incorrect. Desirable is the PAgP mode that actively negotiates.
+  - id: B
+    text: 'on'
+    explanation: Correct. Mode on forces the bundle without sending LACP or PAgP frames.
+  - id: C
+    text: passive
+    explanation: Incorrect. Passive is an LACP mode that waits for LACPDUs.
+  - id: D
+    text: auto
+    explanation: Incorrect. Auto is the PAgP mode that waits for PAgP frames.
+  answer:
+  - B
+  explanation: Mode on must face mode on. It gives no protection against misconfiguration, so LACP is preferred.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0005
+  difficulty: easy
+  type: single
+  question: "What is the default LACP system priority on a Cisco Catalyst switch?"
+  choices:
+  - id: A
+    text: '128'
+    explanation: Incorrect. 128 is the default STP port priority.
+  - id: B
+    text: '1'
+    explanation: Incorrect. 1 is not the default; lower values are more preferred.
+  - id: C
+    text: '32768'
+    explanation: Correct. Both the LACP system priority and the LACP port priority default to 32768.
+  - id: D
+    text: '100'
+    explanation: Incorrect. 100 is the default HSRP and VRRP priority.
+  answer:
+  - C
+  explanation: LACP system ID = system priority + MAC address. The lower system ID controls which ports become active when more ports exist than can be active.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0006
+  difficulty: easy
+  type: single
+  question: "How many ports can be active at the same time in a single LACP EtherChannel on a Catalyst 9000 switch?"
+  choices:
+  - id: A
+    text: 4 active ports
+    explanation: Incorrect. Up to 8 ports can be active.
+  - id: B
+    text: 16 active ports
+    explanation: Incorrect. 16 is the total including hot-standby ports.
+  - id: C
+    text: 2 active ports
+    explanation: Incorrect. A bundle is not limited to 2 links.
+  - id: D
+    text: 8 active ports
+    explanation: Correct. LACP allows up to 16 ports in the channel, 8 active and 8 in hot standby.
+  answer:
+  - D
+  explanation: With LACP, extra ports beyond 8 are placed in hot-standby (flag H) and take over if an active link fails.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Why is Gi1/0/2 not carrying traffic in the bundle?
+    ```
+    SW1# show etherchannel summary
+    Flags:  D - down        P - bundled in port-channel
+            I - stand-alone s - suspended
+            S - Layer2      U - in use
+
+    Group  Port-channel  Protocol    Ports
+    ------+-------------+-----------+----------------------------
+    1      Po1(SU)         LACP      Gi1/0/1(P)  Gi1/0/2(s)
+    ```
+  choices:
+  - id: A
+    text: Gi1/0/2 settings do not match the bundle, so it was suspended
+    explanation: Correct. A lowercase s means the port is suspended, usually because of a parameter mismatch.
+  - id: B
+    text: Gi1/0/2 is down at the physical layer
+    explanation: Incorrect. A down port is flagged D, not s.
+  - id: C
+    text: Gi1/0/2 is a hot-standby port waiting for a failure
+    explanation: Incorrect. Hot-standby ports are flagged H.
+  - id: D
+    text: Gi1/0/2 has received no LACPDUs and runs as an individual port
+    explanation: Incorrect. A stand-alone port is flagged I.
+  answer:
+  - A
+  explanation: Compare speed, duplex, switchport mode, access/native VLAN and allowed VLAN list of the member with the port-channel (show run interface for both).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0008
+  difficulty: medium
+  type: multiple
+  question: "Which two settings must match on all member ports for them to bundle into a Layer 2 EtherChannel? (Choose two.)"
+  choices:
+  - id: A
+    text: Speed and duplex
+    explanation: Correct. Members must operate at the same speed and duplex.
+  - id: B
+    text: Interface description
+    explanation: Incorrect. Descriptions are cosmetic and do not affect bundling.
+  - id: C
+    text: CDP enabled or disabled state
+    explanation: Incorrect. CDP state is not a bundling requirement.
+  - id: D
+    text: Allowed VLAN list and native VLAN for trunk members
+    explanation: Correct. Trunk members must carry the same VLANs and native VLAN.
+  - id: E
+    text: The physical port number on the module
+    explanation: Incorrect. Members can be any ports, even on different stack members.
+  answer:
+  - A
+  - D
+  explanation: Mismatched speed, duplex, mode, VLANs or STP settings cause members to be suspended.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0009
+  difficulty: medium
+  type: single
+  question: "SW1 uses channel-group 1 mode desirable and SW2 uses channel-group 1 mode active on the connecting ports. What happens?"
+  choices:
+  - id: A
+    text: The bundle forms using PAgP
+    explanation: Incorrect. SW2 runs LACP and ignores PAgP frames.
+  - id: B
+    text: No bundle forms because each side runs a different protocol
+    explanation: Correct. PAgP and LACP cannot negotiate with each other.
+  - id: C
+    text: The bundle forms using LACP
+    explanation: Incorrect. SW1 runs PAgP and does not send LACPDUs.
+  - id: D
+    text: The bundle forms in mode on because the protocols disagree
+    explanation: Incorrect. The switch never falls back to mode on by itself.
+  answer:
+  - B
+  explanation: 'Both sides must use the same protocol: LACP (active/passive) or PAgP (desirable/auto), or both on.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0010
+  difficulty: medium
+  type: single
+  question: "Which feature, enabled by default on Catalyst switches, err-disables EtherChannel ports when one side is in mode on and the other side is not bundled?"
+  choices:
+  - id: A
+    text: spanning-tree etherchannel guard misconfig
+    explanation: Correct. EtherChannel misconfiguration guard detects the inconsistency and err-disables the ports to prevent a loop.
+  - id: B
+    text: spanning-tree bpduguard enable on all member ports
+    explanation: Incorrect. BPDU guard reacts to any BPDU on PortFast ports; it is not enabled by default.
+  - id: C
+    text: udld aggressive on every physical member port
+    explanation: Incorrect. UDLD detects unidirectional links, not bundling mismatches.
+  - id: D
+    text: lacp rate fast on the port-channel member ports
+    explanation: Incorrect. This only changes the LACPDU interval.
+  answer:
+  - A
+  explanation: A one-sided mode on bundle can loop. The misconfig guard logs a channel-misconfig error and err-disables the channel.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0011
+  difficulty: medium
+  type: single
+  question: "Traffic between one server and one client uses only one link of a four-link EtherChannel. Why?"
+  choices:
+  - id: A
+    text: The other three links are in hot-standby
+    explanation: Incorrect. Four links can all be active; standby begins only after eight.
+  - id: B
+    text: LACP sends each frame round-robin, but the server NIC refuses the others
+    explanation: Incorrect. EtherChannel does not use per-packet round-robin.
+  - id: C
+    text: The port-channel must be set to load-balance per packet
+    explanation: Incorrect. Catalyst switches do not offer per-packet EtherChannel load balancing.
+  - id: D
+    text: EtherChannel hashes each flow to one link, so a single flow never spreads across links
+    explanation: Correct. The hash of the configured fields (for example IP addresses) selects one link per flow.
+  answer:
+  - D
+  explanation: Change the hash with port-channel load-balance (for example src-dst-ip or src-dst-mixed-ip-port) to improve distribution among many flows; one flow always uses one link.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0012
+  difficulty: medium
+  type: single
+  question: "Which command displays the hash method used to distribute traffic across EtherChannel members?"
+  choices:
+  - id: A
+    text: show lacp sys-id
+    explanation: Incorrect. This shows the LACP system priority and MAC.
+  - id: B
+    text: show interfaces port-channel 1 counters
+    explanation: Incorrect. Counters show traffic volume, not the hash method.
+  - id: C
+    text: show etherchannel load-balance
+    explanation: Correct. It shows the configured EtherChannel load-balancing method.
+  - id: D
+    text: show etherchannel 1 detail
+    explanation: Incorrect. This shows per-port details, not the global hash configuration.
+  answer:
+  - C
+  explanation: The global command port-channel load-balance <method> changes the hash. Verify per-link distribution with interface counters.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0013
+  difficulty: medium
+  type: single
+  question: "Which configuration creates a Layer 3 EtherChannel with IP address 10.1.1.1/30 using Gi1/0/1 and Gi1/0/2?"
+  choices:
+  - id: A
+    text: Configure the IP address on Gi1/0/1 and channel-group 1 mode active on both switchports
+    explanation: Incorrect. The IP address must be on the port-channel, and members must be routed ports.
+  - id: B
+    text: Configure no switchport and channel-group 1 mode active on both ports, then put the IP on interface Port-channel1
+    explanation: Correct. Members and the port-channel must be routed ports; the IP belongs on the logical interface.
+  - id: C
+    text: Configure channel-group 1 mode active on both switchports and then the IP on Vlan1 of the switch
+    explanation: Incorrect. That builds a Layer 2 bundle routed through an SVI, not a Layer 3 EtherChannel.
+  - id: D
+    text: Configure ip address 10.1.1.1 255.255.255.252 on each member port and channel-group 1 mode on
+    explanation: Incorrect. Member ports cannot hold their own IP addresses in the bundle.
+  answer:
+  - B
+  explanation: For a Layer 3 bundle, enter no switchport on the members before channel-group, then configure the IP on interface Port-channel<n> (also no switchport).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0014
+  difficulty: medium
+  type: single
+  question: "Ten ports are configured in one LACP channel-group. Which flag appears on the two ports that are not active?"
+  choices:
+  - id: A
+    text: s
+    explanation: Incorrect. Suspended means a parameter mismatch.
+  - id: B
+    text: I
+    explanation: Incorrect. I means stand-alone, without LACP partner.
+  - id: C
+    text: H
+    explanation: Correct. H marks LACP hot-standby ports beyond the eight active links.
+  - id: D
+    text: D
+    explanation: Incorrect. D means the port is down.
+  answer:
+  - C
+  explanation: LACP uses system ID and port priority/number to decide which 8 ports are active; the rest are hot-standby.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0015
+  difficulty: medium
+  type: single
+  question: "What does the interface command lacp rate fast change?"
+  choices:
+  - id: A
+    text: It increases the bandwidth of the bundle to the fastest member speed
+    explanation: Incorrect. The bandwidth is the sum of active members; this command does not change it.
+  - id: B
+    text: It requests LACPDUs from the partner every second instead of every 30 seconds
+    explanation: Correct. Fast rate speeds up detection of a failed partner.
+  - id: C
+    text: It makes the port negotiate in active mode instead of passive mode
+    explanation: Incorrect. The mode is set with channel-group <n> mode active or passive.
+  - id: D
+    text: It moves hot-standby links into the active state more quickly
+    explanation: Incorrect. It only changes how often the partner sends LACPDUs.
+  answer:
+  - B
+  explanation: 'LACP normal rate: 30-second LACPDUs, timeout 90 s. Fast rate: 1-second LACPDUs, timeout 3 s.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Why does Po1 have no bundled members?
+    ```
+    SW1# show etherchannel summary
+    Group  Port-channel  Protocol    Ports
+    ------+-------------+-----------+------------------------
+    1      Po1(SD)         LACP      Gi1/0/1(I)  Gi1/0/2(I)
+
+    SW1# show lacp neighbor
+    Flags:  S - Device is requesting Slow LACPDUs
+    Channel group 1 neighbors
+    (no neighbor information)
+
+    SW2# show running-config interface Gi1/0/1
+    interface GigabitEthernet1/0/1
+     switchport mode trunk
+     channel-group 1 mode passive
+    ```
+  choices:
+  - id: A
+    text: SW2 is in passive mode, which never forms a channel with an active side
+    explanation: Incorrect. Active with passive is a valid combination.
+  - id: B
+    text: SW2 uses PAgP while SW1 uses LACP
+    explanation: Incorrect. SW2 is configured with an LACP mode (passive).
+  - id: C
+    text: The members are suspended because of a VLAN mismatch
+    explanation: Incorrect. Suspended ports would be flagged s, not I.
+  - id: D
+    text: SW1 is not sending LACPDUs, which means SW1 is also in passive mode
+    explanation: Correct. SW1 shows LACP with no neighbor and stand-alone ports, so neither side initiates.
+  answer:
+  - D
+  explanation: Stand-alone (I) members with no LACP neighbor point to missing negotiation. Passive/passive never forms; set one side to active.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0017
+  difficulty: hard
+  type: single
+  question: "SW1 has LACP system priority 32768 and MAC 0011.2233.4455. SW2 has system priority 100 and MAC 0000.0000.0001. Twelve links are configured on both. Which switch decides which eight links become active?"
+  choices:
+  - id: A
+    text: SW2, because its system priority 100 is lower
+    explanation: Correct. The lower LACP system ID (priority first, then MAC) controls active port selection.
+  - id: B
+    text: SW1, because it has the higher MAC address
+    explanation: Incorrect. The comparison starts with the priority, and lower values win.
+  - id: C
+    text: Both switches decide independently for their own ports
+    explanation: Incorrect. Only the switch with the better system ID makes the decision.
+  - id: D
+    text: SW1, because 32768 is the default value
+    explanation: Incorrect. Being the default gives no preference.
+  answer:
+  - A
+  explanation: Change it with lacp system-priority <value> globally and lacp port-priority <value> per port (lower is preferred).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0018
+  difficulty: hard
+  type: single
+  question: "An LACP bundle must go down entirely if fewer than two member links are available. Which command achieves this on the port-channel interface?"
+  choices:
+  - id: A
+    text: lacp max-bundle 2
+    explanation: Incorrect. max-bundle limits the maximum number of active links.
+  - id: B
+    text: port-channel min-links 2
+    explanation: Correct. When fewer than two members are bundled, the port-channel goes down.
+  - id: C
+    text: channel-group 1 mode active min 2
+    explanation: Incorrect. There is no such option on the channel-group command.
+  - id: D
+    text: lacp port-priority 2
+    explanation: Incorrect. Port priority only influences which ports are active.
+  answer:
+  - B
+  explanation: min-links is useful when the bundle must reach a minimum bandwidth before routing protocols use it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0019
+  difficulty: hard
+  type: single
+  question: "An engineer changes the allowed VLAN list on member Gi1/0/1 only, not on Port-channel1. What is the likely result?"
+  choices:
+  - id: A
+    text: The change is copied automatically to Port-channel1 and the other members
+    explanation: Incorrect. Changes on a single member are not propagated to the others.
+  - id: B
+    text: Gi1/0/1 becomes hot-standby until the other members match
+    explanation: Incorrect. Hot-standby relates to the eight active link limit, not mismatches.
+  - id: C
+    text: Nothing changes, because members ignore VLAN settings
+    explanation: Incorrect. VLAN settings are part of the compatibility check.
+  - id: D
+    text: Gi1/0/1 becomes inconsistent with the bundle and can be suspended
+    explanation: Correct. Members must match the port-channel; configure Layer 2 settings on the port-channel interface instead.
+  answer:
+  - D
+  explanation: Configure the port-channel interface; its configuration is inherited by the members. Editing members individually risks suspension.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0020
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. What is wrong with this EtherChannel?
+    ```
+    SW1# show etherchannel summary
+    Group  Port-channel  Protocol    Ports
+    ------+-------------+-----------+------------------------
+    2      Po2(SU)         -         Gi1/0/5(P)  Gi1/0/6(P)
+
+    SW2# show etherchannel summary
+    Group  Port-channel  Protocol    Ports
+    ------+-------------+-----------+------------------------
+    2      Po2(SD)        LACP       Gi1/0/5(I)  Gi1/0/6(I)
+    ```
+  choices:
+  - id: A
+    text: SW1 uses mode on while SW2 uses LACP, so they never negotiate a common bundle
+    explanation: Correct. A dash in the protocol column means mode on; SW2 receives no LACPDUs and runs its ports stand-alone.
+  - id: B
+    text: SW1 uses PAgP auto while SW2 uses LACP passive, so neither side sends frames
+    explanation: Incorrect. PAgP would be shown as PAgP in the protocol column.
+  - id: C
+    text: SW2 has a parameter mismatch, so all of its ports were suspended
+    explanation: Incorrect. Suspended ports are flagged s; these are I (stand-alone).
+  - id: D
+    text: SW1 is in hot-standby and will bundle when SW2 fails
+    explanation: Incorrect. Hot-standby applies to ports, not to a whole switch.
+  answer:
+  - A
+  explanation: Mode on must face mode on. A mixed on/LACP setup can cause loops; EtherChannel guard misconfig may err-disable the mode on side.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0021
+  difficulty: hard
+  type: config-task
+  question: "Configure SW1 ports Gi1/0/1 and Gi1/0/2 as an LACP Layer 2 trunk EtherChannel (Port-channel 10) that actively negotiates, carries VLANs 10 and 20, and uses source-destination IP hashing. Include the verification commands."
+  model_answer: |-
+    SW1(config)# interface range GigabitEthernet1/0/1 - 2
+    SW1(config-if-range)# switchport mode trunk
+    SW1(config-if-range)# channel-group 10 mode active
+    SW1(config-if-range)# exit
+    SW1(config)# interface Port-channel10
+    SW1(config-if)# switchport mode trunk
+    SW1(config-if)# switchport trunk allowed vlan 10,20
+    SW1(config-if)# exit
+    SW1(config)# port-channel load-balance src-dst-ip
+    SW1(config)# end
+    SW1# show etherchannel summary
+    (Expect Po10(SU), protocol LACP, Gi1/0/1(P) Gi1/0/2(P))
+    SW1# show lacp neighbor
+    SW1# show etherchannel load-balance
+    SW1# show interfaces Port-channel10 trunk
+  explanation: Configure Layer 2 settings on the port-channel interface so members inherit them, use LACP active for negotiation, and verify with show etherchannel summary and show etherchannel load-balance.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.1.b-q0022
+  difficulty: medium
+  type: multiple
+  question: "Which two channel-group mode combinations form a PAgP EtherChannel? (Choose two.)"
+  choices:
+  - id: A
+    text: desirable and passive
+    explanation: Incorrect. Passive is an LACP mode; the two protocols do not interoperate.
+  - id: B
+    text: desirable and desirable
+    explanation: Correct. Both sides actively send PAgP frames.
+  - id: C
+    text: auto and auto
+    explanation: Incorrect. Both sides only respond, so negotiation never starts.
+  - id: D
+    text: auto and on
+    explanation: Incorrect. Mode on sends no PAgP frames, so the auto side never bundles.
+  - id: E
+    text: desirable and auto
+    explanation: Correct. The desirable side initiates and the auto side responds.
+  answer:
+  - B
+  - E
+  explanation: PAgP desirable is active and auto is passive, mirroring LACP active and passive. Mode on uses no protocol at all.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original

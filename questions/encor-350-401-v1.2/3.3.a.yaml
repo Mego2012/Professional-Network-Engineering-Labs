@@ -1,0 +1,612 @@
+certification: encor-350-401-v1.2
+topic: 3.3.a
+questions:
+- id: encor-350-401-v1.2-3.3.a-q0001
+  difficulty: easy
+  type: single
+  question: "Which transport and port does NTP use?"
+  choices:
+  - id: A
+    text: TCP port 123
+    explanation: Incorrect. NTP does not use TCP.
+  - id: B
+    text: UDP port 319
+    explanation: Incorrect. UDP 319 is used by PTP event messages.
+  - id: C
+    text: UDP port 161
+    explanation: Incorrect. UDP 161 is SNMP.
+  - id: D
+    text: UDP port 123
+    explanation: Correct. NTP uses UDP 123 for both client and server.
+  answer:
+  - D
+  explanation: Permit UDP 123 between NTP clients and servers in ACLs and firewalls.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0002
+  difficulty: easy
+  type: single
+  question: "What does an NTP stratum value of 1 indicate?"
+  choices:
+  - id: A
+    text: The device is one hop away from a stratum 0 reference such as a GPS receiver
+    explanation: Correct. Stratum 1 servers are directly attached to a reference clock.
+  - id: B
+    text: The device is unsynchronized
+    explanation: Incorrect. Stratum 16 means unsynchronized.
+  - id: C
+    text: The device is configured with ntp master and has no external time source at all
+    explanation: Incorrect. ntp master defaults to stratum 8 on Cisco IOS XE.
+  - id: D
+    text: The device is the least accurate server in the hierarchy
+    explanation: Incorrect. Lower stratum values are closer to the reference.
+  answer:
+  - A
+  explanation: Each NTP hop adds 1 to the stratum. A client of a stratum 2 server becomes stratum 3.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0003
+  difficulty: easy
+  type: single
+  question: "Which IEEE standard defines the Precision Time Protocol (PTP)?"
+  choices:
+  - id: A
+    text: IEEE 802.1AB
+    explanation: Incorrect. 802.1AB is LLDP.
+  - id: B
+    text: IEEE 1588
+    explanation: Correct. IEEE 1588 defines PTP; version 2 is widely used in industrial and media networks.
+  - id: C
+    text: IEEE 802.3af
+    explanation: Incorrect. 802.3af is Power over Ethernet.
+  - id: D
+    text: IEEE 802.1X
+    explanation: Incorrect. 802.1X is port-based network access control.
+  answer:
+  - B
+  explanation: PTP achieves sub-microsecond accuracy with hardware timestamping, far beyond typical NTP accuracy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0004
+  difficulty: easy
+  type: single
+  question: "Which configuration makes R1 synchronize its clock from 192.0.2.10 as a client?"
+  choices:
+  - id: A
+    text: ntp master 192.0.2.10
+    explanation: Incorrect. ntp master makes the router an authoritative source; it takes a stratum value, not an address.
+  - id: B
+    text: ntp source 192.0.2.10
+    explanation: Incorrect. ntp source takes an interface name used as the source of NTP packets.
+  - id: C
+    text: ntp server 192.0.2.10
+    explanation: Correct. ntp server makes R1 a client of that server.
+  - id: D
+    text: clock set 192.0.2.10
+    explanation: Incorrect. clock set manually sets the time and date.
+  answer:
+  - C
+  explanation: ntp peer is used for symmetric active mode between devices that can synchronize each other.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0005
+  difficulty: easy
+  type: single
+  question: "Which PTP clock type has a single PTP port and acts as either the time source or a time receiver?"
+  choices:
+  - id: A
+    text: Boundary clock
+    explanation: Incorrect. A boundary clock has multiple PTP ports.
+  - id: B
+    text: Transparent clock
+    explanation: Incorrect. A transparent clock forwards PTP messages and corrects for residence time.
+  - id: C
+    text: Ordinary clock
+    explanation: Correct. An ordinary clock has one PTP port and is either master (grandmaster) or slave.
+  - id: D
+    text: Reference clock
+    explanation: Incorrect. This is not a PTP clock type in IEEE 1588.
+  answer:
+  - C
+  explanation: 'Clock types: ordinary, boundary, transparent (end-to-end or peer-to-peer). The grandmaster is the best ordinary clock chosen by BMCA.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement is correct?
+    ```
+    R1# show ntp associations
+
+      address         ref clock       st   when   poll reach  delay  offset   disp
+    *~192.0.2.10      .GPS.            1     35     64   377  1.250   0.312  1.012
+    +~192.0.2.11      192.0.2.10       2     12     64   377  1.880   0.450  1.201
+     ~198.51.100.20   .INIT.          16      -     64     0  0.000   0.000 15937.
+     * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    ```
+  choices:
+  - id: A
+    text: R1 synchronizes to 192.0.2.11 because it has the lower stratum
+    explanation: Incorrect. 192.0.2.11 is stratum 2; 192.0.2.10 is stratum 1 and is the sys.peer.
+  - id: B
+    text: R1 is synchronized to 192.0.2.10 and will become stratum 2
+    explanation: Correct. The asterisk marks the system peer, a stratum 1 GPS-referenced server.
+  - id: C
+    text: 198.51.100.20 is a falseticker rejected by the selection algorithm
+    explanation: Incorrect. It is unreachable (reach 0, .INIT.), not marked with x.
+  - id: D
+    text: All three servers are candidates for synchronization
+    explanation: Incorrect. 198.51.100.20 has never responded.
+  answer:
+  - B
+  explanation: 'Codes: * sys.peer, + candidate, - outlyer, x falseticker, ~ configured. Reach 377 (octal) means the last 8 polls succeeded.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. What does reach 0 and stratum 16 for 198.51.100.20 indicate?
+    ```
+    R1# show ntp associations
+
+      address         ref clock       st   when   poll reach  delay  offset   disp
+    *~192.0.2.10      .GPS.            1     35     64   377  1.250   0.312  1.012
+    +~192.0.2.11      192.0.2.10       2     12     64   377  1.880   0.450  1.201
+     ~198.51.100.20   .INIT.          16      -     64     0  0.000   0.000 15937.
+     * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    ```
+  choices:
+  - id: A
+    text: The server is the most accurate time source on the whole network
+    explanation: Incorrect. Stratum 16 means unsynchronized, not accurate.
+  - id: B
+    text: The server is a peer in symmetric active mode
+    explanation: Incorrect. Nothing in the output shows peer mode.
+  - id: C
+    text: The server is selected because its offset is 0.000
+    explanation: Incorrect. Zero values only mean no data was received.
+  - id: D
+    text: R1 has never received a valid response from that server
+    explanation: Correct. Reach 0 means none of the recent polls were answered.
+  answer:
+  - D
+  explanation: Check reachability, ACLs for UDP 123, authentication keys and whether the server itself is synchronized.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0008
+  difficulty: medium
+  type: single
+  question: "Which set of commands is required for R1 to accept time only from an authenticated NTP server?"
+  choices:
+  - id: A
+    text: ntp authenticate, ntp authentication-key, ntp trusted-key and ntp server ... key
+    explanation: 'Correct. All four parts are needed: enable, define key, trust key, bind it to the server.'
+  - id: B
+    text: ntp master, ntp authentication-key and ntp source Loopback0
+    explanation: Incorrect. ntp master makes R1 a server; it does not enable authentication.
+  - id: C
+    text: ntp access-group peer 10 and ntp source Loopback0
+    explanation: Incorrect. Access groups restrict sources, but do not authenticate packets.
+  - id: D
+    text: ntp trusted-key and ntp update-calendar only
+    explanation: Incorrect. Authentication must also be enabled and the key defined.
+  answer:
+  - A
+  explanation: 'Example: ntp authentication-key 1 hmac-sha2-256 CHANGE_ME_LAB_ONLY, ntp trusted-key 1, ntp authenticate, ntp server 192.0.2.10 key 1.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0009
+  difficulty: medium
+  type: single
+  question: "What does the command ntp master 4 do on a Cisco router?"
+  choices:
+  - id: A
+    text: It sets the router to synchronize from four different servers at once
+    explanation: Incorrect. The number is the stratum, not a server count.
+  - id: B
+    text: It limits NTP to version 4
+    explanation: Incorrect. The version is set per server with the version keyword.
+  - id: C
+    text: It makes the router a PTP grandmaster with priority 4
+    explanation: Incorrect. ntp master has nothing to do with PTP.
+  - id: D
+    text: It makes the router an NTP source from its own clock at stratum 4
+    explanation: Correct. Clients will see the router as stratum 4.
+  answer:
+  - D
+  explanation: Use ntp master only when no external time source is available, because the internal clock can drift.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0010
+  difficulty: medium
+  type: single
+  question: "R1 is a client of a stratum 3 NTP server and is synchronized. Which stratum does R1 advertise to its own clients?"
+  choices:
+  - id: A
+    text: Stratum 4
+    explanation: Correct. Server stratum + 1 = 4.
+  - id: B
+    text: Stratum 2
+    explanation: Incorrect. Stratum increases, never decreases, down the hierarchy.
+  - id: C
+    text: Stratum 3
+    explanation: Incorrect. R1 is one level further from the reference than its server.
+  - id: D
+    text: Stratum 16
+    explanation: Incorrect. 16 is used only when the device is unsynchronized.
+  answer:
+  - A
+  explanation: show ntp status shows the local stratum and the reference (the IP address of the sys.peer).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0011
+  difficulty: medium
+  type: single
+  question: "Which PTP mechanism chooses the grandmaster clock in a PTP domain?"
+  choices:
+  - id: A
+    text: The spanning tree root election based on bridge ID
+    explanation: Incorrect. STP has no role in PTP master selection.
+  - id: B
+    text: The NTP stratum comparison algorithm
+    explanation: Incorrect. That is NTP selection, not PTP.
+  - id: C
+    text: The Best Master Clock Algorithm (BMCA)
+    explanation: Correct. BMCA compares Announce message data such as priority1, clock class, accuracy and priority2.
+  - id: D
+    text: The highest IP address in the PTP domain
+    explanation: Incorrect. PTP uses clock quality attributes and the clock identity.
+  answer:
+  - C
+  explanation: 'BMCA order: priority1, clock class, clock accuracy, offset scaled log variance, priority2, then clock identity as tie-breaker. Lower values win.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0012
+  difficulty: medium
+  type: single
+  question: "Which statement describes a PTP transparent clock?"
+  choices:
+  - id: A
+    text: It terminates PTP on each port, acting as slave upstream and master toward downstream devices
+    explanation: Incorrect. That describes a boundary clock.
+  - id: B
+    text: It forwards PTP messages and adds the time spent inside the switch to the correction field
+    explanation: Correct. The residence time correction removes switch delay variation.
+  - id: C
+    text: It is the grandmaster that provides time to the whole domain
+    explanation: Incorrect. The grandmaster is an ordinary clock selected by BMCA.
+  - id: D
+    text: It converts PTP time to NTP for legacy clients
+    explanation: Incorrect. Translation between protocols is not the definition of a transparent clock.
+  answer:
+  - B
+  explanation: End-to-end transparent clocks correct for residence time; peer-to-peer transparent clocks also measure link delay to neighbors.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0013
+  difficulty: medium
+  type: multiple
+  question: "Which two PTP messages are used in the end-to-end delay request-response mechanism to measure path delay? (Choose two.)"
+  choices:
+  - id: A
+    text: Announce
+    explanation: Incorrect. Announce carries clock quality for BMCA.
+  - id: B
+    text: Delay_Resp
+    explanation: Correct. The master returns the time it received Delay_Req.
+  - id: C
+    text: Delay_Req
+    explanation: Correct. The slave sends Delay_Req and records the send time.
+  - id: D
+    text: Pdelay_Req
+    explanation: Incorrect. Pdelay messages are used by the peer-to-peer mechanism.
+  - id: E
+    text: Management
+    explanation: Incorrect. Management messages are not used to measure delay.
+  answer:
+  - B
+  - C
+  explanation: Sync (and Follow_Up for two-step clocks) give the master's time; Delay_Req and Delay_Resp let the slave calculate the mean path delay.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0014
+  difficulty: medium
+  type: single
+  question: "Which IOS XE command makes the router use its Loopback0 address as the source of NTP packets?"
+  choices:
+  - id: A
+    text: ntp server 192.0.2.10 Loopback0
+    explanation: Incorrect. This is not valid syntax; the source is set with a separate command.
+  - id: B
+    text: ip ntp source Loopback0
+    explanation: Incorrect. This is not valid IOS XE syntax.
+  - id: C
+    text: ntp source Loopback0
+    explanation: Correct. The global command sets the source interface for all NTP packets.
+  - id: D
+    text: ntp update-calendar Loopback0
+    explanation: Incorrect. update-calendar syncs the hardware calendar; it takes no interface.
+  answer:
+  - C
+  explanation: A stable loopback source makes server-side ACLs (ntp access-group) predictable.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration on R2. R2 stays unsynchronized. What is the cause?
+    ```
+    ntp authentication-key 5 hmac-sha2-256 CHANGE_ME_LAB_ONLY
+    ntp authenticate
+    ntp server 192.0.2.10 key 5
+    ```
+  choices:
+  - id: A
+    text: The key must be configured with md5 instead of hmac-sha2-256
+    explanation: Incorrect. HMAC-SHA2-256 is supported on IOS XE.
+  - id: B
+    text: ntp trusted-key 5 is missing, so the key is not accepted for synchronization
+    explanation: Correct. With authentication enabled, only trusted keys are accepted.
+  - id: C
+    text: ntp authenticate must appear after ntp server
+    explanation: Incorrect. Command order in the configuration does not matter.
+  - id: D
+    text: ntp master must also be configured on R2
+    explanation: Incorrect. That would make R2 its own time source.
+  answer:
+  - B
+  explanation: Authenticated NTP requires the same key ID and secret on both sides and the key listed as trusted on the client.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Which statement about R5 is correct?
+    ```
+    R5# show ntp status
+    Clock is unsynchronized, stratum 16, no reference clock
+    nominal freq is 250.0000 Hz, actual freq is 250.0000 Hz, precision is 2**10
+    ntp uptime is 120 (1/100 of seconds), resolution is 4000
+    reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)
+    clock offset is 0.0000 msec, root delay is 0.00 msec
+    ```
+  choices:
+  - id: A
+    text: R5 is acting as an authoritative stratum 16 server
+    explanation: Incorrect. Stratum 16 means unsynchronized.
+  - id: B
+    text: R5 is synchronized with no reference because it uses its hardware calendar clock
+    explanation: Incorrect. The output says unsynchronized.
+  - id: C
+    text: R5 must be configured with ntp master 16 to synchronize
+    explanation: Incorrect. That would never synchronize to an external source.
+  - id: D
+    text: R5 has not yet selected a sys.peer; NTP has only been running about 1.2 seconds
+    explanation: Correct. Uptime is 120 hundredths of a second, so synchronization has not completed.
+  answer:
+  - D
+  explanation: NTP needs several polling intervals before it selects a peer; check again after a few minutes, then verify reachability if still unsynchronized.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0017
+  difficulty: hard
+  type: single
+  question: "What does ntp access-group serve-only 20 on an NTP server router do?"
+  choices:
+  - id: A
+    text: It allows the hosts in ACL 20 to request time from the router, but not to synchronize the router
+    explanation: Correct. serve-only permits time requests only.
+  - id: B
+    text: It allows the hosts in ACL 20 to synchronize the router's clock and query it
+    explanation: Incorrect. That is the peer keyword.
+  - id: C
+    text: It allows the hosts in ACL 20 to send control queries only (ntpq)
+    explanation: Incorrect. That is query-only.
+  - id: D
+    text: It allows only ACL 20 hosts to use PTP
+    explanation: Incorrect. ntp access-group does not affect PTP.
+  answer:
+  - A
+  explanation: 'Keywords from most to least permissive: peer, serve, serve-only, query-only.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0018
+  difficulty: hard
+  type: single
+  question: "Why does PTP achieve much higher accuracy than NTP in a campus network that supports it end to end?"
+  choices:
+  - id: A
+    text: PTP uses hardware timestamping and network devices that compensate for their own delay
+    explanation: Correct. Boundary and transparent clocks remove queuing and residence time errors.
+  - id: B
+    text: PTP uses TCP retransmission to correct timing errors
+    explanation: Incorrect. PTP uses UDP (or Ethernet) messages, not TCP.
+  - id: C
+    text: PTP sends packets with a higher DSCP value than NTP
+    explanation: Incorrect. QoS marking alone does not explain sub-microsecond accuracy.
+  - id: D
+    text: PTP queries several stratum 1 servers on the Internet
+    explanation: Incorrect. PTP normally runs in a local domain with a grandmaster.
+  answer:
+  - A
+  explanation: NTP typically achieves millisecond-level accuracy; PTP with hardware support reaches sub-microsecond accuracy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0019
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration on a Catalyst switch. What role does the switch play?
+    ```
+    ptp mode boundary delay-req
+    ptp priority1 64
+    ptp domain 0
+    ```
+  choices:
+  - id: A
+    text: It is a transparent clock that only corrects residence time for domain 0 traffic it forwards
+    explanation: Incorrect. Transparent mode is configured with e2etransparent.
+  - id: B
+    text: It is an NTP server with stratum 64 in domain 0 for PTP-capable clients
+    explanation: Incorrect. These are PTP commands, not NTP.
+  - id: C
+    text: It is a boundary clock that is excluded from BMCA because priority1 is below 128
+    explanation: Incorrect. Lower priority1 values are preferred, not excluded.
+  - id: D
+    text: It is a PTP boundary clock using the end-to-end delay mechanism, and priority1 64 makes it more likely to win BMCA
+    explanation: Correct. Boundary mode with delay-req, and a lower priority1 is preferred.
+  answer:
+  - D
+  explanation: PTP priority1 and priority2 default to 128; lower values win BMCA. Domain 0 is the default domain.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0020
+  difficulty: medium
+  type: single
+  question: "Which NTP association mode lets two routers back each other up, each able to synchronize the other?"
+  choices:
+  - id: A
+    text: Client/server mode with ntp server
+    explanation: Incorrect. The client never provides time to the server.
+  - id: B
+    text: Broadcast mode with ntp broadcast client
+    explanation: Incorrect. Broadcast clients only receive time.
+  - id: C
+    text: Symmetric active mode with ntp peer
+    explanation: Correct. Peers can synchronize in either direction.
+  - id: D
+    text: Master mode with ntp master
+    explanation: Incorrect. ntp master uses the local clock as a reference.
+  answer:
+  - C
+  explanation: ntp peer is typically configured between core routers that each also have external servers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0021
+  difficulty: medium
+  type: single
+  question: "Which UDP ports does PTP use when carried over IP?"
+  choices:
+  - id: A
+    text: 123 for event messages and 124 for general messages
+    explanation: Incorrect. 123 is NTP.
+  - id: B
+    text: 319 for event messages and 320 for general messages
+    explanation: Correct. Event messages such as Sync and Delay_Req are timestamped on port 319.
+  - id: C
+    text: 161 for event messages and 162 for general messages
+    explanation: Incorrect. These are SNMP ports.
+  - id: D
+    text: 514 for event messages and 515 for general messages
+    explanation: Incorrect. 514 is syslog.
+  answer:
+  - B
+  explanation: PTP can also run directly over Ethernet (EtherType 0x88F7), common in industrial profiles.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original
+- id: encor-350-401-v1.2-3.3.a-q0022
+  difficulty: hard
+  type: multiple
+  question: |-
+    Refer to the output. Which two statements are correct? (Choose two.)
+    ```
+    R1# show ntp associations
+
+      address         ref clock       st   when   poll reach  delay  offset   disp
+    *~192.0.2.10      .GPS.            1     35     64   377  1.250   0.312  1.012
+    +~192.0.2.11      192.0.2.10       2     12     64   377  1.880   0.450  1.201
+     ~198.51.100.20   .INIT.          16      -     64     0  0.000   0.000 15937.
+     * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+    ```
+  choices:
+  - id: A
+    text: R1 polls each server every 377 seconds
+    explanation: Incorrect. 377 is the octal reach register; the poll interval is 64 seconds.
+  - id: B
+    text: 192.0.2.11 is a falseticker
+    explanation: Incorrect. Falsetickers are marked with x.
+  - id: C
+    text: All three associations were configured statically on R1
+    explanation: Correct. The tilde marks configured associations.
+  - id: D
+    text: 192.0.2.11 is a candidate that could become sys.peer if 192.0.2.10 fails
+    explanation: Correct. The plus sign marks a candidate that passed the selection algorithm.
+  - id: E
+    text: R1 is a stratum 1 server
+    explanation: Incorrect. R1 will be stratum 2, one more than its sys.peer.
+  answer:
+  - C
+  - D
+  explanation: Read the st column as the stratum of each server. The poll column is the polling interval in seconds.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://www.cisco.com/c/en/us/support/switches/catalyst-9300-series-switches/products-installation-and-configuration-guides-list.html
+  source: original

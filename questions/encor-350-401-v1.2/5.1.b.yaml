@@ -1,0 +1,364 @@
+certification: encor-350-401-v1.2
+topic: "5.1.b"
+questions:
+  - id: encor-350-401-v1.2-5.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which global command must be entered before AAA method lists can be configured on Cisco IOS XE?"
+    choices:
+      - {id: A, text: "aaa enable", explanation: "Incorrect. This is not a valid IOS XE command."}
+      - {id: B, text: "aaa authentication enable", explanation: "Incorrect. This defines a method list for the enable password and requires AAA to be enabled first."}
+      - {id: C, text: "aaa new-model", explanation: "Correct. It enables the AAA access-control model and makes the aaa commands available."}
+      - {id: D, text: "service aaa", explanation: "Incorrect. There is no 'service aaa' command."}
+    answer: [C]
+    explanation: "After 'aaa new-model', the line commands 'login' and 'password' no longer control authentication; AAA method lists do."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "A router must reach its device-administration AAA server through a firewall. Which transport and port must be opened for TACACS+?"
+    choices:
+      - {id: A, text: "UDP 1812", explanation: "Incorrect. UDP 1812 is RADIUS authentication."}
+      - {id: B, text: "TCP 49", explanation: "Correct. TACACS+ uses TCP port 49, giving reliable delivery."}
+      - {id: C, text: "UDP 49", explanation: "Incorrect. The original TACACS used UDP 49; TACACS+ uses TCP."}
+      - {id: D, text: "TCP 1813", explanation: "Incorrect. 1813 is the RADIUS accounting port, and it uses UDP."}
+    answer: [B]
+    explanation: "TACACS+ is specified in RFC 8907. RADIUS uses UDP 1812 (authentication) and 1813 (accounting); older devices may use 1645/1646."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which statement correctly compares RADIUS and TACACS+ encryption?"
+    choices:
+      - {id: A, text: "RADIUS hides only the user password; TACACS+ obfuscates the whole packet body", explanation: "Correct. TACACS+ protects the entire body after the header; RADIUS sends other attributes in clear text."}
+      - {id: B, text: "RADIUS encrypts the whole packet; TACACS+ encrypts only the password field", explanation: "Incorrect. This reverses the two protocols."}
+      - {id: C, text: "Both protocols send every attribute in clear text and rely on IPsec", explanation: "Incorrect. Both protect at least the password with the shared secret."}
+      - {id: D, text: "Both protocols encrypt the full packet, including all of the header fields", explanation: "Incorrect. The TACACS+ header stays in clear text, and RADIUS protects only User-Password."}
+    answer: [A]
+    explanation: "Neither protocol's built-in protection meets modern cryptographic standards; RADIUS over TLS (RadSec) or TACACS+ over TLS improve this."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which AAA function records the commands an administrator entered and when the session started and stopped?"
+    choices:
+      - {id: A, text: "Authentication", explanation: "Incorrect. Authentication verifies identity."}
+      - {id: B, text: "Authorization", explanation: "Incorrect. Authorization decides what the user may do."}
+      - {id: C, text: "Auditing", explanation: "Incorrect. Auditing is a broader activity, not one of the three AAA functions."}
+      - {id: D, text: "Accounting", explanation: "Correct. Accounting sends start, stop and command records to the AAA server."}
+    answer: [D]
+    explanation: "Example: 'aaa accounting exec default start-stop group TAC-GRP' and 'aaa accounting commands 15 default start-stop group TAC-GRP'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2866"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0005
+    difficulty: easy
+    type: single
+    question: "Why is TACACS+ usually preferred over RADIUS for administrator access to network devices?"
+    choices:
+      - {id: A, text: "It is the only protocol supported by Cisco ISE", explanation: "Incorrect. ISE supports both RADIUS and TACACS+."}
+      - {id: B, text: "It separates authentication and authorization and can authorize each command", explanation: "Correct. Per-command authorization and accounting suit device administration."}
+      - {id: C, text: "It uses UDP, so it is faster when the server is unreachable", explanation: "Incorrect. TACACS+ uses TCP."}
+      - {id: D, text: "It is the open IEEE standard protocol that 802.1X uses for port authentication", explanation: "Incorrect. 802.1X relies on RADIUS; TACACS+ is documented in an informational RFC."}
+    answer: [B]
+    explanation: "RADIUS is the usual choice for network access (802.1X, VPN, wireless); TACACS+ for device administration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0006
+    difficulty: easy
+    type: single
+    question: "Where is a named AAA login method list called VTY-AUTH applied so that SSH users are authenticated with it?"
+    choices:
+      - {id: A, text: "Under 'line vty 0 15' with 'login authentication VTY-AUTH'", explanation: "Correct. Named lists must be referenced on the line; only the 'default' list applies automatically."}
+      - {id: B, text: "Globally with 'ip ssh authentication VTY-AUTH'", explanation: "Incorrect. This command does not exist."}
+      - {id: C, text: "On the management interface with 'aaa login VTY-AUTH' in global mode", explanation: "Incorrect. Method lists are not applied to interfaces."}
+      - {id: D, text: "Under the TACACS+ server group with 'method VTY-AUTH'", explanation: "Incorrect. Server groups are referenced by method lists, not the other way round."}
+    answer: [A]
+    explanation: "A list named 'default' applies to every line that does not reference another list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0007
+    difficulty: easy
+    type: single
+    question: "Which IOS XE configuration defines a TACACS+ server at 10.20.0.10 using the modern server syntax?"
+    choices:
+      - {id: A, text: "tacacs-server host 10.20.0.10 port 49 group TAC", explanation: "Incorrect. 'tacacs-server host' is the legacy syntax and has no 'group' keyword."}
+      - {id: B, text: "aaa server tacacs ISE1 10.20.0.10", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "tacacs server ISE1 / address ipv4 10.20.0.10 / key CHANGE_ME_LAB_ONLY", explanation: "Correct. The named server block holds the address and shared key."}
+      - {id: D, text: "radius server ISE1 / address ipv4 10.20.0.10 / protocol tacacs", explanation: "Incorrect. A radius server block defines a RADIUS server only."}
+    answer: [C]
+    explanation: "Group the server with 'aaa group server tacacs+ TAC-GRP' and 'server name ISE1', then reference 'group TAC-GRP' in method lists."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. The TACACS+ server is reachable and rejects user 'ops' because of a wrong password. 'ops' also exists in the local database with the password the user typed. What happens?
+      ```
+      aaa new-model
+      aaa authentication login default group TAC-GRP local
+      ```
+    choices:
+      - {id: A, text: "The router tries the local database and the login succeeds", explanation: "Incorrect. The next method is tried only if the server returns an error, such as no response."}
+      - {id: B, text: "The login fails because the server returned a reject", explanation: "Correct. A FAIL (reject) response ends the process; fallback happens only on ERROR."}
+      - {id: C, text: "The router asks the user to choose a method", explanation: "Incorrect. Method selection is never interactive."}
+      - {id: D, text: "The router disables the TACACS+ group and uses local for all future logins", explanation: "Incorrect. The group is not disabled by a reject."}
+    answer: [B]
+    explanation: "This prevents a user rejected centrally from bypassing policy with a stale local account. Local acts only as a fallback when the servers are unreachable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0009
+    difficulty: medium
+    type: single
+    question: "What does 'aaa authorization exec default group TAC-GRP local if-authenticated' achieve?"
+    choices:
+      - {id: A, text: "It authorizes every configuration command individually against the TACACS+ server", explanation: "Incorrect. Per-command authorization uses 'aaa authorization commands <level>'."}
+      - {id: B, text: "It authenticates users against TAC-GRP and then against the local database", explanation: "Incorrect. This is an authorization list, not an authentication list."}
+      - {id: C, text: "It sends a start and stop record for every EXEC session to TAC-GRP", explanation: "Incorrect. That describes 'aaa accounting exec'."}
+      - {id: D, text: "It asks TAC-GRP whether a shell may start and at which privilege level, with fallbacks", explanation: "Correct. If TAC-GRP and local both error, an already authenticated user is still allowed."}
+    answer: [D]
+    explanation: "EXEC authorization returns attributes such as 'priv-lvl=15'. 'if-authenticated' keeps administrators from being locked out when the servers fail."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about AAA method lists are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Methods are tried in the order listed", explanation: "Correct. The first method that returns a pass or fail result ends the process."}
+      - {id: B, text: "A 'default' list applies automatically to lines and interfaces without a named list", explanation: "Correct. Named lists apply only where they are explicitly referenced."}
+      - {id: C, text: "The 'local' method must always be listed first", explanation: "Incorrect. Local is usually the last method, used as a fallback."}
+      - {id: D, text: "A user rejected by the first method is passed to the second method", explanation: "Incorrect. Only an error (no answer) moves to the next method."}
+      - {id: E, text: "Each line can reference up to four default lists", explanation: "Incorrect. A line references one list per AAA function."}
+    answer: [A, B]
+    explanation: "The 'none' method allows access without credentials and should never be the final method on VTY lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0011
+    difficulty: medium
+    type: single
+    question: "Which command makes the router check every privilege-15 command with the TACACS+ server before running it?"
+    choices:
+      - {id: A, text: "aaa accounting commands 15 default start-stop group TAC-GRP", explanation: "Incorrect. Accounting records commands after the fact; it does not permit or deny them."}
+      - {id: B, text: "aaa authorization commands 15 default group TAC-GRP local", explanation: "Correct. Each level-15 command is sent to TAC-GRP for a permit or deny decision."}
+      - {id: C, text: "aaa authorization exec default group TAC-GRP local", explanation: "Incorrect. EXEC authorization runs once when the shell starts."}
+      - {id: D, text: "aaa authentication enable default group TAC-GRP enable", explanation: "Incorrect. This authenticates the enable command, not each command."}
+    answer: [B]
+    explanation: "Per-command authorization is a TACACS+ feature. Always include a fallback such as 'local' to avoid lockout if the server is down."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0012
+    difficulty: medium
+    type: single
+    question: "Which RADIUS attribute behaviour explains why RADIUS cannot authorize individual CLI commands the way TACACS+ can?"
+    choices:
+      - {id: A, text: "RADIUS combines authentication and authorization in one Access-Accept, with no per-command exchange", explanation: "Correct. Authorization attributes arrive once in the Access-Accept; there is no command authorization request type."}
+      - {id: B, text: "RADIUS runs over TCP, so the delay of a lookup for each command is too large", explanation: "Incorrect. RADIUS uses UDP."}
+      - {id: C, text: "RADIUS cannot carry vendor-specific attributes such as a privilege level", explanation: "Incorrect. The Cisco AV pair VSA can carry 'shell:priv-lvl=15'."}
+      - {id: D, text: "RADIUS sends a separate authorization request only for enable mode", explanation: "Incorrect. No such separate request exists in RADIUS."}
+    answer: [A]
+    explanation: "RADIUS message types are Access-Request, Access-Accept, Access-Reject and Access-Challenge, plus accounting messages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What should the engineer check first?
+      ```
+      R1# show tacacs
+      Tacacs+ Server - public  :
+                     Server name: ISE1
+                  Server address: 10.20.0.10
+                     Server port: 49
+                    Socket opens:         12
+                   Socket closes:         12
+                   Socket aborts:          0
+                   Socket errors:          0
+                 Socket Timeouts:          0
+         Failed Connect Attempts:          0
+              Total Packets Sent:         12
+              Total Packets Recv:         12
+      ```
+      Users authenticate, but every login is logged on the server as 'invalid shared secret'.
+    choices:
+      - {id: A, text: "Reachability, because the socket opens show the server cannot be reached", explanation: "Incorrect. Connections open and packets are exchanged, so the server is reachable."}
+      - {id: B, text: "The TCP port, because TACACS+ should use port 1812", explanation: "Incorrect. TACACS+ correctly uses TCP 49."}
+      - {id: C, text: "The 'key' under 'tacacs server ISE1' against the network device entry on the server", explanation: "Correct. A mismatched shared secret makes the body undecryptable on the server."}
+      - {id: D, text: "The privilege level of the users, because level 1 users are always rejected", explanation: "Incorrect. Privilege level does not cause shared-secret errors."}
+    answer: [C]
+    explanation: "Also confirm the source address: the server matches the network device entry by the source IP, so set 'ip tacacs source-interface Loopback0' if needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0014
+    difficulty: medium
+    type: single
+    question: "Which command makes TACACS+ packets from a router use the Loopback0 address so the AAA server matches one network device entry?"
+    choices:
+      - {id: A, text: "tacacs server ISE1 source Loopback0", explanation: "Incorrect. The source interface is not set inside the server definition with this syntax."}
+      - {id: B, text: "ip tacacs source-interface Loopback0", explanation: "Correct. All TACACS+ packets are sourced from Loopback0."}
+      - {id: C, text: "aaa source-interface tacacs Loopback0", explanation: "Incorrect. This is not valid IOS XE syntax."}
+      - {id: D, text: "interface Loopback0 / ip tacacs enable", explanation: "Incorrect. No interface-level TACACS+ command exists."}
+    answer: [B]
+    explanation: "The RADIUS equivalent is 'ip radius source-interface'. A server group can also set 'ip tacacs source-interface' under the group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two attributes describe RADIUS? (Choose two.)"
+    choices:
+      - {id: A, text: "It uses UDP port 1812 for authentication and 1813 for accounting", explanation: "Correct. These are the IANA-assigned ports (1645/1646 are legacy)."}
+      - {id: B, text: "It is the protocol used between an 802.1X authenticator and the authentication server", explanation: "Correct. EAP is carried inside RADIUS from the switch to the server."}
+      - {id: C, text: "It encrypts the entire packet body", explanation: "Incorrect. Only the User-Password attribute is hidden."}
+      - {id: D, text: "It provides per-command authorization", explanation: "Incorrect. That is a TACACS+ capability."}
+      - {id: E, text: "It runs over TCP port 49", explanation: "Incorrect. That is TACACS+."}
+    answer: [A, B]
+    explanation: "RADIUS is defined in RFC 2865 (authentication) and RFC 2866 (accounting)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "What is the risk of 'aaa authentication login default group TAC-GRP none'?"
+    choices:
+      - {id: A, text: "Users can never log in if TAC-GRP rejects them", explanation: "Incorrect. That is normal behaviour, not the specific risk of 'none'."}
+      - {id: B, text: "The router stops sending accounting records", explanation: "Incorrect. Authentication lists do not control accounting."}
+      - {id: C, text: "Local users are always tried before the TACACS+ servers in this list", explanation: "Incorrect. 'none' is not 'local', and the order is as listed."}
+      - {id: D, text: "Anyone can log in without credentials when the TACACS+ servers are unreachable", explanation: "Correct. 'none' succeeds unconditionally when reached."}
+    answer: [D]
+    explanation: "Use 'local' with a strong emergency account as the fallback instead of 'none'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which TACACS+ attribute value returned during EXEC authorization places an administrator directly in privileged EXEC mode?"
+    choices:
+      - {id: A, text: "priv-lvl=15", explanation: "Correct. The shell service attribute priv-lvl sets the starting privilege level."}
+      - {id: B, text: "service=enable", explanation: "Incorrect. This is not the attribute that sets the privilege level."}
+      - {id: C, text: "role=admin", explanation: "Incorrect. Role names are not interpreted by IOS XE shell authorization."}
+      - {id: D, text: "level=privileged", explanation: "Incorrect. The level is numeric."}
+    answer: [A]
+    explanation: "With RADIUS, the same result uses the Cisco AV pair 'shell:priv-lvl=15'. Without EXEC authorization the attribute is ignored."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Administrators log in through SSH successfully, but every user lands at privilege level 1 even though ISE returns priv-lvl=15. What is missing?
+      ```
+      aaa new-model
+      aaa authentication login default group TAC-GRP local
+      aaa accounting exec default start-stop group TAC-GRP
+      line vty 0 15
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "'login local' under the VTY lines", explanation: "Incorrect. With AAA, 'login local' is not used; the default list already authenticates."}
+      - {id: B, text: "'aaa authorization exec default group TAC-GRP local'", explanation: "Correct. Without EXEC authorization the router never requests or applies the priv-lvl attribute."}
+      - {id: C, text: "'aaa authorization commands 15 default group TAC-GRP'", explanation: "Incorrect. Command authorization checks commands; it does not set the starting level."}
+      - {id: D, text: "'privilege level 1' under the VTY lines", explanation: "Incorrect. That would force level 1, the opposite of the goal."}
+    answer: [B]
+    explanation: "Authentication proves identity; EXEC authorization applies attributes such as the privilege level and autocommand."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Both TACACS+ servers are down. An administrator connects to the console and enters the correct local credentials, but cannot run any privilege-15 command. Why?
+      ```
+      aaa authentication login default group TAC-GRP local
+      aaa authorization exec default group TAC-GRP local
+      aaa authorization commands 15 default group TAC-GRP
+      aaa authorization console
+      username emergency privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      ```
+    choices:
+      - {id: A, text: "Console sessions are never authorized, so the problem is unrelated to AAA", explanation: "Incorrect. 'aaa authorization console' enables authorization on the console."}
+      - {id: B, text: "The local user has the wrong privilege level", explanation: "Incorrect. The user is defined with privilege 15."}
+      - {id: C, text: "EXEC authorization fails because local is listed after TAC-GRP", explanation: "Incorrect. Local is reached because TAC-GRP returns an error, so EXEC authorization succeeds."}
+      - {id: D, text: "The commands 15 list has no fallback method after TAC-GRP", explanation: "Correct. Add 'local' or 'if-authenticated' to the commands list."}
+    answer: [D]
+    explanation: "Every AAA list that depends on remote servers needs a fallback method; test fallback behaviour during a maintenance window."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0020
+    difficulty: hard
+    type: single
+    question: "A company wants device administrators authenticated against Active Directory through ISE, every configuration command logged with the user name, and individual commands such as 'reload' denied to junior staff. Which design meets all three requirements?"
+    choices:
+      - {id: A, text: "RADIUS authentication with start-stop exec accounting", explanation: "Incorrect. RADIUS cannot deny individual commands, and exec accounting does not record each command."}
+      - {id: B, text: "Local usernames on every device with privilege levels 5 and 15 and syslog", explanation: "Incorrect. This does not use Active Directory or provide central logging."}
+      - {id: C, text: "TACACS+ authentication, command authorization and command accounting", explanation: "Correct. TACACS+ supports AD-backed authentication through ISE, per-command allow/deny and per-command records."}
+      - {id: D, text: "802.1X on the management interface with MAB fallback", explanation: "Incorrect. 802.1X controls network port access, not CLI command authorization."}
+    answer: [C]
+    explanation: "Typical lines: 'aaa authorization commands 15 default group TAC-GRP local' and 'aaa accounting commands 15 default start-stop group TAC-GRP'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0021
+    difficulty: hard
+    type: multiple
+    question: "An engineer enables AAA on a remote router over SSH. Which two precautions reduce the risk of locking themselves out? (Choose two.)"
+    choices:
+      - {id: A, text: "Create a local privilege-15 user and list 'local' as the last method", explanation: "Correct. The local account works whenever the servers are unreachable."}
+      - {id: B, text: "Schedule 'reload in 10' before the change and cancel it after testing a new session", explanation: "Correct. If the change locks the engineer out, the router reloads to the saved configuration."}
+      - {id: C, text: "Use 'none' as the first method in every list", explanation: "Incorrect. That disables authentication entirely."}
+      - {id: D, text: "Save the configuration before testing a second session", explanation: "Incorrect. Saving early removes the safety of reverting with a reload."}
+      - {id: E, text: "Close the current session before testing a new one", explanation: "Incorrect. Keep the working session open until a new login has been verified."}
+    answer: [A, B]
+    explanation: "Keep the existing session open, verify a new session from a second terminal, then run 'reload cancel' and save."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.b-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure R1 for device administration with TACACS+: server ISE1 at 10.20.0.10 with key CHANGE_ME_LAB_ONLY in group TAC-GRP, packets sourced from Loopback0, login and EXEC authorization against TAC-GRP with local fallback, per-command authorization and accounting at level 15, EXEC accounting, and a local emergency user 'breakglass' at privilege 15. Include verification commands."
+    model_answer: |
+      configure terminal
+      username breakglass privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      aaa new-model
+      tacacs server ISE1
+       address ipv4 10.20.0.10
+       key CHANGE_ME_LAB_ONLY
+      aaa group server tacacs+ TAC-GRP
+       server name ISE1
+      ip tacacs source-interface Loopback0
+      aaa authentication login default group TAC-GRP local
+      aaa authorization exec default group TAC-GRP local if-authenticated
+      aaa authorization commands 15 default group TAC-GRP local if-authenticated
+      aaa accounting exec default start-stop group TAC-GRP
+      aaa accounting commands 15 default start-stop group TAC-GRP
+      end
+      show tacacs
+      show aaa servers
+      debug aaa authentication
+    explanation: "Create the local user before 'aaa new-model' so a fallback exists immediately. Test from a second session before saving."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8907"]
+    source: original

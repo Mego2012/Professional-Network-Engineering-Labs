@@ -1,0 +1,572 @@
+certification: encor-350-401-v1.2
+topic: 3.2.a
+questions:
+- id: encor-350-401-v1.2-3.2.a-q0001
+  difficulty: easy
+  type: single
+  question: "How is EIGRP classified as a routing protocol?"
+  choices:
+  - id: A
+    text: Link-state protocol that floods LSAs to every router in an area
+    explanation: Incorrect. That describes OSPF.
+  - id: B
+    text: Path-vector protocol that carries an AS path for each prefix
+    explanation: Incorrect. That describes BGP.
+  - id: C
+    text: Classic distance vector protocol that relies on periodic updates
+    explanation: Incorrect. EIGRP sends partial, bounded updates, not periodic full tables.
+  - id: D
+    text: Advanced distance vector protocol that uses DUAL
+    explanation: Correct. EIGRP exchanges routes with neighbors and uses DUAL for loop-free paths.
+  answer:
+  - D
+  explanation: 'EIGRP is often called an advanced (or hybrid) distance vector protocol: neighbors, reliable partial updates and DUAL, but no full topology map.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0002
+  difficulty: easy
+  type: single
+  question: "What are the default administrative distances of internal EIGRP, OSPF and external EIGRP routes on Cisco routers?"
+  choices:
+  - id: A
+    text: 90, 120 and 170
+    explanation: Incorrect. 120 is RIP; OSPF is 110.
+  - id: B
+    text: 90, 110 and 170
+    explanation: Correct. Internal EIGRP 90, OSPF 110, external EIGRP 170.
+  - id: C
+    text: 100, 110 and 200
+    explanation: Incorrect. 200 is internal BGP; 100 is not a default for these protocols.
+  - id: D
+    text: 110, 90 and 170
+    explanation: Incorrect. The EIGRP and OSPF values are swapped.
+  answer:
+  - B
+  explanation: Lower administrative distance is preferred when two protocols offer the same prefix. EIGRP summary routes use AD 5.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0003
+  difficulty: easy
+  type: single
+  question: "How does OSPF calculate the cost of an interface by default on Cisco IOS XE?"
+  choices:
+  - id: A
+    text: Reference bandwidth (100 Mbps) divided by the interface bandwidth
+    explanation: Correct. The result is rounded down, with a minimum cost of 1.
+  - id: B
+    text: Delay of the interface divided by 10
+    explanation: Incorrect. Delay is part of the EIGRP metric.
+  - id: C
+    text: Hop count to the destination network
+    explanation: Incorrect. Hop count is the RIP metric.
+  - id: D
+    text: 10^7 divided by the lowest bandwidth in kbps
+    explanation: Incorrect. That is the bandwidth component of the EIGRP metric.
+  answer:
+  - A
+  explanation: Cost = reference bandwidth / interface bandwidth. Change the reference with auto-cost reference-bandwidth <Mbps> on all routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0004
+  difficulty: easy
+  type: single
+  question: "Which EIGRP term describes the best path's total metric to a destination from the local router?"
+  choices:
+  - id: A
+    text: Reported distance
+    explanation: Incorrect. Reported distance is the neighbor's own metric to the destination.
+  - id: B
+    text: Advertised cost
+    explanation: Incorrect. This is not an EIGRP DUAL term.
+  - id: C
+    text: Feasible distance
+    explanation: Correct. FD is the lowest calculated metric from this router to the destination.
+  - id: D
+    text: Variance
+    explanation: Incorrect. Variance is a multiplier used for unequal-cost load balancing.
+  answer:
+  - C
+  explanation: FD = neighbor's reported distance + cost of the link to that neighbor. The successor is the neighbor offering the lowest FD.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0005
+  difficulty: easy
+  type: single
+  question: "Which IP protocol numbers do EIGRP and OSPF use?"
+  choices:
+  - id: A
+    text: EIGRP 89, OSPF 88
+    explanation: Incorrect. The numbers are swapped.
+  - id: B
+    text: EIGRP 88, OSPF 89
+    explanation: Correct. Both run directly over IP with their own protocol numbers.
+  - id: C
+    text: Both use UDP port 520
+    explanation: Incorrect. UDP 520 is RIP.
+  - id: D
+    text: EIGRP TCP 179, OSPF UDP 89
+    explanation: Incorrect. TCP 179 is BGP; neither EIGRP nor OSPF uses TCP or UDP.
+  answer:
+  - B
+  explanation: EIGRP uses multicast 224.0.0.10 (FF02::A). OSPF uses 224.0.0.5 (all SPF routers) and 224.0.0.6 (DR/BDR).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0006
+  difficulty: easy
+  type: single
+  question: "Which OSPF area type blocks type 5 LSAs but still allows type 3 summary LSAs?"
+  choices:
+  - id: A
+    text: Totally stubby area
+    explanation: Incorrect. Totally stubby areas also block type 3 LSAs except a default route.
+  - id: B
+    text: Backbone area
+    explanation: Incorrect. Area 0 carries all LSA types.
+  - id: C
+    text: Stub area
+    explanation: Correct. Stub areas block external type 5 LSAs and receive a default route plus inter-area routes.
+  - id: D
+    text: Standard (normal) area
+    explanation: Incorrect. Normal areas accept type 5 LSAs.
+  answer:
+  - C
+  explanation: 'Stub: no type 4/5. Totally stubby: no type 3/4/5 except a default. NSSA: no type 5 but allows type 7 from a local ASBR.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0007
+  difficulty: medium
+  type: single
+  question: "What condition must a backup EIGRP route meet to be a feasible successor?"
+  choices:
+  - id: A
+    text: Its reported distance must be lower than the successor's feasible distance
+    explanation: Correct. This is the feasibility condition, which guarantees a loop-free path.
+  - id: B
+    text: Its feasible distance must be lower than the successor's feasible distance
+    explanation: Incorrect. Then it would be the successor.
+  - id: C
+    text: Its reported distance must equal the successor's reported distance exactly
+    explanation: Incorrect. Equality is not required.
+  - id: D
+    text: It must have a lower administrative distance than the successor route
+    explanation: Incorrect. AD is the same for all EIGRP internal routes.
+  answer:
+  - A
+  explanation: 'Feasibility condition: RD of the alternate < FD of the current successor. Feasible successors are installed immediately when the successor fails, without queries.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0008
+  difficulty: medium
+  type: calculation
+  question: "An EIGRP path (classic metric, default K values) has a minimum bandwidth of 100,000 kbps and a total delay of 200 microseconds. What is the composite metric?"
+  choices:
+  - id: A
+    text: '25600'
+    explanation: Incorrect. This ignores the delay component.
+  - id: B
+    text: '120'
+    explanation: Incorrect. This omits the multiplication by 256.
+  - id: C
+    text: '51200'
+    explanation: Incorrect. This doubles the bandwidth term instead of adding the delay term.
+  - id: D
+    text: '30720'
+    explanation: Correct. 256 x (10^7/100000 + 200/10) = 256 x (100 + 20) = 30720.
+  answer:
+  - D
+  explanation: 'Classic EIGRP metric with K1=K3=1: 256 x (10^7 / min bandwidth in kbps + total delay in microseconds / 10).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0009
+  difficulty: medium
+  type: single
+  question: "Which load-balancing capability does EIGRP have that OSPF does not?"
+  choices:
+  - id: A
+    text: Equal-cost multipath across up to four paths by default
+    explanation: Incorrect. Both protocols support ECMP with maximum-paths.
+  - id: B
+    text: Per-packet load balancing in the RIB
+    explanation: Incorrect. Per-packet versus per-destination is a CEF forwarding decision, not a protocol feature.
+  - id: C
+    text: Load balancing based on SPF calculations per area
+    explanation: Incorrect. SPF is the OSPF algorithm and does not give unequal-cost balancing.
+  - id: D
+    text: Unequal-cost load balancing with the variance command
+    explanation: Correct. EIGRP can use feasible successors with higher metrics; OSPF supports only equal-cost paths.
+  answer:
+  - D
+  explanation: variance N lets EIGRP install feasible successors whose FD is less than N times the best FD. Traffic is shared in proportion to the metric.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0010
+  difficulty: medium
+  type: single
+  question: "An OSPF network has 1 Gbps and 10 Gbps links, and all have cost 1. What should the engineer configure so OSPF prefers the 10 Gbps links?"
+  choices:
+  - id: A
+    text: bandwidth 10000000 on the 1 Gbps interfaces only
+    explanation: Incorrect. That would make the 1 Gbps links look faster.
+  - id: B
+    text: maximum-paths 1 under router ospf on every router
+    explanation: Incorrect. This limits ECMP but does not differentiate link speeds.
+  - id: C
+    text: auto-cost reference-bandwidth 100000 on every OSPF router
+    explanation: Correct. With 100 Gbps reference, 10 Gbps gets cost 10 and 1 Gbps cost 100.
+  - id: D
+    text: ip ospf priority 255 on the 10 Gbps interfaces
+    explanation: Incorrect. Priority affects DR election, not cost.
+  answer:
+  - C
+  explanation: With the default reference of 100 Mbps, every interface of 100 Mbps or faster has cost 1. Set the same reference bandwidth on all routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0011
+  difficulty: medium
+  type: multiple
+  question: "Which two statements correctly compare OSPF and EIGRP path operations? (Choose two.)"
+  choices:
+  - id: A
+    text: OSPF routers in an area share an identical LSDB and each runs SPF
+    explanation: Correct. Link-state routers each calculate their own tree from the same database.
+  - id: B
+    text: EIGRP floods LSAs to all routers in its autonomous system
+    explanation: Incorrect. EIGRP sends updates only to neighbors.
+  - id: C
+    text: Both protocols use hop count as their primary metric
+    explanation: Incorrect. OSPF uses cost; EIGRP uses bandwidth and delay.
+  - id: D
+    text: OSPF sends periodic full routing tables every 30 seconds
+    explanation: Incorrect. OSPF refreshes LSAs every 30 minutes and floods changes as they happen.
+  - id: E
+    text: EIGRP routers know only what neighbors advertise and use DUAL to choose loop-free paths
+    explanation: Correct. EIGRP has no full map; it relies on neighbor metrics.
+  answer:
+  - A
+  - E
+  explanation: 'Link-state: full topology, SPF per router. Advanced distance vector: neighbor-reported distances, DUAL, feasible successors.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0012
+  difficulty: medium
+  type: single
+  question: "In OSPF, which route type is preferred if the same prefix is learned as several types?"
+  choices:
+  - id: A
+    text: Intra-area (O)
+    explanation: Correct. OSPF prefers intra-area, then inter-area, then E1/N1, then E2/N2, regardless of cost.
+  - id: B
+    text: External type 2 (E2)
+    explanation: Incorrect. E2 is the least preferred of these.
+  - id: C
+    text: External type 1 (E1)
+    explanation: Incorrect. External routes are preferred less than internal ones.
+  - id: D
+    text: Inter-area (O IA)
+    explanation: Incorrect. Intra-area routes are preferred over inter-area routes.
+  answer:
+  - A
+  explanation: Route type is checked before cost. Only routes of the same type are compared by metric.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0013
+  difficulty: medium
+  type: single
+  question: "Which EIGRP feature limits the query range and improves stability in a hub-and-spoke design?"
+  choices:
+  - id: A
+    text: Setting variance 128 on the hub router only
+    explanation: Incorrect. Variance controls unequal-cost load balancing, not queries.
+  - id: B
+    text: Configuring the spokes as EIGRP stub routers
+    explanation: Correct. Neighbors do not send queries to stub routers, so queries do not spread to the spokes.
+  - id: C
+    text: Configuring the spokes in OSPF totally stubby areas
+    explanation: Incorrect. That is an OSPF feature.
+  - id: D
+    text: Raising the hello timer on the spokes to 60 seconds
+    explanation: Incorrect. Timers do not bound the query domain.
+  answer:
+  - B
+  explanation: Stub routers and summarization both limit query scope, reducing stuck-in-active risk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0014
+  difficulty: medium
+  type: single
+  question: "Which statement about OSPF area design is correct?"
+  choices:
+  - id: A
+    text: Two non-backbone areas can exchange LSAs through an ABR without area 0
+    explanation: Incorrect. Inter-area routing requires the backbone (or a virtual link to it).
+  - id: B
+    text: Areas reduce SPF work by flooding all type 1 LSAs to the whole domain
+    explanation: Incorrect. Type 1 and 2 LSAs stay inside their own area.
+  - id: C
+    text: Totally stubby areas can contain an ASBR redistributing routes
+    explanation: Incorrect. Stub-type areas cannot have an ASBR; NSSA is used for that.
+  - id: D
+    text: Each non-backbone area must connect to area 0 through an ABR
+    explanation: Correct. Inter-area traffic passes through the backbone; ABRs connect areas to area 0.
+  answer:
+  - D
+  explanation: Areas confine type 1/2 LSAs and SPF runs to the area, while ABRs summarize with type 3 LSAs into other areas.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0015
+  difficulty: medium
+  type: single
+  question: "Which metric components does EIGRP use by default (K1 and K3 set to 1, other K values 0)?"
+  choices:
+  - id: A
+    text: Bandwidth and load
+    explanation: Incorrect. Load is K2, which is 0 by default.
+  - id: B
+    text: Minimum bandwidth and cumulative delay
+    explanation: Correct. K1 uses bandwidth and K3 uses delay.
+  - id: C
+    text: Delay and reliability
+    explanation: Incorrect. Reliability is controlled by K4/K5, which are 0 by default.
+  - id: D
+    text: Hop count and MTU
+    explanation: Incorrect. MTU and hop count are carried but not used in the metric.
+  answer:
+  - B
+  explanation: K values must match between neighbors for an adjacency. Using load or reliability is discouraged because they change dynamically.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the EIGRP topology table output on R1. Variance 2 is configured. Which paths does R1 install for 10.50.0.0/16?
+    ```
+    R1# show ip eigrp topology 10.50.0.0/16
+     ...
+      10.0.12.2 (Gi0/1), from 10.0.12.2, Send flag is 0x0
+          Composite metric is (2000000/1000000)
+      10.0.13.3 (Gi0/2), from 10.0.13.3, Send flag is 0x0
+          Composite metric is (3500000/1500000)
+      10.0.14.4 (Gi0/3), from 10.0.14.4, Send flag is 0x0
+          Composite metric is (3000000/2500000)
+    ```
+  choices:
+  - id: A
+    text: The paths through 10.0.12.2 and 10.0.13.3
+    explanation: Correct. 10.0.13.3 is feasible (RD 1.5M < FD 2M) and 3.5M < 2 x 2M.
+  - id: B
+    text: Only the path through 10.0.12.2
+    explanation: Incorrect. With variance 2, a feasible successor within twice the FD is also installed.
+  - id: C
+    text: The paths through 10.0.12.2 and 10.0.14.4
+    explanation: Incorrect. 10.0.14.4 fails the feasibility condition (RD 2.5M is not less than 2M).
+  - id: D
+    text: All three paths
+    explanation: Incorrect. Variance only uses feasible successors, and 10.0.14.4 is not one.
+  answer:
+  - A
+  explanation: Metrics are shown as (FD/RD). A path is used with variance only if it is a feasible successor and its FD is less than variance x the best FD.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0017
+  difficulty: hard
+  type: calculation
+  question: "An EIGRP path (classic metric, default K values) crosses a 10 Mbps link (10,000 kbps) and the total delay of all outgoing interfaces is 1100 microseconds. What is the metric?"
+  choices:
+  - id: A
+    text: '256000'
+    explanation: Incorrect. This ignores the delay term.
+  - id: B
+    text: '1110'
+    explanation: Incorrect. This omits the multiplication by 256.
+  - id: C
+    text: '284160'
+    explanation: Correct. 256 x (10^7/10000 + 1100/10) = 256 x (1000 + 110) = 284160.
+  - id: D
+    text: '281600'
+    explanation: Incorrect. The delay term must be divided by 10 before adding.
+  answer:
+  - C
+  explanation: Bandwidth term = 10^7 / slowest bandwidth in kbps; delay term = sum of delays in microseconds / 10; then multiply by 256.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0018
+  difficulty: hard
+  type: single
+  question: "Which OSPF area type can contain an ASBR that redistributes external routes while still blocking type 5 LSAs from the backbone?"
+  choices:
+  - id: A
+    text: Stub area
+    explanation: Incorrect. Stub areas cannot contain an ASBR.
+  - id: B
+    text: Totally stubby area
+    explanation: Incorrect. Totally stubby areas also forbid an ASBR.
+  - id: C
+    text: Backbone area 0
+    explanation: Incorrect. Area 0 accepts type 5 LSAs from the rest of the domain.
+  - id: D
+    text: Not-so-stubby area (NSSA)
+    explanation: Correct. A local ASBR originates type 7 LSAs, which the ABR translates to type 5 for other areas.
+  answer:
+  - D
+  explanation: NSSA ABRs do not inject a default route automatically; use area <id> nssa default-information-originate, or no-summary for totally NSSA.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0019
+  difficulty: hard
+  type: single
+  question: "An EIGRP router loses its successor for a prefix and has no feasible successor. What happens?"
+  choices:
+  - id: A
+    text: The router immediately installs the route with the next lowest FD
+    explanation: Incorrect. That path may cause a loop because it failed the feasibility condition.
+  - id: B
+    text: The router waits for the next periodic update after 30 seconds
+    explanation: Incorrect. EIGRP does not use periodic updates.
+  - id: C
+    text: The route goes active and the router sends queries to its neighbors
+    explanation: Correct. DUAL recomputes by querying neighbors for an alternate path.
+  - id: D
+    text: The router floods a type 1 LSA and reruns SPF
+    explanation: Incorrect. That is OSPF behaviour.
+  answer:
+  - C
+  explanation: If a query is not answered in time, the route becomes stuck-in-active and the neighbor that did not reply is reset.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0020
+  difficulty: hard
+  type: multiple
+  question: "Which two parameters must match for OSPF neighbors on a broadcast segment to form an adjacency? (Choose two.)"
+  choices:
+  - id: A
+    text: Interface cost
+    explanation: Incorrect. Costs may differ on each side.
+  - id: B
+    text: Router ID
+    explanation: Incorrect. Router IDs must be unique, not identical.
+  - id: C
+    text: Hello and dead intervals
+    explanation: Correct. Mismatched timers prevent the neighbor relationship.
+  - id: D
+    text: Process ID
+    explanation: Incorrect. The OSPF process ID is locally significant.
+  - id: E
+    text: Area ID and subnet/mask on the interface
+    explanation: Correct. Neighbors must be in the same area and subnet.
+  answer:
+  - C
+  - E
+  explanation: 'Also required: matching authentication, stub flags and (for Full state) MTU. EIGRP instead requires the same AS number and K values.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0021
+  difficulty: medium
+  type: single
+  question: "Which EIGRP mode offers 64-bit wide metrics that differentiate interfaces faster than 1 Gbps?"
+  choices:
+  - id: A
+    text: Classic mode with the metric weights command
+    explanation: Incorrect. Classic mode keeps the 32-bit metric even if K values change.
+  - id: B
+    text: Named mode (router eigrp <name>)
+    explanation: Correct. Named mode uses wide metrics with a RIB scaling factor.
+  - id: C
+    text: EIGRP stub mode with the connected option
+    explanation: Incorrect. Stub mode limits queries; it does not change the metric.
+  - id: D
+    text: OSPF-compatible mode with auto-cost
+    explanation: Incorrect. There is no such EIGRP mode.
+  answer:
+  - B
+  explanation: Wide metrics use picosecond delay and a higher bandwidth scale; metric rib-scale reduces the value to fit in the 32-bit RIB.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original
+- id: encor-350-401-v1.2-3.2.a-q0022
+  difficulty: medium
+  type: single
+  question: "What is the default number of equal-cost paths that OSPF and EIGRP install in the IPv4 routing table on Cisco IOS XE routers?"
+  choices:
+  - id: A
+    text: '4'
+    explanation: Correct. maximum-paths defaults to 4 for both and can be changed under the routing process.
+  - id: B
+    text: '1'
+    explanation: Incorrect. Both protocols load-balance over equal-cost paths by default.
+  - id: C
+    text: '2'
+    explanation: Incorrect. The default is higher than 2.
+  - id: D
+    text: '16'
+    explanation: Incorrect. 16 is not the default for these protocols.
+  answer:
+  - A
+  explanation: The maximum configurable value depends on platform and software. CEF then shares traffic per destination by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.rfc-editor.org/rfc/rfc2328
+  source: original

@@ -1,0 +1,603 @@
+certification: encor-350-401-v1.2
+topic: 3.2.b
+questions:
+- id: encor-350-401-v1.2-3.2.b-q0001
+  difficulty: easy
+  type: single
+  question: "What is the effect of the passive-interface command on an OSPF interface?"
+  choices:
+  - id: A
+    text: The interface stops sending and processing hellos, but its network is still advertised
+    explanation: Correct. No adjacency forms on it, yet the connected prefix stays in OSPF.
+  - id: B
+    text: The interface network is removed from OSPF, but hellos continue to be exchanged with neighbors
+    explanation: Incorrect. Passive interfaces keep advertising the network and stop hellos.
+  - id: C
+    text: The interface only receives LSAs and never sends LSAs to its neighbors
+    explanation: Incorrect. Without hellos there is no neighbor to exchange LSAs with.
+  - id: D
+    text: The interface becomes a stub area that only receives a default route
+    explanation: Incorrect. Area types are configured per area, not by passive-interface.
+  answer:
+  - A
+  explanation: Use passive-interface on user-facing and loopback interfaces. passive-interface default followed by no passive-interface on router links is a secure pattern.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0002
+  difficulty: easy
+  type: single
+  question: "Which OSPF neighbor state shows that the LSDBs are synchronized and the adjacency is complete?"
+  choices:
+  - id: A
+    text: 2-WAY
+    explanation: Incorrect. 2-WAY means bidirectional hellos; DROTHERs stop here with each other.
+  - id: B
+    text: EXSTART
+    explanation: Incorrect. ExStart negotiates the master/slave and initial sequence number.
+  - id: C
+    text: LOADING
+    explanation: Incorrect. Loading means the router is still requesting LSAs.
+  - id: D
+    text: FULL
+    explanation: Correct. Full means databases are synchronized.
+  answer:
+  - D
+  explanation: 'States: Down, Init, 2-Way, ExStart, Exchange, Loading, Full.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0003
+  difficulty: easy
+  type: single
+  question: "Which OSPF network type is the default on an Ethernet interface?"
+  choices:
+  - id: A
+    text: Point-to-point
+    explanation: Incorrect. Point-to-point is the default on serial HDLC/PPP links, not Ethernet.
+  - id: B
+    text: Non-broadcast
+    explanation: Incorrect. NBMA is the default on some Frame Relay interfaces.
+  - id: C
+    text: Broadcast
+    explanation: Correct. Ethernet defaults to broadcast, with DR/BDR election and 10/40 timers.
+  - id: D
+    text: Point-to-multipoint
+    explanation: Incorrect. It must be configured manually.
+  answer:
+  - C
+  explanation: Broadcast and point-to-point both use 10-second hellos and a 40-second dead interval by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0004
+  difficulty: easy
+  type: single
+  question: "Which OSPF interface priority prevents a router from becoming DR or BDR?"
+  choices:
+  - id: A
+    text: '1'
+    explanation: Incorrect. 1 is the default and allows election.
+  - id: B
+    text: '0'
+    explanation: Correct. Priority 0 means the router never becomes DR or BDR.
+  - id: C
+    text: '255'
+    explanation: Incorrect. 255 makes the router the most preferred candidate.
+  - id: D
+    text: '100'
+    explanation: Incorrect. Any nonzero value allows election.
+  answer:
+  - B
+  explanation: 'DR election: highest priority, then highest router ID. The election is not preemptive.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0005
+  difficulty: easy
+  type: single
+  question: "Which multicast addresses do OSPFv3 routers use for AllSPFRouters and AllDRouters?"
+  choices:
+  - id: A
+    text: FF02::A and FF02::B
+    explanation: Incorrect. FF02::A is EIGRP for IPv6.
+  - id: B
+    text: FF02::5 and FF02::6
+    explanation: Correct. They are the IPv6 equivalents of 224.0.0.5 and 224.0.0.6.
+  - id: C
+    text: FF02::1 and FF02::2
+    explanation: Incorrect. These are all-nodes and all-routers.
+  - id: D
+    text: FF02::9 and FF02::D
+    explanation: Incorrect. These are RIPng and PIM routers.
+  answer:
+  - B
+  explanation: OSPFv3 runs on the link and sources hellos from link-local addresses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0006
+  difficulty: medium
+  type: single
+  question: "R1 has no IPv4 address configured on any interface. Which step is needed before OSPFv3 can start?"
+  choices:
+  - id: A
+    text: Configure an IPv6 global unicast address on a loopback interface
+    explanation: Incorrect. IPv6 addresses are not used to derive the router ID.
+  - id: B
+    text: Enable ip routing in addition to ipv6 unicast-routing
+    explanation: Incorrect. That does not provide a router ID.
+  - id: C
+    text: Configure a 32-bit router ID manually under the OSPFv3 process
+    explanation: Correct. OSPFv3 still uses a 32-bit router ID, which cannot be derived without IPv4.
+  - id: D
+    text: Configure ipv6 ospf network point-to-point on all links
+    explanation: Incorrect. Network type does not create a router ID.
+  answer:
+  - C
+  explanation: 'Example: router ospfv3 1 then router-id 1.1.1.1 (or ipv6 router ospf 1 in traditional mode).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0007
+  difficulty: medium
+  type: single
+  question: "Which command on an ABR advertises 10.1.0.0/21 as a single type 3 LSA for the area 1 networks 10.1.0.0/24 through 10.1.7.0/24?"
+  choices:
+  - id: A
+    text: area 1 range 10.1.0.0 255.255.248.0
+    explanation: Correct. The ABR summarizes area 1 prefixes when creating type 3 LSAs.
+  - id: B
+    text: summary-address 10.1.0.0 255.255.248.0
+    explanation: Incorrect. summary-address summarizes external routes on an ASBR.
+  - id: C
+    text: area 0 range 10.1.0.0 255.255.248.0
+    explanation: Incorrect. The range is configured for the area where the networks reside, area 1.
+  - id: D
+    text: ip summary-address ospf 1 10.1.0.0 255.255.248.0
+    explanation: Incorrect. That is not OSPF syntax; interface summaries are an EIGRP feature.
+  answer:
+  - A
+  explanation: /21 = 255.255.248.0 covers 10.1.0.0 to 10.1.7.255. Inter-area summarization uses area range; external uses summary-address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0008
+  difficulty: medium
+  type: single
+  question: "What does OSPF create automatically on the router that performs summarization with area range?"
+  choices:
+  - id: A
+    text: A static default route toward the backbone
+    explanation: Incorrect. No default route is created.
+  - id: B
+    text: A separate type 5 LSA for every component prefix in the range
+    explanation: Incorrect. Components are suppressed, not advertised as externals.
+  - id: C
+    text: A virtual link to area 0
+    explanation: Incorrect. Virtual links are configured manually.
+  - id: D
+    text: A discard route for the summary that points to Null0
+    explanation: Correct. It prevents loops for unused parts of the summary.
+  answer:
+  - D
+  explanation: The discard route uses AD 110 for internal summaries and 254 for external summaries by default; change with discard-route.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Why is R1 stuck in this state with R2?
+    ```
+    R1# show ip ospf neighbor
+    Neighbor ID     Pri   State           Dead Time   Address         Interface
+    2.2.2.2           1   EXSTART/DR      00:00:37    10.0.12.2       GigabitEthernet0/1
+
+    R1# show interfaces Gi0/1 | include MTU
+      MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+    R2# show interfaces Gi0/1 | include MTU
+      MTU 1400 bytes, BW 1000000 Kbit/sec, DLY 10 usec,
+    ```
+  choices:
+  - id: A
+    text: The hello and dead timers are different on the two routers
+    explanation: Incorrect. Timer mismatches prevent the neighbor from appearing at all.
+  - id: B
+    text: An interface MTU mismatch causes DBD packets to be rejected
+    explanation: Correct. Stuck in ExStart or Exchange is the classic symptom of an MTU mismatch.
+  - id: C
+    text: The routers are in different areas
+    explanation: Incorrect. An area mismatch also prevents the neighbor from appearing.
+  - id: D
+    text: Both routers have priority 0, so no DR is elected on the segment
+    explanation: Incorrect. R2 is shown as DR with priority 1.
+  answer:
+  - B
+  explanation: Match the MTU (or, as a workaround, use ip ospf mtu-ignore). Verify with show interfaces and debug ip ospf adj.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0010
+  difficulty: medium
+  type: single
+  question: "Which interface command removes DR/BDR election on an Ethernet link that connects only two OSPF routers?"
+  choices:
+  - id: A
+    text: ip ospf network point-to-point
+    explanation: Correct. Point-to-point networks have no DR/BDR and no type 2 LSA.
+  - id: B
+    text: ip ospf priority 0
+    explanation: Incorrect. On both sides this prevents any DR and the adjacency never reaches Full.
+  - id: C
+    text: ip ospf hello-interval 1
+    explanation: Incorrect. Timers do not change the network type.
+  - id: D
+    text: passive-interface GigabitEthernet0/1
+    explanation: Incorrect. This stops the adjacency entirely.
+  answer:
+  - A
+  explanation: Point-to-point on routed Ethernet links speeds up adjacency formation and simplifies the LSDB.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0011
+  difficulty: medium
+  type: multiple
+  question: "Which two statements describe OSPF filtering behaviour correctly? (Choose two.)"
+  choices:
+  - id: A
+    text: area 1 filter-list prefix NAME in on an ABR filters type 3 LSAs sent into area 1
+    explanation: Correct. filter-list works on type 3 summary LSAs at the ABR.
+  - id: B
+    text: passive-interface filters received LSAs on that interface
+    explanation: Incorrect. Passive interfaces send no hellos, so no LSAs are exchanged there.
+  - id: C
+    text: distribute-list in on an internal router removes LSAs from every router in the area
+    explanation: Incorrect. All routers in an area must have the same LSDB.
+  - id: D
+    text: distribute-list prefix NAME in under router ospf filters routes from the local RIB but not from the LSDB
+    explanation: Correct. LSAs are still flooded; only route installation is affected.
+  - id: E
+    text: area range with not-advertise also filters type 1 LSAs inside the area
+    explanation: Incorrect. not-advertise suppresses the summary type 3 LSA only.
+  answer:
+  - A
+  - D
+  explanation: OSPF can filter between areas (ABR) and into the RIB, but not inside an area's LSDB.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0012
+  difficulty: medium
+  type: single
+  question: "Which OSPFv3 command enables the protocol on an interface in traditional (non-address-family) configuration?"
+  choices:
+  - id: A
+    text: network 2001:db8:12::/64 area 0
+    explanation: Incorrect. OSPFv3 does not use network statements.
+  - id: B
+    text: ip ospf 1 area 0
+    explanation: Incorrect. This enables OSPFv2 for IPv4 on the interface.
+  - id: C
+    text: ipv6 ospf 1 area 0
+    explanation: Correct. OSPFv3 is enabled per interface with ipv6 ospf <process> area <id>.
+  - id: D
+    text: ipv6 router ospf 1 area 0
+    explanation: Incorrect. ipv6 router ospf 1 starts the process; it does not take an area.
+  answer:
+  - C
+  explanation: In address-family mode, use router ospfv3 1 and ospfv3 1 ipv6 area 0 on the interface.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0013
+  difficulty: medium
+  type: single
+  question: "How is the OSPF router ID chosen if no router-id command is configured?"
+  choices:
+  - id: A
+    text: The lowest IP address of any physical interface
+    explanation: Incorrect. OSPF uses the highest address, and loopbacks first.
+  - id: B
+    text: The MAC address of the first Ethernet interface
+    explanation: Incorrect. Router IDs are 32-bit dotted values, not MACs.
+  - id: C
+    text: A random value generated when the process starts
+    explanation: Incorrect. Selection is deterministic.
+  - id: D
+    text: The highest IP address on an up loopback interface, otherwise the highest IP on an up physical interface
+    explanation: Correct. Loopbacks are preferred because they never go down.
+  answer:
+  - D
+  explanation: A new router ID takes effect after clear ip ospf process or a reload. Best practice is to set router-id explicitly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0014
+  difficulty: medium
+  type: single
+  question: "Which command summarizes external routes redistributed into OSPF on an ASBR?"
+  choices:
+  - id: A
+    text: area 0 range 172.16.16.0 255.255.252.0
+    explanation: Incorrect. area range is for inter-area summarization on ABRs.
+  - id: B
+    text: ip summary-address eigrp 1 172.16.16.0 255.255.252.0
+    explanation: Incorrect. This is EIGRP interface summarization.
+  - id: C
+    text: aggregate-address 172.16.16.0 255.255.252.0
+    explanation: Incorrect. aggregate-address is a BGP command.
+  - id: D
+    text: summary-address 172.16.16.0 255.255.252.0
+    explanation: Correct. summary-address under router ospf summarizes type 5 (and 7) LSAs on the ASBR.
+  answer:
+  - D
+  explanation: 172.16.16.0/22 covers 172.16.16.0 through 172.16.19.255 (four /24s).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the outputs. Both routers reach FULL, but neither installs the other's LAN routes. What is the cause?
+    ```
+    R1# show ip ospf interface Gi0/1 | include Network Type
+      Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1
+    R2# show ip ospf interface Gi0/1 | include Network Type
+      Process ID 1, Router ID 2.2.2.2, Network Type POINT_TO_POINT, Cost: 1
+    ```
+  choices:
+  - id: A
+    text: The hello timers differ, which prevents SPF
+    explanation: Incorrect. Broadcast and point-to-point both use 10/40 by default, which is why the adjacency forms.
+  - id: B
+    text: R2 must have priority 0 to become a point-to-point neighbor
+    explanation: Incorrect. Point-to-point interfaces ignore priority.
+  - id: C
+    text: A network type mismatch makes the LSAs describe the link inconsistently, so SPF cannot build the path
+    explanation: Correct. One side expects a DR and type 2 LSA, the other a point-to-point link; the topology does not match.
+  - id: D
+    text: The routers are in different areas on that link
+    explanation: Incorrect. An area mismatch would prevent the adjacency.
+  answer:
+  - C
+  explanation: Network types with the same timers can form an adjacency but still break routing. Configure the same network type on both sides.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. R3 and R4 are DROTHERs on a broadcast segment. What does this show?
+    ```
+    R3# show ip ospf neighbor
+    Neighbor ID     Pri   State           Dead Time   Address         Interface
+    1.1.1.1           1   FULL/DR         00:00:33    10.0.0.1        GigabitEthernet0/0
+    2.2.2.2           1   FULL/BDR        00:00:39    10.0.0.2        GigabitEthernet0/0
+    4.4.4.4           1   2WAY/DROTHER    00:00:31    10.0.0.4        GigabitEthernet0/0
+    ```
+  choices:
+  - id: A
+    text: R3 and R4 have an MTU mismatch
+    explanation: Incorrect. An MTU problem leaves neighbors in ExStart or Exchange.
+  - id: B
+    text: 'This is normal: DROTHERs form full adjacencies only with the DR and BDR'
+    explanation: Correct. 2WAY between DROTHERs is the expected state.
+  - id: C
+    text: R4 has a different area configured
+    explanation: Incorrect. No neighbor entry would appear at all.
+  - id: D
+    text: R3 and R4 cannot exchange any LSAs, so the routes behind R4 are missing
+    explanation: Incorrect. Both exchange LSAs through the DR and BDR.
+  answer:
+  - B
+  explanation: On broadcast segments, DROTHERs send LSUs to 224.0.0.6 (DR/BDR), and the DR floods them to 224.0.0.5.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0017
+  difficulty: hard
+  type: single
+  question: "An ABR has area 1 range 10.1.0.0 255.255.248.0 not-advertise. What is the effect?"
+  choices:
+  - id: A
+    text: The summary and all component routes are hidden from other areas
+    explanation: Correct. not-advertise suppresses the type 3 LSAs for the whole range.
+  - id: B
+    text: Only the summary is advertised to other areas
+    explanation: Incorrect. That is the effect without not-advertise.
+  - id: C
+    text: The component routes are removed from area 1 routers
+    explanation: Incorrect. Inside area 1 the type 1 LSAs are unchanged.
+  - id: D
+    text: The range is advertised as an external type 2 route
+    explanation: Incorrect. area range never creates type 5 LSAs.
+  answer:
+  - A
+  explanation: area range ... not-advertise is a way to filter inter-area routes at the ABR, along with area filter-list.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration. R1 Gi0/2 faces users in 10.1.10.0/24. No OSPF neighbor should form on Gi0/2, but the network must be advertised. What is wrong?
+    ```
+    router ospf 1
+     router-id 1.1.1.1
+     passive-interface default
+     network 10.0.12.0 0.0.0.3 area 0
+     network 10.1.10.0 0.0.0.255 area 1
+    !
+    R1# show ip ospf neighbor
+    R1#
+    ```
+  choices:
+  - id: A
+    text: Gi0/2 must be removed from OSPF to stop hellos
+    explanation: Incorrect. The network must remain advertised.
+  - id: B
+    text: no passive-interface is missing for the uplink, so no neighbor forms anywhere
+    explanation: Correct. passive-interface default made the uplink passive too.
+  - id: C
+    text: The router ID must match the user subnet
+    explanation: Incorrect. The router ID is unrelated to adjacency on this link.
+  - id: D
+    text: Area 1 requires a virtual link to form the neighbor
+    explanation: Incorrect. R1 is the ABR with an area 0 interface; no virtual link is needed.
+  answer:
+  - B
+  explanation: After passive-interface default, add no passive-interface <uplink> for every interface that needs an adjacency.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0019
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about OSPFv3 compared with OSPFv2 are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: OSPFv3 removes the DR/BDR election on broadcast links
+    explanation: Incorrect. DR/BDR election still exists.
+  - id: B
+    text: OSPFv3 uses 128-bit router IDs
+    explanation: Incorrect. Router and area IDs remain 32-bit.
+  - id: C
+    text: OSPFv3 introduces link LSAs (type 8) and intra-area-prefix LSAs (type 9)
+    explanation: Correct. Prefix information moved out of router and network LSAs.
+  - id: D
+    text: OSPFv3 uses network statements under the process
+    explanation: Incorrect. It is enabled per interface.
+  - id: E
+    text: OSPFv3 forms adjacencies using link-local addresses
+    explanation: Correct. Hellos are sourced from the link-local address.
+  answer:
+  - C
+  - E
+  explanation: OSPFv3 runs per link rather than per subnet, and authentication relies on IPsec or the authentication trailer instead of built-in fields.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0020
+  difficulty: medium
+  type: single
+  question: "Which command shows the OSPF network type, cost, timers and DR/BDR of an interface?"
+  choices:
+  - id: A
+    text: show ip ospf database router self-originate
+    explanation: Incorrect. This lists the local router LSA, not interface parameters.
+  - id: B
+    text: show ip protocols
+    explanation: Incorrect. This summarizes the process, router ID and networks.
+  - id: C
+    text: show ip route ospf
+    explanation: Incorrect. This shows installed OSPF routes only.
+  - id: D
+    text: show ip ospf interface GigabitEthernet0/1
+    explanation: Correct. It shows network type, cost, state, DR/BDR and timers.
+  answer:
+  - D
+  explanation: Combine show ip ospf interface, show ip ospf neighbor and show ip ospf database to troubleshoot adjacency and LSDB problems.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0021
+  difficulty: hard
+  type: config-task
+  question: "Configure R1 as an ABR: Gi0/1 (10.0.12.1/30) is in area 0 as a point-to-point link; Gi0/2 (10.1.0.1/24) and Gi0/3 (10.1.1.1/24) are user LANs in area 1 with no neighbors. Use router ID 1.1.1.1, advertise area 1 to the backbone as 10.1.0.0/23, and verify."
+  model_answer: |-
+    R1(config)# router ospf 1
+    R1(config-router)# router-id 1.1.1.1
+    R1(config-router)# passive-interface default
+    R1(config-router)# no passive-interface GigabitEthernet0/1
+    R1(config-router)# area 1 range 10.1.0.0 255.255.254.0
+    R1(config-router)# exit
+    R1(config)# interface GigabitEthernet0/1
+    R1(config-if)# ip ospf network point-to-point
+    R1(config-if)# ip ospf 1 area 0
+    R1(config-if)# interface GigabitEthernet0/2
+    R1(config-if)# ip ospf 1 area 1
+    R1(config-if)# interface GigabitEthernet0/3
+    R1(config-if)# ip ospf 1 area 1
+    R1(config-if)# end
+    R1# show ip ospf neighbor
+    R1# show ip ospf interface brief
+    R1# show ip ospf database summary 10.1.0.0
+    R1# show ip route 10.1.0.0 255.255.254.0
+    (Expect a Null0 discard route for 10.1.0.0/23 on R1 and a single O IA 10.1.0.0/23 on backbone routers.)
+  explanation: Interface-level OSPF configuration with passive-interface default, a point-to-point backbone link and area range on the ABR covers the core OSPFv2 tasks of this topic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original
+- id: encor-350-401-v1.2-3.2.b-q0022
+  difficulty: medium
+  type: single
+  question: "R1 lists R2 in the INIT state and never moves to 2-WAY. What does this indicate?"
+  choices:
+  - id: A
+    text: R1 receives R2's hellos, but R2 does not list R1's router ID in them
+    explanation: Correct. R2 is not receiving R1's hellos, for example because of an ACL or a one-way link.
+  - id: B
+    text: The routers have different MTU values on the link
+    explanation: Incorrect. MTU mismatches appear later, in ExStart or Exchange.
+  - id: C
+    text: The DR election is still running on the segment
+    explanation: Incorrect. The election happens after 2-Way is reached.
+  - id: D
+    text: The LSDBs are synchronized and the routers are DROTHERs
+    explanation: Incorrect. DROTHERs stay in 2-WAY, not INIT.
+  answer:
+  - A
+  explanation: INIT means one-way communication. Check ACLs that block 224.0.0.5 or OSPF (protocol 89) and look for unidirectional links.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5340
+  source: original

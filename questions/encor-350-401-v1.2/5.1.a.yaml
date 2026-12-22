@@ -1,0 +1,359 @@
+certification: encor-350-401-v1.2
+topic: "5.1.a"
+questions:
+  - id: encor-350-401-v1.2-5.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which command under 'line vty 0 15' makes a Cisco IOS XE router check credentials against the local username database (without AAA enabled)?"
+    choices:
+      - {id: A, text: "login", explanation: "Incorrect. 'login' alone checks only the line password set with the 'password' command."}
+      - {id: B, text: "login local", explanation: "Correct. 'login local' prompts for a username and password and checks the 'username' entries in the running configuration."}
+      - {id: C, text: "login authentication local", explanation: "Incorrect. 'login authentication <list>' references an AAA method list and is only valid after 'aaa new-model'."}
+      - {id: D, text: "password local", explanation: "Incorrect. 'password' sets a line password string; 'local' is not a keyword of that command."}
+    answer: [B]
+    explanation: "Without AAA, 'login' uses the line password and 'login local' uses the local user database. After 'aaa new-model', AAA method lists replace both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "An engineer configures 'username netops algorithm-type scrypt secret CHANGE_ME_LAB_ONLY'. Which password type number appears in the running configuration?"
+    choices:
+      - {id: A, text: "Type 5", explanation: "Incorrect. Type 5 is the older MD5-based hash produced by a plain 'secret' on many releases."}
+      - {id: B, text: "Type 7", explanation: "Incorrect. Type 7 is the reversible obfuscation produced by 'service password-encryption'."}
+      - {id: C, text: "Type 9", explanation: "Correct. The scrypt algorithm is stored as type 9, the strongest option on IOS XE."}
+      - {id: D, text: "Type 8", explanation: "Incorrect. Type 8 is PBKDF2 with SHA-256, selected with 'algorithm-type sha256'."}
+    answer: [C]
+    explanation: "Type 8 = PBKDF2-SHA-256, type 9 = scrypt. Both are one-way hashes; type 7 can be reversed and type 0 is clear text."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "What is the effect of the global command 'service password-encryption'?"
+    choices:
+      - {id: A, text: "It converts clear-text passwords in the configuration to reversible type 7 strings", explanation: "Correct. It only obfuscates line, username 'password' and similar clear-text entries with the weak type 7 algorithm."}
+      - {id: B, text: "It rehashes every existing secret with the scrypt algorithm", explanation: "Incorrect. Existing secrets keep their type; scrypt must be selected explicitly with 'algorithm-type scrypt'."}
+      - {id: C, text: "It encrypts every management session, including Telnet, between the client and the device", explanation: "Incorrect. SSH encryption is negotiated by the SSH protocol, not by this command."}
+      - {id: D, text: "It forces all users to use passwords of at least eight characters", explanation: "Incorrect. Minimum length is set with 'security passwords min-length'."}
+    answer: [A]
+    explanation: "Type 7 protects only against shoulder surfing; tools reverse it instantly. Use 'secret' with type 8 or 9 for real protection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which line configuration command allows only SSH for remote management sessions on the VTY lines?"
+    choices:
+      - {id: A, text: "transport output ssh", explanation: "Incorrect. 'transport output' controls which protocols a user may use to connect out from the device."}
+      - {id: B, text: "ip ssh version 2", explanation: "Incorrect. This global command selects the SSH version but does not block Telnet on the lines."}
+      - {id: C, text: "access-class ssh in", explanation: "Incorrect. 'access-class' references an ACL number or name to filter source addresses, not a protocol keyword."}
+      - {id: D, text: "transport input ssh", explanation: "Correct. Inbound connections to the line are restricted to SSH, so Telnet is refused."}
+    answer: [D]
+    explanation: "'transport input' restricts inbound protocols per line. Combine it with 'access-class' to restrict source addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0005
+    difficulty: easy
+    type: single
+    question: "Which command restricts the source IP addresses that may open sessions to the VTY lines?"
+    choices:
+      - {id: A, text: "ip access-group MGMT in", explanation: "Incorrect. 'ip access-group' is applied to interfaces and filters traffic through them, not line access."}
+      - {id: B, text: "access-class MGMT in", explanation: "Correct. Under 'line vty', 'access-class' applies a standard or extended ACL to incoming sessions."}
+      - {id: C, text: "ip ssh source-interface MGMT", explanation: "Incorrect. This sets the source interface of outgoing SSH sessions from the device."}
+      - {id: D, text: "login access-list MGMT", explanation: "Incorrect. There is no such line command."}
+    answer: [B]
+    explanation: "Apply the same 'access-class' to all VTY lines; a user who reaches a line without a filter bypasses the restriction."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0006
+    difficulty: easy
+    type: single
+    question: "A router has both 'enable password' and 'enable secret' configured with different values. Which value grants privileged EXEC mode?"
+    choices:
+      - {id: A, text: "The enable password, because it was configured first", explanation: "Incorrect. Configuration order does not matter; the secret always takes precedence."}
+      - {id: B, text: "Either value, because both are checked in turn", explanation: "Incorrect. The enable password is ignored while an enable secret exists."}
+      - {id: C, text: "The enable secret, because it overrides the enable password", explanation: "Correct. When both exist, only the enable secret is accepted."}
+      - {id: D, text: "Neither, because the two values conflict and the device locks enable mode", explanation: "Incorrect. There is no lock; the secret is used."}
+    answer: [C]
+    explanation: "The 'enable password' exists for backward compatibility only. Use 'enable algorithm-type scrypt secret' on modern IOS XE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0007
+    difficulty: easy
+    type: single
+    question: "What does 'exec-timeout 5 30' configure under a line?"
+    choices:
+      - {id: A, text: "An idle EXEC session is disconnected after 5 minutes and 30 seconds", explanation: "Correct. The first argument is minutes and the second is seconds."}
+      - {id: B, text: "A session is disconnected after 5 failed logins within 30 seconds", explanation: "Incorrect. Login failure limits are configured with 'login block-for'."}
+      - {id: C, text: "An idle EXEC session is disconnected after 5 seconds and 30 minutes", explanation: "Incorrect. The order is minutes first, then seconds."}
+      - {id: D, text: "Each session may last 5 hours and 30 minutes regardless of activity", explanation: "Incorrect. exec-timeout measures idle time, not total session time."}
+    answer: [A]
+    explanation: "The default idle timeout is 10 minutes. 'exec-timeout 0 0' disables it, which is discouraged on VTY lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which three items must exist before an IOS XE router can accept SSH version 2 sessions with locally generated keys? (Choose three.)"
+    choices:
+      - {id: A, text: "A host name other than the default 'Router'", explanation: "Correct. The RSA key pair name is built from the host name and domain name."}
+      - {id: B, text: "An IP domain name", explanation: "Correct. 'ip domain name corp.example.com' is required to generate the default key pair."}
+      - {id: C, text: "An RSA key pair, for example 2048 bits", explanation: "Correct. 'crypto key generate rsa modulus 2048' creates the keys and enables the SSH server."}
+      - {id: D, text: "An NTP server for certificate validation", explanation: "Incorrect. Accurate time is good practice, but SSH with RSA host keys does not need certificates or NTP."}
+      - {id: E, text: "A TACACS+ server", explanation: "Incorrect. SSH can authenticate against the local database; AAA servers are optional."}
+    answer: [A, B, C]
+    explanation: "After the keys exist, 'ip ssh version 2' forces v2, 'login local' or AAA supplies authentication, and 'transport input ssh' blocks Telnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. A user connects with Telnet from 192.168.10.25 and is immediately disconnected. Why?
+      ```
+      line vty 0 15
+       login
+       transport input telnet ssh
+      ```
+    choices:
+      - {id: A, text: "Telnet is not listed in transport input", explanation: "Incorrect. Telnet is explicitly permitted by 'transport input telnet ssh'."}
+      - {id: B, text: "'login' requires a line password, and none is configured", explanation: "Correct. The device reports 'Password required, but none set' and closes the session."}
+      - {id: C, text: "No access-class is applied, so all sources are denied", explanation: "Incorrect. Without an access-class, all sources are allowed."}
+      - {id: D, text: "The default exec-timeout of 0 closes the session at once", explanation: "Incorrect. The default exec-timeout is 10 minutes, not zero."}
+    answer: [B]
+    explanation: "With 'login' the line password is mandatory. Configure 'password' or, better, use 'login local' with usernames and SSH only."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0010
+    difficulty: medium
+    type: single
+    question: "A local user is defined with 'username ops privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY' and the VTY lines use 'login local'. In which mode does the user land after logging in through SSH?"
+    choices:
+      - {id: A, text: "User EXEC mode, privilege level 1", explanation: "Incorrect. The privilege level assigned to the local user is applied at login."}
+      - {id: B, text: "Global configuration mode, because privilege 15 skips the EXEC prompt", explanation: "Incorrect. Users always start in an EXEC mode; configuration mode requires 'configure terminal'."}
+      - {id: C, text: "ROMMON mode", explanation: "Incorrect. ROMMON is available only from the console during boot."}
+      - {id: D, text: "Privileged EXEC mode, privilege level 15", explanation: "Correct. 'login local' honours the privilege level stored with the username, so the prompt ends in '#'."}
+    answer: [D]
+    explanation: "Without a per-user level the default is 1. 'privilege level 15' under the line is another way to raise the starting level."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which command lets users at privilege level 5 run 'reload' without giving them full privilege level 15?"
+    choices:
+      - {id: A, text: "privilege exec level 5 reload", explanation: "Correct. The command is moved to level 5, so any user at level 5 or higher can run it."}
+      - {id: B, text: "username ops privilege 5 reload", explanation: "Incorrect. The username command sets the user's level; it cannot list commands."}
+      - {id: C, text: "enable secret level 5 reload", explanation: "Incorrect. 'enable secret level 5' sets the password for level 5, not the commands available there."}
+      - {id: D, text: "line vty 0 15 privilege reload 5", explanation: "Incorrect. 'privilege level' under a line sets the starting level only."}
+    answer: [A]
+    explanation: "Levels 0, 1 and 15 are predefined; levels 2 to 14 are empty until commands are assigned with 'privilege <mode> level <n> <command>'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0012
+    difficulty: medium
+    type: single
+    question: "What does 'login block-for 120 attempts 4 within 60' do?"
+    choices:
+      - {id: A, text: "It locks each user account for 120 seconds after 4 wrong passwords", explanation: "Incorrect. The feature blocks all login attempts to the device, not a single account."}
+      - {id: B, text: "It allows 4 sessions per user for 60 seconds, then disconnects them for 120 seconds", explanation: "Incorrect. It counts failed logins, not concurrent sessions."}
+      - {id: C, text: "It enters quiet mode for 120 seconds after 4 failed logins within 60 seconds", explanation: "Correct. During quiet mode Telnet, SSH and HTTP logins are refused unless permitted by a quiet-mode access class."}
+      - {id: D, text: "It delays every login prompt by 60 seconds after 4 successes in 120 seconds", explanation: "Incorrect. 'login delay' adds delay between attempts; successful logins do not trigger blocking."}
+    answer: [C]
+    explanation: "Add 'login quiet-mode access-class <acl>' so management stations can still log in during quiet mode, and 'login on-failure log' to record failures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from a router running an older release that still supports SSHv1. Which statement is correct?
+      ```
+      R1# show ip ssh
+      SSH Enabled - version 1.99
+      Authentication methods:publickey,keyboard-interactive,password
+      Authentication timeout: 120 secs; Authentication retries: 3
+      ```
+    choices:
+      - {id: A, text: "Only SSH version 1 clients can connect", explanation: "Incorrect. 1.99 means both versions are accepted, not v1 only."}
+      - {id: B, text: "SSH is disabled because no version 2 keys exist", explanation: "Incorrect. 'SSH Enabled' shows that keys exist and the server runs."}
+      - {id: C, text: "Clients have 3 seconds to authenticate", explanation: "Incorrect. The timeout is 120 seconds; 3 is the retry count."}
+      - {id: D, text: "Both SSH v1 and v2 are accepted; 'ip ssh version 2' would restrict it to v2", explanation: "Correct. Version 1.99 is the compatibility mode that accepts both protocol versions."}
+    answer: [D]
+    explanation: "SSHv1 has known weaknesses. 'ip ssh version 2' changes the output to 'version 2.0'. The 120-second timeout and 3 retries are defaults."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0014
+    difficulty: medium
+    type: single
+    question: "Which command prevents new local passwords and secrets shorter than 12 characters from being configured?"
+    choices:
+      - {id: A, text: "password minimum 12", explanation: "Incorrect. This is not an IOS XE global command."}
+      - {id: B, text: "security passwords min-length 12", explanation: "Correct. Shorter passwords are rejected when entered after this command."}
+      - {id: C, text: "login password-length 12", explanation: "Incorrect. No such login subcommand exists."}
+      - {id: D, text: "aaa common-criteria policy length 12 applied to every line", explanation: "Incorrect. The AAA common-criteria policy uses a different syntax and requires aaa new-model."}
+    answer: [B]
+    explanation: "The check applies to passwords configured after the command; existing entries are not rehashed or removed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about the console and AUX lines are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "'no exec' on the AUX line prevents an EXEC session from starting on that port", explanation: "Correct. This is a common hardening step when the AUX port is unused."}
+      - {id: B, text: "The console line is configured with 'line console 0'", explanation: "Correct. 'line con 0' and 'line console 0' are the same command."}
+      - {id: C, text: "The console line ignores 'login local'", explanation: "Incorrect. The console honours 'login local' or an AAA method list just like the VTY lines."}
+      - {id: D, text: "'transport input ssh' on the console encrypts the serial session", explanation: "Incorrect. The console is a physical serial connection; transport input applies to network sessions."}
+      - {id: E, text: "The AUX line can never be used for remote access", explanation: "Incorrect. A modem on the AUX port has historically provided out-of-band remote access."}
+    answer: [A, B]
+    explanation: "Secure every access path: console, AUX and VTY. 'logging synchronous' on the console keeps log messages from interrupting typed commands."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0016
+    difficulty: medium
+    type: single
+    question: "Which command displays the privilege level of the current session?"
+    choices:
+      - {id: A, text: "show users, which lists every session with its privilege level", explanation: "Incorrect. It lists the active line sessions, users and idle times, not the current privilege level."}
+      - {id: B, text: "show line", explanation: "Incorrect. It shows line status and settings."}
+      - {id: C, text: "show privilege", explanation: "Correct. The output is 'Current privilege level is <n>'."}
+      - {id: D, text: "show ssh", explanation: "Incorrect. It lists the SSH connections, versions and ciphers in use."}
+    answer: [C]
+    explanation: "'enable <level>' moves to a specific level and 'disable <level>' moves down; 'show privilege' confirms the result."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0017
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. An administrator at 192.168.50.10 cannot open an SSH session, but one at 192.168.60.10 can. What is the cause?
+      ```
+      ip access-list standard VTY-MGMT
+       10 permit 192.168.60.0 0.0.0.255
+       20 deny any log
+      line vty 0 15
+       access-class VTY-MGMT in
+       login local
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "192.168.50.0/24 is not permitted by the access-class ACL", explanation: "Correct. Only 192.168.60.0/24 is permitted; the explicit deny drops and logs other sources."}
+      - {id: B, text: "'transport input ssh' blocks the 192.168.50.0/24 subnet", explanation: "Incorrect. transport input filters protocols, not source addresses."}
+      - {id: C, text: "A standard ACL cannot be used as an access-class", explanation: "Incorrect. Standard ACLs are the usual choice for access-class."}
+      - {id: D, text: "The user's account lacks privilege 15", explanation: "Incorrect. Privilege affects commands after login; this connection is refused before login."}
+    answer: [A]
+    explanation: "Add 'permit 192.168.50.0 0.0.0.255' before the deny. Check the ACL counters with 'show ip access-lists VTY-MGMT'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. After 'aaa new-model' is added, users report that the VTY lines now ask for a username, and the line password no longer works. Why?
+      ```
+      aaa new-model
+      username ops privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      line vty 0 15
+       password 7 0822455D0A16
+       login
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "The type 7 line password cannot be decrypted once AAA is enabled", explanation: "Incorrect. The device can still read type 7; it simply no longer uses the line password."}
+      - {id: B, text: "SSH never uses line passwords, with or without AAA", explanation: "Incorrect. Before AAA, 'login' with a line password worked for SSH sessions that offered keyboard-interactive or password authentication."}
+      - {id: C, text: "With AAA enabled and no login method list defined, the default is local authentication", explanation: "Correct. Without 'aaa authentication login default', the lines fall back to the local user database, so 'ops' works and the line password is ignored."}
+      - {id: D, text: "'login' must be replaced by 'login local' before AAA can be enabled", explanation: "Incorrect. 'aaa new-model' is accepted regardless of the line settings."}
+    answer: [C]
+    explanation: "After 'aaa new-model', the 'login' and 'password' line commands no longer control authentication. Define 'aaa authentication login default ...' explicitly to avoid surprises."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0019
+    difficulty: hard
+    type: single
+    question: "Why are type 8 and type 9 secrets preferred over type 5 for local credentials on IOS XE?"
+    choices:
+      - {id: A, text: "They are reversible, so an administrator can recover a forgotten password", explanation: "Incorrect. Types 8 and 9 are one-way hashes; reversibility would be a weakness."}
+      - {id: B, text: "They use salted, deliberately slow key-derivation functions that resist brute-force attacks", explanation: "Correct. PBKDF2-SHA-256 (type 8) and scrypt (type 9) make offline cracking far more expensive than salted MD5 (type 5)."}
+      - {id: C, text: "They encrypt the password while it crosses the network during Telnet and HTTP logins", explanation: "Incorrect. Telnet sends credentials in clear text regardless of how they are stored."}
+      - {id: D, text: "They let RADIUS servers verify the hash without sharing a key", explanation: "Incorrect. Local secret storage has no relation to RADIUS protocol security."}
+    answer: [B]
+    explanation: "Type 9 (scrypt) is also memory-hard. Storage type protects the configuration file; SSH protects credentials in transit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://pages.nist.gov/800-63-3/sp800-63b.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0020
+    difficulty: hard
+    type: multiple
+    question: "A security audit requires that remote management use only SSHv2, that idle sessions close after 10 minutes, and that only 10.10.10.0/24 can connect. Which two line or global commands are still needed if the device already has 'transport input ssh' and 'login local' on all VTY lines? (Choose two.)"
+    choices:
+      - {id: A, text: "ip ssh version 2", explanation: "Correct. It removes SSHv1 compatibility (version 1.99)."}
+      - {id: B, text: "access-class with an ACL permitting 10.10.10.0 0.0.0.255", explanation: "Correct. It restricts the allowed source network on the VTY lines."}
+      - {id: C, text: "exec-timeout 0 10", explanation: "Incorrect. That sets 10 seconds; the default of 10 minutes already meets the requirement."}
+      - {id: D, text: "service password-encryption", explanation: "Incorrect. It obfuscates stored passwords and has nothing to do with SSH versions or sources."}
+      - {id: E, text: "transport output none", explanation: "Incorrect. It controls outbound connections from the device, not who can connect in."}
+    answer: [A, B]
+    explanation: "The default exec-timeout is 10 minutes, so it only needs to be configured explicitly if auditors require it in the configuration text."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0021
+    difficulty: hard
+    type: single
+    question: "An engineer runs 'crypto key generate rsa modulus 1024' and later must comply with a policy that requires 2048-bit host keys. What is the correct remediation?"
+    choices:
+      - {id: A, text: "Run 'ip ssh version 2', which upgrades the key size automatically", explanation: "Incorrect. The SSH version and the RSA modulus are independent settings."}
+      - {id: B, text: "Change the domain name, which deletes and resizes the keys", explanation: "Incorrect. Changing names does not regenerate keys with a different modulus."}
+      - {id: C, text: "Reload the router, which regenerates keys at the platform default size", explanation: "Incorrect. Saved RSA keys persist across reloads."}
+      - {id: D, text: "Generate a new key pair with 'crypto key generate rsa modulus 2048' and confirm the replacement", explanation: "Correct. The existing default key pair is replaced; clients will see a new host key fingerprint."}
+    answer: [D]
+    explanation: "Plan the key change: SSH clients that cached the old host key will warn about a changed fingerprint until their known-hosts entry is updated."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.1.a-q0022
+    difficulty: hard
+    type: config-task
+    question: "Harden remote access on router R1 (IOS XE 17, no AAA): create local user 'netadmin' with privilege 15 and an scrypt secret (use CHANGE_ME_LAB_ONLY), enable SSH version 2 with a 2048-bit key for domain corp.example.com, allow only SSH from 192.168.99.0/24 on all 16 VTY lines with a 15-minute idle timeout, and block logins for 300 seconds after 5 failures within 120 seconds. Include verification commands."
+    model_answer: |
+      configure terminal
+      hostname R1
+      ip domain name corp.example.com
+      username netadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      crypto key generate rsa modulus 2048
+      ip ssh version 2
+      ip access-list standard VTY-MGMT
+       permit 192.168.99.0 0.0.0.255
+       deny any log
+      login block-for 300 attempts 5 within 120
+      line vty 0 15
+       access-class VTY-MGMT in
+       login local
+       transport input ssh
+       exec-timeout 15 0
+      end
+      show ip ssh
+      show running-config | section line vty
+      show login
+    explanation: "Host and domain names come before key generation. 'show ip ssh' should report 'version 2.0'; 'show login' displays the block-for settings and quiet-mode state."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original

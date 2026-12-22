@@ -1,0 +1,351 @@
+certification: encor-350-401-v1.2
+topic: "1.3.a"
+questions:
+  - id: encor-350-401-v1.2-1.3.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which protocol provides the control plane of Cisco SD-Access?"
+    choices:
+      - {id: A, text: "OMP", explanation: "Incorrect. OMP is the Catalyst SD-WAN control plane."}
+      - {id: B, text: "BGP EVPN", explanation: "Incorrect. EVPN is used in many data center VXLAN fabrics, not in SD-Access."}
+      - {id: C, text: "LISP", explanation: "Correct. Fabric edges register endpoints with the LISP map-server and query it on demand."}
+      - {id: D, text: "OSPF", explanation: "Incorrect. OSPF can be an underlay protocol, but it is not the overlay control plane."}
+    answer: [C]
+    explanation: "SD-Access: control plane LISP, data plane VXLAN-GPO, policy plane TrustSec SGT, management Catalyst Center with ISE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which encapsulation forms the data plane of Cisco SD-Access?"
+    choices:
+      - {id: A, text: "VXLAN with the Group Policy Option (VXLAN-GPO)", explanation: "Correct. It carries the VN identifier and the SGT."}
+      - {id: B, text: "IPsec in tunnel mode", explanation: "Incorrect. IPsec is used in SD-WAN, not in the SD-Access campus fabric."}
+      - {id: C, text: "MPLS labels distributed by LDP", explanation: "Incorrect. SD-Access does not use MPLS."}
+      - {id: D, text: "Native LISP data plane encapsulation on UDP port 4341", explanation: "Incorrect. SD-Access uses VXLAN-GPO instead of the LISP data plane."}
+    answer: [A]
+    explanation: "VXLAN-GPO lets the fabric carry Layer 2 frames, the VNI and a 16-bit group policy ID (SGT)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which technology provides the policy plane of Cisco SD-Access?"
+    choices:
+      - {id: A, text: "Private VLANs on the fabric edge nodes", explanation: "Incorrect. Private VLANs are not the SD-Access policy plane."}
+      - {id: B, text: "Port-based ACLs configured on every access port", explanation: "Incorrect. SD-Access uses group-based policy, not per-port ACLs."}
+      - {id: C, text: "Route maps on the border nodes", explanation: "Incorrect. Route maps influence routing, not group policy."}
+      - {id: D, text: "Cisco TrustSec with Scalable Group Tags (SGTs)", explanation: "Correct. Group tags are assigned through ISE and enforced with SGACLs."}
+    answer: [D]
+    explanation: "Policy is expressed between groups (source SGT to destination SGT), independent of IP addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0004
+    difficulty: medium
+    type: single
+    question: "What is the role of the control plane node in an SD-Access fabric?"
+    choices:
+      - {id: A, text: "It connects the fabric to external networks through BGP sessions and VRF-lite handoffs to fusion routers", explanation: "Incorrect. That is the border node role."}
+      - {id: B, text: "It acts as LISP map-server/map-resolver and keeps the host tracking database of endpoint locations", explanation: "Correct. Edges register EIDs with it and query it for RLOCs."}
+      - {id: C, text: "It is the default gateway for all endpoints in the fabric", explanation: "Incorrect. Each fabric edge is an anycast gateway."}
+      - {id: D, text: "It forwards all VXLAN traffic between the edge nodes", explanation: "Incorrect. Data traffic goes edge to edge through the underlay."}
+    answer: [B]
+    explanation: "The control plane node is often colocated with the border node in smaller designs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two functions does a fabric edge node perform? (Choose two.)"
+    choices:
+      - {id: A, text: "Connects the fabric to the WAN and Internet", explanation: "Incorrect. That is the border node role."}
+      - {id: B, text: "Routes only underlay traffic without fabric awareness", explanation: "Incorrect. That is the intermediate node."}
+      - {id: C, text: "Stores the host tracking database for the whole fabric", explanation: "Incorrect. That is the control plane node."}
+      - {id: D, text: "Registers endpoint EIDs with the control plane node", explanation: "Correct. The edge is the LISP ETR for its endpoints."}
+      - {id: E, text: "Acts as the anycast default gateway for connected endpoints", explanation: "Correct. Every edge uses the same gateway IP and MAC per subnet."}
+    answer: [D, E]
+    explanation: "Edge nodes also authenticate endpoints (802.1X/MAB), assign VN and SGT, and act as VTEPs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0006
+    difficulty: medium
+    type: single
+    question: "What is the role of the fabric border node?"
+    choices:
+      - {id: A, text: "It runs the RADIUS service that assigns scalable group tags and downloads group policy", explanation: "Incorrect. RADIUS and policy come from ISE."}
+      - {id: B, text: "It provides the anycast gateway for wireless clients", explanation: "Incorrect. Gateways are on the fabric edge nodes."}
+      - {id: C, text: "It authenticates wired endpoints with 802.1X", explanation: "Incorrect. Authentication happens at the fabric edge."}
+      - {id: D, text: "It connects the fabric to networks outside it and translates reachability between them", explanation: "Correct. Borders hand off to external domains, often with VRF-lite and BGP."}
+    answer: [D]
+    explanation: "Border types: external (default exit), internal (known networks) and anywhere border (both)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0007
+    difficulty: easy
+    type: single
+    question: "What does an intermediate node do in an SD-Access fabric?"
+    choices:
+      - {id: A, text: "Registers endpoints in the LISP database", explanation: "Incorrect. That is done by edge nodes."}
+      - {id: B, text: "Routes underlay IP traffic between fabric nodes without being fabric-aware", explanation: "Correct. It only sees outer IP headers."}
+      - {id: C, text: "Encapsulates endpoint traffic into VXLAN", explanation: "Incorrect. That is done by edge and border nodes."}
+      - {id: D, text: "Assigns scalable group tags to endpoints after 802.1X authentication with ISE", explanation: "Incorrect. SGT assignment happens at the edge with ISE."}
+    answer: [B]
+    explanation: "Intermediate nodes are ordinary Layer 3 underlay switches, typically distribution or core."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0008
+    difficulty: medium
+    type: single
+    question: "Why does SD-Access use an anycast gateway on the fabric edge nodes?"
+    choices:
+      - {id: A, text: "It removes the need for IP addresses on endpoints", explanation: "Incorrect. Endpoints still need IP addresses."}
+      - {id: B, text: "It places all gateways on the border node", explanation: "Incorrect. Gateways are distributed to the edges."}
+      - {id: C, text: "Endpoints keep the same default gateway IP and MAC when they move between edge nodes", explanation: "Correct. Every edge hosts the same SVI address and MAC for a subnet."}
+      - {id: D, text: "It lets HSRP elect a single active gateway per subnet across all of the fabric edge nodes", explanation: "Incorrect. There is no HSRP; every edge is active."}
+    answer: [C]
+    explanation: "Distributed anycast gateways keep the first hop local and support seamless mobility."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0009
+    difficulty: hard
+    type: single
+    question: "Why does SD-Access use VXLAN-GPO rather than the native LISP data plane encapsulation?"
+    choices:
+      - {id: A, text: "VXLAN can carry Layer 2 frames, and the GPO header carries the 16-bit SGT", explanation: "Correct. Native LISP encapsulation carries IP packets only and has no group tag."}
+      - {id: B, text: "VXLAN-GPO encrypts traffic between fabric edge nodes", explanation: "Incorrect. VXLAN provides no encryption."}
+      - {id: C, text: "LISP encapsulation cannot cross a routed underlay network", explanation: "Incorrect. LISP encapsulation is designed for routed underlays."}
+      - {id: D, text: "LISP encapsulation requires an MPLS-enabled underlay network with LDP on every link", explanation: "Incorrect. LISP does not depend on MPLS."}
+    answer: [A]
+    explanation: "VXLAN-GPO = VXLAN header with the G flag and Group Policy ID field used for the SGT, plus the 24-bit VNI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0010
+    difficulty: medium
+    type: single
+    question: "In the VXLAN-GPO header used by SD-Access, how is the scalable group tag carried?"
+    choices:
+      - {id: A, text: "In the 24-bit VNI field", explanation: "Incorrect. The VNI identifies the VN or Layer 2 segment."}
+      - {id: B, text: "In the 16-bit Group Policy ID field", explanation: "Correct. The source SGT travels with each packet across the fabric."}
+      - {id: C, text: "In the 802.1Q VLAN tag of the outer frame", explanation: "Incorrect. Outer frames are routed in the underlay without the tag."}
+      - {id: D, text: "In the DSCP field of the outer IP header", explanation: "Incorrect. DSCP carries QoS markings."}
+    answer: [B]
+    explanation: "Carrying the SGT inline lets the egress edge enforce SGACLs without IP-to-SGT lookups."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0011
+    difficulty: medium
+    type: single
+    question: "What does a virtual network (VN) in SD-Access correspond to on the fabric nodes?"
+    choices:
+      - {id: A, text: "An IS-IS area of the underlay", explanation: "Incorrect. The underlay is separate from VNs."}
+      - {id: B, text: "An SGT used for micro-segmentation", explanation: "Incorrect. SGTs segment within a VN."}
+      - {id: C, text: "A single VLAN on the access ports", explanation: "Incorrect. A VN can contain many IP pools and VLANs."}
+      - {id: D, text: "A VRF, mapped to a LISP instance ID and a VXLAN VNI", explanation: "Correct. VNs provide macro-segmentation."}
+    answer: [D]
+    explanation: "Macro-segmentation with VNs (VRFs); micro-segmentation with SGTs inside a VN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0012
+    difficulty: hard
+    type: single
+    question: "Where are SGACLs normally enforced in an SD-Access fabric?"
+    choices:
+      - {id: A, text: "On the control plane node", explanation: "Incorrect. The control plane node does not forward data traffic."}
+      - {id: B, text: "On every intermediate node in the underlay as packets are routed through the core", explanation: "Incorrect. Intermediate nodes are not fabric-aware."}
+      - {id: C, text: "On the egress fabric edge node, where the destination endpoint is connected", explanation: "Correct. The egress node knows both the source SGT (from VXLAN) and destination SGT."}
+      - {id: D, text: "On the ingress fabric edge node, before encapsulation", explanation: "Incorrect. The ingress node may not know the destination group."}
+    answer: [C]
+    explanation: "Egress enforcement scales because each switch only needs the policies for its locally connected destinations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0013
+    difficulty: medium
+    type: single
+    question: "Which routing protocol does Catalyst Center LAN automation configure in the SD-Access underlay?"
+    choices:
+      - {id: A, text: "IS-IS", explanation: "Correct. LAN automation builds an IS-IS routed underlay."}
+      - {id: B, text: "OSPF", explanation: "Incorrect. OSPF is supported for manual underlays but not by LAN automation."}
+      - {id: C, text: "EIGRP", explanation: "Incorrect. EIGRP is not used by LAN automation."}
+      - {id: D, text: "BGP", explanation: "Incorrect. BGP is used for border handoff, not the automated underlay."}
+    answer: [A]
+    explanation: "The underlay must provide reachability between fabric node loopbacks (RLOCs); IS-IS is the automated choice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0014
+    difficulty: medium
+    type: single
+    question: "In SD-Access, which address is used as the RLOC of a fabric node?"
+    choices:
+      - {id: A, text: "The management VLAN SVI", explanation: "Incorrect. The management SVI is not the RLOC."}
+      - {id: B, text: "The anycast gateway address of each IP pool", explanation: "Incorrect. This is an overlay address."}
+      - {id: C, text: "The endpoint IP address", explanation: "Incorrect. Endpoint addresses are EIDs."}
+      - {id: D, text: "Its Loopback0 /32 address in the underlay", explanation: "Correct. The loopback is advertised in the underlay routing protocol."}
+    answer: [D]
+    explanation: "EIDs identify endpoints, RLOCs identify the fabric nodes behind which they sit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from the control plane node. What does the second registration show?
+      ```
+      CP1# show lisp site
+      LISP Site Registration Information
+      * = Some locators are down or unreachable
+      # = Some registrations are sourced by reliable transport
+
+      Site Name      Last      Up     Who Last             Inst     EID Prefix
+                     Register         Registered           ID
+      site_uci       never     no     --                   4099     10.10.0.0/16
+                     00:01:12  yes#   192.168.255.11:23310 4099     10.10.20.15/32
+                     00:00:41  yes#   192.168.255.12:41877 4099     10.10.20.27/32
+      ```
+    choices:
+      - {id: A, text: "Endpoint 10.10.20.15 is registered by the fabric node with RLOC 192.168.255.11", explanation: "Correct. The /32 EID was registered by that edge node in instance 4099."}
+      - {id: B, text: "10.10.20.15 is the anycast gateway shared by all edge nodes", explanation: "Incorrect. The anycast gateway is not registered as a host EID."}
+      - {id: C, text: "The registration belongs to the global routing table rather than to a virtual network", explanation: "Incorrect. Instance ID 4099 identifies a VN."}
+      - {id: D, text: "The edge node 192.168.255.11 is unreachable from the control plane", explanation: "Incorrect. Up shows yes for this registration."}
+    answer: [A]
+    explanation: "'show lisp site' on the control plane node lists each EID, the instance ID (VN) and the RLOC that registered it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from a fabric edge. Which statement is correct?
+      ```
+      Edge1# show lisp instance-id 4099 ipv4 map-cache
+      LISP IPv4 Mapping Cache for LISP 0 EID-table vrf CORP (IID 4099), 2 entries
+
+      0.0.0.0/0, uptime: 1d02h, expires: never, via static-send-map-request
+        Encapsulating to proxy ETR
+      10.10.20.27/32, uptime: 00:00:35, expires: 23:59:24, via map-reply, complete
+        Locator          Uptime    State  Pri/Wgt     Encap-IID
+        192.168.255.12   00:00:35  up       10/10        -
+      ```
+    choices:
+      - {id: A, text: "10.10.20.27 is connected locally to Edge1", explanation: "Incorrect. Local endpoints appear in the LISP database, not the map-cache."}
+      - {id: B, text: "Unknown destinations are dropped because no default exists", explanation: "Incorrect. The default entry sends them to the proxy ETR (border)."}
+      - {id: C, text: "Traffic to 10.10.20.27 is encapsulated to the fabric node 192.168.255.12", explanation: "Correct. The map-cache entry learned by map-reply lists that RLOC."}
+      - {id: D, text: "The edge node has learned all EIDs of the fabric in advance", explanation: "Incorrect. Entries are learned on demand by map-request and map-reply."}
+    answer: [C]
+    explanation: "LISP is a pull model: the ITR asks the map-resolver only when it needs a destination, then caches the reply."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements describe fabric-mode access points and wireless in SD-Access? (Choose two.)"
+    choices:
+      - {id: A, text: "The fabric WLC handles wireless control and registers client EIDs with the control plane node", explanation: "Correct. The WLC keeps the CAPWAP control role."}
+      - {id: B, text: "Wireless clients use a separate gateway on the WLC", explanation: "Incorrect. Wireless clients use the same anycast gateway on the edge."}
+      - {id: C, text: "All client data traffic is tunneled in CAPWAP to the WLC", explanation: "Incorrect. That is the traditional centralized model, not fabric mode."}
+      - {id: D, text: "Fabric-mode APs must connect to the border node", explanation: "Incorrect. APs connect to fabric edge or extended nodes."}
+      - {id: E, text: "Client data traffic is VXLAN-encapsulated from the AP to the fabric edge", explanation: "Correct. Data does not hairpin through the WLC."}
+    answer: [A, E]
+    explanation: "Fabric wireless gives wired and wireless clients the same policy and data path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0018
+    difficulty: medium
+    type: single
+    question: "What is an extended node in SD-Access?"
+    choices:
+      - {id: A, text: "An intermediate node running BGP instead of IS-IS", explanation: "Incorrect. That is not the definition of an extended node."}
+      - {id: B, text: "A Layer 2 switch connected to a fabric edge that extends fabric VNs to devices in places such as factories or outdoor areas", explanation: "Correct. It is not a full fabric node."}
+      - {id: C, text: "A control plane node located in the cloud", explanation: "Incorrect. Control plane nodes run on fabric devices on site."}
+      - {id: D, text: "A border node that connects to a second fabric site", explanation: "Incorrect. Inter-site connections use transits."}
+    answer: [B]
+    explanation: "Extended nodes (for example Catalyst IE switches) connect over trunks to a fabric edge, which acts as their gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0019
+    difficulty: hard
+    type: single
+    question: "Why is a larger MTU, such as 9100 bytes, recommended for the SD-Access underlay?"
+    choices:
+      - {id: A, text: "IS-IS requires jumbo frames to form adjacencies", explanation: "Incorrect. IS-IS adjacencies do not require jumbo frames."}
+      - {id: B, text: "LISP map-register messages are always larger than 1500 bytes in a fabric", explanation: "Incorrect. Control messages are small."}
+      - {id: C, text: "VXLAN adds about 50 bytes; a larger underlay MTU avoids fragmentation", explanation: "Correct. Outer Ethernet, IP, UDP and VXLAN headers add overhead."}
+      - {id: D, text: "SGTs are carried in a separate 4-KB header", explanation: "Incorrect. The SGT is a 16-bit field."}
+    answer: [C]
+    explanation: "VXLAN over IPv4 adds 50 bytes (outer Ethernet 14, IPv4 20, UDP 8, VXLAN 8)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two roles do Cisco Catalyst Center and Cisco ISE play in SD-Access? (Choose two.)"
+    choices:
+      - {id: A, text: "Catalyst Center forwards VXLAN traffic between sites", explanation: "Incorrect. Catalyst Center is not in the data path."}
+      - {id: B, text: "ISE authenticates endpoints and assigns SGTs and policy", explanation: "Correct. ISE is the identity and policy engine."}
+      - {id: C, text: "ISE acts as the LISP map-server for the fabric", explanation: "Incorrect. That is the control plane node."}
+      - {id: D, text: "Catalyst Center automates fabric provisioning and provides assurance", explanation: "Correct. It is the management and automation platform."}
+      - {id: E, text: "ISE runs IS-IS to build the underlay", explanation: "Incorrect. The underlay runs on the fabric devices."}
+    answer: [B, D]
+    explanation: "Catalyst Center and ISE are integrated through pxGrid/ERS; policy is defined in Catalyst Center and stored in ISE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0021
+    difficulty: hard
+    type: single
+    question: "A wireless client roams from Edge1 to Edge2. What updates the fabric so that traffic reaches the client at its new location?"
+    choices:
+      - {id: A, text: "Edge2 registers the EID with the control plane node, and stale map-caches are corrected", explanation: "Correct. The control plane node notifies the old edge, which triggers solicit-map-requests for stale caches."}
+      - {id: B, text: "Edge1 floods a gratuitous ARP through the whole underlay network", explanation: "Incorrect. The fabric does not rely on flooding for mobility."}
+      - {id: C, text: "The client receives a new IP address from a different subnet", explanation: "Incorrect. The client keeps its IP address and gateway."}
+      - {id: D, text: "The border node pushes a full routing table to all edge nodes", explanation: "Incorrect. LISP is on demand and does not push tables."}
+    answer: [A]
+    explanation: "Mobility in SD-Access is handled by LISP registration updates; the IP address and anycast gateway stay the same."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0022
+    difficulty: medium
+    type: single
+    question: "How does a fabric edge learn where a remote destination endpoint is located?"
+    choices:
+      - {id: A, text: "It floods every first packet to all fabric edge nodes", explanation: "Incorrect. The fabric resolves locations, not floods."}
+      - {id: B, text: "It sends a LISP map-request to the map-resolver on demand", explanation: "Correct. Pull-based resolution keeps forwarding state small."}
+      - {id: C, text: "It receives all endpoint locations in periodic routing updates", explanation: "Incorrect. That would be a push model."}
+      - {id: D, text: "It queries ISE for the RLOC of every endpoint", explanation: "Incorrect. ISE handles identity and policy, not location."}
+    answer: [B]
+    explanation: "Map-request/map-reply on demand; results cached in the map-cache with a TTL."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html", "https://www.rfc-editor.org/rfc/rfc9301"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.3.a-q0023
+    difficulty: easy
+    type: single
+    question: "Which UDP destination port does the VXLAN data plane use?"
+    choices:
+      - {id: A, text: "1985", explanation: "Incorrect. UDP 1985 is HSRP."}
+      - {id: B, text: "4341", explanation: "Incorrect. UDP 4341 is the LISP data plane port."}
+      - {id: C, text: "4342", explanation: "Incorrect. UDP 4342 is the LISP control plane port."}
+      - {id: D, text: "4789", explanation: "Correct. IANA assigned UDP 4789 to VXLAN."}
+    answer: [D]
+    explanation: "VXLAN UDP 4789; LISP control 4342 and data 4341."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7348"]
+    source: original

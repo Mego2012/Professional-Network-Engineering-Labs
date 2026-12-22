@@ -1,0 +1,586 @@
+certification: encor-350-401-v1.2
+topic: 3.2.c
+questions:
+- id: encor-350-401-v1.2-3.2.c-q0001
+  difficulty: easy
+  type: single
+  question: "Which transport does BGP use to establish neighbor sessions?"
+  choices:
+  - id: A
+    text: UDP port 179
+    explanation: Incorrect. BGP needs reliable delivery and uses TCP.
+  - id: B
+    text: IP protocol 89
+    explanation: Incorrect. Protocol 89 is OSPF.
+  - id: C
+    text: TCP port 179
+    explanation: Correct. BGP peers open a TCP session to port 179.
+  - id: D
+    text: TCP port 646
+    explanation: Incorrect. TCP 646 is used by LDP.
+  answer:
+  - C
+  explanation: Because BGP relies on TCP, an ACL that blocks TCP 179 between peers prevents the session from reaching Established.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0002
+  difficulty: easy
+  type: single
+  question: "What is the default administrative distance of eBGP routes on Cisco routers?"
+  choices:
+  - id: A
+    text: '200'
+    explanation: Incorrect. 200 is iBGP.
+  - id: B
+    text: '20'
+    explanation: Correct. eBGP routes have AD 20; iBGP and locally originated BGP routes have AD 200.
+  - id: C
+    text: '110'
+    explanation: Incorrect. 110 is OSPF.
+  - id: D
+    text: '90'
+    explanation: Incorrect. 90 is internal EIGRP.
+  answer:
+  - B
+  explanation: The low eBGP distance makes routes learned from another AS preferred over IGP routes for the same prefix.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0003
+  difficulty: easy
+  type: single
+  question: "Which BGP neighbor state indicates that the session is up and UPDATE messages can be exchanged?"
+  choices:
+  - id: A
+    text: OpenConfirm
+    explanation: Incorrect. OpenConfirm waits for a KEEPALIVE after the OPEN exchange.
+  - id: B
+    text: Active
+    explanation: Incorrect. Active means the router is trying to open a TCP connection.
+  - id: C
+    text: Idle
+    explanation: Incorrect. Idle means no session attempt is in progress.
+  - id: D
+    text: Established
+    explanation: Correct. Only in Established are routes exchanged.
+  answer:
+  - D
+  explanation: 'States: Idle, Connect, Active, OpenSent, OpenConfirm, Established. In show ip bgp summary, a number in State/PfxRcd means Established.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0004
+  difficulty: easy
+  type: single
+  question: "Which range of 2-byte AS numbers is reserved for private use?"
+  choices:
+  - id: A
+    text: 64512 to 65534
+    explanation: Correct. RFC 6996 reserves 64512-65534 for private use.
+  - id: B
+    text: 1 to 64511
+    explanation: Incorrect. These are public 2-byte AS numbers (excluding reserved values).
+  - id: C
+    text: 65535 to 65551
+    explanation: Incorrect. 65535 is reserved and 65536 and above are 4-byte values.
+  - id: D
+    text: 100 to 999
+    explanation: Incorrect. These are ordinary public AS numbers.
+  answer:
+  - A
+  explanation: 4-byte private ASNs 4200000000-4294967294 are also reserved for private use.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0005
+  difficulty: easy
+  type: single
+  question: "What are the default BGP keepalive and hold timers on Cisco IOS XE?"
+  choices:
+  - id: A
+    text: 60 and 180 seconds
+    explanation: Correct. Keepalives every 60 seconds and a 180-second hold time.
+  - id: B
+    text: 10 and 40 seconds
+    explanation: Incorrect. These are OSPF broadcast hello and dead intervals.
+  - id: C
+    text: 5 and 15 seconds
+    explanation: Incorrect. These are EIGRP hello and hold timers on LAN interfaces.
+  - id: D
+    text: 120 and 360 seconds
+    explanation: Incorrect. These are not the Cisco BGP defaults.
+  answer:
+  - A
+  explanation: Peers negotiate the lower hold time in their OPEN messages; keepalive is one third of the hold time.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0006
+  difficulty: easy
+  type: single
+  question: "Which attribute is checked first in the Cisco BGP best-path selection process?"
+  choices:
+  - id: A
+    text: Local preference
+    explanation: Incorrect. Local preference is checked after weight.
+  - id: B
+    text: Weight
+    explanation: Correct. Highest weight wins; it is Cisco-specific and local to the router.
+  - id: C
+    text: AS path length
+    explanation: Incorrect. AS path is compared after weight, local preference and locally originated routes.
+  - id: D
+    text: MED
+    explanation: Incorrect. MED is compared much later.
+  answer:
+  - B
+  explanation: 'Order: weight, local preference, locally originated, AS path, origin, MED, eBGP over iBGP, IGP metric to next hop, oldest eBGP, router ID, neighbor address.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0007
+  difficulty: medium
+  type: single
+  question: "R1 (AS 65001) peers with R2 (AS 65002) over the directly connected link 192.0.2.0/30. Which configuration on R1 is correct?"
+  choices:
+  - id: A
+    text: router bgp 65002, then neighbor 192.0.2.2 remote-as 65001
+    explanation: Incorrect. The local AS goes on router bgp and the peer AS on remote-as.
+  - id: B
+    text: router bgp 65001, then neighbor 192.0.2.2 remote-as 65001
+    explanation: Incorrect. Using R1's own AS would create an iBGP session.
+  - id: C
+    text: router bgp 65001, then neighbor 192.0.2.2 remote-as 65002
+    explanation: Correct. Local AS in router bgp, neighbor's AS in remote-as.
+  - id: D
+    text: router bgp 65001, then neighbor 192.0.2.2 ebgp-multihop 2
+    explanation: Incorrect. Multihop is not needed for directly connected peers and remote-as is missing.
+  answer:
+  - C
+  explanation: eBGP is detected when remote-as differs from the local AS. Directly connected eBGP peers use TTL 1 by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0008
+  difficulty: medium
+  type: single
+  question: "R1 has network 203.0.113.0 mask 255.255.255.0 under router bgp 65001, but the prefix is not advertised. The RIB contains 203.0.113.0/25 and 203.0.113.128/25 only. Why?"
+  choices:
+  - id: A
+    text: BGP does not advertise prefixes from 203.0.113.0/24 because the range is reserved
+    explanation: Incorrect. BGP does not filter documentation ranges automatically.
+  - id: B
+    text: The network command requires the keyword eBGP to send the prefix to external peers
+    explanation: Incorrect. There is no such keyword.
+  - id: C
+    text: BGP originates only classful networks unless auto-summary is enabled
+    explanation: Incorrect. Auto-summary is disabled by default and is unrelated here.
+  - id: D
+    text: The network command needs an exact match for the prefix and mask in the routing table
+    explanation: Correct. No 203.0.113.0/24 route exists, so BGP does not originate it.
+  answer:
+  - D
+  explanation: Add a matching route (for example ip route 203.0.113.0 255.255.255.0 Null0) or use aggregate-address to originate the /24.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. What is the state of the session with 192.0.2.2?
+    ```
+    R1# show ip bgp summary
+    BGP router identifier 1.1.1.1, local AS number 65001
+    Neighbor        V    AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+    192.0.2.2       4 65002       0       0        1    0    0 never    Active
+    198.51.100.6    4 65003     154     149        9    0    0 02:11:40        4
+    ```
+  choices:
+  - id: A
+    text: The session is established and 0 prefixes were received
+    explanation: Incorrect. Established sessions show a number in the State/PfxRcd column.
+  - id: B
+    text: The session is not established and R1 is trying to open a TCP connection
+    explanation: Correct. Active means the TCP connection is not completing.
+  - id: C
+    text: The session is up but the neighbor is administratively shut down
+    explanation: Incorrect. A shutdown neighbor shows Idle (Admin).
+  - id: D
+    text: The session is in the process of exchanging UPDATE messages
+    explanation: Incorrect. Updates are only exchanged in Established.
+  answer:
+  - B
+  explanation: 'Common causes of Active: wrong neighbor IP or remote-as, no route to the peer, ACL blocking TCP 179, or wrong update-source on multihop sessions.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0010
+  difficulty: medium
+  type: single
+  question: "Two paths to the same prefix differ only in AS path. Path 1 has AS path 65010 65020 and path 2 has 65030. Weight and local preference are default. Which path is chosen?"
+  choices:
+  - id: A
+    text: Path 2, because its AS path is shorter
+    explanation: Correct. Shorter AS path wins when earlier attributes tie.
+  - id: B
+    text: Path 1, because the AS numbers are lower
+    explanation: Incorrect. AS numbers are not compared by value.
+  - id: C
+    text: Path 1, because it was received first
+    explanation: Incorrect. Age is only compared much later, for eBGP paths.
+  - id: D
+    text: Both paths are installed by default
+    explanation: Incorrect. BGP selects a single best path unless maximum-paths is configured.
+  answer:
+  - A
+  explanation: AS path length is compared after weight, local preference and locally originated routes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0011
+  difficulty: medium
+  type: single
+  question: "Which BGP origin code is preferred during best-path selection?"
+  choices:
+  - id: A
+    text: '? (incomplete)'
+    explanation: Incorrect. Incomplete is least preferred.
+  - id: B
+    text: e (EGP)
+    explanation: Incorrect. EGP is preferred over incomplete but not over IGP.
+  - id: C
+    text: r (RIB-failure)
+    explanation: Incorrect. r is a status code, not an origin.
+  - id: D
+    text: i (IGP)
+    explanation: Correct. IGP is preferred, then EGP, then incomplete.
+  answer:
+  - D
+  explanation: Routes originated with the network command have origin i; redistributed routes have origin ? (incomplete).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0012
+  difficulty: medium
+  type: single
+  question: "What does an eBGP router normally do with the NEXT_HOP attribute when it advertises a route to its eBGP peer?"
+  choices:
+  - id: A
+    text: It keeps the original next hop that it learned from its iBGP peers
+    explanation: Incorrect. That is the iBGP behaviour.
+  - id: B
+    text: It removes the NEXT_HOP attribute from the UPDATE
+    explanation: Incorrect. NEXT_HOP is a well-known mandatory attribute.
+  - id: C
+    text: It sets the next hop to its own address used for the session
+    explanation: Correct. On eBGP sessions the router advertises itself as next hop.
+  - id: D
+    text: It sets the next hop to 0.0.0.0
+    explanation: Incorrect. 0.0.0.0 appears only locally for routes the router originates.
+  answer:
+  - C
+  explanation: iBGP keeps the eBGP next hop unless next-hop-self is configured.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0013
+  difficulty: medium
+  type: multiple
+  question: "Which two causes can prevent an eBGP session between directly connected routers from reaching Established? (Choose two.)"
+  choices:
+  - id: A
+    text: The peers advertise different numbers of prefixes
+    explanation: Incorrect. Prefix counts do not affect session establishment.
+  - id: B
+    text: An ACL on the link denies TCP port 179
+    explanation: Correct. Without TCP, no BGP session can form.
+  - id: C
+    text: The routers use different IGPs internally
+    explanation: Incorrect. IGPs inside each AS are irrelevant to the eBGP session.
+  - id: D
+    text: The peers have different weight values
+    explanation: Incorrect. Weight is a local path attribute, not a session parameter.
+  - id: E
+    text: The remote-as value does not match the peer's configured AS
+    explanation: Correct. The OPEN message carries the AS; a mismatch causes a NOTIFICATION.
+  answer:
+  - B
+  - E
+  explanation: Also check the neighbor address, authentication (MD5 password), and the router ID (must be unique).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0014
+  difficulty: medium
+  type: single
+  question: "What does the AS_PATH attribute provide in eBGP besides path length comparison?"
+  choices:
+  - id: A
+    text: Encryption of the routing update between autonomous systems
+    explanation: Incorrect. AS_PATH has nothing to do with encryption.
+  - id: B
+    text: 'Loop prevention: a router rejects routes that contain its own AS'
+    explanation: Correct. Seeing its own ASN in the AS_PATH means the route looped.
+  - id: C
+    text: Selection of the TCP port for the BGP session between the two peers
+    explanation: Incorrect. BGP always uses TCP 179.
+  - id: D
+    text: The IGP metric toward the next hop inside each AS on the path
+    explanation: Incorrect. The IGP metric is not carried in the AS path.
+  answer:
+  - B
+  explanation: Each eBGP speaker prepends its own AS when advertising to an eBGP peer.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. Which path does R1 use for 10.100.0.0/16, and why?
+    ```
+    R1# show ip bgp 10.100.0.0/16
+    BGP routing table entry for 10.100.0.0/16, version 12
+    Paths: (2 available, best #2, table default)
+      65020 65030
+        192.0.2.2 from 192.0.2.2 (2.2.2.2)
+          Origin IGP, metric 0, localpref 100, valid, external
+      65040 65050 65030
+        198.51.100.6 from 198.51.100.6 (6.6.6.6)
+          Origin IGP, metric 0, localpref 100, weight 200, valid, external, best
+    ```
+  choices:
+  - id: A
+    text: Via 192.0.2.2, because its AS path is shorter
+    explanation: Incorrect. AS path is only compared if weight ties.
+  - id: B
+    text: Via 192.0.2.2, because its router ID is lower
+    explanation: Incorrect. Router ID is a late tie-breaker.
+  - id: C
+    text: Via 198.51.100.6, because weight 200 is higher than the default 0
+    explanation: Correct. Weight is compared first and the higher value wins.
+  - id: D
+    text: Via 198.51.100.6, because local preference is higher
+    explanation: Incorrect. Both have local preference 100.
+  answer:
+  - C
+  explanation: Weight overrides everything else on the local router. It is not advertised to any peer.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0016
+  difficulty: hard
+  type: single
+  question: "Two eBGP paths for the same prefix come from two different neighboring ASs, with equal weight, local preference, AS path length and origin. One has MED 50, the other MED 10. What happens at the MED step by default?"
+  choices:
+  - id: A
+    text: MED is skipped because the paths come from different neighbor ASs
+    explanation: Correct. Without bgp always-compare-med, the decision moves to the next steps.
+  - id: B
+    text: The path with MED 10 is preferred because lower MED wins
+    explanation: Incorrect. By default MED is compared only between paths from the same neighbor AS.
+  - id: C
+    text: The path with MED 50 is preferred because higher MED wins
+    explanation: Incorrect. Lower MED is better when MED is compared.
+  - id: D
+    text: Both paths are installed because MED differs
+    explanation: Incorrect. MED never causes multipath installation.
+  answer:
+  - A
+  explanation: 'bgp always-compare-med enables comparison across neighbor ASs. Next steps: eBGP over iBGP, IGP metric, oldest eBGP path, router ID.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0017
+  difficulty: hard
+  type: single
+  question: "R1 and R2 peer over their loopback addresses in different ASs, one hop apart. Which two neighbor options are required for the session to come up?"
+  choices:
+  - id: A
+    text: next-hop-self and send-community
+    explanation: Incorrect. Neither affects session establishment.
+  - id: B
+    text: route-reflector-client and update-source Loopback0
+    explanation: Incorrect. Route reflection is an iBGP feature.
+  - id: C
+    text: timers 10 30 and password CHANGE_ME_LAB_ONLY
+    explanation: Incorrect. Timers and authentication are optional and do not solve the TTL and source issue.
+  - id: D
+    text: ebgp-multihop 2 (or disable-connected-check) and update-source Loopback0
+    explanation: Correct. eBGP TTL is 1 by default and the source must match the configured peer address.
+  answer:
+  - D
+  explanation: A route to the peer loopback (static or IGP) is also needed. Directly connected peering on interface addresses avoids these options.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0018
+  difficulty: hard
+  type: multiple
+  question: "Which two statements about the BGP weight attribute are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: It is a well-known mandatory attribute defined in the BGP RFC
+    explanation: Incorrect. Weight is Cisco-specific.
+  - id: B
+    text: Routes originated by the local router receive weight 32768 by default
+    explanation: Correct. Learned routes default to 0.
+  - id: C
+    text: Lower weight is preferred
+    explanation: Incorrect. Higher weight is preferred.
+  - id: D
+    text: It is local to the router and is never sent to peers
+    explanation: Correct. Weight influences only the router where it is set.
+  - id: E
+    text: It is compared after AS path length
+    explanation: Incorrect. It is the first step.
+  answer:
+  - B
+  - D
+  explanation: Weight is set with neighbor <ip> weight <value> or with a route map applied inbound.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0019
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output on R1. Why is 172.16.0.0/16 not marked as best?
+    ```
+    R1# show ip bgp
+         Network          Next Hop            Metric LocPrf Weight Path
+     r>  10.0.12.0/30     192.0.2.2                0             0 65002 i
+     *   172.16.0.0       203.0.113.9              0             0 65002 65005 i
+    ```
+  choices:
+  - id: A
+    text: The next hop 203.0.113.9 is not reachable from R1
+    explanation: Correct. A path with an unreachable next hop is never valid as best.
+  - id: B
+    text: Weight 0 makes the route ineligible for selection
+    explanation: Incorrect. 0 is the normal weight for learned routes.
+  - id: C
+    text: Its AS path includes R1's own AS number
+    explanation: Incorrect. Such a route would be rejected, not shown.
+  - id: D
+    text: The route is a RIB failure because of a better OSPF route
+    explanation: Incorrect. RIB failure is marked with r, as on the first line.
+  answer:
+  - A
+  explanation: Check the next hop with show ip route 203.0.113.9. The r on the first line means a route with better AD (here the connected network) is in the RIB.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0020
+  difficulty: medium
+  type: single
+  question: "Which BGP message type is sent when an error occurs and the session is closed?"
+  choices:
+  - id: A
+    text: KEEPALIVE
+    explanation: Incorrect. KEEPALIVE confirms the peer is alive.
+  - id: B
+    text: ROUTE-REFRESH
+    explanation: Incorrect. ROUTE-REFRESH asks the peer to resend its updates.
+  - id: C
+    text: OPEN
+    explanation: Incorrect. OPEN starts the session with parameters such as AS and hold time.
+  - id: D
+    text: NOTIFICATION
+    explanation: Correct. NOTIFICATION reports the error code, then the TCP session is closed.
+  answer:
+  - D
+  explanation: Log messages such as %BGP-3-NOTIFICATION sent to neighbor ... 2/2 (peer in wrong AS) identify the cause.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0021
+  difficulty: medium
+  type: single
+  question: "Which command displays all paths received from neighbor 192.0.2.2 after inbound policy, assuming soft-reconfiguration is not configured?"
+  choices:
+  - id: A
+    text: show ip bgp neighbors 192.0.2.2 advertised-routes
+    explanation: Incorrect. This shows what R1 sends to the neighbor.
+  - id: B
+    text: show ip bgp neighbors 192.0.2.2 received-routes
+    explanation: Incorrect. This needs soft-reconfiguration inbound to show pre-policy routes.
+  - id: C
+    text: show ip bgp neighbors 192.0.2.2 routes
+    explanation: Correct. It lists the routes accepted from that neighbor.
+  - id: D
+    text: show ip route bgp 192.0.2.2
+    explanation: Incorrect. This is not a valid way to filter by neighbor.
+  answer:
+  - C
+  explanation: routes shows post-policy routes; received-routes shows pre-policy routes when soft-reconfiguration inbound is set; advertised-routes shows outbound.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: encor-350-401-v1.2-3.2.c-q0022
+  difficulty: hard
+  type: config-task
+  question: "R1 (AS 65001, Gi0/0 192.0.2.1/30) must form an eBGP session with directly connected R2 (AS 65002, 192.0.2.2) and advertise the LAN 10.10.10.0/24, which exists in R1's routing table. Configure and verify."
+  model_answer: |-
+    R1(config)# router bgp 65001
+    R1(config-router)# bgp router-id 1.1.1.1
+    R1(config-router)# neighbor 192.0.2.2 remote-as 65002
+    R1(config-router)# address-family ipv4 unicast
+    R1(config-router-af)# neighbor 192.0.2.2 activate
+    R1(config-router-af)# network 10.10.10.0 mask 255.255.255.0
+    R1(config-router-af)# end
+    R1# show ip bgp summary
+    (Expect a prefix count, not Idle/Active, in State/PfxRcd for 192.0.2.2)
+    R1# show ip bgp
+    (Expect *> 10.10.10.0/24 with next hop 0.0.0.0, weight 32768, origin i)
+    R1# show ip bgp neighbors 192.0.2.2 advertised-routes
+  explanation: Local AS on router bgp, peer AS on remote-as, network statements that exactly match the RIB, then show ip bgp summary and show ip bgp neighbors ... advertised-routes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original

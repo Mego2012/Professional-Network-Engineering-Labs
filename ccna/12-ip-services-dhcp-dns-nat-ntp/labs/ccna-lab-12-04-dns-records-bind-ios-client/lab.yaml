@@ -1,0 +1,45 @@
+id: ccna-lab-12-04-dns-records-bind-ios-client
+title: "DNS records A, AAAA, CNAME, MX, NS and PTR: build, query and diagnose with BIND and an IOS client"
+track: ccna
+module: 12-ip-services-dhcp-dns-nat-ntp
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 100
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.3 Explain the role of DHCP and DNS within the network"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.4 Diagnose issues with DNS records (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1 - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 containers or VMs (free) for NS1 (bind9, bind9-dnsutils), SRV1 (python3, netcat-openbsd) and PC1 (bind9-dnsutils, curl)"
+  - "An unmanaged switch node for the server LAN (GNS3 Ethernet switch / CML unmanaged switch, free)"
+  - "Packet Tracer alternative is partial: Server-PT DNS supports A, CNAME, NS, SOA and MX but not AAAA or PTR zones"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Learners build an authoritative and recursive BIND server for corp.example.com with A, AAAA, CNAME (including a chain),
+  MX, NS and IPv4/IPv6 PTR records, query every record type with dig and from an IOS router, and then diagnose four
+  record faults by reading response codes (NXDOMAIN, NODATA, SERVFAIL) and the answer, authority and additional sections.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Gateway between client and server LANs; IOS DNS client"
+  - {name: SRVSW, type: switch, image: "unmanaged switch", role: "Server LAN 10.0.100.0/24"}
+  - name: NS1
+    type: server
+    image: "Ubuntu 22.04 with bind9"
+    config: dns/db.corp.example.com
+    role: "Authoritative + recursive DNS 10.0.100.53 / 2001:db8:0:100::53"
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 container", role: "Web 10.0.100.80 and mail 10.0.100.25 (+ IPv6)"}
+  - {name: PC1, type: workstation, image: "Ubuntu 22.04 container with dig and curl", role: "Client 10.0.10.11 / 2001:db8:0:10::11"}
+links:
+  - {a: "PC1:eth0", b: "R1:GigabitEthernet0/0", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SRVSW:port0", subnet: "10.0.100.0/24"}
+  - {a: "NS1:eth0", b: "SRVSW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV1:eth0", b: "SRVSW:port2", subnet: "10.0.100.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:4.3"
+  - "ccna-200-301-v2.0:4.4"

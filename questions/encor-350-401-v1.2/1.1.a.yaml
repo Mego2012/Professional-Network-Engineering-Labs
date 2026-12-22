@@ -1,0 +1,348 @@
+certification: encor-350-401-v1.2
+topic: "1.1.a"
+questions:
+  - id: encor-350-401-v1.2-1.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "In a three-tier campus design, which layer aggregates the access switches and is traditionally the Layer 2/Layer 3 boundary?"
+    choices:
+      - {id: A, text: "Distribution layer", explanation: "Correct. It aggregates access blocks, hosts the SVIs/FHRP and summarizes toward the core."}
+      - {id: B, text: "Core layer", explanation: "Incorrect. The core interconnects distribution blocks and should not terminate access VLANs."}
+      - {id: C, text: "Services edge layer", explanation: "Incorrect. This is not one of the three hierarchical campus layers."}
+      - {id: D, text: "Access layer", explanation: "Incorrect. The access layer connects endpoints; in a traditional design it is Layer 2 only."}
+    answer: [A]
+    explanation: "Access = endpoints and edge policy, distribution = aggregation, L2/L3 boundary and policy, core = fast transport between blocks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "What is a collapsed core design?"
+    choices:
+      - {id: A, text: "A fabric design in which the core layer is moved into a public cloud provider's network", explanation: "Incorrect. A collapsed core is an on-premises campus design."}
+      - {id: B, text: "A two-tier design in which the core and distribution functions run on the same switches", explanation: "Correct. Correct description: the distribution pair also acts as the core."}
+      - {id: C, text: "A three-tier design in which the access switches run the core routing protocols", explanation: "Incorrect. Access switches do not take over core functions in a collapsed core."}
+      - {id: D, text: "A design in which the core layer is replaced by a single stacked access switch", explanation: "Incorrect. The core is merged with distribution, not moved into an access stack."}
+    answer: [B]
+    explanation: "A collapsed (two-tier) core suits smaller campuses where a separate core would add cost without benefit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which function belongs primarily to the core layer of a hierarchical campus network?"
+    choices:
+      - {id: A, text: "Connecting IP phones and providing PoE", explanation: "Incorrect. That is an access-layer function."}
+      - {id: B, text: "Terminating user VLANs, running the FHRP and applying policies to endpoints", explanation: "Incorrect. In a traditional design this happens at the distribution layer."}
+      - {id: C, text: "Fast, highly available transport between distribution blocks", explanation: "Correct. The core should switch packets quickly with as few features as possible."}
+      - {id: D, text: "Applying port security and 802.1X to endpoints", explanation: "Incorrect. Endpoint security is applied at the access layer."}
+    answer: [C]
+    explanation: "Keep the core simple and fast: no endpoint connections and minimal policy, so that it stays stable and converges quickly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0004
+    difficulty: easy
+    type: single
+    question: "Where is the QoS trust boundary normally placed in an enterprise campus design?"
+    choices:
+      - {id: A, text: "At the core layer, after traffic has been aggregated", explanation: "Incorrect. By then untrusted markings have already crossed the campus."}
+      - {id: B, text: "At the data center spine switches", explanation: "Incorrect. Spines are transit devices and are not the campus edge."}
+      - {id: C, text: "At the Internet edge firewall only", explanation: "Incorrect. That leaves the entire campus without classification."}
+      - {id: D, text: "At the access layer, close to the endpoints", explanation: "Correct. Marking or trusting at the edge means the rest of the network can trust DSCP."}
+    answer: [D]
+    explanation: "Classification and marking belong at the edge; upstream devices then queue on the DSCP they receive."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0005
+    difficulty: medium
+    type: single
+    question: "A campus has 8 distribution switches and no core layer. If each distribution switch must connect directly to every other one, how many inter-switch links are needed?"
+    choices:
+      - {id: A, text: "56", explanation: "Incorrect. That counts every link twice (n x (n-1))."}
+      - {id: B, text: "8", explanation: "Incorrect. That forms a ring, not a full mesh."}
+      - {id: C, text: "28", explanation: "Correct. n(n-1)/2 = 8 x 7 / 2 = 28 links."}
+      - {id: D, text: "16", explanation: "Incorrect. That would be only two links per switch."}
+    answer: [C]
+    explanation: "Full-mesh link count grows as n(n-1)/2; a dedicated core reduces it to about two uplinks per distribution switch, which is why larger campuses add a core."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which two statements describe a routed access design compared with a traditional Layer 2 access design? (Choose two.)"
+    choices:
+      - {id: A, text: "A VLAN can easily span several access switches", explanation: "Incorrect. Routed access confines each VLAN to one access switch (or stack)."}
+      - {id: B, text: "No FHRP is required because the access switch is the default gateway", explanation: "Correct. The SVI for each access VLAN lives on the access switch itself."}
+      - {id: C, text: "The distribution layer must run HSRP for every user VLAN", explanation: "Incorrect. Gateways are local to the access switch, so HSRP is not needed."}
+      - {id: D, text: "Spanning tree blocks one uplink to prevent loops", explanation: "Incorrect. There is no Layer 2 loop on routed uplinks to block."}
+      - {id: E, text: "Uplinks are Layer 3 and both can forward through ECMP without STP blocking", explanation: "Correct. Routing protocols load-share across both uplinks."}
+    answer: [B, E]
+    explanation: "Routed access moves the L2/L3 boundary down to the access layer: faster convergence, ECMP, no STP on uplinks, but VLANs no longer span switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0007
+    difficulty: medium
+    type: single
+    question: "In a Layer 2 access design that uses both HSRP and Rapid PVST+, which practice avoids suboptimal forwarding?"
+    choices:
+      - {id: A, text: "Make one distribution switch the STP root and the other distribution switch the HSRP active router", explanation: "Incorrect. Traffic would cross the inter-distribution link before reaching the gateway."}
+      - {id: B, text: "Make the same distribution switch the STP root and the HSRP active router for each VLAN", explanation: "Correct. Traffic then follows forwarding links straight to the active gateway."}
+      - {id: C, text: "Disable STP on the access uplinks so both links forward", explanation: "Incorrect. This creates a Layer 2 loop in a looped topology."}
+      - {id: D, text: "Set equal HSRP priorities so both switches forward traffic", explanation: "Incorrect. HSRP elects one active router; equal priority does not load-share."}
+    answer: [B]
+    explanation: "Align the STP root bridge (and secondary root) with the HSRP active (and standby) router per VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0008
+    difficulty: easy
+    type: single
+    question: "Which topology is the common physical design for a modern data center or campus fabric with heavy east-west traffic?"
+    choices:
+      - {id: A, text: "Spine-leaf (Clos)", explanation: "Correct. Every leaf connects to every spine, giving equal-cost paths between leaves."}
+      - {id: B, text: "Daisy chain", explanation: "Incorrect. Daisy chaining adds hops and single points of failure."}
+      - {id: C, text: "Ring", explanation: "Incorrect. A ring gives unequal path lengths and limited bandwidth."}
+      - {id: D, text: "Hub-and-spoke", explanation: "Incorrect. This concentrates east-west traffic on the hub."}
+    answer: [A]
+    explanation: "Spine-leaf gives predictable latency: any leaf reaches any other leaf through exactly one spine."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0009
+    difficulty: medium
+    type: single
+    question: "In a spine-leaf fabric, how many switch hops does traffic cross between servers on two different leaf switches?"
+    choices:
+      - {id: A, text: "Four switches: leaf, spine, spine, leaf", explanation: "Incorrect. Spines do not connect to other spines."}
+      - {id: B, text: "Two switches: ingress leaf and egress leaf", explanation: "Incorrect. Leaf switches do not connect directly to each other in a spine-leaf design."}
+      - {id: C, text: "It depends on how many spine switches the fabric contains in total", explanation: "Incorrect. Adding spines adds parallel paths, not hops."}
+      - {id: D, text: "Three switches: ingress leaf, one spine, egress leaf", explanation: "Correct. Leaves are not cabled together, so traffic always goes leaf-spine-leaf."}
+    answer: [D]
+    explanation: "Consistent hop count and ECMP across all spines are the key properties of a Clos fabric."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0010
+    difficulty: hard
+    type: single
+    question: "A spine-leaf fabric has 4 spines and 20 leaves. Leaf-to-leaf traffic is congested, but there are enough server ports. What is the correct way to add capacity?"
+    choices:
+      - {id: A, text: "Connect the existing leaves directly to each other", explanation: "Incorrect. This breaks the uniform Clos design and its ECMP behavior."}
+      - {id: B, text: "Add more leaves and connect them to the existing spines", explanation: "Incorrect. New leaves add access ports, not bandwidth between existing leaves."}
+      - {id: C, text: "Add another spine and connect every leaf to it", explanation: "Correct. Each new spine adds one more equal-cost path between every pair of leaves."}
+      - {id: D, text: "Connect the spines together in a full mesh", explanation: "Incorrect. Spines do not forward spine-to-spine in this design."}
+    answer: [C]
+    explanation: "Scale out bandwidth by adding spines; scale out ports by adding leaves."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0011
+    difficulty: medium
+    type: single
+    question: "What does the term fabric mean in an SD-Access or data center design?"
+    choices:
+      - {id: A, text: "A single chassis switch with many line cards", explanation: "Incorrect. A chassis is one device, not a fabric architecture."}
+      - {id: B, text: "An overlay of tunnels built on top of a routed underlay network", explanation: "Correct. The underlay gives IP reachability; the overlay carries virtual networks."}
+      - {id: C, text: "A Layer 2 network in which spanning tree blocks all of the redundant links", explanation: "Incorrect. Fabrics avoid relying on STP in the underlay."}
+      - {id: D, text: "A pair of switches clustered with a virtual switch link", explanation: "Incorrect. That describes StackWise Virtual, not a fabric."}
+    answer: [B]
+    explanation: "Fabric = underlay (routed IP, often IS-IS) + overlay (for example LISP control plane and VXLAN data plane in SD-Access)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0012
+    difficulty: medium
+    type: single
+    question: "Which cloud service model gives the customer control of the operating system and applications while the provider runs the physical hardware and virtualization layer?"
+    choices:
+      - {id: A, text: "Infrastructure as a Service (IaaS)", explanation: "Correct. IaaS provides compute, storage and network; the customer manages the OS upward."}
+      - {id: B, text: "Platform as a Service (PaaS)", explanation: "Incorrect. In PaaS the provider also manages the OS and runtime."}
+      - {id: C, text: "Function as a Service on premises", explanation: "Incorrect. This is not one of the NIST service models."}
+      - {id: D, text: "Software as a Service (SaaS)", explanation: "Incorrect. In SaaS the customer only uses the application."}
+    answer: [A]
+    explanation: "NIST SP 800-145 service models: SaaS (use the app), PaaS (deploy code on a managed platform), IaaS (manage OS and apps on provider infrastructure)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/145/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0013
+    difficulty: easy
+    type: single
+    question: "An organization runs workloads in its own private cloud and in a public cloud, with orchestration that allows workloads and data to move between them. Which deployment model is this?"
+    choices:
+      - {id: A, text: "Private cloud only", explanation: "Incorrect. The public cloud part rules this out."}
+      - {id: B, text: "Public cloud only", explanation: "Incorrect. The private cloud part rules this out."}
+      - {id: C, text: "Community cloud", explanation: "Incorrect. A community cloud is shared by organizations with common concerns."}
+      - {id: D, text: "Hybrid cloud", explanation: "Correct. Hybrid cloud combines two or more distinct cloud infrastructures bound by technology that enables portability."}
+    answer: [D]
+    explanation: "NIST deployment models: private, community, public and hybrid. Using several public providers is usually called multicloud."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/145/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two items are essential characteristics of cloud computing as defined by NIST SP 800-145? (Choose two.)"
+    choices:
+      - {id: A, text: "Fixed yearly capacity contracts", explanation: "Incorrect. Cloud capacity is elastic, not fixed."}
+      - {id: B, text: "Dedicated physical servers per customer", explanation: "Incorrect. Resource pooling is the defining trait, not dedicated hardware."}
+      - {id: C, text: "Measured service", explanation: "Correct. Resource usage is metered and reported, enabling pay-per-use."}
+      - {id: D, text: "Mandatory on-premises installation", explanation: "Incorrect. Cloud services are reached over the network."}
+      - {id: E, text: "Rapid elasticity", explanation: "Correct. Capacity can scale out and in quickly, often automatically."}
+    answer: [C, E]
+    explanation: "The five NIST characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/145/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0015
+    difficulty: medium
+    type: single
+    question: "An access switch has 48 x 1-Gbps user ports and 2 x 10-Gbps uplinks. What is its access-to-distribution oversubscription ratio?"
+    choices:
+      - {id: A, text: "1.2:1", explanation: "Incorrect. That doubles the uplink capacity."}
+      - {id: B, text: "24:1", explanation: "Incorrect. That divides 48 ports by 2 uplinks, ignoring the speeds."}
+      - {id: C, text: "4.8:1", explanation: "Incorrect. That uses only one 10-Gbps uplink."}
+      - {id: D, text: "2.4:1", explanation: "Correct. 48 Gbps of access capacity divided by 20 Gbps of uplink capacity = 2.4."}
+    answer: [D]
+    explanation: "Oversubscription = total edge bandwidth / total uplink bandwidth. Common campus guidance is about 20:1 access-to-distribution and 4:1 distribution-to-core."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0016
+    difficulty: hard
+    type: single
+    question: "Which oversubscription ratio is commonly cited in Cisco campus design guidance as acceptable between the distribution and core layers?"
+    choices:
+      - {id: A, text: "About 4:1", explanation: "Correct. Distribution-to-core links carry aggregated traffic, so the target ratio is much lower than at the access layer."}
+      - {id: B, text: "Exactly 1:1 is required", explanation: "Incorrect. Non-blocking is not required in campus designs."}
+      - {id: C, text: "About 20:1", explanation: "Incorrect. That is the typical access-to-distribution guideline."}
+      - {id: D, text: "About 50:1", explanation: "Incorrect. That would congest core uplinks in a normal campus."}
+    answer: [A]
+    explanation: "Guidelines: roughly 20:1 access-to-distribution and 4:1 distribution-to-core; data center designs usually aim lower."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two benefits does a hierarchical (modular) campus design provide? (Choose two.)"
+    choices:
+      - {id: A, text: "It allows every device to be configured identically regardless of layer", explanation: "Incorrect. Each layer has a distinct role and configuration."}
+      - {id: B, text: "New buildings can be added as additional distribution blocks", explanation: "Correct. Modularity makes growth predictable."}
+      - {id: C, text: "Failures and changes are contained inside one module or block", explanation: "Correct. Fault isolation limits the failure domain."}
+      - {id: D, text: "It removes the need for redundant links", explanation: "Incorrect. Hierarchical designs still use redundancy for availability."}
+      - {id: E, text: "It forces all VLANs to span the entire campus", explanation: "Incorrect. Good designs keep VLANs local to a block."}
+    answer: [B, C]
+    explanation: "Hierarchy gives modularity, scalability, fault isolation and simpler troubleshooting."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the requirements. Which design fits best?
+      ```
+      Site:         one building, 3 floors
+      Access:       6 access switches
+      Growth:       no new buildings planned
+      Budget:       limited
+      Uplinks:      every access switch dual-homed
+      ```
+    choices:
+      - {id: A, text: "Single access switch with all floors daisy-chained", explanation: "Incorrect. Daisy chaining removes redundancy and adds hops."}
+      - {id: B, text: "Spine-leaf fabric with four spines", explanation: "Incorrect. This is sized for large east-west data center traffic, not a small campus."}
+      - {id: C, text: "Two-tier collapsed core with a redundant distribution/core pair", explanation: "Correct. A small single-building campus gains nothing from a separate core."}
+      - {id: D, text: "Three-tier design with a separate core switch pair above the distribution pair", explanation: "Incorrect. A dedicated core adds cost when there is only one distribution block."}
+    answer: [C]
+    explanation: "Add a core when there are several distribution blocks (for example multiple buildings); otherwise collapse it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the requirements. Which campus design best satisfies them?
+      ```
+      Buildings:      5, each with its own pair of distribution switches
+      Data center:    connected to the campus
+      Requirement:    add new buildings without re-cabling existing blocks
+      Requirement:    fast, predictable convergence between buildings
+      ```
+    choices:
+      - {id: A, text: "Daisy-chained distribution pairs from building to building", explanation: "Incorrect. This adds hops and creates single points of failure."}
+      - {id: B, text: "Three-tier design with a dedicated redundant core interconnecting the distribution blocks", explanation: "Correct. Each new block needs only uplinks to the core."}
+      - {id: C, text: "One large Layer 2 domain spanning all buildings", explanation: "Incorrect. A campus-wide VLAN creates a huge failure domain and slow STP convergence."}
+      - {id: D, text: "Two-tier design with all distribution pairs fully meshed", explanation: "Incorrect. Full mesh grows as n(n-1)/2 and forces re-cabling for every new block."}
+    answer: [B]
+    explanation: "The core is a scalability device: it turns an n-squared mesh into a star of predictable uplinks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0020
+    difficulty: hard
+    type: single
+    question: "Why do campus designs avoid extending one VLAN across many access switches in a looped Layer 2 topology?"
+    choices:
+      - {id: A, text: "HSRP cannot run on a VLAN that spans more than two switches", explanation: "Incorrect. HSRP does not care how many switches carry the VLAN."}
+      - {id: B, text: "A spanned VLAN must use a different DSCP trust model", explanation: "Incorrect. QoS trust is unrelated to VLAN span."}
+      - {id: C, text: "Trunks cannot carry a VLAN to more than two switches", explanation: "Incorrect. 802.1Q trunks have no such limit."}
+      - {id: D, text: "It enlarges the spanning-tree and broadcast failure domain and relies on STP to block links", explanation: "Correct. A loop or broadcast storm can then affect the whole VLAN everywhere."}
+    answer: [D]
+    explanation: "Keep VLANs local to an access switch (loop-free or routed access) to shrink failure domains and avoid depending on STP blocking."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0021
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the requirements. Which cloud connectivity option fits best?
+      ```
+      Workload:     IaaS virtual machines in a public cloud
+      Need:         predictable latency and bandwidth
+      Need:         traffic must not traverse the public Internet
+      ```
+    choices:
+      - {id: A, text: "A GRE tunnel over the Internet without encryption", explanation: "Incorrect. This crosses the Internet and is not encrypted."}
+      - {id: B, text: "A site-to-site IPsec VPN from the campus edge to the provider gateway over the Internet", explanation: "Incorrect. The VPN is encrypted but still crosses the Internet with best-effort performance."}
+      - {id: C, text: "A dedicated private interconnect to the provider, such as Azure ExpressRoute", explanation: "Correct. A private circuit avoids the Internet and gives predictable performance."}
+      - {id: D, text: "Users reaching the workload over HTTPS from home", explanation: "Incorrect. This is still Internet-based access."}
+    answer: [C]
+    explanation: "Private interconnects (ExpressRoute, AWS Direct Connect and similar) give a predictable path; Internet VPN is cheaper but best effort."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0022
+    difficulty: medium
+    type: single
+    question: "A company uses SaaS email from one provider, IaaS virtual machines from a second provider and object storage from a third. Which term describes this approach?"
+    choices:
+      - {id: A, text: "Multicloud", explanation: "Correct. Multicloud means using services from more than one public cloud provider."}
+      - {id: B, text: "Collapsed core", explanation: "Incorrect. That is a campus LAN design term."}
+      - {id: C, text: "Private cloud", explanation: "Incorrect. Private cloud is dedicated to one organization."}
+      - {id: D, text: "Community cloud", explanation: "Incorrect. A community cloud is shared infrastructure for a group with common concerns."}
+    answer: [A]
+    explanation: "Hybrid = private plus public with portability; multicloud = several public providers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/145/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.1.a-q0023
+    difficulty: easy
+    type: single
+    question: "Which statement describes the access layer of a campus network?"
+    choices:
+      - {id: A, text: "It summarizes routes from many distribution blocks", explanation: "Incorrect. Summarization is done at the distribution layer."}
+      - {id: B, text: "It connects endpoints and enforces edge features such as PoE, port security and 802.1X", explanation: "Correct. This is where users, phones and access points attach."}
+      - {id: C, text: "It runs only BGP toward the Internet service provider", explanation: "Incorrect. That is an Internet edge function."}
+      - {id: D, text: "It interconnects all buildings at the highest possible speed", explanation: "Incorrect. That is the role of the core layer."}
+    answer: [B]
+    explanation: "Access layer features: port density, PoE, VLAN assignment, security (port security, 802.1X, DHCP snooping) and QoS trust."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original

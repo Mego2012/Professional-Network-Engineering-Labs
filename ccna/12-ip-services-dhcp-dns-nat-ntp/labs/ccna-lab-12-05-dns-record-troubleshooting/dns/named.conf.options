@@ -1,0 +1,13 @@
+// /etc/bind/named.conf.options for NS1 and NS2 in ccna-lab-12-05 (BIND 9.18)
+acl "lab" { 10.0.0.0/16; 2001:db8::/32; 127.0.0.1; ::1; };
+
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { any; };
+    recursion yes;                 // NS1 serves the head office, NS2 the branch resolvers
+    allow-recursion { lab; };
+    allow-query { lab; };
+    allow-transfer { none; };      // opened per zone below
+    dnssec-validation no;          // isolated lab: no path to the Internet root
+};

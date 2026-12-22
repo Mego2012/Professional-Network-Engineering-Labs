@@ -1,0 +1,402 @@
+certification: encor-350-401-v1.2
+topic: "5.2.b"
+questions:
+  - id: encor-350-401-v1.2-5.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main purpose of Control Plane Policing (CoPP)?"
+    choices:
+      - {id: A, text: "To encrypt routing protocol updates between neighbors", explanation: "Incorrect. Routing protocol authentication or IPsec protects updates; CoPP rate-limits traffic."}
+      - {id: B, text: "To prioritize voice traffic forwarded through the data plane", explanation: "Incorrect. Data plane QoS handles transit traffic; CoPP handles traffic sent to the CPU."}
+      - {id: C, text: "To protect the CPU by rate-limiting traffic sent to it", explanation: "Correct. CoPP filters and polices packets punted to the control plane so attacks or floods cannot starve routing and management."}
+      - {id: D, text: "To block transit traffic that matches a configured access list", explanation: "Incorrect. Interface ACLs filter transit traffic."}
+    answer: [C]
+    explanation: "Traffic destined to the device (routing protocols, SSH, SNMP, ICMP to the device) and exception traffic (TTL expiry, ARP) reaches the CPU; CoPP limits each class."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "Where is a CoPP service policy applied on a Cisco IOS XE router?"
+    choices:
+      - {id: A, text: "Under 'control-plane' with 'service-policy input COPP'", explanation: "Correct. The control-plane configuration mode holds the CoPP policy."}
+      - {id: B, text: "Under every physical interface with 'service-policy input COPP'", explanation: "Incorrect. That would police transit traffic on each interface."}
+      - {id: C, text: "Under 'line vty 0 15' with 'access-class COPP in'", explanation: "Incorrect. 'access-class' filters only VTY sessions."}
+      - {id: D, text: "Globally with 'ip copp policy COPP'", explanation: "Incorrect. This command does not exist."}
+    answer: [A]
+    explanation: "CoPP uses the Modular QoS CLI: class-map, policy-map with policers, and service-policy under control-plane."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which configuration framework does CoPP use to classify and rate-limit traffic?"
+    choices:
+      - {id: A, text: "Policy-based routing with route maps", explanation: "Incorrect. PBR changes forwarding decisions; it does not police the CPU."}
+      - {id: B, text: "The Modular QoS CLI (class maps, policy maps and service policies)", explanation: "Correct. CoPP reuses MQC with the control plane as the attachment point."}
+      - {id: C, text: "Embedded Event Manager applets triggered by CPU utilization", explanation: "Incorrect. EEM can react to events but is not CoPP."}
+      - {id: D, text: "Zone-based firewall zone pairs between inside and outside", explanation: "Incorrect. ZBF inspects traffic between zones; the self zone is related but is not CoPP."}
+    answer: [B]
+    explanation: "Classify with class maps (often referencing ACLs), apply 'police' actions in a policy map, attach with 'service-policy input' under 'control-plane'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which command verifies CoPP class counters and policer conform and exceed statistics on an IOS XE router?"
+    choices:
+      - {id: A, text: "show ip access-lists COPP", explanation: "Incorrect. ACL counters do not show policer actions."}
+      - {id: B, text: "show processes cpu history", explanation: "Incorrect. It shows CPU load over time, not per-class statistics."}
+      - {id: C, text: "show interfaces control-plane", explanation: "Incorrect. The control plane is not an interface in this command."}
+      - {id: D, text: "show policy-map control-plane", explanation: "Correct. It displays each class with packets matched and conformed or exceeded."}
+    answer: [D]
+    explanation: "Watch the exceed counters while tuning: frequent exceeds in a legitimate class mean the rate is too low."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0005
+    difficulty: easy
+    type: single
+    question: "In an ACL used only to classify traffic for a CoPP class map, what does a 'deny' entry mean?"
+    choices:
+      - {id: A, text: "The matching packets are dropped by CoPP immediately", explanation: "Incorrect. Drops come from the policy map action, not the ACL."}
+      - {id: B, text: "The packets do not match this class and go on to the next class", explanation: "Correct. In classification ACLs, permit means 'match' and deny means 'do not match'."}
+      - {id: C, text: "The matching packets are placed in class-default and dropped", explanation: "Incorrect. They are evaluated against the following classes first, and class-default only polices what is left."}
+      - {id: D, text: "The matching packets are logged and then forwarded without any policing", explanation: "Incorrect. ACL logging is not used to bypass CoPP."}
+    answer: [B]
+    explanation: "Write classification ACLs with permit entries and let the 'police' action decide whether traffic is transmitted or dropped."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0006
+    difficulty: easy
+    type: single
+    question: "Which traffic type is NOT normally affected by CoPP?"
+    choices:
+      - {id: A, text: "OSPF hellos sent to the router", explanation: "Incorrect. Routing protocol traffic is punted to the CPU and passes through CoPP."}
+      - {id: B, text: "SSH sessions to the router's loopback address", explanation: "Incorrect. Management traffic to the device is control plane traffic."}
+      - {id: C, text: "Transit HTTPS flows switched in hardware between two hosts", explanation: "Correct. Transit traffic forwarded in the data plane never reaches the CPU."}
+      - {id: D, text: "Packets whose TTL expires on the router", explanation: "Incorrect. TTL-expired packets are punted so the CPU can send ICMP Time Exceeded."}
+    answer: [C]
+    explanation: "CoPP sees only punted traffic; transit protection is done with interface ACLs, uRPF or firewalls."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0007
+    difficulty: easy
+    type: single
+    question: "What is the name of the CoPP policy that Catalyst 9000 switches apply to the control plane by default?"
+    choices:
+      - {id: A, text: "system-cpp-policy", explanation: "Correct. Catalyst 9000 switches ship with this default policy attached and enabled."}
+      - {id: B, text: "default-copp-policy", explanation: "Incorrect. This is not the Catalyst 9000 policy name."}
+      - {id: C, text: "control-plane-default", explanation: "Incorrect. This is not the Catalyst 9000 policy name."}
+      - {id: D, text: "cpu-protect-global", explanation: "Incorrect. This is not a Catalyst 9000 policy name."}
+    answer: [A]
+    explanation: "On Catalyst 9000 the default policy is tuned per traffic class; administrators adjust policer rates inside it rather than removing it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. What happens to SNMP packets sent to the router at 2 Mbps?
+      ```
+      ip access-list extended COPP-MGMT
+       permit tcp 10.99.0.0 0.0.0.255 any eq 22
+       permit udp 10.99.0.0 0.0.0.255 any eq snmp
+      class-map match-all CM-MGMT
+       match access-group name COPP-MGMT
+      policy-map COPP
+       class CM-MGMT
+        police 512000 conform-action transmit exceed-action drop
+      control-plane
+       service-policy input COPP
+      ```
+    choices:
+      - {id: A, text: "All of them are dropped because SNMP is not allowed by CoPP", explanation: "Incorrect. SNMP from 10.99.0.0/24 is permitted into the class and policed, not blocked."}
+      - {id: B, text: "Those from 10.99.0.0/24 are policed to about 512 kbps and the excess is dropped", explanation: "Correct. Traffic above the 512000 bps rate exceeds and is dropped."}
+      - {id: C, text: "All of them are transmitted because CoPP does not police UDP", explanation: "Incorrect. CoPP can police any protocol the class matches."}
+      - {id: D, text: "Those from 10.99.0.0/24 are policed to 512 packets per second", explanation: "Incorrect. Without the 'pps' keyword the rate is in bits per second."}
+    answer: [B]
+    explanation: "The SSH and SNMP class share one policer. SNMP from other sources falls into class-default, which is not policed in this policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "Why is 'exceed-action transmit' commonly used when a new CoPP policy is first deployed?"
+    choices:
+      - {id: A, text: "It disables CoPP so the CPU can be measured without any policy", explanation: "Incorrect. Classification and counters still run."}
+      - {id: B, text: "It doubles the conform rate during the learning period", explanation: "Incorrect. The rate does not change; exceeding packets are simply not dropped."}
+      - {id: C, text: "It is required before 'exceed-action drop' can be configured", explanation: "Incorrect. There is no such dependency."}
+      - {id: D, text: "It collects baseline counters without dropping traffic", explanation: "Correct. After observing real rates, the action is changed to drop with suitable rates."}
+    answer: [D]
+    explanation: "Deploy in monitor mode, analyse 'show policy-map control-plane' over a representative period, then enforce."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two traffic types usually belong to the most protected (critical) CoPP class? (Choose two.)"
+    choices:
+      - {id: A, text: "BGP sessions with configured peers", explanation: "Correct. Losing BGP keepalives drops sessions and routes."}
+      - {id: B, text: "OSPF hellos and LSAs from neighbors", explanation: "Correct. Routing protocol control traffic keeps the network converged."}
+      - {id: C, text: "ICMP echo requests from the Internet", explanation: "Incorrect. ICMP is usually in a low-priority class with a tight rate."}
+      - {id: D, text: "HTTP traffic to an unused web server feature", explanation: "Incorrect. Unused services should be disabled or dropped."}
+      - {id: E, text: "Fragments of unknown traffic", explanation: "Incorrect. Fragments are often placed in an undesirable class."}
+    answer: [A, B]
+    explanation: "A common model: critical (routing), important (management), normal (ICMP, ARP), undesirable (drop), and class-default with a conservative rate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0011
+    difficulty: medium
+    type: single
+    question: "In what order are the classes of a CoPP policy map evaluated?"
+    choices:
+      - {id: A, text: "In the order they appear in the policy map, with class-default last", explanation: "Correct. A packet is placed in the first class it matches."}
+      - {id: B, text: "From the lowest policer rate to the highest", explanation: "Incorrect. Policer rates do not affect evaluation order."}
+      - {id: C, text: "Alphabetically by class-map name, with class-default always evaluated first", explanation: "Incorrect. Names do not influence the order."}
+      - {id: D, text: "All classes are evaluated and the strictest policer wins", explanation: "Incorrect. Only the first matching class applies."}
+    answer: [A]
+    explanation: "Place narrow, critical classes first. Anything not matched lands in class-default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which conclusion is correct?
+      ```
+      R1# show policy-map control-plane
+       Control Plane
+        Service-policy input: COPP
+          Class-map: CM-ROUTING (match-all)
+            41822 packets, 3920512 bytes
+            police:
+                cir 256000 bps, bc 8000 bytes
+              conformed 41822 packets, 3920512 bytes; actions: transmit
+              exceeded 0 packets, 0 bytes; actions: transmit
+          Class-map: CM-ICMP (match-all)
+            93011 packets, 9301100 bytes
+            police:
+                cir 64000 bps, bc 2000 bytes
+              conformed 10544 packets, 1054400 bytes; actions: transmit
+              exceeded 82467 packets, 8246700 bytes; actions: drop
+      ```
+    choices:
+      - {id: A, text: "Routing traffic is being dropped by CoPP", explanation: "Incorrect. CM-ROUTING has no exceeded packets and transmits on exceed anyway."}
+      - {id: B, text: "CoPP is not applied because conform counters are non-zero", explanation: "Incorrect. Non-zero counters show the policy is active."}
+      - {id: C, text: "ICMP is arriving well above 64 kbps and most of it is dropped", explanation: "Correct. 82467 of 93011 ICMP packets exceeded the rate and were dropped."}
+      - {id: D, text: "The ICMP class should use exceed-action transmit to protect the CPU", explanation: "Incorrect. Transmitting the excess would remove the protection."}
+    answer: [C]
+    explanation: "A large exceed count in a low-priority class suggests a flood or scan; CoPP is doing its job while routing stays untouched."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "How is a policer rate expressed in packets per second instead of bits per second in a CoPP policy that supports it?"
+    choices:
+      - {id: A, text: "police 1000 conform-action transmit packets", explanation: "Incorrect. 'packets' is not a keyword of the conform action."}
+      - {id: B, text: "police rate 1000 pps", explanation: "Correct. The 'rate ... pps' form sets the rate in packets per second, as used in Catalyst 9000 CoPP."}
+      - {id: C, text: "police pps-mode 1000", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "rate-limit input 1000 packets", explanation: "Incorrect. CAR syntax is not used in MQC CoPP policies."}
+    answer: [B]
+    explanation: "Packets per second suit CPU protection because CPU cost depends more on packet count than on size."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0014
+    difficulty: medium
+    type: single
+    question: "After a CoPP rollout, OSPF adjacencies flap every few minutes during busy periods. Which change is most appropriate?"
+    choices:
+      - {id: A, text: "Give OSPF a critical class with an adequate policer rate", explanation: "Correct. OSPF packets are being policed; protect routing protocols with an adequate rate."}
+      - {id: B, text: "Remove the CoPP policy permanently because it is incompatible with OSPF", explanation: "Incorrect. CoPP is compatible; it only needs correct classification and rates."}
+      - {id: C, text: "Lower the OSPF hello interval so more hellos survive the policer", explanation: "Incorrect. More hellos increase load and do not fix the policing."}
+      - {id: D, text: "Apply the CoPP policy as output on the physical interfaces instead", explanation: "Incorrect. That would police transit traffic, not the control plane."}
+    answer: [A]
+    explanation: "Check 'show policy-map control-plane' for exceeds in the class that contains OSPF (IP protocol 89)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0015
+    difficulty: medium
+    type: single
+    question: "What happens to packets that do not match any user-defined class in a CoPP policy?"
+    choices:
+      - {id: A, text: "They are always dropped because CoPP denies unclassified traffic", explanation: "Incorrect. class-default applies whatever action is configured for it; by default it is not dropped."}
+      - {id: B, text: "They bypass the control plane and are forwarded in hardware", explanation: "Incorrect. Punted packets still reach the CPU."}
+      - {id: C, text: "They fall into class-default and receive its configured action", explanation: "Correct. Policing class-default conservatively protects the CPU from unexpected traffic."}
+      - {id: D, text: "They are re-evaluated against the interface ACLs", explanation: "Incorrect. CoPP does not hand packets back to interface ACLs."}
+    answer: [C]
+    explanation: "Never drop class-default outright unless every required protocol is explicitly classified; otherwise services break silently."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two traffic types are punted to the CPU and therefore subject to CoPP? (Choose two.)"
+    choices:
+      - {id: A, text: "ARP requests for the router's interface address", explanation: "Correct. ARP for the device is handled by the CPU."}
+      - {id: B, text: "IP packets with options that require processing by the router", explanation: "Correct. IP options often force process switching."}
+      - {id: C, text: "TCP segments between two hosts on different VLANs routed in hardware", explanation: "Incorrect. Hardware-routed transit traffic stays in the data plane."}
+      - {id: D, text: "Frames switched between two access ports in the same VLAN", explanation: "Incorrect. Layer 2 switched traffic never reaches the CPU."}
+      - {id: E, text: "Multicast data replicated in hardware for joined receivers", explanation: "Incorrect. Forwarded multicast data stays in hardware once state exists."}
+    answer: [A, B]
+    explanation: "Exception traffic (TTL expiry, IP options, ARP, unresolved adjacencies) and traffic to the device itself are punted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Management stations at 10.99.0.0/24 cannot open SSH sessions after CoPP is applied, while BGP stays up. What is the cause?
+      ```
+      ip access-list extended ACL-BGP
+       permit tcp host 192.0.2.1 any eq bgp
+       permit tcp host 192.0.2.1 eq bgp any
+      ip access-list extended ACL-UNDESIRABLE
+       permit tcp any any eq 22
+       permit udp any any eq 1434
+      ip access-list extended ACL-MGMT
+       permit tcp 10.99.0.0 0.0.0.255 any eq 22
+      class-map match-all CM-BGP
+       match access-group name ACL-BGP
+      class-map match-all CM-UNDESIRABLE
+       match access-group name ACL-UNDESIRABLE
+      class-map match-all CM-MGMT
+       match access-group name ACL-MGMT
+      policy-map COPP
+       class CM-BGP
+        police 256000 conform-action transmit exceed-action transmit
+       class CM-UNDESIRABLE
+        police 8000 conform-action drop exceed-action drop
+       class CM-MGMT
+        police 512000 conform-action transmit exceed-action drop
+      ```
+    choices:
+      - {id: A, text: "The CM-MGMT policer rate is too low for SSH", explanation: "Incorrect. SSH never reaches CM-MGMT because an earlier class matches it."}
+      - {id: B, text: "BGP and SSH cannot be policed in the same policy", explanation: "Incorrect. Many classes can coexist in one policy."}
+      - {id: C, text: "match-all requires two match statements in each class", explanation: "Incorrect. match-all with one statement simply requires that statement to match."}
+      - {id: D, text: "CM-UNDESIRABLE matches all SSH first and drops it", explanation: "Correct. Classes are evaluated in order, and its ACL permits TCP 22 from any source."}
+    answer: [D]
+    explanation: "Move CM-MGMT above CM-UNDESIRABLE, or narrow ACL-UNDESIRABLE so it does not catch trusted SSH."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0018
+    difficulty: hard
+    type: single
+    question: "Why does a CoPP policy usually match BGP in both directions of the port, as in 'permit tcp host 192.0.2.1 any eq bgp' and 'permit tcp host 192.0.2.1 eq bgp any'?"
+    choices:
+      - {id: A, text: "Because CoPP polices both incoming and outgoing BGP updates", explanation: "Incorrect. The input policy sees only packets arriving at the control plane."}
+      - {id: B, text: "Because either peer may have opened the TCP session", explanation: "Correct. If the peer initiated the session, its packets target port 179; if the router initiated, the peer's packets come from port 179."}
+      - {id: C, text: "Because BGP uses TCP 179 for updates and UDP 179 for keepalives", explanation: "Incorrect. All BGP messages use the same TCP session."}
+      - {id: D, text: "Because the second entry is needed for BGP over IPv6 sessions", explanation: "Incorrect. IPv6 BGP needs an IPv6 ACL; both entries here are IPv4."}
+    answer: [B]
+    explanation: "Either side may open the TCP session, so classify both destination port 179 and source port 179 from the peer."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4271"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0019
+    difficulty: hard
+    type: single
+    question: "A Catalyst 9300 shows high CPU from repeated ARP requests from one host. Which approach follows Catalyst 9000 CoPP practice?"
+    choices:
+      - {id: A, text: "Remove 'system-cpp-policy' and build a new policy from scratch", explanation: "Incorrect. The default policy protects many internal queues and is meant to be tuned, not removed."}
+      - {id: B, text: "Apply the CoPP policy as an input service policy on the access port", explanation: "Incorrect. Interface policies are QoS policies; CoPP is attached to the control plane."}
+      - {id: C, text: "Disable ARP on the SVI so the switch stops processing it", explanation: "Incorrect. Hosts could no longer resolve the gateway."}
+      - {id: D, text: "Adjust the policer of the relevant class in system-cpp-policy and find the source", explanation: "Correct. Tune the matching class and use DAI or port security to deal with the offending host."}
+    answer: [D]
+    explanation: "Combine CoPP rate tuning with access-layer controls (Dynamic ARP Inspection rate limits, port security) to fix the root cause."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements describe how CoPP differs from an infrastructure ACL at the network edge? (Choose two.)"
+    choices:
+      - {id: A, text: "CoPP can rate-limit permitted control traffic instead of only permitting or denying it", explanation: "Correct. Policers allow a protocol up to a rate rather than all or nothing."}
+      - {id: B, text: "CoPP protects against traffic from any interface, including internal ones", explanation: "Correct. All punted traffic passes the control plane policy, whatever interface it arrived on."}
+      - {id: C, text: "CoPP filters transit traffic before it reaches the routing table", explanation: "Incorrect. CoPP does not act on transit traffic."}
+      - {id: D, text: "CoPP removes the need for anti-spoofing filters at the edge", explanation: "Incorrect. Both are layers of a defense-in-depth design."}
+      - {id: E, text: "CoPP is configured per interface like an ACL", explanation: "Incorrect. It is configured once under control-plane."}
+    answer: [A, B]
+    explanation: "RFC 6192 recommends filtering and rate-limiting traffic to the router's control plane as a complement to edge filtering."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. What is wrong with this CoPP design?
+      ```
+      policy-map COPP
+       class CM-ROUTING
+        police 512000 conform-action transmit exceed-action transmit
+       class CM-MGMT
+        police 256000 conform-action transmit exceed-action drop
+       class class-default
+        police 8000 conform-action drop exceed-action drop
+      control-plane
+       service-policy input COPP
+      ```
+      Only BGP, OSPF, SSH and SNMP are classified in CM-ROUTING and CM-MGMT.
+    choices:
+      - {id: A, text: "Routing classes must always use exceed-action drop", explanation: "Incorrect. Transmitting the excess of routing traffic is a common choice."}
+      - {id: B, text: "class-default drops required protocols such as ARP and NTP", explanation: "Correct. Unclassified but required protocols are silently dropped."}
+      - {id: C, text: "class-default cannot have a policer in a CoPP policy", explanation: "Incorrect. Policing class-default is normal practice."}
+      - {id: D, text: "The policy must be applied as output to protect the CPU", explanation: "Incorrect. Input is the correct direction for traffic arriving at the CPU."}
+    answer: [B]
+    explanation: "Police class-default to a conservative rate with conform-action transmit, and classify every protocol the device must process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.2.b-q0022
+    difficulty: hard
+    type: config-task
+    question: "On router R1, build a CoPP policy named COPP: class CM-ROUTING matches OSPF from any source and is policed at 512 kbps with both actions transmit; class CM-MGMT matches SSH from 10.99.0.0/24 and is policed at 256 kbps, dropping the excess; class CM-ICMP matches all ICMP and is policed at 64 kbps, dropping the excess; class-default is policed at 128 kbps, dropping the excess. Attach it and include a verification command."
+    model_answer: |
+      configure terminal
+      ip access-list extended ACL-ROUTING
+       permit ospf any any
+      ip access-list extended ACL-MGMT
+       permit tcp 10.99.0.0 0.0.0.255 any eq 22
+      ip access-list extended ACL-ICMP
+       permit icmp any any
+      class-map match-all CM-ROUTING
+       match access-group name ACL-ROUTING
+      class-map match-all CM-MGMT
+       match access-group name ACL-MGMT
+      class-map match-all CM-ICMP
+       match access-group name ACL-ICMP
+      policy-map COPP
+       class CM-ROUTING
+        police 512000 conform-action transmit exceed-action transmit
+       class CM-MGMT
+        police 256000 conform-action transmit exceed-action drop
+       class CM-ICMP
+        police 64000 conform-action transmit exceed-action drop
+       class class-default
+        police 128000 conform-action transmit exceed-action drop
+      control-plane
+       service-policy input COPP
+      end
+      show policy-map control-plane
+    explanation: "Classes are ordered from most to least important. class-default transmits within its rate so unclassified but required protocols keep working."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6192"]
+    source: original

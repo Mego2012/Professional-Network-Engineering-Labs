@@ -1,0 +1,328 @@
+certification: encor-350-401-v1.2
+topic: "1.2.b"
+questions:
+  - id: encor-350-401-v1.2-1.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which benefit of Catalyst SD-WAN lets a branch use MPLS, broadband Internet and LTE/5G links at the same time?"
+    choices:
+      - {id: A, text: "Spanning tree load balancing", explanation: "Incorrect. STP is a LAN loop-prevention protocol."}
+      - {id: B, text: "Dedicated MPLS traffic engineering tunnels from one provider", explanation: "Incorrect. That depends on a single MPLS provider."}
+      - {id: C, text: "HSRP multiple groups on the WAN router", explanation: "Incorrect. FHRP groups do not combine WAN transports."}
+      - {id: D, text: "Transport independence with all links active", explanation: "Correct. The overlay builds tunnels over any IP transport and can use them all."}
+    answer: [D]
+    explanation: "Any transport that provides IP connectivity can carry encrypted SD-WAN tunnels, so cheaper broadband can augment or replace MPLS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which Catalyst SD-WAN feature moves an application to a better path when the current path's loss, latency or jitter exceeds its SLA?"
+    choices:
+      - {id: A, text: "Application-aware routing (AAR)", explanation: "Correct. AAR compares BFD-measured path quality with SLA classes."}
+      - {id: B, text: "OMP graceful restart", explanation: "Incorrect. Graceful restart preserves forwarding when Controllers are lost."}
+      - {id: C, text: "Zero-touch provisioning", explanation: "Incorrect. ZTP onboards devices; it does not steer traffic."}
+      - {id: D, text: "TLOC color restriction on the transport", explanation: "Incorrect. Restrict limits which colors form tunnels."}
+    answer: [A]
+    explanation: "AAR reacts to brownouts (degradation), not only to complete link failures."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which benefit allows a new branch WAN Edge to be shipped to a site and brought online without a network engineer on site?"
+    choices:
+      - {id: A, text: "Direct Internet Access", explanation: "Incorrect. DIA is a traffic breakout design, not onboarding."}
+      - {id: B, text: "Bidirectional Forwarding Detection on every tunnel", explanation: "Incorrect. BFD monitors tunnels only."}
+      - {id: C, text: "Zero-touch provisioning (plug and play onboarding)", explanation: "Correct. The device discovers the Validator and downloads its configuration from the Manager."}
+      - {id: D, text: "Application-aware routing", explanation: "Incorrect. AAR steers traffic after the device is online."}
+    answer: [C]
+    explanation: "ZTP/PnP plus centralized configuration in the Manager reduces deployment time for many branches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0004
+    difficulty: medium
+    type: single
+    question: "A branch sends SaaS and general web traffic directly to the Internet from its local WAN Edge instead of backhauling it to the data center. What is this called?"
+    choices:
+      - {id: A, text: "Cloud OnRamp for Multicloud", explanation: "Incorrect. That extends the overlay into IaaS clouds."}
+      - {id: B, text: "Direct Internet Access (DIA)", explanation: "Correct. DIA uses NAT on a transport interface for local breakout."}
+      - {id: C, text: "Centralized data policy for hub-and-spoke", explanation: "Incorrect. Hub-and-spoke would backhaul traffic."}
+      - {id: D, text: "Service chaining through the data center firewall", explanation: "Incorrect. This sends traffic back to the data center."}
+    answer: [B]
+    explanation: "DIA reduces latency to cloud applications and saves data center bandwidth; local security (for example ZBFW, IPS, URL filtering or SSE) is then needed at the branch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0005
+    difficulty: medium
+    type: single
+    question: "Which Catalyst SD-WAN feature measures the quality of paths to SaaS applications such as Microsoft 365, through local DIA and through gateway sites, and chooses the best exit?"
+    choices:
+      - {id: A, text: "Cloud OnRamp for Multicloud", explanation: "Incorrect. That connects the overlay to IaaS environments."}
+      - {id: B, text: "OMP route summarization", explanation: "Incorrect. Summarization reduces routes; it does not measure SaaS quality."}
+      - {id: C, text: "Centralized control policy", explanation: "Incorrect. Control policy manipulates OMP and TLOC routes, not SaaS probing."}
+      - {id: D, text: "Cloud OnRamp for SaaS", explanation: "Correct. It probes SaaS endpoints and selects the best-performing path per application."}
+    answer: [D]
+    explanation: "Cloud OnRamp for SaaS = best path to SaaS; Cloud OnRamp for Multicloud = extending the fabric into public clouds."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which two items are limitations or trade-offs of a Catalyst SD-WAN deployment? (Choose two.)"
+    choices:
+      - {id: A, text: "All WAN links except one must remain in standby", explanation: "Incorrect. SD-WAN uses links actively."}
+      - {id: B, text: "Tunnel encapsulation overhead reduces the usable MTU", explanation: "Correct. IPsec headers add bytes, so large packets may need TCP MSS adjustment."}
+      - {id: C, text: "Internet transports have no end-to-end SLA from a single provider", explanation: "Correct. SD-WAN can steer around problems but cannot guarantee Internet quality."}
+      - {id: D, text: "Every branch must be configured manually through the CLI", explanation: "Incorrect. Configuration is centralized in the Manager."}
+      - {id: E, text: "Traffic cannot be encrypted over broadband links", explanation: "Incorrect. All tunnels are IPsec-encrypted by default."}
+    answer: [B, C]
+    explanation: "Other trade-offs: dependence on controller availability, licensing cost, operational learning curve, and tunnel and BFD scale in large full meshes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0007
+    difficulty: hard
+    type: single
+    question: "A full-mesh overlay has 50 sites. Each WAN Edge has two colors, and every color can build tunnels to every remote color (no restrict). How many data plane tunnels does each WAN Edge maintain?"
+    choices:
+      - {id: A, text: "196", explanation: "Correct. (50 - 1) remote sites x 2 local colors x 2 remote colors = 196."}
+      - {id: B, text: "98", explanation: "Incorrect. That assumes tunnels only between matching colors (as with restrict)."}
+      - {id: C, text: "4900", explanation: "Incorrect. That is the total number of tunnels in the whole fabric, not per Edge."}
+      - {id: D, text: "49", explanation: "Incorrect. That assumes a single tunnel per remote site."}
+    answer: [A]
+    explanation: "Full-mesh tunnel and BFD session counts grow quickly; low-end devices may need regional or hub-and-spoke topologies, or restrict, to scale."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which characteristic of Catalyst SD-WAN improves security compared with sending traffic in the clear over a broadband transport?"
+    choices:
+      - {id: A, text: "OMP encrypts traffic between branch LANs", explanation: "Incorrect. OMP is a control plane protocol."}
+      - {id: B, text: "The Validator inspects all branch traffic with an intrusion prevention engine", explanation: "Incorrect. The Validator carries no user traffic."}
+      - {id: C, text: "All data plane tunnels between WAN Edges are IPsec-encrypted", explanation: "Correct. Encryption is built into the data plane."}
+      - {id: D, text: "BFD hides user traffic inside its control packets", explanation: "Incorrect. BFD carries no user data."}
+    answer: [C]
+    explanation: "Encrypted tunnels plus certificate-based device authentication make Internet transports usable for enterprise traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the SLA class and measured path statistics. Where does application-aware routing send voice traffic?
+      ```
+      SLA class VOICE:   loss <= 1 %   latency <= 150 ms   jitter <= 30 ms
+
+      Path (color)      loss    latency   jitter
+      mpls              0.2 %   45 ms     4 ms
+      biz-internet      2.5 %   30 ms     9 ms
+      ```
+    choices:
+      - {id: A, text: "Over both paths with equal load sharing", explanation: "Incorrect. Only paths that meet the SLA are used when at least one does."}
+      - {id: B, text: "Over the mpls tunnel, because biz-internet exceeds the loss limit", explanation: "Correct. mpls meets all three thresholds; biz-internet has 2.5% loss."}
+      - {id: C, text: "Voice is dropped because neither path meets the jitter limit of the class", explanation: "Incorrect. Both paths meet the jitter limit."}
+      - {id: D, text: "Over biz-internet, because it has the lowest latency", explanation: "Incorrect. A path must meet every SLA metric, not only latency."}
+    answer: [B]
+    explanation: "AAR selects among the tunnels that meet all SLA thresholds; a path that fails any metric is avoided."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0010
+    difficulty: hard
+    type: single
+    question: "With application-aware routing, what happens by default to traffic in an SLA class when no available path meets the SLA?"
+    choices:
+      - {id: A, text: "It is still forwarded over the available paths instead of being dropped", explanation: "Correct. Without a fallback or strict setting, traffic uses the remaining tunnels."}
+      - {id: B, text: "It is sent to the SD-WAN Controller for forwarding", explanation: "Incorrect. Controllers never forward data."}
+      - {id: C, text: "It is queued on the WAN Edge until BFD reports that a path has recovered", explanation: "Incorrect. Packets are not held waiting for BFD."}
+      - {id: D, text: "It is dropped until a path meets the SLA again", explanation: "Incorrect. Dropping happens only with a strict SLA configuration."}
+    answer: [A]
+    explanation: "Policy options such as a backup preferred color or strict mode change this default behavior."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0011
+    difficulty: medium
+    type: single
+    question: "Why is dependence on the controllers considered a limitation of Catalyst SD-WAN?"
+    choices:
+      - {id: A, text: "User traffic stops instantly whenever a Controller reloads", explanation: "Incorrect. Graceful restart keeps forwarding."}
+      - {id: B, text: "Every packet must be authorized by the SD-WAN Manager before the WAN Edge forwards it", explanation: "Incorrect. The Manager is not in the data path."}
+      - {id: C, text: "Controllers must be installed in every branch site", explanation: "Incorrect. Controllers are centralized, on premises or cloud hosted."}
+      - {id: D, text: "Routing and policy changes cannot be learned while Edges are cut off from the Controllers", explanation: "Correct. Existing forwarding continues for a while, but the control plane is centralized."}
+    answer: [D]
+    explanation: "Design controller redundancy (multiple Controllers and Validators, possibly cloud hosted) because the centralized control plane is critical."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two features give Catalyst SD-WAN end-to-end segmentation and integrated branch security? (Choose two.)"
+    choices:
+      - {id: A, text: "One spanning-tree instance per segment", explanation: "Incorrect. STP is not used for WAN segmentation."}
+      - {id: B, text: "A separate MPLS circuit per segment", explanation: "Incorrect. Segmentation is done in the overlay, not per circuit."}
+      - {id: C, text: "Zone-based firewall and IPS on the WAN Edge", explanation: "Correct. Integrated security supports secure DIA at the branch."}
+      - {id: D, text: "Service VPNs that keep segments separated across the overlay", explanation: "Correct. VPN identifiers are carried in the data plane."}
+      - {id: E, text: "HSRP groups mapped to each service VPN", explanation: "Incorrect. FHRP groups do not segment WAN traffic."}
+    answer: [C, D]
+    explanation: "Service VPN segmentation keeps, for example, payment, guest and corporate traffic apart from branch to data center."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0013
+    difficulty: hard
+    type: single
+    question: "Two branches are each behind a NAT device that performs symmetric NAT. What is the effect on Catalyst SD-WAN?"
+    choices:
+      - {id: A, text: "They must use GRE instead of IPsec encapsulation", explanation: "Incorrect. GRE does not solve the NAT traversal problem."}
+      - {id: B, text: "They cannot build a direct tunnel to each other, so traffic must go through a hub", explanation: "Correct. Symmetric NAT on both sides prevents NAT traversal for direct tunnels."}
+      - {id: C, text: "Their DTLS control connections to the Validator and Controllers fail permanently", explanation: "Incorrect. Control connections from behind NAT normally work."}
+      - {id: D, text: "BFD must be disabled on their tunnels", explanation: "Incorrect. BFD is always used on SD-WAN tunnels."}
+    answer: [B]
+    explanation: "NAT types matter: full-cone NAT allows direct tunnels; symmetric NAT on both ends does not."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0014
+    difficulty: medium
+    type: single
+    question: "Compared with a traditional router-by-router DMVPN WAN, what is a key operational benefit of Catalyst SD-WAN?"
+    choices:
+      - {id: A, text: "Tunnels no longer need encryption", explanation: "Incorrect. Tunnels are still encrypted."}
+      - {id: B, text: "No need for any IP connectivity between sites", explanation: "Incorrect. Sites still need IP transports."}
+      - {id: C, text: "Centralized configuration, policy and monitoring for all WAN Edges", explanation: "Correct. Policies are defined once in the Manager and Controllers."}
+      - {id: D, text: "Routing protocols are no longer needed on the LAN side of the branch routers", explanation: "Incorrect. LAN-side routing still exists in service VPNs."}
+    answer: [C]
+    explanation: "Single-pane management and policy reduce per-device configuration errors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which Catalyst SD-WAN capability extends the overlay into public IaaS environments such as AWS or Azure?"
+    choices:
+      - {id: A, text: "Cloud OnRamp for SaaS", explanation: "Incorrect. That optimizes access to SaaS applications."}
+      - {id: B, text: "Direct Internet Access", explanation: "Incorrect. DIA is local Internet breakout."}
+      - {id: C, text: "Cloud OnRamp for Multicloud", explanation: "Correct. It automates connectivity from the fabric into cloud provider networks."}
+      - {id: D, text: "OMP graceful restart", explanation: "Incorrect. This is a resilience mechanism for the control plane."}
+    answer: [C]
+    explanation: "Cloud OnRamp for Multicloud can deploy virtual WAN Edges or integrate with cloud transit services."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0016
+    difficulty: easy
+    type: single
+    question: "What problem does application-aware routing solve that a traditional routing protocol does not?"
+    choices:
+      - {id: A, text: "It detects that a link or neighbor has gone completely down and removes routes", explanation: "Incorrect. Routing protocols already detect failures."}
+      - {id: B, text: "It creates VLANs at the branch", explanation: "Incorrect. VLANs are a LAN function."}
+      - {id: C, text: "It provides IP addresses to branch hosts", explanation: "Incorrect. That is DHCP."}
+      - {id: D, text: "It steers traffic away from a degraded path that is still up", explanation: "Correct. Routing protocols only react when a link or neighbor goes down."}
+    answer: [D]
+    explanation: "Brownouts (high loss, latency or jitter without an outage) are invisible to most routing protocols."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0017
+    difficulty: hard
+    type: single
+    question: "A 20-site SD-WAN uses one color per site with full-mesh tunnels. How many tunnels exist in the whole overlay?"
+    choices:
+      - {id: A, text: "400", explanation: "Incorrect. That is 20 squared, which includes sites tunneling to themselves."}
+      - {id: B, text: "190", explanation: "Correct. 20 x 19 / 2 = 190."}
+      - {id: C, text: "380", explanation: "Incorrect. That counts every tunnel twice."}
+      - {id: D, text: "19", explanation: "Incorrect. That is the number of tunnels per WAN Edge."}
+    answer: [B]
+    explanation: "With n sites and one color each, the full mesh has n(n-1)/2 tunnels; each Edge has n-1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two design choices reduce the number of tunnels and BFD sessions in a large SD-WAN? (Choose two.)"
+    choices:
+      - {id: A, text: "A hub-and-spoke topology enforced with centralized control policy", explanation: "Correct. Spokes build tunnels only to hubs."}
+      - {id: B, text: "Enabling TLS instead of DTLS for control connections", explanation: "Incorrect. Control transport does not affect data plane tunnels."}
+      - {id: C, text: "Using 'restrict' so colors only form tunnels to the same color", explanation: "Correct. This removes cross-color tunnels."}
+      - {id: D, text: "Adding more colors to every WAN Edge", explanation: "Incorrect. More colors multiply the number of tunnels."}
+      - {id: E, text: "Raising OMP send-path-limit", explanation: "Incorrect. This affects route advertisements, not tunnels."}
+    answer: [A, C]
+    explanation: "Regional or hub-and-spoke designs and color restrictions are common ways to scale."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0019
+    difficulty: medium
+    type: single
+    question: "Which limitation should be planned for when SD-WAN tunnels carry large packets over Internet transports?"
+    choices:
+      - {id: A, text: "Encapsulation lowers the usable MTU, so TCP MSS adjustment may be needed", explanation: "Correct. IPsec and tunnel headers consume part of the 1500-byte transport MTU."}
+      - {id: B, text: "Internet links cannot carry packets larger than 1000 bytes", explanation: "Incorrect. Typical Internet MTU is 1500 bytes."}
+      - {id: C, text: "OMP fragments every user packet larger than 576 bytes before it is encrypted", explanation: "Incorrect. OMP does not touch the data plane."}
+      - {id: D, text: "BFD packets replace the TCP headers of user traffic", explanation: "Incorrect. BFD is separate and small."}
+    answer: [A]
+    explanation: "Set the tunnel MTU and TCP MSS so that encapsulated packets do not fragment or get dropped."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which statement about Catalyst SD-WAN controller deployment is correct?"
+    choices:
+      - {id: A, text: "The controllers can be hosted on premises or in a Cisco-hosted cloud", explanation: "Correct. Both models are supported."}
+      - {id: B, text: "The controllers must run on the WAN Edge of every branch", explanation: "Incorrect. Controllers are central."}
+      - {id: C, text: "The controllers must be on the same LAN as every branch", explanation: "Incorrect. Controllers are reached over the transports."}
+      - {id: D, text: "Only one controller of each type can be deployed", explanation: "Incorrect. Multiple instances are deployed for redundancy and scale."}
+    answer: [A]
+    explanation: "Controller placement and redundancy are design decisions; a centralized control plane is both a benefit and a dependency."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the requirements. Which combination of Catalyst SD-WAN features fits best?
+      ```
+      Branch WAN links:  MPLS + business Internet
+      Need 1:            Microsoft 365 traffic must leave locally if the local Internet path is good
+      Need 2:            voice must avoid any path with > 1 % loss
+      Need 3:            payment terminals must be isolated from user traffic end to end
+      ```
+    choices:
+      - {id: A, text: "OMP graceful restart, TLOC restrict and HSRP", explanation: "Incorrect. None of these meets the SaaS, SLA or segmentation needs."}
+      - {id: B, text: "Cloud OnRamp for SaaS, application-aware routing and a separate service VPN", explanation: "Correct. Each feature maps to one need."}
+      - {id: C, text: "Cloud OnRamp for Multicloud, BFD timers and VPN 512", explanation: "Incorrect. Multicloud is for IaaS and VPN 512 is management."}
+      - {id: D, text: "Hub-and-spoke control policy, GRE encapsulation and DTLS", explanation: "Incorrect. These do not provide SaaS path selection or SLA steering."}
+    answer: [B]
+    explanation: "SaaS path selection, SLA-based steering and segmentation are three central SD-WAN benefits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.b-q0022
+    difficulty: easy
+    type: single
+    question: "Which cost-related benefit is often cited for SD-WAN?"
+    choices:
+      - {id: A, text: "SD-WAN makes all Internet links SLA-backed", explanation: "Incorrect. Internet SLAs are still not end to end."}
+      - {id: B, text: "SD-WAN removes the need for WAN Edge routers", explanation: "Incorrect. WAN Edges are required."}
+      - {id: C, text: "SD-WAN eliminates all licensing costs", explanation: "Incorrect. Subscriptions and licenses are a cost of the solution."}
+      - {id: D, text: "Lower-cost Internet transports can supplement or replace expensive private circuits", explanation: "Correct. Encrypted overlays make broadband usable for business traffic."}
+    answer: [D]
+    explanation: "Cost savings come from transport choice; costs include licenses and controllers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original

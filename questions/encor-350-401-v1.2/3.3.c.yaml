@@ -1,0 +1,591 @@
+certification: encor-350-401-v1.2
+topic: 3.3.c
+questions:
+- id: encor-350-401-v1.2-3.3.c-q0001
+  difficulty: easy
+  type: single
+  question: "On an IOS XE distribution switch, which multicast address and UDP port does HSRP version 2 use for hellos?"
+  choices:
+  - id: A
+    text: 224.0.0.2 on UDP 1985
+    explanation: Incorrect. 224.0.0.2 is used by HSRP version 1.
+  - id: B
+    text: 224.0.0.18 with IP protocol 112
+    explanation: Incorrect. That is VRRP.
+  - id: C
+    text: 224.0.0.102 on UDP 1985
+    explanation: Correct. HSRPv2 uses 224.0.0.102 and UDP port 1985.
+  - id: D
+    text: 224.0.0.10 with IP protocol 88
+    explanation: Incorrect. That is EIGRP.
+  answer:
+  - C
+  explanation: HSRPv1 uses 224.0.0.2; both versions use UDP 1985. HSRP for IPv6 requires version 2 and uses FF02::66.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0002
+  difficulty: easy
+  type: single
+  question: "Which VRRP priority value is reserved for the router that owns the virtual IP address as a real interface address?"
+  choices:
+  - id: A
+    text: '0'
+    explanation: Incorrect. Priority 0 signals that the current master is giving up the role.
+  - id: B
+    text: '255'
+    explanation: Correct. The address owner always has priority 255 and becomes master.
+  - id: C
+    text: '100'
+    explanation: Incorrect. 100 is the default priority.
+  - id: D
+    text: '254'
+    explanation: Incorrect. 254 is the highest configurable priority for a non-owner.
+  answer:
+  - B
+  explanation: VRRP allows the virtual IP to be the same as a real interface address; HSRP does not.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0003
+  difficulty: easy
+  type: single
+  question: "What are the default HSRP hello and hold timers?"
+  choices:
+  - id: A
+    text: 3 and 10 seconds
+    explanation: Correct. HSRP sends hellos every 3 seconds and declares the peer down after 10 seconds.
+  - id: B
+    text: 1 and 3 seconds
+    explanation: Incorrect. These are close to VRRP's default advertisement and master down timers.
+  - id: C
+    text: 10 and 40 seconds
+    explanation: Incorrect. These are OSPF broadcast defaults.
+  - id: D
+    text: 5 and 15 seconds
+    explanation: Incorrect. These are EIGRP LAN defaults.
+  answer:
+  - A
+  explanation: Tune with standby <group> timers <hello> <hold>, or use millisecond timers or BFD for faster failover.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0004
+  difficulty: easy
+  type: single
+  question: "Which virtual MAC address does VRRP use for virtual router ID 20?"
+  choices:
+  - id: A
+    text: 0000.0c07.ac14
+    explanation: Incorrect. That is the HSRPv1 format.
+  - id: B
+    text: 0000.5e00.0120
+    explanation: Incorrect. The VRID is encoded in hexadecimal, so 20 is 14.
+  - id: C
+    text: 0000.0c9f.f014
+    explanation: Incorrect. That is the HSRPv2 format.
+  - id: D
+    text: 0000.5e00.0114
+    explanation: Correct. VRRP uses 0000.5e00.01XX and 20 decimal is 0x14.
+  answer:
+  - D
+  explanation: VRRPv3 for IPv6 uses 0000.5e00.02XX.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0005
+  difficulty: easy
+  type: single
+  question: "Which HSRP command makes a higher-priority router take back the active role after it recovers?"
+  choices:
+  - id: A
+    text: standby 1 priority 255
+    explanation: Incorrect. Priority alone does not take over from an existing active router.
+  - id: B
+    text: standby 1 preempt
+    explanation: Correct. Preemption is disabled by default in HSRP.
+  - id: C
+    text: standby 1 track 1
+    explanation: Incorrect. Tracking changes priority; it does not enable preemption.
+  - id: D
+    text: standby version 2
+    explanation: Incorrect. The version affects packet format and group range.
+  answer:
+  - B
+  explanation: VRRP enables preemption by default; HSRP does not.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which router forwards traffic sent to the default gateway 10.10.10.1?
+    ```
+    DSW1# show standby brief
+                         P indicates configured to preempt.
+                         |
+    Interface   Grp  Pri P State   Active          Standby         Virtual IP
+    Vl10        10   90  P Standby 10.10.10.3      local           10.10.10.1
+    ```
+  choices:
+  - id: A
+    text: DSW1, because it is configured to preempt
+    explanation: Incorrect. DSW1 is in the Standby state.
+  - id: B
+    text: Both routers share the load equally
+    explanation: Incorrect. HSRP has a single active router per group.
+  - id: C
+    text: The router at 10.10.10.3, which is the active router
+    explanation: Correct. The Active column shows 10.10.10.3.
+  - id: D
+    text: No router, because the priorities are below 100
+    explanation: Incorrect. Priority 90 is valid; only relative values matter.
+  answer:
+  - C
+  explanation: Load sharing with HSRP requires multiple groups with different active routers per VLAN or per group.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0007
+  difficulty: medium
+  type: single
+  question: "Which configuration lowers DSW1's HSRP priority by 30 when its uplink Gi1/0/1 goes down?"
+  choices:
+  - id: A
+    text: standby 10 priority 70 under interface GigabitEthernet1/0/1
+    explanation: Incorrect. HSRP is configured on the SVI, and this does not react to the uplink.
+  - id: B
+    text: standby 10 preempt delay minimum 30
+    explanation: Incorrect. This delays preemption; it does not change priority.
+  - id: C
+    text: standby 10 timers 30 90
+    explanation: Incorrect. This changes hello and hold timers.
+  - id: D
+    text: track 1 interface GigabitEthernet1/0/1 line-protocol, then standby 10 track 1 decrement 30
+    explanation: Correct. A tracked object lowers the HSRP priority when it goes down.
+  answer:
+  - D
+  explanation: The peer must have preemption enabled to take over when DSW1's priority falls below its own.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0008
+  difficulty: medium
+  type: single
+  question: "Two routers have HSRP priority 100 in group 1. R1 uses 10.1.1.2 and R2 uses 10.1.1.3 on the VLAN. Which one becomes active if they start at the same time?"
+  choices:
+  - id: A
+    text: R2, because it has the higher IP address
+    explanation: Correct. With equal priority, the highest interface IP address wins.
+  - id: B
+    text: R1, because it has the lower IP address
+    explanation: Incorrect. The higher IP address wins the tie.
+  - id: C
+    text: Both become active and share the virtual IP
+    explanation: Incorrect. Only one router is active per group.
+  - id: D
+    text: Neither, because priorities must differ
+    explanation: Incorrect. Equal priorities are allowed.
+  answer:
+  - A
+  explanation: The same tie-breaker applies to VRRP master election.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0009
+  difficulty: medium
+  type: single
+  question: "Which IP protocol and multicast address does VRRP use for advertisements?"
+  choices:
+  - id: A
+    text: UDP 1985 to 224.0.0.2
+    explanation: Incorrect. That is HSRPv1.
+  - id: B
+    text: UDP 3222 to 224.0.0.102
+    explanation: Incorrect. This mixes GLBP's port with HSRPv2's address.
+  - id: C
+    text: IP protocol 89 to 224.0.0.5
+    explanation: Incorrect. That is OSPF.
+  - id: D
+    text: IP protocol 112 to 224.0.0.18
+    explanation: Correct. VRRP advertisements are sent directly over IP.
+  answer:
+  - D
+  explanation: VRRPv3 (RFC 5798) supports IPv4 and IPv6 and uses FF02::12 for IPv6.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0010
+  difficulty: medium
+  type: single
+  question: "Which IOS XE configuration enables VRRPv3 group 10 with virtual address 192.168.10.1 on Vlan10?"
+  choices:
+  - id: A
+    text: fhrp version vrrp v3 globally, then vrrp 10 address-family ipv4 and address 192.168.10.1 primary under Vlan10
+    explanation: Correct. VRRPv3 uses an address-family submode per group.
+  - id: B
+    text: vrrp 10 ip 192.168.10.1 under Vlan10 after fhrp version vrrp v3
+    explanation: Incorrect. With VRRPv3 enabled, the group is configured in address-family mode.
+  - id: C
+    text: standby 10 ip 192.168.10.1 under Vlan10 with standby version 3
+    explanation: Incorrect. standby commands configure HSRP, which has no version 3.
+  - id: D
+    text: router vrrp 10 globally, then network 192.168.10.1 area 0
+    explanation: Incorrect. VRRP is not configured as a routing process.
+  answer:
+  - A
+  explanation: Inside the address-family submode you can also set priority, preempt and timers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0011
+  difficulty: medium
+  type: multiple
+  question: "Which two differences between HSRP and VRRP are correct? (Choose two.)"
+  choices:
+  - id: A
+    text: HSRP is Cisco proprietary, while VRRP is an IETF standard
+    explanation: Correct. VRRP is defined in RFC 5798 (v3).
+  - id: B
+    text: VRRP requires the virtual IP to be different from all interface addresses
+    explanation: Incorrect. VRRP allows an address owner.
+  - id: C
+    text: HSRP uses Master and Backup roles, while VRRP uses Active and Standby
+    explanation: Incorrect. The role names are reversed.
+  - id: D
+    text: HSRP supports load balancing within one group, while VRRP does not
+    explanation: Incorrect. Neither protocol balances within a single group; GLBP does.
+  - id: E
+    text: VRRP preempts by default, while HSRP does not
+    explanation: Correct. HSRP needs the preempt command.
+  answer:
+  - A
+  - E
+  explanation: Choose VRRP for multivendor environments, HSRP when Cisco-specific features such as v2 groups and tracking options are preferred.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0012
+  difficulty: medium
+  type: single
+  question: "What is the effect of standby 10 preempt delay minimum 60?"
+  choices:
+  - id: A
+    text: The router sends hellos every 60 seconds instead of every 3 seconds
+    explanation: Incorrect. Timers are set with standby 10 timers.
+  - id: B
+    text: The router lowers its priority by 60 when a tracked object fails
+    explanation: Incorrect. That uses standby 10 track ... decrement.
+  - id: C
+    text: The router waits 60 seconds after it becomes eligible before taking the active role
+    explanation: Correct. The delay lets routing protocols converge after a reload before the router forwards traffic.
+  - id: D
+    text: The router becomes active only after 60 failed hellos from the peer
+    explanation: Incorrect. Failover depends on the hold timer.
+  answer:
+  - C
+  explanation: Without a delay, a router that reloads may preempt before its uplinks and routing tables are ready, causing a black hole.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0013
+  difficulty: medium
+  type: single
+  question: "Which HSRP group numbers are valid with HSRP version 2?"
+  choices:
+  - id: A
+    text: 0 to 255
+    explanation: Incorrect. This is the HSRPv1 range.
+  - id: B
+    text: 0 to 4095
+    explanation: Correct. HSRPv2 extends groups to 0-4095, matching the VLAN range.
+  - id: C
+    text: 1 to 255
+    explanation: Incorrect. This is the VRRP VRID range.
+  - id: D
+    text: 1 to 1024
+    explanation: Incorrect. This is not an HSRP range.
+  answer:
+  - B
+  explanation: Both HSRP routers in a group must run the same version; v1 and v2 do not interoperate.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0014
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. DSW1's uplink failed, but DSW1 is still active. Why?
+    ```
+    DSW1# show standby Vlan20
+    Vlan20 - Group 20 (version 2)
+      State is Active
+      Virtual IP address is 10.20.0.1
+      Active virtual MAC address is 0000.0c9f.f014
+      Preemption enabled
+      Active router is local
+      Standby router is 10.20.0.3, priority 100 (expires in 8.432 sec)
+      Priority 105 (configured 115)
+        Track object 1 state Down decrement 10
+    ```
+  choices:
+  - id: A
+    text: DSW2 needs preemption enabled to take over
+    explanation: Incorrect. Even with preemption, DSW2's priority 100 is still lower than 105.
+  - id: B
+    text: The tracked object is still up
+    explanation: Incorrect. The output shows the object Down and the priority reduced.
+  - id: C
+    text: HSRP version 2 does not support tracking
+    explanation: Incorrect. Tracking works with both versions.
+  - id: D
+    text: 'The decrement is too small: 115 - 10 = 105 is still higher than DSW2''s priority 100'
+    explanation: Correct. Increase the decrement to at least 16 so the priority falls below 100.
+  answer:
+  - D
+  explanation: Plan decrements so that the reduced priority is below the peer's priority, and enable preemption on both routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the outputs. Why are both switches active for group 10?
+    ```
+    DSW1# show standby brief
+    Interface   Grp  Pri P State   Active          Standby         Virtual IP
+    Vl10        10   110 P Active  local           unknown         10.10.10.1
+    DSW2# show standby brief
+    Interface   Grp  Pri P State   Active          Standby         Virtual IP
+    Vl10        10   100 P Active  local           unknown         10.10.10.1
+    ```
+  choices:
+  - id: A
+    text: The hellos are not being exchanged, for example because of a version mismatch, an authentication mismatch or a VLAN problem
+    explanation: Correct. Each sees no peer (Standby unknown), so both become active.
+  - id: B
+    text: Both switches are configured with the same priority
+    explanation: Incorrect. The priorities are 110 and 100.
+  - id: C
+    text: Preemption is enabled on both switches
+    explanation: Incorrect. Preemption on both is normal and does not cause dual active.
+  - id: D
+    text: The virtual IP must be different on each switch
+    explanation: Incorrect. The virtual IP must be the same in the group.
+  answer:
+  - A
+  explanation: 'Dual active points to lost hellos: check the trunk/VLAN path between the switches, HSRP version, group number and authentication.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0016
+  difficulty: hard
+  type: single
+  question: "In GLBP, which role answers ARP requests for the virtual IP with different virtual MAC addresses to share the load?"
+  choices:
+  - id: A
+    text: Active virtual forwarder (AVF)
+    explanation: Incorrect. AVFs forward traffic sent to their assigned virtual MAC.
+  - id: B
+    text: Active virtual gateway (AVG)
+    explanation: Correct. The AVG assigns virtual MACs and replies to ARP in a load-balancing pattern.
+  - id: C
+    text: Master router
+    explanation: Incorrect. Master is a VRRP role.
+  - id: D
+    text: Standby router
+    explanation: Incorrect. Standby is an HSRP role.
+  answer:
+  - B
+  explanation: GLBP uses UDP 3222 to 224.0.0.102 and supports up to four virtual MACs (AVFs) per group.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0017
+  difficulty: hard
+  type: multiple
+  question: "A VRRP backup router must take over when the master's uplink fails. Which two items are required? (Choose two.)"
+  choices:
+  - id: A
+    text: HSRP version 2 on both routers
+    explanation: Incorrect. HSRP is a different protocol.
+  - id: B
+    text: The same real IP address on both routers
+    explanation: Incorrect. Real addresses must be unique.
+  - id: C
+    text: Priority 255 on the backup router
+    explanation: Incorrect. 255 is reserved for the address owner.
+  - id: D
+    text: Preemption on the backup router, which VRRP enables by default
+    explanation: Correct. The backup preempts once it has the higher priority.
+  - id: E
+    text: A tracked object that lowers the master's priority below the backup's priority
+    explanation: Correct. Tracking makes the master give up its advantage.
+  answer:
+  - D
+  - E
+  explanation: If the master owns the virtual address (priority 255), its priority cannot be decremented by tracking, which is why owners are often avoided.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0018
+  difficulty: hard
+  type: single
+  question: "HSRP is configured on DSW1 for an IPv6 VLAN. Which statement is correct?"
+  choices:
+  - id: A
+    text: HSRP for IPv6 uses 224.0.0.2 for hellos
+    explanation: Incorrect. IPv6 HSRP uses FF02::66.
+  - id: B
+    text: HSRP cannot provide IPv6 gateway redundancy
+    explanation: Incorrect. HSRP supports IPv6 with version 2.
+  - id: C
+    text: HSRP for IPv6 requires HSRP version 2
+    explanation: Correct. IPv6 groups need standby version 2.
+  - id: D
+    text: HSRP for IPv6 uses MAC 0000.5e00.02XX
+    explanation: Incorrect. That is the VRRPv3 IPv6 MAC format.
+  answer:
+  - C
+  explanation: 'Example: standby version 2, then standby 6 ipv6 autoconfig. Hosts learn the virtual link-local gateway from router advertisements.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0019
+  difficulty: medium
+  type: single
+  question: "Which HSRP state indicates that a router knows the virtual IP but is neither active nor standby?"
+  choices:
+  - id: A
+    text: Speak
+    explanation: Incorrect. Speak routers are taking part in the election.
+  - id: B
+    text: Learn
+    explanation: Incorrect. Learn means the router has not yet learned the virtual IP.
+  - id: C
+    text: Listen
+    explanation: Correct. Listen routers only monitor hellos.
+  - id: D
+    text: Init
+    explanation: Incorrect. Init means HSRP is not running yet.
+  answer:
+  - C
+  explanation: 'HSRP states: Initial, Learn, Listen, Speak, Standby, Active.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0020
+  difficulty: medium
+  type: single
+  question: "Which command displays VRRP group state, priority and master address in a compact table?"
+  choices:
+  - id: A
+    text: show standby brief
+    explanation: Incorrect. This shows HSRP groups.
+  - id: B
+    text: show vrrp brief
+    explanation: Correct. It lists interface, group, priority, preemption, state, master and group address.
+  - id: C
+    text: show glbp brief
+    explanation: Incorrect. This shows GLBP groups.
+  - id: D
+    text: show ip vrrp interface
+    explanation: Incorrect. This is not valid syntax.
+  answer:
+  - B
+  explanation: Use show vrrp for detailed timers, advertisement interval and tracking.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0021
+  difficulty: hard
+  type: config-task
+  question: "Configure HSRP version 2 group 10 on DSW1 interface Vlan10 (10.10.10.2/24) with virtual IP 10.10.10.1. DSW1 must be active with priority 110, must reclaim the role after recovery (after a 60-second delay), and must drop below the peer's default priority if uplink Gi1/0/48 fails. Verify the result."
+  model_answer: |-
+    DSW1(config)# track 1 interface GigabitEthernet1/0/48 line-protocol
+    DSW1(config-track)# exit
+    DSW1(config)# interface Vlan10
+    DSW1(config-if)# ip address 10.10.10.2 255.255.255.0
+    DSW1(config-if)# standby version 2
+    DSW1(config-if)# standby 10 ip 10.10.10.1
+    DSW1(config-if)# standby 10 priority 110
+    DSW1(config-if)# standby 10 preempt delay minimum 60
+    DSW1(config-if)# standby 10 track 1 decrement 20
+    DSW1(config-if)# end
+    DSW1# show standby brief
+    DSW1# show standby Vlan10
+    DSW1# show track 1
+    (110 - 20 = 90 is below the peer's default 100; the peer also needs standby 10 preempt to take over.)
+  explanation: Priority, preemption with delay and object tracking with a sufficient decrement give predictable failover; verify with show standby brief and show track.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original
+- id: encor-350-401-v1.2-3.3.c-q0022
+  difficulty: medium
+  type: single
+  question: "Which statement describes VRRP behaviour when the master fails?"
+  choices:
+  - id: A
+    text: All backups become master and share the traffic until an election occurs
+    explanation: Incorrect. Only one master exists per VRID.
+  - id: B
+    text: Hosts must renew their DHCP lease to learn a new gateway address
+    explanation: Incorrect. The virtual IP and MAC stay the same.
+  - id: C
+    text: The backup waits for the hold timer of 10 seconds
+    explanation: Incorrect. That is HSRP's default hold time.
+  - id: D
+    text: The backup with the highest priority becomes master after the master down interval expires
+    explanation: Correct. Master down interval is about three advertisement intervals plus skew time.
+  answer:
+  - D
+  explanation: VRRP advertisement interval defaults to 1 second, so failover is about 3 seconds by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf
+  - https://www.rfc-editor.org/rfc/rfc2281
+  - https://www.rfc-editor.org/rfc/rfc5798
+  source: original

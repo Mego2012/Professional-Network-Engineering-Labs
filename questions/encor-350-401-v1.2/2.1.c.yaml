@@ -1,0 +1,339 @@
+certification: encor-350-401-v1.2
+topic: "2.1.c"
+questions:
+  - id: encor-350-401-v1.2-2.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main function of a virtual switch on a hypervisor host?"
+    choices:
+      - {id: A, text: "It assigns IP addresses to VMs", explanation: "Incorrect. That is DHCP."}
+      - {id: B, text: "It routes between VLANs using OSPF", explanation: "Incorrect. Basic virtual switches are Layer 2 devices."}
+      - {id: C, text: "It forwards frames between VM vNICs and the host's physical uplinks", explanation: "Correct. It is the Layer 2 access layer for VMs."}
+      - {id: D, text: "It stores the virtual disks of the VMs", explanation: "Incorrect. Storage is separate from switching."}
+    answer: [C]
+    explanation: "Virtual switches connect VMs to each other on the same host and to the physical network through pNIC uplinks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which Hyper-V virtual switch type allows VMs to communicate only with each other, not with the host or the physical network?"
+    choices:
+      - {id: A, text: "Internal", explanation: "Incorrect. Internal switches include the host OS."}
+      - {id: B, text: "External", explanation: "Incorrect. External switches bind to a physical NIC."}
+      - {id: C, text: "Trunk", explanation: "Incorrect. Trunk is not a Hyper-V virtual switch type."}
+      - {id: D, text: "Private", explanation: "Correct. A private switch connects VMs on the same host only."}
+    answer: [D]
+    explanation: "Hyper-V switch types: External (physical network), Internal (VMs and host), Private (VMs only)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v-virtual-switch/hyper-v-virtual-switch"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which Hyper-V virtual switch type connects VMs to the physical network through a host NIC?"
+    choices:
+      - {id: A, text: "External", explanation: "Correct. It is bound to a physical network adapter."}
+      - {id: B, text: "Isolated", explanation: "Incorrect. Isolated is not a Hyper-V virtual switch type."}
+      - {id: C, text: "Private", explanation: "Incorrect. Private switches connect VMs only."}
+      - {id: D, text: "Internal", explanation: "Incorrect. Internal switches connect VMs and the host only."}
+    answer: [A]
+    explanation: "An External switch can optionally share the physical NIC with the management OS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v-virtual-switch/hyper-v-virtual-switch"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0004
+    difficulty: medium
+    type: single
+    question: "What is the key difference between a vSphere Standard Switch (vSS) and a vSphere Distributed Switch (vDS)?"
+    choices:
+      - {id: A, text: "A vSS supports VLANs, but a vDS does not", explanation: "Incorrect. Both support VLANs."}
+      - {id: B, text: "A vDS is managed centrally by vCenter and spans many hosts with one configuration", explanation: "Correct. A vSS is configured separately on each host."}
+      - {id: C, text: "A vDS runs on the physical access switch", explanation: "Incorrect. The vDS data plane runs in each host."}
+      - {id: D, text: "A vSS can only connect one VM", explanation: "Incorrect. A vSS connects many VMs."}
+    answer: [B]
+    explanation: "Central configuration avoids mismatched port groups that break VM mobility."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0005
+    difficulty: medium
+    type: single
+    question: "A vSphere port group is configured with VLAN ID 20, and the host uplink is a trunk on the physical switch. Which tagging mode is this?"
+    choices:
+      - {id: A, text: "Virtual switch tagging (VST)", explanation: "Correct. The virtual switch adds and removes the VLAN 20 tag."}
+      - {id: B, text: "Native VLAN tagging", explanation: "Incorrect. This is not a vSphere tagging mode."}
+      - {id: C, text: "External switch tagging (EST)", explanation: "Incorrect. In EST the physical switch access port handles the VLAN."}
+      - {id: D, text: "Virtual guest tagging (VGT)", explanation: "Incorrect. In VGT the guest OS tags frames."}
+    answer: [A]
+    explanation: "VST is the most common design: port groups per VLAN over a trunk uplink."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0006
+    difficulty: hard
+    type: single
+    question: "On a vSphere Standard Switch, a port group is set to VLAN ID 4095. What does this do?"
+    choices:
+      - {id: A, text: "It uses the native VLAN of the uplink trunk", explanation: "Incorrect. VLAN 0 or the native VLAN means untagged behavior."}
+      - {id: B, text: "It blocks all traffic for the port group", explanation: "Incorrect. Traffic is passed, not blocked."}
+      - {id: C, text: "It places the VM in VLAN 4095 on the physical network", explanation: "Incorrect. VLAN 4095 is reserved and used here as a special value."}
+      - {id: D, text: "It passes 802.1Q tags to the guest, which does its own tagging (VGT)", explanation: "Correct. The VM sees tagged frames, for example a virtual router with subinterfaces."}
+    answer: [D]
+    explanation: "VLAN 0 = EST, VLAN 1-4094 = VST, VLAN 4095 = VGT on a standard switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      A VM in VLAN 30 cannot reach its gateway, while VMs in VLAN 10 and 20 on the same host work. Refer to the output from the upstream switch. What is the cause?
+      ```
+      SW1# show interfaces trunk
+      Port        Mode         Encapsulation  Status        Native vlan
+      Te1/0/5     on           802.1q         trunking      1
+
+      Port        Vlans allowed on trunk
+      Te1/0/5     10,20
+
+      Port        Vlans allowed and active in management domain
+      Te1/0/5     10,20
+      ```
+    choices:
+      - {id: A, text: "The native VLAN must be changed to 30", explanation: "Incorrect. VLAN 30 traffic should be tagged, not native."}
+      - {id: B, text: "The trunk uses the wrong encapsulation for VLAN 30", explanation: "Incorrect. 802.1q is used for all VLANs on the trunk."}
+      - {id: C, text: "VLAN 30 is not allowed on the trunk to the host", explanation: "Correct. The allowed list contains only 10 and 20."}
+      - {id: D, text: "The host uplink is not trunking", explanation: "Incorrect. Status is trunking."}
+    answer: [C]
+    explanation: "Fix with 'switchport trunk allowed vlan add 30'. VLANs must exist consistently on port groups and physical trunks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0008
+    difficulty: medium
+    type: config-task
+    question: "Configure TenGigabitEthernet1/0/5 on a Catalyst switch as the uplink to a hypervisor host that uses VST for VLANs 10, 20 and 30. The port must go to forwarding immediately when it comes up. Include a verification command."
+    model_answer: |-
+      configure terminal
+      interface TenGigabitEthernet1/0/5
+       description ESXI-01 vmnic0
+       switchport mode trunk
+       switchport trunk allowed vlan 10,20,30
+       switchport nonegotiate
+       spanning-tree portfast edge trunk
+      end
+      show interfaces TenGigabitEthernet1/0/5 trunk
+    explanation: "The host does not run STP, so the port is an edge trunk. 'spanning-tree portfast edge trunk' (IOS XE syntax) skips listening/learning; DTP is disabled because the host does not negotiate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0009
+    difficulty: medium
+    type: single
+    question: "Why does a vSphere Standard Switch not create a Layer 2 loop when a host has two uplinks to the same physical network?"
+    choices:
+      - {id: A, text: "It disables the second uplink until the first fails", explanation: "Incorrect. Uplinks can be active-active."}
+      - {id: B, text: "It does not forward frames received on one uplink out of another uplink", explanation: "Correct. Uplink-to-uplink forwarding is blocked, so no loop forms without STP."}
+      - {id: C, text: "It runs Rapid PVST+ and blocks one uplink", explanation: "Incorrect. The standard switch does not run STP."}
+      - {id: D, text: "It relies on the physical switch to send BPDUs that block it", explanation: "Incorrect. The host does not process BPDUs to block uplinks."}
+    answer: [B]
+    explanation: "This behavior is why the physical port can safely be an edge (PortFast) trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0010
+    difficulty: hard
+    type: single
+    question: "What is the default NIC teaming load-balancing policy on a vSphere Standard Switch?"
+    choices:
+      - {id: A, text: "Route based on originating virtual port", explanation: "Correct. Each vNIC is pinned to one uplink based on its virtual port ID."}
+      - {id: B, text: "Route based on IP hash", explanation: "Incorrect. IP hash requires a static EtherChannel on the physical switch."}
+      - {id: C, text: "Use explicit failover order only", explanation: "Incorrect. This is not the default."}
+      - {id: D, text: "Route based on physical NIC load", explanation: "Incorrect. This option is available on a vDS, not the default on a vSS."}
+    answer: [A]
+    explanation: "Port-ID based teaming needs no special switch configuration; IP hash needs a matching static port channel (mode on)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0011
+    difficulty: medium
+    type: single
+    question: "Which open-source virtual switch is commonly used with KVM and OpenStack and supports OpenFlow and tunneling protocols such as VXLAN?"
+    choices:
+      - {id: A, text: "Hyper-V Virtual Switch", explanation: "Incorrect. This is Microsoft-specific."}
+      - {id: B, text: "Open vSwitch (OVS)", explanation: "Correct. OVS is a multilayer software switch."}
+      - {id: C, text: "vSphere Standard Switch", explanation: "Incorrect. This is VMware-specific."}
+      - {id: D, text: "Catalyst 9300", explanation: "Incorrect. This is a physical switch."}
+    answer: [B]
+    explanation: "OVS supports VLANs, OpenFlow, VXLAN/GRE/Geneve tunnels and is used in many SDN and cloud platforms."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.openvswitch.org/en/latest/"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two features are commonly provided by enterprise virtual switches? (Choose two.)"
+    choices:
+      - {id: A, text: "NIC teaming for uplink redundancy", explanation: "Correct. Multiple pNICs back each other up."}
+      - {id: B, text: "802.1Q VLAN tagging", explanation: "Correct. Port groups or vNICs can be assigned to VLANs."}
+      - {id: C, text: "STP root bridge election for the campus", explanation: "Incorrect. Virtual switches do not become STP root."}
+      - {id: D, text: "DHCP server for all VMs", explanation: "Incorrect. DHCP is a separate service."}
+      - {id: E, text: "OSPF adjacency with the physical switch", explanation: "Incorrect. Virtual switches are Layer 2 devices."}
+    answer: [A, B]
+    explanation: "Some virtual switches also support traffic shaping, port mirroring, LACP (vDS) and security policies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0013
+    difficulty: hard
+    type: single
+    question: "Traffic between two VMs in the same VLAN on the same host and the same virtual switch never appears on the physical network. Why?"
+    choices:
+      - {id: A, text: "The hypervisor encrypts it and drops the copy", explanation: "Incorrect. No encryption or drop takes place."}
+      - {id: B, text: "The physical switch filters it with port security", explanation: "Incorrect. It never reaches the physical switch."}
+      - {id: C, text: "The VMs use a routing protocol to reach each other", explanation: "Incorrect. Same-VLAN traffic is bridged."}
+      - {id: D, text: "The virtual switch forwards it locally in host memory", explanation: "Correct. Same-host, same-VLAN traffic is switched internally."}
+    answer: [D]
+    explanation: "This affects monitoring: physical SPAN cannot see intra-host traffic; use virtual switch mirroring instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0014
+    difficulty: medium
+    type: single
+    question: "Which component connects the virtual switch to the physical network?"
+    choices:
+      - {id: A, text: "A VM snapshot", explanation: "Incorrect. Snapshots store VM state."}
+      - {id: B, text: "A port group with no uplink", explanation: "Incorrect. Without an uplink, traffic stays inside the host."}
+      - {id: C, text: "A physical NIC (pNIC) used as an uplink", explanation: "Correct. Uplinks carry traffic between the virtual switch and the physical switch."}
+      - {id: D, text: "A vNIC inside the guest OS", explanation: "Incorrect. vNICs connect VMs to the virtual switch."}
+    answer: [C]
+    explanation: "Hosts usually have at least two pNICs for redundancy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0015
+    difficulty: medium
+    type: single
+    question: "In Cisco campus networking, what does StackWise Virtual provide?"
+    choices:
+      - {id: A, text: "A dedicated stacking cable that joins up to eight access switches", explanation: "Incorrect. That describes StackWise stacking, not StackWise Virtual."}
+      - {id: B, text: "A tunnel that extends VLANs across the WAN", explanation: "Incorrect. That is not StackWise Virtual."}
+      - {id: C, text: "A software switch running inside a hypervisor", explanation: "Incorrect. That describes a hypervisor virtual switch."}
+      - {id: D, text: "Two physical switches that operate as one logical switch with one control plane", explanation: "Correct. One switch is active and the other is hot standby (SSO)."}
+    answer: [D]
+    explanation: "StackWise Virtual joins two Catalyst switches over a StackWise Virtual Link (SVL) and supports Multichassis EtherChannel (MEC)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on one switch of a StackWise Virtual pair. What is TenGigabitEthernet1/0/48 used for?
+      ```
+      stackwise-virtual
+       domain 10
+      !
+      interface TenGigabitEthernet1/0/47
+       stackwise-virtual link 1
+      !
+      interface TenGigabitEthernet1/0/48
+       stackwise-virtual dual-active-detection
+      ```
+    choices:
+      - {id: A, text: "An MEC member toward an access switch", explanation: "Incorrect. MEC members are port-channel members."}
+      - {id: B, text: "The management port for the standby switch", explanation: "Incorrect. This is not a management configuration."}
+      - {id: C, text: "A dedicated dual-active detection link in case the SVL fails", explanation: "Correct. It lets the pair detect a split where both switches become active."}
+      - {id: D, text: "A second member of the StackWise Virtual Link", explanation: "Incorrect. SVL members use 'stackwise-virtual link 1'."}
+    answer: [C]
+    explanation: "SVL = control and data link between the two switches; DAD link = backup signal to avoid dual-active."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0017
+    difficulty: medium
+    type: single
+    question: "An access switch connects to a StackWise Virtual pair with one link to each physical switch. How should these links be configured?"
+    choices:
+      - {id: A, text: "As one Multichassis EtherChannel (MEC)", explanation: "Correct. Both links form one logical port channel to the one logical switch."}
+      - {id: B, text: "As private VLAN promiscuous ports", explanation: "Incorrect. Private VLANs are not related."}
+      - {id: C, text: "As two separate trunks with spanning tree blocking one", explanation: "Incorrect. That wastes a link and is unnecessary with MEC."}
+      - {id: D, text: "As routed links with HSRP on the access switch", explanation: "Incorrect. This is not a StackWise Virtual design."}
+    answer: [A]
+    explanation: "MEC gives active-active forwarding with no STP blocking and fast failover."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0018
+    difficulty: hard
+    type: single
+    question: "Which risk exists when a physical switch port that faces a hypervisor host has BPDU guard enabled?"
+    choices:
+      - {id: A, text: "The hypervisor can no longer use VLAN tagging", explanation: "Incorrect. BPDU guard does not affect tagging."}
+      - {id: B, text: "If a VM bridges two vNICs and sends BPDUs, the port is err-disabled and all VMs on that uplink lose connectivity", explanation: "Correct. One VM's behavior can isolate the whole host uplink."}
+      - {id: C, text: "BPDU guard disables PortFast on trunks", explanation: "Incorrect. BPDU guard and PortFast are complementary."}
+      - {id: D, text: "The port will never reach the forwarding state", explanation: "Incorrect. BPDU guard only acts when a BPDU arrives."}
+    answer: [B]
+    explanation: "Hypervisors may offer BPDU filtering on the virtual switch to stop guest-generated BPDUs from reaching the physical network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0019
+    difficulty: easy
+    type: single
+    question: "Which Linux kernel feature provides basic Layer 2 switching between VMs on a KVM host without additional software?"
+    choices:
+      - {id: A, text: "iptables NAT table", explanation: "Incorrect. NAT is Layer 3 address translation."}
+      - {id: B, text: "The SSH daemon", explanation: "Incorrect. SSH provides remote access."}
+      - {id: C, text: "The cron scheduler", explanation: "Incorrect. Cron schedules tasks."}
+      - {id: D, text: "A Linux bridge", explanation: "Correct. A Linux bridge forwards frames between attached interfaces such as tap devices."}
+    answer: [D]
+    explanation: "KVM hosts commonly use Linux bridges or Open vSwitch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which Hyper-V virtual switch type lets VMs communicate with each other and with the management OS, but not with the physical network?"
+    choices:
+      - {id: A, text: "Bridged", explanation: "Incorrect. Bridged is not a Hyper-V switch type."}
+      - {id: B, text: "Private", explanation: "Incorrect. Private switches exclude the host OS."}
+      - {id: C, text: "Internal", explanation: "Correct. Internal switches include the host OS but not the physical NIC."}
+      - {id: D, text: "External", explanation: "Incorrect. External switches reach the physical network."}
+    answer: [C]
+    explanation: "Internal switches are useful for host-to-VM lab networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v-virtual-switch/hyper-v-virtual-switch"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0021
+    difficulty: easy
+    type: single
+    question: "In a vSphere design, what is a port group?"
+    choices:
+      - {id: A, text: "A template of port settings, such as VLAN and security policy, that vNICs attach to", explanation: "Correct. VMs connect to port groups on the virtual switch."}
+      - {id: B, text: "A group of hosts managed by vCenter", explanation: "Incorrect. That is a cluster."}
+      - {id: C, text: "A set of VMs that share one IP address", explanation: "Incorrect. VMs have their own addresses."}
+      - {id: D, text: "A group of physical switch ports bundled in an EtherChannel", explanation: "Incorrect. That is a port channel."}
+    answer: [A]
+    explanation: "Port groups carry VLAN ID, teaming and security settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original
+
+  - id: encor-350-401-v1.2-2.1.c-q0022
+    difficulty: hard
+    type: multiple
+    question: "A hypervisor uses IP-hash load balancing across two uplinks to one physical switch. Which two requirements apply on the physical switch? (Choose two.)"
+    choices:
+      - {id: A, text: "Spanning tree must block one of the ports", explanation: "Incorrect. Both ports forward as one channel."}
+      - {id: B, text: "The EtherChannel mode must match the host, for example static 'mode on' for a vSS", explanation: "Correct. A vSS does not negotiate LACP."}
+      - {id: C, text: "The ports must be in different VLANs", explanation: "Incorrect. They carry the same VLANs."}
+      - {id: D, text: "Both ports must be in the same EtherChannel", explanation: "Correct. IP hash needs a port channel so the switch accepts the MAC on both links."}
+      - {id: E, text: "PAgP desirable must be configured", explanation: "Incorrect. The host does not run PAgP."}
+    answer: [B, D]
+    explanation: "Without a matching EtherChannel, the switch sees MAC flaps and drops traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://csrc.nist.gov/pubs/sp/800/125/final"]
+    source: original

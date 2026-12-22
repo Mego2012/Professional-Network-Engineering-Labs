@@ -1,0 +1,47 @@
+id: ccna-lab-14-09-storm-control-ra-guard-basics
+title: "Storm control and IPv6 RA guard on an access switch"
+track: ccna
+module: 14-network-security-fundamentals
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 100
+exam_mapping:
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.7.c Storm control (confirm on the official exam page)"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.7.d RA guard (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml, physical]
+validation_status: static-review
+requirements:
+  - >-
+    Cisco IOSvL2 15.2 (CML reference platform image) for SW1 - accepts storm-control and RA guard commands; CML-Free
+    substitutes IOL-L2. Virtual switches do not police storms in hardware: a physical Catalyst 2960-X/9200 is needed
+    to see storm-control drop or err-disable traffic
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1 - CML-Free substitutes IOL-XE"
+  - "2 x Ubuntu 22.04/24.04 containers or VMs (free) for PC1 and ROGUE; ROGUE needs the thc-ipv6 package (atk6-fake_router6) or radvd"
+  - "Packet Tracer is not suitable: it does not implement RA guard"
+  - "4 nodes: fits the CML-Free node limit"
+summary: >-
+  An access switch gets a measured broadcast baseline, then storm control in packets per second with trap and shutdown
+  actions and err-disable recovery. A rogue host then advertises itself as an IPv6 router; learners see PC1 adopt the
+  rogue default route, attach a device-role host RA guard policy to the access ports and prove the rogue RAs are dropped
+  while the real router's RAs still arrive.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Legitimate gateway 192.168.10.1, 2001:db8:0:10::1, link-local fe80::1"
+  - name: SW1
+    type: switch
+    image: "IOSvL2 15.2 (physical Catalyst 2960-X/9200 for storm enforcement)"
+    config: configs/final/SW1.cfg
+    role: "Access switch with storm control and RA guard"
+  - {name: PC1, type: workstation, image: "Ubuntu 22.04 container", role: "User host 192.168.10.11 + SLAAC"}
+  - {name: ROGUE, type: workstation, image: "Ubuntu 22.04 container with thc-ipv6 / radvd", role: "Storm source and rogue IPv6 router 192.168.10.66"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", subnet: "192.168.10.0/24", note: "Access VLAN 10, uplink to the real router"}
+  - {a: "SW1:GigabitEthernet0/1", b: "PC1:eth0", subnet: "192.168.10.0/24", note: "Access VLAN 10"}
+  - {a: "SW1:GigabitEthernet0/2", b: "ROGUE:eth0", subnet: "192.168.10.0/24", note: "Access VLAN 10"}
+objectives:
+  - "ccna-200-301-v2.0:4.7.c"
+  - "ccna-200-301-v2.0:4.7.d"

@@ -1,0 +1,403 @@
+certification: encor-350-401-v1.2
+topic: "1.4"
+questions:
+  - id: encor-350-401-v1.2-1.4-q0001
+    difficulty: easy
+    type: single
+    question: "In the Cisco Modular QoS CLI (MQC), what is the correct relationship between the three building blocks?"
+    choices:
+      - {id: A, text: "policy-map classifies traffic, class-map applies actions, service-policy defines queue sizes", explanation: "Incorrect. The roles of class-map and policy-map are reversed."}
+      - {id: B, text: "class-map attaches the policy to the interface, policy-map lists ACLs, service-policy marks packets", explanation: "Incorrect. These roles are mixed up."}
+      - {id: C, text: "class-map classifies traffic, policy-map applies actions per class, service-policy attaches the policy to an interface", explanation: "Correct. This is the MQC model."}
+      - {id: D, text: "service-policy classifies traffic, class-map attaches it, policy-map defines the interface direction", explanation: "Incorrect. service-policy is the attachment step."}
+    answer: [C]
+    explanation: "MQC: classify (class-map), define actions (policy-map), apply in a direction (service-policy input|output)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0002
+    difficulty: easy
+    type: scenario
+    question: |-
+      Refer to the configuration. Which packets match class VOICE?
+      ```
+      class-map match-all VOICE
+       match dscp ef
+       match access-group name VOICE-RTP
+      ```
+    choices:
+      - {id: A, text: "Packets marked EF or packets that match the ACL VOICE-RTP", explanation: "Incorrect. That would be match-any."}
+      - {id: B, text: "Packets marked EF that also match the ACL VOICE-RTP", explanation: "Correct. match-all requires every match statement to be true."}
+      - {id: C, text: "Only packets that match the ACL, because DSCP is ignored when an ACL is present", explanation: "Incorrect. Both conditions are evaluated."}
+      - {id: D, text: "All packets, because match-all matches everything", explanation: "Incorrect. match-all is a logical AND, not a wildcard."}
+    answer: [B]
+    explanation: "match-all (the default) = AND; match-any = OR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0003
+    difficulty: easy
+    type: single
+    question: "Which DSCP decimal value corresponds to Expedited Forwarding (EF)?"
+    choices:
+      - {id: A, text: "46", explanation: "Correct. EF is DSCP 46 (binary 101110)."}
+      - {id: B, text: "34", explanation: "Incorrect. 34 is AF41."}
+      - {id: C, text: "48", explanation: "Incorrect. 48 is CS6."}
+      - {id: D, text: "40", explanation: "Incorrect. 40 is CS5."}
+    answer: [A]
+    explanation: "EF (RFC 3246) is used for voice bearer traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc3246", "https://www.rfc-editor.org/rfc/rfc4594"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0004
+    difficulty: medium
+    type: single
+    question: "A class-map uses 'match dscp af31'. Which decimal DSCP value does it match?"
+    choices:
+      - {id: A, text: "30", explanation: "Incorrect. 30 is AF33."}
+      - {id: B, text: "28", explanation: "Incorrect. 28 is AF32."}
+      - {id: C, text: "24", explanation: "Incorrect. 24 is CS3."}
+      - {id: D, text: "26", explanation: "Correct. AFxy = 8x + 2y, so AF31 = 24 + 2 = 26."}
+    answer: [D]
+    explanation: "AF classes: AF11 10, AF21 18, AF31 26, AF41 34; drop precedence adds 2 per step."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0005
+    difficulty: medium
+    type: single
+    question: "Within AF class 2, which marking is dropped first by DSCP-based WRED when the queue starts to fill?"
+    choices:
+      - {id: A, text: "AF21", explanation: "Incorrect. AF21 has the lowest drop precedence in the class."}
+      - {id: B, text: "CS2", explanation: "Incorrect. CS2 is not part of the AF2 drop-precedence set."}
+      - {id: C, text: "AF22", explanation: "Incorrect. AF22 is dropped before AF21 but after AF23."}
+      - {id: D, text: "AF23", explanation: "Correct. Drop precedence 3 is the highest and is dropped first."}
+    answer: [D]
+    explanation: "In AFxy, x is the queue/class and y is the drop precedence (1 low, 3 high)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. What happens to voice traffic during congestion?
+      ```
+      policy-map WAN-EDGE
+       class VOICE
+        priority percent 20
+       class VIDEO
+        bandwidth remaining percent 40
+       class class-default
+        fair-queue
+      !
+      interface GigabitEthernet0/0/1
+       service-policy output WAN-EDGE
+      ```
+    choices:
+      - {id: A, text: "It is shaped to 20% and delayed in a buffer when it exceeds that rate", explanation: "Incorrect. Priority traffic over the limit is dropped, not shaped."}
+      - {id: B, text: "It can use 100% of the link because priority has no limit", explanation: "Incorrect. The priority class is policed to its rate during congestion."}
+      - {id: C, text: "It is served first from a strict-priority queue and policed to 20% of the bandwidth", explanation: "Correct. LLQ has an implicit policer during congestion."}
+      - {id: D, text: "It is guaranteed 20% of the bandwidth that remains after VIDEO is served", explanation: "Incorrect. Priority is served before other classes, not after."}
+    answer: [C]
+    explanation: "'priority' creates the low-latency queue (LLQ); its implicit policer protects the other classes from starvation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0007
+    difficulty: medium
+    type: single
+    question: "An output policy on a 100-Mbps interface has 'priority percent 30' for VOICE and 'bandwidth remaining percent 50' for DATA. During congestion, what is the minimum bandwidth DATA receives if VOICE uses its full allocation?"
+    choices:
+      - {id: A, text: "50 Mbps", explanation: "Incorrect. That applies 50% to the full link instead of the remaining bandwidth."}
+      - {id: B, text: "35 Mbps", explanation: "Correct. Remaining bandwidth is 100 - 30 = 70 Mbps, and 50% of that is 35 Mbps."}
+      - {id: C, text: "20 Mbps", explanation: "Incorrect. That subtracts 30 from 50."}
+      - {id: D, text: "15 Mbps", explanation: "Incorrect. That takes 50% of the priority allocation."}
+    answer: [B]
+    explanation: "'bandwidth remaining percent' is a share of what is left after priority traffic is served."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0008
+    difficulty: easy
+    type: single
+    question: "In which direction can a traffic shaping policy ('shape average') be applied?"
+    choices:
+      - {id: A, text: "Output only", explanation: "Correct. Shaping delays packets in a queue, which happens on egress."}
+      - {id: B, text: "Neither; shaping is applied globally", explanation: "Incorrect. Shaping is applied per interface or class in output policies."}
+      - {id: C, text: "Input only", explanation: "Incorrect. Shaping cannot be applied inbound."}
+      - {id: D, text: "Both input and output", explanation: "Incorrect. Only policing works in both directions."}
+    answer: [A]
+    explanation: "Policing drops or remarks excess traffic and works inbound or outbound; shaping buffers excess traffic outbound."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. What happens to traffic in class SCAVENGER that exceeds 5 Mbps?
+      ```
+      policy-map EDGE-IN
+       class SCAVENGER
+        police cir 5000000 conform-action transmit exceed-action drop
+      !
+      interface GigabitEthernet1/0/10
+       service-policy input EDGE-IN
+      ```
+    choices:
+      - {id: A, text: "It is placed into the priority queue", explanation: "Incorrect. Policing does not move traffic to another queue."}
+      - {id: B, text: "It is dropped as it arrives on the interface", explanation: "Correct. Policing with exceed-action drop discards excess traffic immediately."}
+      - {id: C, text: "It is remarked to CS1 and transmitted", explanation: "Incorrect. The exceed action is drop, not set-dscp-transmit."}
+      - {id: D, text: "It is buffered and sent later at 5 Mbps", explanation: "Incorrect. That is shaping, which is outbound only."}
+    answer: [B]
+    explanation: "Policers do not buffer; they transmit, remark or drop based on token-bucket conformance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show policy-map interface GigabitEthernet0/0/0 input
+        Service-policy input: EDGE-IN
+
+          Class-map: SCAVENGER (match-any)
+            59357 packets, 70000000 bytes
+            30 second offered rate 5803000 bps, drop rate 812000 bps
+            Match: dscp cs1 (8)
+            police:
+                cir 5000000 bps, bc 156250 bytes
+              conformed 51234 packets, 60123456 bytes; actions:
+                transmit
+              exceeded 8123 packets, 9876543 bytes; actions:
+                drop
+              conformed 4991000 bps, exceeded 812000 bps
+      ```
+    choices:
+      - {id: A, text: "The class is shaped to 5 Mbps and excess packets are queued", explanation: "Incorrect. The output shows a policer with a drop action."}
+      - {id: B, text: "No traffic matches the class because DSCP CS1 is not trusted", explanation: "Incorrect. Packets and bytes are counted."}
+      - {id: C, text: "Traffic above the 5-Mbps CIR is being dropped by the policer", explanation: "Correct. The exceeded rate (812 kbps) matches the drop rate."}
+      - {id: D, text: "Exceeding packets are remarked to CS1 and transmitted", explanation: "Incorrect. The exceed action is drop."}
+    answer: [C]
+    explanation: "The burst 156250 bytes equals CIR/32 in bytes (250 ms of traffic), which is the default Bc when none is set."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0011
+    difficulty: hard
+    type: single
+    question: "A policy has 'shape average 20000000' with a committed burst (Bc) of 200000 bits. What is the shaping interval Tc?"
+    choices:
+      - {id: A, text: "125 ms", explanation: "Incorrect. 125 ms does not follow from these values."}
+      - {id: B, text: "1 ms", explanation: "Incorrect. That is off by a factor of ten."}
+      - {id: C, text: "100 ms", explanation: "Incorrect. That is off by a factor of ten."}
+      - {id: D, text: "10 ms", explanation: "Correct. Tc = Bc / CIR = 200,000 / 20,000,000 = 0.01 s."}
+    answer: [D]
+    explanation: "Shaping sends Bc bits every Tc; Tc = Bc / CIR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. What does it implement?
+      ```
+      policy-map CHILD
+       class VOICE
+        priority percent 25
+       class class-default
+        fair-queue
+      policy-map PARENT
+       class class-default
+        shape average 50000000
+        service-policy CHILD
+      !
+      interface GigabitEthernet0/0/2
+       service-policy output PARENT
+      ```
+    choices:
+      - {id: A, text: "Hierarchical QoS: shape to the 50-Mbps service rate, then queue with LLQ inside it", explanation: "Correct. The parent shaper creates artificial congestion so the child queues work."}
+      - {id: B, text: "LLQ at the full Gigabit rate with no shaping", explanation: "Incorrect. The parent shapes to 50 Mbps."}
+      - {id: C, text: "Input policing of all traffic to 50 Mbps", explanation: "Incorrect. The policy is output and uses shaping, not policing."}
+      - {id: D, text: "Two separate policies that run on different interfaces", explanation: "Incorrect. PARENT nests CHILD on the same interface."}
+    answer: [A]
+    explanation: "HQoS is typical when the physical port is faster than the purchased WAN rate (sub-rate Ethernet handoff)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0013
+    difficulty: medium
+    type: single
+    question: "A Cisco Catalyst 9000 access port receives packets from an IP phone with DSCP EF and no QoS trust command configured. How does the switch treat the marking by default?"
+    choices:
+      - {id: A, text: "It drops packets marked EF from untrusted ports", explanation: "Incorrect. Marking does not cause drops."}
+      - {id: B, text: "It trusts and keeps the DSCP value", explanation: "Correct. Catalyst 9000 switches trust DSCP by default."}
+      - {id: C, text: "It rewrites the DSCP to 0", explanation: "Incorrect. Older platforms with 'mls qos' enabled behaved like that; Catalyst 9000 does not."}
+      - {id: D, text: "It copies the CoS to DSCP using a fixed map", explanation: "Incorrect. DSCP is preserved by default."}
+    answer: [B]
+    explanation: "On Catalyst 9000, apply an input policy to remark at the trust boundary if endpoints should not be trusted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two actions are typically configured in an input policy at the access edge? (Choose two.)"
+    choices:
+      - {id: A, text: "Low-latency queuing with 'priority'", explanation: "Incorrect. Queuing actions are applied on egress."}
+      - {id: B, text: "Classification and marking with 'set dscp'", explanation: "Correct. Marking close to the source establishes the trust boundary."}
+      - {id: C, text: "Bandwidth guarantees with 'bandwidth percent'", explanation: "Incorrect. Bandwidth guarantees are egress queuing actions."}
+      - {id: D, text: "Policing with 'police'", explanation: "Correct. Policers can limit traffic as it enters."}
+      - {id: E, text: "Shaping with 'shape average'", explanation: "Incorrect. Shaping is output only."}
+    answer: [B, D]
+    explanation: "Ingress: classify, mark, police. Egress: queue, shape, and possibly police or remark."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0015
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. Which DSCP value do packets matched by class SIGNALING leave with?
+      ```
+      class-map match-any SIGNALING
+       match protocol sip
+      policy-map MARK-IN
+       class SIGNALING
+        set dscp cs3
+      ```
+    choices:
+      - {id: A, text: "26", explanation: "Incorrect. 26 is AF31."}
+      - {id: B, text: "46", explanation: "Incorrect. 46 is EF."}
+      - {id: C, text: "24", explanation: "Correct. CS3 = 3 x 8 = 24."}
+      - {id: D, text: "3", explanation: "Incorrect. 3 is the class selector number, not the DSCP value."}
+    answer: [C]
+    explanation: "Class selector CSx = 8x (CS3 = 24, CS5 = 40, CS6 = 48). 'match protocol' uses NBAR for classification."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2474", "https://www.rfc-editor.org/rfc/rfc4594"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0016
+    difficulty: medium
+    type: single
+    question: "What happens to traffic that does not match any class-map listed in a policy-map?"
+    choices:
+      - {id: A, text: "It is dropped", explanation: "Incorrect. Unmatched traffic is not dropped by default."}
+      - {id: B, text: "It bypasses the interface queue entirely", explanation: "Incorrect. All egress traffic goes through the interface queuing system."}
+      - {id: C, text: "It is placed in the priority queue", explanation: "Incorrect. Only traffic in a class with 'priority' uses the LLQ."}
+      - {id: D, text: "It falls into class-default", explanation: "Correct. class-default is always present and catches unmatched traffic."}
+    answer: [D]
+    explanation: "Configure fair-queue, bandwidth or WRED under class-default to control unclassified traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0017
+    difficulty: hard
+    type: single
+    question: "A 1-Gbps interface has 'priority percent 25' for VOICE and 'bandwidth remaining percent 40' for VIDEO. VOICE uses its full allocation and the link is congested. How much bandwidth is VIDEO guaranteed?"
+    choices:
+      - {id: A, text: "300 Mbps", explanation: "Correct. Remaining = 1000 - 250 = 750 Mbps; 40% of 750 = 300 Mbps."}
+      - {id: B, text: "400 Mbps", explanation: "Incorrect. That applies 40% to the full link."}
+      - {id: C, text: "100 Mbps", explanation: "Incorrect. That applies 40% to the priority allocation."}
+      - {id: D, text: "150 Mbps", explanation: "Incorrect. This does not follow from the remaining bandwidth."}
+    answer: [A]
+    explanation: "Check calculations against the remaining bandwidth after priority classes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0018
+    difficulty: easy
+    type: single
+    question: "Which statement describes policing compared with shaping?"
+    choices:
+      - {id: A, text: "Policing buffers excess traffic, while shaping drops it immediately", explanation: "Incorrect. This reverses the two behaviors."}
+      - {id: B, text: "Both mechanisms buffer traffic and differ only in their direction", explanation: "Incorrect. Policing does not buffer."}
+      - {id: C, text: "Both mechanisms drop traffic and differ only in their burst size", explanation: "Incorrect. Shaping queues excess traffic."}
+      - {id: D, text: "Policing drops or remarks excess traffic, while shaping buffers it and sends it later", explanation: "Correct. Shaping adds delay but fewer drops; policing adds drops but no delay."}
+    answer: [D]
+    explanation: "Use shaping toward a slower service rate and policing to enforce a contract or limit unwanted traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. What does it indicate?
+      ```
+          Class-map: VIDEO (match-all)
+            884123 packets, 1123543210 bytes
+            30 second offered rate 41250000 bps, drop rate 3120000 bps
+            Match: dscp af41 (34)
+            Queueing
+            queue limit 64 packets
+            (queue depth/total drops/no-buffer drops) 64/18234/0
+            (pkts output/bytes output) 865889/1100387210
+            bandwidth remaining 30%
+      ```
+    choices:
+      - {id: A, text: "The VIDEO class has strict priority and therefore never drops", explanation: "Incorrect. The class uses bandwidth remaining, not priority."}
+      - {id: B, text: "The VIDEO queue is full and tail-dropping because offered load exceeds its share during congestion", explanation: "Correct. Queue depth equals the limit and drops are increasing."}
+      - {id: C, text: "No packets match the class because the DSCP is not trusted", explanation: "Incorrect. Packets are matched and counted."}
+      - {id: D, text: "The VIDEO class is policed and excess packets are remarked to AF42", explanation: "Incorrect. There is no policer in this class."}
+    answer: [B]
+    explanation: "Read 'show policy-map interface' for offered rate, drop rate, queue depth and drops per class."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0020
+    difficulty: medium
+    type: config-task
+    question: "Write an output QoS policy named WAN-EDGE for GigabitEthernet0/0/1: voice marked EF gets strict priority for 20% of the bandwidth, video marked AF41 gets 40% of the remaining bandwidth, and all other traffic uses fair queuing. Include the verification command."
+    model_answer: |-
+      configure terminal
+      class-map match-any VOICE
+       match dscp ef
+      class-map match-any VIDEO
+       match dscp af41
+      policy-map WAN-EDGE
+       class VOICE
+        priority percent 20
+       class VIDEO
+        bandwidth remaining percent 40
+       class class-default
+        fair-queue
+      interface GigabitEthernet0/0/1
+       service-policy output WAN-EDGE
+      end
+      show policy-map interface GigabitEthernet0/0/1 output
+    explanation: "Classify with class-maps, act in the policy-map (priority for LLQ, bandwidth remaining for the share of non-priority bandwidth, fair-queue in class-default) and attach outbound with service-policy. Verify per-class counters with 'show policy-map interface'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0021
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about the 'priority' command in an output policy-map are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It buffers excess priority traffic indefinitely", explanation: "Incorrect. Excess priority traffic is dropped during congestion."}
+      - {id: B, text: "It includes an implicit policer that limits the class during congestion", explanation: "Correct. This prevents starving other classes."}
+      - {id: C, text: "It can only be applied in the input direction", explanation: "Incorrect. Queuing is an output action."}
+      - {id: D, text: "It guarantees bandwidth only after all other classes are served", explanation: "Incorrect. Priority is served first, not last."}
+      - {id: E, text: "It creates a strict-priority low-latency queue", explanation: "Correct. Packets in the LLQ are served before other queues."}
+    answer: [B, E]
+    explanation: "Design guidance limits total priority traffic (commonly about 33% of the link) so other classes are not starved."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html", "https://www.rfc-editor.org/rfc/rfc4594"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.4-q0022
+    difficulty: medium
+    type: single
+    question: "What does the command 'set dscp af21' in a policy-map class do?"
+    choices:
+      - {id: A, text: "It matches packets that already carry DSCP 18", explanation: "Incorrect. 'set' marks; 'match' classifies."}
+      - {id: B, text: "It marks matching packets with DSCP 21", explanation: "Incorrect. AF21 is a name, not the decimal value."}
+      - {id: C, text: "It marks matching packets with DSCP 18", explanation: "Correct. AF21 = 8 x 2 + 2 = 18."}
+      - {id: D, text: "It sets the CoS to 2 and the DSCP to 1", explanation: "Incorrect. It sets only the DSCP field."}
+    answer: [C]
+    explanation: "Mark at the edge with 'set dscp', classify downstream with 'match dscp'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc2597"]
+    source: original

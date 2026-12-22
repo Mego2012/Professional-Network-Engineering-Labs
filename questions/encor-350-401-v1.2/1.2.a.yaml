@@ -1,0 +1,351 @@
+certification: encor-350-401-v1.2
+topic: "1.2.a"
+questions:
+  - id: encor-350-401-v1.2-1.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which Cisco Catalyst SD-WAN component forms the control plane, running OMP and distributing routes and policy to WAN Edge routers?"
+    choices:
+      - {id: A, text: "SD-WAN Controller (formerly vSmart)", explanation: "Correct. The Controller is the centralized control plane and OMP route reflector."}
+      - {id: B, text: "SD-WAN Analytics (formerly vAnalytics)", explanation: "Incorrect. Analytics is an optional reporting service, not the control plane."}
+      - {id: C, text: "SD-WAN Manager (formerly vManage)", explanation: "Incorrect. The Manager is the management plane (GUI, configuration, monitoring)."}
+      - {id: D, text: "SD-WAN Validator (formerly vBond)", explanation: "Incorrect. The Validator is the orchestration plane: authentication and onboarding."}
+    answer: [A]
+    explanation: "Manager = management, Validator = orchestration, Controller = control, WAN Edge = data plane."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which SD-WAN component is the first point of contact for a new WAN Edge router and authenticates it before it learns about the other controllers?"
+    choices:
+      - {id: A, text: "SD-WAN Manager", explanation: "Incorrect. The Manager is reached after orchestration by the Validator."}
+      - {id: B, text: "SD-WAN Validator", explanation: "Correct. The Validator authenticates the device and tells it which Controllers and Managers to join."}
+      - {id: C, text: "The nearest WAN Edge router in the same site", explanation: "Incorrect. Edges do not onboard each other."}
+      - {id: D, text: "SD-WAN Controller", explanation: "Incorrect. The Edge reaches the Controller only after the Validator has authenticated it."}
+    answer: [B]
+    explanation: "The Validator (vBond) orchestrates onboarding and helps with NAT traversal."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which plane does the SD-WAN Manager provide?"
+    choices:
+      - {id: A, text: "Orchestration plane", explanation: "Incorrect. That is the SD-WAN Validator."}
+      - {id: B, text: "Control plane", explanation: "Incorrect. That is the SD-WAN Controller."}
+      - {id: C, text: "Management plane", explanation: "Correct. It provides the GUI, configuration groups/templates, monitoring and REST APIs."}
+      - {id: D, text: "Data plane", explanation: "Incorrect. That is the WAN Edge routers."}
+    answer: [C]
+    explanation: "The Manager pushes configuration and policy; it does not take part in OMP route exchange."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which devices form the data plane of a Cisco Catalyst SD-WAN fabric?"
+    choices:
+      - {id: A, text: "SD-WAN Validators", explanation: "Incorrect. Validators authenticate devices; no user traffic passes through them."}
+      - {id: B, text: "SD-WAN Managers", explanation: "Incorrect. Managers are management systems and never forward user traffic."}
+      - {id: C, text: "SD-WAN Controllers", explanation: "Incorrect. Controllers handle routing and policy, not user traffic."}
+      - {id: D, text: "WAN Edge routers", explanation: "Correct. WAN Edge routers build IPsec tunnels and forward user traffic."}
+    answer: [D]
+    explanation: "Only WAN Edges (Catalyst 8000, ISR, ASR and similar IOS XE devices) forward data traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0005
+    difficulty: medium
+    type: single
+    question: "Between which devices are OMP sessions established in a Catalyst SD-WAN fabric?"
+    choices:
+      - {id: A, text: "Only between the SD-WAN Manager and the SD-WAN Validator", explanation: "Incorrect. The Manager and Validator do not run OMP route exchange."}
+      - {id: B, text: "Between the WAN Edge routers and the provider edge routers of each transport ISP", explanation: "Incorrect. OMP is internal to the overlay."}
+      - {id: C, text: "Between each WAN Edge and the SD-WAN Controllers, and between Controllers", explanation: "Correct. Edges never form OMP sessions with each other; the Controller reflects routes."}
+      - {id: D, text: "Directly between every pair of WAN Edge routers in a full mesh", explanation: "Incorrect. Edge-to-edge OMP peering does not exist."}
+    answer: [C]
+    explanation: "OMP runs inside the secure DTLS/TLS control connections to the Controllers, which act like route reflectors and apply control policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which three values identify a TLOC (transport locator)? (Choose three.)"
+    choices:
+      - {id: A, text: "Service VPN number", explanation: "Incorrect. Service VPNs are LAN-side segments, not transport identifiers."}
+      - {id: B, text: "Color", explanation: "Correct. Identifies the transport, such as mpls or biz-internet."}
+      - {id: C, text: "System IP address", explanation: "Correct. Identifies the WAN Edge router that owns the TLOC."}
+      - {id: D, text: "Site ID", explanation: "Incorrect. The site ID is advertised with routes but is not part of the TLOC tuple."}
+      - {id: E, text: "Encapsulation", explanation: "Correct. IPsec or GRE."}
+      - {id: F, text: "Organization name", explanation: "Incorrect. The organization name is used in certificates, not in the TLOC."}
+    answer: [B, C, E]
+    explanation: "TLOC = {system IP, color, encapsulation}. TLOC routes are advertised in OMP so that Edges can build tunnels to each other."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "Which protocol runs inside every SD-WAN data plane tunnel to check liveness and measure loss, latency and jitter?"
+    choices:
+      - {id: A, text: "BFD", explanation: "Correct. BFD probes on each tunnel feed application-aware routing."}
+      - {id: B, text: "IP SLA ICMP echo", explanation: "Incorrect. SD-WAN tunnels use BFD, not IP SLA, for path monitoring."}
+      - {id: C, text: "OMP", explanation: "Incorrect. OMP is the control plane protocol between Edges and Controllers."}
+      - {id: D, text: "IKEv2 dead peer detection", explanation: "Incorrect. Tunnel keys are normally distributed by the Controller, not negotiated with IKE."}
+    answer: [A]
+    explanation: "BFD in SD-WAN is always on for tunnels; the default hello interval is 1 second with multiplier 7."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "Which protocol secures the control connections between a WAN Edge and the SD-WAN controllers by default?"
+    choices:
+      - {id: A, text: "IPsec with IKEv2", explanation: "Incorrect. IPsec protects the data plane, not the control connections."}
+      - {id: B, text: "SSH", explanation: "Incorrect. SSH is used for device access, not overlay control connections."}
+      - {id: C, text: "GRE", explanation: "Incorrect. GRE is an encapsulation without encryption."}
+      - {id: D, text: "DTLS", explanation: "Correct. DTLS is the default; TLS can be configured instead."}
+    answer: [D]
+    explanation: "Control connections use DTLS (UDP) by default or TLS (TCP), authenticated with certificates."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0009
+    difficulty: easy
+    type: single
+    question: "On a Cisco Catalyst SD-WAN WAN Edge, which VPN contains the WAN transport interfaces?"
+    choices:
+      - {id: A, text: "VPN 1", explanation: "Incorrect. VPN 1 is a typical service VPN for user traffic."}
+      - {id: B, text: "VPN 0", explanation: "Correct. VPN 0 is the transport VPN where TLOC interfaces live."}
+      - {id: C, text: "VPN 65535", explanation: "Incorrect. This is not the transport VPN."}
+      - {id: D, text: "VPN 512", explanation: "Incorrect. VPN 512 is the out-of-band management VPN."}
+    answer: [B]
+    explanation: "VPN 0 = transport, VPN 512 = management, other VPNs = service VPNs (VRFs) on the LAN side."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0010
+    difficulty: hard
+    type: single
+    question: "Why must the SD-WAN Validator have a public IP address or a static 1:1 NAT?"
+    choices:
+      - {id: A, text: "It must build IPsec data tunnels to every WAN Edge router in the fabric", explanation: "Incorrect. It has control connections only, no data tunnels."}
+      - {id: B, text: "It runs OMP with every WAN Edge router and must therefore be reachable directly on the public Internet", explanation: "Incorrect. OMP runs with the Controller, not with the Validator."}
+      - {id: C, text: "Edges behind NAT reach it first, and it reports their public IP and port for NAT traversal", explanation: "Correct. The Validator works like a STUN server for devices behind NAT."}
+      - {id: D, text: "It forwards user traffic between sites that are behind NAT devices", explanation: "Incorrect. No user traffic passes through the Validator."}
+    answer: [C]
+    explanation: "All devices must be able to reach the Validator; it cannot sit behind a NAT that hides it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which statement about the SD-WAN Controller is correct?"
+    choices:
+      - {id: A, text: "It reflects OMP routes and applies centralized control policy, but no user traffic passes through it", explanation: "Correct. It is a pure control plane element."}
+      - {id: B, text: "It is the only component that needs a public IP address", explanation: "Incorrect. That requirement applies to the Validator."}
+      - {id: C, text: "It stores configuration groups and templates and pushes them to all WAN Edge routers over NETCONF sessions", explanation: "Incorrect. That is the SD-WAN Manager."}
+      - {id: D, text: "It forwards traffic between sites when direct tunnels are not available", explanation: "Incorrect. Even in hub-and-spoke designs a WAN Edge hub forwards traffic, not the Controller."}
+    answer: [A]
+    explanation: "Centralized control policy on the Controller can change topology (hub-and-spoke) by filtering or modifying TLOC and OMP routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0012
+    difficulty: hard
+    type: single
+    question: "How are the IPsec keys for SD-WAN data plane tunnels exchanged between WAN Edge routers by default?"
+    choices:
+      - {id: A, text: "Every pair of WAN Edge routers runs a full IKEv2 negotiation with certificates before building each tunnel", explanation: "Incorrect. IKE between Edges is not used in the default model."}
+      - {id: B, text: "Each Edge generates its keys and advertises them through OMP to the Controller, which distributes them", explanation: "Correct. This removes the need for IKE between Edges."}
+      - {id: C, text: "Keys are exchanged inside the BFD sessions of each tunnel", explanation: "Incorrect. BFD only checks liveness and quality."}
+      - {id: D, text: "The SD-WAN Manager stores a pre-shared key for every pair of sites", explanation: "Incorrect. The Manager does not distribute tunnel keys."}
+    answer: [B]
+    explanation: "Key distribution through the Controller scales far better than pairwise IKE negotiations in a full mesh."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two types of routes does OMP advertise? (Choose two.)"
+    choices:
+      - {id: A, text: "BGP EVPN type 2 MAC routes", explanation: "Incorrect. EVPN route types are not used by OMP."}
+      - {id: B, text: "OMP routes for service-side prefixes", explanation: "Correct. These are the LAN prefixes learned from the service VPNs."}
+      - {id: C, text: "OSPF type 5 LSAs", explanation: "Incorrect. OSPF LSAs are not OMP route types."}
+      - {id: D, text: "TLOC routes", explanation: "Correct. These describe transport locators so that tunnels can be built."}
+      - {id: E, text: "LISP map-register messages", explanation: "Incorrect. LISP is the SD-Access control plane, not OMP."}
+    answer: [B, D]
+    explanation: "OMP carries three route types: OMP routes, TLOC routes and service routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from a WAN Edge. Which statement is correct?
+      ```
+      Edge1# show sdwan bfd sessions
+                                            SOURCE TLOC      REMOTE TLOC                                        DST PUBLIC         DETECT      TX
+      SYSTEM IP        SITE ID  STATE       COLOR            COLOR            SOURCE IP        DST PUBLIC IP    PORT        ENCAP  MULTIPLIER  INTERVAL(msec)
+      ----------------------------------------------------------------------------------------------------------------------------------------------------------------
+      10.255.0.12      200      up          mpls             mpls             192.168.1.2      192.168.2.2      12346       ipsec  7           1000
+      10.255.0.12      200      down        biz-internet     biz-internet     198.51.100.2     203.0.113.10     12366       ipsec  7           1000
+      ```
+    choices:
+      - {id: A, text: "The tunnels use GRE encapsulation, so BFD cannot measure loss and latency", explanation: "Incorrect. ENCAP shows ipsec, and BFD works over both encapsulations."}
+      - {id: B, text: "All tunnels to site 200 are down, so the site is unreachable", explanation: "Incorrect. The mpls session is up."}
+      - {id: C, text: "The output shows OMP sessions to two Controllers, one of which is down", explanation: "Incorrect. BFD sessions are data plane tunnels to another Edge, not OMP peers."}
+      - {id: D, text: "Traffic to site 200 can still use the tunnel over the mpls transport", explanation: "Correct. The mpls tunnel is up; only the biz-internet tunnel is down."}
+    answer: [D]
+    explanation: "Each row is one data plane tunnel (local color to remote color). BFD with 1000 ms hellos and multiplier 7 detects failures and measures path quality."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html", "https://www.rfc-editor.org/rfc/rfc5880"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0015
+    difficulty: hard
+    type: single
+    question: "Two WAN Edges have the TLOC color mpls configured with the 'restrict' option. What is the effect?"
+    choices:
+      - {id: A, text: "The mpls TLOC is advertised only to the SD-WAN Manager and not to Controllers", explanation: "Incorrect. Restrict does not change OMP advertisement."}
+      - {id: B, text: "The mpls TLOC can no longer build any data plane tunnels to remote sites", explanation: "Incorrect. Tunnels to the same color still form."}
+      - {id: C, text: "The mpls TLOC builds tunnels only to remote TLOCs that also use the mpls color", explanation: "Correct. Restrict prevents tunnels to TLOCs of other colors."}
+      - {id: D, text: "The mpls TLOC uses GRE instead of IPsec encapsulation for all of its tunnels", explanation: "Incorrect. Encapsulation is a separate setting."}
+    answer: [C]
+    explanation: "Use 'restrict' when transports cannot reach each other, for example a private MPLS network with no path to the Internet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0016
+    difficulty: hard
+    type: single
+    question: "All SD-WAN Controllers become unreachable from a site, but the transports are up. What happens to existing data plane traffic?"
+    choices:
+      - {id: A, text: "Traffic is redirected through the SD-WAN Manager until a Controller returns", explanation: "Incorrect. The Manager never forwards user traffic."}
+      - {id: B, text: "WAN Edges keep forwarding using the last known routes and keys for the OMP graceful restart period", explanation: "Correct. OMP graceful restart preserves forwarding state."}
+      - {id: C, text: "All data plane tunnels are torn down immediately", explanation: "Incorrect. Graceful restart keeps the data plane running."}
+      - {id: D, text: "WAN Edges start exchanging OMP routes and TLOCs directly with each other until a Controller returns", explanation: "Incorrect. Edges never peer with each other in OMP."}
+    answer: [B]
+    explanation: "Separating control and data planes means a control plane outage does not stop existing forwarding immediately, but no route or policy changes are learned."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0017
+    difficulty: medium
+    type: single
+    question: "What is the SD-WAN system IP of a WAN Edge?"
+    choices:
+      - {id: A, text: "The virtual IP address of the LAN gateway in the service VPN", explanation: "Incorrect. Service-side addresses are not the system IP."}
+      - {id: B, text: "The public IP address of the transport interface in VPN 0", explanation: "Incorrect. That is the TLOC's public IP, not the system IP."}
+      - {id: C, text: "The management address in VPN 512", explanation: "Incorrect. The management VPN address is separate."}
+      - {id: D, text: "A unique device identifier, similar to a router ID, that is part of each TLOC", explanation: "Correct. It does not need to be routable in the underlay."}
+    answer: [D]
+    explanation: "The system IP and site ID together identify a device and its location in the overlay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two conditions must be met before a WAN Edge can join the overlay? (Choose two.)"
+    choices:
+      - {id: A, text: "Its serial or chassis number is in the authorized device list", explanation: "Correct. Controllers accept only devices in the list synchronized from the Manager."}
+      - {id: B, text: "It must have a static route to every other WAN Edge", explanation: "Incorrect. Edges learn TLOCs through OMP."}
+      - {id: C, text: "It must be in the same site ID as the SD-WAN Validator", explanation: "Incorrect. Site IDs identify sites; they are not an onboarding check."}
+      - {id: D, text: "Its certificate matches the overlay's organization name", explanation: "Correct. The organization name must match on all devices."}
+      - {id: E, text: "It must run OSPF with the SD-WAN Controllers", explanation: "Incorrect. Control connections use DTLS/TLS and OMP, not OSPF."}
+    answer: [A, D]
+    explanation: "Onboarding uses certificate-based mutual authentication, the organization name and an allowlist of device serial numbers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0019
+    difficulty: easy
+    type: single
+    question: "What does a service VPN on a Cisco IOS XE WAN Edge correspond to?"
+    choices:
+      - {id: A, text: "A VRF that segments the LAN-side traffic", explanation: "Correct. Service VPNs are implemented as VRFs on IOS XE."}
+      - {id: B, text: "A site-to-site IPsec tunnel to the data center", explanation: "Incorrect. Tunnels are built in the transport VPN."}
+      - {id: C, text: "The out-of-band management network", explanation: "Incorrect. That is VPN 512 (Mgmt-Intf)."}
+      - {id: D, text: "A Layer 2 VLAN on the WAN transport", explanation: "Incorrect. Service VPNs are Layer 3 segments."}
+    answer: [A]
+    explanation: "Segmentation is end to end: the VPN label is carried in the data plane so traffic stays in its VPN across the overlay."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which command on a Cisco IOS XE WAN Edge verifies its DTLS/TLS control connections to the Validator, Controllers and Manager?"
+    choices:
+      - {id: A, text: "show sdwan control connections", explanation: "Correct. It lists peer type, protocol, system IP, state and uptime."}
+      - {id: B, text: "show crypto ikev2 sa", explanation: "Incorrect. Control connections do not use IKEv2."}
+      - {id: C, text: "show ip ospf neighbor", explanation: "Incorrect. SD-WAN control connections are not OSPF."}
+      - {id: D, text: "show sdwan bfd sessions", explanation: "Incorrect. This shows data plane tunnels to other Edges."}
+    answer: [A]
+    explanation: "Use 'show sdwan control connections' first when an Edge does not join the overlay, then 'show sdwan control connection-history' for errors."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0021
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from a WAN Edge. What are the two peers listed?
+      ```
+      Edge1# show sdwan omp peers
+      R -> routes received
+      I -> routes installed
+      S -> routes sent
+
+                               DOMAIN    OVERLAY   SITE
+      PEER             TYPE    ID        ID        ID        STATE    UPTIME           R/I/S
+      ------------------------------------------------------------------------------------------
+      10.255.0.3       vsmart  1         1         1000      up       2:04:11:20       14/14/3
+      10.255.0.4       vsmart  1         1         1000      up       2:04:11:18       14/0/3
+      ```
+    choices:
+      - {id: A, text: "Two BFD sessions over the mpls and biz-internet colors", explanation: "Incorrect. BFD sessions are shown by 'show sdwan bfd sessions'."}
+      - {id: B, text: "The SD-WAN Validator and the SD-WAN Manager", explanation: "Incorrect. Neither one runs OMP route exchange with Edges."}
+      - {id: C, text: "Two SD-WAN Controllers acting as OMP route reflectors", explanation: "Correct. The type vsmart is the Controller."}
+      - {id: D, text: "Two remote WAN Edge routers in site 1000", explanation: "Incorrect. Edges do not form OMP peerings with each other."}
+    answer: [C]
+    explanation: "Redundant Controllers are normal; the Edge receives the same routes from both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0022
+    difficulty: hard
+    type: multiple
+    question: "Which two encapsulations can a WAN Edge TLOC use for data plane tunnels? (Choose two.)"
+    choices:
+      - {id: A, text: "L2TPv3", explanation: "Incorrect. L2TPv3 is not a TLOC encapsulation."}
+      - {id: B, text: "IPsec", explanation: "Correct. IPsec is the default encapsulation."}
+      - {id: C, text: "VXLAN", explanation: "Incorrect. VXLAN is the SD-Access data plane, not a TLOC encapsulation."}
+      - {id: D, text: "GRE", explanation: "Correct. GRE can be configured, for example toward some services."}
+      - {id: E, text: "MPLS labels from LDP", explanation: "Incorrect. The underlay can be MPLS, but the tunnel encapsulation is IPsec or GRE."}
+    answer: [B, D]
+    explanation: "The encapsulation is part of the TLOC tuple; a WAN Edge can advertise one TLOC per color and encapsulation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-1.2.a-q0023
+    difficulty: medium
+    type: single
+    question: "Which protocol does the SD-WAN Manager use to push configuration to Cisco IOS XE WAN Edge routers?"
+    choices:
+      - {id: A, text: "TFTP", explanation: "Incorrect. TFTP is not the Manager's configuration mechanism."}
+      - {id: B, text: "SNMP set operations", explanation: "Incorrect. SNMP is used for monitoring, not configuration push."}
+      - {id: C, text: "OMP", explanation: "Incorrect. OMP carries routes and policy from the Controller."}
+      - {id: D, text: "NETCONF", explanation: "Correct. The Manager uses NETCONF over the control connection to configure devices."}
+    answer: [D]
+    explanation: "The Manager also exposes a REST API northbound for automation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book.html"]
+    source: original
