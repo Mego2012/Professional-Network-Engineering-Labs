@@ -7,19 +7,19 @@
 
 #### الشرح
 
-**الـ Router** جهاز يعمل في الطبقة الثالثة (Network Layer) من نموذج OSI، ووظيفته الأساسية ربط شبكات IP مختلفة ببعضها ونقل الـ Packets بينها. كل Interface في الـ Router تنتمي إلى شبكة مختلفة، ولذلك يُقال إن الـ Router «يفصل الـ Broadcast Domains» (Broadcast Domains): رسالة الـ Broadcast التي يرسلها جهاز في شبكة ما لا يمررها الـ Router إلى الشبكات الأخرى.
+**الـ Router** جهاز يعمل في الطبقة الثالثة (Network Layer) من نموذج OSI، ووظيفته الأساسية ربط شبكات IP مختلفة ببعضها ونقل الـ Packets بينها. كل Interface في الـ Router تنتمي إلى شبكة مختلفة، ولذلك يُقال إن الـ Router «يفصل الـ Broadcast Domains»: رسالة الـ Broadcast التي يرسلها جهاز في شبكة ما لا يمررها الـ Router إلى الشبكات الأخرى.
 
 يتخذ الـ Router قراره بناءً على **الـ Routing Table**. عندما تصل Packet، يقرأ الـ Router عنوان الوجهة (Destination IP) ويبحث في الجدول عن المسار الذي يطابقه. إذا طابق أكثر من مسار، يختار المسار ذا الـ Prefix الأطول، وهي قاعدة **أطول تطابق للـ Prefix (Longest Prefix Match)**. بعد ذلك يغلّف الـ Packet في Frame جديد مناسب لـ Interface الخروج، فيضع عنوان MAC الخاص بالـ Next Hop عنواناً للوجهة في الـ Frame، بينما يبقى عنوانا IP المصدر والوجهة كما هما (ما لم تُستخدم الـ NAT). ويُنقص الـ Router قيمة **TTL** بواحد في كل Hop، فإذا وصلت إلى الصفر أسقط الـ Packet وأرسل رسالة ICMP إلى المصدر.
 
 يتعلم الـ Router المسارات من ثلاثة مصادر: **الشبكات المتصلة مباشرة (Connected)** التي تظهر تلقائياً عند إعطاء الـ Interface عنواناً وتشغيلها، و**الـ Static Routes** التي يكتبها المهندس يدوياً، و**الـ Dynamic Routing Protocols** مثل OSPF التي تتبادل المعلومات مع الـ Routers المجاورة.
 
-إلى جانب التوجيه، يؤدي الـ Router في الشبكات الحقيقية وظائف أخرى كثيرة: فهو غالباً **الـ Default Gateway** للأجهزة، ويقدّم خدمة **DHCP** لتوزيع العناوين، ويطبّق **الـ NAT** على حافة الإنترنت، ويُنهي Tunnels **VPN** بين الفروع، ويطبّق قوائم التحكم في الوصول (ACLs) وPolicies الـ QoS. في الامتحان يكفي أن تعرف أن الـ Router هو الحد الفاصل بين الشبكات، وأنه نقطة الخروج الطبيعية من الـ LAN إلى الـ WAN أو الإنترنت.
+إلى جانب التوجيه، يؤدي الـ Router في الشبكات الحقيقية وظائف أخرى كثيرة: فهو غالباً **الـ Default Gateway** للأجهزة، ويقدّم خدمة **DHCP** لتوزيع العناوين، ويطبّق **الـ NAT** على حافة الإنترنت، ويُنهي Tunnels **VPN** بين الفروع، ويطبّق قوائم التحكم في الوصول (ACLs) وQoS Policies. في الامتحان يكفي أن تعرف أن الـ Router هو الحد الفاصل بين الشبكات، وأنه نقطة الخروج الطبيعية من الـ LAN إلى الـ WAN أو الإنترنت.
 
 ومن الفروق المهمة أن الـ Router يقرر بناءً على **عنوان IP**، أما الـ Switch التقليدي فيقرر بناءً على **عنوان MAC**. لذلك عندما يحتاج جهازان في شبكتين مختلفتين إلى التواصل، لا بد من جهاز يعمل في الطبقة الثالثة بينهما، سواء كان Router أو Switch من الطبقة الثالثة.
 
 #### مثال عملي
 
-Router فرع صغير R1 له Interface نحو الـ LAN وInterface نحو مزود الخدمة، وDefault Route نحو الإنترنت:
+R1 هو Router في فرع صغير، له Interface نحو الـ LAN وأخرى نحو مزود الخدمة، وDefault Route نحو الإنترنت:
 
 ```text
 R1(config)# interface GigabitEthernet0/0/1
@@ -50,28 +50,28 @@ L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0
 #### الأخطاء الشائعة
 
 - **الظن أن الـ Router يمرر الـ Broadcast.** الـ Router لا يمرر الـ Broadcast من شبكة إلى أخرى افتراضياً، ولذلك تحتاج خدمة مثل DHCP إلى Relay Agent (`ip helper-address`) إذا كان الـ Server في شبكة أخرى.
-- **نسيان أن Interfaces الـ Router مغلقة افتراضياً.** على كثير من Cisco Routers تكون الـ Interface `administratively down` حتى تكتب `no shutdown`.
+- **نسيان أن الـ Interfaces في الـ Router مغلقة افتراضياً.** على كثير من Cisco Routers تكون الـ Interface `administratively down` حتى تكتب `no shutdown`.
 - **الخلط بين عنوان MAC وعنوان IP في الـ Forwarding.** عنوان IP الوجهة لا يتغير عبر المسار، أما عناوين MAC فتتغير في كل Hop.
-- **وضع اثنين من الـ Interfaces في الـ Subnet نفسها.** يرفض IOS ذلك برسالة تفيد بتداخل الشبكة مع Interface أخرى.
+- **وضع اثنتين من الـ Interfaces في الـ Subnet نفسه.** يرفض IOS ذلك برسالة تفيد بتداخل الشبكة مع Interface أخرى.
 - **الاعتقاد أن المسار ذا الـ Metric الأقل يغلب دائماً.** أطول تطابق للـ Prefix يُفحص أولاً، ثم الـ Administrative Distance، ثم الـ Metric.
 
 #### استكشاف الأعطال
 
 1. تحقق من حالة الـ Interfaces بـ `show ip interface brief`: يجب أن تكون `up/up`. حالة `administratively down` تعني أنها مغلقة يدوياً، و`down/down` تعني غالباً مشكلة Cable أو أن الطرف الآخر مغلق.
 2. افحص الـ Routing Table بـ `show ip route` وابحث عن مسار يطابق الوجهة. إذا لم يوجد مسار ولا Default Route، فالـ Router يُسقط الـ Packet.
-3. تأكد أن الأجهزة تستخدم عنوان الـ Router الصحيح Default Gateway، وأنها في الـ Subnet نفسها.
-4. استخدم `ping` و`traceroute` من الـ Router نفسه لتحديد الـ Hop التي يتوقف عندها المسار.
+3. تأكد أن الأجهزة تستخدم عنوان الـ Router الصحيح بوصفه Default Gateway، وأنها في الـ Subnet نفسه.
+4. استخدم `ping` و`traceroute` من الـ Router نفسه لتحديد الـ Hop الذي يتوقف عنده المسار.
 5. تذكّر أن الاتصال يحتاج مساراً في الاتجاهين: الـ Router البعيد يجب أن يعرف طريق العودة إلى شبكتك.
 
 | العَرَض | السبب المرجح | الأمر الذي يكشفه |
 |---|---|---|
 | الـ Interface `administratively down` | لم يُكتب `no shutdown` | `show ip interface brief` |
-| لا يوجد مسار للوجهة | Static Route أو افتراضي ناقص | `show ip route <dest>` |
+| لا يوجد مسار للوجهة | Static Route أو Default Route ناقص | `show ip route <dest>` |
 | يصل الطلب ولا يعود الرد | الـ Router البعيد لا يعرف طريق العودة | `traceroute` من الطرفين |
 
 #### نقاط مهمة للامتحان
 
-- الـ Router جهاز طبقة ثالثة يقرر بعنوان IP الوجهة، وكل Interface فيه Subnet مستقلة وBroadcast Domain مستقل.
+- الـ Router جهاز طبقة ثالثة يقرر بعنوان IP الوجهة، وكل Interface فيه تمثل Subnet مستقلاً وBroadcast Domain مستقلاً.
 - قاعدة الاختيار: أطول تطابق للـ Prefix أولاً، ثم الـ Administrative Distance، ثم الـ Metric.
 - في الـ Routing Table: `C` شبكة متصلة، و`L` عنوان الـ Interface `/32`، و`S` Static Route، و`O` مسار OSPF، والنجمة تعني مرشحاً افتراضياً.
 - عناوين IP ثابتة من المصدر إلى الوجهة، وعناوين MAC تتغير في كل Hop، وTTL ينقص بواحد عند كل Router.
@@ -80,14 +80,14 @@ L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0
 #### أسئلة مراجعة
 
 1. ما الحقل الذي يقرأه الـ Router ليقرر Interface الخروج، وما الحقلان اللذان يتغيران في الـ Frame عند كل Hop؟
-   <details><summary>الإجابة</summary>يقرأ عنوان IP الوجهة ويطابقه مع الـ Routing Table. أما عنوانا MAC المصدر والوجهة في الـ Frame فيتغيران في كل Hop، ويُنقص TTL في IP Header.</details>
+   <details><summary>الإجابة</summary>يقرأ عنوان IP الوجهة ويطابقه مع الـ Routing Table. أما عنوانا MAC المصدر والوجهة في الـ Frame فيتغيران في كل Hop، ويُنقص TTL في الـ IP Header.</details>
 2. في الـ Routing Table مساران: `10.0.0.0/8` و`10.1.2.0/24`. أيهما يُستخدم لـ Packet متجهة إلى `10.1.2.9`؟
    <details><summary>الإجابة</summary>`10.1.2.0/24`، لأنه أطول تطابق للـ Prefix.</details>
 3. لماذا يُقال إن كل Interface في الـ Router تمثل Broadcast Domain مستقلاً؟
-   <details><summary>الإجابة</summary>لأن الـ Router لا يمرر Frames الـ Broadcast بين واجهاته، فكل شبكة متصلة به تبقى رسائل الـ Broadcast فيها محصورة داخلها.</details>
+   <details><summary>الإجابة</summary>لأن الـ Router لا يمرر الـ Broadcast Frames من Interface إلى أخرى، فكل شبكة متصلة به تبقى رسائل الـ Broadcast فيها محصورة داخلها.</details>
 4. ذكرنا ثلاثة مصادر يتعلم منها الـ Router المسارات. ما هي؟
-   <details><summary>الإجابة</summary>الشبكات المتصلة مباشرة، والـ Static Routes، والـ Routing Protocols الديناميكي.</details>
-5. وصلت إلى Router Packet قيمة TTL فيها 1. ماذا يفعل بها؟
+   <details><summary>الإجابة</summary>الشبكات المتصلة مباشرة، والـ Static Routes، والـ Routing Protocols الديناميكية.</details>
+5. وصلت إلى Router Packet قيمة TTL فيها 1. ماذا يفعل الـ Router بها؟
    <details><summary>الإجابة</summary>يُنقص TTL إلى صفر فيُسقط الـ Packet ولا يمررها، ويرسل إلى المصدر رسالة ICMP من نوع Time Exceeded. وعلى هذا السلوك يعتمد الأمر `traceroute`.</details>
 
 #### اللابات وبنك الأسئلة
@@ -104,13 +104,13 @@ L        203.0.113.2/32 is directly connected, GigabitEthernet0/0/0
 
 #### الشرح
 
-**Switch الطبقة الثانية (Layer 2 Switch)** يربط الأجهزة داخل الـ LAN نفسها، ويتخذ قراراته بناءً على **عنوان MAC**. عندما يصله Frame، يسجل عنوان MAC المصدر مع رقم الـ Port في **جدول عناوين MAC (MAC Address Table)**، ثم يبحث عن عنوان الوجهة: إذا وجده أرسل الـ Frame من ذلك الـ Port فقط، وإذا لم يجده أو كان الـ Frame بثاً (Broadcast) أرسله من كل الـ Ports في الـ VLAN نفسها ما عدا Port الدخول، وهذا ما يسمى **الـ Flooding**.
+**Switch الطبقة الثانية (Layer 2 Switch)** يربط الأجهزة داخل الـ LAN نفسها، ويتخذ قراراته بناءً على **عنوان MAC**. عندما يصله Frame، يسجل عنوان MAC المصدر مع رقم الـ Port في **جدول عناوين MAC (MAC Address Table)**، ثم يبحث عن عنوان الوجهة: إذا وجده أرسل الـ Frame من ذلك الـ Port فقط، وإذا لم يجده أو كان الـ Frame بثاً (Broadcast) أرسله من كل الـ Ports في الـ VLAN نفسها ما عدا الـ Port الذي دخل منه، وهذا ما يسمى **الـ Flooding**.
 
-كل Port في الـ Switch يمثل **Collision Domain** مستقلاً، لأن كل Port يتصل بجهاز واحد ويعمل عادةً بنظام **الاتجاهين الكاملين (Full Duplex)**. لكن كل الـ Ports في الـ VLAN نفسها تبقى **Broadcast Domain واحداً**. وهنا يأتي دور الـ VLANs: كل VLAN Broadcast Domain منفصل، ولا يستطيع جهاز في VLAN 10 الوصول إلى جهاز في VLAN 20 دون جهاز يعمل في الطبقة الثالثة.
+كل Port في الـ Switch يمثل **Collision Domain** مستقلاً، لأن كل Port يتصل بجهاز واحد ويعمل عادةً بنظام **الاتجاهين الكاملين (Full Duplex)**. لكن كل الـ Ports في الـ VLAN نفسها تبقى **Broadcast Domain واحداً**. وهنا يأتي دور الـ VLANs: كل VLAN تمثل Broadcast Domain منفصلاً، ولا يستطيع جهاز في VLAN 10 الوصول إلى جهاز في VLAN 20 دون جهاز يعمل في الطبقة الثالثة.
 
-**Switch الطبقة الثالثة (Layer 3 Switch)**، ويسمى أيضاً **الـ Switch متعدد الطبقات (Multilayer Switch)**، يجمع الوظيفتين في جهاز واحد: يُحوّل الـ Frames داخل كل VLAN كأي Switch، ويوجّه الـ Packets بين الـ VLANs كأي Router، لكن بسرعة عالية لأن التوجيه يتم في Hardware مخصص (ASIC) لا في المعالج العام. يُفعّل التوجيه بالأمر `ip routing`، ثم تُنشأ Interfaces منطقية تسمى **SVI (Switched Virtual Interface)**، واحدة لكل VLAN، تكون Default Gateway لأجهزة تلك الـ VLAN. ويمكن أيضاً تحويل Port فعلي إلى **Routed Port** بالأمر `no switchport` ليتصرف كـ Interface Router تماماً، وهو الشائع في الـ Links بين الـ Distribution Layer والنواة.
+**Switch الطبقة الثالثة (Layer 3 Switch)**، ويسمى أيضاً **الـ Switch متعدد الطبقات (Multilayer Switch)**، يجمع الوظيفتين في جهاز واحد: يُحوّل الـ Frames داخل كل VLAN كأي Switch، ويوجّه الـ Packets بين الـ VLANs كأي Router، لكن بسرعة عالية لأن التوجيه يتم في Hardware مخصص (ASIC) لا في المعالج العام. يُفعّل التوجيه بالأمر `ip routing`، ثم تُنشأ Interfaces منطقية تسمى **SVI (Switched Virtual Interface)**، واحدة لكل VLAN، تكون Default Gateway لأجهزة تلك الـ VLAN. ويمكن أيضاً تحويل Port فعلي إلى **Routed Port** بالأمر `no switchport` ليتصرف تماماً كـ Interface في Router، وهو الشائع في الـ Links بين الـ Distribution Layer والنواة.
 
-متى نستخدم كلاً منهما؟ Switch الطبقة الثانية رخيص ومناسب للـ Access Layer حيث تتصل أجهزة المستخدمين. أما Switch الطبقة الثالثة فمكانه الطبيعي الـ Distribution Layer (Distribution) والنواة (Core)، حيث يُطلب توجيه سريع بين شبكات كثيرة. والـ Router يبقى الخيار الأنسب على حافة WAN والإنترنت لأنه يدعم WAN Interfaces المتنوعة وخدمات مثل NAT وVPN بمرونة أكبر.
+متى نستخدم كلاً منهما؟ Switch الطبقة الثانية رخيص ومناسب للـ Access Layer حيث تتصل أجهزة المستخدمين. أما Switch الطبقة الثالثة فمكانه الطبيعي الـ Distribution Layer والنواة (Core)، حيث يُطلب توجيه سريع بين شبكات كثيرة. والـ Router يبقى الخيار الأنسب على حافة WAN والإنترنت لأنه يدعم WAN Interfaces المتنوعة وخدمات مثل NAT وVPN بمرونة أكبر.
 
 #### مثال عملي
 
@@ -137,7 +137,7 @@ C        10.10.20.0/24 is directly connected, Vlan20
 C        10.10.255.0/30 is directly connected, GigabitEthernet1/0/48
 ```
 
-(المخرجات مختصرة وتمثيلية.) وعلى Switch الوصول نرى أثر التعلّم في جدول MAC:
+(المخرجات مختصرة وتمثيلية.) وعلى الـ Access Switch نرى أثر التعلّم في جدول MAC:
 
 ```text
 ASW1# show mac address-table dynamic vlan 10
@@ -150,7 +150,7 @@ Vlan    Mac Address       Type        Ports
   10    5254.0012.a1b0    DYNAMIC     Gi1/0/24
 ```
 
-(المخرجات تمثيلية.) العنوان الظاهر على `Gi1/0/24` هو عنوان SVI على DSW1 كما يراه Switch الوصول عبر الـ Uplink.
+(المخرجات تمثيلية.) العنوان الظاهر على `Gi1/0/24` هو عنوان الـ SVI على DSW1 كما يراه الـ Access Switch عبر الـ Uplink.
 
 #### الأخطاء الشائعة
 
@@ -161,10 +161,10 @@ Vlan    Mac Address       Type        Ports
 
 #### استكشاف الأعطال
 
-1. إذا لم يتواصل جهازان في الـ VLAN نفسها: تحقق أن كلا الـ Ports الاثنين في الـ VLAN الصحيحة بـ `show vlan brief` و`show interfaces status`.
+1. إذا لم يتواصل جهازان في الـ VLAN نفسها: تحقق أن الـ Port الخاص بكل منهما في الـ VLAN الصحيحة بـ `show vlan brief` و`show interfaces status`.
 2. افحص `show mac address-table` لترى هل تعلّم الـ Switch عنوان الجهاز وعلى أي Port.
 3. إذا فشل الاتصال بين VLANs: تحقق من `show ip interface brief` أن الـ SVIs في حالة `up/up`، ومن `show ip route` أن الشبكات ظاهرة بالرمز `C`.
-4. تأكد أن الـ Default Gateway على كل جهاز هي عنوان SVI الخاص بـ VLAN ذلك الجهاز.
+4. تأكد أن الـ Default Gateway على كل جهاز هو عنوان الـ SVI الخاصة بالـ VLAN التي ينتمي إليها ذلك الجهاز.
 5. على الـ Uplink، تحقق أن الـ Trunk يحمل الـ VLANs المطلوبة بـ `show interfaces trunk`.
 
 #### نقاط مهمة للامتحان
@@ -177,17 +177,17 @@ Vlan    Mac Address       Type        Ports
 
 - الـ Switch يتعلم من عنوان MAC **المصدر** ويقرر الـ Forwarding بعنوان MAC **الوجهة**.
 - الـ Broadcast والعناوين المجهولة (Unknown Unicast) تُغرق داخل الـ VLAN فقط.
-- التوجيه على Switch الطبقة الثالثة يحتاج `ip routing` وSVI Interface أو Port موجّهاً.
-- كل Port Switch Collision Domain مستقل، وكل VLAN Broadcast Domain مستقل.
+- التوجيه على Switch الطبقة الثالثة يحتاج `ip routing` وSVI أو Port موجّهاً.
+- كل Port في الـ Switch يمثل Collision Domain مستقلاً، وكل VLAN تمثل Broadcast Domain مستقلاً.
 
 #### أسئلة مراجعة
 
 1. Switch طبقة ثانية فيه 24 Port متصلاً، كلها في VLAN واحدة. كم Collision Domain وكم Broadcast Domain فيه؟
    <details><summary>الإجابة</summary>24 Collision Domain (واحد لكل Port) وBroadcast Domain واحد.</details>
 2. ماذا يفعل الـ Switch بـ Frame عنوان وجهته غير موجود في جدول MAC؟
-   <details><summary>الإجابة</summary>يُغرقه من كل Ports الـ VLAN نفسها ما عدا الـ Port الذي وصل منه.</details>
+   <details><summary>الإجابة</summary>يُغرقه من كل الـ Ports في الـ VLAN نفسها ما عدا الـ Port الذي وصل منه.</details>
 3. ما الفرق بين SVI والـ Port الموجّه على Switch الطبقة الثالثة؟
-   <details><summary>الإجابة</summary>الـ SVI Interface منطقية تمثل VLAN كاملة وتخدم كل منافذها، أما الـ Port الموجّه فهو Port فعلي حُوّل بـ `no switchport` إلى Interface طبقة ثالثة لا تنتمي إلى أي VLAN.</details>
+   <details><summary>الإجابة</summary>الـ SVI هي Interface منطقية تمثل VLAN كاملة وتخدم كل الـ Ports فيها، أما الـ Port الموجّه فهو Port فعلي حُوّل بـ `no switchport` إلى Interface من الطبقة الثالثة لا تنتمي إلى أي VLAN.</details>
 4. لماذا يُفضّل Switch الطبقة الثالثة على الـ Router للتوجيه بين VLANs داخل الحرم؟
    <details><summary>الإجابة</summary>لأنه يوجّه في الـ Hardware بسرعة الخط وبكثافة Ports عالية، بينما الـ Router أنسب لحافة WAN وخدماتها.</details>
 5. أعطيت الـ Interface `Vlan30` عنواناً لكنها بقيت `down/down`. ما سببان محتملان؟
@@ -206,9 +206,9 @@ Vlan    Mac Address       Type        Ports
 
 #### الشرح
 
-**الـ Firewall** جهاز أمني يقف بين Areas ذات مستويات ثقة مختلفة، مثل الشبكة الداخلية والإنترنت، ويقرر أي حركة مرور يُسمح لها بالعبور. الـ Firewall التقليدي **ذو الحالة (Stateful)** يتذكر الـ Sessions التي بدأت من الداخل في **جدول الاتصالات (Connection Table)**، فيسمح تلقائياً بالردود العائدة لها، ويرفض أي اتصال يبدأ من الخارج ما لم تسمح به قاعدة صريحة. وهذا أقوى من قائمة التحكم في الوصول البسيطة على الـ Router، التي تفحص كل Packet منفردة دون أن تعرف إن كانت جزءاً من Session قائمة.
+**الـ Firewall** جهاز أمني يقف بين مناطق ذات مستويات ثقة مختلفة، مثل الشبكة الداخلية والإنترنت، ويقرر أي حركة مرور يُسمح لها بالعبور. الـ Firewall التقليدي **ذو الحالة (Stateful)** يتذكر الـ Sessions التي بدأت من الداخل في **جدول الاتصالات (Connection Table)**، فيسمح تلقائياً بالردود العائدة لها، ويرفض أي اتصال يبدأ من الخارج ما لم تسمح به قاعدة صريحة. وهذا أقوى من قائمة التحكم في الوصول البسيطة على الـ Router، التي تفحص كل Packet منفردة دون أن تعرف إن كانت جزءاً من Session قائمة.
 
-يعتمد التصميم على **الـ Areas (Zones)**: منطقة داخلية (Inside) عالية الثقة، ومنطقة خارجية (Outside) منخفضة الثقة، وغالباً **منطقة منزوعة السلاح (DMZ)** توضع فيها الـ Servers التي يجب أن يصل إليها الجمهور، مثل Server الويب، حتى إذا اختُرقت لا يصل المهاجم مباشرة إلى الشبكة الداخلية.
+يعتمد التصميم على **المناطق (Zones)**: منطقة داخلية (Inside) عالية الثقة، ومنطقة خارجية (Outside) منخفضة الثقة، وغالباً **منطقة منزوعة السلاح (DMZ)** توضع فيها الـ Servers التي يجب أن يصل إليها الجمهور، مثل Server الويب، حتى إذا اختُرقت لا يصل المهاجم مباشرة إلى الشبكة الداخلية.
 
 **الـ Firewall من الجيل التالي (Next-Generation Firewall - NGFW)** يضيف إلى الفحص ذي الحالة قدرات أعمق، أهمها:
 
@@ -228,7 +228,7 @@ Vlan    Mac Address       Type        Ports
 
 | الاتصال | ما يفعله الـ Firewall | النتيجة |
 |---|---|---|
-| موظف `10.1.1.50` يفتح موقعاً عبر HTTPS | يسجل الـ Session في جدول الاتصالات، ويطابق فئة الموقع مع Policy الـ URL، ويسمح بالردود العائدة تلقائياً | مسموح |
+| موظف `10.1.1.50` يفتح موقعاً عبر HTTPS | يسجل الـ Session في جدول الاتصالات، ويطابق فئة الموقع مع الـ URL Policy، ويسمح بالردود العائدة تلقائياً | مسموح |
 | جهاز من الإنترنت يحاول الاتصال بـ `10.1.1.50` على الـ Port 3389 | لا توجد Session مسجلة ولا قاعدة تسمح من Outside إلى Inside | مرفوض |
 | زائر من الإنترنت يفتح Server الويب في الـ DMZ `192.0.2.10` على الـ Port 443 | قاعدة تسمح Outside ← DMZ على 443، ثم يفحص محرك الـ IPS المحتوى فيجد طلباً يطابق توقيع هجوم حقن معروف | تُسقط الـ Packets ويُسجَّل حدث تسلل |
 
@@ -246,12 +246,12 @@ Internet ── [Edge Router] ── [NGFW + IPS] ──┬── Inside: campus
 
 - **الخلط بين IDS وIPS.** الـ IDS لا يقع في مسار الحركة ولا يمنعها، والـ IPS يقع في المسار ويمنع.
 - **الظن أن قائمة ACL على الـ Router تعادل جداراً نارياً ذا حالة.** قائمة ACL القياسية والموسعة لا تتذكر الـ Sessions.
-- **وضع Server عام داخل الشبكة الداخلية** بدلاً من الـ DMZ، فيصبح اختراقه Gateway إلى كل الشبكة.
+- **وضع Server عام داخل الشبكة الداخلية** بدلاً من الـ DMZ، فيصبح اختراقه بوابة إلى كل الشبكة.
 - **الاعتماد على رقم الـ Port وحده لمعرفة التطبيق.** هذا ما يتجاوزه الـ NGFW بالتعرف على التطبيقات.
 
 #### استكشاف الأعطال
 
-1. إذا انقطع تطبيق بعد تركيب Firewall، حدد الـ Areas التي يعبرها الاتصال (مثل Inside ← Outside) ثم ابحث عن القاعدة التي تطابقه.
+1. إذا انقطع تطبيق بعد تركيب Firewall، حدد المناطق (Zones) التي يعبرها الاتصال (مثل Inside ← Outside) ثم ابحث عن القاعدة التي تطابقه.
 2. افحص سجلات الاتصال: هل ظهرت الـ Session ثم رُفضت، أم لم تصل إلى الجدار أصلاً؟ في الحالة الثانية المشكلة في التوجيه قبله.
 3. إذا كانت الـ Session مسموحة ثم انقطعت، راجع أحداث الـ IPS: قد يكون توقيع ما أسقطها خطأً (False Positive).
 4. تأكد أن الحركة متماثلة المسار: إذا خرجت الـ Session من Firewall وعادت عبر آخر، يرفض الثاني الرد لأنه لا يعرف الـ Session.
@@ -272,7 +272,7 @@ Internet ── [Edge Router] ── [NGFW + IPS] ──┬── Inside: campus
    <details><summary>الإجابة</summary>IDS، لأنه يستقبل نسخة من الحركة ولا يقع في مسارها، فتعطله لا يقطع الخدمة. لكنه لا يمنع الهجمات.</details>
 3. اذكر قدرتين يضيفهما الـ NGFW إلى الـ Firewall ذي الحالة.
    <details><summary>الإجابة</summary>من بينها: التعرف على التطبيقات والتحكم فيها، وفلترة عناوين الويب، والحماية من الـ Malware، ونظام IPS مدمج، وربط الـ Policy بهوية المستخدم.</details>
-4. أين يوضع Server الويب العام في تصميم من ثلاث Areas، ولماذا؟
+4. أين يوضع Server الويب العام في تصميم من ثلاث مناطق، ولماذا؟
    <details><summary>الإجابة</summary>في الـ DMZ، حتى يصل إليه الجمهور دون أن يُفتح أي طريق مباشر من الإنترنت إلى الشبكة الداخلية.</details>
 5. تطبيق غير مسموح به يستخدم الـ Port TCP 443 ليتخفى في حركة HTTPS. أي قدرة في الـ NGFW تكشفه؟
    <details><summary>الإجابة</summary>التعرف على التطبيقات والتحكم فيها (AVC)، لأنها تميز التطبيق من سلوكه ومحتواه لا من رقم الـ Port.</details>
@@ -290,28 +290,28 @@ Internet ── [Edge Router] ── [NGFW + IPS] ──┬── Inside: campus
 
 #### الشرح
 
-**الـ Access Point (Access Point - AP)** هي الجهاز الذي يربط الأجهزة اللاسلكية بالشبكة السلكية. تتحدث الـ Access Point مع الـ Clients بمعايير **IEEE 802.11** عبر موجات الراديو، ثم تنقل إطاراتهم إلى شبكة Ethernet عبر Port سلكي يتصل غالباً بـ Switch وصول. يمكن تشبيهها بـ Bridge بين وسطين: الهواء والـ Cable. ولأن الوسط اللاسلكي مشترك بين كل الـ Clients على القناة نفسها، تعمل الشبكة اللاسلكية بنظام **الاتجاه النصفي (Half Duplex)**: جهاز واحد فقط يرسل في اللحظة الواحدة على القناة، ويُستخدم أسلوب **CSMA/CA** لتجنب التصادم بدلاً من اكتشافه.
+**الـ Access Point (AP)** هو الجهاز الذي يربط الأجهزة اللاسلكية بالشبكة السلكية. يتحدث الـ Access Point مع الـ Clients بمعايير **IEEE 802.11** عبر موجات الراديو، ثم ينقل إطاراتهم إلى شبكة Ethernet عبر Port سلكي يتصل غالباً بـ Access Switch. يمكن تشبيهه بـ Bridge بين وسطين: الهواء والـ Cable. ولأن الوسط اللاسلكي مشترك بين كل الـ Clients على القناة نفسها، تعمل الشبكة اللاسلكية بنظام **الاتجاه النصفي (Half Duplex)**: جهاز واحد فقط يرسل في اللحظة الواحدة على القناة، ويُستخدم أسلوب **CSMA/CA** لتجنب التصادم بدلاً من اكتشافه.
 
-تعلن الـ Access Point عن شبكة لاسلكية أو أكثر، لكل منها اسم يسمى **SSID**، وترتبط كل شبكة لاسلكية عادةً بـ VLAN على الجانب السلكي. لذلك إذا كانت الـ Access Point تخدم أكثر من SSID، يكون Port الـ Switch المتصل بها **Trunk** في الغالب. أما منطقة التغطية التي تخدمها نقطة واحدة فتسمى **BSS**، ويُعرَّف كل BSS بعنوان MAC لراديو الـ Access Point ويسمى **BSSID**.
+يعلن الـ Access Point عن شبكة لاسلكية أو أكثر، لكل منها اسم يسمى **SSID**، وترتبط كل شبكة لاسلكية عادةً بـ VLAN على الجانب السلكي. لذلك إذا كان الـ Access Point يخدم أكثر من SSID، يكون الـ Port المتصل به على الـ Switch **Trunk** في الغالب. أما منطقة التغطية التي تخدمها نقطة واحدة فتسمى **BSS**، ويُعرَّف كل BSS بعنوان MAC لراديو الـ Access Point ويسمى **BSSID**.
 
 توجد ثلاثة أنماط رئيسية لنشر الـ Access Points:
 
-- **Autonomous AP:** تُدار كل واحدة منفردة وتحمل إعدادها الكامل. مناسبة لعدد قليل جداً من النقاط، لكن إدارتها تصعب كلما زاد العدد.
-- **Lightweight AP:** تعمل تحت إدارة **Controller لاسلكية (WLC)**. تتولى النقطة الوظائف الآنية مثل إرسال الإشارات واستقبالها والتشفير، بينما تتولى الـ Controller الإدارة والمصادقة والتنقل. هذا التقسيم يسمى **Split-MAC**. تتواصل النقطة مع الـ Controller عبر Tunnel **CAPWAP** الذي يستخدم الـ Port UDP 5246 للتحكم والـ Port UDP 5247 للبيانات، وقناة التحكم فيه مشفرة.
+- **Autonomous AP:** يُدار كل واحد منفرداً ويحمل إعداده الكامل. هذا النمط مناسب لعدد قليل جداً من النقاط، لكن إدارته تصعب كلما زاد العدد.
+- **Lightweight AP:** يعمل تحت إدارة **Controller لاسلكي (WLC)**. تتولى النقطة الوظائف الآنية مثل إرسال الإشارات واستقبالها والتشفير، بينما يتولى الـ Controller الإدارة والمصادقة والتنقل. هذا التقسيم يسمى **Split-MAC**. تتواصل النقطة مع الـ Controller عبر Tunnel **CAPWAP** الذي يستخدم الـ Port UDP 5246 للتحكم والـ Port UDP 5247 للبيانات، وقناة التحكم فيه مشفرة.
 - **Access Points مُدارة من السحابة (Cloud-based):** مثل Cisco Meraki، حيث تأتي الإدارة من منصة سحابية عبر الإنترنت.
 
-وللـ Access Point الخفيفة **أوضاع تشغيل (AP Modes)**، أشهرها للامتحان: **Local** (الوضع الافتراضي) وفيه تمر كل حركة الـ Clients داخل CAPWAP Tunnel إلى الـ Controller، و**FlexConnect** وفيه تستطيع النقطة في فرع بعيد تحويل حركة الـ Clients محلياً إلى الشبكة السلكية في الفرع دون إرسالها إلى الـ Controller في المقر الرئيسي. وتوجد أوضاع أخرى لا تخدم الـ Clients أو تخدم أغراضاً خاصة، مثل **Monitor** (رصد الترددات والـ Access Points الدخيلة)، و**Sniffer** (التقاط الـ Frames اللاسلكية لتحليلها)، و**Bridge/Mesh** (ربط النقاط لاسلكياً ببعضها)، وتفاصيلها في المجال 2.
+وللـ Access Point الخفيف **أوضاع تشغيل (AP Modes)**، أشهرها للامتحان: **Local** (الوضع الافتراضي) وفيه تمر كل حركة الـ Clients داخل CAPWAP Tunnel إلى الـ Controller، و**FlexConnect** وفيه تستطيع النقطة في فرع بعيد تحويل حركة الـ Clients محلياً إلى الشبكة السلكية في الفرع دون إرسالها إلى الـ Controller في المقر الرئيسي. وتوجد أوضاع أخرى لا تخدم الـ Clients أو تخدم أغراضاً خاصة، مثل **Monitor** (رصد الترددات والـ Access Points الدخيلة)، و**Sniffer** (التقاط الـ Frames اللاسلكية لتحليلها)، و**Bridge/Mesh** (ربط النقاط لاسلكياً ببعضها)، وتفاصيلها في المجال 2.
 
-تحصل معظم الـ Access Points الحديثة على الطاقة من Port الـ Switch نفسه عبر **PoE**، وهذا يسهّل تركيبها في السقف بعيداً عن مآخذ الكهرباء.
+تحصل معظم الـ Access Points الحديثة على الطاقة من الـ Port في الـ Switch نفسه عبر **PoE**، وهذا يسهّل تركيبها في السقف بعيداً عن مآخذ الكهرباء.
 
 #### مثال عملي
 
-**تخطيط Port Switch لـ Access Point بنمطين مختلفين:**
+**تخطيط الـ Port على الـ Switch لـ Access Point بنمطين مختلفين:**
 
-| النمط | Port الـ Switch | السبب |
+| النمط | الـ Port على الـ Switch | السبب |
 |---|---|---|
-| خفيفة في وضع Local | Access Port في VLAN الإدارة | كل حركة الـ Clients داخل CAPWAP Tunnel، فالـ Switch لا يرى إلا عنوان الـ Access Point |
-| خفيفة في وضع FlexConnect مع شبكتين لاسلكيتين | Trunk يحمل VLAN الإدارة وVLANs الـ Clients | النقطة تضع حركة كل SSID على VLAN الخاصة به محلياً |
+| خفيف في وضع Local | Access Port في VLAN الإدارة | كل حركة الـ Clients داخل CAPWAP Tunnel، فالـ Switch لا يرى إلا عنوان الـ Access Point |
+| خفيف في وضع FlexConnect مع شبكتين لاسلكيتين | Trunk يحمل VLAN الإدارة وVLANs الـ Clients | النقطة تضع حركة كل SSID على VLAN الخاصة به محلياً |
 
 إعداد الـ Port في الحالة الأولى، مع التحقق من الطاقة واكتشاف النقطة:
 
@@ -327,13 +327,13 @@ Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
 AP-FLOOR2        Gig 1/0/10        142          T B I     C9120AXI- Gig 0
 ```
 
-(المخرجات تمثيلية.) تحصل النقطة على عنوان من VLAN 50 عبر DHCP، ثم تبحث عن الـ Controller، ثم تبني CAPWAP Tunnel إليها وتنزّل إعدادها منها.
+(المخرجات تمثيلية.) تحصل النقطة على عنوان من VLAN 50 عبر DHCP، ثم تبحث عن الـ Controller، ثم تبني CAPWAP Tunnel إليه وتنزّل إعدادها منه.
 
 #### الأخطاء الشائعة
 
-- **وضع Access Point في وضع FlexConnect على Access Port** بينما تحتاج إلى عدة VLANs محلية، فتتعطل الشبكات اللاسلكية التي ترتبط بـ VLANs غير موجودة على الـ Port.
-- **الظن أن الـ Access Point تعمل كـ Router.** الـ Access Point في الشبكات المؤسسية تعمل Bridge في الطبقة الثانية، أما الـ Router اللاسلكي المنزلي فيجمع عدة أجهزة في جهاز واحد.
-- **حجب CAPWAP Ports** بقائمة ACL أو Firewall بين النقطة والـ Controller، فلا تنضم النقطة إليها.
+- **وضع Access Point في وضع FlexConnect على Access Port** بينما يحتاج إلى عدة VLANs محلية، فتتعطل الشبكات اللاسلكية التي ترتبط بـ VLANs غير موجودة على الـ Port.
+- **الظن أن الـ Access Point يعمل كـ Router.** الـ Access Point في الشبكات المؤسسية يعمل كـ Bridge في الطبقة الثانية، أما الـ Router اللاسلكي المنزلي فيجمع عدة أجهزة في جهاز واحد.
+- **حجب الـ CAPWAP Ports** بقائمة ACL أو Firewall بين النقطة والـ Controller، فلا تنضم النقطة إليه.
 - **ميزانية PoE غير كافية**، فتعمل النقطة بطاقة منخفضة وتُعطّل بعض أجهزة الراديو أو لا تقلع أصلاً.
 
 #### استكشاف الأعطال
@@ -346,22 +346,22 @@ AP-FLOOR2        Gig 1/0/10        142          T B I     C9120AXI- Gig 0
 
 #### نقاط مهمة للامتحان
 
-- الـ Access Point Bridge طبقة ثانية بين 802.11 وEthernet، والوسط اللاسلكي نصف اتجاه ويستخدم CSMA/CA.
-- الـ Access Point المستقلة تُدار منفردة، والخفيفة تُدار من WLC بنموذج Split-MAC عبر CAPWAP.
+- الـ Access Point هو Bridge من الطبقة الثانية بين 802.11 وEthernet، والوسط اللاسلكي نصف اتجاه ويستخدم CSMA/CA.
+- الـ Access Point المستقل يُدار منفرداً، والخفيف يُدار من WLC بنموذج Split-MAC عبر CAPWAP.
 - CAPWAP: الـ Port UDP 5246 للتحكم (مشفر) والـ Port UDP 5247 للبيانات.
 - وضع Local يرسل حركة الـ Clients إلى الـ Controller، ووضع FlexConnect يحوّلها محلياً في الفرع.
-- كل SSID يرتبط بـ VLAN، فـ Port النقطة التي تحوّل محلياً عدة SSIDs يكون Trunk.
+- كل SSID يرتبط بـ VLAN، فالـ Port المتصل بنقطة تحوّل محلياً عدة SSIDs يكون Trunk.
 
 #### أسئلة مراجعة
 
 1. لماذا تعمل الشبكة اللاسلكية بنظام الاتجاه النصفي؟
    <details><summary>الإجابة</summary>لأن كل الـ Clients على القناة نفسها يتشاركون وسط الراديو، ولا يستطيع إلا جهاز واحد الإرسال في اللحظة نفسها دون تداخل.</details>
-2. ما البروتوكول الذي يربط الـ Access Point الخفيفة بالـ Controller، وما منفذاه؟
+2. ما البروتوكول الذي يربط الـ Access Point الخفيف بالـ Controller، وما رقما الـ Port اللذان يستخدمهما؟
    <details><summary>الإجابة</summary>CAPWAP، ويستخدم UDP 5246 للتحكم وUDP 5247 للبيانات.</details>
-3. في أي وضع تستطيع Access Point في فرع بعيد تحويل حركة الـ Clients محلياً؟
+3. في أي وضع يستطيع Access Point في فرع بعيد تحويل حركة الـ Clients محلياً؟
    <details><summary>الإجابة</summary>وضع FlexConnect.</details>
 4. ما الفرق بين SSID وBSSID؟
-   <details><summary>الإجابة</summary>الـ SSID اسم الشبكة اللاسلكية الذي يراه المستخدم، أما الـ BSSID فهو عنوان MAC لراديو الـ Access Point الذي يميز Area الخدمة.</details>
+   <details><summary>الإجابة</summary>الـ SSID اسم الشبكة اللاسلكية الذي يراه المستخدم، أما الـ BSSID فهو عنوان MAC لراديو الـ Access Point الذي يميز منطقة الخدمة.</details>
 5. شركة لديها 3 Access Points فقط في مكتب صغير ولا تريد شراء Controller. أي نمط نشر يناسبها، وما عيبه إذا كبرت الشركة؟
    <details><summary>الإجابة</summary>Access Points مستقلة (أو مُدارة من السحابة). عيب النقاط المستقلة أن كل واحدة تُعدّ منفردة، فيصعب الحفاظ على إعداد موحد عندما يزداد عددها.</details>
 
@@ -380,32 +380,32 @@ AP-FLOOR2        Gig 1/0/10        142          T B I     C9120AXI- Gig 0
 
 كلمة **الـ Controller** في الشبكات تعني جهازاً أو برنامجاً يدير مجموعة من الأجهزة الأخرى مركزياً بدلاً من إدارة كل جهاز منفرداً. في نطاق CCNA يظهر نوعان رئيسيان: **الـ Controller في الشبكة اللاسلكية (Wireless LAN Controller - WLC)**، و**الـ Controller في الشبكات المعرّفة بالبرمجيات (SDN Controller)** مثل Cisco Catalyst Center المعروف سابقاً باسم DNA Center.
 
-**الـ Controller اللاسلكية** تدير الـ Lightweight APs. كل Access Point تبني مع الـ Controller Tunnel من نوع **CAPWAP**، وتقسم الوظائف بينهما وفق نموذج **Split-MAC**: الـ Access Point تتولى الأعمال الآنية القريبة من الراديو، مثل إرسال الإشارات (Beacons) والرد على طلبات البحث وتشفير الـ Frames وإرسال الإقرارات، أما الـ Controller فتتولى:
+**الـ Controller اللاسلكي** يدير الـ Lightweight APs. كل Access Point يبني مع الـ Controller Tunnel من نوع **CAPWAP**، وتُقسَّم الوظائف بينهما وفق نموذج **Split-MAC**: الـ Access Point يتولى الأعمال الآنية القريبة من الراديو، مثل إرسال الإشارات (Beacons) والرد على طلبات البحث وتشفير الـ Frames وإرسال الإقرارات، أما الـ Controller فيتولى:
 
 - **إدارة الترددات (Radio Resource Management - RRM):** اختيار القنوات وقدرة الإرسال لكل نقطة تلقائياً لتقليل التداخل.
 - **مصادقة الـ Clients وربطهم:** بالتعاون مع RADIUS Server عند استخدام 802.1X.
 - **التنقل (Roaming):** نقل الـ Client من نقطة إلى أخرى دون انقطاع، حتى بين Controllers مختلفة.
 - **الـ Policies المركزية:** الـ SSIDs وربطها بالـ VLANs والـ QoS واكتشاف الـ Rogue APs.
-- **إدارة البرمجيات:** تنزيل النسخة الصحيحة من نظام التشغيل إلى كل Access Point عند انضمامها.
+- **إدارة البرمجيات:** تنزيل النسخة الصحيحة من نظام التشغيل إلى كل Access Point عند انضمامه.
 
-تأتي الـ Controller اللاسلكية بعدة أشكال: جهاز مستقل في مركز البيانات، أو برنامج مدمج في Switch أو في إحدى الـ Access Points، أو نسخة افتراضية تعمل في السحابة أو على Server افتراضي. ومنتج Cisco الحالي هو عائلة **Catalyst 9800**. وتتصل الـ Controller بالـ Switch عادةً بـ Trunk Link أو بمجموعة Links مجمّعة (LAG) لأنها تحمل حركة عدة VLANs.
+يأتي الـ Controller اللاسلكي بعدة أشكال: جهاز مستقل في مركز البيانات، أو برنامج مدمج في Switch أو في أحد الـ Access Points، أو نسخة افتراضية تعمل في السحابة أو على Server افتراضي. ومنتج Cisco الحالي هو عائلة **Catalyst 9800**. ويتصل الـ Controller بالـ Switch عادةً بـ Trunk Link أو بمجموعة Links مجمّعة (LAG) لأنه يحمل حركة عدة VLANs.
 
-أما **SDN Controller** فتدير الشبكة السلكية واللاسلكية كلها من نقطة مركزية. هي لا تمرر حركة المستخدمين، بل تتعامل مع **الـ Control Plane والإدارة**: تتواصل نزولاً مع الأجهزة عبر **Southbound APIs** مثل NETCONF وRESTCONF وSSH وSNMP، وتعرض صعوداً **Northbound APIs** من نوع REST تستخدمها التطبيقات وأدوات الأتمتة. التفاصيل الكاملة لهذا النوع تأتي في المجال 6 من الامتحان، والمطلوب هنا معرفة دوره العام.
+أما **SDN Controller** فيدير الشبكة السلكية واللاسلكية كلها من نقطة مركزية. وهو لا يمرر حركة المستخدمين، بل يتعامل مع **الـ Control Plane والإدارة**: يتواصل نزولاً مع الأجهزة عبر **Southbound APIs** مثل NETCONF وRESTCONF وSSH وSNMP، ويعرض صعوداً **Northbound APIs** من نوع REST تستخدمها التطبيقات وأدوات الأتمتة. التفاصيل الكاملة لهذا النوع تأتي في المجال 6 من الامتحان، والمطلوب هنا معرفة دوره العام.
 
 #### مثال عملي
 
-**مسار انضمام Access Point خفيفة إلى الـ Controller خطوة بخطوة:**
+**مسار انضمام Access Point خفيف إلى الـ Controller خطوة بخطوة:**
 
 | الخطوة | ما يحدث |
 |---|---|
-| 1 | تحصل الـ Access Point على الطاقة من الـ Switch عبر PoE وتُقلع |
-| 2 | تطلب عنوان IP من DHCP Server في VLAN الإدارة |
-| 3 | تجمع عناوين الـ Controllers المرشحة بعدة طرق: Broadcast طلب اكتشاف CAPWAP في شبكتها المحلية (ينجح فقط إذا كانت الـ Controller في الـ Subnet نفسها أو مُرِّر الـ Broadcast بـ `ip helper-address`)، وعناوين مخزنة في ذاكرتها من انضمام سابق أو مضبوطة يدوياً (Primary/Secondary/Tertiary)، والخيار 43 في رد DHCP، واستعلام DNS عن الاسم `CISCO-CAPWAP-CONTROLLER.<domain>` حيث `<domain>` هو النطاق الذي أعطاه DHCP. ويمكن أيضاً تزويدها بالعنوان عبر خدمة Plug and Play (PnP) |
-| 4 | ترسل طلب اكتشاف ثم طلب انضمام عبر CAPWAP (UDP 5246) |
-| 5 | إذا اختلفت نسخة البرنامج، تنزّل النسخة المطابقة للـ Controller وتعيد التشغيل |
-| 6 | تنزّل إعداد الـ SSIDs والقنوات وتبدأ خدمة الـ Clients |
+| 1 | يحصل الـ Access Point على الطاقة من الـ Switch عبر PoE ويُقلع |
+| 2 | يطلب عنوان IP من DHCP Server في VLAN الإدارة |
+| 3 | يجمع عناوين الـ Controllers المرشحة بعدة طرق: إرسال طلب اكتشاف CAPWAP بالـ Broadcast في شبكته المحلية (ينجح فقط إذا كان الـ Controller في الـ Subnet نفسه أو مُرِّر الـ Broadcast بـ `ip helper-address`)، وعناوين مخزنة في ذاكرته من انضمام سابق أو مضبوطة يدوياً (Primary/Secondary/Tertiary)، والخيار 43 في رد DHCP، واستعلام DNS عن الاسم `CISCO-CAPWAP-CONTROLLER.<domain>` حيث `<domain>` هو النطاق الذي أعطاه DHCP. ويمكن أيضاً تزويده بالعنوان عبر خدمة Plug and Play (PnP) |
+| 4 | يرسل طلب اكتشاف ثم طلب انضمام عبر CAPWAP (UDP 5246) |
+| 5 | إذا اختلفت نسخة البرنامج، ينزّل النسخة المطابقة للـ Controller ويعيد التشغيل |
+| 6 | ينزّل إعداد الـ SSIDs والقنوات ويبدأ خدمة الـ Clients |
 
-التحقق على Controller Catalyst 9800:
+التحقق على Controller من طراز Catalyst 9800:
 
 ```text
 WLC1# show ap summary
@@ -422,25 +422,25 @@ AP-FLOOR2        2      C9120AXI-B      a0f8.4912.4b20  a0f8.4913.d3f0  default 
 #### الأخطاء الشائعة
 
 - **الظن أن كل حركة الـ Clients تمر دائماً عبر الـ Controller.** هذا صحيح في وضع Local، لكن في وضع FlexConnect تُحوّل الحركة محلياً في الفرع.
-- **الخلط بين الـ Controller اللاسلكية وSDN Controller.** الأولى تدير الـ Access Points وتقع في مسار بيانات الـ Wireless في الوضع المركزي، والثانية تدير الشبكة كلها ولا تمرر بيانات المستخدمين.
-- **حجب CAPWAP Ports** في Firewall بين الفرع والمقر، فتفشل النقاط في الانضمام.
-- **نسيان الخيار 43 أو سجل DNS** عندما تكون الـ Controller في Subnet مختلفة عن الـ Access Points، فلا يصل إليها Broadcast الاكتشاف.
+- **الخلط بين الـ Controller اللاسلكي وSDN Controller.** الأول يدير الـ Access Points ويقع في مسار بيانات الـ Wireless في الوضع المركزي، والثاني يدير الشبكة كلها ولا يمرر بيانات المستخدمين.
+- **حجب الـ CAPWAP Ports** في Firewall بين الفرع والمقر، فتفشل النقاط في الانضمام.
+- **نسيان الخيار 43 أو سجل DNS** عندما يكون الـ Controller في Subnet مختلف عن الـ Access Points، فلا يصل إليه Broadcast الاكتشاف.
 
 #### استكشاف الأعطال
 
-1. إذا لم تظهر Access Point في `show ap summary`، تأكد أولاً أنها حصلت على طاقة وعنوان IP.
+1. إذا لم يظهر Access Point في `show ap summary`، تأكد أولاً أنه حصل على طاقة وعنوان IP.
 2. اختبر الاتصال من شبكة الـ Access Points إلى عنوان إدارة الـ Controller بـ `ping`.
 3. تحقق من آلية الاكتشاف: هل يرسل DHCP Server الخيار 43 بالعنوان الصحيح؟ هل سجل DNS موجود؟
-4. تحقق أن الـ Ports الاثنين UDP 5246 و5247 غير محجوبين في المسار.
+4. تحقق أن UDP Port 5246 وUDP Port 5247 غير محجوبين في المسار.
 5. تحقق من تطابق إعدادات الدولة (Country Code) ومن أن نسخة البرنامج تدعم طراز الـ Access Point.
 
 #### نقاط مهمة للامتحان
 
-- الـ Controller اللاسلكية تدير الـ Access Points الخفيفة مركزياً عبر CAPWAP بنموذج Split-MAC.
+- الـ Controller اللاسلكي يدير الـ Access Points الخفيفة مركزياً عبر CAPWAP بنموذج Split-MAC.
 - وظائف الـ Controller: إدارة الترددات (RRM) والمصادقة والتنقل والـ Policies وإدارة البرمجيات.
-- الـ Access Point تجد الـ Controller بـ Broadcast محلي (الـ Subnet نفسها)، أو من عناوين مخزنة أو مضبوطة يدوياً، أو عبر الخيار 43 في DHCP، أو عبر DNS (`CISCO-CAPWAP-CONTROLLER.<domain>`).
-- SDN Controller تستخدم Southbound APIs (NETCONF وRESTCONF وSNMP وSSH) نحو الأجهزة وNorthbound APIs (REST) نحو التطبيقات.
-- الـ Controller قد تكون جهازاً مستقلاً أو مدمجة في Switch أو Access Point أو افتراضية في السحابة.
+- الـ Access Point يجد الـ Controller بـ Broadcast محلي (الـ Subnet نفسه)، أو من عناوين مخزنة أو مضبوطة يدوياً، أو عبر الخيار 43 في DHCP، أو عبر DNS (`CISCO-CAPWAP-CONTROLLER.<domain>`).
+- SDN Controller يستخدم Southbound APIs (NETCONF وRESTCONF وSNMP وSSH) نحو الأجهزة وNorthbound APIs (REST) نحو التطبيقات.
+- الـ Controller قد يكون جهازاً مستقلاً أو مدمجاً في Switch أو Access Point أو افتراضياً في السحابة.
 
 #### أسئلة مراجعة
 
@@ -448,12 +448,12 @@ AP-FLOOR2        2      C9120AXI-B      a0f8.4912.4b20  a0f8.4913.d3f0  default 
    <details><summary>الإجابة</summary>من بينها: إدارة الترددات (RRM)، ومصادقة الـ Clients، والتنقل بين النقاط، وتطبيق الـ Policies، وإدارة برمجيات النقاط.</details>
 2. الـ Access Points في شبكة 10.50.0.0/24 والـ Controller في شبكة أخرى. لماذا لا يكفي Broadcast الاكتشاف، وما الحلان المعتادان؟
    <details><summary>الإجابة</summary>لأن الـ Router لا يمرر الـ Broadcast إلى شبكة أخرى. الحلان: الخيار 43 في DHCP، أو سجل DNS باسم `CISCO-CAPWAP-CONTROLLER`.</details>
-3. ما الفرق بين الـ Northbound API والـ Southbound API في Controller SDN؟
+3. ما الفرق بين الـ Northbound API والـ Southbound API في SDN Controller؟
    <details><summary>الإجابة</summary>الشمالية تتواصل مع التطبيقات والأدوات فوق الـ Controller (غالباً REST)، والجنوبية تتواصل مع أجهزة الشبكة تحتها (مثل NETCONF وRESTCONF وSNMP).</details>
 4. ماذا يعني ظهور Access Point بحالة `Registered` على الـ Controller؟
-   <details><summary>الإجابة</summary>أنها أكملت الاكتشاف والانضمام عبر CAPWAP وأصبحت تحت إدارة الـ Controller.</details>
-5. لماذا تتصل الـ Controller اللاسلكية بالـ Switch غالباً عبر Trunk أو LAG؟
-   <details><summary>الإجابة</summary>لأنها تحمل حركة عدة VLANs (الإدارة وشبكات الـ Clients المختلفة)، وتحتاج إلى سعة وLink احتياطية.</details>
+   <details><summary>الإجابة</summary>أنه أكمل الاكتشاف والانضمام عبر CAPWAP وأصبح تحت إدارة الـ Controller.</details>
+5. لماذا يتصل الـ Controller اللاسلكي بالـ Switch غالباً عبر Trunk أو LAG؟
+   <details><summary>الإجابة</summary>لأنه يحمل حركة عدة VLANs (الإدارة وشبكات الـ Clients المختلفة)، ويحتاج إلى سعة وLink احتياطي.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -470,9 +470,9 @@ AP-FLOOR2        2      C9120AXI-B      a0f8.4912.4b20  a0f8.4913.d3f0  default 
 
 **الجهاز الطرفي (Endpoint)**، ويسمى أيضاً **الـ Host**، هو أي جهاز يُنتج البيانات أو يستهلكها على أطراف الشبكة، بعكس أجهزة البنية التحتية كالـ Switches والـ Routers التي تنقل البيانات دون أن تكون مصدرها أو وجهتها النهائية. من أمثلته: الحواسيب المكتبية والمحمولة، والهواتف الذكية، وهواتف IP، والطابعات، وكاميرات المراقبة، وأجهزة إنترنت الأشياء (IoT) مثل الحساسات وأقفال الأبواب الذكية، ونقاط البيع.
 
-لكي يتواصل أي جهاز طرفي عبر شبكة IP يحتاج إلى أربعة إعدادات: **عنوان IP**، و**الـ Subnet Mask**، و**الـ Default Gateway**، وعنوان **DNS Server**. يحصل عليها إما يدوياً (Static) أو تلقائياً من Server **DHCP**، وهو الأسلوب الشائع لأجهزة المستخدمين. ولكل جهاز أيضاً **بطاقة شبكة (NIC)** تحمل عنوان MAC فريداً طوله 48 بتاً.
+لكي يتواصل أي جهاز طرفي عبر شبكة IP يحتاج إلى أربعة إعدادات: **عنوان IP**، و**الـ Subnet Mask**، و**الـ Default Gateway**، وعنوان **DNS Server**. يحصل عليها إما يدوياً (Static) أو تلقائياً من **DHCP Server**، وهو الأسلوب الشائع لأجهزة المستخدمين. ولكل جهاز أيضاً **بطاقة شبكة (NIC)** تحمل عنوان MAC فريداً طوله 48 بتاً.
 
-أهم قرار يتخذه الجهاز الطرفي قبل الإرسال: **هل الوجهة في شبكتي المحلية أم في شبكة بعيدة؟** يطبّق الجهاز عملية AND بين عنوانه والـ Mask، ثم بين عنوان الوجهة والـ Mask نفسه. إذا تساوت النتيجتان فالوجهة محلية، فيسأل عن عنوان MAC الخاص بها مباشرة عبر **ARP**. وإذا اختلفتا فالوجهة بعيدة، فيسأل عن عنوان MAC الخاص بالـ Default Gateway ويرسل الـ Frame إليها، مع إبقاء عنوان IP الوجهة الأصلي في الـ Packet.
+أهم قرار يتخذه الجهاز الطرفي قبل الإرسال: **هل الوجهة في شبكتي المحلية أم في شبكة بعيدة؟** يطبّق الجهاز عملية AND بين عنوانه والـ Mask، ثم بين عنوان الوجهة والـ Mask نفسه. إذا تساوت النتيجتان فالوجهة محلية، فيسأل عن عنوان MAC الخاص بها مباشرة عبر **ARP**. وإذا اختلفتا فالوجهة بعيدة، فيسأل عن عنوان MAC الخاص بالـ Default Gateway ويرسل الـ Frame إليه، مع إبقاء عنوان IP الوجهة الأصلي في الـ Packet.
 
 تختلف الأجهزة الطرفية في احتياجاتها من الشبكة:
 
@@ -511,7 +511,7 @@ $ ip neigh
 
 #### الأخطاء الشائعة
 
-- **نسيان الـ Default Gateway أو إدخالها خطأً.** يتواصل الجهاز مع جيرانه في الشبكة نفسها فقط، ويفشل في الوصول إلى أي شبكة بعيدة.
+- **نسيان الـ Default Gateway أو إدخاله خطأً.** يتواصل الجهاز مع جيرانه في الشبكة نفسها فقط، ويفشل في الوصول إلى أي شبكة بعيدة.
 - **Mask خاطئ على الجهاز.** قد يظن الجهاز أن وجهة بعيدة محلية فيرسل ARP لا يجيب عليه أحد.
 - **عنوان APIPA.** إذا ظهر عنوان من النطاق `169.254.0.0/16` على جهاز Windows فمعناه أن الجهاز لم يصل إلى DHCP Server.
 - **عناوين مكررة** تسبب انقطاعاً متقطعاً يصعب تشخيصه.
@@ -523,7 +523,7 @@ $ ip neigh
 2. احسب شبكة الجهاز من العنوان والـ Mask، وتأكد أن الـ Gateway داخل الشبكة نفسها.
 3. اختبر بالترتيب: `ping` إلى عنوان الجهاز نفسه، ثم الـ Gateway، ثم عنوان بعيد بالرقم، ثم اسم نطاق. فشل الخطوة الأخيرة وحدها يشير إلى DNS.
 4. افحص جدول ARP على الجهاز (`arp -a`) لترى هل حلّ عنوان الـ Gateway.
-5. على الـ Switch، تحقق أن Port الجهاز في الـ VLAN الصحيحة وأن عنوان MAC الخاص به ظاهر في جدول MAC.
+5. على الـ Switch، تحقق أن الـ Port المتصل بالجهاز في الـ VLAN الصحيحة وأن عنوان MAC الخاص به ظاهر في جدول MAC.
 
 #### نقاط مهمة للامتحان
 
@@ -536,7 +536,7 @@ $ ip neigh
 #### أسئلة مراجعة
 
 1. حاسوب عنوانه `10.4.4.10/24` وبوابته `10.4.5.1`. هل يستطيع الوصول إلى الإنترنت؟ ولماذا؟
-   <details><summary>الإجابة</summary>لا، لأن الـ Gateway `10.4.5.1` ليست في شبكة الجهاز `10.4.4.0/24`، فلا يستطيع الجهاز حل عنوان MAC الخاص بها عبر ARP.</details>
+   <details><summary>الإجابة</summary>لا، لأن الـ Gateway `10.4.5.1` ليس في شبكة الجهاز `10.4.4.0/24`، فلا يستطيع الجهاز حل عنوان MAC الخاص به عبر ARP.</details>
 2. جهاز `172.16.8.200/25` يريد الإرسال إلى `172.16.8.100`. هل يرسل ARP عن الوجهة أم عن الـ Gateway؟
    <details><summary>الإجابة</summary>عن الـ Gateway: شبكة الجهاز `172.16.8.128/25` وشبكة الوجهة `172.16.8.0/25`، فهما مختلفتان.</details>
 3. ما الذي يعنيه ظهور العنوان `169.254.31.7` على حاسوب Windows؟
@@ -568,14 +568,14 @@ $ ip neigh
 | الخدمة | الوظيفة | البروتوكول والـ Port |
 |---|---|---|
 | DHCP | توزيع إعدادات IP على الأجهزة | UDP 67 للـ Server و68 للـ Client |
-| DNS | ترجمة الأسماء إلى عناوين | UDP 53 غالباً، وTCP 53 للردود الكبيرة ونقل الـ Areas |
+| DNS | ترجمة الأسماء إلى عناوين | UDP 53 غالباً، وTCP 53 للردود الكبيرة ونقل المناطق (Zones) |
 | الويب | صفحات وتطبيقات | TCP 80 لـ HTTP وTCP 443 لـ HTTPS |
 | البريد | إرسال البريد بين الـ Servers | TCP 25 لـ SMTP |
 | نقل الملفات | رفع الملفات وتنزيلها | TCP 20 و21 لـ FTP، وUDP 69 لـ TFTP |
 | المصادقة | التحقق من هوية المستخدمين والأجهزة | RADIUS على UDP 1812 و1813، وTACACS+ على TCP 49 |
 | السجلات والوقت | جمع السجلات ومزامنة الساعات | Syslog على UDP 514، وNTP على UDP 123 |
 
-ولأن الـ Server يخدم كثيرين، فهو يحتاج إلى **توفر عالٍ (High Availability)**: بطاقتي شبكة أو أكثر متصلتين باثنين من الـ Switches مختلفين (NIC Teaming)، ومزودي طاقة، وأحياناً عدة Servers خلف **موازن أحمال (Load Balancer)**. ويُعطى الـ Server عادةً **عنواناً ثابتاً** أو حجزاً في DHCP، لأن الـ Clients يجب أن يجدوه في مكان ثابت. وموقعه في التصميم يحدده جمهوره: Servers الموظفين في مركز البيانات الداخلي، وServers الجمهور في الـ DMZ خلف الـ Firewall، وكثير من الخدمات انتقلت إلى السحابة.
+ولأن الـ Server يخدم كثيرين، فهو يحتاج إلى **توفر عالٍ (High Availability)**: بطاقتي شبكة أو أكثر متصلتين بجهازي Switch مختلفين (NIC Teaming)، ومزودي طاقة، وأحياناً عدة Servers خلف **موازن أحمال (Load Balancer)**. ويُعطى الـ Server عادةً **عنواناً ثابتاً** أو حجزاً في DHCP، لأن الـ Clients يجب أن يجدوه في مكان ثابت. وموقعه في التصميم يحدده جمهوره: Servers الموظفين في مركز البيانات الداخلي، وServers الجمهور في الـ DMZ خلف الـ Firewall، وكثير من الخدمات انتقلت إلى السحابة.
 
 #### مثال عملي
 
@@ -590,7 +590,7 @@ tcp    LISTEN  0       511      0.0.0.0:443           0.0.0.0:*
 tcp    LISTEN  0       128      0.0.0.0:22            0.0.0.0:*
 ```
 
-(المخرجات تمثيلية.) الـ Server يستمع على DNS بالبروتوكولين، وعلى HTTPS وSSH. وعندما يتصل Client، يستخدم Port مصدراً عشوائياً مؤقتاً (Ephemeral Port) مثل 51544، وPort الوجهة 443. والـ Session كلها تُعرّف بخمسة عناصر: عنوانا المصدر والوجهة، وPort المصدر والوجهة، والبروتوكول.
+(المخرجات تمثيلية.) الـ Server يستمع على DNS بالبروتوكولين، وعلى HTTPS وSSH. وعندما يتصل Client، يستخدم رقم Port مصدر عشوائياً مؤقتاً (Ephemeral Port) مثل 51544، ورقم Port الوجهة 443. والـ Session كلها تُعرّف بخمسة عناصر: عنوانا المصدر والوجهة، ورقما Port المصدر والوجهة، والبروتوكول.
 
 وعلى الـ Client نتحقق من خدمة DNS:
 
@@ -608,8 +608,8 @@ Address:  192.0.2.80
 #### الأخطاء الشائعة
 
 - **ربط الـ Server بعنوان يتغير من DHCP** دون حجز، فيفقد الـ Clients الوصول إليه بعد تجديد العنوان.
-- **الظن أن DNS يعمل على UDP فقط.** الردود الكبيرة ونقل الـ Areas (Zone Transfer) تستخدم TCP 53.
-- **الخلط بين Port الـ Server وPort الـ Client.** الـ Server يستمع على Port معروف، والـ Client يرسل من Port مؤقت عالٍ.
+- **الظن أن DNS يعمل على UDP فقط.** الردود الكبيرة ونقل المناطق (Zone Transfer) تستخدم TCP 53.
+- **الخلط بين الـ Port على الـ Server والـ Port على الـ Client.** الـ Server يستمع على Port معروف، والـ Client يرسل من Port مؤقت عالٍ.
 - **تشغيل خدمة لا تُستخدم** على Server مكشوف، فتزيد مساحة الهجوم.
 - **وصل بطاقتي الـ Server بـ Switch واحد**، فيبقى الـ Switch نقطة فشل وحيدة.
 
@@ -633,11 +633,11 @@ Address:  192.0.2.80
 
 1. ما الفرق بين نموذج الـ Client والـ Server ونموذج الند للند؟
    <details><summary>الإجابة</summary>في الأول جهاز مخصص يقدم الخدمة لكثير من الـ Clients الذين يبدؤون الطلبات، وفي الثاني كل جهاز يقدم الخدمة ويطلبها في الوقت نفسه.</details>
-2. Client يتصل بـ Server ويب آمن. ما Port الوجهة المرجح، وما نوع Port المصدر؟
+2. Client يتصل بـ Web Server آمن (HTTPS). ما Port الوجهة المرجح، وما نوع Port المصدر؟
    <details><summary>الإجابة</summary>Port الوجهة TCP 443، وPort المصدر Port مؤقت عالٍ يختاره نظام تشغيل الـ Client.</details>
 3. لماذا يُعطى الـ Server عادةً عنواناً ثابتاً؟
    <details><summary>الإجابة</summary>لأن الـ Clients وسجلات DNS والقواعد الأمنية تشير إليه بعنوانه، وتغيّر العنوان يقطع الوصول إليه.</details>
-4. Server ويب يعمل والخدمة مفعّلة، لكن الـ Clients من الشبكة لا يصلون إليه بينما يعمل من داخل الـ Server نفسه. ما سببان محتملان؟
+4. Web Server يعمل والخدمة مفعّلة، لكن الـ Clients من الشبكة لا يصلون إليه بينما يعمل من داخل الـ Server نفسه. ما سببان محتملان؟
    <details><summary>الإجابة</summary>أن الخدمة تستمع على `127.0.0.1` فقط، أو أن جداراً نارياً على الـ Server أو في المسار يحجب الـ Port.</details>
 5. ما الذي يميز الـ Server الافتراضي عن الـ Server المادي من جهة الـ Hardware؟
    <details><summary>الإجابة</summary>الـ Server الافتراضي يتشارك الـ Hardware المادي مع آلات أخرى عبر الـ Hypervisor، أما المادي فيستخدم جهازاً كاملاً مخصصاً له.</details>
@@ -656,9 +656,9 @@ Address:  192.0.2.80
 
 #### الشرح
 
-**تغذية الطاقة عبر Ethernet (Power over Ethernet - PoE)** تقنية تنقل التيار الكهربائي المستمر عبر Cable الشبكة النحاسي نفسه الذي ينقل البيانات. الفائدة واضحة: الـ Access Point المثبتة في السقف، أو الكاميرا في الممر، أو هاتف IP على المكتب، لا تحتاج إلى مأخذ كهرباء ولا محول طاقة. ويصبح الـ Switch، ومعه مزود طاقة احتياطي (UPS) في غرفة الاتصالات، مصدر الطاقة المركزي لكل هذه الأجهزة، فيسهل التركيب وتصبح إعادة تشغيل الجهاز عن بعد ممكنة بإغلاق الـ Port وفتحه.
+**تغذية الطاقة عبر Ethernet (Power over Ethernet - PoE)** تقنية تنقل التيار الكهربائي المستمر عبر Cable الشبكة النحاسي نفسه الذي ينقل البيانات. الفائدة واضحة: الـ Access Point المثبت في السقف، أو الكاميرا في الممر، أو هاتف IP على المكتب، لا تحتاج إلى مأخذ كهرباء ولا محول طاقة. ويصبح الـ Switch، ومعه مزود طاقة احتياطي (UPS) في غرفة الاتصالات، مصدر الطاقة المركزي لكل هذه الأجهزة، فيسهل التركيب وتصبح إعادة تشغيل الجهاز عن بعد ممكنة بإغلاق الـ Port وفتحه.
 
-يوجد طرفان في كل Link PoE:
+يوجد طرفان في كل PoE Link:
 
 - **مصدر الطاقة (Power Sourcing Equipment - PSE):** غالباً Switch يدعم PoE، أو جهاز حقن طاقة (Power Injector) يوضع بين Switch عادي والجهاز.
 - **الجهاز المُغذّى (Powered Device - PD):** مثل الـ Access Point أو الهاتف أو الكاميرا.
@@ -671,7 +671,7 @@ Address:  192.0.2.80
 
 المعايير التي يجب أن تعرفها:
 
-| المعيار | الاسم الشائع | الطاقة عند Port الـ Switch | الطاقة المتاحة للجهاز | أزواج الأسلاك المستخدمة |
+| المعيار | الاسم الشائع | الطاقة عند الـ Port في الـ Switch | الطاقة المتاحة للجهاز | أزواج الأسلاك المستخدمة |
 |---|---|---|---|---|
 | IEEE 802.3af (Type 1) | PoE | 15.4 واط | 12.95 واط | زوجان |
 | IEEE 802.3at (Type 2) | PoE+ | 30 واط | 25.5 واط | زوجان |
@@ -682,15 +682,15 @@ Address:  192.0.2.80
 
 **فئات الطاقة (Power Classes)** التي يحجز الـ Switch على أساسها عند الـ Port: الفئة 0 = 15.4 واط (الافتراضية لجهاز لا يعلن فئته)، والفئة 1 = 4 واط، والفئة 2 = 7 واط، والفئة 3 = 15.4 واط (هذه الأربع من 802.3af)، والفئة 4 = 30 واط (802.3at)، والفئتان 5 و6 = 45 و60 واط (802.3bt Type 3)، والفئتان 7 و8 = 75 و90 واط (802.3bt Type 4). ولدى Cisco تقنيات خاصة قديمة وحديثة مثل **UPOE** (60 واط) و**UPOE+** (90 واط).
 
-أهم مفهوم تشغيلي هو **ميزانية الطاقة (Power Budget)**: مزود طاقة الـ Switch له قدرة إجمالية محدودة مخصصة لـ PoE. كل جهاز يُشغّل يحجز جزءاً منها، وعندما تنفد لا يحصل الجهاز التالي على طاقة حتى لو كان منفذه سليماً.
+أهم مفهوم تشغيلي هو **ميزانية الطاقة (Power Budget)**: مزود طاقة الـ Switch له قدرة إجمالية محدودة مخصصة لـ PoE. كل جهاز يُشغّل يحجز جزءاً منها، وعندما تنفد لا يحصل الجهاز التالي على طاقة حتى لو كان الـ Port الخاص به سليماً.
 
 #### مثال عملي
 
-**حساب ميزانية:** Switch وصول بميزانية PoE قدرها 370 واط. نريد تشغيل 8 Access Points من فئة PoE+ (يحجز لكل منها 30 واط عند الـ Port)، و16 هاتف IP من الفئة 2 (يحجز لكل منها 7 واط)، وكاميرا من الفئة 3 (15.4 واط).
+**حساب ميزانية:** Access Switch بميزانية PoE قدرها 370 واط. نريد تشغيل 8 Access Points من فئة PoE+ (يحجز لكل منها 30 واط عند الـ Port)، و16 هاتف IP من الفئة 2 (يحجز لكل منها 7 واط)، وكاميرا من الفئة 3 (15.4 واط).
 
 | الأجهزة | العدد | الحجز لكل جهاز | المجموع |
 |---|---|---|---|
-| Access Points PoE+ | 8 | 30 واط | 240 واط |
+| PoE+ Access Points | 8 | 30 واط | 240 واط |
 | هواتف الفئة 2 | 16 | 7 واط | 112 واط |
 | كاميرا الفئة 3 | 1 | 15.4 واط | 15.4 واط |
 | **الإجمالي** | | | **367.4 واط** |
@@ -714,13 +714,13 @@ Gi1/0/24  auto   on         15.4    Camera-Lobby        3     30.0
 Gi1/0/30  auto   off        0.0     n/a                 n/a   30.0
 ```
 
-(المخرجات تمثيلية ومختصرة.) ويمكن منع الطاقة عن Port لا يحتاجها بالأمر `power inline never` داخل الـ Interface، وإعادتها إلى الوضع التلقائي بـ `power inline auto`.
+(المخرجات تمثيلية ومختصرة.) ويمكن منع الطاقة عن Port لا يحتاج إليها بالأمر `power inline never` داخل الـ Interface، وإعادتها إلى الوضع التلقائي بـ `power inline auto`.
 
 #### الأخطاء الشائعة
 
 - **حساب الميزانية بطاقة الجهاز لا بحجز الـ Port.** الـ Switch يحجز حسب الفئة عند الـ Port (مثلاً 30 واط لـ PoE+) لا حسب ما يستهلكه الجهاز فعلاً، ما لم تُضبط الطاقة بالتفاوض.
 - **الظن أن PoE يضر بالأجهزة العادية.** مرحلة الاكتشاف تمنع إرسال الطاقة إلى جهاز لا يدعمها.
-- **توصيل Access Point حديثة تحتاج PoE+ بـ Port 802.3af**، فتعمل بقدرات منقوصة أو لا تعمل.
+- **توصيل Access Point حديث يحتاج إلى PoE+ بـ Port من نوع 802.3af**، فيعمل بقدرات منقوصة أو لا يعمل.
 - **نسيان أن الطاقة تمر في الـ Cable نفسه**: الـ Cables الرديئة أو الطويلة جداً تسبب سخونة وانخفاضاً في الجهد.
 
 #### استكشاف الأعطال
@@ -741,11 +741,11 @@ Gi1/0/30  auto   off        0.0     n/a                 n/a   30.0
 
 #### أسئلة مراجعة
 
-1. لماذا لا يتضرر حاسوب عادي عند توصيله بـ Port PoE؟
+1. لماذا لا يتضرر حاسوب عادي عند توصيله بـ PoE Port؟
    <details><summary>الإجابة</summary>لأن الـ Switch يرسل الطاقة فقط بعد أن يكتشف توقيع المقاومة المميز للأجهزة الداعمة لـ PoE.</details>
 2. ما الطاقة المتاحة للجهاز في معيار 802.3at، ولماذا هي أقل من طاقة الـ Port؟
    <details><summary>الإجابة</summary>25.5 واط، والفرق عن 30 واط يُفقد حرارةً في الـ Cable على المسافة القصوى.</details>
-3. Switch بميزانية 740 واط. كم Access Point PoE+ يمكن تشغيلها إذا حجز لكل منها 30 واط؟
+3. Switch بميزانية 740 واط. كم PoE+ Access Point يمكن تشغيله إذا حُجز لكل واحد منها 30 واط؟
    <details><summary>الإجابة</summary>740 ÷ 30 = 24.67، أي 24 Access Point.</details>
 4. أي معيار يستخدم الأزواج الأربعة في الـ Cable لنقل الطاقة؟
    <details><summary>الإجابة</summary>IEEE 802.3bt: النوع Type 4 (حتى 90 واط) يستخدم الأزواج الأربعة دائماً، والنوع Type 3 يستخدمها إلزامياً في الفئتين 5 و6 (فوق 30 واط) ويمكنه في الفئات الأدنى العمل على زوجين. أما 802.3af و802.3at فيستخدمان زوجين فقط. (وتقنيتا Cisco UPOE وUPOE+ تستخدمان الأزواج الأربعة أيضاً.)</details>
@@ -768,13 +768,13 @@ Gi1/0/30  auto   off        0.0     n/a                 n/a   30.0
 
 تصمم Cisco شبكات الحرم (Campus) بأسلوب **هرمي (Hierarchical)**: تُقسّم الشبكة إلى طبقات، لكل طبقة وظيفة محددة، فيسهل التوسع واستكشاف الأعطال وتطبيق الـ Policies. في النموذج الكامل ثلاث طبقات: الوصول (Access) والتوزيع (Distribution) والنواة (Core). أما **المعمارية ثنائية الطبقات (Two-tier)** فتدمج طبقتي التوزيع والنواة في طبقة واحدة، ولذلك تسمى أيضاً **النواة المدمجة (Collapsed Core)**.
 
-**الـ Access Layer** هي المكان الذي تتصل فيه الأجهزة الطرفية: الحواسيب والهواتف والـ Access Points والطابعات. وظائفها: توفير Ports كثيرة، وتوفير الطاقة عبر PoE، وتطبيق أمان الـ Ports (Port Security) وفحص DHCP (DHCP Snooping) وTag الـ QoS، وربط كل Port بالـ VLAN المناسبة. Switches هذه الطبقة غالباً من الطبقة الثانية.
+**الـ Access Layer** هي المكان الذي تتصل فيه الأجهزة الطرفية: الحواسيب والهواتف والـ Access Points والطابعات. وظائفها: توفير Ports كثيرة، وتوفير الطاقة عبر PoE، وتطبيق أمان الـ Ports (Port Security) وفحص DHCP (DHCP Snooping) ووسم حركة الـ QoS (QoS Marking)، وربط كل Port بالـ VLAN المناسبة. والـ Switches في هذه الطبقة غالباً من الطبقة الثانية.
 
-**الـ Core Layer المدمجة (Collapsed Core)** تؤدي وظيفتي التوزيع والنواة معاً. فهي تجمع الـ Uplinks من كل Switches الوصول، وتوجّه بين الـ VLANs باستخدام SVIs، وتكون الـ Default Gateway للأجهزة، وتطبّق الـ Policies مثل قوائم ACL، وتتصل بالحافة نحو WAN والإنترنت. تتكون عادةً من اثنين من الـ Switches من الطبقة الثالثة للتكرار (Redundancy)، يعملان معاً ببروتوكول Gateway احتياطية (First Hop Redundancy Protocol - FHRP) مثل HSRP، أو بتقنيات تجميع الـ Switches الاثنين في جهاز منطقي واحد.
+**الـ Core Layer المدمجة (Collapsed Core)** تؤدي وظيفتي التوزيع والنواة معاً. فهي تجمع الـ Uplinks من كل الـ Access Switches، وتوجّه بين الـ VLANs باستخدام SVIs، وتكون الـ Default Gateway للأجهزة، وتطبّق الـ Policies مثل قوائم ACL، وتتصل بالحافة نحو WAN والإنترنت. تتكون عادةً من جهازي Switch من الطبقة الثالثة للتكرار (Redundancy)، يعملان معاً ببروتوكول Gateway احتياطي (First Hop Redundancy Protocol - FHRP) مثل HSRP، أو بتقنيات تجمع الجهازين في جهاز منطقي واحد.
 
-لماذا نختار التصميم الثنائي؟ لأنه يوفّر طبقة كاملة من الأجهزة والـ Cables والإدارة، وهو كافٍ للشبكات الصغيرة والمتوسطة، مثل مبنى واحد أو حرم صغير من بضعة مبانٍ متقاربة. ويصبح غير مناسب عندما يزداد عدد كتل التوزيع: إذا كان لدينا عدة مبانٍ، لكل منها زوج من Switches التوزيع، فإن ربطها كلها ببعضها مباشرة يحتاج إلى عدد كبير من الـ Links، وهنا تأتي الحاجة إلى طبقة نواة مستقلة.
+لماذا نختار التصميم الثنائي؟ لأنه يوفّر طبقة كاملة من الأجهزة والـ Cables والإدارة، وهو كافٍ للشبكات الصغيرة والمتوسطة، مثل مبنى واحد أو حرم صغير من بضعة مبانٍ متقاربة. ويصبح غير مناسب عندما يزداد عدد كتل التوزيع: إذا كان لدينا عدة مبانٍ، لكل منها زوج من الـ Distribution Switches، فإن ربطها كلها ببعضها مباشرة يحتاج إلى عدد كبير من الـ Links، وهنا تأتي الحاجة إلى طبقة نواة مستقلة.
 
-ومن قواعد التصميم المهمة أن كل Switch وصول يتصل بسويتشي النواة المدمجة كليهما، حتى لا يكون أي منهما نقطة فشل وحيدة (Single Point of Failure). ولا تتصل Switches الوصول ببعضها مباشرة في التصميم النظيف.
+ومن قواعد التصميم المهمة أن كل Access Switch يتصل بجهازي النواة المدمجة كليهما، حتى لا يكون أي منهما نقطة فشل وحيدة (Single Point of Failure). ولا تتصل الـ Access Switches ببعضها مباشرة في التصميم النظيف.
 
 #### مثال عملي
 
@@ -795,45 +795,45 @@ flowchart TB
 
 | الطبقة | الأجهزة | الوظائف في هذا المثال |
 |---|---|---|
-| الوصول | 3 Switches طبقة ثانية، واحد لكل طابق | Ports المستخدمين، PoE للهواتف والـ Access Points، Port Security، VLANs 10 و20 و30 |
-| النواة المدمجة | اثنان من الـ Switches طبقة ثالثة | SVIs بعناوين `10.10.10.1` وما شابه، HSRP للـ Gateway، توجيه بين الـ VLANs، Links نحو Router الحافة |
+| الوصول | 3 Switches من الطبقة الثانية، واحد لكل طابق | Ports المستخدمين، PoE للهواتف والـ Access Points، Port Security، VLANs 10 و20 و30 |
+| النواة المدمجة | جهازا Switch من الطبقة الثالثة | SVIs بعناوين `10.10.10.1` وما شابه، HSRP للـ Gateway، توجيه بين الـ VLANs، Links نحو الـ Edge Router |
 
-حساب الـ Links: كل Switch وصول له اثنان من الـ Uplinks (واحدة لكل Switch نواة)، فمجموع Links الوصول 3 × 2 = 6، تُضاف إليها Link بين سويتشي النواة، واثنان من الـ Links نحو الحافة. لو فشل Switch النواة الأول، يبقى كل طابق متصلاً عبر الثاني، وتنتقل الـ Default Gateway إليه بـ HSRP دون تغيير إعداد الأجهزة.
+حساب الـ Links: لكل Access Switch اثنان من الـ Uplinks (واحد لكل Core Switch)، فمجموع الـ Access Links هو 3 × 2 = 6، يُضاف إليها Link بين جهازي النواة، واثنان من الـ Links نحو الحافة. لو فشل الـ Core Switch الأول، يبقى كل طابق متصلاً عبر الثاني، وينتقل دور الـ Default Gateway إليه بـ HSRP دون تغيير إعداد الأجهزة.
 
 #### الأخطاء الشائعة
 
-- **ربط Switch الوصول بـ Switch نواة واحد فقط**، فيصبح ذلك الـ Switch نقطة فشل وحيدة للطابق كله.
+- **ربط الـ Access Switch بـ Core Switch واحد فقط**، فيصبح ذلك الـ Switch نقطة فشل وحيدة للطابق كله.
 - **الظن أن «ثنائي الطبقات» يعني جهازين فقط.** المقصود طبقتان وظيفيتان، وكل طبقة قد تضم أجهزة كثيرة.
-- **وضع التوجيه بين الـ VLANs في Switches الوصول** دون تخطيط، فتتشتت الـ Policies.
+- **وضع التوجيه بين الـ VLANs في الـ Access Switches** دون تخطيط، فتتشتت الـ Policies.
 - **الاستمرار في التصميم الثنائي بعد نمو الحرم إلى مبانٍ كثيرة**، فيتضخم عدد الـ Links بين كتل التوزيع.
 
 #### استكشاف الأعطال
 
-1. إذا فقد طابق كامل الاتصال، افحص الـ Links الاثنين الصاعدتين من Switch الوصول بـ `show interfaces status` و`show cdp neighbors`.
-2. تحقق من حالة Spanning Tree على الـ Uplinks: في التصميم الذي يعمل بالطبقة الثانية تُحجب إحداهما عادةً، وهذا طبيعي.
-3. إذا عمل الاتصال داخل الـ VLAN وفشل بينها، افحص الـ SVIs وHSRP على سويتشي النواة بـ `show standby brief`.
-4. إذا تعطل Switch نواة، تأكد أن الآخر أصبح Active في HSRP وأن الـ Routing Table فيه كامل.
+1. إذا فقد طابق كامل الاتصال، افحص الـ Uplinks الصاعدة من الـ Access Switch (وعددها اثنان) بـ `show interfaces status` و`show cdp neighbors`.
+2. تحقق من حالة Spanning Tree على الـ Uplinks: في التصميم الذي يعمل بالطبقة الثانية يُحجب أحدهما عادةً، وهذا طبيعي.
+3. إذا عمل الاتصال داخل الـ VLAN وفشل بينها، افحص الـ SVIs وHSRP على جهازي النواة بـ `show standby brief`.
+4. إذا تعطل أحد الـ Core Switches، تأكد أن الآخر أصبح Active في HSRP وأن الـ Routing Table فيه كامل.
 
 #### نقاط مهمة للامتحان
 
 - ثنائي الطبقات = وصول + نواة مدمجة (Collapsed Core) تجمع التوزيع والنواة.
-- يناسب المبنى الواحد أو الحرم الصغير، ويوفّر طبقة من الأجهزة والـ Cost.
+- يناسب المبنى الواحد أو الحرم الصغير، ويوفّر طبقة من الأجهزة والتكلفة.
 - الـ Access Layer: Ports المستخدمين وPoE وأمان الـ Ports والـ VLANs.
 - النواة المدمجة: التوجيه بين الـ VLANs والـ Default Gateway وFHRP والـ Policies والاتصال بالحافة.
-- كل Switch وصول يتصل بسويتشي النواة المدمجة للتكرار.
+- كل Access Switch يتصل بجهازي النواة المدمجة للتكرار.
 
 #### أسئلة مراجعة
 
 1. ما الطبقتان اللتان تُدمجان في المعمارية ثنائية الطبقات؟
    <details><summary>الإجابة</summary>الـ Distribution Layer والـ Core Layer، وتسميان معاً النواة المدمجة (Collapsed Core).</details>
 2. شركة في مبنى واحد بـ 200 مستخدم. هل تحتاج إلى طبقة نواة مستقلة؟
-   <details><summary>الإجابة</summary>غالباً لا، فالتصميم ثنائي الطبقات يكفي ويوفّر الـ Cost.</details>
+   <details><summary>الإجابة</summary>غالباً لا، فالتصميم ثنائي الطبقات يكفي ويوفّر التكلفة.</details>
 3. اذكر ثلاث وظائف تؤديها الـ Access Layer.
-   <details><summary>الإجابة</summary>توفير Ports الأجهزة الطرفية، وتغذية PoE، وتطبيق أمان الـ Ports وDHCP Snooping، وربط الـ Ports بالـ VLANs، وTag الـ QoS.</details>
-4. لماذا يتصل كل Switch وصول بسويتشي النواة المدمجة لا بواحد فقط؟
+   <details><summary>الإجابة</summary>توفير Ports الأجهزة الطرفية، وتغذية PoE، وتطبيق أمان الـ Ports وDHCP Snooping، وربط الـ Ports بالـ VLANs، ووسم حركة الـ QoS (QoS Marking).</details>
+4. لماذا يتصل كل Access Switch بجهازي النواة المدمجة لا بواحد فقط؟
    <details><summary>الإجابة</summary>لتجنب نقطة الفشل الوحيدة، فإذا تعطل أحدهما يبقى الطابق متصلاً عبر الآخر.</details>
 5. ما الدور الذي يؤديه HSRP على سويتشي النواة المدمجة؟
-   <details><summary>الإجابة</summary>يقدم عنوان Default Gateway واحداً يتشاركه الـ Switches الاثنان، فإذا تعطل النشط منهما تولى الآخر الـ Gateway دون تغيير إعداد الأجهزة.</details>
+   <details><summary>الإجابة</summary>يقدم عنوان Default Gateway واحداً يتشاركه جهازا الـ Switch، فإذا تعطل النشط منهما تولى الآخر دور الـ Gateway دون تغيير إعداد الأجهزة.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -850,13 +850,13 @@ flowchart TB
 
 **المعمارية ثلاثية الطبقات (Three-tier)** هي النموذج الهرمي الكامل لشبكات الحرم الكبيرة. تُفصل فيها ثلاث طبقات، لكل منها مسؤولية واضحة:
 
-- **الـ Access Layer (Access):** تتصل بها الأجهزة الطرفية، وتوفر PoE وأمان الـ Ports وتعيين الـ VLANs وTag الـ QoS. هي حدود الثقة الأولى في الشبكة.
-- **الـ Distribution Layer (Distribution):** تجمع Switches الوصول في مبنى أو Area، وتكون غالباً الحد بين الطبقة الثانية والطبقة الثالثة. فيها التوجيه بين الـ VLANs، والـ Default Gateways مع FHRP، وتطبيق الـ Policies مثل ACL، والـ Route Summarization قبل إرسالها إلى النواة.
-- **الـ Core Layer (Core):** الـ Backbone Area الذي يربط كتل التوزيع ببعضها وبمركز البيانات والحافة. مبدؤها: **السرعة والبساطة والتوفر العالي**. لا تُطبّق فيها Policies معقدة ولا تتصل بها أجهزة طرفية، لأن أي معالجة إضافية تبطئها وأي خطأ فيها يؤثر على الشبكة كلها.
+- **الـ Access Layer:** تتصل بها الأجهزة الطرفية، وتوفر PoE وأمان الـ Ports وتعيين الـ VLANs ووسم حركة الـ QoS (QoS Marking). هي حدود الثقة الأولى في الشبكة.
+- **الـ Distribution Layer:** تجمع الـ Access Switches في مبنى أو منطقة، وتكون غالباً الحد بين الطبقة الثانية والطبقة الثالثة. فيها التوجيه بين الـ VLANs، والـ Default Gateways مع FHRP، وتطبيق الـ Policies مثل ACL، والـ Route Summarization قبل إرسالها إلى النواة.
+- **الـ Core Layer:** الـ Backbone الذي يربط كتل التوزيع ببعضها وبمركز البيانات والحافة. مبدؤها: **السرعة والبساطة والتوفر العالي**. لا تُطبّق فيها Policies معقدة ولا تتصل بها أجهزة طرفية، لأن أي معالجة إضافية تبطئها وأي خطأ فيها يؤثر على الشبكة كلها.
 
-المفهوم الأساسي هنا **كتلة التوزيع (Distribution Block)**: زوج من Switches التوزيع مع Switches الوصول التابعة لهما. كل مبنى يمثل كتلة مستقلة، والنواة تربط الكتل. بهذا تبقى مشكلة في مبنى ما محصورة داخل كتلته، ويمكن إضافة مبنى جديد بإضافة كتلة جديدة ووصلها بالنواة فقط.
+المفهوم الأساسي هنا **كتلة التوزيع (Distribution Block)**: زوج من الـ Distribution Switches مع الـ Access Switches التابعة لهما. كل مبنى يمثل كتلة مستقلة، والنواة تربط الكتل. بهذا تبقى مشكلة في مبنى ما محصورة داخل كتلته، ويمكن إضافة مبنى جديد بإضافة كتلة جديدة ووصلها بالنواة فقط.
 
-لماذا نحتاج إلى النواة؟ لنفترض أن لدينا 6 مبانٍ، لكل منها Switch توزيع. لو أردنا ربط كل Switches التوزيع ببعضها في شبكة كاملة الترابط (Full Mesh) لاحتجنا إلى 12 × 11 ÷ 2 = 66 Link. أما مع نواة من اثنين من الـ Switches، فكل Switch توزيع يتصل بالنواة باثنين من الـ Links فقط، أي 24 Link، وإضافة مبنى جديد تضيف 4 Links فقط.
+لماذا نحتاج إلى النواة؟ لنفترض أن لدينا 6 مبانٍ، في كل منها زوج من الـ Distribution Switches (أي 12 Switch). لو أردنا ربط كل الـ Distribution Switches ببعضها في شبكة كاملة الترابط (Full Mesh) لاحتجنا إلى 12 × 11 ÷ 2 = 66 Link. أما مع نواة من جهازي Switch، فكل Distribution Switch يتصل بالنواة باثنين من الـ Links فقط، أي 24 Link، وإضافة مبنى جديد تضيف 4 Links فقط.
 
 وفي التصميمات الحديثة تكون الـ Links بين التوزيع والنواة **Links موجّهة من الطبقة الثالثة (Routed Links)** يعمل عليها بروتوكول مثل OSPF، فلا يمتد Spanning Tree عبر النواة، ويتوزع الحمل على المسارات المتساوية (ECMP)، ويكون التعافي من الأعطال سريعاً.
 
@@ -883,11 +883,11 @@ flowchart TB
 
 | الطبقة | نوع الـ Link | البروتوكولات والـ Policies |
 |---|---|---|
-| الوصول ← التوزيع | Trunk في الطبقة الثانية | VLANs وSTP وHSRP على Switches التوزيع |
+| الوصول ← التوزيع | Trunk في الطبقة الثانية | VLANs وSTP وHSRP على الـ Distribution Switches |
 | التوزيع ← النواة | Links موجّهة `/30` أو `/31` | OSPF وتلخيص شبكات المبنى، مثلاً `10.1.0.0/16` للمبنى A |
-| النواة ← النواة | Link موجّهة | OSPF، دون أي ACL أو Policies |
+| النواة ← النواة | Link موجّه | OSPF، دون أي ACL أو Policies |
 
-حساب الـ Summarization: إذا استخدم المبنى A الشبكات من `10.1.0.0/24` إلى `10.1.255.0/24`، يعلن Switch التوزيع إلى النواة مساراً واحداً `10.1.0.0/16` بدلاً من 256 مساراً، فيبقى Routing Table النواة صغيراً ومستقراً.
+حساب الـ Summarization: إذا استخدم المبنى A الشبكات من `10.1.0.0/24` إلى `10.1.255.0/24`، يعلن الـ Distribution Switch إلى النواة مساراً واحداً `10.1.0.0/16` بدلاً من 256 مساراً، فيبقى الـ Routing Table في النواة صغيراً ومستقراً.
 
 #### الأخطاء الشائعة
 
@@ -899,7 +899,7 @@ flowchart TB
 #### استكشاف الأعطال
 
 1. حدد الطبقة التي يقع فيها العطل: مستخدم واحد ← غالباً الوصول، مبنى كامل ← التوزيع، عدة مبانٍ ← النواة.
-2. على Links التوزيع والنواة، تحقق من OSPF Adjacency بـ `show ip ospf neighbor` ومن الـ Summary Routes بـ `show ip route`.
+2. على الـ Links بين التوزيع والنواة، تحقق من OSPF Adjacency بـ `show ip ospf neighbor` ومن الـ Summary Routes بـ `show ip route`.
 3. إذا فقد مبنى الاتصال بمبنى آخر فقط، تحقق من أن الـ Summarization صحيح ولا يتداخل مع مبنى آخر.
 4. افحص وجود مسارات متساوية متعددة نحو كل مبنى للتأكد من التكرار.
 
@@ -907,7 +907,7 @@ flowchart TB
 
 - الطبقات الثلاث: الوصول (الأجهزة والـ Ports)، والتوزيع (الـ Policies والتوجيه بين الـ VLANs والتجميع)، والنواة (النقل السريع البسيط).
 - النواة تفصل كتل التوزيع وتقلل الـ Links اللازمة عند النمو.
-- عدد Links الترابط الكامل بين n جهاز = n × (n − 1) ÷ 2.
+- عدد الـ Links في الترابط الكامل بين n من الأجهزة = n × (n − 1) ÷ 2.
 - حدود الطبقة الثانية والثالثة عادةً في الـ Distribution Layer، والـ Summarization يُطبّق في التوزيع نحو النواة.
 - المعمارية الثلاثية تناسب الحرم الكبير متعدد المباني.
 
@@ -917,12 +917,12 @@ flowchart TB
    <details><summary>الإجابة</summary>السرعة والبساطة والتوفر العالي، دون Policies معقدة ودون أجهزة طرفية.</details>
 2. أين يتم التوجيه بين الـ VLANs في التصميم الثلاثي النموذجي؟
    <details><summary>الإجابة</summary>في الـ Distribution Layer.</details>
-3. حرم فيه 8 Switches توزيع. كم Link يحتاج ربطها في شبكة كاملة الترابط، وكم Link تحتاج مع نواة من اثنين من الـ Switches؟
-   <details><summary>الإجابة</summary>الترابط الكامل: 8 × 7 ÷ 2 = 28 Link. مع النواة: 8 × 2 = 16 Link (إضافة إلى Link بين سويتشي النواة).</details>
+3. حرم فيه 8 Distribution Switches. كم Link يلزم لربطها في شبكة كاملة الترابط، وكم Link يلزم مع نواة من جهازي Switch؟
+   <details><summary>الإجابة</summary>الترابط الكامل: 8 × 7 ÷ 2 = 28 Link. مع النواة: 8 × 2 = 16 Link (إضافة إلى Link بين جهازي النواة).</details>
 4. ما فائدة الـ Summarization في الـ Distribution Layer؟
    <details><summary>الإجابة</summary>يقلل حجم الـ Routing Tables في النواة، ويحصر أثر تغيرات الشبكات داخل كتلة المبنى.</details>
 5. ما «كتلة التوزيع»؟
-   <details><summary>الإجابة</summary>زوج من Switches التوزيع مع Switches الوصول المتصلة بهما، وتمثل عادةً مبنى أو Area، وتتصل بالنواة كوحدة مستقلة.</details>
+   <details><summary>الإجابة</summary>زوج من الـ Distribution Switches مع الـ Access Switches المتصلة بهما، وتمثل عادةً مبنى أو منطقة، وتتصل بالنواة كوحدة مستقلة.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -939,12 +939,12 @@ flowchart TB
 
 صُممت المعماريات الهرمية التقليدية لحركة مرور تتجه غالباً من المستخدمين إلى الـ Servers والإنترنت، أي حركة **شمال-جنوب (North-South)**. لكن مراكز البيانات الحديثة تغيّرت: التطبيقات مقسمة إلى خدمات كثيرة، وقواعد البيانات موزعة، والـ VMs تنتقل بين الـ Servers، فصار معظم الحركة بين الـ Servers نفسها داخل مركز البيانات، وهي حركة **شرق-غرب (East-West)**. في التصميم الثلاثي قد تمر هذه الحركة بعدد متفاوت من الـ Hops، ويحجب Spanning Tree جزءاً من الـ Links، فيصبح الأداء غير متوقع.
 
-الحل هو **معمارية الـ Backbone Area والأوراق (Spine-leaf)**، المبنية على مبدأ شبكة Clos. فيها نوعان فقط من الـ Switches:
+الحل هو **معمارية العمود الفقري والأوراق (Spine-leaf)**، المبنية على مبدأ شبكة Clos. فيها نوعان فقط من الـ Switches:
 
-- **Switches الأوراق (Leaf):** تتصل بها الـ Servers والأجهزة الأخرى مثل الـ Firewalls وموازنات الأحمال وRouters الحافة. كل Switch ورقة يتصل **بكل** Switches الـ Backbone Area.
-- **Switches الـ Backbone Area (Spine):** تربط الأوراق ببعضها فقط. لا يتصل بها أي جهاز طرفي.
+- **Switches الأوراق (Leaf):** تتصل بها الـ Servers والأجهزة الأخرى مثل الـ Firewalls وموازنات الأحمال والـ Edge Routers. كل Leaf Switch يتصل **بكل** الـ Spine Switches.
+- **Switches العمود الفقري (Spine):** تربط الأوراق ببعضها فقط. لا يتصل بها أي جهاز طرفي.
 
-والقواعد صارمة: **الورقة لا تتصل بورقة أخرى، والـ Backbone Area لا يتصل بعمود فقري آخر.** النتيجة أن المسار بين أي اثنين من الـ Servers على ورقتين مختلفتين هو دائماً: ورقة ← عمود فقري ← ورقة، أي عدد ثابت من الـ Hops، فيصبح الـ Latency متوقعاً ومتساوياً.
+والقواعد صارمة: **الورقة لا تتصل بورقة أخرى، والعمود الفقري لا يتصل بعمود فقري آخر.** النتيجة أن المسار بين أي جهازي Server على ورقتين مختلفتين هو دائماً: ورقة ← عمود فقري ← ورقة، أي عدد ثابت من الـ Hops، فيصبح الـ Latency متوقعاً ومتساوياً.
 
 ولأن كل ورقة لها مسار عبر كل عمود فقري، توجد مسارات متعددة متساوية الكلفة، وتُستخدم كلها معاً عبر **ECMP (Equal-Cost Multi-Path)**، وغالباً على Links موجّهة من الطبقة الثالثة، فلا يحجب STP أي Link. وعند الحاجة إلى إبقاء الـ VLANs ممتدة بين الأوراق، تُستخدم تقنيات Encapsulation (Overlay) مثل VXLAN، وتفاصيلها خارج نطاق CCNA.
 
@@ -953,7 +953,7 @@ flowchart TB
 - **لزيادة عدد الـ Ports:** أضف ورقة جديدة واربطها بكل الأعمدة الفقرية.
 - **لزيادة السعة بين الأوراق:** أضف عموداً فقرياً جديداً واربطه بكل الأوراق.
 
-ومن الـ Metrics المهمة **نسبة زيادة الاشتراك (Oversubscription Ratio)**: مجموع سعة الـ Ports النازلة نحو الـ Servers على الورقة مقسوماً على مجموع سعة الـ Uplinks نحو الأعمدة الفقرية.
+ومن المقاييس المهمة **نسبة زيادة الاشتراك (Oversubscription Ratio)**: مجموع سعة الـ Ports النازلة نحو الـ Servers على الورقة مقسوماً على مجموع سعة الـ Uplinks نحو الأعمدة الفقرية.
 
 #### مثال عملي
 
@@ -979,7 +979,7 @@ flowchart TB
 | السعة النازلة لكل ورقة | 48 × 25 | 1200 جيجابت |
 | السعة الصاعدة لكل ورقة | 4 × 100 | 400 جيجابت |
 | نسبة زيادة الاشتراك | 1200 ÷ 400 | 3:1 |
-| عدد الـ Hops بين اثنين من الـ Servers على ورقتين مختلفتين | ورقة ← عمود ← ورقة | ثابت دائماً |
+| عدد الـ Hops بين جهازي Server على ورقتين مختلفتين | ورقة ← عمود ← ورقة | ثابت دائماً |
 | المسارات المتساوية بين أي ورقتين | عدد الأعمدة الفقرية | 4 مسارات |
 
 إذا تعطل عمود فقري واحد، تفقد كل ورقة ربع سعتها الصاعدة فقط (من 400 إلى 300 جيجابت)، ويستمر العمل عبر الأعمدة الثلاثة الأخرى.
@@ -987,13 +987,13 @@ flowchart TB
 #### الأخطاء الشائعة
 
 - **ربط ورقتين ببعضهما مباشرة** أو ربط عمودين فقريين، وهذا يكسر تماثل المسارات.
-- **توصيل Server أو Firewall بـ Switch الـ Backbone Area.** كل الأجهزة تتصل بالأوراق، بما فيها أجهزة الحافة (وتسمى حينها Border Leaf).
+- **توصيل Server أو Firewall بـ Spine Switch.** كل الأجهزة تتصل بالأوراق، بما فيها أجهزة الحافة (وتسمى حينها Border Leaf).
 - **ورقة غير متصلة بكل الأعمدة الفقرية**، فتقل مساراتها المتساوية وقد تُحمّل بعض الـ Links أكثر من غيرها.
 - **الظن أن Spine-leaf مخصصة للحرم.** هي معمارية مراكز البيانات أساساً.
 
 #### استكشاف الأعطال
 
-1. إذا ضعف أداء ورقة ما، تحقق أن لها Link نشطة إلى كل عمود فقري بـ `show cdp neighbors` أو `show lldp neighbors`.
+1. إذا ضعف أداء ورقة ما، تحقق أن لها Link نشطاً إلى كل عمود فقري بـ `show cdp neighbors` أو `show lldp neighbors`.
 2. افحص الـ Routing Table على الورقة: يجب أن يظهر لكل ورقة بعيدة عدد من المسارات المتساوية يساوي عدد الأعمدة الفقرية.
 3. ابحث عن Links مخالفة للتصميم (ورقة بورقة) في مخرجات الـ Neighbors.
 4. راقب استخدام الـ Uplinks: عدم توازن واضح قد يشير إلى مسار ناقص أو إعداد ECMP خاطئ.
@@ -1009,13 +1009,13 @@ flowchart TB
 #### أسئلة مراجعة
 
 1. لماذا تناسب معمارية Spine-leaf الحركة شرق-غرب أكثر من المعمارية الثلاثية؟
-   <details><summary>الإجابة</summary>لأن المسار بين أي اثنين من الـ Servers ثابت الـ Hops، وكل الـ Links تعمل معاً بـ ECMP دون حجب من STP، فيكون الأداء متوقعاً ومتساوياً.</details>
+   <details><summary>الإجابة</summary>لأن المسار بين أي جهازي Server ثابت الـ Hops، وكل الـ Links تعمل معاً بـ ECMP دون حجب من STP، فيكون الأداء متوقعاً ومتساوياً.</details>
 2. تصميم فيه 3 أعمدة فقرية و10 أوراق. كم Link بينها؟
    <details><summary>الإجابة</summary>3 × 10 = 30 Link.</details>
 3. ورقة فيها 32 Port بسرعة 10 جيجابت واثنان من الـ Uplinks بسرعة 40 جيجابت. ما نسبة زيادة الاشتراك؟
    <details><summary>الإجابة</summary>320 ÷ 80 = 4:1.</details>
-4. أين يتصل Router الحافة في معمارية Spine-leaf؟
-   <details><summary>الإجابة</summary>بـ Switch ورقة (يسمى Border Leaf)، لا بالـ Backbone Area.</details>
+4. أين يتصل الـ Edge Router في معمارية Spine-leaf؟
+   <details><summary>الإجابة</summary>بـ Leaf Switch (يسمى Border Leaf)، لا بالعمود الفقري (Spine).</details>
 5. ماذا تضيف لزيادة السعة بين الأوراق دون زيادة عدد الـ Ports؟
    <details><summary>الإجابة</summary>عموداً فقرياً جديداً يتصل بكل الأوراق.</details>
 
@@ -1032,22 +1032,22 @@ flowchart TB
 
 #### الشرح
 
-**الـ WAN (Wide Area Network - WAN)** تربط مواقع متباعدة جغرافياً: المقر الرئيسي بالفروع، والفروع ببعضها، والمؤسسة بمراكز البيانات والسحابة. الفرق الجوهري بينها وبين الـ LAN أن المؤسسة لا تملك عادةً الـ Cables والبنية بين المواقع، بل تستأجر الخدمة من **مزود خدمة (Service Provider)**. ونقطة الالتقاء بين شبكة الـ Client وشبكة المزود تسمى **نقطة الفصل (Demarcation Point)**، وما بعدها مسؤولية المزود.
+**الـ WAN (Wide Area Network)** تربط مواقع متباعدة جغرافياً: المقر الرئيسي بالفروع، والفروع ببعضها، والمؤسسة بمراكز البيانات والسحابة. الفرق الجوهري بينها وبين الـ LAN أن المؤسسة لا تملك عادةً الـ Cables والبنية بين المواقع، بل تستأجر الخدمة من **مزود خدمة (Service Provider)**. ونقطة الالتقاء بين شبكة الـ Client وشبكة المزود تسمى **نقطة الفصل (Demarcation Point)**، وما بعدها مسؤولية المزود.
 
 **خدمات WAN الشائعة:**
 
-- **الخطوط المؤجرة (Leased Lines):** Link نقطة إلى نقطة (Point-to-Point) مخصصة بين موقعين، تستخدم تاريخياً بروتوكولات طبقة ثانية مثل HDLC وPPP على Interfaces تسلسلية (Serial). ثابتة وآمنة لكنها مكلفة ولا تتوسع جيداً.
-- **MPLS VPN من الطبقة الثالثة:** يتصل كل موقع بـ Router حافة المزود، ويتبادل معه المسارات، والمزود يوصل الـ Packets بين المواقع داخل شبكته مع عزل كل Client عن غيره. يعطي ترابطاً كاملاً بين كل المواقع ويدعم الـ QoS.
-- **Metro Ethernet (Carrier Ethernet):** يقدم المزود خدمة Ethernet بين المواقع داخل مدينة أو Area، فيرى الـ Client الـ Link كأنها Ethernet Cable طويل. أنواعها: نقطة إلى نقطة، أو متعددة النقاط تشبه Switch كبيراً يربط كل المواقع.
-- **الإنترنت مع VPN:** Link إنترنت عادية (ألياف أو DSL أو Cable أو شبكات خلوية 4G/5G) يُبنى فوقها Tunnel مشفر **IPsec** بين المواقع. رخيص ومتوفر في كل مكان، لكنه بلا ضمانات للأداء.
-- **SD-WAN:** يدير عدة Links (MPLS وإنترنت وخلوي) من Controller مركزية، ويختار أفضل Link لكل تطبيق حسب جودتها الحالية.
+- **الخطوط المؤجرة (Leased Lines):** Link نقطة إلى نقطة (Point-to-Point) مخصص بين موقعين، يستخدم تاريخياً بروتوكولات من الطبقة الثانية مثل HDLC وPPP على Interfaces تسلسلية (Serial). هذه الخطوط ثابتة وآمنة لكنها مكلفة ولا تتوسع جيداً.
+- **MPLS VPN من الطبقة الثالثة:** يتصل كل موقع بـ Edge Router لدى المزود، ويتبادل معه المسارات، والمزود يوصل الـ Packets بين المواقع داخل شبكته مع عزل كل Client عن غيره. يعطي ترابطاً كاملاً بين كل المواقع ويدعم الـ QoS.
+- **Metro Ethernet (Carrier Ethernet):** يقدم المزود خدمة Ethernet بين المواقع داخل مدينة أو منطقة، فيرى الـ Client الـ Link كأنه Ethernet Cable طويل. وأنواعها: نقطة إلى نقطة، أو متعددة النقاط تشبه Switch كبيراً يربط كل المواقع.
+- **الإنترنت مع VPN:** Internet Link عادي (ألياف أو DSL أو Cable أو شبكات خلوية 4G/5G) يُبنى فوقه Tunnel مشفر **IPsec** بين المواقع. رخيص ومتوفر في كل مكان، لكنه بلا ضمانات للأداء.
+- **SD-WAN:** يدير عدة Links (MPLS وإنترنت وخلوي) من Controller مركزي، ويختار أفضل Link لكل تطبيق حسب جودته الحالية.
 
 **طوبولوجيات WAN:**
 
 | الـ Topology | الوصف | الميزة | العيب |
 |---|---|---|---|
 | نقطة إلى نقطة (Point-to-Point) | Link بين موقعين فقط | بسيطة | لا تتوسع |
-| المحور والأطراف (Hub-and-Spoke) | كل الفروع تتصل بالمقر فقط | أقل عدد Links وإدارة مركزية | المقر نقطة فشل، والحركة بين الفروع تمر به |
+| المحور والأطراف (Hub-and-Spoke) | كل الفروع تتصل بالمقر فقط | أقل عدد من الـ Links وإدارة مركزية | المقر نقطة فشل، والحركة بين الفروع تمر به |
 | الترابط الكامل (Full Mesh) | كل موقع متصل بكل موقع | أقصر مسار وتكرار عالٍ | عدد الـ Links n × (n − 1) ÷ 2 |
 | الترابط الجزئي (Partial Mesh) | بعض المواقع مترابطة كلياً | توازن بين الكلفة والتكرار | تصميم أعقد |
 
@@ -1055,7 +1055,7 @@ flowchart TB
 
 | النوع | عدد الـ Links | عدد المزودين |
 |---|---|---|
-| Single-homed | Link واحدة | مزود واحد |
+| Single-homed | Link واحد | مزود واحد |
 | Dual-homed | اثنان من الـ Links | مزود واحد |
 | Multihomed | Link لكل مزود | مزودان أو أكثر |
 | Dual-multihomed | اثنان من الـ Links لكل مزود | مزودان أو أكثر |
@@ -1075,7 +1075,7 @@ flowchart LR
     HQ -. "Internet VPN backup" .- B1
 ```
 
-Router الفرع بـ MPLS Link أساسية وTunnel احتياطي عبر الإنترنت، ونرى الـ Link التسلسلية القديمة إن وُجدت:
+على Router الفرع MPLS Link أساسي وTunnel احتياطي عبر الإنترنت، ونرى أيضاً الـ Serial Link القديم إن وُجد:
 
 ```text
 BR1# show interfaces Serial0/1/0 | include line protocol|Encapsulation
@@ -1086,20 +1086,20 @@ Routing entry for 0.0.0.0/0, supernet
   Known via "static", distance 1, metric 0, candidate default path
 ```
 
-(المخرجات تمثيلية ومختصرة.) لاحظ أن HDLC هو الـ Encapsulation الافتراضي على Cisco Interfaces التسلسلية.
+(المخرجات تمثيلية ومختصرة.) لاحظ أن HDLC هو الـ Encapsulation الافتراضي على الـ Serial Interfaces في أجهزة Cisco.
 
 #### الأخطاء الشائعة
 
 - **الظن أن الحركة بين فرعين تذهب مباشرة في Topology المحور والأطراف.** هي تمر بالمحور ما لم تُبنَ Tunnels مباشرة.
 - **الخلط بين Dual-homed وMultihomed.** الأول مزود واحد باثنين من الـ Links، والثاني أكثر من مزود.
 - **افتراض أن الإنترنت يقدم ضمانات أداء** مثل MPLS. الإنترنت بلا اتفاقية مستوى خدمة شاملة بين المواقع.
-- **اختلاف الـ Encapsulation بين طرفي Link تسلسلية** (HDLC في طرف وPPP في الآخر)، فتبقى الـ Interface `up/down`.
+- **اختلاف الـ Encapsulation بين طرفي Serial Link** (HDLC في طرف وPPP في الآخر)، فتبقى الـ Interface `up/down`.
 
 #### استكشاف الأعطال
 
-1. حدد نقطة الفصل: هل العطل قبلها (أجهزتك) أم بعدها (المزود)؟ اختبر حتى Router المزود المجاور.
+1. حدد نقطة الفصل: هل العطل قبلها (أجهزتك) أم بعدها (المزود)؟ اختبر الاتصال حتى الـ Router المجاور لدى المزود.
 2. على الـ Links التسلسلية، حالة `up/down` تعني غالباً اختلاف الـ Encapsulation أو مشكلة في دائرة المزود.
-3. لـ VPN Tunnels، تحقق أن الـ Link الأساسية للإنترنت سليمة قبل فحص الـ Tunnel.
+3. في الـ VPN Tunnels، تحقق أن الـ Internet Link الأساسي سليم قبل فحص الـ Tunnel.
 4. في المحور والأطراف، إذا فشل الاتصال بين فرعين فقط، افحص التوجيه في المحور.
 5. في التصميم الاحتياطي، تحقق أن المسار البديل يظهر في الـ Routing Table عند سقوط الأساسي.
 
@@ -1113,11 +1113,11 @@ Routing entry for 0.0.0.0/0, supernet
 
 #### أسئلة مراجعة
 
-1. ما «نقطة الفصل» في Link WAN؟
+1. ما «نقطة الفصل» في WAN Link؟
    <details><summary>الإجابة</summary>النقطة التي تنتهي عندها مسؤولية المزود وتبدأ مسؤولية الـ Client.</details>
 2. شركة بـ 6 مواقع تريد ترابطاً كاملاً بـ VPN Tunnels. كم Tunnel تحتاج؟
    <details><summary>الإجابة</summary>6 × 5 ÷ 2 = 15 Tunnel.</details>
-3. فرع متصل بمزودَين، بـ Link واحدة لكل منهما. ما اسم هذا التصميم؟
+3. فرع متصل بمزودَين، بـ Link واحد لكل منهما. ما اسم هذا التصميم؟
    <details><summary>الإجابة</summary>Multihomed.</details>
 4. ما الميزة الأساسية لـ MPLS على الإنترنت مع VPN، وما ميزة الثاني على الأول؟
    <details><summary>الإجابة</summary>MPLS يقدم ضمانات أداء وجودة خدمة من المزود، أما الإنترنت مع VPN فأرخص ومتوفر في كل مكان تقريباً.</details>
@@ -1137,15 +1137,15 @@ Routing entry for 0.0.0.0/0, supernet
 
 #### الشرح
 
-**شبكة SOHO (Small Office/Home Office)** هي شبكة مكتب صغير أو منزل أو موظف يعمل عن بُعد، تخدم عدداً قليلاً من المستخدمين، عادةً أقل من عشرة. السمة المميزة لها أن وظائف كثيرة كانت تحتاج إلى أجهزة منفصلة في المؤسسات الكبيرة **تُجمع في جهاز واحد** يسمى غالباً «الـ Router المنزلي» أو «Router SOHO». هذا الجهاز الواحد يؤدي عادةً الوظائف التالية:
+**شبكة SOHO (Small Office/Home Office)** هي شبكة مكتب صغير أو منزل أو موظف يعمل عن بُعد، تخدم عدداً قليلاً من المستخدمين، عادةً أقل من عشرة. السمة المميزة لها أن وظائف كثيرة كانت تحتاج إلى أجهزة منفصلة في المؤسسات الكبيرة **تُجمع في جهاز واحد** يسمى غالباً «الـ Router المنزلي» أو «SOHO Router». هذا الجهاز الواحد يؤدي عادةً الوظائف التالية:
 
 - **Router:** يربط الـ LAN بشبكة مزود الإنترنت، ويكون الـ Default Gateway لكل الأجهزة.
 - **Switch:** فيه عدة Ethernet Ports محلية (غالباً أربعة) تعمل في VLAN واحدة.
-- **Access Point لاسلكية:** تقدم شبكة Wi-Fi بتشفير WPA2 أو WPA3.
+- **Access Point لاسلكي:** يقدم شبكة Wi-Fi بتشفير WPA2 أو WPA3.
 - **DHCP Server:** يوزّع على الأجهزة عناوين خاصة مثل `192.168.1.0/24`.
 - **الـ NAT بالـ Ports (PAT / NAT Overload):** تجعل كل الأجهزة تخرج إلى الإنترنت بعنوان عام واحد.
 - **Firewall بسيط:** يسمح بالردود على الـ Sessions التي بدأت من الداخل ويرفض الاتصالات الواردة غير المطلوبة.
-- **مودم (Modem)** أحياناً، إذا كانت الـ Link DSL أو Cable، أو Port للألياف أو بطاقة SIM للشبكة الخلوية.
+- **مودم (Modem)** أحياناً، إذا كان الـ Link من نوع DSL أو Cable، أو Port للألياف أو بطاقة SIM للشبكة الخلوية.
 
 ويحصل الـ Router على عنوانه العام من المزود غالباً عبر DHCP، وقد يتغير هذا العنوان من وقت لآخر.
 
@@ -1155,7 +1155,7 @@ Routing entry for 0.0.0.0/0, supernet
 
 #### مثال عملي
 
-**إعداد Cisco Router صغير ليعمل كـ SOHO Router** (Ports الـ Switch المدمجة تنتمي إلى `Vlan1`):
+**إعداد Cisco Router صغير ليعمل كـ SOHO Router** (الـ Ports في الـ Switch المدمج تنتمي إلى `Vlan1`):
 
 ```text
 R-SOHO(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.9
@@ -1191,13 +1191,13 @@ tcp 203.0.113.45:51544   192.168.1.10:51544   198.51.100.80:443   198.51.100.80:
 tcp 203.0.113.45:1024    192.168.1.11:51544   198.51.100.80:443   198.51.100.80:443
 ```
 
-(المخرجات تمثيلية.) الجهازان استخدما الـ Port المصدر نفسه 51544. يحاول IOS عادةً الإبقاء على الـ Port الأصلي، فاحتفظ به الجهاز الأول، أما الثاني فأعطاه الـ Router Port عاماً مختلفاً ليميّز بين الـ Sessions الاثنين، وهذه فكرة PAT.
+(المخرجات تمثيلية.) الجهازان استخدما الـ Port المصدر نفسه 51544. يحاول IOS عادةً الإبقاء على الـ Port الأصلي، فاحتفظ به الجهاز الأول، أما الثاني فأعطاه الـ Router رقم Port عاماً مختلفاً ليميّز بين الـ Session الأولى والثانية، وهذه فكرة PAT.
 
 #### الأخطاء الشائعة
 
 - **الظن أن SOHO Router مجرد Router.** هو جهاز متعدد الوظائف، وعطله يقطع كل الخدمات معاً.
 - **ترك كلمة المرور الافتراضية للإدارة** أو تشفير لاسلكي ضعيف.
-- **تشغيل خادمَي DHCP في الشبكة نفسها** (مثلاً Router المزود وRouter آخر)، فتحصل الأجهزة على Gateways مختلفة.
+- **تشغيل جهازي DHCP Server في الشبكة نفسها** (مثلاً الـ Router الخاص بالمزود وRouter آخر)، فتحصل الأجهزة على Gateways مختلفة.
 - **تكرار النطاق الخاص نفسه في المنزل والشركة** (مثل `192.168.1.0/24`)، فتتعارض المسارات عند الاتصال بـ VPN.
 
 #### استكشاف الأعطال
@@ -1219,7 +1219,7 @@ tcp 203.0.113.45:1024    192.168.1.11:51544   198.51.100.80:443   198.51.100.80:
 #### أسئلة مراجعة
 
 1. اذكر خمس وظائف يجمعها SOHO Router النموذجي.
-   <details><summary>الإجابة</summary>التوجيه، والتحويل في الـ Switch المدمج، والـ Access Point اللاسلكية، وDHCP Server، وNAT/PAT، والـ Firewall البسيط.</details>
+   <details><summary>الإجابة</summary>التوجيه، والتحويل في الـ Switch المدمج، والـ Access Point اللاسلكي، وDHCP Server، وNAT/PAT، والـ Firewall البسيط.</details>
 2. كيف تخرج عشرة أجهزة إلى الإنترنت بعنوان عام واحد؟
    <details><summary>الإجابة</summary>عبر PAT: يترجم الـ Router كل Session إلى العنوان العام نفسه مع Port مصدر مختلف، ويتذكر الربط ليعيد الردود إلى الجهاز الصحيح.</details>
 3. ما العيب الأساسي لجمع كل الوظائف في جهاز واحد؟
@@ -1248,7 +1248,7 @@ tcp 203.0.113.45:1024    192.168.1.11:51544   198.51.100.80:443   198.51.100.80:
 
 **السحابة (Cloud):** تستهلك المؤسسة موارد الحوسبة والتخزين والشبكة كخدمة من مزود، وتدفع حسب الاستخدام، أي **إنفاقاً تشغيلياً (OpEx)**. ويعرّف المعهد الأمريكي للمعايير (NIST) الحوسبة السحابية بخمس خصائص:
 
-1. **الخدمة الذاتية عند الطلب (On-demand Self-service):** يطلب المستخدم الموارد بنفسه عبر Gateway أو API دون انتظار موظف.
+1. **الخدمة الذاتية عند الطلب (On-demand Self-service):** يطلب المستخدم الموارد بنفسه عبر بوابة (Portal) أو API دون انتظار موظف.
 2. **الوصول الواسع عبر الشبكة (Broad Network Access):** الخدمات متاحة عبر الشبكة من أجهزة متنوعة.
 3. **تجميع الموارد (Resource Pooling):** موارد المزود مشتركة بين Clients كثيرين، ويُخصص منها لكل Client ما يحتاجه.
 4. **المرونة السريعة (Rapid Elasticity):** زيادة الموارد أو تقليلها بسرعة حسب الحمل.
@@ -1264,7 +1264,7 @@ tcp 203.0.113.45:1024    192.168.1.11:51544   198.51.100.80:443   198.51.100.80:
 
 **نماذج النشر:** **السحابة العامة (Public)** يملكها مزود ويستخدمها Clients كثيرون؛ و**السحابة الخاصة (Private)** مخصصة لمؤسسة واحدة وقد تكون في مركز بياناتها بخصائص السحابة؛ و**المجتمعية (Community)** يتشاركها عدد من المؤسسات ذات احتياجات مشتركة؛ و**الهجينة (Hybrid)** تجمع بين المحلي أو الخاص والعام.
 
-**الاتصال بالسحابة** مسألة شبكية مهمة: عبر الإنترنت مباشرة، أو عبر **VPN Tunnel** فوق الإنترنت، أو عبر **اتصال خاص مباشر (Private/Direct Interconnect)** من مركز البيانات أو من شبكة MPLS إلى المزود، وهو أعلى كلفة لكنه أكثر ثباتاً في الأداء. وفي السحابة العامة تعيش الـ Servers داخل **VPN (VPC/VNet)** لها نطاق عناوين خاص يجب ألا يتداخل مع عناوين الـ LAN إذا رُبطت بها.
+**الاتصال بالسحابة** مسألة شبكية مهمة: عبر الإنترنت مباشرة، أو عبر **VPN Tunnel** فوق الإنترنت، أو عبر **اتصال خاص مباشر (Private/Direct Interconnect)** من مركز البيانات أو من شبكة MPLS إلى المزود، وهو أعلى كلفة لكنه أكثر ثباتاً في الأداء. وفي السحابة العامة تعيش الـ Servers داخل **شبكة سحابية افتراضية خاصة (VPC/VNet)** لها نطاق عناوين خاص يجب ألا يتداخل مع عناوين الـ LAN إذا رُبطت بها.
 
 #### مثال عملي
 
@@ -1296,10 +1296,10 @@ flowchart LR
 #### استكشاف الأعطال
 
 1. إذا لم يصل المستخدمون المحليون إلى Server سحابي، تحقق أولاً من حالة VPN Tunnel أو الاتصال المباشر.
-2. تحقق من الـ Routing Tables في الطرفين: المحلي يجب أن يعرف نطاق الـ VPC، وRouting Table الـ VPC يجب أن يعرف النطاق المحلي.
+2. تحقق من الـ Routing Tables في الطرفين: المحلي يجب أن يعرف نطاق الـ VPC، والـ Routing Table في الـ VPC يجب أن يعرف النطاق المحلي.
 3. افحص قواعد الأمان في السحابة (Security Groups أو ACLs الشبكية)، فهي تحجب كل شيء ما لم يُسمح به.
 4. ابحث عن تداخل العناوين بين المواقع.
-5. لمشكلات الأداء، قِس الـ Latency إلى الـ Area السحابية وقارن بين الإنترنت والاتصال المباشر.
+5. لمشكلات الأداء، قِس الـ Latency إلى المنطقة السحابية (Region) وقارن بين الإنترنت والاتصال المباشر.
 
 #### نقاط مهمة للامتحان
 
@@ -1374,7 +1374,7 @@ flowchart LR
 | حاسوب ← Switch الطابق | 40 م | UTP Cat 6 | قصيرة ورخيصة وتدعم PoE |
 | Switch الطابق ← التوزيع في المبنى نفسه | 120 م | ألياف متعددة الأنماط OM4 مع 10GBASE-SR | تتجاوز 100 م المسموحة للنحاس |
 | التوزيع ← النواة في مبنى آخر | 2 كم | ألياف أحادية النمط مع 10GBASE-LR | مسافة طويلة، وعزل كهربائي بين المباني |
-| Server ← Switch ورقة في الرف نفسه | 3 م | Cable نحاسي مباشر (DAC) أو ألياف قصيرة | أرخص حل للمسافات القصيرة جداً |
+| Server ← Leaf Switch في الرف نفسه | 3 م | Cable نحاسي مباشر (DAC) أو ألياف قصيرة | أرخص حل للمسافات القصيرة جداً |
 
 التحقق من نوع الوسائط على الـ Switch:
 
@@ -1390,9 +1390,9 @@ Te1/1/2      to-Access-F3       connected    trunk        full    10G SFP-10GBas
 
 #### الأخطاء الشائعة
 
-- **مد UTP Cable لأكثر من 100 متر**، فتظهر أخطاء CRC أو لا ترتفع الـ Link.
-- **تركيب وحدة SR على ألياف أحادية النمط أو العكس**، أو وحدتين مختلفتين على طرفي الـ Link نفسها.
-- **عكس خيطي الإرسال والاستقبال** في الألياف (Tx إلى Tx)، فتبقى الـ Link `down`.
+- **مد UTP Cable لأكثر من 100 متر**، فتظهر أخطاء CRC أو لا يرتفع الـ Link.
+- **تركيب وحدة SR على ألياف أحادية النمط أو العكس**، أو وحدتين مختلفتين على طرفي الـ Link نفسه.
+- **عكس خيطي الإرسال والاستقبال** في الألياف (Tx إلى Tx)، فيبقى الـ Link `down`.
 - **الظن أن الألياف متعددة الأنماط للمسافات الأطول** لأن اسمها يوحي بالقوة. أحادية النمط هي الأطول مسافة.
 - **استخدام النحاس بين مبنيين**، فيتعرض لفروق الجهد الأرضي والتداخل.
 
@@ -1400,7 +1400,7 @@ Te1/1/2      to-Access-F3       connected    trunk        full    10G SFP-10GBas
 
 1. افحص `show interfaces status`: حالة `notconnect` تعني غياب الإشارة (Cable أو وحدة أو طرف مغلق).
 2. تحقق من نوع وحدة الإرسال في عمود `Type` ومن تطابقها مع الطرف الآخر ونوع الألياف.
-3. على Ports الألياف، اعرض مستويات الضوء بـ `show interfaces transceiver detail` لترى قوة الاستقبال.
+3. على الـ Fiber Ports، اعرض مستويات الضوء بـ `show interfaces transceiver detail` لترى قوة الاستقبال.
 4. على النحاس، ارتفاع CRC مع ثبات الـ Link يشير إلى Cable تالف أو طويل جداً أو مصدر تداخل.
 5. بدّل الـ Cable أو الوحدة بأخرى معروفة السلامة لتفصل بين الأسباب.
 
@@ -1420,7 +1420,7 @@ Te1/1/2      to-Access-F3       connected    trunk        full    10G SFP-10GBas
    <details><summary>الإجابة</summary>ألياف أحادية النمط مع وحدة 10GBASE-LR (حتى نحو 10 كم).</details>
 3. أي فئة UTP تدعم 10 جيجابت على 100 متر كاملة؟
    <details><summary>الإجابة</summary>Cat 6a.</details>
-4. ما الـ Cable التقليدي المطلوب بين اثنين من الـ Switches دون Auto-MDIX، ولماذا؟
+4. ما الـ Cable التقليدي المطلوب بين جهازي Switch دون Auto-MDIX، ولماذا؟
    <details><summary>الإجابة</summary>Cable متقاطع، لأن الجهازين يرسلان على الأطراف نفسها، فيجب أن يُوصل إرسال كل منهما باستقبال الآخر.</details>
 5. اذكر ميزتين للألياف تجعلانها الخيار المفضل بين المباني.
    <details><summary>الإجابة</summary>المسافة الطويلة، والمناعة من التداخل الكهرومغناطيسي، وعدم نقل فروق الجهد الكهربائي بين المباني.</details>
@@ -1438,9 +1438,9 @@ Te1/1/2      to-Access-F3       connected    trunk        full    10G SFP-10GBas
 
 #### الشرح
 
-يمكن تصنيف أي Link شبكية حسب عدد الأجهزة التي تتشارك الوسط نفسه:
+يمكن تصنيف أي Link شبكي حسب عدد الأجهزة التي تتشارك الوسط نفسه:
 
-**الوسط المشترك (Shared Media):** عدة أجهزة متصلة بالوسط نفسه، وإذا أرسل جهازان في الوقت نفسه تتداخل إشارتاهما ويحدث **تصادم (Collision)**. هذا كان حال Ethernet الأول: Cable محوري (Coaxial) واحد تتصل به كل الأجهزة في **Topology الناقل (Bus)** في معياري 10BASE5 و10BASE2، ثم **الموزّع (Hub)** الذي يبدو شكله نجمياً لكنه يعيد كل إشارة تصله إلى كل منافذه، فيبقى الوسط مشتركاً منطقياً. كل الأجهزة على وسط مشترك تقع في **Collision Domain** واحد، وتعمل بنظام **الاتجاه النصفي (Half Duplex)**: إرسال أو استقبال، لا الاثنين معاً.
+**الوسط المشترك (Shared Media):** عدة أجهزة متصلة بالوسط نفسه، وإذا أرسل جهازان في الوقت نفسه تتداخل إشارتاهما ويحدث **تصادم (Collision)**. هذا كان حال Ethernet الأول: Cable محوري (Coaxial) واحد تتصل به كل الأجهزة في **الـ Bus Topology (الناقل)** في معياري 10BASE5 و10BASE2، ثم **الموزّع (Hub)** الذي يبدو شكله نجمياً لكنه يعيد كل إشارة تصله إلى كل منافذه، فيبقى الوسط مشتركاً منطقياً. كل الأجهزة على وسط مشترك تقع في **Collision Domain** واحد، وتعمل بنظام **الاتجاه النصفي (Half Duplex)**: إرسال أو استقبال، لا الاثنين معاً.
 
 لتنظيم الوسط المشترك يستخدم Ethernet آلية **CSMA/CD (Carrier Sense Multiple Access with Collision Detection)**:
 
@@ -1451,13 +1451,13 @@ Te1/1/2      to-Access-F3       connected    trunk        full    10G SFP-10GBas
 
 كلما زاد عدد الأجهزة في الـ Collision Domain زادت التصادمات وقلّ الأداء الفعلي.
 
-**نقطة إلى نقطة (Point-to-Point):** في Ethernet الحديث كل Cable يربط جهازين فقط: حاسوب بـ Port Switch، أو Switch بـ Switch، أو Router بـ Switch. ولأن لكل اتجاه أسلاكه الخاصة ولا يوجد طرف ثالث، يمكن الإرسال والاستقبال في الوقت نفسه بنظام **الاتجاهين الكاملين (Full Duplex)**، فتُعطّل آلية CSMA/CD ولا يجب أن يحدث أي تصادم، ويتضاعف الأداء الفعلي نظرياً. كل Port Switch Collision Domain مستقل. ويظهر مفهوم نقطة إلى نقطة أيضاً في WAN، مثل الـ Links التسلسلية (HDLC وPPP) والخطوط المؤجرة، وفي عناوين IP نستخدم لها شبكات صغيرة مثل `/30` أو `/31`.
+**نقطة إلى نقطة (Point-to-Point):** في Ethernet الحديث كل Cable يربط جهازين فقط: حاسوباً بـ Port في Switch، أو Switch بـ Switch، أو Router بـ Switch. ولأن لكل اتجاه أسلاكه الخاصة ولا يوجد طرف ثالث، يمكن الإرسال والاستقبال في الوقت نفسه بنظام **الاتجاهين الكاملين (Full Duplex)**، فتُعطّل آلية CSMA/CD ولا يجب أن يحدث أي تصادم، ويتضاعف الأداء الفعلي نظرياً. وكل Port في الـ Switch يمثل Collision Domain مستقلاً. ويظهر مفهوم نقطة إلى نقطة أيضاً في WAN، مثل الـ Links التسلسلية (HDLC وPPP) والخطوط المؤجرة، وفي عناوين IP نستخدم لها شبكات صغيرة مثل `/30` أو `/31`.
 
-ومن المهم أن تميز بين **الشكل المادي** و**السلوك المنطقي**: شبكة بموزّع تبدو نجمية لكنها منطقياً وسط مشترك، وشبكة بـ Switch تبدو نجمية أيضاً لكنها مجموعة Links نقطة إلى نقطة. والشبكة اللاسلكية وسط مشترك كذلك، لكنها تستخدم CSMA/CA لتجنب التصادم لأن الجهاز اللاسلكي لا يستطيع اكتشافه أثناء الإرسال.
+ومن المهم أن تميز بين **الشكل المادي** و**السلوك المنطقي**: شبكة بموزّع تبدو نجمية لكنها منطقياً وسط مشترك، وشبكة بـ Switch تبدو نجمية أيضاً لكنها مجموعة من الـ Links نقطة إلى نقطة. والشبكة اللاسلكية وسط مشترك كذلك، لكنها تستخدم CSMA/CA لتجنب التصادم لأن الجهاز اللاسلكي لا يستطيع اكتشافه أثناء الإرسال.
 
 #### مثال عملي
 
-**عدّ الـ Collision Domains والـ Broadcast:**
+**عدّ الـ Collision Domains والـ Broadcast Domains:**
 
 ```mermaid
 flowchart LR
@@ -1477,10 +1477,10 @@ flowchart LR
 
 | الجزء | الـ Collision Domains | السبب |
 |---|---|---|
-| Ports SW1 (الـ Router و4 حواسيب والموزّع) | 6 | كل Port Switch نطاق مستقل، والموزّع مع حواسيبه الثلاثة نطاق واحد |
-| Ports SW2 (الـ Router وحاسوبان) | 3 | كل Port نطاق مستقل |
+| الـ Ports في SW1 (الـ Router و4 حواسيب والموزّع) | 6 | كل Port في الـ Switch نطاق مستقل، والموزّع مع حواسيبه الثلاثة نطاق واحد |
+| الـ Ports في SW2 (الـ Router وحاسوبان) | 3 | كل Port نطاق مستقل |
 | **المجموع** | **9** | |
-| الـ Broadcast Domains | 2 | كل Interface Router تفصل Broadcast Domain |
+| الـ Broadcast Domains | 2 | كل Interface في الـ Router تفصل Broadcast Domain مستقلاً |
 
 داخل الموزّع H1 تعمل الحواسيب الثلاثة بنظام الاتجاه النصفي، والتصادم بينها طبيعي. أما بقية الـ Links فنقطة إلى نقطة بالاتجاهين الكاملين.
 
@@ -1491,26 +1491,26 @@ Gi0/1     PC1      connected    1     a-full a-1000 10/100/1000BaseTX
 Gi0/5     HUB-H1   connected    1     a-half   a-10 10/100/1000BaseTX
 ```
 
-(المخرجات تمثيلية.) الـ Port المتصل بالموزّع تفاوض على اتجاه نصفي وسرعة 10 ميجابت.
+(المخرجات تمثيلية.) الـ Port المتصل بالموزّع تفاوَض على الاتجاه النصفي وسرعة 10 ميجابت.
 
 #### الأخطاء الشائعة
 
 - **الظن أن الشكل النجمي يعني عدم وجود وسط مشترك.** الموزّع نجمي الشكل لكنه وسط مشترك.
 - **عدّ كل حاسوب خلف الموزّع Collision Domain مستقلاً.** الموزّع وكل ما يتصل به Collision Domain واحد.
-- **اعتبار التصادمات على Link Full Duplex أمراً طبيعياً.** وجودها يدل على مشكلة، غالباً عدم تطابق الاتجاه.
+- **اعتبار التصادمات على Full Duplex Link أمراً طبيعياً.** وجودها يدل على مشكلة، غالباً عدم تطابق الاتجاه.
 - **نسيان أن الـ Switch لا يقسم الـ Broadcast Domains** إلا باستخدام VLANs.
 
 #### استكشاف الأعطال
 
 1. افحص عمود `Duplex` في `show interfaces status`: القيمة `half` على Port يتصل بجهاز حديث علامة تحذير.
-2. على Port Full Duplex، يجب أن تكون عدادات `collisions` و`late collision` صفراً في `show interfaces`.
+2. على Port يعمل بـ Full Duplex، يجب أن تكون عدادات `collisions` و`late collision` صفراً في `show interfaces`.
 3. إذا وُجد موزّع قديم في الشبكة، فتوقع تصادمات عادية خلفه، والحل استبداله بـ Switch.
-4. على WAN Links التسلسلية، تحقق من تطابق الـ Encapsulation على الطرفين (HDLC أو PPP).
+4. على الـ Serial WAN Links، تحقق من تطابق الـ Encapsulation على الطرفين (HDLC أو PPP).
 
 #### نقاط مهمة للامتحان
 
 - الوسط المشترك (ناقل محوري أو موزّع): Collision Domain واحد، واتجاه نصفي، وCSMA/CD.
-- نقطة إلى نقطة (Port Switch لكل جهاز): اتجاهان كاملان، وCSMA/CD معطلة، ولا تصادمات.
+- نقطة إلى نقطة (Port مستقل في الـ Switch لكل جهاز): اتجاهان كاملان، وCSMA/CD معطلة، ولا تصادمات.
 - الموزّع يعيد الإشارة لكل الـ Ports (طبقة أولى)، والـ Switch يقسم الـ Collision Domains، والـ Router يقسم الـ Broadcast Domains.
 - خطوات CSMA/CD: استماع، ثم إرسال، ثم اكتشاف التصادم وإشارة تشويش، ثم انتظار عشوائي.
 - الـ Wireless وسط مشترك يستخدم CSMA/CA.
@@ -1519,9 +1519,9 @@ Gi0/5     HUB-H1   connected    1     a-half   a-10 10/100/1000BaseTX
 
 1. ما الفرق بين CSMA/CD وCSMA/CA؟
    <details><summary>الإجابة</summary>الأول يكتشف التصادم بعد حدوثه ويعالجه، ويستخدم في Ethernet ذي الوسط المشترك. الثاني يحاول تجنب التصادم قبل حدوثه ويستخدم في الشبكات اللاسلكية.</details>
-2. موزّع عليه 8 حواسيب متصل بـ Port Switch. كم Collision Domain يمثل هذا الجزء؟
+2. موزّع عليه 8 حواسيب متصل بـ Port في Switch. كم Collision Domain يمثل هذا الجزء؟
    <details><summary>الإجابة</summary>نطاقاً واحداً.</details>
-3. لماذا تُعطّل CSMA/CD على Link Full Duplex؟
+3. لماذا تُعطّل CSMA/CD على Full Duplex Link؟
    <details><summary>الإجابة</summary>لأن الـ Link بين جهازين فقط ولكل اتجاه مساره المستقل، فلا يمكن أن يحدث تصادم.</details>
 4. Switch بـ 3 VLANs و12 Port متصلاً. كم Collision Domain وكم Broadcast Domain؟
    <details><summary>الإجابة</summary>12 Collision Domain و3 Broadcast Domains.</details>
@@ -1550,7 +1550,7 @@ Gi0/5     HUB-H1   connected    1     a-half   a-10 10/100/1000BaseTX
 | `up / up` | الـ Interface تعمل |
 | `administratively down / down` | مغلقة بـ `shutdown` |
 | `down / down` | لا إشارة: Cable مفصول أو تالف، أو الطرف الآخر مغلق، أو اختلاف في السرعة |
-| `up / down` | الإشارة موجودة لكن الطبقة الثانية فشلت، مثل اختلاف الـ Encapsulation على Link تسلسلية |
+| `up / down` | الإشارة موجودة لكن الطبقة الثانية فشلت، مثل اختلاف الـ Encapsulation على Serial Link |
 | `down / down (err-disabled)` | أغلقتها ميزة حماية مثل Port Security أو BPDU Guard |
 
 **عدادات الأخطاء المهمة:**
@@ -1568,13 +1568,13 @@ Gi0/5     HUB-H1   connected    1     a-half   a-10 10/100/1000BaseTX
 - **السرعة:** يستنتجها من شكل الإشارة الكهربائية، فتنجح غالباً.
 - **الاتجاه:** لا يستطيع استنتاجه، فيختار **Half Duplex** إذا كانت السرعة 10 أو 100 ميجابت، و**Full Duplex** إذا كانت 1000 ميجابت.
 
-**عدم تطابق الاتجاه (Duplex Mismatch):** طرف Full وطرف Half. الـ Link ترتفع وتعمل، لكن ببطء شديد مع أخطاء. الطرف ذو الاتجاه النصفي يرى أن الآخر يرسل أثناء إرساله فيسجّل **collisions** و**late collisions**، والطرف ذو الاتجاهين الكاملين يستقبل Frames مقطوعة فيسجّل **runts** و**CRC**. وتنبهك CDP برسالة `%CDP-4-DUPLEX_MISMATCH`.
+**عدم تطابق الاتجاه (Duplex Mismatch):** طرف Full وطرف Half. الـ Link يرتفع ويعمل، لكن ببطء شديد مع أخطاء. الطرف ذو الاتجاه النصفي يرى أن الآخر يرسل أثناء إرساله فيسجّل **collisions** و**late collisions**، والطرف ذو الاتجاهين الكاملين يستقبل Frames مقطوعة فيسجّل **runts** و**CRC**. وتنبهك CDP برسالة `%CDP-4-DUPLEX_MISMATCH`.
 
-**عدم تطابق السرعة (Speed Mismatch):** إذا ضُبط الطرفان يدوياً على سرعتين مختلفتين، لا يفهم أي منهما إشارة الآخر فتبقى الـ Link **`down/down`** على النحاس.
+**عدم تطابق السرعة (Speed Mismatch):** إذا ضُبط الطرفان يدوياً على سرعتين مختلفتين، لا يفهم أي منهما إشارة الآخر فيبقى الـ Link **`down/down`** على النحاس.
 
 #### مثال عملي
 
-مستخدم يشكو بطئاً شديداً. حاسوبه مضبوط يدوياً على 100 ميجابت Full Duplex، وPort الـ Switch على التلقائي:
+مستخدم يشكو بطئاً شديداً. حاسوبه مضبوط يدوياً على 100 ميجابت Full Duplex، والـ Port في الـ Switch على التلقائي:
 
 ```text
 SW1# show interfaces GigabitEthernet1/0/10
@@ -1613,36 +1613,36 @@ SW1# show interfaces GigabitEthernet1/0/10 | include duplex
 #### الأخطاء الشائعة
 
 - **ضبط طرف واحد يدوياً.** هذا السبب الأشهر لعدم تطابق الاتجاه.
-- **الظن أن عدم تطابق الاتجاه يُسقط الـ Link.** الـ Link تبقى `up/up` لكن الأداء ينهار، أما عدم تطابق السرعة فيُسقطها.
+- **الظن أن عدم تطابق الاتجاه يُسقط الـ Link.** الـ Link يبقى `up/up` لكن الأداء ينهار، أما عدم تطابق السرعة فيُسقطه.
 - **قراءة العدادات دون مسحها.** العدادات تراكمية منذ آخر إعادة تشغيل أو آخر `clear counters`، فقد تكون الأخطاء قديمة.
 - **تجاهل CRC قليلة متزايدة.** زيادتها المستمرة تعني غالباً Cable تالفاً أو تداخلاً.
 - **الخلط بين late collisions وcollisions.** الأولى غير طبيعية أبداً، والثانية طبيعية في الاتجاه النصفي فقط.
 
 #### استكشاف الأعطال
 
-1. ابدأ بـ `show interfaces status` لترى الحالة والسرعة والاتجاه بسرعة. الـ Prefix `a-` تعني أن القيمة جاءت من التفاوض التلقائي.
+1. ابدأ بـ `show interfaces status` لترى الحالة والسرعة والاتجاه بسرعة. البادئة `a-` تعني أن القيمة جاءت من التفاوض التلقائي.
 2. افحص `show interfaces <if>` وركّز على: الاتجاه والسرعة، وrunts وgiants وCRC وinput errors، وcollisions وlate collisions.
 3. استخدم `show interfaces counters errors` لمقارنة الأخطاء على كل الـ Ports دفعة واحدة.
 4. امسح العدادات بـ `clear counters` وراقب: هل تزداد الآن؟
 5. إذا كانت CRC مرتفعة والاتجاه متطابق: بدّل الـ Cable، ثم الـ Port، ثم وحدة الإرسال.
-6. إذا كانت الـ Link `down/down`: تحقق من الـ Cable والطرف الآخر، ومن تطابق السرعة إذا كانت مضبوطة يدوياً.
+6. إذا كان الـ Link `down/down`: تحقق من الـ Cable والطرف الآخر، ومن تطابق السرعة إذا كانت مضبوطة يدوياً.
 7. إذا كانت `err-disabled`: اعرف السبب بـ `show interfaces status err-disabled`، وعالجه، ثم نفّذ `shutdown` و`no shutdown`.
 
 #### نقاط مهمة للامتحان
 
-- عدم تطابق الاتجاه: الـ Link `up/up` وبطيئة، late collisions على الطرف النصفي، وCRC وruns على الطرف الكامل.
+- عدم تطابق الاتجاه: الـ Link `up/up` لكنه بطيء، وlate collisions على الطرف النصفي، وCRC وrunts على الطرف الكامل.
 - عدم تطابق السرعة على النحاس: الـ Link `down/down`.
 - عند فشل التفاوض: الاتجاه Half في 10/100 وFull في 1000.
 - runts أقل من 64 بايت، وgiants أكبر من 1518 بايت (MTU 1500)، وCRC تعني تلف البتات.
-- late collisions لا تكون طبيعية أبداً، والتصادمات على Link Full Duplex علامة عطل.
+- late collisions لا تكون طبيعية أبداً، والتصادمات على Full Duplex Link علامة عطل.
 
 #### أسئلة مراجعة
 
-1. Port Switch على التلقائي متصل بـ Server مضبوط يدوياً على 100/Full. ما الاتجاه الذي سيختاره الـ Switch، وما النتيجة؟
+1. Port في Switch مضبوط على التلقائي ومتصل بـ Server مضبوط يدوياً على 100/Full. ما الاتجاه الذي سيختاره الـ Switch، وما النتيجة؟
    <details><summary>الإجابة</summary>يختار Half Duplex لأن السرعة 100 والتفاوض فشل، فيحدث عدم تطابق في الاتجاه وأداء ضعيف مع late collisions على الـ Switch.</details>
-2. Link نحاسية أحد طرفيها مضبوط على 100 والآخر على 1000 يدوياً. ما حالة الـ Interface؟
+2. Link نحاسي أحد طرفيه مضبوط على 100 والآخر على 1000 يدوياً. ما حالة الـ Interface؟
    <details><summary>الإجابة</summary>`down/down`، لأن الطرفين لا يفهمان إشارة بعضهما.</details>
-3. Interface Full Duplex تظهر CRC مرتفعة دون تصادمات، والطرف الآخر Full أيضاً. ما السبب الأرجح؟
+3. Interface تعمل بـ Full Duplex وتظهر عليها CRC مرتفعة دون تصادمات، والطرف الآخر Full أيضاً. ما السبب الأرجح؟
    <details><summary>الإجابة</summary>مشكلة فيزيائية: Cable تالف أو طويل جداً أو موصل سيئ أو تداخل كهرومغناطيسي.</details>
 4. ما الفرق بين runts وgiants؟
    <details><summary>الإجابة</summary>runts Frames أقصر من 64 بايت، وgiants Frames أطول من الحد الأقصى المسموح.</details>
@@ -1673,7 +1673,7 @@ SW1# show interfaces GigabitEthernet1/0/10 | include duplex
 - **التحكم في التدفق (Flow Control) بالنوافذ المنزلقة (Sliding Windows):** يعلن المستقبل في حقل **Window** كم بايتاً يستطيع استقباله قبل أن يقرّ، فلا يغرقه المرسل.
 - **التحكم في الازدحام (Congestion Control):** يقلل المرسل معدله عند اكتشاف فقد.
 - **إنهاء الاتصال:** بتبادل **FIN** و**ACK** في الاتجاهين (أربع رسائل عادةً)، أو إنهاء فوري بـ **RST**.
-- TCP Header لا يقل عن **20 بايت**.
+- الـ TCP Header لا يقل عن **20 بايت**.
 
 **UDP بروتوكول غير موجّه بالاتصال (Connectionless) وبأفضل جهد (Best Effort):** لا Handshake، ولا إقرارات، ولا إعادة إرسال، ولا ترتيب، ولا تحكم في التدفق. يرسل البيانات فوراً. رأسه **8 بايت** فقط، وفيه أربعة حقول: Port المصدر، وPort الوجهة، والطول، والتحقق (Checksum). هذه البساطة ميزة لتطبيقات تفضّل السرعة على الكمال، مثل الصوت والفيديو المباشر: إعادة إرسال كلمة فاتت قبل ثانية لا فائدة منها. ويناسب أيضاً الاستعلامات القصيرة مثل DNS، حيث يعيد التطبيق السؤال بنفسه إذا لم يأتِ رد.
 
@@ -1688,9 +1688,9 @@ SW1# show interfaces GigabitEthernet1/0/10 | include duplex
 | السرعة والحمل الإضافي | أبطأ وحمل أكبر | أسرع وحمل أقل |
 | أمثلة | HTTP 80، HTTPS 443، SSH 22، Telnet 23، FTP 20/21، SMTP 25، BGP 179 | DHCP 67/68، TFTP 69، SNMP 161/162، Syslog 514، NTP 123، RTP للصوت |
 
-بعض الخدمات تستخدم الاثنين: **DNS** يستخدم UDP 53 للاستعلامات العادية وTCP 53 للردود الكبيرة ونقل الـ Areas.
+بعض الخدمات تستخدم الاثنين: **DNS** يستخدم UDP 53 للاستعلامات العادية وTCP 53 للردود الكبيرة ونقل المناطق (Zone Transfer).
 
-**نطاقات الـ Ports:** المعروفة (Well-known) من 0 إلى 1023، والمسجلة (Registered) من 1024 إلى 49151، والديناميكية أو المؤقتة (Dynamic/Ephemeral) من 49152 إلى 65535 حسب IANA. ويختار الـ Client Port المصدر من نطاق مؤقت يحدده نظام تشغيله، وقد لا يطابق نطاق IANA تماماً (يستخدم Linux مثلاً 32768–60999 افتراضياً).
+**نطاقات الـ Ports:** المعروفة (Well-known) من 0 إلى 1023، والمسجلة (Registered) من 1024 إلى 49151، والديناميكية أو المؤقتة (Dynamic/Ephemeral) من 49152 إلى 65535 حسب IANA. ويختار الـ Client رقم Port المصدر من نطاق مؤقت يحدده نظام تشغيله، وقد لا يطابق نطاق IANA تماماً (يستخدم Linux مثلاً 32768–60999 افتراضياً).
 
 #### مثال عملي
 
@@ -1736,9 +1736,9 @@ TCB       Local Address               Foreign Address             (state)
 #### استكشاف الأعطال
 
 1. حدد بروتوكول النقل والـ Port الذي تحتاجه الخدمة قبل فحص أي قاعدة.
-2. لخدمات TCP: إذا ظهر SYN دون SYN-ACK، فالـ Server لا يستمع أو Firewall يحجب. إذا ظهر RST، فالـ Port مغلق على الـ Server.
+2. لخدمات TCP: إذا ظهر SYN دون SYN-ACK، فالـ Server لا يستمع أو أن Firewall يحجب الاتصال. إذا ظهر RST، فالـ Port مغلق على الـ Server.
 3. لخدمات UDP: لا توجد Handshake، فاختبر الخدمة نفسها (مثل استعلام DNS) أو التقط الـ Packets لترى هل يصل الطلب.
-4. على الـ Router، `show tcp brief` يعرض Sessions الإدارة (مثل SSH) وحالتها.
+4. على الـ Router، `show tcp brief` يعرض الـ Sessions الخاصة بالإدارة (مثل SSH) وحالتها.
 5. لمشكلات البطء في TCP: ابحث عن إعادة الإرسال في التقاط الـ Packets، وعن فقد في المسار، وعن نافذة صغيرة مع RTT كبير.
 
 #### نقاط مهمة للامتحان
@@ -1759,13 +1759,13 @@ TCB       Local Address               Foreign Address             (state)
    <details><summary>الإجابة</summary>لأن التأخير أسوأ من الفقد البسيط في الصوت المباشر، وإعادة إرسال جزء فات وقته لا فائدة منها، بينما يضيف TCP تأخيراً بالإقرارات وإعادة الإرسال.</details>
 4. أي البروتوكولات الآتية تعمل فوق UDP: SSH، TFTP، SNMP، SMTP؟
    <details><summary>الإجابة</summary>TFTP (69) وSNMP (161/162). أما SSH وSMTP فيعملان فوق TCP.</details>
-5. ما وظيفة حقل Window في Header TCP؟
+5. ما وظيفة حقل Window في الـ TCP Header؟
    <details><summary>الإجابة</summary>يعلن به المستقبل عدد البايتات التي يستطيع استقبالها قبل أن يرسل إقراراً، فيتحكم في معدل إرسال الطرف الآخر (التحكم في التدفق).</details>
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Package عبر شبكة موجّهة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
-- [Lab 02-02: سلوك TCP وUDP والـ Ports وARP وICMP مع التقاط الـ Packages](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md) — المستوى المتوسط.
+- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Packet عبر شبكة موجّهة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
+- [Lab 02-02: سلوك TCP وUDP والـ Ports وARP وICMP مع التقاط الـ Packets](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md) — المستوى المتوسط.
 - [Lab 02-04: TCP مقابل UDP تحت الفقد والتأخير وإعادة الترتيب](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-04-tcp-udp-impairment-analysis/README.md) — المستوى المتقدم.
 - [بنك أسئلة الموضوع 1.5](../../../questions/ccna-200-301-v1.1/1.5.yaml) — 22 سؤالاً، ويمكن حلها في [محاكي الامتحانات](../../../exam/index.html) من «اختبار موضوع».
 - [وحدة CCNA 02: نموذجا OSI وTCP/IP](../../../ccna/02-osi-and-tcpip-models/README.md) للشرح الكامل بالإنجليزية.
@@ -1781,18 +1781,18 @@ TCB       Local Address               Foreign Address             (state)
 
 - **عدد بتات الـ Host** = 32 − طول الـ Prefix. في `/26` يبقى 6 بتات.
 - **عدد العناوين الكلي** = 2 مرفوعة لعدد بتات الـ Host، أي 64 عنواناً في `/26`.
-- **عدد الـ Hosts القابلين للاستخدام** = العدد الكلي − 2، لأن أول عنوان هو **عنوان الشبكة (Network address)** وآخر عنوان هو **عنوان الـ Broadcast (Broadcast address)**، ولا يُعطى أي منهما لجهاز. في `/26` يبقى 62 Host.
-- **حجم الـ Hop (Block size)** = 256 − قيمة الـ Mask في الـ Octet «المهم»، وهو أول Octet لا يساوي 255. في `255.255.255.192` الـ Hop 64، فتبدأ الـ Subnets عند 0 و64 و128 و192.
+- **عدد الـ Hosts القابلة للاستخدام** = العدد الكلي − 2، لأن أول عنوان هو **عنوان الشبكة (Network address)** وآخر عنوان هو **عنوان الـ Broadcast (Broadcast address)**، ولا يُعطى أي منهما لجهاز. في `/26` يبقى 62 Host.
+- **حجم القفزة (Block size)** = 256 − قيمة الـ Mask في الـ Octet «المهم»، وهو أول Octet لا يساوي 255. في `255.255.255.192` القفزة 64، فتبدأ الـ Subnets عند 0 و64 و128 و192.
 
 **تقسيم الشبكة (Subnetting)** هو استعارة بتات من جزء الـ Host لصنع عدة شبكات أصغر. كل بت نستعيره يضاعف عدد الشبكات ويقسم عدد الـ Hosts في كل منها على اثنين. مثلاً تقسيم `192.168.10.0/24` إلى `/26` يعطي أربع شبكات: `192.168.10.0/26` و`.64/26` و`.128/26` و`.192/26`، في كل منها 62 Host.
 
 **التقسيم بأطوال Masks متغيرة (VLSM)** يعني ألا نستخدم الـ Mask نفسه لكل الشبكات، بل نعطي كل شبكة أصغر حجم يكفيها. القاعدة الذهبية: رتّب الاحتياجات من الأكبر إلى الأصغر، وخصص الأكبر أولاً من بداية النطاق، حتى تبقى الشبكات متراصة بلا تداخل ولا فراغات مهدرة.
 
-**طريقة الحساب بالنظام الثنائي (Binary AND).** الـ Router لا يستخدم «الـ Hop»، بل يجري عملية AND منطقية بين العنوان والـ Mask بتاً ببت. خذ الـ Octet الثالث من `172.16.40.77/20`: الرقم 40 بالثنائي `00101000`، والـ Mask 240 بالثنائي `11110000`. ناتج AND هو `00100000` أي 32، وهي نفس النتيجة التي تعطيها طريقة الـ Hop. فهم هذه العملية يساعدك على التحقق من إجابتك عندما تشك فيها، وعلى فهم سبب ظهور الشبكة لا العنوان في الـ Routing Table.
+**طريقة الحساب بالنظام الثنائي (Binary AND).** الـ Router لا يستخدم «القفزة»، بل يجري عملية AND منطقية بين العنوان والـ Mask بتاً ببت. خذ الـ Octet الثالث من `172.16.40.77/20`: الرقم 40 بالثنائي `00101000`، والـ Mask 240 بالثنائي `11110000`. ناتج AND هو `00100000` أي 32، وهي نفس النتيجة التي تعطيها طريقة القفزة. فهم هذه العملية يساعدك على التحقق من إجابتك عندما تشك فيها، وعلى فهم سبب ظهور الشبكة لا العنوان في الـ Routing Table.
 
 **جدول مرجعي للـ Masks في الـ Octet الأخير** (احفظه، فهو يختصر وقتك في الامتحان):
 
-| الـ Prefix | الـ Mask | العناوين الكلية | الـ Hosts القابلون للاستخدام | الاستخدام النموذجي |
+| الـ Prefix | الـ Mask | العناوين الكلية | الـ Hosts القابلة للاستخدام | الاستخدام النموذجي |
 |---|---|---|---|---|
 | `/24` | `255.255.255.0` | 256 | 254 | شبكة مستخدمين كبيرة |
 | `/25` | `255.255.255.128` | 128 | 126 | شبكة مستخدمين |
@@ -1808,24 +1808,24 @@ TCB       Local Address               Foreign Address             (state)
 
 **إعطاء عنوان ثانوي (Secondary address).** يمكن لـ Interface واحدة أن تحمل أكثر من شبكة باستخدام `ip address <ip> <mask> secondary`، وهي طريقة مؤقتة تُستخدم أثناء إعادة الترقيم، لكنها ليست بديلاً عن تصميم صحيح يعتمد على شبكات VLAN منفصلة.
 
-ولكي «تتحقق» من الإعداد على جهاز Cisco، فالمطلوب في الامتحان أن تقرأ مخرجات مثل `show ip interface brief` و`show ip interface` و`show ip route connected` وتستنتج منها العنوان والـ Mask والشبكة المتصلة، وأن تكتشف أن جهازين على الـ Link نفسه لا يقعان في الـ Subnet نفسها.
+ولكي «تتحقق» من الإعداد على جهاز Cisco، فالمطلوب في الامتحان أن تقرأ مخرجات مثل `show ip interface brief` و`show ip interface` و`show ip route connected` وتستنتج منها العنوان والـ Mask والشبكة المتصلة، وأن تكتشف أن جهازين على الـ Link نفسه لا يقعان في الـ Subnet نفسه.
 
 #### مثال عملي
 
 **مثال حسابي:** ما الشبكة التي ينتمي إليها العنوان `172.16.40.77/20`؟
 
-- الـ Prefix `/20` تعني أن الـ Octet المهم هو الثالث، وقيمة الـ Mask فيه 240، فحجم الـ Hop 256 − 240 = 16.
+- الـ Prefix `/20` يعني أن الـ Octet المهم هو الثالث، وقيمة الـ Mask فيه 240، فحجم القفزة 256 − 240 = 16.
 - مضاعفات 16 في الـ Octet الثالث: 0، 16، 32، 48... والرقم 40 يقع بين 32 و48.
 - إذن الشبكة `172.16.32.0/20`، وعنوان الـ Broadcast `172.16.47.255`، والـ Hosts من `172.16.32.1` إلى `172.16.47.254`، وعددهم 2¹² − 2 = 4094.
 
-**مثال VLSM:** لدينا `10.20.0.0/24` ونحتاج شبكات لـ 100 Host و50 Host و25 Host وLink نقطة إلى نقطة بين اثنين من الـ Routers:
+**مثال VLSM:** لدينا `10.20.0.0/24` ونحتاج شبكات لـ 100 Host و50 Host و25 Host وLink نقطة إلى نقطة بين جهازي Router:
 
-| الاحتياج | أصغر Prefix تكفي | الشبكة المخصصة | الـ Hosts المتاحون |
+| الاحتياج | أصغر Prefix يكفي | الشبكة المخصصة | الـ Hosts المتاحة |
 |---|---|---|---|
 | 100 Host | `/25` | `10.20.0.0/25` | 126 |
 | 50 Host | `/26` | `10.20.0.128/26` | 62 |
 | 25 Host | `/27` | `10.20.0.192/27` | 30 |
-| Link بين اثنين من الـ Routers | `/30` | `10.20.0.224/30` | 2 |
+| Link بين جهازي Router | `/30` | `10.20.0.224/30` | 2 |
 
 **الإعداد والتحقق على الـ Router:**
 
@@ -1845,7 +1845,7 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 #### الأخطاء الشائعة
 
 - **إعطاء عنوان الشبكة أو عنوان الـ Broadcast لجهاز.** في `198.51.100.64/27` لا يصلح `198.51.100.64` ولا `198.51.100.95`. يرفض IOS عادةً إعطاء عنوان الشبكة لـ Interface برسالة `Bad mask`، لكن الأخطاء في أجهزة المستخدمين لا يكتشفها أحد إلا عند انقطاع الاتصال.
-- **حساب الـ Hop من الـ Octet الخطأ.** في `/20` الـ Octet المهم هو الثالث، وليس الرابع. الخطأ هنا يعطي شبكة غير موجودة.
+- **حساب القفزة من الـ Octet الخطأ.** في `/20` الـ Octet المهم هو الثالث، وليس الرابع. الخطأ هنا يعطي شبكة غير موجودة.
 - **نسيان طرح العنوانين** عند حساب الـ Hosts: `/27` تعطي 30 Host وليس 32.
 - **تخصيص VLSM من الأصغر إلى الأكبر**، فتتبعثر الشبكات وتتداخل أو تُهدر مساحة لا يمكن استعادتها دون إعادة ترقيم.
 - **عدم تطابق الـ Mask بين طرفي الـ Link.** Router بـ `/30` وآخر بـ `/29` قد يتواصلان أحياناً، لكن الـ Routing Tables تختلف وتظهر مشكلات يصعب تفسيرها.
@@ -1862,10 +1862,10 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 
 #### نقاط مهمة للامتحان
 
-- الـ Hosts القابلون للاستخدام = 2^(32 − الـ Prefix) − 2، والاستثناءان `/31` على Links نقطة إلى نقطة و`/32` لعنوان Host واحد.
-- حجم الـ Hop = 256 − قيمة الـ Mask في أول Octet لا يساوي 255؛ ابدأ دائماً بتحديد هذا الـ Octet قبل أي حساب.
+- الـ Hosts القابلة للاستخدام = 2^(32 − الـ Prefix) − 2، والاستثناءان `/31` على Links نقطة إلى نقطة و`/32` لعنوان Host واحد.
+- حجم القفزة = 256 − قيمة الـ Mask في أول Octet لا يساوي 255؛ ابدأ دائماً بتحديد هذا الـ Octet قبل أي حساب.
 - عنوان الشبكة هو أول عنوان في الكتلة وعنوان الـ Broadcast هو آخرها، ولا يُعطى أي منهما لجهاز.
-- في VLSM خصص الاحتياجات من الأكبر إلى الأصغر واختر أصغر Prefix تكفي العدد المطلوب مع العنوانين المحجوزين.
+- في VLSM خصص الاحتياجات من الأكبر إلى الأصغر واختر أصغر Prefix يكفي العدد المطلوب مع العنوانين المحجوزين.
 - `show ip interface brief` يعرض العنوان دون الـ Mask، أما `show ip interface` و`show running-config interface` فيعرضان الـ Mask، و`show ip route connected` يعرض الشبكة المحسوبة.
 - إذا اختلفت الشبكتان المحسوبتان لطرفي Link، فالعطل في العنونة مهما كانت حالة الـ Interface `up/up`.
 
@@ -1874,16 +1874,16 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 1. كم Host قابلاً للاستخدام في الشبكة `/28`؟
    <details><summary>الإجابة</summary>2⁴ − 2 = 14 Host.</details>
 2. إلى أي شبكة ينتمي العنوان `198.51.100.70/27`، وما عنوان الـ Broadcast فيها؟
-   <details><summary>الإجابة</summary>الـ Hop 32، والرقم 70 يقع بين 64 و96، فالشبكة `198.51.100.64/27` والـ Broadcast `198.51.100.95`.</details>
-3. تحتاج شبكة لـ 60 Host. ما أصغر Prefix تكفي، ولماذا لا تكفي `/27`؟
-   <details><summary>الإجابة</summary>`/26` (62 Host). أما `/27` فتعطي 30 Host فقط.</details>
+   <details><summary>الإجابة</summary>القفزة 32، والرقم 70 يقع بين 64 و96، فالشبكة `198.51.100.64/27` والـ Broadcast `198.51.100.95`.</details>
+3. تحتاج شبكة لـ 60 Host. ما أصغر Prefix يكفي، ولماذا لا يكفي `/27`؟
+   <details><summary>الإجابة</summary>`/26` (62 Host). أما `/27` فيعطي 30 Host فقط.</details>
 4. لماذا نبدأ VLSM بأكبر احتياج؟
    <details><summary>الإجابة</summary>لأن الشبكات الكبيرة تحتاج حدوداً متوافقة مع حجمها، والبدء بها من بداية النطاق يضمن أن تأتي الشبكات الأصغر بعدها متراصة دون تداخل أو فراغات.</details>
 5. عنوان جهاز هو `192.0.2.200/29`. ما عنوان الشبكة وعنوان الـ Broadcast وأول وآخر Host؟
-   <details><summary>الإجابة</summary>الـ Hop 8، و200 من مضاعفات 8، فالشبكة `192.0.2.200/29` والـ Broadcast `192.0.2.207`، والـ Hosts من `.201` إلى `.206` (6 Hosts).</details>
+   <details><summary>الإجابة</summary>القفزة 8، و200 من مضاعفات 8، فالشبكة `192.0.2.200/29` والـ Broadcast `192.0.2.207`، والـ Hosts من `.201` إلى `.206` (6 Hosts).</details>
 6. على أي شبكة يقع العنوان `10.1.130.5/23`؟
-   <details><summary>الإجابة</summary>الـ Octet المهم هو الثالث وقيمة الـ Mask 254، فالـ Hop 2، والرقم 130 من مضاعفات 2، فالشبكة `10.1.130.0/23` والـ Broadcast `10.1.131.255`.</details>
-7. لماذا يمكن استخدام `/31` على Link بين اثنين من الـ Routers رغم أن قاعدة «العدد − 2» تعطي صفراً؟
+   <details><summary>الإجابة</summary>الـ Octet المهم هو الثالث وقيمة الـ Mask 254، فالقفزة 2، والرقم 130 من مضاعفات 2، فالشبكة `10.1.130.0/23` والـ Broadcast `10.1.131.255`.</details>
+7. لماذا يمكن استخدام `/31` على Link بين جهازي Router رغم أن قاعدة «العدد − 2» تعطي صفراً؟
    <details><summary>الإجابة</summary>لأن RFC 3021 يسمح على Links نقطة إلى نقطة باستخدام العنوانين كليهما، إذ لا حاجة لعنوان Broadcast على Link بين جهازين فقط، فيوفّر ذلك عنوانين لكل Link مقارنة بـ `/30`.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1907,7 +1907,7 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 | الكتلة المتوسطة | `172.16.0.0/12` | `172.16.0.0` – `172.31.255.255` | 1,048,576 |
 | الكتلة الصغيرة | `192.168.0.0/16` | `192.168.0.0` – `192.168.255.255` | 65,536 |
 
-الفكرة الأساسية أن **مزودي الخدمة (ISP)** لا يوجّهون هذه العناوين على الإنترنت العام، بل يُسقطون عادةً أي Packet يكون مصدرها عنواناً خاصاً. فإذا أراد جهاز داخلي بعنوان `10.0.10.11` تصفّح موقع خارجي، فلا بد أن يستبدل الـ Router الطرفي عنوانه الخاص بعنوان عام قبل خروج الـ Packet. هذه العملية هي **الـ NAT**، وأشهر أشكالها **PAT** أو NAT Overload، حيث يشترك عدد كبير من الأجهزة الداخلية في عنوان عام واحد ويُميَّز كل اتصال برقم الـ Port. تفاصيل إعداد NAT تأتي في الفصل الرابع، والمطلوب هنا أن تفهم لماذا هي ضرورية.
+الفكرة الأساسية أن **مزودي الخدمة (ISP)** لا يوجّهون هذه العناوين على الإنترنت العام، بل يُسقطون عادةً أي Packet عنوان مصدرها عنوان خاص. فإذا أراد جهاز داخلي بعنوان `10.0.10.11` تصفّح موقع خارجي، فلا بد أن يستبدل الـ Router الطرفي عنوانه الخاص بعنوان عام قبل خروج الـ Packet. هذه العملية هي **الـ NAT**، وأشهر أشكالها **PAT** أو NAT Overload، حيث يشترك عدد كبير من الأجهزة الداخلية في عنوان عام واحد ويُميَّز كل اتصال برقم الـ Port. تفاصيل إعداد NAT تأتي في الفصل الرابع، والمطلوب هنا أن تفهم لماذا هي ضرورية.
 
 فوائد العناوين الخاصة:
 
@@ -1916,9 +1916,9 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 - **الاستقلال عن المزود**: تغيير مزود الإنترنت يغيّر العنوان العام على الـ Router الطرفي فقط، ولا يمس عناوين الأجهزة الداخلية.
 - **إخفاء البنية الداخلية**: من الخارج لا تُرى إلا العناوين المترجمة. هذا ليس بديلاً عن الـ Firewall، لكنه يقلل ما ينكشف من الشبكة.
 
-وهناك نطاقات خاصة الاستخدام يخلط بينها الطلاب وبين RFC 1918، ويجب أن تعرف أنها **ليست** من العناوين الخاصة الثلاثة: نطاق **الربط المحلي التلقائي (APIPA / Link-local)** `169.254.0.0/16` الذي يأخذه جهاز Windows عندما يفشل في الحصول على عنوان من DHCP، ونطاق **العناوين المشتركة لدى المزودين (Shared Address Space)** `100.64.0.0/10` المستخدم في NAT على مستوى المزود (CGNAT)، ونطاق **الـ Loop الداخلية (Loopback)** `127.0.0.0/8`، ونطاقات التوثيق في RFC 5737 مثل `203.0.113.0/24`.
+وهناك نطاقات خاصة الاستخدام يخلط بينها الطلاب وبين RFC 1918، ويجب أن تعرف أنها **ليست** من العناوين الخاصة الثلاثة: نطاق **الربط المحلي التلقائي (APIPA / Link-local)** `169.254.0.0/16` الذي يأخذه جهاز Windows عندما يفشل في الحصول على عنوان من DHCP، ونطاق **العناوين المشتركة لدى المزودين (Shared Address Space)** `100.64.0.0/10` المستخدم في NAT على مستوى المزود (CGNAT)، ونطاق **الحلقة الداخلية (Loopback)** `127.0.0.0/8`، ونطاقات التوثيق في RFC 5737 مثل `203.0.113.0/24`.
 
-وانتبه إلى حدود الكتلة المتوسطة تحديداً: الـ Prefix `/12` تعني أن الـ Octet الثاني يمتد من 16 إلى 31 فقط. العنوان `172.31.0.9` خاص، أما `172.32.0.1` و`172.15.255.1` فليسا كذلك.
+وانتبه إلى حدود الكتلة المتوسطة تحديداً: الـ Prefix `/12` يعني أن الـ Octet الثاني يمتد من 16 إلى 31 فقط. العنوان `172.31.0.9` خاص، أما `172.32.0.1` و`172.15.255.1` فليسا كذلك.
 
 #### مثال عملي
 
@@ -1933,7 +1933,7 @@ C        10.20.0.0/25 is directly connected, GigabitEthernet0/1
 | `169.254.10.20` | لا | ربط محلي تلقائي (APIPA) |
 | `100.64.1.1` | لا | مساحة CGNAT المشتركة |
 
-**إخراج الأجهزة الخاصة إلى الإنترنت بـ PAT:** Router مكتب شبكته الداخلية `10.0.10.0/24` وعنوانه العام على Interface المزود `203.0.113.2`:
+**إخراج الأجهزة الخاصة إلى الإنترنت بـ PAT:** Router في مكتب، شبكته الداخلية `10.0.10.0/24` وعنوانه العام على الـ Interface المتجهة إلى المزود `203.0.113.2`:
 
 ```text
 R1(config)# access-list 1 permit 10.0.10.0 0.0.0.255
@@ -1965,7 +1965,7 @@ tcp  203.0.113.2:51522     10.0.10.12:51522      198.51.100.10:443     198.51.10
 2. إذا وصل الجهاز إلى بوابته ولم يصل إلى الإنترنت، فاعرض `show ip nat translations` على الـ Router الطرفي. غياب أي ترجمة لعنوان الجهاز يعني أن قائمة ACL الخاصة بـ NAT لا تطابقه، أو أن `ip nat inside` و`ip nat outside` موضوعان على الـ Interfaces الخطأ.
 3. استخدم `show ip nat statistics` لمعرفة عدد الترجمات النشطة والـ Interfaces المعرّفة داخلية وخارجية.
 4. إذا تعذّر الاتصال بين موقعين عبر VPN، فقارن نطاقاتهما الخاصة؛ التداخل يجعل الـ Router يعتبر الشبكة البعيدة شبكة متصلة به مباشرة.
-5. تذكّر أن مزود الخدمة قد يُسقط الـ Packets ذات المصدر الخاص؛ لذلك فإن ظهور مصدر خاص على Interface المزود دليل على أن NAT لم يُطبَّق.
+5. تذكّر أن مزود الخدمة قد يُسقط الـ Packets ذات المصدر الخاص؛ لذلك فإن ظهور مصدر خاص على الـ Interface المتجهة إلى المزود دليل على أن NAT لم يُطبَّق.
 
 #### نقاط مهمة للامتحان
 
@@ -2006,10 +2006,10 @@ tcp  203.0.113.2:51522     10.0.10.12:51522      198.51.100.10:443     198.51.10
 عنوان IPv6 طوله 128 بتاً، ويُكتب على شكل ثماني مجموعات، كل مجموعة 16 بتاً بأربعة أرقام ست عشرية (Hexadecimal)، وتُسمى المجموعة أحياناً **Hextet**. مثال كامل:
 `2001:0db8:acad:0010:0000:0000:0000:0001`. كتابة العنوان بهذا الطول متعبة، لذلك توجد قاعدتان للاختصار:
 
-1. **حذف الأصفار الـ Prefix** في كل مجموعة: `0db8` تصبح `db8`، و`0010` تصبح `10`، و`0000` تصبح `0`. لا يجوز حذف الأصفار من آخر المجموعة، فـ `0010` لا تصبح `1`.
+1. **حذف الأصفار البادئة (Leading Zeros)** في كل مجموعة: `0db8` تصبح `db8`، و`0010` تصبح `10`، و`0000` تصبح `0`. لا يجوز حذف الأصفار من آخر المجموعة، فـ `0010` لا تصبح `1`.
 2. **استبدال أطول سلسلة متتالية من المجموعات الصفرية** برمز `::` **مرة واحدة فقط** في العنوان. فيصبح المثال السابق `2001:db8:acad:10::1`. إذا تساوت سلسلتان في الطول، يُختصر أول سلسلة من اليسار حسب التوصية RFC 5952. واستخدام `::` مرتين ممنوع لأن الجهاز لن يعرف كم صفراً في كل موضع.
 
-**الـ Prefix** في IPv6 تُكتب دائماً بصيغة الشرطة المائلة، ولا يوجد Mask عشري. القاعدة العملية التي يبني عليها كل شيء تقريباً: **الـ LAN تأخذ `/64`**، أي 64 بتاً للشبكة و64 بتاً لـ **معرّف الـ Interface (Interface ID)**. هذا الطول شرط لعمل الإعداد التلقائي SLAAC. أما المؤسسة فتحصل عادة من مزودها على `/48`، فيبقى بين `/48` و`/64` ستة عشر بتاً هي **معرّف الـ Subnet (Subnet ID)**، وهذا يعطي 65,536 شبكة `/64`. ولا حاجة لطرح عنوانين كما في IPv4، فلا يوجد في IPv6 عنوان Broadcast أصلاً.
+**الـ Prefix** في IPv6 يُكتب دائماً بصيغة الشرطة المائلة، ولا يوجد Mask عشري. القاعدة العملية التي يبني عليها كل شيء تقريباً: **الـ LAN تأخذ `/64`**، أي 64 بتاً للشبكة و64 بتاً لـ **معرّف الـ Interface (Interface ID)**. هذا الطول شرط لعمل الإعداد التلقائي SLAAC. أما المؤسسة فتحصل عادة من مزودها على `/48`، فيبقى بين `/48` و`/64` ستة عشر بتاً هي **معرّف الـ Subnet (Subnet ID)**، وهذا يعطي 65,536 شبكة `/64`. ولا حاجة لطرح عنوانين كما في IPv4، فلا يوجد في IPv6 عنوان Broadcast أصلاً.
 
 لإعداد IPv6 على Cisco Router:
 
@@ -2018,13 +2018,13 @@ tcp  203.0.113.2:51522     10.0.10.12:51522      198.51.100.10:443     198.51.10
 - `ipv6 address <بادئة>/64 eui-64` ليولّد الـ Router معرّف الـ Interface من عنوان MAC (القسم 1.9.d).
 - `ipv6 address fe80::1 link-local` لتثبيت عنوان الربط المحلي بقيمة سهلة الحفظ.
 - `ipv6 enable` لتفعيل IPv6 بعنوان ربط محلي فقط دون عنوان عالمي.
-- `ipv6 address autoconfig` لتأخذ الـ Interface عنوانها بـ SLAAC من إعلانات Router آخر، و`ipv6 address dhcp` لتأخذه من Server DHCPv6 (كلاهما يُستخدم عادةً على Interface نحو المزود).
+- `ipv6 address autoconfig` لتأخذ الـ Interface عنوانها بـ SLAAC من إعلانات Router آخر، و`ipv6 address dhcp` لتأخذه من DHCPv6 Server (كلاهما يُستخدم عادةً على الـ Interface المتجهة إلى المزود).
 
 بمجرد وضع أي عنوان IPv6 على الـ Interface، يُنشئ IOS تلقائياً عنوان **ربط محلي (Link-local)** يبدأ بـ `fe80`، وينضم إلى مجموعات Multicast اللازمة. وفي الـ Routing Table يظهر لكل عنوان سطران: `C` للشبكة المتصلة `/64`، و`L` للعنوان نفسه بطول `/128`.
 
 #### مثال عملي
 
-**تقسيم Prefix:** حصلت شركة على `2001:db8:acad::/48`. معرّف الـ Subnet هو المجموعة الرابعة، فالشبكات هي `2001:db8:acad:0::/64` إلى `2001:db8:acad:ffff::/64`، أي 65,536 شبكة. إذا اخترنا للـ VLAN رقم 10 الشبكة `2001:db8:acad:10::/64`، فتذكّر أن `10` هنا رقم ست عشري قيمته 16 بالعشري، وهذا مقبول تماماً لأنه مجرد تسمية مريحة.
+**تقسيم الـ Prefix:** حصلت شركة على `2001:db8:acad::/48`. معرّف الـ Subnet هو المجموعة الرابعة، فالشبكات هي `2001:db8:acad:0::/64` إلى `2001:db8:acad:ffff::/64`، أي 65,536 شبكة. إذا اخترنا للـ VLAN رقم 10 الشبكة `2001:db8:acad:10::/64`، فتذكّر أن `10` هنا رقم ست عشري قيمته 16 بالعشري، وهذا مقبول تماماً لأنه مجرد تسمية مريحة.
 
 **الإعداد والتحقق:**
 
@@ -2070,14 +2070,14 @@ L   FF00::/8 [0/0]
 
 1. `show ipv6 interface brief`: هل الـ Interface `[up/up]`، وهل يظهر العنوان العالمي؟ ظهور `[DUP]` بجانبه يعني أن جهازاً آخر يستخدم العنوان نفسه.
 2. `show running-config | include ipv6 unicast-routing` للتأكد من تفعيل التوجيه.
-3. `show ipv6 route connected` للتأكد من أن الـ Prefix صحيحة الطول وأن الشبكة هي المقصودة.
+3. `show ipv6 route connected` للتأكد من أن الـ Prefix صحيح الطول وأن الشبكة هي المقصودة.
 4. `show ipv6 interface <if>`: إذا لم تظهر عبارة تفيد بأن الأجهزة تستخدم الإعداد التلقائي (stateless autoconfig)، فالـ Router لا يرسل RA على هذه الـ Interface.
 5. اختبر بـ `ping` إلى العنوان العالمي للـ Neighbor، ثم إلى عنوان الربط المحلي مع تحديد الـ Interface الخارجة.
 
 #### نقاط مهمة للامتحان
 
 - عنوان IPv6 طوله 128 بتاً في ثماني مجموعات ست عشرية، كل مجموعة 16 بتاً.
-- قاعدتا الاختصار: حذف الأصفار الـ Prefix في كل مجموعة، و`::` مرة واحدة فقط لأطول سلسلة صفرية (الأولى من اليسار عند التساوي).
+- قاعدتا الاختصار: حذف الأصفار البادئة في كل مجموعة، و`::` مرة واحدة فقط لأطول سلسلة صفرية (الأولى من اليسار عند التساوي).
 - الـ LAN `/64`، وتخصيص `/48` يعطي 65,536 شبكة `/64`، ولا يوجد عنوان Broadcast في IPv6.
 - `ipv6 unicast-routing` شرط لتمرير IPv6 وإرسال RA؛ بدونه لا يعمل SLAAC للأجهزة.
 - الـ Routing Table يعرض `C` للشبكة المتصلة و`L` للعنوان المحلي بطول `/128`.
@@ -2088,12 +2088,12 @@ L   FF00::/8 [0/0]
    <details><summary>الإجابة</summary>`2001:db8:0:1::1`. السلسلة الصفرية الأطول هي آخر ثلاث مجموعات قبل `0001`، أما الصفر المنفرد في المجموعة الثالثة فيُكتب `0`.</details>
 2. كم شبكة `/64` يمكن صنعها من Prefix `/56`؟
    <details><summary>الإجابة</summary>2⁸ = 256 شبكة، لأن الفرق بين 56 و64 هو 8 بتات.</details>
-3. أضفت عنوان IPv6 على Interface الـ Router، لكن أجهزة الشبكة لا تحصل على عنوان عالمي. ما أول أمر تتحقق منه؟
+3. أضفت عنوان IPv6 على Interface في الـ Router، لكن أجهزة الشبكة لا تحصل على عنوان عالمي. ما أول أمر تتحقق منه؟
    <details><summary>الإجابة</summary>وجود `ipv6 unicast-routing`، لأن الـ Router بدونه لا يرسل إعلانات RA التي يعتمد عليها SLAAC. ثم تحقق أن الـ Prefix `/64`.</details>
 4. لماذا يظهر في الـ Routing Table سطر `L` بطول `/128`؟
    <details><summary>الإجابة</summary>لأنه يمثل عنوان الـ Interface نفسها، فالـ Packets الموجهة إليه تُسلَّم إلى الـ Router ولا تُمرَّر.</details>
-5. ما الأمر الذي يُنشئ عنوان IPv6 من Prefix `/64` وعنوان MAC الـ Interface؟
-   <details><summary>الإجابة</summary>`ipv6 address 2001:db8:acad:10::/64 eui-64` (مع الـ Prefix المطلوبة).</details>
+5. ما الأمر الذي يُنشئ عنوان IPv6 من Prefix `/64` وعنوان MAC الخاص بالـ Interface؟
+   <details><summary>الإجابة</summary>`ipv6 address 2001:db8:acad:10::/64 eui-64` (مع الـ Prefix المطلوب).</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -2117,7 +2117,7 @@ L   FF00::/8 [0/0]
 
 | الجزء | الطول | مثال على `2001:db8:acad:10::1` |
 |---|---|---|
-| Prefix التوجيه العالمية (Global routing prefix) | 48 بتاً | `2001:db8:acad` |
+| Prefix التوجيه العالمي (Global routing prefix) | 48 بتاً | `2001:db8:acad` |
 | معرّف الـ Subnet (Subnet ID) | 16 بتاً | `10` |
 | معرّف الـ Interface (Interface ID) | 64 بتاً | `::1` |
 
@@ -2127,14 +2127,14 @@ L   FF00::/8 [0/0]
 
 - يُنشأ **تلقائياً** على كل Interface يعمل عليها IPv6، حتى دون أي عنوان عالمي.
 - صالح على **الـ Link الواحد فقط**؛ الـ Router لا يمرر أبداً Packet مصدرها أو وجهتها عنوان ربط محلي إلى Link آخر.
-- يمكن أن يتكرر العنوان نفسه على Interfaces مختلفة للجهاز نفسه، لأن كل Interface Link مستقل. لهذا يطلب IOS تحديد الـ Interface عند استخدامه.
-- هو العنوان الذي تستخدمه الـ Routing Protocols مثل OSPFv3 كعنوان **الـ Next hop**، وهو الـ Default Gateway التي تتعلمها الأجهزة من إعلانات الـ Router RA، وتستخدمه رسائل **الـ NDP**.
+- يمكن أن يتكرر العنوان نفسه على Interfaces مختلفة للجهاز نفسه، لأن كل Interface تمثل Link مستقلاً. لهذا يطلب IOS تحديد الـ Interface عند استخدامه.
+- هو العنوان الذي تستخدمه الـ Routing Protocols مثل OSPFv3 كعنوان **الـ Next hop**، وهو الـ Default Gateway الذي تتعلمه الأجهزة من إعلانات الـ Router (RA)، وتستخدمه رسائل **الـ NDP**.
 
-وهناك عنوانان خاصان يجب أن تعرفهما: `::1` هو **الـ Loop الداخلية (Loopback)**، و`::` هو **العنوان غير المحدد (Unspecified)** الذي يستخدمه جهاز لم يحصل بعد على عنوان، مثلاً أثناء فحص تكرار العنوان (DAD).
+وهناك عنوانان خاصان يجب أن تعرفهما: `::1` هو **الحلقة الداخلية (Loopback)**، و`::` هو **العنوان غير المحدد (Unspecified)** الذي يستخدمه جهاز لم يحصل بعد على عنوان، مثلاً أثناء فحص تكرار العنوان (DAD).
 
 #### مثال عملي
 
-**قراءة عناوين Interface Router:**
+**قراءة عناوين الـ Interfaces في Router:**
 
 ```text
 R1# show ipv6 interface brief
@@ -2148,7 +2148,7 @@ GigabitEthernet0/0/2   [up/up]
     FE80::E1A:2BFF:FE3C:4D5F
 ```
 
-المخرجات تمثيلية. الـ Interface الأولى عليها عنوان ربط محلي ثابت `FE80::1` أعدّه المسؤول، وعنوان عالمي. الثانية عنوان ربطها المحلي مولَّد تلقائياً من عنوان MAC. والثالثة مفعّل عليها IPv6 بالأمر `ipv6 enable` فقط، فلها عنوان ربط محلي بلا عنوان عالمي، وهذا كافٍ تماماً لـ Link بين اثنين من الـ Routers يتبادلان OSPFv3.
+المخرجات تمثيلية. الـ Interface الأولى عليها عنوان ربط محلي ثابت `FE80::1` أعدّه المسؤول، وعنوان عالمي. الثانية عنوان ربطها المحلي مولَّد تلقائياً من عنوان MAC. والثالثة مفعّل عليها IPv6 بالأمر `ipv6 enable` فقط، فلها عنوان ربط محلي بلا عنوان عالمي، وهذا كافٍ تماماً لـ Link بين جهازي Router يتبادلان OSPFv3.
 
 **Static Route عبر عنوان ربط محلي:**
 
@@ -2173,7 +2173,7 @@ R1(config)# ipv6 route 2001:db8:acad:30::/64 fe80::2
 #### استكشاف الأعطال
 
 1. اعرض `show ipv6 interface brief`؛ إذا لم يظهر حتى عنوان `FE80` فـ IPv6 غير مفعّل على الـ Interface أصلاً.
-2. على الجهاز الطرفي، تحقق أن الـ Default Gateway هي عنوان ربط محلي للـ Router، مثل `default via fe80::1` في Linux.
+2. على الجهاز الطرفي، تحقق أن الـ Default Gateway هو عنوان ربط محلي للـ Router، مثل `default via fe80::1` في Linux.
 3. إذا فشل Static Route فاعرض `show ipv6 route static` وتأكد من وجود الـ Interface الخارجة مع عنوان الـ Next Hop المحلي.
 4. عند `ping fe80::2` على IOS سيطلب منك الجهاز اسم الـ Interface الخارجة؛ ادخل الـ Interface الصحيحة وإلا فشل الاختبار رغم سلامة الـ Link.
 5. إذا ظهر عنوان عالمي بعلامة `[DUP]`، فهناك تكرار؛ غيّر أحد العنوانين ثم أعد تشغيل الـ Interface ليُعاد فحص التكرار.
@@ -2182,7 +2182,7 @@ R1(config)# ipv6 route 2001:db8:acad:30::/64 fe80::2
 
 - العنوان العالمي GUA من `2000::/3` ويُوجَّه على الإنترنت، وبنيته المعتادة 48 + 16 + 64 بتاً.
 - ULA من `fc00::/7`، والمستخدم فعلياً `fd00::/8`، وهو المقابل للعناوين الخاصة ولا يُوجَّه على الإنترنت.
-- عنوان الربط المحلي من `fe80::/10`، يُنشأ تلقائياً، ولا يعبر الـ Router، ويُستخدم Default Gateway وHop تالية.
+- عنوان الربط المحلي من `fe80::/10`، يُنشأ تلقائياً، ولا يعبر الـ Router، ويُستخدم بوصفه Default Gateway وNext Hop.
 - `::1` هو Loopback و`::` هو العنوان غير المحدد.
 - الـ Static Route أو `ping` نحو عنوان `fe80` يتطلب تحديد الـ Interface.
 
@@ -2192,12 +2192,12 @@ R1(config)# ipv6 route 2001:db8:acad:30::/64 fe80::2
    <details><summary>الإجابة</summary>عنوان ربط محلي (Link-local)، ولا يمكن الوصول إليه إلا من الـ Link نفسه لأن الـ Routers لا تمرره.</details>
 2. أي نوع من عناوين IPv6 يقابل العناوين الخاصة في RFC 1918؟
    <details><summary>الإجابة</summary>العنوان المحلي الفريد (ULA) من `fc00::/7`، ويُستخدم عملياً بالـ Prefix `fd00::/8`.</details>
-3. لماذا يطلب IOS تحديد الـ Interface في Static Route قفزته التالية `fe80::2`؟
+3. لماذا يطلب IOS تحديد الـ Interface في Static Route يكون الـ Next Hop فيه `fe80::2`؟
    <details><summary>الإجابة</summary>لأن عناوين الربط المحلي ليست فريدة إلا على Link واحد، وقد يوجد العنوان نفسه خلف أكثر من Interface.</details>
 4. في العنوان `2001:db8:acad:25::9/64` ضمن تخصيص `/48`، ما معرّف الـ Subnet؟
    <details><summary>الإجابة</summary>`25` (بالست عشري)، وهو المجموعة الرابعة التي تقع بين البت 49 والبت 64.</details>
-5. ما العنوان الذي تستخدمه الأجهزة الطرفية Default Gateway عند تعلمها من RA؟
-   <details><summary>الإجابة</summary>عنوان الربط المحلي (Link-local) لـ Interface الـ Router، مثل `fe80::1`.</details>
+5. ما العنوان الذي تستخدمه الأجهزة الطرفية بوصفه Default Gateway عند تعلّمه من RA؟
+   <details><summary>الإجابة</summary>عنوان الربط المحلي (Link-local) للـ Interface في الـ Router، مثل `fe80::1`.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -2212,7 +2212,7 @@ R1(config)# ipv6 route 2001:db8:acad:30::/64 fe80::2
 
 #### الشرح
 
-**Anycast** فكرة بسيطة لكنها قوية: نضع **العنوان نفسه** على أكثر من جهاز في أماكن مختلفة من الشبكة، وعندما يرسل جهاز Packet إلى هذا العنوان، يوصلها التوجيه إلى **أقرب نسخة** منه، أي النسخة التي يرى الـ Routing Protocol أن Cost الوصول إليها هي الأقل. الـ Packet لا تصل إلى كل النسخ كما في Multicast، بل إلى نسخة واحدة فقط.
+**Anycast** فكرة بسيطة لكنها قوية: نضع **العنوان نفسه** على أكثر من جهاز في أماكن مختلفة من الشبكة، وعندما يرسل جهاز Packet إلى هذا العنوان، يوصلها التوجيه إلى **أقرب نسخة** منه، أي النسخة التي يرى الـ Routing Protocol أن الـ Cost للوصول إليها هو الأقل. الـ Packet لا تصل إلى كل النسخ كما في Multicast، بل إلى نسخة واحدة فقط.
 
 ليس لعناوين Anycast نطاق خاص بها. هي **عناوين Unicast عادية** من الناحية الشكلية، ولا يمكن تمييزها بالنظر إلى العنوان وحده. ما يجعلها Anycast هو أنها معرّفة على أكثر من جهاز، وأنها مُعلَمة بذلك في الإعداد. وفي Cisco IOS تضيف الكلمة `anycast` في آخر أمر العنوان:
 
@@ -2228,7 +2228,7 @@ ipv6 address 2001:db8:acad:99::53/128 anycast
 - **التكرار والـ Load Balancing:** إذا تعطلت نسخة واختفى مسارها من الـ Routing Table، يتحول التوجيه تلقائياً إلى النسخة التالية دون أي تغيير على الأجهزة الطرفية.
 - **عنوان Subnet-Router anycast:** معرّف في RFC 4291، وهو عنوان الشبكة نفسها بمعرّف Interface كله أصفار، مثل `2001:db8:acad:10::`، ويخص أي Router متصل بتلك الشبكة.
 
-الاعتماد على «الأقرب» يعني أن Anycast يعمل أفضل مع الاتصالات القصيرة مثل استعلامات DNS عبر UDP. وفي IPv4 يُطبَّق المفهوم نفسه عملياً بالإعلان عن الـ Prefix نفسها من عدة مواقع، لكن الامتحان يركز عليه ضمن أنواع عناوين IPv6.
+الاعتماد على «الأقرب» يعني أن Anycast يعمل أفضل مع الاتصالات القصيرة مثل استعلامات DNS عبر UDP. وفي IPv4 يُطبَّق المفهوم نفسه عملياً بالإعلان عن الـ Prefix نفسه من عدة مواقع، لكن الامتحان يركز عليه ضمن أنواع عناوين IPv6.
 
 مقارنة سريعة بين أنواع العناوين الثلاثة من حيث من يستقبل الـ Packet:
 
@@ -2257,15 +2257,15 @@ Routing entry for 2001:DB8:ACAD:99::53/128
     FE80::2, GigabitEthernet0/0/1
 ```
 
-المخرجات تمثيلية. **مسار الـ Packet:** يرسل جهاز في شبكة R1 استعلاماً إلى `2001:db8:acad:99::53`، فيختار R1 المسار ذا الـ Cost الأقل نحو R2. إذا أُطفئت Interface Loopback53 على R2، يسحب OSPFv3 المسار خلال ثوانٍ، ويصبح المسار الوحيد عبر R3، فتصل الاستعلامات التالية إلى R3 دون أي تعديل على الأجهزة الطرفية.
+المخرجات تمثيلية. **مسار الـ Packet:** يرسل جهاز في شبكة R1 استعلاماً إلى `2001:db8:acad:99::53`، فيختار R1 المسار ذا الـ Cost الأقل نحو R2. إذا أُطفئت الـ Interface Loopback53 على R2، يسحب OSPFv3 المسار خلال ثوانٍ، ويصبح المسار الوحيد عبر R3، فتصل الاستعلامات التالية إلى R3 دون أي تعديل على الأجهزة الطرفية.
 
 #### الأخطاء الشائعة
 
 - **البحث عن «نطاق Anycast»** كما نبحث عن `ff00::/8` للـ Multicast. لا يوجد؛ أي عنوان Unicast قد يكون Anycast.
 - **نسيان الكلمة `anycast`** عند وضع العنوان على جهازين في الـ Link نفسه، فيفشل فحص التكرار ويُعلَّم العنوان `[DUP]`.
 - **الخلط بين Anycast وMulticast:** الأول يوصل الـ Packet إلى نسخة واحدة، والثاني إلى كل أعضاء المجموعة.
-- **ظن أن Anycast يوزّع الحمل بالتساوي.** التوزيع يتبع التوجيه؛ إذا تساوت الـ Cost قد يتوزع، وإلا فالأقرب يأخذ كل الحركة.
-- **عدم الإعلان عن المسار في الـ Routing Protocol**، فلا يعرف بقية الشبكة طريقاً إلى أي نسخة.
+- **ظن أن Anycast يوزّع الحمل بالتساوي.** التوزيع يتبع التوجيه؛ إذا تساوى الـ Cost فقد يتوزع، وإلا فالأقرب يأخذ كل الحركة.
+- **عدم الإعلان عن المسار في الـ Routing Protocol**، فلا تعرف بقية الشبكة طريقاً إلى أي نسخة.
 
 #### استكشاف الأعطال
 
@@ -2273,7 +2273,7 @@ Routing entry for 2001:DB8:ACAD:99::53/128
 2. على الـ Router الذي يرسل الحركة: `show ipv6 route <العنوان>` يبيّن أي نسخة يُعدّها الأقرب الآن.
 3. إذا كانت كل الحركة تذهب إلى النسخة الأبعد، فقارن تكاليف المسارات في `show ipv6 ospf interface` أو ما يقابلها.
 4. بعد تعطيل نسخة عمداً، راقب `show ipv6 route` حتى يختفي مسارها، ثم اختبر بـ `ping` و`traceroute` للتأكد من الوصول إلى النسخة الأخرى.
-5. إذا لم يظهر المسار إطلاقاً، فتحقق من إدراج Interface الخدمة في الـ Routing Protocol.
+5. إذا لم يظهر المسار إطلاقاً، فتحقق من إدراج الـ Interface التي تحمل الخدمة في الـ Routing Protocol.
 
 #### نقاط مهمة للامتحان
 
@@ -2281,7 +2281,7 @@ Routing entry for 2001:DB8:ACAD:99::53/128
 - لا يوجد نطاق خاص بـ Anycast؛ يُعرف من الإعداد فقط.
 - صيغة IOS: `ipv6 address <عنوان>/<بادئة> anycast`، وتظهر العلامة `[ANY]`، ولا يُجرى DAD على العنوان.
 - أشهر استخدام: خدمات DNS الموزعة والتكرار التلقائي عند تعطل نسخة.
-- عنوان Subnet-Router anycast هو الـ Prefix بمعرّف Interface أصفار، ويخص الـ Routers على تلك الشبكة.
+- عنوان Subnet-Router anycast هو الـ Prefix بمعرّف Interface كله أصفار، ويخص الـ Routers على تلك الشبكة.
 
 #### أسئلة مراجعة
 
@@ -2289,7 +2289,7 @@ Routing entry for 2001:DB8:ACAD:99::53/128
    <details><summary>الإجابة</summary>لا يمكن؛ له شكل عنوان Unicast نفسه. يُعرف فقط من الإعداد، ومن العلامة `[ANY]` في مخرجات IOS.</details>
 2. لماذا لا يُجري IPv6 فحص تكرار العنوان على عنوان Anycast؟
    <details><summary>الإجابة</summary>لأن وجوده على أكثر من جهاز مقصود، ولو فُحص لاعتُبر مكرراً وتوقف استخدامه.</details>
-3. اثنان من الـ Servers يحملان العنوان نفسه كـ Anycast، والـ Router يصل إلى الأول بـ Cost 20 وإلى الثاني بـ Cost 5. أين تذهب الـ Packets؟
+3. جهازا Server يحملان العنوان نفسه كـ Anycast، والـ Router يصل إلى الأول بـ Cost 20 وإلى الثاني بـ Cost 5. أين تذهب الـ Packets؟
    <details><summary>الإجابة</summary>إلى الثاني، لأن المسار إليه أقل Cost، أي أنه «الأقرب» من منظور التوجيه.</details>
 4. ما العلامة التي يعرضها IOS بجانب عنوان Anycast، وما العلامة التي تظهر إذا وُضع العنوان نفسه دون الكلمة `anycast` على جهازين في الـ Link نفسه؟
    <details><summary>الإجابة</summary>`[ANY]` للعنوان المعلَّم Anycast، و`[DUP]` عندما يكتشف فحص التكرار العنوانَ المكرر.</details>
@@ -2309,7 +2309,7 @@ Routing entry for 2001:DB8:ACAD:99::53/128
 
 #### الشرح
 
-**الـ Multicast** يعني إرسال Packet واحدة إلى **مجموعة** من الأجهزة التي اشتركت فيها. في IPv6 تحديداً للموضوع أهمية خاصة، لأن **IPv6 لا يحتوي على Broadcast عام (Broadcast)** إطلاقاً، وكل ما كان يتم بالـ Broadcast في IPv4، مثل ARP وطلبات DHCP، أصبح يتم بعناوين Multicast مخصصة.
+**الـ Multicast** يعني إرسال Packet واحدة إلى **مجموعة** من الأجهزة التي اشتركت فيها. في IPv6 تحديداً للموضوع أهمية خاصة، لأن **IPv6 لا يحتوي على Broadcast** إطلاقاً، وكل ما كان يتم بالـ Broadcast في IPv4، مثل ARP وطلبات DHCP، أصبح يتم بعناوين Multicast مخصصة.
 
 نطاق Multicast في IPv6 هو `ff00::/8`، أي أن كل عنوان يبدأ بـ `ff`. بعد هذين الرقمين يأتي حقلان كل منهما 4 بتات: **الأعلام (Flags)** ثم **النطاق (Scope)**. النطاق يحدد إلى أي مدى تنتقل الـ Packet:
 
@@ -2327,9 +2327,9 @@ Routing entry for 2001:DB8:ACAD:99::53/128
 |---|---|
 | `ff02::1` | كل أجهزة IPv6 على الـ Link (All-nodes)، وهو أقرب شيء إلى الـ Broadcast |
 | `ff02::2` | كل الـ Routers على الـ Link (All-routers) |
-| `ff02::5` | كل Routers OSPFv3 (All SPF routers) |
+| `ff02::5` | كل الـ OSPFv3 Routers (All SPF routers) |
 | `ff02::6` | الـ Router المعيّن (DR) والاحتياطي (BDR) في OSPFv3 |
-| `ff02::9` | Routers RIPng |
+| `ff02::9` | الـ RIPng Routers |
 | `ff02::a` | EIGRP Routers لـ IPv6 |
 | `ff02::1:2` | DHCPv6 Servers والوسطاء (Relay agents) |
 
@@ -2346,7 +2346,7 @@ Routing entry for 2001:DB8:ACAD:99::53/128
 | `2001:db8:acad:10::1` | `00:0001` | `ff02::1:ff00:1` | `3333.ff00.0001` |
 | `2001:db8:acad:10:a8b3:d6ff:fec2:7e09` | `c2:7e09` | `ff02::1:ffc2:7e09` | `3333.ffc2.7e09` |
 
-**المجموعات التي انضمت إليها Interface Router:**
+**المجموعات التي انضمت إليها Interface في Router:**
 
 ```text
 R1# show ipv6 interface GigabitEthernet0/0/0
@@ -2369,13 +2369,13 @@ GigabitEthernet0/0/0 is up, line protocol is up
 - **البحث عن عنوان Broadcast في IPv6**؛ لا يوجد، وأقرب بديل هو `ff02::1`.
 - **الخلط بين `ff02::1` و`ff02::2`:** الأول لكل الأجهزة والثاني للـ Routers فقط. طلب الـ Router (RS) يُرسل إلى `ff02::2`، وإعلان الـ Router (RA) الدوري يُرسل إلى `ff02::1`.
 - **أخذ آخر 24 بتاً خطأ** عند حساب عنوان العقدة المطلوبة، مثل أخذ آخر مجموعة كاملة فقط.
-- **الظن أن Packets `ff02::` تعبر الـ Router.** نطاق 2 يعني أنها تبقى على الـ Link.
+- **الظن أن الـ Packets الموجهة إلى `ff02::` تعبر الـ Router.** نطاق 2 يعني أنها تبقى على الـ Link.
 - **الخلط بين Multicast وAnycast**؛ راجع القسم السابق.
 
 #### استكشاف الأعطال
 
 1. `show ipv6 interface <if>` وانظر قسم `Joined group address(es)`: غياب `FF02::2` يعني غالباً أن `ipv6 unicast-routing` غير مفعّل.
-2. إذا لم يكتمل الـ Neighbor Table (`show ipv6 neighbors` يعرض `INCMP`)، فتحقق أن الطرف الآخر منضم إلى مجموعة العقدة المطلوبة الصحيحة، وأن الـ Switch لا يرشّح Frames `33:33`.
+2. إذا لم يكتمل الـ Neighbor Table (`show ipv6 neighbors` يعرض `INCMP`)، فتحقق أن الطرف الآخر منضم إلى مجموعة العقدة المطلوبة الصحيحة، وأن الـ Switch لا يرشّح الـ Frames ذات الوجهة `33:33`.
 3. إذا فشل تجاور OSPFv3، فتأكد أن الـ Interface منضمة إلى `FF02::5`.
 4. على Linux يعرض الأمر `ip -6 maddr show dev eth0` المجموعات التي انضمت إليها البطاقة.
 5. عند التحليل بـ Wireshark، المرشح `icmpv6.type == 135` يُظهر طلبات الـ Neighbor ووجهاتها.
@@ -2395,7 +2395,7 @@ GigabitEthernet0/0/0 is up, line protocol is up
 2. ماذا يعني الرقم 2 في `ff02::1`؟
    <details><summary>الإجابة</summary>نطاق الـ Link المحلي (Link-local scope)، أي أن الـ Packet لا تتجاوز الـ Link الواحد.</details>
 3. إلى أي عنوان MAC يُرسل Frame وجهته `ff02::1`؟
-   <details><summary>الإجابة</summary>`3333.0000.0001`، أي الـ Prefix `33:33` ثم آخر 32 بتاً من العنوان.</details>
+   <details><summary>الإجابة</summary>`3333.0000.0001`، أي البادئة `33:33` ثم آخر 32 بتاً من العنوان.</details>
 4. ما الفائدة من استخدام Solicited-node multicast بدلاً من الـ Broadcast في حل العناوين؟
    <details><summary>الإجابة</summary>لا تُعالج الرسالة إلا الأجهزة التي تتطابق آخر 24 بتاً من عناوينها، بدلاً من أن يقاطع الـ Broadcast كل الأجهزة على الشبكة.</details>
 5. إلى أي عنوان يرسل جهاز طلب الـ Router (Router Solicitation)؟
@@ -2425,7 +2425,7 @@ GigabitEthernet0/0/0 is up, line protocol is up
 أين تُستخدم EUI-64؟
 
 - على Cisco Router بالأمر `ipv6 address <بادئة>/64 eui-64`.
-- في **عنوان الربط المحلي التلقائي** على IOS Interfaces: معرّف الـ Interface فيه يُشتق بالطريقة نفسها.
+- في **عنوان الربط المحلي التلقائي** على الـ Interfaces في IOS: معرّف الـ Interface فيه يُشتق بالطريقة نفسها.
 - في **SLAAC** على بعض الأجهزة والأنظمة القديمة. أما Windows وmacOS وتوزيعات Linux الحديثة فتستخدم غالباً معرّفات عشوائية أو «مستقرة خاصة» بدلاً من EUI-64، لأن EUI-64 يكشف عنوان MAC ويسمح بتتبع الجهاز وهو يتنقل بين الشبكات.
 
 #### مثال عملي
@@ -2471,7 +2471,7 @@ R1# show ipv6 interface GigabitEthernet0/0/1 | include EUI|link-local
 1. خذ عنوان MAC من `show interfaces <if>` وليس من ملصق الجهاز؛ بعض الـ Interfaces الفرعية أو الافتراضية تستخدم عنواناً مختلفاً.
 2. احسب المعرّف يدوياً وقارنه بما يظهر في `show ipv6 interface <if>`؛ اختلافهما يعني أن العنوان أُعدّ يدوياً أو بطريقة أخرى.
 3. إذا ظهر عنوان EUI-64 مكرراً `[DUP]`، فابحث عن جهازين يحملان عنوان MAC نفسه، مثل آلتين افتراضيتين مستنسختين.
-4. إذا كانت الـ Policy تمنع كشف MAC، فاستبدل EUI-64 بعنوان ثابت، وتحقق على الأجهزة الطرفية من إعدادات الخصوصية.
+4. إذا كانت سياسة المؤسسة تمنع كشف MAC، فاستبدل EUI-64 بعنوان ثابت، وتحقق على الأجهزة الطرفية من إعدادات الخصوصية.
 5. تذكّر أن تغيير بطاقة الشبكة يغيّر عنوان EUI-64، فيجب تحديث أي سجل DNS أو قاعدة ACL تعتمد عليه.
 
 #### نقاط مهمة للامتحان
@@ -2508,12 +2508,12 @@ R1# show ipv6 interface GigabitEthernet0/0/1 | include EUI|link-local
 
 #### الشرح
 
-كثير من أعطال الشبكة تبدأ وتنتهي عند الجهاز الطرفي: عنوان خاطئ، أو Mask مختلف عن Mask الـ Router، أو Default Gateway غير صحيحة، أو DNS Server لا يرد. لذلك يطلب الامتحان أن تعرف كيف تقرأ إعدادات IP على أنظمة التشغيل الثلاثة الشائعة: **Windows** و**macOS** و**Linux**. المطلوب ليس حفظ كل الأوامر، بل معرفة **المعاملات الأربعة الأساسية** وأين تجدها في كل نظام:
+كثير من أعطال الشبكة تبدأ وتنتهي عند الجهاز الطرفي: عنوان خاطئ، أو Mask مختلف عن الـ Mask المضبوط على الـ Router، أو Default Gateway غير صحيح، أو DNS Server لا يرد. لذلك يطلب الامتحان أن تعرف كيف تقرأ إعدادات IP على أنظمة التشغيل الثلاثة الشائعة: **Windows** و**macOS** و**Linux**. المطلوب ليس حفظ كل الأوامر، بل معرفة **المعاملات الأربعة الأساسية** وأين تجدها في كل نظام:
 
 | المعامل | معناه | ما الذي يتعطل إذا كان خاطئاً |
 |---|---|---|
 | عنوان IP | هوية الجهاز على الشبكة | لا يصل الجهاز إلى أي شيء، أو يتعارض مع جهاز آخر |
-| الـ Subnet Mask أو الـ Prefix (Subnet mask / Prefix) | يحدد أي العناوين محلية | يظن الجهاز أن جهازاً بعيداً محلي أو العكس |
+| الـ Subnet Mask أو الـ Prefix | يحدد أي العناوين محلية | يظن الجهاز أن جهازاً بعيداً محلي أو العكس |
 | الـ Default gateway | الـ Router الذي يُرسل إليه كل ما ليس محلياً | يعمل الاتصال داخل الشبكة فقط ويفشل نحو الخارج |
 | DNS Servers | تترجم الأسماء إلى عناوين | يعمل `ping` بالعنوان ويفشل بالاسم |
 
@@ -2521,9 +2521,9 @@ R1# show ipv6 interface GigabitEthernet0/0/1 | include EUI|link-local
 
 **في Windows** الأداة الأساسية هي `ipconfig`. بدون خيارات تعرض العنوان والـ Mask والـ Gateway فقط، ومع `/all` تعرض كل شيء بما فيه MAC وDHCP وDNS. ومن الأوامر المفيدة: `ipconfig /release` و`ipconfig /renew` لتجديد عنوان DHCP، و`ipconfig /flushdns` لمسح ذاكرة DNS المؤقتة، و`route print` للـ Routing Table، و`arp -a` لجدول ARP. وفي PowerShell يعرض `Get-NetIPConfiguration` ملخصاً مرتباً.
 
-**في macOS** يعرض `ifconfig en0` العنوان والـ Mask، لكن الـ Mask يظهر بالصيغة الست عشرية مثل `0xffffff00` التي تساوي `255.255.255.0`. ويعرض `networksetup -getinfo Wi-Fi` ملخصاً يشمل العنوان والـ Mask والـ Router، و`netstat -rn` الـ Routing Table وفيه سطر `default`، و`scutil --dns` DNS Servers. كما يتوفر الإعداد الرسومي في System Settings ثم Network ثم Details.
+**في macOS** يعرض `ifconfig en0` العنوان والـ Mask، لكن الـ Mask يظهر بالصيغة الست عشرية مثل `0xffffff00` التي تساوي `255.255.255.0`. ويعرض `networksetup -getinfo Wi-Fi` ملخصاً يشمل العنوان والـ Mask والـ Router، و`netstat -rn` الـ Routing Table وفيه سطر `default`، و`scutil --dns` يعرض الـ DNS Servers. كما يتوفر الإعداد الرسومي في System Settings ثم Network ثم Details.
 
-**في Linux** الأداة الحديثة هي `ip` من Packet iproute2: `ip address` (أو `ip -br address` للعرض المختصر) للعناوين، و`ip route` للمسارات والـ Default Gateway، و`ip -6 route` لمسارات IPv6، و`ip neigh` للـ Neighbor Table. أما DNS فيظهر في `resolvectl status` على الأنظمة التي تستخدم systemd-resolved، أو في الملف `/etc/resolv.conf`. الأمر القديم `ifconfig` قد لا يكون مثبتاً على التوزيعات الحديثة.
+**في Linux** الأداة الحديثة هي `ip` من حزمة iproute2: `ip address` (أو `ip -br address` للعرض المختصر) للعناوين، و`ip route` للمسارات والـ Default Gateway، و`ip -6 route` لمسارات IPv6، و`ip neigh` للـ Neighbor Table. أما DNS فيظهر في `resolvectl status` على الأنظمة التي تستخدم systemd-resolved، أو في الملف `/etc/resolv.conf`. الأمر القديم `ifconfig` قد لا يكون مثبتاً على التوزيعات الحديثة.
 
 ومهما كان النظام، فالأوامر العامة واحدة تقريباً: `ping` لاختبار الوصول، و`nslookup` لاختبار DNS، وأداة تتبع المسار التي تسمى `tracert` في Windows و`traceroute` في macOS وLinux.
 
@@ -2572,7 +2572,7 @@ $ ip -6 route show default
 default via fe80::1 dev eth0 proto ra metric 100
 ```
 
-**القراءة:** الأجهزة الثلاثة في الشبكة نفسها لأن `10.0.10.21` و`.22` و`.23` كلها ضمن `10.0.10.0/24`، والـ Mask `0xffffff00` في macOS هو نفسه `/24`. الـ Gateway لـ IPv4 هي `10.0.10.1`، ولـ IPv6 هي عنوان الربط المحلي `fe80::1` الذي تعلمته الأجهزة من إعلانات الـ Router. ولاحظ الرمز `%12` في Windows و`%en0` في macOS: هو **معرّف النطاق (Zone ID)** الذي يحدد الـ Interface لعنوان الربط المحلي.
+**القراءة:** الأجهزة الثلاثة في الشبكة نفسها لأن `10.0.10.21` و`.22` و`.23` كلها ضمن `10.0.10.0/24`، والـ Mask `0xffffff00` في macOS هو نفسه `/24`. الـ Gateway لـ IPv4 هو `10.0.10.1`، ولـ IPv6 هو عنوان الربط المحلي `fe80::1` الذي تعلمته الأجهزة من إعلانات الـ Router. ولاحظ الرمز `%12` في Windows و`%en0` في macOS: هو **معرّف النطاق (Zone ID)** الذي يحدد الـ Interface لعنوان الربط المحلي.
 
 #### الأخطاء الشائعة
 
@@ -2587,10 +2587,10 @@ default via fe80::1 dev eth0 proto ra metric 100
 
 1. اعرض الإعدادات كاملة: `ipconfig /all` أو `ifconfig` مع `networksetup` أو `ip address` و`ip route`.
 2. تحقق من العنوان: هل هو في الشبكة الصحيحة؟ هل هو `169.254.x.x`؟
-3. قارن الـ Mask مع Mask Interface الـ Router؛ الاختلاف يسبب وصولاً جزئياً محيراً.
+3. قارن الـ Mask مع الـ Mask المضبوط على الـ Interface في الـ Router؛ الاختلاف يسبب وصولاً جزئياً محيراً.
 4. اختبر الـ Gateway بـ `ping`؛ إن فشل فالمشكلة محلية: Cable أو VLAN أو عنوان.
 5. اختبر عنواناً بعيداً بالرقم ثم بالاسم، ثم `nslookup` لعزل DNS.
-6. استخدم `tracert` أو `traceroute` لتحديد آخر Hop تصل إليها الـ Packets.
+6. استخدم `tracert` أو `traceroute` لتحديد آخر Hop تصل إليه الـ Packets.
 7. إذا كان الإعداد من DHCP فجرّب `ipconfig /release` ثم `/renew` في Windows، وراقب هل يصل رد من الـ Server.
 
 #### نقاط مهمة للامتحان
@@ -2599,14 +2599,14 @@ default via fe80::1 dev eth0 proto ra metric 100
 - Windows: `ipconfig /all` (MAC وDHCP وDNS)، و`/release` و`/renew` و`/flushdns`.
 - macOS: `ifconfig` ويعرض الـ Mask بالست عشري، و`networksetup -getinfo`، و`netstat -rn`، و`scutil --dns`.
 - Linux: `ip address` و`ip route` و`ip -6 route`، وDNS في `resolvectl` أو `/etc/resolv.conf`.
-- IPv6 Gateway على الـ Client هي عادةً عنوان ربط محلي للـ Router، ويظهر معه معرّف الـ Interface بعد `%`.
+- الـ IPv6 Gateway على الـ Client هو عادةً عنوان ربط محلي للـ Router، ويظهر معه معرّف الـ Interface بعد `%`.
 - تتبع المسار: `tracert` في Windows و`traceroute` في macOS وLinux.
 
 #### أسئلة مراجعة
 
 1. ما الأمر الذي يعرض DNS Servers وعنوان MAC في Windows؟
    <details><summary>الإجابة</summary>`ipconfig /all`.</details>
-2. في macOS ظهر `netmask 0xffffffe0`. ما الـ Prefix المقابلة؟
+2. في macOS ظهر `netmask 0xffffffe0`. ما الـ Prefix المقابل؟
    <details><summary>الإجابة</summary>`0xe0` = 224، فالـ Mask `255.255.255.224` والـ Prefix `/27`.</details>
 3. أين تجد الـ Default Gateway في Linux؟
    <details><summary>الإجابة</summary>في مخرجات `ip route`، في السطر الذي يبدأ بـ `default via`.</details>
@@ -2615,12 +2615,12 @@ default via fe80::1 dev eth0 proto ra metric 100
 5. ماذا يعني `%12` في `fe80::1%12`؟
    <details><summary>الإجابة</summary>معرّف النطاق (Zone ID)، أي رقم الـ Interface التي يقع عليها عنوان الربط المحلي هذا.</details>
 6. جهاز Windows عنوانه `10.0.10.30` وقناعه `255.255.0.0` بينما الـ Router يستخدم `/24`. ما الأثر؟
-   <details><summary>الإجابة</summary>يظن الجهاز أن عناوين `10.0.x.x` كلها محلية، فيرسل طلبات ARP مباشرة نحوها بدلاً من إرسالها إلى الـ Gateway. إذا كان Proxy ARP معطلاً على Interface الـ Router فيفشل الوصول إلى الشبكات الأخرى ضمن هذا المدى؛ أما إذا كان مفعّلاً (وهو الافتراضي على IOS Interfaces) فقد يرد الـ Router نيابةً عنها فيعمل الاتصال رغم الخطأ، فيبقى الخلل مخفياً. في الحالتين يجب تصحيح الـ Mask إلى `/24`.</details>
+   <details><summary>الإجابة</summary>يظن الجهاز أن عناوين `10.0.x.x` كلها محلية، فيرسل طلبات ARP مباشرة نحوها بدلاً من إرسالها إلى الـ Gateway. إذا كان Proxy ARP معطلاً على الـ Interface في الـ Router فيفشل الوصول إلى الشبكات الأخرى ضمن هذا المدى؛ أما إذا كان مفعّلاً (وهو الافتراضي على الـ Interfaces في IOS) فقد يرد الـ Router نيابةً عنها فيعمل الاتصال رغم الخطأ، فيبقى الخلل مخفياً. في الحالتين يجب تصحيح الـ Mask إلى `/24`.</details>
 
 #### اللابات وبنك الأسئلة
 
 - [Lab 01-01: شبكة مكتب صغير مع CDP وLLDP](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-01-small-office-network/README.md) — المستوى الأساسي.
-- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Package](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
+- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Packet](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
 - [Lab 04-01: العناونة المزدوجة IPv4/IPv6 مع SLAAC وEUI-64](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md) — المستوى الأساسي.
 - [Lab 12-01: DHCP Server والوسيط وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) — المستوى الأساسي.
 - [Lab 01-02: فرع بشبكتين وDNS محلي](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-02-branch-two-subnets-dns/README.md) — المستوى المتوسط.
@@ -2645,7 +2645,7 @@ default via fe80::1 dev eth0 proto ra metric 100
 
 **نطاق 2.4 GHz:** يمتد تقريباً من 2.400 إلى 2.4835 GHz، وقنواته مرقمة من 1 إلى 13 في معظم الدول (ومن 1 إلى 11 في الولايات المتحدة)، والقناة 14 خاصة باليابان ومعيار 802.11b فقط. المسافة بين مراكز القنوات **5 MHz** فقط، بينما عرض الإشارة حوالي **22 MHz** في 802.11b و**20 MHz** في المعايير الأحدث. معنى ذلك أن كل قناة تتداخل مع جاراتها، ولكي تحصل على قنوات مستقلة يجب أن تبتعد بخمس قنوات على الأقل (25 MHz). لذلك فالجواب المعتمد في الامتحان: **القنوات غير المتداخلة في 2.4 GHz هي 1 و6 و11**، وهي ثلاث قنوات فقط.
 
-**نطاق 5 GHz:** القنوات فيه مرقمة بحيث تكون القنوات المستخدمة (36، 40، 44…) بعرض 20 MHz دون تداخل أصلاً. يحتوي على عدد كبير من القنوات، حوالي 25 قناة غير متداخلة بعرض 20 MHz في الولايات المتحدة (36–48 و52–64 و100–144 و149–165)، ويختلف العدد حسب البلد وحسب ما يسمح به التنظيم وما يدعمه الجهاز من قنوات DFS، لذلك تجد في المراجع أرقاماً مثل 23 أو 24 أو 25. بعض هذه القنوات تتطلب **اختيار التردد الديناميكي (DFS)**: يجب على الـ Access Point أن تراقب وجود رادار، وإذا اكتشفته تترك القناة فوراً.
+**نطاق 5 GHz:** القنوات فيه مرقمة بحيث تكون القنوات المستخدمة (36، 40، 44…) بعرض 20 MHz دون تداخل أصلاً. يحتوي على عدد كبير من القنوات، حوالي 25 قناة غير متداخلة بعرض 20 MHz في الولايات المتحدة (36–48 و52–64 و100–144 و149–165)، ويختلف العدد حسب البلد وحسب ما يسمح به التنظيم وما يدعمه الجهاز من قنوات DFS، لذلك تجد في المراجع أرقاماً مثل 23 أو 24 أو 25. بعض هذه القنوات تتطلب **اختيار التردد الديناميكي (DFS)**: يجب على الـ Access Point أن يراقب وجود رادار، وإذا اكتشفه يترك القناة فوراً.
 
 **نطاق 6 GHz** (Wi-Fi 6E وWi-Fi 7): يضيف حتى 59 قناة بعرض 20 MHz حيث يسمح التنظيم بذلك، ولا تعمل عليه إلا الأجهزة الحديثة.
 
@@ -2670,7 +2670,7 @@ default via fe80::1 dev eth0 proto ra metric 100
 
 المسافة بين كل مركزين 25 MHz، فلا تتلاقى الحواف. أما القناتان 1 و3 فبينهما 10 MHz فقط، فتتداخلان بشدة.
 
-**خطة قنوات لطابق فيه ست Access Points** مرتبة في صفين، بحيث لا تجاور نقطةٌ أخرى على القناة نفسها:
+**خطة قنوات لطابق فيه ستة Access Points** مرتبة في صفين، بحيث لا تجاور نقطةٌ أخرى على القناة نفسها:
 
 ```mermaid
 flowchart LR
@@ -2695,7 +2695,7 @@ flowchart LR
 
 1. إذا كانت السرعة ضعيفة رغم قوة الإشارة، فاشتبه في التداخل وافحص قنوات النقاط المجاورة.
 2. استخدم أداة مسح (Site survey) أو أداة على الحاسوب مثل `netsh wlan show networks mode=bssid` في Windows لرؤية القنوات المستخدمة حولك.
-3. ابحث عن Access Points على 2 أو 3 أو 4 أو 7 أو 8 أو 9 أو 10 في 2.4 GHz؛ هذه علامة تداخل جزئي.
+3. ابحث عن Access Points تعمل على القنوات 2 أو 3 أو 4 أو 7 أو 8 أو 9 أو 10 في 2.4 GHz؛ هذه علامة تداخل جزئي.
 4. على الـ Controller افحص سجلات DFS إذا كانت النقاط تغيّر قنواتها فجأة في 5 GHz.
 5. قلّل عرض القناة في 5 GHz إذا كانت النقاط كثيرة ومتقاربة.
 
@@ -2713,8 +2713,8 @@ flowchart LR
    <details><summary>الإجابة</summary>لأن بين مركزيهما 5 MHz فقط، بينما عرض كل قناة حوالي 20 إلى 22 MHz، فتتداخل تردداتهما بشدة.</details>
 2. ما مركز التردد للقناة 6؟
    <details><summary>الإجابة</summary>2407 + 5 × 6 = 2437 MHz.</details>
-3. ماذا تفعل Access Point تعمل على قناة DFS عند اكتشاف رادار؟
-   <details><summary>الإجابة</summary>تترك القناة وتنتقل إلى قناة أخرى، ولا تعود إليها إلا بعد مدة يحددها التنظيم.</details>
+3. ماذا يفعل Access Point يعمل على قناة DFS عند اكتشاف رادار؟
+   <details><summary>الإجابة</summary>يترك القناة وينتقل إلى قناة أخرى، ولا يعود إليها إلا بعد مدة يحددها التنظيم.</details>
 4. ما الفرق بين CCI وACI؟
    <details><summary>الإجابة</summary>CCI بين نقاط على القناة نفسها فتتقاسم الوقت، وACI بين نقاط على قنوات متداخلة جزئياً فتسبب ضوضاء وأخطاء.</details>
 5. لماذا لا يُنصح بعرض 40 MHz في 2.4 GHz؟
@@ -2739,15 +2739,15 @@ flowchart LR
 
 | المصطلح | المعنى |
 |---|---|
-| **BSS** (Basic Service Set) | Access Point واحدة مع الـ Clients المرتبطين بها، وتُسمى Area تغطيتها BSA |
+| **BSS** (Basic Service Set) | Access Point واحد مع الـ Clients المرتبطين به، وتُسمى منطقة تغطيته BSA |
 | **BSSID** | معرّف الـ BSS، وهو عنوان MAC لراديو الـ Access Point لكل SSID، فيختلف من نقطة لأخرى حتى لو كان الاسم واحداً |
 | **ESS** (Extended Service Set) | عدة BSS تحمل الـ SSID نفسه ومتصلة بالشبكة السلكية، فيتنقل الـ Client بينها (Roaming) دون تغيير الاسم |
 | **IBSS** (Independent BSS) | شبكة مؤقتة (Ad hoc) بين أجهزة دون Access Point |
 | **نظام التوزيع (Distribution System – DS)** | الشبكة السلكية التي تربط الـ Access Points ببعضها وببقية الشبكة |
 
-**كيف يُعلَن الـ SSID؟** ترسل الـ Access Point **Beacon frames** دورياً، عادةً كل 102.4 ملي ثانية تقريباً، تحمل الـ SSID والسرعات المدعومة ونوع الأمان. ويستطيع الـ Client أيضاً أن يرسل **طلب استكشاف (Probe request)** فتجيبه النقاط بـ **رد استكشاف (Probe response)**. بعد ذلك تمر عملية الانضمام بخطوات: المصادقة المفتوحة على مستوى 802.11، ثم **الارتباط (Association)**، ثم مرحلة الأمان (مثل الـ Handshake الرباعية في WPA2)، ثم الحصول على عنوان من DHCP.
+**كيف يُعلَن الـ SSID؟** يرسل الـ Access Point **Beacon frames** دورياً، عادةً كل 102.4 ملي ثانية تقريباً، تحمل الـ SSID والسرعات المدعومة ونوع الأمان. ويستطيع الـ Client أيضاً أن يرسل **طلب استكشاف (Probe request)** فتجيبه النقاط بـ **رد استكشاف (Probe response)**. بعد ذلك تمر عملية الانضمام بخطوات: المصادقة المفتوحة على مستوى 802.11، ثم **الارتباط (Association)**، ثم مرحلة الأمان (مثل الـ Handshake الرباعية في WPA2)، ثم الحصول على عنوان من DHCP.
 
-**الـ Access Point الواحدة يمكن أن تبث عدة SSID**، وكل SSID يرتبط عادةً بـ VLAN مختلفة وPolicy أمان مختلفة. في الـ Controller من Cisco، تُعرَّف الشبكة اللاسلكية (WLAN) باسم ملف تعريف ورقم WLAN ID والـ SSID، ثم تُربط بـ Interface أو VLAN. ولكل SSID إضافي كلفة: Frames منارة أكثر على كل قناة، فتقل السعة المتاحة للبيانات. لذلك يوصى بعدد قليل من الشبكات، أربع أو أقل لكل راديو.
+**الـ Access Point الواحد يمكن أن يبث عدة SSID**، وكل SSID يرتبط عادةً بـ VLAN مختلفة وPolicy أمان مختلفة. في الـ Controller من Cisco، تُعرَّف الشبكة اللاسلكية (WLAN) باسم ملف تعريف ورقم WLAN ID والـ SSID، ثم تُربط بـ Interface أو VLAN. ولكل SSID إضافي كلفة: Frames منارة أكثر على كل قناة، فتقل السعة المتاحة للبيانات. لذلك يوصى بعدد قليل من الشبكات، أربع أو أقل لكل راديو.
 
 **إخفاء الـ SSID** (إيقاف إعلانه في Frames المنارة) **ليس وسيلة أمان**؛ الاسم يظهر في طلبات الاستكشاف وطلبات الارتباط التي يرسلها الـ Clients، ويمكن لأي أداة التقاط أن تراه. الأمان الحقيقي يأتي من التشفير والمصادقة (القسم 1.11.d).
 
@@ -2759,7 +2759,7 @@ flowchart LR
 |---|---|---|---|
 | `CORP` | WPA2/WPA3-Enterprise (802.1X) | 10 | أجهزة الموظفين |
 | `IOT` | WPA2-PSK | 40 | الطابعات والأجهزة التي لا تدعم 802.1X |
-| `GUEST` | WPA2-PSK أو Gateway ويب | 30 | الزوار، إنترنت فقط |
+| `GUEST` | WPA2-PSK أو بوابة ويب (Web Portal) | 30 | الزوار، إنترنت فقط |
 
 **ما يراه الـ Client في Windows** (مخرجات تمثيلية ومختصرة):
 
@@ -2797,8 +2797,8 @@ C:\> netsh wlan show interfaces
 #### نقاط مهمة للامتحان
 
 - الـ SSID اسم الشبكة اللاسلكية وطوله حتى 32 بايتاً.
-- BSS = Access Point وعملاؤها، وBSSID = عنوان MAC لراديو النقطة، وESS = عدة BSS بالـ SSID نفسه تسمح بالتنقل، وIBSS = شبكة Ad hoc.
-- الـ Access Point الواحدة تدعم عدة SSID، وكل SSID يرتبط عادة بـ VLAN.
+- BSS = Access Point وعملاؤه، وBSSID = عنوان MAC لراديو النقطة، وESS = عدة BSS بالـ SSID نفسه تسمح بالتنقل، وIBSS = شبكة Ad hoc.
+- الـ Access Point الواحد يدعم عدة SSID، وكل SSID يرتبط عادة بـ VLAN.
 - إخفاء الـ SSID ليس إجراءً أمنياً.
 - Frames المنارة تعلن الـ SSID، وكثرة الشبكات تزيد الحمل على القناة.
 
@@ -2812,9 +2812,9 @@ C:\> netsh wlan show interfaces
    <details><summary>الإجابة</summary>لأن الاسم يُرسل بوضوح في طلبات الاستكشاف والارتباط من الـ Clients، فيمكن التقاطه بسهولة.</details>
 4. ما أقصى طول للـ SSID؟
    <details><summary>الإجابة</summary>32 بايتاً.</details>
-5. ما السلبية الرئيسية لإنشاء عدد كبير من الـ SSID على Access Point واحدة؟
+5. ما السلبية الرئيسية لإنشاء عدد كبير من الـ SSID على Access Point واحد؟
    <details><summary>الإجابة</summary>كل SSID يرسل Frames منارة خاصة به، فيستهلك جزءاً من وقت القناة وتقل السعة المتاحة للبيانات.</details>
-6. ما الـ Frame الذي ترسله الـ Access Point دورياً لتعلن عن الشبكة؟
+6. ما الـ Frame الذي يرسله الـ Access Point دورياً لتعلن عن الشبكة؟
    <details><summary>الإجابة</summary>Frame المنارة (Beacon).</details>
 
 #### اللابات وبنك الأسئلة
@@ -2883,7 +2883,7 @@ Wi-Fi ينقل البيانات بـ **موجات التردد الراديوي 
 
 لاحظ أن 24 dBm أعلى من 20 dBm بـ 4 dB، أي أكثر من ضعف القدرة بقليل، وهذا يتفق مع قاعدة الـ 3 dB.
 
-**مقارنة نطاقين:** Access Point تخدم القاعة نفسها على 2.4 GHz و5 GHz. سيرى الـ Client البعيد خلف جدار إشارة 5 GHz أضعف، لأن الفقد في الفضاء الحر أعلى عند التردد الأعلى، ولأن الامتصاص أشد. لكن 5 GHz يعطي قنوات أكثر وتداخلاً أقل، لذلك يُصمم عادة لتكون التغطية كافية عليه ويُترك 2.4 GHz للأجهزة القديمة.
+**مقارنة نطاقين:** Access Point يخدم القاعة نفسها على 2.4 GHz و5 GHz. سيرى الـ Client البعيد خلف جدار إشارة 5 GHz أضعف، لأن الفقد في الفضاء الحر أعلى عند التردد الأعلى، ولأن الامتصاص أشد. لكن 5 GHz يعطي قنوات أكثر وتداخلاً أقل، لذلك يُصمم عادة لتكون التغطية كافية عليه ويُترك 2.4 GHz للأجهزة القديمة.
 
 #### الأخطاء الشائعة
 
@@ -2949,10 +2949,10 @@ Wi-Fi ينقل البيانات بـ **موجات التردد الراديوي 
 
 **الوضعان: الشخصي والمؤسسي**
 
-- **الوضع الشخصي (Personal):** كل المستخدمين يعرفون **مفتاحاً مشتركاً مسبقاً (Pre-Shared Key – PSK)**. في WPA2-Personal يُشتق المفتاح الرئيسي من كلمة المرور مباشرة، فإذا التقط مهاجم الـ Handshake استطاع تجربة كلمات مرور كثيرة دون اتصال (Offline dictionary attack). أما WPA3-Personal فيستخدم **SAE** (Simultaneous Authentication of Equals) الذي يمنع هذا الهجوم ويوفر **السرية التامة للأمام (Forward secrecy)**، أي أن معرفة كلمة المرور لاحقاً لا تفك Sessions سابقة مسجلة.
-- **الوضع المؤسسي (Enterprise):** كل مستخدم يصادق بهويته عبر **802.1X** مع Server **RADIUS**، باستخدام أحد أنواع **EAP** مثل PEAP أو EAP-TLS. الأطراف الثلاثة: **المتقدم (Supplicant)** وهو جهاز الـ Client، و**المصادِق (Authenticator)** وهو الـ Access Point أو الـ Controller، و**Server المصادقة (Authentication server)** مثل Cisco ISE. ميزته أن لكل مستخدم مفتاحاً مختلفاً، وأن إلغاء حساب موظف لا يتطلب تغيير كلمة مرور الجميع.
+- **الوضع الشخصي (Personal):** كل المستخدمين يعرفون **مفتاحاً مشتركاً مسبقاً (Pre-Shared Key – PSK)**. في WPA2-Personal يُشتق المفتاح الرئيسي من كلمة المرور مباشرة، فإذا التقط مهاجم الـ Handshake استطاع تجربة كلمات مرور كثيرة دون اتصال (Offline dictionary attack). أما WPA3-Personal فيستخدم **SAE** (Simultaneous Authentication of Equals) الذي يمنع هذا الهجوم ويوفر **السرية التامة للأمام (Forward secrecy)**، أي أن معرفة كلمة المرور لاحقاً لا تفك الـ Sessions السابقة المسجلة.
+- **الوضع المؤسسي (Enterprise):** كل مستخدم يصادق بهويته عبر **802.1X** مع **RADIUS Server**، باستخدام أحد أنواع **EAP** مثل PEAP أو EAP-TLS. الأطراف الثلاثة: **المتقدم (Supplicant)** وهو جهاز الـ Client، و**المصادِق (Authenticator)** وهو الـ Access Point أو الـ Controller، و**Server المصادقة (Authentication server)** مثل Cisco ISE. ميزته أن لكل مستخدم مفتاحاً مختلفاً، وأن إلغاء حساب موظف لا يتطلب تغيير كلمة مرور الجميع.
 
-**الـ 4-way handshake:** بعد المصادقة، سواء بالمفتاح المشترك أو بـ 802.1X، يملك الـ Client والـ Access Point المفتاح الرئيسي نفسه (PMK) دون أن يُرسل عبر الهواء. تتبادل الأجهزة أربع رسائل EAPoL فيها أرقام عشوائية (Nonces)، ويشتق كل طرف منها **مفتاح الـ Session (PTK)** الذي يُشفَّر به Broadcast الأحادي، وتسلّم الـ Access Point **مفتاح المجموعة (GTK)** للـ Multicast والعام.
+**الـ 4-way handshake:** بعد المصادقة، سواء بالمفتاح المشترك أو بـ 802.1X، يملك الـ Client والـ Access Point المفتاح الرئيسي نفسه (PMK) دون أن يُرسل عبر الهواء. تتبادل الأجهزة أربع رسائل EAPoL فيها أرقام عشوائية (Nonces)، ويشتق كل طرف منها **مفتاح الـ Session (PTK)** الذي تُشفَّر به حركة الـ Unicast، ويسلّم الـ Access Point **مفتاح المجموعة (GTK)** للـ Multicast والـ Broadcast.
 
 **حماية Frames الإدارة (PMF – 802.11w):** إلزامية في WPA3، وتمنع هجمات إرسال Frames فك الارتباط (Deauthentication) المزورة.
 
@@ -2977,7 +2977,7 @@ sequenceDiagram
     Note over C,AP: تبدأ البيانات المشفرة بـ AES-CCMP ثم DHCP
 ```
 
-**إعداد شبكة WPA2-PSK على Controller Catalyst 9800** (صيغة IOS XE، تمثيلية):
+**إعداد شبكة WPA2-PSK على Controller من طراز Catalyst 9800** (صيغة IOS XE، تمثيلية):
 
 ```text
 WLC(config)# wlan IOT 2 IOT
@@ -3002,7 +3002,7 @@ WLC(config-wlan)# no shutdown
 1. إذا ظهر الـ SSID وفشل الاتصال فوراً، فتأكد من تطابق نوع الأمان مع قدرات الـ Client.
 2. فشل الـ Handshake الرباعية عند الرسالة الثانية غالباً يعني كلمة مرور خاطئة.
 3. في الوضع المؤسسي، راجع سجلات RADIUS: هل وصل الطلب؟ هل رُفض بسبب الشهادة أو الحساب؟
-4. تحقق أن الـ Controller تستطيع الوصول إلى RADIUS Server وأن السر المشترك متطابق.
+4. تحقق أن الـ Controller يستطيع الوصول إلى RADIUS Server وأن السر المشترك متطابق.
 5. إذا انقطع عملاء قدامى بعد تفعيل PMF الإلزامي، فاستخدم وضع الانتقال أو PMF الاختياري مؤقتاً.
 
 #### نقاط مهمة للامتحان
@@ -3020,12 +3020,12 @@ WLC(config-wlan)# no shutdown
 2. ما الذي يميز SAE في WPA3-Personal عن PSK في WPA2؟
    <details><summary>الإجابة</summary>يقاوم تجربة كلمات المرور دون اتصال بعد التقاط الـ Handshake، ويوفر السرية للأمام.</details>
 3. من هو الـ Authenticator في شبكة لاسلكية بـ Controller؟
-   <details><summary>الإجابة</summary>الـ Access Point أو الـ Controller، التي تمرر رسائل EAP بين الـ Client وRADIUS Server.</details>
+   <details><summary>الإجابة</summary>الـ Access Point أو الـ Controller، الذي يمرر رسائل EAP بين الـ Client وRADIUS Server.</details>
 4. لماذا يُفضّل الوضع المؤسسي في الشركات؟
    <details><summary>الإجابة</summary>لأن لكل مستخدم هوية ومفاتيح مستقلة، ويمكن إلغاء مستخدم دون تغيير مفتاح مشترك للجميع، مع سجلات تبيّن من اتصل.</details>
 5. ما وظيفة PMF؟
    <details><summary>الإجابة</summary>حماية Frames الإدارة مثل فك الارتباط من التزوير، وهي إلزامية في WPA3.</details>
-6. ما عدد رسائل EAPoL في WPA2 Handshake، وما المفتاح الذي يُستخدم للـ Multicast؟
+6. ما عدد رسائل EAPoL في الـ WPA2 Handshake، وما المفتاح الذي يُستخدم للـ Multicast؟
    <details><summary>الإجابة</summary>أربع رسائل، ومفتاح المجموعة GTK.</details>
 
 #### اللابات وبنك الأسئلة
@@ -3043,28 +3043,28 @@ WLC(config-wlan)# no shutdown
 
 **الافتراضية (Virtualization)** هي فصل الخدمة عن الـ Hardware الذي يحملها، بحيث يشترك عدة «أجهزة منطقية» في جهاز مادي واحد وكل منها يظن أنه مستقل. يطلب الامتحان ثلاثة أشكال منها:
 
-**1. افتراضية الـ Servers (Server virtualization):** برنامج اسمه **الـ Hypervisor** يقسم موارد الـ Server المادي (المعالج والذاكرة والتخزين والشبكة) بين عدة **VMs (Virtual Machines – VMs)**. كل VM فيها نظام تشغيل كامل خاص بها (Guest OS)، فيمكن أن تعمل آلة Windows بجانب آلة Linux على الـ Server نفسه. للمشرف نوعان:
+**1. افتراضية الـ Servers (Server virtualization):** برنامج اسمه **الـ Hypervisor** يقسم موارد الـ Server المادي (المعالج والذاكرة والتخزين والشبكة) بين عدة **VMs (Virtual Machines)**. كل VM فيها نظام تشغيل كامل خاص بها (Guest OS)، فيمكن أن تعمل آلة Windows بجانب آلة Linux على الـ Server نفسه. للمشرف نوعان:
 
 - **النوع الأول (Type 1 / Bare-metal):** يعمل مباشرة على الـ Hardware، وهو المستخدم في مراكز البيانات، مثل VMware ESXi وMicrosoft Hyper-V وKVM.
 - **النوع الثاني (Type 2 / Hosted):** يعمل كبرنامج فوق نظام تشغيل عادي، مثل VirtualBox وVMware Workstation، ويناسب الحواسيب الشخصية والتجارب.
 
-وكيف تتصل الـ VMs بالشبكة؟ داخل المشرف يوجد **Virtual Switch (Virtual switch – vSwitch)**. لكل آلة **بطاقة VLAN (vNIC)** بعنوان MAC خاص بها، متصلة بـ Port في الـ Virtual Switch، والـ Virtual Switch يتصل بالشبكة المادية عبر بطاقات الـ Server الحقيقية. وبما أن الآلات قد تنتمي إلى VLANs مختلفة، فإن Port الـ Switch المادي المتصل بالـ Server يُعدّ عادةً **Trunk Port**. ومن مزايا هذا النموذج: استغلال أفضل للـ Hardware، ونقل آلة تعمل من Server إلى آخر، وSnapshots للاسترجاع، وتشغيل آلة جديدة خلال دقائق.
+وكيف تتصل الـ VMs بالشبكة؟ داخل المشرف يوجد **Virtual Switch (vSwitch)**. لكل آلة **بطاقة شبكة افتراضية (vNIC)** بعنوان MAC خاص بها، متصلة بـ Port في الـ Virtual Switch، والـ Virtual Switch يتصل بالشبكة المادية عبر بطاقات الـ Server الحقيقية. وبما أن الآلات قد تنتمي إلى VLANs مختلفة، فإن الـ Port في الـ Switch المادي المتصل بالـ Server يُعدّ عادةً **Trunk Port**. ومن مزايا هذا النموذج: استغلال أفضل للـ Hardware، ونقل آلة تعمل من Server إلى آخر، وSnapshots للاسترجاع، وتشغيل آلة جديدة خلال دقائق.
 
-**2. الـ Containers:** الـ Container تحزم التطبيق مع مكتباته وإعداداته فقط، **وتشترك مع غيرها في نواة (Kernel) نظام التشغيل الـ Host**. لا يوجد نظام تشغيل كامل داخل كل Container، لذلك هي أخف بكثير من الـ VM، تبدأ في ثوانٍ أو أقل، ويمكن تشغيل عدد كبير منها على Host واحد. يُشغلها **محرك Containers (Container engine)** مثل Docker أو containerd، وتُدار على نطاق واسع بمنصات **تنسيق (Orchestration)** مثل Kubernetes. وفي الشبكة، تحصل الـ Container عادة على Interface افتراضية متصلة بـ Bridge داخل الـ Host، ويُترجم عنوانها أو تُنشر منافذها للخارج، وتوجد أوضاع أخرى تضعها مباشرة على VLAN. القيد الأساسي: كل الـ Containers على الـ Host يجب أن تتوافق مع نواته، فلا تعمل Container مبنية لـ Windows على Linux Host.
+**2. الـ Containers:** الـ Container يحزم التطبيق مع مكتباته وإعداداته فقط، **ويشترك مع غيره في نواة (Kernel) نظام التشغيل على الـ Host**. لا يوجد نظام تشغيل كامل داخل كل Container، لذلك هو أخف بكثير من الـ VM، ويبدأ في ثوانٍ أو أقل، ويمكن تشغيل عدد كبير من الـ Containers على Host واحد. تُشغَّل الـ Containers بـ **محرك Containers (Container engine)** مثل Docker أو containerd، وتُدار على نطاق واسع بمنصات **تنسيق (Orchestration)** مثل Kubernetes. وفي الشبكة، يحصل الـ Container عادة على Interface افتراضية متصلة بـ Bridge داخل الـ Host، ويُترجم عنوانه أو تُنشر الـ Ports الخاصة به للخارج، وتوجد أوضاع أخرى تضعه مباشرة على VLAN. القيد الأساسي: كل الـ Containers على الـ Host يجب أن تتوافق مع نواته، فلا يعمل Container مبني لـ Windows على Linux Host.
 
 **3. التوجيه والـ Forwarding الافتراضي (Virtual Routing and Forwarding – VRF):** هنا الافتراضية داخل الـ Router نفسه. VRF ينشئ **Routing Tables مستقلة تماماً** على جهاز واحد، وكل Interface تُوضع في VRF واحد. الـ Interfaces الموجودة في جداول VRF مختلفة لا ترى بعضها افتراضياً، ويمكن أن **تتكرر العناوين نفسها** في جداول VRF مختلفة دون تعارض. استخدامه دون MPLS يسمى **VRF-Lite**، ويُستخدم لفصل الزبائن عند مزود الخدمة، أو فصل شبكة الإدارة أو الضيوف عن شبكة الإنتاج على الـ Router نفسه.
 
 | المعيار | VM | Container | VRF |
 |---|---|---|---|
-| ما الذي يُقسَّم | Server كامل | نظام تشغيل واحد | Routing Table Router |
+| ما الذي يُقسَّم | Server كامل | نظام تشغيل واحد | الـ Routing Table في الـ Router |
 | نظام تشغيل مستقل | نعم | لا، نواة مشتركة | لا ينطبق |
 | الحجم والإقلاع | جيجابايتات، دقائق | ميغابايتات، ثوانٍ | لحظي |
 | العزل | قوي، على مستوى الـ Hardware الافتراضي | على مستوى العمليات في النواة | على مستوى التوجيه |
-| مثال | ESXi وعليه DNS Servers وويب | Docker وعليه خدمات ويب صغيرة | زبونان بالعناوين نفسها على Router واحد |
+| مثال | ESXi وعليه DNS Servers وWeb Servers | Docker وعليه خدمات ويب صغيرة | زبونان بالعناوين نفسها على Router واحد |
 
 #### مثال عملي
 
-**VRF-Lite لزبونين يستخدمان الشبكة نفسها `10.1.1.0/24`** على Router IOS XE:
+**VRF-Lite لزبونين يستخدمان الشبكة نفسها `10.1.1.0/24`** على Router يعمل بنظام IOS XE:
 
 ```text
 R1(config)# vrf definition CUST-A
@@ -3091,7 +3091,7 @@ L        10.1.1.1/32 is directly connected, GigabitEthernet0/0/1
 R1# ping vrf CUST-A 10.1.1.10
 ```
 
-المخرجات تمثيلية. العنوان نفسه `10.1.1.1` موجود على اثنين من الـ Interfaces دون رسالة تداخل، لأن كل Interface في Routing Table مختلف. والجدول العام `show ip route` لا يعرض أياً من الشبكتين. تنبيه مهم: الأمر `vrf forwarding` **يحذف عنوان IP الموجود على الـ Interface**، فيظهر تنبيه بذلك ويجب إعادة كتابة العنوان بعده.
+المخرجات تمثيلية. العنوان نفسه `10.1.1.1` موجود على اثنتين من الـ Interfaces دون رسالة تداخل، لأن كل Interface في Routing Table مختلف. والجدول العام `show ip route` لا يعرض أياً من الشبكتين. تنبيه مهم: الأمر `vrf forwarding` **يحذف عنوان IP الموجود على الـ Interface**، فيظهر تنبيه بذلك ويجب إعادة كتابة العنوان بعده.
 
 **مسار Packet داخل Server افتراضي:**
 
@@ -3107,17 +3107,17 @@ flowchart LR
 
 #### الأخطاء الشائعة
 
-- **الخلط بين الـ VM والـ Container**: الـ Container لا تحتوي نظام تشغيل كاملاً.
+- **الخلط بين الـ VM والـ Container**: الـ Container لا يحتوي نظام تشغيل كاملاً.
 - **عكس نوعي المشرف**: Type 1 يعمل على الـ Hardware مباشرة، وType 2 فوق نظام تشغيل.
-- **جعل Port الـ Server المادي Access** بينما الآلات في VLANs متعددة، فتنعزل كل الآلات عدا شبكة واحدة.
+- **جعل الـ Port المتصل بالـ Server المادي Access Port** بينما الآلات في VLANs متعددة، فتنعزل كل الآلات عدا شبكة واحدة.
 - **نسيان إعادة إدخال العنوان** بعد `vrf forwarding`.
 - **اختبار `ping` من الجدول العام** نحو عنوان داخل VRF؛ يجب استخدام `ping vrf <اسم>`.
 - **الظن أن VRF يفصل حركة الطبقة الثانية**؛ هو يفصل الـ Routing Tables، أما فصل الطبقة الثانية فهو عمل الـ VLAN.
 
 #### استكشاف الأعطال
 
-1. إذا لم تصل VM إلى الشبكة، فتحقق من مجموعة الـ Ports (Port group) والـ VLAN في الـ Virtual Switch، ثم من أن الـ Port المادي Trunk يسمح بتلك الـ VLAN.
-2. إذا ظهر عنوان MAC لآلة على اثنين من الـ Ports ماديين، فقد تكون نُقلت للتو بين اثنين من الـ Servers؛ هذا طبيعي مرة واحدة، ومتكرراً يدل على مشكلة.
+1. إذا لم تصل VM إلى الشبكة، فتحقق من مجموعة الـ Ports (Port group) والـ VLAN في الـ Virtual Switch، ثم من أن الـ Port المادي يعمل Trunk ويسمح بتلك الـ VLAN.
+2. إذا ظهر عنوان MAC لآلة على اثنين من الـ Ports المادية، فقد تكون الآلة نُقلت للتو بين جهازي Server؛ هذا طبيعي مرة واحدة، ومتكرراً يدل على مشكلة.
 3. في الـ Containers، تحقق من وضع الشبكة ومن نشر الـ Port (Port publishing) إذا تعذّر الوصول إلى الخدمة من الخارج.
 4. على الـ Router: `show vrf` يبيّن أسماء VRF والـ Interfaces المنتمية لكل منها.
 5. استخدم `show ip route vrf <اسم>` و`ping vrf <اسم>` و`traceroute vrf <اسم>` للتشخيص داخل كل VRF.
@@ -3125,7 +3125,7 @@ flowchart LR
 #### نقاط مهمة للامتحان
 
 - الـ Hypervisor Type 1 (ESXi وHyper-V وKVM) على الـ Hardware، وType 2 (VirtualBox وWorkstation) فوق نظام تشغيل.
-- الـ VM فيها نظام تشغيل كامل، والـ Container تشترك في نواة الـ Host فهي أخف وأسرع.
+- الـ VM فيها نظام تشغيل كامل، والـ Container يشترك في نواة الـ Host فهو أخف وأسرع.
 - الآلات تتصل عبر vNIC بـ Virtual Switch، والـ Port المادي نحو الـ Server عادة Trunk.
 - VRF = Routing Tables مستقلة على جهاز واحد، ويسمح بتكرار العناوين، وVRF-Lite يعني دون MPLS.
 - أوامر VRF الأساسية: `vrf definition` و`vrf forwarding` و`show ip route vrf` و`ping vrf`.
@@ -3133,14 +3133,14 @@ flowchart LR
 #### أسئلة مراجعة
 
 1. ما الفرق الأساسي بين الـ VM والـ Container؟
-   <details><summary>الإجابة</summary>الـ VM تحمل نظام تشغيل كاملاً فوق الـ Hypervisor، بينما الـ Container تحمل التطبيق ومكتباته فقط وتشترك في نواة الـ Host.</details>
+   <details><summary>الإجابة</summary>الـ VM تحمل نظام تشغيل كاملاً فوق الـ Hypervisor، بينما الـ Container يحمل التطبيق ومكتباته فقط ويشترك في نواة الـ Host.</details>
 2. أي نوع من المشرفات يُستخدم عادة في مراكز البيانات، ولماذا؟
    <details><summary>الإجابة</summary>النوع الأول (Bare-metal)، لأنه يعمل مباشرة على الـ Hardware بأداء أعلى وطبقات أقل.</details>
-3. لماذا يمكن أن يحمل Router العنوان `10.1.1.1/24` على اثنين من الـ Interfaces في الوقت نفسه؟
+3. لماذا يمكن أن يحمل Router العنوان `10.1.1.1/24` على اثنتين من الـ Interfaces في الوقت نفسه؟
    <details><summary>الإجابة</summary>إذا كانت كل Interface في VRF مختلف، فلكل منهما Routing Table مستقل ولا يحدث تعارض.</details>
 4. ما الذي يحدث لعنوان IP الموجود على Interface عند تنفيذ `vrf forwarding` عليها؟
    <details><summary>الإجابة</summary>يُحذف العنوان، ويجب إعادة إعداده بعد وضع الـ Interface في الـ VRF.</details>
-5. Server ESXi عليه آلات في VLAN 10 وVLAN 20. كيف يجب إعداد Port الـ Switch المادي المتصل به؟
+5. ESXi Server عليه آلات في VLAN 10 وVLAN 20. كيف يجب إعداد الـ Port في الـ Switch المادي المتصل به؟
    <details><summary>الإجابة</summary>Trunk Port بـ 802.1Q يسمح بالشبكتين 10 و20.</details>
 6. ما الأداة التي تدير آلاف الـ Containers على عدة Hosts؟
    <details><summary>الإجابة</summary>منصة تنسيق (Orchestration) مثل Kubernetes.</details>
@@ -3164,7 +3164,7 @@ flowchart LR
 
 **التحديث والانتقال:** كل Frame جديد من الجهاز نفسه **يعيد ضبط مؤقت التقادم** للسطر. وإذا ظهر العنوان نفسه فجأة على Port آخر في الـ VLAN نفسها، كأن نقل المستخدم حاسوبه إلى مكتب آخر، يحدّث الـ Switch السطر إلى الـ Port الجديد. أما إذا تكرر التنقل بين اثنين من الـ Ports بسرعة، فهذا يسمى **تذبذب عنوان MAC (MAC flapping)**، ويدل غالباً على Loop في الطبقة الثانية أو جهاز متصل باثنين من الـ Ports بطريقة خاطئة، ويسجل IOS رسالة تنبيه.
 
-**التقادم:** لو بقيت كل العناوين في الجدول إلى الأبد لامتلأ الجدول بأجهزة غادرت الشبكة، ولبقيت معلومات قديمة غير صحيحة. لذلك لكل سطر ديناميكي مؤقت، وإذا لم يصل من ذلك العنوان أي Frame خلال **مدة التقادم (Aging time)**، يُحذف السطر. **القيمة الافتراضية في Switches Cisco Catalyst هي 300 ثانية (5 دقائق)**. ويمكن تغييرها عاماً أو لكل VLAN:
+**التقادم:** لو بقيت كل العناوين في الجدول إلى الأبد لامتلأ الجدول بأجهزة غادرت الشبكة، ولبقيت معلومات قديمة غير صحيحة. لذلك لكل سطر ديناميكي مؤقت، وإذا لم يصل من ذلك العنوان أي Frame خلال **مدة التقادم (Aging time)**، يُحذف السطر. **القيمة الافتراضية في Cisco Catalyst Switches هي 300 ثانية (5 دقائق)**. ويمكن تغييرها عاماً أو لكل VLAN:
 
 | البند | القيمة أو الأمر |
 |---|---|
@@ -3182,7 +3182,7 @@ flowchart LR
 
 | الحدث | ما يتعلمه الـ Switch | محتوى الجدول بعده |
 |---|---|---|
-| PC1 يرسل طلب ARP (Broadcast عام) | PC1 على Gi1/0/1 | PC1 |
+| PC1 يرسل طلب ARP (Broadcast) | PC1 على Gi1/0/1 | PC1 |
 | PC2 يرد على PC1 (أحادي) | PC2 على Gi1/0/2 | PC1، PC2 |
 | PC1 يرسل إلى PC2 | تحديث مؤقت PC1 فقط | PC1، PC2 |
 | PC3 صامت 10 دقائق | لا شيء | PC3 غير موجود |
@@ -3220,8 +3220,8 @@ SW1(config)# mac address-table aging-time 600
 
 1. `show mac address-table address <MAC>` لمعرفة الـ Port الذي تعلّم الـ Switch العنوان منه.
 2. إذا لم يظهر عنوان جهاز، فاجعله يرسل شيئاً (مثل `ping`) ثم أعد الفحص؛ ربما انتهت مدته فحسب.
-3. إذا ظهر عنوان على Trunk Port بدلاً من منفذه المتوقع، فالجهاز متصل بـ Switch آخر؛ تابع الأثر بـ CDP أو LLDP.
-4. راقب رسائل `MACFLAP_NOTIF` وحدد الـ Ports الاثنين، ثم ابحث عن Loop أو عن STP معطّل.
+3. إذا ظهر عنوان على Trunk Port بدلاً من الـ Port المتوقع، فالجهاز متصل بـ Switch آخر؛ تابع الأثر بـ CDP أو LLDP.
+4. راقب رسائل `MACFLAP_NOTIF` وحدد الـ Ports التي يتنقل العنوان بينها، ثم ابحث عن Loop أو عن STP معطّل.
 5. استخدم `clear mac address-table dynamic interface <if>` لتنظيف Port بعد نقل الأجهزة، ولاحظ إعادة التعلم.
 
 #### نقاط مهمة للامتحان
@@ -3236,12 +3236,12 @@ SW1(config)# mac address-table aging-time 600
 
 1. من أي حقل في الـ Frame يتعلم الـ Switch؟
    <details><summary>الإجابة</summary>من حقل عنوان MAC المصدر.</details>
-2. ما مدة التقادم الافتراضية في Switches Cisco Catalyst؟
+2. ما مدة التقادم الافتراضية في Cisco Catalyst Switches؟
    <details><summary>الإجابة</summary>300 ثانية.</details>
 3. طابعة لم ترسل شيئاً منذ 20 دقيقة، وأرسل حاسوب Frame إليها. ماذا يفعل الـ Switch؟
    <details><summary>الإجابة</summary>عنوانها حُذف بالتقادم، فالوجهة مجهولة ويغمر الـ Switch الـ Frame في الـ VLAN، ثم يتعلم عنوانها عندما ترد.</details>
 4. ماذا تعني رسالة `MACFLAP_NOTIF`؟
-   <details><summary>الإجابة</summary>أن عنوان MAC يظهر بالتناوب على اثنين من الـ Ports مختلفين، وهو مؤشر شائع على Loop في الطبقة الثانية.</details>
+   <details><summary>الإجابة</summary>أن عنوان MAC يظهر بالتناوب على اثنين مختلفين من الـ Ports، وهو مؤشر شائع على Loop في الطبقة الثانية.</details>
 5. كيف تغيّر مدة التقادم إلى 10 دقائق؟
    <details><summary>الإجابة</summary>`mac address-table aging-time 600` في وضع الإعداد العام.</details>
 6. نُقل حاسوب من Gi1/0/5 إلى Gi1/0/9 في الـ VLAN نفسها. كيف يتحدث الجدول؟
@@ -3267,9 +3267,9 @@ SW1(config)# mac address-table aging-time 600
 |---|---|
 | الوجهة عنوان أحادي **معروف** على Port آخر في الـ VLAN نفسها | **تمرير (Forward)** من ذلك الـ Port وحده |
 | الوجهة معروفة على **الـ Port نفسه** الذي دخل منه الـ Frame | **ترشيح (Filter)**: يُسقط الـ Frame لأن الوجهة وصلها الـ Frame بالفعل |
-| الوجهة Broadcast عام، أو أحادي **مجهول**، أو Multicast دون معلومات عنه | **غمر (Flood)** من كل Ports الـ VLAN عدا Port الدخول (القسم 1.13.c) |
+| الوجهة Broadcast عام، أو أحادي **مجهول**، أو Multicast دون معلومات عنه | **غمر (Flood)** من كل الـ Ports في الـ VLAN عدا الـ Port الذي دخل منه (القسم 1.13.c) |
 
-وقبل اتخاذ القرار يكون الـ Switch قد **تعلّم** عنوان المصدر (القسم 1.13.a). وهذا هو جوهر عمل الـ Switch مقارنة بالموزع القديم (Hub): الموزع يكرر كل إشارة على كل الـ Ports، فكل الأجهزة في **Collision domain** واحد، أما الـ Switch فيرسل الـ Frame إلى حيث يجب فقط، و**كل Port Collision Domain مستقل**، ويعمل بالاتجاهين معاً (Full duplex). لكن كل Ports الـ VLAN تبقى في **مجال Broadcast (Broadcast domain)** واحد.
+وقبل اتخاذ القرار يكون الـ Switch قد **تعلّم** عنوان المصدر (القسم 1.13.a). وهذا هو جوهر عمل الـ Switch مقارنة بالموزع القديم (Hub): الموزع يكرر كل إشارة على كل الـ Ports، فكل الأجهزة في **Collision domain** واحد، أما الـ Switch فيرسل الـ Frame إلى حيث يجب فقط، و**كل Port يمثل Collision Domain مستقلاً**، ويعمل بالاتجاهين معاً (Full duplex). لكن كل الـ Ports في الـ VLAN تبقى في **مجال Broadcast (Broadcast domain)** واحد.
 
 **طرق التبديل الداخلية (Switching methods):**
 
@@ -3279,15 +3279,15 @@ SW1(config)# mac address-table aging-time 600
 | **العبور المباشر (Cut-through)** | بعد قراءة عنوان الوجهة، أول 6 بايتات بعد بداية الـ Frame | أقل تأخير ثابت | يمرر الـ Frames التالفة |
 | **الخالي من الشظايا (Fragment-free)** | بعد أول 64 بايتاً | يتجنب شظايا التصادمات | طريقة قديمة متوسطة |
 
-Switches Catalyst للمكاتب تعمل افتراضياً بطريقة Store-and-forward، أما بعض Switches مراكز البيانات فتستخدم Cut-through لتقليل التأخير.
+الـ Catalyst Switches المخصصة للمكاتب تعمل افتراضياً بطريقة Store-and-forward، أما بعض الـ Switches في مراكز البيانات فتستخدم Cut-through لتقليل التأخير.
 
-**حقول Ethernet Frame** التي يحتاجها القرار: المقدمة (Preamble) وبداية الـ Frame (SFD)، ثم **عنوان الوجهة** (6 بايتات)، ثم **عنوان المصدر** (6 بايتات)، ثم Tag 802.1Q اختيارياً، ثم **النوع (EtherType)** مثل `0x0800` لـ IPv4 و`0x86DD` لـ IPv6، ثم البيانات، ثم **FCS** (4 بايتات). لاحظ أن عنوان الوجهة يأتي أولاً، ولهذا يستطيع Cut-through أن يبدأ مبكراً جداً.
+**حقول الـ Ethernet Frame** التي يحتاجها القرار: المقدمة (Preamble) وبداية الـ Frame (SFD)، ثم **عنوان الوجهة** (6 بايتات)، ثم **عنوان المصدر** (6 بايتات)، ثم Tag 802.1Q اختيارياً، ثم **النوع (EtherType)** مثل `0x0800` لـ IPv4 و`0x86DD` لـ IPv6، ثم البيانات، ثم **FCS** (4 بايتات). لاحظ أن عنوان الوجهة يأتي أولاً، ولهذا يستطيع Cut-through أن يبدأ مبكراً جداً.
 
 والـ Switch **لا يغيّر** عناوين MAC في الـ Frame عند تمريره؛ هذا يختلف عن الـ Router الذي يبني Frame جديداً بعناوين جديدة في كل Hop.
 
 #### مثال عملي
 
-**مسار Frame بين جهازين على اثنين من الـ Switches:** PC1 (`0050.7966.6801`) على SW1 Gi1/0/1، وPC4 (`0050.7966.6804`) على SW2 Gi1/0/4، والـ Switches الاثنان متصلان بـ Trunk عبر Gi1/0/24 في كل منهما. الجداول ممتلئة مسبقاً.
+**مسار Frame بين جهازين على جهازي Switch:** PC1 (`0050.7966.6801`) على SW1 Gi1/0/1، وPC4 (`0050.7966.6804`) على SW2 Gi1/0/4، وجهازا الـ Switch متصلان بـ Trunk عبر Gi1/0/24 في كل منهما. الجداول ممتلئة مسبقاً.
 
 ```mermaid
 flowchart LR
@@ -3297,8 +3297,8 @@ flowchart LR
 ```
 
 1. يصل الـ Frame إلى SW1 على Gi1/0/1 في VLAN 10. يحدّث SW1 سطر PC1.
-2. يبحث SW1 عن `0050.7966.6804` في VLAN 10 فيجده على Gi1/0/24، فيمرره من هذا الـ Port وحده مع Tag VLAN 10.
-3. يصل إلى SW2 على Gi1/0/24؛ يتعلم أو يحدّث أن PC1 خلف Gi1/0/24، ويجد PC4 على Gi1/0/4 فيمرره إليه بـ Untagged.
+2. يبحث SW1 عن `0050.7966.6804` في VLAN 10 فيجده على Gi1/0/24، فيمرره من هذا الـ Port وحده مع Tag للـ VLAN 10.
+3. يصل إلى SW2 على Gi1/0/24؛ يتعلم أو يحدّث أن PC1 خلف Gi1/0/24، ويجد PC4 على Gi1/0/4 فيمرره إليه دون Tag (Untagged).
 4. عناوين MAC المصدر والوجهة لم تتغير في أي مرحلة.
 
 ```text
@@ -3317,14 +3317,14 @@ Total Mac Addresses for this criterion: 1
 #### الأخطاء الشائعة
 
 - **القول إن الـ Switch يمرر حسب عنوان IP**؛ Switch الطبقة الثانية يعمل بعناوين MAC فقط.
-- **الظن أن الـ Switch يقسم الـ Broadcast Domain**؛ يقسم الـ Collision Domains فقط، والـ VLAN أو الـ Router يقسم الـ Broadcast.
+- **الظن أن الـ Switch يقسم الـ Broadcast Domain**؛ يقسم الـ Collision Domains فقط، والـ VLAN أو الـ Router يقسم الـ Broadcast Domains.
 - **الخلط بين Cut-through وStore-and-forward**: الثاني وحده يفحص FCS قبل الإرسال.
 - **توقع تغير عناوين MAC عبر الـ Switches.**
 - **نسيان أن القرار داخل الـ VLAN فقط**؛ عنوان معروف في VLAN 20 لا يفيد Frame في VLAN 10.
 
 #### استكشاف الأعطال
 
-1. حدّد VLAN Port الدخول (`show interfaces status` أو `show vlan brief`).
+1. حدّد الـ VLAN الخاصة بالـ Port الذي دخل منه الـ Frame (`show interfaces status` أو `show vlan brief`).
 2. ابحث عن الوجهة بـ `show mac address-table address <MAC>`: هل هي معروفة؟ وعلى أي Port؟
 3. إذا كانت على Trunk، فانتقل إلى الـ Switch التالي وكرر.
 4. إذا لم تكن معروفة، فالـ Frame يُغمر؛ تحقق أن الـ VLAN مسموحة على الـ Trunks في المسار.
@@ -3333,7 +3333,7 @@ Total Mac Addresses for this criterion: 1
 #### نقاط مهمة للامتحان
 
 - القرارات الثلاثة: تمرير (Forward) أو ترشيح (Filter) أو غمر (Flood)، وكلها حسب عنوان الوجهة داخل الـ VLAN.
-- كل Port Switch Collision Domain مستقل، والـ VLAN كلها مجال Broadcast واحد.
+- كل Port في الـ Switch يمثل Collision Domain مستقلاً، والـ VLAN كلها مجال Broadcast واحد.
 - Store-and-forward يفحص FCS ويسقط التالف، وCut-through يبدأ بعد عنوان الوجهة، وFragment-free بعد 64 بايتاً.
 - الـ Switch لا يغيّر عناوين MAC في الـ Frame.
 - EtherType: `0x0800` لـ IPv4، `0x86DD` لـ IPv6، `0x0806` لـ ARP.
@@ -3355,7 +3355,7 @@ Total Mac Addresses for this criterion: 1
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Package](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
+- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Packet](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
 - [Lab 03-01: تعلم عناوين MAC وعدادات الـ Interfaces وأمن الـ Ports](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md) — المستوى الأساسي.
 - [Lab 03-02: معايير الـ Access Ports والتحكم في العواصف وإدارة جدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 03-04: توقع تمرير الـ Frames وتحليل غمر الوجهات المجهولة](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-04-unknown-unicast-flooding-analysis/README.md) — المستوى المتقدم.
@@ -3367,24 +3367,24 @@ Total Mac Addresses for this criterion: 1
 
 #### الشرح
 
-**الغمر (Flooding)** يعني أن يرسل الـ Switch نسخة من الـ Frame من **كل Ports الـ VLAN التي دخل منها الـ Frame، ما عدا Port الدخول نفسه**. هذا ليس خللاً، بل سلوك مقصود يضمن وصول الـ Frame إلى وجهته حين لا يعرف الـ Switch مكانها، أو حين تكون الوجهة كل الأجهزة. تُغمر ثلاثة أنواع من الـ Frames:
+**الغمر (Flooding)** يعني أن يرسل الـ Switch نسخة من الـ Frame من **كل الـ Ports في الـ VLAN التي دخل منها الـ Frame، ما عدا الـ Port الذي دخل منه**. هذا ليس خللاً، بل سلوك مقصود يضمن وصول الـ Frame إلى وجهته حين لا يعرف الـ Switch مكانها، أو حين تكون الوجهة كل الأجهزة. تُغمر ثلاثة أنواع من الـ Frames:
 
 | نوع الـ Frame | عنوان الوجهة | لماذا يُغمر | مثال |
 |---|---|---|---|
-| **الـ Broadcast العام (Broadcast)** | `FFFF.FFFF.FFFF` | مقصود لكل الأجهزة | طلب ARP، رسالة DHCP Discover |
+| **الـ Broadcast** | `FFFF.FFFF.FFFF` | مقصود لكل الأجهزة | طلب ARP، رسالة DHCP Discover |
 | **الأحادي المجهول (Unknown unicast)** | عنوان أحادي غير موجود في الجدول | الـ Switch لا يعرف الـ Port | أول Frame إلى جهاز انتهت مدة عنوانه |
 | **الـ Multicast** | يبدأ مثلاً بـ `0100.5E` لـ IPv4 أو `3333` لـ IPv6 | دون IGMP Snooping لا يعرف الـ Switch المشتركين | بث فيديو داخلي |
 
 قواعد الغمر الأساسية:
 
-- **يبقى داخل الـ VLAN.** Frame Broadcast في VLAN 10 لا يصل أبداً إلى VLAN 20؛ لهذا تقسم الـ VLANs الـ Broadcast Domains.
+- **يبقى داخل الـ VLAN.** الـ Broadcast Frame في VLAN 10 لا يصل أبداً إلى VLAN 20؛ لهذا تقسم الـ VLANs الـ Broadcast Domains.
 - **يعبر الـ Trunks** التي تسمح بتلك الـ VLAN، فيصل الغمر إلى كل الـ Switches التي فيها الـ VLAN.
-- **لا يعود من Port الدخول.**
+- **لا يعود من الـ Port الذي دخل منه.**
 - **الـ Router يوقف الـ Broadcast العام**؛ لا يمرره إلى شبكات أخرى.
 
-**الغمر الـ Timer مقابل الغمر المستمر:** الغمر الأحادي يتوقف عادةً بسرعة، لأن الوجهة ترد فيتعلم الـ Switch مكانها. لكن هناك حالات يصبح فيها الغمر مستمراً ومؤذياً:
+**الغمر المؤقت مقابل الغمر المستمر:** الغمر الأحادي يتوقف عادةً بسرعة، لأن الوجهة ترد فيتعلم الـ Switch مكانها. لكن هناك حالات يصبح فيها الغمر مستمراً ومؤذياً:
 
-- **Loop في الطبقة الثانية** دون STP: Frame الـ Broadcast يدور إلى ما لا نهاية ويتضاعف، فتحدث **عاصفة Broadcast (Broadcast storm)** تستهلك الـ Bandwidth ومعالج الـ Switches. Ethernet Frame ليس فيه حقل TTL يوقفه.
+- **Loop في الطبقة الثانية** دون STP: الـ Broadcast Frame يدور إلى ما لا نهاية ويتضاعف، فتحدث **عاصفة Broadcast (Broadcast storm)** تستهلك الـ Bandwidth ومعالج الـ Switches، لأن الـ Ethernet Frame ليس فيه حقل TTL يوقفه.
 - **امتلاء جدول MAC**: هجوم Flooding الجدول (MAC flooding / CAM overflow) يرسل آلاف العناوين المزيفة، فيمتلئ الجدول ويضطر الـ Switch إلى غمر الحركة الأحادية، فيستطيع المهاجم التقاطها. الحماية هي **أمن الـ Ports (Port security)** بتحديد عدد العناوين.
 - **التوجيه غير المتماثل (Asymmetric routing)**: إذا كانت مدة ARP في الـ Router (4 ساعات افتراضياً في IOS) أطول من مدة التقادم في الـ Switch (5 دقائق)، وكانت الحركة تذهب في اتجاه وتعود في اتجاه آخر، قد يبقى عنوان الوجهة مجهولاً للـ Switch فيُغمر باستمرار.
 
@@ -3404,7 +3404,7 @@ flowchart TB
 ```
 
 1. يدخل الـ Frame بوجهة `FFFF.FFFF.FFFF`؛ يتعلم الـ Switch PC1 على Gi1/0/1.
-2. يغمره من Gi1/0/2 وGi1/0/3 وGi1/0/24 فقط. لا يرسله من Gi1/0/1 (Port الدخول) ولا من Gi1/0/5 (VLAN أخرى).
+2. يغمره من Gi1/0/2 وGi1/0/3 وGi1/0/24 فقط. لا يرسله من Gi1/0/1 (الـ Port الذي دخل منه) ولا من Gi1/0/5 (VLAN أخرى).
 3. يرد PC3 برد ARP أحادي إلى PC1؛ يتعلم الـ Switch PC3 على Gi1/0/3، ويعرف PC1 مسبقاً، فيمرر الرد من Gi1/0/1 وحده دون غمر.
 
 **ضبط التحكم في العواصف** (صيغة Catalyst، تمثيلية):
@@ -3421,7 +3421,7 @@ SW1# show storm-control GigabitEthernet1/0/2 broadcast
 
 #### الأخطاء الشائعة
 
-- **الظن أن الغمر يشمل Port الدخول.**
+- **الظن أن الغمر يشمل الـ Port الذي دخل منه الـ Frame.**
 - **الظن أن الـ Broadcast يعبر من VLAN إلى أخرى** أو يمر عبر الـ Router.
 - **تجاهل الغمر الأحادي المستمر** وعدّه طبيعياً؛ إن استمر طويلاً فله سبب يجب البحث عنه.
 - **تعطيل STP** لتسريع الشبكة، فتتحول أي Loop إلى عاصفة Broadcast.
@@ -3433,27 +3433,27 @@ SW1# show storm-control GigabitEthernet1/0/2 broadcast
 2. `show interfaces <if>` وراقب عدادات `broadcasts` و`multicast` في جزء المدخلات.
 3. `show mac address-table count` للتأكد أن الجدول لم يمتلئ.
 4. إذا رأى جهاز حركة أحادية ليست موجهة إليه، فابحث عن عنوان الوجهة في الجدول؛ غيابه يعني غمراً أحادياً مستمراً.
-5. استخدم `show storm-control` لمعرفة هل يُسقط الـ Switch حركة على Designated Port.
+5. استخدم `show storm-control` لمعرفة هل يُسقط الـ Switch حركة على Port معين.
 
 #### نقاط مهمة للامتحان
 
 - تُغمر ثلاثة أنواع: الـ Broadcast العام، والأحادي المجهول، والمتعدد بلا معلومات اشتراك.
-- الغمر يكون من كل Ports الـ VLAN **عدا Port الدخول**، ويعبر الـ Trunks المسموح لها.
+- الغمر يكون من كل الـ Ports في الـ VLAN **عدا الـ Port الذي دخل منه الـ Frame**، ويعبر الـ Trunks التي تسمح بتلك الـ VLAN.
 - الـ VLAN تحد الغمر، والـ Router لا يمرر الـ Broadcast العام.
-- عاصفة الـ Broadcast تنتج عن Loop بلا STP، لأن Ethernet Frame ليس فيه TTL.
+- عاصفة الـ Broadcast تنتج عن Loop بلا STP، لأن الـ Ethernet Frame ليس فيه TTL.
 - امتلاء جدول MAC يجعل الـ Switch يغمر كل الحركة الأحادية، وأمن الـ Ports يحمي من ذلك.
 
 #### أسئلة مراجعة
 
-1. Switch فيه 8 Ports في VLAN 10، وصل Frame Broadcast على أحدها. من كم Port يخرج؟
-   <details><summary>الإجابة</summary>من 7 Ports، أي كل Ports الـ VLAN عدا Port الدخول.</details>
+1. Switch فيه 8 Ports في VLAN 10، وصل Broadcast Frame على أحدها. من كم Port يخرج؟
+   <details><summary>الإجابة</summary>من 7 Ports، أي كل الـ Ports في الـ VLAN عدا الـ Port الذي دخل منه.</details>
 2. ما الفرق بين غمر الـ Broadcast العام وغمر الأحادي المجهول؟
    <details><summary>الإجابة</summary>الـ Broadcast العام مقصود لكل الأجهزة دائماً، أما الأحادي المجهول فمقصود لجهاز واحد لكن الـ Switch لا يعرف مكانه بعد، فيتوقف الغمر عندما يتعلمه.</details>
 3. لماذا تستمر عاصفة الـ Broadcast في Loop دون توقف؟
-   <details><summary>الإجابة</summary>لأن Ethernet Frame لا يحتوي على حقل TTL، والـ Switches تغمر كل نسخة من جديد.</details>
+   <details><summary>الإجابة</summary>لأن الـ Ethernet Frame لا يحتوي على حقل TTL، والـ Switches تغمر كل نسخة من جديد.</details>
 4. كيف يستغل المهاجم امتلاء جدول MAC؟
    <details><summary>الإجابة</summary>يرسل عدداً هائلاً من عناوين المصدر المزيفة حتى يمتلئ الجدول، فيغمر الـ Switch الحركة الأحادية فيلتقطها المهاجم.</details>
-5. هل يصل Frame Broadcast من VLAN 10 إلى جهاز في VLAN 20 على الـ Switch نفسه؟
+5. هل يصل Broadcast Frame من VLAN 10 إلى جهاز في VLAN 20 على الـ Switch نفسه؟
    <details><summary>الإجابة</summary>لا، الغمر محصور في الـ VLAN التي دخل منها الـ Frame.</details>
 6. ما وظيفة `storm-control broadcast level 1.00`؟
    <details><summary>الإجابة</summary>تحديد حركة الـ Broadcast العام على الـ Port بـ 1% من سرعته، وإسقاط ما يزيد.</details>
@@ -3489,7 +3489,7 @@ SW1# show storm-control GigabitEthernet1/0/2 broadcast
 - **سطور النظام:** عناوين مثل `0100.0ccc.cccc` (الخاص بـ CDP وVTP) تظهر بنوع `STATIC` والـ Port `CPU`، لأن الـ Switch يعالج هذه الـ Frames بنفسه.
 - **عناوين أمن الـ Ports اللاصقة (Sticky):** يتعلمها أمن الـ Ports ثم يكتبها في الإعداد، وتظهر في الجدول بنوع `STATIC`.
 
-**سعة الجدول** محدودة وتختلف حسب الطراز، من بضعة آلاف في Switches الوصول الصغيرة إلى عشرات الآلاف في الأكبر. وعند امتلائه لا يستطيع الـ Switch تعلّم عناوين جديدة، فيغمر الحركة الموجهة إليها.
+**سعة الجدول** محدودة وتختلف حسب الطراز، من بضعة آلاف في الـ Access Switches الصغيرة إلى عشرات الآلاف في الأكبر. وعند امتلائه لا يستطيع الـ Switch تعلّم عناوين جديدة، فيغمر الحركة الموجهة إليها.
 
 **الأوامر الأساسية:**
 
@@ -3498,7 +3498,7 @@ SW1# show storm-control GigabitEthernet1/0/2 broadcast
 | `show mac address-table` | كل السطور |
 | `show mac address-table dynamic` | السطور الديناميكية فقط |
 | `show mac address-table address <MAC>` | أين يوجد جهاز معين |
-| `show mac address-table interface <if>` | ما خلف Designated Port |
+| `show mac address-table interface <if>` | ما خلف Port معين |
 | `show mac address-table vlan <رقم>` | سطور VLAN واحدة |
 | `show mac address-table count` | عدد السطور لكل VLAN والمساحة |
 | `clear mac address-table dynamic` | حذف السطور الديناميكية (يمكن تقييده بعنوان أو Port أو VLAN) |
@@ -3528,7 +3528,7 @@ Total Mac Addresses for this criterion: 7
 
 المخرجات تمثيلية ومختصرة. **التحليل:**
 
-- `0050.7966.6801` و`.6802` متصلان مباشرة بمنفذي وصول.
+- `0050.7966.6801` و`.6802` متصلان مباشرة باثنين من الـ Access Ports.
 - `.6804` و`.6821` و`.6822` على Gi1/0/24 ومن شبكتين مختلفتين: هذا Trunk Port يقود إلى Switch آخر؛ لمعرفة الـ Port الحقيقي يجب متابعة البحث على الـ Switch المجاور.
 - `.6810` ثابت أضافه المسؤول:
 
@@ -3542,7 +3542,7 @@ Static  Address Count  : 1
 Total Mac Addresses    : 4
 ```
 
-**تحديد جهاز من عنوان IP:** لديك عنوان `10.0.10.13` وتريد منفذه. اعرض ARP على الـ Gateway `show ip arp 10.0.10.13` للحصول على MAC، ثم ابحث عنه بـ `show mac address-table address <MAC>` في كل Switch على الطريق حتى تصل إلى Access Port.
+**تحديد جهاز من عنوان IP:** لديك عنوان `10.0.10.13` وتريد معرفة الـ Port المتصل به. اعرض ARP على الـ Gateway `show ip arp 10.0.10.13` للحصول على MAC، ثم ابحث عنه بـ `show mac address-table address <MAC>` في كل Switch على الطريق حتى تصل إلى Access Port.
 
 #### الأخطاء الشائعة
 
@@ -3565,7 +3565,7 @@ Total Mac Addresses    : 4
 - حقول الجدول: VLAN وعنوان MAC والنوع والـ Port، والجدول منفصل لكل VLAN.
 - الأنواع: `DYNAMIC` يتقادم بعد 300 ثانية افتراضياً، و`STATIC` لا يتقادم.
 - إضافة عنوان ثابت: `mac address-table static <MAC> vlan <رقم> interface <if>`.
-- `show mac address-table address` لتحديد Port جهاز، و`count` لمعرفة العدد والمساحة.
+- `show mac address-table address` لتحديد الـ Port المتصل بجهاز ما، و`count` لمعرفة العدد والمساحة.
 - عند امتلاء الجدول يغمر الـ Switch الحركة الموجهة إلى العناوين غير المتعلمة.
 
 #### أسئلة مراجعة
@@ -3580,12 +3580,12 @@ Total Mac Addresses    : 4
    <details><summary>الإجابة</summary>لا، يحذف السطور الديناميكية فقط.</details>
 5. لماذا يُسمى الجدول أيضاً جدول CAM؟
    <details><summary>الإجابة</summary>لأنه مخزن في ذاكرة Content Addressable Memory التي تبحث بالمحتوى فتعطي النتيجة بسرعة ثابتة.</details>
-6. كيف تجد Port الـ Switch الذي يتصل به الجهاز `10.0.10.13`؟
+6. كيف تجد الـ Port على الـ Switch الذي يتصل به الجهاز `10.0.10.13`؟
    <details><summary>الإجابة</summary>احصل على عنوان MAC الخاص به من جدول ARP في الـ Gateway، ثم ابحث عنه بـ `show mac address-table address` في الـ Switches حتى تصل إلى Access Port.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Package](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
+- [Lab 02-01: تحليل الـ Encapsulation ومسار الـ Packet](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-01-encapsulation-analysis/README.md) — المستوى الأساسي.
 - [Lab 03-01: تعلم عناوين MAC وعدادات الـ Interfaces وأمن الـ Ports](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md) — المستوى الأساسي.
 - [Lab 03-02: معايير الـ Access Ports والتحكم في العواصف وإدارة جدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 03-03: الـ Ports المعطلة بالخطأ وتذبذب عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
