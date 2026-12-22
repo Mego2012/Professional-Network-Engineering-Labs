@@ -19,7 +19,8 @@ What the PDF contains
   test themselves first;
 - Mermaid diagrams are rendered, links to labs and question banks point at the GitHub repository,
   cross-references inside the book become page references;
-- the appendices (glossary, command reference, exam guide).
+- the appendices (glossary, command reference, exam guide), then the mock exams of
+  questions/<cert-id>/_exam.yaml (original practice questions, answer key with explanations after each form).
 
 Layout is done by Paged.js inside Playwright's Chromium (preinstalled or `npx playwright install
 chromium`), fonts are IBM Plex Sans Arabic and JetBrains Mono (SIL Open Font License).
@@ -304,6 +305,19 @@ def build_prologue(path: Path, ctx: dict) -> tuple[str, tuple[str, str]]:
     return f'<div class="chapter" data-title="{html.escape(title)}">{opener}{body}</div>\n', (path.stem, title)
 
 
+def legend_html() -> str:
+    legend_rows = "".join(
+        f'<div class="box box-{k} legend-box"><div class="box-title">{icon(BOXES[t][1])}<span>{html.escape(t)}</span></div>'
+        f'<p>{html.escape(BOX_HELP[k])}</p></div>' for t, (k, _) in BOXES.items())
+    return f'''
+<section class="legend-page">
+  <h2 class="part-title">كيف تقرأ هذا الكتاب</h2>
+  <p>كل هدف رسمي من أهداف الامتحان وحدة مستقلة تبدأ في صفحة جديدة برقم الهدف كما في المخطط الرسمي. داخل كل وحدة صناديق ملونة ثابتة الترتيب، فتعرف أين تجد ما تبحث عنه:</p>
+  <div class="legend-grid">{legend_rows}</div>
+  <p class="tip">ضع علامة في مربع «☐ أتقنته» أعلى كل وحدة بعد أن تحل أسئلتها دون النظر إلى الإجابات وتنفذ لاباً واحداً على الأقل من لاباتها.</p>
+</section>'''
+
+
 def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[tuple[str, str]], reg: dict,
                  prologue: tuple[str, str] | None = None) -> str:
     readme = (ctx["folder"] / "README.md").read_text(encoding="utf-8")
@@ -378,16 +392,7 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
     <p>العناوين المستخدمة في الأمثلة من النطاقات المخصصة للتوثيق والشبكات الخاصة (RFC 5737 وRFC 1918 و2001:db8::/32)، وكلمة المرور الوحيدة في الأمثلة هي <code dir="ltr">CHANGE_ME_LAB_ONLY</code>.</p>
   </div>
 </section>'''
-    legend_rows = "".join(
-        f'<div class="box box-{k} legend-box"><div class="box-title">{icon(BOXES[t][1])}<span>{html.escape(t)}</span></div>'
-        f'<p>{html.escape(BOX_HELP[k])}</p></div>' for t, (k, _) in BOXES.items())
-    legend = f'''
-<section class="legend-page">
-  <h2 class="part-title">كيف تقرأ هذا الكتاب</h2>
-  <p>كل هدف رسمي من أهداف الامتحان وحدة مستقلة تبدأ في صفحة جديدة برقم الهدف كما في المخطط الرسمي. داخل كل وحدة صناديق ملونة ثابتة الترتيب، فتعرف أين تجد ما تبحث عنه:</p>
-  <div class="legend-grid">{legend_rows}</div>
-  <p class="tip">ضع علامة في مربع «☐ أتقنته» أعلى كل وحدة بعد أن تحل أسئلتها دون النظر إلى الإجابات وتنفذ لاباً واحداً على الأقل من لاباتها.</p>
-</section>'''
+    legend = legend_html()
     toc = ['<section class="toc-page"><h2 class="part-title">المحتويات</h2><ol class="toc">']
     if prologue:
         toc.append(f'<li class="toc-ch"><a class="toc-link" href="#file-{prologue[0]}"><span class="toc-text">'
@@ -410,6 +415,53 @@ def front_matter(book: dict, ctx: dict, chapters: list[dict], appendices: list[t
     return cover + info + "".join(toc) + intro + legend
 
 
+def mock_exams_html(cert: str, id_prefix: str = "") -> tuple[str, list[tuple[str, str]]]:
+    """Render the fixed mock exam forms of questions/<cert>/_exam.yaml: questions first, answer key after."""
+    import yaml
+
+    qdir = REPO_ROOT / "questions" / cert
+    exam_path = qdir / "_exam.yaml"
+    if not exam_path.is_file():
+        return "", []
+    exam = yaml.safe_load(exam_path.read_text(encoding="utf-8")) or {}
+    forms = exam.get("forms") or []
+    if not forms:
+        return "", []
+    bank = {}
+    for path in sorted(qdir.glob("*.yaml")):
+        if path.name.startswith("_"):
+            continue
+        for q in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("questions", []):
+            bank[q["id"]] = q
+    minutes = exam.get("duration_minutes")
+    bench = exam.get("practice_benchmark")
+    out, toc = [], []
+    for form in forms:
+        fid = f"{id_prefix}mock-{cert}-{form['id']}"
+        letter = form["id"].split("-")[-1].upper()
+        title = f"اختبار تجريبي {letter} — {cert}"
+        qs = [bank[i] for i in form.get("questions", []) if i in bank]
+        items, keys = [], []
+        for n, q in enumerate(qs, start=1):
+            choices = "".join(f'<li><b>{html.escape(c["id"])}.</b> {html.escape(c["text"])}</li>' for c in q.get("choices", []))
+            items.append(f'<li class="mq" id="{fid}-q{n}"><div class="mq-text" dir="ltr">{html.escape(q["question"])}</div>'
+                         f'<ol class="mq-choices" dir="ltr">{choices}</ol>'
+                         f'<div class="mq-meta">{html.escape(q.get("topic") or q["id"].rsplit("-q", 1)[0].split("-")[-1])}</div></li>')
+            keys.append(f'<li><b dir="ltr">{", ".join(q.get("answer", []))}</b> '
+                        f'<span dir="ltr">{html.escape(q.get("explanation", ""))}</span></li>')
+        rules = (f'<p class="mock-rules">عدد الأسئلة: {len(qs)}'
+                 + (f' · الزمن المقترح: {minutes} دقيقة' if minutes else '')
+                 + (f' · معيار التدريب في هذا المشروع: {bench}% (ليس درجة النجاح الرسمية)' if bench else '')
+                 + '. الأسئلة أصلية من بنك أسئلة المشروع، وليست أسئلة امتحان حقيقية مسرّبة. '
+                 'حل الاختبار كاملاً في جلسة واحدة دون النظر إلى المفتاح، ثم صحّح وراجع موضوعات الأخطاء.</p>')
+        out.append(f'<section class="appendix mock-exam" id="{fid}" data-title="{html.escape(title)}">'
+                   f'<h2 class="part-title">{html.escape(title)}</h2>{rules}<ol class="mq-list">{"".join(items)}</ol></section>'
+                   f'<section class="appendix mock-key" id="{fid}-key" data-title="{html.escape(title)} — مفتاح الإجابات">'
+                   f'<h2 class="part-title">مفتاح إجابات {html.escape(title)}</h2><ol class="mk-list">{"".join(keys)}</ol></section>\n')
+        toc.append((fid, title))
+    return "".join(out), toc
+
+
 def font_css() -> str:
     css = []
     for pkg, weights in (("ibm-plex-sans-arabic", (300, 400, 500, 600, 700)), ("jetbrains-mono", (400, 700))):
@@ -418,6 +470,48 @@ def font_css() -> str:
             if f.is_file():
                 css.append(f.read_text(encoding="utf-8").replace("url(./files/", f"url({f.parent.as_uri()}/files/"))
     return "\n".join(css)
+
+
+def html_document(full_title: str, body: str) -> str:
+    """The print HTML shell: fonts, CSS, Mermaid and Paged.js."""
+    css = (PDF_TOOL / "book.css").read_text(encoding="utf-8")
+    nm = NODE_MODULES.as_uri()
+    short_title = full_title.split("—")[0].strip().replace('"', "")
+    return f'''<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<title>{html.escape(full_title)}</title>
+<style>{font_css()}</style>
+<style>.cover {{ string-set: booktitle "{html.escape(short_title)}", chapter " "; }}</style>
+<style>{css}</style>
+<script>window.PagedConfig = {{ auto: false }};</script>
+<script src="{nm}/pagedjs/dist/paged.polyfill.js"></script>
+<script src="{nm}/mermaid/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({{ startOnLoad: false }});
+window.__bookErrors = [];
+window.addEventListener("load", async () => {{
+  try {{
+    mermaid.initialize({{ startOnLoad: false, theme: "base", securityLevel: "strict",
+      fontFamily: "IBM Plex Sans Arabic, sans-serif",
+      themeVariables: {{ primaryColor: "#e8f1fb", primaryBorderColor: "#0b3d6e", primaryTextColor: "#10233d",
+        lineColor: "#4a6a8a", fontSize: "14px", clusterBkg: "#f4f8fc" }} }});
+    const nodes = Array.from(document.querySelectorAll(".mermaid"));
+    for (const [i, el] of nodes.entries()) {{
+      try {{ const {{ svg }} = await mermaid.render("mmd" + i, el.textContent); el.innerHTML = svg; }}
+      catch (e) {{ window.__bookErrors.push("mermaid #" + i + ": " + e.message); el.classList.add("mermaid-error"); }}
+    }}
+    await document.fonts.ready;
+    await window.PagedPolyfill.preview();
+  }} catch (e) {{ window.__bookErrors.push(String(e)); }}
+  window.__bookReady = true;
+}});
+</script>
+</head><body>
+<div class="book" dir="rtl">
+{body}
+</div>
+</body></html>
+'''
 
 
 def render_html(book: dict, reg: dict) -> Path:
@@ -448,49 +542,18 @@ def render_html(book: dict, reg: dict) -> Path:
             h, title = build_plain(path, ctx, "appendix")
             apps_html.append(h)
             apps.append((path.stem, title))
+    mock_html, mock_toc = mock_exams_html(folder.name, id_prefix="file-")
+    if mock_html:
+        apps_html.append(mock_html)
+        apps.extend((fid[len("file-"):], title) for fid, title in mock_toc)
     front = front_matter(book, ctx, metas, apps, reg, prologue)
-    css = (PDF_TOOL / "book.css").read_text(encoding="utf-8")
-    nm = NODE_MODULES.as_uri()
     title = re.search(r"^# (.+)$", (folder / "README.md").read_text(encoding="utf-8"), re.MULTILINE)
-    short_title = (title.group(1).split("—")[0].strip() if title else folder.name).replace('"', "")
-    doc = f'''<!doctype html>
-<html lang="ar"><head><meta charset="utf-8">
-<title>{html.escape(title.group(1) if title else folder.name)}</title>
-<style>{font_css()}</style>
-<style>.cover {{ string-set: booktitle "{html.escape(short_title)}", chapter " "; }}</style>
-<style>{css}</style>
-<script>window.PagedConfig = {{ auto: false }};</script>
-<script src="{nm}/pagedjs/dist/paged.polyfill.js"></script>
-<script src="{nm}/mermaid/dist/mermaid.min.js"></script>
-<script>
-mermaid.initialize({{ startOnLoad: false }});
-window.__bookErrors = [];
-window.addEventListener("load", async () => {{
-  try {{
-    mermaid.initialize({{ startOnLoad: false, theme: "base", securityLevel: "strict",
-      fontFamily: "IBM Plex Sans Arabic, sans-serif",
-      themeVariables: {{ primaryColor: "#e8f1fb", primaryBorderColor: "#0b3d6e", primaryTextColor: "#10233d",
-        lineColor: "#4a6a8a", fontSize: "14px", clusterBkg: "#f4f8fc" }} }});
-    const nodes = Array.from(document.querySelectorAll(".mermaid"));
-    for (const [i, el] of nodes.entries()) {{
-      try {{ const {{ svg }} = await mermaid.render("mmd" + i, el.textContent); el.innerHTML = svg; }}
-      catch (e) {{ window.__bookErrors.push("mermaid #" + i + ": " + e.message); el.classList.add("mermaid-error"); }}
-    }}
-    await document.fonts.ready;
-    await window.PagedPolyfill.preview();
-  }} catch (e) {{ window.__bookErrors.push(String(e)); }}
-  window.__bookReady = true;
-}});
-</script>
-</head><body>
-<div class="book" dir="rtl">
-{front}
+    full = title.group(1) if title else folder.name
+    body = f'''{front}
 {prologue_html}
 {"".join(chapters_html)}
-{"".join(apps_html)}
-</div>
-</body></html>
-'''
+{"".join(apps_html)}'''
+    doc = html_document(full, body)
     bk.BUILD_DIR.mkdir(parents=True, exist_ok=True)
     out = bk.BUILD_DIR / f"{folder.name}.print.html"
     out.write_text(doc, encoding="utf-8")
