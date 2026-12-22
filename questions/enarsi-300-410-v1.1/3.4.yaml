@@ -1,0 +1,372 @@
+certification: enarsi-300-410-v1.1
+topic: "3.4"
+questions:
+  - id: enarsi-300-410-v1.1-3.4-q0001
+    difficulty: easy
+    type: single
+    question: "Which IPv6 first-hop security feature blocks router advertisements received on host-facing switch ports?"
+    choices:
+      - {id: A, text: "DHCPv6 Guard", explanation: "Incorrect. DHCPv6 Guard blocks DHCPv6 server messages, not RAs."}
+      - {id: B, text: "IPv6 Source Guard", explanation: "Incorrect. Source Guard filters data traffic by source address."}
+      - {id: C, text: "RA Guard", explanation: "Correct. RA Guard drops RAs arriving on ports where no router should exist."}
+      - {id: D, text: "Dynamic ARP Inspection", explanation: "Incorrect. DAI is an IPv4 feature for ARP."}
+    answer: [C]
+    explanation: "A rogue RA can make hosts use an attacker as default gateway or give them a bogus prefix (RFC 6105)."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc7610", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0002
+    difficulty: easy
+    type: single
+    question: "Which ICMPv6 message type is a Router Advertisement?"
+    choices:
+      - {id: A, text: "133", explanation: "Incorrect. 133 is Router Solicitation."}
+      - {id: B, text: "134", explanation: "Correct. Router Advertisement is type 134."}
+      - {id: C, text: "135", explanation: "Incorrect. 135 is Neighbor Solicitation."}
+      - {id: D, text: "136", explanation: "Incorrect. 136 is Neighbor Advertisement."}
+    answer: [B]
+    explanation: "ND types: RS 133, RA 134, NS 135, NA 136, Redirect 137."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0003
+    difficulty: easy
+    type: single
+    question: "What does DHCPv6 Guard prevent?"
+    choices:
+      - {id: A, text: "Clients from sending DHCPv6 Solicit and Request messages on access ports in the VLAN", explanation: "Incorrect. Clients must be able to solicit."}
+      - {id: B, text: "Router advertisements from rogue routers on access ports", explanation: "Incorrect. That is RA Guard."}
+      - {id: C, text: "Spoofed Neighbor Advertisements that poison neighbor caches", explanation: "Incorrect. That is ND inspection."}
+      - {id: D, text: "Rogue DHCPv6 servers or relays answering clients from untrusted ports", explanation: "Correct. Server messages such as Advertise and Reply are dropped on client ports."}
+    answer: [D]
+    explanation: "Ports are given a device role (client or server); server messages are accepted only from server-role ports (RFC 7610 describes the concept as DHCPv6-Shield)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0004
+    difficulty: medium
+    type: single
+    question: "Which information is stored in the IPv6 binding table (device-tracking database) on an IOS XE switch?"
+    choices:
+      - {id: A, text: "IPv6 address, MAC address, port, VLAN and state of each learned host", explanation: "Correct. The table ties addresses to the port and MAC where they were learned."}
+      - {id: B, text: "Only the default gateway learned from router advertisements on the VLAN", explanation: "Incorrect. The table stores entries for hosts, not just gateways."}
+      - {id: C, text: "OSPFv3 neighbors and their router IDs on each port", explanation: "Incorrect. Routing neighbors are not tracked here."}
+      - {id: D, text: "DHCPv6 server options for every scope that the switch relays", explanation: "Incorrect. Options are not stored in the binding table."}
+    answer: [A]
+    explanation: "Entries come from snooping ND (NS/NA, DAD), DHCPv6 exchanges, data gleaning or static entries. 'show device-tracking database' displays them."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0005
+    difficulty: medium
+    type: single
+    question: "Which first-hop security feature drops data packets whose IPv6 source address is not bound to the receiving port in the binding table?"
+    choices:
+      - {id: A, text: "RA Guard", explanation: "Incorrect. RA Guard handles RAs only."}
+      - {id: B, text: "IPv6 Source Guard", explanation: "Correct. It permits traffic only from source addresses learned on that port."}
+      - {id: C, text: "DHCPv6 Guard", explanation: "Incorrect. It handles DHCPv6 server messages."}
+      - {id: D, text: "Port security with a maximum of one MAC address per access port", explanation: "Incorrect. Port security limits MAC addresses, not IPv6 sources."}
+    answer: [B]
+    explanation: "Source Guard depends on the binding table; without device tracking it has nothing to validate against."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0006
+    difficulty: medium
+    type: single
+    question: "What does IPv6 ND inspection (ND snooping) do with a Neighbor Advertisement that claims an address already bound to another port?"
+    choices:
+      - {id: A, text: "It forwards the NA and updates the binding to the new port immediately", explanation: "Incorrect. That would allow cache poisoning."}
+      - {id: B, text: "It converts the NA into a Router Advertisement for the VLAN", explanation: "Incorrect. No conversion takes place."}
+      - {id: C, text: "It drops the NA because it conflicts with the binding table", explanation: "Correct. ND messages are validated against the bindings learned earlier."}
+      - {id: D, text: "It floods the NA to all VLANs", explanation: "Incorrect. Flooding is not an inspection result."}
+    answer: [C]
+    explanation: "ND inspection is the IPv6 counterpart of Dynamic ARP Inspection: it stops address theft and neighbor cache poisoning."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two features rely on the IPv6 binding table to make their decisions? (Choose two.)"
+    choices:
+      - {id: A, text: "IPv6 Source Guard", explanation: "Correct. It compares packet sources with the bindings."}
+      - {id: B, text: "RA Guard in its basic host/router role form", explanation: "Incorrect. Basic RA Guard decides by port role, not by bindings."}
+      - {id: C, text: "ND inspection", explanation: "Correct. It validates NS/NA against bindings."}
+      - {id: D, text: "OSPFv3 authentication", explanation: "Incorrect. This is a routing feature, not FHS."}
+    answer: [A, C]
+    explanation: "The binding table (SISF device tracking on IOS XE) is the foundation for several FHS features."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Hosts on VLAN 20 suddenly use fe80::a8bb:ccff:fe00:6600 as default gateway, which belongs to a user PC on access port Gi1/0/14. Refer to the switch configuration. What prevents this?
+      ```
+      ipv6 nd raguard policy HOSTS
+       device-role host
+      interface GigabitEthernet1/0/14
+       switchport access vlan 20
+      ```
+    choices:
+      - {id: A, text: "Attach the policy to the port with 'ipv6 nd raguard attach-policy HOSTS'", explanation: "Correct. The policy exists but is not applied to the access port."}
+      - {id: B, text: "Change the policy to 'device-role router' so the switch validates the advertised prefixes", explanation: "Incorrect. The router role permits RAs on the port."}
+      - {id: C, text: "Enable 'ipv6 unicast-routing' on the switch", explanation: "Incorrect. Routing on the switch does not block rogue RAs."}
+      - {id: D, text: "Configure DHCPv6 Guard on the uplink", explanation: "Incorrect. The attack uses RAs, not DHCPv6."}
+    answer: [A]
+    explanation: "A policy has no effect until it is attached to interfaces or VLANs. Verify with 'show ipv6 nd raguard policy HOSTS'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0009
+    difficulty: medium
+    type: single
+    question: "Which RA Guard device role should be configured on the switch uplink toward the legitimate IPv6 router?"
+    choices:
+      - {id: A, text: "device-role host", explanation: "Incorrect. The host role would block the legitimate RAs."}
+      - {id: B, text: "device-role monitor", explanation: "Incorrect. Monitor is not the role for a router-facing port."}
+      - {id: C, text: "device-role switch", explanation: "Incorrect. Switch is used for trunks between FHS switches, not for the router port."}
+      - {id: D, text: "device-role router", explanation: "Correct. RAs (and redirects) are allowed from router-role ports."}
+    answer: [D]
+    explanation: "A router-role policy can further check the RA contents, such as hop limit, M/O flags and advertised prefixes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0010
+    difficulty: hard
+    type: single
+    question: "Why can a basic RA Guard implementation be bypassed by an attacker?"
+    choices:
+      - {id: A, text: "Because RAs are always encrypted and cannot be inspected", explanation: "Incorrect. RAs are not encrypted."}
+      - {id: B, text: "Because RA Guard checks only the source MAC address of each frame", explanation: "Incorrect. RA Guard looks at ICMPv6 type."}
+      - {id: C, text: "Because IPv6 extension headers or fragmentation can hide the ICMPv6 header from the switch", explanation: "Correct. RFC 7113 describes this evasion and the mitigation of inspecting the whole header chain."}
+      - {id: D, text: "Because RA Guard works only on trunk ports and never inspects access ports where hosts connect", explanation: "Incorrect. It is designed for access ports."}
+    answer: [C]
+    explanation: "Robust implementations drop RAs with fragmented or unrecognized header chains on host ports."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0011
+    difficulty: easy
+    type: single
+    question: "Which IPv4 feature has a role similar to IPv6 DHCPv6 Guard?"
+    choices:
+      - {id: A, text: "DHCP snooping, with trusted and untrusted ports", explanation: "Correct. Both drop server messages on untrusted ports."}
+      - {id: B, text: "Dynamic ARP Inspection", explanation: "Incorrect. DAI corresponds to IPv6 ND inspection."}
+      - {id: C, text: "IP Source Guard", explanation: "Incorrect. It corresponds to IPv6 Source Guard."}
+      - {id: D, text: "Storm control with a broadcast level on every untrusted access port", explanation: "Incorrect. Storm control limits broadcast or multicast rates."}
+    answer: [A]
+    explanation: "Mapping: DHCP snooping ~ DHCPv6 Guard; DAI ~ ND inspection; IP Source Guard ~ IPv6 Source Guard; rogue RA has no IPv4 equivalent (RA Guard)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      IPv6 Source Guard is enabled on access ports. A server with a statically configured address 2001:db8:20::50 cannot send traffic, while SLAAC hosts work. Refer to the output. What is the most likely cause?
+      ```
+      Switch# show device-tracking database interface Gi1/0/22
+      (no entries)
+      ```
+    choices:
+      - {id: A, text: "Static IPv6 addresses are never allowed when Source Guard is enabled on a port", explanation: "Incorrect. Static addresses work once they are learned or configured as bindings."}
+      - {id: B, text: "The switch never learned a binding for the server's address, so its traffic is dropped", explanation: "Correct. Without a binding (from DAD/NS gleaning or a static entry), Source Guard drops the traffic."}
+      - {id: C, text: "The RA Guard policy blocks the server's data packets", explanation: "Incorrect. RA Guard filters RAs only."}
+      - {id: D, text: "DHCPv6 Guard must be disabled on the port before any statically addressed host can send traffic", explanation: "Incorrect. DHCPv6 Guard does not affect static hosts."}
+    answer: [B]
+    explanation: "Check device-tracking on the port and VLAN, or add a static binding with 'device-tracking binding vlan 20 2001:db8:20::50 interface Gi1/0/22 <mac>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0013
+    difficulty: medium
+    type: single
+    question: "On IOS XE 17, which framework provides IPv6 snooping and the binding table that FHS features use?"
+    choices:
+      - {id: A, text: "NetFlow monitors attached to every access port", explanation: "Incorrect. NetFlow is a traffic accounting feature."}
+      - {id: B, text: "Embedded Event Manager applets that read the ND cache", explanation: "Incorrect. EEM is an automation feature."}
+      - {id: C, text: "IP SLA operations that probe each host", explanation: "Incorrect. IP SLA measures performance."}
+      - {id: D, text: "SISF-based device tracking ('device-tracking policy')", explanation: "Correct. Switch Integrated Security Features replace the older 'ipv6 snooping' commands."}
+    answer: [D]
+    explanation: "Older 'ipv6 snooping policy' configuration is converted to 'device-tracking policy' on current IOS XE releases."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0014
+    difficulty: medium
+    type: single
+    question: "DHCPv6 Guard is configured with a client role on all access ports and a server role on the uplink to the DHCPv6 relay. A rogue DHCPv6 server is connected to an access port. What happens to its Advertise and Reply messages?"
+    choices:
+      - {id: A, text: "They are forwarded because DHCPv6 Guard inspects only Solicit messages", explanation: "Incorrect. Server messages are the ones being blocked."}
+      - {id: B, text: "They are dropped because the port has the client role", explanation: "Correct. Server-to-client messages are accepted only from server-role ports."}
+      - {id: C, text: "They are rate-limited but still delivered", explanation: "Incorrect. They are dropped, not rate-limited."}
+      - {id: D, text: "They are relayed to the legitimate server", explanation: "Incorrect. The switch does not relay rogue server messages."}
+    answer: [B]
+    explanation: "Client messages (Solicit, Request) are allowed from client ports so hosts still get addresses from the real server."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0015
+    difficulty: medium
+    type: single
+    question: "Which hop limit do valid Neighbor Discovery messages carry, which receivers check to make sure they were not forwarded by a router?"
+    choices:
+      - {id: A, text: "1", explanation: "Incorrect. A hop limit of 1 does not prove that the sender is on-link."}
+      - {id: B, text: "64", explanation: "Incorrect. 64 is a common default for data packets."}
+      - {id: C, text: "128", explanation: "Incorrect. This is not the ND value."}
+      - {id: D, text: "255", explanation: "Correct. A router decrements the hop limit, so 255 proves the packet came from the local link."}
+    answer: [D]
+    explanation: "This check (RFC 4861) stops off-link attackers but not attackers on the same VLAN; FHS features address those."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the RA Guard policy attached to the router-facing port. The legitimate router starts sending RAs with the M flag set because the team moved to stateful DHCPv6. Hosts on the VLAN stop receiving RAs. Why?
+      ```
+      ipv6 nd raguard policy ROUTER
+       device-role router
+       managed-config-flag off
+       hop-limit minimum 64
+      ```
+    choices:
+      - {id: A, text: "The router role cannot pass RAs with any flag set", explanation: "Incorrect. Flags are only checked when the policy says so."}
+      - {id: B, text: "The hop-limit check drops every RA, because 64 is below the minimum the policy allows", explanation: "Incorrect. RAs advertising a hop limit of 64 pass that check."}
+      - {id: C, text: "The policy requires the M flag to be off, so RAs with M=1 are dropped", explanation: "Correct. Update the policy to 'managed-config-flag on' to match the new design."}
+      - {id: D, text: "RA Guard drops all RAs once DHCPv6 is used in the VLAN", explanation: "Incorrect. RA Guard is independent of DHCPv6."}
+    answer: [C]
+    explanation: "Router-role policies can validate RA contents; they must be updated when the addressing design changes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0017
+    difficulty: easy
+    type: single
+    question: "What is the main risk that IPv6 first-hop security features address?"
+    choices:
+      - {id: A, text: "Routing loops between OSPFv3 areas", explanation: "Incorrect. That is a routing design topic."}
+      - {id: B, text: "Attacks from devices on the same Layer 2 segment against ND, RA and DHCPv6", explanation: "Correct. IPv6 trusts the local link by default, which on-link attackers can abuse."}
+      - {id: C, text: "Brute-force attacks against SSH on the router", explanation: "Incorrect. That is a management-plane topic."}
+      - {id: D, text: "BGP route hijacking and prefix leaks between providers on the Internet", explanation: "Incorrect. That is an inter-domain routing topic."}
+    answer: [B]
+    explanation: "Typical threats: rogue RAs, rogue DHCPv6 servers, ND spoofing, address theft and DAD denial of service."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0018
+    difficulty: medium
+    type: single
+    question: "Which command attaches the DHCPv6 Guard policy CLIENTS to an access interface?"
+    choices:
+      - {id: A, text: "ipv6 dhcp guard attach-policy CLIENTS", explanation: "Correct. Policies are defined globally and attached per interface or VLAN."}
+      - {id: B, text: "ipv6 dhcp snooping trust CLIENTS", explanation: "Incorrect. This is not the IOS XE syntax."}
+      - {id: C, text: "ipv6 nd raguard attach-policy CLIENTS", explanation: "Incorrect. That attaches an RA Guard policy."}
+      - {id: D, text: "ipv6 dhcp server CLIENTS", explanation: "Incorrect. That enables a DHCPv6 server pool on a router interface."}
+    answer: [A]
+    explanation: "Example: 'ipv6 dhcp guard policy CLIENTS' / 'device-role client', then attach it to access ports."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0019
+    difficulty: hard
+    type: single
+    question: "A host on an access port sends many Neighbor Advertisements claiming every tentative address other hosts try to use during DAD. Which feature stops this denial of service?"
+    choices:
+      - {id: A, text: "RA Guard, because the attacker advertises itself as a router", explanation: "Incorrect. The attack uses NAs, not RAs."}
+      - {id: B, text: "DHCPv6 Guard, because new hosts need DHCPv6", explanation: "Incorrect. The attack targets DAD, which uses ND."}
+      - {id: C, text: "uRPF on the switch virtual interface of the VLAN", explanation: "Incorrect. uRPF checks routed packet sources, not ND messages within the VLAN."}
+      - {id: D, text: "ND inspection with the binding table, which drops NAs for addresses not owned by the sender's port", explanation: "Correct. The binding table lets the switch reject false ownership claims."}
+    answer: [D]
+    explanation: "DAD lets any host claim an address; FHS adds an authority (the binding table) that validates the claims."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0020
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      Switch# show device-tracking database
+      Codes: L - Local, S - Static, ND - Neighbor Discovery, DH6 - IPv6 DHCP
+          Network Layer Address          Link Layer Address  Interface  vlan  prlvl  age  state
+      ND  FE80::A8BB:CCFF:FE00:2001      aabb.cc00.2001      Gi1/0/5      20  0005   45s  REACHABLE
+      DH6 2001:DB8:20::1A                aabb.cc00.2001      Gi1/0/5      20  0024   45s  REACHABLE
+      ```
+    choices:
+      - {id: A, text: "The host on Gi1/0/5 has a link-local address learned from ND and a global address learned from DHCPv6", explanation: "Correct. The codes ND and DH6 show the source of each binding."}
+      - {id: B, text: "The two addresses belong to different hosts", explanation: "Incorrect. Both have the same MAC address and port."}
+      - {id: C, text: "The entries are static and will never age out", explanation: "Incorrect. Static entries would show the S code."}
+      - {id: D, text: "The global address was learned through SLAAC", explanation: "Incorrect. DH6 indicates DHCPv6."}
+    answer: [A]
+    explanation: "Bindings learned from DHCPv6 have a higher preference level (prlvl) than those learned by ND gleaning."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0021
+    difficulty: medium
+    type: multiple
+    question: "Which two port configurations are typical in an RA Guard deployment on an access switch? (Choose two.)"
+    choices:
+      - {id: A, text: "Host-role policy on access ports that connect end devices", explanation: "Correct. RAs from end devices are dropped."}
+      - {id: B, text: "Host-role policy on the uplink toward the default router", explanation: "Incorrect. It would block the legitimate RAs."}
+      - {id: C, text: "Router-role policy (or trusted port) on the uplink toward the default router", explanation: "Correct. Legitimate RAs from the router are allowed."}
+      - {id: D, text: "No policy anywhere, because RA Guard is enabled on all ports by default", explanation: "Incorrect. RA Guard must be configured and attached."}
+    answer: [A, C]
+    explanation: "Many deployments attach the host policy to the access VLAN or ports and a router or trusted policy to uplinks."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0022
+    difficulty: hard
+    type: single
+    question: "IPv6 Source Guard is enabled, but the device-tracking policy on the VLAN is configured with 'security-level glean'. Which behavior should the engineer expect?"
+    choices:
+      - {id: A, text: "RAs from hosts are blocked automatically on every port where the glean policy is attached", explanation: "Incorrect. Blocking RAs on host ports is done by the guard level or by RA Guard."}
+      - {id: B, text: "No bindings are learned, so all traffic is dropped", explanation: "Incorrect. Glean does learn bindings."}
+      - {id: C, text: "All spoofed ND messages are dropped", explanation: "Incorrect. Glean does not validate or drop ND messages."}
+      - {id: D, text: "Bindings are learned, but ND messages are not validated against them", explanation: "Correct. Glean only learns; 'inspect' or 'guard' levels add validation."}
+    answer: [D]
+    explanation: "SISF security levels: glean (learn only), inspect (validate and drop invalid ND), guard (inspect plus RA/DHCPv6 server blocking on host ports)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.4-q0023
+    difficulty: hard
+    type: config-task
+    question: "On an IOS XE access switch, protect VLAN 20 users on Gi1/0/1-24: block RAs and DHCPv6 server messages from user ports, allow them on the uplink Gi1/0/48 toward the router and DHCPv6 relay, build the binding table and enforce IPv6 Source Guard on user ports. Include verification."
+    model_answer: |
+      device-tracking policy DT-USERS
+       security-level guard
+       tracking enable
+      ipv6 nd raguard policy RA-HOSTS
+       device-role host
+      ipv6 nd raguard policy RA-ROUTER
+       device-role router
+      ipv6 dhcp guard policy DH6-CLIENTS
+       device-role client
+      ipv6 dhcp guard policy DH6-SERVER
+       device-role server
+      ipv6 source-guard policy SG-USERS
+      interface range GigabitEthernet1/0/1 - 24
+       switchport access vlan 20
+       device-tracking attach-policy DT-USERS
+       ipv6 nd raguard attach-policy RA-HOSTS
+       ipv6 dhcp guard attach-policy DH6-CLIENTS
+       ipv6 source-guard attach-policy SG-USERS
+      interface GigabitEthernet1/0/48
+       ipv6 nd raguard attach-policy RA-ROUTER
+       ipv6 dhcp guard attach-policy DH6-SERVER
+      end
+      show device-tracking policies
+      show device-tracking database
+      show ipv6 nd raguard policy RA-HOSTS
+      show ipv6 dhcp guard policy DH6-CLIENTS
+    explanation: "Source Guard needs bindings; test that existing hosts appear in the database before enforcing on every port."
+    references: *R
+    source: original

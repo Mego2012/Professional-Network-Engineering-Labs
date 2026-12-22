@@ -1,0 +1,355 @@
+certification: enarsi-300-410-v1.1
+topic: "3.2.c"
+questions:
+  - id: enarsi-300-410-v1.1-3.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which address in a received packet does unicast RPF check against the FIB?"
+    choices:
+      - {id: A, text: "The destination IP address, to verify that a route exists toward it", explanation: "Incorrect. Normal forwarding already checks the destination."}
+      - {id: B, text: "The source IP address", explanation: "Correct. uRPF checks whether the source is reachable (via the receiving interface in strict mode)."}
+      - {id: C, text: "The source MAC address against the ARP table of the receiving interface", explanation: "Incorrect. uRPF works at Layer 3."}
+      - {id: D, text: "The next-hop address carried in the routing update", explanation: "Incorrect. uRPF inspects data packets, not routing updates."}
+    answer: [B]
+    explanation: "uRPF helps drop spoofed source addresses (BCP 38/BCP 84) using the existing CEF table."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3704", "https://www.rfc-editor.org/rfc/rfc2827"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which interface command enables strict-mode uRPF for IPv4?"
+    choices:
+      - {id: A, text: "ip verify unicast source reachable-via any", explanation: "Incorrect. 'any' is loose mode."}
+      - {id: B, text: "ip urpf strict", explanation: "Incorrect. This is not IOS XE syntax."}
+      - {id: C, text: "ip verify unicast source reachable-via rx", explanation: "Correct. 'rx' requires the best path to the source to use the receiving interface."}
+      - {id: D, text: "ip verify source", explanation: "Incorrect. That is IP Source Guard on switches, based on DHCP snooping."}
+    answer: [C]
+    explanation: "Strict: reachable-via rx. Loose: reachable-via any. Both need CEF."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "When does a packet pass a loose-mode uRPF check?"
+    choices:
+      - {id: A, text: "When the source address is in an RFC 1918 range", explanation: "Incorrect. uRPF does not treat private addresses specially."}
+      - {id: B, text: "When the source is reachable through the interface on which the packet arrived", explanation: "Incorrect. That is strict mode."}
+      - {id: C, text: "When the FIB has a route to the source through any interface (not counting the default route)", explanation: "Correct. Loose mode only requires that the source is routable."}
+      - {id: D, text: "When the packet's TTL is greater than 1", explanation: "Incorrect. TTL is not part of uRPF."}
+    answer: [C]
+    explanation: "Loose mode suits asymmetric or multihomed edges; it drops sources with no route or with a route to Null0."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0004
+    difficulty: medium
+    type: single
+    question: "What must be enabled for uRPF to work on Cisco IOS XE?"
+    choices:
+      - {id: A, text: "NetFlow on the interface so that the flow cache contains source information", explanation: "Incorrect. NetFlow is not required."}
+      - {id: B, text: "CEF", explanation: "Correct. uRPF performs its lookup in the CEF FIB."}
+      - {id: C, text: "An inbound ACL on the same interface that permits the source", explanation: "Incorrect. An ACL is optional."}
+      - {id: D, text: "OSPF or another dynamic routing protocol", explanation: "Incorrect. Static routes in the FIB are enough."}
+    answer: [B]
+    explanation: "CEF is enabled by default on IOS XE; 'ip cef' must not be disabled."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 is dual-homed to ISP-A (Gi0/0/0) and ISP-B (Gi0/0/1) and uses ISP-A as its preferred path for all prefixes. After strict uRPF was enabled on both uplinks, some return traffic is dropped. Why?
+    choices:
+      - {id: A, text: "Strict uRPF drops packets from sources whose best path is via the other uplink", explanation: "Correct. Return traffic arriving on ISP-B fails because the best path back uses ISP-A."}
+      - {id: B, text: "Strict uRPF drops all packets from public addresses", explanation: "Incorrect. Public sources with matching routes pass."}
+      - {id: C, text: "uRPF cannot be enabled on two interfaces of the same router", explanation: "Incorrect. It can be enabled on any number of interfaces."}
+      - {id: D, text: "Strict mode requires the 'allow-self-ping' keyword before it permits any return traffic from the Internet", explanation: "Incorrect. allow-self-ping concerns pings from the router to itself."}
+    answer: [A]
+    explanation: "Use loose mode on multihomed Internet uplinks where traffic is asymmetric; keep strict mode on single-homed customer-facing edges."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "R1's only route toward the Internet is a default route through Gi0/0/0. Strict uRPF is enabled on Gi0/0/0, and all Internet return traffic is dropped. Which keyword fixes this?"
+    choices:
+      - {id: A, text: "any", explanation: "Incorrect. Loose mode also ignores the default route unless allow-default is set."}
+      - {id: B, text: "allow-self-ping", explanation: "Incorrect. It does not change default-route handling."}
+      - {id: C, text: "log", explanation: "Incorrect. Logging does not change the check result."}
+      - {id: D, text: "allow-default", explanation: "Correct. The default route is then accepted as a valid path for the uRPF check."}
+    answer: [D]
+    explanation: "'ip verify unicast source reachable-via rx allow-default' accepts sources covered by the default route through the receiving interface."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0007
+    difficulty: hard
+    type: single
+    question: "An ISP installs a route to Null0 for an attacking source prefix in the routers that run loose uRPF on their peering links. What happens to packets from that source?"
+    choices:
+      - {id: A, text: "They pass, because loose mode accepts any route in the FIB", explanation: "Incorrect. A route that points to Null0 does not count as a valid path."}
+      - {id: B, text: "They are rate-limited by CoPP", explanation: "Incorrect. CoPP protects the control plane, not transit traffic."}
+      - {id: C, text: "They are forwarded to Null0 and then logged", explanation: "Incorrect. uRPF drops them on ingress."}
+      - {id: D, text: "They fail the uRPF check and are dropped at the edge", explanation: "Correct. This is source-based remotely triggered black hole (S/RTBH) filtering."}
+    answer: [D]
+    explanation: "S/RTBH: a trigger router advertises the attacker prefix with a next hop that resolves to Null0, and loose uRPF drops the traffic."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Packets from 192.0.2.50 fail the uRPF check on Gi0/0/0. What happens to them?
+      ```
+      access-list 110 permit ip host 192.0.2.50 any log
+      access-list 110 deny ip any any
+      interface GigabitEthernet0/0/0
+       ip verify unicast source reachable-via rx 110
+      ```
+    choices:
+      - {id: A, text: "They are forwarded and logged, because ACL 110 permits them", explanation: "Correct. The ACL is evaluated only for packets that fail uRPF; permit means forward anyway."}
+      - {id: B, text: "They are dropped, because a uRPF failure always overrides the ACL", explanation: "Incorrect. A permit in the uRPF ACL makes an exception."}
+      - {id: C, text: "They are dropped silently, because the ACL is applied inbound", explanation: "Incorrect. The ACL is not an interface access-group here."}
+      - {id: D, text: "They are sent to the CPU for a second uRPF check", explanation: "Incorrect. No second check occurs."}
+    answer: [A]
+    explanation: "The optional uRPF ACL lets an operator make exceptions or log failed packets (permit = forward, deny = drop)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does it show?
+      ```
+      R1# show ip interface GigabitEthernet0/0/2 | include verify|drops
+        IP verify source reachable-via RX
+         1572 verification drops
+         0 suppressed verification drops
+      ```
+    choices:
+      - {id: A, text: "Loose uRPF is enabled and has permitted 1572 packets", explanation: "Incorrect. RX means strict mode, and the counter counts drops."}
+      - {id: B, text: "IP Source Guard is enabled and dropped 1572 ARP packets", explanation: "Incorrect. This is uRPF on a routed interface."}
+      - {id: C, text: "Strict uRPF is enabled and has dropped 1572 packets that failed the check", explanation: "Correct. 'reachable-via RX' is strict mode."}
+      - {id: D, text: "An ACL on uRPF has suppressed 1572 drops", explanation: "Incorrect. Suppressed drops (permitted by a uRPF ACL) are 0."}
+    answer: [C]
+    explanation: "A rising drop count from legitimate users often points to asymmetric routing on that interface."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0010
+    difficulty: easy
+    type: single
+    question: "Which command enables loose-mode uRPF for IPv6 on an interface?"
+    choices:
+      - {id: A, text: "ipv6 verify unicast source reachable-via any", explanation: "Correct. The IPv6 form mirrors the IPv4 command."}
+      - {id: B, text: "ip verify unicast source reachable-via any ipv6", explanation: "Incorrect. The IPv4 command has no ipv6 keyword."}
+      - {id: C, text: "ipv6 urpf loose", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "ipv6 traffic-filter URPF in", explanation: "Incorrect. That applies an IPv6 ACL."}
+    answer: [A]
+    explanation: "Strict IPv6 mode: 'ipv6 verify unicast source reachable-via rx'. IPv6 CEF must be enabled."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "Where is strict uRPF most appropriate?"
+    choices:
+      - {id: A, text: "On core links with equal and unequal cost paths in every direction", explanation: "Incorrect. Unequal or asymmetric core paths cause legitimate drops."}
+      - {id: B, text: "On a multihomed Internet edge with asymmetric routing between the ISPs", explanation: "Incorrect. Asymmetry makes strict mode drop valid traffic."}
+      - {id: C, text: "On the loopback interface used for management", explanation: "Incorrect. Loopbacks do not receive transit traffic."}
+      - {id: D, text: "On a single-homed customer or LAN edge", explanation: "Correct. All legitimate sources there are reached back through the same interface."}
+    answer: [D]
+    explanation: "BCP 84 recommends strict mode at single-homed edges and loose or feasible-path approaches where routing is asymmetric."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about uRPF modes are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Strict mode checks that the source is reachable via the receiving interface", explanation: "Correct. This blocks spoofing from the wrong direction."}
+      - {id: B, text: "Loose mode checks that the source is reachable via the receiving interface or any equal-cost interface", explanation: "Incorrect. Loose mode accepts any interface."}
+      - {id: C, text: "Loose mode only verifies that the source exists in the FIB", explanation: "Correct. Any interface (except Null0) is accepted."}
+      - {id: D, text: "Both modes check the destination address", explanation: "Incorrect. Both check the source."}
+    answer: [A, C]
+    explanation: "In strict mode, ECMP is handled: the packet passes if any of the equal-cost best paths uses the receiving interface."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0013
+    difficulty: hard
+    type: single
+    question: "A spoofed packet with source 10.20.0.5 arrives on the Internet-facing interface, which runs loose uRPF. The internal network has a route for 10.20.0.0/16. What happens?"
+    choices:
+      - {id: A, text: "It is dropped, because loose mode rejects RFC 1918 sources on Internet interfaces", explanation: "Incorrect. uRPF has no special handling for private ranges."}
+      - {id: B, text: "It passes the loose check, because a route to the source exists", explanation: "Correct. Loose mode does not care about the interface; an ingress ACL for bogons is still needed."}
+      - {id: C, text: "It is dropped, because the route points to an internal interface", explanation: "Incorrect. That logic applies to strict mode only."}
+      - {id: D, text: "It is forwarded back out the Internet interface", explanation: "Incorrect. uRPF does not reflect packets."}
+    answer: [B]
+    explanation: "Combine loose uRPF with an inbound anti-spoofing ACL that denies internal and bogon sources arriving from the Internet."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0014
+    difficulty: medium
+    type: single
+    question: "Hosts on a LAN interface with strict uRPF still obtain addresses from a DHCP server through the router's relay. Why are their DHCPDISCOVER packets not dropped?"
+    choices:
+      - {id: A, text: "DHCP packets are processed before CEF", explanation: "Incorrect. That is not the reason."}
+      - {id: B, text: "The relay rewrites the source before uRPF is checked", explanation: "Incorrect. uRPF is checked on ingress, before relay processing."}
+      - {id: C, text: "uRPF allows packets with source 0.0.0.0 and destination 255.255.255.255", explanation: "Correct. This exception keeps DHCP and BOOTP working."}
+      - {id: D, text: "The LAN interface installs a connected route to 0.0.0.0 when the DHCP relay is configured", explanation: "Incorrect. 0.0.0.0 is not a connected route."}
+    answer: [C]
+    explanation: "Without this exception, every DHCP client would fail the check because 0.0.0.0 is not a routable source."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      A branch router has two WAN links to headquarters with OSPF costs 10 (Gi0/0/0) and 20 (Gi0/0/1). Headquarters sends some traffic to the branch over Gi0/0/1 because of its own policy. Strict uRPF on both WAN links drops part of the traffic. Which change keeps spoofing protection with the least risk?
+    choices:
+      - {id: A, text: "Remove uRPF from the WAN links and enable strict mode on the branch LAN interface", explanation: "Correct. LAN sources are single-homed, so strict mode there blocks spoofing without WAN asymmetry problems."}
+      - {id: B, text: "Enable 'allow-default' on both WAN links", explanation: "Incorrect. The issue is asymmetric specific routes, not a default route."}
+      - {id: C, text: "Change the OSPF costs to make both links equal and keep strict mode", explanation: "Incorrect. ECMP helps only if both paths are always equal; any later change breaks it again."}
+      - {id: D, text: "Disable CEF on the WAN links", explanation: "Incorrect. uRPF requires CEF."}
+    answer: [A]
+    explanation: "Apply uRPF where the source direction is predictable; use loose mode on asymmetric links if a check is still needed there."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which statement about uRPF and multicast traffic is correct?"
+    choices:
+      - {id: A, text: "Unicast RPF drops all multicast packets on the interface", explanation: "Incorrect. uRPF applies to unicast traffic."}
+      - {id: B, text: "Multicast routing performs its own RPF check, separate from unicast RPF", explanation: "Correct. PIM uses RPF to accept multicast only on the interface toward the source."}
+      - {id: C, text: "uRPF must be enabled for PIM to work", explanation: "Incorrect. Multicast RPF works without unicast RPF."}
+      - {id: D, text: "Multicast sources must be added to a uRPF ACL, or their packets are dropped on every interface", explanation: "Incorrect. No such requirement exists."}
+    answer: [B]
+    explanation: "Both use the unicast routing table for the reverse path, but they are different features with different purposes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0017
+    difficulty: easy
+    type: single
+    question: "Which type of attack does uRPF mainly mitigate?"
+    choices:
+      - {id: A, text: "Attacks that use spoofed source IP addresses", explanation: "Correct. Spoofed sources usually arrive on an interface that does not lead back to them."}
+      - {id: B, text: "Brute-force password attacks on SSH", explanation: "Incorrect. Login protection (login block-for, AAA) addresses that."}
+      - {id: C, text: "ARP cache poisoning on a LAN", explanation: "Incorrect. Dynamic ARP Inspection addresses that."}
+      - {id: D, text: "Rogue IPv6 router advertisements sent by hosts on an access VLAN", explanation: "Incorrect. RA Guard addresses that."}
+    answer: [A]
+    explanation: "Spoofed sources are common in reflection and amplification DDoS attacks; ingress filtering limits them at the edge."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0018
+    difficulty: medium
+    type: single
+    question: "What does the 'allow-self-ping' option of uRPF do?"
+    choices:
+      - {id: A, text: "It allows ping replies from the default route", explanation: "Incorrect. That is closer to allow-default."}
+      - {id: B, text: "It exempts all ICMP traffic from the uRPF check on the interface", explanation: "Incorrect. Only the router's self-ping is exempt."}
+      - {id: C, text: "It lets the router ping itself through the interface even when the check would fail", explanation: "Correct. It permits self-pings sourced from the router's own interface addresses."}
+      - {id: D, text: "It sends an ICMP unreachable message back to the source for each packet that uRPF drops", explanation: "Incorrect. uRPF drops silently."}
+    answer: [C]
+    explanation: "Cisco recommends leaving it disabled unless needed, because it can be abused for spoofed self-ping traffic."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0019
+    difficulty: hard
+    type: single
+    question: "Strict uRPF is enabled on a LAN interface. A host there uses a static secondary address from 10.99.0.0/24, a network that R1 routes through a different interface. What happens to the host's traffic sourced from 10.99.0.10?"
+    choices:
+      - {id: A, text: "It passes, because the host is directly connected", explanation: "Incorrect. The check is about the route to the source, not physical connectivity."}
+      - {id: B, text: "It passes, because strict uRPF ignores secondary host addresses", explanation: "Incorrect. uRPF has no knowledge of host addressing."}
+      - {id: C, text: "It is redirected out of the other interface, where the best path to 10.99.0.0/24 points", explanation: "Incorrect. uRPF does not redirect packets."}
+      - {id: D, text: "It is dropped, because the best path back to 10.99.0.10 uses another interface", explanation: "Correct. The source is not reachable via the receiving interface."}
+    answer: [D]
+    explanation: "This is the intended behavior: the source is valid only behind the other interface, so from this LAN it looks spoofed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which statement about uRPF performance on IOS XE platforms is correct?"
+    choices:
+      - {id: A, text: "Every packet that is checked is punted to the CPU", explanation: "Incorrect. uRPF is a CEF/data-plane feature."}
+      - {id: B, text: "The check is done in the CEF forwarding path using the existing FIB", explanation: "Correct. No extra table is needed, so the impact is small on hardware platforms."}
+      - {id: C, text: "uRPF requires a separate RPF table built by NetFlow", explanation: "Incorrect. The FIB is used."}
+      - {id: D, text: "uRPF works only on process-switched traffic, so CEF must be disabled on the interface", explanation: "Incorrect. It works in the CEF path."}
+    answer: [B]
+    explanation: "Only failures that are logged through a uRPF ACL add extra processing."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on an Internet edge router. Which statement is correct?
+      ```
+      interface GigabitEthernet0/0/0
+       description Internet
+       ip verify unicast source reachable-via any allow-default
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1
+      ```
+    choices:
+      - {id: A, text: "The configuration blocks all spoofed sources from the Internet", explanation: "Incorrect. With allow-default, almost every source passes."}
+      - {id: B, text: "The configuration drops all Internet traffic because loose mode cannot use defaults", explanation: "Incorrect. allow-default makes the default route valid."}
+      - {id: C, text: "It is strict mode, because a default route is present", explanation: "Incorrect. 'any' is loose mode regardless of routes."}
+      - {id: D, text: "Almost any source passes because the default route covers it; only Null0-routed sources fail", explanation: "Correct. Loose mode with allow-default gives very little protection."}
+    answer: [D]
+    explanation: "Loose mode without allow-default is useful for S/RTBH and unroutable sources; adding allow-default largely disables the check."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0022
+    difficulty: medium
+    type: multiple
+    question: "A strict uRPF deployment drops legitimate traffic on one interface. Which two outputs help confirm the cause? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip interface <interface> to see verification drops", explanation: "Correct. It confirms that uRPF is dropping packets on that interface."}
+      - {id: B, text: "show ip cef <source address> to see which interface the FIB uses toward the source", explanation: "Correct. If it is not the receiving interface, strict mode fails."}
+      - {id: C, text: "show ip nat translations", explanation: "Incorrect. NAT does not affect the uRPF result."}
+      - {id: D, text: "show spanning-tree", explanation: "Incorrect. STP is not related to uRPF."}
+    answer: [A, B]
+    explanation: "A uRPF ACL with 'permit ... log' can also log the sources that fail without dropping them."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.c-q0023
+    difficulty: hard
+    type: config-task
+    question: "On R1, enable strict uRPF for IPv4 and IPv6 on the branch LAN GigabitEthernet0/0/2, and loose uRPF (IPv4) on the two Internet uplinks GigabitEthernet0/0/0 and Gi0/0/1 so that S/RTBH works. Log (but still drop) IPv4 failures on the LAN. Include verification."
+    model_answer: |
+      access-list 120 deny ip any any log
+      interface GigabitEthernet0/0/2
+       ip verify unicast source reachable-via rx 120
+       ipv6 verify unicast source reachable-via rx
+      interface GigabitEthernet0/0/0
+       ip verify unicast source reachable-via any
+      interface GigabitEthernet0/0/1
+       ip verify unicast source reachable-via any
+      end
+      show ip interface GigabitEthernet0/0/2 | include verify|drops
+      show ipv6 interface GigabitEthernet0/0/2 | include verify
+      show ip cef 192.0.2.50
+      show ip access-lists 120
+    explanation: "A deny entry in the uRPF ACL keeps the drop and logs it. Loose mode without allow-default drops sources routed to Null0 by the RTBH trigger."
+    references: *R
+    source: original

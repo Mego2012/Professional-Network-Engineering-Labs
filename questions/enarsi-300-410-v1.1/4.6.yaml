@@ -1,0 +1,377 @@
+certification: enarsi-300-410-v1.1
+topic: "4.6"
+questions:
+  - id: enarsi-300-410-v1.1-4.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which NetFlow export version uses templates so that records can contain flexible fields, including IPv6?"
+    choices:
+      - {id: A, text: "Version 5, with its fixed IPv4 record format", explanation: "Incorrect. v5 has a fixed IPv4-only format."}
+      - {id: B, text: "Version 1, the original Cisco format", explanation: "Incorrect. v1 is an early fixed format."}
+      - {id: C, text: "Version 9", explanation: "Correct. v9 sends template records that describe the data records."}
+      - {id: D, text: "Version 7, used by Catalyst switches", explanation: "Incorrect. v7 is a fixed legacy format."}
+    answer: [C]
+    explanation: "IPFIX (sometimes called v10, RFC 7011) is the IETF standard based on v9."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3954", "https://www.rfc-editor.org/rfc/rfc7011"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0002
+    difficulty: easy
+    type: single
+    question: "Which three Flexible NetFlow components are configured and linked to monitor traffic on an interface?"
+    choices:
+      - {id: A, text: "Class map, policy map and service policy", explanation: "Incorrect. Those are QoS (MQC) components."}
+      - {id: B, text: "Flow record, flow exporter and flow monitor", explanation: "Correct. The monitor references a record and exporter and is applied to the interface."}
+      - {id: C, text: "Sampler, collector and probe", explanation: "Incorrect. A sampler is optional and there are no 'probe' objects."}
+      - {id: D, text: "Template, view and community, linked under the interface with one command", explanation: "Incorrect. These are not FNF objects."}
+    answer: [B]
+    explanation: "Apply with 'ip flow monitor <name> input|output' (or 'ipv6 flow monitor') on the interface."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0003
+    difficulty: medium
+    type: single
+    question: "In a Flexible NetFlow record, what is the difference between 'match' and 'collect' fields?"
+    choices:
+      - {id: A, text: "match fields are key fields that define a flow; collect fields are non-key data gathered per flow", explanation: "Correct. A new combination of key values creates a new flow."}
+      - {id: B, text: "match fields are exported; collect fields stay local", explanation: "Incorrect. Both are exported."}
+      - {id: C, text: "match filters which packets are monitored, like an ACL", explanation: "Incorrect. All packets on the interface are accounted; match defines flow keys."}
+      - {id: D, text: "collect fields are used only for IPv6 records, while match fields are used for IPv4 records", explanation: "Incorrect. Both apply to any protocol."}
+    answer: [A]
+    explanation: "Example: 'match ipv4 source address' (key) and 'collect counter bytes long' (non-key)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      The collector receives nothing from R1. Refer to the configuration. What is missing?
+      ```
+      flow exporter EXP-COLL
+       destination 10.0.99.60
+       transport udp 2055
+       source Loopback0
+      flow monitor MON-IPV4
+       record netflow ipv4 original-input
+      interface GigabitEthernet0/0/1
+       ip flow monitor MON-IPV4 input
+      ```
+    choices:
+      - {id: A, text: "The interface needs 'ip flow ingress'", explanation: "Incorrect. That is a traditional NetFlow command; FNF uses the monitor."}
+      - {id: B, text: "The record must be user-defined", explanation: "Incorrect. Predefined records are valid."}
+      - {id: C, text: "The monitor does not reference the exporter ('exporter EXP-COLL')", explanation: "Correct. Flows are cached locally but never exported."}
+      - {id: D, text: "The exporter must use TCP transport so the collector can acknowledge each export packet", explanation: "Incorrect. NetFlow export normally uses UDP."}
+    answer: [C]
+    explanation: "'show flow monitor MON-IPV4 cache' shows flows locally; 'show flow exporter statistics' shows nothing sent."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0005
+    difficulty: medium
+    type: single
+    question: "What are the default active and inactive timeouts of a Flexible NetFlow cache on IOS XE?"
+    choices:
+      - {id: A, text: "Active 60 seconds, inactive 15 seconds", explanation: "Incorrect. 60 s is a common tuned active value, not the default."}
+      - {id: B, text: "Active 1800 seconds, inactive 15 seconds", explanation: "Correct. Long flows are exported every 30 minutes, idle flows after 15 s."}
+      - {id: C, text: "Active 15 seconds, inactive 1800 seconds", explanation: "Incorrect. The values are reversed."}
+      - {id: D, text: "Active 300 seconds, inactive 300 seconds", explanation: "Incorrect. These are not the defaults."}
+    answer: [B]
+    explanation: "Collectors graphing per-minute traffic need 'cache timeout active 60' to avoid spikes from long-lived flows."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0006
+    difficulty: medium
+    type: single
+    question: "Which key fields define a flow in traditional NetFlow (v5)?"
+    choices:
+      - {id: A, text: "Source/destination MAC, VLAN and EtherType", explanation: "Incorrect. These are Layer 2 fields."}
+      - {id: B, text: "Source and destination IP addresses only, with all packets between two hosts in one flow", explanation: "Incorrect. More fields are used."}
+      - {id: C, text: "Destination IP, next hop and output interface", explanation: "Incorrect. These are not the traditional keys."}
+      - {id: D, text: "Source/destination IP and ports, protocol, ToS and input interface", explanation: "Correct. These seven fields form the traditional flow key."}
+    answer: [D]
+    explanation: "Packets that share all seven values belong to the same unidirectional flow."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0007
+    difficulty: hard
+    type: scenario
+    question: |-
+      A new collector shows 'unknown template' errors and discards R1's NetFlow v9 data for several minutes after restarting. Why?
+    choices:
+      - {id: A, text: "Data records cannot be decoded until the collector receives the template, which is resent only periodically", explanation: "Correct. Lower the template timeout ('template data timeout') to resend templates more often."}
+      - {id: B, text: "NetFlow v9 requires TCP and the collector uses UDP", explanation: "Incorrect. v9 is normally exported over UDP."}
+      - {id: C, text: "The collector must be configured with R1's community string", explanation: "Incorrect. NetFlow has no community string."}
+      - {id: D, text: "v9 does not support templates, so the collector must be preloaded with R1's record format before it starts", explanation: "Incorrect. Templates are the core of v9."}
+    answer: [A]
+    explanation: "Templates describe the fields; a collector that restarts loses them until the exporter resends."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0008
+    difficulty: easy
+    type: single
+    question: "Which command displays the flows currently in the cache of flow monitor MON-IPV4?"
+    choices:
+      - {id: A, text: "show flow exporter MON-IPV4", explanation: "Incorrect. That shows exporter settings."}
+      - {id: B, text: "show ip cache flow MON-IPV4", explanation: "Incorrect. 'show ip cache flow' is for traditional NetFlow and has no monitor name."}
+      - {id: C, text: "show flow monitor MON-IPV4 cache", explanation: "Correct. It lists flows with key and non-key fields."}
+      - {id: D, text: "show netflow monitor MON-IPV4 flows", explanation: "Incorrect. This is not valid syntax."}
+    answer: [C]
+    explanation: "Add 'format table' or 'sort' options to organize the output."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0009
+    difficulty: medium
+    type: single
+    question: "Which statement about NetFlow v5 is correct?"
+    choices:
+      - {id: A, text: "It supports IPv6 and MPLS fields", explanation: "Incorrect. v5 is IPv4-only with fixed fields."}
+      - {id: B, text: "It has a fixed IPv4 record format and cannot export IPv6 flows", explanation: "Correct. IPv6 needs v9, IPFIX or FNF."}
+      - {id: C, text: "It uses templates", explanation: "Incorrect. Templates came with v9."}
+      - {id: D, text: "It exports flow records over SNMP traps to the collector", explanation: "Incorrect. Export uses UDP."}
+    answer: [B]
+    explanation: "Many legacy collectors still accept v5, but new deployments use v9 or IPFIX."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      The collector at 10.0.99.60 listens on UDP 2055 and sees no packets. Refer to the output. What is the cause?
+      ```
+      R1# show flow exporter EXP-COLL
+      Flow Exporter EXP-COLL:
+        Description:              User defined
+        Export protocol:          NetFlow Version 9
+        Transport Configuration:
+          Destination IP address: 10.0.99.60
+          Source IP address:      10.255.0.1
+          Source Interface:       Loopback0
+          Transport Protocol:     UDP
+          Destination Port:       9996
+      ```
+    choices:
+      - {id: A, text: "The exporter sends to UDP 9996 while the collector listens on 2055", explanation: "Correct. Set 'transport udp 2055' or change the collector."}
+      - {id: B, text: "The source must be a physical interface", explanation: "Incorrect. A loopback is a good source."}
+      - {id: C, text: "Version 9 cannot be sent over UDP", explanation: "Incorrect. UDP is the usual transport."}
+      - {id: D, text: "The destination must be configured with a hostname that the collector registers in DNS", explanation: "Incorrect. An IP address is fine."}
+    answer: [A]
+    explanation: "Ports 2055, 9995, 9996 and 4739 (IPFIX) are common; the exporter and collector must agree."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0011
+    difficulty: medium
+    type: single
+    question: "Which configuration applies traditional NetFlow on an interface and exports version 9 to 10.0.99.60 port 2055?"
+    choices:
+      - {id: A, text: "interface: ip flow ingress; global: ip flow-export destination 10.0.99.60 2055 and ip flow-export version 9", explanation: "Correct. These are the traditional NetFlow commands."}
+      - {id: B, text: "interface: ip flow monitor 10.0.99.60 input; global: netflow version 9", explanation: "Incorrect. This mixes syntaxes and is invalid."}
+      - {id: C, text: "interface: ip netflow enable; global: ip netflow collector 10.0.99.60", explanation: "Incorrect. These are not IOS commands."}
+      - {id: D, text: "interface: flow exporter 10.0.99.60 and ip flow ingress; global: ip flow-export version 5 and ip flow-export source Loopback0", explanation: "Incorrect. Exporters are global objects in FNF."}
+    answer: [A]
+    explanation: "On IOS XE, traditional commands are often converted to Flexible NetFlow internally; FNF is the recommended method."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0012
+    difficulty: hard
+    type: single
+    question: "The collector graphs traffic per minute, but a long file transfer appears as one huge spike every 30 minutes. Which change fixes this?"
+    choices:
+      - {id: A, text: "cache timeout inactive 1 under the flow monitor", explanation: "Incorrect. The flow is active; the inactive timer does not expire."}
+      - {id: B, text: "Change the exporter to UDP port 4739", explanation: "Incorrect. The port does not change timing."}
+      - {id: C, text: "Use NetFlow v5 instead of v9", explanation: "Incorrect. The version does not change timeout behavior."}
+      - {id: D, text: "cache timeout active 60 under the flow monitor", explanation: "Correct. Long flows are then exported every minute."}
+    answer: [D]
+    explanation: "The active timeout bounds how long a continuing flow stays in the cache before an update is exported."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two advantages does Flexible NetFlow have over traditional NetFlow v5? (Choose two.)"
+    choices:
+      - {id: A, text: "User-defined key and non-key fields", explanation: "Correct. Records can match exactly what is needed."}
+      - {id: B, text: "Multiple monitors and exporters per interface and per address family", explanation: "Correct. For example IPv4 and IPv6 monitors to different collectors."}
+      - {id: C, text: "Encryption of all export packets by default", explanation: "Incorrect. Export is not encrypted by default."}
+      - {id: D, text: "No CPU or memory cost on the router", explanation: "Incorrect. Flow caches use resources."}
+    answer: [A, B]
+    explanation: "FNF also supports sampling, IPv6, MPLS and application fields with suitable records."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      IPv6 flows do not appear in the collector, while IPv4 flows do. Refer to the configuration. What is missing?
+      ```
+      flow monitor MON-IPV4
+       exporter EXP-COLL
+       record netflow ipv4 original-input
+      interface GigabitEthernet0/0/1
+       ip flow monitor MON-IPV4 input
+       ipv6 address 2001:db8:30::1/64
+      ```
+    choices:
+      - {id: A, text: "IPv6 CEF must be disabled so that IPv6 packets are process-switched and accounted by the IPv4 monitor", explanation: "Incorrect. NetFlow works with CEF."}
+      - {id: B, text: "'ip flow monitor MON-IPV4 input ipv6' on the interface", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "An exporter version 5 for IPv6", explanation: "Incorrect. v5 cannot carry IPv6."}
+      - {id: D, text: "An IPv6 monitor with an IPv6 record applied with 'ipv6 flow monitor <name> input'", explanation: "Correct. IPv4 and IPv6 need separate records and monitors."}
+    answer: [D]
+    explanation: "For example 'flow monitor MON-IPV6' with 'record netflow ipv6 original-input' and the same exporter."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0015
+    difficulty: medium
+    type: single
+    question: "What is the purpose of a flow sampler on a busy interface?"
+    choices:
+      - {id: A, text: "It encrypts the export packets", explanation: "Incorrect. Samplers do not encrypt."}
+      - {id: B, text: "It accounts only a subset of packets (for example 1 out of 100) to reduce resource use", explanation: "Correct. The collector scales the counts using the sampling rate."}
+      - {id: C, text: "It filters out IPv6 traffic", explanation: "Incorrect. Samplers are not protocol filters."}
+      - {id: D, text: "It compresses the flow cache so that more flows fit into the same amount of memory", explanation: "Incorrect. Samplers do not compress."}
+    answer: [B]
+    explanation: "Example: 'sampler SAMP-100 / mode random 1 out-of 100' and 'ip flow monitor MON sampler SAMP-100 input'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0016
+    difficulty: easy
+    type: single
+    question: "Which transport does NetFlow v9 export normally use?"
+    choices:
+      - {id: A, text: "TCP with a persistent session", explanation: "Incorrect. TCP is not the usual NetFlow transport."}
+      - {id: B, text: "ICMP", explanation: "Incorrect. Export is not carried in ICMP."}
+      - {id: C, text: "UDP", explanation: "Correct. Export packets are sent as UDP datagrams to the collector."}
+      - {id: D, text: "SNMP traps", explanation: "Incorrect. SNMP is separate."}
+    answer: [C]
+    explanation: "Because UDP is unreliable, export packets carry sequence numbers so collectors can detect losses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0017
+    difficulty: medium
+    type: single
+    question: "A security team suspects a host is scanning the network. Which NetFlow data helps most?"
+    choices:
+      - {id: A, text: "SNMP interface counters only, polled every minute from the router", explanation: "Incorrect. Counters do not show per-host behavior."}
+      - {id: B, text: "One long flow with a large byte count", explanation: "Incorrect. That suggests a large transfer, not a scan."}
+      - {id: C, text: "Syslog messages about interface resets", explanation: "Incorrect. These are not flow data."}
+      - {id: D, text: "Many short flows from one source to many destination addresses or ports", explanation: "Correct. Scans create a characteristic pattern of small flows."}
+    answer: [D]
+    explanation: "NetFlow supports capacity planning, billing, troubleshooting and security analysis."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0018
+    difficulty: hard
+    type: single
+    question: "A monitor is applied with 'ip flow monitor MON-IPV4 output' only on the WAN interface. Which traffic is accounted?"
+    choices:
+      - {id: A, text: "All traffic arriving on the WAN interface", explanation: "Incorrect. Output monitors see traffic leaving the interface."}
+      - {id: B, text: "Only traffic sent by the router itself", explanation: "Incorrect. Transit traffic leaving the interface is accounted."}
+      - {id: C, text: "Traffic leaving the router through the WAN interface", explanation: "Correct. Inbound WAN traffic is not accounted by this monitor."}
+      - {id: D, text: "Both directions, because NetFlow flows are bidirectional", explanation: "Incorrect. NetFlow flows are unidirectional."}
+    answer: [C]
+    explanation: "Apply input monitors on all interfaces (or input and output on the WAN) to see both directions."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0019
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show flow exporter statistics
+      Flow Exporter EXP-COLL:
+        Packet send statistics (last cleared 00:20:11 ago):
+          Successfully sent:         0                     (0 bytes)
+        Client send statistics:
+          Client: Flow Monitor MON-IPV4
+            Records added:           0
+      ```
+    choices:
+      - {id: A, text: "The collector rejected all records", explanation: "Incorrect. NetFlow has no reject message."}
+      - {id: B, text: "No records were added, so the monitor is probably not applied or sees no traffic", explanation: "Correct. Check 'show flow interface' and the monitor cache."}
+      - {id: C, text: "The exporter destination is unreachable", explanation: "Incorrect. Records would be added even if sending failed."}
+      - {id: D, text: "The template timeout is too high, so data records wait in the cache until the next template is sent", explanation: "Incorrect. Data records would still be added."}
+    answer: [B]
+    explanation: "'show flow interface GigabitEthernet0/0/1' confirms which monitors are applied in which direction."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0020
+    difficulty: medium
+    type: single
+    question: "Why is a loopback interface commonly configured as the source of flow exports?"
+    choices:
+      - {id: A, text: "Collectors require loopback addresses", explanation: "Incorrect. Any address works if the collector expects it."}
+      - {id: B, text: "Exports from loopbacks are encrypted", explanation: "Incorrect. No encryption is added."}
+      - {id: C, text: "It is the only interface type that can send UDP datagrams toward a collector", explanation: "Incorrect. Any interface can."}
+      - {id: D, text: "The collector sees a stable device address regardless of which interface the export leaves", explanation: "Correct. It simplifies device identification and ACLs."}
+    answer: [D]
+    explanation: "Without a source, the export uses the outgoing interface address, which can change with routing."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0021
+    difficulty: easy
+    type: single
+    question: "What does a NetFlow collector do?"
+    choices:
+      - {id: A, text: "It creates flows by inspecting packets on the router", explanation: "Incorrect. The router (exporter) creates flows."}
+      - {id: B, text: "It forwards user traffic between VLANs", explanation: "Incorrect. Collectors do not forward traffic."}
+      - {id: C, text: "It receives, stores and analyzes flow records exported by network devices", explanation: "Correct. Analysis tools then report top talkers, applications and trends."}
+      - {id: D, text: "It assigns IP addresses to flows so that routers can identify which application created each flow", explanation: "Incorrect. That is not a collector function."}
+    answer: [C]
+    explanation: "Exporter (router/switch) builds flows and sends them; the collector receives and processes them."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.6-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure Flexible NetFlow on R1: a custom IPv4 record keyed on source/destination address, protocol, ports and input interface, collecting bytes, packets and timestamps; an exporter to 10.0.99.60 UDP 2055 from Loopback0 (v9); a monitor with a 60-second active timeout; applied inbound on Gi0/0/0 and Gi0/0/1. Include verification."
+    model_answer: |
+      flow record REC-IPV4
+       match ipv4 source address
+       match ipv4 destination address
+       match ipv4 protocol
+       match transport source-port
+       match transport destination-port
+       match interface input
+       collect counter bytes long
+       collect counter packets long
+       collect timestamp absolute first
+       collect timestamp absolute last
+      flow exporter EXP-COLL
+       destination 10.0.99.60
+       source Loopback0
+       transport udp 2055
+       export-protocol netflow-v9
+      flow monitor MON-IPV4
+       record REC-IPV4
+       exporter EXP-COLL
+       cache timeout active 60
+      interface GigabitEthernet0/0/0
+       ip flow monitor MON-IPV4 input
+      interface GigabitEthernet0/0/1
+       ip flow monitor MON-IPV4 input
+      end
+      show flow monitor MON-IPV4 cache
+      show flow exporter statistics
+      show flow interface GigabitEthernet0/0/0
+    explanation: "A record cannot be changed while a monitor using it is applied; remove the monitor from interfaces first."
+    references: *R
+    source: original

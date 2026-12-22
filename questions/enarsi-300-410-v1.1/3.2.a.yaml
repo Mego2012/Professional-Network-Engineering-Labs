@@ -1,0 +1,383 @@
+certification: enarsi-300-410-v1.1
+topic: "3.2.a"
+questions:
+  - id: enarsi-300-410-v1.1-3.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which field does a standard IPv4 ACL match?"
+    choices:
+      - {id: A, text: "Source and destination IP addresses", explanation: "Incorrect. Matching destinations requires an extended ACL."}
+      - {id: B, text: "Source IP address only", explanation: "Correct. Standard ACLs (1-99, 1300-1999 or named standard) match only the source."}
+      - {id: C, text: "Destination TCP or UDP port", explanation: "Incorrect. Ports require an extended ACL."}
+      - {id: D, text: "Source MAC address of the frame", explanation: "Incorrect. MAC ACLs are a separate Layer 2 feature."}
+    answer: [B]
+    explanation: "Extended ACLs (100-199, 2000-2699 or named extended) match protocol, source, destination, ports and more."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "What happens to a packet that matches no entry in an IPv4 ACL applied to an interface?"
+    choices:
+      - {id: A, text: "It is permitted, because ACLs only drop what they explicitly deny", explanation: "Incorrect. Every ACL ends with an implicit deny."}
+      - {id: B, text: "It is sent to the CPU for logging and then forwarded to its destination", explanation: "Incorrect. Unmatched packets are not logged by default."}
+      - {id: C, text: "It is denied by the implicit 'deny any' at the end of the ACL", explanation: "Correct. An ACL with only deny entries therefore blocks all traffic."}
+      - {id: D, text: "It is evaluated against the next ACL on the interface", explanation: "Incorrect. Only one ACL per direction per protocol applies to an interface."}
+    answer: [C]
+    explanation: "The implicit deny is not shown and has no hit counter; add 'deny ip any any log' explicitly to see counts."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0003
+    difficulty: medium
+    type: calculation
+    question: "Which address and wildcard mask match exactly the hosts 10.1.16.0 through 10.1.31.255?"
+    choices:
+      - {id: A, text: "10.1.16.0 0.0.31.255", explanation: "Incorrect. This matches 10.1.0.0-10.1.31.255, because the base is not aligned to the mask."}
+      - {id: B, text: "10.1.16.0 0.0.16.255", explanation: "Incorrect. A wildcard of 16 in the third octet ignores only one bit, which matches 10.1.0.x and 10.1.16.x."}
+      - {id: C, text: "10.1.16.0 255.255.240.0", explanation: "Incorrect. That is a subnet mask, not a wildcard mask."}
+      - {id: D, text: "10.1.16.0 0.0.15.255", explanation: "Correct. 16 addresses in the third octet (16-31) = /20 = wildcard 0.0.15.255."}
+    answer: [D]
+    explanation: "Wildcard = 255.255.255.255 minus the subnet mask (255.255.240.0) = 0.0.15.255."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      After an inbound ACL is applied on the WAN interface, the OSPF adjacency on that link drops. Refer to the ACL. What is the cause?
+      ```
+      ip access-list extended WAN-IN
+       10 permit tcp any 10.10.0.0 0.0.255.255 established
+       20 permit icmp any any echo-reply
+       30 permit tcp any host 10.10.1.10 eq 443
+      interface GigabitEthernet0/0/0
+       ip access-group WAN-IN in
+      ```
+    choices:
+      - {id: A, text: "OSPF packets (IP protocol 89) are denied by the implicit deny", explanation: "Correct. Inbound ACLs filter routing protocol packets addressed to the router."}
+      - {id: B, text: "The 'established' keyword blocks OSPF because OSPF uses TCP", explanation: "Incorrect. OSPF runs directly over IP protocol 89, not TCP."}
+      - {id: C, text: "Inbound ACLs never affect control-plane traffic", explanation: "Incorrect. Inbound interface ACLs apply to traffic destined to the router too."}
+      - {id: D, text: "ICMP echo-replies are required for OSPF hellos", explanation: "Incorrect. OSPF does not use ICMP."}
+    answer: [A]
+    explanation: "Add 'permit ospf any any' (or more specific) before the end. Do the same for BGP, EIGRP, BFD, NTP and similar control traffic."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0005
+    difficulty: medium
+    type: single
+    question: "An outbound ACL on GigabitEthernet0/0/1 denies all ICMP. An engineer pings a remote host from the router itself out that interface, and the ping succeeds. Why?"
+    choices:
+      - {id: A, text: "Outbound ACLs only filter TCP and UDP traffic", explanation: "Incorrect. Extended ACLs filter ICMP as well."}
+      - {id: B, text: "Router-generated packets are not filtered by an outbound interface ACL", explanation: "Correct. Outbound ACLs filter transit traffic, not traffic the router itself originates."}
+      - {id: C, text: "The ACL must be reapplied after every change", explanation: "Incorrect. Changes to named ACLs take effect immediately."}
+      - {id: D, text: "ICMP is always permitted by an implicit permit that IOS adds for control and management traffic sent by the router", explanation: "Incorrect. There is no implicit permit in IPv4 ACLs."}
+    answer: [B]
+    explanation: "Test outbound ACLs with traffic from a host behind the router. To restrict router-originated traffic, use other features such as CoPP output policies or source restrictions."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0006
+    difficulty: easy
+    type: single
+    question: "Where should a standard ACL usually be placed?"
+    choices:
+      - {id: A, text: "As close to the destination as possible", explanation: "Correct. Matching only the source near the source would block that host from everything else."}
+      - {id: B, text: "As close to the source as possible", explanation: "Incorrect. That is the guideline for extended ACLs."}
+      - {id: C, text: "On the VTY lines only", explanation: "Incorrect. Standard ACLs are used on interfaces too."}
+      - {id: D, text: "On the loopback interface of the router that is closest to the source subnet", explanation: "Incorrect. Traffic does not transit a loopback."}
+    answer: [A]
+    explanation: "Extended ACLs can be specific, so they are placed near the source to drop unwanted traffic early."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the ACL. Users in 192.168.10.0/24 can still reach the server 10.0.0.80 on TCP 23. Why?
+      ```
+      ip access-list extended BRANCH-IN
+       10 permit ip 192.168.10.0 0.0.0.255 any
+       20 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet
+      ```
+    choices:
+      - {id: A, text: "Telnet must be matched with port 2323", explanation: "Incorrect. Telnet uses TCP 23, which 'telnet' represents."}
+      - {id: B, text: "The ACL is missing an explicit 'deny ip any any'", explanation: "Incorrect. The implicit deny exists, but the issue is entry order."}
+      - {id: C, text: "Entry 10 matches first and permits the traffic, so entry 20 is never reached", explanation: "Correct. ACLs are processed top-down and stop at the first match."}
+      - {id: D, text: "Named ACLs are processed bottom-up", explanation: "Incorrect. All IOS ACLs are processed top-down."}
+    answer: [C]
+    explanation: "Insert the deny with a lower sequence number, for example '5 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "Which command inserts a new entry between sequence numbers 10 and 20 of the named ACL BRANCH-IN?"
+    choices:
+      - {id: A, text: "ip access-list resequence BRANCH-IN 15 deny ip any any", explanation: "Incorrect. 'resequence' renumbers entries; it does not add one."}
+      - {id: B, text: "access-list BRANCH-IN insert 15 deny udp any any eq tftp", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: C, text: "ip access-list extended BRANCH-IN / insert after 10 deny udp any any eq tftp", explanation: "Incorrect. IOS has no 'insert after' command."}
+      - {id: D, text: "ip access-list extended BRANCH-IN / 15 deny udp any any eq tftp", explanation: "Correct. A sequence number at the start of the entry places it in order."}
+    answer: [D]
+    explanation: "Entries default to increments of 10. 'ip access-list resequence <name> 10 10' renumbers when there is no gap left."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. A contractor reports that HTTPS to the server works at 16:00 on a Tuesday but not at 19:00. Which statement is correct?
+      ```
+      R1# show time-range
+      time-range entry: WORKHOURS (inactive)
+         periodic weekdays 8:00 to 18:00
+         used in: IP ACL entry
+      R1# show access-lists CONTRACTOR
+      Extended IP access list CONTRACTOR
+          10 permit tcp 192.168.30.0 0.0.0.255 host 10.0.0.80 eq 443 time-range WORKHOURS (inactive)
+          20 deny ip 192.168.30.0 0.0.0.255 any log (27 matches)
+      ```
+    choices:
+      - {id: A, text: "The ACL works as designed; outside 08:00-18:00 on weekdays entry 10 is inactive", explanation: "Correct. Inactive entries are skipped, so entry 20 denies the traffic."}
+      - {id: B, text: "Entry 10 is broken because a time-range cannot be used in extended ACLs", explanation: "Incorrect. Time ranges are supported in extended ACLs."}
+      - {id: C, text: "The time range should use 'absolute' to repeat every weekday", explanation: "Incorrect. 'periodic' is the recurring form; 'absolute' sets a one-time start and end."}
+      - {id: D, text: "Entry 20 is applied only during the time range", explanation: "Incorrect. Entry 20 has no time range and is always active."}
+    answer: [A]
+    explanation: "If access is denied during working hours too, check the router clock ('show clock') and NTP, because time ranges use the local clock."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0010
+    difficulty: hard
+    type: single
+    question: "A time-based ACL entry is shown as inactive during business hours. 'show clock' displays '*00:12:41.311 UTC Mon Jan 2 2006'. What is the root cause?"
+    choices:
+      - {id: A, text: "The router clock is not synchronized, so the time range is evaluated at the wrong time", explanation: "Correct. The asterisk and the date show an unset, unsynchronized clock."}
+      - {id: B, text: "Time-based ACLs require the 'log' keyword to become active", explanation: "Incorrect. Logging does not activate time ranges."}
+      - {id: C, text: "Time ranges are applied only after the ACL is removed and reapplied to the interface", explanation: "Incorrect. Time ranges activate automatically."}
+      - {id: D, text: "Time-based ACL entries are evaluated only in standard ACLs, so extended entries with a time range always stay inactive", explanation: "Incorrect. Extended ACLs are the usual place for time ranges."}
+    answer: [A]
+    explanation: "Configure NTP and the correct time zone ('clock timezone') so periodic ranges match local working hours."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0011
+    difficulty: medium
+    type: single
+    question: "What does the 'established' keyword in an extended ACL entry match?"
+    choices:
+      - {id: A, text: "Any UDP packet of a flow that was started from the inside network", explanation: "Incorrect. 'established' applies to TCP only and keeps no state."}
+      - {id: B, text: "TCP segments that have the ACK or RST flag set", explanation: "Correct. Initial SYNs from outside do not match, so new inbound connections are blocked."}
+      - {id: C, text: "Only packets that belong to entries in the router's NAT translation table", explanation: "Incorrect. ACLs do not consult the NAT table."}
+      - {id: D, text: "Only TCP SYN packets", explanation: "Incorrect. It is the opposite: SYN-only packets do not match."}
+    answer: [B]
+    explanation: "It is a stateless approximation of return traffic; a stateful firewall (ZBFW) or reflexive ACL is more secure."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      An eBGP session between R1 (10.0.12.1) and the ISP router (10.0.12.2) works only when R1 initiates the TCP connection. Refer to R1's inbound ACL. Which entry must be added?
+      ```
+      ip access-list extended ISP-IN
+       10 permit tcp host 10.0.12.2 eq bgp host 10.0.12.1
+       20 deny ip any any log
+      ```
+    choices:
+      - {id: A, text: "permit udp host 10.0.12.2 host 10.0.12.1 eq 179", explanation: "Incorrect. BGP uses TCP, not UDP."}
+      - {id: B, text: "permit tcp host 10.0.12.2 host 10.0.12.1 established", explanation: "Incorrect. A SYN from the ISP has no ACK flag and does not match 'established'."}
+      - {id: C, text: "permit tcp host 10.0.12.2 host 10.0.12.1 eq bgp", explanation: "Correct. When the ISP initiates, its packets have destination port 179."}
+      - {id: D, text: "permit tcp any any eq 646", explanation: "Incorrect. TCP 646 is LDP."}
+    answer: [C]
+    explanation: "Entry 10 covers sessions R1 initiates (source port 179 from the peer). Both directions are needed so either side can open the session."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0013
+    difficulty: easy
+    type: single
+    question: "Which command restricts which source addresses can open Telnet or SSH sessions to the router's VTY lines?"
+    choices:
+      - {id: A, text: "ip access-group MGMT in under line vty 0 15", explanation: "Incorrect. 'ip access-group' is an interface command."}
+      - {id: B, text: "access-class MGMT in under line vty 0 15", explanation: "Correct. access-class filters incoming VTY sessions by source."}
+      - {id: C, text: "ip traffic-filter MGMT in under line vty 0 15", explanation: "Incorrect. That is not a valid IPv4 command."}
+      - {id: D, text: "transport input MGMT under line vty 0 15", explanation: "Incorrect. 'transport input' selects protocols, not source addresses."}
+    answer: [B]
+    explanation: "A standard ACL is enough for access-class because only the source address matters."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0014
+    difficulty: hard
+    type: calculation
+    question: "Which hosts does the entry 'permit ip 10.1.0.0 0.0.254.255 any' match?"
+    choices:
+      - {id: A, text: "All hosts in 10.1.0.0/16", explanation: "Incorrect. The lowest bit of the third octet is not wild, so it must match 0."}
+      - {id: B, text: "Only hosts in 10.1.0.0/24 and 10.1.254.0/24, because the wildcard is read as a range", explanation: "Incorrect. Wildcard bits are not ranges; every combination of the wild bits matches."}
+      - {id: C, text: "Hosts in 10.1.x.y where x is odd", explanation: "Incorrect. The fixed bit must equal the 0 in the address, so x must be even."}
+      - {id: D, text: "Hosts in 10.1.x.y where the third octet x is an even number", explanation: "Correct. Third-octet wildcard 254 leaves only the lowest bit checked, and it must be 0."}
+    answer: [D]
+    explanation: "Non-contiguous wildcards are allowed in ACLs. 254 = 11111110 binary, so only bit 0 of the third octet is compared."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "How many IPv4 ACLs can be applied to one router interface?"
+    choices:
+      - {id: A, text: "One inbound and one outbound", explanation: "Correct. One ACL per protocol, per interface, per direction."}
+      - {id: B, text: "Up to four in each direction, processed in sequence", explanation: "Incorrect. Applying a second ACL replaces the first."}
+      - {id: C, text: "Only one, in either direction", explanation: "Incorrect. Both directions can have an ACL."}
+      - {id: D, text: "Unlimited, if they are named ACLs", explanation: "Incorrect. Naming does not change the limit."}
+    answer: [A]
+    explanation: "An IPv6 ACL can be applied in addition, because it is a different protocol."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0016
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show ip access-lists BRANCH-IN
+      Extended IP access list BRANCH-IN
+          10 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet (112 matches)
+          20 permit tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq 443 (5310 matches)
+          30 permit icmp 192.168.10.0 0.0.0.255 any
+      R1# show ip interface GigabitEthernet0/0/1 | include access list
+        Outgoing access list is not set
+        Inbound  access list is BRANCH-IN
+      ```
+    choices:
+      - {id: A, text: "Telnet traffic to 10.0.0.80 from the branch is being blocked", explanation: "Correct. Entry 10 has 112 matches."}
+      - {id: B, text: "No ICMP has been permitted because entry 30 is ignored by the router", explanation: "Incorrect. Entry 30 is active; it simply has no matches yet."}
+      - {id: C, text: "The ACL is not applied to any interface", explanation: "Incorrect. It is applied inbound on Gi0/0/1."}
+      - {id: D, text: "Packets that match no entry are permitted", explanation: "Incorrect. The implicit deny drops them."}
+    answer: [A]
+    explanation: "'clear ip access-list counters' resets the match counters before a test."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two ranges are valid numbers for extended IPv4 ACLs on IOS XE? (Choose two.)"
+    choices:
+      - {id: A, text: "1-99", explanation: "Incorrect. 1-99 are standard ACLs."}
+      - {id: B, text: "100-199", explanation: "Correct. The original extended range."}
+      - {id: C, text: "1300-1999", explanation: "Incorrect. This is the expanded standard range."}
+      - {id: D, text: "2000-2699", explanation: "Correct. The expanded extended range."}
+    answer: [B, D]
+    explanation: "Named ACLs are preferred because they support sequence editing and descriptive names."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0018
+    difficulty: medium
+    type: single
+    question: "Which effect can the 'log' keyword on a frequently matched ACL entry have?"
+    choices:
+      - {id: A, text: "It changes the entry from deny to permit", explanation: "Incorrect. 'log' does not change the action."}
+      - {id: B, text: "It doubles the number of ACL entries that are programmed in hardware for the whole ACL", explanation: "Incorrect. That is not how logging works."}
+      - {id: C, text: "It disables the implicit deny at the end of the ACL for every packet", explanation: "Incorrect. The implicit deny is always present."}
+      - {id: D, text: "Matched packets are punted for log processing, which can raise CPU load", explanation: "Correct. IOS rate-limits ACL log messages, but heavy logging still costs CPU."}
+    answer: [D]
+    explanation: "Use 'log' on targeted entries during troubleshooting, or 'log-input' to also record the input interface and source MAC."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0019
+    difficulty: easy
+    type: single
+    question: "Which entry blocks only Telnet from 192.168.1.0/24 to host 10.0.0.1?"
+    choices:
+      - {id: A, text: "deny tcp 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23", explanation: "Correct. Protocol TCP, source network, destination host and port 23."}
+      - {id: B, text: "deny ip 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23", explanation: "Incorrect. Port numbers cannot be used with protocol 'ip'."}
+      - {id: C, text: "deny tcp host 10.0.0.1 192.168.1.0 0.0.0.255 eq 23", explanation: "Incorrect. Source and destination are reversed."}
+      - {id: D, text: "deny udp 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23", explanation: "Incorrect. Telnet uses TCP."}
+    answer: [A]
+    explanation: "Remember the order: protocol, source, source port (optional), destination, destination port."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0020
+    difficulty: hard
+    type: single
+    question: "An extended ACL denies 'tcp any host 10.0.0.80 eq 80'. Attackers send fragmented packets to the server. How are non-initial fragments of a denied flow handled by that entry?"
+    choices:
+      - {id: A, text: "The entry matches them by port, because IOS reassembles every fragment first", explanation: "Incorrect. ACLs do not reassemble packets on interfaces."}
+      - {id: B, text: "They are always dropped by IOS before the ACL is evaluated", explanation: "Incorrect. Fragments are not automatically dropped."}
+      - {id: C, text: "A deny entry with ports does not match them; they continue to later entries", explanation: "Correct. Non-initial fragments carry no L4 header, so port-based denies cannot match them."}
+      - {id: D, text: "They are converted to ICMP errors", explanation: "Incorrect. No conversion takes place."}
+    answer: [C]
+    explanation: "Use the 'fragments' keyword (for example 'deny ip any host 10.0.0.80 fragments') to control non-initial fragments explicitly."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0021
+    difficulty: medium
+    type: single
+    question: "Which time-range statement permits an ACL entry only from 1 March 2027 00:00 until 31 March 2027 23:59, once?"
+    choices:
+      - {id: A, text: "periodic daily 00:00 to 23:59", explanation: "Incorrect. That repeats every day and has no date limits."}
+      - {id: B, text: "absolute start 00:00 01 March 2027 end 23:59 31 March 2027", explanation: "Correct. 'absolute' defines a one-time start and end."}
+      - {id: C, text: "periodic March 1 to March 31", explanation: "Incorrect. 'periodic' uses days of the week and times, not dates."}
+      - {id: D, text: "absolute weekdays 2027 March 00:00 to 23:59 with the end keyword omitted", explanation: "Incorrect. This is not valid syntax."}
+    answer: [B]
+    explanation: "A time range can combine one 'absolute' statement with 'periodic' statements; periodic entries are then active only inside the absolute window."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0022
+    difficulty: hard
+    type: scenario
+    question: |-
+      A standard ACL was applied to block host 192.168.10.25 from reaching the finance server. Afterwards, the host cannot reach anything beyond R1. Refer to the configuration on R1, the branch router directly connected to the host. What is the best fix?
+      ```
+      access-list 15 deny host 192.168.10.25
+      access-list 15 permit any
+      interface GigabitEthernet0/0/1
+       description Branch LAN
+       ip access-group 15 in
+      ```
+    choices:
+      - {id: A, text: "Add 'access-list 15 permit host 192.168.10.25' at the end", explanation: "Incorrect. The deny is matched first, so the new entry is never used."}
+      - {id: B, text: "Apply ACL 15 outbound on the same LAN interface", explanation: "Incorrect. Outbound on the LAN interface would filter traffic going to the host, not from it."}
+      - {id: C, text: "Change the entry to 'deny 192.168.10.25 0.0.0.255'", explanation: "Incorrect. That would block the whole subnet."}
+      - {id: D, text: "Use an extended ACL near the source that denies only traffic to the finance server", explanation: "Correct. Extended entries can match the destination, so other traffic is unaffected."}
+    answer: [D]
+    explanation: "Alternatively, apply the standard ACL outbound on the interface toward the finance server (close to the destination)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.2.a-q0023
+    difficulty: hard
+    type: config-task
+    question: "On R1, allow hosts in 192.168.30.0/24 to reach web server 10.0.0.80 on TCP 443 only on weekdays from 08:00 to 18:00, deny and log all other traffic from that subnet, permit all other traffic, and apply the policy inbound on GigabitEthernet0/0/2 (the contractor LAN). Include verification."
+    model_answer: |
+      time-range WORKHOURS
+       periodic weekdays 8:00 to 18:00
+      ip access-list extended CONTRACTOR
+       10 permit tcp 192.168.30.0 0.0.0.255 host 10.0.0.80 eq 443 time-range WORKHOURS
+       20 deny ip 192.168.30.0 0.0.0.255 any log
+       30 permit ip any any
+      interface GigabitEthernet0/0/2
+       ip access-group CONTRACTOR in
+      end
+      show clock
+      show time-range
+      show ip access-lists CONTRACTOR
+      show ip interface GigabitEthernet0/0/2 | include access list
+    explanation: "Synchronize the clock with NTP first. Entry 30 permits other sources on that LAN (for example infrastructure devices) that should not be affected."
+    references: *R
+    source: original

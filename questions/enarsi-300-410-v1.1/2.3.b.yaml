@@ -1,0 +1,363 @@
+certification: enarsi-300-410-v1.1
+topic: "2.3.b"
+questions:
+  - id: enarsi-300-410-v1.1-2.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "What does NHRP resolve in a DMVPN network?"
+    choices:
+      - {id: A, text: "MAC addresses for tunnel IP addresses, exactly like ARP does on an Ethernet segment", explanation: "Incorrect. Tunnels have no MAC addresses; NHRP maps to NBMA IP addresses."}
+      - {id: B, text: "Hostnames of spokes into tunnel IP addresses through the hub", explanation: "Incorrect. NHRP does not resolve names."}
+      - {id: C, text: "Tunnel (overlay) IP addresses to NBMA (transport) IP addresses", explanation: "Correct. A router uses the mapping to address GRE packets to the right peer."}
+      - {id: D, text: "Routing protocol next hops into labels", explanation: "Incorrect. Labels are an MPLS concept."}
+    answer: [C]
+    explanation: "NHRP (RFC 2332) works like ARP for NBMA networks: the overlay address is the protocol address, the public address is the NBMA address."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2332", "https://www.rfc-editor.org/rfc/rfc2784"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0002
+    difficulty: easy
+    type: single
+    question: "In DMVPN, which device acts as the NHRP Next Hop Server (NHS)?"
+    choices:
+      - {id: A, text: "The hub router", explanation: "Correct. Spokes register their mappings with the hub, which answers resolution requests."}
+      - {id: B, text: "Every spoke, in turn, for the other spokes", explanation: "Incorrect. Spokes are NHRP clients in a single-hub DMVPN."}
+      - {id: C, text: "The ISP router at each site, which owns the NBMA addresses", explanation: "Incorrect. ISP routers do not run NHRP."}
+      - {id: D, text: "A DNS server configured with 'ip name-server'", explanation: "Incorrect. DNS is not involved in NHRP."}
+    answer: [A]
+    explanation: "Spokes are configured with the hub as NHS ('ip nhrp nhs'); the hub learns spokes dynamically from their registrations."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which hub command lets the hub send routing-protocol multicast to every spoke that registers through NHRP?"
+    choices:
+      - {id: A, text: "ip nhrp map multicast 0.0.0.0", explanation: "Incorrect. This is not the syntax for dynamic multicast mappings."}
+      - {id: B, text: "ip nhrp map multicast dynamic", explanation: "Correct. Registered spokes are added to the multicast replication list automatically."}
+      - {id: C, text: "ip nhrp redirect", explanation: "Incorrect. Redirect is the Phase 3 hub command for shortcut signaling."}
+      - {id: D, text: "ip pim nbma-mode", explanation: "Incorrect. That is a PIM feature, not needed for routing protocol hellos."}
+    answer: [B]
+    explanation: "Without it, the hub's EIGRP or OSPF hellos never reach the spokes and adjacencies fail."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0004
+    difficulty: medium
+    type: single
+    question: "What is required for NHRP to be enabled on a DMVPN tunnel interface?"
+    choices:
+      - {id: A, text: "ip nhrp network-id", explanation: "Correct. NHRP is enabled on the interface by configuring a network ID."}
+      - {id: B, text: "ip nhrp authentication", explanation: "Incorrect. Authentication is optional."}
+      - {id: C, text: "ip nhrp holdtime", explanation: "Incorrect. The holdtime has a default value and is optional."}
+      - {id: D, text: "tunnel key", explanation: "Incorrect. A tunnel key is optional and is a GRE setting, not an NHRP one."}
+    answer: [A]
+    explanation: "The network ID is locally significant (it does not have to match between routers) but must be present to enable NHRP on the interface."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on the hub. What is the state of spoke 172.16.0.12?
+      ```
+      Hub# show dmvpn
+      Legend: Attrb --> S - Static, D - Dynamic, I - Incomplete
+      Interface: Tunnel0, IPv4 NHRP Details
+      Type:Hub, NHRP Peers:2,
+       # Ent  Peer NBMA Addr Peer Tunnel Add State  UpDn Tm Attrb
+       ----- --------------- --------------- ----- -------- -----
+           1 198.51.100.2       172.16.0.11    UP 00:12:01     D
+           1 192.0.2.30         172.16.0.12  NHRP 00:00:05     D
+      ```
+    choices:
+      - {id: A, text: "It is fully up and learned through a static mapping on the hub", explanation: "Incorrect. The attribute D means dynamic and the state is not UP."}
+      - {id: B, text: "It is up and its tunnel is protected by IPsec", explanation: "Incorrect. The output does not show IPsec, and the state is NHRP."}
+      - {id: C, text: "It has been removed and is waiting for the holdtime to expire", explanation: "Incorrect. Expired entries are removed, not listed in NHRP state."}
+      - {id: D, text: "It is dynamically learned, but NHRP has not reached the UP state", explanation: "Correct. The NHRP state indicates registration or resolution in progress or failing."}
+    answer: [D]
+    explanation: "Check NBMA reachability, NHRP authentication, IPsec (if used) and 'debug nhrp' on both ends when a peer does not reach UP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0006
+    difficulty: medium
+    type: single
+    question: "A spoke is configured with 'ip nhrp map 203.0.113.1 172.16.0.1'. Hub tunnel IP is 172.16.0.1 and hub NBMA address is 203.0.113.1. What is wrong?"
+    choices:
+      - {id: A, text: "Nothing; the command maps the hub correctly", explanation: "Incorrect. The argument order is reversed."}
+      - {id: B, text: "The arguments are reversed; the tunnel IP comes first, then the NBMA address", explanation: "Correct. Syntax: ip nhrp map <tunnel-ip> <nbma-ip>."}
+      - {id: C, text: "The command must use the hub's LAN address instead of its tunnel address", explanation: "Incorrect. NHRP maps overlay tunnel addresses, not LAN addresses."}
+      - {id: D, text: "Static NHRP maps are not allowed on spokes, so the hub mapping must be learned dynamically", explanation: "Incorrect. Spokes need a static mapping for the hub."}
+    answer: [B]
+    explanation: "Correct static mapping: 'ip nhrp map 172.16.0.1 203.0.113.1' plus 'ip nhrp map multicast 203.0.113.1' and 'ip nhrp nhs 172.16.0.1'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0007
+    difficulty: medium
+    type: single
+    question: "What is the Cisco default value of 'ip nhrp holdtime'?"
+    choices:
+      - {id: A, text: "300 seconds", explanation: "Incorrect. 300 seconds is a commonly recommended tuned value, not the default."}
+      - {id: B, text: "60 seconds", explanation: "Incorrect. This is shorter than the default."}
+      - {id: C, text: "86400 seconds", explanation: "Incorrect. 86400 seconds is the default IKE SA lifetime."}
+      - {id: D, text: "7200 seconds", explanation: "Correct. Mappings are advertised as valid for two hours by default."}
+    answer: [D]
+    explanation: "Spokes re-register periodically before the holdtime expires. Lower values remove stale mappings faster after a spoke changes its NBMA address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the hub output. Which statement is correct?
+      ```
+      Hub# show ip nhrp 172.16.0.11
+      172.16.0.11/32 via 172.16.0.11
+         Tunnel0 created 00:10:12, expire 00:04:48
+         Type: dynamic, Flags: registered used nhop
+         NBMA address: 198.51.100.2
+      ```
+    choices:
+      - {id: A, text: "The hub learned this mapping from the spoke's registration request", explanation: "Correct. 'dynamic' and 'registered' show it came from an NHRP registration."}
+      - {id: B, text: "The mapping was configured statically on the hub with 'ip nhrp map'", explanation: "Incorrect. A static entry would show Type: static."}
+      - {id: C, text: "The spoke's tunnel address is 198.51.100.2", explanation: "Incorrect. 198.51.100.2 is the NBMA address; the tunnel address is 172.16.0.11."}
+      - {id: D, text: "The entry will never expire because it is in use", explanation: "Incorrect. It expires in 4:48 unless the spoke registers again."}
+    answer: [A]
+    explanation: "Registered dynamic entries are refreshed by periodic registrations from the spoke; the expire timer is based on the holdtime the spoke advertised."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0009
+    difficulty: hard
+    type: single
+    question: "How are NHRP packets carried between DMVPN routers?"
+    choices:
+      - {id: A, text: "In UDP datagrams to port 500", explanation: "Incorrect. UDP 500 is IKE."}
+      - {id: B, text: "Directly in IP as protocol 54", explanation: "Incorrect. Protocol 54 is assigned to NHRP but DMVPN carries NHRP inside GRE."}
+      - {id: C, text: "In TCP sessions to port 646 between the spokes and the hub", explanation: "Incorrect. TCP 646 is LDP."}
+      - {id: D, text: "Inside GRE, with GRE protocol type 0x2001", explanation: "Correct. NHRP is a GRE payload, so it is also protected when IPsec protects the GRE tunnel."}
+    answer: [D]
+    explanation: "Because NHRP travels inside GRE, an ACL that permits GRE (or ESP when IPsec is used) between the NBMA addresses is enough for NHRP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two NHRP message types are central to building a DMVPN Phase 3 spoke-to-spoke shortcut? (Choose two.)"
+    choices:
+      - {id: A, text: "Traffic Indication (redirect) sent by the hub", explanation: "Correct. The hub tells the sending spoke that a better path exists."}
+      - {id: B, text: "Purge Request sent by the hub to all spokes", explanation: "Incorrect. Purge removes stale entries; it does not build shortcuts."}
+      - {id: C, text: "Resolution Request and Reply between the spokes", explanation: "Correct. The spoke resolves the remote spoke's NBMA address and installs a shortcut."}
+      - {id: D, text: "Error Indication sent to the NHS", explanation: "Incorrect. Error Indication reports problems."}
+    answer: [A, C]
+    explanation: "Registration Request/Reply builds the hub's database; Redirect + Resolution build Phase 3 shortcuts."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      The spoke registers with the hub and can ping the hub's tunnel address, but EIGRP never forms an adjacency over the tunnel. Refer to the spoke configuration. What is missing?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.11 255.255.255.0
+       ip nhrp network-id 1
+       ip nhrp map 172.16.0.1 203.0.113.1
+       ip nhrp nhs 172.16.0.1
+       tunnel source GigabitEthernet0/0/0
+       tunnel mode gre multipoint
+      ```
+    choices:
+      - {id: A, text: "ip nhrp map multicast dynamic", explanation: "Incorrect. That is the hub-side command for dynamically registered spokes."}
+      - {id: B, text: "ip nhrp redirect", explanation: "Incorrect. Redirect is a Phase 3 hub feature and does not affect multicast hellos."}
+      - {id: C, text: "ip nhrp map multicast 203.0.113.1", explanation: "Correct. Without a multicast mapping the spoke's EIGRP hellos are not sent to the hub."}
+      - {id: D, text: "tunnel destination 203.0.113.1 under the mGRE interface", explanation: "Incorrect. mGRE interfaces cannot have a fixed destination."}
+    answer: [C]
+    explanation: "Unicast works through the static map, but multicast needs its own mapping. The newer form 'ip nhrp nhs 172.16.0.1 nbma 203.0.113.1 multicast' covers all three lines."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0012
+    difficulty: medium
+    type: single
+    question: "NHRP authentication is configured as 'ip nhrp authentication DMVPN-KEY1' on the hub. A spoke uses a different string. What is the result?"
+    choices:
+      - {id: A, text: "The hub ignores the spoke's NHRP packets, so registration fails", explanation: "Correct. Mismatched NHRP authentication strings make the peer discard NHRP messages."}
+      - {id: B, text: "The hub accepts the registration but encrypts traffic with IPsec", explanation: "Incorrect. NHRP authentication does not trigger encryption."}
+      - {id: C, text: "The spoke registers but routing protocol hellos are dropped", explanation: "Incorrect. The failure is in NHRP itself."}
+      - {id: D, text: "The hub's string is truncated so both are treated as equal", explanation: "Incorrect. The strings are compared as configured (up to 8 characters)."}
+    answer: [A]
+    explanation: "NHRP authentication is a plaintext string of up to 8 characters; it prevents accidental registration, not attacks. IPsec provides real protection."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      A spoke with a DHCP-assigned Internet address rebooted and received a new NBMA address. It now fails to register for several minutes. Refer to the hub debug. Which spoke command prevents this?
+      ```
+      NHRP: Receive Registration Request via Tunnel0 vrf 0, packet size: 92
+      NHRP: Rejected: unique address registered already
+      ```
+    choices:
+      - {id: A, text: "ip nhrp holdtime 7200", explanation: "Incorrect. A longer holdtime would make the stale entry last even longer."}
+      - {id: B, text: "ip nhrp registration no-unique", explanation: "Correct. The spoke registers without the unique flag, so the hub can overwrite the mapping."}
+      - {id: C, text: "ip nhrp shortcut", explanation: "Incorrect. Shortcuts are about spoke-to-spoke traffic in Phase 3."}
+      - {id: D, text: "ip nhrp map multicast dynamic on the spoke tunnel interface", explanation: "Incorrect. That is a hub multicast command."}
+    answer: [B]
+    explanation: "By default registrations carry the unique flag; the hub refuses a different NBMA for the same tunnel address until the old entry expires."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0014
+    difficulty: easy
+    type: single
+    question: "Which IOS XE spoke command combines the NHS definition, the static hub mapping and the multicast mapping into one line?"
+    choices:
+      - {id: A, text: "ip nhrp map 172.16.0.1 203.0.113.1 multicast", explanation: "Incorrect. 'ip nhrp map' does not accept a multicast keyword in this position."}
+      - {id: B, text: "ip nhrp server 203.0.113.1 tunnel 172.16.0.1", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "ip nhrp nhs dynamic nbma 203.0.113.1", explanation: "Incorrect. 'dynamic' is used when the hub tunnel IP should be learned, and multicast is missing."}
+      - {id: D, text: "ip nhrp nhs 172.16.0.1 nbma 203.0.113.1 multicast", explanation: "Correct. It sets the NHS, the tunnel-to-NBMA mapping and the multicast mapping."}
+    answer: [D]
+    explanation: "This one-line form replaces 'ip nhrp map', 'ip nhrp map multicast' and 'ip nhrp nhs'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0015
+    difficulty: medium
+    type: single
+    question: "In which direction are NHRP registration requests sent in a single-hub DMVPN?"
+    choices:
+      - {id: A, text: "From each spoke to the hub (NHS)", explanation: "Correct. Spokes register their own tunnel-to-NBMA mapping with the hub."}
+      - {id: B, text: "From the hub to every spoke, listing all other spokes", explanation: "Incorrect. The hub does not push its database."}
+      - {id: C, text: "Between spokes only, after a resolution reply", explanation: "Incorrect. Registrations go to the NHS."}
+      - {id: D, text: "From the hub to the ISP routers", explanation: "Incorrect. ISP routers do not participate in NHRP."}
+    answer: [A]
+    explanation: "Spokes initiate; this is why spokes may sit behind dynamic addresses or NAT while the hub needs a stable NBMA address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which command shows on a spoke whether it is successfully registered with its NHS?"
+    choices:
+      - {id: A, text: "show ip nhrp multicast", explanation: "Incorrect. It lists multicast mappings only."}
+      - {id: B, text: "show ip route nhrp | include Tunnel0 on the spoke", explanation: "Incorrect. It shows NHRP-installed routes (Phase 3), not registration status."}
+      - {id: C, text: "show ip nhrp nhs detail", explanation: "Correct. It lists each NHS with request/reply counters and its status."}
+      - {id: D, text: "show crypto isakmp sa", explanation: "Incorrect. It shows IKE state, not NHRP registration."}
+    answer: [C]
+    explanation: "'show dmvpn' on the spoke also shows the hub entry as S (static) with state UP when registration and IPsec (if used) succeed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      EIGRP neighbors on the hub keep timing out with 'retry limit exceeded', while the spokes never list the hub as a neighbor. NHRP registration is up. Refer to the hub's tunnel configuration. What is the cause?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.1 255.255.255.0
+       ip nhrp network-id 1
+       ip nhrp authentication DMVPN
+       tunnel source GigabitEthernet0/0/0
+       tunnel mode gre multipoint
+      ```
+    choices:
+      - {id: A, text: "The spokes need 'ip nhrp map multicast dynamic'", explanation: "Incorrect. The hub, not the spokes, replicates to dynamic peers."}
+      - {id: B, text: "The hub is missing 'ip nhrp map multicast dynamic', so its hellos never reach the spokes", explanation: "Correct. Spokes do not hear the hub; the hub sees spoke hellos but its updates are never acknowledged."}
+      - {id: C, text: "NHRP authentication encrypts EIGRP packets", explanation: "Incorrect. NHRP authentication does not touch EIGRP."}
+      - {id: D, text: "EIGRP cannot run on mGRE without 'ip nhrp redirect'", explanation: "Incorrect. Redirect is optional and only for Phase 3."}
+    answer: [B]
+    explanation: "One-way multicast is a classic DMVPN symptom: the side that receives hellos lists the neighbor, then reliable updates time out."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which type of NHRP mapping does a spoke normally have for the hub?"
+    choices:
+      - {id: A, text: "Dynamic, learned from the hub's registration request", explanation: "Incorrect. The hub does not register with spokes."}
+      - {id: B, text: "Static, configured on the spoke", explanation: "Correct. Spokes must know the hub's NBMA address in advance."}
+      - {id: C, text: "Incomplete, until the first data packet arrives", explanation: "Incorrect. The hub mapping is configured before any traffic."}
+      - {id: D, text: "Learned by DHCP option 43", explanation: "Incorrect. DHCP does not provide NHRP mappings."}
+    answer: [B]
+    explanation: "show dmvpn on a spoke lists the hub with attribute S. Other spokes appear as D when spoke-to-spoke tunnels exist."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0019
+    difficulty: medium
+    type: single
+    question: "Which command clears all dynamic NHRP mappings on a router so they are relearned?"
+    choices:
+      - {id: A, text: "clear ip nhrp", explanation: "Correct. It removes dynamic NHRP cache entries; static entries stay."}
+      - {id: B, text: "clear dmvpn statistics", explanation: "Incorrect. It clears counters only."}
+      - {id: C, text: "clear crypto sa", explanation: "Incorrect. It removes IPsec SAs, not NHRP entries."}
+      - {id: D, text: "clear ip route *", explanation: "Incorrect. It refreshes the routing table, not the NHRP cache."}
+    answer: [A]
+    explanation: "On the hub, spokes re-register on their next registration interval; 'clear dmvpn session' can also reset specific peers."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0020
+    difficulty: hard
+    type: single
+    question: "In DMVPN Phase 3, the hub sends an NHRP redirect to spoke A when spoke A's packet for spoke B's LAN arrives. What condition triggers the redirect on the hub?"
+    choices:
+      - {id: A, text: "The packet's TTL is lower than 64", explanation: "Incorrect. TTL does not trigger redirects."}
+      - {id: B, text: "The packet arrives with an IPsec SA that has expired", explanation: "Incorrect. IPsec state does not trigger redirects."}
+      - {id: C, text: "The spoke's last registration is older than the configured NHRP holdtime on the hub", explanation: "Incorrect. Registration age does not trigger redirects."}
+      - {id: D, text: "The packet enters and leaves the hub through the same NHRP-enabled tunnel interface", explanation: "Correct. Hairpinning in the same DMVPN cloud shows that a direct path exists."}
+    answer: [D]
+    explanation: "'ip nhrp redirect' on the hub sends a Traffic Indication; 'ip nhrp shortcut' on the spoke lets it act on the reply."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0021
+    difficulty: medium
+    type: multiple
+    question: "A new spoke does not appear in the hub's 'show dmvpn' output at all. Which two causes should be checked first? (Choose two.)"
+    choices:
+      - {id: A, text: "The spoke cannot reach the hub's NBMA address through its Internet link", explanation: "Correct. Registration requests never arrive at the hub."}
+      - {id: B, text: "The spoke's NHS or static map points to a wrong address", explanation: "Correct. A wrong hub tunnel or NBMA address sends registrations nowhere."}
+      - {id: C, text: "The hub has more than one spoke already registered", explanation: "Incorrect. A hub supports many spokes on one interface."}
+      - {id: D, text: "The spoke's LAN subnet is missing from EIGRP", explanation: "Incorrect. Routing does not affect NHRP registration."}
+    answer: [A, B]
+    explanation: "Check underlay reachability (ping the hub's NBMA address from the tunnel source), the NHS configuration, authentication strings and IPsec."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.b-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure NHRP on DMVPN spoke 2 (Tunnel0 172.16.0.12/24, source GigabitEthernet0/0/0). The hub's tunnel address is 172.16.0.1 and its NBMA address is 203.0.113.1. Use network ID 10, authentication string DMVPN1, a 300-second holdtime, Phase 3 shortcuts, and allow re-registration after an NBMA change. Include verification."
+    model_answer: |
+      interface Tunnel0
+       ip address 172.16.0.12 255.255.255.0
+       ip nhrp network-id 10
+       ip nhrp authentication DMVPN1
+       ip nhrp holdtime 300
+       ip nhrp nhs 172.16.0.1 nbma 203.0.113.1 multicast
+       ip nhrp registration no-unique
+       ip nhrp shortcut
+       tunnel source GigabitEthernet0/0/0
+       tunnel mode gre multipoint
+      end
+      show dmvpn
+      show ip nhrp
+      show ip nhrp nhs detail
+      debug nhrp packet
+    explanation: "The hub needs matching authentication, 'ip nhrp map multicast dynamic' and 'ip nhrp redirect' for Phase 3."
+    references: *R
+    source: original

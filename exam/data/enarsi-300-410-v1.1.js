@@ -29,7 +29,206 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
   "certification": "enarsi-300-410-v1.1",
   "duration_minutes": 90,
   "duration_source": "official",
-  "forms": [],
+  "forms": [
+   {
+    "id": "form-a",
+    "questions": [
+     "enarsi-300-410-v1.1-1.6-q0011",
+     "enarsi-300-410-v1.1-1.11.a-q0004",
+     "enarsi-300-410-v1.1-1.9.e-q0010",
+     "enarsi-300-410-v1.1-1.11.e-q0018",
+     "enarsi-300-410-v1.1-1.11.a-q0017",
+     "enarsi-300-410-v1.1-1.9.f-q0003",
+     "enarsi-300-410-v1.1-1.5-q0010",
+     "enarsi-300-410-v1.1-1.11.a-q0021",
+     "enarsi-300-410-v1.1-1.1-q0001",
+     "enarsi-300-410-v1.1-1.8-q0010",
+     "enarsi-300-410-v1.1-1.1-q0014",
+     "enarsi-300-410-v1.1-1.9.e-q0007",
+     "enarsi-300-410-v1.1-1.9.b-q0012",
+     "enarsi-300-410-v1.1-1.10.a-q0004",
+     "enarsi-300-410-v1.1-1.2-q0012",
+     "enarsi-300-410-v1.1-1.10.c-q0014",
+     "enarsi-300-410-v1.1-1.10.c-q0016",
+     "enarsi-300-410-v1.1-1.10.a-q0021",
+     "enarsi-300-410-v1.1-1.6-q0017",
+     "enarsi-300-410-v1.1-1.11.c-q0023",
+     "enarsi-300-410-v1.1-1.9.a-q0022",
+     "enarsi-300-410-v1.1-2.3.e-q0004",
+     "enarsi-300-410-v1.1-2.3.b-q0018",
+     "enarsi-300-410-v1.1-2.3.e-q0005",
+     "enarsi-300-410-v1.1-2.1-q0013",
+     "enarsi-300-410-v1.1-2.1-q0020",
+     "enarsi-300-410-v1.1-2.3.c-q0008",
+     "enarsi-300-410-v1.1-2.3.c-q0006",
+     "enarsi-300-410-v1.1-2.3.c-q0018",
+     "enarsi-300-410-v1.1-2.1-q0009",
+     "enarsi-300-410-v1.1-2.1-q0016",
+     "enarsi-300-410-v1.1-2.3.c-q0005",
+     "enarsi-300-410-v1.1-2.3.e-q0008",
+     "enarsi-300-410-v1.1-3.2.c-q0006",
+     "enarsi-300-410-v1.1-3.1-q0009",
+     "enarsi-300-410-v1.1-3.4-q0015",
+     "enarsi-300-410-v1.1-3.1-q0010",
+     "enarsi-300-410-v1.1-3.2.a-q0010",
+     "enarsi-300-410-v1.1-3.2.a-q0016",
+     "enarsi-300-410-v1.1-3.2.b-q0016",
+     "enarsi-300-410-v1.1-3.2.b-q0009",
+     "enarsi-300-410-v1.1-3.1-q0018",
+     "enarsi-300-410-v1.1-3.2.b-q0012",
+     "enarsi-300-410-v1.1-3.1-q0007",
+     "enarsi-300-410-v1.1-3.4-q0014",
+     "enarsi-300-410-v1.1-4.4-q0015",
+     "enarsi-300-410-v1.1-4.3-q0006",
+     "enarsi-300-410-v1.1-4.5-q0013",
+     "enarsi-300-410-v1.1-4.6-q0015",
+     "enarsi-300-410-v1.1-4.1.c-q0005",
+     "enarsi-300-410-v1.1-4.4-q0003",
+     "enarsi-300-410-v1.1-4.4-q0007",
+     "enarsi-300-410-v1.1-4.3-q0003",
+     "enarsi-300-410-v1.1-4.1.a-q0005",
+     "enarsi-300-410-v1.1-4.1.a-q0003",
+     "enarsi-300-410-v1.1-4.2-q0020",
+     "enarsi-300-410-v1.1-4.1.b-q0020",
+     "enarsi-300-410-v1.1-4.7-q0019",
+     "enarsi-300-410-v1.1-4.6-q0003",
+     "enarsi-300-410-v1.1-4.1.a-q0001"
+    ],
+    "title": "Mock exam A"
+   },
+   {
+    "id": "form-b",
+    "questions": [
+     "enarsi-300-410-v1.1-1.11.c-q0004",
+     "enarsi-300-410-v1.1-1.11.a-q0002",
+     "enarsi-300-410-v1.1-1.9.a-q0014",
+     "enarsi-300-410-v1.1-1.7-q0013",
+     "enarsi-300-410-v1.1-1.4-q0012",
+     "enarsi-300-410-v1.1-1.9.c-q0014",
+     "enarsi-300-410-v1.1-1.6-q0020",
+     "enarsi-300-410-v1.1-1.1-q0012",
+     "enarsi-300-410-v1.1-1.9.b-q0018",
+     "enarsi-300-410-v1.1-1.9.d-q0009",
+     "enarsi-300-410-v1.1-1.10.b-q0012",
+     "enarsi-300-410-v1.1-1.11.d-q0021",
+     "enarsi-300-410-v1.1-1.9.a-q0017",
+     "enarsi-300-410-v1.1-1.3-q0013",
+     "enarsi-300-410-v1.1-1.8-q0015",
+     "enarsi-300-410-v1.1-1.9.f-q0004",
+     "enarsi-300-410-v1.1-1.11.d-q0012",
+     "enarsi-300-410-v1.1-1.7-q0001",
+     "enarsi-300-410-v1.1-1.9.b-q0014",
+     "enarsi-300-410-v1.1-1.11.e-q0020",
+     "enarsi-300-410-v1.1-1.9.c-q0006",
+     "enarsi-300-410-v1.1-2.3.c-q0012",
+     "enarsi-300-410-v1.1-2.1-q0017",
+     "enarsi-300-410-v1.1-2.3.a-q0016",
+     "enarsi-300-410-v1.1-2.3.e-q0010",
+     "enarsi-300-410-v1.1-2.2-q0010",
+     "enarsi-300-410-v1.1-2.2-q0021",
+     "enarsi-300-410-v1.1-2.3.d-q0011",
+     "enarsi-300-410-v1.1-2.1-q0018",
+     "enarsi-300-410-v1.1-2.3.d-q0001",
+     "enarsi-300-410-v1.1-2.3.b-q0016",
+     "enarsi-300-410-v1.1-2.3.e-q0020",
+     "enarsi-300-410-v1.1-2.3.e-q0002",
+     "enarsi-300-410-v1.1-3.3-q0020",
+     "enarsi-300-410-v1.1-3.2.b-q0014",
+     "enarsi-300-410-v1.1-3.2.a-q0011",
+     "enarsi-300-410-v1.1-3.1-q0014",
+     "enarsi-300-410-v1.1-3.4-q0004",
+     "enarsi-300-410-v1.1-3.2.a-q0017",
+     "enarsi-300-410-v1.1-3.3-q0015",
+     "enarsi-300-410-v1.1-3.4-q0020",
+     "enarsi-300-410-v1.1-3.2.b-q0018",
+     "enarsi-300-410-v1.1-3.2.a-q0005",
+     "enarsi-300-410-v1.1-3.2.a-q0004",
+     "enarsi-300-410-v1.1-3.1-q0003",
+     "enarsi-300-410-v1.1-4.6-q0005",
+     "enarsi-300-410-v1.1-4.6-q0004",
+     "enarsi-300-410-v1.1-4.5-q0015",
+     "enarsi-300-410-v1.1-4.1.c-q0018",
+     "enarsi-300-410-v1.1-4.2-q0017",
+     "enarsi-300-410-v1.1-4.6-q0013",
+     "enarsi-300-410-v1.1-4.1.b-q0009",
+     "enarsi-300-410-v1.1-4.1.a-q0007",
+     "enarsi-300-410-v1.1-4.6-q0011",
+     "enarsi-300-410-v1.1-4.1.b-q0017",
+     "enarsi-300-410-v1.1-4.4-q0012",
+     "enarsi-300-410-v1.1-4.2-q0021",
+     "enarsi-300-410-v1.1-4.1.a-q0020",
+     "enarsi-300-410-v1.1-4.7-q0020",
+     "enarsi-300-410-v1.1-4.7-q0017"
+    ],
+    "title": "Mock exam B"
+   },
+   {
+    "id": "form-c",
+    "questions": [
+     "enarsi-300-410-v1.1-1.4-q0016",
+     "enarsi-300-410-v1.1-1.10.d-q0004",
+     "enarsi-300-410-v1.1-1.11.c-q0020",
+     "enarsi-300-410-v1.1-1.9.f-q0019",
+     "enarsi-300-410-v1.1-1.4-q0003",
+     "enarsi-300-410-v1.1-1.11.a-q0008",
+     "enarsi-300-410-v1.1-1.11.c-q0013",
+     "enarsi-300-410-v1.1-1.3-q0002",
+     "enarsi-300-410-v1.1-1.8-q0009",
+     "enarsi-300-410-v1.1-1.8-q0008",
+     "enarsi-300-410-v1.1-1.9.d-q0003",
+     "enarsi-300-410-v1.1-1.9.e-q0011",
+     "enarsi-300-410-v1.1-1.9.a-q0007",
+     "enarsi-300-410-v1.1-1.10.b-q0023",
+     "enarsi-300-410-v1.1-1.11.e-q0023",
+     "enarsi-300-410-v1.1-1.11.a-q0009",
+     "enarsi-300-410-v1.1-1.9.f-q0008",
+     "enarsi-300-410-v1.1-1.11.d-q0015",
+     "enarsi-300-410-v1.1-1.11.d-q0001",
+     "enarsi-300-410-v1.1-1.3-q0005",
+     "enarsi-300-410-v1.1-1.11.e-q0021",
+     "enarsi-300-410-v1.1-2.3.a-q0012",
+     "enarsi-300-410-v1.1-2.3.e-q0012",
+     "enarsi-300-410-v1.1-2.3.a-q0001",
+     "enarsi-300-410-v1.1-2.1-q0005",
+     "enarsi-300-410-v1.1-2.3.d-q0005",
+     "enarsi-300-410-v1.1-2.3.d-q0016",
+     "enarsi-300-410-v1.1-2.3.d-q0004",
+     "enarsi-300-410-v1.1-2.3.e-q0009",
+     "enarsi-300-410-v1.1-2.3.e-q0006",
+     "enarsi-300-410-v1.1-2.3.a-q0009",
+     "enarsi-300-410-v1.1-2.3.c-q0010",
+     "enarsi-300-410-v1.1-2.2-q0006",
+     "enarsi-300-410-v1.1-3.2.b-q0013",
+     "enarsi-300-410-v1.1-3.4-q0009",
+     "enarsi-300-410-v1.1-3.2.c-q0002",
+     "enarsi-300-410-v1.1-3.1-q0013",
+     "enarsi-300-410-v1.1-3.4-q0001",
+     "enarsi-300-410-v1.1-3.2.c-q0017",
+     "enarsi-300-410-v1.1-3.3-q0001",
+     "enarsi-300-410-v1.1-3.4-q0021",
+     "enarsi-300-410-v1.1-3.3-q0017",
+     "enarsi-300-410-v1.1-3.1-q0015",
+     "enarsi-300-410-v1.1-3.2.a-q0021",
+     "enarsi-300-410-v1.1-3.2.c-q0008",
+     "enarsi-300-410-v1.1-4.1.a-q0018",
+     "enarsi-300-410-v1.1-4.4-q0018",
+     "enarsi-300-410-v1.1-4.3-q0018",
+     "enarsi-300-410-v1.1-4.5-q0012",
+     "enarsi-300-410-v1.1-4.7-q0003",
+     "enarsi-300-410-v1.1-4.5-q0006",
+     "enarsi-300-410-v1.1-4.2-q0012",
+     "enarsi-300-410-v1.1-4.1.a-q0009",
+     "enarsi-300-410-v1.1-4.5-q0007",
+     "enarsi-300-410-v1.1-4.4-q0014",
+     "enarsi-300-410-v1.1-4.2-q0003",
+     "enarsi-300-410-v1.1-4.1.b-q0014",
+     "enarsi-300-410-v1.1-4.2-q0005",
+     "enarsi-300-410-v1.1-4.6-q0010",
+     "enarsi-300-410-v1.1-4.6-q0006"
+    ],
+    "title": "Mock exam C"
+   }
+  ],
   "notes": "Duration from the official ENARSI v1.1 exam topics document. Cisco does not publish the question count or passing score.",
   "passing_score": null,
   "practice_benchmark": 80,
@@ -2691,7 +2890,7 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    "domain": "1.0",
    "explanation": "Point-to-point Ethernet links are often changed with 'ip ospf network point-to-point' to skip DR election.",
    "id": "enarsi-300-410-v1.1-1.10.c-q0001",
-   "question": "What is the default OSPF network type on an Ethernet interface?",
+   "question": "An engineer enables OSPF on a GigabitEthernet interface without other interface settings. Which OSPF network type does the interface use?",
    "references": [
     "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
     "https://www.rfc-editor.org/rfc/rfc2328",
@@ -2737,7 +2936,7 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    "domain": "1.0",
    "explanation": "DR: broadcast and non-broadcast. No DR: point-to-point, point-to-multipoint (and its non-broadcast variant), virtual links.",
    "id": "enarsi-300-410-v1.1-1.10.c-q0002",
-   "question": "Which two OSPF network types elect a DR and BDR? (Choose two.)",
+   "question": "On which two OSPF network types does a DR/BDR election take place? (Choose two.)",
    "references": [
     "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
     "https://www.rfc-editor.org/rfc/rfc2328",
@@ -3607,6 +3806,868 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    ],
    "source": "original",
    "topic": "1.10.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Inter-area is preferred only over external routes.",
+     "id": "A",
+     "text": "O IA (inter-area)"
+    },
+    {
+     "explanation": "Incorrect. E1 is preferred only over E2.",
+     "id": "B",
+     "text": "O E1"
+    },
+    {
+     "explanation": "Incorrect. Cost is compared only between routes of the same type.",
+     "id": "C",
+     "text": "The route with the lowest cost"
+    },
+    {
+     "explanation": "Correct. OSPF prefers intra-area over inter-area over external type 1 over external type 2.",
+     "id": "D",
+     "text": "O (intra-area)"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Route type is compared before cost. All OSPF route types share AD 110 by default.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0001",
+   "question": "R1 learns 10.5.0.0/24 as O, O IA, O E1 and O E2 routes. Which one is installed, regardless of cost?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This must be configured with 'auto-cost reference-bandwidth 1000'.",
+     "id": "A",
+     "text": "1 Gbps"
+    },
+    {
+     "explanation": "Correct. Cost = 100 Mbps / interface bandwidth, minimum 1.",
+     "id": "B",
+     "text": "100 Mbps"
+    },
+    {
+     "explanation": "Incorrect. This is not a default value; it would have to be configured.",
+     "id": "C",
+     "text": "155 Mbps"
+    },
+    {
+     "explanation": "Incorrect. This must be configured with 'auto-cost reference-bandwidth 10000'.",
+     "id": "D",
+     "text": "10 Gbps"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "With the default, FastEthernet, GigabitEthernet and faster links all get cost 1.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0002",
+   "question": "What is the default OSPF reference bandwidth on IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Default seed metric is 20 (1 for routes from BGP), metric type 2.",
+     "id": "A",
+     "text": "E2 with cost 20"
+    },
+    {
+     "explanation": "Incorrect. The default metric type is 2.",
+     "id": "B",
+     "text": "E1 with cost 20"
+    },
+    {
+     "explanation": "Incorrect. Cost 1 is the default only for routes redistributed from BGP.",
+     "id": "C",
+     "text": "E2 with cost 1"
+    },
+    {
+     "explanation": "Incorrect. OSPF does not convert EIGRP metrics.",
+     "id": "D",
+     "text": "E1 with the EIGRP metric converted to cost"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Use 'metric-type 1' and 'metric' on the redistribute command to change it.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0003",
+   "question": "What metric type and cost does OSPF assign by default to routes redistributed from EIGRP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is the cost with the default reference bandwidth (1 + 1 + 1).",
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "explanation": "Incorrect. This uses 1 for the 100 Mbps link.",
+     "id": "B",
+     "text": "21"
+    },
+    {
+     "explanation": "Correct. 10 + 10 + 100 = 120, because 10000 Mbps / 1000 Mbps = 10 and 10000 / 100 = 100.",
+     "id": "C",
+     "text": "120"
+    },
+    {
+     "explanation": "Incorrect. This uses a reference bandwidth of 100000.",
+     "id": "D",
+     "text": "1200"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Cost per interface = reference bandwidth / interface bandwidth (Mbps), counted on outgoing interfaces along the path.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0004",
+   "question": "All routers use 'auto-cost reference-bandwidth 10000'. A path leaves R1 on a 1 Gbps link, crosses a second 1 Gbps link and ends on a 100 Mbps link. What is the total OSPF cost?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Raise the reference bandwidth on all routers.",
+     "id": "A",
+     "text": "Both get cost 1, because the result is below 1 and is rounded up to 1"
+    },
+    {
+     "explanation": "Incorrect. OSPF cost is derived from bandwidth.",
+     "id": "B",
+     "text": "OSPF ignores bandwidth and only counts hops"
+    },
+    {
+     "explanation": "Incorrect. Minimum cost is 1.",
+     "id": "C",
+     "text": "10 Gbps interfaces always have cost 0, which OSPF treats as unusable"
+    },
+    {
+     "explanation": "Incorrect. OSPF supports any speed.",
+     "id": "D",
+     "text": "OSPF only supports interfaces up to 1 Gbps"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Use 'auto-cost reference-bandwidth' with a value at or above the fastest link, on every router.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0005",
+   "question": "With the default reference bandwidth, why can't OSPF prefer a 10 Gbps path over a 1 Gbps path with the same number of hops?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Costs are compared only within the same route type.",
+     "id": "A",
+     "text": "The inter-area path, because its cost is lower"
+    },
+    {
+     "explanation": "Correct. Intra-area routes are always preferred over inter-area routes.",
+     "id": "B",
+     "text": "The intra-area path with cost 50"
+    },
+    {
+     "explanation": "Incorrect. Different route types are never load-shared.",
+     "id": "C",
+     "text": "Both, as equal-cost paths"
+    },
+    {
+     "explanation": "Incorrect. Both are valid; one is preferred.",
+     "id": "D",
+     "text": "Neither; the conflict removes the prefix"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "This can produce suboptimal routing when a prefix appears in two areas, for example a backdoor link.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0006",
+   "question": "Refer to the output. R1 knows two paths to 10.9.0.0/24: an intra-area path with cost 50 and an inter-area path with cost 20. Which path is installed?\n```\nR1# show ip ospf database router adv-router 10.0.0.9 | include 10.9.0.0\n    Link ID: 10.9.0.0 (Network/subnet number)\nR1# show ip ospf database summary 10.9.0.0 | include Advertising|Metric\n  Advertising Router: 10.0.0.2\n        Metric: 15\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Metric type does not depend on the source protocol.",
+     "id": "A",
+     "text": "E1 routes come from EIGRP and E2 routes come from BGP"
+    },
+    {
+     "explanation": "Incorrect. Stub areas block both.",
+     "id": "B",
+     "text": "E1 routes are allowed in stub areas and E2 routes are not"
+    },
+    {
+     "explanation": "Incorrect. E1 is preferred over E2.",
+     "id": "C",
+     "text": "E2 routes are always preferred over E1 routes"
+    },
+    {
+     "explanation": "Correct. E2 cost stays the same everywhere in the domain.",
+     "id": "D",
+     "text": "E1 cost includes the internal cost to the ASBR; E2 cost is only the external cost"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Use E1 when several ASBRs advertise the same prefix and the internal distance should count.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0007",
+   "question": "What is the difference between O E1 and O E2 routes?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Router ID is not an E2 tie-breaker.",
+     "id": "A",
+     "text": "ASBR2 has the higher router ID"
+    },
+    {
+     "explanation": "Incorrect. The age of the LSA is not used.",
+     "id": "B",
+     "text": "E2 routes are installed from the ASBR that was learned first"
+    },
+    {
+     "explanation": "Correct. OSPF breaks E2 ties with the internal cost to the ASBR.",
+     "id": "C",
+     "text": "The E2 costs tie, so the lower forward metric (cost to the ASBR, 30 versus 40) wins"
+    },
+    {
+     "explanation": "Incorrect. Only the forward metric matters here.",
+     "id": "D",
+     "text": "Gi0/1 has a higher bandwidth"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "If forward metrics were also equal, both paths would be installed (up to maximum-paths).",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0008",
+   "question": "ASBR1 and ASBR2 both redistribute 192.0.2.0/24 as E2 with cost 20. Refer to the output on R1. Why does R1 use ASBR2?\n```\nR1# show ip route 192.0.2.0\nRouting entry for 192.0.2.0/24\n  Known via \"ospf 1\", distance 110, metric 20, type extern 2, forward metric 30\n  Last update from 10.1.13.3 on GigabitEthernet0/1, 00:12:44 ago\n  Routing Descriptor Blocks:\n  * 10.1.13.3, from 10.0.0.12, 00:12:44 ago, via GigabitEthernet0/1\n      Route metric is 20, traffic share count is 1\nR1# show ip ospf border-routers | include 10.0.0.1[12]\ni 10.0.0.11 [40] via 10.1.12.2, GigabitEthernet0/0, ASBR, Area 0, SPF 9\ni 10.0.0.12 [30] via 10.1.13.3, GigabitEthernet0/1, ASBR, Area 0, SPF 9\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Cost is compared only for routes of the same type.",
+     "id": "A",
+     "text": "The E2 route, because its cost is lower"
+    },
+    {
+     "explanation": "Incorrect. OSPF does not do unequal-cost load balancing.",
+     "id": "B",
+     "text": "Both, using unequal-cost load balancing"
+    },
+    {
+     "explanation": "Incorrect. Both are valid routes.",
+     "id": "C",
+     "text": "Neither, because of the metric type conflict"
+    },
+    {
+     "explanation": "Correct. E1 is preferred over E2 regardless of cost.",
+     "id": "D",
+     "text": "The E1 route"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Order: O > O IA > O E1 > O E2 (NSSA N1/N2 follow the same logic).",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0009",
+   "question": "ASBR1 advertises 198.51.100.0/24 as E1 and ASBR2 advertises it as E2 with a much lower total cost. Which route does R1 install?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This changes the calculated cost but also affects other features.",
+     "id": "A",
+     "text": "bandwidth 50000"
+    },
+    {
+     "explanation": "Correct. It sets the interface cost regardless of bandwidth.",
+     "id": "B",
+     "text": "ip ospf cost 50"
+    },
+    {
+     "explanation": "Incorrect. This is a router command that changes all calculated costs.",
+     "id": "C",
+     "text": "auto-cost reference-bandwidth 50"
+    },
+    {
+     "explanation": "Incorrect. Priority affects DR election only.",
+     "id": "D",
+     "text": "ip ospf priority 50"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "'ip ospf cost' is the precise tool to steer intra-area paths.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0010",
+   "question": "Which interface command sets an OSPF cost directly, overriding the cost from the reference bandwidth?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. All OSPF route types use 110 by default.",
+     "id": "A",
+     "text": "110"
+    },
+    {
+     "explanation": "Incorrect. 90 is EIGRP internal.",
+     "id": "B",
+     "text": "90"
+    },
+    {
+     "explanation": "Incorrect. 120 is RIP.",
+     "id": "C",
+     "text": "120"
+    },
+    {
+     "explanation": "Incorrect. 20 is eBGP.",
+     "id": "D",
+     "text": "20"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "'distance ospf intra-area X inter-area Y external Z' can set different values per route type.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0011",
+   "question": "What is the default administrative distance of OSPF routes on IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Load balancing is enabled by default.",
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "explanation": "Incorrect. The default is higher.",
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "explanation": "Correct. 'maximum-paths' changes it.",
+     "id": "C",
+     "text": "4"
+    },
+    {
+     "explanation": "Incorrect. Not the default.",
+     "id": "D",
+     "text": "16"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "OSPF supports only equal-cost multipath.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0012",
+   "question": "How many equal-cost OSPF paths are installed by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It takes effect immediately.",
+     "id": "A",
+     "text": "The command requires a reload to take effect"
+    },
+    {
+     "explanation": "Incorrect. Reference bandwidth is not checked in Hellos.",
+     "id": "B",
+     "text": "R1 stops forming adjacencies with routers using the default"
+    },
+    {
+     "explanation": "Correct. IOS XE warns that the reference bandwidth must be consistent on all routers.",
+     "id": "C",
+     "text": "Routers calculate costs with different references, so their SPF results are inconsistent"
+    },
+    {
+     "explanation": "Incorrect. Costs change, not route types.",
+     "id": "D",
+     "text": "R1 starts advertising its own connected links to neighbors as external routes with type E2"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Configure the same reference bandwidth on every OSPF router.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0013",
+   "question": "After 'auto-cost reference-bandwidth 10000' is configured on R1 only, users report suboptimal paths. What is the cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This ignores the type 3 metric.",
+     "id": "A",
+     "text": "15"
+    },
+    {
+     "explanation": "Incorrect. This ignores R1's cost to the ABR.",
+     "id": "B",
+     "text": "30"
+    },
+    {
+     "explanation": "Incorrect. Costs are added, not multiplied.",
+     "id": "C",
+     "text": "450"
+    },
+    {
+     "explanation": "Correct. 15 + 30.",
+     "id": "D",
+     "text": "45"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Inter-area cost = cost to the ABR + metric in the type 3 LSA.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0014",
+   "question": "R1 is in area 1. Its cost to the ABR is 15. The ABR advertises 10.70.0.0/24 into area 1 in a type 3 LSA with metric 30. What cost does R1 install?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "calculation"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The value is in Mbps: 10000 Mbps / 10000 Mbps = 1, 10000 / 1000 = 10.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0015",
+   "model_answer": "router ospf 1\n auto-cost reference-bandwidth 10000\n! Repeat the same command on every OSPF router in the domain.",
+   "question": "The network has 1 Gbps and 10 Gbps links. Configure OSPF process 1 on a router so that a 10 Gbps link has cost 1 and a 1 Gbps link cost 10, and state where else this must be done.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. E1 is preferred over E2.",
+     "id": "A",
+     "text": "The E2 route with metric 10"
+    },
+    {
+     "explanation": "Correct. E1 metric = 20 + 35 = 55, and E1 wins over E2.",
+     "id": "B",
+     "text": "The E1 route with metric 55"
+    },
+    {
+     "explanation": "Incorrect. E1 adds the internal cost.",
+     "id": "C",
+     "text": "The E1 route with metric 20"
+    },
+    {
+     "explanation": "Incorrect. E2 metrics do not include internal cost.",
+     "id": "D",
+     "text": "The E2 route with metric 45"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Compare the route type first (E1 beats E2), then the cost within the same type.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0016",
+   "question": "ASBR1 advertises 203.0.113.0/24 as E1 with external cost 20; R1's cost to ASBR1 is 35. ASBR2 advertises the same prefix as E2 with cost 10. Which route does R1 install, and with which metric?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Without it, nothing is advertised.",
+     "id": "A",
+     "text": "A default route must exist in the router's routing table"
+    },
+    {
+     "explanation": "Incorrect. An ASBR originates the default route.",
+     "id": "B",
+     "text": "The router must be an ABR"
+    },
+    {
+     "explanation": "Incorrect. Stub areas get defaults from ABRs automatically.",
+     "id": "C",
+     "text": "The area must be a stub area"
+    },
+    {
+     "explanation": "Incorrect. Redistribution is not required.",
+     "id": "D",
+     "text": "'redistribute static' must also be configured"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "With 'always', the default is advertised even without a default route in the RIB. Default type is E2 with cost 1.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0017",
+   "question": "What is required for 'default-information originate' (without 'always') to advertise a default route into OSPF?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. R2's cost toward R1 is used only for traffic leaving R2 toward R1.",
+     "id": "A",
+     "text": "Through R3, because the R1-R2 link has cost 100 on R2"
+    },
+    {
+     "explanation": "Incorrect. The totals differ.",
+     "id": "B",
+     "text": "Both paths equally"
+    },
+    {
+     "explanation": "Incorrect. The R3 path costs 12 (10 + 1 + 1), and the R2 path is lower.",
+     "id": "C",
+     "text": "Through R3 with total cost 11"
+    },
+    {
+     "explanation": "Correct. Only outgoing interface costs along the path count.",
+     "id": "D",
+     "text": "Through R2 with total cost 3 (1 + 1 + 1)"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "OSPF cost is directional. Asymmetric costs can give asymmetric routing.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0018",
+   "question": "Refer to the costs on the outgoing interfaces. Which path does R1 use to reach the LAN behind R4?\n```\nR1 Gi0/0 -> R2: cost 1        R1 Gi0/1 -> R3: cost 10\nR2 Gi0/0 (link toward R1): cost 100\nR2 Gi0/1 -> R4: cost 1        R3 Gi0/1 -> R4: cost 1\nR4 Gi0/2 (LAN): cost 1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Sets the interface cost directly.",
+     "id": "A",
+     "text": "ip ospf cost"
+    },
+    {
+     "explanation": "Incorrect. Delay is an EIGRP metric component.",
+     "id": "B",
+     "text": "delay"
+    },
+    {
+     "explanation": "Incorrect. AD only matters between routing sources.",
+     "id": "C",
+     "text": "distance ospf intra-area"
+    },
+    {
+     "explanation": "Correct. Changes calculated costs.",
+     "id": "D",
+     "text": "auto-cost reference-bandwidth"
+    },
+    {
+     "explanation": "Incorrect. Affects DR election only.",
+     "id": "E",
+     "text": "ip ospf priority"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Interface bandwidth also changes the calculated cost, but it affects other features too.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0019",
+   "question": "Which two settings change OSPF intra-area path selection? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The higher cost path is not installed.",
+     "id": "A",
+     "text": "Installs only the cost 20 path"
+    },
+    {
+     "explanation": "Incorrect. OSPF does not do unequal-cost load balancing.",
+     "id": "B",
+     "text": "Installs both and shares traffic 3:2"
+    },
+    {
+     "explanation": "Incorrect. Only the best path is installed.",
+     "id": "C",
+     "text": "Installs both and uses the second only as backup"
+    },
+    {
+     "explanation": "Incorrect. Cost decides.",
+     "id": "D",
+     "text": "Installs the path learned first"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "To share traffic, make costs equal; OSPF has no variance feature.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0020",
+   "question": "R1 has two OSPF paths to a prefix with costs 20 and 30. What does OSPF do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the forward metric, not shown here.",
+     "id": "A",
+     "text": "The cost to the ASBR"
+    },
+    {
+     "explanation": "Correct. E2 metric does not grow inside the domain.",
+     "id": "B",
+     "text": "The external cost set by the ASBR, without internal cost"
+    },
+    {
+     "explanation": "Incorrect. 110 is the AD.",
+     "id": "C",
+     "text": "The AD of the route"
+    },
+    {
+     "explanation": "Incorrect. That would be an E1 route.",
+     "id": "D",
+     "text": "The sum of external and internal costs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "See the forward metric with 'show ip route <prefix>'.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0021",
+   "question": "In the route entry 'O E2 192.0.2.0/24 [110/20] via 10.1.12.2', what does 20 represent?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That resembles the EIGRP formula.",
+     "id": "A",
+     "text": "256 times the sum of bandwidth and delay"
+    },
+    {
+     "explanation": "Incorrect. Delay is not used by OSPF.",
+     "id": "B",
+     "text": "Interface delay divided by 10"
+    },
+    {
+     "explanation": "Correct. Default reference is 100 Mbps.",
+     "id": "C",
+     "text": "Reference bandwidth divided by interface bandwidth"
+    },
+    {
+     "explanation": "Incorrect. OSPF is not hop-count based.",
+     "id": "D",
+     "text": "Number of hops to the destination"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Results below 1 are rounded up to 1; 'ip ospf cost' overrides the calculation.",
+   "id": "enarsi-300-410-v1.1-1.10.d-q0022",
+   "question": "How is the OSPF cost of an interface calculated by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2328",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "1.10.d",
    "type": "single"
   },
   {
@@ -5424,6 +6485,2758 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    "source": "original",
    "topic": "1.11.b",
    "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Compared right after weight.",
+     "id": "A",
+     "text": "Local preference"
+    },
+    {
+     "explanation": "Incorrect. Compared after weight, local preference and locally originated.",
+     "id": "B",
+     "text": "AS_PATH length"
+    },
+    {
+     "explanation": "Correct. Cisco-specific, highest wins.",
+     "id": "C",
+     "text": "Weight"
+    },
+    {
+     "explanation": "Incorrect. Compared much later.",
+     "id": "D",
+     "text": "MED"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Weight > local preference > locally originated > AS_PATH > origin > MED > eBGP over iBGP > IGP metric to next hop > ... > router ID > neighbor address.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0001",
+   "question": "On a Cisco router, which attribute is compared first in the BGP best-path algorithm, after the next hop is confirmed reachable?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 0 is the default weight for learned routes.",
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "explanation": "Incorrect. 32768 is the weight of locally originated routes.",
+     "id": "B",
+     "text": "32768"
+    },
+    {
+     "explanation": "Incorrect. 200 must be configured.",
+     "id": "C",
+     "text": "200"
+    },
+    {
+     "explanation": "Correct. Highest local preference wins.",
+     "id": "D",
+     "text": "100"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Change it for the whole router with 'bgp default local-preference' or per route with a route-map.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0002",
+   "question": "What is the default BGP local preference?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Weight is never sent.",
+     "id": "A",
+     "text": "It is sent to all iBGP peers"
+    },
+    {
+     "explanation": "Correct. It influences only that router's choice.",
+     "id": "B",
+     "text": "It is local to the router where it is set"
+    },
+    {
+     "explanation": "Incorrect. Weight is never sent.",
+     "id": "C",
+     "text": "It is sent to eBGP peers only"
+    },
+    {
+     "explanation": "Incorrect. Weight is not a BGP path attribute on the wire.",
+     "id": "D",
+     "text": "It is carried across all ASes like AS_PATH"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Weight is Cisco-specific. Use local preference to influence the whole AS.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0003",
+   "question": "What is the scope of the BGP weight attribute?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. IGP < EGP < incomplete.",
+     "id": "A",
+     "text": "IGP (i)"
+    },
+    {
+     "explanation": "Incorrect. EGP is preferred over incomplete only.",
+     "id": "B",
+     "text": "EGP (e)"
+    },
+    {
+     "explanation": "Incorrect. Incomplete is least preferred.",
+     "id": "C",
+     "text": "Incomplete (?)"
+    },
+    {
+     "explanation": "Incorrect. Origin is a tie-breaker step.",
+     "id": "D",
+     "text": "All are equal"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Routes from 'network' get origin IGP; redistributed routes get incomplete.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0004",
+   "question": "Which ORIGIN value is preferred in BGP best-path selection?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That requires 'bgp always-compare-med'.",
+     "id": "A",
+     "text": "Always, for every path to the prefix, from any neighbor AS"
+    },
+    {
+     "explanation": "Incorrect. MED is set by and compared for eBGP neighbors' routes.",
+     "id": "B",
+     "text": "Only for iBGP paths"
+    },
+    {
+     "explanation": "Correct. MED is a hint from one neighbor AS.",
+     "id": "C",
+     "text": "Only when both paths come from the same neighboring AS"
+    },
+    {
+     "explanation": "Incorrect. deterministic-med changes the comparison order, not whether MED is compared.",
+     "id": "D",
+     "text": "Never, unless 'bgp deterministic-med' is set"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Lower MED wins when compared; 'bgp always-compare-med' compares across ASes.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0005",
+   "question": "By default, when does a Cisco router compare MED between two paths?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Weight is compared before local preference.",
+     "id": "A",
+     "text": "The path through 10.255.0.2, because its local preference is higher"
+    },
+    {
+     "explanation": "Correct. Weight 100 beats 0 before any other attribute is compared.",
+     "id": "B",
+     "text": "The path through 10.1.13.3, because its weight is higher"
+    },
+    {
+     "explanation": "Incorrect. AS path is compared after weight and local preference.",
+     "id": "C",
+     "text": "The path through 10.255.0.2, because its AS path is shorter"
+    },
+    {
+     "explanation": "Incorrect. eBGP over iBGP comes much later.",
+     "id": "D",
+     "text": "The path through 10.1.13.3, because it is an eBGP path"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Weight is local and is checked first. This is why weight can override a policy set with local preference elsewhere in the AS.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0006",
+   "question": "Refer to the output on R1. Which path is best, and why?\n```\n     Network          Next Hop            Metric LocPrf Weight Path\n *   198.51.100.0/24  10.255.0.2               0    200      0 65020 65050 i\n *>                   10.1.13.3                0           100 65030 65050 65050 i\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. AS path length is compared before MED.",
+     "id": "A",
+     "text": "The path through 10.1.12.2, because its MED is lower"
+    },
+    {
+     "explanation": "Incorrect. BGP installs one path by default.",
+     "id": "B",
+     "text": "Both, as BGP multipath is on by default"
+    },
+    {
+     "explanation": "Incorrect. Shorter AS path wins first.",
+     "id": "C",
+     "text": "The path through 10.1.12.2, because it was learned first from its neighbor"
+    },
+    {
+     "explanation": "Correct. 2 ASNs beat 3 ASNs before MED is considered.",
+     "id": "D",
+     "text": "The path through 10.1.13.3, because its AS path is shorter"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Shortest AS_PATH wins (an AS_SET counts as 1, confederation segments are not counted).",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0007",
+   "question": "Refer to the output on R1. Weight and local preference are equal. Which path is best?\n```\n     Network          Next Hop            Metric LocPrf Weight Path\n *   203.0.113.0/24   10.1.12.2                0             0 65020 65040 65060 i\n *                    10.1.13.3               50             0 65030 65060 i\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. eBGP over iBGP is the next step.",
+     "id": "A",
+     "text": "The eBGP path"
+    },
+    {
+     "explanation": "Incorrect. eBGP is preferred.",
+     "id": "B",
+     "text": "The iBGP path"
+    },
+    {
+     "explanation": "Incorrect. Router ID is a late tie-breaker.",
+     "id": "C",
+     "text": "The path with the lower router ID, before anything else"
+    },
+    {
+     "explanation": "Incorrect. Only one best path by default.",
+     "id": "D",
+     "text": "Both are installed as equal paths"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "eBGP routes have AD 20 and iBGP 200 as well.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0008",
+   "question": "Two paths to a prefix tie on weight, local preference, AS path, origin and MED. One is learned from eBGP and one from iBGP. Which is preferred?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Lower MED is preferred.",
+     "id": "A",
+     "text": "Higher MED is preferred"
+    },
+    {
+     "explanation": "Incorrect. MED is compared for paths from the same neighbor AS.",
+     "id": "B",
+     "text": "MED is compared only for iBGP paths"
+    },
+    {
+     "explanation": "Incorrect. A value of 10 is a real MED.",
+     "id": "C",
+     "text": "MED 10 is treated as missing"
+    },
+    {
+     "explanation": "Correct. Selection falls through to later steps, such as the oldest eBGP path.",
+     "id": "D",
+     "text": "The paths come from different neighboring ASes (65020 and 65030), so MED is not compared"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Use 'bgp always-compare-med' (consistently on all routers) to compare MED across ASes.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0009",
+   "question": "Refer to the output on R1. Paths have equal weight, local preference, AS path length and origin. Why isn't the path with MED 10 the best?\n```\n     Network          Next Hop            Metric LocPrf Weight Path\n *>  192.0.2.0/24     10.1.12.2               50             0 65020 65090 i\n *                    10.1.13.3               10             0 65030 65090 i\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Missing MED is treated as 0 by default.",
+     "id": "A",
+     "text": "As MED 0, the best possible value"
+    },
+    {
+     "explanation": "Incorrect. This requires 'bgp bestpath med missing-as-worst'.",
+     "id": "B",
+     "text": "As the worst possible MED (4294967295)"
+    },
+    {
+     "explanation": "Incorrect. It remains valid.",
+     "id": "C",
+     "text": "It is not valid for best-path selection"
+    },
+    {
+     "explanation": "Incorrect. 100 is the default local preference.",
+     "id": "D",
+     "text": "As MED 100"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "This can make paths without MED win unexpectedly.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0010",
+   "question": "How does IOS XE treat a path that has no MED, by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 0 is the default for learned routes.",
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "explanation": "Correct. Locally originated routes get weight 32768.",
+     "id": "B",
+     "text": "32768"
+    },
+    {
+     "explanation": "Incorrect. 100 is the default local preference.",
+     "id": "C",
+     "text": "100"
+    },
+    {
+     "explanation": "Incorrect. 65535 is not a default weight value.",
+     "id": "D",
+     "text": "65535"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Together with the 'locally originated' step, this makes a router prefer its own routes.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0011",
+   "question": "What weight does a Cisco router assign to a route it originates with a 'network' statement?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Filtered routes are not shown.",
+     "id": "A",
+     "text": "The route is rejected by an inbound route-map"
+    },
+    {
+     "explanation": "Incorrect. Dampened routes show 'd'.",
+     "id": "B",
+     "text": "The route was removed by route dampening after it flapped several times"
+    },
+    {
+     "explanation": "Correct. This is a RIB failure, not an error.",
+     "id": "C",
+     "text": "The best path is not installed: OSPF (AD 110) beats iBGP (AD 200)"
+    },
+    {
+     "explanation": "Incorrect. Reflection is shown in the path detail.",
+     "id": "D",
+     "text": "The route was learned from a route reflector"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "'show ip bgp rib-failure' lists such routes. BGP still advertises them unless 'bgp suppress-inactive' is configured.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0012",
+   "question": "Refer to the output on R1. What does 'r>' mean for 10.30.0.0/16?\n```\n     Network          Next Hop            Metric LocPrf Weight Path\n r>i 10.30.0.0/16     10.255.0.4               0    100      0 i\nR1# show ip route 10.30.0.0\nRouting entry for 10.30.0.0/16\n  Known via \"ospf 1\", distance 110, metric 3, type intra area\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Router ID comes later and lowest wins.",
+     "id": "A",
+     "text": "The highest router ID"
+    },
+    {
+     "explanation": "Incorrect. Oldest path applies to eBGP paths.",
+     "id": "B",
+     "text": "The oldest path among the iBGP paths received"
+    },
+    {
+     "explanation": "Correct. Hot-potato routing: leave the AS as soon as possible.",
+     "id": "C",
+     "text": "The lowest IGP metric to the BGP next hop"
+    },
+    {
+     "explanation": "Incorrect. Weight is the first step, already equal.",
+     "id": "D",
+     "text": "The highest weight"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Then: multipath check, oldest eBGP path, lowest router ID, shortest cluster list, lowest neighbor address.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0013",
+   "question": "Two iBGP paths tie on all attributes up to eBGP over iBGP. Which attribute decides next?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This reduces route flapping.",
+     "id": "A",
+     "text": "Path A, because it is the oldest eBGP path"
+    },
+    {
+     "explanation": "Incorrect. The oldest-path step comes first for eBGP paths.",
+     "id": "B",
+     "text": "Path B, because of the lower router ID"
+    },
+    {
+     "explanation": "Incorrect. Older wins.",
+     "id": "C",
+     "text": "Path B, because it is the most recently received path"
+    },
+    {
+     "explanation": "Incorrect. Multipath is not enabled by default.",
+     "id": "D",
+     "text": "Both are installed"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "'bgp bestpath compare-routerid' skips the oldest-path step.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0014",
+   "question": "Two eBGP paths tie through the IGP metric step. Path A was learned 2 hours ago from router ID 10.0.0.9; path B 5 minutes ago from router ID 10.0.0.2. Which is best by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Lowest router ID is used, and it is not the last step.",
+     "id": "A",
+     "text": "Highest router ID"
+    },
+    {
+     "explanation": "Incorrect. Cluster list length comes before the last step.",
+     "id": "B",
+     "text": "Shortest CLUSTER_LIST length"
+    },
+    {
+     "explanation": "Incorrect. Lowest MED, and much earlier.",
+     "id": "C",
+     "text": "Highest MED"
+    },
+    {
+     "explanation": "Correct. This is the final step.",
+     "id": "D",
+     "text": "Lowest neighbor IP address"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Neighbor address is the address configured in the neighbor statement.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0015",
+   "question": "What is the final tie-breaker in the Cisco BGP best-path algorithm?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Origin is checked before MED.",
+     "id": "A",
+     "text": "Through 10.1.12.2, because its MED is 0"
+    },
+    {
+     "explanation": "Correct. 10.1.14.4 loses on AS path length first.",
+     "id": "B",
+     "text": "Through 10.1.13.3, because origin IGP beats incomplete when AS paths tie"
+    },
+    {
+     "explanation": "Incorrect. Its AS path is longer.",
+     "id": "C",
+     "text": "Through 10.1.14.4, because its MED is 0 and origin is IGP"
+    },
+    {
+     "explanation": "Incorrect. The neighbor address is the last tie-breaker.",
+     "id": "D",
+     "text": "Through 10.1.12.2, because it has the lowest neighbor address"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Step by step: AS path removes 10.1.14.4; origin removes the '?' path.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0016",
+   "question": "Refer to R1's BGP table (all paths eBGP, weight 0, no local preference changes). Which path is best?\n```\n     Network          Next Hop            Metric LocPrf Weight Path\n *   172.16.0.0/16    10.1.12.2                0             0 65020 65070 ?\n *                    10.1.13.3               30             0 65030 65070 i\n *                    10.1.14.4                0             0 65040 65050 65070 i\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Paths with unreachable next hops are not candidates.",
+     "id": "A",
+     "text": "Its next hop is not reachable in the routing table"
+    },
+    {
+     "explanation": "Incorrect. Local preference only compares paths.",
+     "id": "B",
+     "text": "Local preference 100 is too low for the route to be installed"
+    },
+    {
+     "explanation": "Incorrect. Internal paths are used normally.",
+     "id": "C",
+     "text": "It is an internal path"
+    },
+    {
+     "explanation": "Incorrect. IGP origin is the best value.",
+     "id": "D",
+     "text": "The origin is IGP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Fix with next-hop-self on the advertising iBGP peer, or advertise the next-hop network into the IGP.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0017",
+   "question": "Refer to the output. Why is this path not used?\n```\nR1# show ip bgp 10.80.0.0/16\nBGP routing table entry for 10.80.0.0/16, version 0\nPaths: (1 available, no best path)\n  65080\n    10.1.80.1 (inaccessible) from 10.255.0.2 (10.255.0.2)\n      Origin IGP, metric 0, localpref 100, valid, internal\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Lowest MED wins.",
+     "id": "A",
+     "text": "MED"
+    },
+    {
+     "explanation": "Incorrect. Lowest router ID wins.",
+     "id": "B",
+     "text": "Router ID"
+    },
+    {
+     "explanation": "Incorrect. Shortest wins.",
+     "id": "C",
+     "text": "AS_PATH length"
+    },
+    {
+     "explanation": "Correct. Highest local preference wins.",
+     "id": "D",
+     "text": "Local preference"
+    },
+    {
+     "explanation": "Correct. Highest weight wins.",
+     "id": "E",
+     "text": "Weight"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Higher: weight, local preference. Lower: AS path length, origin code, MED, IGP metric, router ID, neighbor address.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0018",
+   "question": "For which two BGP attributes is the higher value preferred? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They have different meanings.",
+     "id": "A",
+     "text": "Both mean the route is internal"
+    },
+    {
+     "explanation": "Incorrect. It is the other way around.",
+     "id": "B",
+     "text": "The first means IGP origin and the last means internal"
+    },
+    {
+     "explanation": "Incorrect. The first is a status code.",
+     "id": "C",
+     "text": "Both mean ORIGIN IGP"
+    },
+    {
+     "explanation": "Correct. Status code and origin code are separate.",
+     "id": "D",
+     "text": "The first (after '>') means learned from iBGP; the last means ORIGIN IGP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Status codes appear at the start of the line; origin codes at the end of the Path column.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0019",
+   "question": "In the line ' *>i 10.40.0.0/16  10.255.0.4  0  100  0 65010 i', what do the two 'i' characters mean?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They must have the same AS path.",
+     "id": "A",
+     "text": "They must have different neighbor ASes"
+    },
+    {
+     "explanation": "Correct. Equal attributes up to the multipath step.",
+     "id": "B",
+     "text": "They must match on weight, local preference, AS path, origin, MED and IGP metric"
+    },
+    {
+     "explanation": "Incorrect. Origin must match.",
+     "id": "C",
+     "text": "They must have different origin codes"
+    },
+    {
+     "explanation": "Incorrect. Age is not a condition.",
+     "id": "D",
+     "text": "They must be learned within the same minute"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "'bgp bestpath as-path multipath-relax' allows different AS paths of the same length.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0020",
+   "question": "An engineer enables 'maximum-paths 2' for eBGP. Which condition must two paths meet to be installed together?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Optional non-transitive.",
+     "id": "A",
+     "text": "MED (MULTI_EXIT_DISC)"
+    },
+    {
+     "explanation": "Incorrect. Well-known discretionary.",
+     "id": "B",
+     "text": "LOCAL_PREF"
+    },
+    {
+     "explanation": "Correct. ORIGIN, AS_PATH and NEXT_HOP are well-known mandatory.",
+     "id": "C",
+     "text": "AS_PATH"
+    },
+    {
+     "explanation": "Incorrect. Optional transitive.",
+     "id": "D",
+     "text": "COMMUNITY"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Well-known mandatory attributes are in every UPDATE that advertises a route.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0021",
+   "question": "Which BGP attribute is well-known mandatory?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not sent to eBGP peers.",
+     "id": "A",
+     "text": "It is sent to eBGP peers to influence their outbound traffic"
+    },
+    {
+     "explanation": "Correct. It influences how the whole AS leaves toward a prefix.",
+     "id": "B",
+     "text": "It is exchanged only between iBGP peers inside one AS"
+    },
+    {
+     "explanation": "Incorrect. Higher values are preferred.",
+     "id": "C",
+     "text": "Lower values are preferred"
+    },
+    {
+     "explanation": "Incorrect. Weight is compared first.",
+     "id": "D",
+     "text": "It is compared before weight"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Set it inbound on eBGP routes so all iBGP routers prefer the same exit.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0022",
+   "question": "Which statement about LOCAL_PREF is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is always-compare-med.",
+     "id": "A",
+     "text": "MED is compared between different neighbor ASes"
+    },
+    {
+     "explanation": "Incorrect. They remain valid.",
+     "id": "B",
+     "text": "Paths without MED are deleted"
+    },
+    {
+     "explanation": "Correct. Paths without MED then lose MED comparisons.",
+     "id": "C",
+     "text": "A path without MED is treated as MED 4294967295 instead of 0"
+    },
+    {
+     "explanation": "Incorrect. Lower MED still wins.",
+     "id": "D",
+     "text": "MED becomes a higher-is-better value"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Apply it consistently on all routers in the AS to avoid inconsistent decisions.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0023",
+   "question": "What does 'bgp bestpath med missing-as-worst' change?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "single"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Weight is local and is compared first. For an AS-wide preference, set local preference inbound instead.",
+   "id": "enarsi-300-410-v1.1-1.11.c-q0024",
+   "model_answer": "router bgp 65001\n neighbor 10.1.12.2 weight 200\n! then: clear ip bgp 10.1.12.2 soft in",
+   "question": "R1 receives the same prefixes from ISP-A (10.1.12.2) and ISP-B (10.1.13.3). Make R1 alone prefer all routes from ISP-A, without affecting other routers in the AS.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.c",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. iBGP peers are usually loopback-to-loopback anyway.",
+     "id": "A",
+     "text": "iBGP sessions must be between directly connected routers"
+    },
+    {
+     "explanation": "Correct. The RR may re-advertise iBGP routes to other iBGP peers.",
+     "id": "B",
+     "text": "The need for a full mesh of iBGP sessions"
+    },
+    {
+     "explanation": "Incorrect. MP-BGP handles IPv6.",
+     "id": "C",
+     "text": "iBGP cannot carry IPv6 prefixes"
+    },
+    {
+     "explanation": "Incorrect. AD is unchanged.",
+     "id": "D",
+     "text": "iBGP routes have AD 200"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Without an RR, routes from one iBGP peer are not advertised to another iBGP peer.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0001",
+   "question": "Which iBGP limitation does a route reflector remove?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The RR marks which peers are clients.",
+     "id": "A",
+     "text": "On the route reflector, for each client"
+    },
+    {
+     "explanation": "Incorrect. Clients need no special configuration.",
+     "id": "B",
+     "text": "On each client, pointing to the RR"
+    },
+    {
+     "explanation": "Incorrect. Only the RR needs it.",
+     "id": "C",
+     "text": "On both the RR and the client"
+    },
+    {
+     "explanation": "Incorrect. Route reflection is an iBGP feature.",
+     "id": "D",
+     "text": "On eBGP peers of the AS, pointing at the RR loopback"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Clients run normal iBGP sessions to the RR.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0002",
+   "question": "Where is 'neighbor x route-reflector-client' configured?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 56 counts each session twice.",
+     "id": "A",
+     "text": "56 and 7"
+    },
+    {
+     "explanation": "Incorrect. The RR does not peer with itself.",
+     "id": "B",
+     "text": "28 and 8"
+    },
+    {
+     "explanation": "Correct. 8 x 7 / 2 = 28; the RR peers once with each of the 7 clients.",
+     "id": "C",
+     "text": "28 and 7"
+    },
+    {
+     "explanation": "Incorrect. 16 is not n(n-1)/2 for n = 8.",
+     "id": "D",
+     "text": "16 and 7"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Full mesh = n(n-1)/2. With one RR and all others as clients = n - 1.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0003",
+   "question": "AS 65010 has 8 BGP routers. How many iBGP sessions are needed for a full mesh, and how many with one route reflector serving the other 7 routers as clients?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It also reflects to non-clients.",
+     "id": "A",
+     "text": "Only to other clients, never to the non-client iBGP peers"
+    },
+    {
+     "explanation": "Incorrect. It also reflects to clients.",
+     "id": "B",
+     "text": "Only to non-clients"
+    },
+    {
+     "explanation": "Incorrect. Reflection is about iBGP peers.",
+     "id": "C",
+     "text": "Only to eBGP peers"
+    },
+    {
+     "explanation": "Correct. A client route is reflected to everybody.",
+     "id": "D",
+     "text": "To all other clients, to non-clients and to eBGP peers"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The RR does not send the route back to the client it came from.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0004",
+   "question": "The RR receives a route from a client. To whom does it advertise the route?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Non-client to non-client is not allowed.",
+     "id": "A",
+     "text": "To all clients and all non-clients"
+    },
+    {
+     "explanation": "Incorrect. Non-client routes go to clients.",
+     "id": "B",
+     "text": "To nobody, because only client routes are reflected"
+    },
+    {
+     "explanation": "Correct. Non-client routes are not reflected to other non-clients.",
+     "id": "C",
+     "text": "To clients only (and to eBGP peers)"
+    },
+    {
+     "explanation": "Incorrect. It is the opposite.",
+     "id": "D",
+     "text": "To other non-clients only"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Non-clients must be fully meshed with each other and with the RR.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0005",
+   "question": "The RR receives a route from a non-client iBGP peer. To whom does it reflect the route?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It identifies the router that injected the route into the AS.",
+     "id": "A",
+     "text": "It records the eBGP neighbor that first sent the route into the AS"
+    },
+    {
+     "explanation": "Incorrect. That is CLUSTER_LIST.",
+     "id": "B",
+     "text": "It identifies the cluster that reflected the route"
+    },
+    {
+     "explanation": "Incorrect. The next hop is not changed.",
+     "id": "C",
+     "text": "It replaces the next hop with the RR's address"
+    },
+    {
+     "explanation": "Correct. Loop prevention inside the AS.",
+     "id": "D",
+     "text": "It lets the originating router recognize and drop its own route"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The RR sets ORIGINATOR_ID if it is not already present.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0006",
+   "question": "What is the purpose of the ORIGINATOR_ID attribute?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is about reflection loops.",
+     "id": "A",
+     "text": "Routes leaving the AS through the wrong exit point toward the provider"
+    },
+    {
+     "explanation": "Correct. Each RR prepends its cluster ID when reflecting.",
+     "id": "B",
+     "text": "Reflection loops, since an RR drops routes listing its own cluster ID"
+    },
+    {
+     "explanation": "Incorrect. Clients can peer if needed.",
+     "id": "C",
+     "text": "Clients from peering with each other"
+    },
+    {
+     "explanation": "Incorrect. That is remove-private-as.",
+     "id": "D",
+     "text": "Routes with private ASNs being advertised"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "With one RR the list normally has one entry; the RR drops updates already listing its cluster ID.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0007",
+   "question": "What does the CLUSTER_LIST attribute prevent?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It can be changed with 'bgp cluster-id'.",
+     "id": "A",
+     "text": "The RR's BGP router ID"
+    },
+    {
+     "explanation": "Incorrect. Not a default cluster ID.",
+     "id": "B",
+     "text": "0.0.0.0"
+    },
+    {
+     "explanation": "Incorrect. Cluster ID is a 4-byte ID, not the AS.",
+     "id": "C",
+     "text": "The AS number"
+    },
+    {
+     "explanation": "Incorrect. Clients do not define it.",
+     "id": "D",
+     "text": "The IP address of the first client"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Seen in 'Cluster list' of reflected routes.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0008",
+   "question": "What is the default cluster ID of a route reflector?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The RR does not change the next hop by default.",
+     "id": "A",
+     "text": "Configure 'neighbor 10.255.0.1 next-hop-self' on R2"
+    },
+    {
+     "explanation": "Incorrect. R4 receives the route; changing its outbound next hop does not help.",
+     "id": "B",
+     "text": "Configure 'next-hop-self' on R4 toward R1 so that R4 rewrites the next hop"
+    },
+    {
+     "explanation": "Incorrect. Clients are configured on the RR, and R2 is not an RR.",
+     "id": "C",
+     "text": "Configure R4 as a route-reflector-client on R2"
+    },
+    {
+     "explanation": "Incorrect. Cluster ID does not affect next hops.",
+     "id": "D",
+     "text": "Change R1's cluster ID"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Reflected routes keep the original next hop; clients must be able to reach it. Advertising the eBGP link subnet into the IGP also works.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0009",
+   "question": "R2 (client) learns 203.0.113.0/24 from eBGP peer 192.0.2.9 and sends it to RR R1. Refer to the output on client R4. What is the fix?\n```\nR4# show ip bgp 203.0.113.0/24 | include from|Originator\n    192.0.2.9 (inaccessible) from 10.255.0.1 (10.255.0.1)\n      Originator: 10.255.0.2, Cluster list: 10.255.0.1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The roles are reversed.",
+     "id": "A",
+     "text": "Originated by 10.255.0.1, reflected by 10.255.0.4"
+    },
+    {
+     "explanation": "Incorrect. R5 is the receiver.",
+     "id": "B",
+     "text": "Originated by 10.255.0.5, reflected by 10.255.0.1"
+    },
+    {
+     "explanation": "Incorrect. Cluster list shows it was reflected.",
+     "id": "C",
+     "text": "Originated by 10.255.0.1, no reflection"
+    },
+    {
+     "explanation": "Correct. ORIGINATOR_ID and the cluster ID tell you this.",
+     "id": "D",
+     "text": "Originated by 10.255.0.4, reflected by 10.255.0.1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "'from 10.255.0.1' is the peer that sent it (the RR).",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0010",
+   "question": "Refer to the output on R5. Which router originated the route into the AS, and which router reflected it?\n```\nR5# show ip bgp 10.40.0.0/16 | include from|Originator\n    10.255.0.4 (metric 3) from 10.255.0.1 (10.255.0.1)\n      Originator: 10.255.0.4, Cluster list: 10.255.0.1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Route reflection is inside one AS.",
+     "id": "A",
+     "text": "The RR must be in a different AS from non-clients"
+    },
+    {
+     "explanation": "Correct. Make R5 and R6 clients, or peer them with each other.",
+     "id": "B",
+     "text": "Routes from a non-client are not reflected to another non-client"
+    },
+    {
+     "explanation": "Incorrect. Client configuration is on the RR.",
+     "id": "C",
+     "text": "R5 and R6 need 'route-reflector-client' configured toward R1 on their side"
+    },
+    {
+     "explanation": "Incorrect. Cluster ID does not enable reflection.",
+     "id": "D",
+     "text": "The RR needs 'bgp cluster-id' to reflect to non-clients"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Remote-as statements for 10.255.0.2/3 are omitted from the excerpt; the key point is the client flag.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0011",
+   "question": "R5 and R6 are non-clients of RR R1; neither peers with the other. Refer to R1's configuration. Why don't R6 routes reach R5?\n```\nrouter bgp 65010\n neighbor 10.255.0.2 route-reflector-client\n neighbor 10.255.0.3 route-reflector-client\n neighbor 10.255.0.5 remote-as 65010\n neighbor 10.255.0.6 remote-as 65010\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That needs ADD-PATH.",
+     "id": "A",
+     "text": "All paths, so clients can choose"
+    },
+    {
+     "explanation": "Incorrect. It advertises its best path.",
+     "id": "B",
+     "text": "Only the path with the shortest cluster list"
+    },
+    {
+     "explanation": "Correct. Standard BGP advertises only the best path.",
+     "id": "C",
+     "text": "Only its own best path"
+    },
+    {
+     "explanation": "Incorrect. It advertises normally.",
+     "id": "D",
+     "text": "Nothing until the clients request a route refresh"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Clients may therefore see a path that is best from the RR's position, not from theirs.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0012",
+   "question": "When the RR knows several paths to a prefix, what does it advertise to its clients by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A peer group can shorten this. Clients only need a normal iBGP session to 10.255.0.1.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0013",
+   "model_answer": "router bgp 65010\n neighbor 10.255.0.2 remote-as 65010\n neighbor 10.255.0.2 update-source Loopback0\n neighbor 10.255.0.2 route-reflector-client\n neighbor 10.255.0.3 remote-as 65010\n neighbor 10.255.0.3 update-source Loopback0\n neighbor 10.255.0.3 route-reflector-client\n neighbor 10.255.0.4 remote-as 65010\n neighbor 10.255.0.4 update-source Loopback0\n neighbor 10.255.0.4 route-reflector-client",
+   "question": "R1 (10.255.0.1) is the route reflector of AS 65010. R2, R3 and R4 (10.255.0.2-4) are clients. All sessions use Loopback0. Configure R1.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is an RR command.",
+     "id": "A",
+     "text": "'bgp client-to-client reflection'"
+    },
+    {
+     "explanation": "Incorrect. Clients do not set it.",
+     "id": "B",
+     "text": "A cluster ID matching the RR"
+    },
+    {
+     "explanation": "Incorrect. This is configured on the RR only.",
+     "id": "C",
+     "text": "'neighbor x route-reflector-client' toward the RR"
+    },
+    {
+     "explanation": "Correct. Clients are unaware of being clients.",
+     "id": "D",
+     "text": "None; it uses a normal iBGP session to the RR"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "This makes migration from full mesh to RR easy.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0014",
+   "question": "What special BGP configuration does a route reflector client need?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Non-clients do not matter here.",
+     "id": "A",
+     "text": "When the RR has no non-clients"
+    },
+    {
+     "explanation": "Incorrect. Unrelated.",
+     "id": "B",
+     "text": "When the RR must change the next hop of reflected routes"
+    },
+    {
+     "explanation": "Correct. Reflection between clients is then unnecessary.",
+     "id": "C",
+     "text": "When the clients are already fully meshed with each other"
+    },
+    {
+     "explanation": "Incorrect. Clients are always in the same AS.",
+     "id": "D",
+     "text": "When clients are in different ASes and use eBGP to the RR"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The RR still reflects between clients and non-clients.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0015",
+   "question": "When is 'no bgp client-to-client reflection' used on an RR?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. A client may then use an exit that is far from it.",
+     "id": "A",
+     "text": "The RR advertises only the path that is best from its own IGP position"
+    },
+    {
+     "explanation": "Incorrect. Normal best-path rules apply.",
+     "id": "B",
+     "text": "The RR always prefers the path with the longest AS path to spread the load"
+    },
+    {
+     "explanation": "Incorrect. Clients compare paths they receive normally.",
+     "id": "C",
+     "text": "Clients ignore the IGP metric"
+    },
+    {
+     "explanation": "Incorrect. Reflected iBGP routes still use AD 200.",
+     "id": "D",
+     "text": "Reflected routes use AD 255"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Place the RR thoughtfully or use features such as ADD-PATH or optimal route reflection.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0016",
+   "question": "Why can route reflection lead to suboptimal routing?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These remain unchanged.",
+     "id": "A",
+     "text": "NEXT_HOP and LOCAL_PREF"
+    },
+    {
+     "explanation": "Correct. Other attributes are kept so clients make the same decisions.",
+     "id": "B",
+     "text": "Only ORIGINATOR_ID (if absent) and CLUSTER_LIST"
+    },
+    {
+     "explanation": "Incorrect. AS_PATH is not changed inside the AS.",
+     "id": "C",
+     "text": "AS_PATH, by prepending its own AS"
+    },
+    {
+     "explanation": "Incorrect. MED is not changed.",
+     "id": "D",
+     "text": "MED, which it resets to 0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Keeping attributes intact avoids loops and inconsistent decisions.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0017",
+   "question": "Which attributes does a route reflector change by default when it reflects a route?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is discarded.",
+     "id": "A",
+     "text": "Installs it with a lower preference"
+    },
+    {
+     "explanation": "Incorrect. It is dropped.",
+     "id": "B",
+     "text": "Re-advertises it to its eBGP peers"
+    },
+    {
+     "explanation": "Correct. ORIGINATOR_ID loop prevention.",
+     "id": "C",
+     "text": "Discards it, because the route came back to its originator"
+    },
+    {
+     "explanation": "Incorrect. No error is raised.",
+     "id": "D",
+     "text": "Sends a NOTIFICATION and resets the session"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Duplicate router IDs in an AS break this check.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0018",
+   "question": "R2 receives a reflected update whose ORIGINATOR_ID equals R2's own router ID. What does R2 do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not inside the AS.",
+     "id": "A",
+     "text": "AS_PATH prepend of the local AS"
+    },
+    {
+     "explanation": "Correct. The RR prepends its cluster ID.",
+     "id": "B",
+     "text": "CLUSTER_LIST"
+    },
+    {
+     "explanation": "Incorrect. Unchanged by default.",
+     "id": "C",
+     "text": "A new NEXT_HOP"
+    },
+    {
+     "explanation": "Correct. Added if not already present.",
+     "id": "D",
+     "text": "ORIGINATOR_ID"
+    },
+    {
+     "explanation": "Incorrect. Unchanged.",
+     "id": "E",
+     "text": "LOCAL_PREF 200"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Both are optional non-transitive attributes defined in RFC 4456.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0019",
+   "question": "Which two attributes can a route reflector add to a reflected route? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. eBGP routes go to all iBGP peers.",
+     "id": "A",
+     "text": "Only to clients"
+    },
+    {
+     "explanation": "Incorrect. eBGP routes go to all iBGP peers.",
+     "id": "B",
+     "text": "Only to non-clients"
+    },
+    {
+     "explanation": "Incorrect. eBGP routes are always advertised to iBGP peers.",
+     "id": "C",
+     "text": "To no iBGP peers"
+    },
+    {
+     "explanation": "Correct. Normal BGP behavior for eBGP-learned routes.",
+     "id": "D",
+     "text": "To all clients and non-clients"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Reflection rules apply only to routes learned from iBGP peers.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0020",
+   "question": "An RR learns a route from an eBGP peer. To which iBGP peers does it advertise it?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Next hop is not the issue; nothing is advertised.",
+     "id": "A",
+     "text": "Add 'next-hop-self' on R1 for both neighbors"
+    },
+    {
+     "explanation": "Correct. Without it, R1 follows the iBGP split-horizon rule.",
+     "id": "B",
+     "text": "Add 'route-reflector-client' for R2 and R3 on R1"
+    },
+    {
+     "explanation": "Incorrect. Cluster ID is an RR setting.",
+     "id": "C",
+     "text": "Add 'bgp cluster-id 1' on R2 and R3"
+    },
+    {
+     "explanation": "Incorrect. These are iBGP sessions.",
+     "id": "D",
+     "text": "Add 'ebgp-multihop 2' for both neighbors"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Making either R2 or R3 a client would already allow reflection in that direction pair; making both clients is the usual design.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0021",
+   "question": "R2 and R3 each peer only with R1. Refer to R1's configuration. R3 never receives R2's prefixes. What is the fix?\n```\nrouter bgp 65010\n neighbor 10.255.0.2 remote-as 65010\n neighbor 10.255.0.2 update-source Loopback0\n neighbor 10.255.0.3 remote-as 65010\n neighbor 10.255.0.3 update-source Loopback0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Defined in RFC 4456 for use inside the AS.",
+     "id": "A",
+     "text": "Optional non-transitive"
+    },
+    {
+     "explanation": "Incorrect. Not required in all updates.",
+     "id": "B",
+     "text": "Well-known mandatory"
+    },
+    {
+     "explanation": "Incorrect. They are not well-known.",
+     "id": "C",
+     "text": "Well-known discretionary"
+    },
+    {
+     "explanation": "Incorrect. They are not passed out of the AS.",
+     "id": "D",
+     "text": "Optional transitive"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "They are used only inside the AS and are not sent to eBGP peers.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0022",
+   "question": "Which type of BGP attribute are ORIGINATOR_ID and CLUSTER_LIST?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Shorter is preferred.",
+     "id": "A",
+     "text": "A longer CLUSTER_LIST is preferred, and ORIGINATOR_ID is ignored"
+    },
+    {
+     "explanation": "Correct. Both are late tie-breakers.",
+     "id": "B",
+     "text": "ORIGINATOR_ID replaces the router ID in the router ID step, and a shorter CLUSTER_LIST is preferred"
+    },
+    {
+     "explanation": "Incorrect. They are compared at the end.",
+     "id": "C",
+     "text": "They are compared before local preference"
+    },
+    {
+     "explanation": "Incorrect. They are used as tie-breakers.",
+     "id": "D",
+     "text": "They are not used in path selection"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Order at the end: router ID (or ORIGINATOR_ID), cluster list length, neighbor address.",
+   "id": "enarsi-300-410-v1.1-1.11.d-q0023",
+   "question": "In best-path selection, how are ORIGINATOR_ID and CLUSTER_LIST used?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4456",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. MED influences how the neighbor AS sends traffic to you.",
+     "id": "A",
+     "text": "MED, outbound toward ISP-A"
+    },
+    {
+     "explanation": "Incorrect. Prepending influences inbound traffic.",
+     "id": "B",
+     "text": "AS-path prepending, outbound toward ISP-B on the border router"
+    },
+    {
+     "explanation": "Correct. Higher local preference is shared with all iBGP routers and controls the exit.",
+     "id": "C",
+     "text": "Local preference, inbound on routes from ISP-A"
+    },
+    {
+     "explanation": "Incorrect. Weight is local and not sent.",
+     "id": "D",
+     "text": "Weight, outbound toward ISP-A"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Outbound traffic is controlled with inbound policy (weight, local preference); inbound traffic with outbound policy (AS-path prepend, MED, communities).",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0001",
+   "question": "An enterprise with two ISP links wants all its routers to send Internet-bound traffic through ISP-A. Which attribute is set, and in which direction?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Weight affects only the local router's outbound choice.",
+     "id": "A",
+     "text": "Weight set inbound"
+    },
+    {
+     "explanation": "Incorrect. Local preference affects outbound traffic of your AS.",
+     "id": "B",
+     "text": "Local preference set inbound"
+    },
+    {
+     "explanation": "Incorrect. AD is local to each router.",
+     "id": "C",
+     "text": "Administrative distance changed for routes from ISP-A"
+    },
+    {
+     "explanation": "Correct. A longer AS path makes that entry less attractive.",
+     "id": "D",
+     "text": "AS-path prepending on the backup link, outbound"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Inbound traffic is hard to control: prepending, MED and provider communities are hints to other ASes.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0002",
+   "question": "Which tool lets an AS make other networks prefer one of its two ISP links for traffic coming into the AS?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is '.*'.",
+     "id": "A",
+     "text": "Every route, whatever its AS path is"
+    },
+    {
+     "explanation": "Correct. Nothing between start and end means no AS has been added yet.",
+     "id": "B",
+     "text": "Routes originated inside the local AS, which have an empty AS path"
+    },
+    {
+     "explanation": "Incorrect. That would be '^[0-9]+$'.",
+     "id": "C",
+     "text": "Routes that have an AS path with exactly one AS number in it"
+    },
+    {
+     "explanation": "Incorrect. eBGP-learned routes always have at least one AS in the path.",
+     "id": "D",
+     "text": "Routes learned from any eBGP neighbor of the router"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Use '^$' in an outbound filter-list toward ISPs to avoid becoming a transit AS.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0003",
+   "question": "Which routes does the AS-path regular expression '^$' match?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. 65030 is the last (originating) AS in the path.",
+     "id": "A",
+     "text": "Routes originated in AS 65030, whichever neighbor they came from"
+    },
+    {
+     "explanation": "Incorrect. That is '^65030_'.",
+     "id": "B",
+     "text": "Routes learned directly from neighbor AS 65030"
+    },
+    {
+     "explanation": "Incorrect. That is '^65030$'.",
+     "id": "C",
+     "text": "Only routes whose whole AS path is the single AS 65030"
+    },
+    {
+     "explanation": "Incorrect. That is '_65030_'.",
+     "id": "D",
+     "text": "Routes that have passed through AS 65030 at any position"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "'^' = start (neighbor AS), '$' = end (origin AS), '_' = delimiter such as a space or the start or end of the string.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0004",
+   "question": "Which routes does the AS-path regular expression '_65030$' match?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Inside 10.0.0.0/8, length 16 is within 16-24.",
+     "id": "A",
+     "text": "10.1.0.0/16"
+    },
+    {
+     "explanation": "Correct. Inside 10.0.0.0/8, length 24 is within 16-24.",
+     "id": "B",
+     "text": "10.2.3.0/24"
+    },
+    {
+     "explanation": "Incorrect. Length 8 is below ge 16.",
+     "id": "C",
+     "text": "10.0.0.0/8"
+    },
+    {
+     "explanation": "Incorrect. Not inside 10.0.0.0/8.",
+     "id": "D",
+     "text": "172.16.1.0/24"
+    },
+    {
+     "explanation": "Incorrect. Length 25 is above le 24.",
+     "id": "E",
+     "text": "10.4.4.128/25"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The first N bits must match the prefix; then the length must be between ge and le.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0005",
+   "question": "Which two prefixes match 'ip prefix-list P permit 10.0.0.0/8 ge 16 le 24'? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This changes display format only.",
+     "id": "A",
+     "text": "'ip bgp-community new-format' on R2"
+    },
+    {
+     "explanation": "Correct. IOS does not send communities unless configured.",
+     "id": "B",
+     "text": "'neighbor 10.1.12.2 send-community'"
+    },
+    {
+     "explanation": "Incorrect. A route-map entry without match matches all routes.",
+     "id": "C",
+     "text": "A match clause in route-map TAG"
+    },
+    {
+     "explanation": "Incorrect. Inbound storage on R1 does not change what it sends.",
+     "id": "D",
+     "text": "'neighbor 10.1.12.2 soft-reconfiguration inbound' on R1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "After adding it, run 'clear ip bgp 10.1.12.2 soft out'.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0006",
+   "question": "R1 sets community 65010:100 on routes sent to R2, but R2 does not see it. Refer to R1's configuration. What is missing?\n```\nroute-map TAG permit 10\n set community 65010:100\nrouter bgp 65010\n neighbor 10.1.12.2 remote-as 65020\n neighbor 10.1.12.2 route-map TAG out\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1997",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is NO_ADVERTISE.",
+     "id": "A",
+     "text": "The route is not advertised to any peer"
+    },
+    {
+     "explanation": "Incorrect. Communities do not stop installation.",
+     "id": "B",
+     "text": "The route is not installed in the routing table"
+    },
+    {
+     "explanation": "Correct. It can be used inside the receiving AS.",
+     "id": "C",
+     "text": "The route is not advertised to eBGP peers outside the AS"
+    },
+    {
+     "explanation": "Incorrect. That is not a community function.",
+     "id": "D",
+     "text": "The route is advertised only to route reflector clients inside the AS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Others: NO_ADVERTISE (no peers at all), LOCAL_AS (not outside the local sub-AS of a confederation).",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0007",
+   "question": "What is the effect of the well-known community NO_EXPORT?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1997",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The list matches one prefix exactly.",
+     "id": "A",
+     "text": "Prefix-lists deny everything that is not a /16"
+    },
+    {
+     "explanation": "Incorrect. Local preference compares, it does not filter.",
+     "id": "B",
+     "text": "Local preference 200 removes routes with lower values"
+    },
+    {
+     "explanation": "Incorrect. A route-map can match any number of prefixes.",
+     "id": "C",
+     "text": "Inbound route-maps can only modify one prefix per sequence of the route-map"
+    },
+    {
+     "explanation": "Correct. Add 'route-map FROM-A permit 20' with no match clause.",
+     "id": "D",
+     "text": "A route-map ends with an implicit deny, so unmatched routes are dropped"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Always end a policy route-map with an empty permit entry when other routes must pass unchanged.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0008",
+   "question": "After this policy was applied inbound from ISP-A, R1 kept only 10.10.0.0/16 from ISP-A. Why?\n```\nip prefix-list ONE permit 10.10.0.0/16\nroute-map FROM-A permit 10\n match ip address prefix-list ONE\n set local-preference 200\nrouter bgp 65010\n neighbor 10.1.12.2 route-map FROM-A in\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The router resends its updates through the new policy.",
+     "id": "A",
+     "text": "clear ip bgp 10.1.12.2 soft out"
+    },
+    {
+     "explanation": "Incorrect. This is a hard reset that drops the session.",
+     "id": "B",
+     "text": "clear ip bgp 10.1.12.2"
+    },
+    {
+     "explanation": "Incorrect. This re-applies inbound policy.",
+     "id": "C",
+     "text": "clear ip bgp 10.1.12.2 soft in"
+    },
+    {
+     "explanation": "Incorrect. This clears the RIB and hard-resets every BGP session.",
+     "id": "D",
+     "text": "clear ip route * followed by clear ip bgp *"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Inbound changes: 'soft in' (uses route refresh or soft-reconfiguration inbound).",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0009",
+   "question": "An outbound policy on neighbor 10.1.12.2 was changed. How is it applied without resetting the session?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Weight is never advertised, and local preference is not sent to eBGP peers.",
+     "id": "A",
+     "text": "Both are advertised to all iBGP peers, but only local preference is also sent to eBGP peers"
+    },
+    {
+     "explanation": "Incorrect. Weight is first.",
+     "id": "B",
+     "text": "Local preference is compared before weight"
+    },
+    {
+     "explanation": "Incorrect. Higher is preferred for both.",
+     "id": "C",
+     "text": "Lower values are preferred for both"
+    },
+    {
+     "explanation": "Correct. Choose by scope.",
+     "id": "D",
+     "text": "Weight affects only the router where it is set; local preference affects the whole AS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A weight set on one router can override the AS-wide local preference policy on that router.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0010",
+   "question": "Which statement about weight compared with local preference is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Prepending the local AS is the normal method.",
+     "id": "A",
+     "text": "Prepending must use the AS number of the neighbor instead of the local AS number"
+    },
+    {
+     "explanation": "Correct. Apply it outbound to ISP-B so other ASes see a longer path.",
+     "id": "B",
+     "text": "It is applied inbound, so it only changes R1's view of routes from ISP-B"
+    },
+    {
+     "explanation": "Incorrect. There is no such limit at three.",
+     "id": "C",
+     "text": "Three prepends exceed the allowed maximum"
+    },
+    {
+     "explanation": "Incorrect. An entry without match matches all routes.",
+     "id": "D",
+     "text": "The route-map needs a match clause"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Direction matters: prepend outbound to influence inbound traffic.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0011",
+   "question": "To make inbound traffic arrive through ISP-A, the engineer applied this to ISP-B (10.1.13.3). Inbound traffic still arrives through ISP-B. Why?\n```\nroute-map PREPEND permit 10\n set as-path prepend 65010 65010 65010\nrouter bgp 65010\n neighbor 10.1.13.3 route-map PREPEND in\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Each route-map has a single permit entry without match, so all routes pass and are modified.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0012",
+   "model_answer": "route-map ISP-A-IN permit 10\n set local-preference 200\nroute-map ISP-B-OUT permit 10\n set as-path prepend 65010 65010\nrouter bgp 65010\n neighbor 10.1.12.2 route-map ISP-A-IN in\n neighbor 10.1.13.3 route-map ISP-B-OUT out\nend\nclear ip bgp 10.1.12.2 soft in\nclear ip bgp 10.1.13.3 soft out",
+   "question": "R1 (AS 65010) has ISP-A at 10.1.12.2 and ISP-B at 10.1.13.3. Make the AS prefer ISP-A for outbound traffic using local preference 200, and make inbound traffic prefer ISP-A by prepending the local AS twice toward ISP-B. Apply the changes without resetting sessions.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. distribute-list uses an IP ACL.",
+     "id": "A",
+     "text": "neighbor x distribute-list"
+    },
+    {
+     "explanation": "Incorrect. prefix-list matches prefixes.",
+     "id": "B",
+     "text": "neighbor x prefix-list"
+    },
+    {
+     "explanation": "Correct. filter-list references 'ip as-path access-list'.",
+     "id": "C",
+     "text": "neighbor x filter-list"
+    },
+    {
+     "explanation": "Incorrect. weight sets a value, it does not filter.",
+     "id": "D",
+     "text": "neighbor x weight"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Example: 'ip as-path access-list 1 permit ^$' with 'neighbor 10.1.12.2 filter-list 1 out'.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0013",
+   "question": "Which neighbor command filters routes with an AS-path access list?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Lower MED is preferred by the neighbor AS, when compared.",
+     "id": "A",
+     "text": "MED"
+    },
+    {
+     "explanation": "Incorrect. Not sent to eBGP peers.",
+     "id": "B",
+     "text": "Local preference"
+    },
+    {
+     "explanation": "Incorrect. Never sent.",
+     "id": "C",
+     "text": "Weight"
+    },
+    {
+     "explanation": "Incorrect. Used only by route reflectors.",
+     "id": "D",
+     "text": "ORIGINATOR_ID"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Set with 'set metric' in an outbound route-map.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0014",
+   "question": "AS 65010 has two links to AS 65020. Which attribute can AS 65010 set outbound to suggest which link AS 65020 should use to reach it?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This matches every prefix.",
+     "id": "A",
+     "text": "ip prefix-list D permit 0.0.0.0/0 le 32"
+    },
+    {
+     "explanation": "Incorrect. This matches every prefix except the default.",
+     "id": "B",
+     "text": "ip prefix-list D permit 0.0.0.0/0 ge 1"
+    },
+    {
+     "explanation": "Incorrect. This matches only the host route 0.0.0.0/32.",
+     "id": "C",
+     "text": "ip prefix-list D permit 0.0.0.0/32"
+    },
+    {
+     "explanation": "Correct. Without ge/le, the length must be exactly 0.",
+     "id": "D",
+     "text": "ip prefix-list D permit 0.0.0.0/0"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "'0.0.0.0/0 le 32' is the usual 'permit any' at the end of a prefix-list.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0015",
+   "question": "Which prefix-list entry matches only the default route?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Inbound filtering would drop all ISP routes.",
+     "id": "A",
+     "text": "neighbor x filter-list 1 in on both ISPs"
+    },
+    {
+     "explanation": "Incorrect. distribute-list uses an IP ACL, not an AS-path list.",
+     "id": "B",
+     "text": "neighbor x distribute-list 1 out on both ISPs"
+    },
+    {
+     "explanation": "Correct. Only locally originated routes are advertised, so the enterprise is no longer a transit AS.",
+     "id": "C",
+     "text": "neighbor x filter-list 1 out on both ISPs"
+    },
+    {
+     "explanation": "Incorrect. prefix-list references a prefix-list name.",
+     "id": "D",
+     "text": "neighbor x prefix-list 1 out on both ISPs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Also verify with 'show ip bgp neighbors x advertised-routes'.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0016",
+   "question": "Enterprise AS 65010 is multihomed to AS 65020 and AS 65030. AS 65030 now reaches AS 65020 through the enterprise. Which outbound filter applied to both ISPs fixes this?\n```\nip as-path access-list 1 permit ^$\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This shows accepted routes after inbound policy.",
+     "id": "A",
+     "text": "show ip bgp neighbors 10.1.12.2 routes"
+    },
+    {
+     "explanation": "Correct. Only stored copies can be displayed.",
+     "id": "B",
+     "text": "show ip bgp neighbors 10.1.12.2 received-routes, which needs soft-reconfiguration inbound"
+    },
+    {
+     "explanation": "Incorrect. This shows routes sent to the neighbor.",
+     "id": "C",
+     "text": "show ip bgp neighbors 10.1.12.2 advertised-routes"
+    },
+    {
+     "explanation": "Incorrect. Shows counts only.",
+     "id": "D",
+     "text": "show ip bgp summary"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Compare received-routes with routes to see what an inbound policy removed.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0017",
+   "question": "Which command shows the routes received from 10.1.12.2 before inbound policy is applied?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The community-list defines the values.",
+     "id": "A",
+     "text": "ip community-list 10 permit 65010:100 and 'match community 10'"
+    },
+    {
+     "explanation": "Incorrect. match community takes a community-list, not a value.",
+     "id": "B",
+     "text": "match community 65010:100"
+    },
+    {
+     "explanation": "Incorrect. as-path uses AS-path lists.",
+     "id": "C",
+     "text": "match as-path 65010:100"
+    },
+    {
+     "explanation": "Incorrect. Tags are used in IGP redistribution.",
+     "id": "D",
+     "text": "match tag 65010:100"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Use 'ip bgp-community new-format' to display communities as AA:NN.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0018",
+   "question": "How does a route-map match BGP routes that carry community 65010:100?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1997",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Local weight overrides AS-wide policy.",
+     "id": "A",
+     "text": "ISP-B, because weight is compared before local preference on R1"
+    },
+    {
+     "explanation": "Incorrect. Weight is compared first on R1.",
+     "id": "B",
+     "text": "ISP-A, because local preference is shared across the AS"
+    },
+    {
+     "explanation": "Incorrect. Only one best path by default.",
+     "id": "C",
+     "text": "Both, as BGP load-balances"
+    },
+    {
+     "explanation": "Incorrect. IGP distance is a later step.",
+     "id": "D",
+     "text": "ISP-A, because R2 is closer"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Avoid mixing weight and local preference policies inconsistently.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0019",
+   "question": "R1 sets weight 300 for routes from ISP-B. R2 in the same AS sets local preference 200 for routes from ISP-A and advertises them to R1. Which exit does R1 use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It applies to received prefixes.",
+     "id": "A",
+     "text": "It advertises at most 1000 prefixes to the neighbor"
+    },
+    {
+     "explanation": "Correct. Protection against route leaks.",
+     "id": "B",
+     "text": "It shuts down the session if more than 1000 prefixes are received"
+    },
+    {
+     "explanation": "Incorrect. It acts on the session, not individual routes.",
+     "id": "C",
+     "text": "It keeps the 1000 best prefixes and drops the rest"
+    },
+    {
+     "explanation": "Incorrect. It is per neighbor.",
+     "id": "D",
+     "text": "It limits the BGP table to 1000 prefixes in total"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Options: warning-only, a threshold percentage, and restart interval.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0020",
+   "question": "What does 'neighbor 10.1.12.2 maximum-prefix 1000' do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This sets a value.",
+     "id": "A",
+     "text": "neighbor x weight 0"
+    },
+    {
+     "explanation": "Incorrect. This matches prefixes.",
+     "id": "B",
+     "text": "neighbor x prefix-list"
+    },
+    {
+     "explanation": "Incorrect. This matches prefixes.",
+     "id": "C",
+     "text": "neighbor x distribute-list with a standard ACL"
+    },
+    {
+     "explanation": "Correct. Route-maps can match AS-path lists.",
+     "id": "D",
+     "text": "A route-map with 'match as-path' applied to the neighbor"
+    },
+    {
+     "explanation": "Correct. Direct AS-path filtering.",
+     "id": "E",
+     "text": "neighbor x filter-list with an AS-path access list"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Route-maps combine matching (prefix, AS path, community) with setting attributes.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0021",
+   "question": "Which two configurations filter BGP routes based on the AS path? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Local preference is not sent to eBGP peers.",
+     "id": "A",
+     "text": "set local-preference 50"
+    },
+    {
+     "explanation": "Incorrect. Weight is local.",
+     "id": "B",
+     "text": "set weight 50"
+    },
+    {
+     "explanation": "Correct. In BGP, 'set metric' sets MED.",
+     "id": "C",
+     "text": "set metric 50"
+    },
+    {
+     "explanation": "Incorrect. Changes ORIGIN, not MED.",
+     "id": "D",
+     "text": "set origin igp"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Apply the route-map outbound to the neighbor in the other AS.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0022",
+   "question": "Which route-map command sets the MED on routes advertised to an eBGP peer?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Matched by seq 5 (length 16 is within 16-24) and denied.",
+     "id": "A",
+     "text": "10.10.0.0/16"
+    },
+    {
+     "explanation": "Incorrect. Matched by seq 5 and denied.",
+     "id": "B",
+     "text": "10.10.5.0/24"
+    },
+    {
+     "explanation": "Incorrect. Matched by seq 5 and denied.",
+     "id": "C",
+     "text": "10.10.255.0/24"
+    },
+    {
+     "explanation": "Correct. Length 25 is above le 24, so seq 5 does not match; seq 10 permits it.",
+     "id": "D",
+     "text": "10.10.5.128/25"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Prefix-lists are processed in sequence order and stop at the first match.",
+   "id": "enarsi-300-410-v1.1-1.11.e-q0023",
+   "question": "Which prefix is permitted by this prefix-list?\n```\nip prefix-list F seq 5 deny 10.10.0.0/16 le 24\nip prefix-list F seq 10 permit 0.0.0.0/0 le 32\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4271",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+   ],
+   "source": "original",
+   "topic": "1.11.e",
+   "type": "calculation"
   },
   {
    "answer": [
@@ -10449,6 +14262,4157 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    ],
    "source": "original",
    "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BFD carries no routing information.",
+     "id": "A",
+     "text": "To exchange routes faster than OSPF or EIGRP"
+    },
+    {
+     "explanation": "Correct. It tells its client protocols when the path fails, often in under a second.",
+     "id": "B",
+     "text": "To detect a failed forwarding path between two neighbors quickly"
+    },
+    {
+     "explanation": "Incorrect. BFD does not encrypt.",
+     "id": "C",
+     "text": "To encrypt routing protocol control-plane traffic between two neighboring routers"
+    },
+    {
+     "explanation": "Incorrect. BFD relies on its clients to know the neighbors.",
+     "id": "D",
+     "text": "To discover neighbors on a multi-access segment"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "BFD (RFC 5880) is a light hello protocol that many clients (OSPF, EIGRP, BGP, static routes, FHRPs) can share.",
+   "id": "enarsi-300-410-v1.1-1.8-q0001",
+   "question": "What is the main purpose of Bidirectional Forwarding Detection (BFD)?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BFD has no discovery mechanism.",
+     "id": "A",
+     "text": "True"
+    },
+    {
+     "explanation": "Correct. A client such as OSPF or BGP asks BFD to create a session to a neighbor it already knows.",
+     "id": "B",
+     "text": "False"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "If no client registers a neighbor, no BFD session is created, even with BFD timers on the interface.",
+   "id": "enarsi-300-410-v1.1-1.8-q0002",
+   "question": "True or false: BFD discovers its neighbors on its own and then tells routing protocols about them.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "true-false"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. In demand mode periodic control packets stop once the session is up.",
+     "id": "A",
+     "text": "Demand mode"
+    },
+    {
+     "explanation": "Incorrect. Passive is a role (waiting for the peer to send first), not the operating mode.",
+     "id": "B",
+     "text": "Passive mode"
+    },
+    {
+     "explanation": "Correct. Each side sends control packets at the negotiated interval.",
+     "id": "C",
+     "text": "Asynchronous mode"
+    },
+    {
+     "explanation": "Incorrect. Echo is a function used alongside asynchronous mode.",
+     "id": "D",
+     "text": "Echo-only mode, where each side loops its own packets through the neighbor"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "RFC 5880 defines asynchronous and demand modes, plus the optional echo function.",
+   "id": "enarsi-300-410-v1.1-1.8-q0003",
+   "question": "Which BFD operating mode do Cisco IOS XE routers normally use, where both sides send control packets periodically?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 3785 is used for echo packets.",
+     "id": "A",
+     "text": "UDP 3785"
+    },
+    {
+     "explanation": "Incorrect. That is BGP.",
+     "id": "B",
+     "text": "TCP 179"
+    },
+    {
+     "explanation": "Incorrect. 4784 is for multihop BFD.",
+     "id": "C",
+     "text": "UDP 4784"
+    },
+    {
+     "explanation": "Correct. RFC 5881 assigns 3784 to single-hop control packets.",
+     "id": "D",
+     "text": "UDP 3784"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Single-hop control 3784, echo 3785, multihop control 4784.",
+   "id": "enarsi-300-410-v1.1-1.8-q0004",
+   "question": "Which destination port do single-hop BFD control packets use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5881"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The packets test the neighbor's forwarding plane.",
+     "id": "A",
+     "text": "The router sends packets addressed to itself, and the neighbor forwards them back without processing them"
+    },
+    {
+     "explanation": "Incorrect. Echo packets are not ICMP.",
+     "id": "B",
+     "text": "The neighbor replies to each control packet with an ICMP echo reply"
+    },
+    {
+     "explanation": "Incorrect. The point is that the neighbor's CPU is not involved.",
+     "id": "C",
+     "text": "The neighbor's CPU reads each echo packet and sends a new one"
+    },
+    {
+     "explanation": "Incorrect. That describes demand mode.",
+     "id": "D",
+     "text": "Both routers stop sending packets and poll each other only on demand"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "When echo is active, Cisco slows the control packets to the slow timer, because echo packets do the fast detection.",
+   "id": "enarsi-300-410-v1.1-1.8-q0005",
+   "question": "How does the BFD echo function test the forwarding path?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. One missed packet is not enough to declare a failure.",
+     "id": "A",
+     "text": "300 ms"
+    },
+    {
+     "explanation": "Correct. 3 x 300 ms.",
+     "id": "B",
+     "text": "900 ms"
+    },
+    {
+     "explanation": "Incorrect. Timers are in milliseconds.",
+     "id": "C",
+     "text": "3 seconds"
+    },
+    {
+     "explanation": "Incorrect. That would be a multiplier of 2.",
+     "id": "D",
+     "text": "600 ms"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Detection time = remote multiplier x the negotiated interval of packets from the remote side.",
+   "id": "enarsi-300-410-v1.1-1.8-q0006",
+   "question": "Both neighbors use bfd interval 300 min_rx 300 multiplier 3. About how long does it take to detect a failure?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is R2's negotiated interval toward R1 without the multiplier.",
+     "id": "A",
+     "text": "200 ms"
+    },
+    {
+     "explanation": "Incorrect. That is R2's detection time (R1's multiplier 3 x 200).",
+     "id": "B",
+     "text": "600 ms"
+    },
+    {
+     "explanation": "Correct. R2 sends every max(50, 200) = 200 ms, and R1 uses R2's multiplier 4: 4 x 200.",
+     "id": "C",
+     "text": "800 ms"
+    },
+    {
+     "explanation": "Incorrect. R2 cannot send faster than R1's min_rx of 200 ms.",
+     "id": "D",
+     "text": "150 ms"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The transmit interval is the larger of the sender's desired TX and the receiver's required RX; the detecting side multiplies by the sender's multiplier.",
+   "id": "enarsi-300-410-v1.1-1.8-q0007",
+   "question": "Refer to the configuration. What is the detection time on R1 for failures of the path from R2?\n```\nR1: interface GigabitEthernet0/0\n     bfd interval 200 min_rx 200 multiplier 3\nR2: interface GigabitEthernet0/0\n     bfd interval 50 min_rx 50 multiplier 4\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. R1 sends every max(200, 50) = 200 ms, and R2 uses R1's multiplier 3.",
+     "id": "A",
+     "text": "600 ms"
+    },
+    {
+     "explanation": "Incorrect. One interval is not the detection time.",
+     "id": "B",
+     "text": "200 ms"
+    },
+    {
+     "explanation": "Incorrect. That is R1's detection time.",
+     "id": "C",
+     "text": "800 ms"
+    },
+    {
+     "explanation": "Incorrect. R1 does not send faster than its own 200 ms.",
+     "id": "D",
+     "text": "150 ms"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Asymmetric settings give different detection times in each direction; matching timers keep behavior predictable.",
+   "id": "enarsi-300-410-v1.1-1.8-q0008",
+   "question": "With the same configuration (R1: interval 200 min_rx 200 multiplier 3; R2: interval 50 min_rx 50 multiplier 4), what is R2's detection time for failures of the path from R1?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This tunes BGP timers, not BFD.",
+     "id": "A",
+     "text": "neighbor 192.0.2.2 timers 1 3"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "B",
+     "text": "neighbor 192.0.2.2 bfd interval 50"
+    },
+    {
+     "explanation": "Incorrect. That is the OSPF and EIGRP style command.",
+     "id": "C",
+     "text": "bfd all-interfaces under router bgp"
+    },
+    {
+     "explanation": "Correct. BGP registers the neighbor with BFD.",
+     "id": "D",
+     "text": "neighbor 192.0.2.2 fall-over bfd"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Without BFD, BGP waits for its hold time (180 seconds by default) unless the interface goes down.",
+   "id": "enarsi-300-410-v1.1-1.8-q0009",
+   "question": "Which command makes the BGP session to 192.0.2.2 go down as soon as BFD detects a failure?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. ip ospf bfd enables it on a single interface instead.",
+     "id": "A",
+     "text": "bfd all-interfaces under router ospf 1"
+    },
+    {
+     "explanation": "Incorrect. That is not a BFD command.",
+     "id": "B",
+     "text": "ip ospf fast-hello under every interface"
+    },
+    {
+     "explanation": "Incorrect. This command does not exist.",
+     "id": "C",
+     "text": "ospf bfd enable in global configuration"
+    },
+    {
+     "explanation": "Incorrect. fall-over bfd is a BGP command.",
+     "id": "D",
+     "text": "neighbor all fall-over bfd under router ospf 1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The interfaces still need BFD timers (bfd interval ... min_rx ... multiplier ...).",
+   "id": "enarsi-300-410-v1.1-1.8-q0010",
+   "question": "Which command enables BFD for OSPF on every OSPF interface of the process at once?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "A",
+     "text": "bfd timers 50 50 3"
+    },
+    {
+     "explanation": "Correct. This is the interface BFD timer command.",
+     "id": "B",
+     "text": "bfd interval 50 min_rx 50 multiplier 3"
+    },
+    {
+     "explanation": "Incorrect. bfd echo only enables or disables the echo function.",
+     "id": "C",
+     "text": "bfd echo 50 3"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "D",
+     "text": "ip bfd hello 50 dead 150 on the interface, then bfd enable under the process"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "IOS XE also supports BFD templates (bfd-template single-hop) with the same values.",
+   "id": "enarsi-300-410-v1.1-1.8-q0011",
+   "question": "Which interface command sets BFD to send every 50 ms, accept packets every 50 ms and declare failure after three missed packets?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are BGP states.",
+     "id": "A",
+     "text": "Idle, Connect, Active, Established"
+    },
+    {
+     "explanation": "Incorrect. These are OSPF neighbor states.",
+     "id": "B",
+     "text": "Init, 2-Way, ExStart, Full"
+    },
+    {
+     "explanation": "Correct. A three-way handshake moves the session from Down to Up.",
+     "id": "C",
+     "text": "AdminDown, Down, Init, Up"
+    },
+    {
+     "explanation": "Incorrect. These are HSRP states.",
+     "id": "D",
+     "text": "Listen, Speak, Standby, Active"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "AdminDown means the session is disabled by configuration and does not signal a failure to clients.",
+   "id": "enarsi-300-410-v1.1-1.8-q0012",
+   "question": "Which list contains the BFD session states defined in RFC 5880?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Both RH/RS and State show Up.",
+     "id": "A",
+     "text": "The session is still negotiating and has not reached Up"
+    },
+    {
+     "explanation": "Incorrect. NeighAddr is the neighbor's address.",
+     "id": "B",
+     "text": "10.0.12.2 is R1's own address on Gi0/0"
+    },
+    {
+     "explanation": "Incorrect. LD/RD are the local and remote discriminators.",
+     "id": "C",
+     "text": "LD/RD are the local and remote multipliers"
+    },
+    {
+     "explanation": "Correct. The discriminators identify the session on each side.",
+     "id": "D",
+     "text": "R1 has an Up session with 10.0.12.2 on Gi0/0, using local discriminator 1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "show bfd neighbors details also lists the registered clients (for example OSPF) and the negotiated timers.",
+   "id": "enarsi-300-410-v1.1-1.8-q0013",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show bfd neighbors\n\nIPv4 Sessions\nNeighAddr                              LD/RD         RH/RS     State     Int\n10.0.12.2                               1/4          Up        Up        Gi0/0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. OSPF, BGP and others share the same failure detection.",
+     "id": "A",
+     "text": "One BFD session can serve several client protocols toward the same neighbor"
+    },
+    {
+     "explanation": "Incorrect. The routing protocol still forms its own adjacency.",
+     "id": "B",
+     "text": "BFD replaces the routing protocol adjacency"
+    },
+    {
+     "explanation": "Correct. This lowers CPU load compared with fast hellos.",
+     "id": "C",
+     "text": "BFD is light and can be handled in hardware or the data plane on many platforms"
+    },
+    {
+     "explanation": "Incorrect. Routing protocols have their own authentication.",
+     "id": "D",
+     "text": "BFD authenticates routing updates"
+    },
+    {
+     "explanation": "Incorrect. BFD carries no routes.",
+     "id": "E",
+     "text": "BFD reduces the size of the routing table"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Fast hellos load each protocol's control plane separately; BFD centralizes and lightens detection.",
+   "id": "enarsi-300-410-v1.1-1.8-q0014",
+   "question": "Which two are advantages of BFD over tuning routing protocol hello timers to sub-second values? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Single-hop BFD and echo are for directly connected neighbors.",
+     "id": "A",
+     "text": "Single-hop BFD with the echo function"
+    },
+    {
+     "explanation": "Correct. RFC 5883 defines BFD for multihop paths.",
+     "id": "B",
+     "text": "Multihop BFD, which uses UDP port 4784"
+    },
+    {
+     "explanation": "Incorrect. 3784 is single-hop, and demand mode does not solve multihop.",
+     "id": "C",
+     "text": "Demand mode over UDP 3784"
+    },
+    {
+     "explanation": "Incorrect. Multihop BFD exists for this case.",
+     "id": "D",
+     "text": "BFD cannot protect sessions that are not directly connected"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "On IOS XE multihop BFD is set up with a multi-hop template and a BFD map for the peer addresses; exact support depends on platform and release.",
+   "id": "enarsi-300-410-v1.1-1.8-q0015",
+   "question": "Two routers run iBGP between loopbacks several hops apart and want BFD protection for that session. Which BFD variant applies?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5883"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BFD notifies OSPF before the dead interval expires.",
+     "id": "A",
+     "text": "OSPF waits for its dead interval before removing the neighbor"
+    },
+    {
+     "explanation": "Incorrect. BFD does not change the interface state.",
+     "id": "B",
+     "text": "The interface is shut down automatically"
+    },
+    {
+     "explanation": "Incorrect. BFD only reports; the routing protocol reconverges.",
+     "id": "C",
+     "text": "BFD itself reroutes the traffic to the next best path in the routing table"
+    },
+    {
+     "explanation": "Correct. OSPF then runs SPF and uses another path.",
+     "id": "D",
+     "text": "BFD detects the failure and OSPF brings the neighbor down at once"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "This is the main use of BFD: fast failure detection when the link light stays on, such as across a switch or provider.",
+   "id": "enarsi-300-410-v1.1-1.8-q0016",
+   "question": "OSPF is registered with BFD on Gi0/0. The far-end router's forwarding fails, but the link stays up. What happens?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. RFC 5880 is the base specification.",
+     "id": "A",
+     "text": "RFC 5880"
+    },
+    {
+     "explanation": "Incorrect. That is BGP-4.",
+     "id": "B",
+     "text": "RFC 4271"
+    },
+    {
+     "explanation": "Incorrect. That is OSPFv2.",
+     "id": "C",
+     "text": "RFC 2328"
+    },
+    {
+     "explanation": "Incorrect. That is VRRPv3.",
+     "id": "D",
+     "text": "RFC 5798"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "RFC 5881 covers single-hop IPv4/IPv6, RFC 5882 generic client use, RFC 5883 multihop.",
+   "id": "enarsi-300-410-v1.1-1.8-q0017",
+   "question": "Which RFC defines the base Bidirectional Forwarding Detection protocol?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BFD is not a keyword at the end of the static route.",
+     "id": "A",
+     "text": "ip route 10.90.0.0 255.255.0.0 10.0.12.2 bfd"
+    },
+    {
+     "explanation": "Correct. It creates a BFD session used by static routes through that interface and next hop.",
+     "id": "B",
+     "text": "ip route static bfd GigabitEthernet0/0 10.0.12.2"
+    },
+    {
+     "explanation": "Incorrect. bfd all-interfaces is a routing process command.",
+     "id": "C",
+     "text": "bfd all-interfaces in global configuration"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "D",
+     "text": "track 1 bfd 10.0.12.2 GigabitEthernet0/0, then add track 1 to the static route"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The static route itself must use the same interface and next hop, for example ip route 10.90.0.0 255.255.0.0 GigabitEthernet0/0 10.0.12.2.",
+   "id": "enarsi-300-410-v1.1-1.8-q0018",
+   "question": "A static route to 10.90.0.0/16 via 10.0.12.2 out Gi0/0 must be removed as soon as BFD detects that 10.0.12.2 is unreachable. Which command enables this?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Single-hop BFD is only for directly connected neighbors.",
+     "id": "A",
+     "text": "To let the packets cross up to 255 routers"
+    },
+    {
+     "explanation": "Incorrect. TTL is not a QoS marking.",
+     "id": "B",
+     "text": "To mark the packets for priority queuing"
+    },
+    {
+     "explanation": "Correct. A packet that crossed a router would arrive with TTL below 255.",
+     "id": "C",
+     "text": "To ensure the packets came from a directly connected system and not from a remote attacker"
+    },
+    {
+     "explanation": "Incorrect. Echo uses the destination address, not the TTL.",
+     "id": "D",
+     "text": "To make the neighbor loop every control packet back toward the sender as an echo packet"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "RFC 5881 applies this GTSM-style check (RFC 5082) to single-hop sessions.",
+   "id": "enarsi-300-410-v1.1-1.8-q0019",
+   "question": "Why are single-hop BFD packets sent with an IP TTL of 255 and checked on receipt?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5881"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Timers alone do not create a session.",
+     "id": "A",
+     "text": "R2 has no BFD client; it needs ip ospf bfd or bfd all-interfaces under OSPF"
+    },
+    {
+     "explanation": "Incorrect. 3 is a normal multiplier.",
+     "id": "B",
+     "text": "The multiplier must be at least 5 on both sides"
+    },
+    {
+     "explanation": "Incorrect. BFD works on broadcast networks too.",
+     "id": "C",
+     "text": "BFD requires the OSPF network type to be point-to-point"
+    },
+    {
+     "explanation": "Incorrect. Echo does not prevent a session from forming.",
+     "id": "D",
+     "text": "The echo function must be disabled before a session forms"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Both sides need a client that registers the neighbor; show bfd neighbors details lists the registered protocols.",
+   "id": "enarsi-300-410-v1.1-1.8-q0020",
+   "question": "No BFD session forms between R1 and R2 on their shared link. OSPF is up. Refer to the configuration. What is missing?\n```\nR1: interface GigabitEthernet0/0\n     bfd interval 100 min_rx 100 multiplier 3\n     ip ospf bfd\nR2: interface GigabitEthernet0/0\n     bfd interval 100 min_rx 100 multiplier 3\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "One BFD session to 10.0.12.2 is shared by both clients; the interface command sets the timers.",
+   "id": "enarsi-300-410-v1.1-1.8-q0021",
+   "model_answer": "interface GigabitEthernet0/0\n bfd interval 100 min_rx 100 multiplier 3\n ip ospf bfd\n!\nrouter bgp 65001\n neighbor 10.0.12.2 remote-as 65002\n neighbor 10.0.12.2 fall-over bfd\n!\n! R2 needs matching configuration.\n! Verify: show bfd neighbors details (clients OSPF and BGP, session Up, about 300 ms detection).",
+   "question": "R1 Gi0/0 connects to R2 (10.0.12.2), which is both an OSPF neighbor and an eBGP neighbor in AS 65002. Configure R1 so that OSPF on Gi0/0 and the BGP session both use BFD with 100 ms intervals and a multiplier of 3. R1 is in AS 65001.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880",
+    "https://www.rfc-editor.org/rfc/rfc5882"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Demand mode is not tied to client state changes.",
+     "id": "A",
+     "text": "Control packets are sent only when the client protocol changes state"
+    },
+    {
+     "explanation": "Incorrect. Echo is an optional function, not demand mode.",
+     "id": "B",
+     "text": "Echo packets replace control packets entirely and are always required"
+    },
+    {
+     "explanation": "Incorrect. Demand mode sends fewer packets, not more.",
+     "id": "C",
+     "text": "Each side sends control packets at a faster rate than in asynchronous mode"
+    },
+    {
+     "explanation": "Correct. Connectivity is verified by other means or on demand.",
+     "id": "D",
+     "text": "Periodic control packets stop after the session is up; a Poll sequence checks the peer when needed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Demand mode is defined in RFC 5880 but is rarely used; asynchronous mode is the normal choice.",
+   "id": "enarsi-300-410-v1.1-1.8-q0022",
+   "question": "What is characteristic of BFD demand mode?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5880"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. FF02::5 is used by OSPFv3 (all SPF routers).",
+     "id": "A",
+     "text": "FF02::5"
+    },
+    {
+     "explanation": "Incorrect. FF02::9 is used by RIPng.",
+     "id": "B",
+     "text": "FF02::9"
+    },
+    {
+     "explanation": "Correct. FF02::A is the all-EIGRP-routers address for IPv6.",
+     "id": "C",
+     "text": "FF02::A"
+    },
+    {
+     "explanation": "Incorrect. FF02::1 is all nodes on the link.",
+     "id": "D",
+     "text": "FF02::1"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The IPv4 equivalent is 224.0.0.10; 0xA = 10.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0001",
+   "question": "To which multicast address does EIGRP for IPv6 send its Hello packets?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This is the all-EIGRP-routers group.",
+     "id": "A",
+     "text": "224.0.0.10"
+    },
+    {
+     "explanation": "Incorrect. That is OSPF all SPF routers.",
+     "id": "B",
+     "text": "224.0.0.5"
+    },
+    {
+     "explanation": "Incorrect. That is RIPv2.",
+     "id": "C",
+     "text": "224.0.0.9"
+    },
+    {
+     "explanation": "Incorrect. That is VRRP.",
+     "id": "D",
+     "text": "224.0.0.18"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "EIGRP runs directly over IP with protocol number 88.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0002",
+   "question": "Which multicast address does EIGRP for IPv4 use for Hello packets?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP for IPv6 peers using link-local addresses.",
+     "id": "A",
+     "text": "The neighbor's global unicast address"
+    },
+    {
+     "explanation": "Correct. Hellos are sourced from the link-local address.",
+     "id": "B",
+     "text": "The neighbor's link-local address"
+    },
+    {
+     "explanation": "Incorrect. The router ID is a 32-bit value, not an IPv6 address.",
+     "id": "C",
+     "text": "The neighbor's router ID"
+    },
+    {
+     "explanation": "Incorrect. That is the destination of Hellos, not a neighbor.",
+     "id": "D",
+     "text": "The multicast group FF02::A"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Routes learned over EIGRP for IPv6 also use the neighbor's link-local address as next hop.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0003",
+   "question": "Which address does show ipv6 eigrp neighbors list for each EIGRP for IPv6 neighbor?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The IPv6 address family has no network statements.",
+     "id": "A",
+     "text": "Only interfaces listed with network statements"
+    },
+    {
+     "explanation": "Incorrect. That is how classic mode works.",
+     "id": "B",
+     "text": "Only interfaces with ipv6 eigrp configured"
+    },
+    {
+     "explanation": "Incorrect. The address families are independent.",
+     "id": "C",
+     "text": "Only interfaces that also run EIGRP for IPv4"
+    },
+    {
+     "explanation": "Correct. They join automatically; shutdown under af-interface removes one.",
+     "id": "D",
+     "text": "Every interface with IPv6 enabled"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "This difference from IPv4 named mode, which needs network statements, is a common exam trap.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0004",
+   "question": "In EIGRP named mode, which interfaces take part in the IPv6 address family by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is classic mode and does not apply to named mode.",
+     "id": "A",
+     "text": "no ipv6 eigrp under interface Gi0/3"
+    },
+    {
+     "explanation": "Correct. It disables EIGRP on that interface for this address family.",
+     "id": "B",
+     "text": "af-interface GigabitEthernet0/3, then shutdown"
+    },
+    {
+     "explanation": "Incorrect. The IPv6 address family has no network command.",
+     "id": "C",
+     "text": "no network under the IPv6 address family"
+    },
+    {
+     "explanation": "Incorrect. This disables the whole interface, not just EIGRP.",
+     "id": "D",
+     "text": "shutdown under interface Gi0/3, then no shutdown after EIGRP has started"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "passive-interface under af-interface keeps the prefix advertised but stops Hellos; shutdown removes the interface from EIGRP.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0005",
+   "question": "EIGRP named mode runs the IPv6 address family. How is GigabitEthernet0/3 excluded from it?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Without an IPv4 address the router cannot pick a router ID.",
+     "id": "A",
+     "text": "Configure eigrp router-id with a 32-bit value such as 192.0.2.11"
+    },
+    {
+     "explanation": "Incorrect. Interfaces with global addresses already have IPv6 enabled.",
+     "id": "B",
+     "text": "Add ipv6 enable to every interface so that link-local addresses can be used as the router ID"
+    },
+    {
+     "explanation": "Incorrect. EIGRP for IPv6 has no auto-summary.",
+     "id": "C",
+     "text": "Enable auto-summary under the IPv6 process"
+    },
+    {
+     "explanation": "Incorrect. The EIGRP router ID is always 32 bits.",
+     "id": "D",
+     "text": "Configure a 128-bit router ID from the loopback IPv6 address"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The router ID is written in dotted-decimal form even for IPv6.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0006",
+   "question": "A router has only IPv6 addresses. EIGRP for IPv6 does not start. What is the likely fix?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP for IPv6 does not use network statements.",
+     "id": "A",
+     "text": "network 2001:db8:1::/64 under ipv6 router eigrp 100"
+    },
+    {
+     "explanation": "Incorrect. That is the global process command.",
+     "id": "B",
+     "text": "ipv6 router eigrp 100 under the interface"
+    },
+    {
+     "explanation": "Correct. Classic IPv6 is enabled per interface.",
+     "id": "C",
+     "text": "ipv6 eigrp 100 under the interface"
+    },
+    {
+     "explanation": "Incorrect. af-interface is a named mode command.",
+     "id": "D",
+     "text": "af-interface GigabitEthernet0/0 under ipv6 router eigrp 100"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The process itself is created with ipv6 router eigrp 100 in global configuration.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0007",
+   "question": "In classic mode, how is EIGRP for IPv6 AS 100 enabled on GigabitEthernet0/0?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CEF for IPv6 is not what enables IPv6 routing.",
+     "id": "A",
+     "text": "ipv6 cef"
+    },
+    {
+     "explanation": "Incorrect. ipv6 enable is an interface command that creates a link-local address.",
+     "id": "B",
+     "text": "ipv6 enable"
+    },
+    {
+     "explanation": "Incorrect. ip routing enables IPv4 routing; it has no IPv6 keyword.",
+     "id": "C",
+     "text": "ip routing with the ipv6 keyword added in global configuration"
+    },
+    {
+     "explanation": "Correct. It enables IPv6 forwarding and routing protocols.",
+     "id": "D",
+     "text": "ipv6 unicast-routing"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Without ipv6 unicast-routing the router acts as an IPv6 host.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0008",
+   "question": "Which global command must be present before a router can route IPv6 and run EIGRP for IPv6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This is the named-mode form.",
+     "id": "A",
+     "text": "show eigrp address-family ipv6 neighbors"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "B",
+     "text": "show ip eigrp neighbors ipv6"
+    },
+    {
+     "explanation": "Incorrect. The command does not take a prefix.",
+     "id": "C",
+     "text": "show eigrp neighbors 2001:db8::/32"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "D",
+     "text": "show ipv6 route eigrp neighbors, filtered by the instance name"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "show ipv6 eigrp neighbors also works and shows the same peers.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0009",
+   "question": "Which command lists the neighbors of the IPv6 address family of a named-mode EIGRP instance?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The adjacency uses link-local addresses, so global prefixes do not need to match.",
+     "id": "A",
+     "text": "True"
+    },
+    {
+     "explanation": "Incorrect. The same-subnet check applies to EIGRP for IPv4, not IPv6.",
+     "id": "B",
+     "text": "False"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For IPv4, neighbors must share a primary subnet, or EIGRP logs 'not on common subnet'.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0010",
+   "question": "True or false: two EIGRP for IPv6 neighbors on the same link can form an adjacency even if their global unicast prefixes on that link are different.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "true-false"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. IPv4 routing is on by default with ip routing.",
+     "id": "A",
+     "text": "ipv4 unicast-routing in global configuration"
+    },
+    {
+     "explanation": "Correct. The IPv4 address family needs network statements to enable interfaces.",
+     "id": "B",
+     "text": "A network statement, such as network 10.0.12.0 0.0.0.255"
+    },
+    {
+     "explanation": "Incorrect. 5 seconds is already the default on Ethernet.",
+     "id": "C",
+     "text": "The hello interval must be the default 5 seconds"
+    },
+    {
+     "explanation": "Incorrect. Router IDs must be unique, not equal.",
+     "id": "D",
+     "text": "The router ID must match the neighbor's router ID"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "In named mode only IPv6 enables interfaces automatically; IPv4 still uses network statements.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0011",
+   "question": "R1 has no EIGRP IPv4 neighbors, although R2 is configured correctly on 10.0.12.0/24. Refer to R1's configuration. What is missing?\n```\nrouter eigrp CORP\n address-family ipv4 unicast autonomous-system 100\n  af-interface default\n   hello-interval 5\n  exit-af-interface\n  topology base\n  exit-af-topology\n  eigrp router-id 192.0.2.1\n exit-address-family\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The packets on the wire are the same EIGRP protocol.",
+     "id": "A",
+     "text": "No, named and classic mode use different packet formats"
+    },
+    {
+     "explanation": "Incorrect. Wide metrics are negotiated and do not block the adjacency.",
+     "id": "B",
+     "text": "No, because named mode uses wide metrics"
+    },
+    {
+     "explanation": "Correct. The configuration style is local to each router.",
+     "id": "C",
+     "text": "Yes, if the AS numbers, K values, subnet and authentication match"
+    },
+    {
+     "explanation": "Incorrect. AS 0 is not valid; both use AS 100.",
+     "id": "D",
+     "text": "Yes, but only after R1 is set to the classic AS number 0"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Named and classic mode are different CLI styles for the same protocol.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0012",
+   "question": "R1 uses EIGRP named mode with address-family ipv4 autonomous-system 100. R2 uses classic router eigrp 100 with default K values. Can they become neighbors?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Each address family has its own AS number.",
+     "id": "A",
+     "text": "No, all address families in one instance must use the same AS"
+    },
+    {
+     "explanation": "Incorrect. Named mode supports IPv6 directly.",
+     "id": "B",
+     "text": "No, IPv6 requires a separate classic process"
+    },
+    {
+     "explanation": "Incorrect. It also works in the global table.",
+     "id": "C",
+     "text": "Yes, but only in a VRF"
+    },
+    {
+     "explanation": "Correct. Address families are independent inside the instance.",
+     "id": "D",
+     "text": "Yes, each address family has its own AS number and topology"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The instance name (for example CORP) is local; neighbors only see the AS number of each address family.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0013",
+   "question": "Can one EIGRP named-mode instance run IPv4 in AS 100 and IPv6 in AS 200?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. There is no automatic summarization for IPv6.",
+     "id": "A",
+     "text": "It summarizes to /48 boundaries by default"
+    },
+    {
+     "explanation": "Correct. IPv6 has no classful boundaries to summarize to.",
+     "id": "B",
+     "text": "It does not exist; only manual summaries are possible"
+    },
+    {
+     "explanation": "Incorrect. The command has no effect on IPv6.",
+     "id": "C",
+     "text": "It is enabled by auto-summary like IPv4"
+    },
+    {
+     "explanation": "Incorrect. Nothing is summarized automatically.",
+     "id": "D",
+     "text": "It summarizes each interface prefix to its /64 boundary at major network borders"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Use ipv6 summary-address eigrp (classic) or summary-address under af-interface (named) for IPv6 summaries.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0014",
+   "question": "How does automatic summarization work in EIGRP for IPv6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 89 is OSPF.",
+     "id": "A",
+     "text": "89"
+    },
+    {
+     "explanation": "Incorrect. 112 is VRRP.",
+     "id": "B",
+     "text": "112"
+    },
+    {
+     "explanation": "Correct. EIGRP runs directly over IP with protocol 88.",
+     "id": "C",
+     "text": "88"
+    },
+    {
+     "explanation": "Incorrect. That is RIP; EIGRP does not use UDP.",
+     "id": "D",
+     "text": "UDP 520"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "ACLs that filter control-plane traffic must permit protocol 88 (eigrp keyword) for EIGRP to work.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0015",
+   "question": "Which IP protocol (next header) number does EIGRP use for both IPv4 and IPv6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This syntax is not used for EIGRP.",
+     "id": "A",
+     "text": "router eigrp 100 vrf BLUE"
+    },
+    {
+     "explanation": "Correct. The AS for the VRF is set inside the address family.",
+     "id": "B",
+     "text": "router eigrp 1, address-family ipv4 vrf BLUE, autonomous-system 100"
+    },
+    {
+     "explanation": "Incorrect. The VRF must be named in the EIGRP configuration.",
+     "id": "C",
+     "text": "ip vrf BLUE, router eigrp 100"
+    },
+    {
+     "explanation": "Incorrect. vrf forwarding is an interface command.",
+     "id": "D",
+     "text": "router eigrp 100, then vrf forwarding BLUE under the process and the VRF interfaces"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Named mode uses address-family ipv4 unicast vrf BLUE autonomous-system 100.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0016",
+   "question": "In classic EIGRP, how is AS 100 run inside VRF BLUE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Link-local next hops are used even when global addresses exist.",
+     "id": "A",
+     "text": "R2 has no global unicast address configured on the shared link toward R1"
+    },
+    {
+     "explanation": "Incorrect. A local summary would point to Null0.",
+     "id": "B",
+     "text": "The route is a summary created by R1"
+    },
+    {
+     "explanation": "Correct. This is normal behavior.",
+     "id": "C",
+     "text": "EIGRP for IPv6 uses the neighbor's link-local address as next hop"
+    },
+    {
+     "explanation": "Incorrect. The code is D, not EX, and the next hop is the neighbor.",
+     "id": "D",
+     "text": "The route is external and points to the ASBR"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Because link-local addresses repeat on each link, the outgoing interface is always shown with them.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0017",
+   "question": "Refer to the output. Why is the next hop a link-local address?\n```\nR1# show ipv6 route eigrp\nD   2001:DB8:20::/64 [90/3072]\n     via FE80::2, GigabitEthernet0/0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Peering uses link-local addresses.",
+     "id": "A",
+     "text": "Packets are sourced from the interface's link-local address"
+    },
+    {
+     "explanation": "Correct. It must be set manually if the router has no IPv4 address.",
+     "id": "B",
+     "text": "The router ID is a 32-bit value written like an IPv4 address"
+    },
+    {
+     "explanation": "Incorrect. IPv6 uses FF02::A.",
+     "id": "C",
+     "text": "Hellos are sent to 224.0.0.10"
+    },
+    {
+     "explanation": "Incorrect. It does not exist for IPv6.",
+     "id": "D",
+     "text": "Automatic summarization is on by default"
+    },
+    {
+     "explanation": "Incorrect. Classic mode uses ipv6 eigrp on each interface.",
+     "id": "E",
+     "text": "Interfaces are enabled with network statements in classic mode"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "DUAL, metrics and the packet types are the same for IPv4 and IPv6.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0018",
+   "question": "Which two statements about EIGRP for IPv6 are true? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "multiple"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "IPv4 uses network statements; IPv6 enables all IPv6 interfaces and excludes one with shutdown under af-interface.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0019",
+   "model_answer": "ipv6 unicast-routing\n!\nrouter eigrp CORP\n address-family ipv4 unicast autonomous-system 100\n  network 10.0.0.0 0.255.255.255\n  eigrp router-id 192.0.2.1\n exit-address-family\n !\n address-family ipv6 unicast autonomous-system 100\n  eigrp router-id 192.0.2.1\n  af-interface GigabitEthernet0/3\n   shutdown\n  exit-af-interface\n exit-address-family\n!\n! Verify: show eigrp address-family ipv4 neighbors\n!         show eigrp address-family ipv6 neighbors\n!         show eigrp address-family ipv6 interfaces (Gi0/3 absent)",
+   "question": "Configure EIGRP named mode instance CORP on R1, whose IPv4 interfaces all use 10.0.0.0/8: IPv4 in AS 100 on all 10.0.0.0/8 interfaces, IPv6 in AS 100 on all IPv6 interfaces except GigabitEthernet0/3, and router ID 192.0.2.1 for both address families.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the classic mode method.",
+     "id": "A",
+     "text": "passive-interface default under router eigrp, then no passive-interface Gi0/0"
+    },
+    {
+     "explanation": "Correct. af-interface default sets the default for all interfaces.",
+     "id": "B",
+     "text": "af-interface default with passive-interface, then af-interface Gi0/0 with no passive-interface"
+    },
+    {
+     "explanation": "Incorrect. shutdown removes interfaces from EIGRP rather than making them passive.",
+     "id": "C",
+     "text": "shutdown under af-interface default, then no shutdown under Gi0/0"
+    },
+    {
+     "explanation": "Incorrect. This command does not exist.",
+     "id": "D",
+     "text": "ip passive eigrp under every interface except Gi0/0"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Passive interfaces are still advertised but send no Hellos and form no neighbors.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0020",
+   "question": "In named mode, how are all interfaces of the IPv4 address family made passive except GigabitEthernet0/0?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. permit icmp any any allows ND.",
+     "id": "A",
+     "text": "ICMPv6 neighbor discovery is blocked by the ACL"
+    },
+    {
+     "explanation": "Incorrect. EIGRP does not use UDP.",
+     "id": "B",
+     "text": "The ACL denies UDP port 520"
+    },
+    {
+     "explanation": "Incorrect. 'any' includes link-local addresses.",
+     "id": "C",
+     "text": "The ACL blocks link-local source addresses"
+    },
+    {
+     "explanation": "Correct. Add permit eigrp any any before the deny.",
+     "id": "D",
+     "text": "EIGRP (protocol 88) is not permitted, so Hellos to FF02::A are dropped"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The log keyword on the deny line shows the dropped EIGRP packets, which helps confirm the cause.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0021",
+   "question": "EIGRP for IPv6 neighbors stopped forming on Gi0/0 after the ACL below was applied inbound with ipv6 traffic-filter. What is the cause?\n```\nipv6 access-list EDGE-IN\n permit icmp any any\n permit tcp any any eq 22\n deny ipv6 any any log\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It lists each address family with its AS, router ID, K values and settings.",
+     "id": "A",
+     "text": "show eigrp protocols"
+    },
+    {
+     "explanation": "Incorrect. It shows packet counters.",
+     "id": "B",
+     "text": "show ip eigrp traffic"
+    },
+    {
+     "explanation": "Incorrect. It shows neighbors, not protocol settings.",
+     "id": "C",
+     "text": "show eigrp address-family ipv4 neighbors"
+    },
+    {
+     "explanation": "Incorrect. EIGRP settings are under the router section.",
+     "id": "D",
+     "text": "show running-config | section interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "show ip protocols and show ipv6 protocols show similar information per address family.",
+   "id": "enarsi-300-410-v1.1-1.9.a-q0022",
+   "question": "Which command shows the AS number, router ID and K values for every address family of a named-mode EIGRP instance?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Hellos from another AS are ignored.",
+     "id": "A",
+     "text": "Autonomous system number"
+    },
+    {
+     "explanation": "Incorrect. Timers can differ; each side uses the hold time the neighbor advertises.",
+     "id": "B",
+     "text": "Hello and hold timers"
+    },
+    {
+     "explanation": "Correct. A K-value mismatch prevents the adjacency.",
+     "id": "C",
+     "text": "K values"
+    },
+    {
+     "explanation": "Incorrect. Router IDs should be unique, not equal.",
+     "id": "D",
+     "text": "Router ID"
+    },
+    {
+     "explanation": "Incorrect. Unlike OSPF, EIGRP does not check MTU for the adjacency.",
+     "id": "E",
+     "text": "Interface MTU"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Also required: a common primary subnet (IPv4) and matching authentication.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0001",
+   "question": "Which two parameters must match for two EIGRP for IPv4 routers to become neighbors? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are OSPF broadcast defaults.",
+     "id": "A",
+     "text": "10 and 40 seconds"
+    },
+    {
+     "explanation": "Incorrect. These apply to slow NBMA links (T1 or slower).",
+     "id": "B",
+     "text": "60 and 180 seconds"
+    },
+    {
+     "explanation": "Incorrect. These are HSRP defaults.",
+     "id": "C",
+     "text": "3 and 10 seconds"
+    },
+    {
+     "explanation": "Correct. The hold time is three times the hello by default.",
+     "id": "D",
+     "text": "5 and 15 seconds"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The hold time is advertised inside the Hello; the neighbor uses that value, not its own.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0002",
+   "question": "What are the default EIGRP hello and hold times on an Ethernet interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. RTP makes these reliable; SIA-Query and SIA-Reply are reliable too.",
+     "id": "A",
+     "text": "Update, Query and Reply"
+    },
+    {
+     "explanation": "Incorrect. These are unreliable.",
+     "id": "B",
+     "text": "Hello and ACK"
+    },
+    {
+     "explanation": "Incorrect. Hello and ACK are not acknowledged.",
+     "id": "C",
+     "text": "Hello, Update and ACK, each confirmed by the receiving neighbor"
+    },
+    {
+     "explanation": "Incorrect. Query and Reply are also reliable.",
+     "id": "D",
+     "text": "Only Update"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "An ACK is a Hello packet with no data and an acknowledgment number.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0003",
+   "question": "Which EIGRP packet types are sent reliably and must be acknowledged?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP does not support plain text.",
+     "id": "A",
+     "text": "Plain text and MD5, set with ip authentication mode"
+    },
+    {
+     "explanation": "Correct. Classic mode supports only MD5.",
+     "id": "B",
+     "text": "MD5 and HMAC-SHA-256"
+    },
+    {
+     "explanation": "Incorrect. SHA-256 is used, not SHA-1.",
+     "id": "C",
+     "text": "HMAC-SHA-1 only"
+    },
+    {
+     "explanation": "Incorrect. That is OSPFv3, not EIGRP.",
+     "id": "D",
+     "text": "IPsec only"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "SHA-256 is configured with authentication mode hmac-sha-256 under af-interface.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0004",
+   "question": "Which authentication methods does EIGRP named mode support?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It lists EIGRP interfaces and peer counts.",
+     "id": "A",
+     "text": "show ip eigrp interfaces"
+    },
+    {
+     "explanation": "Incorrect. It lists routes and successors.",
+     "id": "B",
+     "text": "show ip eigrp topology"
+    },
+    {
+     "explanation": "Correct. It shows H, Address, Interface, Hold, Uptime, SRTT, RTO, Q Cnt and Seq Num.",
+     "id": "C",
+     "text": "show ip eigrp neighbors"
+    },
+    {
+     "explanation": "Incorrect. It shows process settings and routing sources.",
+     "id": "D",
+     "text": "show ip protocols"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "A Q Cnt that stays above zero suggests the neighbor is not acknowledging reliable packets.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0005",
+   "question": "Which command lists EIGRP neighbors with their hold time, uptime, SRTT and queue count?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Different AS numbers do not produce this message.",
+     "id": "A",
+     "text": "The AS numbers differ; change R2 to AS 100"
+    },
+    {
+     "explanation": "Incorrect. Timers do not have to match.",
+     "id": "B",
+     "text": "The hello timers differ; set them to 5 seconds"
+    },
+    {
+     "explanation": "Incorrect. Router IDs are not checked for the adjacency.",
+     "id": "C",
+     "text": "The routers have the same router ID, so DUAL refuses to bring up the neighbor"
+    },
+    {
+     "explanation": "Correct. K values are set with metric weights and must match.",
+     "id": "D",
+     "text": "metric weights differ; make them the same on both routers"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Defaults are K1=1, K2=0, K3=1, K4=0, K5=0 (and K6=0 in named mode).",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0006",
+   "question": "Refer to the log on R1. What is the cause and fix?\n```\n%DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.12.2 (GigabitEthernet0/0) is down: K-value mismatch\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. EIGRP for IPv4 requires neighbors on the same primary subnet.",
+     "id": "A",
+     "text": "The primary IPv4 addresses are in different subnets"
+    },
+    {
+     "explanation": "Incorrect. That would show an authentication error.",
+     "id": "B",
+     "text": "Authentication is missing on R2"
+    },
+    {
+     "explanation": "Incorrect. A passive interface sends no Hellos, so no message about the neighbor appears.",
+     "id": "C",
+     "text": "The interfaces are passive on both routers, so Hellos are ignored"
+    },
+    {
+     "explanation": "Incorrect. That produces a K-value mismatch message.",
+     "id": "D",
+     "text": "The K values are different"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Fix the addressing so both primary addresses are in one subnet; secondary addresses do not help.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0007",
+   "question": "R1 Gi0/0 is 10.0.12.1/24 and R2 Gi0/0 is 10.0.21.2/24 on the same VLAN. Refer to the message. What is the problem?\n```\n%EIGRP-IPv4 100: Neighbor 10.0.21.2 not on common subnet for GigabitEthernet0/0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are the named mode commands under af-interface.",
+     "id": "A",
+     "text": "authentication mode md5 and authentication key-chain EIGRP-KEYS"
+    },
+    {
+     "explanation": "Incorrect. These are OSPF commands.",
+     "id": "B",
+     "text": "ip ospf authentication message-digest and ip ospf message-digest-key 1 md5"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "C",
+     "text": "eigrp authentication md5 key-chain EIGRP-KEYS autonomous-system 100"
+    },
+    {
+     "explanation": "Correct. Both lines are needed on the interface.",
+     "id": "D",
+     "text": "ip authentication mode eigrp 100 md5 and ip authentication key-chain eigrp 100 EIGRP-KEYS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The key chain is defined globally: key chain EIGRP-KEYS, key 1, key-string.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0008",
+   "question": "Which classic-mode interface commands enable MD5 authentication for EIGRP AS 100 with key chain EIGRP-KEYS?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. af-interface default applies to all interfaces of the address family.",
+     "id": "A",
+     "text": "Under af-interface default with authentication mode hmac-sha-256"
+    },
+    {
+     "explanation": "Incorrect. Authentication is an interface setting.",
+     "id": "B",
+     "text": "Under topology base with authentication mode hmac-sha-256"
+    },
+    {
+     "explanation": "Incorrect. Classic interface commands support only MD5.",
+     "id": "C",
+     "text": "Under each physical interface with ip authentication mode eigrp sha256"
+    },
+    {
+     "explanation": "Incorrect. EIGRP SHA-256 is set in the EIGRP configuration.",
+     "id": "D",
+     "text": "In the key chain with cryptographic-algorithm hmac-sha-256"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Example: af-interface default, authentication mode hmac-sha-256 CHANGE_ME_LAB_ONLY.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0009",
+   "question": "In named mode, where is HMAC-SHA-256 authentication configured for every EIGRP interface of the IPv4 address family?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Names are local and may be equal or different.",
+     "id": "A",
+     "text": "The key chain names must differ"
+    },
+    {
+     "explanation": "Incorrect. Encryption of the display does not affect authentication.",
+     "id": "B",
+     "text": "MD5 needs the key-string to be encrypted with service password-encryption"
+    },
+    {
+     "explanation": "Correct. The receiver looks up the key with the same ID.",
+     "id": "C",
+     "text": "The key IDs differ, and EIGRP MD5 includes the key ID in the packet"
+    },
+    {
+     "explanation": "Incorrect. The strings are the same and valid.",
+     "id": "D",
+     "text": "The key strings are too short for MD5"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Use the same key ID and string on both sides; check validity with show key chain.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0010",
+   "question": "MD5 authentication fails between R1 and R2. Refer to the key chains. Why?\n```\nR1:\nkey chain EIGRP-KEYS\n key 1\n  key-string CHANGE_ME_LAB_ONLY\nR2:\nkey chain EIGRP-KEYS\n key 2\n  key-string CHANGE_ME_LAB_ONLY\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Hello timers do not have to match.",
+     "id": "A",
+     "text": "Hello timers must match, so R2 rejects R1's Hellos"
+    },
+    {
+     "explanation": "Correct. R2's hold timer for R1 expires before the next Hello.",
+     "id": "B",
+     "text": "R1 still advertises a 15-second hold time but sends Hellos every 20 seconds"
+    },
+    {
+     "explanation": "Incorrect. The SIA timer is unrelated to Hellos.",
+     "id": "C",
+     "text": "The hello interval is longer than the SIA timer"
+    },
+    {
+     "explanation": "Incorrect. That would remove the adjacency entirely.",
+     "id": "D",
+     "text": "R2 needs passive-interface on Gi0/0 so that it stops resetting the neighbor"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "In classic mode the hold time does not follow the hello interval; set ip hold-time eigrp 100 60 as well.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0011",
+   "question": "The EIGRP neighbor between R1 and R2 flaps about every 15 seconds. Refer to R1's interface configuration (classic mode, AS 100). R2 uses defaults. What is the cause?\n```\ninterface GigabitEthernet0/0\n ip hello-interval eigrp 100 20\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP stops sending and processing Hellos.",
+     "id": "A",
+     "text": "Hellos are sent but updates are not"
+    },
+    {
+     "explanation": "Incorrect. The connected network is still advertised on other interfaces.",
+     "id": "B",
+     "text": "The interface's network is removed from EIGRP"
+    },
+    {
+     "explanation": "Correct. This is the usual setting for user-facing LANs.",
+     "id": "C",
+     "text": "No Hellos are sent, so no neighbor forms, but the network is still advertised"
+    },
+    {
+     "explanation": "Incorrect. No neighbor can form on a passive interface.",
+     "id": "D",
+     "text": "Neighbors still form on Gi0/1, but EIGRP filters every route learned from them"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A passive interface on one side is a frequent cause of a missing EIGRP neighbor.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0012",
+   "question": "An engineer configures passive-interface GigabitEthernet0/1 under router eigrp 100. What happens on Gi0/1?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SRTT 0, RTO 5000 and Seq 0 show nothing has been acknowledged.",
+     "id": "A",
+     "text": "The neighbor is healthy and fully synchronized"
+    },
+    {
+     "explanation": "Correct. The neighbor will be reset after the retry limit.",
+     "id": "B",
+     "text": "Hellos are received, but reliable packets are not acknowledged, often due to a unicast or multicast path problem"
+    },
+    {
+     "explanation": "Incorrect. Hold 13 shows Hellos arrive normally.",
+     "id": "C",
+     "text": "The hold time is too short and must be increased"
+    },
+    {
+     "explanation": "Incorrect. Stub status is shown in the detail output, not by these values.",
+     "id": "D",
+     "text": "The neighbor is a stub router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Look for 'retry limit exceeded' messages and check ACLs, MTU or one-way multicast issues on the path.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0013",
+   "question": "Refer to the output on R1. What does it suggest?\n```\nR1# show ip eigrp neighbors\nEIGRP-IPv4 Neighbors for AS(100)\nH   Address        Interface   Hold Uptime   SRTT   RTO  Q  Seq\n                               (sec)         (ms)       Cnt Num\n0   10.0.12.2      Gi0/0         13 00:00:38    0  5000  1   0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP does not compare MTU in its Hellos.",
+     "id": "A",
+     "text": "True"
+    },
+    {
+     "explanation": "Correct. The adjacency forms, although large updates can still have problems.",
+     "id": "B",
+     "text": "False"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "OSPF compares MTU in DBD packets and can get stuck in ExStart/Exchange; EIGRP has no such check.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0014",
+   "question": "True or false: an MTU mismatch between two EIGRP neighbors prevents the adjacency from forming, as it does with OSPF.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "true-false"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. All neighbors on that interface must then be static, and they must use unicast too.",
+     "id": "A",
+     "text": "A static neighbor disables multicast EIGRP on that interface, so 10.0.12.3 must also be configured"
+    },
+    {
+     "explanation": "Incorrect. Many neighbors can share a segment.",
+     "id": "B",
+     "text": "Only one EIGRP neighbor is allowed per interface"
+    },
+    {
+     "explanation": "Incorrect. The interface still sends unicast Hellos to the listed neighbor.",
+     "id": "C",
+     "text": "The neighbor command makes Gi0/0 passive for every router except 10.0.12.2"
+    },
+    {
+     "explanation": "Incorrect. Router ID does not decide adjacencies.",
+     "id": "D",
+     "text": "10.0.12.3 has a higher router ID"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Static neighbors are used where multicast is not possible; they change how the whole interface works.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0015",
+   "question": "R1 has neighbor 10.0.12.2 GigabitEthernet0/0 under router eigrp 100. Another router, 10.0.12.3, on the same segment stops being a neighbor. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A different AS is ignored silently, without this reason.",
+     "id": "A",
+     "text": "The neighbors use different AS numbers"
+    },
+    {
+     "explanation": "Incorrect. That produces a K-value message.",
+     "id": "B",
+     "text": "R1 and R2 have a K-value mismatch"
+    },
+    {
+     "explanation": "Correct. Both sides must use the same mode and key.",
+     "id": "C",
+     "text": "R1 does not have authentication or a valid key chain for this interface, while R2 sends authenticated packets"
+    },
+    {
+     "explanation": "Incorrect. The packets arrive; they are ignored for authentication.",
+     "id": "D",
+     "text": "R2's hold time expired"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Verify with show ip eigrp interfaces detail (authentication mode and key chain) and show key chain.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0016",
+   "question": "R1 and R2 have no EIGRP adjacency. Refer to the debug on R1. What is the cause?\n```\nR1# debug eigrp packets hello\nEIGRP: Gi0/0: ignored packet from 10.0.12.2, opcode = 5 (authentication off or key-chain missing)\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A key outside its send lifetime is not used to send.",
+     "id": "A",
+     "text": "Key 1 is still sent because it has the lower ID"
+    },
+    {
+     "explanation": "Correct. R2 cannot find key ID 2, so R1's packets fail authentication.",
+     "id": "B",
+     "text": "R1 now sends with key 2, which R2 does not have"
+    },
+    {
+     "explanation": "Incorrect. Lifetimes use the local clock; NTP is recommended, not required.",
+     "id": "C",
+     "text": "Lifetimes require NTP, and without NTP all keys are invalid"
+    },
+    {
+     "explanation": "Incorrect. Key rollover with several keys is the normal use of key chains.",
+     "id": "D",
+     "text": "Two keys in one chain are not allowed for EIGRP"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "For a clean rollover, add the new key to both routers before the old key's send lifetime ends, and keep clocks in sync with NTP.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0017",
+   "question": "Authentication worked until today. Refer to the key chain on R1. R2 still has only key 1. Which statement explains the failure?\n```\nkey chain EIGRP-KEYS\n key 1\n  key-string CHANGE_ME_LAB_ONLY\n  send-lifetime 00:00:00 Jan 1 2026 00:00:00 Dec 22 2026\n key 2\n  key-string CHANGE_ME_LAB_ONLY\n  send-lifetime 00:00:00 Dec 22 2026 infinite\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Different AS numbers do not form an adjacency.",
+     "id": "A",
+     "text": "They form an adjacency and exchange external routes"
+    },
+    {
+     "explanation": "Incorrect. There is no adjacency at all.",
+     "id": "B",
+     "text": "They form an adjacency but exchange no routes"
+    },
+    {
+     "explanation": "Incorrect. AS numbers are never negotiated.",
+     "id": "C",
+     "text": "The router with the lower AS changes to the higher AS"
+    },
+    {
+     "explanation": "Correct. The AS number must match.",
+     "id": "D",
+     "text": "No adjacency forms"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "To exchange routes between two EIGRP AS numbers, redistribute on a router that runs both.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0018",
+   "question": "R1 is in EIGRP AS 100 and R2 is in EIGRP AS 200 on the same link. What happens?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Named mode places authentication under af-interface. The key ID and key string must match on both neighbors.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0019",
+   "model_answer": "key chain EIGRP-KEYS\n key 1\n  key-string CHANGE_ME_LAB_ONLY\n!\nrouter eigrp CORP\n address-family ipv4 unicast autonomous-system 100\n  af-interface GigabitEthernet0/0\n   authentication mode md5\n   authentication key-chain EIGRP-KEYS\n  exit-af-interface\n exit-address-family\n!\n! Configure the same key ID and string on the neighbor.\n! Verify: show eigrp address-family ipv4 interfaces detail GigabitEthernet0/0\n!         (Authentication mode is md5, key-chain is EIGRP-KEYS) and show key chain.",
+   "question": "R1 uses EIGRP named mode instance CORP, IPv4 AS 100. Configure MD5 authentication on GigabitEthernet0/0 only, using key chain EIGRP-KEYS with key 1 and the lab key string CHANGE_ME_LAB_ONLY.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the classic mode command.",
+     "id": "A",
+     "text": "ip hello-interval eigrp 100 2 under the interface"
+    },
+    {
+     "explanation": "Correct. Named mode timers are set under af-interface.",
+     "id": "B",
+     "text": "hello-interval 2 under af-interface GigabitEthernet0/0"
+    },
+    {
+     "explanation": "Incorrect. Timers are not set per topology.",
+     "id": "C",
+     "text": "timers hello 2 under topology base"
+    },
+    {
+     "explanation": "Incorrect. This syntax does not exist.",
+     "id": "D",
+     "text": "eigrp hello-interval 2 seconds under the address family for interface Gi0/0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Set hold-time under the same af-interface, usually three times the hello interval.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0020",
+   "question": "Which named-mode command changes the EIGRP hello interval to 2 seconds on GigabitEthernet0/0?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EIGRP does not negotiate authentication.",
+     "id": "A",
+     "text": "They negotiate MD5 because it is common to both"
+    },
+    {
+     "explanation": "Incorrect. The Hellos themselves fail authentication.",
+     "id": "B",
+     "text": "They form an adjacency but do not exchange routes"
+    },
+    {
+     "explanation": "Incorrect. Hellos are authenticated too.",
+     "id": "C",
+     "text": "They form an adjacency because authentication is only checked on Updates"
+    },
+    {
+     "explanation": "Correct. R2 would need MD5 with the same key, since classic mode cannot do SHA-256.",
+     "id": "D",
+     "text": "No adjacency forms, because the authentication modes differ"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "When mixing classic and named routers, use MD5 key chains, or migrate both to named mode for SHA-256.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0021",
+   "question": "R1 runs classic EIGRP with MD5 on Gi0/0. R2 runs named mode with authentication mode hmac-sha-256 on the same link. What is the result?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the default for LAN and fast links.",
+     "id": "A",
+     "text": "15 seconds"
+    },
+    {
+     "explanation": "Incorrect. That is the OSPF broadcast dead interval.",
+     "id": "B",
+     "text": "40 seconds"
+    },
+    {
+     "explanation": "Correct. The hello is 60 seconds and the hold is 180 seconds.",
+     "id": "C",
+     "text": "180 seconds"
+    },
+    {
+     "explanation": "Incorrect. That is the RIP flush timer.",
+     "id": "D",
+     "text": "240 seconds"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Defaults are tied to interface type and bandwidth, not negotiated between neighbors.",
+   "id": "enarsi-300-410-v1.1-1.9.b-q0022",
+   "question": "What is the default EIGRP hold time on a multipoint interface of a slow NBMA link (T1 or lower)?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the reported distance.",
+     "id": "A",
+     "text": "The metric a neighbor advertises for the destination"
+    },
+    {
+     "explanation": "Correct. It is the best total metric through the successor.",
+     "id": "B",
+     "text": "The lowest metric the local router has calculated to the destination"
+    },
+    {
+     "explanation": "Incorrect. Hop count is not the EIGRP metric.",
+     "id": "C",
+     "text": "The number of hops to the destination"
+    },
+    {
+     "explanation": "Incorrect. Backup paths are compared against the FD; they do not define it.",
+     "id": "D",
+     "text": "The metric of the second-best path, kept as a backup value in the topology table"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "show ip eigrp topology prints 'FD is <value>' on each route line.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0001",
+   "question": "In EIGRP, what is the feasible distance (FD) for a destination?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is also called the advertised distance.",
+     "id": "A",
+     "text": "The neighbor's own metric to the destination, as it advertises it"
+    },
+    {
+     "explanation": "Incorrect. That is added to the RD to get the computed distance.",
+     "id": "B",
+     "text": "The metric of the local link between the router and the advertising neighbor"
+    },
+    {
+     "explanation": "Incorrect. That is the feasible distance.",
+     "id": "C",
+     "text": "The local router's best metric"
+    },
+    {
+     "explanation": "Incorrect. Delay is one metric component, not the RD.",
+     "id": "D",
+     "text": "The delay reported by the interface"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "In 'via 10.0.12.2 (3072/2816)', 3072 is the computed distance and 2816 is the RD.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0002",
+   "question": "What is the reported distance (RD) of a path in EIGRP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Equal is not enough; it must be strictly lower.",
+     "id": "A",
+     "text": "A neighbor's RD must be equal to or lower than the current FD"
+    },
+    {
+     "explanation": "Incorrect. The condition uses the reported distance.",
+     "id": "B",
+     "text": "A neighbor's computed distance must be lower than the FD"
+    },
+    {
+     "explanation": "Correct. Such a neighbor cannot be routing through the local router.",
+     "id": "C",
+     "text": "A neighbor's RD must be strictly lower than the current FD"
+    },
+    {
+     "explanation": "Incorrect. Equal metrics are about load balancing, not feasibility.",
+     "id": "D",
+     "text": "A neighbor must have the same metric as the successor"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Neighbors that meet the condition, other than the successor, are feasible successors.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0003",
+   "question": "What is the EIGRP feasibility condition?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The total (computed) distance decides, not the RD alone.",
+     "id": "A",
+     "text": "The neighbor with the lowest reported distance"
+    },
+    {
+     "explanation": "Incorrect. Router ID is not used.",
+     "id": "B",
+     "text": "The neighbor with the highest router ID"
+    },
+    {
+     "explanation": "Incorrect. Timing does not decide.",
+     "id": "C",
+     "text": "The first neighbor that sent an update for the prefix after the adjacency came up"
+    },
+    {
+     "explanation": "Correct. Its path is installed in the routing table.",
+     "id": "D",
+     "text": "The neighbor on the loop-free path with the lowest computed distance"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "A low RD with an expensive local link can still lose to another path.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0004",
+   "question": "Which neighbor is the successor for a destination?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Its RD 2560 is lower than the FD 3072.",
+     "id": "A",
+     "text": "10.0.13.3 only"
+    },
+    {
+     "explanation": "Incorrect. RD 3328 is higher than the FD.",
+     "id": "B",
+     "text": "10.0.14.4 only"
+    },
+    {
+     "explanation": "Incorrect. 10.0.14.4 fails the feasibility condition.",
+     "id": "C",
+     "text": "Both 10.0.13.3 and 10.0.14.4"
+    },
+    {
+     "explanation": "Incorrect. The total metric does not matter for feasibility.",
+     "id": "D",
+     "text": "None, because both have a higher total metric"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Compare each RD (second number) with the FD; the higher total metric of 10.0.13.3 does not matter.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0005",
+   "question": "Refer to the output. Which neighbors are feasible successors?\n```\nR1# show ip eigrp topology all-links | section 10.9.9.0\nP 10.9.9.0/24, 1 successors, FD is 3072, serno 41\n        via 10.0.12.2 (3072/2816), GigabitEthernet0/0\n        via 10.0.13.3 (5632/2560), GigabitEthernet0/1\n        via 10.0.14.4 (4096/3328), GigabitEthernet0/2\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The RD must be strictly lower.",
+     "id": "A",
+     "text": "Yes, because the RD equals the FD"
+    },
+    {
+     "explanation": "Correct. An equal RD could mean a path back through the local router.",
+     "id": "B",
+     "text": "No, because the RD is not lower than the FD"
+    },
+    {
+     "explanation": "Incorrect. Variance does not change feasibility.",
+     "id": "C",
+     "text": "Yes, but only if variance is configured"
+    },
+    {
+     "explanation": "Incorrect. There can be several.",
+     "id": "D",
+     "text": "No, because only one feasible successor is allowed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The strict comparison keeps the condition safe.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0006",
+   "question": "The FD for 10.20.0.0/24 is 3072. A second neighbor reports an RD of exactly 3072. Is it a feasible successor?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That happens only without a feasible successor.",
+     "id": "A",
+     "text": "It sends Queries to all neighbors and waits for Replies"
+    },
+    {
+     "explanation": "Incorrect. EIGRP has no periodic updates.",
+     "id": "B",
+     "text": "It removes the route from the routing table and waits for the next periodic update"
+    },
+    {
+     "explanation": "Correct. This local computation is why EIGRP converges fast.",
+     "id": "C",
+     "text": "It installs the feasible successor at once and the route stays passive"
+    },
+    {
+     "explanation": "Incorrect. The route does not even go active.",
+     "id": "D",
+     "text": "It marks the route stuck in active"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "R1 then sends an Update with its new metric to its neighbors.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0007",
+   "question": "The successor for a route fails and a feasible successor exists. What does R1 do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Non-feasible paths may loop, so DUAL must check first.",
+     "id": "A",
+     "text": "It installs the path with the next lowest metric without asking anyone"
+    },
+    {
+     "explanation": "Correct. It waits for Replies before choosing a new successor.",
+     "id": "B",
+     "text": "It puts the route in the active state and sends Queries to its neighbors"
+    },
+    {
+     "explanation": "Incorrect. It searches for an alternative first.",
+     "id": "C",
+     "text": "It removes the route permanently and tells its neighbors with an infinite metric"
+    },
+    {
+     "explanation": "Incorrect. EIGRP does not use LSAs.",
+     "id": "D",
+     "text": "It floods an LSA to the whole AS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "When all Replies arrive, the route goes passive with a new successor, or is removed if none exists.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0008",
+   "question": "The successor for a route fails and no feasible successor exists. What does R1 do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 15 seconds is the default hold time, not the active timer.",
+     "id": "A",
+     "text": "It resets the neighbor after 15 seconds"
+    },
+    {
+     "explanation": "Incorrect. The active timer limits the wait.",
+     "id": "B",
+     "text": "It keeps waiting forever until the Reply arrives"
+    },
+    {
+     "explanation": "Incorrect. The neighbor is reset if it stays silent.",
+     "id": "C",
+     "text": "It removes the route but keeps the neighbor"
+    },
+    {
+     "explanation": "Correct. SIA-Replies show the neighbor is alive but still waiting itself.",
+     "id": "D",
+     "text": "It sends SIA-Queries during the active timer (3 minutes by default) and resets the neighbor if no SIA-Reply arrives"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The first SIA-Query is sent at half the active timer; a neighbor that answers with SIA-Reply is kept.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0009",
+   "question": "On Cisco IOS XE, how does EIGRP handle a neighbor that has not answered a Query for a long time?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. External routes are shown in the detail output, not with A.",
+     "id": "A",
+     "text": "The route is learned from another autonomous system through redistribution"
+    },
+    {
+     "explanation": "Incorrect. A does not describe advertisement.",
+     "id": "B",
+     "text": "The route is advertised to all neighbors"
+    },
+    {
+     "explanation": "Incorrect. Summaries are passive routes to Null0.",
+     "id": "C",
+     "text": "The route is a summary created by R1"
+    },
+    {
+     "explanation": "Correct. Q shows that a Query is pending.",
+     "id": "D",
+     "text": "The route is active and R1 is waiting for Replies"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A route that stays in A for minutes is a candidate for stuck in active.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0010",
+   "question": "Refer to the output. What does the code A mean?\n```\nR1# show ip eigrp topology | include 10.70\nA 10.70.0.0/24, 0 successors, FD is 3072, Q\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. all-links also lists paths that fail the feasibility condition.",
+     "id": "A",
+     "text": "The default output lists only successors and feasible successors"
+    },
+    {
+     "explanation": "Incorrect. Internal and external routes are both shown.",
+     "id": "B",
+     "text": "The default output lists only internal routes"
+    },
+    {
+     "explanation": "Incorrect. Only EIGRP paths are shown.",
+     "id": "C",
+     "text": "all-links also includes paths that were learned from other routing protocols on R1"
+    },
+    {
+     "explanation": "Incorrect. They are in the same topology table.",
+     "id": "D",
+     "text": "The other paths are in a different AS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Use all-links when checking why a backup is not a feasible successor.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0011",
+   "question": "Why does show ip eigrp topology sometimes show only one path, while show ip eigrp topology all-links shows three?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. 256 x (10^7/100000 + 300/10) = 256 x (100 + 30) = 33280.",
+     "id": "A",
+     "text": "33280"
+    },
+    {
+     "explanation": "Incorrect. That would be 256 x 110, using a delay of 100 microseconds.",
+     "id": "B",
+     "text": "28160"
+    },
+    {
+     "explanation": "Incorrect. The sum must be multiplied by 256.",
+     "id": "C",
+     "text": "130"
+    },
+    {
+     "explanation": "Incorrect. This adds delay in microseconds instead of tens of microseconds.",
+     "id": "D",
+     "text": "102400"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Classic metric = 256 x (10^7 / min bandwidth in kbps + total delay in tens of microseconds).",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0012",
+   "question": "With classic EIGRP default K values, a path has a minimum bandwidth of 100 Mbps and a total delay of 300 microseconds. What is the composite metric?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. R2 first looks for an alternative.",
+     "id": "A",
+     "text": "It replies at once with an infinite metric and removes the route"
+    },
+    {
+     "explanation": "Correct. The Query spreads until routers can answer.",
+     "id": "B",
+     "text": "It goes active itself and queries its other neighbors before replying"
+    },
+    {
+     "explanation": "Incorrect. Every Query must be answered.",
+     "id": "C",
+     "text": "It ignores the Query because it came from its successor"
+    },
+    {
+     "explanation": "Incorrect. Queries do not reset neighbors.",
+     "id": "D",
+     "text": "It resets its adjacency with R1"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "A neighbor with a successor or feasible successor that does not use R1 replies immediately; otherwise the Query propagates, which is why scope limits matter.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0013",
+   "question": "R2 receives a Query from R1 for 10.9.9.0/24. R2's successor for that prefix is R1, and R2 has no feasible successor. What does R2 do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Stub routers are not queried.",
+     "id": "A",
+     "text": "Configuring remote routers as EIGRP stubs"
+    },
+    {
+     "explanation": "Incorrect. Faster hellos do not limit queries.",
+     "id": "B",
+     "text": "Lowering the hello interval on all links"
+    },
+    {
+     "explanation": "Correct. Routers that know only the summary answer at once.",
+     "id": "C",
+     "text": "Summarizing routes toward the remote parts of the network"
+    },
+    {
+     "explanation": "Incorrect. Variance controls unequal-cost load balancing.",
+     "id": "D",
+     "text": "Configuring variance 2"
+    },
+    {
+     "explanation": "Incorrect. This can add loops; it does not limit queries.",
+     "id": "E",
+     "text": "Disabling split horizon"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Queries stop at stub routers and at routers that do not have the specific prefix.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0014",
+   "question": "Which two designs limit the scope of EIGRP Queries and reduce stuck-in-active risk? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The neighbor was reset by the SIA process, not the hold timer.",
+     "id": "A",
+     "text": "Increase the hold time on Gi0/1"
+    },
+    {
+     "explanation": "Incorrect. K values do not cause SIA.",
+     "id": "B",
+     "text": "Change the K values on R1 and 10.0.13.3"
+    },
+    {
+     "explanation": "Correct. The slow router is often several hops away.",
+     "id": "C",
+     "text": "Follow the Query path with show ip eigrp topology active to find which router is not replying"
+    },
+    {
+     "explanation": "Incorrect. Authentication would stop the adjacency, not cause SIA.",
+     "id": "D",
+     "text": "Disable EIGRP authentication"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Common causes are congested or lossy links, overloaded routers and very large query domains.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0015",
+   "question": "Refer to the log on R1. What is the best first step to find the root cause?\n```\n%DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.0.13.3 (GigabitEthernet0/1) is down: stuck in active\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 3072 is the computed distance through this neighbor.",
+     "id": "A",
+     "text": "3072"
+    },
+    {
+     "explanation": "Incorrect. The values are not added.",
+     "id": "B",
+     "text": "5888"
+    },
+    {
+     "explanation": "Incorrect. 256 is the classic metric multiplier.",
+     "id": "C",
+     "text": "256"
+    },
+    {
+     "explanation": "Correct. The second number is what the neighbor reports.",
+     "id": "D",
+     "text": "2816"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Format: (computed distance / reported distance).",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0016",
+   "question": "Refer to the line from the topology table. What is the reported distance of this path?\n```\n        via 10.0.12.2 (3072/2816), GigabitEthernet0/0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Its RD is lower than the local FD, so it cannot be using the local router.",
+     "id": "A",
+     "text": "True"
+    },
+    {
+     "explanation": "Incorrect. The feasibility condition guarantees a loop-free path.",
+     "id": "B",
+     "text": "False"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Some loop-free paths fail the condition, so it is safe but conservative.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0017",
+   "question": "True or false: a path through a feasible successor is guaranteed to be loop-free.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "true-false"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. A path through us would cost our FD plus a link.",
+     "id": "A",
+     "text": "Because the neighbor's metric would be at least the local FD if it routed through the local router"
+    },
+    {
+     "explanation": "Incorrect. Router IDs are not part of the logic.",
+     "id": "B",
+     "text": "Because the neighbor has a lower router ID"
+    },
+    {
+     "explanation": "Incorrect. Split horizon helps, but the proof is about metrics.",
+     "id": "C",
+     "text": "Because split horizon on the link stops the neighbor from learning the route back from us"
+    },
+    {
+     "explanation": "Incorrect. The proof uses the composite metric, not hops.",
+     "id": "D",
+     "text": "Because hop count decreases on every hop"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "This is the core idea of DUAL's feasibility condition.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0018",
+   "question": "Why does an RD lower than the local FD prove that the neighbor's path does not loop back through the local router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 10.0.13.3 is not a feasible successor (3328 is not lower than 3072).",
+     "id": "A",
+     "text": "R1 switches to 10.0.13.3 at once without Queries"
+    },
+    {
+     "explanation": "Incorrect. Another path exists; it must be confirmed first.",
+     "id": "B",
+     "text": "R1 removes the route because no other path exists"
+    },
+    {
+     "explanation": "Correct. Without a feasible successor DUAL must use the Query process.",
+     "id": "C",
+     "text": "R1 goes active, queries 10.0.13.3, and installs that path after the Reply"
+    },
+    {
+     "explanation": "Incorrect. One path has failed.",
+     "id": "D",
+     "text": "R1 load-balances over both paths"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The final route will likely use 10.0.13.3, but only after the diffusing computation finishes.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0019",
+   "question": "Refer to the output. R1 loses its link to 10.0.12.2. What happens next?\n```\nR1# show ip eigrp topology all-links | section 10.30.0.0\nP 10.30.0.0/24, 1 successors, FD is 3072, serno 77\n        via 10.0.12.2 (3072/2816), GigabitEthernet0/0\n        via 10.0.13.3 (3840/3328), GigabitEthernet0/1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The active timer (3 minutes by default) bounds how long a route may stay active before SIA handling resets silent neighbors.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0020",
+   "model_answer": "router eigrp 100\n timers active-time 2\n!\n! Verify routes in the active state and which neighbors have not replied:\n! show ip eigrp topology active",
+   "question": "R1 runs classic EIGRP AS 100. Change the active timer to 2 minutes and name the command that shows routes currently in the active state.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A feasible successor is not counted as a successor.",
+     "id": "A",
+     "text": "One path is the successor and the other is a feasible successor"
+    },
+    {
+     "explanation": "Correct. Both paths have the same lowest metric.",
+     "id": "B",
+     "text": "Two equal-cost paths are installed and traffic is load-shared"
+    },
+    {
+     "explanation": "Incorrect. P shows a stable passive route.",
+     "id": "C",
+     "text": "The route is flapping between two neighbors"
+    },
+    {
+     "explanation": "Incorrect. Equal-cost load sharing needs no variance.",
+     "id": "D",
+     "text": "Variance is configured on R1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "EIGRP installs up to four equal-cost paths by default (maximum-paths).",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0021",
+   "question": "Refer to the output. What does '2 successors' mean?\n```\nP 10.40.0.0/24, 2 successors, FD is 3072\n        via 10.0.12.2 (3072/2816), GigabitEthernet0/0\n        via 10.0.13.3 (3072/2816), GigabitEthernet0/1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Only successors are installed in the routing table.",
+     "id": "A",
+     "text": "In the routing table, marked as backup"
+    },
+    {
+     "explanation": "Incorrect. The neighbor table lists adjacencies.",
+     "id": "B",
+     "text": "In the neighbor table"
+    },
+    {
+     "explanation": "Correct. It holds all paths with their computed and reported distances.",
+     "id": "C",
+     "text": "In the topology table"
+    },
+    {
+     "explanation": "Incorrect. EIGRP has no link-state database.",
+     "id": "D",
+     "text": "In the link-state database"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "EIGRP keeps three tables: neighbor, topology and routing.",
+   "id": "enarsi-300-410-v1.1-1.9.c-q0022",
+   "question": "Where does EIGRP keep feasible successors?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Static is not part of the default.",
+     "id": "A",
+     "text": "Connected and static routes"
+    },
+    {
+     "explanation": "Incorrect. That is receive-only.",
+     "id": "B",
+     "text": "No routes at all"
+    },
+    {
+     "explanation": "Correct. The default is eigrp stub connected summary.",
+     "id": "C",
+     "text": "Connected and summary routes"
+    },
+    {
+     "explanation": "Incorrect. A stub does not pass on learned routes unless a leak map allows it.",
+     "id": "D",
+     "text": "All EIGRP routes it has learned"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The running configuration shows the default as 'eigrp stub connected summary'.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0001",
+   "question": "Which route types does a router advertise after eigrp stub is entered with no options?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This reduces stuck-in-active risk.",
+     "id": "A",
+     "text": "The hub does not send Queries to them, which limits the query scope"
+    },
+    {
+     "explanation": "Incorrect. K values must still match.",
+     "id": "B",
+     "text": "They can form adjacencies with the hub even when their K values do not match"
+    },
+    {
+     "explanation": "Incorrect. Stub is an EIGRP feature.",
+     "id": "C",
+     "text": "They use OSPF areas instead of EIGRP"
+    },
+    {
+     "explanation": "Incorrect. Stubs usually rely on a default or summary route from the hub.",
+     "id": "D",
+     "text": "They no longer need a default route"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Stubs also cannot become transit paths between other parts of the network.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0002",
+   "question": "What is the main benefit of configuring branch routers as EIGRP stubs?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is eigrp stub connected.",
+     "id": "A",
+     "text": "The router advertises only its connected routes"
+    },
+    {
+     "explanation": "Correct. It can be used only alone, not with other stub keywords.",
+     "id": "B",
+     "text": "The router receives routes but advertises none"
+    },
+    {
+     "explanation": "Incorrect. Filtering what it receives is done on the hub.",
+     "id": "C",
+     "text": "The router receives only a default route"
+    },
+    {
+     "explanation": "Incorrect. Hellos are still needed for the adjacency.",
+     "id": "D",
+     "text": "The router stops sending Hellos"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Remote LANs then need static routes on the hub, so receive-only is rarely used.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0003",
+   "question": "What does eigrp stub receive-only do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Stub is a router-level setting of the address family.",
+     "id": "A",
+     "text": "Under af-interface for the WAN interface"
+    },
+    {
+     "explanation": "Incorrect. Stub is not a topology setting.",
+     "id": "B",
+     "text": "Under topology base"
+    },
+    {
+     "explanation": "Incorrect. This command does not exist.",
+     "id": "C",
+     "text": "On the WAN interface with ip eigrp stub, followed by the address family name and AS number"
+    },
+    {
+     "explanation": "Correct. Stub applies to the whole address family.",
+     "id": "D",
+     "text": "Under the address family, such as address-family ipv4 unicast autonomous-system 100"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "In classic mode it is entered directly under router eigrp <as>.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0004",
+   "question": "Where is eigrp stub configured in EIGRP named mode?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The output describes the neighbor 10.0.0.2.",
+     "id": "A",
+     "text": "The hub is configured as a stub router"
+    },
+    {
+     "explanation": "Correct. It advertises connected and summary routes only.",
+     "id": "B",
+     "text": "10.0.0.2 is a stub, and the hub will not send it Queries"
+    },
+    {
+     "explanation": "Incorrect. Static is not listed.",
+     "id": "C",
+     "text": "10.0.0.2 advertises its static routes"
+    },
+    {
+     "explanation": "Incorrect. The neighbor is up with a normal hold time.",
+     "id": "D",
+     "text": "The adjacency is down because the hub does not accept stub peers by default"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The stub setting is learned from the neighbor's Hello; the hub needs no configuration for it.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0005",
+   "question": "Refer to the output on the hub. Which statement is correct?\n```\nHUB# show ip eigrp neighbors detail | include Address|Stub|Suppress\nH   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq\n0   10.0.0.2                Tu0                      12 01:02:10   20   120  0  55\n   Stub Peer Advertising (CONNECTED SUMMARY ) Routes\n   Suppressing queries\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The static keyword allows static routes, but they still have to be redistributed.",
+     "id": "A",
+     "text": "redistribute static under router eigrp 100"
+    },
+    {
+     "explanation": "Incorrect. Summary allows summaries, not static routes.",
+     "id": "B",
+     "text": "The summary keyword on the stub command"
+    },
+    {
+     "explanation": "Incorrect. Network statements enable interfaces; a static route is not an interface.",
+     "id": "C",
+     "text": "A network statement for 192.168.50.0 so that EIGRP includes the static route"
+    },
+    {
+     "explanation": "Incorrect. That would stop all advertisements.",
+     "id": "D",
+     "text": "The receive-only keyword"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Stub keywords only allow route types to be advertised; they do not inject routes.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0006",
+   "question": "Branch router BR1 has the configuration below. The hub does not learn BR1's static route to 192.168.50.0/24. What is missing?\n```\nip route 192.168.50.0 255.255.255.0 10.1.1.254\nrouter eigrp 100\n network 10.0.0.0\n eigrp stub connected static\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Stubs do not act as transit; a leak map on BR2 can allow it.",
+     "id": "A",
+     "text": "BR2 learns the LAN from BR1 but, as a stub, does not advertise EIGRP-learned routes to the hub"
+    },
+    {
+     "explanation": "Incorrect. Hellos are exchanged normally.",
+     "id": "B",
+     "text": "The hub stops sending Hellos to stub routers after a WAN failure"
+    },
+    {
+     "explanation": "Incorrect. BR1 and BR2 can be neighbors.",
+     "id": "C",
+     "text": "Stub routers cannot form neighbors with each other"
+    },
+    {
+     "explanation": "Incorrect. The hub must not be a stub.",
+     "id": "D",
+     "text": "The hub must also be configured as a stub"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Example on BR2: eigrp stub connected summary leak-map BR1-LANS, with the route map matching BR1's LAN prefixes.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0007",
+   "question": "A branch has two routers, BR1 and BR2, each with its own WAN link to the hub and a link between them. Both are configured with eigrp stub. BR1's WAN link fails, and the hub loses reachability to a LAN that only BR1 connects. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It allows routes redistributed from other sources.",
+     "id": "A",
+     "text": "redistributed"
+    },
+    {
+     "explanation": "Incorrect. It allows summary routes created on the stub.",
+     "id": "B",
+     "text": "summary"
+    },
+    {
+     "explanation": "Correct. Routes permitted by the route map are advertised even though they were learned from EIGRP.",
+     "id": "C",
+     "text": "leak-map"
+    },
+    {
+     "explanation": "Incorrect. It allows connected routes only.",
+     "id": "D",
+     "text": "connected"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "leak-map is used for dual-homed branches where the stub routers need to cover for each other.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0008",
+   "question": "Which stub keyword lets a stub router advertise selected routes it learned from other EIGRP neighbors?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The hub learns the stub status from the stub's Hello.",
+     "id": "A",
+     "text": "True"
+    },
+    {
+     "explanation": "Correct. Only the remote router is configured as a stub.",
+     "id": "B",
+     "text": "False"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Configuring the hub as a stub would be a mistake: it would stop advertising the routes the branches need.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0009",
+   "question": "True or false: the hub router must be configured with a special command before it can peer with EIGRP stub routers.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "true-false"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Advertisements also change.",
+     "id": "A",
+     "text": "Only the branches' query handling changes"
+    },
+    {
+     "explanation": "Incorrect. Neighbors stay up, as described.",
+     "id": "B",
+     "text": "The hub drops all of its EIGRP neighbors until the stub command is removed again"
+    },
+    {
+     "explanation": "Incorrect. A stub hub stops advertising learned routes.",
+     "id": "C",
+     "text": "The hub advertises everything, but branches stop sending Queries"
+    },
+    {
+     "explanation": "Correct. Remove the stub configuration from the hub.",
+     "id": "D",
+     "text": "The hub advertises only its connected and summary routes, so learned routes are not passed to branches"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Stub belongs on routers at the edge, never on transit routers.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0010",
+   "question": "After a change window, branches lose routes to each other and to the data center, but their neighbors with the hub are up. The hub configuration now includes eigrp stub connected summary. What is the effect?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It can be combined with static, summary, redistributed and leak-map.",
+     "id": "A",
+     "text": "connected"
+    },
+    {
+     "explanation": "Incorrect. receive-only cannot be combined with other keywords.",
+     "id": "B",
+     "text": "receive-only together with connected"
+    },
+    {
+     "explanation": "Correct. For example eigrp stub connected static.",
+     "id": "C",
+     "text": "static"
+    },
+    {
+     "explanation": "Incorrect. There is no transit keyword.",
+     "id": "D",
+     "text": "transit"
+    },
+    {
+     "explanation": "Incorrect. passive is a separate interface concept.",
+     "id": "E",
+     "text": "passive"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Valid keywords: connected, static, summary, redistributed, leak-map, and receive-only (alone).",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0011",
+   "question": "Which two keywords can be combined in one eigrp stub command? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The networks must be in EIGRP.",
+     "id": "A",
+     "text": "Every connected interface on the router, whether or not it is enabled for EIGRP"
+    },
+    {
+     "explanation": "Incorrect. LAN networks in EIGRP are advertised too.",
+     "id": "B",
+     "text": "Only the WAN interface network"
+    },
+    {
+     "explanation": "Correct. The stub keyword allows them; EIGRP must still include them.",
+     "id": "C",
+     "text": "Connected networks covered by network statements or redistribute connected"
+    },
+    {
+     "explanation": "Incorrect. Any EIGRP-enabled connected network qualifies.",
+     "id": "D",
+     "text": "Only loopback networks"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Like static, the connected keyword is a permission, not a way to add networks.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0012",
+   "question": "A stub router has eigrp stub connected. Which connected networks does it advertise?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Stub neighbors are skipped.",
+     "id": "A",
+     "text": "All neighbors, including stubs"
+    },
+    {
+     "explanation": "Correct. Stub neighbors cannot provide a transit path, so they are not queried.",
+     "id": "B",
+     "text": "Only non-stub neighbors"
+    },
+    {
+     "explanation": "Incorrect. It is the other way around.",
+     "id": "C",
+     "text": "Only stub neighbors"
+    },
+    {
+     "explanation": "Incorrect. Non-stub neighbors are still queried.",
+     "id": "D",
+     "text": "No neighbors; the route is removed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "In a hub-and-spoke design with all spokes as stubs, a Query from the hub goes nowhere, so the hub replies or removes the route quickly.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0013",
+   "question": "The hub loses a route and has no feasible successor. Which neighbors receive a Query?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Use eigrp stub connected summary (the default).",
+     "id": "A",
+     "text": "The summary keyword is missing from eigrp stub, so the summary is not advertised"
+    },
+    {
+     "explanation": "Incorrect. Summaries are normally configured on the WAN interface.",
+     "id": "B",
+     "text": "A summary cannot be configured on the WAN interface of an EIGRP stub router"
+    },
+    {
+     "explanation": "Incorrect. 255.255.252.0 is /22.",
+     "id": "C",
+     "text": "The summary mask is wrong for four /24 networks"
+    },
+    {
+     "explanation": "Incorrect. The summary is created on the branch.",
+     "id": "D",
+     "text": "The hub must be configured with the same summary"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Because the summary suppresses the LAN components and the stub blocks the summary, only the WAN network remains.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0014",
+   "question": "BR1 summarizes its LANs toward the hub but the hub receives only BR1's WAN network. Refer to the configuration. What is the cause?\n```\ninterface GigabitEthernet0/0\n description WAN to hub\n ip summary-address eigrp 100 10.31.0.0 255.255.252.0\nrouter eigrp 100\n network 10.0.0.0\n eigrp stub connected\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That covers connected routes only.",
+     "id": "A",
+     "text": "connected"
+    },
+    {
+     "explanation": "Incorrect. That covers static routes only.",
+     "id": "B",
+     "text": "static"
+    },
+    {
+     "explanation": "Incorrect. That covers summaries only.",
+     "id": "C",
+     "text": "summary"
+    },
+    {
+     "explanation": "Correct. It allows routes redistributed into EIGRP.",
+     "id": "D",
+     "text": "redistributed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Combine it with other keywords as needed, for example eigrp stub connected summary redistributed.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0015",
+   "question": "A branch router redistributes OSPF from a local site network into EIGRP. Which stub keyword allows these routes to be advertised to the hub?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Stubs form normal adjacencies.",
+     "id": "A",
+     "text": "It cannot form an adjacency with a hub router"
+    },
+    {
+     "explanation": "Correct. It advertises only the route types allowed by its keywords.",
+     "id": "B",
+     "text": "It does not act as a transit path for other EIGRP routers"
+    },
+    {
+     "explanation": "Incorrect. The AS must match.",
+     "id": "C",
+     "text": "It uses a different AS number from the hub"
+    },
+    {
+     "explanation": "Incorrect. A stub receives routes normally.",
+     "id": "D",
+     "text": "It ignores all routes that the hub sends except the default route"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "This is why stubs fit remote sites with one or two WAN links.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0016",
+   "question": "Which statement about an EIGRP stub router is true?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The leak map keeps the stub behavior but lets the named prefix pass as a transit route, so the hub can reach BR1's LAN if BR1's WAN fails.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0017",
+   "model_answer": "ip prefix-list BR1-LAN seq 5 permit 10.31.8.0/24\n!\nroute-map LEAK-BR1 permit 10\n match ip address prefix-list BR1-LAN\n!\nrouter eigrp 100\n eigrp stub connected summary leak-map LEAK-BR1\n!\n! Verify on the hub: show ip eigrp neighbors detail (BR2 shows a leak-map in its stub flags)\n! and show ip eigrp topology 10.31.8.0/24 (a path via BR2).",
+   "question": "BR2 runs classic EIGRP AS 100 as a stub with the default route types. Allow BR2 to also advertise BR1's LAN 10.31.8.0/24, learned from BR1 over the branch link, to the hub.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It hides the symptom; Queries still reach every spoke.",
+     "id": "A",
+     "text": "Increase the active timer to 10 minutes"
+    },
+    {
+     "explanation": "Correct. The hub stops querying 300 spokes.",
+     "id": "B",
+     "text": "Configure eigrp stub on the spokes"
+    },
+    {
+     "explanation": "Incorrect. That affects route advertisement, not Queries.",
+     "id": "C",
+     "text": "Disable split horizon on the hub tunnel"
+    },
+    {
+     "explanation": "Incorrect. Hellos do not limit Queries.",
+     "id": "D",
+     "text": "Lower the hello interval on the tunnel"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Stub spokes plus a summary or default from the hub keep the query domain small.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0018",
+   "question": "A DMVPN hub has 300 spokes running EIGRP. When a data center prefix fails, the hub's route goes stuck in active. Which change most directly fixes the design problem?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. eigrp stub alone equals eigrp stub connected summary.",
+     "id": "A",
+     "text": "IOS added connected summary because that is the default stub setting"
+    },
+    {
+     "explanation": "Incorrect. receive-only would be shown explicitly.",
+     "id": "B",
+     "text": "The router is receive-only"
+    },
+    {
+     "explanation": "Incorrect. Static is not in the list.",
+     "id": "C",
+     "text": "The router advertises static routes too"
+    },
+    {
+     "explanation": "Incorrect. IOS fills in the default keywords.",
+     "id": "D",
+     "text": "The configuration is invalid because the keywords were not typed, so stub is ignored"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Check the running configuration and the hub's neighbor detail to see the real stub flags.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0019",
+   "question": "Refer to the running configuration on BR3. The engineer typed only eigrp stub. Which statement is correct?\n```\nrouter eigrp 100\n network 10.0.0.0\n eigrp stub connected summary\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Stub works for both address families.",
+     "id": "A",
+     "text": "No, it is limited to IPv4"
+    },
+    {
+     "explanation": "Incorrect. Named mode also supports it.",
+     "id": "B",
+     "text": "Only in classic mode"
+    },
+    {
+     "explanation": "Correct. It is configured in the IPv6 process or address family.",
+     "id": "C",
+     "text": "Yes, with the same eigrp stub keywords"
+    },
+    {
+     "explanation": "Incorrect. All keywords are available.",
+     "id": "D",
+     "text": "Only with receive-only, because IPv6 stubs cannot advertise connected prefixes"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "In named mode it is set separately per address family.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0020",
+   "question": "Does the EIGRP stub feature work for EIGRP for IPv6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A receive-only stub never advertises its networks.",
+     "id": "A",
+     "text": "Nothing; the hub will learn 10.44.0.0 after the next Update"
+    },
+    {
+     "explanation": "Correct. The hub has no route to BR4's LAN.",
+     "id": "B",
+     "text": "A static route on the hub for BR4's LAN, or change BR4 to eigrp stub connected"
+    },
+    {
+     "explanation": "Incorrect. BR4 already reaches the data center; the return path is missing.",
+     "id": "C",
+     "text": "A default route on BR4"
+    },
+    {
+     "explanation": "Incorrect. The hub never receives the route at all.",
+     "id": "D",
+     "text": "Disable split horizon on the hub interface that faces BR4 so the LAN route can return"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Receive-only fits cases where the hub already has static routes for the branch; otherwise use connected.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0021",
+   "question": "BR4 has eigrp stub receive-only. Users at BR4 can reach the data center, but return traffic fails. Refer to the hub output. What is needed?\n```\nHUB# show ip route 10.44.0.0\n% Subnet not in table\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-16/ire-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It shows routes, not neighbor flags.",
+     "id": "A",
+     "text": "show ip eigrp topology"
+    },
+    {
+     "explanation": "Incorrect. It shows interfaces and peer counts.",
+     "id": "B",
+     "text": "show ip eigrp interfaces"
+    },
+    {
+     "explanation": "Incorrect. It shows the local stub setting, not the neighbor's.",
+     "id": "C",
+     "text": "show ip protocols, which lists each neighbor with its stub flags"
+    },
+    {
+     "explanation": "Correct. It shows 'Stub Peer Advertising (...) Routes' and 'Suppressing queries'.",
+     "id": "D",
+     "text": "show ip eigrp neighbors detail"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "On the branch, show ip protocols confirms the local stub configuration.",
+   "id": "enarsi-300-410-v1.1-1.9.d-q0022",
+   "question": "Which hub command shows that a neighbor is a stub and which route types it advertises?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   "source": "original",
+   "topic": "1.9.d",
    "type": "single"
   },
   {
@@ -18305,6 +26269,13177 @@ window.ACADEMY_BANKS["enarsi-300-410-v1.1"] = {
    "source": "original",
    "topic": "2.3.e",
    "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. UDP 1812 is RADIUS authentication.",
+     "id": "A",
+     "text": "UDP 1812"
+    },
+    {
+     "explanation": "Correct. TACACS+ uses TCP port 49.",
+     "id": "B",
+     "text": "TCP 49"
+    },
+    {
+     "explanation": "Incorrect. The original TACACS used UDP 49, but TACACS+ uses TCP.",
+     "id": "C",
+     "text": "UDP 49"
+    },
+    {
+     "explanation": "Incorrect. 1645 is a legacy RADIUS port, and RADIUS uses UDP.",
+     "id": "D",
+     "text": "TCP 1645"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "TACACS+ (RFC 8907): TCP 49, whole packet body obfuscated, separate authentication, authorization and accounting.",
+   "id": "enarsi-300-410-v1.1-3.1-q0001",
+   "question": "A firewall between R1 and its TACACS+ server must allow the AAA traffic. Which transport and port must it permit?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is TACACS+; RADIUS hides only the password attribute.",
+     "id": "A",
+     "text": "It encrypts the entire packet body between the device and the server"
+    },
+    {
+     "explanation": "Incorrect. That is TACACS+.",
+     "id": "B",
+     "text": "It uses TCP port 49 for authentication and accounting"
+    },
+    {
+     "explanation": "Correct. The Access-Accept carries the authorization attributes.",
+     "id": "C",
+     "text": "It uses UDP and combines authentication and authorization in one exchange"
+    },
+    {
+     "explanation": "Incorrect. Per-command authorization is a TACACS+ feature.",
+     "id": "D",
+     "text": "It supports per-command authorization on IOS like TACACS+ does"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "RADIUS uses UDP 1812/1813 (legacy 1645/1646 on older IOS defaults). It is common for network access (802.1X, VPN); TACACS+ is preferred for device administration.",
+   "id": "enarsi-300-410-v1.1-3.1-q0002",
+   "question": "Which statement about RADIUS is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The next method is tried only if the previous one returns an error.",
+     "id": "A",
+     "text": "Only when no TACACS+ server in TAC-GRP responds (an ERROR)"
+    },
+    {
+     "explanation": "Incorrect. A FAIL (reject) ends the authentication; the next method is not tried.",
+     "id": "B",
+     "text": "Whenever the TACACS+ server rejects the user name or password"
+    },
+    {
+     "explanation": "Incorrect. Methods are tried in the configured order.",
+     "id": "C",
+     "text": "Always first, because local is evaluated before any server group"
+    },
+    {
+     "explanation": "Incorrect. The default list applies to all lines that do not use a named list.",
+     "id": "D",
+     "text": "Only for console logins, never for VTY logins"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "This rule explains many lockouts and surprises: a wrong password on a reachable server never falls back to the local account.",
+   "id": "enarsi-300-410-v1.1-3.1-q0003",
+   "question": "A login method list is 'aaa authentication login default group TAC-GRP local'. When is the local user database consulted?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This controls the enable command, not the starting privilege level.",
+     "id": "A",
+     "text": "aaa authentication enable default group TAC-GRP enable"
+    },
+    {
+     "explanation": "Incorrect. It would give level 15 to everyone on the lines, ignoring the server policy.",
+     "id": "B",
+     "text": "privilege level 15 under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. Accounting records commands; it does not grant privilege.",
+     "id": "C",
+     "text": "aaa accounting commands 15 default start-stop group TAC-GRP"
+    },
+    {
+     "explanation": "Correct. EXEC authorization applies the privilege level returned by the server.",
+     "id": "D",
+     "text": "aaa authorization exec default group TAC-GRP local"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Authentication proves identity; EXEC authorization provides the shell attributes such as priv-lvl.",
+   "id": "enarsi-300-410-v1.1-3.1-q0004",
+   "question": "An administrator logs in through SSH with valid TACACS+ credentials but lands in user EXEC mode (R1>) although the server assigns privilege 15. Refer to the configuration. What is missing?\n```\naaa new-model\naaa group server tacacs+ TAC-GRP\n server name ISE1\naaa authentication login default group TAC-GRP local\naaa accounting exec default start-stop group TAC-GRP\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. A named list must be applied to the lines with 'login authentication'.",
+     "id": "A",
+     "text": "line vty 0 15 / login authentication VTY-AUTH"
+    },
+    {
+     "explanation": "Incorrect. 'login local' does not take a list name and is ignored with AAA.",
+     "id": "B",
+     "text": "line vty 0 15 / login local VTY-AUTH"
+    },
+    {
+     "explanation": "Incorrect. This is not the way login lists are applied to VTY lines.",
+     "id": "C",
+     "text": "ip ssh authentication-list VTY-AUTH"
+    },
+    {
+     "explanation": "Incorrect. Defining a list does not apply it to lines.",
+     "id": "D",
+     "text": "aaa authentication login VTY-AUTH line vty 0 15 group TAC-GRP local"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "The default list applies automatically; named lists apply only where they are referenced.",
+   "id": "enarsi-300-410-v1.1-3.1-q0005",
+   "question": "Which line configuration applies the named authentication list VTY-AUTH to SSH sessions?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That happens when EXEC authorization is not configured.",
+     "id": "A",
+     "text": "In user EXEC mode at privilege level 1"
+    },
+    {
+     "explanation": "Correct. Local EXEC authorization applies the privilege configured on the username.",
+     "id": "B",
+     "text": "In privileged EXEC mode at level 15"
+    },
+    {
+     "explanation": "Incorrect. Sessions never start in configuration mode.",
+     "id": "C",
+     "text": "In global configuration mode"
+    },
+    {
+     "explanation": "Incorrect. 'local' is a valid authorization method.",
+     "id": "D",
+     "text": "The login fails because local authorization requires a server group"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Without EXEC authorization, AAA users start at level 1 and need 'enable'.",
+   "id": "enarsi-300-410-v1.1-3.1-q0006",
+   "question": "With 'aaa new-model' and 'aaa authorization exec default local', a user configured as 'username ops privilege 15 secret ...' logs in through SSH. Where does the session start?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This enables authorization of configuration-mode commands, not console authorization.",
+     "id": "A",
+     "text": "aaa authorization config-commands"
+    },
+    {
+     "explanation": "Incorrect. The lists apply, but the console is excluded until a global command enables it.",
+     "id": "B",
+     "text": "line console 0 / authorization commands 15 default"
+    },
+    {
+     "explanation": "Correct. IOS skips authorization on the console unless this command is configured.",
+     "id": "C",
+     "text": "aaa authorization console"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command to enable console authorization.",
+     "id": "D",
+     "text": "aaa accounting console"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "The console exception protects against lockout. Enable it deliberately and keep a local fallback.",
+   "id": "enarsi-300-410-v1.1-3.1-q0007",
+   "question": "Per-command TACACS+ authorization works for VTY sessions but is not enforced on the console. Which command enables it on the console as well?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The key is not the cause; the source address is.",
+     "id": "A",
+     "text": "key 7 CHANGE_ME_LAB_ONLY under the server"
+    },
+    {
+     "explanation": "Correct. TACACS+ packets then use 10.255.0.1 as source.",
+     "id": "B",
+     "text": "ip tacacs source-interface Loopback0"
+    },
+    {
+     "explanation": "Incorrect. This changes TCP session reuse, not the source address.",
+     "id": "C",
+     "text": "single-connection under the server definition"
+    },
+    {
+     "explanation": "Incorrect. This bypasses the server instead of fixing the NAS identity.",
+     "id": "D",
+     "text": "aaa authentication login default local group TAC-GRP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "By default the source is the egress interface address. Servers identify network devices by source IP, so source from a stable loopback.",
+   "id": "enarsi-300-410-v1.1-3.1-q0008",
+   "question": "Logins through TACACS+ fail. The TACACS+ server log shows 'unknown NAS 10.0.12.1'; the server has R1 registered as 10.255.0.1. Refer to the configuration. What fixes the problem on R1?\n```\ntacacs server ISE1\n address ipv4 192.168.50.10\n key CHANGE_ME_LAB_ONLY\ninterface Loopback0\n ip address 10.255.0.1 255.255.255.255\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Who you are, what you may do, and what you did.",
+     "id": "A",
+     "text": "Authentication, authorization and accounting"
+    },
+    {
+     "explanation": "Incorrect. Auditing and ACLs are not the AAA components.",
+     "id": "B",
+     "text": "Authentication, auditing and access lists"
+    },
+    {
+     "explanation": "Incorrect. These are not the AAA components.",
+     "id": "C",
+     "text": "Authorization, availability and anti-replay"
+    },
+    {
+     "explanation": "Incorrect. These are not the AAA components.",
+     "id": "D",
+     "text": "Accounting, addressing and administration of the managed device"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "On IOS, 'aaa new-model' enables the framework; method lists define how each service is performed.",
+   "id": "enarsi-300-410-v1.1-3.1-q0009",
+   "question": "Which three security services does the AAA framework provide?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Command authorization allows fine-grained admin roles.",
+     "id": "A",
+     "text": "It can authorize each command a user enters"
+    },
+    {
+     "explanation": "Correct. User names and commands are not visible on the wire.",
+     "id": "B",
+     "text": "It obfuscates the whole packet body, not just the password"
+    },
+    {
+     "explanation": "Incorrect. TACACS+ uses TCP.",
+     "id": "C",
+     "text": "It uses UDP, which is faster for device logins"
+    },
+    {
+     "explanation": "Incorrect. ISE supports both RADIUS and TACACS+.",
+     "id": "D",
+     "text": "It is the only protocol supported by Cisco ISE"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "TACACS+ separates the three A's, so authentication and authorization can even use different servers.",
+   "id": "enarsi-300-410-v1.1-3.1-q0010",
+   "question": "Why is TACACS+ usually preferred over RADIUS for administering routers and switches? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The failure is the command authorization method list, which has no fallback.",
+     "id": "A",
+     "text": "The local user has no privilege 15 configured on the username"
+    },
+    {
+     "explanation": "Incorrect. They are separate lists.",
+     "id": "B",
+     "text": "Exec authorization overrides command authorization whenever the TACACS+ server is unreachable from the router"
+    },
+    {
+     "explanation": "Incorrect. Accounting is independent.",
+     "id": "C",
+     "text": "TACACS+ accounting is required before commands can be authorized"
+    },
+    {
+     "explanation": "Correct. With the server unreachable, no method can authorize the commands.",
+     "id": "D",
+     "text": "The command authorization list has no fallback method such as 'local' or 'if-authenticated'"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Use 'aaa authorization commands 15 default group TAC-GRP local if-authenticated' to keep access during server outages.",
+   "id": "enarsi-300-410-v1.1-3.1-q0011",
+   "question": "The TACACS+ server is down. An engineer can still log in with local credentials through SSH, but every command after login fails with 'Command authorization failed'. Refer to the configuration. What is the cause?\n```\naaa authentication login default group TAC-GRP local\naaa authorization exec default group TAC-GRP local\naaa authorization commands 15 default group TAC-GRP\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Class is used for accounting correlation, not privilege.",
+     "id": "A",
+     "text": "Class attribute with value 15"
+    },
+    {
+     "explanation": "Incorrect. This assigns an IP address to a network access user.",
+     "id": "B",
+     "text": "Framed-IP-Address 15.0.0.0"
+    },
+    {
+     "explanation": "Correct. IOS reads the Cisco AV pair to set the EXEC privilege.",
+     "id": "C",
+     "text": "Cisco-AVPair 'shell:priv-lvl=15' (with Service-Type NAS-Prompt or Administrative)"
+    },
+    {
+     "explanation": "Incorrect. Session-Timeout controls session length.",
+     "id": "D",
+     "text": "Session-Timeout set to 15 minutes"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "With RADIUS, EXEC authorization must still be configured on the device so the attribute is applied.",
+   "id": "enarsi-300-410-v1.1-3.1-q0012",
+   "question": "Which RADIUS attribute is commonly used to give an administrator privilege level 15 on a Cisco IOS XE device?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It sends a real authentication request and reports the result.",
+     "id": "A",
+     "text": "test aaa group RAD-GRP netadmin CHANGE_ME_LAB_ONLY new-code"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "B",
+     "text": "ping radius 192.168.50.20"
+    },
+    {
+     "explanation": "Incorrect. Statistics do not test a user.",
+     "id": "C",
+     "text": "show radius statistics netadmin"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "D",
+     "text": "debug aaa test RAD-GRP user netadmin password CHANGE_ME_LAB_ONLY"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Combine it with 'debug radius authentication' and 'show aaa servers' to see server state and responses.",
+   "id": "enarsi-300-410-v1.1-3.1-q0013",
+   "question": "Which command tests a RADIUS server group from the IOS XE CLI without logging out?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A reject would not mark the server DEAD; it would end authentication.",
+     "id": "A",
+     "text": "The server rejects all users because of a policy change"
+    },
+    {
+     "explanation": "Correct. No responses arrive, the server is marked DEAD and the next method (local) is used.",
+     "id": "B",
+     "text": "The router sends requests to ports 1645/1646 while the server listens on 1812/1813"
+    },
+    {
+     "explanation": "Incorrect. Shared secrets can be longer.",
+     "id": "C",
+     "text": "The RADIUS shared secret is longer than 8 characters"
+    },
+    {
+     "explanation": "Incorrect. Priorities do not cause timeouts.",
+     "id": "D",
+     "text": "The RADIUS server is configured with a higher priority than the local database"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Set 'auth-port 1812 acct-port 1813' under 'radius server' to match the server, then verify the state is UP.",
+   "id": "enarsi-300-410-v1.1-3.1-q0014",
+   "question": "Refer to the output. What is the most likely reason the router falls back to the local database for every login?\n```\nR1# show aaa servers | include RADIUS|State\nRADIUS: id 1, priority 1, host 192.168.50.20, auth-port 1645, acct-port 1646\n     State: current DEAD, duration 412s, previous duration 0s\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "A",
+     "text": "aaa enable"
+    },
+    {
+     "explanation": "Incorrect. Method lists are available only after AAA is enabled.",
+     "id": "B",
+     "text": "aaa authentication login default local"
+    },
+    {
+     "explanation": "Incorrect. This is the non-AAA line method.",
+     "id": "C",
+     "text": "login local"
+    },
+    {
+     "explanation": "Correct. It enables AAA and replaces the legacy line login methods.",
+     "id": "D",
+     "text": "aaa new-model"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Configure a local privileged user and test from a second session before saving, to avoid locking yourself out.",
+   "id": "enarsi-300-410-v1.1-3.1-q0015",
+   "question": "Which command must be entered first to activate the IOS AAA framework?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It permits; it does not reject.",
+     "id": "A",
+     "text": "It rejects any user who did not authenticate with TACACS+"
+    },
+    {
+     "explanation": "Correct. It is a last-resort method when servers are unreachable.",
+     "id": "B",
+     "text": "It authorizes the request if the user has already authenticated successfully"
+    },
+    {
+     "explanation": "Incorrect. No re-authentication occurs.",
+     "id": "C",
+     "text": "It forces the user to re-authenticate against the server before each command is run"
+    },
+    {
+     "explanation": "Incorrect. It applies to any line that uses the list.",
+     "id": "D",
+     "text": "It authorizes only console users"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "It keeps authenticated admins productive during a server outage but grants broad rights, so use it deliberately.",
+   "id": "enarsi-300-410-v1.1-3.1-q0016",
+   "question": "What does the 'if-authenticated' method in an authorization list do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SSH has no requirement on the password type of the line.",
+     "id": "A",
+     "text": "SSH requires the line password to be type 5"
+    },
+    {
+     "explanation": "Correct. The line password is no longer used once AAA is active.",
+     "id": "B",
+     "text": "With AAA enabled and no list defined, VTY logins use the local user database, which has no users"
+    },
+    {
+     "explanation": "Incorrect. AAA does not remove RSA keys.",
+     "id": "C",
+     "text": "'aaa new-model' disables SSH until the RSA key is regenerated"
+    },
+    {
+     "explanation": "Incorrect. That command is not used with AAA.",
+     "id": "D",
+     "text": "The 'login' command must be changed to 'login tacacs'"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Create 'username ... privilege 15 secret ...' (or method lists) before enabling AAA on remote devices.",
+   "id": "enarsi-300-410-v1.1-3.1-q0017",
+   "question": "After an engineer typed 'aaa new-model' on a remote router and closed the session, nobody can log in through SSH with the existing VTY password. Refer to the configuration. Why?\n```\naaa new-model\nline vty 0 15\n password 7 0822455D0A16\n login\n transport input ssh\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Only the end of the session is recorded.",
+     "id": "A",
+     "text": "stop-only"
+    },
+    {
+     "explanation": "Incorrect. No accounting is performed.",
+     "id": "B",
+     "text": "none"
+    },
+    {
+     "explanation": "Incorrect. It also sends start and stop, but delays the session until the start record is acknowledged; 'start-stop' is the standard choice.",
+     "id": "C",
+     "text": "wait-start"
+    },
+    {
+     "explanation": "Correct. A start record is sent at login and a stop record at logout.",
+     "id": "D",
+     "text": "start-stop"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Example: 'aaa accounting exec default start-stop group TAC-GRP' and 'aaa accounting commands 15 default start-stop group TAC-GRP'.",
+   "id": "enarsi-300-410-v1.1-3.1-q0018",
+   "question": "Which accounting option sends a record when an EXEC session begins and another when it ends?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'password' stores clear text or weak type 7.",
+     "id": "A",
+     "text": "username ops password CHANGE_ME_LAB_ONLY"
+    },
+    {
+     "explanation": "Incorrect. Type 5 indicates an MD5 hash is being pasted, not scrypt.",
+     "id": "B",
+     "text": "username ops secret 5 CHANGE_ME_LAB_ONLY"
+    },
+    {
+     "explanation": "Correct. The password is stored as a type 9 (scrypt) hash.",
+     "id": "C",
+     "text": "username ops algorithm-type scrypt secret CHANGE_ME_LAB_ONLY"
+    },
+    {
+     "explanation": "Incorrect. This command has no algorithm option and produces type 7.",
+     "id": "D",
+     "text": "service password-encryption scrypt, followed by 'username ops password CHANGE_ME_LAB_ONLY'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Type 8 (PBKDF2-SHA256) and type 9 (scrypt) are the recommended local password storage formats.",
+   "id": "enarsi-300-410-v1.1-3.1-q0019",
+   "question": "Which command stores a local user password with the scrypt hash on IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The named list CON-LOCAL is applied to the console line.",
+     "id": "A",
+     "text": "Console users authenticate with the local database only"
+    },
+    {
+     "explanation": "Incorrect. A named list on a line overrides the default list.",
+     "id": "B",
+     "text": "Console users still try TACACS+ first, because the default list always wins"
+    },
+    {
+     "explanation": "Incorrect. One method is enough.",
+     "id": "C",
+     "text": "Console login is disabled because the list has a single method"
+    },
+    {
+     "explanation": "Incorrect. The local method requires a valid username.",
+     "id": "D",
+     "text": "Console users bypass authentication completely"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "VTY lines without a named list use the default list (TACACS+ then local on error).",
+   "id": "enarsi-300-410-v1.1-3.1-q0020",
+   "question": "Refer to the configuration. An engineer on the console wants to avoid depending on the TACACS+ server, while VTY users must use it. What happens on the console?\n```\naaa new-model\naaa authentication login default group TAC-GRP local\naaa authentication login CON-LOCAL local\nline con 0\n login authentication CON-LOCAL\nline vty 0 15\n transport input ssh\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It shows configured method lists, not server statistics.",
+     "id": "A",
+     "text": "show aaa method-lists all"
+    },
+    {
+     "explanation": "Correct. It displays per-server TACACS+ statistics and connection state.",
+     "id": "B",
+     "text": "show tacacs"
+    },
+    {
+     "explanation": "Incorrect. It lists line sessions.",
+     "id": "C",
+     "text": "show users all"
+    },
+    {
+     "explanation": "Incorrect. It shows login block settings.",
+     "id": "D",
+     "text": "show login"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "'show aaa servers' summarizes state (UP/DEAD) and counters for both RADIUS and TACACS+.",
+   "id": "enarsi-300-410-v1.1-3.1-q0021",
+   "question": "Which command shows TACACS+ server statistics, such as socket opens and packets sent and received?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EXEC authorization does not control the enable password check.",
+     "id": "A",
+     "text": "aaa authorization exec default group TAC-GRP if-authenticated"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "enable secret level 15 group TAC-GRP"
+    },
+    {
+     "explanation": "Incorrect. This defines a login list named 'enable', not the enable list.",
+     "id": "C",
+     "text": "aaa authentication login enable group TAC-GRP"
+    },
+    {
+     "explanation": "Correct. The enable password is verified by TACACS+, with the enable secret on error.",
+     "id": "D",
+     "text": "aaa authentication enable default group TAC-GRP enable"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Without an enable list, IOS uses the local enable secret. Many designs avoid 'enable' entirely by assigning level 15 through EXEC authorization.",
+   "id": "enarsi-300-410-v1.1-3.1-q0022",
+   "question": "An engineer authenticated through TACACS+ types 'enable' and the router answers with the local enable secret prompt, ignoring TACACS+. Which configuration change makes the enable password come from TACACS+, with the local enable secret as fallback?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Create the local user first. The server must know R1 by its Loopback0 address and return 'shell:priv-lvl=15' for admins.",
+   "id": "enarsi-300-410-v1.1-3.1-q0023",
+   "model_answer": "username breakglass privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY\naaa new-model\nradius server RAD1\n address ipv4 192.168.50.20 auth-port 1812 acct-port 1813\n key CHANGE_ME_LAB_ONLY\naaa group server radius RAD-GRP\n server name RAD1\n ip radius source-interface Loopback0\naaa authentication login default group RAD-GRP local\naaa authentication login CON-LOCAL local\naaa authorization exec default group RAD-GRP local\naaa accounting exec default start-stop group RAD-GRP\nline con 0\n login authentication CON-LOCAL\nline vty 0 15\n transport input ssh\nend\nshow aaa servers\ntest aaa group RAD-GRP breakglass CHANGE_ME_LAB_ONLY new-code\ndebug radius authentication\n",
+   "question": "Configure R1 for RADIUS device administration: server RAD1 at 192.168.50.20 on ports 1812/1813 with key CHANGE_ME_LAB_ONLY in group RAD-GRP, source Loopback0, VTY login and EXEC authorization through RAD-GRP with local fallback, a console that uses only local accounts, a local emergency user, and EXEC accounting. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8907",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   "source": "original",
+   "topic": "3.1",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Matching destinations requires an extended ACL.",
+     "id": "A",
+     "text": "Source and destination IP addresses"
+    },
+    {
+     "explanation": "Correct. Standard ACLs (1-99, 1300-1999 or named standard) match only the source.",
+     "id": "B",
+     "text": "Source IP address only"
+    },
+    {
+     "explanation": "Incorrect. Ports require an extended ACL.",
+     "id": "C",
+     "text": "Destination TCP or UDP port"
+    },
+    {
+     "explanation": "Incorrect. MAC ACLs are a separate Layer 2 feature.",
+     "id": "D",
+     "text": "Source MAC address of the frame"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Extended ACLs (100-199, 2000-2699 or named extended) match protocol, source, destination, ports and more.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0001",
+   "question": "Which field does a standard IPv4 ACL match?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Every ACL ends with an implicit deny.",
+     "id": "A",
+     "text": "It is permitted, because ACLs only drop what they explicitly deny"
+    },
+    {
+     "explanation": "Incorrect. Unmatched packets are not logged by default.",
+     "id": "B",
+     "text": "It is sent to the CPU for logging and then forwarded to its destination"
+    },
+    {
+     "explanation": "Correct. An ACL with only deny entries therefore blocks all traffic.",
+     "id": "C",
+     "text": "It is denied by the implicit 'deny any' at the end of the ACL"
+    },
+    {
+     "explanation": "Incorrect. Only one ACL per direction per protocol applies to an interface.",
+     "id": "D",
+     "text": "It is evaluated against the next ACL on the interface"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "The implicit deny is not shown and has no hit counter; add 'deny ip any any log' explicitly to see counts.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0002",
+   "question": "What happens to a packet that matches no entry in an IPv4 ACL applied to an interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This matches 10.1.0.0-10.1.31.255, because the base is not aligned to the mask.",
+     "id": "A",
+     "text": "10.1.16.0 0.0.31.255"
+    },
+    {
+     "explanation": "Incorrect. A wildcard of 16 in the third octet ignores only one bit, which matches 10.1.0.x and 10.1.16.x.",
+     "id": "B",
+     "text": "10.1.16.0 0.0.16.255"
+    },
+    {
+     "explanation": "Incorrect. That is a subnet mask, not a wildcard mask.",
+     "id": "C",
+     "text": "10.1.16.0 255.255.240.0"
+    },
+    {
+     "explanation": "Correct. 16 addresses in the third octet (16-31) = /20 = wildcard 0.0.15.255.",
+     "id": "D",
+     "text": "10.1.16.0 0.0.15.255"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Wildcard = 255.255.255.255 minus the subnet mask (255.255.240.0) = 0.0.15.255.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0003",
+   "question": "Which address and wildcard mask match exactly the hosts 10.1.16.0 through 10.1.31.255?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Inbound ACLs filter routing protocol packets addressed to the router.",
+     "id": "A",
+     "text": "OSPF packets (IP protocol 89) are denied by the implicit deny"
+    },
+    {
+     "explanation": "Incorrect. OSPF runs directly over IP protocol 89, not TCP.",
+     "id": "B",
+     "text": "The 'established' keyword blocks OSPF because OSPF uses TCP"
+    },
+    {
+     "explanation": "Incorrect. Inbound interface ACLs apply to traffic destined to the router too.",
+     "id": "C",
+     "text": "Inbound ACLs never affect control-plane traffic"
+    },
+    {
+     "explanation": "Incorrect. OSPF does not use ICMP.",
+     "id": "D",
+     "text": "ICMP echo-replies are required for OSPF hellos"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Add 'permit ospf any any' (or more specific) before the end. Do the same for BGP, EIGRP, BFD, NTP and similar control traffic.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0004",
+   "question": "After an inbound ACL is applied on the WAN interface, the OSPF adjacency on that link drops. Refer to the ACL. What is the cause?\n```\nip access-list extended WAN-IN\n 10 permit tcp any 10.10.0.0 0.0.255.255 established\n 20 permit icmp any any echo-reply\n 30 permit tcp any host 10.10.1.10 eq 443\ninterface GigabitEthernet0/0/0\n ip access-group WAN-IN in\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Extended ACLs filter ICMP as well.",
+     "id": "A",
+     "text": "Outbound ACLs only filter TCP and UDP traffic"
+    },
+    {
+     "explanation": "Correct. Outbound ACLs filter transit traffic, not traffic the router itself originates.",
+     "id": "B",
+     "text": "Router-generated packets are not filtered by an outbound interface ACL"
+    },
+    {
+     "explanation": "Incorrect. Changes to named ACLs take effect immediately.",
+     "id": "C",
+     "text": "The ACL must be reapplied after every change"
+    },
+    {
+     "explanation": "Incorrect. There is no implicit permit in IPv4 ACLs.",
+     "id": "D",
+     "text": "ICMP is always permitted by an implicit permit that IOS adds for control and management traffic sent by the router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Test outbound ACLs with traffic from a host behind the router. To restrict router-originated traffic, use other features such as CoPP output policies or source restrictions.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0005",
+   "question": "An outbound ACL on GigabitEthernet0/0/1 denies all ICMP. An engineer pings a remote host from the router itself out that interface, and the ping succeeds. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Matching only the source near the source would block that host from everything else.",
+     "id": "A",
+     "text": "As close to the destination as possible"
+    },
+    {
+     "explanation": "Incorrect. That is the guideline for extended ACLs.",
+     "id": "B",
+     "text": "As close to the source as possible"
+    },
+    {
+     "explanation": "Incorrect. Standard ACLs are used on interfaces too.",
+     "id": "C",
+     "text": "On the VTY lines only"
+    },
+    {
+     "explanation": "Incorrect. Traffic does not transit a loopback.",
+     "id": "D",
+     "text": "On the loopback interface of the router that is closest to the source subnet"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Extended ACLs can be specific, so they are placed near the source to drop unwanted traffic early.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0006",
+   "question": "Where should a standard ACL usually be placed?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Telnet uses TCP 23, which 'telnet' represents.",
+     "id": "A",
+     "text": "Telnet must be matched with port 2323"
+    },
+    {
+     "explanation": "Incorrect. The implicit deny exists, but the issue is entry order.",
+     "id": "B",
+     "text": "The ACL is missing an explicit 'deny ip any any'"
+    },
+    {
+     "explanation": "Correct. ACLs are processed top-down and stop at the first match.",
+     "id": "C",
+     "text": "Entry 10 matches first and permits the traffic, so entry 20 is never reached"
+    },
+    {
+     "explanation": "Incorrect. All IOS ACLs are processed top-down.",
+     "id": "D",
+     "text": "Named ACLs are processed bottom-up"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Insert the deny with a lower sequence number, for example '5 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet'.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0007",
+   "question": "Refer to the ACL. Users in 192.168.10.0/24 can still reach the server 10.0.0.80 on TCP 23. Why?\n```\nip access-list extended BRANCH-IN\n 10 permit ip 192.168.10.0 0.0.0.255 any\n 20 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'resequence' renumbers entries; it does not add one.",
+     "id": "A",
+     "text": "ip access-list resequence BRANCH-IN 15 deny ip any any"
+    },
+    {
+     "explanation": "Incorrect. This is not valid IOS syntax.",
+     "id": "B",
+     "text": "access-list BRANCH-IN insert 15 deny udp any any eq tftp"
+    },
+    {
+     "explanation": "Incorrect. IOS has no 'insert after' command.",
+     "id": "C",
+     "text": "ip access-list extended BRANCH-IN / insert after 10 deny udp any any eq tftp"
+    },
+    {
+     "explanation": "Correct. A sequence number at the start of the entry places it in order.",
+     "id": "D",
+     "text": "ip access-list extended BRANCH-IN / 15 deny udp any any eq tftp"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Entries default to increments of 10. 'ip access-list resequence <name> 10 10' renumbers when there is no gap left.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0008",
+   "question": "Which command inserts a new entry between sequence numbers 10 and 20 of the named ACL BRANCH-IN?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Inactive entries are skipped, so entry 20 denies the traffic.",
+     "id": "A",
+     "text": "The ACL works as designed; outside 08:00-18:00 on weekdays entry 10 is inactive"
+    },
+    {
+     "explanation": "Incorrect. Time ranges are supported in extended ACLs.",
+     "id": "B",
+     "text": "Entry 10 is broken because a time-range cannot be used in extended ACLs"
+    },
+    {
+     "explanation": "Incorrect. 'periodic' is the recurring form; 'absolute' sets a one-time start and end.",
+     "id": "C",
+     "text": "The time range should use 'absolute' to repeat every weekday"
+    },
+    {
+     "explanation": "Incorrect. Entry 20 has no time range and is always active.",
+     "id": "D",
+     "text": "Entry 20 is applied only during the time range"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "If access is denied during working hours too, check the router clock ('show clock') and NTP, because time ranges use the local clock.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0009",
+   "question": "Refer to the output. A contractor reports that HTTPS to the server works at 16:00 on a Tuesday but not at 19:00. Which statement is correct?\n```\nR1# show time-range\ntime-range entry: WORKHOURS (inactive)\n   periodic weekdays 8:00 to 18:00\n   used in: IP ACL entry\nR1# show access-lists CONTRACTOR\nExtended IP access list CONTRACTOR\n    10 permit tcp 192.168.30.0 0.0.0.255 host 10.0.0.80 eq 443 time-range WORKHOURS (inactive)\n    20 deny ip 192.168.30.0 0.0.0.255 any log (27 matches)\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The asterisk and the date show an unset, unsynchronized clock.",
+     "id": "A",
+     "text": "The router clock is not synchronized, so the time range is evaluated at the wrong time"
+    },
+    {
+     "explanation": "Incorrect. Logging does not activate time ranges.",
+     "id": "B",
+     "text": "Time-based ACLs require the 'log' keyword to become active"
+    },
+    {
+     "explanation": "Incorrect. Time ranges activate automatically.",
+     "id": "C",
+     "text": "Time ranges are applied only after the ACL is removed and reapplied to the interface"
+    },
+    {
+     "explanation": "Incorrect. Extended ACLs are the usual place for time ranges.",
+     "id": "D",
+     "text": "Time-based ACL entries are evaluated only in standard ACLs, so extended entries with a time range always stay inactive"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Configure NTP and the correct time zone ('clock timezone') so periodic ranges match local working hours.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0010",
+   "question": "A time-based ACL entry is shown as inactive during business hours. 'show clock' displays '*00:12:41.311 UTC Mon Jan 2 2006'. What is the root cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'established' applies to TCP only and keeps no state.",
+     "id": "A",
+     "text": "Any UDP packet of a flow that was started from the inside network"
+    },
+    {
+     "explanation": "Correct. Initial SYNs from outside do not match, so new inbound connections are blocked.",
+     "id": "B",
+     "text": "TCP segments that have the ACK or RST flag set"
+    },
+    {
+     "explanation": "Incorrect. ACLs do not consult the NAT table.",
+     "id": "C",
+     "text": "Only packets that belong to entries in the router's NAT translation table"
+    },
+    {
+     "explanation": "Incorrect. It is the opposite: SYN-only packets do not match.",
+     "id": "D",
+     "text": "Only TCP SYN packets"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "It is a stateless approximation of return traffic; a stateful firewall (ZBFW) or reflexive ACL is more secure.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0011",
+   "question": "What does the 'established' keyword in an extended ACL entry match?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BGP uses TCP, not UDP.",
+     "id": "A",
+     "text": "permit udp host 10.0.12.2 host 10.0.12.1 eq 179"
+    },
+    {
+     "explanation": "Incorrect. A SYN from the ISP has no ACK flag and does not match 'established'.",
+     "id": "B",
+     "text": "permit tcp host 10.0.12.2 host 10.0.12.1 established"
+    },
+    {
+     "explanation": "Correct. When the ISP initiates, its packets have destination port 179.",
+     "id": "C",
+     "text": "permit tcp host 10.0.12.2 host 10.0.12.1 eq bgp"
+    },
+    {
+     "explanation": "Incorrect. TCP 646 is LDP.",
+     "id": "D",
+     "text": "permit tcp any any eq 646"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Entry 10 covers sessions R1 initiates (source port 179 from the peer). Both directions are needed so either side can open the session.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0012",
+   "question": "An eBGP session between R1 (10.0.12.1) and the ISP router (10.0.12.2) works only when R1 initiates the TCP connection. Refer to R1's inbound ACL. Which entry must be added?\n```\nip access-list extended ISP-IN\n 10 permit tcp host 10.0.12.2 eq bgp host 10.0.12.1\n 20 deny ip any any log\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'ip access-group' is an interface command.",
+     "id": "A",
+     "text": "ip access-group MGMT in under line vty 0 15"
+    },
+    {
+     "explanation": "Correct. access-class filters incoming VTY sessions by source.",
+     "id": "B",
+     "text": "access-class MGMT in under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. That is not a valid IPv4 command.",
+     "id": "C",
+     "text": "ip traffic-filter MGMT in under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. 'transport input' selects protocols, not source addresses.",
+     "id": "D",
+     "text": "transport input MGMT under line vty 0 15"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "A standard ACL is enough for access-class because only the source address matters.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0013",
+   "question": "Which command restricts which source addresses can open Telnet or SSH sessions to the router's VTY lines?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The lowest bit of the third octet is not wild, so it must match 0.",
+     "id": "A",
+     "text": "All hosts in 10.1.0.0/16"
+    },
+    {
+     "explanation": "Incorrect. Wildcard bits are not ranges; every combination of the wild bits matches.",
+     "id": "B",
+     "text": "Only hosts in 10.1.0.0/24 and 10.1.254.0/24, because the wildcard is read as a range"
+    },
+    {
+     "explanation": "Incorrect. The fixed bit must equal the 0 in the address, so x must be even.",
+     "id": "C",
+     "text": "Hosts in 10.1.x.y where x is odd"
+    },
+    {
+     "explanation": "Correct. Third-octet wildcard 254 leaves only the lowest bit checked, and it must be 0.",
+     "id": "D",
+     "text": "Hosts in 10.1.x.y where the third octet x is an even number"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Non-contiguous wildcards are allowed in ACLs. 254 = 11111110 binary, so only bit 0 of the third octet is compared.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0014",
+   "question": "Which hosts does the entry 'permit ip 10.1.0.0 0.0.254.255 any' match?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. One ACL per protocol, per interface, per direction.",
+     "id": "A",
+     "text": "One inbound and one outbound"
+    },
+    {
+     "explanation": "Incorrect. Applying a second ACL replaces the first.",
+     "id": "B",
+     "text": "Up to four in each direction, processed in sequence"
+    },
+    {
+     "explanation": "Incorrect. Both directions can have an ACL.",
+     "id": "C",
+     "text": "Only one, in either direction"
+    },
+    {
+     "explanation": "Incorrect. Naming does not change the limit.",
+     "id": "D",
+     "text": "Unlimited, if they are named ACLs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "An IPv6 ACL can be applied in addition, because it is a different protocol.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0015",
+   "question": "How many IPv4 ACLs can be applied to one router interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Entry 10 has 112 matches.",
+     "id": "A",
+     "text": "Telnet traffic to 10.0.0.80 from the branch is being blocked"
+    },
+    {
+     "explanation": "Incorrect. Entry 30 is active; it simply has no matches yet.",
+     "id": "B",
+     "text": "No ICMP has been permitted because entry 30 is ignored by the router"
+    },
+    {
+     "explanation": "Incorrect. It is applied inbound on Gi0/0/1.",
+     "id": "C",
+     "text": "The ACL is not applied to any interface"
+    },
+    {
+     "explanation": "Incorrect. The implicit deny drops them.",
+     "id": "D",
+     "text": "Packets that match no entry are permitted"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "'clear ip access-list counters' resets the match counters before a test.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0016",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show ip access-lists BRANCH-IN\nExtended IP access list BRANCH-IN\n    10 deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq telnet (112 matches)\n    20 permit tcp 192.168.10.0 0.0.0.255 host 10.0.0.80 eq 443 (5310 matches)\n    30 permit icmp 192.168.10.0 0.0.0.255 any\nR1# show ip interface GigabitEthernet0/0/1 | include access list\n  Outgoing access list is not set\n  Inbound  access list is BRANCH-IN\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 1-99 are standard ACLs.",
+     "id": "A",
+     "text": "1-99"
+    },
+    {
+     "explanation": "Correct. The original extended range.",
+     "id": "B",
+     "text": "100-199"
+    },
+    {
+     "explanation": "Incorrect. This is the expanded standard range.",
+     "id": "C",
+     "text": "1300-1999"
+    },
+    {
+     "explanation": "Correct. The expanded extended range.",
+     "id": "D",
+     "text": "2000-2699"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Named ACLs are preferred because they support sequence editing and descriptive names.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0017",
+   "question": "Which two ranges are valid numbers for extended IPv4 ACLs on IOS XE? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'log' does not change the action.",
+     "id": "A",
+     "text": "It changes the entry from deny to permit"
+    },
+    {
+     "explanation": "Incorrect. That is not how logging works.",
+     "id": "B",
+     "text": "It doubles the number of ACL entries that are programmed in hardware for the whole ACL"
+    },
+    {
+     "explanation": "Incorrect. The implicit deny is always present.",
+     "id": "C",
+     "text": "It disables the implicit deny at the end of the ACL for every packet"
+    },
+    {
+     "explanation": "Correct. IOS rate-limits ACL log messages, but heavy logging still costs CPU.",
+     "id": "D",
+     "text": "Matched packets are punted for log processing, which can raise CPU load"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Use 'log' on targeted entries during troubleshooting, or 'log-input' to also record the input interface and source MAC.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0018",
+   "question": "Which effect can the 'log' keyword on a frequently matched ACL entry have?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Protocol TCP, source network, destination host and port 23.",
+     "id": "A",
+     "text": "deny tcp 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23"
+    },
+    {
+     "explanation": "Incorrect. Port numbers cannot be used with protocol 'ip'.",
+     "id": "B",
+     "text": "deny ip 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23"
+    },
+    {
+     "explanation": "Incorrect. Source and destination are reversed.",
+     "id": "C",
+     "text": "deny tcp host 10.0.0.1 192.168.1.0 0.0.0.255 eq 23"
+    },
+    {
+     "explanation": "Incorrect. Telnet uses TCP.",
+     "id": "D",
+     "text": "deny udp 192.168.1.0 0.0.0.255 host 10.0.0.1 eq 23"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Remember the order: protocol, source, source port (optional), destination, destination port.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0019",
+   "question": "Which entry blocks only Telnet from 192.168.1.0/24 to host 10.0.0.1?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. ACLs do not reassemble packets on interfaces.",
+     "id": "A",
+     "text": "The entry matches them by port, because IOS reassembles every fragment first"
+    },
+    {
+     "explanation": "Incorrect. Fragments are not automatically dropped.",
+     "id": "B",
+     "text": "They are always dropped by IOS before the ACL is evaluated"
+    },
+    {
+     "explanation": "Correct. Non-initial fragments carry no L4 header, so port-based denies cannot match them.",
+     "id": "C",
+     "text": "A deny entry with ports does not match them; they continue to later entries"
+    },
+    {
+     "explanation": "Incorrect. No conversion takes place.",
+     "id": "D",
+     "text": "They are converted to ICMP errors"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Use the 'fragments' keyword (for example 'deny ip any host 10.0.0.80 fragments') to control non-initial fragments explicitly.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0020",
+   "question": "An extended ACL denies 'tcp any host 10.0.0.80 eq 80'. Attackers send fragmented packets to the server. How are non-initial fragments of a denied flow handled by that entry?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That repeats every day and has no date limits.",
+     "id": "A",
+     "text": "periodic daily 00:00 to 23:59"
+    },
+    {
+     "explanation": "Correct. 'absolute' defines a one-time start and end.",
+     "id": "B",
+     "text": "absolute start 00:00 01 March 2027 end 23:59 31 March 2027"
+    },
+    {
+     "explanation": "Incorrect. 'periodic' uses days of the week and times, not dates.",
+     "id": "C",
+     "text": "periodic March 1 to March 31"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "D",
+     "text": "absolute weekdays 2027 March 00:00 to 23:59 with the end keyword omitted"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "A time range can combine one 'absolute' statement with 'periodic' statements; periodic entries are then active only inside the absolute window.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0021",
+   "question": "Which time-range statement permits an ACL entry only from 1 March 2027 00:00 until 31 March 2027 23:59, once?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The deny is matched first, so the new entry is never used.",
+     "id": "A",
+     "text": "Add 'access-list 15 permit host 192.168.10.25' at the end"
+    },
+    {
+     "explanation": "Incorrect. Outbound on the LAN interface would filter traffic going to the host, not from it.",
+     "id": "B",
+     "text": "Apply ACL 15 outbound on the same LAN interface"
+    },
+    {
+     "explanation": "Incorrect. That would block the whole subnet.",
+     "id": "C",
+     "text": "Change the entry to 'deny 192.168.10.25 0.0.0.255'"
+    },
+    {
+     "explanation": "Correct. Extended entries can match the destination, so other traffic is unaffected.",
+     "id": "D",
+     "text": "Use an extended ACL near the source that denies only traffic to the finance server"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Alternatively, apply the standard ACL outbound on the interface toward the finance server (close to the destination).",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0022",
+   "question": "A standard ACL was applied to block host 192.168.10.25 from reaching the finance server. Afterwards, the host cannot reach anything beyond R1. Refer to the configuration on R1, the branch router directly connected to the host. What is the best fix?\n```\naccess-list 15 deny host 192.168.10.25\naccess-list 15 permit any\ninterface GigabitEthernet0/0/1\n description Branch LAN\n ip access-group 15 in\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Synchronize the clock with NTP first. Entry 30 permits other sources on that LAN (for example infrastructure devices) that should not be affected.",
+   "id": "enarsi-300-410-v1.1-3.2.a-q0023",
+   "model_answer": "time-range WORKHOURS\n periodic weekdays 8:00 to 18:00\nip access-list extended CONTRACTOR\n 10 permit tcp 192.168.30.0 0.0.0.255 host 10.0.0.80 eq 443 time-range WORKHOURS\n 20 deny ip 192.168.30.0 0.0.0.255 any log\n 30 permit ip any any\ninterface GigabitEthernet0/0/2\n ip access-group CONTRACTOR in\nend\nshow clock\nshow time-range\nshow ip access-lists CONTRACTOR\nshow ip interface GigabitEthernet0/0/2 | include access list\n",
+   "question": "On R1, allow hosts in 192.168.30.0/24 to reach web server 10.0.0.80 on TCP 443 only on weekdays from 08:00 to 18:00, deny and log all other traffic from that subnet, permit all other traffic, and apply the policy inbound on GigabitEthernet0/0/2 (the contractor LAN). Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1812",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "3.2.a",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'ip access-group' applies IPv4 ACLs.",
+     "id": "A",
+     "text": "ip access-group WAN6-IN in"
+    },
+    {
+     "explanation": "Incorrect. 'ipv6 access-class' is used on VTY lines.",
+     "id": "B",
+     "text": "ipv6 access-class WAN6-IN in"
+    },
+    {
+     "explanation": "Correct. 'ipv6 traffic-filter' applies an IPv6 ACL to an interface.",
+     "id": "C",
+     "text": "ipv6 traffic-filter WAN6-IN in"
+    },
+    {
+     "explanation": "Incorrect. This global command creates or edits the ACL; it does not apply it.",
+     "id": "D",
+     "text": "ipv6 access-list WAN6-IN in (entered in interface configuration mode)"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Create with 'ipv6 access-list <name>', apply with 'ipv6 traffic-filter <name> in|out' on interfaces and 'ipv6 access-class' on lines.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0001",
+   "question": "Which interface command applies the IPv6 ACL WAN6-IN to inbound traffic on a Cisco IOS XE router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. IPv6 ACLs are always named; there are no numbered IPv6 ACLs.",
+     "id": "A",
+     "text": "By name only"
+    },
+    {
+     "explanation": "Incorrect. Those numbers are for IPv4 extended ACLs.",
+     "id": "B",
+     "text": "By number in the range 100-199"
+    },
+    {
+     "explanation": "Incorrect. IPv6 ACLs cannot be numbered.",
+     "id": "C",
+     "text": "By number or name, like IPv4 ACLs"
+    },
+    {
+     "explanation": "Incorrect. ACLs are independent objects with names.",
+     "id": "D",
+     "text": "By the interface index they are applied to"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "IPv6 ACLs are extended-style: they can match source, destination, protocol, ports, ICMPv6 types and more.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0002",
+   "question": "How are IPv6 ACLs identified on Cisco IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Neighbor Solicitations are implicitly permitted.",
+     "id": "A",
+     "text": "permit icmp any any nd-ns"
+    },
+    {
+     "explanation": "Incorrect. Router Advertisements are not implicitly permitted.",
+     "id": "B",
+     "text": "permit icmp any any router-advertisement"
+    },
+    {
+     "explanation": "Correct. Neighbor Advertisements are implicitly permitted.",
+     "id": "C",
+     "text": "permit icmp any any nd-na"
+    },
+    {
+     "explanation": "Incorrect. Echo replies are not implicitly permitted.",
+     "id": "D",
+     "text": "permit icmp any any echo-reply"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Implicit end of an IPv6 ACL: permit nd-na, permit nd-ns, deny ipv6 any any. They keep neighbor discovery working.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0003",
+   "question": "Which two implicit entries appear at the end of every IPv6 ACL before the implicit deny? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Explicit entries are evaluated before the implicit ones.",
+     "id": "A",
+     "text": "The explicit deny matches before the implicit ND permits, so NS and NA messages are dropped"
+    },
+    {
+     "explanation": "Incorrect. 'log' is supported in IPv6 ACLs.",
+     "id": "B",
+     "text": "IPv6 ACLs cannot use the 'log' keyword"
+    },
+    {
+     "explanation": "Incorrect. IPv6 ACLs use prefix lengths.",
+     "id": "C",
+     "text": "The prefix must be written with a wildcard mask such as 0:0:0:0:ffff:ffff:ffff:ffff"
+    },
+    {
+     "explanation": "Incorrect. That does not explain the loss of neighbor resolution.",
+     "id": "D",
+     "text": "Echo-request must be permitted outbound as well"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "When adding an explicit final deny, add 'permit icmp any any nd-na' and 'permit icmp any any nd-ns' above it.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0004",
+   "question": "After adding the last entry below, neighbors on the interface become unreachable after their ND cache entries age out. Refer to the ACL. What is the cause?\n```\nipv6 access-list LAN6-IN\n permit tcp 2001:db8:10::/64 any eq 443\n permit icmp 2001:db8:10::/64 any echo-request\n deny ipv6 any any log\ninterface GigabitEthernet0/0/1\n ipv6 traffic-filter LAN6-IN in\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. IPv6 ACL entries do not use wildcard masks.",
+     "id": "A",
+     "text": "With a wildcard mask, as in IPv4 ACLs"
+    },
+    {
+     "explanation": "Incorrect. IPv6 does not use dotted-decimal masks.",
+     "id": "B",
+     "text": "With a subnet mask in dotted decimal"
+    },
+    {
+     "explanation": "Incorrect. Ranges are not used for addresses.",
+     "id": "C",
+     "text": "With a range of first and last addresses, for example 2001:db8:10::1 2001:db8:10::ffff"
+    },
+    {
+     "explanation": "Correct. Use 'host' for a single address and 'any' for all.",
+     "id": "D",
+     "text": "With a prefix and prefix length, such as 2001:db8:10::/64"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Example: 'permit tcp 2001:db8:10::/64 host 2001:db8:99::80 eq 443'.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0005",
+   "question": "How are address ranges expressed in an IPv6 ACL entry?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'traffic-filter' is an interface command.",
+     "id": "A",
+     "text": "ipv6 traffic-filter MGMT6 in under line vty 0 15"
+    },
+    {
+     "explanation": "Correct. This filters incoming IPv6 sessions on the lines.",
+     "id": "B",
+     "text": "ipv6 access-class MGMT6 in under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. 'access-class' without 'ipv6' applies IPv4 ACLs.",
+     "id": "C",
+     "text": "access-class MGMT6 in under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "D",
+     "text": "ip ssh access-group ipv6 MGMT6"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Configure both 'access-class' (IPv4) and 'ipv6 access-class' (IPv6) on dual-stack routers, or the other protocol stays open.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0006",
+   "question": "Which command restricts IPv6 SSH access to the router's VTY lines with the ACL MGMT6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. OSPFv3 packets use protocol 89 and link-local source addresses.",
+     "id": "A",
+     "text": "permit ospf fe80::/10 any"
+    },
+    {
+     "explanation": "Incorrect. OSPFv3 runs over IPv6 protocol 89 directly, not UDP.",
+     "id": "B",
+     "text": "permit udp any any eq 89"
+    },
+    {
+     "explanation": "Incorrect. TCP 179 is BGP.",
+     "id": "C",
+     "text": "permit tcp any any eq 179"
+    },
+    {
+     "explanation": "Incorrect. That is already implicit and does not carry OSPF hellos; besides, the explicit deny blocks it.",
+     "id": "D",
+     "text": "permit icmp any any nd-na"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "OSPFv3 sends hellos from link-local addresses to ff02::5 and ff02::6. Also add ND permits because of the explicit final deny.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0007",
+   "question": "OSPFv3 on GigabitEthernet0/0/0 stopped forming adjacencies after the ACL below was applied inbound. Refer to the ACL. Which entry should be added?\n```\nipv6 access-list WAN6-IN\n permit tcp any 2001:db8:10::/48 established\n permit icmp any any echo-reply\n deny ipv6 any any\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. ND uses types 133-137.",
+     "id": "A",
+     "text": "Packet Too Big is used for neighbor discovery"
+    },
+    {
+     "explanation": "Incorrect. IPv6 routers never fragment transit packets.",
+     "id": "B",
+     "text": "Routers fragment IPv6 packets only when Packet Too Big is permitted"
+    },
+    {
+     "explanation": "Correct. Blocking Packet Too Big breaks large transfers.",
+     "id": "C",
+     "text": "IPv6 relies on path MTU discovery because routers do not fragment transit packets"
+    },
+    {
+     "explanation": "Incorrect. DHCPv6 does not depend on Packet Too Big.",
+     "id": "D",
+     "text": "It is required for DHCPv6 address assignment and for the DAD process on every host"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Typical symptom: small requests work, large responses stall. Permit 'icmp any any packet-too-big'.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0008",
+   "question": "Why is permitting ICMPv6 Packet Too Big messages important in IPv6 ACLs?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Implicit entries come after explicit ones, so entry 30 denies ND.",
+     "id": "A",
+     "text": "Neighbor discovery still works because ND is implicitly permitted before entry 30"
+    },
+    {
+     "explanation": "Incorrect. Web traffic matches entries 10 and 20 first.",
+     "id": "B",
+     "text": "Web traffic is being dropped because of entry 30"
+    },
+    {
+     "explanation": "Incorrect. Entries can be inserted with 'sequence <n>'.",
+     "id": "C",
+     "text": "Sequence numbers in IPv6 ACLs cannot be changed"
+    },
+    {
+     "explanation": "Correct. The explicit deny matches ND before the implicit permits.",
+     "id": "D",
+     "text": "Some of the 33 denied packets may be ND messages, which could break neighbor resolution"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Insert 'sequence 25 permit icmp any any nd-ns' and 'sequence 26 permit icmp any any nd-na' before the explicit deny.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0009",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show ipv6 access-list WAN6-IN\nIPv6 access list WAN6-IN\n    permit tcp any host 2001:DB8:10::80 eq www (120 matches) sequence 10\n    permit tcp any host 2001:DB8:10::80 eq 443 (845 matches) sequence 20\n    deny ipv6 any any log (33 matches) sequence 30\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RAs are sent by the router to the hosts, which is outbound on this interface.",
+     "id": "A",
+     "text": "Router Advertisement (type 134)"
+    },
+    {
+     "explanation": "Correct. Hosts send RS to ff02::2 to request an immediate RA.",
+     "id": "B",
+     "text": "Router Solicitation (type 133)"
+    },
+    {
+     "explanation": "Incorrect. Ping is not part of SLAAC.",
+     "id": "C",
+     "text": "Echo Request (type 128)"
+    },
+    {
+     "explanation": "Incorrect. Redirects are sent by routers.",
+     "id": "D",
+     "text": "Redirect (type 137)"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Periodic RAs still reach hosts, but RS messages and ND (NS/NA) from hosts are blocked by the explicit deny.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0010",
+   "question": "A host-facing interface has an inbound IPv6 ACL that ends with an explicit 'deny ipv6 any any'. Hosts stop getting their default gateway through SLAAC. Which ICMPv6 message type must be permitted inbound from the hosts?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is the DHCPv6 relay agents and servers group.",
+     "id": "A",
+     "text": "ff02::1:2"
+    },
+    {
+     "explanation": "Incorrect. This is the EIGRP for IPv6 group.",
+     "id": "B",
+     "text": "ff02::a"
+    },
+    {
+     "explanation": "Correct. ff02::5 is all OSPFv3 routers; ff02::6 is the DR/BDR group.",
+     "id": "C",
+     "text": "ff02::5"
+    },
+    {
+     "explanation": "Incorrect. This is the RIPng group.",
+     "id": "D",
+     "text": "ff02::9"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Writing 'permit ospf any any' covers all of them, which is simpler on point-to-point links.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0011",
+   "question": "Which multicast group must an IPv6 ACL permit as destination for OSPFv3 hellos?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are DHCPv4 ports.",
+     "id": "A",
+     "text": "UDP 67 and 68"
+    },
+    {
+     "explanation": "Correct. Clients listen on 546, servers and relays on 547.",
+     "id": "B",
+     "text": "UDP 546 and 547, with clients sending to UDP 547"
+    },
+    {
+     "explanation": "Incorrect. DHCPv6 uses UDP.",
+     "id": "C",
+     "text": "TCP 546 and 547"
+    },
+    {
+     "explanation": "Incorrect. UDP 53 is DNS.",
+     "id": "D",
+     "text": "UDP 53 only, because the relay resolves the server name before forwarding to it"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Clients send Solicit messages from fe80:: addresses to ff02::1:2 on UDP 547.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0012",
+   "question": "Which ports must an IPv6 ACL permit for a DHCPv6 relay on the router to receive client messages?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Recreating works but is not necessary.",
+     "id": "A",
+     "text": "Remove the ACL and recreate it from the beginning"
+    },
+    {
+     "explanation": "Incorrect. This is not valid IOS syntax.",
+     "id": "B",
+     "text": "Use 'insert before 20' inside the ACL, followed by the complete permit or deny statement"
+    },
+    {
+     "explanation": "Incorrect. Entries are processed in sequence order.",
+     "id": "C",
+     "text": "IPv6 ACL entries cannot be ordered"
+    },
+    {
+     "explanation": "Correct. The sequence number places the entry between 10 and 20.",
+     "id": "D",
+     "text": "Enter 'sequence 15 permit ...' in ACL configuration mode"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Default sequence numbers are 10, 20, 30... 'ipv6 access-list resequence' renumbers them.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0013",
+   "question": "How can a new entry be inserted between existing entries of an IPv6 ACL?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Sessions initiated by the ISP and neighbor discovery are then allowed.",
+     "id": "A",
+     "text": "Add 'permit tcp host 2001:db8:12::2 host 2001:db8:12::1 eq bgp' plus the ND permits"
+    },
+    {
+     "explanation": "Incorrect. That removes the filter entirely.",
+     "id": "B",
+     "text": "Replace the deny with 'permit ipv6 any any'"
+    },
+    {
+     "explanation": "Incorrect. BGP uses TCP.",
+     "id": "C",
+     "text": "Add 'permit udp any any eq bgp'"
+    },
+    {
+     "explanation": "Incorrect. That would filter traffic sent to the ISP, not the problem.",
+     "id": "D",
+     "text": "Apply the ACL outbound instead of inbound"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "The explicit deny also blocks NS/NA from the ISP router, so R1 cannot resolve the neighbor's link-layer address after its cache expires.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0014",
+   "question": "An eBGP session over IPv6 between R1 (2001:db8:12::1) and the ISP (2001:db8:12::2) stays in Active. Refer to R1's inbound ACL on the ISP link. Which change fixes it while keeping the filter strict?\n```\nipv6 access-list ISP6-IN\n permit tcp host 2001:DB8:12::2 eq bgp host 2001:DB8:12::1\n deny ipv6 any any log\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The limit is one per direction per protocol.",
+     "id": "A",
+     "text": "No, an interface supports only one ACL per direction"
+    },
+    {
+     "explanation": "Incorrect. Names are independent.",
+     "id": "B",
+     "text": "Only when both ACLs have the same name"
+    },
+    {
+     "explanation": "Correct. Each protocol has its own filter.",
+     "id": "C",
+     "text": "Yes, one IPv4 ACL and one IPv6 ACL per direction"
+    },
+    {
+     "explanation": "Incorrect. Physical interfaces support both as well.",
+     "id": "D",
+     "text": "Only on subinterfaces"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Dual-stack interfaces need both filters; securing only IPv4 leaves IPv6 open.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0015",
+   "question": "Can an IPv4 ACL and an IPv6 ACL be applied inbound on the same interface at the same time?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. 'host' matches a single /128 address.",
+     "id": "A",
+     "text": "permit ipv6 host 2001:db8:20::25 any"
+    },
+    {
+     "explanation": "Incorrect. Wildcard masks are not used in IPv6 ACLs.",
+     "id": "B",
+     "text": "permit ipv6 2001:db8:20::25 0.0.0.0 any"
+    },
+    {
+     "explanation": "Incorrect. /64 matches the whole subnet.",
+     "id": "C",
+     "text": "permit ipv6 2001:db8:20::25/64 any"
+    },
+    {
+     "explanation": "Incorrect. The protocol keyword for all IPv6 traffic is 'ipv6'.",
+     "id": "D",
+     "text": "permit ip host 2001:db8:20::25 any"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "'host 2001:db8:20::25' is equivalent to '2001:db8:20::25/128'.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0016",
+   "question": "Which IPv6 ACL entry permits all traffic from the single host 2001:db8:20::25?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is link-local scope multicast.",
+     "id": "A",
+     "text": "ff02::/16"
+    },
+    {
+     "explanation": "Incorrect. That is unique local addressing.",
+     "id": "B",
+     "text": "fc00::/7"
+    },
+    {
+     "explanation": "Incorrect. That is the documentation prefix.",
+     "id": "C",
+     "text": "2001:db8::/32"
+    },
+    {
+     "explanation": "Correct. Link-local unicast addresses are in fe80::/10.",
+     "id": "D",
+     "text": "fe80::/10"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Routing protocols (OSPFv3, EIGRPv6) and ND use link-local sources, so filters often permit fe80::/10 for them.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0017",
+   "question": "Which source prefix matches all link-local addresses in an IPv6 ACL?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. IPv6 ACLs match ICMPv6 as well.",
+     "id": "A",
+     "text": "IPv6 ACLs apply only to TCP and UDP traffic"
+    },
+    {
+     "explanation": "Correct. Like IPv4, IPv6 outbound interface ACLs filter transit traffic.",
+     "id": "B",
+     "text": "Outbound filters do not apply to packets the router originates"
+    },
+    {
+     "explanation": "Incorrect. Only NS and NA are implicitly permitted.",
+     "id": "C",
+     "text": "ICMPv6 echo is implicitly permitted together with ND messages"
+    },
+    {
+     "explanation": "Incorrect. ACLs apply immediately.",
+     "id": "D",
+     "text": "The ACL is not active until the interface is reset with shutdown and no shutdown"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Test outbound filters with traffic from a host behind the router.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0018",
+   "question": "An outbound IPv6 ACL on the WAN interface denies ICMPv6 echo requests. A ping from the router itself out that interface still works. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. ICMPv6 type keywords are available.",
+     "id": "A",
+     "text": "They can match ICMPv6 message types by name, such as nd-ns or packet-too-big"
+    },
+    {
+     "explanation": "Incorrect. They end with an implicit deny, after the ND permits.",
+     "id": "B",
+     "text": "They end with an implicit 'permit ipv6 any any'"
+    },
+    {
+     "explanation": "Correct. Entries can be inserted and removed by sequence number.",
+     "id": "C",
+     "text": "Each entry has a sequence number that controls its order"
+    },
+    {
+     "explanation": "Incorrect. 'ipv6 traffic-filter' is used.",
+     "id": "D",
+     "text": "They must be applied with 'ip access-group'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "IPv6 ACLs behave like named extended IPv4 ACLs, with the added implicit ND permits.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0019",
+   "question": "Which two statements about IPv6 ACLs on IOS XE are correct? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Port 443 is valid as written.",
+     "id": "A",
+     "text": "Port 443 must be written as 'eq https6'"
+    },
+    {
+     "explanation": "Incorrect. 'tcp' is correct for HTTPS.",
+     "id": "B",
+     "text": "The entry must use 'ip' instead of 'tcp'"
+    },
+    {
+     "explanation": "Incorrect. TCP and UDP ports can be matched.",
+     "id": "C",
+     "text": "IPv6 ACLs cannot match TCP or UDP port numbers, so the entry is ignored by the router"
+    },
+    {
+     "explanation": "Correct. Inbound from the LAN, the users are the source and the server is the destination.",
+     "id": "D",
+     "text": "Source and destination are reversed for inbound traffic from the users"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Correct entry: 'permit tcp 2001:db8:10::/64 host 2001:db8:99::80 eq 443'.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0020",
+   "question": "Users on 2001:db8:10::/64 cannot reach the web server 2001:db8:99::80 on HTTPS. Refer to the ACL applied inbound on the LAN interface. What is wrong?\n```\nipv6 access-list LAN6-IN\n permit tcp 2001:db8:99::/64 2001:db8:10::/64 eq 443\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. IPv4 ACLs do not match IPv6 packets.",
+     "id": "A",
+     "text": "None, because IPv4 ACL entries also apply to IPv6 traffic"
+    },
+    {
+     "explanation": "Incorrect. The IPv4 ACL does not see IPv6 packets.",
+     "id": "B",
+     "text": "IPv6 traffic is blocked by the IPv4 implicit deny"
+    },
+    {
+     "explanation": "Correct. A separate IPv6 filter is needed for an equivalent policy.",
+     "id": "C",
+     "text": "All IPv6 traffic is permitted through the interface, bypassing the IPv4 policy"
+    },
+    {
+     "explanation": "Incorrect. Without a filter, all IPv6 traffic is forwarded.",
+     "id": "D",
+     "text": "Only IPv6 multicast is permitted"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Keep IPv4 and IPv6 policies aligned; attackers often target the less-protected protocol.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0021",
+   "question": "On a dual-stack edge router, the IPv4 inbound ACL is strict, but no IPv6 filter is applied. What is the security impact?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This shows IPv4 ACLs.",
+     "id": "A",
+     "text": "show ip access-lists"
+    },
+    {
+     "explanation": "Incorrect. This shows interface addresses and status.",
+     "id": "B",
+     "text": "show ipv6 interface brief"
+    },
+    {
+     "explanation": "Correct. It lists IPv6 ACLs, entries, sequence numbers and match counts.",
+     "id": "C",
+     "text": "show ipv6 access-list"
+    },
+    {
+     "explanation": "Incorrect. It shows global IPv6 statistics, not ACL entries.",
+     "id": "D",
+     "text": "show ipv6 traffic"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "'show ipv6 interface <if>' also shows which inbound and outbound IPv6 ACLs are applied.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0022",
+   "question": "Which command shows IPv6 ACL entries with their hit counters?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "The explicit deny makes the ND permits mandatory. Add router-advertisement if the router learns its default route from the ISP by SLAAC.",
+   "id": "enarsi-300-410-v1.1-3.2.b-q0023",
+   "model_answer": "ipv6 access-list WAN6-IN\n sequence 10 permit tcp any host 2001:db8:10::80 eq 443\n sequence 20 permit tcp host 2001:db8:12::2 host 2001:db8:12::1 eq bgp\n sequence 30 permit tcp host 2001:db8:12::2 eq bgp host 2001:db8:12::1\n sequence 40 permit icmp any any packet-too-big\n sequence 50 permit icmp any any echo-reply\n sequence 60 permit icmp any any nd-ns\n sequence 70 permit icmp any any nd-na\n sequence 80 deny ipv6 any any log\ninterface GigabitEthernet0/0/0\n ipv6 traffic-filter WAN6-IN in\nend\nshow ipv6 access-list WAN6-IN\nshow ipv6 interface GigabitEthernet0/0/0 | include access list\nshow bgp ipv6 unicast summary\n",
+   "question": "Create IPv6 ACL WAN6-IN for R1's Internet interface GigabitEthernet0/0/0: allow HTTPS to 2001:db8:10::80, allow BGP with the ISP peer 2001:db8:12::2 in both initiation directions, allow ICMPv6 Packet Too Big and echo replies, keep neighbor discovery working, deny and log everything else. Apply it and verify.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc8200",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.2.b",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Normal forwarding already checks the destination.",
+     "id": "A",
+     "text": "The destination IP address, to verify that a route exists toward it"
+    },
+    {
+     "explanation": "Correct. uRPF checks whether the source is reachable (via the receiving interface in strict mode).",
+     "id": "B",
+     "text": "The source IP address"
+    },
+    {
+     "explanation": "Incorrect. uRPF works at Layer 3.",
+     "id": "C",
+     "text": "The source MAC address against the ARP table of the receiving interface"
+    },
+    {
+     "explanation": "Incorrect. uRPF inspects data packets, not routing updates.",
+     "id": "D",
+     "text": "The next-hop address carried in the routing update"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "uRPF helps drop spoofed source addresses (BCP 38/BCP 84) using the existing CEF table.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0001",
+   "question": "Which address in a received packet does unicast RPF check against the FIB?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'any' is loose mode.",
+     "id": "A",
+     "text": "ip verify unicast source reachable-via any"
+    },
+    {
+     "explanation": "Incorrect. This is not IOS XE syntax.",
+     "id": "B",
+     "text": "ip urpf strict"
+    },
+    {
+     "explanation": "Correct. 'rx' requires the best path to the source to use the receiving interface.",
+     "id": "C",
+     "text": "ip verify unicast source reachable-via rx"
+    },
+    {
+     "explanation": "Incorrect. That is IP Source Guard on switches, based on DHCP snooping.",
+     "id": "D",
+     "text": "ip verify source"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Strict: reachable-via rx. Loose: reachable-via any. Both need CEF.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0002",
+   "question": "Which interface command enables strict-mode uRPF for IPv4?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. uRPF does not treat private addresses specially.",
+     "id": "A",
+     "text": "When the source address is in an RFC 1918 range"
+    },
+    {
+     "explanation": "Incorrect. That is strict mode.",
+     "id": "B",
+     "text": "When the source is reachable through the interface on which the packet arrived"
+    },
+    {
+     "explanation": "Correct. Loose mode only requires that the source is routable.",
+     "id": "C",
+     "text": "When the FIB has a route to the source through any interface (not counting the default route)"
+    },
+    {
+     "explanation": "Incorrect. TTL is not part of uRPF.",
+     "id": "D",
+     "text": "When the packet's TTL is greater than 1"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Loose mode suits asymmetric or multihomed edges; it drops sources with no route or with a route to Null0.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0003",
+   "question": "When does a packet pass a loose-mode uRPF check?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. NetFlow is not required.",
+     "id": "A",
+     "text": "NetFlow on the interface so that the flow cache contains source information"
+    },
+    {
+     "explanation": "Correct. uRPF performs its lookup in the CEF FIB.",
+     "id": "B",
+     "text": "CEF"
+    },
+    {
+     "explanation": "Incorrect. An ACL is optional.",
+     "id": "C",
+     "text": "An inbound ACL on the same interface that permits the source"
+    },
+    {
+     "explanation": "Incorrect. Static routes in the FIB are enough.",
+     "id": "D",
+     "text": "OSPF or another dynamic routing protocol"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "CEF is enabled by default on IOS XE; 'ip cef' must not be disabled.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0004",
+   "question": "What must be enabled for uRPF to work on Cisco IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Return traffic arriving on ISP-B fails because the best path back uses ISP-A.",
+     "id": "A",
+     "text": "Strict uRPF drops packets from sources whose best path is via the other uplink"
+    },
+    {
+     "explanation": "Incorrect. Public sources with matching routes pass.",
+     "id": "B",
+     "text": "Strict uRPF drops all packets from public addresses"
+    },
+    {
+     "explanation": "Incorrect. It can be enabled on any number of interfaces.",
+     "id": "C",
+     "text": "uRPF cannot be enabled on two interfaces of the same router"
+    },
+    {
+     "explanation": "Incorrect. allow-self-ping concerns pings from the router to itself.",
+     "id": "D",
+     "text": "Strict mode requires the 'allow-self-ping' keyword before it permits any return traffic from the Internet"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Use loose mode on multihomed Internet uplinks where traffic is asymmetric; keep strict mode on single-homed customer-facing edges.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0005",
+   "question": "R1 is dual-homed to ISP-A (Gi0/0/0) and ISP-B (Gi0/0/1) and uses ISP-A as its preferred path for all prefixes. After strict uRPF was enabled on both uplinks, some return traffic is dropped. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Loose mode also ignores the default route unless allow-default is set.",
+     "id": "A",
+     "text": "any"
+    },
+    {
+     "explanation": "Incorrect. It does not change default-route handling.",
+     "id": "B",
+     "text": "allow-self-ping"
+    },
+    {
+     "explanation": "Incorrect. Logging does not change the check result.",
+     "id": "C",
+     "text": "log"
+    },
+    {
+     "explanation": "Correct. The default route is then accepted as a valid path for the uRPF check.",
+     "id": "D",
+     "text": "allow-default"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "'ip verify unicast source reachable-via rx allow-default' accepts sources covered by the default route through the receiving interface.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0006",
+   "question": "R1's only route toward the Internet is a default route through Gi0/0/0. Strict uRPF is enabled on Gi0/0/0, and all Internet return traffic is dropped. Which keyword fixes this?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A route that points to Null0 does not count as a valid path.",
+     "id": "A",
+     "text": "They pass, because loose mode accepts any route in the FIB"
+    },
+    {
+     "explanation": "Incorrect. CoPP protects the control plane, not transit traffic.",
+     "id": "B",
+     "text": "They are rate-limited by CoPP"
+    },
+    {
+     "explanation": "Incorrect. uRPF drops them on ingress.",
+     "id": "C",
+     "text": "They are forwarded to Null0 and then logged"
+    },
+    {
+     "explanation": "Correct. This is source-based remotely triggered black hole (S/RTBH) filtering.",
+     "id": "D",
+     "text": "They fail the uRPF check and are dropped at the edge"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "S/RTBH: a trigger router advertises the attacker prefix with a next hop that resolves to Null0, and loose uRPF drops the traffic.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0007",
+   "question": "An ISP installs a route to Null0 for an attacking source prefix in the routers that run loose uRPF on their peering links. What happens to packets from that source?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The ACL is evaluated only for packets that fail uRPF; permit means forward anyway.",
+     "id": "A",
+     "text": "They are forwarded and logged, because ACL 110 permits them"
+    },
+    {
+     "explanation": "Incorrect. A permit in the uRPF ACL makes an exception.",
+     "id": "B",
+     "text": "They are dropped, because a uRPF failure always overrides the ACL"
+    },
+    {
+     "explanation": "Incorrect. The ACL is not an interface access-group here.",
+     "id": "C",
+     "text": "They are dropped silently, because the ACL is applied inbound"
+    },
+    {
+     "explanation": "Incorrect. No second check occurs.",
+     "id": "D",
+     "text": "They are sent to the CPU for a second uRPF check"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "The optional uRPF ACL lets an operator make exceptions or log failed packets (permit = forward, deny = drop).",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0008",
+   "question": "Refer to the configuration. Packets from 192.0.2.50 fail the uRPF check on Gi0/0/0. What happens to them?\n```\naccess-list 110 permit ip host 192.0.2.50 any log\naccess-list 110 deny ip any any\ninterface GigabitEthernet0/0/0\n ip verify unicast source reachable-via rx 110\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RX means strict mode, and the counter counts drops.",
+     "id": "A",
+     "text": "Loose uRPF is enabled and has permitted 1572 packets"
+    },
+    {
+     "explanation": "Incorrect. This is uRPF on a routed interface.",
+     "id": "B",
+     "text": "IP Source Guard is enabled and dropped 1572 ARP packets"
+    },
+    {
+     "explanation": "Correct. 'reachable-via RX' is strict mode.",
+     "id": "C",
+     "text": "Strict uRPF is enabled and has dropped 1572 packets that failed the check"
+    },
+    {
+     "explanation": "Incorrect. Suppressed drops (permitted by a uRPF ACL) are 0.",
+     "id": "D",
+     "text": "An ACL on uRPF has suppressed 1572 drops"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "A rising drop count from legitimate users often points to asymmetric routing on that interface.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0009",
+   "question": "Refer to the output. What does it show?\n```\nR1# show ip interface GigabitEthernet0/0/2 | include verify|drops\n  IP verify source reachable-via RX\n   1572 verification drops\n   0 suppressed verification drops\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The IPv6 form mirrors the IPv4 command.",
+     "id": "A",
+     "text": "ipv6 verify unicast source reachable-via any"
+    },
+    {
+     "explanation": "Incorrect. The IPv4 command has no ipv6 keyword.",
+     "id": "B",
+     "text": "ip verify unicast source reachable-via any ipv6"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "C",
+     "text": "ipv6 urpf loose"
+    },
+    {
+     "explanation": "Incorrect. That applies an IPv6 ACL.",
+     "id": "D",
+     "text": "ipv6 traffic-filter URPF in"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Strict IPv6 mode: 'ipv6 verify unicast source reachable-via rx'. IPv6 CEF must be enabled.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0010",
+   "question": "Which command enables loose-mode uRPF for IPv6 on an interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Unequal or asymmetric core paths cause legitimate drops.",
+     "id": "A",
+     "text": "On core links with equal and unequal cost paths in every direction"
+    },
+    {
+     "explanation": "Incorrect. Asymmetry makes strict mode drop valid traffic.",
+     "id": "B",
+     "text": "On a multihomed Internet edge with asymmetric routing between the ISPs"
+    },
+    {
+     "explanation": "Incorrect. Loopbacks do not receive transit traffic.",
+     "id": "C",
+     "text": "On the loopback interface used for management"
+    },
+    {
+     "explanation": "Correct. All legitimate sources there are reached back through the same interface.",
+     "id": "D",
+     "text": "On a single-homed customer or LAN edge"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "BCP 84 recommends strict mode at single-homed edges and loose or feasible-path approaches where routing is asymmetric.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0011",
+   "question": "Where is strict uRPF most appropriate?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This blocks spoofing from the wrong direction.",
+     "id": "A",
+     "text": "Strict mode checks that the source is reachable via the receiving interface"
+    },
+    {
+     "explanation": "Incorrect. Loose mode accepts any interface.",
+     "id": "B",
+     "text": "Loose mode checks that the source is reachable via the receiving interface or any equal-cost interface"
+    },
+    {
+     "explanation": "Correct. Any interface (except Null0) is accepted.",
+     "id": "C",
+     "text": "Loose mode only verifies that the source exists in the FIB"
+    },
+    {
+     "explanation": "Incorrect. Both check the source.",
+     "id": "D",
+     "text": "Both modes check the destination address"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "In strict mode, ECMP is handled: the packet passes if any of the equal-cost best paths uses the receiving interface.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0012",
+   "question": "Which two statements about uRPF modes are correct? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. uRPF has no special handling for private ranges.",
+     "id": "A",
+     "text": "It is dropped, because loose mode rejects RFC 1918 sources on Internet interfaces"
+    },
+    {
+     "explanation": "Correct. Loose mode does not care about the interface; an ingress ACL for bogons is still needed.",
+     "id": "B",
+     "text": "It passes the loose check, because a route to the source exists"
+    },
+    {
+     "explanation": "Incorrect. That logic applies to strict mode only.",
+     "id": "C",
+     "text": "It is dropped, because the route points to an internal interface"
+    },
+    {
+     "explanation": "Incorrect. uRPF does not reflect packets.",
+     "id": "D",
+     "text": "It is forwarded back out the Internet interface"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Combine loose uRPF with an inbound anti-spoofing ACL that denies internal and bogon sources arriving from the Internet.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0013",
+   "question": "A spoofed packet with source 10.20.0.5 arrives on the Internet-facing interface, which runs loose uRPF. The internal network has a route for 10.20.0.0/16. What happens?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is not the reason.",
+     "id": "A",
+     "text": "DHCP packets are processed before CEF"
+    },
+    {
+     "explanation": "Incorrect. uRPF is checked on ingress, before relay processing.",
+     "id": "B",
+     "text": "The relay rewrites the source before uRPF is checked"
+    },
+    {
+     "explanation": "Correct. This exception keeps DHCP and BOOTP working.",
+     "id": "C",
+     "text": "uRPF allows packets with source 0.0.0.0 and destination 255.255.255.255"
+    },
+    {
+     "explanation": "Incorrect. 0.0.0.0 is not a connected route.",
+     "id": "D",
+     "text": "The LAN interface installs a connected route to 0.0.0.0 when the DHCP relay is configured"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Without this exception, every DHCP client would fail the check because 0.0.0.0 is not a routable source.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0014",
+   "question": "Hosts on a LAN interface with strict uRPF still obtain addresses from a DHCP server through the router's relay. Why are their DHCPDISCOVER packets not dropped?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. LAN sources are single-homed, so strict mode there blocks spoofing without WAN asymmetry problems.",
+     "id": "A",
+     "text": "Remove uRPF from the WAN links and enable strict mode on the branch LAN interface"
+    },
+    {
+     "explanation": "Incorrect. The issue is asymmetric specific routes, not a default route.",
+     "id": "B",
+     "text": "Enable 'allow-default' on both WAN links"
+    },
+    {
+     "explanation": "Incorrect. ECMP helps only if both paths are always equal; any later change breaks it again.",
+     "id": "C",
+     "text": "Change the OSPF costs to make both links equal and keep strict mode"
+    },
+    {
+     "explanation": "Incorrect. uRPF requires CEF.",
+     "id": "D",
+     "text": "Disable CEF on the WAN links"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Apply uRPF where the source direction is predictable; use loose mode on asymmetric links if a check is still needed there.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0015",
+   "question": "A branch router has two WAN links to headquarters with OSPF costs 10 (Gi0/0/0) and 20 (Gi0/0/1). Headquarters sends some traffic to the branch over Gi0/0/1 because of its own policy. Strict uRPF on both WAN links drops part of the traffic. Which change keeps spoofing protection with the least risk?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. uRPF applies to unicast traffic.",
+     "id": "A",
+     "text": "Unicast RPF drops all multicast packets on the interface"
+    },
+    {
+     "explanation": "Correct. PIM uses RPF to accept multicast only on the interface toward the source.",
+     "id": "B",
+     "text": "Multicast routing performs its own RPF check, separate from unicast RPF"
+    },
+    {
+     "explanation": "Incorrect. Multicast RPF works without unicast RPF.",
+     "id": "C",
+     "text": "uRPF must be enabled for PIM to work"
+    },
+    {
+     "explanation": "Incorrect. No such requirement exists.",
+     "id": "D",
+     "text": "Multicast sources must be added to a uRPF ACL, or their packets are dropped on every interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Both use the unicast routing table for the reverse path, but they are different features with different purposes.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0016",
+   "question": "Which statement about uRPF and multicast traffic is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Spoofed sources usually arrive on an interface that does not lead back to them.",
+     "id": "A",
+     "text": "Attacks that use spoofed source IP addresses"
+    },
+    {
+     "explanation": "Incorrect. Login protection (login block-for, AAA) addresses that.",
+     "id": "B",
+     "text": "Brute-force password attacks on SSH"
+    },
+    {
+     "explanation": "Incorrect. Dynamic ARP Inspection addresses that.",
+     "id": "C",
+     "text": "ARP cache poisoning on a LAN"
+    },
+    {
+     "explanation": "Incorrect. RA Guard addresses that.",
+     "id": "D",
+     "text": "Rogue IPv6 router advertisements sent by hosts on an access VLAN"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Spoofed sources are common in reflection and amplification DDoS attacks; ingress filtering limits them at the edge.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0017",
+   "question": "Which type of attack does uRPF mainly mitigate?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is closer to allow-default.",
+     "id": "A",
+     "text": "It allows ping replies from the default route"
+    },
+    {
+     "explanation": "Incorrect. Only the router's self-ping is exempt.",
+     "id": "B",
+     "text": "It exempts all ICMP traffic from the uRPF check on the interface"
+    },
+    {
+     "explanation": "Correct. It permits self-pings sourced from the router's own interface addresses.",
+     "id": "C",
+     "text": "It lets the router ping itself through the interface even when the check would fail"
+    },
+    {
+     "explanation": "Incorrect. uRPF drops silently.",
+     "id": "D",
+     "text": "It sends an ICMP unreachable message back to the source for each packet that uRPF drops"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Cisco recommends leaving it disabled unless needed, because it can be abused for spoofed self-ping traffic.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0018",
+   "question": "What does the 'allow-self-ping' option of uRPF do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The check is about the route to the source, not physical connectivity.",
+     "id": "A",
+     "text": "It passes, because the host is directly connected"
+    },
+    {
+     "explanation": "Incorrect. uRPF has no knowledge of host addressing.",
+     "id": "B",
+     "text": "It passes, because strict uRPF ignores secondary host addresses"
+    },
+    {
+     "explanation": "Incorrect. uRPF does not redirect packets.",
+     "id": "C",
+     "text": "It is redirected out of the other interface, where the best path to 10.99.0.0/24 points"
+    },
+    {
+     "explanation": "Correct. The source is not reachable via the receiving interface.",
+     "id": "D",
+     "text": "It is dropped, because the best path back to 10.99.0.10 uses another interface"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "This is the intended behavior: the source is valid only behind the other interface, so from this LAN it looks spoofed.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0019",
+   "question": "Strict uRPF is enabled on a LAN interface. A host there uses a static secondary address from 10.99.0.0/24, a network that R1 routes through a different interface. What happens to the host's traffic sourced from 10.99.0.10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. uRPF is a CEF/data-plane feature.",
+     "id": "A",
+     "text": "Every packet that is checked is punted to the CPU"
+    },
+    {
+     "explanation": "Correct. No extra table is needed, so the impact is small on hardware platforms.",
+     "id": "B",
+     "text": "The check is done in the CEF forwarding path using the existing FIB"
+    },
+    {
+     "explanation": "Incorrect. The FIB is used.",
+     "id": "C",
+     "text": "uRPF requires a separate RPF table built by NetFlow"
+    },
+    {
+     "explanation": "Incorrect. It works in the CEF path.",
+     "id": "D",
+     "text": "uRPF works only on process-switched traffic, so CEF must be disabled on the interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Only failures that are logged through a uRPF ACL add extra processing.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0020",
+   "question": "Which statement about uRPF performance on IOS XE platforms is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. With allow-default, almost every source passes.",
+     "id": "A",
+     "text": "The configuration blocks all spoofed sources from the Internet"
+    },
+    {
+     "explanation": "Incorrect. allow-default makes the default route valid.",
+     "id": "B",
+     "text": "The configuration drops all Internet traffic because loose mode cannot use defaults"
+    },
+    {
+     "explanation": "Incorrect. 'any' is loose mode regardless of routes.",
+     "id": "C",
+     "text": "It is strict mode, because a default route is present"
+    },
+    {
+     "explanation": "Correct. Loose mode with allow-default gives very little protection.",
+     "id": "D",
+     "text": "Almost any source passes because the default route covers it; only Null0-routed sources fail"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Loose mode without allow-default is useful for S/RTBH and unroutable sources; adding allow-default largely disables the check.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0021",
+   "question": "Refer to the configuration on an Internet edge router. Which statement is correct?\n```\ninterface GigabitEthernet0/0/0\n description Internet\n ip verify unicast source reachable-via any allow-default\nip route 0.0.0.0 0.0.0.0 198.51.100.1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It confirms that uRPF is dropping packets on that interface.",
+     "id": "A",
+     "text": "show ip interface <interface> to see verification drops"
+    },
+    {
+     "explanation": "Correct. If it is not the receiving interface, strict mode fails.",
+     "id": "B",
+     "text": "show ip cef <source address> to see which interface the FIB uses toward the source"
+    },
+    {
+     "explanation": "Incorrect. NAT does not affect the uRPF result.",
+     "id": "C",
+     "text": "show ip nat translations"
+    },
+    {
+     "explanation": "Incorrect. STP is not related to uRPF.",
+     "id": "D",
+     "text": "show spanning-tree"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "A uRPF ACL with 'permit ... log' can also log the sources that fail without dropping them.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0022",
+   "question": "A strict uRPF deployment drops legitimate traffic on one interface. Which two outputs help confirm the cause? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "multiple"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "A deny entry in the uRPF ACL keeps the drop and logs it. Loose mode without allow-default drops sources routed to Null0 by the RTBH trigger.",
+   "id": "enarsi-300-410-v1.1-3.2.c-q0023",
+   "model_answer": "access-list 120 deny ip any any log\ninterface GigabitEthernet0/0/2\n ip verify unicast source reachable-via rx 120\n ipv6 verify unicast source reachable-via rx\ninterface GigabitEthernet0/0/0\n ip verify unicast source reachable-via any\ninterface GigabitEthernet0/0/1\n ip verify unicast source reachable-via any\nend\nshow ip interface GigabitEthernet0/0/2 | include verify|drops\nshow ipv6 interface GigabitEthernet0/0/2 | include verify\nshow ip cef 192.0.2.50\nshow ip access-lists 120\n",
+   "question": "On R1, enable strict uRPF for IPv4 and IPv6 on the branch LAN GigabitEthernet0/0/2, and loose uRPF (IPv4) on the two Internet uplinks GigabitEthernet0/0/0 and Gi0/0/1 so that S/RTBH works. Log (but still drop) IPv4 failures on the LAN. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3704",
+    "https://www.rfc-editor.org/rfc/rfc2827"
+   ],
+   "source": "original",
+   "topic": "3.2.c",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Interface policies affect transit traffic, not the control-plane aggregate.",
+     "id": "A",
+     "text": "Inbound on every physical interface with 'service-policy input'"
+    },
+    {
+     "explanation": "Correct. The policy applies to traffic punted to the route processor.",
+     "id": "B",
+     "text": "Under 'control-plane' with 'service-policy input <policy>'"
+    },
+    {
+     "explanation": "Incorrect. access-class filters VTY sessions only.",
+     "id": "C",
+     "text": "On the VTY lines with 'access-class'"
+    },
+    {
+     "explanation": "Incorrect. This is not IOS XE syntax.",
+     "id": "D",
+     "text": "Globally with 'ip copp enable <policy>'"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "CoPP uses MQC: class maps (often matching ACLs), a policy map with police actions, and 'control-plane' / 'service-policy input'.",
+   "id": "enarsi-300-410-v1.1-3.3-q0001",
+   "question": "Where is a CoPP policy applied on a Cisco IOS XE router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The policy action decides what happens to matched traffic.",
+     "id": "A",
+     "text": "The packet is always allowed to reach the CPU, whatever the policy says"
+    },
+    {
+     "explanation": "Incorrect. Permit in a classification ACL does not drop anything.",
+     "id": "B",
+     "text": "The packet is dropped"
+    },
+    {
+     "explanation": "Correct. Classification ACLs only select traffic.",
+     "id": "C",
+     "text": "The packet is matched by that class and receives the class's policy action"
+    },
+    {
+     "explanation": "Incorrect. Excluding is done with deny entries (or no match).",
+     "id": "D",
+     "text": "The packet is excluded from CoPP processing and is forwarded to the CPU without any policing"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "A 'deny' entry means 'not matched by this class'; the packet is then compared with the next class.",
+   "id": "enarsi-300-410-v1.1-3.3-q0002",
+   "question": "In a CoPP class map that matches an ACL, what does a 'permit' entry in that ACL mean?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Data-plane traffic is not policed by CoPP.",
+     "id": "A",
+     "text": "Transit traffic forwarded between interfaces by CEF in hardware"
+    },
+    {
+     "explanation": "Incorrect. That is outbound QoS.",
+     "id": "B",
+     "text": "Traffic leaving the router through the WAN interface queue"
+    },
+    {
+     "explanation": "Incorrect. CoPP mainly polices traffic toward the CPU.",
+     "id": "C",
+     "text": "Only traffic sent by the router to syslog servers"
+    },
+    {
+     "explanation": "Correct. Routing protocols, management sessions and exception packets go to the CPU.",
+     "id": "D",
+     "text": "Traffic destined to or punted to the router's CPU"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "RFC 6192 describes protecting the router control plane with filters and rate limits.",
+   "id": "enarsi-300-410-v1.1-3.3-q0003",
+   "question": "Which traffic does CoPP protect against overload?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. SSH uses destination TCP port 22.",
+     "id": "A",
+     "text": "permit tcp 10.0.99.0 0.0.0.255 any eq 22"
+    },
+    {
+     "explanation": "Incorrect. SSH uses TCP.",
+     "id": "B",
+     "text": "permit udp 10.0.99.0 0.0.0.255 any eq 22"
+    },
+    {
+     "explanation": "Correct. HTTPS uses destination TCP port 443.",
+     "id": "C",
+     "text": "permit tcp 10.0.99.0 0.0.0.255 any eq 443"
+    },
+    {
+     "explanation": "Incorrect. Ports and direction are reversed for traffic to the router.",
+     "id": "D",
+     "text": "permit tcp any eq 443 10.0.99.0 0.0.0.255"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Management classes often include Telnet (23), SSH (22), HTTP (80), HTTPS (443) and SNMP (UDP 161) from management subnets.",
+   "id": "enarsi-300-410-v1.1-3.3-q0004",
+   "question": "Which two ACL entries correctly classify management traffic sent to the router for SSH and HTTPS? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. UDP 520 is RIP; OSPF does not use UDP.",
+     "id": "A",
+     "text": "EIGRP UDP 520 and OSPF UDP 89"
+    },
+    {
+     "explanation": "Incorrect. Neither uses TCP.",
+     "id": "B",
+     "text": "EIGRP TCP 88 and OSPF TCP 89"
+    },
+    {
+     "explanation": "Incorrect. The numbers are swapped.",
+     "id": "C",
+     "text": "EIGRP 89 and OSPF 88"
+    },
+    {
+     "explanation": "Correct. Both run directly over IP.",
+     "id": "D",
+     "text": "EIGRP 88 and OSPF 89"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "ACL keywords 'eigrp' and 'ospf' match protocols 88 and 89. BGP is TCP port 179.",
+   "id": "enarsi-300-410-v1.1-3.3-q0005",
+   "question": "Which IP protocol numbers must a CoPP routing class match for EIGRP and OSPF?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BGP uses TCP.",
+     "id": "A",
+     "text": "BGP uses UDP 179, so the ACL never matches"
+    },
+    {
+     "explanation": "Correct. When R1 initiates, the peer's packets have source port 179.",
+     "id": "B",
+     "text": "Packets from the peer with source port 179 are not matched and fall into a restrictive class"
+    },
+    {
+     "explanation": "Incorrect. With a single match statement, match-all and match-any behave the same.",
+     "id": "C",
+     "text": "Class maps for BGP must use match-any"
+    },
+    {
+     "explanation": "Incorrect. CoPP classifies TCP by ports normally.",
+     "id": "D",
+     "text": "CoPP cannot classify TCP sessions"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Add 'permit tcp host 10.0.12.2 eq bgp host 10.0.12.1'. Both directions of session initiation must be matched.",
+   "id": "enarsi-300-410-v1.1-3.3-q0006",
+   "question": "After CoPP was deployed, the BGP session with 10.0.12.2 resets every few minutes, but only when R1 opened the session. Refer to the classification ACL. What is wrong?\n```\nip access-list extended COPP-BGP\n permit tcp host 10.0.12.2 host 10.0.12.1 eq bgp\nclass-map match-all COPP-BGP\n match access-group name COPP-BGP\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 1192 packets exceeded the rate and were dropped.",
+     "id": "A",
+     "text": "No management traffic has been dropped by CoPP"
+    },
+    {
+     "explanation": "Incorrect. It is applied to the control plane.",
+     "id": "B",
+     "text": "The policy is applied to the GigabitEthernet interfaces"
+    },
+    {
+     "explanation": "Correct. The exceeded counter and drop rate show the policer is dropping.",
+     "id": "C",
+     "text": "Some management traffic exceeds the 8 kbps rate and is dropped, which can make SSH slow"
+    },
+    {
+     "explanation": "Incorrect. 'cir 8000 bps' is bits per second.",
+     "id": "D",
+     "text": "The CIR is configured in bytes per second"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Size management classes for normal peaks (for example file transfers with SCP) and restrict the sources instead of using very low rates.",
+   "id": "enarsi-300-410-v1.1-3.3-q0007",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show policy-map control-plane\n Control Plane\n  Service-policy input: COPP-POLICY\n    Class-map: COPP-MGMT (match-all)\n      8214 packets, 701233 bytes\n      5 minute offered rate 3000 bps, drop rate 1000 bps\n      Match: access-group name COPP-MGMT\n      police:\n          cir 8000 bps, bc 1500 bytes\n        conformed 7022 packets, 520113 bytes; actions:\n          transmit\n        exceeded 1192 packets, 181120 bytes; actions:\n          drop\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Rates do not influence order.",
+     "id": "A",
+     "text": "From the highest police rate to the lowest"
+    },
+    {
+     "explanation": "Incorrect. Names do not influence order.",
+     "id": "B",
+     "text": "Alphabetically by class-map name, unless a sequence number is configured for each class"
+    },
+    {
+     "explanation": "Incorrect. MQC uses first match.",
+     "id": "C",
+     "text": "All classes in parallel, and the most specific match wins"
+    },
+    {
+     "explanation": "Correct. class-default catches everything that matched no other class.",
+     "id": "D",
+     "text": "In the order they appear in the policy map; the first match applies"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Put the most important and most specific classes (routing) first, management next, and a catch-all class last.",
+   "id": "enarsi-300-410-v1.1-3.3-q0008",
+   "question": "In which order are classes in a CoPP policy map evaluated?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Multicast hellos fall through to the catch-all class.",
+     "id": "A",
+     "text": "OSPF hellos are sent to 224.0.0.5, so a destination of host 10.0.13.1 misses them"
+    },
+    {
+     "explanation": "Incorrect. OSPF is IP protocol 89, not UDP.",
+     "id": "B",
+     "text": "OSPF must be matched with 'permit udp any any eq 89'"
+    },
+    {
+     "explanation": "Incorrect. Extra entries do not prevent OSPF matching.",
+     "id": "C",
+     "text": "The 'eigrp' entry must be removed for OSPF to match"
+    },
+    {
+     "explanation": "Incorrect. Routing classes are a standard CoPP design element.",
+     "id": "D",
+     "text": "CoPP cannot match routing protocols"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Use 'permit ospf any any' or include 224.0.0.5/224.0.0.6. EIGRP uses 224.0.0.10, so the EIGRP entry has the same problem.",
+   "id": "enarsi-300-410-v1.1-3.3-q0009",
+   "question": "OSPF adjacencies on R1 (10.0.13.1) went down after CoPP was applied; the catch-all class drops traffic. Refer to the routing class ACL. What is the cause?\n```\nip access-list extended COPP-ROUTING\n permit ospf any host 10.0.13.1\n permit eigrp any host 10.0.13.1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SNMP uses UDP.",
+     "id": "A",
+     "text": "TCP 161"
+    },
+    {
+     "explanation": "Incorrect. UDP 162 is where the manager receives traps, which the router sends, not receives.",
+     "id": "B",
+     "text": "UDP 162"
+    },
+    {
+     "explanation": "Correct. Get and set requests from the NMS arrive on UDP 161.",
+     "id": "C",
+     "text": "UDP 161"
+    },
+    {
+     "explanation": "Incorrect. UDP 514 is syslog.",
+     "id": "D",
+     "text": "UDP 514"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Restrict the SNMP class to the NMS addresses and give it a modest rate.",
+   "id": "enarsi-300-410-v1.1-3.3-q0010",
+   "question": "Which transport and port should a CoPP class match for SNMP polling of the router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Without the 'pps' keyword, the rate is in bits per second.",
+     "id": "A",
+     "text": "It allows up to 64 000 packets per second and drops the rest"
+    },
+    {
+     "explanation": "Incorrect. Policing drops or remarks; it does not queue.",
+     "id": "B",
+     "text": "It queues traffic above 64 kbps until bandwidth is free"
+    },
+    {
+     "explanation": "Correct. Conforming traffic is transmitted to the CPU; excess is dropped.",
+     "id": "C",
+     "text": "It limits the class to 64 kbps toward the CPU and drops excess traffic"
+    },
+    {
+     "explanation": "Incorrect. The exceed action is drop, not remark.",
+     "id": "D",
+     "text": "It marks traffic above 64 kbps with DSCP 0 and still delivers every packet to the route processor"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Some platforms police CoPP in packets per second ('police rate <n> pps'); check what the platform supports.",
+   "id": "enarsi-300-410-v1.1-3.3-q0011",
+   "question": "What does 'police 64000 conform-action transmit exceed-action drop' do inside a CoPP class?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Add an ICMP class with a small rate if pings should work.",
+     "id": "A",
+     "text": "ICMP to the router is not in any permitted class and is dropped by the catch-all class"
+    },
+    {
+     "explanation": "Incorrect. Without a policy, no CoPP filtering is done.",
+     "id": "B",
+     "text": "CoPP blocks ICMP to the router by default, even before any policy is attached to the control plane"
+    },
+    {
+     "explanation": "Incorrect. Pings to the router's own address go to the CPU.",
+     "id": "C",
+     "text": "ICMP is transit traffic and is not seen by CoPP"
+    },
+    {
+     "explanation": "Incorrect. A routing class does not normally match ICMP.",
+     "id": "D",
+     "text": "The routing class matches ICMP and polices it"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Plan classes for every legitimate type of control and management traffic before applying a dropping catch-all.",
+   "id": "enarsi-300-410-v1.1-3.3-q0012",
+   "question": "A CoPP policy has classes for routing, management and a final class matching all other IP traffic with 'drop'. Users can no longer ping the router. What is the most likely reason?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. system-cpp-policy is created by the system.",
+     "id": "A",
+     "text": "A previous administrator applied a custom CoPP policy that must be removed"
+    },
+    {
+     "explanation": "Correct. Catalyst 9000 switches protect the CPU with a built-in policy whose class rates can be tuned.",
+     "id": "B",
+     "text": "The switch has a default, system-defined CoPP policy that is always applied"
+    },
+    {
+     "explanation": "Incorrect. The policy is active and has counters.",
+     "id": "C",
+     "text": "CoPP is not supported, so the switch only displays an empty sample policy"
+    },
+    {
+     "explanation": "Incorrect. It is normal operation.",
+     "id": "D",
+     "text": "The switch booted in recovery mode and loaded a temporary policy until the configuration is restored"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "On routers, CoPP is typically configured by the administrator; on Catalyst 9000, the default policy exists and is adjusted rather than removed.",
+   "id": "enarsi-300-410-v1.1-3.3-q0013",
+   "question": "On a Catalyst 9000 switch running IOS XE 17, an engineer runs 'show policy-map control-plane' before configuring anything and sees system-cpp-policy. What does this mean?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 2323 is not the Telnet port.",
+     "id": "A",
+     "text": "permit tcp any any eq 2323, because IOS XE moves Telnet to a high port when SSH is enabled"
+    },
+    {
+     "explanation": "Incorrect. Telnet uses TCP.",
+     "id": "B",
+     "text": "permit udp any any eq 23"
+    },
+    {
+     "explanation": "Incorrect. That matches source port 23, which applies to replies sent by a Telnet server elsewhere.",
+     "id": "C",
+     "text": "permit tcp any eq 23 any"
+    },
+    {
+     "explanation": "Correct. Telnet uses destination TCP port 23.",
+     "id": "D",
+     "text": "permit tcp any any eq telnet"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Telnet should normally be disabled on VTYs ('transport input ssh'); if it is classified, give it a very low rate or drop it.",
+   "id": "enarsi-300-410-v1.1-3.3-q0014",
+   "question": "Which keyword in an ACL for a CoPP class matches Telnet sessions that the router receives?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is not in the management ACL, so it falls into the class that drops SSH.",
+     "id": "A",
+     "text": "SSH from 10.0.99.10 matches COPP-UNDESIRED, which drops all of it"
+    },
+    {
+     "explanation": "Incorrect. Sessions from 10.0.98.10 work within the same class.",
+     "id": "B",
+     "text": "The management class rate of 256 kbps is too low for SSH"
+    },
+    {
+     "explanation": "Incorrect. Overlaps are allowed; first match wins.",
+     "id": "C",
+     "text": "CoPP classes cannot match the same port twice"
+    },
+    {
+     "explanation": "Incorrect. The packets match COPP-UNDESIRED before class-default.",
+     "id": "D",
+     "text": "The class-default drops SSH from 10.0.99.10"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Add 10.0.99.0/24 to COPP-MGMT. 'show policy-map control-plane' shows the matches increasing in COPP-UNDESIRED.",
+   "id": "enarsi-300-410-v1.1-3.3-q0015",
+   "question": "SSH sessions from the management station 10.0.99.10 to R1 hang, while sessions from 10.0.98.10 work. Refer to the configuration. What is the cause?\n```\nip access-list extended COPP-MGMT\n permit tcp 10.0.98.0 0.0.0.255 any eq 22\nip access-list extended COPP-UNDESIRED\n permit tcp any any eq 22\n permit tcp any any eq telnet\npolicy-map COPP-POLICY\n class COPP-MGMT\n  police 256000 conform-action transmit exceed-action drop\n class COPP-UNDESIRED\n  police 8000 conform-action drop exceed-action drop\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Unmatched traffic goes to class-default, which has no action unless one is configured.",
+     "id": "A",
+     "text": "It is dropped, because CoPP uses an implicit deny"
+    },
+    {
+     "explanation": "Correct. Without a police action, class-default transmits traffic to the CPU.",
+     "id": "B",
+     "text": "It is evaluated by class-default, using its configured action (none by default)"
+    },
+    {
+     "explanation": "Incorrect. It still goes to the CPU.",
+     "id": "C",
+     "text": "It bypasses the control plane and is forwarded by CEF like transit traffic"
+    },
+    {
+     "explanation": "Incorrect. Rates are not inherited.",
+     "id": "D",
+     "text": "It is policed at the rate of the last configured class"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Many designs police class-default to a moderate rate rather than drop it, to avoid breaking unknown but necessary control traffic.",
+   "id": "enarsi-300-410-v1.1-3.3-q0016",
+   "question": "What happens to traffic that matches no user-defined class in a CoPP policy map?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. CoPP is built with MQC.",
+     "id": "A",
+     "text": "It uses the Modular QoS CLI (class maps and policy maps)"
+    },
+    {
+     "explanation": "Incorrect. Transit traffic is handled by interface ACLs, uRPF and QoS.",
+     "id": "B",
+     "text": "It filters transit traffic before CEF forwards it"
+    },
+    {
+     "explanation": "Correct. Each class has its own police action.",
+     "id": "C",
+     "text": "It can rate-limit routing protocol traffic separately from management traffic"
+    },
+    {
+     "explanation": "Incorrect. Use both; they complement each other.",
+     "id": "D",
+     "text": "It replaces the need for VTY access-class filters"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "CoPP protects CPU availability; access-class, AAA and SSH settings protect the management sessions themselves.",
+   "id": "enarsi-300-410-v1.1-3.3-q0017",
+   "question": "Which two statements about CoPP are correct? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This shows an interface policy, not the control-plane policy.",
+     "id": "A",
+     "text": "show policy-map interface GigabitEthernet0/0/0"
+    },
+    {
+     "explanation": "Correct. It shows each class, matches, conformed and exceeded counters.",
+     "id": "B",
+     "text": "show policy-map control-plane"
+    },
+    {
+     "explanation": "Incorrect. It lists listening ports, not CoPP counters.",
+     "id": "C",
+     "text": "show control-plane host open-ports"
+    },
+    {
+     "explanation": "Incorrect. ACL counters may increase but do not show police actions.",
+     "id": "D",
+     "text": "show ip access-lists"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Compare counters before and after a test (for example an SSH login) to see which class the traffic hit.",
+   "id": "enarsi-300-410-v1.1-3.3-q0018",
+   "question": "Which command shows CoPP class counters and drops on a router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. In a classification ACL, deny only means 'not matched'.",
+     "id": "A",
+     "text": "SSH to the router is dropped, because 'deny' means drop"
+    },
+    {
+     "explanation": "Correct. The packet continues to the next class map in the policy.",
+     "id": "B",
+     "text": "SSH is excluded from COPP-UNDESIRED and is evaluated by the following classes"
+    },
+    {
+     "explanation": "Incorrect. VTY lines are not affected by CoPP ACLs.",
+     "id": "C",
+     "text": "SSH is blocked on the VTY lines, because CoPP ACL entries are also applied as access-class filters"
+    },
+    {
+     "explanation": "Incorrect. Deny entries are allowed.",
+     "id": "D",
+     "text": "The policy is rejected because CoPP ACLs cannot contain deny entries"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Always read CoPP ACLs as match/no-match; the police action of the class decides drop or transmit.",
+   "id": "enarsi-300-410-v1.1-3.3-q0019",
+   "question": "An engineer adds 'deny tcp any any eq 22' at the top of the ACL used by the CoPP class COPP-UNDESIRED, which drops traffic. What is the effect on SSH traffic?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Explicit classes give better control and visibility.",
+     "id": "A",
+     "text": "Do not classify web traffic; class-default will handle it"
+    },
+    {
+     "explanation": "Incorrect. This leaves the CPU open to floods from anywhere.",
+     "id": "B",
+     "text": "Match TCP 80 and 443 from any source and transmit without policing"
+    },
+    {
+     "explanation": "Incorrect. HTTP and HTTPS use TCP (except HTTP/3, which IOS XE does not serve).",
+     "id": "C",
+     "text": "Match UDP 80 and 443 in the routing class so web sessions are never dropped by the policer"
+    },
+    {
+     "explanation": "Correct. Restrict by source and give it enough rate for normal use.",
+     "id": "D",
+     "text": "Match TCP 80 and 443 from the management subnet in a management class with a moderate rate"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Disable 'ip http server' when only HTTPS is needed, and limit sources with 'ip http access-class' too.",
+   "id": "enarsi-300-410-v1.1-3.3-q0020",
+   "question": "A router is the HTTP/HTTPS server for a web GUI. Which CoPP class design is most appropriate for it?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Size is not the reason.",
+     "id": "A",
+     "text": "Because routing packets are larger than management packets"
+    },
+    {
+     "explanation": "Incorrect. Order affects matching, not where it is processed.",
+     "id": "B",
+     "text": "Because MQC processes only the first class of a CoPP policy in hardware and the rest in software"
+    },
+    {
+     "explanation": "Incorrect. Most routing protocols are not encrypted.",
+     "id": "C",
+     "text": "Because routing protocols are encrypted"
+    },
+    {
+     "explanation": "Correct. Routing stability is the highest priority for the control plane.",
+     "id": "D",
+     "text": "Because dropping routing packets causes adjacency loss and network-wide outages"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Typical order: routing (BGP, OSPF, EIGRP), management (SSH, SNMP, HTTPS), normal (ICMP), undesirable, and class-default.",
+   "id": "enarsi-300-410-v1.1-3.3-q0021",
+   "question": "Why is the routing protocol class usually placed first and given the most generous rate in a CoPP policy?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. BGP over IPv6 still uses TCP 179.",
+     "id": "A",
+     "text": "IPv6 BGP uses UDP 179 and must be matched separately"
+    },
+    {
+     "explanation": "Correct. Add an IPv6 ACL and 'match access-group name' for it in the routing class (with match-any).",
+     "id": "B",
+     "text": "The IPv4 ACL does not match IPv6 packets, so IPv6 BGP falls into the low-rate class-default"
+    },
+    {
+     "explanation": "Incorrect. With no action, matched traffic is transmitted.",
+     "id": "C",
+     "text": "The routing class has no police action, so its traffic is dropped"
+    },
+    {
+     "explanation": "Incorrect. CoPP can classify IPv6 with IPv6 ACLs.",
+     "id": "D",
+     "text": "CoPP cannot handle IPv6 traffic"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Change the class to 'class-map match-any COPP-ROUTING' and add 'match access-group name COPP-BGP6' that references an IPv6 ACL.",
+   "id": "enarsi-300-410-v1.1-3.3-q0022",
+   "question": "After applying CoPP, the eBGP session over IPv6 with 2001:db8:12::2 dropped while IPv4 BGP stayed up. Refer to the configuration. What is the cause?\n```\nip access-list extended COPP-BGP4\n permit tcp any any eq bgp\n permit tcp any eq bgp any\nclass-map match-all COPP-ROUTING\n match access-group name COPP-BGP4\npolicy-map COPP-POLICY\n class COPP-ROUTING\n class class-default\n  police 8000 conform-action transmit exceed-action drop\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "The routing class has no police action, so matched routing traffic is always transmitted. Test management access from a second session before saving.",
+   "id": "enarsi-300-410-v1.1-3.3-q0023",
+   "model_answer": "ip access-list extended COPP-ROUTING\n permit tcp any any eq bgp\n permit tcp any eq bgp any\n permit ospf any any\n permit eigrp any any\nip access-list extended COPP-MGMT\n permit tcp 10.0.99.0 0.0.0.255 any eq 22\n permit tcp 10.0.99.0 0.0.0.255 any eq 443\n permit udp 10.0.99.0 0.0.0.255 any eq snmp\nip access-list extended COPP-ICMP\n permit icmp any any\nclass-map match-all CM-ROUTING\n match access-group name COPP-ROUTING\nclass-map match-all CM-MGMT\n match access-group name COPP-MGMT\nclass-map match-all CM-ICMP\n match access-group name COPP-ICMP\npolicy-map COPP-POLICY\n class CM-ROUTING\n class CM-MGMT\n  police 256000 conform-action transmit exceed-action drop\n class CM-ICMP\n  police 64000 conform-action transmit exceed-action drop\n class class-default\n  police 32000 conform-action transmit exceed-action drop\ncontrol-plane\n service-policy input COPP-POLICY\nend\nshow policy-map control-plane\nshow ip access-lists COPP-MGMT\n",
+   "question": "Build a CoPP policy on R1: a routing class for BGP (both port directions), OSPF and EIGRP with no limit; a management class for SSH, HTTPS and SNMP from 10.0.99.0/24 at 256 kbps; an ICMP class at 64 kbps; and police class-default at 32 kbps. Apply it and list verification commands.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6192",
+    "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"
+   ],
+   "source": "original",
+   "topic": "3.3",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. DHCPv6 Guard blocks DHCPv6 server messages, not RAs.",
+     "id": "A",
+     "text": "DHCPv6 Guard"
+    },
+    {
+     "explanation": "Incorrect. Source Guard filters data traffic by source address.",
+     "id": "B",
+     "text": "IPv6 Source Guard"
+    },
+    {
+     "explanation": "Correct. RA Guard drops RAs arriving on ports where no router should exist.",
+     "id": "C",
+     "text": "RA Guard"
+    },
+    {
+     "explanation": "Incorrect. DAI is an IPv4 feature for ARP.",
+     "id": "D",
+     "text": "Dynamic ARP Inspection"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "A rogue RA can make hosts use an attacker as default gateway or give them a bogus prefix (RFC 6105).",
+   "id": "enarsi-300-410-v1.1-3.4-q0001",
+   "question": "Which IPv6 first-hop security feature blocks router advertisements received on host-facing switch ports?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 133 is Router Solicitation.",
+     "id": "A",
+     "text": "133"
+    },
+    {
+     "explanation": "Correct. Router Advertisement is type 134.",
+     "id": "B",
+     "text": "134"
+    },
+    {
+     "explanation": "Incorrect. 135 is Neighbor Solicitation.",
+     "id": "C",
+     "text": "135"
+    },
+    {
+     "explanation": "Incorrect. 136 is Neighbor Advertisement.",
+     "id": "D",
+     "text": "136"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "ND types: RS 133, RA 134, NS 135, NA 136, Redirect 137.",
+   "id": "enarsi-300-410-v1.1-3.4-q0002",
+   "question": "Which ICMPv6 message type is a Router Advertisement?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Clients must be able to solicit.",
+     "id": "A",
+     "text": "Clients from sending DHCPv6 Solicit and Request messages on access ports in the VLAN"
+    },
+    {
+     "explanation": "Incorrect. That is RA Guard.",
+     "id": "B",
+     "text": "Router advertisements from rogue routers on access ports"
+    },
+    {
+     "explanation": "Incorrect. That is ND inspection.",
+     "id": "C",
+     "text": "Spoofed Neighbor Advertisements that poison neighbor caches"
+    },
+    {
+     "explanation": "Correct. Server messages such as Advertise and Reply are dropped on client ports.",
+     "id": "D",
+     "text": "Rogue DHCPv6 servers or relays answering clients from untrusted ports"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Ports are given a device role (client or server); server messages are accepted only from server-role ports (RFC 7610 describes the concept as DHCPv6-Shield).",
+   "id": "enarsi-300-410-v1.1-3.4-q0003",
+   "question": "What does DHCPv6 Guard prevent?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The table ties addresses to the port and MAC where they were learned.",
+     "id": "A",
+     "text": "IPv6 address, MAC address, port, VLAN and state of each learned host"
+    },
+    {
+     "explanation": "Incorrect. The table stores entries for hosts, not just gateways.",
+     "id": "B",
+     "text": "Only the default gateway learned from router advertisements on the VLAN"
+    },
+    {
+     "explanation": "Incorrect. Routing neighbors are not tracked here.",
+     "id": "C",
+     "text": "OSPFv3 neighbors and their router IDs on each port"
+    },
+    {
+     "explanation": "Incorrect. Options are not stored in the binding table.",
+     "id": "D",
+     "text": "DHCPv6 server options for every scope that the switch relays"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Entries come from snooping ND (NS/NA, DAD), DHCPv6 exchanges, data gleaning or static entries. 'show device-tracking database' displays them.",
+   "id": "enarsi-300-410-v1.1-3.4-q0004",
+   "question": "Which information is stored in the IPv6 binding table (device-tracking database) on an IOS XE switch?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RA Guard handles RAs only.",
+     "id": "A",
+     "text": "RA Guard"
+    },
+    {
+     "explanation": "Correct. It permits traffic only from source addresses learned on that port.",
+     "id": "B",
+     "text": "IPv6 Source Guard"
+    },
+    {
+     "explanation": "Incorrect. It handles DHCPv6 server messages.",
+     "id": "C",
+     "text": "DHCPv6 Guard"
+    },
+    {
+     "explanation": "Incorrect. Port security limits MAC addresses, not IPv6 sources.",
+     "id": "D",
+     "text": "Port security with a maximum of one MAC address per access port"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Source Guard depends on the binding table; without device tracking it has nothing to validate against.",
+   "id": "enarsi-300-410-v1.1-3.4-q0005",
+   "question": "Which first-hop security feature drops data packets whose IPv6 source address is not bound to the receiving port in the binding table?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That would allow cache poisoning.",
+     "id": "A",
+     "text": "It forwards the NA and updates the binding to the new port immediately"
+    },
+    {
+     "explanation": "Incorrect. No conversion takes place.",
+     "id": "B",
+     "text": "It converts the NA into a Router Advertisement for the VLAN"
+    },
+    {
+     "explanation": "Correct. ND messages are validated against the bindings learned earlier.",
+     "id": "C",
+     "text": "It drops the NA because it conflicts with the binding table"
+    },
+    {
+     "explanation": "Incorrect. Flooding is not an inspection result.",
+     "id": "D",
+     "text": "It floods the NA to all VLANs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "ND inspection is the IPv6 counterpart of Dynamic ARP Inspection: it stops address theft and neighbor cache poisoning.",
+   "id": "enarsi-300-410-v1.1-3.4-q0006",
+   "question": "What does IPv6 ND inspection (ND snooping) do with a Neighbor Advertisement that claims an address already bound to another port?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It compares packet sources with the bindings.",
+     "id": "A",
+     "text": "IPv6 Source Guard"
+    },
+    {
+     "explanation": "Incorrect. Basic RA Guard decides by port role, not by bindings.",
+     "id": "B",
+     "text": "RA Guard in its basic host/router role form"
+    },
+    {
+     "explanation": "Correct. It validates NS/NA against bindings.",
+     "id": "C",
+     "text": "ND inspection"
+    },
+    {
+     "explanation": "Incorrect. This is a routing feature, not FHS.",
+     "id": "D",
+     "text": "OSPFv3 authentication"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "The binding table (SISF device tracking on IOS XE) is the foundation for several FHS features.",
+   "id": "enarsi-300-410-v1.1-3.4-q0007",
+   "question": "Which two features rely on the IPv6 binding table to make their decisions? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The policy exists but is not applied to the access port.",
+     "id": "A",
+     "text": "Attach the policy to the port with 'ipv6 nd raguard attach-policy HOSTS'"
+    },
+    {
+     "explanation": "Incorrect. The router role permits RAs on the port.",
+     "id": "B",
+     "text": "Change the policy to 'device-role router' so the switch validates the advertised prefixes"
+    },
+    {
+     "explanation": "Incorrect. Routing on the switch does not block rogue RAs.",
+     "id": "C",
+     "text": "Enable 'ipv6 unicast-routing' on the switch"
+    },
+    {
+     "explanation": "Incorrect. The attack uses RAs, not DHCPv6.",
+     "id": "D",
+     "text": "Configure DHCPv6 Guard on the uplink"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "A policy has no effect until it is attached to interfaces or VLANs. Verify with 'show ipv6 nd raguard policy HOSTS'.",
+   "id": "enarsi-300-410-v1.1-3.4-q0008",
+   "question": "Hosts on VLAN 20 suddenly use fe80::a8bb:ccff:fe00:6600 as default gateway, which belongs to a user PC on access port Gi1/0/14. Refer to the switch configuration. What prevents this?\n```\nipv6 nd raguard policy HOSTS\n device-role host\ninterface GigabitEthernet1/0/14\n switchport access vlan 20\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The host role would block the legitimate RAs.",
+     "id": "A",
+     "text": "device-role host"
+    },
+    {
+     "explanation": "Incorrect. Monitor is not the role for a router-facing port.",
+     "id": "B",
+     "text": "device-role monitor"
+    },
+    {
+     "explanation": "Incorrect. Switch is used for trunks between FHS switches, not for the router port.",
+     "id": "C",
+     "text": "device-role switch"
+    },
+    {
+     "explanation": "Correct. RAs (and redirects) are allowed from router-role ports.",
+     "id": "D",
+     "text": "device-role router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "A router-role policy can further check the RA contents, such as hop limit, M/O flags and advertised prefixes.",
+   "id": "enarsi-300-410-v1.1-3.4-q0009",
+   "question": "Which RA Guard device role should be configured on the switch uplink toward the legitimate IPv6 router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RAs are not encrypted.",
+     "id": "A",
+     "text": "Because RAs are always encrypted and cannot be inspected"
+    },
+    {
+     "explanation": "Incorrect. RA Guard looks at ICMPv6 type.",
+     "id": "B",
+     "text": "Because RA Guard checks only the source MAC address of each frame"
+    },
+    {
+     "explanation": "Correct. RFC 7113 describes this evasion and the mitigation of inspecting the whole header chain.",
+     "id": "C",
+     "text": "Because IPv6 extension headers or fragmentation can hide the ICMPv6 header from the switch"
+    },
+    {
+     "explanation": "Incorrect. It is designed for access ports.",
+     "id": "D",
+     "text": "Because RA Guard works only on trunk ports and never inspects access ports where hosts connect"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Robust implementations drop RAs with fragmented or unrecognized header chains on host ports.",
+   "id": "enarsi-300-410-v1.1-3.4-q0010",
+   "question": "Why can a basic RA Guard implementation be bypassed by an attacker?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Both drop server messages on untrusted ports.",
+     "id": "A",
+     "text": "DHCP snooping, with trusted and untrusted ports"
+    },
+    {
+     "explanation": "Incorrect. DAI corresponds to IPv6 ND inspection.",
+     "id": "B",
+     "text": "Dynamic ARP Inspection"
+    },
+    {
+     "explanation": "Incorrect. It corresponds to IPv6 Source Guard.",
+     "id": "C",
+     "text": "IP Source Guard"
+    },
+    {
+     "explanation": "Incorrect. Storm control limits broadcast or multicast rates.",
+     "id": "D",
+     "text": "Storm control with a broadcast level on every untrusted access port"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Mapping: DHCP snooping ~ DHCPv6 Guard; DAI ~ ND inspection; IP Source Guard ~ IPv6 Source Guard; rogue RA has no IPv4 equivalent (RA Guard).",
+   "id": "enarsi-300-410-v1.1-3.4-q0011",
+   "question": "Which IPv4 feature has a role similar to IPv6 DHCPv6 Guard?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Static addresses work once they are learned or configured as bindings.",
+     "id": "A",
+     "text": "Static IPv6 addresses are never allowed when Source Guard is enabled on a port"
+    },
+    {
+     "explanation": "Correct. Without a binding (from DAD/NS gleaning or a static entry), Source Guard drops the traffic.",
+     "id": "B",
+     "text": "The switch never learned a binding for the server's address, so its traffic is dropped"
+    },
+    {
+     "explanation": "Incorrect. RA Guard filters RAs only.",
+     "id": "C",
+     "text": "The RA Guard policy blocks the server's data packets"
+    },
+    {
+     "explanation": "Incorrect. DHCPv6 Guard does not affect static hosts.",
+     "id": "D",
+     "text": "DHCPv6 Guard must be disabled on the port before any statically addressed host can send traffic"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Check device-tracking on the port and VLAN, or add a static binding with 'device-tracking binding vlan 20 2001:db8:20::50 interface Gi1/0/22 <mac>'.",
+   "id": "enarsi-300-410-v1.1-3.4-q0012",
+   "question": "IPv6 Source Guard is enabled on access ports. A server with a statically configured address 2001:db8:20::50 cannot send traffic, while SLAAC hosts work. Refer to the output. What is the most likely cause?\n```\nSwitch# show device-tracking database interface Gi1/0/22\n(no entries)\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. NetFlow is a traffic accounting feature.",
+     "id": "A",
+     "text": "NetFlow monitors attached to every access port"
+    },
+    {
+     "explanation": "Incorrect. EEM is an automation feature.",
+     "id": "B",
+     "text": "Embedded Event Manager applets that read the ND cache"
+    },
+    {
+     "explanation": "Incorrect. IP SLA measures performance.",
+     "id": "C",
+     "text": "IP SLA operations that probe each host"
+    },
+    {
+     "explanation": "Correct. Switch Integrated Security Features replace the older 'ipv6 snooping' commands.",
+     "id": "D",
+     "text": "SISF-based device tracking ('device-tracking policy')"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Older 'ipv6 snooping policy' configuration is converted to 'device-tracking policy' on current IOS XE releases.",
+   "id": "enarsi-300-410-v1.1-3.4-q0013",
+   "question": "On IOS XE 17, which framework provides IPv6 snooping and the binding table that FHS features use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Server messages are the ones being blocked.",
+     "id": "A",
+     "text": "They are forwarded because DHCPv6 Guard inspects only Solicit messages"
+    },
+    {
+     "explanation": "Correct. Server-to-client messages are accepted only from server-role ports.",
+     "id": "B",
+     "text": "They are dropped because the port has the client role"
+    },
+    {
+     "explanation": "Incorrect. They are dropped, not rate-limited.",
+     "id": "C",
+     "text": "They are rate-limited but still delivered"
+    },
+    {
+     "explanation": "Incorrect. The switch does not relay rogue server messages.",
+     "id": "D",
+     "text": "They are relayed to the legitimate server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Client messages (Solicit, Request) are allowed from client ports so hosts still get addresses from the real server.",
+   "id": "enarsi-300-410-v1.1-3.4-q0014",
+   "question": "DHCPv6 Guard is configured with a client role on all access ports and a server role on the uplink to the DHCPv6 relay. A rogue DHCPv6 server is connected to an access port. What happens to its Advertise and Reply messages?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A hop limit of 1 does not prove that the sender is on-link.",
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "explanation": "Incorrect. 64 is a common default for data packets.",
+     "id": "B",
+     "text": "64"
+    },
+    {
+     "explanation": "Incorrect. This is not the ND value.",
+     "id": "C",
+     "text": "128"
+    },
+    {
+     "explanation": "Correct. A router decrements the hop limit, so 255 proves the packet came from the local link.",
+     "id": "D",
+     "text": "255"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "This check (RFC 4861) stops off-link attackers but not attackers on the same VLAN; FHS features address those.",
+   "id": "enarsi-300-410-v1.1-3.4-q0015",
+   "question": "Which hop limit do valid Neighbor Discovery messages carry, which receivers check to make sure they were not forwarded by a router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Flags are only checked when the policy says so.",
+     "id": "A",
+     "text": "The router role cannot pass RAs with any flag set"
+    },
+    {
+     "explanation": "Incorrect. RAs advertising a hop limit of 64 pass that check.",
+     "id": "B",
+     "text": "The hop-limit check drops every RA, because 64 is below the minimum the policy allows"
+    },
+    {
+     "explanation": "Correct. Update the policy to 'managed-config-flag on' to match the new design.",
+     "id": "C",
+     "text": "The policy requires the M flag to be off, so RAs with M=1 are dropped"
+    },
+    {
+     "explanation": "Incorrect. RA Guard is independent of DHCPv6.",
+     "id": "D",
+     "text": "RA Guard drops all RAs once DHCPv6 is used in the VLAN"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Router-role policies can validate RA contents; they must be updated when the addressing design changes.",
+   "id": "enarsi-300-410-v1.1-3.4-q0016",
+   "question": "Refer to the RA Guard policy attached to the router-facing port. The legitimate router starts sending RAs with the M flag set because the team moved to stateful DHCPv6. Hosts on the VLAN stop receiving RAs. Why?\n```\nipv6 nd raguard policy ROUTER\n device-role router\n managed-config-flag off\n hop-limit minimum 64\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is a routing design topic.",
+     "id": "A",
+     "text": "Routing loops between OSPFv3 areas"
+    },
+    {
+     "explanation": "Correct. IPv6 trusts the local link by default, which on-link attackers can abuse.",
+     "id": "B",
+     "text": "Attacks from devices on the same Layer 2 segment against ND, RA and DHCPv6"
+    },
+    {
+     "explanation": "Incorrect. That is a management-plane topic.",
+     "id": "C",
+     "text": "Brute-force attacks against SSH on the router"
+    },
+    {
+     "explanation": "Incorrect. That is an inter-domain routing topic.",
+     "id": "D",
+     "text": "BGP route hijacking and prefix leaks between providers on the Internet"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "3.0",
+   "explanation": "Typical threats: rogue RAs, rogue DHCPv6 servers, ND spoofing, address theft and DAD denial of service.",
+   "id": "enarsi-300-410-v1.1-3.4-q0017",
+   "question": "What is the main risk that IPv6 first-hop security features address?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Policies are defined globally and attached per interface or VLAN.",
+     "id": "A",
+     "text": "ipv6 dhcp guard attach-policy CLIENTS"
+    },
+    {
+     "explanation": "Incorrect. This is not the IOS XE syntax.",
+     "id": "B",
+     "text": "ipv6 dhcp snooping trust CLIENTS"
+    },
+    {
+     "explanation": "Incorrect. That attaches an RA Guard policy.",
+     "id": "C",
+     "text": "ipv6 nd raguard attach-policy CLIENTS"
+    },
+    {
+     "explanation": "Incorrect. That enables a DHCPv6 server pool on a router interface.",
+     "id": "D",
+     "text": "ipv6 dhcp server CLIENTS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Example: 'ipv6 dhcp guard policy CLIENTS' / 'device-role client', then attach it to access ports.",
+   "id": "enarsi-300-410-v1.1-3.4-q0018",
+   "question": "Which command attaches the DHCPv6 Guard policy CLIENTS to an access interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The attack uses NAs, not RAs.",
+     "id": "A",
+     "text": "RA Guard, because the attacker advertises itself as a router"
+    },
+    {
+     "explanation": "Incorrect. The attack targets DAD, which uses ND.",
+     "id": "B",
+     "text": "DHCPv6 Guard, because new hosts need DHCPv6"
+    },
+    {
+     "explanation": "Incorrect. uRPF checks routed packet sources, not ND messages within the VLAN.",
+     "id": "C",
+     "text": "uRPF on the switch virtual interface of the VLAN"
+    },
+    {
+     "explanation": "Correct. The binding table lets the switch reject false ownership claims.",
+     "id": "D",
+     "text": "ND inspection with the binding table, which drops NAs for addresses not owned by the sender's port"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "DAD lets any host claim an address; FHS adds an authority (the binding table) that validates the claims.",
+   "id": "enarsi-300-410-v1.1-3.4-q0019",
+   "question": "A host on an access port sends many Neighbor Advertisements claiming every tentative address other hosts try to use during DAD. Which feature stops this denial of service?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The codes ND and DH6 show the source of each binding.",
+     "id": "A",
+     "text": "The host on Gi1/0/5 has a link-local address learned from ND and a global address learned from DHCPv6"
+    },
+    {
+     "explanation": "Incorrect. Both have the same MAC address and port.",
+     "id": "B",
+     "text": "The two addresses belong to different hosts"
+    },
+    {
+     "explanation": "Incorrect. Static entries would show the S code.",
+     "id": "C",
+     "text": "The entries are static and will never age out"
+    },
+    {
+     "explanation": "Incorrect. DH6 indicates DHCPv6.",
+     "id": "D",
+     "text": "The global address was learned through SLAAC"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Bindings learned from DHCPv6 have a higher preference level (prlvl) than those learned by ND gleaning.",
+   "id": "enarsi-300-410-v1.1-3.4-q0020",
+   "question": "Refer to the output. Which statement is correct?\n```\nSwitch# show device-tracking database\nCodes: L - Local, S - Static, ND - Neighbor Discovery, DH6 - IPv6 DHCP\n    Network Layer Address          Link Layer Address  Interface  vlan  prlvl  age  state\nND  FE80::A8BB:CCFF:FE00:2001      aabb.cc00.2001      Gi1/0/5      20  0005   45s  REACHABLE\nDH6 2001:DB8:20::1A                aabb.cc00.2001      Gi1/0/5      20  0024   45s  REACHABLE\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. RAs from end devices are dropped.",
+     "id": "A",
+     "text": "Host-role policy on access ports that connect end devices"
+    },
+    {
+     "explanation": "Incorrect. It would block the legitimate RAs.",
+     "id": "B",
+     "text": "Host-role policy on the uplink toward the default router"
+    },
+    {
+     "explanation": "Correct. Legitimate RAs from the router are allowed.",
+     "id": "C",
+     "text": "Router-role policy (or trusted port) on the uplink toward the default router"
+    },
+    {
+     "explanation": "Incorrect. RA Guard must be configured and attached.",
+     "id": "D",
+     "text": "No policy anywhere, because RA Guard is enabled on all ports by default"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "3.0",
+   "explanation": "Many deployments attach the host policy to the access VLAN or ports and a router or trusted policy to uplinks.",
+   "id": "enarsi-300-410-v1.1-3.4-q0021",
+   "question": "Which two port configurations are typical in an RA Guard deployment on an access switch? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Blocking RAs on host ports is done by the guard level or by RA Guard.",
+     "id": "A",
+     "text": "RAs from hosts are blocked automatically on every port where the glean policy is attached"
+    },
+    {
+     "explanation": "Incorrect. Glean does learn bindings.",
+     "id": "B",
+     "text": "No bindings are learned, so all traffic is dropped"
+    },
+    {
+     "explanation": "Incorrect. Glean does not validate or drop ND messages.",
+     "id": "C",
+     "text": "All spoofed ND messages are dropped"
+    },
+    {
+     "explanation": "Correct. Glean only learns; 'inspect' or 'guard' levels add validation.",
+     "id": "D",
+     "text": "Bindings are learned, but ND messages are not validated against them"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "SISF security levels: glean (learn only), inspect (validate and drop invalid ND), guard (inspect plus RA/DHCPv6 server blocking on host ports).",
+   "id": "enarsi-300-410-v1.1-3.4-q0022",
+   "question": "IPv6 Source Guard is enabled, but the device-tracking policy on the VLAN is configured with 'security-level glean'. Which behavior should the engineer expect?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "3.0",
+   "explanation": "Source Guard needs bindings; test that existing hosts appear in the database before enforcing on every port.",
+   "id": "enarsi-300-410-v1.1-3.4-q0023",
+   "model_answer": "device-tracking policy DT-USERS\n security-level guard\n tracking enable\nipv6 nd raguard policy RA-HOSTS\n device-role host\nipv6 nd raguard policy RA-ROUTER\n device-role router\nipv6 dhcp guard policy DH6-CLIENTS\n device-role client\nipv6 dhcp guard policy DH6-SERVER\n device-role server\nipv6 source-guard policy SG-USERS\ninterface range GigabitEthernet1/0/1 - 24\n switchport access vlan 20\n device-tracking attach-policy DT-USERS\n ipv6 nd raguard attach-policy RA-HOSTS\n ipv6 dhcp guard attach-policy DH6-CLIENTS\n ipv6 source-guard attach-policy SG-USERS\ninterface GigabitEthernet1/0/48\n ipv6 nd raguard attach-policy RA-ROUTER\n ipv6 dhcp guard attach-policy DH6-SERVER\nend\nshow device-tracking policies\nshow device-tracking database\nshow ipv6 nd raguard policy RA-HOSTS\nshow ipv6 dhcp guard policy DH6-CLIENTS\n",
+   "question": "On an IOS XE access switch, protect VLAN 20 users on Gi1/0/1-24: block RAs and DHCPv6 server messages from user ports, allow them on the uplink Gi1/0/48 toward the router and DHCPv6 relay, build the binding table and enforce IPv6 Source Guard on user ports. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc6105",
+    "https://www.rfc-editor.org/rfc/rfc7610",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   "source": "original",
+   "topic": "3.4",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. IOS refuses the session instead.",
+     "id": "A",
+     "text": "The user is logged in without any prompt because no password exists"
+    },
+    {
+     "explanation": "Correct. 'login' requires a line password that is not configured.",
+     "id": "B",
+     "text": "The connection is closed with 'Password required, but none set'"
+    },
+    {
+     "explanation": "Incorrect. That requires 'login local'.",
+     "id": "C",
+     "text": "The user is prompted for a username from the local database on the router"
+    },
+    {
+     "explanation": "Incorrect. The enable secret is not used as a VTY password.",
+     "id": "D",
+     "text": "The router uses the enable secret as the line password for the session"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Without AAA: 'login' uses the line password; 'login local' uses usernames; 'no login' allows access without authentication.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0001",
+   "question": "A VTY line is configured with 'login' but no 'password'. What happens when a user opens a Telnet session to the router (without AAA)?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'transport input' selects the allowed protocols for the line.",
+     "id": "A",
+     "text": "transport input local"
+    },
+    {
+     "explanation": "Incorrect. This sets a line password literally called 'local'.",
+     "id": "B",
+     "text": "password local"
+    },
+    {
+     "explanation": "Incorrect. This applies an AAA method list and needs 'aaa new-model'.",
+     "id": "C",
+     "text": "login authentication default"
+    },
+    {
+     "explanation": "Correct. Users must enter a username and password configured with 'username'.",
+     "id": "D",
+     "text": "login local"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "SSH needs a username, so 'login local' (or AAA) is required for SSH on VTY lines.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0002",
+   "question": "Which line command makes the VTY lines authenticate users against the local username database (without AAA)?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 5 minutes is a common hardened setting, not the default.",
+     "id": "A",
+     "text": "5 minutes"
+    },
+    {
+     "explanation": "Incorrect. This is not the default.",
+     "id": "B",
+     "text": "30 minutes"
+    },
+    {
+     "explanation": "Correct. 'exec-timeout 10 0' is the default.",
+     "id": "C",
+     "text": "10 minutes"
+    },
+    {
+     "explanation": "Incorrect. That needs 'exec-timeout 0 0'.",
+     "id": "D",
+     "text": "Never; idle sessions stay open until the user exits"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'exec-timeout <minutes> <seconds>'. Use 'exec-timeout 0 0' only in labs; it leaves sessions open indefinitely.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0003",
+   "question": "What is the default EXEC timeout of an idle console or VTY session on Cisco IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. 'transport input ssh' excludes Telnet.",
+     "id": "A",
+     "text": "Telnet is refused because the lines accept only SSH"
+    },
+    {
+     "explanation": "Incorrect. 'login local' works with Telnet too.",
+     "id": "B",
+     "text": "Telnet is refused because 'login local' supports only SSH clients"
+    },
+    {
+     "explanation": "Incorrect. Without an access-class, no source filtering occurs.",
+     "id": "C",
+     "text": "Telnet is refused because no access-class is applied to the VTY lines"
+    },
+    {
+     "explanation": "Incorrect. Any VTY line can accept any permitted protocol.",
+     "id": "D",
+     "text": "Telnet requires a separate set of lines, such as 'line vty 16 31'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "This is the desired hardened configuration. 'transport input telnet ssh' would allow both.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0004",
+   "question": "Telnet attempts to R1 are refused, while SSH works. Refer to the configuration. Which statement is correct?\n```\nline vty 0 15\n login local\n transport input ssh\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'ip access-group' is an interface command.",
+     "id": "A",
+     "text": "ip access-group MGMT in, configured under line vty 0 15"
+    },
+    {
+     "explanation": "Correct. It filters inbound VTY sessions by source address.",
+     "id": "B",
+     "text": "access-class MGMT in"
+    },
+    {
+     "explanation": "Incorrect. 'out' filters sessions that users start from the router to other devices.",
+     "id": "C",
+     "text": "access-class MGMT out, configured on all VTY lines"
+    },
+    {
+     "explanation": "Incorrect. This sets the source of outgoing SSH sessions and takes an interface.",
+     "id": "D",
+     "text": "ip ssh source-interface MGMT"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Use a standard ACL listing the management hosts; add 'ipv6 access-class' for IPv6 management.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0005",
+   "question": "Which command restricts which hosts can open sessions to the VTY lines?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That suppresses console logging completely.",
+     "id": "A",
+     "text": "no logging console, configured in global mode"
+    },
+    {
+     "explanation": "Incorrect. 'terminal monitor' shows logs on VTY sessions.",
+     "id": "B",
+     "text": "terminal monitor on the console line"
+    },
+    {
+     "explanation": "Incorrect. That disables the idle timeout.",
+     "id": "C",
+     "text": "exec-timeout 0 0"
+    },
+    {
+     "explanation": "Correct. IOS reprints the input line after the message.",
+     "id": "D",
+     "text": "logging synchronous"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Apply 'logging synchronous' under 'line con 0' and 'line vty 0 15'.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0006",
+   "question": "Which line command prevents console log messages from interrupting a command that is being typed?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It resets the VTY line used by the stuck session.",
+     "id": "A",
+     "text": "clear line vty 1"
+    },
+    {
+     "explanation": "Incorrect. Line 0 is the console session of the engineer.",
+     "id": "B",
+     "text": "clear line 0"
+    },
+    {
+     "explanation": "Incorrect. 'disconnect' closes outgoing sessions of the current user, not other lines.",
+     "id": "C",
+     "text": "disconnect ops"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid way to end a session.",
+     "id": "D",
+     "text": "no line vty 1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'clear line 867' (the absolute line number) works as well. A shorter 'exec-timeout' prevents stale sessions.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0007",
+   "question": "Refer to the output. A support engineer must disconnect a stuck remote session. Which command does it?\n```\nR1# show users\n    Line       User       Host(s)              Idle       Location\n*  0 con 0     admin      idle                 00:00:00\n 867 vty 1     ops        idle                 02:13:08 10.0.99.25\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Some platforms can be set to 115200, but it is not the usual default.",
+     "id": "A",
+     "text": "115200 baud, 8 data bits, no parity, 1 stop bit"
+    },
+    {
+     "explanation": "Incorrect. The data bits, parity and stop bits are wrong.",
+     "id": "B",
+     "text": "9600 baud, 7 data bits, even parity, 2 stop bits"
+    },
+    {
+     "explanation": "Correct. 9600 8N1 with no flow control.",
+     "id": "C",
+     "text": "9600 baud, 8 data bits, no parity, 1 stop bit"
+    },
+    {
+     "explanation": "Incorrect. This is not the default.",
+     "id": "D",
+     "text": "19200 baud, 8 data bits, odd parity, 1 stop bit"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "A garbled console usually means a speed mismatch between the terminal emulator and the 'speed' setting on 'line con 0'.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0008",
+   "question": "What are the default console port settings of Cisco IOS XE routers?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'login delay' only adds a delay between attempts.",
+     "id": "A",
+     "text": "login delay 120 attempts 5"
+    },
+    {
+     "explanation": "Incorrect. It sets the minimum password length.",
+     "id": "B",
+     "text": "security passwords min-length 120"
+    },
+    {
+     "explanation": "Incorrect. This closes idle sessions.",
+     "id": "C",
+     "text": "exec-timeout 2 0, configured under every VTY line"
+    },
+    {
+     "explanation": "Correct. It enters quiet mode after repeated failures.",
+     "id": "D",
+     "text": "login block-for 120 attempts 5 within 60"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Combine with 'login quiet-mode access-class <acl>' so management hosts can still log in during quiet mode.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0009",
+   "question": "Which command blocks logins for 120 seconds when 5 failed attempts occur within 60 seconds?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Hosts permitted by the ACL can still log in while quiet mode is active.",
+     "id": "A",
+     "text": "login quiet-mode access-class MGMT-HOSTS"
+    },
+    {
+     "explanation": "Incorrect. 'out' controls sessions started from the router.",
+     "id": "B",
+     "text": "access-class MGMT-HOSTS out under the VTY lines"
+    },
+    {
+     "explanation": "Incorrect. Delay does not override quiet mode.",
+     "id": "C",
+     "text": "login delay 0, so that legitimate users are not slowed down"
+    },
+    {
+     "explanation": "Incorrect. The quiet-mode exception keeps protection and admin access.",
+     "id": "D",
+     "text": "no login block-for, which is the only way to keep admin access"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Also apply 'access-class MGMT-HOSTS in' to the VTY lines so attackers cannot reach the login prompt at all.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0010",
+   "question": "R1 is under a password-guessing attack and has entered login quiet mode. Administrators at 10.0.99.0/24 are locked out too. Refer to the configuration. What should be added?\n```\nlogin block-for 300 attempts 3 within 60\nip access-list standard MGMT-HOSTS\n permit 10.0.99.0 0.0.0.255\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It uses reversible type 7.",
+     "id": "A",
+     "text": "It converts line passwords to strong scrypt hashes"
+    },
+    {
+     "explanation": "Correct. It only prevents casual viewing.",
+     "id": "B",
+     "text": "It obscures plain-text passwords with reversible type 7 encoding"
+    },
+    {
+     "explanation": "Incorrect. SSH encryption is independent.",
+     "id": "C",
+     "text": "It encrypts SSH sessions to the VTY lines"
+    },
+    {
+     "explanation": "Incorrect. 'enable secret' is hashed regardless.",
+     "id": "D",
+     "text": "It is required before 'enable secret' can be configured"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Prefer 'secret' forms (type 8/9) for usernames and enable; type 7 can be reversed easily.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0011",
+   "question": "Which statement about 'service password-encryption' is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That filters the interface but does not change the VTY check.",
+     "id": "A",
+     "text": "Apply 'ip access-group MGMT-HOSTS in' on the VRF interface"
+    },
+    {
+     "explanation": "Incorrect. Lines are not assigned to VRFs this way.",
+     "id": "B",
+     "text": "Move the VTY lines into the VRF with 'vrf forwarding MGMT'"
+    },
+    {
+     "explanation": "Correct. Without 'vrf-also', the access-class applies only to connections from the global table.",
+     "id": "C",
+     "text": "Use 'access-class MGMT-HOSTS in vrf-also'"
+    },
+    {
+     "explanation": "Incorrect. The protocol is not the problem.",
+     "id": "D",
+     "text": "Remove 'transport input ssh' from the lines"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "With 'vrf-also' the ACL is evaluated for sessions arriving through any VRF.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0012",
+   "question": "Management sessions arrive on an interface in VRF MGMT. The VTY lines have 'access-class MGMT-HOSTS in', and all sessions from the VRF are refused even from permitted hosts. Which change fixes this?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It removes authentication, which opens access instead of closing it.",
+     "id": "A",
+     "text": "no login"
+    },
+    {
+     "explanation": "Incorrect. This controls sessions started from the line to other devices.",
+     "id": "B",
+     "text": "transport output none"
+    },
+    {
+     "explanation": "Incorrect. It sets a one-second idle timeout but sessions still connect.",
+     "id": "C",
+     "text": "exec-timeout 0 1"
+    },
+    {
+     "explanation": "Correct. No protocol may connect to the lines.",
+     "id": "D",
+     "text": "transport input none"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Useful for devices managed only from the console or through other means.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0013",
+   "question": "Which command, under 'line vty 0 15', disables all incoming remote sessions on the lines?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The console is not a network transport line.",
+     "id": "A",
+     "text": "The console needs 'transport input ssh' before authentication is enforced"
+    },
+    {
+     "explanation": "Correct. Define a list (default or named) and apply it to the console.",
+     "id": "B",
+     "text": "With AAA enabled, 'login local' is ignored, and no default or named list applies to the console"
+    },
+    {
+     "explanation": "Incorrect. Named lists apply only where referenced.",
+     "id": "C",
+     "text": "The console uses VTY-LIST automatically because it is the only list"
+    },
+    {
+     "explanation": "Incorrect. AAA can authenticate the console.",
+     "id": "D",
+     "text": "AAA cannot authenticate console users"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Add 'aaa authentication login CON local' and 'login authentication CON' under 'line con 0' (or define a default list).",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0014",
+   "question": "With AAA enabled, an administrator expects the console to accept only local users, but the console asks for nothing and drops straight to the prompt. Refer to the configuration. What is the cause?\n```\naaa new-model\naaa authentication login VTY-LIST group TAC-GRP local\nline con 0\n login local\nline vty 0 15\n login authentication VTY-LIST\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'show sessions' lists outgoing sessions of the current user.",
+     "id": "A",
+     "text": "show sessions all"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "B",
+     "text": "show interfaces line"
+    },
+    {
+     "explanation": "Incorrect. VTY lines are not IP interfaces.",
+     "id": "C",
+     "text": "show ip interface brief vty"
+    },
+    {
+     "explanation": "Correct. It lists all lines and their state; 'show line vty 0' shows details.",
+     "id": "D",
+     "text": "show line"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'show users' lists who is logged in; 'show line' shows the line configuration and status.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0015",
+   "question": "Which command shows the status, speed and settings of the router's lines, including the console and VTY lines?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The line privilege level overrides the default level 1.",
+     "id": "A",
+     "text": "Level 1, because the user typed no enable password"
+    },
+    {
+     "explanation": "Correct. The line places every user that logs in on it at level 15.",
+     "id": "B",
+     "text": "Level 15"
+    },
+    {
+     "explanation": "Incorrect. Level 0 is not used by default.",
+     "id": "C",
+     "text": "Level 0, because line passwords map to level 0"
+    },
+    {
+     "explanation": "Incorrect. Line privilege works without AAA.",
+     "id": "D",
+     "text": "The login fails because privilege 15 requires AAA"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "This bypasses the enable password, so it should be avoided in production. Per-user privilege with 'login local' is better.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0016",
+   "question": "A user with privilege level 1 logs in through a VTY line configured with 'privilege level 15' and 'login' (no AAA). At which level does the session start?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Users connect to the lowest free line, so the last line stays free for the NOC.",
+     "id": "A",
+     "text": "Configure 'line vty 4' with 'access-class NOC-ONLY in' and set a non-zero exec-timeout on all lines"
+    },
+    {
+     "explanation": "Incorrect. That opens the lines to everyone and does not free them.",
+     "id": "B",
+     "text": "Remove 'access-class' from all lines so the NOC can use any line"
+    },
+    {
+     "explanation": "Incorrect. More protocols do not create more lines.",
+     "id": "C",
+     "text": "Set 'transport input telnet ssh' on all lines so more protocols can be used"
+    },
+    {
+     "explanation": "Incorrect. The console speed is unrelated.",
+     "id": "D",
+     "text": "Lower the console speed to keep VTY sessions shorter"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Also replace 'exec-timeout 0 0' with a sensible value so idle sessions are released.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0017",
+   "question": "Remote administrators sometimes cannot log in because all VTY lines are used by idle sessions. Refer to the configuration. Which change gives the NOC a guaranteed line without opening the device to everyone?\n```\nline vty 0 4\n access-class ALL-ADMINS in\n login local\n transport input ssh\n exec-timeout 0 0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Unattended console sessions close after 5 idle minutes.",
+     "id": "A",
+     "text": "exec-timeout 5 0"
+    },
+    {
+     "explanation": "Incorrect. This applies to network lines and would weaken them.",
+     "id": "B",
+     "text": "transport input all"
+    },
+    {
+     "explanation": "Correct. Users must authenticate at the console.",
+     "id": "C",
+     "text": "login authentication CON (a local or AAA list)"
+    },
+    {
+     "explanation": "Incorrect. 'no exec' disables the EXEC on the line and would lock out the console.",
+     "id": "D",
+     "text": "no exec, configured with 'privilege level 15'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Physical access is a risk too; authenticate the console and limit idle sessions.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0018",
+   "question": "Which two settings harden the console line? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It only reprints the input after messages.",
+     "id": "A",
+     "text": "logging synchronous, configured under line vty 0 15"
+    },
+    {
+     "explanation": "Correct. Log and debug messages are copied to the current terminal session.",
+     "id": "B",
+     "text": "terminal monitor"
+    },
+    {
+     "explanation": "Incorrect. That sends messages to the console port, not to VTY sessions.",
+     "id": "C",
+     "text": "logging console debugging"
+    },
+    {
+     "explanation": "Incorrect. It filters the buffer once; it does not stream messages.",
+     "id": "D",
+     "text": "show logging | include vty"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'logging monitor <level>' controls the severity sent to monitor sessions; 'terminal no monitor' stops it.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0019",
+   "question": "An administrator on a VTY session does not see any log messages while debugging. Which command shows them in that session?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 0x2142 ignores the startup configuration and is used during recovery.",
+     "id": "A",
+     "text": "0x2142"
+    },
+    {
+     "explanation": "Incorrect. 0x2100 boots to ROMMON.",
+     "id": "B",
+     "text": "0x2100"
+    },
+    {
+     "explanation": "Correct. 0x2102 boots normally and loads the startup configuration.",
+     "id": "C",
+     "text": "0x2102"
+    },
+    {
+     "explanation": "Incorrect. This is not a normal operating value.",
+     "id": "D",
+     "text": "0x0000"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Recovery requires console access; that is why the console must be physically protected. 'no service password-recovery' can disable the procedure.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0020",
+   "question": "After a password-recovery procedure, a router boots with an empty configuration. Which configuration register value is normally restored afterwards so the router loads its startup configuration again?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Many SSH sessions can be open at once.",
+     "id": "A",
+     "text": "SSH supports only one source at a time"
+    },
+    {
+     "explanation": "Correct. The implicit deny of the standard ACL blocks other sources.",
+     "id": "B",
+     "text": "The host 10.0.98.40 is not permitted by VTY-ACL, so its session is refused"
+    },
+    {
+     "explanation": "Incorrect. 'login local' does not filter sources.",
+     "id": "C",
+     "text": "VTY lines accept only one subnet because of 'login local'"
+    },
+    {
+     "explanation": "Incorrect. A standard ACL works for access-class.",
+     "id": "D",
+     "text": "The ACL must be extended and match TCP 22"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Add 'permit 10.0.98.0 0.0.0.255' to VTY-ACL. 'show ip access-lists VTY-ACL' shows the match counters.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0021",
+   "question": "An engineer can SSH to R1 from 10.0.99.25, but connections from 10.0.98.40 time out at the login stage. Refer to the configuration. Why?\n```\nip access-list standard VTY-ACL\n permit host 10.0.99.25\nline vty 0 15\n access-class VTY-ACL in\n login local\n transport input ssh\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "The VTY lines use the default AAA list automatically. Keep a local privileged user so the fallback works.",
+   "id": "enarsi-300-410-v1.1-4.1.a-q0022",
+   "model_answer": "aaa new-model\naaa authentication login default group TAC-GRP local\naaa authentication login CON local\nip access-list standard MGMT-HOSTS\n permit 10.0.99.0 0.0.0.255\nlogin block-for 120 attempts 3 within 60\nlogin quiet-mode access-class MGMT-HOSTS\nline con 0\n login authentication CON\n exec-timeout 5 0\n logging synchronous\nline vty 0 15\n access-class MGMT-HOSTS in vrf-also\n transport input ssh\n exec-timeout 10 0\n logging synchronous\nend\nshow line\nshow users\nshow login\nshow ip access-lists MGMT-HOSTS\n",
+   "question": "Harden R1's lines: console with local authentication through an AAA list, 5-minute timeout and synchronous logging; VTY 0-15 with SSH only, AAA default login list (TACACS+ group TAC-GRP then local), access only from 10.0.99.0/24 including connections that arrive through VRFs, a 10-minute timeout, and a login block of 120 s after 3 failures in 60 s with an exception for the management subnet. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+    "https://www.rfc-editor.org/rfc/rfc4253"
+   ],
+   "source": "original",
+   "topic": "4.1.a",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SSH encrypts the whole session.",
+     "id": "A",
+     "text": "SSHv2 on TCP port 22"
+    },
+    {
+     "explanation": "Incorrect. HTTPS uses TLS.",
+     "id": "B",
+     "text": "HTTPS on TCP port 443"
+    },
+    {
+     "explanation": "Incorrect. SCP is protected by SSH.",
+     "id": "C",
+     "text": "SCP, which runs over an SSH channel"
+    },
+    {
+     "explanation": "Correct. Telnet (TCP 23) is not encrypted.",
+     "id": "D",
+     "text": "Telnet"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "HTTP (TCP 80) is also clear text. Use SSH, HTTPS and SCP for management.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0001",
+   "question": "Which management protocol sends user names, passwords and commands in clear text?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The key provides the server host key.",
+     "id": "A",
+     "text": "An RSA key pair (generated with a hostname and domain name configured)"
+    },
+    {
+     "explanation": "Incorrect. HTTP is unrelated to SSH.",
+     "id": "B",
+     "text": "An enabled HTTP server with 'ip http server'"
+    },
+    {
+     "explanation": "Correct. SSH needs a username and password (or keys).",
+     "id": "C",
+     "text": "A way to authenticate users, such as 'login local' or an AAA list with usernames"
+    },
+    {
+     "explanation": "Incorrect. Keys are stored in NVRAM.",
+     "id": "D",
+     "text": "A TFTP server for storing the host key"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Typical steps: hostname, 'ip domain name', 'crypto key generate rsa modulus 2048', 'ip ssh version 2', user database, 'transport input ssh'.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0002",
+   "question": "Which two items must exist before IOS XE can accept SSH connections? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Lines cannot accept SSH while the server is disabled.",
+     "id": "A",
+     "text": "Enable 'transport input telnet ssh' on the VTY lines"
+    },
+    {
+     "explanation": "Correct. Without a key pair the SSH server stays disabled.",
+     "id": "B",
+     "text": "Generate an RSA key pair, for example with 'crypto key generate rsa modulus 2048'"
+    },
+    {
+     "explanation": "Incorrect. SSHv1 needs keys too, and it is insecure.",
+     "id": "C",
+     "text": "Configure 'ip ssh version 1' so the router does not need keys"
+    },
+    {
+     "explanation": "Incorrect. The HTTPS self-signed certificate does not enable SSH reliably and is not the intended fix.",
+     "id": "D",
+     "text": "Configure 'ip http secure-server' to create the keys"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "A hostname other than the default and an 'ip domain name' are needed to generate the default key label.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0003",
+   "question": "SSH to R1 fails. Refer to the output. What must be done?\n```\nR1# show ip ssh\nSSH Disabled - version 1.99\n%Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. SCP needs AAA and a user that is authorized at the required privilege.",
+     "id": "A",
+     "text": "'ip scp server enable', with AAA authentication and EXEC authorization configured"
+    },
+    {
+     "explanation": "Incorrect. SCP does not involve TFTP.",
+     "id": "B",
+     "text": "A TFTP server address configured with 'ip tftp source-interface'"
+    },
+    {
+     "explanation": "Incorrect. SCP runs over SSH.",
+     "id": "C",
+     "text": "'ip http server' so files are served over port 80"
+    },
+    {
+     "explanation": "Incorrect. SCP uses the SSH transport.",
+     "id": "D",
+     "text": "'transport input telnet' on the VTY lines, because SCP opens a second Telnet channel for the file data"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Typical: 'aaa new-model', 'aaa authentication login default local', 'aaa authorization exec default local', privilege 15 user, 'ip scp server enable'.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0004",
+   "question": "Which configuration requirement is specific to using the router as an SCP server for file copies?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This enables both HTTP and HTTPS.",
+     "id": "A",
+     "text": "ip http server / ip http secure-server"
+    },
+    {
+     "explanation": "Correct. Only TCP 443 with TLS is offered.",
+     "id": "B",
+     "text": "no ip http server / ip http secure-server"
+    },
+    {
+     "explanation": "Incorrect. This enables only plain HTTP.",
+     "id": "C",
+     "text": "ip http server / no ip http secure-server"
+    },
+    {
+     "explanation": "Incorrect. These are not IOS XE commands.",
+     "id": "D",
+     "text": "ip https enable / ip http disable"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Add 'ip http authentication local' (or AAA) and 'ip http access-class' to limit who can log in.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0005",
+   "question": "Which commands enable only the HTTPS web server on IOS XE and disable plain HTTP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not the configuration location for the SSH server version.",
+     "id": "A",
+     "text": "ssh version 2, configured under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. Key generation does not set the protocol version.",
+     "id": "B",
+     "text": "crypto key generate rsa version 2"
+    },
+    {
+     "explanation": "Correct. The server then accepts only SSHv2 clients.",
+     "id": "C",
+     "text": "ip ssh version 2"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "D",
+     "text": "transport input sshv2"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'version 1.99' in 'show ip ssh' means both versions are accepted; set version 2 to remove SSHv1.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0006",
+   "question": "Which command restricts SSH on IOS XE to version 2 only?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "ip ssh server address Loopback0 for every session"
+    },
+    {
+     "explanation": "Incorrect. That sets the source of TACACS+ packets, not SSH sessions.",
+     "id": "B",
+     "text": "ip tacacs source-interface Loopback0"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "C",
+     "text": "ip scp source Loopback0"
+    },
+    {
+     "explanation": "Correct. Outgoing SSH sessions are sourced from Loopback0.",
+     "id": "D",
+     "text": "ip ssh source-interface Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Stable source addresses simplify ACLs and server definitions on remote devices.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0007",
+   "question": "A TACACS+ server identifies R1 by its Loopback0 address. Which command makes SSH sessions that R1 initiates to other devices use Loopback0 as source?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are not the defaults.",
+     "id": "A",
+     "text": "60 seconds and 5 retries"
+    },
+    {
+     "explanation": "Incorrect. These are not the defaults.",
+     "id": "B",
+     "text": "30 seconds and 1 retry"
+    },
+    {
+     "explanation": "Incorrect. These are not the defaults.",
+     "id": "C",
+     "text": "300 seconds and 10 retries"
+    },
+    {
+     "explanation": "Correct. Change them with 'ip ssh time-out' and 'ip ssh authentication-retries'.",
+     "id": "D",
+     "text": "120 seconds and 3 retries"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Shorter timeouts reduce the time an unauthenticated connection can hold a VTY line.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0008",
+   "question": "What are the IOS XE defaults for the SSH negotiation timeout and authentication retries?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. HTTPS is not used by SCP.",
+     "id": "A",
+     "text": "ip http secure-server"
+    },
+    {
+     "explanation": "Incorrect. SCP works with SSHv2; version 1 should not be used.",
+     "id": "B",
+     "text": "ip ssh version 1"
+    },
+    {
+     "explanation": "Correct. Without EXEC authorization the user is not placed at privilege 15 for the SCP session.",
+     "id": "C",
+     "text": "aaa authorization exec default local"
+    },
+    {
+     "explanation": "Incorrect. SCP rides on the SSH transport, which is already allowed.",
+     "id": "D",
+     "text": "transport input scp"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "SCP checks the privilege level obtained through AAA authorization.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0009",
+   "question": "Copying a file to R1 with SCP fails with 'Privileged access required', although the same user logs in through SSH. Refer to the configuration. What is missing?\n```\naaa new-model\naaa authentication login default local\nusername backup privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY\nip scp server enable\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The source and destination are reversed.",
+     "id": "A",
+     "text": "copy flash: scp://backup@192.0.2.10/c8000v.bin"
+    },
+    {
+     "explanation": "Correct. Source first, destination second.",
+     "id": "B",
+     "text": "copy scp://backup@192.0.2.10/c8000v.bin flash:"
+    },
+    {
+     "explanation": "Incorrect. This is not IOS syntax.",
+     "id": "C",
+     "text": "scp get 192.0.2.10 c8000v.bin flash:"
+    },
+    {
+     "explanation": "Incorrect. 'ssh:' is not a file system prefix.",
+     "id": "D",
+     "text": "copy ssh://192.0.2.10/c8000v.bin flash:"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Verify the copy with 'verify /sha512 flash:<file>' (or /md5 where only that hash is published).",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0010",
+   "question": "Which command copies a new image from SCP server 192.0.2.10 to the router's flash?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VTY access-class does not filter the HTTP server.",
+     "id": "A",
+     "text": "access-class WEB-ADMINS in under line vty 0 15"
+    },
+    {
+     "explanation": "Incorrect. Changing the port is not access control.",
+     "id": "B",
+     "text": "ip http secure-port 8443"
+    },
+    {
+     "explanation": "Correct. The web server then accepts connections only from the ACL.",
+     "id": "C",
+     "text": "ip http access-class ipv4 WEB-ADMINS"
+    },
+    {
+     "explanation": "Incorrect. That would block transit traffic too.",
+     "id": "D",
+     "text": "ip access-group WEB-ADMINS in on every interface of the router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Older releases use 'ip http access-class WEB-ADMINS'; current IOS XE uses 'ip http access-class ipv4 <name>'.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0011",
+   "question": "Users from any subnet can reach the router's web GUI. Only 10.0.99.0/24 should be allowed. Refer to the configuration. Which command should be added?\n```\nip access-list standard WEB-ADMINS\n permit 10.0.99.0 0.0.0.255\nno ip http server\nip http secure-server\nip http authentication local\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Sessions are not converted.",
+     "id": "A",
+     "text": "Existing SSH sessions are converted to Telnet automatically"
+    },
+    {
+     "explanation": "Incorrect. SSH is disabled immediately.",
+     "id": "B",
+     "text": "Nothing changes until the router reloads"
+    },
+    {
+     "explanation": "Incorrect. SSH has no cached replacement key.",
+     "id": "C",
+     "text": "Only HTTPS stops; SSH continues with a cached copy of the old key until the next reload"
+    },
+    {
+     "explanation": "Correct. Generate new keys right away to restore SSH.",
+     "id": "D",
+     "text": "The SSH server is disabled until a new RSA key pair is generated"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Plan key rotation from the console or a session that survives, and generate the new key immediately.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0012",
+   "question": "An engineer runs 'crypto key zeroize rsa' on a router to remove old keys. What is the immediate effect on management access?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It shows connection number, version, mode, encryption, HMAC, state and user.",
+     "id": "A",
+     "text": "show ssh"
+    },
+    {
+     "explanation": "Incorrect. It shows the server version and settings, not each session.",
+     "id": "B",
+     "text": "show ip ssh"
+    },
+    {
+     "explanation": "Incorrect. It shows the public keys.",
+     "id": "C",
+     "text": "show crypto key mypubkey rsa"
+    },
+    {
+     "explanation": "Incorrect. It shows sockets, not SSH session details.",
+     "id": "D",
+     "text": "show ip sockets"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'show users' lists line sessions; 'show ssh' adds the SSH details.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0013",
+   "question": "Which command lists the active inbound SSH sessions with their version, cipher and user?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Upgrade the client rather than weakening the router.",
+     "id": "A",
+     "text": "The client supports only older key exchange methods that R1 no longer offers"
+    },
+    {
+     "explanation": "Incorrect. SSH is enabled, so keys exist.",
+     "id": "B",
+     "text": "The router does not have an RSA key pair"
+    },
+    {
+     "explanation": "Incorrect. Modern SSH clients work.",
+     "id": "C",
+     "text": "The VTY lines accept only Telnet"
+    },
+    {
+     "explanation": "Incorrect. SSHv2 is what the router expects.",
+     "id": "D",
+     "text": "The client is using SSH version 2 instead of SSH version 1"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "IOS XE lets administrators set algorithms ('ip ssh server algorithm kex ...'); keep strong algorithms and update old clients.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0014",
+   "question": "An old SSH client cannot connect to R1 and reports 'no matching key exchange method found'. Modern clients work. What is the most likely reason?\n```\nR1# show ip ssh\nSSH Enabled - version 2.0\nAuthentication methods:publickey,keyboard-interactive,password\nEncryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr\nKEX Algorithms:ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group14-sha256\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A self-signed certificate is used if none is configured.",
+     "id": "A",
+     "text": "HTTPS cannot be enabled until a certificate is imported from a CA"
+    },
+    {
+     "explanation": "Correct. Install a CA certificate to avoid warnings.",
+     "id": "B",
+     "text": "The router uses a self-signed certificate (TP-self-signed trustpoint), which browsers warn about"
+    },
+    {
+     "explanation": "Incorrect. HTTPS uses a trustpoint certificate.",
+     "id": "C",
+     "text": "The router reuses the SSH host key as a certificate without a trustpoint"
+    },
+    {
+     "explanation": "Incorrect. TLS requires a certificate.",
+     "id": "D",
+     "text": "HTTPS uses no certificate and falls back to HTTP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Use 'ip http secure-trustpoint <name>' to select a specific certificate.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0015",
+   "question": "Which statement about the HTTPS server certificate on an IOS XE router without a CA-issued certificate is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "telnet 10.0.12.2 /ssh ops"
+    },
+    {
+     "explanation": "Incorrect. This is not IOS syntax.",
+     "id": "B",
+     "text": "connect ssh ops@10.0.12.2"
+    },
+    {
+     "explanation": "Correct. '-l' sets the user name.",
+     "id": "C",
+     "text": "ssh -l ops 10.0.12.2"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "D",
+     "text": "ip ssh client ops 10.0.12.2"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Add '-v 2' or VRF options when needed, for example 'ssh -vrf MGMT -l ops 10.0.12.2'.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0016",
+   "question": "Which IOS XE command opens an SSH session from R1 to R2 (10.0.12.2) as user ops?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Use 'ip http authentication local' (or aaa) to authenticate local users.",
+     "id": "A",
+     "text": "The HTTPS server checks the enable password instead of local usernames"
+    },
+    {
+     "explanation": "Incorrect. The hash type is not the issue.",
+     "id": "B",
+     "text": "Scrypt hashes are not supported for HTTPS logins"
+    },
+    {
+     "explanation": "Incorrect. HTTPS works without HTTP.",
+     "id": "C",
+     "text": "The plain HTTP server must also be enabled, because HTTPS logins are first redirected through port 80"
+    },
+    {
+     "explanation": "Incorrect. Privilege 15 is normally required for full access.",
+     "id": "D",
+     "text": "The web user must have privilege level 1, because privilege 15 users are rejected by the HTTPS server"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "'ip http authentication enable' is the default method on some releases; change it to 'local' or 'aaa'.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0017",
+   "question": "The web GUI prompts for credentials, but every login fails with valid local users. Refer to the configuration. What is the cause?\n```\nno ip http server\nip http secure-server\nip http authentication enable\nusername webadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. SSH replaces Telnet.",
+     "id": "A",
+     "text": "SSH for CLI access"
+    },
+    {
+     "explanation": "Correct. SCP and SFTP replace TFTP and FTP.",
+     "id": "B",
+     "text": "SCP (or SFTP) for file transfers"
+    },
+    {
+     "explanation": "Incorrect. Plain HTTP is not encrypted.",
+     "id": "C",
+     "text": "HTTP for file transfers"
+    },
+    {
+     "explanation": "Incorrect. RSH is not secure.",
+     "id": "D",
+     "text": "RSH for CLI access"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Encrypted protocols protect credentials and configuration contents in transit.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0018",
+   "question": "Which two secure alternatives replace Telnet and TFTP for device management? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 512 is too small and below the SSHv2 minimum of 768.",
+     "id": "A",
+     "text": "512 bits"
+    },
+    {
+     "explanation": "Incorrect. 768 is the minimum for SSHv2 but weak.",
+     "id": "B",
+     "text": "768 bits"
+    },
+    {
+     "explanation": "Incorrect. 1024 is considered too weak today.",
+     "id": "C",
+     "text": "1024 bits, the largest modulus IOS XE accepts for SSH host keys"
+    },
+    {
+     "explanation": "Correct. 2048 or 4096 bits are common choices.",
+     "id": "D",
+     "text": "2048 bits or larger"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'crypto key generate rsa modulus 2048' (or 'general-keys modulus 4096').",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0019",
+   "question": "Which key size should be generated for SSH on IOS XE to meet current security practice?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The router sent an SSH version string, so SSH is running.",
+     "id": "A",
+     "text": "The RSA key is missing"
+    },
+    {
+     "explanation": "Incorrect. The client never reached authentication.",
+     "id": "B",
+     "text": "The router is configured with 'no login' on the VTY lines"
+    },
+    {
+     "explanation": "Incorrect. Timeout 0 is not valid and is not the cause.",
+     "id": "C",
+     "text": "The SSH negotiation timeout is set to 0 seconds, so the password prompt is skipped"
+    },
+    {
+     "explanation": "Correct. The banner is the SSH version string; Telnet cannot continue the encrypted exchange.",
+     "id": "D",
+     "text": "Telnet connected to the SSH port, but the client cannot speak the SSH protocol"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "This test confirms that TCP 22 is reachable (no ACL issue); use a real SSH client for the login.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0020",
+   "question": "A router has 'transport input ssh' on VTY 0-15. An engineer tries 'telnet 10.0.0.1 22' from a PC and sees an SSH banner text, but the router never asks for a password. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 80 is HTTP.",
+     "id": "A",
+     "text": "80"
+    },
+    {
+     "explanation": "Incorrect. 8080 is a common alternate HTTP port, not the default.",
+     "id": "B",
+     "text": "8080"
+    },
+    {
+     "explanation": "Correct. 'ip http secure-port' can change it.",
+     "id": "C",
+     "text": "443"
+    },
+    {
+     "explanation": "Incorrect. 22 is SSH.",
+     "id": "D",
+     "text": "22"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "RESTCONF and the web UI use the HTTPS server, so it must be enabled for them.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0021",
+   "question": "Which TCP port does the IOS XE HTTPS server listen on by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "EXEC authorization is required for SCP; the access-class protects the VTY lines, and 'ip http access-class' protects the web server.",
+   "id": "enarsi-300-410-v1.1-4.1.b-q0022",
+   "model_answer": "hostname R1\nip domain name corp.example.com\nusername admin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY\naaa new-model\naaa authentication login default local\naaa authorization exec default local\ncrypto key generate rsa modulus 2048\nip ssh version 2\nip ssh time-out 60\nip scp server enable\nip access-list standard MGMT-HOSTS\n permit 10.0.99.0 0.0.0.255\nno ip http server\nip http secure-server\nip http authentication local\nip http access-class ipv4 MGMT-HOSTS\nline vty 0 15\n transport input ssh\n access-class MGMT-HOSTS in\nend\nshow ip ssh\nshow ssh\nshow ip http server secure status\ncopy scp://admin@10.0.99.25/test.txt flash:\n",
+   "question": "Configure R1 (domain corp.example.com) for secure management: SSHv2 with a 2048-bit key, 60-second negotiation timeout, local users with AAA, SCP server for file transfers, HTTPS only with local authentication and access limited to 10.0.99.0/24, and VTY lines that accept only SSH. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc4253",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   "source": "original",
+   "topic": "4.1.b",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is FTP.",
+     "id": "A",
+     "text": "TCP 21 for control, with data on a separate connection"
+    },
+    {
+     "explanation": "Correct. TFTP read and write requests go to UDP 69.",
+     "id": "B",
+     "text": "UDP 69"
+    },
+    {
+     "explanation": "Incorrect. TFTP does not use TCP.",
+     "id": "C",
+     "text": "TCP 69, opened before every file transfer"
+    },
+    {
+     "explanation": "Incorrect. UDP 514 is syslog.",
+     "id": "D",
+     "text": "UDP 514, shared with the syslog service"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "TFTP (RFC 1350) has no authentication and no encryption; the server answers from a new ephemeral port.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0001",
+   "question": "Which transport and port does a TFTP client use to send its first request to a TFTP server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This copies from the server to the router.",
+     "id": "A",
+     "text": "copy tftp://192.0.2.10/R1-confg running-config"
+    },
+    {
+     "explanation": "Incorrect. This copies to local flash, not to the server.",
+     "id": "B",
+     "text": "copy startup-config flash:R1-confg"
+    },
+    {
+     "explanation": "Correct. Source first, destination second.",
+     "id": "C",
+     "text": "copy running-config tftp://192.0.2.10/R1-confg"
+    },
+    {
+     "explanation": "Incorrect. This is not current IOS XE syntax.",
+     "id": "D",
+     "text": "write tftp 192.0.2.10"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Without a full URL, 'copy running-config tftp:' prompts for the server address and file name.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0002",
+   "question": "Which command backs up the running configuration of R1 to TFTP server 192.0.2.10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 22 is SSH.",
+     "id": "A",
+     "text": "22 for control and 21 for data"
+    },
+    {
+     "explanation": "Incorrect. 69 is TFTP over UDP.",
+     "id": "B",
+     "text": "69 for control and 20 for data"
+    },
+    {
+     "explanation": "Correct. In active mode the server opens the data connection from port 20.",
+     "id": "C",
+     "text": "21 for control and 20 for data from the server"
+    },
+    {
+     "explanation": "Incorrect. The roles are swapped.",
+     "id": "D",
+     "text": "20 for control and 21 for data, with both connections opened by the client"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "In passive mode the client opens the data connection to a port the server announces; this works better through firewalls and NAT.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0003",
+   "question": "Which TCP ports does FTP use in active mode?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Block size does not change the source address.",
+     "id": "A",
+     "text": "ip tftp blocksize 8192"
+    },
+    {
+     "explanation": "Incorrect. This makes R1 a TFTP server.",
+     "id": "B",
+     "text": "tftp-server flash:R1-confg, so the server can pull the file from R1"
+    },
+    {
+     "explanation": "Incorrect. This affects FTP, not TFTP.",
+     "id": "C",
+     "text": "ip ftp source-interface Loopback0"
+    },
+    {
+     "explanation": "Correct. TFTP requests are then sourced from 10.255.0.1.",
+     "id": "D",
+     "text": "ip tftp source-interface Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "By default the source is the outgoing interface address, which the server does not allow.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0004",
+   "question": "The TFTP server at 192.0.2.10 accepts only requests from 10.255.0.1 (R1's Loopback0). Refer to the output. Which command fixes the problem?\n```\nR1# copy running-config tftp://192.0.2.10/R1-confg\nAddress or name of remote host [192.0.2.10]?\nDestination filename [R1-confg]?\n%Error opening tftp://192.0.2.10/R1-confg (Timed out)\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. These global commands supply default FTP credentials.",
+     "id": "A",
+     "text": "ip ftp username backup and ip ftp password CHANGE_ME_LAB_ONLY"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "username backup ftp-password CHANGE_ME_LAB_ONLY in the local database"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid AAA list type.",
+     "id": "C",
+     "text": "aaa authentication ftp default local, applied to the FTP client"
+    },
+    {
+     "explanation": "Incorrect. TFTP has no user names.",
+     "id": "D",
+     "text": "ip tftp username backup, which is shared by FTP and TFTP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Credentials can also be put in the URL ('ftp://user:password@host/file'), which exposes them in history and logs.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0005",
+   "question": "How can IOS XE be given credentials for copies to an FTP server without typing them in every URL?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The default block size is 512 bytes, not 256.",
+     "id": "A",
+     "text": "About 16 MB (65 535 x 256 bytes)"
+    },
+    {
+     "explanation": "Correct. 65 535 blocks of 512 bytes.",
+     "id": "B",
+     "text": "About 32 MB (65 535 x 512 bytes = 33 553 920 bytes)"
+    },
+    {
+     "explanation": "Incorrect. 1024-byte blocks need the blocksize option.",
+     "id": "C",
+     "text": "About 64 MB (65 535 x 1024 bytes)"
+    },
+    {
+     "explanation": "Incorrect. TFTP has no 32-bit size field.",
+     "id": "D",
+     "text": "About 4 GB, limited by the 32-bit file size field in the TFTP read request"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Larger images need the blocksize option (RFC 2348, 'ip tftp blocksize' on IOS XE), rollover support, or a different protocol such as FTP, HTTP(S) or SCP.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0006",
+   "question": "A TFTP implementation uses the default 512-byte blocks, a 16-bit block number and no block-number rollover. What is the largest file it can transfer?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "ip tftp server enable flash:"
+    },
+    {
+     "explanation": "Incorrect. This is not the IOS XE command.",
+     "id": "B",
+     "text": "service tftp"
+    },
+    {
+     "explanation": "Incorrect. This sets the client source interface and takes an interface.",
+     "id": "C",
+     "text": "ip tftp source-interface flash:"
+    },
+    {
+     "explanation": "Correct. Each served file is listed with its own 'tftp-server' command.",
+     "id": "D",
+     "text": "tftp-server flash:c8000v.bin"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "An optional ACL can restrict clients: 'tftp-server flash:c8000v.bin <acl>'.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0007",
+   "question": "Which command makes R1 serve the file flash:c8000v.bin to other routers by TFTP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only the initial request uses port 69; the rest of the transfer uses other ports.",
+     "id": "A",
+     "text": "The server sends data from a new ephemeral UDP port, which the firewall rule does not permit"
+    },
+    {
+     "explanation": "Incorrect. TFTP is all UDP.",
+     "id": "B",
+     "text": "TFTP needs TCP 69 for the data phase"
+    },
+    {
+     "explanation": "Incorrect. TFTP has no such limit.",
+     "id": "C",
+     "text": "The file name is longer than 8 characters"
+    },
+    {
+     "explanation": "Incorrect. TFTP has no authentication.",
+     "id": "D",
+     "text": "The server requires FTP credentials before sending data"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Use a firewall with TFTP inspection (ALG) or permit the ephemeral ports from the server; better, use SCP.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0008",
+   "question": "A firewall between R1 and the TFTP server allows only 'udp any host 192.0.2.10 eq 69' and the matching return traffic with source port 69. R1's TFTP copy starts (the server log shows the request) but the transfer then times out. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The size can match even if the content is corrupted.",
+     "id": "A",
+     "text": "show flash: | include bin"
+    },
+    {
+     "explanation": "Correct. The hash proves the file is intact.",
+     "id": "B",
+     "text": "verify /sha512 flash:c8000v.bin and compare with the published hash"
+    },
+    {
+     "explanation": "Incorrect. This reads the file but checks nothing.",
+     "id": "C",
+     "text": "copy flash:c8000v.bin null:"
+    },
+    {
+     "explanation": "Incorrect. It lists files without checking content.",
+     "id": "D",
+     "text": "dir /recursive flash: to compare the file date with the server copy"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "TFTP has no strong integrity check beyond UDP checksums, so always verify image hashes.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0009",
+   "question": "After copying an image by TFTP, how can an engineer confirm it was not corrupted?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. TFTP uses UDP.",
+     "id": "A",
+     "text": "It needs too many TCP connections"
+    },
+    {
+     "explanation": "Incorrect. TFTP works over IPv4.",
+     "id": "B",
+     "text": "It works only over IPv6 on IOS XE routers"
+    },
+    {
+     "explanation": "Correct. Anyone on the path can read the configuration, including passwords and keys.",
+     "id": "C",
+     "text": "It has no authentication and no encryption"
+    },
+    {
+     "explanation": "Incorrect. The copy direction is chosen by the user.",
+     "id": "D",
+     "text": "It always overwrites the startup configuration"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Prefer SCP or SFTP, or at least restrict TFTP to an isolated management network.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0010",
+   "question": "Why is TFTP considered insecure for configuration backups?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The server answered with an error, so it is reachable.",
+     "id": "A",
+     "text": "R1 has no route to 192.0.2.10"
+    },
+    {
+     "explanation": "Incorrect. Copying into running-config merges the file.",
+     "id": "B",
+     "text": "running-config cannot be a copy destination"
+    },
+    {
+     "explanation": "Incorrect. A block would cause a timeout, not a server error.",
+     "id": "C",
+     "text": "UDP 69 is blocked by an ACL on the path"
+    },
+    {
+     "explanation": "Correct. The server reports that the file does not exist.",
+     "id": "D",
+     "text": "The file name or path on the server is wrong, or the file is not in the TFTP root"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'Timed out' points to reachability or filtering; 'No such file' or 'Permission denied' points to the server side.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0011",
+   "question": "Refer to the output. What is the most likely cause?\n```\nR1# copy tftp://192.0.2.10/new-acl.txt running-config\nDestination filename [running-config]?\nAccessing tftp://192.0.2.10/new-acl.txt...\n%Error opening tftp://192.0.2.10/new-acl.txt (No such file or directory)\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A copy into running-config merges.",
+     "id": "A",
+     "text": "The running configuration is replaced completely by the file"
+    },
+    {
+     "explanation": "Incorrect. It is applied to the running configuration.",
+     "id": "B",
+     "text": "The file is saved in NVRAM only"
+    },
+    {
+     "explanation": "Incorrect. No reload happens.",
+     "id": "C",
+     "text": "The router reloads automatically so that the merged configuration file can take effect"
+    },
+    {
+     "explanation": "Correct. Existing lines not in the file remain.",
+     "id": "D",
+     "text": "The commands in the file are merged into the running configuration"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "To replace the whole configuration, use 'configure replace <url>' (with archive), which removes lines not in the file.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0012",
+   "question": "What happens when a file is copied from TFTP into running-config?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Credentials are not the problem.",
+     "id": "A",
+     "text": "ip ftp username anonymous"
+    },
+    {
+     "explanation": "Incorrect. This is a TFTP setting.",
+     "id": "B",
+     "text": "ip tftp blocksize 8192"
+    },
+    {
+     "explanation": "Incorrect. Null0 cannot source traffic.",
+     "id": "C",
+     "text": "ip ftp source-interface Null0"
+    },
+    {
+     "explanation": "Correct. The router then opens the data connection itself, which the firewall allows as outbound.",
+     "id": "D",
+     "text": "ip ftp passive"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "In active mode the server connects back to the router, which a stateful firewall without FTP inspection blocks.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0013",
+   "question": "A router copies a large image from an FTP server through a stateful firewall that does not inspect FTP. The control connection succeeds, but the data transfer never starts in active mode. Which router command is most likely to fix this?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "A",
+     "text": "show flash-config"
+    },
+    {
+     "explanation": "Incorrect. It shows configuration lines that mention flash.",
+     "id": "B",
+     "text": "show running-config | include flash"
+    },
+    {
+     "explanation": "Correct. It lists files, sizes and free space.",
+     "id": "C",
+     "text": "dir flash:"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "D",
+     "text": "show tftp files"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'show file systems' lists all available file systems (flash:, bootflash:, nvram:, tftp:, ftp:, scp: and so on).",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0014",
+   "question": "Which command lists the files in the router's flash file system with their sizes?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. TFTP uses its own acknowledgments over UDP.",
+     "id": "A",
+     "text": "FTP runs over TCP; TFTP runs over UDP"
+    },
+    {
+     "explanation": "Correct. FTP has USER/PASS commands.",
+     "id": "B",
+     "text": "FTP supports user authentication; TFTP has none"
+    },
+    {
+     "explanation": "Incorrect. Plain FTP is not encrypted either.",
+     "id": "C",
+     "text": "FTP encrypts transfers; TFTP does not"
+    },
+    {
+     "explanation": "Incorrect. It is the other way round.",
+     "id": "D",
+     "text": "TFTP supports directory listings; FTP does not"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Neither FTP nor TFTP encrypts data; use SCP, SFTP or HTTPS for confidentiality.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0015",
+   "question": "Which two differences between FTP and TFTP are correct? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The archive feature saves a copy on each 'write memory'.",
+     "id": "A",
+     "text": "archive / path tftp://192.0.2.10/$h- / write-memory"
+    },
+    {
+     "explanation": "Incorrect. 'service config' loads network configuration files at boot.",
+     "id": "B",
+     "text": "service config tftp://192.0.2.10"
+    },
+    {
+     "explanation": "Incorrect. This is not a backup feature.",
+     "id": "C",
+     "text": "boot config tftp://192.0.2.10/R1-confg"
+    },
+    {
+     "explanation": "Incorrect. Syslog does not store configurations.",
+     "id": "D",
+     "text": "logging host 192.0.2.10 config, which sends every saved configuration to the server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'$h' is replaced by the hostname; 'time-period' can add periodic archives.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0016",
+   "question": "Which configuration automatically saves a copy of the configuration to a TFTP server every time it is written to NVRAM?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Any file can be stored.",
+     "id": "A",
+     "text": "FTP cannot store configuration files"
+    },
+    {
+     "explanation": "Correct. 'Permission denied' comes from the server after login or write checks.",
+     "id": "B",
+     "text": "No FTP password is configured, or the server denies write access for user backup"
+    },
+    {
+     "explanation": "Incorrect. A block would cause a timeout; the server answered.",
+     "id": "C",
+     "text": "TCP 21 is blocked between R1 and the server"
+    },
+    {
+     "explanation": "Incorrect. FTP works for configurations.",
+     "id": "D",
+     "text": "R1 must use TFTP for configuration files, because FTP servers accept only image files"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Add 'ip ftp password ...' and check the user's write permission on the server directory.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0017",
+   "question": "An FTP copy from R1 fails immediately. Refer to the output and configuration. What is the cause?\n```\nR1# copy running-config ftp://192.0.2.20/R1-confg\n%Error opening ftp://192.0.2.20/R1-confg (Permission denied)\nR1# show running-config | include ip ftp\nip ftp username backup\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That applies to TFTP.",
+     "id": "A",
+     "text": "ip tftp source-interface Loopback0"
+    },
+    {
+     "explanation": "Correct. FTP control and data connections use the loopback address.",
+     "id": "B",
+     "text": "ip ftp source-interface Loopback0"
+    },
+    {
+     "explanation": "Incorrect. 'ip ftp passive' takes no interface.",
+     "id": "C",
+     "text": "ip ftp passive Loopback0"
+    },
+    {
+     "explanation": "Incorrect. This concerns IP source routing.",
+     "id": "D",
+     "text": "ip source-route Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Similar commands exist for TFTP, SSH, syslog, SNMP and other services.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0018",
+   "question": "Which command sets the source address of FTP connections from R1 to Loopback0?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The router is the client here.",
+     "id": "A",
+     "text": "The router must act as the TFTP server whenever a new file name is created on the remote host"
+    },
+    {
+     "explanation": "Incorrect. Block size does not affect file creation.",
+     "id": "B",
+     "text": "The router's TFTP block size is too small for new files"
+    },
+    {
+     "explanation": "Incorrect. Any name can be used.",
+     "id": "C",
+     "text": "New file names must end with -confg"
+    },
+    {
+     "explanation": "Correct. Many TFTP servers only overwrite existing files unless creation is enabled.",
+     "id": "D",
+     "text": "The TFTP daemon is not allowed to create new files (for example, it was started without its create option)"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "TFTP has no authentication, so servers often restrict file creation to reduce abuse.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0019",
+   "question": "A Linux TFTP server is used to back up router configurations. Copies of new file names fail with an access violation, while copies to existing files work. What is the most likely cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Interface MTU is configured on the interface.",
+     "id": "A",
+     "text": "The MTU of the interface used for TFTP"
+    },
+    {
+     "explanation": "Incorrect. Flash size is hardware-dependent.",
+     "id": "B",
+     "text": "The maximum size of the flash file system"
+    },
+    {
+     "explanation": "Correct. Larger blocks speed up transfers and raise the maximum file size.",
+     "id": "C",
+     "text": "The block size that IOS XE requests with the TFTP blocksize option"
+    },
+    {
+     "explanation": "Incorrect. NVRAM size is not configurable.",
+     "id": "D",
+     "text": "The size of the NVRAM area that stores the startup configuration"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Both client and server must support the option (RFC 2348); otherwise 512-byte blocks are used.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0020",
+   "question": "What does the 'ip tftp blocksize' command change?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not a file system prefix.",
+     "id": "A",
+     "text": "udp:"
+    },
+    {
+     "explanation": "Correct. For example 'copy tftp: flash:'.",
+     "id": "B",
+     "text": "tftp:"
+    },
+    {
+     "explanation": "Incorrect. This is not valid.",
+     "id": "C",
+     "text": "tf:"
+    },
+    {
+     "explanation": "Incorrect. This is not the TFTP prefix.",
+     "id": "D",
+     "text": "file:"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Other network prefixes include ftp:, http:, https:, scp: and sftp:.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0021",
+   "question": "Which file system prefix does IOS XE use for TFTP in copy commands?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Check 'show archive' for the stored file names. Firewalls must permit FTP control and data and TFTP from the loopback address.",
+   "id": "enarsi-300-410-v1.1-4.1.c-q0022",
+   "model_answer": "ip ftp source-interface Loopback0\nip ftp username backup\nip ftp password CHANGE_ME_LAB_ONLY\nip ftp passive\nip tftp source-interface Loopback0\narchive\n path ftp://192.0.2.20/$h-\n write-memory\nend\nwrite memory\nshow archive\ncopy running-config tftp://192.0.2.10/R1-confg\ndir flash:\n",
+   "question": "Configure R1 to send FTP and TFTP traffic from Loopback0, store FTP credentials (user backup, password CHANGE_ME_LAB_ONLY) with passive mode, back up the running configuration to FTP server 192.0.2.20 on every 'write memory', and verify a manual TFTP backup to 192.0.2.10.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc1350",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   "source": "original",
+   "topic": "4.1.c",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 162 is where the manager receives traps and informs.",
+     "id": "A",
+     "text": "162, the port also used by managers to receive notifications"
+    },
+    {
+     "explanation": "Incorrect. 514 is syslog.",
+     "id": "B",
+     "text": "514, shared with the syslog service"
+    },
+    {
+     "explanation": "Correct. Agents listen on UDP 161.",
+     "id": "C",
+     "text": "161"
+    },
+    {
+     "explanation": "Incorrect. 69 is TFTP.",
+     "id": "D",
+     "text": "69, shared with TFTP"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Manager to agent: UDP 161. Agent to manager (traps/informs): UDP 162.",
+   "id": "enarsi-300-410-v1.1-4.2-q0001",
+   "question": "On which UDP port does an SNMP agent on a router receive Get and Set requests?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It provides neither.",
+     "id": "A",
+     "text": "noAuthNoPriv"
+    },
+    {
+     "explanation": "Incorrect. It authenticates but does not encrypt.",
+     "id": "B",
+     "text": "authNoPriv"
+    },
+    {
+     "explanation": "Correct. Messages are authenticated (for example SHA) and encrypted (for example AES).",
+     "id": "C",
+     "text": "authPriv"
+    },
+    {
+     "explanation": "Incorrect. This level does not exist; privacy requires authentication.",
+     "id": "D",
+     "text": "privNoAuth"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "IOS keywords: 'noauth', 'auth' and 'priv' in 'snmp-server group <name> v3 <level>'.",
+   "id": "enarsi-300-410-v1.1-4.2-q0002",
+   "question": "A security policy requires every SNMPv3 message on R1 to be both authenticated and encrypted. Which security level must the SNMPv3 group use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SNMP normally uses UDP.",
+     "id": "A",
+     "text": "It works only over TCP"
+    },
+    {
+     "explanation": "Correct. Anyone capturing packets learns the community.",
+     "id": "B",
+     "text": "The community string is sent in clear text and acts as a shared password"
+    },
+    {
+     "explanation": "Incorrect. v2c supports 64-bit counters.",
+     "id": "C",
+     "text": "It cannot read interface counters"
+    },
+    {
+     "explanation": "Incorrect. v2c supports traps and informs.",
+     "id": "D",
+     "text": "It does not support traps or informs, so events must be polled by the manager"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Protect v2c with ACLs and read-only communities, or use SNMPv3 with authPriv.",
+   "id": "enarsi-300-410-v1.1-4.2-q0003",
+   "question": "What is the main security weakness of SNMPv2c?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SNMP has no line or process with access-class.",
+     "id": "A",
+     "text": "access-class 10 in under the SNMP process"
+    },
+    {
+     "explanation": "Incorrect. The access mode comes before the ACL.",
+     "id": "B",
+     "text": "snmp-server community NMS-RO 10 RO"
+    },
+    {
+     "explanation": "Incorrect. 'snmp-server host' defines notification receivers.",
+     "id": "C",
+     "text": "snmp-server host 10 NMS-RO"
+    },
+    {
+     "explanation": "Correct. The ACL number at the end restricts which managers may use the community.",
+     "id": "D",
+     "text": "snmp-server community NMS-RO RO 10"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Requests from other sources increase the 'Illegal operation' or 'Unknown community' counters and are not answered.",
+   "id": "enarsi-300-410-v1.1-4.2-q0004",
+   "question": "Which command limits SNMPv2c read-only access with community NMS-RO to the hosts in ACL 10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The counters show community-based requests.",
+     "id": "A",
+     "text": "The NMS uses SNMPv3, so v2c communities are ignored"
+    },
+    {
+     "explanation": "Incorrect. Polling uses UDP 161 toward the router.",
+     "id": "B",
+     "text": "UDP 162 is blocked toward the NMS"
+    },
+    {
+     "explanation": "Incorrect. Read-only allows Get requests.",
+     "id": "C",
+     "text": "The community is read-only, so Get requests fail"
+    },
+    {
+     "explanation": "Correct. The ACL allows only 10.0.98.0/24.",
+     "id": "D",
+     "text": "ACL 10 does not permit 10.0.99.50, so its requests are rejected"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Add 'access-list 10 permit host 10.0.99.50'. 'Unknown community name' means a wrong string; 'Illegal operation' often means an ACL or view denial.",
+   "id": "enarsi-300-410-v1.1-4.2-q0005",
+   "question": "The NMS at 10.0.99.50 receives no responses from R1. Refer to the configuration and output. What is the cause?\n```\naccess-list 10 permit 10.0.98.0 0.0.0.255\nsnmp-server community NMS-RO RO 10\nR1# show snmp | include community\n    37 Unknown community name\n    122 Illegal operation for community name supplied\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It shows groups, not the users themselves.",
+     "id": "A",
+     "text": "show snmp group"
+    },
+    {
+     "explanation": "Incorrect. It lists line sessions.",
+     "id": "B",
+     "text": "show users"
+    },
+    {
+     "explanation": "Correct. It lists users, their group, engine ID and auth/priv protocols.",
+     "id": "C",
+     "text": "show snmp user"
+    },
+    {
+     "explanation": "Incorrect. It lists communities.",
+     "id": "D",
+     "text": "show snmp community"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Because the keys are localized and stored separately, they are not displayed in the configuration for security.",
+   "id": "enarsi-300-410-v1.1-4.2-q0006",
+   "question": "SNMPv3 users created with 'snmp-server user' do not appear in 'show running-config'. Where can they be verified?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Both use UDP 162.",
+     "id": "A",
+     "text": "Traps use TCP; informs use UDP"
+    },
+    {
+     "explanation": "Correct. Informs are more reliable but use more resources.",
+     "id": "B",
+     "text": "Informs are acknowledged by the manager and retransmitted if lost; traps are not"
+    },
+    {
+     "explanation": "Incorrect. Agents send both.",
+     "id": "C",
+     "text": "Traps are sent by the manager; informs are sent by agents"
+    },
+    {
+     "explanation": "Incorrect. Informs were introduced in SNMPv2c.",
+     "id": "D",
+     "text": "Informs exist only in SNMPv1, so v2c and v3 managers must use traps instead"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'snmp-server host <ip> informs version 2c <community>' sends informs instead of traps.",
+   "id": "enarsi-300-410-v1.1-4.2-q0007",
+   "question": "What is the difference between an SNMP trap and an SNMP inform?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Changing the engine ID invalidates the stored localized keys.",
+     "id": "A",
+     "text": "SNMPv3 user keys are localized with the engine ID, so existing users must be configured again"
+    },
+    {
+     "explanation": "Incorrect. The engine ID is not an IP address.",
+     "id": "B",
+     "text": "The engine ID must match the NMS IP address"
+    },
+    {
+     "explanation": "Incorrect. The version does not change.",
+     "id": "C",
+     "text": "Changing the engine ID switches the router to SNMPv2c"
+    },
+    {
+     "explanation": "Incorrect. Discovery happens per request; the problem is on the router.",
+     "id": "D",
+     "text": "The NMS must be rebooted before it can discover the router's new engine ID and send requests again"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Set the engine ID first, then create users. Re-enter 'snmp-server user' with the passwords after any change.",
+   "id": "enarsi-300-410-v1.1-4.2-q0008",
+   "question": "After an engineer changed R1's SNMP engine ID with 'snmp-server engineID local', the NMS can no longer authenticate with SNMPv3 user NMSUSER. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It defines the group and its security level.",
+     "id": "A",
+     "text": "snmp-server group NMS-GROUP v3 priv"
+    },
+    {
+     "explanation": "Correct. It creates the user with SHA and AES-128.",
+     "id": "B",
+     "text": "snmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY"
+    },
+    {
+     "explanation": "Incorrect. Communities are for v1/v2c.",
+     "id": "C",
+     "text": "snmp-server community NMSUSER RW"
+    },
+    {
+     "explanation": "Incorrect. This is not a valid command.",
+     "id": "D",
+     "text": "snmp-server enable v3"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Optional: add views ('read', 'write', 'notify') to the group and an ACL to restrict managers.",
+   "id": "enarsi-300-410-v1.1-4.2-q0009",
+   "question": "Which two commands are needed to create an SNMPv3 user with authentication and encryption? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SHA is supported.",
+     "id": "A",
+     "text": "SHA is not supported with SNMPv3 on IOS XE"
+    },
+    {
+     "explanation": "Incorrect. Order is not the cause here.",
+     "id": "B",
+     "text": "The user must be created before the group"
+    },
+    {
+     "explanation": "Correct. The NMS must use AES privacy with the configured key.",
+     "id": "C",
+     "text": "The group requires authPriv, but the NMS sends authNoPriv requests"
+    },
+    {
+     "explanation": "Incorrect. v3 works on its own.",
+     "id": "D",
+     "text": "The router also needs a v2c read community before any SNMPv3 request can be answered"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "The security level of requests must meet the group's level; configure the NMS for authPriv with the same protocols and keys.",
+   "id": "enarsi-300-410-v1.1-4.2-q0010",
+   "question": "The NMS uses user NMSUSER with security level authNoPriv and receives errors. Refer to the configuration. What is wrong?\n```\nsnmp-server group NMS-GROUP v3 priv\nsnmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "snmp-server community NMS-TRAP host 10.0.99.50"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "snmp-server trap 10.0.99.50 NMS-TRAP"
+    },
+    {
+     "explanation": "Incorrect. This configures syslog.",
+     "id": "C",
+     "text": "logging host 10.0.99.50 snmp, which forwards SNMP events as syslog-style traps"
+    },
+    {
+     "explanation": "Correct. Add 'snmp-server enable traps' for the trap types to send.",
+     "id": "D",
+     "text": "snmp-server host 10.0.99.50 version 2c NMS-TRAP"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Without 'snmp-server enable traps ...', no traps are generated even if a host is defined.",
+   "id": "enarsi-300-410-v1.1-4.2-q0011",
+   "question": "Which command sends SNMPv2c traps to the NMS at 10.0.99.50 using community NMS-TRAP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Traps and informs are sent from the loopback address.",
+     "id": "A",
+     "text": "snmp-server trap-source Loopback0"
+    },
+    {
+     "explanation": "Incorrect. This syntax is not the standard command for traps.",
+     "id": "B",
+     "text": "snmp-server source-interface informs Loopback0 only"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "C",
+     "text": "ip snmp source Loopback0"
+    },
+    {
+     "explanation": "Incorrect. That sets the syslog source.",
+     "id": "D",
+     "text": "logging source-interface Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Consistent source addresses help the NMS associate traps with the right device.",
+   "id": "enarsi-300-410-v1.1-4.2-q0012",
+   "question": "The NMS only accepts traps from R1's Loopback0 address. Which command sets the source of SNMP traps?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'show snmp' does that.",
+     "id": "A",
+     "text": "It displays SNMP counters in the CLI"
+    },
+    {
+     "explanation": "Incorrect. Encryption is done by the v3 privacy protocol.",
+     "id": "B",
+     "text": "It encrypts the selected OIDs"
+    },
+    {
+     "explanation": "Correct. Views include or exclude OID subtrees.",
+     "id": "C",
+     "text": "It defines which MIB subtrees (OIDs) a group or community can access"
+    },
+    {
+     "explanation": "Incorrect. The NMS sets its own polling interval.",
+     "id": "D",
+     "text": "It sets the polling interval that the NMS must use for each subtree of the MIB"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Example: 'snmp-server view LIMITED iso included' and 'snmp-server view LIMITED 1.3.6.1.6.3 excluded'.",
+   "id": "enarsi-300-410-v1.1-4.2-q0013",
+   "question": "What is the purpose of an SNMP view?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Set writes values.",
+     "id": "A",
+     "text": "Set"
+    },
+    {
+     "explanation": "Incorrect. Traps are notifications from the agent.",
+     "id": "B",
+     "text": "Trap"
+    },
+    {
+     "explanation": "Incorrect. Informs are acknowledged notifications.",
+     "id": "C",
+     "text": "Inform, with every requested row sent in one acknowledged message"
+    },
+    {
+     "explanation": "Correct. GetBulk returns many variables in one response.",
+     "id": "D",
+     "text": "GetBulk"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "GetBulk was introduced in SNMPv2 and is also available in SNMPv3.",
+   "id": "enarsi-300-410-v1.1-4.2-q0014",
+   "question": "Which SNMPv2c operation retrieves large tables, such as interface counters, more efficiently than repeated GetNext requests?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Counter size has nothing to do with encryption.",
+     "id": "A",
+     "text": "32-bit counters are encrypted and require SNMPv3"
+    },
+    {
+     "explanation": "Correct. Polling intervals of minutes would miss several wraps.",
+     "id": "B",
+     "text": "32-bit counters wrap after about 4.3 GB, which takes only a few seconds at 10 Gbps"
+    },
+    {
+     "explanation": "Incorrect. The update rate is the same.",
+     "id": "C",
+     "text": "64-bit counters are updated by the router more often than 32-bit counters on fast interfaces"
+    },
+    {
+     "explanation": "Incorrect. ifInOctets counts bytes.",
+     "id": "D",
+     "text": "32-bit counters count packets, not bytes"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "2^32 bytes = 4 294 967 296 bytes = about 34.4 Gbit, so a fully loaded 10-Gbps link wraps the counter in about 3.4 seconds. 64-bit counters need SNMPv2c or v3.",
+   "id": "enarsi-300-410-v1.1-4.2-q0015",
+   "question": "Why should 64-bit counters (ifHCInOctets) be polled instead of 32-bit counters (ifInOctets) on 10-Gbps interfaces?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. ILMI is an internal entry.",
+     "id": "A",
+     "text": "The ILMI community blocks all other communities"
+    },
+    {
+     "explanation": "Correct. The strings must match exactly.",
+     "id": "B",
+     "text": "Communities are case-sensitive, and the router has 'nms-ro' while the NMS sends 'NMS-RO'"
+    },
+    {
+     "explanation": "Incorrect. It shows 'active'.",
+     "id": "C",
+     "text": "The community is stored in NVRAM and is not active yet"
+    },
+    {
+     "explanation": "Incorrect. Longer names are allowed.",
+     "id": "D",
+     "text": "Community names are limited to six characters, so 'NMS-RO' was truncated by the router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'show snmp' would show increasing 'Unknown community name' counters for this mismatch.",
+   "id": "enarsi-300-410-v1.1-4.2-q0016",
+   "question": "Refer to the output. The NMS polls with community 'NMS-RO' and gets no answer. What is the most likely cause?\n```\nR1# show snmp community\nCommunity name: ILMI\nCommunity Index: cisco0\nCommunity name: nms-ro\nCommunity Index: cisco1\nstorage-type: nonvolatile        active access-list: 10\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The User-based Security Model authenticates each message.",
+     "id": "A",
+     "text": "Per-user authentication with HMAC"
+    },
+    {
+     "explanation": "Correct. For example AES-128.",
+     "id": "B",
+     "text": "Encryption of SNMP payloads (privacy)"
+    },
+    {
+     "explanation": "Incorrect. SNMPv3 normally uses UDP.",
+     "id": "C",
+     "text": "TCP transport for all operations"
+    },
+    {
+     "explanation": "Incorrect. GetBulk already exists in v2c.",
+     "id": "D",
+     "text": "The GetBulk operation"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "SNMPv3 also adds the View-based Access Control Model and message integrity and replay protection.",
+   "id": "enarsi-300-410-v1.1-4.2-q0017",
+   "question": "Which two features does SNMPv3 add compared with SNMPv2c? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Traps do not need a write community.",
+     "id": "A",
+     "text": "snmp-server community NMS-TRAP RW"
+    },
+    {
+     "explanation": "Correct. It enables generation of the notification types.",
+     "id": "B",
+     "text": "snmp-server enable traps"
+    },
+    {
+     "explanation": "Incorrect. It enables the SNMP manager function, not traps.",
+     "id": "C",
+     "text": "snmp-server manager"
+    },
+    {
+     "explanation": "Incorrect. This sets the syslog severity sent to servers.",
+     "id": "D",
+     "text": "logging trap notifications"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Enable specific types (for example 'snmp-server enable traps snmp linkdown linkup') to keep trap volume reasonable.",
+   "id": "enarsi-300-410-v1.1-4.2-q0018",
+   "question": "The NMS receives no traps from R1 although 'snmp-server host 10.0.99.50 version 2c NMS-TRAP' is configured. Which command is most likely missing?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Polling and traps use different ports and directions.",
+     "id": "A",
+     "text": "The firewall permits UDP 161 toward R1 but blocks UDP 162 toward the NMS"
+    },
+    {
+     "explanation": "Incorrect. v2c supports traps.",
+     "id": "B",
+     "text": "The NMS needs informs because traps are not supported in v2c"
+    },
+    {
+     "explanation": "Incorrect. They can differ.",
+     "id": "C",
+     "text": "The trap community must match the read-only community"
+    },
+    {
+     "explanation": "Incorrect. Traps are routed like any UDP packet.",
+     "id": "D",
+     "text": "The router can send traps only to NMS servers in the same subnet"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Check the firewall for UDP from R1 (or its trap source) to the NMS on port 162.",
+   "id": "enarsi-300-410-v1.1-4.2-q0019",
+   "question": "The NMS (10.0.99.50) polls R1 successfully, but traps from R1 never arrive. A firewall sits between them. Which statement is the most likely explanation?\n```\nR1# show snmp host\nNotification host: 10.0.99.50  udp-port: 162   type: trap\nuser: NMS-TRAP  security model: v2c\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SNMP reads MIB objects, not configuration text.",
+     "id": "A",
+     "text": "The running configuration file"
+    },
+    {
+     "explanation": "Incorrect. Syslog is a separate service.",
+     "id": "B",
+     "text": "The syslog buffer, which also stores events"
+    },
+    {
+     "explanation": "Incorrect. NetFlow is a separate feature.",
+     "id": "C",
+     "text": "The NetFlow cache with its flow records"
+    },
+    {
+     "explanation": "Correct. The agent exposes MIB objects such as ifTable and sysUpTime.",
+     "id": "D",
+     "text": "The MIB, organized as a tree of OIDs"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Each object has an OID, for example 1.3.6.1.2.1.1.3 for sysUpTime.",
+   "id": "enarsi-300-410-v1.1-4.2-q0020",
+   "question": "Which SNMP component stores the variables that an NMS can read from a router?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They do not affect traps.",
+     "id": "A",
+     "text": "RW communities disable SNMP traps"
+    },
+    {
+     "explanation": "Incorrect. The transport is unchanged.",
+     "id": "B",
+     "text": "RW communities make the router use TCP for SNMP"
+    },
+    {
+     "explanation": "Correct. Write access can change or exfiltrate configuration.",
+     "id": "C",
+     "text": "Anyone who learns the clear-text community can change settings, for example through config copy MIBs"
+    },
+    {
+     "explanation": "Incorrect. There is no such limit.",
+     "id": "D",
+     "text": "RW communities are limited to 10 characters, which makes them easy to guess by brute force"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Avoid RW with v2c; if writes are needed, use SNMPv3 authPriv with a restrictive view and ACL.",
+   "id": "enarsi-300-410-v1.1-4.2-q0021",
+   "question": "Why is configuring an SNMPv2c RW community without an ACL dangerous?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Remove any 'snmp-server community' lines. The NMS must use authPriv with the same protocols and keys.",
+   "id": "enarsi-300-410-v1.1-4.2-q0022",
+   "model_answer": "ip access-list standard SNMP-NMS\n permit host 10.0.99.50\nsnmp-server group NMS-GROUP v3 priv access SNMP-NMS\nsnmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY\nsnmp-server trap-source Loopback0\nsnmp-server enable traps snmp linkdown linkup\nsnmp-server host 10.0.99.50 version 3 priv NMSUSER\nend\nshow snmp user\nshow snmp group\nshow snmp host\nshow snmp\n",
+   "question": "Configure SNMPv3 on R1 for NMS 10.0.99.50: group NMS-GROUP with authPriv, user NMSUSER (SHA, AES-128, keys CHANGE_ME_LAB_ONLY), access only from the NMS, link up/down traps sent as v3 authPriv to the NMS from Loopback0, and no v2c communities. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3411",
+    "https://www.rfc-editor.org/rfc/rfc3414",
+    "https://www.rfc-editor.org/rfc/rfc3416"
+   ],
+   "source": "original",
+   "topic": "4.2",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Level 2 is critical.",
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "explanation": "Incorrect. Level 6 is informational.",
+     "id": "B",
+     "text": "6"
+    },
+    {
+     "explanation": "Incorrect. Level 5 is notifications.",
+     "id": "C",
+     "text": "5"
+    },
+    {
+     "explanation": "Correct. 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging.",
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "A lower number means a more severe message.",
+   "id": "enarsi-300-410-v1.1-4.3-q0001",
+   "question": "An engineer sets a router's syslog threshold by number instead of by keyword. Which number is equivalent to the 'warnings' keyword?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The level includes all more severe messages too.",
+     "id": "A",
+     "text": "Only messages of severity 4 (warnings)"
+    },
+    {
+     "explanation": "Correct. The configured level and all lower numbers are sent.",
+     "id": "B",
+     "text": "Messages of severity 0 through 4"
+    },
+    {
+     "explanation": "Incorrect. Less severe messages (higher numbers) are excluded.",
+     "id": "C",
+     "text": "Messages of severity 4 through 7"
+    },
+    {
+     "explanation": "Incorrect. Messages above level 4 are not sent.",
+     "id": "D",
+     "text": "All messages, but warnings are flagged as urgent"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "The same rule applies to 'logging console', 'logging monitor' and 'logging buffered' levels.",
+   "id": "enarsi-300-410-v1.1-4.3-q0002",
+   "question": "R1 is configured with 'logging trap warnings'. Which messages are sent to the syslog server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Classic syslog uses UDP 514.",
+     "id": "A",
+     "text": "UDP 514"
+    },
+    {
+     "explanation": "Incorrect. TCP 49 is TACACS+.",
+     "id": "B",
+     "text": "TCP 49, the port shared with TACACS+"
+    },
+    {
+     "explanation": "Incorrect. UDP 162 is SNMP notifications.",
+     "id": "C",
+     "text": "UDP 162, the port shared with SNMP traps"
+    },
+    {
+     "explanation": "Incorrect. UDP 123 is NTP.",
+     "id": "D",
+     "text": "UDP 123, the port shared with NTP"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "IOS XE can also send syslog over TCP ('logging host <ip> transport tcp port <n>') when reliability is needed.",
+   "id": "enarsi-300-410-v1.1-4.3-q0003",
+   "question": "A firewall sits between R1 and its syslog collector, which uses the default classic syslog transport. Which traffic must the firewall permit from R1?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'logging host' sends messages to a server.",
+     "id": "A",
+     "text": "logging host 65536 informational"
+    },
+    {
+     "explanation": "Incorrect. The console has no buffer size.",
+     "id": "B",
+     "text": "logging console 65536"
+    },
+    {
+     "explanation": "Correct. Size in bytes, then the severity.",
+     "id": "C",
+     "text": "logging buffered 65536 informational"
+    },
+    {
+     "explanation": "Incorrect. 'logging history' controls messages kept for SNMP.",
+     "id": "D",
+     "text": "logging history size 65536, which keeps the last 64 KB of messages for later display"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "The buffer is circular: when full, the oldest messages are overwritten. 'show logging' displays it.",
+   "id": "enarsi-300-410-v1.1-4.3-q0004",
+   "question": "Which command stores messages of severity 0-6 in a 64 KB local buffer?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Interface down messages (LINK-3-UPDOWN) are level 3, but this is the line protocol message.",
+     "id": "A",
+     "text": "3 (errors)"
+    },
+    {
+     "explanation": "Correct. The number between the facility and mnemonic is the severity.",
+     "id": "B",
+     "text": "5 (notifications)"
+    },
+    {
+     "explanation": "Incorrect. The message shows 5.",
+     "id": "C",
+     "text": "1 (alerts)"
+    },
+    {
+     "explanation": "Incorrect. Debug messages are level 7.",
+     "id": "D",
+     "text": "7 (debugging), because the message was produced by an interface debug"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Format: %FACILITY-SEVERITY-MNEMONIC: text. With 'logging trap warnings', this message would not reach the server.",
+   "id": "enarsi-300-410-v1.1-4.3-q0005",
+   "question": "Refer to the log. What severity does the message have?\n```\nDec 22 10:14:03.517 UTC: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to down\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This shows time since boot.",
+     "id": "A",
+     "text": "service timestamps log uptime"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "clock timezone msec localtime"
+    },
+    {
+     "explanation": "Correct. Messages show the date, time in ms and the zone name.",
+     "id": "C",
+     "text": "service timestamps log datetime msec localtime show-timezone"
+    },
+    {
+     "explanation": "Incorrect. This is not the IOS XE command.",
+     "id": "D",
+     "text": "logging timestamp msec localtime show-timezone, entered once in global configuration mode"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Use the same for debugs: 'service timestamps debug datetime msec localtime show-timezone'. Synchronize the clock with NTP.",
+   "id": "enarsi-300-410-v1.1-4.3-q0006",
+   "question": "Which command adds millisecond date and time stamps with the local time zone to log messages?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Buffer size does not change time stamps.",
+     "id": "A",
+     "text": "The logging buffer is too small"
+    },
+    {
+     "explanation": "Correct. Configure NTP so all devices share the same time.",
+     "id": "B",
+     "text": "The router's clock is not synchronized; the asterisk marks an unauthoritative time"
+    },
+    {
+     "explanation": "Incorrect. A date is shown, so datetime stamps are configured.",
+     "id": "C",
+     "text": "Timestamps are set to uptime"
+    },
+    {
+     "explanation": "Incorrect. This is the router's local buffer.",
+     "id": "D",
+     "text": "The syslog server rewrites the time stamps of every message stored in the local buffer of R1"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Without NTP the clock often starts at a default date after boot. 'show ntp status' confirms synchronization.",
+   "id": "enarsi-300-410-v1.1-4.3-q0007",
+   "question": "Log messages from two routers cannot be correlated: R1 shows the times below while the event happened at about 10:14 UTC. What is the root cause?\n```\nR1# show logging | include UPDOWN\n*Mar  1 04:12:55.207: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to down\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It copies log and debug output to the current VTY session.",
+     "id": "A",
+     "text": "terminal monitor"
+    },
+    {
+     "explanation": "Incorrect. That affects the console port only.",
+     "id": "B",
+     "text": "logging console debugging"
+    },
+    {
+     "explanation": "Incorrect. It lists which debugs are enabled.",
+     "id": "C",
+     "text": "show debugging"
+    },
+    {
+     "explanation": "Incorrect. It only keeps the typed command readable.",
+     "id": "D",
+     "text": "logging synchronous"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'logging monitor <level>' must also allow the level (debugging = 7) for debug output.",
+   "id": "enarsi-300-410-v1.1-4.3-q0008",
+   "question": "An engineer connected through SSH enables a debug but sees no output. Which command shows the messages in the SSH session?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It shows IPv4 packets.",
+     "id": "A",
+     "text": "The debug shows only IPv6 packets"
+    },
+    {
+     "explanation": "Incorrect. Debugs can be shown on VTY with terminal monitor.",
+     "id": "B",
+     "text": "Debugs work only on the console line"
+    },
+    {
+     "explanation": "Correct. Use an ACL with the debug, or tools like Embedded Packet Capture, for transit traffic.",
+     "id": "C",
+     "text": "CEF-switched packets bypass the process path, so the debug sees mainly process-switched and router-destined traffic"
+    },
+    {
+     "explanation": "Incorrect. Debugs start immediately.",
+     "id": "D",
+     "text": "The router must be reloaded before IP debugs can display packets that are forwarded by CEF in hardware"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Never run an unfiltered 'debug ip packet' in production; always add an ACL and consider the CPU load.",
+   "id": "enarsi-300-410-v1.1-4.3-q0009",
+   "question": "On a busy router, 'debug ip packet' shows almost nothing for traffic passing through it. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "debug ip packet host 10.1.1.10 10.2.2.20"
+    },
+    {
+     "explanation": "Incorrect. 'terminal monitor' has no ACL option.",
+     "id": "B",
+     "text": "terminal monitor 101, which filters the debug output shown in the current session"
+    },
+    {
+     "explanation": "Incorrect. 'logging trap' takes a severity.",
+     "id": "C",
+     "text": "logging trap 101"
+    },
+    {
+     "explanation": "Correct. The debug then reports only packets matched by the ACL.",
+     "id": "D",
+     "text": "Create ACL 101 matching the hosts and use 'debug ip packet 101 detail'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Filtered debugs are a form of conditional debugging that keeps output and CPU impact small.",
+   "id": "enarsi-300-410-v1.1-4.3-q0010",
+   "question": "How can 'debug ip packet' output be limited to traffic between hosts 10.1.1.10 and 10.2.2.20?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Conditions are removed with 'no debug condition'.",
+     "id": "A",
+     "text": "It disables debugging on all other interfaces permanently"
+    },
+    {
+     "explanation": "Incorrect. Interfaces are not affected.",
+     "id": "B",
+     "text": "It shuts down the interface while debugging"
+    },
+    {
+     "explanation": "Correct. Only matching output is generated for condition-aware debugs.",
+     "id": "C",
+     "text": "It limits supported debugs to events associated with that interface"
+    },
+    {
+     "explanation": "Incorrect. Output destination is not changed.",
+     "id": "D",
+     "text": "It sends all debug output to a syslog server that is reachable through that interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'show debugging condition' lists conditions. Remove them after troubleshooting.",
+   "id": "enarsi-300-410-v1.1-4.3-q0011",
+   "question": "What does 'debug condition interface GigabitEthernet0/0/1' do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This disables logging destinations.",
+     "id": "A",
+     "text": "no logging on"
+    },
+    {
+     "explanation": "Incorrect. Debugs keep running; only the display stops.",
+     "id": "B",
+     "text": "terminal no monitor"
+    },
+    {
+     "explanation": "Correct. It is equivalent to 'no debug all'.",
+     "id": "C",
+     "text": "undebug all"
+    },
+    {
+     "explanation": "Incorrect. It clears the buffer.",
+     "id": "D",
+     "text": "clear logging"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Keep 'undebug all' ready before starting a debug on a production device.",
+   "id": "enarsi-300-410-v1.1-4.3-q0012",
+   "question": "Which command turns off all running debugs immediately?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Raise 'logging trap' to debugging to send debugs (carefully).",
+     "id": "A",
+     "text": "Debug messages are severity 7, and the server receives only levels 0-6"
+    },
+    {
+     "explanation": "Incorrect. Debugs can be sent to servers.",
+     "id": "B",
+     "text": "Debug output can only be stored in the buffer"
+    },
+    {
+     "explanation": "Incorrect. Transport does not matter.",
+     "id": "C",
+     "text": "The syslog server must use TCP to receive debugs"
+    },
+    {
+     "explanation": "Incorrect. Destinations are independent.",
+     "id": "D",
+     "text": "'logging buffered' disables remote logging for any severity above the buffered level"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Each destination has its own severity threshold; the buffer here does capture debugs.",
+   "id": "enarsi-300-410-v1.1-4.3-q0013",
+   "question": "The syslog server receives interface and routing messages from R1, but none of the debug output the engineer enabled. Refer to the configuration. Why?\n```\nlogging host 192.0.2.50\nlogging trap informational\nlogging buffered 65536 debugging\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. local0 is not the default.",
+     "id": "A",
+     "text": "local0"
+    },
+    {
+     "explanation": "Incorrect. kern is used by operating system kernels.",
+     "id": "B",
+     "text": "kern"
+    },
+    {
+     "explanation": "Incorrect. auth is for security messages on hosts.",
+     "id": "C",
+     "text": "auth"
+    },
+    {
+     "explanation": "Correct. Change it with 'logging facility <name>'.",
+     "id": "D",
+     "text": "local7"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Servers can sort messages by facility; using a different facility per device group is common.",
+   "id": "enarsi-300-410-v1.1-4.3-q0014",
+   "question": "Which syslog facility do Cisco IOS XE devices use by default when sending messages to a server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "A",
+     "text": "ip syslog source Loopback0, applied in global configuration mode for all servers"
+    },
+    {
+     "explanation": "Incorrect. origin-id adds an identifier to the message text.",
+     "id": "B",
+     "text": "logging origin-id Loopback0"
+    },
+    {
+     "explanation": "Correct. Syslog packets are sourced from the loopback address.",
+     "id": "C",
+     "text": "logging source-interface Loopback0"
+    },
+    {
+     "explanation": "Incorrect. That sets the SNMP trap source.",
+     "id": "D",
+     "text": "snmp-server trap-source Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'logging origin-id hostname' can additionally tag messages with the device name.",
+   "id": "enarsi-300-410-v1.1-4.3-q0015",
+   "question": "The syslog server filters messages by source IP and expects R1's Loopback0 address. Which command makes syslog messages use that source?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. More console output makes it worse.",
+     "id": "A",
+     "text": "Raise the console to 'logging console debugging'"
+    },
+    {
+     "explanation": "Correct. Console output at 9600 baud is slow and CPU-intensive.",
+     "id": "B",
+     "text": "Disable or limit console logging ('no logging console' or a low level) and rely on the buffer and syslog"
+    },
+    {
+     "explanation": "Incorrect. Timestamps are cheap and important.",
+     "id": "C",
+     "text": "Disable timestamps for log messages"
+    },
+    {
+     "explanation": "Incorrect. It does not reduce logging.",
+     "id": "D",
+     "text": "Increase the exec-timeout on the console"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "'logging rate-limit' can also cap the number of messages per second.",
+   "id": "enarsi-300-410-v1.1-4.3-q0016",
+   "question": "A router is flooded with log messages during a link flap and console access becomes very slow. Which change best protects the CPU while keeping messages available?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Its header lists console, monitor, buffer and trap levels and the servers.",
+     "id": "A",
+     "text": "show logging"
+    },
+    {
+     "explanation": "Correct. It lists enabled debugs and conditions.",
+     "id": "B",
+     "text": "show debugging"
+    },
+    {
+     "explanation": "Incorrect. It shows the time source only.",
+     "id": "C",
+     "text": "show clock detail"
+    },
+    {
+     "explanation": "Incorrect. It shows configuration archives.",
+     "id": "D",
+     "text": "show archive"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Start every logging investigation with 'show logging' to see what is enabled and dropped.",
+   "id": "enarsi-300-410-v1.1-4.3-q0017",
+   "question": "Which two commands show which logging destinations and levels are active on R1, and which debugs are enabled? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Informational (6) messages are not kept in the buffer.",
+     "id": "A",
+     "text": "The buffer stores only severity 0-4 messages"
+    },
+    {
+     "explanation": "Incorrect. Levels are independent per destination.",
+     "id": "B",
+     "text": "The console level hides messages from the buffer"
+    },
+    {
+     "explanation": "Incorrect. Each destination has its own level.",
+     "id": "C",
+     "text": "The trap level overrides the buffer level"
+    },
+    {
+     "explanation": "Incorrect. It is enabled at level warnings.",
+     "id": "D",
+     "text": "The buffer is disabled"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Change it with 'logging buffered informational' (or a size and level).",
+   "id": "enarsi-300-410-v1.1-4.3-q0018",
+   "question": "Refer to the output. Why does the engineer not see the expected informational messages in the buffer?\n```\nR1# show logging | include Buffer|Console|Trap\n    Console logging: level debugging, 412 messages logged, xml disabled,\n    Buffer logging:  level warnings, 233 messages logged, xml disabled,\n    Trap logging: level informational, 418 message lines logged\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Console output can overload the CPU.",
+     "id": "A",
+     "text": "Enable 'logging console debugging' so output is visible on the console"
+    },
+    {
+     "explanation": "Incorrect. That would remove what you want to observe.",
+     "id": "B",
+     "text": "Disable OSPF on the router while the debug runs, so that only the adjacency events remain in the output"
+    },
+    {
+     "explanation": "Incorrect. A reload is unnecessary and disruptive.",
+     "id": "C",
+     "text": "Reload the router so the debug starts cleanly"
+    },
+    {
+     "explanation": "Correct. Keep output off slow destinations and stop the debug quickly afterwards.",
+     "id": "D",
+     "text": "Send the output to the buffer, disable console logging, and limit the debug with conditions where possible"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Check 'show processes cpu' before and during the debug, and stop it with 'undebug all'.",
+   "id": "enarsi-300-410-v1.1-4.3-q0019",
+   "question": "Before enabling 'debug ip ospf adj' on a production core router, which precaution is most appropriate?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'logging buffered' takes a size and level.",
+     "id": "A",
+     "text": "logging buffered 192.0.2.50"
+    },
+    {
+     "explanation": "Incorrect. This is not IOS XE syntax.",
+     "id": "B",
+     "text": "syslog server 192.0.2.50"
+    },
+    {
+     "explanation": "Incorrect. This configures SNMP notifications.",
+     "id": "C",
+     "text": "snmp-server host 192.0.2.50 syslog"
+    },
+    {
+     "explanation": "Correct. The level is set with 'logging trap'.",
+     "id": "D",
+     "text": "logging host 192.0.2.50"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Use 'logging host <ip> vrf <name>' when the server is reachable through a management VRF.",
+   "id": "enarsi-300-410-v1.1-4.3-q0020",
+   "question": "Which command sends log messages to a syslog server at 192.0.2.50?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Many BGP debugs accept a neighbor address to restrict output.",
+     "id": "A",
+     "text": "debug ip bgp 10.0.12.2 updates (the neighbor address limits the debug)"
+    },
+    {
+     "explanation": "Incorrect. 'logging trap' takes a severity.",
+     "id": "B",
+     "text": "logging trap 10.0.12.2"
+    },
+    {
+     "explanation": "Incorrect. 'debug all' can overload the router.",
+     "id": "C",
+     "text": "debug all, with a syslog server filter applied afterwards"
+    },
+    {
+     "explanation": "Incorrect. 'terminal monitor' has no filter options.",
+     "id": "D",
+     "text": "terminal monitor 10.0.12.2"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Add an inbound or outbound keyword, or a prefix-list filter on update debugs, to narrow output further.",
+   "id": "enarsi-300-410-v1.1-4.3-q0021",
+   "question": "An engineer wants BGP debug output only for neighbor 10.0.12.2, not for the other 40 peers. Which approach is supported on IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Accurate timestamps need NTP; check 'show logging' for destination levels and dropped messages.",
+   "id": "enarsi-300-410-v1.1-4.3-q0022",
+   "model_answer": "service timestamps log datetime msec localtime show-timezone\nservice timestamps debug datetime msec localtime show-timezone\nlogging buffered 131072 debugging\nlogging console critical\nlogging host 192.0.2.50\nlogging trap informational\nlogging source-interface Loopback0\nlogging facility local5\nline con 0\n logging synchronous\nline vty 0 15\n logging synchronous\nend\nshow logging\nshow clock detail\nshow ntp status\n",
+   "question": "Configure logging on R1: millisecond local timestamps with time zone for logs and debugs, a 128 KB buffer at debugging level, console limited to critical, synchronous logging on console and VTY, and severity 0-6 sent to syslog server 192.0.2.50 from Loopback0 with facility local5. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc5424",
+    "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"
+   ],
+   "source": "original",
+   "topic": "4.3",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The client starts with Discover.",
+     "id": "A",
+     "text": "Request, Offer, Discover, Acknowledge"
+    },
+    {
+     "explanation": "Incorrect. The server offers before the client requests.",
+     "id": "B",
+     "text": "Discover, Request, Offer, Acknowledge"
+    },
+    {
+     "explanation": "Correct. This is the DORA sequence.",
+     "id": "C",
+     "text": "Discover, Offer, Request, Acknowledge"
+    },
+    {
+     "explanation": "Incorrect. The client always starts the exchange.",
+     "id": "D",
+     "text": "Offer, Discover, Acknowledge, Request"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Client: UDP 68; server: UDP 67. Discover and Request are broadcast by the client before it has an address.",
+   "id": "enarsi-300-410-v1.1-4.4-q0001",
+   "question": "In which order are the four DHCPv4 messages of a normal address assignment exchanged?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not the IOS XE relay command.",
+     "id": "A",
+     "text": "ip dhcp relay 10.0.50.10, configured in global mode"
+    },
+    {
+     "explanation": "Correct. Configured on the client-facing interface.",
+     "id": "B",
+     "text": "ip helper-address 10.0.50.10"
+    },
+    {
+     "explanation": "Incorrect. This is not valid for relaying.",
+     "id": "C",
+     "text": "ip dhcp server 10.0.50.10"
+    },
+    {
+     "explanation": "Incorrect. Forward-protocol selects ports; the helper address is still needed on the LAN interface.",
+     "id": "D",
+     "text": "ip forward-protocol udp 67, configured on the server-facing interface"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "The relay unicasts the request to the server and sets giaddr to the receiving interface address.",
+   "id": "enarsi-300-410-v1.1-4.4-q0002",
+   "question": "Which interface command makes a router forward DHCP broadcasts from a LAN to a DHCP server at 10.0.50.10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. giaddr identifies the client's subnet.",
+     "id": "A",
+     "text": "It uses the pool whose network contains the giaddr (relay agent address)"
+    },
+    {
+     "explanation": "Incorrect. The pool must match the subnet.",
+     "id": "B",
+     "text": "It uses the first pool configured, whatever the source"
+    },
+    {
+     "explanation": "Incorrect. MAC prefixes do not select pools.",
+     "id": "C",
+     "text": "It uses the pool matching the client MAC vendor prefix"
+    },
+    {
+     "explanation": "Incorrect. giaddr, not the packet source, selects the pool.",
+     "id": "D",
+     "text": "It uses the pool matching the IP source of the relay's outgoing interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "If no pool network contains giaddr, the server does not answer.",
+   "id": "enarsi-300-410-v1.1-4.4-q0003",
+   "question": "How does an IOS DHCP server choose the pool for a request received through a relay agent?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That subtracts only 8 excluded addresses.",
+     "id": "A",
+     "text": "54"
+    },
+    {
+     "explanation": "Incorrect. 62 is the number of usable hosts before exclusions.",
+     "id": "B",
+     "text": "62"
+    },
+    {
+     "explanation": "Correct. 62 usable hosts minus 10 excluded addresses.",
+     "id": "C",
+     "text": "52"
+    },
+    {
+     "explanation": "Incorrect. Network and broadcast addresses cannot be leased.",
+     "id": "D",
+     "text": "64"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "/26 = 64 addresses, 62 usable (.1-.62). Excluding .1-.10 leaves .11-.62 = 52 addresses.",
+   "id": "enarsi-300-410-v1.1-4.4-q0004",
+   "question": "An IOS DHCP pool uses 'network 192.168.10.0 255.255.255.192' with 'ip dhcp excluded-address 192.168.10.1 192.168.10.10'. How many addresses can be leased?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Only 20 addresses are excluded.",
+     "id": "A",
+     "text": "The excluded range covers the whole pool"
+    },
+    {
+     "explanation": "Correct. The pool must be 192.168.30.0/24.",
+     "id": "B",
+     "text": "The pool network does not contain the relay address 192.168.30.1, so no pool matches"
+    },
+    {
+     "explanation": "Incorrect. The helper is configured on R2, the relay.",
+     "id": "C",
+     "text": "R1 needs 'ip helper-address' on its own interfaces"
+    },
+    {
+     "explanation": "Incorrect. Relays make remote subnets possible.",
+     "id": "D",
+     "text": "IOS DHCP servers cannot serve remote subnets, so VLAN 30 needs a pool on R2 instead"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Check 'show ip dhcp pool' and 'debug ip dhcp server packet' on the server to see unmatched giaddr requests.",
+   "id": "enarsi-300-410-v1.1-4.4-q0005",
+   "question": "Clients on VLAN 30 (192.168.30.0/24, gateway 192.168.30.1 on R2) get no address. The server is R1. Refer to the configuration on R1. What is the cause?\n```\nip dhcp excluded-address 192.168.30.1 192.168.30.20\nip dhcp pool VLAN30\n network 192.168.31.0 255.255.255.0\n default-router 192.168.30.1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Option 3 is the default router.",
+     "id": "A",
+     "text": "Option 3"
+    },
+    {
+     "explanation": "Incorrect. Option 6 is DNS servers.",
+     "id": "B",
+     "text": "Option 6"
+    },
+    {
+     "explanation": "Incorrect. Option 43 is vendor-specific information, for example WLC addresses for APs.",
+     "id": "C",
+     "text": "Option 43, the vendor-specific option that carries the call manager address"
+    },
+    {
+     "explanation": "Correct. Cisco phones use option 150 (option 66 is the standard TFTP server name).",
+     "id": "D",
+     "text": "Option 150"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "IOS: 'option 150 ip 10.0.50.20' inside the pool.",
+   "id": "enarsi-300-410-v1.1-4.4-q0006",
+   "question": "Which DHCP option provides Cisco IP phones with the address of their TFTP configuration server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The router then accepts option 82 from the snooping switch.",
+     "id": "A",
+     "text": "Configure 'ip dhcp relay information trust-all' on the router (or trusted on the interface)"
+    },
+    {
+     "explanation": "Incorrect. This disables the relay entirely.",
+     "id": "B",
+     "text": "Disable DHCP on the router with 'no service dhcp'"
+    },
+    {
+     "explanation": "Incorrect. The switch is not the relay here.",
+     "id": "C",
+     "text": "Add 'ip helper-address' on the access switch's management VLAN"
+    },
+    {
+     "explanation": "Incorrect. Lease time does not affect this check.",
+     "id": "D",
+     "text": "Shorten the lease to one hour so that the inconsistent relay entries expire faster"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Alternatively, stop option 82 insertion on the switch with 'no ip dhcp snooping information option'.",
+   "id": "enarsi-300-410-v1.1-4.4-q0007",
+   "question": "An access switch runs DHCP snooping and inserts option 82 with giaddr 0.0.0.0. The upstream router acts as relay, and clients get no address. Refer to the debug on the router. Which fix is appropriate?\n```\nDHCPD: inconsistent relay information.\nDHCPD: relay information option exists, but giaddr is zero.\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It lists active leases.",
+     "id": "A",
+     "text": "show ip dhcp binding"
+    },
+    {
+     "explanation": "Correct. Conflicting addresses are removed from the pool until cleared.",
+     "id": "B",
+     "text": "show ip dhcp conflict"
+    },
+    {
+     "explanation": "Incorrect. It shows pool utilization.",
+     "id": "C",
+     "text": "show ip dhcp pool"
+    },
+    {
+     "explanation": "Incorrect. It shows leases the router obtained as a client.",
+     "id": "D",
+     "text": "show dhcp lease, which lists every address that clients reported as duplicate"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Find the device using a static address, then 'clear ip dhcp conflict *'.",
+   "id": "enarsi-300-410-v1.1-4.4-q0008",
+   "question": "Which command shows addresses that the IOS DHCP server found in use (ping reply) before it could lease them?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is a command prefix, not the address command.",
+     "id": "A",
+     "text": "ip dhcp client"
+    },
+    {
+     "explanation": "Incorrect. Helper addresses relay for others.",
+     "id": "B",
+     "text": "ip helper-address dhcp"
+    },
+    {
+     "explanation": "Correct. The interface becomes a DHCP client.",
+     "id": "C",
+     "text": "ip address dhcp"
+    },
+    {
+     "explanation": "Incorrect. That is used on PPP links.",
+     "id": "D",
+     "text": "ip address negotiated"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "'show dhcp lease' shows the obtained address, server and lease; a default route from option 3 is installed with AD 254.",
+   "id": "enarsi-300-410-v1.1-4.4-q0009",
+   "question": "Which interface command makes a router obtain its interface address from a DHCP server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. DNS is one of the default forwarded services.",
+     "id": "A",
+     "text": "DNS (53)"
+    },
+    {
+     "explanation": "Correct. TFTP is forwarded by default.",
+     "id": "B",
+     "text": "TFTP (69)"
+    },
+    {
+     "explanation": "Incorrect. SNMP is not in the default list.",
+     "id": "C",
+     "text": "SNMP (161)"
+    },
+    {
+     "explanation": "Incorrect. Syslog is not in the default list.",
+     "id": "D",
+     "text": "Syslog (514)"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Defaults: TFTP 69, DNS 53, Time 37, NetBIOS 137/138, TACACS 49, BOOTP 67/68. Remove unneeded ones with 'no ip forward-protocol udp <port>'.",
+   "id": "enarsi-300-410-v1.1-4.4-q0010",
+   "question": "Which two UDP services, besides DHCP/BOOTP, does 'ip helper-address' forward by default? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The O flag requests other information (DNS) only.",
+     "id": "A",
+     "text": "ipv6 nd other-config-flag"
+    },
+    {
+     "explanation": "Incorrect. This prevents SLAAC but does not tell hosts to use DHCPv6.",
+     "id": "B",
+     "text": "ipv6 nd prefix default no-autoconfig"
+    },
+    {
+     "explanation": "Incorrect. Without RAs hosts have no default gateway.",
+     "id": "C",
+     "text": "ipv6 nd ra suppress all"
+    },
+    {
+     "explanation": "Correct. The M flag signals stateful DHCPv6 for addresses.",
+     "id": "D",
+     "text": "ipv6 nd managed-config-flag"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Stateless DHCPv6: SLAAC for addresses + O flag for other options. Stateful: M flag.",
+   "id": "enarsi-300-410-v1.1-4.4-q0011",
+   "question": "Which IPv6 RA setting tells hosts to obtain addresses from a stateful DHCPv6 server?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. DHCPv6 has no default router option.",
+     "id": "A",
+     "text": "DHCPv6 option 3 provides the default gateway"
+    },
+    {
+     "explanation": "Correct. RAs are needed even with stateful DHCPv6.",
+     "id": "B",
+     "text": "Hosts learn the default gateway from Router Advertisements, not DHCPv6"
+    },
+    {
+     "explanation": "Incorrect. The server may be remote.",
+     "id": "C",
+     "text": "Hosts use the DHCPv6 server address as gateway"
+    },
+    {
+     "explanation": "Incorrect. The relay does not add a gateway.",
+     "id": "D",
+     "text": "The relay agent inserts its own link-local address as the gateway into every Reply it forwards"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "If RAs are suppressed, DHCPv6 clients get addresses but no default route.",
+   "id": "enarsi-300-410-v1.1-4.4-q0012",
+   "question": "Which statement about DHCPv6 and the default gateway is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not the IOS XE DHCPv6 relay command.",
+     "id": "A",
+     "text": "ipv6 helper-address 2001:db8:50::10"
+    },
+    {
+     "explanation": "Incorrect. 'ipv6 dhcp server' references a local pool.",
+     "id": "B",
+     "text": "ipv6 dhcp server 2001:db8:50::10"
+    },
+    {
+     "explanation": "Correct. The relay forwards Relay-Forward messages to the server.",
+     "id": "C",
+     "text": "ipv6 dhcp relay destination 2001:db8:50::10"
+    },
+    {
+     "explanation": "Incorrect. That command takes IPv4 addresses.",
+     "id": "D",
+     "text": "ip helper-address 2001:db8:50::10, configured on the client-facing interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Clients send to ff02::1:2 on UDP 547; the relay encapsulates them in Relay-Forward messages.",
+   "id": "enarsi-300-410-v1.1-4.4-q0013",
+   "question": "Which interface command makes a router relay DHCPv6 messages to server 2001:db8:50::10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. M tells hosts to get addresses by stateful DHCPv6, which this pool cannot provide.",
+     "id": "A",
+     "text": "ipv6 nd managed-config-flag"
+    },
+    {
+     "explanation": "Incorrect. The router is the server here.",
+     "id": "B",
+     "text": "ipv6 dhcp relay destination 2001:db8:50::53"
+    },
+    {
+     "explanation": "Correct. The O flag tells hosts to ask DHCPv6 for other configuration such as DNS.",
+     "id": "C",
+     "text": "ipv6 nd other-config-flag"
+    },
+    {
+     "explanation": "Incorrect. That would make it a stateful pool.",
+     "id": "D",
+     "text": "address prefix 2001:db8:30::/64 under the pool"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Many hosts also accept DNS through the RA RDNSS option, but the stateless DHCPv6 design relies on the O flag.",
+   "id": "enarsi-300-410-v1.1-4.4-q0014",
+   "question": "Clients on a LAN get IPv6 addresses by SLAAC but no DNS servers. Refer to the configuration. What is missing on GigabitEthernet0/0/1?\n```\nipv6 dhcp pool STATELESS\n dns-server 2001:db8:50::53\n domain-name corp.example.com\ninterface GigabitEthernet0/0/1\n ipv6 address 2001:db8:30::1/64\n ipv6 dhcp server STATELESS\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Clients send to ff02::1:2 port 547.",
+     "id": "A",
+     "text": "546 for clients, 547 for servers and relays"
+    },
+    {
+     "explanation": "Incorrect. These are DHCPv4 ports, and reversed.",
+     "id": "B",
+     "text": "67 for clients, 68 for servers"
+    },
+    {
+     "explanation": "Incorrect. The roles are swapped.",
+     "id": "C",
+     "text": "547 for clients, 546 for servers"
+    },
+    {
+     "explanation": "Incorrect. 53 is DNS.",
+     "id": "D",
+     "text": "53 for both clients and servers, shared with DNS"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "DHCPv4: client 68, server 67. DHCPv6: client 546, server 547.",
+   "id": "enarsi-300-410-v1.1-4.4-q0015",
+   "question": "Which UDP ports does DHCPv6 use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Conflict logging does not enable the service.",
+     "id": "A",
+     "text": "ip dhcp conflict logging"
+    },
+    {
+     "explanation": "Incorrect. This disables conflict pings only.",
+     "id": "B",
+     "text": "ip dhcp ping packets 0"
+    },
+    {
+     "explanation": "Incorrect. The helper depends on the DHCP service too.",
+     "id": "C",
+     "text": "ip helper-address on every interface"
+    },
+    {
+     "explanation": "Correct. 'no service dhcp' disables both the DHCP server and relay functions.",
+     "id": "D",
+     "text": "service dhcp"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "'service dhcp' is enabled by default; templates that disable unused services must keep it where DHCP is needed.",
+   "id": "enarsi-300-410-v1.1-4.4-q0016",
+   "question": "DHCP stopped working on all LANs of R1 (server and relay) after a security hardening template was applied. Refer to the output. Which command restores DHCP?\n```\nR1# show running-config | include dhcp\nno service dhcp\nip dhcp excluded-address 192.168.10.1 192.168.10.10\nip dhcp pool LAN10\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The first value is days, so this means 8 days.",
+     "id": "A",
+     "text": "lease 8"
+    },
+    {
+     "explanation": "Incorrect. This would mean 480 days.",
+     "id": "B",
+     "text": "lease 480"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "C",
+     "text": "lease hours 8"
+    },
+    {
+     "explanation": "Correct. Format: lease <days> <hours> <minutes>.",
+     "id": "D",
+     "text": "lease 0 8"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "The default lease is 1 day; 'lease infinite' never expires.",
+   "id": "enarsi-300-410-v1.1-4.4-q0017",
+   "question": "Which pool command sets a lease time of 8 hours?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It does not know the client's address yet.",
+     "id": "A",
+     "text": "It sends an ARP request to the client's MAC"
+    },
+    {
+     "explanation": "Correct. If a reply arrives, the address is marked as a conflict.",
+     "id": "B",
+     "text": "It sends a ping to the address to check whether it is already in use"
+    },
+    {
+     "explanation": "Incorrect. No DNS lookup is done.",
+     "id": "C",
+     "text": "It queries DNS for the client's hostname"
+    },
+    {
+     "explanation": "Incorrect. The relay does not check addresses.",
+     "id": "D",
+     "text": "It asks the relay agent to verify with an ARP probe that the address is unused on the client subnet"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'ip dhcp ping packets' and 'ip dhcp ping timeout' tune this check.",
+   "id": "enarsi-300-410-v1.1-4.4-q0018",
+   "question": "What does an IOS DHCP server do before offering an address, by default?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SLAAC gives the WAN interface an address, not a delegated prefix.",
+     "id": "A",
+     "text": "ipv6 address autoconfig default"
+    },
+    {
+     "explanation": "Incorrect. Relaying is not prefix delegation.",
+     "id": "B",
+     "text": "ipv6 dhcp relay destination"
+    },
+    {
+     "explanation": "Incorrect. It only sets a flag in RAs sent by the router.",
+     "id": "C",
+     "text": "ipv6 nd managed-config-flag on the WAN interface, so the ISP router delegates the prefix"
+    },
+    {
+     "explanation": "Correct. DHCPv6 Prefix Delegation provides a general prefix that LANs use.",
+     "id": "D",
+     "text": "ipv6 dhcp client pd <name>, then 'ipv6 address <name> ::1:0:0:0:1/64' on LAN interfaces"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "'show ipv6 general-prefix' and 'show ipv6 dhcp interface' verify the delegated prefix.",
+   "id": "enarsi-300-410-v1.1-4.4-q0019",
+   "question": "A branch router must receive a /56 IPv6 prefix from its ISP by DHCPv6 and assign /64s from it to LANs. Which feature is used on the WAN interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Type Automatic and state Active show dynamic leases.",
+     "id": "A",
+     "text": "Two clients received dynamic leases from a pool on R1"
+    },
+    {
+     "explanation": "Incorrect. Manual bindings show Type Manual.",
+     "id": "B",
+     "text": "The addresses are manual bindings"
+    },
+    {
+     "explanation": "Incorrect. A relay does not keep a binding table.",
+     "id": "C",
+     "text": "R1 relayed these leases to another server"
+    },
+    {
+     "explanation": "Incorrect. They expire on Dec 23 and are Active.",
+     "id": "D",
+     "text": "The leases have already expired"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "The client ID starts with 01 (Ethernet) followed by the MAC address.",
+   "id": "enarsi-300-410-v1.1-4.4-q0020",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show ip dhcp binding\nBindings from all pools not associated with VRF:\nIP address      Client-ID/              Lease expiration        Type       State      Interface\n                Hardware address/\n                User name\n192.168.10.11   0100.5079.6668.01       Dec 23 2026 09:41 AM    Automatic  Active     GigabitEthernet0/0/1\n192.168.10.12   0100.5079.6668.02       Dec 23 2026 09:44 AM    Automatic  Active     GigabitEthernet0/0/1\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Every helper receives a copy.",
+     "id": "A",
+     "text": "The router forwards it only to the first helper"
+    },
+    {
+     "explanation": "Incorrect. No load balancing is done.",
+     "id": "B",
+     "text": "The router load-balances clients between the helpers, alternating each new DHCPDISCOVER between the two servers"
+    },
+    {
+     "explanation": "Incorrect. Multiple helpers are allowed.",
+     "id": "C",
+     "text": "The router drops it because only one helper is allowed"
+    },
+    {
+     "explanation": "Correct. This provides redundancy if the pools do not overlap.",
+     "id": "D",
+     "text": "The router sends a copy to both servers; the client accepts one of the offers"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Split the scope between servers (or use failover) so both do not offer the same addresses.",
+   "id": "enarsi-300-410-v1.1-4.4-q0021",
+   "question": "A LAN interface has two helper addresses, 10.0.50.10 and 10.0.60.10, both running DHCP servers. What happens when a client broadcasts a DHCPDISCOVER?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "RAs still provide the IPv6 default gateway; 'no-autoconfig' stops hosts from also using SLAAC.",
+   "id": "enarsi-300-410-v1.1-4.4-q0022",
+   "model_answer": "service dhcp\nip dhcp excluded-address 192.168.40.1 192.168.40.20\nip dhcp pool VLAN40\n network 192.168.40.0 255.255.255.0\n default-router 192.168.40.1\n dns-server 10.0.50.53\n domain-name corp.example.com\n option 150 ip 10.0.50.20\n lease 2\ninterface GigabitEthernet0/0/2\n ipv6 address 2001:db8:42::1/64\n ipv6 nd managed-config-flag\n ipv6 nd prefix default no-autoconfig\n ipv6 dhcp relay destination 2001:db8:50::10\nend\nshow ip dhcp pool VLAN40\nshow ip dhcp binding\nshow ip dhcp conflict\nshow ipv6 dhcp interface GigabitEthernet0/0/2\n",
+   "question": "Configure R1 as DHCPv4 server for 192.168.40.0/24 (gateway .1, DNS 10.0.50.53, domain corp.example.com, option 150 to 10.0.50.20, 2-day lease, excluding .1-.20) and as DHCPv6 relay on GigabitEthernet0/0/2 to server 2001:db8:50::10 with stateful DHCPv6 signaled to hosts. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2131",
+    "https://www.rfc-editor.org/rfc/rfc2132",
+    "https://www.rfc-editor.org/rfc/rfc8415"
+   ],
+   "source": "original",
+   "topic": "4.4",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. ICMP echo needs no responder.",
+     "id": "A",
+     "text": "The target does not run an IP SLA responder"
+    },
+    {
+     "explanation": "Correct. An unscheduled operation never runs.",
+     "id": "B",
+     "text": "The operation was never scheduled with 'ip sla schedule'"
+    },
+    {
+     "explanation": "Incorrect. NTP is needed for one-way delay, not to start an operation.",
+     "id": "C",
+     "text": "ICMP echo operations need NTP to start"
+    },
+    {
+     "explanation": "Incorrect. The default 60 s works.",
+     "id": "D",
+     "text": "The frequency must be set lower than 5 seconds before the operation produces any statistics"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Example: 'ip sla schedule 1 life forever start-time now'.",
+   "id": "enarsi-300-410-v1.1-4.5-q0001",
+   "question": "An IP SLA icmp-echo operation is configured but 'show ip sla statistics' shows no results. What is the most common cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It measures round-trip time and reachability only.",
+     "id": "A",
+     "text": "icmp-echo"
+    },
+    {
+     "explanation": "Incorrect. It measures TCP connection setup time.",
+     "id": "B",
+     "text": "tcp-connect"
+    },
+    {
+     "explanation": "Incorrect. It measures DNS resolution time.",
+     "id": "C",
+     "text": "dns"
+    },
+    {
+     "explanation": "Correct. It sends timestamped UDP probes to an IP SLA responder.",
+     "id": "D",
+     "text": "udp-jitter"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "udp-jitter can also compute voice quality (MOS) with the 'codec' option.",
+   "id": "enarsi-300-410-v1.1-4.5-q0002",
+   "question": "Which IP SLA operation measures jitter, packet loss and one-way delay between two Cisco devices?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The responder answers the probes and adds processing timestamps.",
+     "id": "A",
+     "text": "ip sla responder"
+    },
+    {
+     "explanation": "Incorrect. Only the source schedules the operation.",
+     "id": "B",
+     "text": "ip sla schedule on both routers"
+    },
+    {
+     "explanation": "Incorrect. The remote router only needs the responder.",
+     "id": "C",
+     "text": "ip sla 1 udp-jitter on both routers"
+    },
+    {
+     "explanation": "Incorrect. NTP helps one-way measurements but is not the responder.",
+     "id": "D",
+     "text": "ntp master on the remote router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "The source first uses the IP SLA control protocol (UDP 1967) to ask the responder to open the test port.",
+   "id": "enarsi-300-410-v1.1-4.5-q0003",
+   "question": "What must be configured on the remote router for a udp-jitter operation?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are tuned values.",
+     "id": "A",
+     "text": "Frequency 5 seconds, timeout 1000 ms"
+    },
+    {
+     "explanation": "Incorrect. These are not defaults.",
+     "id": "B",
+     "text": "Frequency 10 seconds, timeout 2000 ms"
+    },
+    {
+     "explanation": "Correct. The threshold also defaults to 5000 ms.",
+     "id": "C",
+     "text": "Frequency 60 seconds, timeout 5000 ms"
+    },
+    {
+     "explanation": "Incorrect. The timeout cannot exceed the frequency like this.",
+     "id": "D",
+     "text": "Frequency 30 seconds, timeout 60000 ms"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "For fast failover, lower the frequency (for example 'frequency 5') and set a timeout smaller than the frequency.",
+   "id": "enarsi-300-410-v1.1-4.5-q0004",
+   "question": "What are the default frequency and timeout of an IOS XE IP SLA operation?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They have different ADs, and the tracked one is removed.",
+     "id": "A",
+     "text": "Both default routes stay installed and load-balance"
+    },
+    {
+     "explanation": "Correct. Track 1 goes down, so the tracked static route is withdrawn.",
+     "id": "B",
+     "text": "The primary default route is removed and the floating route via 198.51.100.1 is installed"
+    },
+    {
+     "explanation": "Incorrect. The route depends on the track state.",
+     "id": "C",
+     "text": "The router restarts the SLA operation and keeps the primary default route installed until the next probe succeeds"
+    },
+    {
+     "explanation": "Incorrect. AD 10 is used once the primary is gone.",
+     "id": "D",
+     "text": "Traffic is dropped because the backup has a worse AD"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "When the probes succeed again, the tracked route returns and replaces the floating route.",
+   "id": "enarsi-300-410-v1.1-4.5-q0005",
+   "question": "Refer to the configuration. What happens when the ISP gateway 203.0.113.1 stops answering pings?\n```\nip sla 1\n icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0\n frequency 5\nip sla schedule 1 life forever start-time now\ntrack 1 ip sla 1 reachability\nip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1\nip route 0.0.0.0 0.0.0.0 198.51.100.1 10\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Reachability tolerates slow but successful responses.",
+     "id": "A",
+     "text": "State is up only when the return code is OK; reachability is up when it is OK or over threshold"
+    },
+    {
+     "explanation": "Incorrect. Both track the IP SLA return code.",
+     "id": "B",
+     "text": "State tracks interface state; reachability tracks routing"
+    },
+    {
+     "explanation": "Incorrect. They treat 'over threshold' differently.",
+     "id": "C",
+     "text": "They are identical; one is the legacy name for the other"
+    },
+    {
+     "explanation": "Incorrect. Neither requires a responder for icmp-echo.",
+     "id": "D",
+     "text": "Reachability requires an IP SLA responder on the target, while state works with any device that answers pings"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Use 'state' with a threshold when slow responses should also trigger failover.",
+   "id": "enarsi-300-410-v1.1-4.5-q0006",
+   "question": "What is the difference between 'track 1 ip sla 1 state' and 'track 1 ip sla 1 reachability'?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'Timeout' means no answer within the timeout.",
+     "id": "A",
+     "text": "The probe target answered, but too slowly"
+    },
+    {
+     "explanation": "Incorrect. 'Delay up 30' requires 30 s of success first.",
+     "id": "B",
+     "text": "The track will go up immediately after the first successful probe"
+    },
+    {
+     "explanation": "Incorrect. A static route uses it.",
+     "id": "C",
+     "text": "No object uses the track"
+    },
+    {
+     "explanation": "Correct. The track is down and is used by static routing.",
+     "id": "D",
+     "text": "The tracked static route is withdrawn because the probes time out"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Delays ('delay down 10 up 30') prevent flapping when a link is unstable.",
+   "id": "enarsi-300-410-v1.1-4.5-q0007",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show track 1\nTrack 1\n  IP SLA 1 reachability\n  Reachability is Down\n    4 changes, last change 00:00:42\n  Delay up 30 secs, down 10 secs\n  Latest operation return code: Timeout\n  Tracked by:\n    Static IP Routing 0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 5 seconds is a normal value.",
+     "id": "A",
+     "text": "The frequency is too low for ICMP"
+    },
+    {
+     "explanation": "Incorrect. The problem is the probe path.",
+     "id": "B",
+     "text": "The track needs 'state' instead of 'reachability'"
+    },
+    {
+     "explanation": "Correct. Pin the probe to the primary path (source-interface plus a host route via 203.0.113.1).",
+     "id": "C",
+     "text": "After failover the probe to 192.0.2.1 succeeds through the backup ISP, so the primary route returns"
+    },
+    {
+     "explanation": "Incorrect. The backup is a floating route by design.",
+     "id": "D",
+     "text": "The backup route needs its own track object, or the router alternates between both default routes"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Add 'source-interface' on the probe and 'ip route 192.0.2.1 255.255.255.255 203.0.113.1' so the probe never uses the backup.",
+   "id": "enarsi-300-410-v1.1-4.5-q0008",
+   "question": "The primary default route flaps every few seconds after the primary ISP fails. Refer to the configuration. What is the cause?\n```\nip sla 1\n icmp-echo 192.0.2.1\n frequency 5\nip sla schedule 1 life forever start-time now\ntrack 1 ip sla 1 reachability\nip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1\nip route 0.0.0.0 0.0.0.0 198.51.100.1 10\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A reload is not needed.",
+     "id": "A",
+     "text": "Reload the router"
+    },
+    {
+     "explanation": "Correct. Scheduled operations cannot be edited in place.",
+     "id": "B",
+     "text": "Remove the operation with 'no ip sla 1', then reconfigure and reschedule it"
+    },
+    {
+     "explanation": "Incorrect. Restart reruns the existing configuration.",
+     "id": "C",
+     "text": "Use 'ip sla restart 1' so the running operation picks up the new frequency at its next start"
+    },
+    {
+     "explanation": "Incorrect. The track does not lock the configuration.",
+     "id": "D",
+     "text": "Remove the track that uses the operation"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "During reconfiguration the track goes down; plan it so the tracked route does not fail over unexpectedly (for example with track delays).",
+   "id": "enarsi-300-410-v1.1-4.5-q0009",
+   "question": "An engineer tries to change the frequency of a running IP SLA operation and gets '%Entry already running and cannot be configured.' What must be done?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The RTT is 34 ms and there are no failures.",
+     "id": "A",
+     "text": "The probe target is unreachable"
+    },
+    {
+     "explanation": "Incorrect. It has results and runs forever.",
+     "id": "B",
+     "text": "The operation is not scheduled"
+    },
+    {
+     "explanation": "Correct. A track using 'state' would be down; 'reachability' would be up.",
+     "id": "C",
+     "text": "Probes succeed, but the RTT is above the configured threshold"
+    },
+    {
+     "explanation": "Incorrect. An icmp-echo operation needs no responder.",
+     "id": "D",
+     "text": "The IP SLA responder is missing on the target, so only partial results are reported"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "The threshold was probably lowered (for example 'threshold 25'); the timeout still has not been reached.",
+   "id": "enarsi-300-410-v1.1-4.5-q0010",
+   "question": "Refer to the output. What does it show?\n```\nR1# show ip sla statistics 1\nIPSLA operation id: 1\n        Latest RTT: 34 milliseconds\nLatest operation start time: 10:14:03 UTC Tue Dec 22 2026\nLatest operation return code: Over threshold\nNumber of successes: 118\nNumber of failures: 0\nOperation time to live: Forever\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. One-way delay compares timestamps from both devices.",
+     "id": "A",
+     "text": "The clocks of the source and responder are not synchronized (NTP)"
+    },
+    {
+     "explanation": "Incorrect. The codec affects MOS calculations only.",
+     "id": "B",
+     "text": "The codec is not configured"
+    },
+    {
+     "explanation": "Incorrect. udp-jitter uses UDP.",
+     "id": "C",
+     "text": "The responder uses TCP"
+    },
+    {
+     "explanation": "Incorrect. That does not produce negative delays.",
+     "id": "D",
+     "text": "The frequency is higher than the timeout, which makes the responder subtract the wrong processing time"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Round-trip jitter is computed from one clock; one-way metrics require synchronized clocks on both ends.",
+   "id": "enarsi-300-410-v1.1-4.5-q0011",
+   "question": "A udp-jitter operation reports round-trip results but one-way delay values look wrong (some are negative). What is the likely cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'interface' tracks an interface.",
+     "id": "A",
+     "text": "track 10 interface ip sla 10"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "ip sla track 10 reachability"
+    },
+    {
+     "explanation": "Incorrect. 'ip route' tracks a route in the RIB.",
+     "id": "C",
+     "text": "track 10 ip route 10 reachability"
+    },
+    {
+     "explanation": "Correct. The track number and operation number can differ.",
+     "id": "D",
+     "text": "track 10 ip sla 10 reachability"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Older releases used 'track 10 rtr 10 reachability'; current IOS XE uses 'ip sla'.",
+   "id": "enarsi-300-410-v1.1-4.5-q0012",
+   "question": "Which command creates a track object that follows the reachability result of IP SLA operation 10?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The route is installed only while the track is up.",
+     "id": "A",
+     "text": "Static routes with the 'track' keyword"
+    },
+    {
+     "explanation": "Correct. The gateway role moves when the WAN path fails.",
+     "id": "B",
+     "text": "HSRP priority decrement ('standby 1 track 1 decrement 20')"
+    },
+    {
+     "explanation": "Incorrect. Hellos are not driven by tracks.",
+     "id": "C",
+     "text": "OSPF hello timers"
+    },
+    {
+     "explanation": "Incorrect. Bandwidth is static.",
+     "id": "D",
+     "text": "Interface bandwidth statements"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "PBR next hops ('set ip next-hop verify-availability ... track') and EEM applets can use tracks as well.",
+   "id": "enarsi-300-410-v1.1-4.5-q0013",
+   "question": "Which two features can use an IP SLA-based track object? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The control exchange opens the measurement port on the responder.",
+     "id": "A",
+     "text": "UDP 1967"
+    },
+    {
+     "explanation": "Incorrect. That is BGP.",
+     "id": "B",
+     "text": "TCP 179"
+    },
+    {
+     "explanation": "Incorrect. That is NTP.",
+     "id": "C",
+     "text": "UDP 123"
+    },
+    {
+     "explanation": "Incorrect. That is BFD.",
+     "id": "D",
+     "text": "UDP 3784"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Firewalls between the devices must permit UDP 1967 plus the test port, unless control is disabled and a permanent responder port is used.",
+   "id": "enarsi-300-410-v1.1-4.5-q0014",
+   "question": "Which control port does the IP SLA control protocol use to contact a responder?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This ignores the timeout and the track delay.",
+     "id": "A",
+     "text": "About 5 seconds"
+    },
+    {
+     "explanation": "Incorrect. This ignores probe timing.",
+     "id": "B",
+     "text": "About 15 seconds"
+    },
+    {
+     "explanation": "Correct. Up to 5 s until the next probe + 5 s timeout + 15 s down delay.",
+     "id": "C",
+     "text": "About 25 seconds"
+    },
+    {
+     "explanation": "Incorrect. This would be true only with default frequency.",
+     "id": "D",
+     "text": "About 60 seconds"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Failover time is approximately probe interval + timeout + track delay; tune each for the required convergence.",
+   "id": "enarsi-300-410-v1.1-4.5-q0015",
+   "question": "An IP SLA probe runs every 5 seconds with the default timeout, and its track uses 'delay down 15'. After the target fails completely, roughly how long until the tracked route is removed in the worst case?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the http operation.",
+     "id": "A",
+     "text": "HTTP page download time from the target web server"
+    },
+    {
+     "explanation": "Incorrect. That needs udp-jitter and a responder.",
+     "id": "B",
+     "text": "One-way jitter in both directions"
+    },
+    {
+     "explanation": "Incorrect. That is the dns operation.",
+     "id": "C",
+     "text": "DNS resolution time"
+    },
+    {
+     "explanation": "Correct. It sends echo requests and times the replies.",
+     "id": "D",
+     "text": "Round-trip time and reachability to the target"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "It works with any IP device that answers pings, so it is popular for WAN failover tracking.",
+   "id": "enarsi-300-410-v1.1-4.5-q0016",
+   "question": "What does an icmp-echo IP SLA operation measure?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 'source-ip' and 'source-interface' are valid.",
+     "id": "A",
+     "text": "icmp-echo cannot specify a source"
+    },
+    {
+     "explanation": "Correct. CLI pings use the outgoing interface address, which the ISP can reach.",
+     "id": "B",
+     "text": "The ISP has no route back to the loopback 10.255.0.1, so replies never return"
+    },
+    {
+     "explanation": "Incorrect. 'now' is valid.",
+     "id": "C",
+     "text": "The schedule must use 'start-time after 00:00:10' so that the source interface is up before the first probe"
+    },
+    {
+     "explanation": "Incorrect. ICMP echo needs no responder.",
+     "id": "D",
+     "text": "The operation needs a responder on the ISP router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Use 'source-interface GigabitEthernet0/0/0' (the ISP-facing interface) for probes to ISP gateways.",
+   "id": "enarsi-300-410-v1.1-4.5-q0017",
+   "question": "Refer to the configuration. Why does the probe fail although the ISP gateway answers pings from the router CLI?\n```\nip sla 2\n icmp-echo 203.0.113.1 source-ip 10.255.0.1\nip sla schedule 2 life forever start-time now\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The threshold must not exceed the timeout.",
+     "id": "A",
+     "text": "It must be greater than the timeout"
+    },
+    {
+     "explanation": "Incorrect. That is a packet count option for some operations.",
+     "id": "B",
+     "text": "It sets how many probes are sent per run"
+    },
+    {
+     "explanation": "Incorrect. That is the frequency.",
+     "id": "C",
+     "text": "It changes how often the operation runs when results are slower than the configured value"
+    },
+    {
+     "explanation": "Correct. It defines an acceptable RTT limit.",
+     "id": "D",
+     "text": "Results above it are reported as 'Over threshold' (and can trigger reactions)"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Default threshold and timeout are both 5000 ms.",
+   "id": "enarsi-300-410-v1.1-4.5-q0018",
+   "question": "Which statement about the 'threshold' setting of an IP SLA operation is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 110 - 20 = 90, already below 100.",
+     "id": "A",
+     "text": "The decrement must be 100 to have an effect"
+    },
+    {
+     "explanation": "Incorrect. Any operation type can drive a track.",
+     "id": "B",
+     "text": "The IP SLA must use udp-jitter for HSRP"
+    },
+    {
+     "explanation": "Correct. Without preempt, a higher-priority router does not take over.",
+     "id": "C",
+     "text": "Preemption on the standby router ('standby 1 preempt')"
+    },
+    {
+     "explanation": "Incorrect. The active router lowers its own priority.",
+     "id": "D",
+     "text": "The track must be configured on the standby router"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Tracking only changes priority; preemption makes the role change happen.",
+   "id": "enarsi-300-410-v1.1-4.5-q0019",
+   "question": "An HSRP active router tracks object 1 (IP SLA to the ISP) with 'standby 1 track 1 decrement 20' and priority 110. The standby router has priority 100 but traffic does not move after the ISP fails. What is the most likely missing setting?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It measures hop-by-hop ICMP response.",
+     "id": "A",
+     "text": "path-echo"
+    },
+    {
+     "explanation": "Incorrect. It tests UDP echo.",
+     "id": "B",
+     "text": "udp-echo"
+    },
+    {
+     "explanation": "Correct. It measures the time to complete a TCP connection.",
+     "id": "C",
+     "text": "tcp-connect"
+    },
+    {
+     "explanation": "Incorrect. It measures ICMP-based jitter.",
+     "id": "D",
+     "text": "icmp-jitter"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Against non-Cisco servers, 'tcp-connect <ip> <port> control disable' avoids the IP SLA control protocol.",
+   "id": "enarsi-300-410-v1.1-4.5-q0020",
+   "question": "Which IP SLA operation type tests whether a TCP application port on a server accepts connections?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Higher jitter and all losses are destination-to-source.",
+     "id": "A",
+     "text": "Quality problems are mainly in the direction from the responder back to R1"
+    },
+    {
+     "explanation": "Incorrect. MOS ranges up to about 4.4 for G.711.",
+     "id": "B",
+     "text": "The path is perfect; MOS 3.81 is the maximum possible"
+    },
+    {
+     "explanation": "Incorrect. Source-to-destination loss is 0.",
+     "id": "C",
+     "text": "Packets are lost from R1 toward the responder"
+    },
+    {
+     "explanation": "Incorrect. Jitter is a difference of inter-arrival times; one-way delay needs NTP.",
+     "id": "D",
+     "text": "One-way jitter cannot be measured without NTP"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Investigate queuing and QoS on the return path (from the responder's site toward R1).",
+   "id": "enarsi-300-410-v1.1-4.5-q0021",
+   "question": "Refer to the udp-jitter results. Which statement is correct?\n```\nR1# show ip sla statistics 5 | include RTT|Loss|Jitter|MOS\n        Latest RTT: 82 milliseconds\nRTT Values:\n        Number Of RTT: 994              RTT Min/Avg/Max: 61/82/190 milliseconds\nJitter Time:\n        Source to Destination Jitter Min/Avg/Max: 0/3/41 milliseconds\n        Destination to Source Jitter Min/Avg/Max: 0/18/77 milliseconds\nPacket Loss Values:\n        Loss Source to Destination: 0\n        Loss Destination to Source: 6\nVoice Score Values:\n        MOS score: 3.81\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "scenario"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "The host route keeps the probe on ISP-A after failover, preventing flapping. The responder lets HQ run udp-jitter to R1.",
+   "id": "enarsi-300-410-v1.1-4.5-q0022",
+   "model_answer": "ip route 192.0.2.1 255.255.255.255 203.0.113.1\nip sla 1\n icmp-echo 192.0.2.1 source-interface GigabitEthernet0/0/0\n frequency 5\n timeout 2000\nip sla schedule 1 life forever start-time now\ntrack 1 ip sla 1 reachability\n delay down 10 up 30\nip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1\nip route 0.0.0.0 0.0.0.0 198.51.100.1 10\nip sla responder\nend\nshow ip sla configuration 1\nshow ip sla statistics 1\nshow track 1\nshow ip route 0.0.0.0\nshow ip sla responder\n",
+   "question": "On branch router R1, make the default route via ISP-A (203.0.113.1, Gi0/0/0) depend on pings to 192.0.2.1 every 5 s sent only through ISP-A, with 10-s down and 30-s up delays, fail over to ISP-B (198.51.100.1) with a floating static route, and enable an IP SLA responder for the HQ udp-jitter test. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc2681",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   "source": "original",
+   "topic": "4.5",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. v5 has a fixed IPv4-only format.",
+     "id": "A",
+     "text": "Version 5, with its fixed IPv4 record format"
+    },
+    {
+     "explanation": "Incorrect. v1 is an early fixed format.",
+     "id": "B",
+     "text": "Version 1, the original Cisco format"
+    },
+    {
+     "explanation": "Correct. v9 sends template records that describe the data records.",
+     "id": "C",
+     "text": "Version 9"
+    },
+    {
+     "explanation": "Incorrect. v7 is a fixed legacy format.",
+     "id": "D",
+     "text": "Version 7, used by Catalyst switches"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "IPFIX (sometimes called v10, RFC 7011) is the IETF standard based on v9.",
+   "id": "enarsi-300-410-v1.1-4.6-q0001",
+   "question": "Which NetFlow export version uses templates so that records can contain flexible fields, including IPv6?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Those are QoS (MQC) components.",
+     "id": "A",
+     "text": "Class map, policy map and service policy"
+    },
+    {
+     "explanation": "Correct. The monitor references a record and exporter and is applied to the interface.",
+     "id": "B",
+     "text": "Flow record, flow exporter and flow monitor"
+    },
+    {
+     "explanation": "Incorrect. A sampler is optional and there are no 'probe' objects.",
+     "id": "C",
+     "text": "Sampler, collector and probe"
+    },
+    {
+     "explanation": "Incorrect. These are not FNF objects.",
+     "id": "D",
+     "text": "Template, view and community, linked under the interface with one command"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Apply with 'ip flow monitor <name> input|output' (or 'ipv6 flow monitor') on the interface.",
+   "id": "enarsi-300-410-v1.1-4.6-q0002",
+   "question": "Which three Flexible NetFlow components are configured and linked to monitor traffic on an interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. A new combination of key values creates a new flow.",
+     "id": "A",
+     "text": "match fields are key fields that define a flow; collect fields are non-key data gathered per flow"
+    },
+    {
+     "explanation": "Incorrect. Both are exported.",
+     "id": "B",
+     "text": "match fields are exported; collect fields stay local"
+    },
+    {
+     "explanation": "Incorrect. All packets on the interface are accounted; match defines flow keys.",
+     "id": "C",
+     "text": "match filters which packets are monitored, like an ACL"
+    },
+    {
+     "explanation": "Incorrect. Both apply to any protocol.",
+     "id": "D",
+     "text": "collect fields are used only for IPv6 records, while match fields are used for IPv4 records"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Example: 'match ipv4 source address' (key) and 'collect counter bytes long' (non-key).",
+   "id": "enarsi-300-410-v1.1-4.6-q0003",
+   "question": "In a Flexible NetFlow record, what is the difference between 'match' and 'collect' fields?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is a traditional NetFlow command; FNF uses the monitor.",
+     "id": "A",
+     "text": "The interface needs 'ip flow ingress'"
+    },
+    {
+     "explanation": "Incorrect. Predefined records are valid.",
+     "id": "B",
+     "text": "The record must be user-defined"
+    },
+    {
+     "explanation": "Correct. Flows are cached locally but never exported.",
+     "id": "C",
+     "text": "The monitor does not reference the exporter ('exporter EXP-COLL')"
+    },
+    {
+     "explanation": "Incorrect. NetFlow export normally uses UDP.",
+     "id": "D",
+     "text": "The exporter must use TCP transport so the collector can acknowledge each export packet"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'show flow monitor MON-IPV4 cache' shows flows locally; 'show flow exporter statistics' shows nothing sent.",
+   "id": "enarsi-300-410-v1.1-4.6-q0004",
+   "question": "The collector receives nothing from R1. Refer to the configuration. What is missing?\n```\nflow exporter EXP-COLL\n destination 10.0.99.60\n transport udp 2055\n source Loopback0\nflow monitor MON-IPV4\n record netflow ipv4 original-input\ninterface GigabitEthernet0/0/1\n ip flow monitor MON-IPV4 input\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. 60 s is a common tuned active value, not the default.",
+     "id": "A",
+     "text": "Active 60 seconds, inactive 15 seconds"
+    },
+    {
+     "explanation": "Correct. Long flows are exported every 30 minutes, idle flows after 15 s.",
+     "id": "B",
+     "text": "Active 1800 seconds, inactive 15 seconds"
+    },
+    {
+     "explanation": "Incorrect. The values are reversed.",
+     "id": "C",
+     "text": "Active 15 seconds, inactive 1800 seconds"
+    },
+    {
+     "explanation": "Incorrect. These are not the defaults.",
+     "id": "D",
+     "text": "Active 300 seconds, inactive 300 seconds"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Collectors graphing per-minute traffic need 'cache timeout active 60' to avoid spikes from long-lived flows.",
+   "id": "enarsi-300-410-v1.1-4.6-q0005",
+   "question": "What are the default active and inactive timeouts of a Flexible NetFlow cache on IOS XE?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are Layer 2 fields.",
+     "id": "A",
+     "text": "Source/destination MAC, VLAN and EtherType"
+    },
+    {
+     "explanation": "Incorrect. More fields are used.",
+     "id": "B",
+     "text": "Source and destination IP addresses only, with all packets between two hosts in one flow"
+    },
+    {
+     "explanation": "Incorrect. These are not the traditional keys.",
+     "id": "C",
+     "text": "Destination IP, next hop and output interface"
+    },
+    {
+     "explanation": "Correct. These seven fields form the traditional flow key.",
+     "id": "D",
+     "text": "Source/destination IP and ports, protocol, ToS and input interface"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Packets that share all seven values belong to the same unidirectional flow.",
+   "id": "enarsi-300-410-v1.1-4.6-q0006",
+   "question": "Which key fields define a flow in traditional NetFlow (v5)?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Lower the template timeout ('template data timeout') to resend templates more often.",
+     "id": "A",
+     "text": "Data records cannot be decoded until the collector receives the template, which is resent only periodically"
+    },
+    {
+     "explanation": "Incorrect. v9 is normally exported over UDP.",
+     "id": "B",
+     "text": "NetFlow v9 requires TCP and the collector uses UDP"
+    },
+    {
+     "explanation": "Incorrect. NetFlow has no community string.",
+     "id": "C",
+     "text": "The collector must be configured with R1's community string"
+    },
+    {
+     "explanation": "Incorrect. Templates are the core of v9.",
+     "id": "D",
+     "text": "v9 does not support templates, so the collector must be preloaded with R1's record format before it starts"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Templates describe the fields; a collector that restarts loses them until the exporter resends.",
+   "id": "enarsi-300-410-v1.1-4.6-q0007",
+   "question": "A new collector shows 'unknown template' errors and discards R1's NetFlow v9 data for several minutes after restarting. Why?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That shows exporter settings.",
+     "id": "A",
+     "text": "show flow exporter MON-IPV4"
+    },
+    {
+     "explanation": "Incorrect. 'show ip cache flow' is for traditional NetFlow and has no monitor name.",
+     "id": "B",
+     "text": "show ip cache flow MON-IPV4"
+    },
+    {
+     "explanation": "Correct. It lists flows with key and non-key fields.",
+     "id": "C",
+     "text": "show flow monitor MON-IPV4 cache"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "D",
+     "text": "show netflow monitor MON-IPV4 flows"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Add 'format table' or 'sort' options to organize the output.",
+   "id": "enarsi-300-410-v1.1-4.6-q0008",
+   "question": "Which command displays the flows currently in the cache of flow monitor MON-IPV4?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. v5 is IPv4-only with fixed fields.",
+     "id": "A",
+     "text": "It supports IPv6 and MPLS fields"
+    },
+    {
+     "explanation": "Correct. IPv6 needs v9, IPFIX or FNF.",
+     "id": "B",
+     "text": "It has a fixed IPv4 record format and cannot export IPv6 flows"
+    },
+    {
+     "explanation": "Incorrect. Templates came with v9.",
+     "id": "C",
+     "text": "It uses templates"
+    },
+    {
+     "explanation": "Incorrect. Export uses UDP.",
+     "id": "D",
+     "text": "It exports flow records over SNMP traps to the collector"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Many legacy collectors still accept v5, but new deployments use v9 or IPFIX.",
+   "id": "enarsi-300-410-v1.1-4.6-q0009",
+   "question": "Which statement about NetFlow v5 is correct?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Set 'transport udp 2055' or change the collector.",
+     "id": "A",
+     "text": "The exporter sends to UDP 9996 while the collector listens on 2055"
+    },
+    {
+     "explanation": "Incorrect. A loopback is a good source.",
+     "id": "B",
+     "text": "The source must be a physical interface"
+    },
+    {
+     "explanation": "Incorrect. UDP is the usual transport.",
+     "id": "C",
+     "text": "Version 9 cannot be sent over UDP"
+    },
+    {
+     "explanation": "Incorrect. An IP address is fine.",
+     "id": "D",
+     "text": "The destination must be configured with a hostname that the collector registers in DNS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Ports 2055, 9995, 9996 and 4739 (IPFIX) are common; the exporter and collector must agree.",
+   "id": "enarsi-300-410-v1.1-4.6-q0010",
+   "question": "The collector at 10.0.99.60 listens on UDP 2055 and sees no packets. Refer to the output. What is the cause?\n```\nR1# show flow exporter EXP-COLL\nFlow Exporter EXP-COLL:\n  Description:              User defined\n  Export protocol:          NetFlow Version 9\n  Transport Configuration:\n    Destination IP address: 10.0.99.60\n    Source IP address:      10.255.0.1\n    Source Interface:       Loopback0\n    Transport Protocol:     UDP\n    Destination Port:       9996\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. These are the traditional NetFlow commands.",
+     "id": "A",
+     "text": "interface: ip flow ingress; global: ip flow-export destination 10.0.99.60 2055 and ip flow-export version 9"
+    },
+    {
+     "explanation": "Incorrect. This mixes syntaxes and is invalid.",
+     "id": "B",
+     "text": "interface: ip flow monitor 10.0.99.60 input; global: netflow version 9"
+    },
+    {
+     "explanation": "Incorrect. These are not IOS commands.",
+     "id": "C",
+     "text": "interface: ip netflow enable; global: ip netflow collector 10.0.99.60"
+    },
+    {
+     "explanation": "Incorrect. Exporters are global objects in FNF.",
+     "id": "D",
+     "text": "interface: flow exporter 10.0.99.60 and ip flow ingress; global: ip flow-export version 5 and ip flow-export source Loopback0"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "On IOS XE, traditional commands are often converted to Flexible NetFlow internally; FNF is the recommended method.",
+   "id": "enarsi-300-410-v1.1-4.6-q0011",
+   "question": "Which configuration applies traditional NetFlow on an interface and exports version 9 to 10.0.99.60 port 2055?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The flow is active; the inactive timer does not expire.",
+     "id": "A",
+     "text": "cache timeout inactive 1 under the flow monitor"
+    },
+    {
+     "explanation": "Incorrect. The port does not change timing.",
+     "id": "B",
+     "text": "Change the exporter to UDP port 4739"
+    },
+    {
+     "explanation": "Incorrect. The version does not change timeout behavior.",
+     "id": "C",
+     "text": "Use NetFlow v5 instead of v9"
+    },
+    {
+     "explanation": "Correct. Long flows are then exported every minute.",
+     "id": "D",
+     "text": "cache timeout active 60 under the flow monitor"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "The active timeout bounds how long a continuing flow stays in the cache before an update is exported.",
+   "id": "enarsi-300-410-v1.1-4.6-q0012",
+   "question": "The collector graphs traffic per minute, but a long file transfer appears as one huge spike every 30 minutes. Which change fixes this?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Records can match exactly what is needed.",
+     "id": "A",
+     "text": "User-defined key and non-key fields"
+    },
+    {
+     "explanation": "Correct. For example IPv4 and IPv6 monitors to different collectors.",
+     "id": "B",
+     "text": "Multiple monitors and exporters per interface and per address family"
+    },
+    {
+     "explanation": "Incorrect. Export is not encrypted by default.",
+     "id": "C",
+     "text": "Encryption of all export packets by default"
+    },
+    {
+     "explanation": "Incorrect. Flow caches use resources.",
+     "id": "D",
+     "text": "No CPU or memory cost on the router"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "FNF also supports sampling, IPv6, MPLS and application fields with suitable records.",
+   "id": "enarsi-300-410-v1.1-4.6-q0013",
+   "question": "Which two advantages does Flexible NetFlow have over traditional NetFlow v5? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. NetFlow works with CEF.",
+     "id": "A",
+     "text": "IPv6 CEF must be disabled so that IPv6 packets are process-switched and accounted by the IPv4 monitor"
+    },
+    {
+     "explanation": "Incorrect. This is not valid syntax.",
+     "id": "B",
+     "text": "'ip flow monitor MON-IPV4 input ipv6' on the interface"
+    },
+    {
+     "explanation": "Incorrect. v5 cannot carry IPv6.",
+     "id": "C",
+     "text": "An exporter version 5 for IPv6"
+    },
+    {
+     "explanation": "Correct. IPv4 and IPv6 need separate records and monitors.",
+     "id": "D",
+     "text": "An IPv6 monitor with an IPv6 record applied with 'ipv6 flow monitor <name> input'"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "For example 'flow monitor MON-IPV6' with 'record netflow ipv6 original-input' and the same exporter.",
+   "id": "enarsi-300-410-v1.1-4.6-q0014",
+   "question": "IPv6 flows do not appear in the collector, while IPv4 flows do. Refer to the configuration. What is missing?\n```\nflow monitor MON-IPV4\n exporter EXP-COLL\n record netflow ipv4 original-input\ninterface GigabitEthernet0/0/1\n ip flow monitor MON-IPV4 input\n ipv6 address 2001:db8:30::1/64\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Samplers do not encrypt.",
+     "id": "A",
+     "text": "It encrypts the export packets"
+    },
+    {
+     "explanation": "Correct. The collector scales the counts using the sampling rate.",
+     "id": "B",
+     "text": "It accounts only a subset of packets (for example 1 out of 100) to reduce resource use"
+    },
+    {
+     "explanation": "Incorrect. Samplers are not protocol filters.",
+     "id": "C",
+     "text": "It filters out IPv6 traffic"
+    },
+    {
+     "explanation": "Incorrect. Samplers do not compress.",
+     "id": "D",
+     "text": "It compresses the flow cache so that more flows fit into the same amount of memory"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Example: 'sampler SAMP-100 / mode random 1 out-of 100' and 'ip flow monitor MON sampler SAMP-100 input'.",
+   "id": "enarsi-300-410-v1.1-4.6-q0015",
+   "question": "What is the purpose of a flow sampler on a busy interface?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. TCP is not the usual NetFlow transport.",
+     "id": "A",
+     "text": "TCP with a persistent session"
+    },
+    {
+     "explanation": "Incorrect. Export is not carried in ICMP.",
+     "id": "B",
+     "text": "ICMP"
+    },
+    {
+     "explanation": "Correct. Export packets are sent as UDP datagrams to the collector.",
+     "id": "C",
+     "text": "UDP"
+    },
+    {
+     "explanation": "Incorrect. SNMP is separate.",
+     "id": "D",
+     "text": "SNMP traps"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Because UDP is unreliable, export packets carry sequence numbers so collectors can detect losses.",
+   "id": "enarsi-300-410-v1.1-4.6-q0016",
+   "question": "Which transport does NetFlow v9 export normally use?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Counters do not show per-host behavior.",
+     "id": "A",
+     "text": "SNMP interface counters only, polled every minute from the router"
+    },
+    {
+     "explanation": "Incorrect. That suggests a large transfer, not a scan.",
+     "id": "B",
+     "text": "One long flow with a large byte count"
+    },
+    {
+     "explanation": "Incorrect. These are not flow data.",
+     "id": "C",
+     "text": "Syslog messages about interface resets"
+    },
+    {
+     "explanation": "Correct. Scans create a characteristic pattern of small flows.",
+     "id": "D",
+     "text": "Many short flows from one source to many destination addresses or ports"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "NetFlow supports capacity planning, billing, troubleshooting and security analysis.",
+   "id": "enarsi-300-410-v1.1-4.6-q0017",
+   "question": "A security team suspects a host is scanning the network. Which NetFlow data helps most?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Output monitors see traffic leaving the interface.",
+     "id": "A",
+     "text": "All traffic arriving on the WAN interface"
+    },
+    {
+     "explanation": "Incorrect. Transit traffic leaving the interface is accounted.",
+     "id": "B",
+     "text": "Only traffic sent by the router itself"
+    },
+    {
+     "explanation": "Correct. Inbound WAN traffic is not accounted by this monitor.",
+     "id": "C",
+     "text": "Traffic leaving the router through the WAN interface"
+    },
+    {
+     "explanation": "Incorrect. NetFlow flows are unidirectional.",
+     "id": "D",
+     "text": "Both directions, because NetFlow flows are bidirectional"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Apply input monitors on all interfaces (or input and output on the WAN) to see both directions.",
+   "id": "enarsi-300-410-v1.1-4.6-q0018",
+   "question": "A monitor is applied with 'ip flow monitor MON-IPV4 output' only on the WAN interface. Which traffic is accounted?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. NetFlow has no reject message.",
+     "id": "A",
+     "text": "The collector rejected all records"
+    },
+    {
+     "explanation": "Correct. Check 'show flow interface' and the monitor cache.",
+     "id": "B",
+     "text": "No records were added, so the monitor is probably not applied or sees no traffic"
+    },
+    {
+     "explanation": "Incorrect. Records would be added even if sending failed.",
+     "id": "C",
+     "text": "The exporter destination is unreachable"
+    },
+    {
+     "explanation": "Incorrect. Data records would still be added.",
+     "id": "D",
+     "text": "The template timeout is too high, so data records wait in the cache until the next template is sent"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "'show flow interface GigabitEthernet0/0/1' confirms which monitors are applied in which direction.",
+   "id": "enarsi-300-410-v1.1-4.6-q0019",
+   "question": "Refer to the output. Which statement is correct?\n```\nR1# show flow exporter statistics\nFlow Exporter EXP-COLL:\n  Packet send statistics (last cleared 00:20:11 ago):\n    Successfully sent:         0                     (0 bytes)\n  Client send statistics:\n    Client: Flow Monitor MON-IPV4\n      Records added:           0\n```",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Any address works if the collector expects it.",
+     "id": "A",
+     "text": "Collectors require loopback addresses"
+    },
+    {
+     "explanation": "Incorrect. No encryption is added.",
+     "id": "B",
+     "text": "Exports from loopbacks are encrypted"
+    },
+    {
+     "explanation": "Incorrect. Any interface can.",
+     "id": "C",
+     "text": "It is the only interface type that can send UDP datagrams toward a collector"
+    },
+    {
+     "explanation": "Correct. It simplifies device identification and ACLs.",
+     "id": "D",
+     "text": "The collector sees a stable device address regardless of which interface the export leaves"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Without a source, the export uses the outgoing interface address, which can change with routing.",
+   "id": "enarsi-300-410-v1.1-4.6-q0020",
+   "question": "Why is a loopback interface commonly configured as the source of flow exports?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The router (exporter) creates flows.",
+     "id": "A",
+     "text": "It creates flows by inspecting packets on the router"
+    },
+    {
+     "explanation": "Incorrect. Collectors do not forward traffic.",
+     "id": "B",
+     "text": "It forwards user traffic between VLANs"
+    },
+    {
+     "explanation": "Correct. Analysis tools then report top talkers, applications and trends.",
+     "id": "C",
+     "text": "It receives, stores and analyzes flow records exported by network devices"
+    },
+    {
+     "explanation": "Incorrect. That is not a collector function.",
+     "id": "D",
+     "text": "It assigns IP addresses to flows so that routers can identify which application created each flow"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Exporter (router/switch) builds flows and sends them; the collector receives and processes them.",
+   "id": "enarsi-300-410-v1.1-4.6-q0021",
+   "question": "What does a NetFlow collector do?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "single"
+  },
+  {
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "A record cannot be changed while a monitor using it is applied; remove the monitor from interfaces first.",
+   "id": "enarsi-300-410-v1.1-4.6-q0022",
+   "model_answer": "flow record REC-IPV4\n match ipv4 source address\n match ipv4 destination address\n match ipv4 protocol\n match transport source-port\n match transport destination-port\n match interface input\n collect counter bytes long\n collect counter packets long\n collect timestamp absolute first\n collect timestamp absolute last\nflow exporter EXP-COLL\n destination 10.0.99.60\n source Loopback0\n transport udp 2055\n export-protocol netflow-v9\nflow monitor MON-IPV4\n record REC-IPV4\n exporter EXP-COLL\n cache timeout active 60\ninterface GigabitEthernet0/0/0\n ip flow monitor MON-IPV4 input\ninterface GigabitEthernet0/0/1\n ip flow monitor MON-IPV4 input\nend\nshow flow monitor MON-IPV4 cache\nshow flow exporter statistics\nshow flow interface GigabitEthernet0/0/0\n",
+   "question": "Configure Flexible NetFlow on R1: a custom IPv4 record keyed on source/destination address, protocol, ports and input interface, collecting bytes, packets and timestamps; an exporter to 10.0.99.60 UDP 2055 from Loopback0 (v9); a monitor with a 60-second active timeout; applied inbound on Gi0/0/0 and Gi0/0/1. Include verification.",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.rfc-editor.org/rfc/rfc3954",
+    "https://www.rfc-editor.org/rfc/rfc7011"
+   ],
+   "source": "original",
+   "topic": "4.6",
+   "type": "config-task"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Good is 8-10.",
+     "id": "A",
+     "text": "Good, shown in green"
+    },
+    {
+     "explanation": "Incorrect. Fair is 4-7.",
+     "id": "B",
+     "text": "Fair, shown in orange"
+    },
+    {
+     "explanation": "Correct. Scores 1-3 are poor.",
+     "id": "C",
+     "text": "Poor, shown in red"
+    },
+    {
+     "explanation": "Incorrect. No data is shown when no score could be calculated (0 or missing).",
+     "id": "D",
+     "text": "No data, shown in grey"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Health scores range from 1 to 10: poor 1-3, fair 4-7, good 8-10.",
+   "id": "enarsi-300-410-v1.1-4.7-q0001",
+   "question": "In Cisco DNA Center Assurance, a device health score of 3 falls into which category?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It gives a full view of one network device.",
+     "id": "A",
+     "text": "Device 360"
+    },
+    {
+     "explanation": "Incorrect. Client 360 focuses on an end client.",
+     "id": "B",
+     "text": "Client 360, the per-user view"
+    },
+    {
+     "explanation": "Incorrect. That defines settings such as DNS and syslog servers.",
+     "id": "C",
+     "text": "Design > Network Settings"
+    },
+    {
+     "explanation": "Incorrect. Inventory lists devices but not detailed health trends.",
+     "id": "D",
+     "text": "Provision > Inventory"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Device 360 includes a timeline that lets the engineer move back in time to see past health and events.",
+   "id": "enarsi-300-410-v1.1-4.7-q0002",
+   "question": "Which Cisco DNA Center Assurance view shows the health, issues, connected neighbors and KPIs of a single router over time?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. One bad KPI would be hidden by an average.",
+     "id": "A",
+     "text": "As the average of all KPI scores"
+    },
+    {
+     "explanation": "Incorrect. Several KPIs are evaluated.",
+     "id": "B",
+     "text": "From the uptime percentage of the device since its last reload, ignoring other KPIs"
+    },
+    {
+     "explanation": "Incorrect. Issues and health are related but not calculated like this.",
+     "id": "C",
+     "text": "As the number of open issues subtracted from 10"
+    },
+    {
+     "explanation": "Correct. The worst KPI determines the device score.",
+     "id": "D",
+     "text": "As the lowest of the individual KPI subscores (such as CPU, memory and link errors)"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "This makes the score highlight the most critical problem on the device.",
+   "id": "enarsi-300-410-v1.1-4.7-q0003",
+   "question": "How is the overall health score of a network device calculated in Cisco DNA Center Assurance?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not a CPU average.",
+     "id": "A",
+     "text": "The average CPU usage across all devices"
+    },
+    {
+     "explanation": "Incorrect. Issues are listed separately.",
+     "id": "B",
+     "text": "The number of devices with open P1 issues"
+    },
+    {
+     "explanation": "Correct. Devices with a score of 8-10 count as healthy.",
+     "id": "C",
+     "text": "The percentage of healthy (good) devices out of all monitored devices"
+    },
+    {
+     "explanation": "Incorrect. It describes the network, not the controller.",
+     "id": "D",
+     "text": "The percentage of uptime of the DNA Center appliance cluster during the last 24 hours"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "It can be broken down by device category (core, distribution, access, router, wireless) and site.",
+   "id": "enarsi-300-410-v1.1-4.7-q0004",
+   "question": "What does the Network Health percentage on the Cisco DNA Center Overall Health dashboard represent?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Command Runner runs read-only CLI commands.",
+     "id": "A",
+     "text": "Command Runner"
+    },
+    {
+     "explanation": "Correct. It computes the path and can show interface, QoS and ACL information along it.",
+     "id": "B",
+     "text": "Path Trace"
+    },
+    {
+     "explanation": "Incorrect. It manages software images.",
+     "id": "C",
+     "text": "Image Repository"
+    },
+    {
+     "explanation": "Incorrect. It shows the physical topology, not the path of a specific flow.",
+     "id": "D",
+     "text": "Topology view"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Path Trace takes source/destination IP and optionally protocol and ports, and can display ACL analysis.",
+   "id": "enarsi-300-410-v1.1-4.7-q0005",
+   "question": "Which Cisco DNA Center Assurance tool shows the hop-by-hop path between two hosts, including ACLs that might block traffic?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. P4 is the lowest priority.",
+     "id": "A",
+     "text": "P4"
+    },
+    {
+     "explanation": "Incorrect. P3 is a medium-low priority.",
+     "id": "B",
+     "text": "P3"
+    },
+    {
+     "explanation": "Incorrect. P2 is high but below P1.",
+     "id": "C",
+     "text": "P2"
+    },
+    {
+     "explanation": "Correct. P1 is critical and needs immediate attention.",
+     "id": "D",
+     "text": "P1"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Issues are prioritized from P1 (critical) to P4 (low); priorities can be customized.",
+   "id": "enarsi-300-410-v1.1-4.7-q0006",
+   "question": "Which issue priority in Cisco DNA Center indicates the most critical problem with wide impact?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It shows connection history, onboarding steps and RF quality for the client.",
+     "id": "A",
+     "text": "Client 360 for that user or MAC address"
+    },
+    {
+     "explanation": "Incorrect. The core switch view does not show per-client RF data.",
+     "id": "B",
+     "text": "Device 360 for the core switch"
+    },
+    {
+     "explanation": "Incorrect. It shows controller services, not clients.",
+     "id": "C",
+     "text": "System 360 for the DNA Center cluster"
+    },
+    {
+     "explanation": "Incorrect. Profiles are configuration templates.",
+     "id": "D",
+     "text": "Design > Network Profiles, filtered by the SSID that the user is connected to"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Client 360 also lists issues and suggested actions for that client and links to the AP's Device 360.",
+   "id": "enarsi-300-410-v1.1-4.7-q0007",
+   "question": "A user reports that their laptop on the wireless network is slow. Which Cisco DNA Center Assurance view should the engineer open first to see the user's onboarding events, RSSI, SNR and connected AP?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. SNMP provides interface, CPU and memory data.",
+     "id": "A",
+     "text": "SNMP polling"
+    },
+    {
+     "explanation": "Correct. Syslog events feed issue detection.",
+     "id": "B",
+     "text": "Syslog messages"
+    },
+    {
+     "explanation": "Incorrect. Option 150 provides TFTP addresses for phones.",
+     "id": "C",
+     "text": "DHCP option 150"
+    },
+    {
+     "explanation": "Incorrect. BPDUs are not sent to the controller.",
+     "id": "D",
+     "text": "Spanning-tree BPDUs sent to DNA Center"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Other sources include NetFlow, streaming telemetry and wireless controller data.",
+   "id": "enarsi-300-410-v1.1-4.7-q0008",
+   "question": "Which two data sources does Cisco DNA Center Assurance use to collect telemetry from network devices? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Memory scores 10.",
+     "id": "A",
+     "text": "Memory usage, because memory is the most important KPI"
+    },
+    {
+     "explanation": "Correct. The lowest KPI sets the score, and here it is reachability.",
+     "id": "B",
+     "text": "Reachability between DNA Center and the router (for example SNMP or management path)"
+    },
+    {
+     "explanation": "Incorrect. Link errors score 10.",
+     "id": "C",
+     "text": "Interface errors on the WAN link"
+    },
+    {
+     "explanation": "Incorrect. Licensing is not one of these KPIs.",
+     "id": "D",
+     "text": "The router's licensing status, because an expired license lowers the reachability KPI as well"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Because the device score equals its minimum KPI score, a single poor KPI explains the overall score.",
+   "id": "enarsi-300-410-v1.1-4.7-q0009",
+   "question": "A router shows overall health 2 in Device 360. Its KPIs are: CPU 10, memory 10, link errors 10, reachability 2. What should the engineer investigate first?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Configurations are not attached to issues.",
+     "id": "A",
+     "text": "The full running configuration of all affected devices"
+    },
+    {
+     "explanation": "Correct. Issues show affected devices or clients and suggested troubleshooting steps.",
+     "id": "B",
+     "text": "Impact information and suggested actions (guided remediation steps)"
+    },
+    {
+     "explanation": "Incorrect. Packet captures are separate features.",
+     "id": "C",
+     "text": "A packet capture of the problem"
+    },
+    {
+     "explanation": "Incorrect. Issues stay until resolved or ignored.",
+     "id": "D",
+     "text": "A ticket that is automatically closed after one hour if the device recovers by itself"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Suggested actions often run read-only commands so the engineer can verify the cause.",
+   "id": "enarsi-300-410-v1.1-4.7-q0010",
+   "question": "What does an issue in Cisco DNA Center Assurance typically include besides a description?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It manages images.",
+     "id": "A",
+     "text": "Software Image Management"
+    },
+    {
+     "explanation": "Incorrect. It focuses on network devices.",
+     "id": "B",
+     "text": "Network Health, the per-device view"
+    },
+    {
+     "explanation": "Incorrect. It focuses on applications.",
+     "id": "C",
+     "text": "Application Health, the per-application view"
+    },
+    {
+     "explanation": "Correct. It shows the percentage of healthy clients and onboarding times.",
+     "id": "D",
+     "text": "Client Health"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Client health score breaks down into onboarding and connectivity (for example RSSI and SNR for wireless).",
+   "id": "enarsi-300-410-v1.1-4.7-q0011",
+   "question": "Which Cisco DNA Center Assurance dashboard summarizes the health of all clients, split into wired and wireless?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Reloading loses information and is disruptive.",
+     "id": "A",
+     "text": "Reload the router so DNA Center collects the old logs"
+    },
+    {
+     "explanation": "Correct. Assurance keeps historical data and lets the engineer go back in time.",
+     "id": "B",
+     "text": "Use the time-travel timeline to select that time period and review the KPIs and events then"
+    },
+    {
+     "explanation": "Incorrect. Path Trace analyzes the current path.",
+     "id": "C",
+     "text": "Run Path Trace with yesterday's date"
+    },
+    {
+     "explanation": "Incorrect. It shows sites and buildings.",
+     "id": "D",
+     "text": "Open Design > Network Hierarchy and select the site where the router was installed yesterday"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Assurance stores historical data (for a limited retention period) for this kind of analysis.",
+   "id": "enarsi-300-410-v1.1-4.7-q0012",
+   "question": "In Device 360, an engineer sees that a router's health dropped yesterday at 14:00 but is good now. How can they see what happened at that time?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Template Editor pushes configuration.",
+     "id": "A",
+     "text": "Template Editor"
+    },
+    {
+     "explanation": "Incorrect. PnP onboards new devices.",
+     "id": "B",
+     "text": "Plug and Play"
+    },
+    {
+     "explanation": "Correct. It runs show commands against selected devices.",
+     "id": "C",
+     "text": "Command Runner"
+    },
+    {
+     "explanation": "Incorrect. It computes a path.",
+     "id": "D",
+     "text": "Path Trace"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Command Runner is useful for quick verification across the network without SSH to each device.",
+   "id": "enarsi-300-410-v1.1-4.7-q0013",
+   "question": "Which Cisco DNA Center feature lets an engineer run read-only show commands on many devices at once and see the output centrally?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Users would be affected.",
+     "id": "A",
+     "text": "The branch WAN link is down"
+    },
+    {
+     "explanation": "Incorrect. That would affect forwarding and show as poor health.",
+     "id": "B",
+     "text": "The router's CPU is at 100%"
+    },
+    {
+     "explanation": "Correct. Data plane works, but the controller cannot collect data.",
+     "id": "C",
+     "text": "The management connectivity (for example SNMP/SSH credentials or a management ACL) from DNA Center to the router fails"
+    },
+    {
+     "explanation": "Incorrect. Client health does not make devices unreachable.",
+     "id": "D",
+     "text": "Client health is too low, so DNA Center stops polling the router until clients recover"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Check device credentials in Inventory, SNMP ACLs, VTY access-class and routing toward the DNA Center management address.",
+   "id": "enarsi-300-410-v1.1-4.7-q0014",
+   "question": "DNA Center shows a branch router as 'Unreachable', and its health score has no data, but users at the branch work normally. What is the most likely cause?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The trace reports device configuration.",
+     "id": "A",
+     "text": "DNA Center itself blocked the trace"
+    },
+    {
+     "explanation": "Incorrect. The SNMP version does not stop analysis.",
+     "id": "B",
+     "text": "The trace needs SNMPv3 to continue"
+    },
+    {
+     "explanation": "Incorrect. A routing problem would be reported differently.",
+     "id": "C",
+     "text": "The router has no route to the destination, so the trace marks the outgoing ACL as the last hop"
+    },
+    {
+     "explanation": "Correct. ACL analysis highlights entries that deny the flow.",
+     "id": "D",
+     "text": "The configured ACL on that interface would block the traffic described in the trace"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Verify on the device with 'show access-lists' and correct the ACL entry if the traffic should be allowed.",
+   "id": "enarsi-300-410-v1.1-4.7-q0015",
+   "question": "Path Trace between two hosts stops at a router and shows an ACL with a deny entry on the outgoing interface. What does this mean?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Site assignment gives location context to assurance data.",
+     "id": "A",
+     "text": "Health and issues can be filtered and summarized per area, building and floor"
+    },
+    {
+     "explanation": "Incorrect. Forwarding is independent.",
+     "id": "B",
+     "text": "Devices without a site cannot forward traffic"
+    },
+    {
+     "explanation": "Incorrect. Sites do not configure routing.",
+     "id": "C",
+     "text": "Sites define OSPF areas automatically"
+    },
+    {
+     "explanation": "Incorrect. Traps are generated by devices regardless of site.",
+     "id": "D",
+     "text": "Sites are needed for SNMP traps and syslog messages to be generated by the devices"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Site-specific settings (for example syslog, SNMP and NTP servers) are also inherited from the hierarchy.",
+   "id": "enarsi-300-410-v1.1-4.7-q0016",
+   "question": "Why should network devices be assigned to sites in the Cisco DNA Center network hierarchy for assurance?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. High CPU lowers the score.",
+     "id": "A",
+     "text": "CPU utilization"
+    },
+    {
+     "explanation": "Correct. High memory use lowers the score.",
+     "id": "B",
+     "text": "Memory utilization"
+    },
+    {
+     "explanation": "Incorrect. VLAN count is not a health KPI.",
+     "id": "C",
+     "text": "Number of configured VLANs"
+    },
+    {
+     "explanation": "Incorrect. This is not a KPI.",
+     "id": "D",
+     "text": "Length of the hostname"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Other KPIs include link errors, link discards and reachability.",
+   "id": "enarsi-300-410-v1.1-4.7-q0017",
+   "question": "Which two items are network device KPIs that commonly contribute to a router's health score in Cisco DNA Center Assurance? (Choose two.)",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is software image management.",
+     "id": "A",
+     "text": "To push software images to devices"
+    },
+    {
+     "explanation": "Incorrect. That is part of Design.",
+     "id": "B",
+     "text": "To design the IP address plan"
+    },
+    {
+     "explanation": "Incorrect. Devices still run routing protocols.",
+     "id": "C",
+     "text": "To replace distributed routing protocols with central routing computed by the controller"
+    },
+    {
+     "explanation": "Correct. Assurance turns telemetry into health scores, issues and insights.",
+     "id": "D",
+     "text": "To monitor network, client and application health and help troubleshoot issues with telemetry and analytics"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "4.0",
+   "explanation": "Assurance complements the Design, Policy and Provision functions of DNA Center.",
+   "id": "enarsi-300-410-v1.1-4.7-q0018",
+   "question": "What is the main purpose of Cisco DNA Center Assurance?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That confuses the percentage with a score of 8.",
+     "id": "A",
+     "text": "8"
+    },
+    {
+     "explanation": "Incorrect. 10 is the number of devices that are not healthy.",
+     "id": "B",
+     "text": "10"
+    },
+    {
+     "explanation": "Correct. 80% of 50 = 40 healthy devices.",
+     "id": "C",
+     "text": "40"
+    },
+    {
+     "explanation": "Incorrect. That would be 90%.",
+     "id": "D",
+     "text": "45"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Network Health = healthy devices / monitored devices × 100 = 40 / 50 = 80%.",
+   "id": "enarsi-300-410-v1.1-4.7-q0019",
+   "question": "Network Health shows 80%. There are 50 monitored devices. How many devices have a good health score?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "calculation"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Routing does not create notifications.",
+     "id": "A",
+     "text": "A static route to the engineer's PC so that issue packets are delivered to it"
+    },
+    {
+     "explanation": "Incorrect. DHCP does not carry notifications.",
+     "id": "B",
+     "text": "A DHCP option on the routers"
+    },
+    {
+     "explanation": "Incorrect. IP SLA runs on devices.",
+     "id": "C",
+     "text": "An IP SLA on DNA Center"
+    },
+    {
+     "explanation": "Correct. DNA Center can publish events to external systems.",
+     "id": "D",
+     "text": "Event notifications (for example email, webhook or syslog destinations) for selected issues"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "ITSM integrations can also create tickets from issues.",
+   "id": "enarsi-300-410-v1.1-4.7-q0020",
+   "question": "An engineer wants to be notified outside the GUI when a P1 issue is raised in DNA Center. What can be configured?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Clearing counters hides the evidence and does not fix the cause.",
+     "id": "A",
+     "text": "Reload both switches to clear the counters"
+    },
+    {
+     "explanation": "Incorrect. This only resets data collection.",
+     "id": "B",
+     "text": "Delete both devices from Inventory and add them again so that the health scores are recalculated from zero"
+    },
+    {
+     "explanation": "Correct. A common upstream cause is likely; Assurance helps correlate it.",
+     "id": "C",
+     "text": "Use Device 360 and the issue's suggested actions to check interface utilization and QoS on the shared upstream switch"
+    },
+    {
+     "explanation": "Incorrect. Discards indicate congestion that affects users.",
+     "id": "D",
+     "text": "Ignore the issues because fair health is acceptable"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "4.0",
+   "explanation": "Correlating issues by location and topology finds shared causes faster than device-by-device CLI work.",
+   "id": "enarsi-300-410-v1.1-4.7-q0021",
+   "question": "Two access switches in one building both show fair health because of high link discards on their uplinks, and DNA Center raises an issue on each. What is the most efficient next step?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It uses data such as NBAR and flow telemetry to score applications.",
+     "id": "A",
+     "text": "Application Health"
+    },
+    {
+     "explanation": "Incorrect. It scores clients, not applications.",
+     "id": "B",
+     "text": "Client Health"
+    },
+    {
+     "explanation": "Incorrect. It scores network devices.",
+     "id": "C",
+     "text": "Network Health"
+    },
+    {
+     "explanation": "Incorrect. Inventory lists devices.",
+     "id": "D",
+     "text": "Inventory, with the application column enabled for each device"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "4.0",
+   "explanation": "Application Health groups applications by business relevance and shows metrics such as throughput, latency and loss.",
+   "id": "enarsi-300-410-v1.1-4.7-q0022",
+   "question": "Which Cisco DNA Center Assurance dashboard focuses on application experience, such as latency and packet loss for business applications?",
+   "references": [
+    "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf",
+    "https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html"
+   ],
+   "source": "original",
+   "topic": "4.7",
+   "type": "single"
   }
  ],
  "status": "current",

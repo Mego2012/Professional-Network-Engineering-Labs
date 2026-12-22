@@ -1,0 +1,346 @@
+certification: enarsi-300-410-v1.1
+topic: "4.2"
+questions:
+  - id: enarsi-300-410-v1.1-4.2-q0001
+    difficulty: easy
+    type: single
+    question: "On which UDP port does an SNMP agent on a router receive Get and Set requests?"
+    choices:
+      - {id: A, text: "162, the port also used by managers to receive notifications", explanation: "Incorrect. 162 is where the manager receives traps and informs."}
+      - {id: B, text: "514, shared with the syslog service", explanation: "Incorrect. 514 is syslog."}
+      - {id: C, text: "161", explanation: "Correct. Agents listen on UDP 161."}
+      - {id: D, text: "69, shared with TFTP", explanation: "Incorrect. 69 is TFTP."}
+    answer: [C]
+    explanation: "Manager to agent: UDP 161. Agent to manager (traps/informs): UDP 162."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0002
+    difficulty: easy
+    type: single
+    question: "A security policy requires every SNMPv3 message on R1 to be both authenticated and encrypted. Which security level must the SNMPv3 group use?"
+    choices:
+      - {id: A, text: "noAuthNoPriv", explanation: "Incorrect. It provides neither."}
+      - {id: B, text: "authNoPriv", explanation: "Incorrect. It authenticates but does not encrypt."}
+      - {id: C, text: "authPriv", explanation: "Correct. Messages are authenticated (for example SHA) and encrypted (for example AES)."}
+      - {id: D, text: "privNoAuth", explanation: "Incorrect. This level does not exist; privacy requires authentication."}
+    answer: [C]
+    explanation: "IOS keywords: 'noauth', 'auth' and 'priv' in 'snmp-server group <name> v3 <level>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0003
+    difficulty: easy
+    type: single
+    question: "What is the main security weakness of SNMPv2c?"
+    choices:
+      - {id: A, text: "It works only over TCP", explanation: "Incorrect. SNMP normally uses UDP."}
+      - {id: B, text: "The community string is sent in clear text and acts as a shared password", explanation: "Correct. Anyone capturing packets learns the community."}
+      - {id: C, text: "It cannot read interface counters", explanation: "Incorrect. v2c supports 64-bit counters."}
+      - {id: D, text: "It does not support traps or informs, so events must be polled by the manager", explanation: "Incorrect. v2c supports traps and informs."}
+    answer: [B]
+    explanation: "Protect v2c with ACLs and read-only communities, or use SNMPv3 with authPriv."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0004
+    difficulty: medium
+    type: single
+    question: "Which command limits SNMPv2c read-only access with community NMS-RO to the hosts in ACL 10?"
+    choices:
+      - {id: A, text: "access-class 10 in under the SNMP process", explanation: "Incorrect. SNMP has no line or process with access-class."}
+      - {id: B, text: "snmp-server community NMS-RO 10 RO", explanation: "Incorrect. The access mode comes before the ACL."}
+      - {id: C, text: "snmp-server host 10 NMS-RO", explanation: "Incorrect. 'snmp-server host' defines notification receivers."}
+      - {id: D, text: "snmp-server community NMS-RO RO 10", explanation: "Correct. The ACL number at the end restricts which managers may use the community."}
+    answer: [D]
+    explanation: "Requests from other sources increase the 'Illegal operation' or 'Unknown community' counters and are not answered."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      The NMS at 10.0.99.50 receives no responses from R1. Refer to the configuration and output. What is the cause?
+      ```
+      access-list 10 permit 10.0.98.0 0.0.0.255
+      snmp-server community NMS-RO RO 10
+      R1# show snmp | include community
+          37 Unknown community name
+          122 Illegal operation for community name supplied
+      ```
+    choices:
+      - {id: A, text: "The NMS uses SNMPv3, so v2c communities are ignored", explanation: "Incorrect. The counters show community-based requests."}
+      - {id: B, text: "UDP 162 is blocked toward the NMS", explanation: "Incorrect. Polling uses UDP 161 toward the router."}
+      - {id: C, text: "The community is read-only, so Get requests fail", explanation: "Incorrect. Read-only allows Get requests."}
+      - {id: D, text: "ACL 10 does not permit 10.0.99.50, so its requests are rejected", explanation: "Correct. The ACL allows only 10.0.98.0/24."}
+    answer: [D]
+    explanation: "Add 'access-list 10 permit host 10.0.99.50'. 'Unknown community name' means a wrong string; 'Illegal operation' often means an ACL or view denial."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0006
+    difficulty: medium
+    type: single
+    question: "SNMPv3 users created with 'snmp-server user' do not appear in 'show running-config'. Where can they be verified?"
+    choices:
+      - {id: A, text: "show snmp group", explanation: "Incorrect. It shows groups, not the users themselves."}
+      - {id: B, text: "show users", explanation: "Incorrect. It lists line sessions."}
+      - {id: C, text: "show snmp user", explanation: "Correct. It lists users, their group, engine ID and auth/priv protocols."}
+      - {id: D, text: "show snmp community", explanation: "Incorrect. It lists communities."}
+    answer: [C]
+    explanation: "Because the keys are localized and stored separately, they are not displayed in the configuration for security."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0007
+    difficulty: medium
+    type: single
+    question: "What is the difference between an SNMP trap and an SNMP inform?"
+    choices:
+      - {id: A, text: "Traps use TCP; informs use UDP", explanation: "Incorrect. Both use UDP 162."}
+      - {id: B, text: "Informs are acknowledged by the manager and retransmitted if lost; traps are not", explanation: "Correct. Informs are more reliable but use more resources."}
+      - {id: C, text: "Traps are sent by the manager; informs are sent by agents", explanation: "Incorrect. Agents send both."}
+      - {id: D, text: "Informs exist only in SNMPv1, so v2c and v3 managers must use traps instead", explanation: "Incorrect. Informs were introduced in SNMPv2c."}
+    answer: [B]
+    explanation: "'snmp-server host <ip> informs version 2c <community>' sends informs instead of traps."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      After an engineer changed R1's SNMP engine ID with 'snmp-server engineID local', the NMS can no longer authenticate with SNMPv3 user NMSUSER. Why?
+    choices:
+      - {id: A, text: "SNMPv3 user keys are localized with the engine ID, so existing users must be configured again", explanation: "Correct. Changing the engine ID invalidates the stored localized keys."}
+      - {id: B, text: "The engine ID must match the NMS IP address", explanation: "Incorrect. The engine ID is not an IP address."}
+      - {id: C, text: "Changing the engine ID switches the router to SNMPv2c", explanation: "Incorrect. The version does not change."}
+      - {id: D, text: "The NMS must be rebooted before it can discover the router's new engine ID and send requests again", explanation: "Incorrect. Discovery happens per request; the problem is on the router."}
+    answer: [A]
+    explanation: "Set the engine ID first, then create users. Re-enter 'snmp-server user' with the passwords after any change."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two commands are needed to create an SNMPv3 user with authentication and encryption? (Choose two.)"
+    choices:
+      - {id: A, text: "snmp-server group NMS-GROUP v3 priv", explanation: "Correct. It defines the group and its security level."}
+      - {id: B, text: "snmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY", explanation: "Correct. It creates the user with SHA and AES-128."}
+      - {id: C, text: "snmp-server community NMSUSER RW", explanation: "Incorrect. Communities are for v1/v2c."}
+      - {id: D, text: "snmp-server enable v3", explanation: "Incorrect. This is not a valid command."}
+    answer: [A, B]
+    explanation: "Optional: add views ('read', 'write', 'notify') to the group and an ACL to restrict managers."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      The NMS uses user NMSUSER with security level authNoPriv and receives errors. Refer to the configuration. What is wrong?
+      ```
+      snmp-server group NMS-GROUP v3 priv
+      snmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+      ```
+    choices:
+      - {id: A, text: "SHA is not supported with SNMPv3 on IOS XE", explanation: "Incorrect. SHA is supported."}
+      - {id: B, text: "The user must be created before the group", explanation: "Incorrect. Order is not the cause here."}
+      - {id: C, text: "The group requires authPriv, but the NMS sends authNoPriv requests", explanation: "Correct. The NMS must use AES privacy with the configured key."}
+      - {id: D, text: "The router also needs a v2c read community before any SNMPv3 request can be answered", explanation: "Incorrect. v3 works on its own."}
+    answer: [C]
+    explanation: "The security level of requests must meet the group's level; configure the NMS for authPriv with the same protocols and keys."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0011
+    difficulty: easy
+    type: single
+    question: "Which command sends SNMPv2c traps to the NMS at 10.0.99.50 using community NMS-TRAP?"
+    choices:
+      - {id: A, text: "snmp-server community NMS-TRAP host 10.0.99.50", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "snmp-server trap 10.0.99.50 NMS-TRAP", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "logging host 10.0.99.50 snmp, which forwards SNMP events as syslog-style traps", explanation: "Incorrect. This configures syslog."}
+      - {id: D, text: "snmp-server host 10.0.99.50 version 2c NMS-TRAP", explanation: "Correct. Add 'snmp-server enable traps' for the trap types to send."}
+    answer: [D]
+    explanation: "Without 'snmp-server enable traps ...', no traps are generated even if a host is defined."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0012
+    difficulty: medium
+    type: single
+    question: "The NMS only accepts traps from R1's Loopback0 address. Which command sets the source of SNMP traps?"
+    choices:
+      - {id: A, text: "snmp-server trap-source Loopback0", explanation: "Correct. Traps and informs are sent from the loopback address."}
+      - {id: B, text: "snmp-server source-interface informs Loopback0 only", explanation: "Incorrect. This syntax is not the standard command for traps."}
+      - {id: C, text: "ip snmp source Loopback0", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "logging source-interface Loopback0", explanation: "Incorrect. That sets the syslog source."}
+    answer: [A]
+    explanation: "Consistent source addresses help the NMS associate traps with the right device."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0013
+    difficulty: medium
+    type: single
+    question: "What is the purpose of an SNMP view?"
+    choices:
+      - {id: A, text: "It displays SNMP counters in the CLI", explanation: "Incorrect. 'show snmp' does that."}
+      - {id: B, text: "It encrypts the selected OIDs", explanation: "Incorrect. Encryption is done by the v3 privacy protocol."}
+      - {id: C, text: "It defines which MIB subtrees (OIDs) a group or community can access", explanation: "Correct. Views include or exclude OID subtrees."}
+      - {id: D, text: "It sets the polling interval that the NMS must use for each subtree of the MIB", explanation: "Incorrect. The NMS sets its own polling interval."}
+    answer: [C]
+    explanation: "Example: 'snmp-server view LIMITED iso included' and 'snmp-server view LIMITED 1.3.6.1.6.3 excluded'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0014
+    difficulty: medium
+    type: single
+    question: "Which SNMPv2c operation retrieves large tables, such as interface counters, more efficiently than repeated GetNext requests?"
+    choices:
+      - {id: A, text: "Set", explanation: "Incorrect. Set writes values."}
+      - {id: B, text: "Trap", explanation: "Incorrect. Traps are notifications from the agent."}
+      - {id: C, text: "Inform, with every requested row sent in one acknowledged message", explanation: "Incorrect. Informs are acknowledged notifications."}
+      - {id: D, text: "GetBulk", explanation: "Correct. GetBulk returns many variables in one response."}
+    answer: [D]
+    explanation: "GetBulk was introduced in SNMPv2 and is also available in SNMPv3."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0015
+    difficulty: hard
+    type: single
+    question: "Why should 64-bit counters (ifHCInOctets) be polled instead of 32-bit counters (ifInOctets) on 10-Gbps interfaces?"
+    choices:
+      - {id: A, text: "32-bit counters are encrypted and require SNMPv3", explanation: "Incorrect. Counter size has nothing to do with encryption."}
+      - {id: B, text: "32-bit counters wrap after about 4.3 GB, which takes only a few seconds at 10 Gbps", explanation: "Correct. Polling intervals of minutes would miss several wraps."}
+      - {id: C, text: "64-bit counters are updated by the router more often than 32-bit counters on fast interfaces", explanation: "Incorrect. The update rate is the same."}
+      - {id: D, text: "32-bit counters count packets, not bytes", explanation: "Incorrect. ifInOctets counts bytes."}
+    answer: [B]
+    explanation: "2^32 bytes = 4 294 967 296 bytes = about 34.4 Gbit, so a fully loaded 10-Gbps link wraps the counter in about 3.4 seconds. 64-bit counters need SNMPv2c or v3."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0016
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. The NMS polls with community 'NMS-RO' and gets no answer. What is the most likely cause?
+      ```
+      R1# show snmp community
+      Community name: ILMI
+      Community Index: cisco0
+      Community name: nms-ro
+      Community Index: cisco1
+      storage-type: nonvolatile        active access-list: 10
+      ```
+    choices:
+      - {id: A, text: "The ILMI community blocks all other communities", explanation: "Incorrect. ILMI is an internal entry."}
+      - {id: B, text: "Communities are case-sensitive, and the router has 'nms-ro' while the NMS sends 'NMS-RO'", explanation: "Correct. The strings must match exactly."}
+      - {id: C, text: "The community is stored in NVRAM and is not active yet", explanation: "Incorrect. It shows 'active'."}
+      - {id: D, text: "Community names are limited to six characters, so 'NMS-RO' was truncated by the router", explanation: "Incorrect. Longer names are allowed."}
+    answer: [B]
+    explanation: "'show snmp' would show increasing 'Unknown community name' counters for this mismatch."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two features does SNMPv3 add compared with SNMPv2c? (Choose two.)"
+    choices:
+      - {id: A, text: "Per-user authentication with HMAC", explanation: "Correct. The User-based Security Model authenticates each message."}
+      - {id: B, text: "Encryption of SNMP payloads (privacy)", explanation: "Correct. For example AES-128."}
+      - {id: C, text: "TCP transport for all operations", explanation: "Incorrect. SNMPv3 normally uses UDP."}
+      - {id: D, text: "The GetBulk operation", explanation: "Incorrect. GetBulk already exists in v2c."}
+    answer: [A, B]
+    explanation: "SNMPv3 also adds the View-based Access Control Model and message integrity and replay protection."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0018
+    difficulty: medium
+    type: single
+    question: "The NMS receives no traps from R1 although 'snmp-server host 10.0.99.50 version 2c NMS-TRAP' is configured. Which command is most likely missing?"
+    choices:
+      - {id: A, text: "snmp-server community NMS-TRAP RW", explanation: "Incorrect. Traps do not need a write community."}
+      - {id: B, text: "snmp-server enable traps", explanation: "Correct. It enables generation of the notification types."}
+      - {id: C, text: "snmp-server manager", explanation: "Incorrect. It enables the SNMP manager function, not traps."}
+      - {id: D, text: "logging trap notifications", explanation: "Incorrect. This sets the syslog severity sent to servers."}
+    answer: [B]
+    explanation: "Enable specific types (for example 'snmp-server enable traps snmp linkdown linkup') to keep trap volume reasonable."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      The NMS (10.0.99.50) polls R1 successfully, but traps from R1 never arrive. A firewall sits between them. Which statement is the most likely explanation?
+      ```
+      R1# show snmp host
+      Notification host: 10.0.99.50  udp-port: 162   type: trap
+      user: NMS-TRAP  security model: v2c
+      ```
+    choices:
+      - {id: A, text: "The firewall permits UDP 161 toward R1 but blocks UDP 162 toward the NMS", explanation: "Correct. Polling and traps use different ports and directions."}
+      - {id: B, text: "The NMS needs informs because traps are not supported in v2c", explanation: "Incorrect. v2c supports traps."}
+      - {id: C, text: "The trap community must match the read-only community", explanation: "Incorrect. They can differ."}
+      - {id: D, text: "The router can send traps only to NMS servers in the same subnet", explanation: "Incorrect. Traps are routed like any UDP packet."}
+    answer: [A]
+    explanation: "Check the firewall for UDP from R1 (or its trap source) to the NMS on port 162."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0020
+    difficulty: easy
+    type: single
+    question: "Which SNMP component stores the variables that an NMS can read from a router?"
+    choices:
+      - {id: A, text: "The running configuration file", explanation: "Incorrect. SNMP reads MIB objects, not configuration text."}
+      - {id: B, text: "The syslog buffer, which also stores events", explanation: "Incorrect. Syslog is a separate service."}
+      - {id: C, text: "The NetFlow cache with its flow records", explanation: "Incorrect. NetFlow is a separate feature."}
+      - {id: D, text: "The MIB, organized as a tree of OIDs", explanation: "Correct. The agent exposes MIB objects such as ifTable and sysUpTime."}
+    answer: [D]
+    explanation: "Each object has an OID, for example 1.3.6.1.2.1.1.3 for sysUpTime."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0021
+    difficulty: medium
+    type: single
+    question: "Why is configuring an SNMPv2c RW community without an ACL dangerous?"
+    choices:
+      - {id: A, text: "RW communities disable SNMP traps", explanation: "Incorrect. They do not affect traps."}
+      - {id: B, text: "RW communities make the router use TCP for SNMP", explanation: "Incorrect. The transport is unchanged."}
+      - {id: C, text: "Anyone who learns the clear-text community can change settings, for example through config copy MIBs", explanation: "Correct. Write access can change or exfiltrate configuration."}
+      - {id: D, text: "RW communities are limited to 10 characters, which makes them easy to guess by brute force", explanation: "Incorrect. There is no such limit."}
+    answer: [C]
+    explanation: "Avoid RW with v2c; if writes are needed, use SNMPv3 authPriv with a restrictive view and ACL."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.2-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure SNMPv3 on R1 for NMS 10.0.99.50: group NMS-GROUP with authPriv, user NMSUSER (SHA, AES-128, keys CHANGE_ME_LAB_ONLY), access only from the NMS, link up/down traps sent as v3 authPriv to the NMS from Loopback0, and no v2c communities. Include verification."
+    model_answer: |
+      ip access-list standard SNMP-NMS
+       permit host 10.0.99.50
+      snmp-server group NMS-GROUP v3 priv access SNMP-NMS
+      snmp-server user NMSUSER NMS-GROUP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+      snmp-server trap-source Loopback0
+      snmp-server enable traps snmp linkdown linkup
+      snmp-server host 10.0.99.50 version 3 priv NMSUSER
+      end
+      show snmp user
+      show snmp group
+      show snmp host
+      show snmp
+    explanation: "Remove any 'snmp-server community' lines. The NMS must use authPriv with the same protocols and keys."
+    references: *R
+    source: original

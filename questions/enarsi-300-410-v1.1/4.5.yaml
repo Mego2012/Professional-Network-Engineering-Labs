@@ -1,0 +1,386 @@
+certification: enarsi-300-410-v1.1
+topic: "4.5"
+questions:
+  - id: enarsi-300-410-v1.1-4.5-q0001
+    difficulty: easy
+    type: single
+    question: "An IP SLA icmp-echo operation is configured but 'show ip sla statistics' shows no results. What is the most common cause?"
+    choices:
+      - {id: A, text: "The target does not run an IP SLA responder", explanation: "Incorrect. ICMP echo needs no responder."}
+      - {id: B, text: "The operation was never scheduled with 'ip sla schedule'", explanation: "Correct. An unscheduled operation never runs."}
+      - {id: C, text: "ICMP echo operations need NTP to start", explanation: "Incorrect. NTP is needed for one-way delay, not to start an operation."}
+      - {id: D, text: "The frequency must be set lower than 5 seconds before the operation produces any statistics", explanation: "Incorrect. The default 60 s works."}
+    answer: [B]
+    explanation: "Example: 'ip sla schedule 1 life forever start-time now'."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2681", "https://www.rfc-editor.org/rfc/rfc3393"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0002
+    difficulty: easy
+    type: single
+    question: "Which IP SLA operation measures jitter, packet loss and one-way delay between two Cisco devices?"
+    choices:
+      - {id: A, text: "icmp-echo", explanation: "Incorrect. It measures round-trip time and reachability only."}
+      - {id: B, text: "tcp-connect", explanation: "Incorrect. It measures TCP connection setup time."}
+      - {id: C, text: "dns", explanation: "Incorrect. It measures DNS resolution time."}
+      - {id: D, text: "udp-jitter", explanation: "Correct. It sends timestamped UDP probes to an IP SLA responder."}
+    answer: [D]
+    explanation: "udp-jitter can also compute voice quality (MOS) with the 'codec' option."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0003
+    difficulty: medium
+    type: single
+    question: "What must be configured on the remote router for a udp-jitter operation?"
+    choices:
+      - {id: A, text: "ip sla responder", explanation: "Correct. The responder answers the probes and adds processing timestamps."}
+      - {id: B, text: "ip sla schedule on both routers", explanation: "Incorrect. Only the source schedules the operation."}
+      - {id: C, text: "ip sla 1 udp-jitter on both routers", explanation: "Incorrect. The remote router only needs the responder."}
+      - {id: D, text: "ntp master on the remote router", explanation: "Incorrect. NTP helps one-way measurements but is not the responder."}
+    answer: [A]
+    explanation: "The source first uses the IP SLA control protocol (UDP 1967) to ask the responder to open the test port."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0004
+    difficulty: medium
+    type: single
+    question: "What are the default frequency and timeout of an IOS XE IP SLA operation?"
+    choices:
+      - {id: A, text: "Frequency 5 seconds, timeout 1000 ms", explanation: "Incorrect. These are tuned values."}
+      - {id: B, text: "Frequency 10 seconds, timeout 2000 ms", explanation: "Incorrect. These are not defaults."}
+      - {id: C, text: "Frequency 60 seconds, timeout 5000 ms", explanation: "Correct. The threshold also defaults to 5000 ms."}
+      - {id: D, text: "Frequency 30 seconds, timeout 60000 ms", explanation: "Incorrect. The timeout cannot exceed the frequency like this."}
+    answer: [C]
+    explanation: "For fast failover, lower the frequency (for example 'frequency 5') and set a timeout smaller than the frequency."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. What happens when the ISP gateway 203.0.113.1 stops answering pings?
+      ```
+      ip sla 1
+       icmp-echo 203.0.113.1 source-interface GigabitEthernet0/0/0
+       frequency 5
+      ip sla schedule 1 life forever start-time now
+      track 1 ip sla 1 reachability
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 10
+      ```
+    choices:
+      - {id: A, text: "Both default routes stay installed and load-balance", explanation: "Incorrect. They have different ADs, and the tracked one is removed."}
+      - {id: B, text: "The primary default route is removed and the floating route via 198.51.100.1 is installed", explanation: "Correct. Track 1 goes down, so the tracked static route is withdrawn."}
+      - {id: C, text: "The router restarts the SLA operation and keeps the primary default route installed until the next probe succeeds", explanation: "Incorrect. The route depends on the track state."}
+      - {id: D, text: "Traffic is dropped because the backup has a worse AD", explanation: "Incorrect. AD 10 is used once the primary is gone."}
+    answer: [B]
+    explanation: "When the probes succeed again, the tracked route returns and replaces the floating route."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0006
+    difficulty: hard
+    type: single
+    question: "What is the difference between 'track 1 ip sla 1 state' and 'track 1 ip sla 1 reachability'?"
+    choices:
+      - {id: A, text: "State is up only when the return code is OK; reachability is up when it is OK or over threshold", explanation: "Correct. Reachability tolerates slow but successful responses."}
+      - {id: B, text: "State tracks interface state; reachability tracks routing", explanation: "Incorrect. Both track the IP SLA return code."}
+      - {id: C, text: "They are identical; one is the legacy name for the other", explanation: "Incorrect. They treat 'over threshold' differently."}
+      - {id: D, text: "Reachability requires an IP SLA responder on the target, while state works with any device that answers pings", explanation: "Incorrect. Neither requires a responder for icmp-echo."}
+    answer: [A]
+    explanation: "Use 'state' with a threshold when slow responses should also trigger failover."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show track 1
+      Track 1
+        IP SLA 1 reachability
+        Reachability is Down
+          4 changes, last change 00:00:42
+        Delay up 30 secs, down 10 secs
+        Latest operation return code: Timeout
+        Tracked by:
+          Static IP Routing 0
+      ```
+    choices:
+      - {id: A, text: "The probe target answered, but too slowly", explanation: "Incorrect. 'Timeout' means no answer within the timeout."}
+      - {id: B, text: "The track will go up immediately after the first successful probe", explanation: "Incorrect. 'Delay up 30' requires 30 s of success first."}
+      - {id: C, text: "No object uses the track", explanation: "Incorrect. A static route uses it."}
+      - {id: D, text: "The tracked static route is withdrawn because the probes time out", explanation: "Correct. The track is down and is used by static routing."}
+    answer: [D]
+    explanation: "Delays ('delay down 10 up 30') prevent flapping when a link is unstable."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      The primary default route flaps every few seconds after the primary ISP fails. Refer to the configuration. What is the cause?
+      ```
+      ip sla 1
+       icmp-echo 192.0.2.1
+       frequency 5
+      ip sla schedule 1 life forever start-time now
+      track 1 ip sla 1 reachability
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 10
+      ```
+    choices:
+      - {id: A, text: "The frequency is too low for ICMP", explanation: "Incorrect. 5 seconds is a normal value."}
+      - {id: B, text: "The track needs 'state' instead of 'reachability'", explanation: "Incorrect. The problem is the probe path."}
+      - {id: C, text: "After failover the probe to 192.0.2.1 succeeds through the backup ISP, so the primary route returns", explanation: "Correct. Pin the probe to the primary path (source-interface plus a host route via 203.0.113.1)."}
+      - {id: D, text: "The backup route needs its own track object, or the router alternates between both default routes", explanation: "Incorrect. The backup is a floating route by design."}
+    answer: [C]
+    explanation: "Add 'source-interface' on the probe and 'ip route 192.0.2.1 255.255.255.255 203.0.113.1' so the probe never uses the backup."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0009
+    difficulty: medium
+    type: single
+    question: "An engineer tries to change the frequency of a running IP SLA operation and gets '%Entry already running and cannot be configured.' What must be done?"
+    choices:
+      - {id: A, text: "Reload the router", explanation: "Incorrect. A reload is not needed."}
+      - {id: B, text: "Remove the operation with 'no ip sla 1', then reconfigure and reschedule it", explanation: "Correct. Scheduled operations cannot be edited in place."}
+      - {id: C, text: "Use 'ip sla restart 1' so the running operation picks up the new frequency at its next start", explanation: "Incorrect. Restart reruns the existing configuration."}
+      - {id: D, text: "Remove the track that uses the operation", explanation: "Incorrect. The track does not lock the configuration."}
+    answer: [B]
+    explanation: "During reconfiguration the track goes down; plan it so the tracked route does not fail over unexpectedly (for example with track delays)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does it show?
+      ```
+      R1# show ip sla statistics 1
+      IPSLA operation id: 1
+              Latest RTT: 34 milliseconds
+      Latest operation start time: 10:14:03 UTC Tue Dec 22 2026
+      Latest operation return code: Over threshold
+      Number of successes: 118
+      Number of failures: 0
+      Operation time to live: Forever
+      ```
+    choices:
+      - {id: A, text: "The probe target is unreachable", explanation: "Incorrect. The RTT is 34 ms and there are no failures."}
+      - {id: B, text: "The operation is not scheduled", explanation: "Incorrect. It has results and runs forever."}
+      - {id: C, text: "Probes succeed, but the RTT is above the configured threshold", explanation: "Correct. A track using 'state' would be down; 'reachability' would be up."}
+      - {id: D, text: "The IP SLA responder is missing on the target, so only partial results are reported", explanation: "Incorrect. An icmp-echo operation needs no responder."}
+    answer: [C]
+    explanation: "The threshold was probably lowered (for example 'threshold 25'); the timeout still has not been reached."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0011
+    difficulty: hard
+    type: single
+    question: "A udp-jitter operation reports round-trip results but one-way delay values look wrong (some are negative). What is the likely cause?"
+    choices:
+      - {id: A, text: "The clocks of the source and responder are not synchronized (NTP)", explanation: "Correct. One-way delay compares timestamps from both devices."}
+      - {id: B, text: "The codec is not configured", explanation: "Incorrect. The codec affects MOS calculations only."}
+      - {id: C, text: "The responder uses TCP", explanation: "Incorrect. udp-jitter uses UDP."}
+      - {id: D, text: "The frequency is higher than the timeout, which makes the responder subtract the wrong processing time", explanation: "Incorrect. That does not produce negative delays."}
+    answer: [A]
+    explanation: "Round-trip jitter is computed from one clock; one-way metrics require synchronized clocks on both ends."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0012
+    difficulty: easy
+    type: single
+    question: "Which command creates a track object that follows the reachability result of IP SLA operation 10?"
+    choices:
+      - {id: A, text: "track 10 interface ip sla 10", explanation: "Incorrect. 'interface' tracks an interface."}
+      - {id: B, text: "ip sla track 10 reachability", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "track 10 ip route 10 reachability", explanation: "Incorrect. 'ip route' tracks a route in the RIB."}
+      - {id: D, text: "track 10 ip sla 10 reachability", explanation: "Correct. The track number and operation number can differ."}
+    answer: [D]
+    explanation: "Older releases used 'track 10 rtr 10 reachability'; current IOS XE uses 'ip sla'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two features can use an IP SLA-based track object? (Choose two.)"
+    choices:
+      - {id: A, text: "Static routes with the 'track' keyword", explanation: "Correct. The route is installed only while the track is up."}
+      - {id: B, text: "HSRP priority decrement ('standby 1 track 1 decrement 20')", explanation: "Correct. The gateway role moves when the WAN path fails."}
+      - {id: C, text: "OSPF hello timers", explanation: "Incorrect. Hellos are not driven by tracks."}
+      - {id: D, text: "Interface bandwidth statements", explanation: "Incorrect. Bandwidth is static."}
+    answer: [A, B]
+    explanation: "PBR next hops ('set ip next-hop verify-availability ... track') and EEM applets can use tracks as well."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0014
+    difficulty: medium
+    type: single
+    question: "Which control port does the IP SLA control protocol use to contact a responder?"
+    choices:
+      - {id: A, text: "UDP 1967", explanation: "Correct. The control exchange opens the measurement port on the responder."}
+      - {id: B, text: "TCP 179", explanation: "Incorrect. That is BGP."}
+      - {id: C, text: "UDP 123", explanation: "Incorrect. That is NTP."}
+      - {id: D, text: "UDP 3784", explanation: "Incorrect. That is BFD."}
+    answer: [A]
+    explanation: "Firewalls between the devices must permit UDP 1967 plus the test port, unless control is disabled and a permanent responder port is used."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0015
+    difficulty: hard
+    type: calculation
+    question: "An IP SLA probe runs every 5 seconds with the default timeout, and its track uses 'delay down 15'. After the target fails completely, roughly how long until the tracked route is removed in the worst case?"
+    choices:
+      - {id: A, text: "About 5 seconds", explanation: "Incorrect. This ignores the timeout and the track delay."}
+      - {id: B, text: "About 15 seconds", explanation: "Incorrect. This ignores probe timing."}
+      - {id: C, text: "About 25 seconds", explanation: "Correct. Up to 5 s until the next probe + 5 s timeout + 15 s down delay."}
+      - {id: D, text: "About 60 seconds", explanation: "Incorrect. This would be true only with default frequency."}
+    answer: [C]
+    explanation: "Failover time is approximately probe interval + timeout + track delay; tune each for the required convergence."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0016
+    difficulty: easy
+    type: single
+    question: "What does an icmp-echo IP SLA operation measure?"
+    choices:
+      - {id: A, text: "HTTP page download time from the target web server", explanation: "Incorrect. That is the http operation."}
+      - {id: B, text: "One-way jitter in both directions", explanation: "Incorrect. That needs udp-jitter and a responder."}
+      - {id: C, text: "DNS resolution time", explanation: "Incorrect. That is the dns operation."}
+      - {id: D, text: "Round-trip time and reachability to the target", explanation: "Correct. It sends echo requests and times the replies."}
+    answer: [D]
+    explanation: "It works with any IP device that answers pings, so it is popular for WAN failover tracking."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0017
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. Why does the probe fail although the ISP gateway answers pings from the router CLI?
+      ```
+      ip sla 2
+       icmp-echo 203.0.113.1 source-ip 10.255.0.1
+      ip sla schedule 2 life forever start-time now
+      ```
+    choices:
+      - {id: A, text: "icmp-echo cannot specify a source", explanation: "Incorrect. 'source-ip' and 'source-interface' are valid."}
+      - {id: B, text: "The ISP has no route back to the loopback 10.255.0.1, so replies never return", explanation: "Correct. CLI pings use the outgoing interface address, which the ISP can reach."}
+      - {id: C, text: "The schedule must use 'start-time after 00:00:10' so that the source interface is up before the first probe", explanation: "Incorrect. 'now' is valid."}
+      - {id: D, text: "The operation needs a responder on the ISP router", explanation: "Incorrect. ICMP echo needs no responder."}
+    answer: [B]
+    explanation: "Use 'source-interface GigabitEthernet0/0/0' (the ISP-facing interface) for probes to ISP gateways."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0018
+    difficulty: medium
+    type: single
+    question: "Which statement about the 'threshold' setting of an IP SLA operation is correct?"
+    choices:
+      - {id: A, text: "It must be greater than the timeout", explanation: "Incorrect. The threshold must not exceed the timeout."}
+      - {id: B, text: "It sets how many probes are sent per run", explanation: "Incorrect. That is a packet count option for some operations."}
+      - {id: C, text: "It changes how often the operation runs when results are slower than the configured value", explanation: "Incorrect. That is the frequency."}
+      - {id: D, text: "Results above it are reported as 'Over threshold' (and can trigger reactions)", explanation: "Correct. It defines an acceptable RTT limit."}
+    answer: [D]
+    explanation: "Default threshold and timeout are both 5000 ms."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0019
+    difficulty: hard
+    type: single
+    question: "An HSRP active router tracks object 1 (IP SLA to the ISP) with 'standby 1 track 1 decrement 20' and priority 110. The standby router has priority 100 but traffic does not move after the ISP fails. What is the most likely missing setting?"
+    choices:
+      - {id: A, text: "The decrement must be 100 to have an effect", explanation: "Incorrect. 110 - 20 = 90, already below 100."}
+      - {id: B, text: "The IP SLA must use udp-jitter for HSRP", explanation: "Incorrect. Any operation type can drive a track."}
+      - {id: C, text: "Preemption on the standby router ('standby 1 preempt')", explanation: "Correct. Without preempt, a higher-priority router does not take over."}
+      - {id: D, text: "The track must be configured on the standby router", explanation: "Incorrect. The active router lowers its own priority."}
+    answer: [C]
+    explanation: "Tracking only changes priority; preemption makes the role change happen."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0020
+    difficulty: medium
+    type: single
+    question: "Which IP SLA operation type tests whether a TCP application port on a server accepts connections?"
+    choices:
+      - {id: A, text: "path-echo", explanation: "Incorrect. It measures hop-by-hop ICMP response."}
+      - {id: B, text: "udp-echo", explanation: "Incorrect. It tests UDP echo."}
+      - {id: C, text: "tcp-connect", explanation: "Correct. It measures the time to complete a TCP connection."}
+      - {id: D, text: "icmp-jitter", explanation: "Incorrect. It measures ICMP-based jitter."}
+    answer: [C]
+    explanation: "Against non-Cisco servers, 'tcp-connect <ip> <port> control disable' avoids the IP SLA control protocol."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the udp-jitter results. Which statement is correct?
+      ```
+      R1# show ip sla statistics 5 | include RTT|Loss|Jitter|MOS
+              Latest RTT: 82 milliseconds
+      RTT Values:
+              Number Of RTT: 994              RTT Min/Avg/Max: 61/82/190 milliseconds
+      Jitter Time:
+              Source to Destination Jitter Min/Avg/Max: 0/3/41 milliseconds
+              Destination to Source Jitter Min/Avg/Max: 0/18/77 milliseconds
+      Packet Loss Values:
+              Loss Source to Destination: 0
+              Loss Destination to Source: 6
+      Voice Score Values:
+              MOS score: 3.81
+      ```
+    choices:
+      - {id: A, text: "Quality problems are mainly in the direction from the responder back to R1", explanation: "Correct. Higher jitter and all losses are destination-to-source."}
+      - {id: B, text: "The path is perfect; MOS 3.81 is the maximum possible", explanation: "Incorrect. MOS ranges up to about 4.4 for G.711."}
+      - {id: C, text: "Packets are lost from R1 toward the responder", explanation: "Incorrect. Source-to-destination loss is 0."}
+      - {id: D, text: "One-way jitter cannot be measured without NTP", explanation: "Incorrect. Jitter is a difference of inter-arrival times; one-way delay needs NTP."}
+    answer: [A]
+    explanation: "Investigate queuing and QoS on the return path (from the responder's site toward R1)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.5-q0022
+    difficulty: hard
+    type: config-task
+    question: "On branch router R1, make the default route via ISP-A (203.0.113.1, Gi0/0/0) depend on pings to 192.0.2.1 every 5 s sent only through ISP-A, with 10-s down and 30-s up delays, fail over to ISP-B (198.51.100.1) with a floating static route, and enable an IP SLA responder for the HQ udp-jitter test. Include verification."
+    model_answer: |
+      ip route 192.0.2.1 255.255.255.255 203.0.113.1
+      ip sla 1
+       icmp-echo 192.0.2.1 source-interface GigabitEthernet0/0/0
+       frequency 5
+       timeout 2000
+      ip sla schedule 1 life forever start-time now
+      track 1 ip sla 1 reachability
+       delay down 10 up 30
+      ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1
+      ip route 0.0.0.0 0.0.0.0 198.51.100.1 10
+      ip sla responder
+      end
+      show ip sla configuration 1
+      show ip sla statistics 1
+      show track 1
+      show ip route 0.0.0.0
+      show ip sla responder
+    explanation: "The host route keeps the probe on ISP-A after failover, preventing flapping. The responder lets HQ run udp-jitter to R1."
+    references: *R
+    source: original

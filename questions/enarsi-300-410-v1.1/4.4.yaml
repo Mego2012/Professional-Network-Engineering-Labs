@@ -1,0 +1,362 @@
+certification: enarsi-300-410-v1.1
+topic: "4.4"
+questions:
+  - id: enarsi-300-410-v1.1-4.4-q0001
+    difficulty: easy
+    type: single
+    question: "In which order are the four DHCPv4 messages of a normal address assignment exchanged?"
+    choices:
+      - {id: A, text: "Request, Offer, Discover, Acknowledge", explanation: "Incorrect. The client starts with Discover."}
+      - {id: B, text: "Discover, Request, Offer, Acknowledge", explanation: "Incorrect. The server offers before the client requests."}
+      - {id: C, text: "Discover, Offer, Request, Acknowledge", explanation: "Correct. This is the DORA sequence."}
+      - {id: D, text: "Offer, Discover, Acknowledge, Request", explanation: "Incorrect. The client always starts the exchange."}
+    answer: [C]
+    explanation: "Client: UDP 68; server: UDP 67. Discover and Request are broadcast by the client before it has an address."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc2132", "https://www.rfc-editor.org/rfc/rfc8415"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0002
+    difficulty: easy
+    type: single
+    question: "Which interface command makes a router forward DHCP broadcasts from a LAN to a DHCP server at 10.0.50.10?"
+    choices:
+      - {id: A, text: "ip dhcp relay 10.0.50.10, configured in global mode", explanation: "Incorrect. This is not the IOS XE relay command."}
+      - {id: B, text: "ip helper-address 10.0.50.10", explanation: "Correct. Configured on the client-facing interface."}
+      - {id: C, text: "ip dhcp server 10.0.50.10", explanation: "Incorrect. This is not valid for relaying."}
+      - {id: D, text: "ip forward-protocol udp 67, configured on the server-facing interface", explanation: "Incorrect. Forward-protocol selects ports; the helper address is still needed on the LAN interface."}
+    answer: [B]
+    explanation: "The relay unicasts the request to the server and sets giaddr to the receiving interface address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0003
+    difficulty: medium
+    type: single
+    question: "How does an IOS DHCP server choose the pool for a request received through a relay agent?"
+    choices:
+      - {id: A, text: "It uses the pool whose network contains the giaddr (relay agent address)", explanation: "Correct. giaddr identifies the client's subnet."}
+      - {id: B, text: "It uses the first pool configured, whatever the source", explanation: "Incorrect. The pool must match the subnet."}
+      - {id: C, text: "It uses the pool matching the client MAC vendor prefix", explanation: "Incorrect. MAC prefixes do not select pools."}
+      - {id: D, text: "It uses the pool matching the IP source of the relay's outgoing interface", explanation: "Incorrect. giaddr, not the packet source, selects the pool."}
+    answer: [A]
+    explanation: "If no pool network contains giaddr, the server does not answer."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0004
+    difficulty: medium
+    type: calculation
+    question: "An IOS DHCP pool uses 'network 192.168.10.0 255.255.255.192' with 'ip dhcp excluded-address 192.168.10.1 192.168.10.10'. How many addresses can be leased?"
+    choices:
+      - {id: A, text: "54", explanation: "Incorrect. That subtracts only 8 excluded addresses."}
+      - {id: B, text: "62", explanation: "Incorrect. 62 is the number of usable hosts before exclusions."}
+      - {id: C, text: "52", explanation: "Correct. 62 usable hosts minus 10 excluded addresses."}
+      - {id: D, text: "64", explanation: "Incorrect. Network and broadcast addresses cannot be leased."}
+    answer: [C]
+    explanation: "/26 = 64 addresses, 62 usable (.1-.62). Excluding .1-.10 leaves .11-.62 = 52 addresses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Clients on VLAN 30 (192.168.30.0/24, gateway 192.168.30.1 on R2) get no address. The server is R1. Refer to the configuration on R1. What is the cause?
+      ```
+      ip dhcp excluded-address 192.168.30.1 192.168.30.20
+      ip dhcp pool VLAN30
+       network 192.168.31.0 255.255.255.0
+       default-router 192.168.30.1
+      ```
+    choices:
+      - {id: A, text: "The excluded range covers the whole pool", explanation: "Incorrect. Only 20 addresses are excluded."}
+      - {id: B, text: "The pool network does not contain the relay address 192.168.30.1, so no pool matches", explanation: "Correct. The pool must be 192.168.30.0/24."}
+      - {id: C, text: "R1 needs 'ip helper-address' on its own interfaces", explanation: "Incorrect. The helper is configured on R2, the relay."}
+      - {id: D, text: "IOS DHCP servers cannot serve remote subnets, so VLAN 30 needs a pool on R2 instead", explanation: "Incorrect. Relays make remote subnets possible."}
+    answer: [B]
+    explanation: "Check 'show ip dhcp pool' and 'debug ip dhcp server packet' on the server to see unmatched giaddr requests."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0006
+    difficulty: medium
+    type: single
+    question: "Which DHCP option provides Cisco IP phones with the address of their TFTP configuration server?"
+    choices:
+      - {id: A, text: "Option 3", explanation: "Incorrect. Option 3 is the default router."}
+      - {id: B, text: "Option 6", explanation: "Incorrect. Option 6 is DNS servers."}
+      - {id: C, text: "Option 43, the vendor-specific option that carries the call manager address", explanation: "Incorrect. Option 43 is vendor-specific information, for example WLC addresses for APs."}
+      - {id: D, text: "Option 150", explanation: "Correct. Cisco phones use option 150 (option 66 is the standard TFTP server name)."}
+    answer: [D]
+    explanation: "IOS: 'option 150 ip 10.0.50.20' inside the pool."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0007
+    difficulty: hard
+    type: scenario
+    question: |-
+      An access switch runs DHCP snooping and inserts option 82 with giaddr 0.0.0.0. The upstream router acts as relay, and clients get no address. Refer to the debug on the router. Which fix is appropriate?
+      ```
+      DHCPD: inconsistent relay information.
+      DHCPD: relay information option exists, but giaddr is zero.
+      ```
+    choices:
+      - {id: A, text: "Configure 'ip dhcp relay information trust-all' on the router (or trusted on the interface)", explanation: "Correct. The router then accepts option 82 from the snooping switch."}
+      - {id: B, text: "Disable DHCP on the router with 'no service dhcp'", explanation: "Incorrect. This disables the relay entirely."}
+      - {id: C, text: "Add 'ip helper-address' on the access switch's management VLAN", explanation: "Incorrect. The switch is not the relay here."}
+      - {id: D, text: "Shorten the lease to one hour so that the inconsistent relay entries expire faster", explanation: "Incorrect. Lease time does not affect this check."}
+    answer: [A]
+    explanation: "Alternatively, stop option 82 insertion on the switch with 'no ip dhcp snooping information option'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0008
+    difficulty: medium
+    type: single
+    question: "Which command shows addresses that the IOS DHCP server found in use (ping reply) before it could lease them?"
+    choices:
+      - {id: A, text: "show ip dhcp binding", explanation: "Incorrect. It lists active leases."}
+      - {id: B, text: "show ip dhcp conflict", explanation: "Correct. Conflicting addresses are removed from the pool until cleared."}
+      - {id: C, text: "show ip dhcp pool", explanation: "Incorrect. It shows pool utilization."}
+      - {id: D, text: "show dhcp lease, which lists every address that clients reported as duplicate", explanation: "Incorrect. It shows leases the router obtained as a client."}
+    answer: [B]
+    explanation: "Find the device using a static address, then 'clear ip dhcp conflict *'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0009
+    difficulty: easy
+    type: single
+    question: "Which interface command makes a router obtain its interface address from a DHCP server?"
+    choices:
+      - {id: A, text: "ip dhcp client", explanation: "Incorrect. This is a command prefix, not the address command."}
+      - {id: B, text: "ip helper-address dhcp", explanation: "Incorrect. Helper addresses relay for others."}
+      - {id: C, text: "ip address dhcp", explanation: "Correct. The interface becomes a DHCP client."}
+      - {id: D, text: "ip address negotiated", explanation: "Incorrect. That is used on PPP links."}
+    answer: [C]
+    explanation: "'show dhcp lease' shows the obtained address, server and lease; a default route from option 3 is installed with AD 254."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two UDP services, besides DHCP/BOOTP, does 'ip helper-address' forward by default? (Choose two.)"
+    choices:
+      - {id: A, text: "DNS (53)", explanation: "Correct. DNS is one of the default forwarded services."}
+      - {id: B, text: "TFTP (69)", explanation: "Correct. TFTP is forwarded by default."}
+      - {id: C, text: "SNMP (161)", explanation: "Incorrect. SNMP is not in the default list."}
+      - {id: D, text: "Syslog (514)", explanation: "Incorrect. Syslog is not in the default list."}
+    answer: [A, B]
+    explanation: "Defaults: TFTP 69, DNS 53, Time 37, NetBIOS 137/138, TACACS 49, BOOTP 67/68. Remove unneeded ones with 'no ip forward-protocol udp <port>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0011
+    difficulty: medium
+    type: single
+    question: "Which IPv6 RA setting tells hosts to obtain addresses from a stateful DHCPv6 server?"
+    choices:
+      - {id: A, text: "ipv6 nd other-config-flag", explanation: "Incorrect. The O flag requests other information (DNS) only."}
+      - {id: B, text: "ipv6 nd prefix default no-autoconfig", explanation: "Incorrect. This prevents SLAAC but does not tell hosts to use DHCPv6."}
+      - {id: C, text: "ipv6 nd ra suppress all", explanation: "Incorrect. Without RAs hosts have no default gateway."}
+      - {id: D, text: "ipv6 nd managed-config-flag", explanation: "Correct. The M flag signals stateful DHCPv6 for addresses."}
+    answer: [D]
+    explanation: "Stateless DHCPv6: SLAAC for addresses + O flag for other options. Stateful: M flag."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0012
+    difficulty: medium
+    type: single
+    question: "Which statement about DHCPv6 and the default gateway is correct?"
+    choices:
+      - {id: A, text: "DHCPv6 option 3 provides the default gateway", explanation: "Incorrect. DHCPv6 has no default router option."}
+      - {id: B, text: "Hosts learn the default gateway from Router Advertisements, not DHCPv6", explanation: "Correct. RAs are needed even with stateful DHCPv6."}
+      - {id: C, text: "Hosts use the DHCPv6 server address as gateway", explanation: "Incorrect. The server may be remote."}
+      - {id: D, text: "The relay agent inserts its own link-local address as the gateway into every Reply it forwards", explanation: "Incorrect. The relay does not add a gateway."}
+    answer: [B]
+    explanation: "If RAs are suppressed, DHCPv6 clients get addresses but no default route."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0013
+    difficulty: medium
+    type: single
+    question: "Which interface command makes a router relay DHCPv6 messages to server 2001:db8:50::10?"
+    choices:
+      - {id: A, text: "ipv6 helper-address 2001:db8:50::10", explanation: "Incorrect. This is not the IOS XE DHCPv6 relay command."}
+      - {id: B, text: "ipv6 dhcp server 2001:db8:50::10", explanation: "Incorrect. 'ipv6 dhcp server' references a local pool."}
+      - {id: C, text: "ipv6 dhcp relay destination 2001:db8:50::10", explanation: "Correct. The relay forwards Relay-Forward messages to the server."}
+      - {id: D, text: "ip helper-address 2001:db8:50::10, configured on the client-facing interface", explanation: "Incorrect. That command takes IPv4 addresses."}
+    answer: [C]
+    explanation: "Clients send to ff02::1:2 on UDP 547; the relay encapsulates them in Relay-Forward messages."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Clients on a LAN get IPv6 addresses by SLAAC but no DNS servers. Refer to the configuration. What is missing on GigabitEthernet0/0/1?
+      ```
+      ipv6 dhcp pool STATELESS
+       dns-server 2001:db8:50::53
+       domain-name corp.example.com
+      interface GigabitEthernet0/0/1
+       ipv6 address 2001:db8:30::1/64
+       ipv6 dhcp server STATELESS
+      ```
+    choices:
+      - {id: A, text: "ipv6 nd managed-config-flag", explanation: "Incorrect. M tells hosts to get addresses by stateful DHCPv6, which this pool cannot provide."}
+      - {id: B, text: "ipv6 dhcp relay destination 2001:db8:50::53", explanation: "Incorrect. The router is the server here."}
+      - {id: C, text: "ipv6 nd other-config-flag", explanation: "Correct. The O flag tells hosts to ask DHCPv6 for other configuration such as DNS."}
+      - {id: D, text: "address prefix 2001:db8:30::/64 under the pool", explanation: "Incorrect. That would make it a stateful pool."}
+    answer: [C]
+    explanation: "Many hosts also accept DNS through the RA RDNSS option, but the stateless DHCPv6 design relies on the O flag."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0015
+    difficulty: easy
+    type: single
+    question: "Which UDP ports does DHCPv6 use?"
+    choices:
+      - {id: A, text: "546 for clients, 547 for servers and relays", explanation: "Correct. Clients send to ff02::1:2 port 547."}
+      - {id: B, text: "67 for clients, 68 for servers", explanation: "Incorrect. These are DHCPv4 ports, and reversed."}
+      - {id: C, text: "547 for clients, 546 for servers", explanation: "Incorrect. The roles are swapped."}
+      - {id: D, text: "53 for both clients and servers, shared with DNS", explanation: "Incorrect. 53 is DNS."}
+    answer: [A]
+    explanation: "DHCPv4: client 68, server 67. DHCPv6: client 546, server 547."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      DHCP stopped working on all LANs of R1 (server and relay) after a security hardening template was applied. Refer to the output. Which command restores DHCP?
+      ```
+      R1# show running-config | include dhcp
+      no service dhcp
+      ip dhcp excluded-address 192.168.10.1 192.168.10.10
+      ip dhcp pool LAN10
+      ```
+    choices:
+      - {id: A, text: "ip dhcp conflict logging", explanation: "Incorrect. Conflict logging does not enable the service."}
+      - {id: B, text: "ip dhcp ping packets 0", explanation: "Incorrect. This disables conflict pings only."}
+      - {id: C, text: "ip helper-address on every interface", explanation: "Incorrect. The helper depends on the DHCP service too."}
+      - {id: D, text: "service dhcp", explanation: "Correct. 'no service dhcp' disables both the DHCP server and relay functions."}
+    answer: [D]
+    explanation: "'service dhcp' is enabled by default; templates that disable unused services must keep it where DHCP is needed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0017
+    difficulty: medium
+    type: single
+    question: "Which pool command sets a lease time of 8 hours?"
+    choices:
+      - {id: A, text: "lease 8", explanation: "Incorrect. The first value is days, so this means 8 days."}
+      - {id: B, text: "lease 480", explanation: "Incorrect. This would mean 480 days."}
+      - {id: C, text: "lease hours 8", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "lease 0 8", explanation: "Correct. Format: lease <days> <hours> <minutes>."}
+    answer: [D]
+    explanation: "The default lease is 1 day; 'lease infinite' never expires."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0018
+    difficulty: medium
+    type: single
+    question: "What does an IOS DHCP server do before offering an address, by default?"
+    choices:
+      - {id: A, text: "It sends an ARP request to the client's MAC", explanation: "Incorrect. It does not know the client's address yet."}
+      - {id: B, text: "It sends a ping to the address to check whether it is already in use", explanation: "Correct. If a reply arrives, the address is marked as a conflict."}
+      - {id: C, text: "It queries DNS for the client's hostname", explanation: "Incorrect. No DNS lookup is done."}
+      - {id: D, text: "It asks the relay agent to verify with an ARP probe that the address is unused on the client subnet", explanation: "Incorrect. The relay does not check addresses."}
+    answer: [B]
+    explanation: "'ip dhcp ping packets' and 'ip dhcp ping timeout' tune this check."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0019
+    difficulty: hard
+    type: single
+    question: "A branch router must receive a /56 IPv6 prefix from its ISP by DHCPv6 and assign /64s from it to LANs. Which feature is used on the WAN interface?"
+    choices:
+      - {id: A, text: "ipv6 address autoconfig default", explanation: "Incorrect. SLAAC gives the WAN interface an address, not a delegated prefix."}
+      - {id: B, text: "ipv6 dhcp relay destination", explanation: "Incorrect. Relaying is not prefix delegation."}
+      - {id: C, text: "ipv6 nd managed-config-flag on the WAN interface, so the ISP router delegates the prefix", explanation: "Incorrect. It only sets a flag in RAs sent by the router."}
+      - {id: D, text: "ipv6 dhcp client pd <name>, then 'ipv6 address <name> ::1:0:0:0:1/64' on LAN interfaces", explanation: "Correct. DHCPv6 Prefix Delegation provides a general prefix that LANs use."}
+    answer: [D]
+    explanation: "'show ipv6 general-prefix' and 'show ipv6 dhcp interface' verify the delegated prefix."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0020
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show ip dhcp binding
+      Bindings from all pools not associated with VRF:
+      IP address      Client-ID/              Lease expiration        Type       State      Interface
+                      Hardware address/
+                      User name
+      192.168.10.11   0100.5079.6668.01       Dec 23 2026 09:41 AM    Automatic  Active     GigabitEthernet0/0/1
+      192.168.10.12   0100.5079.6668.02       Dec 23 2026 09:44 AM    Automatic  Active     GigabitEthernet0/0/1
+      ```
+    choices:
+      - {id: A, text: "Two clients received dynamic leases from a pool on R1", explanation: "Correct. Type Automatic and state Active show dynamic leases."}
+      - {id: B, text: "The addresses are manual bindings", explanation: "Incorrect. Manual bindings show Type Manual."}
+      - {id: C, text: "R1 relayed these leases to another server", explanation: "Incorrect. A relay does not keep a binding table."}
+      - {id: D, text: "The leases have already expired", explanation: "Incorrect. They expire on Dec 23 and are Active."}
+    answer: [A]
+    explanation: "The client ID starts with 01 (Ethernet) followed by the MAC address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0021
+    difficulty: hard
+    type: single
+    question: "A LAN interface has two helper addresses, 10.0.50.10 and 10.0.60.10, both running DHCP servers. What happens when a client broadcasts a DHCPDISCOVER?"
+    choices:
+      - {id: A, text: "The router forwards it only to the first helper", explanation: "Incorrect. Every helper receives a copy."}
+      - {id: B, text: "The router load-balances clients between the helpers, alternating each new DHCPDISCOVER between the two servers", explanation: "Incorrect. No load balancing is done."}
+      - {id: C, text: "The router drops it because only one helper is allowed", explanation: "Incorrect. Multiple helpers are allowed."}
+      - {id: D, text: "The router sends a copy to both servers; the client accepts one of the offers", explanation: "Correct. This provides redundancy if the pools do not overlap."}
+    answer: [D]
+    explanation: "Split the scope between servers (or use failover) so both do not offer the same addresses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.4-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure R1 as DHCPv4 server for 192.168.40.0/24 (gateway .1, DNS 10.0.50.53, domain corp.example.com, option 150 to 10.0.50.20, 2-day lease, excluding .1-.20) and as DHCPv6 relay on GigabitEthernet0/0/2 to server 2001:db8:50::10 with stateful DHCPv6 signaled to hosts. Include verification."
+    model_answer: |
+      service dhcp
+      ip dhcp excluded-address 192.168.40.1 192.168.40.20
+      ip dhcp pool VLAN40
+       network 192.168.40.0 255.255.255.0
+       default-router 192.168.40.1
+       dns-server 10.0.50.53
+       domain-name corp.example.com
+       option 150 ip 10.0.50.20
+       lease 2
+      interface GigabitEthernet0/0/2
+       ipv6 address 2001:db8:42::1/64
+       ipv6 nd managed-config-flag
+       ipv6 nd prefix default no-autoconfig
+       ipv6 dhcp relay destination 2001:db8:50::10
+      end
+      show ip dhcp pool VLAN40
+      show ip dhcp binding
+      show ip dhcp conflict
+      show ipv6 dhcp interface GigabitEthernet0/0/2
+    explanation: "RAs still provide the IPv6 default gateway; 'no-autoconfig' stops hosts from also using SLAAC."
+    references: *R
+    source: original

@@ -1,0 +1,371 @@
+certification: enarsi-300-410-v1.1
+topic: "2.3.e"
+questions:
+  - id: enarsi-300-410-v1.1-2.3.e-q0001
+    difficulty: easy
+    type: single
+    question: "Which DMVPN phase does NOT support direct spoke-to-spoke tunnels?"
+    choices:
+      - {id: A, text: "Phase 2, which uses mGRE on the spokes and keeps the original routing next hop", explanation: "Incorrect. Phase 2 supports spoke-to-spoke tunnels triggered by the routing next hop."}
+      - {id: B, text: "Phase 1", explanation: "Correct. Spokes use point-to-point GRE to the hub, so all traffic goes through the hub."}
+      - {id: C, text: "Phase 3, which uses NHRP redirects from the hub and shortcuts on the spokes", explanation: "Incorrect. Phase 3 builds shortcuts with NHRP redirect and resolution."}
+      - {id: D, text: "Every phase supports spoke-to-spoke tunnels when IPsec is disabled", explanation: "Incorrect. IPsec does not decide whether spoke-to-spoke is possible."}
+    answer: [B]
+    explanation: "Phase 1: hub-and-spoke only. Phase 2: spoke-to-spoke, spokes need specific routes with spoke next hops. Phase 3: spoke-to-spoke with summarization allowed."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2332", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which two commands enable DMVPN Phase 3 spoke-to-spoke shortcuts? (Choose two.)"
+    choices:
+      - {id: A, text: "ip nhrp redirect on the hub tunnel interface", explanation: "Correct. The hub signals spokes that a direct path exists."}
+      - {id: B, text: "ip nhrp map multicast dynamic on the spokes", explanation: "Incorrect. This is a hub multicast command, not a Phase 3 command."}
+      - {id: C, text: "ip nhrp shortcut on the spoke tunnel interfaces", explanation: "Correct. Spokes install shortcut routes from NHRP resolution replies."}
+      - {id: D, text: "tunnel mode gre ip on the spokes", explanation: "Incorrect. Point-to-point GRE prevents spoke-to-spoke tunnels."}
+    answer: [A, C]
+    explanation: "Spokes may also have 'ip nhrp redirect' in hierarchical designs, but the minimum is redirect on the hub and shortcut on the spokes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which tunnel type must a spoke use to build dynamic spoke-to-spoke tunnels?"
+    choices:
+      - {id: A, text: "Point-to-point GRE with the hub as tunnel destination", explanation: "Incorrect. A fixed destination allows only the hub as peer."}
+      - {id: B, text: "Static VTI (tunnel mode ipsec ipv4) toward the hub router", explanation: "Incorrect. A static VTI has a single fixed peer."}
+      - {id: C, text: "IP-in-IP tunnel", explanation: "Incorrect. DMVPN is based on GRE."}
+      - {id: D, text: "Multipoint GRE", explanation: "Correct. mGRE lets the spoke reach any peer whose NBMA address NHRP resolves."}
+    answer: [D]
+    explanation: "Spokes in Phase 2 and Phase 3 use 'tunnel mode gre multipoint', just like the hub."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      In a Phase 3 DMVPN, Spoke1 runs two traceroutes to a host behind Spoke2 a few seconds apart. Refer to the output. Why do they differ?
+      ```
+      Spoke1# traceroute 10.2.2.10 source 10.1.1.1
+        1 172.16.0.1 4 msec
+        2 172.16.0.12 9 msec
+        3 10.2.2.10 9 msec
+      Spoke1# traceroute 10.2.2.10 source 10.1.1.1
+        1 172.16.0.12 5 msec
+        2 10.2.2.10 5 msec
+      ```
+    choices:
+      - {id: A, text: "The first packets went through the hub until the NHRP shortcut was built", explanation: "Correct. The hub redirect and the resolution then let Spoke1 send directly to Spoke2."}
+      - {id: B, text: "The hub failed between the two tests, so traffic fell back to a direct tunnel between the spokes", explanation: "Incorrect. Shortcuts are not a failover mechanism for the hub."}
+      - {id: C, text: "EIGRP reconverged because of a metric change on the hub", explanation: "Incorrect. The change is driven by NHRP, not by a routing metric."}
+      - {id: D, text: "Spoke2 changed its NBMA address between the tests", explanation: "Incorrect. The tunnel address of Spoke2 is the same in both outputs."}
+    answer: [A]
+    explanation: "Initial packets always use the routing table path (via the hub). Shortcut creation takes a short time after the first packet."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on Spoke1 in a Phase 3 DMVPN. What does the H route represent?
+      ```
+      Spoke1# show ip route | include ^H|^D
+      D     10.0.0.0/8 [90/28288000] via 172.16.0.1, 01:10:22, Tunnel0
+      H     10.2.2.0/24 [250/1] via 172.16.0.12, 00:00:21, Tunnel0
+      ```
+    choices:
+      - {id: A, text: "A static route learned from the hub using DHCP options", explanation: "Incorrect. H is not a static or DHCP route code."}
+      - {id: B, text: "A host route created by HSRP on the LAN interface", explanation: "Incorrect. HSRP does not install routes with code H."}
+      - {id: C, text: "An NHRP shortcut route toward Spoke2, with administrative distance 250", explanation: "Correct. The more specific /24 overrides the summary from the hub."}
+      - {id: D, text: "A BGP route reflected by the hub", explanation: "Incorrect. BGP routes use code B."}
+    answer: [C]
+    explanation: "Longest match selects the NHRP /24 over the EIGRP summary, so traffic goes straight to 172.16.0.12."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0006
+    difficulty: medium
+    type: single
+    question: "In a Phase 2 DMVPN running EIGRP, spoke-to-spoke traffic always goes through the hub. The hub has split horizon disabled. What is the most likely missing command on the hub?"
+    choices:
+      - {id: A, text: "ip nhrp redirect", explanation: "Incorrect. Redirect is a Phase 3 mechanism."}
+      - {id: B, text: "no ip next-hop-self eigrp 100", explanation: "Correct. Without it, spokes see the hub as next hop and never resolve the remote spoke."}
+      - {id: C, text: "ip nhrp map multicast dynamic", explanation: "Incorrect. If this were missing, EIGRP adjacencies would fail."}
+      - {id: D, text: "eigrp stub connected on the hub tunnel", explanation: "Incorrect. The hub must not be a stub."}
+    answer: [B]
+    explanation: "Phase 2 triggers NHRP resolution for the routing next hop; it must be the remote spoke's tunnel address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0007
+    difficulty: medium
+    type: single
+    question: "Which OSPF network type over a Phase 2 DMVPN prevents direct spoke-to-spoke forwarding because it changes the next hop to the hub?"
+    choices:
+      - {id: A, text: "Broadcast with the hub as the designated router for the tunnel subnet", explanation: "Incorrect. Broadcast keeps the originating spoke as next hop."}
+      - {id: B, text: "Non-broadcast with static neighbor statements on the hub", explanation: "Incorrect. NBMA also keeps the original next hop."}
+      - {id: C, text: "Point-to-multipoint", explanation: "Correct. Each router advertises itself as next hop, so spokes use the hub."}
+      - {id: D, text: "Loopback", explanation: "Incorrect. Loopback is not used on tunnels."}
+    answer: [C]
+    explanation: "Point-to-multipoint works well in Phase 3, where NHRP redirects create shortcuts despite the hub next hop."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on Spoke1. What does the second entry show?
+      ```
+      Spoke1# show dmvpn
+       # Ent  Peer NBMA Addr Peer Tunnel Add State  UpDn Tm Attrb
+       ----- --------------- --------------- ----- -------- -----
+           1 203.0.113.1         172.16.0.1    UP 01:02:11     S
+           1 192.0.2.30         172.16.0.12    UP 00:00:21     D
+      ```
+    choices:
+      - {id: A, text: "Spoke2 was added as a second hub with a static mapping", explanation: "Incorrect. D means dynamic, not static."}
+      - {id: B, text: "The hub has two NBMA addresses", explanation: "Incorrect. The tunnel addresses of the two entries differ."}
+      - {id: C, text: "A registration from Spoke2 to Spoke1 is in progress", explanation: "Incorrect. Spokes register with the hub, not with each other."}
+      - {id: D, text: "A dynamic spoke-to-spoke tunnel to Spoke2 is up", explanation: "Correct. Spoke1 resolved Spoke2's NBMA address and built a direct tunnel."}
+    answer: [D]
+    explanation: "Dynamic spoke entries time out when the shortcut is no longer used and its NHRP mapping expires."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0009
+    difficulty: hard
+    type: single
+    question: "Spoke-to-hub tunnels work, but spoke-to-spoke tunnels never come up. 'debug nhrp' shows resolution replies, and 'show crypto isakmp sa' shows MM_NO_STATE toward the other spoke. What is a likely cause?"
+    choices:
+      - {id: A, text: "The ISP edge ACL at Spoke2 permits IKE and ESP only from the hub's address", explanation: "Correct. Spoke-to-spoke IKE and ESP must be allowed between any spoke NBMA addresses."}
+      - {id: B, text: "The hub is missing 'ip nhrp map multicast dynamic'", explanation: "Incorrect. Routing to the hub works, so multicast is fine."}
+      - {id: C, text: "The spokes use the same NHRP network ID", explanation: "Incorrect. Matching IDs are normal."}
+      - {id: D, text: "EIGRP split horizon is enabled on the spokes", explanation: "Incorrect. Spokes do not need to readvertise routes."}
+    answer: [A]
+    explanation: "NHRP resolution goes through the hub, but the IKE exchange goes directly between the spokes over the Internet."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0010
+    difficulty: medium
+    type: single
+    question: "What triggers an NHRP resolution request on a spoke in DMVPN Phase 2?"
+    choices:
+      - {id: A, text: "A redirect message from the hub", explanation: "Incorrect. Redirects trigger resolution in Phase 3."}
+      - {id: B, text: "A routing protocol update from the hub", explanation: "Incorrect. Updates install routes but do not trigger NHRP."}
+      - {id: C, text: "Traffic for a route whose next hop is another spoke's tunnel address without an NHRP mapping", explanation: "Correct. The spoke needs the NBMA address of that next hop."}
+      - {id: D, text: "Expiry of the static hub mapping, which forces the spoke to re-resolve every tunnel next hop it uses", explanation: "Incorrect. Static mappings do not expire."}
+    answer: [C]
+    explanation: "Phase 2 is next-hop driven; Phase 3 is redirect driven and can work with summarized routes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      Phase 3 is configured. Spoke1 still sends all traffic to Spoke2 through the hub, and no H routes appear. Refer to Spoke1's tunnel configuration. What is missing?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.11 255.255.255.0
+       ip nhrp network-id 1
+       ip nhrp nhs 172.16.0.1 nbma 203.0.113.1 multicast
+       tunnel source GigabitEthernet0/0/0
+       tunnel mode gre multipoint
+       tunnel protection ipsec profile DMVPN-IPSEC
+      ```
+    choices:
+      - {id: A, text: "ip nhrp redirect", explanation: "Incorrect. Redirect is needed on the hub; the spoke needs shortcut."}
+      - {id: B, text: "ip nhrp map multicast dynamic", explanation: "Incorrect. This is the hub's multicast replication command."}
+      - {id: C, text: "tunnel key 1", explanation: "Incorrect. Keys must only match; none are configured anywhere here."}
+      - {id: D, text: "ip nhrp shortcut", explanation: "Correct. Without it the spoke does not install NHRP shortcut routes."}
+    answer: [D]
+    explanation: "Check 'ip nhrp redirect' on the hub and 'ip nhrp shortcut' on every spoke, then verify with 'show ip route nhrp'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0012
+    difficulty: medium
+    type: single
+    question: "What is a key design advantage of DMVPN Phase 3 compared with Phase 2?"
+    choices:
+      - {id: A, text: "The hub can send summary or default routes while spokes still build direct tunnels", explanation: "Correct. Shortcuts are built from NHRP, not from the routing next hop."}
+      - {id: B, text: "Spokes no longer need an NHS", explanation: "Incorrect. Spokes still register with the hub."}
+      - {id: C, text: "IPsec is no longer required for spoke-to-spoke traffic because NHRP authenticates the spokes", explanation: "Incorrect. Security needs do not change."}
+      - {id: D, text: "Spoke-to-spoke traffic never passes through the hub, not even the first packet", explanation: "Incorrect. Initial packets still go through the hub."}
+    answer: [A]
+    explanation: "Summarization reduces routing state on spokes and allows hierarchical designs."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0013
+    difficulty: easy
+    type: single
+    question: "How does a spoke learn the NBMA address of another spoke in DMVPN?"
+    choices:
+      - {id: A, text: "From a static NHRP mapping configured for every other spoke", explanation: "Incorrect. That would not scale and is not how DMVPN works."}
+      - {id: B, text: "By sending an NHRP resolution request, which the hub forwards to the target spoke", explanation: "Correct. The reply contains the remote spoke's NBMA address."}
+      - {id: C, text: "From the routing protocol update, which includes NBMA addresses", explanation: "Incorrect. Routing updates carry tunnel next hops, not NBMA addresses."}
+      - {id: D, text: "From DNS records that each spoke publishes for its tunnel and NBMA addresses", explanation: "Incorrect. DNS is not used."}
+    answer: [B]
+    explanation: "In current IOS XE the target spoke answers the resolution request directly; the hub relays the request because it knows all registrations."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0014
+    difficulty: medium
+    type: single
+    question: "What happens to a dynamic spoke-to-spoke tunnel when traffic between the two spokes stops?"
+    choices:
+      - {id: A, text: "It stays up permanently until one spoke reloads", explanation: "Incorrect. Dynamic entries age out."}
+      - {id: B, text: "It is torn down immediately after the last packet, and the IPsec SA is deleted with it", explanation: "Incorrect. Entries remain until they expire."}
+      - {id: C, text: "The hub deletes it after a fixed 60-second idle timer", explanation: "Incorrect. The hub does not manage spoke-to-spoke tunnels with such a timer."}
+      - {id: D, text: "Its NHRP mapping expires after the holdtime, and the tunnel (and IPsec SA) is removed", explanation: "Correct. Unused shortcuts are aged out and rebuilt on demand."}
+    answer: [D]
+    explanation: "Used entries are refreshed before expiry; idle ones age out, which keeps spoke resources low."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      In a Phase 3 DMVPN with EIGRP, Spoke1 has the routes below. What does the percent sign indicate?
+      ```
+      Spoke1# show ip route 10.2.2.0
+      Routing entry for 10.2.2.0/24
+        Known via "eigrp 100", distance 90, metric 28288000, type internal
+        Routing Descriptor Blocks:
+        * 172.16.0.1, from 172.16.0.1, 00:12:44 ago, via Tunnel0
+      Spoke1# show ip route | include %
+      D   %    10.2.2.0/24 [90/28288000] via 172.16.0.1, 00:12:44, Tunnel0
+      ```
+    choices:
+      - {id: A, text: "The route is a candidate default route", explanation: "Incorrect. Candidate defaults are marked with an asterisk."}
+      - {id: B, text: "The next hop is overridden by an NHRP shortcut", explanation: "Correct. Traffic for this prefix uses the NHRP shortcut instead of the hub."}
+      - {id: C, text: "The route is being replicated to the hub with a lower metric", explanation: "Incorrect. Routes are not replicated by this symbol."}
+      - {id: D, text: "The route is a per-user static route", explanation: "Incorrect. Per-user static routes use code U."}
+    answer: [B]
+    explanation: "When the exact prefix is already in the RIB, NHRP overrides the next hop (%) instead of adding an H route."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two conditions are required for a direct IPsec-protected spoke-to-spoke tunnel? (Choose two.)"
+    choices:
+      - {id: A, text: "The spokes can reach each other's NBMA addresses over the transport network", explanation: "Correct. The direct tunnel uses the Internet path between spokes."}
+      - {id: B, text: "Both spokes use the same tunnel IP address", explanation: "Incorrect. Tunnel addresses must be unique."}
+      - {id: C, text: "IKE authentication works between the spokes (wildcard PSK or certificates)", explanation: "Correct. Spokes negotiate IPsec directly with each other."}
+      - {id: D, text: "The hub has a crypto map applied for each spoke pair", explanation: "Incorrect. The hub does not handle spoke-to-spoke IPsec."}
+    answer: [A, C]
+    explanation: "NHRP signaling goes through the hub; data, IKE and ESP go directly between spokes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0017
+    difficulty: medium
+    type: single
+    question: "A Phase 2 DMVPN hub sends a default route only to the spokes. What happens to spoke-to-spoke traffic?"
+    choices:
+      - {id: A, text: "It uses direct tunnels because NHRP redirects are always on", explanation: "Incorrect. Redirects are not used in Phase 2."}
+      - {id: B, text: "It is dropped because the hub has split horizon enabled for the default route", explanation: "Incorrect. The hub forwards it."}
+      - {id: C, text: "It always goes through the hub, because the next hop is the hub", explanation: "Correct. Phase 2 needs specific routes with the remote spoke as next hop."}
+      - {id: D, text: "Spokes resolve every destination IP address through NHRP", explanation: "Incorrect. Phase 2 resolves next hops, not destinations."}
+    answer: [C]
+    explanation: "This is the main Phase 2 limitation; Phase 3 removes it."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0018
+    difficulty: hard
+    type: single
+    question: "A Phase 3 hub has 'ip nhrp redirect'. Why is it important that the spoke LAN routes are reached through the same tunnel interface on the hub?"
+    choices:
+      - {id: A, text: "Because NHRP redirect is sent only when a packet enters and exits the same NHRP network", explanation: "Correct. Hairpinning in the same DMVPN cloud is what triggers the redirect."}
+      - {id: B, text: "Because IPsec cannot protect traffic between different tunnel interfaces", explanation: "Incorrect. IPsec works per tunnel and is not the reason."}
+      - {id: C, text: "Because EIGRP requires one tunnel per AS", explanation: "Incorrect. This is not related to redirects."}
+      - {id: D, text: "Because the hub's mGRE interface can have only one spoke registered", explanation: "Incorrect. One mGRE interface supports many spokes."}
+    answer: [A]
+    explanation: "Traffic between different DMVPN clouds (different network IDs) is not redirected unless the designs share an NHRP network ID."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0019
+    difficulty: easy
+    type: single
+    question: "What is the main benefit of spoke-to-spoke tunnels?"
+    choices:
+      - {id: A, text: "They remove the need for a hub", explanation: "Incorrect. The hub is still needed for registration and resolution."}
+      - {id: B, text: "They allow all spokes to share one public NBMA address behind a single NAT device", explanation: "Incorrect. Spokes need their own NBMA addresses."}
+      - {id: C, text: "They encrypt traffic that the hub would otherwise send in clear text", explanation: "Incorrect. Encryption is the same through the hub or directly."}
+      - {id: D, text: "Lower latency and less hub load, because traffic does not hairpin through the hub", explanation: "Correct. Direct paths save hub bandwidth and CPU, especially for voice."}
+    answer: [D]
+    explanation: "Hub capacity and WAN latency are the classic reasons to deploy Phase 2 or Phase 3."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0020
+    difficulty: medium
+    type: single
+    question: "Which command on a Phase 3 spoke lists only the routes that NHRP installed?"
+    choices:
+      - {id: A, text: "show ip route nhrp", explanation: "Correct. It shows H routes created from NHRP resolution."}
+      - {id: B, text: "show ip nhrp nhs", explanation: "Incorrect. It shows the next hop servers and their status."}
+      - {id: C, text: "show dmvpn detail interface Tunnel0", explanation: "Incorrect. This shows tunnel peers rather than RIB entries."}
+      - {id: D, text: "show ip cef summary", explanation: "Incorrect. It shows FIB statistics, not NHRP routes."}
+    answer: [A]
+    explanation: "Next-hop overrides (%) do not appear as separate routes; 'show ip route next-hop-override' shows them on IOS XE."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      A Phase 3 DMVPN uses OSPF point-to-multipoint. Refer to the output on Spoke1 after it sent traffic to 10.2.2.10 behind Spoke2 (tunnel address 172.16.0.12). Which conclusion is correct?
+      ```
+      Spoke1# show ip route 10.2.2.10
+      Routing entry for 10.2.2.0/24
+        Known via "nhrp", distance 250, metric 1
+        Routing Descriptor Blocks:
+        * 172.16.0.12, from 172.16.0.12, 00:01:05 ago, via Tunnel0
+      Spoke1# show ip route ospf | include 10.0.0.0
+      O IA     10.0.0.0/8 [110/1001] via 172.16.0.1, 02:11:40, Tunnel0
+      ```
+    choices:
+      - {id: A, text: "Traffic to 10.2.2.10 still uses the hub, because OSPF has a lower distance than NHRP", explanation: "Incorrect. Longest match is evaluated first; the /24 wins over the /8 regardless of distance."}
+      - {id: B, text: "OSPF must be changed to network type broadcast before shortcuts can work", explanation: "Incorrect. Phase 3 works with point-to-multipoint; the shortcut is already installed."}
+      - {id: C, text: "Traffic to 10.2.2.10 goes directly to Spoke2 through the NHRP shortcut route", explanation: "Correct. The NHRP /24 with next hop 172.16.0.12 is more specific than the OSPF summary via the hub."}
+      - {id: D, text: "The hub must redistribute NHRP routes into OSPF for the spoke to use them", explanation: "Incorrect. NHRP routes are local to each spoke and are not redistributed."}
+    answer: [C]
+    explanation: "Administrative distance only compares routes for the same prefix length; the shortcut /24 (AD 250) is selected over the /8 because it is more specific."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.e-q0022
+    difficulty: hard
+    type: config-task
+    question: "Convert a working Phase 2 DMVPN with EIGRP AS 100 (classic mode) to Phase 3. The hub (Tunnel0) must send only a summary 10.0.0.0/8 to the spokes; spokes must build direct tunnels. Show the hub and spoke changes and the verification."
+    model_answer: |
+      ! Hub
+      interface Tunnel0
+       ip nhrp redirect
+       ip summary-address eigrp 100 10.0.0.0 255.0.0.0
+      ! Spoke (each)
+      interface Tunnel0
+       ip nhrp shortcut
+      ! Verify on a spoke after sending traffic to another spoke LAN
+      show ip route nhrp
+      show ip route next-hop-override
+      show dmvpn
+      traceroute 10.2.2.10 source 10.1.1.1
+    explanation: "Split horizon and next-hop-self settings from Phase 2 no longer matter for spoke-to-spoke once the summary is sent; NHRP builds the shortcuts."
+    references: *R
+    source: original

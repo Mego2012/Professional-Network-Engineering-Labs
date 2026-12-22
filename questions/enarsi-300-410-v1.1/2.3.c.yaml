@@ -1,0 +1,377 @@
+certification: enarsi-300-410-v1.1
+topic: "2.3.c"
+questions:
+  - id: enarsi-300-410-v1.1-2.3.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which command applies IPsec protection to a DMVPN mGRE tunnel interface?"
+    choices:
+      - {id: A, text: "crypto map DMVPN-MAP", explanation: "Incorrect. Crypto maps are applied to physical interfaces and are not used for DMVPN tunnels."}
+      - {id: B, text: "ip nhrp authentication DMVPN-IPSEC", explanation: "Incorrect. This sets a plaintext NHRP string; it does not encrypt."}
+      - {id: C, text: "tunnel protection ipsec profile DMVPN-IPSEC", explanation: "Correct. The IPsec profile protects all GRE traffic of the tunnel."}
+      - {id: D, text: "ipsec enable profile DMVPN-IPSEC under interface Tunnel0 of each router", explanation: "Incorrect. This is not IOS XE syntax."}
+    answer: [C]
+    explanation: "The IPsec profile references a transform set (and an IKEv2 profile if IKEv2 is used). Peers are discovered from NHRP, so no crypto ACL or static peer is needed."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4301", "https://www.rfc-editor.org/rfc/rfc7296"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which IPsec mode is commonly configured in the transform set for DMVPN to save header overhead?"
+    choices:
+      - {id: A, text: "Transport mode", explanation: "Correct. GRE already adds a new outer IP header, so ESP does not need to add another one."}
+      - {id: B, text: "Tunnel mode", explanation: "Incorrect. Tunnel mode adds a second outer IP header of 20 bytes."}
+      - {id: C, text: "Aggressive mode", explanation: "Incorrect. Aggressive mode is an IKEv1 phase 1 exchange, not an IPsec encapsulation mode."}
+      - {id: D, text: "Quick mode", explanation: "Incorrect. Quick mode is the IKEv1 phase 2 exchange."}
+    answer: [A]
+    explanation: "Configure 'mode transport' under 'crypto ipsec transform-set'. Some NAT scenarios fall back to tunnel mode automatically."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0003
+    difficulty: easy
+    type: multiple
+    question: "An Internet edge ACL must allow IPsec-protected DMVPN between the spokes and the hub, including spokes behind NAT. Which three must be permitted? (Choose three.)"
+    choices:
+      - {id: A, text: "UDP port 500", explanation: "Correct. IKE uses UDP 500."}
+      - {id: B, text: "UDP port 4500", explanation: "Correct. NAT traversal moves IKE and ESP to UDP 4500."}
+      - {id: C, text: "IP protocol 50 (ESP)", explanation: "Correct. ESP carries the encrypted GRE packets when no NAT is detected."}
+      - {id: D, text: "TCP port 1723", explanation: "Incorrect. TCP 1723 is PPTP."}
+      - {id: E, text: "IP protocol 51 (AH) only", explanation: "Incorrect. DMVPN uses ESP; AH breaks through NAT and gives no encryption."}
+    answer: [A, B, C]
+    explanation: "GRE (protocol 47) does not need to be permitted separately because it travels inside ESP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on a spoke. What does it show?
+      ```
+      Spoke1# show crypto isakmp sa
+      IPv4 Crypto ISAKMP SA
+      dst             src             state          conn-id status
+      203.0.113.1     198.51.100.2    MM_NO_STATE       1001 ACTIVE
+      ```
+    choices:
+      - {id: A, text: "IKE phase 1 is complete and phase 2 SAs are being used", explanation: "Incorrect. A completed phase 1 shows QM_IDLE."}
+      - {id: B, text: "IKE phase 1 has not completed with the hub", explanation: "Correct. MM_NO_STATE indicates main mode did not finish (policy, key or reachability problem)."}
+      - {id: C, text: "The IPsec SAs have expired and are being renegotiated", explanation: "Incorrect. This output shows phase 1 state only."}
+      - {id: D, text: "NAT traversal has been detected on the path", explanation: "Incorrect. NAT-T is not indicated by this state."}
+    answer: [B]
+    explanation: "Check matching ISAKMP policies, pre-shared keys for the peer address, and UDP 500/4500 reachability. Use 'debug crypto isakmp'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0005
+    difficulty: medium
+    type: single
+    question: "Why is a wildcard pre-shared key (peer address 0.0.0.0) usually configured on DMVPN routers that use IKEv1 with PSK?"
+    choices:
+      - {id: A, text: "Because IKEv1 cannot use per-peer keys", explanation: "Incorrect. Per-peer keys are supported but do not scale for dynamic peers."}
+      - {id: B, text: "Because the hub's NBMA address changes for every spoke connection to the hub", explanation: "Incorrect. The hub normally has a stable NBMA address."}
+      - {id: C, text: "Because NHRP requires the same key as IKE", explanation: "Incorrect. NHRP authentication is separate from IKE keys."}
+      - {id: D, text: "Because spokes and spoke-to-spoke peers are not known in advance", explanation: "Correct. Any peer's NBMA address may initiate IKE, so a key that matches any address is needed."}
+    answer: [D]
+    explanation: "Certificates (PKI) scale better and avoid a shared secret on all routers, but a wildcard PSK is common in labs: 'crypto isakmp key CHANGE_ME_LAB_ONLY address 0.0.0.0'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Spoke1 sends traffic to the hub over the protected tunnel. Refer to the output. What does it indicate?
+      ```
+      Spoke1# show crypto ipsec sa | include peer|encaps|decaps
+         current_peer 203.0.113.1 port 500
+          #pkts encaps: 1842, #pkts encrypt: 1842, #pkts digest: 1842
+          #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+      ```
+    choices:
+      - {id: A, text: "IKE phase 1 failed, so no IPsec SA exists", explanation: "Incorrect. An IPsec SA exists and is encrypting."}
+      - {id: B, text: "The spoke encrypts outgoing packets but receives nothing back from the hub", explanation: "Correct. Check the hub's decaps, its routing back to the spoke, and ESP filtering on the return path."}
+      - {id: C, text: "The transform sets do not match, so packets are dropped locally", explanation: "Incorrect. A transform-set mismatch would prevent the SA from forming."}
+      - {id: D, text: "The tunnel is working normally because encaps counters increase", explanation: "Incorrect. Decaps should increase too for two-way traffic."}
+    answer: [B]
+    explanation: "Compare encaps/decaps on both peers. If the hub decapsulates but does not encapsulate, the hub lacks a route back over the tunnel."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0007
+    difficulty: hard
+    type: single
+    question: "A spoke has two mGRE tunnels (one per DMVPN cloud) sourced from the same interface, both protected by IPsec. Which tunnel protection option is required?"
+    choices:
+      - {id: A, text: "tunnel protection ipsec profile DMVPN-IPSEC shared", explanation: "Correct. 'shared' lets both tunnels use one SA database for the same source address."}
+      - {id: B, text: "Two different IKE keyrings, one per tunnel interface", explanation: "Incorrect. Keyrings do not solve the shared-source SA conflict."}
+      - {id: C, text: "tunnel mode ipsec ipv4 on one of the tunnels", explanation: "Incorrect. That changes the tunnel into a static VTI."}
+      - {id: D, text: "crypto map applied to the shared source interface", explanation: "Incorrect. Crypto maps are not used with DMVPN tunnel protection."}
+    answer: [A]
+    explanation: "Without 'shared', SAs of one tunnel can be deleted or used by the other because both have the same source and GRE protocol."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0008
+    difficulty: medium
+    type: single
+    question: "What are the Cisco default lifetimes of an ISAKMP (IKEv1 phase 1) SA and an IPsec SA?"
+    choices:
+      - {id: A, text: "3600 seconds and 86400 seconds", explanation: "Incorrect. The values are swapped."}
+      - {id: B, text: "86400 seconds and 3600 seconds", explanation: "Correct. Phase 1 lasts one day, IPsec SAs one hour (or a data volume limit)."}
+      - {id: C, text: "7200 seconds for both", explanation: "Incorrect. 7200 seconds is the default NHRP holdtime."}
+      - {id: D, text: "28800 seconds and 1800 seconds", explanation: "Incorrect. These are not Cisco defaults."}
+    answer: [B]
+    explanation: "Lifetimes do not need to match; the lower proposed value is used. Rekeying happens before expiry."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0009
+    difficulty: medium
+    type: single
+    question: "Which IPsec protocol provides confidentiality for DMVPN traffic?"
+    choices:
+      - {id: A, text: "AH", explanation: "Incorrect. AH authenticates packets but does not encrypt."}
+      - {id: B, text: "IKE", explanation: "Incorrect. IKE negotiates keys and SAs; it does not carry data."}
+      - {id: C, text: "GRE", explanation: "Incorrect. GRE provides no security."}
+      - {id: D, text: "ESP", explanation: "Correct. ESP (IP protocol 50) provides encryption, integrity and anti-replay."}
+    answer: [D]
+    explanation: "ESP also works with NAT traversal (UDP 4500 encapsulation); AH cannot pass NAT because it authenticates the outer IP header."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      Spoke-to-hub tunnels come up with IPsec, but spoke-to-spoke tunnels never form, and traffic between spokes keeps flowing through the hub. Refer to the spoke configuration. What is the cause?
+      ```
+      crypto isakmp policy 10
+       encryption aes 256
+       hash sha256
+       authentication pre-share
+       group 14
+      crypto isakmp key CHANGE_ME_LAB_ONLY address 203.0.113.1
+      ```
+    choices:
+      - {id: A, text: "The ISAKMP policy uses DH group 14, which is not allowed for spoke-to-spoke", explanation: "Incorrect. The same policy works for spoke-to-hub, so the policy itself is fine."}
+      - {id: B, text: "The pre-shared key matches only the hub's address, so IKE with other spokes fails", explanation: "Correct. Spokes need a key for any peer address (or certificates)."}
+      - {id: C, text: "Spoke-to-spoke IPsec requires tunnel mode instead of transport mode", explanation: "Incorrect. Transport mode works for spoke-to-spoke."}
+      - {id: D, text: "The hub must relay ESP between spokes", explanation: "Incorrect. Spoke-to-spoke traffic does not traverse the hub once the shortcut exists."}
+    answer: [B]
+    explanation: "Use 'crypto isakmp key <key> address 0.0.0.0' or PKI. 'debug crypto isakmp' on the spoke shows no pre-shared key found for the remote spoke."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0011
+    difficulty: medium
+    type: single
+    question: "In DMVPN with tunnel protection, which traffic does the IPsec SA protect?"
+    choices:
+      - {id: A, text: "Only the routing protocol packets sent through the tunnel", explanation: "Incorrect. All GRE traffic is protected."}
+      - {id: B, text: "Only traffic matched by an extended crypto ACL that the administrator configures", explanation: "Incorrect. Tunnel protection builds the proxy identities automatically."}
+      - {id: C, text: "GRE packets between the local tunnel source and the peer's NBMA address", explanation: "Correct. Everything inside the GRE tunnel, including NHRP, is encrypted."}
+      - {id: D, text: "All traffic leaving the physical interface", explanation: "Incorrect. Non-tunnel Internet traffic is not encrypted."}
+    answer: [C]
+    explanation: "The proxy identities are 'permit gre host <local NBMA> host <peer NBMA>' generated by the router."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0012
+    difficulty: easy
+    type: single
+    question: "Which transport and port does IKE use when no NAT device is detected between peers?"
+    choices:
+      - {id: A, text: "UDP 4500", explanation: "Incorrect. UDP 4500 is used after NAT is detected."}
+      - {id: B, text: "TCP 500", explanation: "Incorrect. IKE uses UDP, not TCP."}
+      - {id: C, text: "UDP 1701", explanation: "Incorrect. UDP 1701 is L2TP."}
+      - {id: D, text: "UDP 500", explanation: "Correct. IKE starts on UDP 500."}
+    answer: [D]
+    explanation: "NAT detection payloads in IKE let peers switch to UDP 4500 and encapsulate ESP in UDP (NAT-T)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on the hub. Which statement is correct?
+      ```
+      Hub# show crypto session
+      Interface: Tunnel0
+      Session status: UP-ACTIVE
+      Peer: 198.51.100.2 port 500
+        IKEv2 SA: local 203.0.113.1/500 remote 198.51.100.2/500 Active
+        IPSEC FLOW: permit 47 host 203.0.113.1 host 198.51.100.2
+              Active SAs: 2, origin: crypto map
+      Interface: Tunnel0
+      Session status: DOWN-NEGOTIATING
+      Peer: 192.0.2.30 port 500
+      ```
+    choices:
+      - {id: A, text: "Both spokes are protected; the second one is idle", explanation: "Incorrect. DOWN-NEGOTIATING means no SA is up for 192.0.2.30."}
+      - {id: B, text: "The first spoke negotiated IKEv2 while the second spoke is configured for IKEv1 aggressive mode only", explanation: "Incorrect. Only the first peer's IKE version is shown."}
+      - {id: C, text: "Spoke 198.51.100.2 is protected; negotiation with 192.0.2.30 has not succeeded", explanation: "Correct. Investigate IKE on the second peer."}
+      - {id: D, text: "The hub uses a crypto map instead of tunnel protection", explanation: "Incorrect. 'origin: crypto map' is printed for tunnel protection too."}
+    answer: [C]
+    explanation: "The IPsec flow 'permit 47' confirms that the SA protects GRE between the NBMA addresses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0014
+    difficulty: hard
+    type: single
+    question: "A DMVPN spoke's Internet interface is in front-door VRF INET and IKEv2 is used. What must be configured so IKE negotiation uses the correct VRF?"
+    choices:
+      - {id: A, text: "match fvrf INET in the IKEv2 profile (and the keyring peer reachable in that VRF)", explanation: "Correct. The profile must match IKE requests arriving in the front-door VRF."}
+      - {id: B, text: "vrf forwarding INET on the tunnel interface", explanation: "Incorrect. That moves the overlay into INET; 'tunnel vrf INET' sets the transport VRF."}
+      - {id: C, text: "ip nhrp network-id INET", explanation: "Incorrect. The network ID is a number and has nothing to do with VRFs."}
+      - {id: D, text: "crypto map on the INET interface with 'set vrf'", explanation: "Incorrect. Crypto maps are not used with tunnel protection."}
+    answer: [A]
+    explanation: "With fVRF, 'tunnel vrf INET' places GRE/IPsec transport in INET, and the IKEv2 profile uses 'match fvrf INET' (IKEv1 uses 'crypto keyring <name> vrf INET')."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0015
+    difficulty: medium
+    type: single
+    question: "When troubleshooting a new IPsec-protected DMVPN, what is a sensible first step?"
+    choices:
+      - {id: A, text: "Replace the IPsec profile with a crypto map on the hub and on every spoke", explanation: "Incorrect. Crypto maps are not the DMVPN method."}
+      - {id: B, text: "Remove tunnel protection temporarily and confirm that GRE/NHRP and routing work", explanation: "Correct. This separates overlay problems from IPsec problems."}
+      - {id: C, text: "Disable NHRP authentication on the hub", explanation: "Incorrect. It is unrelated to IPsec unless the strings mismatch."}
+      - {id: D, text: "Increase the IPsec SA lifetime on the hub so that the spokes have more time to finish negotiation", explanation: "Incorrect. Lifetimes do not prevent SAs from forming."}
+    answer: [B]
+    explanation: "Build DMVPN in layers: underlay reachability, then GRE/NHRP, then routing, then IPsec."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0016
+    difficulty: medium
+    type: single
+    question: "Phase 1 completes but no IPsec SA forms. The hub's IPsec profile has 'set pfs group14' and the spoke's profile has no PFS setting. What is the likely result?"
+    choices:
+      - {id: A, text: "IKE phase 1 fails because PFS is a phase 1 setting", explanation: "Incorrect. PFS is negotiated in phase 2 (or the IKEv2 CHILD_SA)."}
+      - {id: B, text: "The SA forms without PFS because the hub falls back", explanation: "Incorrect. A router that requires PFS rejects proposals without it."}
+      - {id: C, text: "Phase 2 negotiation fails because the PFS settings do not match", explanation: "Correct. Configure the same PFS group on both peers or remove it from both."}
+      - {id: D, text: "Only spoke-to-spoke tunnels are affected, because the hub-to-spoke SAs ignore PFS settings", explanation: "Incorrect. Spoke-to-hub negotiation fails too."}
+    answer: [C]
+    explanation: "PFS adds a fresh Diffie-Hellman exchange per IPsec SA. 'debug crypto ipsec' shows the proposal rejection."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0017
+    difficulty: easy
+    type: single
+    question: "What does IPsec add to a DMVPN that plain GRE with NHRP does not provide?"
+    choices:
+      - {id: A, text: "Dynamic discovery of spoke addresses through registrations sent to the hub", explanation: "Incorrect. NHRP already provides dynamic discovery."}
+      - {id: B, text: "Multicast transport for routing protocols", explanation: "Incorrect. GRE already carries multicast."}
+      - {id: C, text: "Lower overhead and larger usable MTU", explanation: "Incorrect. IPsec adds overhead."}
+      - {id: D, text: "Confidentiality, integrity and peer authentication", explanation: "Correct. IPsec secures the GRE packets over the Internet."}
+    answer: [D]
+    explanation: "DMVPN = mGRE (multipoint tunnels) + NHRP (address resolution) + IPsec (security) + a routing protocol."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      A hub uses IKEv2. Spokes fail to authenticate. Refer to the hub configuration. What is wrong?
+      ```
+      crypto ikev2 keyring DMVPN-KR
+       peer ANY
+        address 0.0.0.0 0.0.0.0
+        pre-shared-key CHANGE_ME_LAB_ONLY
+      crypto ikev2 profile DMVPN-IKEv2
+       match identity remote address 0.0.0.0
+       authentication remote pre-share
+       authentication local pre-share
+      crypto ipsec profile DMVPN-IPSEC
+       set transform-set TS
+       set ikev2-profile DMVPN-IKEv2
+      ```
+    choices:
+      - {id: A, text: "The IKEv2 profile does not reference the keyring ('keyring local DMVPN-KR' is missing)", explanation: "Correct. Without the keyring the profile has no pre-shared key to use."}
+      - {id: B, text: "The keyring peer must list every spoke address individually", explanation: "Incorrect. A wildcard address is valid for DMVPN."}
+      - {id: C, text: "IKEv2 cannot use pre-shared keys", explanation: "Incorrect. IKEv2 supports PSK, certificates and EAP."}
+      - {id: D, text: "'match identity remote address 0.0.0.0' blocks all peers", explanation: "Incorrect. It matches any IPv4 peer address."}
+    answer: [A]
+    explanation: "IKEv2 building blocks: proposal and policy (smart defaults exist), keyring, profile (identity match, authentication, keyring), IPsec profile."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0019
+    difficulty: medium
+    type: single
+    question: "Why is 'ip mtu 1400' often configured on IPsec-protected DMVPN tunnels?"
+    choices:
+      - {id: A, text: "To match the default IPsec SA lifetime value", explanation: "Incorrect. MTU and lifetime are unrelated."}
+      - {id: B, text: "To leave room for GRE, ESP and possible NAT-T headers inside a 1500-byte path", explanation: "Correct. The combined overhead can approach 100 bytes depending on cipher and padding."}
+      - {id: C, text: "Because NHRP packets cannot exceed 1400 bytes", explanation: "Incorrect. This is not the reason."}
+      - {id: D, text: "Because IKE requires the tunnel MTU to be at most 1400 bytes before phase 1 can complete", explanation: "Incorrect. IKE does not depend on the tunnel MTU."}
+    answer: [B]
+    explanation: "Pair it with 'ip tcp adjust-mss 1360' so TCP sessions avoid fragmentation after encryption."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two settings must match between two IKEv1 peers for phase 1 to complete? (Choose two.)"
+    choices:
+      - {id: A, text: "Pre-shared key (when PSK authentication is used)", explanation: "Correct. A key mismatch fails authentication in main mode."}
+      - {id: B, text: "ISAKMP policy priority number", explanation: "Incorrect. Priority numbers are local ordering; only the parameters must match."}
+      - {id: C, text: "Encryption, hash, authentication method and DH group in at least one policy", explanation: "Correct. One proposal must match on all parameters."}
+      - {id: D, text: "The tunnel interface IP addresses", explanation: "Incorrect. IKE runs between NBMA addresses."}
+    answer: [A, C]
+    explanation: "Lifetime does not have to match. 'show crypto isakmp policy' lists the local proposals, including the defaults."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0021
+    difficulty: hard
+    type: single
+    question: "IPsec SAs on a spoke are up, yet routing adjacencies over the tunnel drop every few minutes, and 'show crypto ipsec sa' shows increasing 'replay' failures on the hub. What is a likely cause?"
+    choices:
+      - {id: A, text: "The pre-shared key changed on the hub", explanation: "Incorrect. A key change would break IKE, not cause replay drops."}
+      - {id: B, text: "NHRP authentication strings differ", explanation: "Incorrect. That stops NHRP registration entirely."}
+      - {id: C, text: "QoS on the path reorders packets beyond the anti-replay window", explanation: "Correct. Out-of-window ESP sequence numbers are dropped as replays."}
+      - {id: D, text: "The IPsec transform set uses transport mode, which cannot carry ESP sequence numbers", explanation: "Incorrect. Transport mode does not cause replay errors."}
+    answer: [C]
+    explanation: "Prioritizing some classes (for example voice) can reorder ESP packets. Increase the window ('crypto ipsec security-association replay window-size') or tune QoS."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.c-q0022
+    difficulty: hard
+    type: config-task
+    question: "Protect the DMVPN hub's Tunnel0 with IKEv2 and a pre-shared key for any peer (CHANGE_ME_LAB_ONLY), AES-256 with SHA-256 in ESP transport mode, using IKEv2 smart defaults for the proposal and policy. Include verification commands."
+    model_answer: |
+      crypto ikev2 keyring DMVPN-KR
+       peer ANY
+        address 0.0.0.0 0.0.0.0
+        pre-shared-key CHANGE_ME_LAB_ONLY
+      crypto ikev2 profile DMVPN-IKEv2
+       match identity remote address 0.0.0.0
+       authentication remote pre-share
+       authentication local pre-share
+       keyring local DMVPN-KR
+      crypto ipsec transform-set TS-AES256 esp-aes 256 esp-sha256-hmac
+       mode transport
+      crypto ipsec profile DMVPN-IPSEC
+       set transform-set TS-AES256
+       set ikev2-profile DMVPN-IKEv2
+      interface Tunnel0
+       tunnel protection ipsec profile DMVPN-IPSEC
+      end
+      show crypto ikev2 sa
+      show crypto ipsec sa
+      show crypto session
+      show dmvpn detail
+    explanation: "All spokes need matching keyring, profile and transform set. Use certificates in production instead of a shared wildcard key."
+    references: *R
+    source: original

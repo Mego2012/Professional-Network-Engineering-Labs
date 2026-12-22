@@ -1,0 +1,364 @@
+certification: enarsi-300-410-v1.1
+topic: "2.1"
+questions:
+  - id: enarsi-300-410-v1.1-2.1-q0001
+    difficulty: easy
+    type: single
+    question: "How many bits of the 32-bit MPLS shim header carry the label value itself?"
+    choices:
+      - {id: A, text: "8 bits", explanation: "Incorrect. 8 bits is the size of the TTL field."}
+      - {id: B, text: "20 bits", explanation: "Correct. The label field is 20 bits, followed by 3 TC bits, 1 S bit and 8 TTL bits."}
+      - {id: C, text: "16 bits", explanation: "Incorrect. No field in the MPLS shim header is 16 bits long."}
+      - {id: D, text: "24 bits", explanation: "Incorrect. 24 bits would leave too little room for TC, S and TTL in a 32-bit header."}
+    answer: [B]
+    explanation: "RFC 3032 label stack entry: Label (20) + Traffic Class (3) + Bottom-of-Stack (1) + TTL (8) = 32 bits, so each label adds 4 bytes."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc3031", "https://www.rfc-editor.org/rfc/rfc5036"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0002
+    difficulty: easy
+    type: single
+    question: "Which transport and port does LDP use for the session between two LSRs after discovery?"
+    choices:
+      - {id: A, text: "UDP port 646", explanation: "Incorrect. UDP 646 carries the link Hello messages used for discovery, not the session."}
+      - {id: B, text: "TCP port 179", explanation: "Incorrect. TCP 179 is BGP."}
+      - {id: C, text: "UDP port 711", explanation: "Incorrect. UDP 711 is associated with Cisco TDP history, not the LDP session."}
+      - {id: D, text: "TCP port 646", explanation: "Correct. LDP sessions, which carry the label bindings, run over TCP 646."}
+    answer: [D]
+    explanation: "LDP discovery: UDP 646 Hellos to 224.0.0.2 (all routers). LDP session: TCP 646 between the transport addresses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0003
+    difficulty: easy
+    type: single
+    question: "Which statement describes a label switched path (LSP)?"
+    choices:
+      - {id: A, text: "A unidirectional sequence of LSRs that a labeled packet follows for one FEC", explanation: "Correct. An LSP runs in one direction; return traffic uses a separate LSP."}
+      - {id: B, text: "A bidirectional tunnel that LDP builds between two directly connected LSRs", explanation: "Incorrect. LSPs are unidirectional and normally span several hops."}
+      - {id: C, text: "The TCP session that carries label bindings between LDP peers", explanation: "Incorrect. That is the LDP session, not the forwarding path."}
+      - {id: D, text: "The table on one router that maps each incoming label to an outgoing label and outgoing interface", explanation: "Incorrect. That describes the LFIB."}
+    answer: [A]
+    explanation: "An LSP is the path from the ingress LER through transit LSRs to the egress LER for one Forwarding Equivalence Class. It is always unidirectional."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0004
+    difficulty: easy
+    type: single
+    question: "Which router imposes (pushes) the first label onto an unlabeled IP packet entering an MPLS domain?"
+    choices:
+      - {id: A, text: "The penultimate-hop LSR", explanation: "Incorrect. The penultimate hop usually pops the top label."}
+      - {id: B, text: "Every transit P router along the path", explanation: "Incorrect. Transit LSRs swap labels; they do not push the first one."}
+      - {id: C, text: "The ingress edge LSR (LER)", explanation: "Correct. The ingress LER classifies the packet into a FEC and pushes the label."}
+      - {id: D, text: "The egress edge LSR", explanation: "Incorrect. The egress LER removes the remaining labels and forwards the IP packet."}
+    answer: [C]
+    explanation: "Ingress LER: push. Transit LSR: swap. Penultimate hop: pop (PHP). Egress LER: IP lookup or VPN label processing."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0005
+    difficulty: medium
+    type: single
+    question: "An egress LSR advertises label 3 for its loopback prefix. What does this tell the upstream neighbor?"
+    choices:
+      - {id: A, text: "Swap the top label to 3 and forward the packet", explanation: "Incorrect. Label 3 is never placed in a data packet."}
+      - {id: B, text: "Pop the top label before forwarding to the egress LSR", explanation: "Correct. Label 3 is the implicit-null label that requests penultimate hop popping."}
+      - {id: C, text: "Forward the packet with an explicit-null label so QoS bits are kept", explanation: "Incorrect. Explicit null is label 0 for IPv4 and 2 for IPv6."}
+      - {id: D, text: "Drop packets for that prefix because no LSP exists", explanation: "Incorrect. Label 3 is a valid binding, not an error indication."}
+    answer: [B]
+    explanation: "Implicit null (3) triggers PHP: the penultimate hop pops, so the egress LSR receives the packet without that label and does only one lookup."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0006
+    difficulty: medium
+    type: single
+    question: "Which reserved label value is the IPv4 explicit-null label?"
+    choices:
+      - {id: A, text: "0", explanation: "Correct. Label 0 is IPv4 explicit null; the egress LSR receives it and pops it itself."}
+      - {id: B, text: "1", explanation: "Incorrect. Label 1 is the Router Alert label."}
+      - {id: C, text: "2", explanation: "Incorrect. Label 2 is the IPv6 explicit-null label."}
+      - {id: D, text: "3", explanation: "Incorrect. Label 3 is implicit null, which is never carried in packets."}
+    answer: [A]
+    explanation: "Labels 0-15 are reserved. Explicit null keeps a label (and its TC bits) on the last hop, which preserves MPLS QoS marking to the egress LSR."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from P1. What does P1 do with a labeled packet that arrives with top label 16?
+      ```
+      P1# show mpls forwarding-table
+      Local      Outgoing   Prefix           Bytes Label   Outgoing   Next Hop
+      Label      Label      or Tunnel Id     Switched      interface
+      16         Pop Label  10.255.0.3/32    48230         Gi0/0/1    10.0.23.3
+      17         21         10.255.0.4/32    11920         Gi0/0/1    10.0.23.3
+      18         No Label   192.0.2.0/24     0             Gi0/0/2    198.51.100.1
+      ```
+    choices:
+      - {id: A, text: "Swaps label 16 for label 21 and sends it to 10.0.23.3", explanation: "Incorrect. Label 21 is the outgoing label for local label 17."}
+      - {id: B, text: "Drops it because no outgoing label exists", explanation: "Incorrect. 'Pop Label' is a valid action, not a missing binding."}
+      - {id: C, text: "Removes the top label and forwards the packet to 10.0.23.3", explanation: "Correct. P1 is the penultimate hop for 10.255.0.3/32 and performs PHP."}
+      - {id: D, text: "Removes all labels and performs an IP lookup for 10.255.0.3", explanation: "Incorrect. Pop removes only the top label; forwarding uses the LFIB entry."}
+    answer: [C]
+    explanation: "'Pop Label' means the downstream neighbor advertised implicit null. 'No Label' means the neighbor advertised no label, so the packet leaves unlabeled."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0008
+    difficulty: medium
+    type: single
+    question: "What is the difference between the LIB and the LFIB on a Cisco LSR running LDP?"
+    choices:
+      - {id: A, text: "The LIB holds only the best binding; the LFIB holds all bindings received from every peer", explanation: "Incorrect. It is the other way round."}
+      - {id: B, text: "The LIB is used for IPv6 labels and the LFIB is used for IPv4 labels", explanation: "Incorrect. Both tables are not split by address family in this way."}
+      - {id: C, text: "The LIB is built by BGP and the LFIB is built by LDP", explanation: "Incorrect. LDP populates the LIB; the LFIB is derived from LIB plus routing."}
+      - {id: D, text: "The LIB stores bindings from all peers; the LFIB uses the binding from the IGP next hop", explanation: "Correct. Liberal retention keeps every binding; only the next hop's label is programmed."}
+    answer: [D]
+    explanation: "show mpls ldp bindings shows the LIB (local and remote bindings). show mpls forwarding-table shows the LFIB, built from the routing table next hop."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two LDP behaviors are the Cisco IOS XE defaults for frame-mode MPLS on Ethernet interfaces? (Choose two.)"
+    choices:
+      - {id: A, text: "Downstream unsolicited label distribution", explanation: "Correct. Labels are advertised to all peers without being requested."}
+      - {id: B, text: "Downstream on demand label distribution", explanation: "Incorrect. On-demand is used in cell-mode ATM, not frame-mode Ethernet."}
+      - {id: C, text: "Liberal label retention", explanation: "Correct. Bindings from non-next-hop peers are kept, which speeds convergence."}
+      - {id: D, text: "Conservative label retention", explanation: "Incorrect. Conservative retention discards bindings from non-next-hop peers."}
+    answer: [A, C]
+    explanation: "Cisco frame-mode MPLS: unsolicited downstream distribution, liberal retention and independent label control."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      LDP hellos are seen on the link but no session forms. Refer to the output. What is the most likely cause?
+      ```
+      R1# show mpls ldp discovery
+       Local LDP Identifier:
+          10.255.0.1:0
+          Discovery Sources:
+          Interfaces:
+              GigabitEthernet0/0/0 (ldp): xmit/recv
+                  LDP Id: 10.255.0.2:0; no host route to transport addr
+      ```
+    choices:
+      - {id: A, text: "R1 has no route to R2's LDP transport address 10.255.0.2", explanation: "Correct. The TCP session is opened to the transport address, so it must be routable."}
+      - {id: B, text: "MPLS is not enabled on R2's GigabitEthernet interface", explanation: "Incorrect. R1 receives R2's hellos (recv), so LDP runs on R2's link."}
+      - {id: C, text: "The LDP router IDs of R1 and R2 are identical", explanation: "Incorrect. The IDs shown are 10.255.0.1 and 10.255.0.2."}
+      - {id: D, text: "R2 uses TDP while R1 uses LDP as label protocol", explanation: "Incorrect. The source shows (ldp) and the peer's LDP Id is listed."}
+    answer: [A]
+    explanation: "The transport address defaults to the LDP router ID (often a loopback). Advertise that loopback as a /32 in the IGP or change the transport address."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0011
+    difficulty: easy
+    type: single
+    question: "Which interface command enables LDP-based label switching on a Cisco IOS XE interface?"
+    choices:
+      - {id: A, text: "mpls label protocol ldp", explanation: "Incorrect. This selects the protocol but does not enable MPLS on the interface; LDP is already the default."}
+      - {id: B, text: "mpls ldp autoconfig", explanation: "Incorrect. That is an IGP-process command that enables LDP on interfaces covered by the IGP, not an interface command."}
+      - {id: C, text: "mpls ip", explanation: "Correct. 'mpls ip' on the interface enables MPLS forwarding and LDP discovery there."}
+      - {id: D, text: "ip mpls enable", explanation: "Incorrect. This is not an IOS XE command."}
+    answer: [C]
+    explanation: "Enable CEF (on by default), then 'mpls ip' on each core interface. Optionally set 'mpls ldp router-id Loopback0 force'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0012
+    difficulty: hard
+    type: calculation
+    question: "Customer traffic crosses an MPLS L3VPN core with two labels (transport + VPN). Hosts send full 1500-byte IP packets. What is the minimum MPLS MTU the core links need to avoid fragmentation or drops?"
+    choices:
+      - {id: A, text: "1504 bytes", explanation: "Incorrect. That allows for only one 4-byte label."}
+      - {id: B, text: "1512 bytes", explanation: "Incorrect. That allows for three labels, for example with TE or FRR."}
+      - {id: C, text: "1524 bytes", explanation: "Incorrect. 24 bytes is GRE overhead, not MPLS label overhead."}
+      - {id: D, text: "1508 bytes", explanation: "Correct. 1500 + 2 x 4 bytes = 1508."}
+    answer: [D]
+    explanation: "Each label stack entry adds 4 bytes. Two labels add 8, so the core needs 'mpls mtu' of at least 1508 (and an Ethernet MTU that supports it)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0013
+    difficulty: medium
+    type: single
+    question: "An operator wants customer traceroutes to show the PE routers but not the P routers in the MPLS core. Which command achieves this on the ingress PE?"
+    choices:
+      - {id: A, text: "no mpls ip propagate-ttl", explanation: "Correct. The label TTL is set to 255 instead of copying the IP TTL, hiding core hops."}
+      - {id: B, text: "mpls ldp explicit-null", explanation: "Incorrect. This changes the label advertised for PHP, not TTL handling."}
+      - {id: C, text: "no ip unreachables", explanation: "Incorrect. This stops ICMP unreachables; core hops would still expire."}
+      - {id: D, text: "mpls ip ttl-expiration pop 1", explanation: "Incorrect. This changes how TTL-expired labeled packets are handled, it does not hide hops."}
+    answer: [A]
+    explanation: "By default the ingress LER copies the IP TTL into the label TTL, so P routers decrement it and reply to traceroute. Disabling propagation hides the core."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0014
+    difficulty: easy
+    type: single
+    question: "Which label values are reserved by the MPLS architecture and never assigned dynamically to prefixes?"
+    choices:
+      - {id: A, text: "0 through 99", explanation: "Incorrect. 16 and above are usable for dynamic labels."}
+      - {id: B, text: "0 through 1023", explanation: "Incorrect. Only the first 16 values are reserved by the standard."}
+      - {id: C, text: "0 through 15", explanation: "Correct. Labels 0-15 are reserved for special purposes."}
+      - {id: D, text: "1 through 255", explanation: "Incorrect. Label 0 is reserved and labels above 15 are not."}
+    answer: [C]
+    explanation: "Special-purpose labels include 0 (IPv4 explicit null), 1 (router alert), 2 (IPv6 explicit null) and 3 (implicit null)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0015
+    difficulty: medium
+    type: single
+    question: "In a BGP-free MPLS core, P routers have no BGP routes yet still forward traffic for Internet prefixes learned by the PE routers. Why?"
+    choices:
+      - {id: A, text: "The P routers redistribute the BGP routes into the IGP", explanation: "Incorrect. In a BGP-free core, nothing redistributes BGP into the IGP."}
+      - {id: B, text: "The ingress PE pushes the LDP label of the BGP next hop, so P routers switch on that label", explanation: "Correct. P routers only need labels for PE loopbacks learned through the IGP."}
+      - {id: C, text: "LDP assigns labels to every BGP prefix and floods them to the P routers", explanation: "Incorrect. LDP binds labels to IGP prefixes, not to every BGP route."}
+      - {id: D, text: "The P routers use the default route toward the egress PE", explanation: "Incorrect. A default route is not required; the label is used."}
+    answer: [B]
+    explanation: "The FEC for an Internet prefix is its BGP next hop (the egress PE loopback). Transit LSRs swap the label bound to that loopback."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      The PE loopbacks are 10.255.0.0/32 addresses in OSPF area 1. The ABR now summarizes area 1 as 10.255.0.0/24 into area 0. Labeled traffic between PE1 (area 1) and PE3 (area 2) now breaks at the ABR. Why?
+    choices:
+      - {id: A, text: "OSPF summaries cannot be carried through LDP sessions", explanation: "Incorrect. LDP can bind a label to a summary; the problem is what that label means."}
+      - {id: B, text: "The ABR has no LDP neighbor in area 0", explanation: "Incorrect. Nothing in the change affects LDP neighbors."}
+      - {id: C, text: "The summary makes LDP use conservative retention for the /32 bindings", explanation: "Incorrect. Retention mode does not change because of summarization."}
+      - {id: D, text: "Area 0 routers bind a label to the /24, so the LSP ends at the ABR, which then lacks a label path for the /32", explanation: "Correct. The end-to-end LSP to the /32 loopback is broken at the summarizing router."}
+    answer: [D]
+    explanation: "LDP binds labels to exact IGP prefixes. Summarizing PE loopbacks splits the LSP; keep PE loopbacks as /32 routes in the IGP for MPLS VPN and BGP-free cores."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0017
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does the ":0" in the LDP identifier indicate?
+      ```
+      R1# show mpls ldp neighbor
+          Peer LDP Ident: 10.255.0.2:0; Local LDP Ident 10.255.0.1:0
+              TCP connection: 10.255.0.2.646 - 10.255.0.1.31865
+              State: Oper; Msgs sent/rcvd: 52/51; Downstream
+              Up time: 00:24:11
+      ```
+    choices:
+      - {id: A, text: "The session is in the first state of the LDP state machine", explanation: "Incorrect. The state is shown separately as Oper."}
+      - {id: B, text: "The LSR uses a platform-wide label space", explanation: "Correct. The 2-byte label space ID of 0 means per-platform labels, which frame-mode MPLS uses."}
+      - {id: C, text: "No labels have been exchanged yet", explanation: "Incorrect. 52/51 messages have been exchanged and the session is operational."}
+      - {id: D, text: "The neighbor is reached through interface index 0", explanation: "Incorrect. The suffix is not an interface index."}
+    answer: [B]
+    explanation: "LDP ID = 4-byte router ID + 2-byte label space. ':0' = platform-wide. The output also shows that R2 (port 646) is the passive side and R1 opened the TCP connection."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0018
+    difficulty: hard
+    type: single
+    question: "Two LDP peers have transport addresses 10.255.0.1 and 10.255.0.9. Which LSR actively opens the TCP connection for the session?"
+    choices:
+      - {id: A, text: "The LSR with transport address 10.255.0.1, because it has the lower address", explanation: "Incorrect. The lower address takes the passive role."}
+      - {id: B, text: "The LSR whose Hello was received first", explanation: "Incorrect. Hello timing does not decide the role."}
+      - {id: C, text: "The LSR with transport address 10.255.0.9, because it has the higher address", explanation: "Correct. RFC 5036: the LSR with the higher transport address plays the active role."}
+      - {id: D, text: "Both open TCP connections and the one with the lower port number is kept", explanation: "Incorrect. LDP defines a deterministic active/passive role."}
+    answer: [C]
+    explanation: "In session establishment the higher transport address is active and connects to TCP 646 on the peer, which is passive."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0019
+    difficulty: hard
+    type: single
+    question: "After a core link comes back up, OSPF converges before LDP and traffic is black-holed for a few seconds. Which feature prevents this?"
+    choices:
+      - {id: A, text: "LDP session protection, which keeps targeted sessions up after the link fails and recovers", explanation: "Incorrect. Session protection keeps a session alive through a link failure; it does not delay IGP use of a new link."}
+      - {id: B, text: "MPLS LDP-IGP synchronization ('mpls ldp sync' under the OSPF process)", explanation: "Correct. OSPF advertises maximum metric on the link until LDP is operational."}
+      - {id: C, text: "Penultimate hop popping disabled with explicit null", explanation: "Incorrect. Explicit null does not affect convergence timing."}
+      - {id: D, text: "Increasing the LDP discovery hello interval", explanation: "Incorrect. Slower hellos would make the black hole longer."}
+    answer: [B]
+    explanation: "LDP-IGP sync keeps the IGP from routing over a link until labels have been exchanged on it, so labeled traffic is not dropped."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which three label operations can an LSR perform on the top of the label stack? (Choose three.)"
+    choices:
+      - {id: A, text: "Push", explanation: "Correct. A new label is added on top of the stack."}
+      - {id: B, text: "Swap", explanation: "Correct. The incoming label is replaced with the outgoing label."}
+      - {id: C, text: "Pop", explanation: "Correct. The top label is removed."}
+      - {id: D, text: "Merge", explanation: "Incorrect. Label merging is a binding behavior, not a per-packet stack operation."}
+      - {id: E, text: "Encrypt", explanation: "Incorrect. MPLS provides no encryption."}
+    answer: [A, B, C]
+    explanation: "LFIB entries describe push, swap or pop actions. 'No Label' in the LFIB means the packet leaves unlabeled (all labels removed)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0021
+    difficulty: easy
+    type: single
+    question: "In MPLS terminology, what is a Forwarding Equivalence Class (FEC)?"
+    choices:
+      - {id: A, text: "A group of packets forwarded the same way, for example all packets to one IGP prefix", explanation: "Correct. All packets of a FEC receive the same label and follow the same LSP."}
+      - {id: B, text: "The TCP session over which two LDP peers exchange all of their label bindings", explanation: "Incorrect. That is the LDP session."}
+      - {id: C, text: "The set of interfaces on which 'mpls ip' is configured", explanation: "Incorrect. Interfaces are not FECs."}
+      - {id: D, text: "The 3-bit QoS field of the label header", explanation: "Incorrect. That is the Traffic Class field."}
+    answer: [A]
+    explanation: "With LDP, the FEC is normally an IGP prefix in the routing table; the ingress LER maps packets to the FEC once."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0022
+    difficulty: medium
+    type: single
+    question: "What are the Cisco default LDP link Hello interval and hold time?"
+    choices:
+      - {id: A, text: "10 seconds and 40 seconds", explanation: "Incorrect. These are OSPF broadcast hello/dead defaults."}
+      - {id: B, text: "60 seconds and 180 seconds", explanation: "Incorrect. These are the LDP session keepalive and hold defaults, not discovery."}
+      - {id: C, text: "1 second and 3 seconds", explanation: "Incorrect. These are aggressive tuned values, not defaults."}
+      - {id: D, text: "5 seconds and 15 seconds", explanation: "Correct. Discovery Hellos are sent every 5 s with a 15 s hold time."}
+    answer: [D]
+    explanation: "Discovery: hello 5 s / hold 15 s ('mpls ldp discovery hello'). Session: keepalive 60 s / hold 180 s ('mpls ldp holdtime')."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.1-q0023
+    difficulty: hard
+    type: config-task
+    question: "On P1 (IOS XE), enable LDP on GigabitEthernet0/0/0 and GigabitEthernet0/0/1, make Loopback0 (10.255.0.1/32, advertised in OSPF) the LDP router ID, keep the core links from carrying traffic in OSPF until LDP is up, and list the verification commands."
+    model_answer: |
+      configure terminal
+      mpls label protocol ldp
+      mpls ldp router-id Loopback0 force
+      interface GigabitEthernet0/0/0
+       mpls ip
+      interface GigabitEthernet0/0/1
+       mpls ip
+      router ospf 1
+       mpls ldp sync
+      end
+      show mpls interfaces
+      show mpls ldp discovery
+      show mpls ldp neighbor
+      show mpls ldp bindings 10.255.0.4 32
+      show mpls forwarding-table
+      show mpls ldp igp sync
+    explanation: "'force' applies the router ID immediately (it resets existing sessions). The loopback must be a /32 in the IGP so peers can reach the transport address."
+    references: *R
+    source: original

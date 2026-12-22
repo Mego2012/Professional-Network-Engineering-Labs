@@ -1,0 +1,378 @@
+certification: enarsi-300-410-v1.1
+topic: "2.2"
+questions:
+  - id: enarsi-300-410-v1.1-2.2-q0001
+    difficulty: easy
+    type: single
+    question: "What is the purpose of the route distinguisher (RD) in an MPLS Layer 3 VPN?"
+    choices:
+      - {id: A, text: "It controls which VRFs import a route", explanation: "Incorrect. Import and export are controlled by route targets."}
+      - {id: B, text: "It makes overlapping customer prefixes unique as VPNv4 routes", explanation: "Correct. RD (64 bits) + IPv4 prefix (32 bits) forms a unique 96-bit VPNv4 address."}
+      - {id: C, text: "It identifies the outer transport label used across the core", explanation: "Incorrect. The transport label comes from LDP for the PE loopback."}
+      - {id: D, text: "It is the BGP community that marks a route as belonging to a customer VPN", explanation: "Incorrect. The RD is part of the NLRI, not a community; route targets are extended communities."}
+    answer: [B]
+    explanation: "Two customers can both use 10.1.1.0/24; different RDs keep the VPNv4 routes distinct in MP-BGP. The RD alone does not decide VPN membership."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4364", "https://www.rfc-editor.org/rfc/rfc3031"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0002
+    difficulty: easy
+    type: single
+    question: "How are route targets carried between PE routers in an MPLS L3VPN?"
+    choices:
+      - {id: A, text: "As BGP extended community attributes on VPNv4 routes", explanation: "Correct. Export RTs are attached as extended communities and matched against import RTs."}
+      - {id: B, text: "As LDP label mapping messages", explanation: "Incorrect. LDP carries transport labels for IGP prefixes."}
+      - {id: C, text: "Inside the route distinguisher field of the NLRI", explanation: "Incorrect. The RD and the RT are separate values."}
+      - {id: D, text: "As OSPF opaque LSAs flooded by the provider IGP to every PE in the core", explanation: "Incorrect. The provider IGP does not carry customer VPN information."}
+    answer: [A]
+    explanation: "Extended communities must be sent to the VPNv4 peer; IOS XE adds 'send-community extended' automatically when a neighbor is activated for vpnv4."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0003
+    difficulty: easy
+    type: single
+    question: "Which router type in an MPLS L3VPN holds customer VRF routing tables?"
+    choices:
+      - {id: A, text: "P router", explanation: "Incorrect. P routers switch on transport labels only and hold no customer routes."}
+      - {id: B, text: "CE router", explanation: "Incorrect. The CE runs a normal routing table and is not VPN-aware."}
+      - {id: C, text: "PE router", explanation: "Correct. Each PE keeps one VRF per attached customer VPN."}
+      - {id: D, text: "Route reflector in the P layer only", explanation: "Incorrect. An RR can reflect VPNv4 routes without installing VRFs, and VRFs live on PEs."}
+    answer: [C]
+    explanation: "CE: customer edge, unaware of MPLS. PE: VRFs + MP-BGP + LDP. P: core label switching with the provider IGP and LDP only."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0004
+    difficulty: medium
+    type: single
+    question: "A packet from CE1 to CE2 crosses the provider core with two labels. What does the inner (bottom) label identify?"
+    choices:
+      - {id: A, text: "The egress PE's loopback, so P routers can forward the packet", explanation: "Incorrect. That is the outer transport label from LDP."}
+      - {id: B, text: "The VPN route or VRF at the egress PE, advertised through MP-BGP", explanation: "Correct. The egress PE uses the VPN label to select the VRF and next hop."}
+      - {id: C, text: "The QoS class of the customer traffic", explanation: "Incorrect. QoS is marked in the TC bits, not by a separate label."}
+      - {id: D, text: "The penultimate hop LSR that must pop the outer transport label before the egress PE", explanation: "Incorrect. No label identifies the penultimate hop."}
+    answer: [B]
+    explanation: "Outer label: LDP label for the remote PE /32 (swapped by P routers, popped by PHP). Inner label: VPN label from MP-BGP, read by the egress PE."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Routes from site A do not appear in the VRF on PE2. Refer to the configuration. What is the cause?
+      ```
+      PE1:
+      vrf definition CUST-A
+       rd 65000:10
+       address-family ipv4
+        route-target export 65000:10
+        route-target import 65000:10
+      PE2:
+      vrf definition CUST-A
+       rd 65000:20
+       address-family ipv4
+        route-target export 65000:20
+        route-target import 65000:20
+      ```
+    choices:
+      - {id: A, text: "The RDs differ, which prevents PE2 from accepting the routes", explanation: "Incorrect. RDs may differ per PE; import is decided by route targets."}
+      - {id: B, text: "The VRF names must be different on each PE", explanation: "Incorrect. VRF names are locally significant and may be the same."}
+      - {id: C, text: "PE2 needs 'route-target both' instead of separate commands", explanation: "Incorrect. 'both' is just shorthand for import and export of the same value."}
+      - {id: D, text: "PE2 imports 65000:20, but PE1 exports routes with 65000:10", explanation: "Correct. Import RT on one PE must match an export RT on the other."}
+    answer: [D]
+    explanation: "Fix by importing 65000:10 on PE2 (and 65000:20 on PE1) or using one common RT. RD mismatch alone never blocks import."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0006
+    difficulty: medium
+    type: single
+    question: "Which BGP configuration exchanges customer VPN routes between two PE routers?"
+    choices:
+      - {id: A, text: "Activating the iBGP neighbor under 'address-family vpnv4'", explanation: "Correct. VPNv4 routes (RD + prefix + label + RTs) are exchanged in the vpnv4 address family."}
+      - {id: B, text: "Activating the neighbor under 'address-family ipv4 vrf CUST-A'", explanation: "Incorrect. That address family is for PE-CE peers inside the VRF."}
+      - {id: C, text: "Redistributing the VRF into the provider OSPF process", explanation: "Incorrect. Customer routes must not enter the provider IGP."}
+      - {id: D, text: "Configuring 'neighbor x.x.x.x send-label' under IPv4 unicast", explanation: "Incorrect. That is BGP labeled unicast, not VPNv4."}
+    answer: [A]
+    explanation: "Typical: 'router bgp 65000', 'neighbor 10.255.0.4 remote-as 65000', 'update-source Loopback0', then 'address-family vpnv4' / 'neighbor 10.255.0.4 activate'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two elements are carried in a VPNv4 route advertised between PE routers? (Choose two.)"
+    choices:
+      - {id: A, text: "The route distinguisher prepended to the IPv4 prefix", explanation: "Correct. RD + IPv4 prefix form the VPNv4 NLRI."}
+      - {id: B, text: "The VRF name configured on the advertising PE", explanation: "Incorrect. VRF names are local and never advertised."}
+      - {id: C, text: "The customer interface MAC address", explanation: "Incorrect. Layer 3 VPN routes carry no MAC addresses."}
+      - {id: D, text: "The VPN label assigned by the advertising PE", explanation: "Correct. The label is carried with the NLRI (RFC 4364 / RFC 8277 encoding)."}
+    answer: [A, D]
+    explanation: "A VPNv4 update carries RD:prefix, the VPN label, the next hop (PE loopback) and the route-target extended communities."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0008
+    difficulty: easy
+    type: single
+    question: "Which command shows the routing table of VRF CUST-A on a PE router?"
+    choices:
+      - {id: A, text: "show ip route CUST-A", explanation: "Incorrect. The 'vrf' keyword is required."}
+      - {id: B, text: "show vrf CUST-A routes", explanation: "Incorrect. 'show vrf' lists VRFs and interfaces, not routes."}
+      - {id: C, text: "show ip bgp vrf-table CUST-A", explanation: "Incorrect. This is not a valid IOS XE command."}
+      - {id: D, text: "show ip route vrf CUST-A", explanation: "Correct. It displays the VRF's RIB, including routes learned from remote PEs."}
+    answer: [D]
+    explanation: "Related commands: 'ping vrf CUST-A <ip>', 'show bgp vpnv4 unicast vrf CUST-A', 'show ip cef vrf CUST-A <prefix> detail'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      Both customer sites use BGP AS 65010 and peer with the provider (AS 65000) using eBGP. Refer to the output on CE2. Why is the route from site 1 missing from the CE2 routing table?
+      ```
+      CE2# debug ip bgp updates
+      BGP(0): 10.0.12.1 rcv UPDATE about 192.168.10.0/24 -- DENIED due to: AS-PATH contains our own AS;
+      ```
+    choices:
+      - {id: A, text: "The PE does not send extended communities to CE2", explanation: "Incorrect. Communities are not involved in this loop check."}
+      - {id: B, text: "The route targets on the PEs do not match", explanation: "Incorrect. The route reached CE2, so it was imported into the VRF."}
+      - {id: C, text: "CE2 sees its own AS in the AS_PATH; use 'as-override' on the PE (or 'allowas-in' on CE2)", explanation: "Correct. eBGP loop prevention rejects routes containing the local AS."}
+      - {id: D, text: "The VPN label is missing so CE2 rejects the route", explanation: "Incorrect. CE routers never see VPN labels."}
+    answer: [C]
+    explanation: "'neighbor <CE2> as-override' in the PE's 'address-family ipv4 vrf' replaces the customer AS with the provider AS in updates sent to the CE."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0010
+    difficulty: hard
+    type: single
+    question: "Two sites of one customer run OSPF as the PE-CE protocol with the same OSPF domain ID on both PEs. How do site 1 internal routes appear in the routing table of site 2 routers?"
+    choices:
+      - {id: A, text: "As O E2 routes, because they were redistributed from BGP", explanation: "Incorrect. With matching domain IDs the PE does not create type 5 LSAs for intra-area or inter-area routes."}
+      - {id: B, text: "As O IA routes, because the MPLS backbone acts as an OSPF super-backbone", explanation: "Correct. Type 1, 2 and 3 routes are re-advertised as type 3 summary LSAs."}
+      - {id: C, text: "As O intra-area routes, because both sites are configured with the same area number", explanation: "Incorrect. Even with the same area number, routes across the backbone are inter-area."}
+      - {id: D, text: "As B routes, because CE routers learn them through BGP", explanation: "Incorrect. The CE runs OSPF only."}
+    answer: [B]
+    explanation: "The PE carries OSPF route type and domain ID in BGP extended communities. A mismatched domain ID makes the routes appear as external (type 5) instead."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0011
+    difficulty: medium
+    type: single
+    question: "What main difference separates an MPLS L3VPN from VRF-Lite?"
+    choices:
+      - {id: A, text: "VRF-Lite uses MP-BGP and labels, while MPLS L3VPN uses 802.1Q subinterfaces only", explanation: "Incorrect. It is the other way round."}
+      - {id: B, text: "VRF-Lite supports overlapping customer addresses, while MPLS L3VPN requires unique addressing per customer", explanation: "Incorrect. Both support overlapping addresses through separate VRFs."}
+      - {id: C, text: "MPLS L3VPN needs no VRFs on the PE routers", explanation: "Incorrect. VRFs are central to MPLS L3VPN."}
+      - {id: D, text: "MPLS L3VPN carries VRF routes with MP-BGP and labels; VRF-Lite needs per-hop VRF links", explanation: "Correct. VRF-Lite separates VRFs hop by hop, for example with one subinterface per VRF."}
+    answer: [D]
+    explanation: "VRF-Lite does not scale well across many hops; MPLS L3VPN keeps VRFs only on the PEs and uses a shared labeled core."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output on PE1. Which label is the VPN label that PE1 pushes for traffic to 192.168.20.0/24?
+      ```
+      PE1# show bgp vpnv4 unicast all labels
+         Network          Next Hop      In label/Out label
+      Route Distinguisher: 65000:10 (CUST-A)
+         192.168.10.0     192.168.10.1    23/nolabel
+         192.168.20.0     10.255.0.4      nolabel/31
+      ```
+    choices:
+      - {id: A, text: "31, learned from PE 10.255.0.4", explanation: "Correct. The out label from the remote PE is the inner VPN label."}
+      - {id: B, text: "23, allocated locally by PE1", explanation: "Incorrect. 23 is the label PE1 advertises for its own CE prefix 192.168.10.0."}
+      - {id: C, text: "The LDP label for 10.255.0.4, shown here as nolabel", explanation: "Incorrect. LDP labels are not shown in this output; 'nolabel' refers to the local VPN label."}
+      - {id: D, text: "No label, because the route is not yet imported", explanation: "Incorrect. The route is listed under the CUST-A RD with an out label."}
+    answer: [A]
+    explanation: "PE1 pushes VPN label 31 and then the LDP label for 10.255.0.4/32 on top. 'show mpls forwarding-table 10.255.0.4 32' gives the outer label."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0013
+    difficulty: easy
+    type: single
+    question: "Which interface command places a PE's customer-facing interface into VRF CUST-A on IOS XE?"
+    choices:
+      - {id: A, text: "ip vrf CUST-A", explanation: "Incorrect. 'ip vrf' is the legacy global command that defines a VRF."}
+      - {id: B, text: "vrf forwarding CUST-A", explanation: "Correct. It assigns the interface to the VRF (and removes any IP address)."}
+      - {id: C, text: "vrf member CUST-A", explanation: "Incorrect. That syntax is NX-OS."}
+      - {id: D, text: "address-family ipv4 vrf CUST-A", explanation: "Incorrect. That is a routing protocol configuration mode."}
+    answer: [B]
+    explanation: "Re-enter the IP address after 'vrf forwarding', because IOS removes it when the VRF assignment changes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0014
+    difficulty: medium
+    type: single
+    question: "A customer has one hub site and many spokes. Spokes must reach the hub but not each other directly across the MPLS VPN. What achieves this?"
+    choices:
+      - {id: A, text: "Use the same RD on all PEs and attach a single shared route target to every VRF for import and export", explanation: "Incorrect. One common RT creates a full mesh."}
+      - {id: B, text: "Use a different VRF name on every spoke PE", explanation: "Incorrect. VRF names are local and do not control route exchange."}
+      - {id: C, text: "Spokes export RT 65000:2 and import 65000:1; the hub exports 65000:1 and imports 65000:2", explanation: "Correct. Spokes learn only hub routes and the hub learns all spoke routes."}
+      - {id: D, text: "Disable LDP between spoke PEs", explanation: "Incorrect. Labels are needed for all forwarding; topology is controlled by RTs."}
+    answer: [C]
+    explanation: "Route targets define VPN topology: full mesh, hub-and-spoke or extranet (importing another customer's RT)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0015
+    difficulty: medium
+    type: single
+    question: "Why does the egress PE still receive one label even when the core uses penultimate hop popping?"
+    choices:
+      - {id: A, text: "PHP pops only the transport label; the VPN label remains and identifies the VRF", explanation: "Correct. The egress PE needs the VPN label to forward into the right VRF."}
+      - {id: B, text: "PHP is disabled automatically when VRFs exist", explanation: "Incorrect. PHP still applies to the transport label."}
+      - {id: C, text: "The egress PE always advertises explicit null for its loopback", explanation: "Incorrect. The default is implicit null."}
+      - {id: D, text: "The P routers push an additional label that identifies the egress PE's customer-facing interface", explanation: "Incorrect. P routers do not know customer interfaces."}
+    answer: [A]
+    explanation: "The penultimate P router pops the outer LDP label. The packet arrives with only the VPN label, which the egress PE looks up in its LFIB."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      PE1 has the VPNv4 route below, but CE1 cannot reach 192.168.20.0/24. Refer to the output. What should be checked first?
+      ```
+      PE1# show bgp vpnv4 unicast vrf CUST-A 192.168.20.0
+      BGP routing table entry for 65000:10:192.168.20.0/24, version 41
+      Paths: (1 available, no best path)
+        Not advertised to any peer
+        Local
+          10.255.0.4 (inaccessible) from 10.255.0.4 (10.255.0.4)
+            Origin incomplete, metric 0, localpref 100, valid, internal
+            Extended Community: RT:65000:10
+            mpls labels in/out nolabel/31
+      ```
+    choices:
+      - {id: A, text: "The route target, because the route was not imported", explanation: "Incorrect. The route is shown in VRF CUST-A, so it was imported."}
+      - {id: B, text: "Whether PE1 has an IGP route to the next hop 10.255.0.4", explanation: "Correct. 'inaccessible' means the BGP next hop is not resolvable in the global table."}
+      - {id: C, text: "The VPN label, because label 31 is out of range", explanation: "Incorrect. 31 is a normal dynamic label."}
+      - {id: D, text: "The PE-CE routing protocol between PE1 and CE1", explanation: "Incorrect. The path is not best on PE1, so the problem is in the core first."}
+    answer: [B]
+    explanation: "Remote PE loopbacks must be in the provider IGP (as /32) with an LDP label. An inaccessible next hop gives 'no best path'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0017
+    difficulty: easy
+    type: single
+    question: "Which command tests reachability from a PE to a CE address inside VRF CUST-A?"
+    choices:
+      - {id: A, text: "ping 192.168.10.1 source vrf CUST-A", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "ping mpls ipv4 192.168.10.1/32", explanation: "Incorrect. MPLS LSP ping tests an LSP in the global table."}
+      - {id: C, text: "ping CUST-A 192.168.10.1", explanation: "Incorrect. The 'vrf' keyword is missing."}
+      - {id: D, text: "ping vrf CUST-A 192.168.10.1", explanation: "Correct. The 'vrf' keyword makes the ping use the VRF routing table."}
+    answer: [D]
+    explanation: "A plain ping uses the global table and fails for customer addresses. 'traceroute vrf' works the same way."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two routing options can a PE use to exchange routes with a CE in an MPLS L3VPN? (Choose two.)"
+    choices:
+      - {id: A, text: "Static routes configured with the 'vrf' keyword", explanation: "Correct. For example 'ip route vrf CUST-A 192.168.10.0 255.255.255.0 10.0.11.2'."}
+      - {id: B, text: "LDP between the PE and CE", explanation: "Incorrect. LDP is a core label protocol; CEs are not MPLS-aware in L3VPN."}
+      - {id: C, text: "eBGP inside the VRF address family", explanation: "Correct. eBGP is the most common PE-CE protocol."}
+      - {id: D, text: "VPNv4 iBGP between the CE and the PE", explanation: "Incorrect. VPNv4 runs between PEs (or route reflectors), not with CEs."}
+    answer: [A, C]
+    explanation: "PE-CE options include static, eBGP, OSPF, EIGRP and RIPv2. Routes are redistributed into BGP 'address-family ipv4 vrf' unless eBGP is used."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      CE1 learns its routes from PE1 with OSPF. Remote routes are in VRF CUST-A on PE1 as BGP routes, but CE1 receives none of them. Refer to PE1's configuration. What is missing?
+      ```
+      router ospf 10 vrf CUST-A
+       network 10.0.11.0 0.0.0.3 area 0
+      router bgp 65000
+       address-family ipv4 vrf CUST-A
+        redistribute ospf 10
+      ```
+    choices:
+      - {id: A, text: "'redistribute bgp 65000 subnets' under 'router ospf 10 vrf CUST-A'", explanation: "Correct. BGP-learned VPN routes must be redistributed into the VRF OSPF process toward the CE."}
+      - {id: B, text: "'redistribute connected' under the BGP VRF address family", explanation: "Incorrect. That adds the PE-CE link to BGP; it does not send routes to the CE."}
+      - {id: C, text: "'mpls ip' on the PE-CE interface", explanation: "Incorrect. The PE-CE link does not run MPLS."}
+      - {id: D, text: "'capability vrf-lite' under the OSPF process", explanation: "Incorrect. That disables PE checks for VRF-Lite multilayer designs; it is not needed here."}
+    answer: [A]
+    explanation: "Redistribution is needed in both directions: OSPF into BGP (toward remote PEs) and BGP into OSPF (toward the local CE)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0020
+    difficulty: easy
+    type: single
+    question: "In MPLS L3VPN, what is a CE router required to support?"
+    choices:
+      - {id: A, text: "MPLS and LDP toward the PE router", explanation: "Incorrect. The CE forwards ordinary IP packets."}
+      - {id: B, text: "MP-BGP with the VPNv4 address family", explanation: "Incorrect. VPNv4 is a PE function."}
+      - {id: C, text: "Only normal IP routing toward the PE (static or a routing protocol)", explanation: "Correct. The provider VPN is transparent to the CE."}
+      - {id: D, text: "The same VRF definition and RD as the PE", explanation: "Incorrect. The CE needs no VRF for the VPN service."}
+    answer: [C]
+    explanation: "This peer model means the customer exchanges routes with the provider edge, and only PEs keep per-customer VRFs."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0021
+    difficulty: medium
+    type: single
+    question: "A shared-services VRF must reach two customer VRFs, and the customers must stay isolated from each other. Which design uses route targets correctly?"
+    choices:
+      - {id: A, text: "Give the services VRF the same RD as both customer VRFs", explanation: "Incorrect. RDs do not control import."}
+      - {id: B, text: "Export all three VRFs with one common RT and import that RT everywhere", explanation: "Incorrect. This would let the customers reach each other."}
+      - {id: C, text: "Import each customer route target into the other customer VRF and into the services VRF as well", explanation: "Incorrect. This connects the customers directly."}
+      - {id: D, text: "Services VRF imports both customer RTs; each customer VRF also imports the services RT", explanation: "Correct. This extranet design gives each customer the services routes only."}
+    answer: [D]
+    explanation: "Extranets and shared services are built by importing extra route targets. Customers stay isolated because neither imports the other's RT."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.2-q0022
+    difficulty: hard
+    type: config-task
+    question: "On PE1 (AS 65000), create VRF CUST-A with RD 65000:10 and RT 65000:10 (import and export), place GigabitEthernet0/0/2 (10.0.11.1/30) in it, peer eBGP with CE1 10.0.11.2 in AS 65010 inside the VRF, and exchange VPNv4 routes with PE2 at 10.255.0.4 using Loopback0. Include verification."
+    model_answer: |
+      vrf definition CUST-A
+       rd 65000:10
+       address-family ipv4
+        route-target export 65000:10
+        route-target import 65000:10
+      interface GigabitEthernet0/0/2
+       vrf forwarding CUST-A
+       ip address 10.0.11.1 255.255.255.252
+      router bgp 65000
+       neighbor 10.255.0.4 remote-as 65000
+       neighbor 10.255.0.4 update-source Loopback0
+       address-family vpnv4
+        neighbor 10.255.0.4 activate
+        neighbor 10.255.0.4 send-community extended
+       exit-address-family
+       address-family ipv4 vrf CUST-A
+        neighbor 10.0.11.2 remote-as 65010
+        neighbor 10.0.11.2 activate
+       exit-address-family
+      end
+      show vrf detail CUST-A
+      show bgp vpnv4 unicast all summary
+      show bgp vpnv4 unicast vrf CUST-A
+      show ip route vrf CUST-A
+      ping vrf CUST-A 10.0.11.2
+    explanation: "Without RTs no routes are imported; without the vpnv4 activation no VPN routes are exchanged. The PE loopback must also be reachable with an LDP label."
+    references: *R
+    source: original

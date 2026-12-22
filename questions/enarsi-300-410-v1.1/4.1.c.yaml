@@ -1,0 +1,340 @@
+certification: enarsi-300-410-v1.1
+topic: "4.1.c"
+questions:
+  - id: enarsi-300-410-v1.1-4.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport and port does a TFTP client use to send its first request to a TFTP server?"
+    choices:
+      - {id: A, text: "TCP 21 for control, with data on a separate connection", explanation: "Incorrect. That is FTP."}
+      - {id: B, text: "UDP 69", explanation: "Correct. TFTP read and write requests go to UDP 69."}
+      - {id: C, text: "TCP 69, opened before every file transfer", explanation: "Incorrect. TFTP does not use TCP."}
+      - {id: D, text: "UDP 514, shared with the syslog service", explanation: "Incorrect. UDP 514 is syslog."}
+    answer: [B]
+    explanation: "TFTP (RFC 1350) has no authentication and no encryption; the server answers from a new ephemeral port."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc1350", "https://www.rfc-editor.org/rfc/rfc959"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which command backs up the running configuration of R1 to TFTP server 192.0.2.10?"
+    choices:
+      - {id: A, text: "copy tftp://192.0.2.10/R1-confg running-config", explanation: "Incorrect. This copies from the server to the router."}
+      - {id: B, text: "copy startup-config flash:R1-confg", explanation: "Incorrect. This copies to local flash, not to the server."}
+      - {id: C, text: "copy running-config tftp://192.0.2.10/R1-confg", explanation: "Correct. Source first, destination second."}
+      - {id: D, text: "write tftp 192.0.2.10", explanation: "Incorrect. This is not current IOS XE syntax."}
+    answer: [C]
+    explanation: "Without a full URL, 'copy running-config tftp:' prompts for the server address and file name."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which TCP ports does FTP use in active mode?"
+    choices:
+      - {id: A, text: "22 for control and 21 for data", explanation: "Incorrect. 22 is SSH."}
+      - {id: B, text: "69 for control and 20 for data", explanation: "Incorrect. 69 is TFTP over UDP."}
+      - {id: C, text: "21 for control and 20 for data from the server", explanation: "Correct. In active mode the server opens the data connection from port 20."}
+      - {id: D, text: "20 for control and 21 for data, with both connections opened by the client", explanation: "Incorrect. The roles are swapped."}
+    answer: [C]
+    explanation: "In passive mode the client opens the data connection to a port the server announces; this works better through firewalls and NAT."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      The TFTP server at 192.0.2.10 accepts only requests from 10.255.0.1 (R1's Loopback0). Refer to the output. Which command fixes the problem?
+      ```
+      R1# copy running-config tftp://192.0.2.10/R1-confg
+      Address or name of remote host [192.0.2.10]?
+      Destination filename [R1-confg]?
+      %Error opening tftp://192.0.2.10/R1-confg (Timed out)
+      ```
+    choices:
+      - {id: A, text: "ip tftp blocksize 8192", explanation: "Incorrect. Block size does not change the source address."}
+      - {id: B, text: "tftp-server flash:R1-confg, so the server can pull the file from R1", explanation: "Incorrect. This makes R1 a TFTP server."}
+      - {id: C, text: "ip ftp source-interface Loopback0", explanation: "Incorrect. This affects FTP, not TFTP."}
+      - {id: D, text: "ip tftp source-interface Loopback0", explanation: "Correct. TFTP requests are then sourced from 10.255.0.1."}
+    answer: [D]
+    explanation: "By default the source is the outgoing interface address, which the server does not allow."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0005
+    difficulty: medium
+    type: single
+    question: "How can IOS XE be given credentials for copies to an FTP server without typing them in every URL?"
+    choices:
+      - {id: A, text: "ip ftp username backup and ip ftp password CHANGE_ME_LAB_ONLY", explanation: "Correct. These global commands supply default FTP credentials."}
+      - {id: B, text: "username backup ftp-password CHANGE_ME_LAB_ONLY in the local database", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "aaa authentication ftp default local, applied to the FTP client", explanation: "Incorrect. This is not a valid AAA list type."}
+      - {id: D, text: "ip tftp username backup, which is shared by FTP and TFTP", explanation: "Incorrect. TFTP has no user names."}
+    answer: [A]
+    explanation: "Credentials can also be put in the URL ('ftp://user:password@host/file'), which exposes them in history and logs."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0006
+    difficulty: hard
+    type: calculation
+    question: "A TFTP implementation uses the default 512-byte blocks, a 16-bit block number and no block-number rollover. What is the largest file it can transfer?"
+    choices:
+      - {id: A, text: "About 16 MB (65 535 x 256 bytes)", explanation: "Incorrect. The default block size is 512 bytes, not 256."}
+      - {id: B, text: "About 32 MB (65 535 x 512 bytes = 33 553 920 bytes)", explanation: "Correct. 65 535 blocks of 512 bytes."}
+      - {id: C, text: "About 64 MB (65 535 x 1024 bytes)", explanation: "Incorrect. 1024-byte blocks need the blocksize option."}
+      - {id: D, text: "About 4 GB, limited by the 32-bit file size field in the TFTP read request", explanation: "Incorrect. TFTP has no 32-bit size field."}
+    answer: [B]
+    explanation: "Larger images need the blocksize option (RFC 2348, 'ip tftp blocksize' on IOS XE), rollover support, or a different protocol such as FTP, HTTP(S) or SCP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0007
+    difficulty: medium
+    type: single
+    question: "Which command makes R1 serve the file flash:c8000v.bin to other routers by TFTP?"
+    choices:
+      - {id: A, text: "ip tftp server enable flash:", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "service tftp", explanation: "Incorrect. This is not the IOS XE command."}
+      - {id: C, text: "ip tftp source-interface flash:", explanation: "Incorrect. This sets the client source interface and takes an interface."}
+      - {id: D, text: "tftp-server flash:c8000v.bin", explanation: "Correct. Each served file is listed with its own 'tftp-server' command."}
+    answer: [D]
+    explanation: "An optional ACL can restrict clients: 'tftp-server flash:c8000v.bin <acl>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      A firewall between R1 and the TFTP server allows only 'udp any host 192.0.2.10 eq 69' and the matching return traffic with source port 69. R1's TFTP copy starts (the server log shows the request) but the transfer then times out. Why?
+    choices:
+      - {id: A, text: "The server sends data from a new ephemeral UDP port, which the firewall rule does not permit", explanation: "Correct. Only the initial request uses port 69; the rest of the transfer uses other ports."}
+      - {id: B, text: "TFTP needs TCP 69 for the data phase", explanation: "Incorrect. TFTP is all UDP."}
+      - {id: C, text: "The file name is longer than 8 characters", explanation: "Incorrect. TFTP has no such limit."}
+      - {id: D, text: "The server requires FTP credentials before sending data", explanation: "Incorrect. TFTP has no authentication."}
+    answer: [A]
+    explanation: "Use a firewall with TFTP inspection (ALG) or permit the ephemeral ports from the server; better, use SCP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0009
+    difficulty: medium
+    type: single
+    question: "After copying an image by TFTP, how can an engineer confirm it was not corrupted?"
+    choices:
+      - {id: A, text: "show flash: | include bin", explanation: "Incorrect. The size can match even if the content is corrupted."}
+      - {id: B, text: "verify /sha512 flash:c8000v.bin and compare with the published hash", explanation: "Correct. The hash proves the file is intact."}
+      - {id: C, text: "copy flash:c8000v.bin null:", explanation: "Incorrect. This reads the file but checks nothing."}
+      - {id: D, text: "dir /recursive flash: to compare the file date with the server copy", explanation: "Incorrect. It lists files without checking content."}
+    answer: [B]
+    explanation: "TFTP has no strong integrity check beyond UDP checksums, so always verify image hashes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0010
+    difficulty: easy
+    type: single
+    question: "Why is TFTP considered insecure for configuration backups?"
+    choices:
+      - {id: A, text: "It needs too many TCP connections", explanation: "Incorrect. TFTP uses UDP."}
+      - {id: B, text: "It works only over IPv6 on IOS XE routers", explanation: "Incorrect. TFTP works over IPv4."}
+      - {id: C, text: "It has no authentication and no encryption", explanation: "Correct. Anyone on the path can read the configuration, including passwords and keys."}
+      - {id: D, text: "It always overwrites the startup configuration", explanation: "Incorrect. The copy direction is chosen by the user."}
+    answer: [C]
+    explanation: "Prefer SCP or SFTP, or at least restrict TFTP to an isolated management network."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What is the most likely cause?
+      ```
+      R1# copy tftp://192.0.2.10/new-acl.txt running-config
+      Destination filename [running-config]?
+      Accessing tftp://192.0.2.10/new-acl.txt...
+      %Error opening tftp://192.0.2.10/new-acl.txt (No such file or directory)
+      ```
+    choices:
+      - {id: A, text: "R1 has no route to 192.0.2.10", explanation: "Incorrect. The server answered with an error, so it is reachable."}
+      - {id: B, text: "running-config cannot be a copy destination", explanation: "Incorrect. Copying into running-config merges the file."}
+      - {id: C, text: "UDP 69 is blocked by an ACL on the path", explanation: "Incorrect. A block would cause a timeout, not a server error."}
+      - {id: D, text: "The file name or path on the server is wrong, or the file is not in the TFTP root", explanation: "Correct. The server reports that the file does not exist."}
+    answer: [D]
+    explanation: "'Timed out' points to reachability or filtering; 'No such file' or 'Permission denied' points to the server side."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0012
+    difficulty: medium
+    type: single
+    question: "What happens when a file is copied from TFTP into running-config?"
+    choices:
+      - {id: A, text: "The running configuration is replaced completely by the file", explanation: "Incorrect. A copy into running-config merges."}
+      - {id: B, text: "The file is saved in NVRAM only", explanation: "Incorrect. It is applied to the running configuration."}
+      - {id: C, text: "The router reloads automatically so that the merged configuration file can take effect", explanation: "Incorrect. No reload happens."}
+      - {id: D, text: "The commands in the file are merged into the running configuration", explanation: "Correct. Existing lines not in the file remain."}
+    answer: [D]
+    explanation: "To replace the whole configuration, use 'configure replace <url>' (with archive), which removes lines not in the file."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0013
+    difficulty: hard
+    type: single
+    question: "A router copies a large image from an FTP server through a stateful firewall that does not inspect FTP. The control connection succeeds, but the data transfer never starts in active mode. Which router command is most likely to fix this?"
+    choices:
+      - {id: A, text: "ip ftp username anonymous", explanation: "Incorrect. Credentials are not the problem."}
+      - {id: B, text: "ip tftp blocksize 8192", explanation: "Incorrect. This is a TFTP setting."}
+      - {id: C, text: "ip ftp source-interface Null0", explanation: "Incorrect. Null0 cannot source traffic."}
+      - {id: D, text: "ip ftp passive", explanation: "Correct. The router then opens the data connection itself, which the firewall allows as outbound."}
+    answer: [D]
+    explanation: "In active mode the server connects back to the router, which a stateful firewall without FTP inspection blocks."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0014
+    difficulty: easy
+    type: single
+    question: "Which command lists the files in the router's flash file system with their sizes?"
+    choices:
+      - {id: A, text: "show flash-config", explanation: "Incorrect. This is not a valid command."}
+      - {id: B, text: "show running-config | include flash", explanation: "Incorrect. It shows configuration lines that mention flash."}
+      - {id: C, text: "dir flash:", explanation: "Correct. It lists files, sizes and free space."}
+      - {id: D, text: "show tftp files", explanation: "Incorrect. This is not a valid command."}
+    answer: [C]
+    explanation: "'show file systems' lists all available file systems (flash:, bootflash:, nvram:, tftp:, ftp:, scp: and so on)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two differences between FTP and TFTP are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "FTP runs over TCP; TFTP runs over UDP", explanation: "Correct. TFTP uses its own acknowledgments over UDP."}
+      - {id: B, text: "FTP supports user authentication; TFTP has none", explanation: "Correct. FTP has USER/PASS commands."}
+      - {id: C, text: "FTP encrypts transfers; TFTP does not", explanation: "Incorrect. Plain FTP is not encrypted either."}
+      - {id: D, text: "TFTP supports directory listings; FTP does not", explanation: "Incorrect. It is the other way round."}
+    answer: [A, B]
+    explanation: "Neither FTP nor TFTP encrypts data; use SCP, SFTP or HTTPS for confidentiality."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which configuration automatically saves a copy of the configuration to a TFTP server every time it is written to NVRAM?"
+    choices:
+      - {id: A, text: "archive / path tftp://192.0.2.10/$h- / write-memory", explanation: "Correct. The archive feature saves a copy on each 'write memory'."}
+      - {id: B, text: "service config tftp://192.0.2.10", explanation: "Incorrect. 'service config' loads network configuration files at boot."}
+      - {id: C, text: "boot config tftp://192.0.2.10/R1-confg", explanation: "Incorrect. This is not a backup feature."}
+      - {id: D, text: "logging host 192.0.2.10 config, which sends every saved configuration to the server", explanation: "Incorrect. Syslog does not store configurations."}
+    answer: [A]
+    explanation: "'$h' is replaced by the hostname; 'time-period' can add periodic archives."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      An FTP copy from R1 fails immediately. Refer to the output and configuration. What is the cause?
+      ```
+      R1# copy running-config ftp://192.0.2.20/R1-confg
+      %Error opening ftp://192.0.2.20/R1-confg (Permission denied)
+      R1# show running-config | include ip ftp
+      ip ftp username backup
+      ```
+    choices:
+      - {id: A, text: "FTP cannot store configuration files", explanation: "Incorrect. Any file can be stored."}
+      - {id: B, text: "No FTP password is configured, or the server denies write access for user backup", explanation: "Correct. 'Permission denied' comes from the server after login or write checks."}
+      - {id: C, text: "TCP 21 is blocked between R1 and the server", explanation: "Incorrect. A block would cause a timeout; the server answered."}
+      - {id: D, text: "R1 must use TFTP for configuration files, because FTP servers accept only image files", explanation: "Incorrect. FTP works for configurations."}
+    answer: [B]
+    explanation: "Add 'ip ftp password ...' and check the user's write permission on the server directory."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0018
+    difficulty: medium
+    type: single
+    question: "Which command sets the source address of FTP connections from R1 to Loopback0?"
+    choices:
+      - {id: A, text: "ip tftp source-interface Loopback0", explanation: "Incorrect. That applies to TFTP."}
+      - {id: B, text: "ip ftp source-interface Loopback0", explanation: "Correct. FTP control and data connections use the loopback address."}
+      - {id: C, text: "ip ftp passive Loopback0", explanation: "Incorrect. 'ip ftp passive' takes no interface."}
+      - {id: D, text: "ip source-route Loopback0", explanation: "Incorrect. This concerns IP source routing."}
+    answer: [B]
+    explanation: "Similar commands exist for TFTP, SSH, syslog, SNMP and other services."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0019
+    difficulty: hard
+    type: single
+    question: "A Linux TFTP server is used to back up router configurations. Copies of new file names fail with an access violation, while copies to existing files work. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The router must act as the TFTP server whenever a new file name is created on the remote host", explanation: "Incorrect. The router is the client here."}
+      - {id: B, text: "The router's TFTP block size is too small for new files", explanation: "Incorrect. Block size does not affect file creation."}
+      - {id: C, text: "New file names must end with -confg", explanation: "Incorrect. Any name can be used."}
+      - {id: D, text: "The TFTP daemon is not allowed to create new files (for example, it was started without its create option)", explanation: "Correct. Many TFTP servers only overwrite existing files unless creation is enabled."}
+    answer: [D]
+    explanation: "TFTP has no authentication, so servers often restrict file creation to reduce abuse."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "What does the 'ip tftp blocksize' command change?"
+    choices:
+      - {id: A, text: "The MTU of the interface used for TFTP", explanation: "Incorrect. Interface MTU is configured on the interface."}
+      - {id: B, text: "The maximum size of the flash file system", explanation: "Incorrect. Flash size is hardware-dependent."}
+      - {id: C, text: "The block size that IOS XE requests with the TFTP blocksize option", explanation: "Correct. Larger blocks speed up transfers and raise the maximum file size."}
+      - {id: D, text: "The size of the NVRAM area that stores the startup configuration", explanation: "Incorrect. NVRAM size is not configurable."}
+    answer: [C]
+    explanation: "Both client and server must support the option (RFC 2348); otherwise 512-byte blocks are used."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0021
+    difficulty: easy
+    type: single
+    question: "Which file system prefix does IOS XE use for TFTP in copy commands?"
+    choices:
+      - {id: A, text: "udp:", explanation: "Incorrect. This is not a file system prefix."}
+      - {id: B, text: "tftp:", explanation: "Correct. For example 'copy tftp: flash:'."}
+      - {id: C, text: "tf:", explanation: "Incorrect. This is not valid."}
+      - {id: D, text: "file:", explanation: "Incorrect. This is not the TFTP prefix."}
+    answer: [B]
+    explanation: "Other network prefixes include ftp:, http:, https:, scp: and sftp:."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.c-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure R1 to send FTP and TFTP traffic from Loopback0, store FTP credentials (user backup, password CHANGE_ME_LAB_ONLY) with passive mode, back up the running configuration to FTP server 192.0.2.20 on every 'write memory', and verify a manual TFTP backup to 192.0.2.10."
+    model_answer: |
+      ip ftp source-interface Loopback0
+      ip ftp username backup
+      ip ftp password CHANGE_ME_LAB_ONLY
+      ip ftp passive
+      ip tftp source-interface Loopback0
+      archive
+       path ftp://192.0.2.20/$h-
+       write-memory
+      end
+      write memory
+      show archive
+      copy running-config tftp://192.0.2.10/R1-confg
+      dir flash:
+    explanation: "Check 'show archive' for the stored file names. Firewalls must permit FTP control and data and TFTP from the loopback address."
+    references: *R
+    source: original

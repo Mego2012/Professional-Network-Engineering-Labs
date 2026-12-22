@@ -1,0 +1,385 @@
+certification: enarsi-300-410-v1.1
+topic: "3.1"
+questions:
+  - id: enarsi-300-410-v1.1-3.1-q0001
+    difficulty: easy
+    type: single
+    question: "A firewall between R1 and its TACACS+ server must allow the AAA traffic. Which transport and port must it permit?"
+    choices:
+      - {id: A, text: "UDP 1812", explanation: "Incorrect. UDP 1812 is RADIUS authentication."}
+      - {id: B, text: "TCP 49", explanation: "Correct. TACACS+ uses TCP port 49."}
+      - {id: C, text: "UDP 49", explanation: "Incorrect. The original TACACS used UDP 49, but TACACS+ uses TCP."}
+      - {id: D, text: "TCP 1645", explanation: "Incorrect. 1645 is a legacy RADIUS port, and RADIUS uses UDP."}
+    answer: [B]
+    explanation: "TACACS+ (RFC 8907): TCP 49, whole packet body obfuscated, separate authentication, authorization and accounting."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0002
+    difficulty: easy
+    type: single
+    question: "Which statement about RADIUS is correct?"
+    choices:
+      - {id: A, text: "It encrypts the entire packet body between the device and the server", explanation: "Incorrect. That is TACACS+; RADIUS hides only the password attribute."}
+      - {id: B, text: "It uses TCP port 49 for authentication and accounting", explanation: "Incorrect. That is TACACS+."}
+      - {id: C, text: "It uses UDP and combines authentication and authorization in one exchange", explanation: "Correct. The Access-Accept carries the authorization attributes."}
+      - {id: D, text: "It supports per-command authorization on IOS like TACACS+ does", explanation: "Incorrect. Per-command authorization is a TACACS+ feature."}
+    answer: [C]
+    explanation: "RADIUS uses UDP 1812/1813 (legacy 1645/1646 on older IOS defaults). It is common for network access (802.1X, VPN); TACACS+ is preferred for device administration."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0003
+    difficulty: medium
+    type: single
+    question: "A login method list is 'aaa authentication login default group TAC-GRP local'. When is the local user database consulted?"
+    choices:
+      - {id: A, text: "Only when no TACACS+ server in TAC-GRP responds (an ERROR)", explanation: "Correct. The next method is tried only if the previous one returns an error."}
+      - {id: B, text: "Whenever the TACACS+ server rejects the user name or password", explanation: "Incorrect. A FAIL (reject) ends the authentication; the next method is not tried."}
+      - {id: C, text: "Always first, because local is evaluated before any server group", explanation: "Incorrect. Methods are tried in the configured order."}
+      - {id: D, text: "Only for console logins, never for VTY logins", explanation: "Incorrect. The default list applies to all lines that do not use a named list."}
+    answer: [A]
+    explanation: "This rule explains many lockouts and surprises: a wrong password on a reachable server never falls back to the local account."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      An administrator logs in through SSH with valid TACACS+ credentials but lands in user EXEC mode (R1>) although the server assigns privilege 15. Refer to the configuration. What is missing?
+      ```
+      aaa new-model
+      aaa group server tacacs+ TAC-GRP
+       server name ISE1
+      aaa authentication login default group TAC-GRP local
+      aaa accounting exec default start-stop group TAC-GRP
+      ```
+    choices:
+      - {id: A, text: "aaa authentication enable default group TAC-GRP enable", explanation: "Incorrect. This controls the enable command, not the starting privilege level."}
+      - {id: B, text: "privilege level 15 under line vty 0 15", explanation: "Incorrect. It would give level 15 to everyone on the lines, ignoring the server policy."}
+      - {id: C, text: "aaa accounting commands 15 default start-stop group TAC-GRP", explanation: "Incorrect. Accounting records commands; it does not grant privilege."}
+      - {id: D, text: "aaa authorization exec default group TAC-GRP local", explanation: "Correct. EXEC authorization applies the privilege level returned by the server."}
+    answer: [D]
+    explanation: "Authentication proves identity; EXEC authorization provides the shell attributes such as priv-lvl."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0005
+    difficulty: medium
+    type: single
+    question: "Which line configuration applies the named authentication list VTY-AUTH to SSH sessions?"
+    choices:
+      - {id: A, text: "line vty 0 15 / login authentication VTY-AUTH", explanation: "Correct. A named list must be applied to the lines with 'login authentication'."}
+      - {id: B, text: "line vty 0 15 / login local VTY-AUTH", explanation: "Incorrect. 'login local' does not take a list name and is ignored with AAA."}
+      - {id: C, text: "ip ssh authentication-list VTY-AUTH", explanation: "Incorrect. This is not the way login lists are applied to VTY lines."}
+      - {id: D, text: "aaa authentication login VTY-AUTH line vty 0 15 group TAC-GRP local", explanation: "Incorrect. Defining a list does not apply it to lines."}
+    answer: [A]
+    explanation: "The default list applies automatically; named lists apply only where they are referenced."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0006
+    difficulty: medium
+    type: single
+    question: "With 'aaa new-model' and 'aaa authorization exec default local', a user configured as 'username ops privilege 15 secret ...' logs in through SSH. Where does the session start?"
+    choices:
+      - {id: A, text: "In user EXEC mode at privilege level 1", explanation: "Incorrect. That happens when EXEC authorization is not configured."}
+      - {id: B, text: "In privileged EXEC mode at level 15", explanation: "Correct. Local EXEC authorization applies the privilege configured on the username."}
+      - {id: C, text: "In global configuration mode", explanation: "Incorrect. Sessions never start in configuration mode."}
+      - {id: D, text: "The login fails because local authorization requires a server group", explanation: "Incorrect. 'local' is a valid authorization method."}
+    answer: [B]
+    explanation: "Without EXEC authorization, AAA users start at level 1 and need 'enable'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0007
+    difficulty: hard
+    type: single
+    question: "Per-command TACACS+ authorization works for VTY sessions but is not enforced on the console. Which command enables it on the console as well?"
+    choices:
+      - {id: A, text: "aaa authorization config-commands", explanation: "Incorrect. This enables authorization of configuration-mode commands, not console authorization."}
+      - {id: B, text: "line console 0 / authorization commands 15 default", explanation: "Incorrect. The lists apply, but the console is excluded until a global command enables it."}
+      - {id: C, text: "aaa authorization console", explanation: "Correct. IOS skips authorization on the console unless this command is configured."}
+      - {id: D, text: "aaa accounting console", explanation: "Incorrect. This is not a valid command to enable console authorization."}
+    answer: [C]
+    explanation: "The console exception protects against lockout. Enable it deliberately and keep a local fallback."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Logins through TACACS+ fail. The TACACS+ server log shows 'unknown NAS 10.0.12.1'; the server has R1 registered as 10.255.0.1. Refer to the configuration. What fixes the problem on R1?
+      ```
+      tacacs server ISE1
+       address ipv4 192.168.50.10
+       key CHANGE_ME_LAB_ONLY
+      interface Loopback0
+       ip address 10.255.0.1 255.255.255.255
+      ```
+    choices:
+      - {id: A, text: "key 7 CHANGE_ME_LAB_ONLY under the server", explanation: "Incorrect. The key is not the cause; the source address is."}
+      - {id: B, text: "ip tacacs source-interface Loopback0", explanation: "Correct. TACACS+ packets then use 10.255.0.1 as source."}
+      - {id: C, text: "single-connection under the server definition", explanation: "Incorrect. This changes TCP session reuse, not the source address."}
+      - {id: D, text: "aaa authentication login default local group TAC-GRP", explanation: "Incorrect. This bypasses the server instead of fixing the NAS identity."}
+    answer: [B]
+    explanation: "By default the source is the egress interface address. Servers identify network devices by source IP, so source from a stable loopback."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0009
+    difficulty: easy
+    type: single
+    question: "Which three security services does the AAA framework provide?"
+    choices:
+      - {id: A, text: "Authentication, authorization and accounting", explanation: "Correct. Who you are, what you may do, and what you did."}
+      - {id: B, text: "Authentication, auditing and access lists", explanation: "Incorrect. Auditing and ACLs are not the AAA components."}
+      - {id: C, text: "Authorization, availability and anti-replay", explanation: "Incorrect. These are not the AAA components."}
+      - {id: D, text: "Accounting, addressing and administration of the managed device", explanation: "Incorrect. These are not the AAA components."}
+    answer: [A]
+    explanation: "On IOS, 'aaa new-model' enables the framework; method lists define how each service is performed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0010
+    difficulty: medium
+    type: multiple
+    question: "Why is TACACS+ usually preferred over RADIUS for administering routers and switches? (Choose two.)"
+    choices:
+      - {id: A, text: "It can authorize each command a user enters", explanation: "Correct. Command authorization allows fine-grained admin roles."}
+      - {id: B, text: "It obfuscates the whole packet body, not just the password", explanation: "Correct. User names and commands are not visible on the wire."}
+      - {id: C, text: "It uses UDP, which is faster for device logins", explanation: "Incorrect. TACACS+ uses TCP."}
+      - {id: D, text: "It is the only protocol supported by Cisco ISE", explanation: "Incorrect. ISE supports both RADIUS and TACACS+."}
+    answer: [A, B]
+    explanation: "TACACS+ separates the three A's, so authentication and authorization can even use different servers."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      The TACACS+ server is down. An engineer can still log in with local credentials through SSH, but every command after login fails with 'Command authorization failed'. Refer to the configuration. What is the cause?
+      ```
+      aaa authentication login default group TAC-GRP local
+      aaa authorization exec default group TAC-GRP local
+      aaa authorization commands 15 default group TAC-GRP
+      ```
+    choices:
+      - {id: A, text: "The local user has no privilege 15 configured on the username", explanation: "Incorrect. The failure is the command authorization method list, which has no fallback."}
+      - {id: B, text: "Exec authorization overrides command authorization whenever the TACACS+ server is unreachable from the router", explanation: "Incorrect. They are separate lists."}
+      - {id: C, text: "TACACS+ accounting is required before commands can be authorized", explanation: "Incorrect. Accounting is independent."}
+      - {id: D, text: "The command authorization list has no fallback method such as 'local' or 'if-authenticated'", explanation: "Correct. With the server unreachable, no method can authorize the commands."}
+    answer: [D]
+    explanation: "Use 'aaa authorization commands 15 default group TAC-GRP local if-authenticated' to keep access during server outages."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0012
+    difficulty: medium
+    type: single
+    question: "Which RADIUS attribute is commonly used to give an administrator privilege level 15 on a Cisco IOS XE device?"
+    choices:
+      - {id: A, text: "Class attribute with value 15", explanation: "Incorrect. Class is used for accounting correlation, not privilege."}
+      - {id: B, text: "Framed-IP-Address 15.0.0.0", explanation: "Incorrect. This assigns an IP address to a network access user."}
+      - {id: C, text: "Cisco-AVPair 'shell:priv-lvl=15' (with Service-Type NAS-Prompt or Administrative)", explanation: "Correct. IOS reads the Cisco AV pair to set the EXEC privilege."}
+      - {id: D, text: "Session-Timeout set to 15 minutes", explanation: "Incorrect. Session-Timeout controls session length."}
+    answer: [C]
+    explanation: "With RADIUS, EXEC authorization must still be configured on the device so the attribute is applied."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0013
+    difficulty: medium
+    type: single
+    question: "Which command tests a RADIUS server group from the IOS XE CLI without logging out?"
+    choices:
+      - {id: A, text: "test aaa group RAD-GRP netadmin CHANGE_ME_LAB_ONLY new-code", explanation: "Correct. It sends a real authentication request and reports the result."}
+      - {id: B, text: "ping radius 192.168.50.20", explanation: "Incorrect. This is not a valid command."}
+      - {id: C, text: "show radius statistics netadmin", explanation: "Incorrect. Statistics do not test a user."}
+      - {id: D, text: "debug aaa test RAD-GRP user netadmin password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. This is not a valid command."}
+    answer: [A]
+    explanation: "Combine it with 'debug radius authentication' and 'show aaa servers' to see server state and responses."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What is the most likely reason the router falls back to the local database for every login?
+      ```
+      R1# show aaa servers | include RADIUS|State
+      RADIUS: id 1, priority 1, host 192.168.50.20, auth-port 1645, acct-port 1646
+           State: current DEAD, duration 412s, previous duration 0s
+      ```
+    choices:
+      - {id: A, text: "The server rejects all users because of a policy change", explanation: "Incorrect. A reject would not mark the server DEAD; it would end authentication."}
+      - {id: B, text: "The router sends requests to ports 1645/1646 while the server listens on 1812/1813", explanation: "Correct. No responses arrive, the server is marked DEAD and the next method (local) is used."}
+      - {id: C, text: "The RADIUS shared secret is longer than 8 characters", explanation: "Incorrect. Shared secrets can be longer."}
+      - {id: D, text: "The RADIUS server is configured with a higher priority than the local database", explanation: "Incorrect. Priorities do not cause timeouts."}
+    answer: [B]
+    explanation: "Set 'auth-port 1812 acct-port 1813' under 'radius server' to match the server, then verify the state is UP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0015
+    difficulty: easy
+    type: single
+    question: "Which command must be entered first to activate the IOS AAA framework?"
+    choices:
+      - {id: A, text: "aaa enable", explanation: "Incorrect. This is not a valid command."}
+      - {id: B, text: "aaa authentication login default local", explanation: "Incorrect. Method lists are available only after AAA is enabled."}
+      - {id: C, text: "login local", explanation: "Incorrect. This is the non-AAA line method."}
+      - {id: D, text: "aaa new-model", explanation: "Correct. It enables AAA and replaces the legacy line login methods."}
+    answer: [D]
+    explanation: "Configure a local privileged user and test from a second session before saving, to avoid locking yourself out."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0016
+    difficulty: medium
+    type: single
+    question: "What does the 'if-authenticated' method in an authorization list do?"
+    choices:
+      - {id: A, text: "It rejects any user who did not authenticate with TACACS+", explanation: "Incorrect. It permits; it does not reject."}
+      - {id: B, text: "It authorizes the request if the user has already authenticated successfully", explanation: "Correct. It is a last-resort method when servers are unreachable."}
+      - {id: C, text: "It forces the user to re-authenticate against the server before each command is run", explanation: "Incorrect. No re-authentication occurs."}
+      - {id: D, text: "It authorizes only console users", explanation: "Incorrect. It applies to any line that uses the list."}
+    answer: [B]
+    explanation: "It keeps authenticated admins productive during a server outage but grants broad rights, so use it deliberately."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      After an engineer typed 'aaa new-model' on a remote router and closed the session, nobody can log in through SSH with the existing VTY password. Refer to the configuration. Why?
+      ```
+      aaa new-model
+      line vty 0 15
+       password 7 0822455D0A16
+       login
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "SSH requires the line password to be type 5", explanation: "Incorrect. SSH has no requirement on the password type of the line."}
+      - {id: B, text: "With AAA enabled and no list defined, VTY logins use the local user database, which has no users", explanation: "Correct. The line password is no longer used once AAA is active."}
+      - {id: C, text: "'aaa new-model' disables SSH until the RSA key is regenerated", explanation: "Incorrect. AAA does not remove RSA keys."}
+      - {id: D, text: "The 'login' command must be changed to 'login tacacs'", explanation: "Incorrect. That command is not used with AAA."}
+    answer: [B]
+    explanation: "Create 'username ... privilege 15 secret ...' (or method lists) before enabling AAA on remote devices."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0018
+    difficulty: medium
+    type: single
+    question: "Which accounting option sends a record when an EXEC session begins and another when it ends?"
+    choices:
+      - {id: A, text: "stop-only", explanation: "Incorrect. Only the end of the session is recorded."}
+      - {id: B, text: "none", explanation: "Incorrect. No accounting is performed."}
+      - {id: C, text: "wait-start", explanation: "Incorrect. It also sends start and stop, but delays the session until the start record is acknowledged; 'start-stop' is the standard choice."}
+      - {id: D, text: "start-stop", explanation: "Correct. A start record is sent at login and a stop record at logout."}
+    answer: [D]
+    explanation: "Example: 'aaa accounting exec default start-stop group TAC-GRP' and 'aaa accounting commands 15 default start-stop group TAC-GRP'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0019
+    difficulty: medium
+    type: single
+    question: "Which command stores a local user password with the scrypt hash on IOS XE?"
+    choices:
+      - {id: A, text: "username ops password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. 'password' stores clear text or weak type 7."}
+      - {id: B, text: "username ops secret 5 CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Type 5 indicates an MD5 hash is being pasted, not scrypt."}
+      - {id: C, text: "username ops algorithm-type scrypt secret CHANGE_ME_LAB_ONLY", explanation: "Correct. The password is stored as a type 9 (scrypt) hash."}
+      - {id: D, text: "service password-encryption scrypt, followed by 'username ops password CHANGE_ME_LAB_ONLY'", explanation: "Incorrect. This command has no algorithm option and produces type 7."}
+    answer: [C]
+    explanation: "Type 8 (PBKDF2-SHA256) and type 9 (scrypt) are the recommended local password storage formats."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. An engineer on the console wants to avoid depending on the TACACS+ server, while VTY users must use it. What happens on the console?
+      ```
+      aaa new-model
+      aaa authentication login default group TAC-GRP local
+      aaa authentication login CON-LOCAL local
+      line con 0
+       login authentication CON-LOCAL
+      line vty 0 15
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "Console users authenticate with the local database only", explanation: "Correct. The named list CON-LOCAL is applied to the console line."}
+      - {id: B, text: "Console users still try TACACS+ first, because the default list always wins", explanation: "Incorrect. A named list on a line overrides the default list."}
+      - {id: C, text: "Console login is disabled because the list has a single method", explanation: "Incorrect. One method is enough."}
+      - {id: D, text: "Console users bypass authentication completely", explanation: "Incorrect. The local method requires a valid username."}
+    answer: [A]
+    explanation: "VTY lines without a named list use the default list (TACACS+ then local on error)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0021
+    difficulty: easy
+    type: single
+    question: "Which command shows TACACS+ server statistics, such as socket opens and packets sent and received?"
+    choices:
+      - {id: A, text: "show aaa method-lists all", explanation: "Incorrect. It shows configured method lists, not server statistics."}
+      - {id: B, text: "show tacacs", explanation: "Correct. It displays per-server TACACS+ statistics and connection state."}
+      - {id: C, text: "show users all", explanation: "Incorrect. It lists line sessions."}
+      - {id: D, text: "show login", explanation: "Incorrect. It shows login block settings."}
+    answer: [B]
+    explanation: "'show aaa servers' summarizes state (UP/DEAD) and counters for both RADIUS and TACACS+."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0022
+    difficulty: hard
+    type: single
+    question: "An engineer authenticated through TACACS+ types 'enable' and the router answers with the local enable secret prompt, ignoring TACACS+. Which configuration change makes the enable password come from TACACS+, with the local enable secret as fallback?"
+    choices:
+      - {id: A, text: "aaa authorization exec default group TAC-GRP if-authenticated", explanation: "Incorrect. EXEC authorization does not control the enable password check."}
+      - {id: B, text: "enable secret level 15 group TAC-GRP", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "aaa authentication login enable group TAC-GRP", explanation: "Incorrect. This defines a login list named 'enable', not the enable list."}
+      - {id: D, text: "aaa authentication enable default group TAC-GRP enable", explanation: "Correct. The enable password is verified by TACACS+, with the enable secret on error."}
+    answer: [D]
+    explanation: "Without an enable list, IOS uses the local enable secret. Many designs avoid 'enable' entirely by assigning level 15 through EXEC authorization."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.1-q0023
+    difficulty: hard
+    type: config-task
+    question: "Configure R1 for RADIUS device administration: server RAD1 at 192.168.50.20 on ports 1812/1813 with key CHANGE_ME_LAB_ONLY in group RAD-GRP, source Loopback0, VTY login and EXEC authorization through RAD-GRP with local fallback, a console that uses only local accounts, a local emergency user, and EXEC accounting. Include verification."
+    model_answer: |
+      username breakglass privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      aaa new-model
+      radius server RAD1
+       address ipv4 192.168.50.20 auth-port 1812 acct-port 1813
+       key CHANGE_ME_LAB_ONLY
+      aaa group server radius RAD-GRP
+       server name RAD1
+       ip radius source-interface Loopback0
+      aaa authentication login default group RAD-GRP local
+      aaa authentication login CON-LOCAL local
+      aaa authorization exec default group RAD-GRP local
+      aaa accounting exec default start-stop group RAD-GRP
+      line con 0
+       login authentication CON-LOCAL
+      line vty 0 15
+       transport input ssh
+      end
+      show aaa servers
+      test aaa group RAD-GRP breakglass CHANGE_ME_LAB_ONLY new-code
+      debug radius authentication
+    explanation: "Create the local user first. The server must know R1 by its Loopback0 address and return 'shell:priv-lvl=15' for admins."
+    references: *R
+    source: original

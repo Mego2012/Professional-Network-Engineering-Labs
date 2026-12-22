@@ -1,0 +1,359 @@
+certification: enarsi-300-410-v1.1
+topic: "2.3.d"
+questions:
+  - id: enarsi-300-410-v1.1-2.3.d-q0001
+    difficulty: easy
+    type: single
+    question: "Why does a DMVPN hub not need a separate configuration entry for every spoke?"
+    choices:
+      - {id: A, text: "Each spoke has its own point-to-point tunnel interface that the hub creates automatically", explanation: "Incorrect. The hub uses one mGRE interface; no per-spoke interfaces are created."}
+      - {id: B, text: "Spokes register with the hub through NHRP, so the hub learns them dynamically", explanation: "Correct. Registrations create dynamic NHRP mappings and multicast entries."}
+      - {id: C, text: "The hub learns spokes from DNS records published for each site", explanation: "Incorrect. DMVPN does not use DNS to learn spokes."}
+      - {id: D, text: "The ISP announces every spoke address to the hub through BGP", explanation: "Incorrect. The ISP is not part of DMVPN signaling."}
+    answer: [B]
+    explanation: "This is the dynamic part of DMVPN: new spokes need configuration only on the spoke itself."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc2332", "https://www.rfc-editor.org/rfc/rfc4271", "https://www.rfc-editor.org/rfc/rfc7868"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which BGP command lets a DMVPN hub accept iBGP sessions from any spoke tunnel address in 172.16.0.0/24 without one neighbor statement per spoke?"
+    choices:
+      - {id: A, text: "neighbor 172.16.0.0 255.255.255.0 remote-as 65000", explanation: "Incorrect. The neighbor command takes a single address, not a subnet and mask."}
+      - {id: B, text: "bgp dynamic-neighbor 172.16.0.0/24 remote-as 65000 passive", explanation: "Incorrect. This is not IOS XE syntax."}
+      - {id: C, text: "bgp listen range 172.16.0.0/24 peer-group SPOKES", explanation: "Correct. Sessions from addresses in the range are created dynamically using the peer group's settings."}
+      - {id: D, text: "network 172.16.0.0 mask 255.255.255.0", explanation: "Incorrect. This advertises a prefix; it does not create neighbors."}
+    answer: [C]
+    explanation: "The peer group (for example 'neighbor SPOKES peer-group' and 'neighbor SPOKES remote-as 65000') supplies the session parameters."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0003
+    difficulty: medium
+    type: single
+    question: "A hub is configured with 'bgp listen range 172.16.0.0/24 peer-group SPOKES'. Which device opens the TCP session for each dynamic BGP neighbor?"
+    choices:
+      - {id: A, text: "The spoke, because the hub only accepts sessions in the listen range", explanation: "Correct. Dynamic neighbors are passive on the listening router; spokes need a normal neighbor statement."}
+      - {id: B, text: "The hub, after it learns the spoke's tunnel address from NHRP", explanation: "Incorrect. The hub does not initiate sessions to dynamic neighbors."}
+      - {id: C, text: "Whichever router has the higher BGP router ID in the address family", explanation: "Incorrect. That decides collision resolution, not who may initiate here."}
+      - {id: D, text: "The route reflector, which then hands the session over to the hub router", explanation: "Incorrect. There is no session handover in BGP."}
+    answer: [A]
+    explanation: "Each spoke configures 'neighbor 172.16.0.1 remote-as 65000'; the hub accepts the TCP connection if the source is in the range."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the hub output. What does the asterisk before the neighbor addresses mean?
+      ```
+      Hub# show ip bgp summary | begin Neighbor
+      Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+      *172.16.0.11    4        65000      12      14        9    0    0 00:06:12        2
+      *172.16.0.12    4        65000      11      14        9    0    0 00:05:40        2
+      * Dynamically created based on a listen range command
+      Dynamically created neighbors: 2, Subnet ranges: 1
+      ```
+    choices:
+      - {id: A, text: "The neighbors are route reflector clients of the hub", explanation: "Incorrect. RR client status is not shown in this column."}
+      - {id: B, text: "The sessions are flapping and were reset recently", explanation: "Incorrect. Both sessions have been up for several minutes."}
+      - {id: C, text: "The neighbors are authenticated with a TCP MD5 password", explanation: "Incorrect. Authentication is not indicated by an asterisk here."}
+      - {id: D, text: "The neighbors were created from a listen range", explanation: "Correct. The footnote in the output says so."}
+    answer: [D]
+    explanation: "Dynamic neighbors are removed when the session goes down; they do not appear as permanent neighbor statements in the configuration."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0005
+    difficulty: medium
+    type: single
+    question: "What is the default maximum number of BGP dynamic neighbors that IOS XE accepts across all listen ranges?"
+    choices:
+      - {id: A, text: "50", explanation: "Incorrect. The default is higher."}
+      - {id: B, text: "100", explanation: "Correct. 'bgp listen limit' defaults to 100 and can be raised."}
+      - {id: C, text: "255", explanation: "Incorrect. This is not the default limit."}
+      - {id: D, text: "Unlimited", explanation: "Incorrect. A default limit exists to protect the router."}
+    answer: [B]
+    explanation: "If a hub has more spokes than the limit, new spokes fail to establish BGP; raise it with 'bgp listen limit <n>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0006
+    difficulty: hard
+    type: single
+    question: "Spokes run eBGP to the hub (AS 65000) and use AS 65101, 65102 and 65103. How can one listen range accept all of them?"
+    choices:
+      - {id: A, text: "neighbor SPOKES remote-as 65101 alternate-as 65102 65103", explanation: "Correct. 'alternate-as' lets dynamic neighbors in the range use up to five other AS numbers."}
+      - {id: B, text: "Configure three listen ranges that all point to the same peer group", explanation: "Incorrect. A peer group still has a single remote AS; the ASNs would not match."}
+      - {id: C, text: "neighbor SPOKES local-as 65101 no-prepend replace-as dual-as", explanation: "Incorrect. local-as changes the hub's own AS, not the accepted remote ASNs."}
+      - {id: D, text: "bgp listen range 172.16.0.0/24 remote-as any", explanation: "Incorrect. This is not valid syntax."}
+    answer: [A]
+    explanation: "Alternatively, give all spokes the same private AS and use 'allowas-in' on the spokes, or use iBGP with route reflection."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      A Phase 2 DMVPN uses EIGRP AS 100 (classic mode). Spokes learn the hub's LAN but not each other's LANs. Refer to the hub configuration. Which command fixes the problem?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.1 255.255.255.0
+       ip nhrp network-id 1
+       ip nhrp map multicast dynamic
+       no ip next-hop-self eigrp 100
+       tunnel source GigabitEthernet0/0/0
+       tunnel mode gre multipoint
+      ```
+    choices:
+      - {id: A, text: "ip nhrp redirect", explanation: "Incorrect. Redirect does not change EIGRP route propagation."}
+      - {id: B, text: "ip summary-address eigrp 100 0.0.0.0 0.0.0.0", explanation: "Incorrect. A default summary would hide spoke next hops and break Phase 2 behavior."}
+      - {id: C, text: "no ip split-horizon eigrp 100", explanation: "Correct. Split horizon stops the hub from advertising spoke routes back out Tunnel0."}
+      - {id: D, text: "eigrp stub connected on the hub", explanation: "Incorrect. The hub must not be a stub; stubs on spokes are fine."}
+    answer: [C]
+    explanation: "Phase 2 with EIGRP: disable split horizon and keep the original next hop (no next-hop-self) so spokes build direct tunnels."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0008
+    difficulty: medium
+    type: multiple
+    question: "OSPF runs as network type broadcast over a single-hub Phase 2 DMVPN. Which two settings are needed for stable adjacencies and correct DR election? (Choose two.)"
+    choices:
+      - {id: A, text: "ip ospf priority 0 on the spoke tunnel interfaces", explanation: "Correct. Spokes must never become DR or BDR because they cannot reach each other's multicast."}
+      - {id: B, text: "The hub keeps a nonzero priority so that it becomes the DR", explanation: "Correct. The hub has adjacencies with all spokes and must be the DR."}
+      - {id: C, text: "ip ospf network point-to-point on the hub only", explanation: "Incorrect. Mismatched network types break adjacencies or routes."}
+      - {id: D, text: "area 0 stub on all routers in the DMVPN", explanation: "Incorrect. The backbone area cannot be a stub area."}
+    answer: [A, B]
+    explanation: "Broadcast keeps the original next hop (spoke-to-spoke in Phase 2). Point-to-multipoint changes the next hop to the hub."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      The hub never forms BGP sessions with any spoke. Spokes point their BGP neighbor statement to 172.16.0.1. Refer to the hub configuration. What is wrong?
+      ```
+      router bgp 65000
+       neighbor SPOKES peer-group
+       neighbor SPOKES remote-as 65000
+       bgp listen range 198.51.100.0/24 peer-group SPOKES
+      ```
+    choices:
+      - {id: A, text: "Dynamic neighbors cannot use iBGP and must use eBGP", explanation: "Incorrect. Listen ranges work for iBGP and eBGP."}
+      - {id: B, text: "The listen range covers NBMA addresses instead of the tunnel subnet the sessions come from", explanation: "Correct. BGP runs over the tunnel, so the source addresses are in 172.16.0.0/24."}
+      - {id: C, text: "The peer group must have 'update-source Tunnel0'", explanation: "Incorrect. The update source does not matter on the passive side for this problem."}
+      - {id: D, text: "The hub must also configure 'neighbor 172.16.0.11 peer-group SPOKES'", explanation: "Incorrect. That would make the neighbor static."}
+    answer: [B]
+    explanation: "Match the listen range to the overlay addresses: 'bgp listen range 172.16.0.0/24 peer-group SPOKES'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0010
+    difficulty: medium
+    type: single
+    question: "A hub with iBGP dynamic neighbors to all spokes must let spokes learn each other's LAN prefixes. What is required on the hub?"
+    choices:
+      - {id: A, text: "neighbor SPOKES route-reflector-client", explanation: "Correct. iBGP routes from one client are reflected to the other clients."}
+      - {id: B, text: "neighbor SPOKES ebgp-multihop 2", explanation: "Incorrect. Multihop applies to eBGP sessions only."}
+      - {id: C, text: "no synchronization", explanation: "Incorrect. Synchronization is disabled by default and is unrelated to reflection."}
+      - {id: D, text: "neighbor SPOKES remove-private-as", explanation: "Incorrect. This affects AS_PATH, not iBGP propagation."}
+    answer: [A]
+    explanation: "Without route reflection, the iBGP split-horizon rule stops the hub from advertising one spoke's iBGP routes to another spoke."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0011
+    difficulty: medium
+    type: single
+    question: "Why are spokes in a DMVPN often configured as EIGRP stubs?"
+    choices:
+      - {id: A, text: "Stub routers do not need NHRP registration", explanation: "Incorrect. Stub status does not affect NHRP."}
+      - {id: B, text: "It allows spokes to become DR for the tunnel subnet", explanation: "Incorrect. DR is an OSPF concept."}
+      - {id: C, text: "It enables direct spoke-to-spoke tunnels without NHRP resolution", explanation: "Incorrect. Spoke-to-spoke still needs NHRP."}
+      - {id: D, text: "The hub does not send queries to stubs, which limits query scope", explanation: "Correct. This improves stability and convergence with many spokes."}
+    answer: [D]
+    explanation: "'eigrp stub connected summary' (the default) advertises only connected and summary routes and suppresses queries to the spoke."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0012
+    difficulty: hard
+    type: single
+    question: "A Phase 2 DMVPN uses iBGP with the hub as route reflector. Which hub setting would break direct spoke-to-spoke forwarding?"
+    choices:
+      - {id: A, text: "neighbor SPOKES route-reflector-client", explanation: "Incorrect. Reflection is needed for spokes to learn each other's routes."}
+      - {id: B, text: "neighbor SPOKES next-hop-self all", explanation: "Correct. Spokes would then see the hub as next hop and send traffic through it."}
+      - {id: C, text: "bgp listen limit 200", explanation: "Incorrect. The limit only controls how many dynamic neighbors are allowed."}
+      - {id: D, text: "neighbor SPOKES send-community", explanation: "Incorrect. Communities do not change the next hop."}
+    answer: [B]
+    explanation: "Phase 2 depends on preserving the originating spoke as next hop. In Phase 3, next-hop-self or summarization is acceptable because NHRP redirects build shortcuts."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0013
+    difficulty: easy
+    type: single
+    question: "Which command on the hub lists the spokes that formed EIGRP adjacencies over the DMVPN tunnel?"
+    choices:
+      - {id: A, text: "show ip eigrp interfaces detail Tunnel0", explanation: "Incorrect. It shows interface statistics and peer counts, not the list of neighbors."}
+      - {id: B, text: "show ip eigrp neighbors", explanation: "Correct. Each spoke appears with its tunnel address and Tu0 as interface."}
+      - {id: C, text: "show ip nhrp multicast", explanation: "Incorrect. This shows multicast replication entries, not EIGRP neighbors."}
+      - {id: D, text: "show ip eigrp topology all-links", explanation: "Incorrect. It shows routes, not neighbors."}
+    answer: [B]
+    explanation: "Compare it with 'show dmvpn': a spoke registered in NHRP but missing from EIGRP neighbors points to multicast or EIGRP configuration problems."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0014
+    difficulty: medium
+    type: single
+    question: "A spoke's ISP changes its public address. What must an administrator change on the hub for the spoke to rejoin the DMVPN?"
+    choices:
+      - {id: A, text: "Nothing; the spoke registers its new NBMA address through NHRP", explanation: "Correct. The hub learns NBMA addresses dynamically (registration no-unique helps if the old entry has not expired)."}
+      - {id: B, text: "A new static 'ip nhrp map' entry for the spoke's new address", explanation: "Incorrect. Spokes are not mapped statically on the hub."}
+      - {id: C, text: "A new 'tunnel destination' pointing to the spoke's new address", explanation: "Incorrect. The hub's mGRE has no destination."}
+      - {id: D, text: "A new BGP neighbor statement with the new public address", explanation: "Incorrect. Routing runs over tunnel addresses, which did not change."}
+    answer: [A]
+    explanation: "Dynamic registration and routing over overlay addresses make DMVPN tolerant of dynamic spoke addressing."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      A hub uses a BGP listen range with default settings. After the rollout of new spokes, the newest spokes register in NHRP but never establish BGP, while older spokes stay up. Refer to the output. What should be changed?
+      ```
+      Hub# show ip bgp summary | include Dynamically
+      * Dynamically created based on a listen range command
+      Dynamically created neighbors: 100, Subnet ranges: 1
+      ```
+    choices:
+      - {id: A, text: "Add a static neighbor statement for 172.16.0.112", explanation: "Incorrect. It would work for one spoke but defeats the dynamic design."}
+      - {id: B, text: "Increase 'ip nhrp holdtime' so old entries stay longer on the hub", explanation: "Incorrect. NHRP timers do not limit BGP sessions."}
+      - {id: C, text: "Raise the limit with 'bgp listen limit' under the BGP process", explanation: "Correct. The total number of dynamic neighbors has reached the configured limit."}
+      - {id: D, text: "Change the peer group to eBGP so the spoke session is accepted by the hub", explanation: "Incorrect. The session type is not the issue."}
+    answer: [C]
+    explanation: "The default is 100 dynamic neighbors. Large hubs raise it, keeping CPU and memory capacity in mind."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0016
+    difficulty: medium
+    type: single
+    question: "In named-mode EIGRP, where are split horizon and next-hop-self disabled for a DMVPN tunnel?"
+    choices:
+      - {id: A, text: "Under the tunnel interface with 'no ip split-horizon' and 'no ip next-hop-self'", explanation: "Incorrect. Those interface commands are not how named mode is configured."}
+      - {id: B, text: "Under 'topology base' in the address family", explanation: "Incorrect. Topology base holds redistribution, distance and similar settings."}
+      - {id: C, text: "Under the global 'router eigrp' named instance, outside the address family", explanation: "Incorrect. Interface settings are configured per address family."}
+      - {id: D, text: "Under 'af-interface Tunnel0' with 'no split-horizon' and 'no next-hop-self'", explanation: "Correct. Named mode keeps per-interface settings in af-interface mode."}
+    answer: [D]
+    explanation: "Classic mode uses interface commands 'no ip split-horizon eigrp <as>' and 'no ip next-hop-self eigrp <as>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about BGP dynamic neighbors are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They inherit their configuration from a peer group", explanation: "Correct. Policies, remote AS and timers come from the peer group."}
+      - {id: B, text: "They are saved as neighbor statements in the startup configuration", explanation: "Incorrect. They exist only while the session is up."}
+      - {id: C, text: "The listening router does not initiate the sessions", explanation: "Correct. The remote router must open the TCP connection."}
+      - {id: D, text: "They work only with IPv6 neighbors", explanation: "Incorrect. They work with IPv4 and IPv6 ranges."}
+    answer: [A, C]
+    explanation: "This makes them ideal for hubs: spokes initiate toward a single hub address, and the hub needs no per-spoke statement."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0018
+    difficulty: hard
+    type: single
+    question: "In a Phase 3 DMVPN with EIGRP, the hub advertises only a summary 10.0.0.0/8 to the spokes. How do spokes still reach each other directly?"
+    choices:
+      - {id: A, text: "The spokes ignore the summary and use RIP for spoke routes", explanation: "Incorrect. No additional protocol is used."}
+      - {id: B, text: "The hub disables split horizon so specific routes are still sent alongside the summary", explanation: "Incorrect. The summary suppresses the specifics."}
+      - {id: C, text: "NHRP redirects and resolution install more specific shortcut routes on the spokes", explanation: "Correct. Phase 3 does not depend on the routing protocol keeping the spoke next hop."}
+      - {id: D, text: "Spoke-to-spoke is not possible with summarization", explanation: "Incorrect. That limitation applies to Phase 2, not Phase 3."}
+    answer: [C]
+    explanation: "Phase 3 lets the hub summarize, which reduces routing table size and dynamic-neighbor load on spokes."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0019
+    difficulty: easy
+    type: single
+    question: "With dynamic neighbors on a hub, where must the BGP neighbor address of the hub be configured?"
+    choices:
+      - {id: A, text: "On each spoke, pointing to the hub's tunnel address", explanation: "Correct. The spokes initiate toward the hub."}
+      - {id: B, text: "Only on the hub, under the listen range", explanation: "Incorrect. The hub does not configure itself as a neighbor."}
+      - {id: C, text: "In the NHRP configuration of the hub", explanation: "Incorrect. NHRP does not configure BGP."}
+      - {id: D, text: "Nowhere; BGP discovers neighbors by multicast", explanation: "Incorrect. BGP has no neighbor discovery."}
+    answer: [A]
+    explanation: "Spoke: 'neighbor 172.16.0.1 remote-as 65000'. Hub: peer group + 'bgp listen range'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0020
+    difficulty: medium
+    type: scenario
+    question: |-
+      OSPF over a Phase 2 DMVPN uses network type broadcast. The hub is DR. One spoke reloaded and became DR; now spokes lose routes. Refer to the spoke configuration. What should be added?
+      ```
+      interface Tunnel0
+       ip address 172.16.0.13 255.255.255.0
+       ip ospf network broadcast
+       ip ospf 1 area 0
+      ```
+    choices:
+      - {id: A, text: "ip ospf network point-to-point", explanation: "Incorrect. It would mismatch the hub's network type."}
+      - {id: B, text: "ip ospf hello-interval 1", explanation: "Incorrect. Timers do not affect DR election."}
+      - {id: C, text: "ip ospf cost 1 so the spoke is preferred", explanation: "Incorrect. Cost does not affect DR election."}
+      - {id: D, text: "ip ospf priority 0", explanation: "Correct. Spokes must never be elected DR or BDR."}
+    answer: [D]
+    explanation: "Spokes cannot reach other spokes by multicast, so a spoke DR cannot form full adjacencies with the others."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0021
+    difficulty: medium
+    type: single
+    question: "What is the main scaling advantage of combining NHRP dynamic registration with BGP dynamic neighbors on a hub?"
+    choices:
+      - {id: A, text: "Spokes no longer need IPsec", explanation: "Incorrect. Security requirements do not change."}
+      - {id: B, text: "New spokes can be added without any hub configuration change", explanation: "Correct. Both the overlay mapping and the routing session are learned dynamically."}
+      - {id: C, text: "The hub no longer needs a static NBMA address", explanation: "Incorrect. Spokes still need a known hub NBMA address."}
+      - {id: D, text: "Routing tables on spokes become empty", explanation: "Incorrect. Spokes still receive routes."}
+    answer: [B]
+    explanation: "Zero-touch hub operation is the main benefit for large DMVPN deployments."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-2.3.d-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure DMVPN hub BGP (AS 65000) so any spoke in tunnel subnet 172.16.0.0/24 can form an iBGP session, spokes learn each other's routes with the original next hop preserved, up to 300 spokes are accepted, and the hub advertises 10.0.0.0/24. Include verification."
+    model_answer: |
+      router bgp 65000
+       bgp log-neighbor-changes
+       neighbor SPOKES peer-group
+       neighbor SPOKES remote-as 65000
+       bgp listen range 172.16.0.0/24 peer-group SPOKES
+       bgp listen limit 300
+       address-family ipv4
+        network 10.0.0.0 mask 255.255.255.0
+        neighbor SPOKES activate
+        neighbor SPOKES route-reflector-client
+       exit-address-family
+      end
+      show ip bgp summary
+      show ip bgp peer-group SPOKES
+      show ip bgp neighbors 172.16.0.11 advertised-routes
+    explanation: "No next-hop-self is configured, so reflected routes keep the originating spoke as next hop (Phase 2 behavior). Spokes configure 'neighbor 172.16.0.1 remote-as 65000'."
+    references: *R
+    source: original

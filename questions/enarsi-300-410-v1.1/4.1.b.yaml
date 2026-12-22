@@ -1,0 +1,365 @@
+certification: enarsi-300-410-v1.1
+topic: "4.1.b"
+questions:
+  - id: enarsi-300-410-v1.1-4.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which management protocol sends user names, passwords and commands in clear text?"
+    choices:
+      - {id: A, text: "SSHv2 on TCP port 22", explanation: "Incorrect. SSH encrypts the whole session."}
+      - {id: B, text: "HTTPS on TCP port 443", explanation: "Incorrect. HTTPS uses TLS."}
+      - {id: C, text: "SCP, which runs over an SSH channel", explanation: "Incorrect. SCP is protected by SSH."}
+      - {id: D, text: "Telnet", explanation: "Correct. Telnet (TCP 23) is not encrypted."}
+    answer: [D]
+    explanation: "HTTP (TCP 80) is also clear text. Use SSH, HTTPS and SCP for management."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc4253", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which two items must exist before IOS XE can accept SSH connections? (Choose two.)"
+    choices:
+      - {id: A, text: "An RSA key pair (generated with a hostname and domain name configured)", explanation: "Correct. The key provides the server host key."}
+      - {id: B, text: "An enabled HTTP server with 'ip http server'", explanation: "Incorrect. HTTP is unrelated to SSH."}
+      - {id: C, text: "A way to authenticate users, such as 'login local' or an AAA list with usernames", explanation: "Correct. SSH needs a username and password (or keys)."}
+      - {id: D, text: "A TFTP server for storing the host key", explanation: "Incorrect. Keys are stored in NVRAM."}
+    answer: [A, C]
+    explanation: "Typical steps: hostname, 'ip domain name', 'crypto key generate rsa modulus 2048', 'ip ssh version 2', user database, 'transport input ssh'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0003
+    difficulty: medium
+    type: scenario
+    question: |-
+      SSH to R1 fails. Refer to the output. What must be done?
+      ```
+      R1# show ip ssh
+      SSH Disabled - version 1.99
+      %Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).
+      ```
+    choices:
+      - {id: A, text: "Enable 'transport input telnet ssh' on the VTY lines", explanation: "Incorrect. Lines cannot accept SSH while the server is disabled."}
+      - {id: B, text: "Generate an RSA key pair, for example with 'crypto key generate rsa modulus 2048'", explanation: "Correct. Without a key pair the SSH server stays disabled."}
+      - {id: C, text: "Configure 'ip ssh version 1' so the router does not need keys", explanation: "Incorrect. SSHv1 needs keys too, and it is insecure."}
+      - {id: D, text: "Configure 'ip http secure-server' to create the keys", explanation: "Incorrect. The HTTPS self-signed certificate does not enable SSH reliably and is not the intended fix."}
+    answer: [B]
+    explanation: "A hostname other than the default and an 'ip domain name' are needed to generate the default key label."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0004
+    difficulty: medium
+    type: single
+    question: "Which configuration requirement is specific to using the router as an SCP server for file copies?"
+    choices:
+      - {id: A, text: "'ip scp server enable', with AAA authentication and EXEC authorization configured", explanation: "Correct. SCP needs AAA and a user that is authorized at the required privilege."}
+      - {id: B, text: "A TFTP server address configured with 'ip tftp source-interface'", explanation: "Incorrect. SCP does not involve TFTP."}
+      - {id: C, text: "'ip http server' so files are served over port 80", explanation: "Incorrect. SCP runs over SSH."}
+      - {id: D, text: "'transport input telnet' on the VTY lines, because SCP opens a second Telnet channel for the file data", explanation: "Incorrect. SCP uses the SSH transport."}
+    answer: [A]
+    explanation: "Typical: 'aaa new-model', 'aaa authentication login default local', 'aaa authorization exec default local', privilege 15 user, 'ip scp server enable'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0005
+    difficulty: medium
+    type: single
+    question: "Which commands enable only the HTTPS web server on IOS XE and disable plain HTTP?"
+    choices:
+      - {id: A, text: "ip http server / ip http secure-server", explanation: "Incorrect. This enables both HTTP and HTTPS."}
+      - {id: B, text: "no ip http server / ip http secure-server", explanation: "Correct. Only TCP 443 with TLS is offered."}
+      - {id: C, text: "ip http server / no ip http secure-server", explanation: "Incorrect. This enables only plain HTTP."}
+      - {id: D, text: "ip https enable / ip http disable", explanation: "Incorrect. These are not IOS XE commands."}
+    answer: [B]
+    explanation: "Add 'ip http authentication local' (or AAA) and 'ip http access-class' to limit who can log in."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0006
+    difficulty: easy
+    type: single
+    question: "Which command restricts SSH on IOS XE to version 2 only?"
+    choices:
+      - {id: A, text: "ssh version 2, configured under line vty 0 15", explanation: "Incorrect. This is not the configuration location for the SSH server version."}
+      - {id: B, text: "crypto key generate rsa version 2", explanation: "Incorrect. Key generation does not set the protocol version."}
+      - {id: C, text: "ip ssh version 2", explanation: "Correct. The server then accepts only SSHv2 clients."}
+      - {id: D, text: "transport input sshv2", explanation: "Incorrect. This is not valid syntax."}
+    answer: [C]
+    explanation: "'version 1.99' in 'show ip ssh' means both versions are accepted; set version 2 to remove SSHv1."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "A TACACS+ server identifies R1 by its Loopback0 address. Which command makes SSH sessions that R1 initiates to other devices use Loopback0 as source?"
+    choices:
+      - {id: A, text: "ip ssh server address Loopback0 for every session", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "ip tacacs source-interface Loopback0", explanation: "Incorrect. That sets the source of TACACS+ packets, not SSH sessions."}
+      - {id: C, text: "ip scp source Loopback0", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "ip ssh source-interface Loopback0", explanation: "Correct. Outgoing SSH sessions are sourced from Loopback0."}
+    answer: [D]
+    explanation: "Stable source addresses simplify ACLs and server definitions on remote devices."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0008
+    difficulty: medium
+    type: single
+    question: "What are the IOS XE defaults for the SSH negotiation timeout and authentication retries?"
+    choices:
+      - {id: A, text: "60 seconds and 5 retries", explanation: "Incorrect. These are not the defaults."}
+      - {id: B, text: "30 seconds and 1 retry", explanation: "Incorrect. These are not the defaults."}
+      - {id: C, text: "300 seconds and 10 retries", explanation: "Incorrect. These are not the defaults."}
+      - {id: D, text: "120 seconds and 3 retries", explanation: "Correct. Change them with 'ip ssh time-out' and 'ip ssh authentication-retries'."}
+    answer: [D]
+    explanation: "Shorter timeouts reduce the time an unauthenticated connection can hold a VTY line."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      Copying a file to R1 with SCP fails with 'Privileged access required', although the same user logs in through SSH. Refer to the configuration. What is missing?
+      ```
+      aaa new-model
+      aaa authentication login default local
+      username backup privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      ip scp server enable
+      ```
+    choices:
+      - {id: A, text: "ip http secure-server", explanation: "Incorrect. HTTPS is not used by SCP."}
+      - {id: B, text: "ip ssh version 1", explanation: "Incorrect. SCP works with SSHv2; version 1 should not be used."}
+      - {id: C, text: "aaa authorization exec default local", explanation: "Correct. Without EXEC authorization the user is not placed at privilege 15 for the SCP session."}
+      - {id: D, text: "transport input scp", explanation: "Incorrect. SCP rides on the SSH transport, which is already allowed."}
+    answer: [C]
+    explanation: "SCP checks the privilege level obtained through AAA authorization."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0010
+    difficulty: easy
+    type: single
+    question: "Which command copies a new image from SCP server 192.0.2.10 to the router's flash?"
+    choices:
+      - {id: A, text: "copy flash: scp://backup@192.0.2.10/c8000v.bin", explanation: "Incorrect. The source and destination are reversed."}
+      - {id: B, text: "copy scp://backup@192.0.2.10/c8000v.bin flash:", explanation: "Correct. Source first, destination second."}
+      - {id: C, text: "scp get 192.0.2.10 c8000v.bin flash:", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: D, text: "copy ssh://192.0.2.10/c8000v.bin flash:", explanation: "Incorrect. 'ssh:' is not a file system prefix."}
+    answer: [B]
+    explanation: "Verify the copy with 'verify /sha512 flash:<file>' (or /md5 where only that hash is published)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Users from any subnet can reach the router's web GUI. Only 10.0.99.0/24 should be allowed. Refer to the configuration. Which command should be added?
+      ```
+      ip access-list standard WEB-ADMINS
+       permit 10.0.99.0 0.0.0.255
+      no ip http server
+      ip http secure-server
+      ip http authentication local
+      ```
+    choices:
+      - {id: A, text: "access-class WEB-ADMINS in under line vty 0 15", explanation: "Incorrect. VTY access-class does not filter the HTTP server."}
+      - {id: B, text: "ip http secure-port 8443", explanation: "Incorrect. Changing the port is not access control."}
+      - {id: C, text: "ip http access-class ipv4 WEB-ADMINS", explanation: "Correct. The web server then accepts connections only from the ACL."}
+      - {id: D, text: "ip access-group WEB-ADMINS in on every interface of the router", explanation: "Incorrect. That would block transit traffic too."}
+    answer: [C]
+    explanation: "Older releases use 'ip http access-class WEB-ADMINS'; current IOS XE uses 'ip http access-class ipv4 <name>'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0012
+    difficulty: medium
+    type: single
+    question: "An engineer runs 'crypto key zeroize rsa' on a router to remove old keys. What is the immediate effect on management access?"
+    choices:
+      - {id: A, text: "Existing SSH sessions are converted to Telnet automatically", explanation: "Incorrect. Sessions are not converted."}
+      - {id: B, text: "Nothing changes until the router reloads", explanation: "Incorrect. SSH is disabled immediately."}
+      - {id: C, text: "Only HTTPS stops; SSH continues with a cached copy of the old key until the next reload", explanation: "Incorrect. SSH has no cached replacement key."}
+      - {id: D, text: "The SSH server is disabled until a new RSA key pair is generated", explanation: "Correct. Generate new keys right away to restore SSH."}
+    answer: [D]
+    explanation: "Plan key rotation from the console or a session that survives, and generate the new key immediately."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0013
+    difficulty: easy
+    type: single
+    question: "Which command lists the active inbound SSH sessions with their version, cipher and user?"
+    choices:
+      - {id: A, text: "show ssh", explanation: "Correct. It shows connection number, version, mode, encryption, HMAC, state and user."}
+      - {id: B, text: "show ip ssh", explanation: "Incorrect. It shows the server version and settings, not each session."}
+      - {id: C, text: "show crypto key mypubkey rsa", explanation: "Incorrect. It shows the public keys."}
+      - {id: D, text: "show ip sockets", explanation: "Incorrect. It shows sockets, not SSH session details."}
+    answer: [A]
+    explanation: "'show users' lists line sessions; 'show ssh' adds the SSH details."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      An old SSH client cannot connect to R1 and reports 'no matching key exchange method found'. Modern clients work. What is the most likely reason?
+      ```
+      R1# show ip ssh
+      SSH Enabled - version 2.0
+      Authentication methods:publickey,keyboard-interactive,password
+      Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+      KEX Algorithms:ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group14-sha256
+      ```
+    choices:
+      - {id: A, text: "The client supports only older key exchange methods that R1 no longer offers", explanation: "Correct. Upgrade the client rather than weakening the router."}
+      - {id: B, text: "The router does not have an RSA key pair", explanation: "Incorrect. SSH is enabled, so keys exist."}
+      - {id: C, text: "The VTY lines accept only Telnet", explanation: "Incorrect. Modern SSH clients work."}
+      - {id: D, text: "The client is using SSH version 2 instead of SSH version 1", explanation: "Incorrect. SSHv2 is what the router expects."}
+    answer: [A]
+    explanation: "IOS XE lets administrators set algorithms ('ip ssh server algorithm kex ...'); keep strong algorithms and update old clients."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which statement about the HTTPS server certificate on an IOS XE router without a CA-issued certificate is correct?"
+    choices:
+      - {id: A, text: "HTTPS cannot be enabled until a certificate is imported from a CA", explanation: "Incorrect. A self-signed certificate is used if none is configured."}
+      - {id: B, text: "The router uses a self-signed certificate (TP-self-signed trustpoint), which browsers warn about", explanation: "Correct. Install a CA certificate to avoid warnings."}
+      - {id: C, text: "The router reuses the SSH host key as a certificate without a trustpoint", explanation: "Incorrect. HTTPS uses a trustpoint certificate."}
+      - {id: D, text: "HTTPS uses no certificate and falls back to HTTP", explanation: "Incorrect. TLS requires a certificate."}
+    answer: [B]
+    explanation: "Use 'ip http secure-trustpoint <name>' to select a specific certificate."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which IOS XE command opens an SSH session from R1 to R2 (10.0.12.2) as user ops?"
+    choices:
+      - {id: A, text: "telnet 10.0.12.2 /ssh ops", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "connect ssh ops@10.0.12.2", explanation: "Incorrect. This is not IOS syntax."}
+      - {id: C, text: "ssh -l ops 10.0.12.2", explanation: "Correct. '-l' sets the user name."}
+      - {id: D, text: "ip ssh client ops 10.0.12.2", explanation: "Incorrect. This is not valid syntax."}
+    answer: [C]
+    explanation: "Add '-v 2' or VRF options when needed, for example 'ssh -vrf MGMT -l ops 10.0.12.2'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      The web GUI prompts for credentials, but every login fails with valid local users. Refer to the configuration. What is the cause?
+      ```
+      no ip http server
+      ip http secure-server
+      ip http authentication enable
+      username webadmin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      ```
+    choices:
+      - {id: A, text: "The HTTPS server checks the enable password instead of local usernames", explanation: "Correct. Use 'ip http authentication local' (or aaa) to authenticate local users."}
+      - {id: B, text: "Scrypt hashes are not supported for HTTPS logins", explanation: "Incorrect. The hash type is not the issue."}
+      - {id: C, text: "The plain HTTP server must also be enabled, because HTTPS logins are first redirected through port 80", explanation: "Incorrect. HTTPS works without HTTP."}
+      - {id: D, text: "The web user must have privilege level 1, because privilege 15 users are rejected by the HTTPS server", explanation: "Incorrect. Privilege 15 is normally required for full access."}
+    answer: [A]
+    explanation: "'ip http authentication enable' is the default method on some releases; change it to 'local' or 'aaa'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two secure alternatives replace Telnet and TFTP for device management? (Choose two.)"
+    choices:
+      - {id: A, text: "SSH for CLI access", explanation: "Correct. SSH replaces Telnet."}
+      - {id: B, text: "SCP (or SFTP) for file transfers", explanation: "Correct. SCP and SFTP replace TFTP and FTP."}
+      - {id: C, text: "HTTP for file transfers", explanation: "Incorrect. Plain HTTP is not encrypted."}
+      - {id: D, text: "RSH for CLI access", explanation: "Incorrect. RSH is not secure."}
+    answer: [A, B]
+    explanation: "Encrypted protocols protect credentials and configuration contents in transit."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0019
+    difficulty: medium
+    type: single
+    question: "Which key size should be generated for SSH on IOS XE to meet current security practice?"
+    choices:
+      - {id: A, text: "512 bits", explanation: "Incorrect. 512 is too small and below the SSHv2 minimum of 768."}
+      - {id: B, text: "768 bits", explanation: "Incorrect. 768 is the minimum for SSHv2 but weak."}
+      - {id: C, text: "1024 bits, the largest modulus IOS XE accepts for SSH host keys", explanation: "Incorrect. 1024 is considered too weak today."}
+      - {id: D, text: "2048 bits or larger", explanation: "Correct. 2048 or 4096 bits are common choices."}
+    answer: [D]
+    explanation: "'crypto key generate rsa modulus 2048' (or 'general-keys modulus 4096')."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0020
+    difficulty: hard
+    type: single
+    question: "A router has 'transport input ssh' on VTY 0-15. An engineer tries 'telnet 10.0.0.1 22' from a PC and sees an SSH banner text, but the router never asks for a password. Why?"
+    choices:
+      - {id: A, text: "The RSA key is missing", explanation: "Incorrect. The router sent an SSH version string, so SSH is running."}
+      - {id: B, text: "The router is configured with 'no login' on the VTY lines", explanation: "Incorrect. The client never reached authentication."}
+      - {id: C, text: "The SSH negotiation timeout is set to 0 seconds, so the password prompt is skipped", explanation: "Incorrect. Timeout 0 is not valid and is not the cause."}
+      - {id: D, text: "Telnet connected to the SSH port, but the client cannot speak the SSH protocol", explanation: "Correct. The banner is the SSH version string; Telnet cannot continue the encrypted exchange."}
+    answer: [D]
+    explanation: "This test confirms that TCP 22 is reachable (no ACL issue); use a real SSH client for the login."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0021
+    difficulty: easy
+    type: single
+    question: "Which TCP port does the IOS XE HTTPS server listen on by default?"
+    choices:
+      - {id: A, text: "80", explanation: "Incorrect. 80 is HTTP."}
+      - {id: B, text: "8080", explanation: "Incorrect. 8080 is a common alternate HTTP port, not the default."}
+      - {id: C, text: "443", explanation: "Correct. 'ip http secure-port' can change it."}
+      - {id: D, text: "22", explanation: "Incorrect. 22 is SSH."}
+    answer: [C]
+    explanation: "RESTCONF and the web UI use the HTTPS server, so it must be enabled for them."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.b-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure R1 (domain corp.example.com) for secure management: SSHv2 with a 2048-bit key, 60-second negotiation timeout, local users with AAA, SCP server for file transfers, HTTPS only with local authentication and access limited to 10.0.99.0/24, and VTY lines that accept only SSH. Include verification."
+    model_answer: |
+      hostname R1
+      ip domain name corp.example.com
+      username admin privilege 15 algorithm-type scrypt secret CHANGE_ME_LAB_ONLY
+      aaa new-model
+      aaa authentication login default local
+      aaa authorization exec default local
+      crypto key generate rsa modulus 2048
+      ip ssh version 2
+      ip ssh time-out 60
+      ip scp server enable
+      ip access-list standard MGMT-HOSTS
+       permit 10.0.99.0 0.0.0.255
+      no ip http server
+      ip http secure-server
+      ip http authentication local
+      ip http access-class ipv4 MGMT-HOSTS
+      line vty 0 15
+       transport input ssh
+       access-class MGMT-HOSTS in
+      end
+      show ip ssh
+      show ssh
+      show ip http server secure status
+      copy scp://admin@10.0.99.25/test.txt flash:
+    explanation: "EXEC authorization is required for SCP; the access-class protects the VTY lines, and 'ip http access-class' protects the web server."
+    references: *R
+    source: original

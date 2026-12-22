@@ -1,0 +1,344 @@
+certification: enarsi-300-410-v1.1
+topic: "4.3"
+questions:
+  - id: enarsi-300-410-v1.1-4.3-q0001
+    difficulty: easy
+    type: single
+    question: "An engineer sets a router's syslog threshold by number instead of by keyword. Which number is equivalent to the 'warnings' keyword?"
+    choices:
+      - {id: A, text: "2", explanation: "Incorrect. Level 2 is critical."}
+      - {id: B, text: "6", explanation: "Incorrect. Level 6 is informational."}
+      - {id: C, text: "5", explanation: "Incorrect. Level 5 is notifications."}
+      - {id: D, text: "4", explanation: "Correct. 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."}
+    answer: [D]
+    explanation: "A lower number means a more severe message."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc5424", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0002
+    difficulty: easy
+    type: single
+    question: "R1 is configured with 'logging trap warnings'. Which messages are sent to the syslog server?"
+    choices:
+      - {id: A, text: "Only messages of severity 4 (warnings)", explanation: "Incorrect. The level includes all more severe messages too."}
+      - {id: B, text: "Messages of severity 0 through 4", explanation: "Correct. The configured level and all lower numbers are sent."}
+      - {id: C, text: "Messages of severity 4 through 7", explanation: "Incorrect. Less severe messages (higher numbers) are excluded."}
+      - {id: D, text: "All messages, but warnings are flagged as urgent", explanation: "Incorrect. Messages above level 4 are not sent."}
+    answer: [B]
+    explanation: "The same rule applies to 'logging console', 'logging monitor' and 'logging buffered' levels."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0003
+    difficulty: easy
+    type: single
+    question: "A firewall sits between R1 and its syslog collector, which uses the default classic syslog transport. Which traffic must the firewall permit from R1?"
+    choices:
+      - {id: A, text: "UDP 514", explanation: "Correct. Classic syslog uses UDP 514."}
+      - {id: B, text: "TCP 49, the port shared with TACACS+", explanation: "Incorrect. TCP 49 is TACACS+."}
+      - {id: C, text: "UDP 162, the port shared with SNMP traps", explanation: "Incorrect. UDP 162 is SNMP notifications."}
+      - {id: D, text: "UDP 123, the port shared with NTP", explanation: "Incorrect. UDP 123 is NTP."}
+    answer: [A]
+    explanation: "IOS XE can also send syslog over TCP ('logging host <ip> transport tcp port <n>') when reliability is needed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0004
+    difficulty: medium
+    type: single
+    question: "Which command stores messages of severity 0-6 in a 64 KB local buffer?"
+    choices:
+      - {id: A, text: "logging host 65536 informational", explanation: "Incorrect. 'logging host' sends messages to a server."}
+      - {id: B, text: "logging console 65536", explanation: "Incorrect. The console has no buffer size."}
+      - {id: C, text: "logging buffered 65536 informational", explanation: "Correct. Size in bytes, then the severity."}
+      - {id: D, text: "logging history size 65536, which keeps the last 64 KB of messages for later display", explanation: "Incorrect. 'logging history' controls messages kept for SNMP."}
+    answer: [C]
+    explanation: "The buffer is circular: when full, the oldest messages are overwritten. 'show logging' displays it."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log. What severity does the message have?
+      ```
+      Dec 22 10:14:03.517 UTC: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to down
+      ```
+    choices:
+      - {id: A, text: "3 (errors)", explanation: "Incorrect. Interface down messages (LINK-3-UPDOWN) are level 3, but this is the line protocol message."}
+      - {id: B, text: "5 (notifications)", explanation: "Correct. The number between the facility and mnemonic is the severity."}
+      - {id: C, text: "1 (alerts)", explanation: "Incorrect. The message shows 5."}
+      - {id: D, text: "7 (debugging), because the message was produced by an interface debug", explanation: "Incorrect. Debug messages are level 7."}
+    answer: [B]
+    explanation: "Format: %FACILITY-SEVERITY-MNEMONIC: text. With 'logging trap warnings', this message would not reach the server."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0006
+    difficulty: medium
+    type: single
+    question: "Which command adds millisecond date and time stamps with the local time zone to log messages?"
+    choices:
+      - {id: A, text: "service timestamps log uptime", explanation: "Incorrect. This shows time since boot."}
+      - {id: B, text: "clock timezone msec localtime", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "service timestamps log datetime msec localtime show-timezone", explanation: "Correct. Messages show the date, time in ms and the zone name."}
+      - {id: D, text: "logging timestamp msec localtime show-timezone, entered once in global configuration mode", explanation: "Incorrect. This is not the IOS XE command."}
+    answer: [C]
+    explanation: "Use the same for debugs: 'service timestamps debug datetime msec localtime show-timezone'. Synchronize the clock with NTP."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Log messages from two routers cannot be correlated: R1 shows the times below while the event happened at about 10:14 UTC. What is the root cause?
+      ```
+      R1# show logging | include UPDOWN
+      *Mar  1 04:12:55.207: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to down
+      ```
+    choices:
+      - {id: A, text: "The logging buffer is too small", explanation: "Incorrect. Buffer size does not change time stamps."}
+      - {id: B, text: "The router's clock is not synchronized; the asterisk marks an unauthoritative time", explanation: "Correct. Configure NTP so all devices share the same time."}
+      - {id: C, text: "Timestamps are set to uptime", explanation: "Incorrect. A date is shown, so datetime stamps are configured."}
+      - {id: D, text: "The syslog server rewrites the time stamps of every message stored in the local buffer of R1", explanation: "Incorrect. This is the router's local buffer."}
+    answer: [B]
+    explanation: "Without NTP the clock often starts at a default date after boot. 'show ntp status' confirms synchronization."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0008
+    difficulty: easy
+    type: single
+    question: "An engineer connected through SSH enables a debug but sees no output. Which command shows the messages in the SSH session?"
+    choices:
+      - {id: A, text: "terminal monitor", explanation: "Correct. It copies log and debug output to the current VTY session."}
+      - {id: B, text: "logging console debugging", explanation: "Incorrect. That affects the console port only."}
+      - {id: C, text: "show debugging", explanation: "Incorrect. It lists which debugs are enabled."}
+      - {id: D, text: "logging synchronous", explanation: "Incorrect. It only keeps the typed command readable."}
+    answer: [A]
+    explanation: "'logging monitor <level>' must also allow the level (debugging = 7) for debug output."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0009
+    difficulty: hard
+    type: single
+    question: "On a busy router, 'debug ip packet' shows almost nothing for traffic passing through it. Why?"
+    choices:
+      - {id: A, text: "The debug shows only IPv6 packets", explanation: "Incorrect. It shows IPv4 packets."}
+      - {id: B, text: "Debugs work only on the console line", explanation: "Incorrect. Debugs can be shown on VTY with terminal monitor."}
+      - {id: C, text: "CEF-switched packets bypass the process path, so the debug sees mainly process-switched and router-destined traffic", explanation: "Correct. Use an ACL with the debug, or tools like Embedded Packet Capture, for transit traffic."}
+      - {id: D, text: "The router must be reloaded before IP debugs can display packets that are forwarded by CEF in hardware", explanation: "Incorrect. Debugs start immediately."}
+    answer: [C]
+    explanation: "Never run an unfiltered 'debug ip packet' in production; always add an ACL and consider the CPU load."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0010
+    difficulty: medium
+    type: single
+    question: "How can 'debug ip packet' output be limited to traffic between hosts 10.1.1.10 and 10.2.2.20?"
+    choices:
+      - {id: A, text: "debug ip packet host 10.1.1.10 10.2.2.20", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "terminal monitor 101, which filters the debug output shown in the current session", explanation: "Incorrect. 'terminal monitor' has no ACL option."}
+      - {id: C, text: "logging trap 101", explanation: "Incorrect. 'logging trap' takes a severity."}
+      - {id: D, text: "Create ACL 101 matching the hosts and use 'debug ip packet 101 detail'", explanation: "Correct. The debug then reports only packets matched by the ACL."}
+    answer: [D]
+    explanation: "Filtered debugs are a form of conditional debugging that keeps output and CPU impact small."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0011
+    difficulty: medium
+    type: single
+    question: "What does 'debug condition interface GigabitEthernet0/0/1' do?"
+    choices:
+      - {id: A, text: "It disables debugging on all other interfaces permanently", explanation: "Incorrect. Conditions are removed with 'no debug condition'."}
+      - {id: B, text: "It shuts down the interface while debugging", explanation: "Incorrect. Interfaces are not affected."}
+      - {id: C, text: "It limits supported debugs to events associated with that interface", explanation: "Correct. Only matching output is generated for condition-aware debugs."}
+      - {id: D, text: "It sends all debug output to a syslog server that is reachable through that interface", explanation: "Incorrect. Output destination is not changed."}
+    answer: [C]
+    explanation: "'show debugging condition' lists conditions. Remove them after troubleshooting."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0012
+    difficulty: easy
+    type: single
+    question: "Which command turns off all running debugs immediately?"
+    choices:
+      - {id: A, text: "no logging on", explanation: "Incorrect. This disables logging destinations."}
+      - {id: B, text: "terminal no monitor", explanation: "Incorrect. Debugs keep running; only the display stops."}
+      - {id: C, text: "undebug all", explanation: "Correct. It is equivalent to 'no debug all'."}
+      - {id: D, text: "clear logging", explanation: "Incorrect. It clears the buffer."}
+    answer: [C]
+    explanation: "Keep 'undebug all' ready before starting a debug on a production device."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      The syslog server receives interface and routing messages from R1, but none of the debug output the engineer enabled. Refer to the configuration. Why?
+      ```
+      logging host 192.0.2.50
+      logging trap informational
+      logging buffered 65536 debugging
+      ```
+    choices:
+      - {id: A, text: "Debug messages are severity 7, and the server receives only levels 0-6", explanation: "Correct. Raise 'logging trap' to debugging to send debugs (carefully)."}
+      - {id: B, text: "Debug output can only be stored in the buffer", explanation: "Incorrect. Debugs can be sent to servers."}
+      - {id: C, text: "The syslog server must use TCP to receive debugs", explanation: "Incorrect. Transport does not matter."}
+      - {id: D, text: "'logging buffered' disables remote logging for any severity above the buffered level", explanation: "Incorrect. Destinations are independent."}
+    answer: [A]
+    explanation: "Each destination has its own severity threshold; the buffer here does capture debugs."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0014
+    difficulty: medium
+    type: single
+    question: "Which syslog facility do Cisco IOS XE devices use by default when sending messages to a server?"
+    choices:
+      - {id: A, text: "local0", explanation: "Incorrect. local0 is not the default."}
+      - {id: B, text: "kern", explanation: "Incorrect. kern is used by operating system kernels."}
+      - {id: C, text: "auth", explanation: "Incorrect. auth is for security messages on hosts."}
+      - {id: D, text: "local7", explanation: "Correct. Change it with 'logging facility <name>'."}
+    answer: [D]
+    explanation: "Servers can sort messages by facility; using a different facility per device group is common."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0015
+    difficulty: medium
+    type: single
+    question: "The syslog server filters messages by source IP and expects R1's Loopback0 address. Which command makes syslog messages use that source?"
+    choices:
+      - {id: A, text: "ip syslog source Loopback0, applied in global configuration mode for all servers", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "logging origin-id Loopback0", explanation: "Incorrect. origin-id adds an identifier to the message text."}
+      - {id: C, text: "logging source-interface Loopback0", explanation: "Correct. Syslog packets are sourced from the loopback address."}
+      - {id: D, text: "snmp-server trap-source Loopback0", explanation: "Incorrect. That sets the SNMP trap source."}
+    answer: [C]
+    explanation: "'logging origin-id hostname' can additionally tag messages with the device name."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0016
+    difficulty: hard
+    type: single
+    question: "A router is flooded with log messages during a link flap and console access becomes very slow. Which change best protects the CPU while keeping messages available?"
+    choices:
+      - {id: A, text: "Raise the console to 'logging console debugging'", explanation: "Incorrect. More console output makes it worse."}
+      - {id: B, text: "Disable or limit console logging ('no logging console' or a low level) and rely on the buffer and syslog", explanation: "Correct. Console output at 9600 baud is slow and CPU-intensive."}
+      - {id: C, text: "Disable timestamps for log messages", explanation: "Incorrect. Timestamps are cheap and important."}
+      - {id: D, text: "Increase the exec-timeout on the console", explanation: "Incorrect. It does not reduce logging."}
+    answer: [B]
+    explanation: "'logging rate-limit' can also cap the number of messages per second."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two commands show which logging destinations and levels are active on R1, and which debugs are enabled? (Choose two.)"
+    choices:
+      - {id: A, text: "show logging", explanation: "Correct. Its header lists console, monitor, buffer and trap levels and the servers."}
+      - {id: B, text: "show debugging", explanation: "Correct. It lists enabled debugs and conditions."}
+      - {id: C, text: "show clock detail", explanation: "Incorrect. It shows the time source only."}
+      - {id: D, text: "show archive", explanation: "Incorrect. It shows configuration archives."}
+    answer: [A, B]
+    explanation: "Start every logging investigation with 'show logging' to see what is enabled and dropped."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Why does the engineer not see the expected informational messages in the buffer?
+      ```
+      R1# show logging | include Buffer|Console|Trap
+          Console logging: level debugging, 412 messages logged, xml disabled,
+          Buffer logging:  level warnings, 233 messages logged, xml disabled,
+          Trap logging: level informational, 418 message lines logged
+      ```
+    choices:
+      - {id: A, text: "The buffer stores only severity 0-4 messages", explanation: "Correct. Informational (6) messages are not kept in the buffer."}
+      - {id: B, text: "The console level hides messages from the buffer", explanation: "Incorrect. Levels are independent per destination."}
+      - {id: C, text: "The trap level overrides the buffer level", explanation: "Incorrect. Each destination has its own level."}
+      - {id: D, text: "The buffer is disabled", explanation: "Incorrect. It is enabled at level warnings."}
+    answer: [A]
+    explanation: "Change it with 'logging buffered informational' (or a size and level)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0019
+    difficulty: hard
+    type: single
+    question: "Before enabling 'debug ip ospf adj' on a production core router, which precaution is most appropriate?"
+    choices:
+      - {id: A, text: "Enable 'logging console debugging' so output is visible on the console", explanation: "Incorrect. Console output can overload the CPU."}
+      - {id: B, text: "Disable OSPF on the router while the debug runs, so that only the adjacency events remain in the output", explanation: "Incorrect. That would remove what you want to observe."}
+      - {id: C, text: "Reload the router so the debug starts cleanly", explanation: "Incorrect. A reload is unnecessary and disruptive."}
+      - {id: D, text: "Send the output to the buffer, disable console logging, and limit the debug with conditions where possible", explanation: "Correct. Keep output off slow destinations and stop the debug quickly afterwards."}
+    answer: [D]
+    explanation: "Check 'show processes cpu' before and during the debug, and stop it with 'undebug all'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0020
+    difficulty: medium
+    type: single
+    question: "Which command sends log messages to a syslog server at 192.0.2.50?"
+    choices:
+      - {id: A, text: "logging buffered 192.0.2.50", explanation: "Incorrect. 'logging buffered' takes a size and level."}
+      - {id: B, text: "syslog server 192.0.2.50", explanation: "Incorrect. This is not IOS XE syntax."}
+      - {id: C, text: "snmp-server host 192.0.2.50 syslog", explanation: "Incorrect. This configures SNMP notifications."}
+      - {id: D, text: "logging host 192.0.2.50", explanation: "Correct. The level is set with 'logging trap'."}
+    answer: [D]
+    explanation: "Use 'logging host <ip> vrf <name>' when the server is reachable through a management VRF."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      An engineer wants BGP debug output only for neighbor 10.0.12.2, not for the other 40 peers. Which approach is supported on IOS XE?
+    choices:
+      - {id: A, text: "debug ip bgp 10.0.12.2 updates (the neighbor address limits the debug)", explanation: "Correct. Many BGP debugs accept a neighbor address to restrict output."}
+      - {id: B, text: "logging trap 10.0.12.2", explanation: "Incorrect. 'logging trap' takes a severity."}
+      - {id: C, text: "debug all, with a syslog server filter applied afterwards", explanation: "Incorrect. 'debug all' can overload the router."}
+      - {id: D, text: "terminal monitor 10.0.12.2", explanation: "Incorrect. 'terminal monitor' has no filter options."}
+    answer: [A]
+    explanation: "Add an inbound or outbound keyword, or a prefix-list filter on update debugs, to narrow output further."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.3-q0022
+    difficulty: hard
+    type: config-task
+    question: "Configure logging on R1: millisecond local timestamps with time zone for logs and debugs, a 128 KB buffer at debugging level, console limited to critical, synchronous logging on console and VTY, and severity 0-6 sent to syslog server 192.0.2.50 from Loopback0 with facility local5. Include verification."
+    model_answer: |
+      service timestamps log datetime msec localtime show-timezone
+      service timestamps debug datetime msec localtime show-timezone
+      logging buffered 131072 debugging
+      logging console critical
+      logging host 192.0.2.50
+      logging trap informational
+      logging source-interface Loopback0
+      logging facility local5
+      line con 0
+       logging synchronous
+      line vty 0 15
+       logging synchronous
+      end
+      show logging
+      show clock detail
+      show ntp status
+    explanation: "Accurate timestamps need NTP; check 'show logging' for destination levels and dropped messages."
+    references: *R
+    source: original

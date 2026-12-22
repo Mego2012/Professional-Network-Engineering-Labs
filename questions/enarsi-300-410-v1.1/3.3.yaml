@@ -1,0 +1,403 @@
+certification: enarsi-300-410-v1.1
+topic: "3.3"
+questions:
+  - id: enarsi-300-410-v1.1-3.3-q0001
+    difficulty: easy
+    type: single
+    question: "Where is a CoPP policy applied on a Cisco IOS XE router?"
+    choices:
+      - {id: A, text: "Inbound on every physical interface with 'service-policy input'", explanation: "Incorrect. Interface policies affect transit traffic, not the control-plane aggregate."}
+      - {id: B, text: "Under 'control-plane' with 'service-policy input <policy>'", explanation: "Correct. The policy applies to traffic punted to the route processor."}
+      - {id: C, text: "On the VTY lines with 'access-class'", explanation: "Incorrect. access-class filters VTY sessions only."}
+      - {id: D, text: "Globally with 'ip copp enable <policy>'", explanation: "Incorrect. This is not IOS XE syntax."}
+    answer: [B]
+    explanation: "CoPP uses MQC: class maps (often matching ACLs), a policy map with police actions, and 'control-plane' / 'service-policy input'."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.rfc-editor.org/rfc/rfc6192", "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_mqc/configuration/xe-16/qos-mqc-xe-16-book.html"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0002
+    difficulty: easy
+    type: single
+    question: "In a CoPP class map that matches an ACL, what does a 'permit' entry in that ACL mean?"
+    choices:
+      - {id: A, text: "The packet is always allowed to reach the CPU, whatever the policy says", explanation: "Incorrect. The policy action decides what happens to matched traffic."}
+      - {id: B, text: "The packet is dropped", explanation: "Incorrect. Permit in a classification ACL does not drop anything."}
+      - {id: C, text: "The packet is matched by that class and receives the class's policy action", explanation: "Correct. Classification ACLs only select traffic."}
+      - {id: D, text: "The packet is excluded from CoPP processing and is forwarded to the CPU without any policing", explanation: "Incorrect. Excluding is done with deny entries (or no match)."}
+    answer: [C]
+    explanation: "A 'deny' entry means 'not matched by this class'; the packet is then compared with the next class."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0003
+    difficulty: easy
+    type: single
+    question: "Which traffic does CoPP protect against overload?"
+    choices:
+      - {id: A, text: "Transit traffic forwarded between interfaces by CEF in hardware", explanation: "Incorrect. Data-plane traffic is not policed by CoPP."}
+      - {id: B, text: "Traffic leaving the router through the WAN interface queue", explanation: "Incorrect. That is outbound QoS."}
+      - {id: C, text: "Only traffic sent by the router to syslog servers", explanation: "Incorrect. CoPP mainly polices traffic toward the CPU."}
+      - {id: D, text: "Traffic destined to or punted to the router's CPU", explanation: "Correct. Routing protocols, management sessions and exception packets go to the CPU."}
+    answer: [D]
+    explanation: "RFC 6192 describes protecting the router control plane with filters and rate limits."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which two ACL entries correctly classify management traffic sent to the router for SSH and HTTPS? (Choose two.)"
+    choices:
+      - {id: A, text: "permit tcp 10.0.99.0 0.0.0.255 any eq 22", explanation: "Correct. SSH uses destination TCP port 22."}
+      - {id: B, text: "permit udp 10.0.99.0 0.0.0.255 any eq 22", explanation: "Incorrect. SSH uses TCP."}
+      - {id: C, text: "permit tcp 10.0.99.0 0.0.0.255 any eq 443", explanation: "Correct. HTTPS uses destination TCP port 443."}
+      - {id: D, text: "permit tcp any eq 443 10.0.99.0 0.0.0.255", explanation: "Incorrect. Ports and direction are reversed for traffic to the router."}
+    answer: [A, C]
+    explanation: "Management classes often include Telnet (23), SSH (22), HTTP (80), HTTPS (443) and SNMP (UDP 161) from management subnets."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0005
+    difficulty: medium
+    type: single
+    question: "Which IP protocol numbers must a CoPP routing class match for EIGRP and OSPF?"
+    choices:
+      - {id: A, text: "EIGRP UDP 520 and OSPF UDP 89", explanation: "Incorrect. UDP 520 is RIP; OSPF does not use UDP."}
+      - {id: B, text: "EIGRP TCP 88 and OSPF TCP 89", explanation: "Incorrect. Neither uses TCP."}
+      - {id: C, text: "EIGRP 89 and OSPF 88", explanation: "Incorrect. The numbers are swapped."}
+      - {id: D, text: "EIGRP 88 and OSPF 89", explanation: "Correct. Both run directly over IP."}
+    answer: [D]
+    explanation: "ACL keywords 'eigrp' and 'ospf' match protocols 88 and 89. BGP is TCP port 179."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      After CoPP was deployed, the BGP session with 10.0.12.2 resets every few minutes, but only when R1 opened the session. Refer to the classification ACL. What is wrong?
+      ```
+      ip access-list extended COPP-BGP
+       permit tcp host 10.0.12.2 host 10.0.12.1 eq bgp
+      class-map match-all COPP-BGP
+       match access-group name COPP-BGP
+      ```
+    choices:
+      - {id: A, text: "BGP uses UDP 179, so the ACL never matches", explanation: "Incorrect. BGP uses TCP."}
+      - {id: B, text: "Packets from the peer with source port 179 are not matched and fall into a restrictive class", explanation: "Correct. When R1 initiates, the peer's packets have source port 179."}
+      - {id: C, text: "Class maps for BGP must use match-any", explanation: "Incorrect. With a single match statement, match-all and match-any behave the same."}
+      - {id: D, text: "CoPP cannot classify TCP sessions", explanation: "Incorrect. CoPP classifies TCP by ports normally."}
+    answer: [B]
+    explanation: "Add 'permit tcp host 10.0.12.2 eq bgp host 10.0.12.1'. Both directions of session initiation must be matched."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show policy-map control-plane
+       Control Plane
+        Service-policy input: COPP-POLICY
+          Class-map: COPP-MGMT (match-all)
+            8214 packets, 701233 bytes
+            5 minute offered rate 3000 bps, drop rate 1000 bps
+            Match: access-group name COPP-MGMT
+            police:
+                cir 8000 bps, bc 1500 bytes
+              conformed 7022 packets, 520113 bytes; actions:
+                transmit
+              exceeded 1192 packets, 181120 bytes; actions:
+                drop
+      ```
+    choices:
+      - {id: A, text: "No management traffic has been dropped by CoPP", explanation: "Incorrect. 1192 packets exceeded the rate and were dropped."}
+      - {id: B, text: "The policy is applied to the GigabitEthernet interfaces", explanation: "Incorrect. It is applied to the control plane."}
+      - {id: C, text: "Some management traffic exceeds the 8 kbps rate and is dropped, which can make SSH slow", explanation: "Correct. The exceeded counter and drop rate show the policer is dropping."}
+      - {id: D, text: "The CIR is configured in bytes per second", explanation: "Incorrect. 'cir 8000 bps' is bits per second."}
+    answer: [C]
+    explanation: "Size management classes for normal peaks (for example file transfers with SCP) and restrict the sources instead of using very low rates."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0008
+    difficulty: medium
+    type: single
+    question: "In which order are classes in a CoPP policy map evaluated?"
+    choices:
+      - {id: A, text: "From the highest police rate to the lowest", explanation: "Incorrect. Rates do not influence order."}
+      - {id: B, text: "Alphabetically by class-map name, unless a sequence number is configured for each class", explanation: "Incorrect. Names do not influence order."}
+      - {id: C, text: "All classes in parallel, and the most specific match wins", explanation: "Incorrect. MQC uses first match."}
+      - {id: D, text: "In the order they appear in the policy map; the first match applies", explanation: "Correct. class-default catches everything that matched no other class."}
+    answer: [D]
+    explanation: "Put the most important and most specific classes (routing) first, management next, and a catch-all class last."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      OSPF adjacencies on R1 (10.0.13.1) went down after CoPP was applied; the catch-all class drops traffic. Refer to the routing class ACL. What is the cause?
+      ```
+      ip access-list extended COPP-ROUTING
+       permit ospf any host 10.0.13.1
+       permit eigrp any host 10.0.13.1
+      ```
+    choices:
+      - {id: A, text: "OSPF hellos are sent to 224.0.0.5, so a destination of host 10.0.13.1 misses them", explanation: "Correct. Multicast hellos fall through to the catch-all class."}
+      - {id: B, text: "OSPF must be matched with 'permit udp any any eq 89'", explanation: "Incorrect. OSPF is IP protocol 89, not UDP."}
+      - {id: C, text: "The 'eigrp' entry must be removed for OSPF to match", explanation: "Incorrect. Extra entries do not prevent OSPF matching."}
+      - {id: D, text: "CoPP cannot match routing protocols", explanation: "Incorrect. Routing classes are a standard CoPP design element."}
+    answer: [A]
+    explanation: "Use 'permit ospf any any' or include 224.0.0.5/224.0.0.6. EIGRP uses 224.0.0.10, so the EIGRP entry has the same problem."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0010
+    difficulty: easy
+    type: single
+    question: "Which transport and port should a CoPP class match for SNMP polling of the router?"
+    choices:
+      - {id: A, text: "TCP 161", explanation: "Incorrect. SNMP uses UDP."}
+      - {id: B, text: "UDP 162", explanation: "Incorrect. UDP 162 is where the manager receives traps, which the router sends, not receives."}
+      - {id: C, text: "UDP 161", explanation: "Correct. Get and set requests from the NMS arrive on UDP 161."}
+      - {id: D, text: "UDP 514", explanation: "Incorrect. UDP 514 is syslog."}
+    answer: [C]
+    explanation: "Restrict the SNMP class to the NMS addresses and give it a modest rate."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0011
+    difficulty: medium
+    type: single
+    question: "What does 'police 64000 conform-action transmit exceed-action drop' do inside a CoPP class?"
+    choices:
+      - {id: A, text: "It allows up to 64 000 packets per second and drops the rest", explanation: "Incorrect. Without the 'pps' keyword, the rate is in bits per second."}
+      - {id: B, text: "It queues traffic above 64 kbps until bandwidth is free", explanation: "Incorrect. Policing drops or remarks; it does not queue."}
+      - {id: C, text: "It limits the class to 64 kbps toward the CPU and drops excess traffic", explanation: "Correct. Conforming traffic is transmitted to the CPU; excess is dropped."}
+      - {id: D, text: "It marks traffic above 64 kbps with DSCP 0 and still delivers every packet to the route processor", explanation: "Incorrect. The exceed action is drop, not remark."}
+    answer: [C]
+    explanation: "Some platforms police CoPP in packets per second ('police rate <n> pps'); check what the platform supports."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0012
+    difficulty: medium
+    type: single
+    question: "A CoPP policy has classes for routing, management and a final class matching all other IP traffic with 'drop'. Users can no longer ping the router. What is the most likely reason?"
+    choices:
+      - {id: A, text: "ICMP to the router is not in any permitted class and is dropped by the catch-all class", explanation: "Correct. Add an ICMP class with a small rate if pings should work."}
+      - {id: B, text: "CoPP blocks ICMP to the router by default, even before any policy is attached to the control plane", explanation: "Incorrect. Without a policy, no CoPP filtering is done."}
+      - {id: C, text: "ICMP is transit traffic and is not seen by CoPP", explanation: "Incorrect. Pings to the router's own address go to the CPU."}
+      - {id: D, text: "The routing class matches ICMP and polices it", explanation: "Incorrect. A routing class does not normally match ICMP."}
+    answer: [A]
+    explanation: "Plan classes for every legitimate type of control and management traffic before applying a dropping catch-all."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0013
+    difficulty: hard
+    type: single
+    question: "On a Catalyst 9000 switch running IOS XE 17, an engineer runs 'show policy-map control-plane' before configuring anything and sees system-cpp-policy. What does this mean?"
+    choices:
+      - {id: A, text: "A previous administrator applied a custom CoPP policy that must be removed", explanation: "Incorrect. system-cpp-policy is created by the system."}
+      - {id: B, text: "The switch has a default, system-defined CoPP policy that is always applied", explanation: "Correct. Catalyst 9000 switches protect the CPU with a built-in policy whose class rates can be tuned."}
+      - {id: C, text: "CoPP is not supported, so the switch only displays an empty sample policy", explanation: "Incorrect. The policy is active and has counters."}
+      - {id: D, text: "The switch booted in recovery mode and loaded a temporary policy until the configuration is restored", explanation: "Incorrect. It is normal operation."}
+    answer: [B]
+    explanation: "On routers, CoPP is typically configured by the administrator; on Catalyst 9000, the default policy exists and is adjusted rather than removed."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0014
+    difficulty: medium
+    type: single
+    question: "Which keyword in an ACL for a CoPP class matches Telnet sessions that the router receives?"
+    choices:
+      - {id: A, text: "permit tcp any any eq 2323, because IOS XE moves Telnet to a high port when SSH is enabled", explanation: "Incorrect. 2323 is not the Telnet port."}
+      - {id: B, text: "permit udp any any eq 23", explanation: "Incorrect. Telnet uses TCP."}
+      - {id: C, text: "permit tcp any eq 23 any", explanation: "Incorrect. That matches source port 23, which applies to replies sent by a Telnet server elsewhere."}
+      - {id: D, text: "permit tcp any any eq telnet", explanation: "Correct. Telnet uses destination TCP port 23."}
+    answer: [D]
+    explanation: "Telnet should normally be disabled on VTYs ('transport input ssh'); if it is classified, give it a very low rate or drop it."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      SSH sessions from the management station 10.0.99.10 to R1 hang, while sessions from 10.0.98.10 work. Refer to the configuration. What is the cause?
+      ```
+      ip access-list extended COPP-MGMT
+       permit tcp 10.0.98.0 0.0.0.255 any eq 22
+      ip access-list extended COPP-UNDESIRED
+       permit tcp any any eq 22
+       permit tcp any any eq telnet
+      policy-map COPP-POLICY
+       class COPP-MGMT
+        police 256000 conform-action transmit exceed-action drop
+       class COPP-UNDESIRED
+        police 8000 conform-action drop exceed-action drop
+      ```
+    choices:
+      - {id: A, text: "SSH from 10.0.99.10 matches COPP-UNDESIRED, which drops all of it", explanation: "Correct. It is not in the management ACL, so it falls into the class that drops SSH."}
+      - {id: B, text: "The management class rate of 256 kbps is too low for SSH", explanation: "Incorrect. Sessions from 10.0.98.10 work within the same class."}
+      - {id: C, text: "CoPP classes cannot match the same port twice", explanation: "Incorrect. Overlaps are allowed; first match wins."}
+      - {id: D, text: "The class-default drops SSH from 10.0.99.10", explanation: "Incorrect. The packets match COPP-UNDESIRED before class-default."}
+    answer: [A]
+    explanation: "Add 10.0.99.0/24 to COPP-MGMT. 'show policy-map control-plane' shows the matches increasing in COPP-UNDESIRED."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0016
+    difficulty: medium
+    type: single
+    question: "What happens to traffic that matches no user-defined class in a CoPP policy map?"
+    choices:
+      - {id: A, text: "It is dropped, because CoPP uses an implicit deny", explanation: "Incorrect. Unmatched traffic goes to class-default, which has no action unless one is configured."}
+      - {id: B, text: "It is evaluated by class-default, using its configured action (none by default)", explanation: "Correct. Without a police action, class-default transmits traffic to the CPU."}
+      - {id: C, text: "It bypasses the control plane and is forwarded by CEF like transit traffic", explanation: "Incorrect. It still goes to the CPU."}
+      - {id: D, text: "It is policed at the rate of the last configured class", explanation: "Incorrect. Rates are not inherited."}
+    answer: [B]
+    explanation: "Many designs police class-default to a moderate rate rather than drop it, to avoid breaking unknown but necessary control traffic."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about CoPP are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It uses the Modular QoS CLI (class maps and policy maps)", explanation: "Correct. CoPP is built with MQC."}
+      - {id: B, text: "It filters transit traffic before CEF forwards it", explanation: "Incorrect. Transit traffic is handled by interface ACLs, uRPF and QoS."}
+      - {id: C, text: "It can rate-limit routing protocol traffic separately from management traffic", explanation: "Correct. Each class has its own police action."}
+      - {id: D, text: "It replaces the need for VTY access-class filters", explanation: "Incorrect. Use both; they complement each other."}
+    answer: [A, C]
+    explanation: "CoPP protects CPU availability; access-class, AAA and SSH settings protect the management sessions themselves."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0018
+    difficulty: easy
+    type: single
+    question: "Which command shows CoPP class counters and drops on a router?"
+    choices:
+      - {id: A, text: "show policy-map interface GigabitEthernet0/0/0", explanation: "Incorrect. This shows an interface policy, not the control-plane policy."}
+      - {id: B, text: "show policy-map control-plane", explanation: "Correct. It shows each class, matches, conformed and exceeded counters."}
+      - {id: C, text: "show control-plane host open-ports", explanation: "Incorrect. It lists listening ports, not CoPP counters."}
+      - {id: D, text: "show ip access-lists", explanation: "Incorrect. ACL counters may increase but do not show police actions."}
+    answer: [B]
+    explanation: "Compare counters before and after a test (for example an SSH login) to see which class the traffic hit."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0019
+    difficulty: hard
+    type: single
+    question: "An engineer adds 'deny tcp any any eq 22' at the top of the ACL used by the CoPP class COPP-UNDESIRED, which drops traffic. What is the effect on SSH traffic?"
+    choices:
+      - {id: A, text: "SSH to the router is dropped, because 'deny' means drop", explanation: "Incorrect. In a classification ACL, deny only means 'not matched'."}
+      - {id: B, text: "SSH is excluded from COPP-UNDESIRED and is evaluated by the following classes", explanation: "Correct. The packet continues to the next class map in the policy."}
+      - {id: C, text: "SSH is blocked on the VTY lines, because CoPP ACL entries are also applied as access-class filters", explanation: "Incorrect. VTY lines are not affected by CoPP ACLs."}
+      - {id: D, text: "The policy is rejected because CoPP ACLs cannot contain deny entries", explanation: "Incorrect. Deny entries are allowed."}
+    answer: [B]
+    explanation: "Always read CoPP ACLs as match/no-match; the police action of the class decides drop or transmit."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0020
+    difficulty: medium
+    type: single
+    question: "A router is the HTTP/HTTPS server for a web GUI. Which CoPP class design is most appropriate for it?"
+    choices:
+      - {id: A, text: "Do not classify web traffic; class-default will handle it", explanation: "Incorrect. Explicit classes give better control and visibility."}
+      - {id: B, text: "Match TCP 80 and 443 from any source and transmit without policing", explanation: "Incorrect. This leaves the CPU open to floods from anywhere."}
+      - {id: C, text: "Match UDP 80 and 443 in the routing class so web sessions are never dropped by the policer", explanation: "Incorrect. HTTP and HTTPS use TCP (except HTTP/3, which IOS XE does not serve)."}
+      - {id: D, text: "Match TCP 80 and 443 from the management subnet in a management class with a moderate rate", explanation: "Correct. Restrict by source and give it enough rate for normal use."}
+    answer: [D]
+    explanation: "Disable 'ip http server' when only HTTPS is needed, and limit sources with 'ip http access-class' too."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0021
+    difficulty: medium
+    type: single
+    question: "Why is the routing protocol class usually placed first and given the most generous rate in a CoPP policy?"
+    choices:
+      - {id: A, text: "Because routing packets are larger than management packets", explanation: "Incorrect. Size is not the reason."}
+      - {id: B, text: "Because MQC processes only the first class of a CoPP policy in hardware and the rest in software", explanation: "Incorrect. Order affects matching, not where it is processed."}
+      - {id: C, text: "Because routing protocols are encrypted", explanation: "Incorrect. Most routing protocols are not encrypted."}
+      - {id: D, text: "Because dropping routing packets causes adjacency loss and network-wide outages", explanation: "Correct. Routing stability is the highest priority for the control plane."}
+    answer: [D]
+    explanation: "Typical order: routing (BGP, OSPF, EIGRP), management (SSH, SNMP, HTTPS), normal (ICMP), undesirable, and class-default."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0022
+    difficulty: hard
+    type: scenario
+    question: |-
+      After applying CoPP, the eBGP session over IPv6 with 2001:db8:12::2 dropped while IPv4 BGP stayed up. Refer to the configuration. What is the cause?
+      ```
+      ip access-list extended COPP-BGP4
+       permit tcp any any eq bgp
+       permit tcp any eq bgp any
+      class-map match-all COPP-ROUTING
+       match access-group name COPP-BGP4
+      policy-map COPP-POLICY
+       class COPP-ROUTING
+       class class-default
+        police 8000 conform-action transmit exceed-action drop
+      ```
+    choices:
+      - {id: A, text: "IPv6 BGP uses UDP 179 and must be matched separately", explanation: "Incorrect. BGP over IPv6 still uses TCP 179."}
+      - {id: B, text: "The IPv4 ACL does not match IPv6 packets, so IPv6 BGP falls into the low-rate class-default", explanation: "Correct. Add an IPv6 ACL and 'match access-group name' for it in the routing class (with match-any)."}
+      - {id: C, text: "The routing class has no police action, so its traffic is dropped", explanation: "Incorrect. With no action, matched traffic is transmitted."}
+      - {id: D, text: "CoPP cannot handle IPv6 traffic", explanation: "Incorrect. CoPP can classify IPv6 with IPv6 ACLs."}
+    answer: [B]
+    explanation: "Change the class to 'class-map match-any COPP-ROUTING' and add 'match access-group name COPP-BGP6' that references an IPv6 ACL."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-3.3-q0023
+    difficulty: hard
+    type: config-task
+    question: "Build a CoPP policy on R1: a routing class for BGP (both port directions), OSPF and EIGRP with no limit; a management class for SSH, HTTPS and SNMP from 10.0.99.0/24 at 256 kbps; an ICMP class at 64 kbps; and police class-default at 32 kbps. Apply it and list verification commands."
+    model_answer: |
+      ip access-list extended COPP-ROUTING
+       permit tcp any any eq bgp
+       permit tcp any eq bgp any
+       permit ospf any any
+       permit eigrp any any
+      ip access-list extended COPP-MGMT
+       permit tcp 10.0.99.0 0.0.0.255 any eq 22
+       permit tcp 10.0.99.0 0.0.0.255 any eq 443
+       permit udp 10.0.99.0 0.0.0.255 any eq snmp
+      ip access-list extended COPP-ICMP
+       permit icmp any any
+      class-map match-all CM-ROUTING
+       match access-group name COPP-ROUTING
+      class-map match-all CM-MGMT
+       match access-group name COPP-MGMT
+      class-map match-all CM-ICMP
+       match access-group name COPP-ICMP
+      policy-map COPP-POLICY
+       class CM-ROUTING
+       class CM-MGMT
+        police 256000 conform-action transmit exceed-action drop
+       class CM-ICMP
+        police 64000 conform-action transmit exceed-action drop
+       class class-default
+        police 32000 conform-action transmit exceed-action drop
+      control-plane
+       service-policy input COPP-POLICY
+      end
+      show policy-map control-plane
+      show ip access-lists COPP-MGMT
+    explanation: "The routing class has no police action, so matched routing traffic is always transmitted. Test management access from a second session before saving."
+    references: *R
+    source: original

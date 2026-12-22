@@ -1,0 +1,371 @@
+certification: enarsi-300-410-v1.1
+topic: "4.1.a"
+questions:
+  - id: enarsi-300-410-v1.1-4.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "A VTY line is configured with 'login' but no 'password'. What happens when a user opens a Telnet session to the router (without AAA)?"
+    choices:
+      - {id: A, text: "The user is logged in without any prompt because no password exists", explanation: "Incorrect. IOS refuses the session instead."}
+      - {id: B, text: "The connection is closed with 'Password required, but none set'", explanation: "Correct. 'login' requires a line password that is not configured."}
+      - {id: C, text: "The user is prompted for a username from the local database on the router", explanation: "Incorrect. That requires 'login local'."}
+      - {id: D, text: "The router uses the enable secret as the line password for the session", explanation: "Incorrect. The enable secret is not used as a VTY password."}
+    answer: [B]
+    explanation: "Without AAA: 'login' uses the line password; 'login local' uses usernames; 'no login' allows access without authentication."
+    references: &R ["https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf", "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which line command makes the VTY lines authenticate users against the local username database (without AAA)?"
+    choices:
+      - {id: A, text: "transport input local", explanation: "Incorrect. 'transport input' selects the allowed protocols for the line."}
+      - {id: B, text: "password local", explanation: "Incorrect. This sets a line password literally called 'local'."}
+      - {id: C, text: "login authentication default", explanation: "Incorrect. This applies an AAA method list and needs 'aaa new-model'."}
+      - {id: D, text: "login local", explanation: "Correct. Users must enter a username and password configured with 'username'."}
+    answer: [D]
+    explanation: "SSH needs a username, so 'login local' (or AAA) is required for SSH on VTY lines."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "What is the default EXEC timeout of an idle console or VTY session on Cisco IOS XE?"
+    choices:
+      - {id: A, text: "5 minutes", explanation: "Incorrect. 5 minutes is a common hardened setting, not the default."}
+      - {id: B, text: "30 minutes", explanation: "Incorrect. This is not the default."}
+      - {id: C, text: "10 minutes", explanation: "Correct. 'exec-timeout 10 0' is the default."}
+      - {id: D, text: "Never; idle sessions stay open until the user exits", explanation: "Incorrect. That needs 'exec-timeout 0 0'."}
+    answer: [C]
+    explanation: "'exec-timeout <minutes> <seconds>'. Use 'exec-timeout 0 0' only in labs; it leaves sessions open indefinitely."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Telnet attempts to R1 are refused, while SSH works. Refer to the configuration. Which statement is correct?
+      ```
+      line vty 0 15
+       login local
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "Telnet is refused because the lines accept only SSH", explanation: "Correct. 'transport input ssh' excludes Telnet."}
+      - {id: B, text: "Telnet is refused because 'login local' supports only SSH clients", explanation: "Incorrect. 'login local' works with Telnet too."}
+      - {id: C, text: "Telnet is refused because no access-class is applied to the VTY lines", explanation: "Incorrect. Without an access-class, no source filtering occurs."}
+      - {id: D, text: "Telnet requires a separate set of lines, such as 'line vty 16 31'", explanation: "Incorrect. Any VTY line can accept any permitted protocol."}
+    answer: [A]
+    explanation: "This is the desired hardened configuration. 'transport input telnet ssh' would allow both."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0005
+    difficulty: medium
+    type: single
+    question: "Which command restricts which hosts can open sessions to the VTY lines?"
+    choices:
+      - {id: A, text: "ip access-group MGMT in, configured under line vty 0 15", explanation: "Incorrect. 'ip access-group' is an interface command."}
+      - {id: B, text: "access-class MGMT in", explanation: "Correct. It filters inbound VTY sessions by source address."}
+      - {id: C, text: "access-class MGMT out, configured on all VTY lines", explanation: "Incorrect. 'out' filters sessions that users start from the router to other devices."}
+      - {id: D, text: "ip ssh source-interface MGMT", explanation: "Incorrect. This sets the source of outgoing SSH sessions and takes an interface."}
+    answer: [B]
+    explanation: "Use a standard ACL listing the management hosts; add 'ipv6 access-class' for IPv6 management."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0006
+    difficulty: medium
+    type: single
+    question: "Which line command prevents console log messages from interrupting a command that is being typed?"
+    choices:
+      - {id: A, text: "no logging console, configured in global mode", explanation: "Incorrect. That suppresses console logging completely."}
+      - {id: B, text: "terminal monitor on the console line", explanation: "Incorrect. 'terminal monitor' shows logs on VTY sessions."}
+      - {id: C, text: "exec-timeout 0 0", explanation: "Incorrect. That disables the idle timeout."}
+      - {id: D, text: "logging synchronous", explanation: "Correct. IOS reprints the input line after the message."}
+    answer: [D]
+    explanation: "Apply 'logging synchronous' under 'line con 0' and 'line vty 0 15'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. A support engineer must disconnect a stuck remote session. Which command does it?
+      ```
+      R1# show users
+          Line       User       Host(s)              Idle       Location
+      *  0 con 0     admin      idle                 00:00:00
+       867 vty 1     ops        idle                 02:13:08 10.0.99.25
+      ```
+    choices:
+      - {id: A, text: "clear line vty 1", explanation: "Correct. It resets the VTY line used by the stuck session."}
+      - {id: B, text: "clear line 0", explanation: "Incorrect. Line 0 is the console session of the engineer."}
+      - {id: C, text: "disconnect ops", explanation: "Incorrect. 'disconnect' closes outgoing sessions of the current user, not other lines."}
+      - {id: D, text: "no line vty 1", explanation: "Incorrect. This is not a valid way to end a session."}
+    answer: [A]
+    explanation: "'clear line 867' (the absolute line number) works as well. A shorter 'exec-timeout' prevents stale sessions."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0008
+    difficulty: easy
+    type: single
+    question: "What are the default console port settings of Cisco IOS XE routers?"
+    choices:
+      - {id: A, text: "115200 baud, 8 data bits, no parity, 1 stop bit", explanation: "Incorrect. Some platforms can be set to 115200, but it is not the usual default."}
+      - {id: B, text: "9600 baud, 7 data bits, even parity, 2 stop bits", explanation: "Incorrect. The data bits, parity and stop bits are wrong."}
+      - {id: C, text: "9600 baud, 8 data bits, no parity, 1 stop bit", explanation: "Correct. 9600 8N1 with no flow control."}
+      - {id: D, text: "19200 baud, 8 data bits, odd parity, 1 stop bit", explanation: "Incorrect. This is not the default."}
+    answer: [C]
+    explanation: "A garbled console usually means a speed mismatch between the terminal emulator and the 'speed' setting on 'line con 0'."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0009
+    difficulty: medium
+    type: single
+    question: "Which command blocks logins for 120 seconds when 5 failed attempts occur within 60 seconds?"
+    choices:
+      - {id: A, text: "login delay 120 attempts 5", explanation: "Incorrect. 'login delay' only adds a delay between attempts."}
+      - {id: B, text: "security passwords min-length 120", explanation: "Incorrect. It sets the minimum password length."}
+      - {id: C, text: "exec-timeout 2 0, configured under every VTY line", explanation: "Incorrect. This closes idle sessions."}
+      - {id: D, text: "login block-for 120 attempts 5 within 60", explanation: "Correct. It enters quiet mode after repeated failures."}
+    answer: [D]
+    explanation: "Combine with 'login quiet-mode access-class <acl>' so management hosts can still log in during quiet mode."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 is under a password-guessing attack and has entered login quiet mode. Administrators at 10.0.99.0/24 are locked out too. Refer to the configuration. What should be added?
+      ```
+      login block-for 300 attempts 3 within 60
+      ip access-list standard MGMT-HOSTS
+       permit 10.0.99.0 0.0.0.255
+      ```
+    choices:
+      - {id: A, text: "login quiet-mode access-class MGMT-HOSTS", explanation: "Correct. Hosts permitted by the ACL can still log in while quiet mode is active."}
+      - {id: B, text: "access-class MGMT-HOSTS out under the VTY lines", explanation: "Incorrect. 'out' controls sessions started from the router."}
+      - {id: C, text: "login delay 0, so that legitimate users are not slowed down", explanation: "Incorrect. Delay does not override quiet mode."}
+      - {id: D, text: "no login block-for, which is the only way to keep admin access", explanation: "Incorrect. The quiet-mode exception keeps protection and admin access."}
+    answer: [A]
+    explanation: "Also apply 'access-class MGMT-HOSTS in' to the VTY lines so attackers cannot reach the login prompt at all."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which statement about 'service password-encryption' is correct?"
+    choices:
+      - {id: A, text: "It converts line passwords to strong scrypt hashes", explanation: "Incorrect. It uses reversible type 7."}
+      - {id: B, text: "It obscures plain-text passwords with reversible type 7 encoding", explanation: "Correct. It only prevents casual viewing."}
+      - {id: C, text: "It encrypts SSH sessions to the VTY lines", explanation: "Incorrect. SSH encryption is independent."}
+      - {id: D, text: "It is required before 'enable secret' can be configured", explanation: "Incorrect. 'enable secret' is hashed regardless."}
+    answer: [B]
+    explanation: "Prefer 'secret' forms (type 8/9) for usernames and enable; type 7 can be reversed easily."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0012
+    difficulty: hard
+    type: single
+    question: "Management sessions arrive on an interface in VRF MGMT. The VTY lines have 'access-class MGMT-HOSTS in', and all sessions from the VRF are refused even from permitted hosts. Which change fixes this?"
+    choices:
+      - {id: A, text: "Apply 'ip access-group MGMT-HOSTS in' on the VRF interface", explanation: "Incorrect. That filters the interface but does not change the VTY check."}
+      - {id: B, text: "Move the VTY lines into the VRF with 'vrf forwarding MGMT'", explanation: "Incorrect. Lines are not assigned to VRFs this way."}
+      - {id: C, text: "Use 'access-class MGMT-HOSTS in vrf-also'", explanation: "Correct. Without 'vrf-also', the access-class applies only to connections from the global table."}
+      - {id: D, text: "Remove 'transport input ssh' from the lines", explanation: "Incorrect. The protocol is not the problem."}
+    answer: [C]
+    explanation: "With 'vrf-also' the ACL is evaluated for sessions arriving through any VRF."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "Which command, under 'line vty 0 15', disables all incoming remote sessions on the lines?"
+    choices:
+      - {id: A, text: "no login", explanation: "Incorrect. It removes authentication, which opens access instead of closing it."}
+      - {id: B, text: "transport output none", explanation: "Incorrect. This controls sessions started from the line to other devices."}
+      - {id: C, text: "exec-timeout 0 1", explanation: "Incorrect. It sets a one-second idle timeout but sessions still connect."}
+      - {id: D, text: "transport input none", explanation: "Correct. No protocol may connect to the lines."}
+    answer: [D]
+    explanation: "Useful for devices managed only from the console or through other means."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      With AAA enabled, an administrator expects the console to accept only local users, but the console asks for nothing and drops straight to the prompt. Refer to the configuration. What is the cause?
+      ```
+      aaa new-model
+      aaa authentication login VTY-LIST group TAC-GRP local
+      line con 0
+       login local
+      line vty 0 15
+       login authentication VTY-LIST
+      ```
+    choices:
+      - {id: A, text: "The console needs 'transport input ssh' before authentication is enforced", explanation: "Incorrect. The console is not a network transport line."}
+      - {id: B, text: "With AAA enabled, 'login local' is ignored, and no default or named list applies to the console", explanation: "Correct. Define a list (default or named) and apply it to the console."}
+      - {id: C, text: "The console uses VTY-LIST automatically because it is the only list", explanation: "Incorrect. Named lists apply only where referenced."}
+      - {id: D, text: "AAA cannot authenticate console users", explanation: "Incorrect. AAA can authenticate the console."}
+    answer: [B]
+    explanation: "Add 'aaa authentication login CON local' and 'login authentication CON' under 'line con 0' (or define a default list)."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0015
+    difficulty: easy
+    type: single
+    question: "Which command shows the status, speed and settings of the router's lines, including the console and VTY lines?"
+    choices:
+      - {id: A, text: "show sessions all", explanation: "Incorrect. 'show sessions' lists outgoing sessions of the current user."}
+      - {id: B, text: "show interfaces line", explanation: "Incorrect. This is not a valid command."}
+      - {id: C, text: "show ip interface brief vty", explanation: "Incorrect. VTY lines are not IP interfaces."}
+      - {id: D, text: "show line", explanation: "Correct. It lists all lines and their state; 'show line vty 0' shows details."}
+    answer: [D]
+    explanation: "'show users' lists who is logged in; 'show line' shows the line configuration and status."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0016
+    difficulty: medium
+    type: single
+    question: "A user with privilege level 1 logs in through a VTY line configured with 'privilege level 15' and 'login' (no AAA). At which level does the session start?"
+    choices:
+      - {id: A, text: "Level 1, because the user typed no enable password", explanation: "Incorrect. The line privilege level overrides the default level 1."}
+      - {id: B, text: "Level 15", explanation: "Correct. The line places every user that logs in on it at level 15."}
+      - {id: C, text: "Level 0, because line passwords map to level 0", explanation: "Incorrect. Level 0 is not used by default."}
+      - {id: D, text: "The login fails because privilege 15 requires AAA", explanation: "Incorrect. Line privilege works without AAA."}
+    answer: [B]
+    explanation: "This bypasses the enable password, so it should be avoided in production. Per-user privilege with 'login local' is better."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Remote administrators sometimes cannot log in because all VTY lines are used by idle sessions. Refer to the configuration. Which change gives the NOC a guaranteed line without opening the device to everyone?
+      ```
+      line vty 0 4
+       access-class ALL-ADMINS in
+       login local
+       transport input ssh
+       exec-timeout 0 0
+      ```
+    choices:
+      - {id: A, text: "Configure 'line vty 4' with 'access-class NOC-ONLY in' and set a non-zero exec-timeout on all lines", explanation: "Correct. Users connect to the lowest free line, so the last line stays free for the NOC."}
+      - {id: B, text: "Remove 'access-class' from all lines so the NOC can use any line", explanation: "Incorrect. That opens the lines to everyone and does not free them."}
+      - {id: C, text: "Set 'transport input telnet ssh' on all lines so more protocols can be used", explanation: "Incorrect. More protocols do not create more lines."}
+      - {id: D, text: "Lower the console speed to keep VTY sessions shorter", explanation: "Incorrect. The console speed is unrelated."}
+    answer: [A]
+    explanation: "Also replace 'exec-timeout 0 0' with a sensible value so idle sessions are released."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two settings harden the console line? (Choose two.)"
+    choices:
+      - {id: A, text: "exec-timeout 5 0", explanation: "Correct. Unattended console sessions close after 5 idle minutes."}
+      - {id: B, text: "transport input all", explanation: "Incorrect. This applies to network lines and would weaken them."}
+      - {id: C, text: "login authentication CON (a local or AAA list)", explanation: "Correct. Users must authenticate at the console."}
+      - {id: D, text: "no exec, configured with 'privilege level 15'", explanation: "Incorrect. 'no exec' disables the EXEC on the line and would lock out the console."}
+    answer: [A, C]
+    explanation: "Physical access is a risk too; authenticate the console and limit idle sessions."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0019
+    difficulty: medium
+    type: single
+    question: "An administrator on a VTY session does not see any log messages while debugging. Which command shows them in that session?"
+    choices:
+      - {id: A, text: "logging synchronous, configured under line vty 0 15", explanation: "Incorrect. It only reprints the input after messages."}
+      - {id: B, text: "terminal monitor", explanation: "Correct. Log and debug messages are copied to the current terminal session."}
+      - {id: C, text: "logging console debugging", explanation: "Incorrect. That sends messages to the console port, not to VTY sessions."}
+      - {id: D, text: "show logging | include vty", explanation: "Incorrect. It filters the buffer once; it does not stream messages."}
+    answer: [B]
+    explanation: "'logging monitor <level>' controls the severity sent to monitor sessions; 'terminal no monitor' stops it."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0020
+    difficulty: hard
+    type: single
+    question: "After a password-recovery procedure, a router boots with an empty configuration. Which configuration register value is normally restored afterwards so the router loads its startup configuration again?"
+    choices:
+      - {id: A, text: "0x2142", explanation: "Incorrect. 0x2142 ignores the startup configuration and is used during recovery."}
+      - {id: B, text: "0x2100", explanation: "Incorrect. 0x2100 boots to ROMMON."}
+      - {id: C, text: "0x2102", explanation: "Correct. 0x2102 boots normally and loads the startup configuration."}
+      - {id: D, text: "0x0000", explanation: "Incorrect. This is not a normal operating value."}
+    answer: [C]
+    explanation: "Recovery requires console access; that is why the console must be physically protected. 'no service password-recovery' can disable the procedure."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0021
+    difficulty: medium
+    type: scenario
+    question: |-
+      An engineer can SSH to R1 from 10.0.99.25, but connections from 10.0.98.40 time out at the login stage. Refer to the configuration. Why?
+      ```
+      ip access-list standard VTY-ACL
+       permit host 10.0.99.25
+      line vty 0 15
+       access-class VTY-ACL in
+       login local
+       transport input ssh
+      ```
+    choices:
+      - {id: A, text: "SSH supports only one source at a time", explanation: "Incorrect. Many SSH sessions can be open at once."}
+      - {id: B, text: "The host 10.0.98.40 is not permitted by VTY-ACL, so its session is refused", explanation: "Correct. The implicit deny of the standard ACL blocks other sources."}
+      - {id: C, text: "VTY lines accept only one subnet because of 'login local'", explanation: "Incorrect. 'login local' does not filter sources."}
+      - {id: D, text: "The ACL must be extended and match TCP 22", explanation: "Incorrect. A standard ACL works for access-class."}
+    answer: [B]
+    explanation: "Add 'permit 10.0.98.0 0.0.0.255' to VTY-ACL. 'show ip access-lists VTY-ACL' shows the match counters."
+    references: *R
+    source: original
+
+  - id: enarsi-300-410-v1.1-4.1.a-q0022
+    difficulty: hard
+    type: config-task
+    question: "Harden R1's lines: console with local authentication through an AAA list, 5-minute timeout and synchronous logging; VTY 0-15 with SSH only, AAA default login list (TACACS+ group TAC-GRP then local), access only from 10.0.99.0/24 including connections that arrive through VRFs, a 10-minute timeout, and a login block of 120 s after 3 failures in 60 s with an exception for the management subnet. Include verification."
+    model_answer: |
+      aaa new-model
+      aaa authentication login default group TAC-GRP local
+      aaa authentication login CON local
+      ip access-list standard MGMT-HOSTS
+       permit 10.0.99.0 0.0.0.255
+      login block-for 120 attempts 3 within 60
+      login quiet-mode access-class MGMT-HOSTS
+      line con 0
+       login authentication CON
+       exec-timeout 5 0
+       logging synchronous
+      line vty 0 15
+       access-class MGMT-HOSTS in vrf-also
+       transport input ssh
+       exec-timeout 10 0
+       logging synchronous
+      end
+      show line
+      show users
+      show login
+      show ip access-lists MGMT-HOSTS
+    explanation: "The VTY lines use the default AAA list automatically. Keep a local privileged user so the fallback works."
+    references: *R
+    source: original
