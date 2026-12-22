@@ -1,0 +1,52 @@
+id: ccna-lab-17-12-prompt-selection-supervised-agent
+title: "Select a prompt for a generative-AI system and run it inside a supervised agent workflow"
+track: ccna
+module: 17-automation-and-programmability
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.4 Explain AI (generative and predictive) and machine learning in network operations"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.1 Describe the role of agentic AI in network operations (confirm on the official exam page)"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.2 Select a prompt to send to a generative AI system (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml, vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Any computer or VM with Python 3.10+, PyYAML and pytest (free) - Tasks 1-6 run offline on captured outputs"
+  - "Cisco IOSv 15.9 (CML reference platform image) for the live run in Task 7 - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04 containers (free) for PC20 and SRV10 in the live run; netmiko (free) on AUTO1"
+  - >-
+    No AI service or API key is required: recorded model answers are provided. Optionally paste the selected prompt into
+    an assistant your organisation has approved for INTERNAL data and validate its real answer
+  - "3 licensed nodes plus an unmanaged switch and 2 containers (5 nodes): fits the CML-Free node limit"
+summary: >-
+  For ticket INC-1712 (VLAN 20 cannot reach SMB on the file server) learners rank five candidate prompts by hand, then
+  score them against a rubric for persona, task, instructions, data classification with redaction, context and output
+  format. They validate three model answers for JSON shape, evidence quoted verbatim from the context, read-only
+  follow-ups and a safe proposed change, repair a colleague's agent workflow design (redact before the model, validate
+  after it, human approval before change, verify after) and run it against captured outputs and live against R1.
+nodes:
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 with Python 3.10+, PyYAML, netmiko, pytest"
+    os: "Ubuntu 22.04"
+    config: scripts/lab1712.py
+    role: "Agent host 10.0.99.100"
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Branch router 10.0.99.81, ACL VLAN20-IN on Gi0/1 (starts with the INC-1712 fault)"
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+  - {name: PC20, type: workstation, image: "Ubuntu 22.04 container", role: "VLAN 20 user 10.0.20.15"}
+  - {name: SRV10, type: server, image: "Ubuntu 22.04 container", role: "File server 10.0.100.10 (TCP 445, 443 listeners)"}
+links:
+  - {a: "AUTO1:ens3", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "PC20:eth0", subnet: "10.0.20.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "SRV10:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:6.4"
+  - "ccna-200-301-v2.0:5.1"
+  - "ccna-200-301-v2.0:5.2"

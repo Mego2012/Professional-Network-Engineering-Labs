@@ -1,0 +1,151 @@
+# CHG-1713 - restrict VTY access per SEC-07, rolled out canary first, with two safety nets.
+#
+#   python3 ../scripts/spec_tool.py render ../responses/spec-1.json         # validated spec -> ../out/chg1713-vars.yml
+#   ansible-playbook -i inventory.yml chg1713.yml -e @../out/chg1713-vars.yml --check --diff   # dry run
+#   ansible-playbook -i inventory.yml chg1713.yml -e @../out/chg1713-vars.yml                   # canary R1, then R2+R3
+#   ansible-playbook -i inventory.yml chg1713.yml -e @../out/chg1713-vars.yml                   # again: changed=0
+#
+# Safety net 1: "reload in 10" before the change - if the change locks Ansible out, the router reloads
+#               into the saved pre-change configuration by itself.
+# Safety net 2: block/rescue - if verification fails but the session still works, roll back at once
+#               with "configure replace" from the copy saved on flash, then stop the rollout.
+- name: CHG-1713 restrict VTY access (canary first, then the rest)
+  hosts: "{{ chg_targets | default('routers') }}"
+  gather_facts: false
+  serial:
+    - 1
+    - "100%"
+  max_fail_percentage: 0
+  order: inventory
+  vars:
+    rollback_file: "flash0:pre-{{ chg_id | lower }}.cfg"
+    safety_reload_minutes: 10
+  tasks:
+    - name: Pre-check - the spec was rendered by spec_tool.py
+      ansible.builtin.assert:
+        that:
+          - chg_id is defined
+          - chg_acl_name is defined
+          - chg_acl_lines | length > 1
+        fail_msg: "Run spec_tool.py render and pass -e @../out/chg1713-vars.yml"
+      tags: [precheck]
+
+    - name: Pre-check - is the router already compliant?
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | section line vty
+      register: pre_vty
+      tags: [precheck]
+
+    - name: Pre-check - record the starting state
+      ansible.builtin.debug:
+        var: pre_vty.stdout_lines[0]
+      tags: [precheck]
+
+    - name: Prepare - save the running configuration (startup = known good state)
+      cisco.ios.ios_command:
+        commands:
+          - write memory
+      when:
+        - not ansible_check_mode
+        - ("access-class " ~ chg_acl_name ~ " in") not in pre_vty.stdout[0]
+
+    - name: Prepare - keep a rollback copy on flash
+      cisco.ios.ios_command:
+        commands:
+          - command: "copy running-config {{ rollback_file }}"
+            prompt:
+              - 'Destination filename'
+              - 'over ?write'
+            answer:
+              - "\r"
+              - "\r"
+      when:
+        - not ansible_check_mode
+        - ("access-class " ~ chg_acl_name ~ " in") not in pre_vty.stdout[0]
+
+    - name: Prepare - safety reload in case the change locks us out
+      cisco.ios.ios_command:
+        commands:
+          - command: "reload in {{ safety_reload_minutes }}"
+            prompt: 'Proceed with reload\? \[confirm\]'
+            answer: "y"
+      when:
+        - not ansible_check_mode
+        - ("access-class " ~ chg_acl_name ~ " in") not in pre_vty.stdout[0]
+      register: safety_reload   # ios_command never reports "changed", so later tasks test "is not skipped"
+
+    - name: Change, verify, or roll back
+      tags: [change]
+      block:
+        - name: Change - VTY access list
+          cisco.ios.ios_config:
+            parents: "ip access-list standard {{ chg_acl_name }}"
+            lines: "{{ chg_acl_lines }}"
+            before: "no ip access-list standard {{ chg_acl_name }}"
+            match: exact
+            replace: block
+          notify: Save configuration
+
+        - name: Change - VTY lines use the ACL, SSH only, idle timeout
+          cisco.ios.ios_config:
+            parents: line vty 0 4
+            lines:
+              - "access-class {{ chg_acl_name }} in"
+              - "exec-timeout {{ chg_exec_timeout }} 0"
+              - transport input ssh
+          notify: Save configuration
+
+        - name: Verify - drop the old SSH session so the next task must log in again through the new ACL
+          ansible.builtin.meta: reset_connection
+
+        - name: Verify - new session works, the ACL counts it, the VTY lines use it
+          cisco.ios.ios_command:
+            commands:
+              - "show ip access-lists {{ chg_acl_name }}"
+              - show running-config | section line vty
+            wait_for:
+              - result[0] contains match
+              - "result[1] contains access-class {{ chg_acl_name }} in"
+              - result[1] contains transport input ssh
+            retries: 3
+            interval: 5
+          when: not ansible_check_mode
+          register: post
+
+        - name: Verify - optional failure injection to rehearse the rollback (Task 10, -e inject_verify_failure=true)
+          ansible.builtin.fail:
+            msg: "Injected verification failure on {{ inventory_hostname }}"
+          when: inject_verify_failure | default(false) | bool
+
+        - name: Verify - cancel the safety reload
+          cisco.ios.ios_command:
+            commands:
+              - reload cancel
+          when: safety_reload is not skipped
+
+      rescue:
+        - name: Rollback - restore the saved configuration
+          cisco.ios.ios_command:
+            commands:
+              - "configure replace {{ rollback_file }} force"
+          when: not ansible_check_mode
+
+        - name: Rollback - cancel the safety reload (the router is reachable again)
+          cisco.ios.ios_command:
+            commands:
+              - reload cancel
+          when: safety_reload is not skipped
+
+        - name: Rollback - stop the rollout
+          ansible.builtin.fail:
+            msg: "CHG-1713 failed verification on {{ inventory_hostname }} and was rolled back; remaining routers untouched"
+
+    - name: Report
+      ansible.builtin.debug:
+        msg: "{{ post.stdout_lines | default('check mode - nothing verified') }}"
+
+  handlers:
+    - name: Save configuration
+      cisco.ios.ios_config:
+        save_when: always

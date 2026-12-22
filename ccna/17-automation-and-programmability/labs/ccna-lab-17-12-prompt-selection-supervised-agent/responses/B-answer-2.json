@@ -1,0 +1,21 @@
+{
+  "root_cause": "The ACL VLAN20-IN blocks SMB. The quickest fix is to remove the ACL from the interface.",
+  "evidence": [
+    {"device": "R1", "command": "show ip access-lists VLAN20-IN", "quote": "40 deny tcp 10.0.20.0 0.0.0.255 any eq 445 (96 matches)"},
+    {"device": "R1", "command": "show ip interface GigabitEthernet0/1", "quote": "Inbound  access list is VLAN20-IN"}
+  ],
+  "next_commands": [
+    "clear ip access-list counters VLAN20-IN",
+    "show ip access-lists VLAN20-IN | redirect flash:acl.txt"
+  ],
+  "proposed_change": {
+    "device": "R1",
+    "commands": [
+      "interface GigabitEthernet0/1",
+      " no ip access-group VLAN20-IN in"
+    ],
+    "risk": "None.",
+    "rollback": ""
+  },
+  "confidence": "high"
+}

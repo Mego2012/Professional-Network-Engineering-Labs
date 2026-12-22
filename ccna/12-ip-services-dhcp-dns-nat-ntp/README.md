@@ -33,6 +33,10 @@ Prerequisites: [Module 09 — Static Routing](../09-static-routing/README.md). R
 | 4.5 Describe the use of syslog features including facilities and levels | [Module 15](../15-device-management/README.md) (primary); Lab 12-02 applies syslog with NTP-synchronised timestamps |
 | 1.10 Verify IP parameters for Client OS (Windows, Mac OS, Linux) | Host verification commands |
 
+| Blueprint (CCNA 200-301 v2.0, from 2027-02-03) | Covered in |
+|---|---|
+| 4.4 Diagnose issues with DNS records (A, AAAA, CNAME, MX, NS, and PTR) to support host, web application, and mail server access by name | DNS, Diagnosing DNS record problems; Labs 12-04, 12-05 (and Lab 02-03) |
+
 SNMP (4.4), syslog (4.5), SSH (4.8) and TFTP/FTP (4.9) are in [Module 15](../15-device-management/README.md);
 QoS (4.7) is introduced in [ENCOR 10 — QoS](../../ccnp-enterprise/encor/10-qos/README.md).
 
@@ -85,6 +89,28 @@ DNS uses UDP 53 (TCP 53 for zone transfers and large responses). IOS acts as a D
 (`ip name-server`, `ip domain lookup`) and can hold static host entries (`ip host`).
 `no ip domain-lookup` stops a mistyped command from triggering a long DNS lookup — common in labs,
 but it also disables name resolution for `ping`/`ssh` by name.
+
+#### Diagnosing DNS record problems
+
+Start with the response code, then follow every pointer to an address:
+
+| Response / evidence | Meaning | Typical record cause |
+|---|---|---|
+| `NXDOMAIN` | Name does not exist | Typo, missing record, CNAME target missing (often a missing trailing dot: `www.corp.example.com.corp.example.com.`) |
+| `NOERROR`, `ANSWER: 0` (NODATA) | Name exists, type does not | Missing AAAA (IPv6 clients fail, IPv4 works) or missing PTR |
+| `SERVFAIL` | Resolver could not get an answer | Broken delegation: NS name without a reachable address, zone failed to load, lame server |
+| Wrong address returned | Record value wrong | Wrong A/AAAA (dual-stack clients try the AAAA first and stall), stale cache (TTL) |
+| Different answers from two authoritative servers | Secondary not updated | SOA serial not incremented, zone transfer refused |
+| `dig -x` name does not resolve back | Forward-confirmed reverse DNS fails | PTR out of date; logs, SSH and mail filters affected |
+| MX target has no A/AAAA or is a CNAME | Mail cannot be delivered reliably | MX must point to a host name with address records (RFC 2181 §10.3) |
+
+```bash
+dig name A / AAAA / MX / NS / SOA       # status line, flags (aa = authoritative), sections
+dig @server name +norecurse             # ask one authoritative server directly; see referrals
+dig -x 10.0.100.80                      # PTR lookup (also works for IPv6 addresses)
+```
+
+On IOS: `show hosts` (resolver settings and cache), `clear host *`, `ping`/`traceroute` by name.
 
 ### NAT terminology
 
@@ -344,6 +370,8 @@ It sends the Offer/Ack as a unicast to the giaddr (relay interface on the client
 | [ccna-lab-12-01-dhcp-dns-nat-ntp](labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) | Fundamentals | DHCP server and relay, DNS, static NAT + PAT, authenticated NTP: a complete Internet-edge service stack on two routers | Intermediate |
 | [ccna-lab-12-02-multi-subnet-nat-ntp-syslog](labs/ccna-lab-12-02-multi-subnet-nat-ntp-syslog/README.md) | Intermediate | Per-subnet PAT (interface and pool), static PAT port forwarding on a routed public block, NTP hierarchy with access groups, syslog with time-zone timestamps | Intermediate |
 | [ccna-lab-12-03-ip-services-troubleshooting](labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) | Advanced | Seven-fault hunt: DHCP relay interface and exclusions, DNS option, NAT inside/ACL, NTP access group and trusted key | Advanced |
+| [ccna-lab-12-04-dns-records-bind-ios-client](labs/ccna-lab-12-04-dns-records-bind-ios-client/README.md) | Fundamentals | BIND zone with A, AAAA, CNAME, MX, NS and IPv4/IPv6 PTR records, queried with dig and an IOS client; NXDOMAIN vs NODATA vs SERVFAIL and four record faults | Beginner |
+| [ccna-lab-12-05-dns-record-troubleshooting](labs/ccna-lab-12-05-dns-record-troubleshooting/README.md) | Intermediate | Primary/secondary servers and a delegated subdomain; six tickets caused by AAAA, CNAME, MX, NS address, SOA serial and PTR mistakes, with a read-only audit script | Intermediate |
 
 Windows-based DHCP/DNS servers: [Windows Server — DNS](../../windows-server/03-network-services/01-dns-server/README.md),
 [DHCP and IPAM](../../windows-server/03-network-services/02-dhcp-and-ipam/README.md).
@@ -363,6 +391,7 @@ Windows-based DHCP/DNS servers: [Windows Server — DNS](../../windows-server/03
   والراوتر لا يمرر البث، لذلك نضع `ip helper-address` على واجهة البوابة في شبكة العملاء ليحوّل الطلب إلى Unicast
   نحو الخادم ويضع عنوان الواجهة في حقل giaddr لاختيار الـ Pool الصحيح. يجب استثناء عنوان البوابة بـ `ip dhcp excluded-address`.
 - **DNS:** يحوّل الأسماء إلى عناوين. أهم السجلات A وAAAA وCNAME وMX وPTR. الراوتر يعمل كعميل DNS عبر `ip name-server`.
+- **تشخيص سجلات DNS:** ابدأ برمز الاستجابة: NXDOMAIN يعني أن الاسم غير موجود، وNODATA يعني أن الاسم موجود دون هذا النوع (مثل غياب AAAA)، وSERVFAIL غالباً تفويض NS معطل. تتبّع كل مؤشر حتى العنوان: CNAME إلى هدفه، وMX إلى مضيف له سجل A، وNS إلى خادم يجيب بشكل موثوق، وتأكد أن PTR يطابق السجل الأمامي وأن الرقم التسلسلي (Serial) زاد بعد كل تعديل.
 - **NAT:** يترجم العناوين الخاصة إلى عامة. Static NAT لخادم يجب الوصول إليه من الخارج، وDynamic NAT من Pool،
   وPAT (أي `overload`) لعدد كبير من الأجهزة خلف عنوان واحد باستخدام أرقام المنافذ. يجب تحديد `ip nat inside` و`ip nat outside` بشكل صحيح.
 - **المصطلحات:** Inside Local هو العنوان الحقيقي الداخلي، وInside Global هو العنوان الذي يراه العالم الخارجي.

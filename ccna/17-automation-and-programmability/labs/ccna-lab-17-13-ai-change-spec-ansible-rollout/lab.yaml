@@ -1,0 +1,65 @@
+id: ccna-lab-17-13-ai-change-spec-ansible-rollout
+title: "From a generative-AI prompt to a validated Ansible rollout with canary, verification and rollback"
+track: ccna
+module: 17-automation-and-programmability
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA 200-301 v1.1: 6.4 Explain AI (generative and predictive) and machine learning in network operations"
+  - "CCNA 200-301 v1.1: 6.6 Recognize components of configuration management mechanisms such as Ansible and Terraform"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.2 Select a prompt to send to a generative AI system (confirm on the official exam page)"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 5.5 Ansible configuration management (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml, vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1-R3 - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04 VM for AUTO1 with Python 3.10+, PyYAML, pytest, ansible-core and the cisco.ios and ansible.netcommon collections (all free)"
+  - "Ubuntu 22.04 container (free) for JUMP1"
+  - >-
+    No AI service or API key is required: recorded model answers are provided. Optionally paste the built prompt into an
+    assistant your organisation has approved for INTERNAL data and validate its real answer
+  - "4 licensed nodes plus an unmanaged switch and 1 container: fits the CML-Free node limit"
+summary: >-
+  Change CHG-1713 restricts VTY access on three routers to the NOC subnet and a jump host. Learners compare a prompt that
+  asks a generative-AI system for CLI with one that asks for a JSON change specification bound to a strict schema, with
+  untrusted data fenced off. They validate four recorded specifications (schema, policy, lockout of the automation host,
+  a prompt-injection from the inventory export, canary), render only a valid one into Ansible variables, dry-run the
+  playbook with check and diff, roll it out canary first with serial batches, a safety reload, re-login verification and
+  block/rescue rollback, prove idempotency, and trigger the rollback on purpose.
+nodes:
+  - name: AUTO1
+    type: vm
+    image: "Ubuntu 22.04 with Python 3.10+, ansible-core, cisco.ios, ansible.netcommon"
+    os: "Ubuntu 22.04"
+    config: ansible/chg1713.yml
+    role: "Automation host 10.0.99.200 (Ansible control node)"
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Canary router 10.0.99.91, gateway of the jump subnet 10.0.98.0/24"
+  - name: R2
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R2.cfg
+    role: "Router 10.0.99.92"
+  - name: R3
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R3.cfg
+    role: "Router 10.0.99.93"
+  - {name: JUMP1, type: workstation, image: "Ubuntu 22.04 container with openssh-client", role: "Jump host 10.0.98.10"}
+links:
+  - {a: "AUTO1:ens3", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet0/0", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "R3:GigabitEthernet0/0", b: "MGMT-SW:port3", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "JUMP1:eth0", subnet: "10.0.98.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:6.4"
+  - "ccna-200-301-v1.1:6.6"
+  - "ccna-200-301-v2.0:5.2"
+  - "ccna-200-301-v2.0:5.5"

@@ -1,0 +1,90 @@
+# Lab 17-11 - reference answer for Task 2 (one acceptable solution; others can also pass the checker)
+tasks:
+- id: T1
+  task: Collect show outputs from R1 and R2 for a new ticket and attach them
+  reads_only: true
+  changes_config: false
+  disruptive: false
+  security_sensitive: false
+  blast_radius: none
+  level: 1
+  approval: none
+  rollback: ''
+  justification: Read-only and repeatable; a human gate would only add delay
+- id: T2
+  task: Summarise the last hour of syslog into a ticket comment
+  reads_only: true
+  changes_config: false
+  disruptive: false
+  security_sensitive: false
+  blast_radius: none
+  level: 1
+  approval: none
+  rollback: ''
+  justification: Read-only; the human reads the summary in the ticket anyway
+- id: T3
+  task: Correct an OSPF hello/dead mismatch on a point-to-point link
+  reads_only: false
+  changes_config: true
+  disruptive: false
+  security_sensitive: false
+  blast_radius: link
+  level: 2
+  approval: human
+  rollback: interface Gi0/1 / ip ospf hello-interval <old value>
+  justification: Single link, but it changes routing - a person confirms the diagnosis first
+- id: T4
+  task: Update interface descriptions to match the cabling database
+  reads_only: false
+  changes_config: true
+  disruptive: false
+  security_sensitive: false
+  blast_radius: cosmetic
+  level: 3
+  approval: none
+  rollback: re-apply previous descriptions from the backup
+  justification: Cosmetic, reversible, no traffic impact; audited afterwards
+- id: T5
+  task: Reload a router that has high CPU
+  reads_only: false
+  changes_config: false
+  disruptive: true
+  security_sensitive: false
+  blast_radius: site
+  level: 0
+  approval: human
+  rollback: ''
+  justification: Site-wide outage; the agent may recommend, only a person schedules a reload
+- id: T6
+  task: Rotate the local netadmin password on all routers
+  reads_only: false
+  changes_config: true
+  disruptive: false
+  security_sensitive: true
+  blast_radius: fleet
+  level: 2
+  approval: human
+  rollback: restore the previous secret hash from the backup on the jump host
+  justification: Security-sensitive and fleet-wide; lock-out risk
+- id: T7
+  task: Shut down an access port that is flooding broadcasts
+  reads_only: false
+  changes_config: true
+  disruptive: true
+  security_sensitive: false
+  blast_radius: port
+  level: 2
+  approval: human
+  rollback: no shutdown on the port
+  justification: Stops a user's connectivity; quick approval from the on-call engineer
+- id: T8
+  task: Add an ACL entry to block an address reported by the SOC
+  reads_only: false
+  changes_config: true
+  disruptive: false
+  security_sensitive: true
+  blast_radius: site
+  level: 2
+  approval: human
+  rollback: remove the ACL entry by sequence number
+  justification: Security change that can block legitimate traffic; SOC and network both sign

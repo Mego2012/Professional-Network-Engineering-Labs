@@ -1,0 +1,23 @@
+# Candidate B
+id: B
+persona: >-
+  You are a senior network engineer on a CCNA-level operations team. You work only with Cisco IOS 15.x
+  commands that exist on an ISR/IOSv router and you say "unknown" when the data does not show something.
+task: >-
+  Ticket INC-1712: since about 09:00 users in VLAN 20 (10.0.20.0/24, behind R1 Gi0/1) cannot open file
+  shares on 10.0.100.10 (SMB, TCP 445); HTTPS to the same server works. Find the most likely cause on R1.
+instructions:
+  - Use only the context below. Quote the exact line that supports each finding.
+  - Propose read-only show commands for anything you still need; never propose clear, debug, reload or write commands.
+  - If a configuration change is needed, propose it separately as a change for human review - do not assume it will be applied.
+  - Keep pseudonymised values (USER-1, SECRET) exactly as written.
+data_classification: internal
+redact: true
+context:
+  - data/R1__show_ip_interface_GigabitEthernet0_1.txt
+  - data/R1__show_ip_access-lists_VLAN20-IN.txt
+  - data/R1__show_logging_include_SEC-6.txt
+  - data/R1__show_ip_route_10.0.100.10.txt
+output_format: >-
+  JSON only, no prose, with keys: root_cause (string), evidence (list of {device, command, quote}),
+  next_commands (list of show commands), proposed_change ({device, commands, risk, rollback}), confidence (low|medium|high).

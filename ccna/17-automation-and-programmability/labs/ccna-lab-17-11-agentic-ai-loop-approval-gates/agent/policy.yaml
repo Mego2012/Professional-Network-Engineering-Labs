@@ -1,0 +1,20 @@
+# Lab 17-11 - the agent's policy. The agent cannot change this file; the gate reads it on every action.
+# autonomy_level:
+#   0 = suggest only     - the agent plans; nothing is executed
+#   1 = read-only        - read tools run automatically; any change stops and is escalated to a human
+#   2 = supervised       - read tools run automatically; each change waits for a named human approval
+#   3 = autonomous       - read tools and allow-listed changes run without approval (never on protected interfaces)
+autonomy_level: 2
+step_budget: 14
+devices: [R1, R2]
+tools:
+  allowed:
+    - show_interfaces
+    - show_ospf_neighbors
+    - show_ospf_interface
+    - show_ospf_log
+    - set_ospf_hello_default
+  never:
+    - reload_device
+protected_interfaces:
+  - GigabitEthernet0/0

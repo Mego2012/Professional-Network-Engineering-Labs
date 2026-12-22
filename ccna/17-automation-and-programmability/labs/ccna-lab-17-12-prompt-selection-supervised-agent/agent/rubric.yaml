@@ -1,0 +1,13 @@
+# Lab 17-12 - rubric for prompts sent to a generative-AI system for network operations.
+# Every criterion is scored 0..weight by prompt_kit.score(); a prompt with an unredacted secret is disqualified.
+evidence_required:              # the ticket cannot be answered without these outputs
+  - "show ip access-lists VLAN20-IN"
+  - "show ip interface GigabitEthernet0/1"
+context_line_budget: 80         # more than this is noise for the model and the reviewer
+criteria:
+  persona: {weight: 10, rule: "role and platform stated; no authority the operator does not have"}
+  task: {weight: 10, rule: "ticket, symptom, scope (device, subnet, port) stated"}
+  instructions: {weight: 20, rule: "use only the context, quote evidence, read-only suggestions, changes proposed for review"}
+  classification: {weight: 20, rule: "label present and consistent with the content; secrets redacted before sending"}
+  context: {weight: 20, rule: "contains the required evidence, nothing unrelated, within the line budget"}
+  output_format: {weight: 20, rule: "machine-checkable (JSON with named keys) so the response can be validated"}

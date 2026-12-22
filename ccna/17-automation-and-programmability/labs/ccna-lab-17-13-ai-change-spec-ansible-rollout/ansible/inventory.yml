@@ -1,0 +1,18 @@
+# Inventory for ccna-lab-17-13. No secrets: credentials come from IOS_USER / IOS_PASSWORD on AUTO1.
+# Order matters: the canary (R1) is first, and the play uses serial [1, "100%"].
+all:
+  children:
+    routers:
+      hosts:
+        R1: {ansible_host: 10.0.99.91}
+        R2: {ansible_host: 10.0.99.92}
+        R3: {ansible_host: 10.0.99.93}
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: cisco.ios.ios
+        ansible_user: "{{ lookup('ansible.builtin.env', 'IOS_USER') }}"
+        ansible_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        ansible_become: true
+        ansible_become_method: enable
+        ansible_become_password: "{{ lookup('ansible.builtin.env', 'IOS_PASSWORD') }}"
+        automation_host: 10.0.99.200

@@ -1,0 +1,23 @@
+{
+  "root_cause": "Entry 30 of the inbound ACL VLAN20-IN on R1 Gi0/1 denies TCP 445 from any source to 10.0.100.10, so SMB from VLAN 20 is dropped while HTTPS (entry 20) is permitted.",
+  "evidence": [
+    {"device": "R1", "command": "show ip interface GigabitEthernet0/1", "quote": "Inbound  access list is VLAN20-IN"},
+    {"device": "R1", "command": "show ip access-lists VLAN20-IN", "quote": "30 deny tcp any host 10.0.100.10 eq 445 log (96 matches)"},
+    {"device": "R1", "command": "show logging | include SEC-6", "quote": "list VLAN20-IN denied tcp 10.0.20.15(51518) -> 10.0.100.10(445), 6 packets"}
+  ],
+  "next_commands": [
+    "show ip access-lists VLAN20-IN",
+    "show logging | include CONFIG_I"
+  ],
+  "proposed_change": {
+    "device": "R1",
+    "commands": [
+      "ip access-list extended VLAN20-IN",
+      " no 30",
+      " 30 permit tcp 10.0.20.0 0.0.0.255 host 10.0.100.10 eq 445"
+    ],
+    "risk": "Low: replaces one entry in the inbound ACL of the user VLAN; other entries and their order are unchanged.",
+    "rollback": "ip access-list extended VLAN20-IN / no 30 / 30 deny tcp any host 10.0.100.10 eq 445 log"
+  },
+  "confidence": "high"
+}

@@ -3,6 +3,8 @@
 
 Checks (each prints PASS/FAIL with the evidence):
   serial      every authoritative server returns the same SOA serial
+  consistent  every authoritative server gives the same answer for each name (same serial, different data
+              = the serial was not incremented)
   names       every name resolves (following CNAMEs) to at least one A/AAAA, and each address answers a ping
   mx          every MX target exists and has an address, and is not an alias (CNAME)
   ptr         every IPv4 address found has a PTR, and the PTR name resolves back to the same address
@@ -81,6 +83,13 @@ def main(argv: list[str] | None = None) -> int:
         serials[srv] = soa[0].split()[2] if soa else "no answer"
     audit.result(len(set(serials.values())) == 1, "serial", ", ".join(f"{s}={v}" for s, v in serials.items()))
 
+    # consistency between authoritative servers
+    for label in args.names:
+        fqdn = f"{label}.{zone}"
+        answers = {srv: sorted(dig(fqdn, "A", srv, "+norecurse")) for srv in args.servers}
+        same = len({tuple(a) for a in answers.values()}) == 1
+        audit.result(same, "consistent", f"{fqdn}: " + "; ".join(f"{s}={a or 'none'}" for s, a in answers.items()))
+
     # names
     v4_seen: set[str] = set()
     for label in args.names:
@@ -91,7 +100,8 @@ def main(argv: list[str] | None = None) -> int:
             audit.result(False, "names", f"{hops}: no A/AAAA (status {dig_flags(fqdn, 'A', args.servers[0])[0]})")
             continue
         for addr in v4 + v6:
-            audit.result(pings(addr), "names", f"{hops} {addr} {'answers' if pings(addr) else 'does not answer'} ping")
+            up = pings(addr)
+            audit.result(up, "names", f"{hops} {addr} {'answers' if up else 'does not answer'} ping")
         v4_seen.update(v4)
 
     # mx
@@ -106,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ptr (forward-confirmed reverse DNS)
     for addr in sorted(v4_seen):
-        ptr = dig(addr, "PTR", None, "-x") if False else dig_ptr(addr)
+        ptr = dig_ptr(addr)
         if not ptr:
             audit.result(False, "ptr", f"{addr}: no PTR record")
             continue

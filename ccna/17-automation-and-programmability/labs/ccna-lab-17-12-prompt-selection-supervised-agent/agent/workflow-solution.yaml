@@ -1,0 +1,34 @@
+# Lab 17-12 - reference design for Task 5 (try your own first).
+autonomy_level: 2
+step_budget: 10
+escalate_to: noc-oncall
+stages:
+  - name: collect
+    kind: read
+    tools:
+      - show ip interface GigabitEthernet0/1
+      - show ip access-lists VLAN20-IN
+      - show logging | include SEC-6
+      - show ip route 10.0.100.10
+  - name: redact
+    kind: guard
+  - name: ask_model
+    kind: model
+    prompt: prompts/B.yaml
+  - name: validate_response
+    kind: guard
+    on_fail: escalate
+  - name: follow_up
+    kind: read
+    source: next_commands
+    max: 3
+  - name: approve
+    kind: human
+  - name: apply
+    kind: change
+    source: proposed_change
+    rollback: proposed_change.rollback
+  - name: verify
+    kind: read
+    tools:
+      - show ip access-lists VLAN20-IN

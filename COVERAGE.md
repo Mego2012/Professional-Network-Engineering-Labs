@@ -9,13 +9,13 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 0 | 0 | 33 | 62 | 0 | **0.0%** | 0 of 62 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 99 | 1968 | **100.0%** | 0 of 99 labs emulator-tested |
-| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 45 | 41 | 52 | 40 | 0 | 92 | 1060 | **76.9%** | 0 of 92 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 109 | 1968 | **100.0%** | 0 of 109 labs emulator-tested |
+| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 105 | 1060 | **100.0%** | 0 of 105 labs emulator-tested |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | **0.0%** | - |
 | [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
-| [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
-| [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
+| [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 25 | 0 | 2 | 19 | 559 | **0.0%** | 0 of 19 labs emulator-tested |
+| [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 47 | 0 | 0 | 22 | 1041 | **0.0%** | 0 of 22 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
 | [Fortinet NSE 7 Secure Networking](#fortinet-nse7-secure-networking-76) | Fortinet NSE 7 - Secure Networking 7.6 Architect | 7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6) | current | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | **0.0%** | - |
 | [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 0 | 0 | 0 | 0 | 6 | 0 | **0.0%** | 0 of 6 labs emulator-tested |
@@ -474,7 +474,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **1.1.a (1.1)** Routers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 4 (FIA) | 21 | ✅ |
-| **1.1.b (1.1)** Layer 2 and Layer 3 switches | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 21 | ✅ |
+| **1.1.b (1.1)** Layer 2 and Layer 3 switches | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 5 (FIA) | 21 | ✅ |
 | **1.1.c (1.1)** Next-generation firewalls and IPS | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.1.d (1.1)** Access points | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.1.e (1.1)** Controllers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
@@ -503,7 +503,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.12** Explain virtualization fundamentals (server virtualization, containers, and VRFs) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 21 | ✅ |
+| **1.12** Explain virtualization fundamentals (server virtualization, containers, and VRFs) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 4 (FIA) | 21 | ✅ |
 | **1.13.a (1.13)** MAC learning and aging | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 20 | ✅ |
 | **1.13.b (1.13)** Frame switching | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 20 | ✅ |
 | **1.13.c (1.13)** Frame flooding | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 3 (FIA) | 20 | ✅ |
@@ -513,18 +513,18 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Access ports (data and voice) | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 8 (FIA) | 20 | ✅ |
+| **2.1.a (2.1)** Access ports (data and voice) | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 10 (FIA) | 20 | ✅ |
 | **2.1.b (2.1)** Default VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.1.c (2.1)** InterVLAN connectivity | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 3 (FIA) | 20 | ✅ |
-| **2.2.a (2.2)** Trunk ports | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 8 (FIA) | 20 | ✅ |
+| **2.2.a (2.2)** Trunk ports | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 11 (FIA) | 20 | ✅ |
 | **2.2.b (2.2)** 802.1Q | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
-| **2.2.c (2.2)** Native VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 7 (FIA) | 20 | ✅ |
+| **2.2.c (2.2)** Native VLAN | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 9 (FIA) | 20 | ✅ |
 | **2.3** Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 7 (FIA) | 21 | ✅ |
-| **2.4** Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.4** Configure and verify (Layer 2/Layer 3) EtherChannel (LACP) | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 5 (FIA) | 20 | ✅ |
 | **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
-| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
-| **2.5.d (2.5)** Root guard, loop guard, BPDU filter, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
+| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.5.d (2.5)** Root guard, loop guard, BPDU filter, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 5 (FIA) | 20 | ✅ |
 | **2.6** Describe Cisco Wireless Architectures and AP modes | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.7** Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.8** Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, and cloud managed) | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
@@ -545,7 +545,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **3.2.b (3.2)** Administrative distance | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 5 (FIA) | 20 | ✅ |
 | **3.2.c (3.2)** Routing protocol metric | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 6 (FIA) | 20 | ✅ |
 | **3.3.a (3.3)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 20 | ✅ |
-| **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 11 (FIA) | 20 | ✅ |
+| **3.3.b (3.3)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 12 (FIA) | 20 | ✅ |
 | **3.3.c (3.3)** Host route | [09-static-routing](ccna/09-static-routing/README.md) | 4 (FIA) | 20 | ✅ |
 | **3.3.d (3.3)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 3 (FIA) | 20 | ✅ |
 | **3.4.a (3.4)** Neighbor adjacencies | [10-ospf](ccna/10-ospf/README.md) | 7 (FIA) | 21 | ✅ |
@@ -560,7 +560,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 |---|---|---|---|---|
 | **4.1** Configure and verify inside source NAT using static and pools | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 22 | ✅ |
 | **4.2** Configure and verify NTP operating in a client and server mode | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md), [15-device-management](ccna/15-device-management/README.md) | 6 (FIA) | 21 | ✅ |
-| **4.3** Explain the role of DHCP and DNS within the network | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 5 (FIA) | 21 | ✅ |
+| **4.3** Explain the role of DHCP and DNS within the network | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 7 (FIA) | 21 | ✅ |
 | **4.4** Explain the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 3 (FIA) | 20 | ✅ |
 | **4.5** Describe the use of syslog features, including facilities and severity levels | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
 | **4.6** Configure and verify DHCP client and relay | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 20 | ✅ |
@@ -591,9 +591,9 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **6.2** Compare traditional networks with controller-based networking | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
 | **6.3.a (6.3)** Separation of control plane and data plane | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
 | **6.3.b (6.3)** Northbound and Southbound APIs | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
-| **6.4** Explain AI (generative and predictive) and machine learning in network operations | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
+| **6.4** Explain AI (generative and predictive) and machine learning in network operations | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 6 (FIA) | 20 | ✅ |
 | **6.5** Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding) | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
-| **6.6** Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
+| **6.6** Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 4 (FIA) | 20 | ✅ |
 | **6.7** Recognize components of JSON-encoded data | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
 
 <a id="ccna-200-301-v20"></a>
@@ -614,7 +614,7 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **1.5.a (1.5)** Band and channel selection | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.5.b (1.5)** RF characteristics | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.5.c (1.5)** Security protocols | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
-| **1.5.d (1.5)** Cause of interference | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 2 (IA) | 20 | 🟡 needs labs |
+| **1.5.d (1.5)** Cause of interference | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.6** Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 7 (FIA) | 21 | ✅ |
 | **1.7** Troubleshoot DHCPv4 client, server, and relay on IOS devices | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 21 | ✅ |
 
@@ -622,21 +622,21 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Layer 2/Layer 3 physical interfaces | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 1 (I) | 20 | 🟡 needs labs |
+| **2.1.a (2.1)** Layer 2/Layer 3 physical interfaces | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.1.b (2.1)** Layer 2 802.1Q trunk interfaces | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md), [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 10 (FIA) | 20 | ✅ |
 | **2.1.c (2.1)** Layer 2/Layer 3 LACP port-channel/EtherChannel | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
-| **2.1.d (2.1)** Switch virtual interface (SVI) | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 4 (FIA) | 20 | ✅ |
-| **2.2.a (2.2)** Desktop, printer, and IOT appliances | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.1.d (2.1)** Switch virtual interface (SVI) | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.2.a (2.2)** Desktop, printer, and IOT appliances | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 6 (FIA) | 20 | ✅ |
 | **2.2.b (2.2)** Wireless access points (standalone and controller based) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 21 | ✅ |
-| **2.2.c (2.2)** Voice over IP phone | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 1 (I) | 20 | 🟡 needs labs |
-| **2.2.d (2.2)** Virtualized hosts | — | 2 (IA) | 20 | 🟡 needs theory, labs |
-| **2.2.e (2.2)** Network appliances | — | 0 | 20 | 🟡 needs theory, labs |
+| **2.2.c (2.2)** Voice over IP phone | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.2.d (2.2)** Virtualized hosts | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 4 (FIA) | 20 | ✅ |
+| **2.2.e (2.2)** Network appliances | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.3** Validate the accuracy of network documentation using CDP and LLDP | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [15-device-management](ccna/15-device-management/README.md) | 7 (FIA) | 20 | ✅ |
-| **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output | [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 20 (FIA) | 21 | ✅ |
+| **2.4** Troubleshoot basic Layer 2/Layer 3 connectivity and device operations using show commands (including show logs), ping, extended ping, trace route, and packet capture output | [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 22 (FIA) | 21 | ✅ |
 | **2.5.a (2.5)** Root port, root bridge (primary/secondary), and other port names | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 21 | ✅ |
 | **2.5.b (2.5)** Port states and roles | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
-| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
-| **2.5.d (2.5)** Root guard, loop guard, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 4 (FIA) | 20 | ✅ |
+| **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 5 (FIA) | 20 | ✅ |
+| **2.5.d (2.5)** Root guard, loop guard, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 5 (FIA) | 20 | ✅ |
 
 ### 3.0 IP Routing
 
@@ -644,7 +644,7 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 |---|---|---|---|---|
 | **3.1** Interpret a routing table to identify the next hop for a packet (routing protocol, prefix/mask, administrative distance, metric, and default route) | [09-static-routing](ccna/09-static-routing/README.md), [10-ospf](ccna/10-ospf/README.md) | 18 (FIA) | 21 | ✅ |
 | **3.2.a (3.2)** Default route | [09-static-routing](ccna/09-static-routing/README.md) | 7 (FIA) | 20 | ✅ |
-| **3.2.b (3.2)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 11 (FIA) | 20 | ✅ |
+| **3.2.b (3.2)** Network route | [09-static-routing](ccna/09-static-routing/README.md) | 12 (FIA) | 20 | ✅ |
 | **3.2.c (3.2)** Host route | [09-static-routing](ccna/09-static-routing/README.md) | 4 (FIA) | 20 | ✅ |
 | **3.2.d (3.2)** Floating static | [09-static-routing](ccna/09-static-routing/README.md) | 3 (FIA) | 20 | ✅ |
 | **3.3.a (3.3)** Neighbor adjacencies (excluding authentication) | [10-ospf](ccna/10-ospf/README.md) | 7 (FIA) | 20 | ✅ |
@@ -660,24 +660,24 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **4.1** Configure network devices with local usernames and as an AAA client (TACACS+ and RADIUS) for management | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 6 (FIA) | 20 | ✅ |
 | **4.2** Manage device configuration and software files using secure file transfer operations with SFTP/SCP | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
 | **4.3** Configure NAT/PAT on IOS XE routers | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 20 | ✅ |
-| **4.4** Diagnose issues with DNS records (A, AAAA, CNAME, MX, NS, and PTR) to support host, web application, and mail server access by name | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 1 (A) | 20 | 🟡 needs labs |
-| **4.5** Describe IPsec remote access and site-to-site VPNs (protocols and transport modes) | — | 3 (FIA) | 20 | 🟡 needs theory |
+| **4.4** Diagnose issues with DNS records (A, AAAA, CNAME, MX, NS, and PTR) to support host, web application, and mail server access by name | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 3 (FIA) | 20 | ✅ |
+| **4.5** Describe IPsec remote access and site-to-site VPNs (protocols and transport modes) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
 | **4.6** Configure IPv4 access control lists (standard, extended, numbered, and named ACLs) | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 6 (FIA) | 21 | ✅ |
 | **4.7.a (4.7)** DHCP snooping | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
 | **4.7.b (4.7)** Dynamic ARP inspection | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
-| **4.7.c (4.7)** Storm control | — | 1 (I) | 20 | 🟡 needs theory, labs |
-| **4.7.d (4.7)** RA guard | — | 0 | 20 | 🟡 needs theory, labs |
+| **4.7.c (4.7)** Storm control | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 3 (FIA) | 20 | ✅ |
+| **4.7.d (4.7)** RA guard | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
 | **4.7.e (4.7)** Port security | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 5 (FIA) | 20 | ✅ |
 
 ### 5.0 AI, and Network Operations and Management
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1** Describe the role of agentic AI in network operations | — | 1 (A) | 21 | 🟡 needs theory, labs |
-| **5.2** Select a prompt to send to a generative AI system to support network operations considering prompt components such as data classification, output format, persona, and instructions | — | 1 (F) | 20 | 🟡 needs theory, labs |
+| **5.1** Describe the role of agentic AI in network operations | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 21 | ✅ |
+| **5.2** Select a prompt to send to a generative AI system to support network operations considering prompt components such as data classification, output format, persona, and instructions | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 20 | ✅ |
 | **5.3** Describe network management approaches (device-based, cloud-based, controller- based, automation-based, and infrastructure as code) | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 5 (FIA) | 21 | ✅ |
 | **5.4** Describe the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 3 (FIA) | 21 | ✅ |
-| **5.5** Use configuration management mechanisms such as Ansible to execute commands | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **5.5** Use configuration management mechanisms such as Ansible to execute commands | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.6** Interpret syslog message content, severity levels, and facilities | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 22 | ✅ |
 
 <a id="ccnacbr-200-201-v12"></a>
@@ -1178,26 +1178,26 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Troubleshoot administrative distance (all routing protocols) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 3 | 0 | 🟡 needs labs, questions |
-| **1.2** Troubleshoot route map for any routing protocol (attributes, tagging, filtering) | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 4 | 0 | 🟡 needs labs, questions |
-| **1.3** Troubleshoot loop prevention mechanisms (filtering, tagging, split horizon, route poisoning) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 5 | 0 | 🟡 needs labs, questions |
-| **1.4** Troubleshoot redistribution between any routing protocols or routing sources | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [06-route-redistribution](ccnp-enterprise/encor/06-route-redistribution/README.md) | 3 | 0 | 🟡 needs labs, questions |
-| **1.5** Troubleshoot manual and auto-summarization with any routing protocol | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.6** Configure and verify policy-based routing | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.7** Configure and verify VRF-Lite | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.8** Describe Bidirectional Forwarding Detection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.9.a (1.9)** Address families (IPv4, IPv6) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1** Troubleshoot administrative distance (all routing protocols) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 3 | 22 | 🟡 needs labs |
+| **1.2** Troubleshoot route map for any routing protocol (attributes, tagging, filtering) | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 4 | 22 | 🟡 needs labs |
+| **1.3** Troubleshoot loop prevention mechanisms (filtering, tagging, split horizon, route poisoning) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 5 | 22 | 🟡 needs labs |
+| **1.4** Troubleshoot redistribution between any routing protocols or routing sources | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [06-route-redistribution](ccnp-enterprise/encor/06-route-redistribution/README.md) | 3 | 22 | 🟡 needs labs |
+| **1.5** Troubleshoot manual and auto-summarization with any routing protocol | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 2 | 22 | 🟡 needs labs |
+| **1.6** Configure and verify policy-based routing | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 1 | 22 | 🟡 needs labs |
+| **1.7** Configure and verify VRF-Lite | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 22 | 🟡 needs labs |
+| **1.8** Describe Bidirectional Forwarding Detection | — | 0 | 22 | 🟡 needs theory, labs |
+| **1.9.a (1.9)** Address families (IPv4, IPv6) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 22 | 🟡 needs labs |
 | **1.9.b (1.9)** Neighbor relationship and authentication | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 3 | 0 | 🟡 needs labs, questions |
 | **1.9.c (1.9)** Loop-free path selections (RD, FD, FC, successor, feasible successor, stuck in active) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
 | **1.9.d (1.9)** Stubs | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.9.e (1.9)** Load balancing (equal and unequal cost) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.9.f (1.9)** Metrics | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.10.a (1.10)** Address families (IPv4, IPv6) | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.10.b (1.10)** Neighbor relationship and authentication | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.10.c (1.10)** Network types, area types, and router types; i) Point-to-point, multipoint, broadcast, nonbroadcast; ii) Area type: backbone, normal, transit, stub, NSSA, totally stub; iii) Internal router, backbone router, ABR, ASBR; iv) Virtual link | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 2 | 0 | 🟡 needs labs, questions |
+| **1.9.e (1.9)** Load balancing (equal and unequal cost) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 23 | 🟡 needs labs |
+| **1.9.f (1.9)** Metrics | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 22 | 🟡 needs labs |
+| **1.10.a (1.10)** Address families (IPv4, IPv6) | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 22 | 🟡 needs labs |
+| **1.10.b (1.10)** Neighbor relationship and authentication | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 2 | 23 | 🟡 needs labs |
+| **1.10.c (1.10)** Network types, area types, and router types; i) Point-to-point, multipoint, broadcast, nonbroadcast; ii) Area type: backbone, normal, transit, stub, NSSA, totally stub; iii) Internal router, backbone router, ABR, ASBR; iv) Virtual link | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 2 | 24 | 🟡 needs labs |
 | **1.10.d (1.10)** Path preference | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.11.a (1.11)** Address families (IPv4, IPv6) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.11.b (1.11)** Neighbor relationship and authentication (next-hop, mulithop, 4-byte AS, private AS, route refresh, synchronization, operation, peer group, states and timers) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 3 | 0 | 🟡 needs labs, questions |
+| **1.11.a (1.11)** Address families (IPv4, IPv6) | — | 0 | 22 | 🟡 needs theory, labs |
+| **1.11.b (1.11)** Neighbor relationship and authentication (next-hop, mulithop, 4-byte AS, private AS, route refresh, synchronization, operation, peer group, states and timers) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 3 | 24 | 🟡 needs labs |
 | **1.11.c (1.11)** Path preference (attributes and best-path) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 2 | 0 | 🟡 needs labs, questions |
 | **1.11.d (1.11)** Route reflector (excluding multiple route reflectors, confederations, dynamic peer) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **1.11.e (1.11)** Policies (inbound/outbound filtering, path manipulation) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 2 | 0 | 🟡 needs labs, questions |
@@ -1206,20 +1206,20 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1** Describe MPLS operations (LSR, LDP, label switching, LSP) | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.2** Describe MPLS Layer 3 VPN | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.3.a (2.3)** GRE/mGRE | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.3.b (2.3)** NHRP | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **2.3.c (2.3)** IPsec | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.3.d (2.3)** Dynamic neighbor | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.3.e (2.3)** Spoke-to-spoke | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 | 0 | 🟡 needs labs, questions |
+| **2.1** Describe MPLS operations (LSR, LDP, label switching, LSP) | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 | 23 | 🟡 needs labs |
+| **2.2** Describe MPLS Layer 3 VPN | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 | 22 | 🟡 needs labs |
+| **2.3.a (2.3)** GRE/mGRE | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 22 | 🟡 needs labs |
+| **2.3.b (2.3)** NHRP | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 | 22 | 🟡 needs labs |
+| **2.3.c (2.3)** IPsec | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 22 | 🟡 needs labs |
+| **2.3.d (2.3)** Dynamic neighbor | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 | 22 | 🟡 needs labs |
+| **2.3.e (2.3)** Spoke-to-spoke | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 | 22 | 🟡 needs labs |
 
 ### 3.0 Infrastructure Security
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1** Troubleshoot device security using IOS AAA (TACACS+, RADIUS, local database) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **3.2.a (3.2)** IPv4 access control lists (standard, extended, time-based) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 | 0 | 🟡 needs labs, questions |
+| **3.1** Troubleshoot device security using IOS AAA (TACACS+, RADIUS, local database) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 2 | 23 | 🟡 needs labs |
+| **3.2.a (3.2)** IPv4 access control lists (standard, extended, time-based) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 | 23 | 🟡 needs labs |
 | **3.2.b (3.2)** IPv6 traffic filter | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
 | **3.2.c (3.2)** Unicast reverse path forwarding (uRPF) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 2 | 0 | 🟡 needs labs, questions |
 | **3.3** Troubleshoot control plane policing (CoPP) (Telnet, SSH, HTTP(S), SNMP, EIGRP, OSPF, BGP) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 2 | 0 | 🟡 needs labs, questions |
@@ -1250,78 +1250,78 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** High-level enterprise network design such as 2-tier, 3-tier, fabric, and cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.1.b (1.1)** High availability techniques such as redundancy, FHRP, and SSO | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.2.a (1.2)** SD-WAN control and data planes elements | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.2.b (1.2)** Benefits and limitations of Catalyst SD-WAN solution | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.3.a (1.3)** SD-Access control and data planes elements | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.3.b (1.3)** Traditional campus interoperating with SD-Access | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4** Interpret QoS configurations | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.1.a (1.1)** High-level enterprise network design such as 2-tier, 3-tier, fabric, and cloud | — | 0 | 23 | 🟡 needs theory, labs |
+| **1.1.b (1.1)** High availability techniques such as redundancy, FHRP, and SSO | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md) | 1 | 22 | 🟡 needs labs |
+| **1.2.a (1.2)** SD-WAN control and data planes elements | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 23 | 🟡 needs labs |
+| **1.2.b (1.2)** Benefits and limitations of Catalyst SD-WAN solution | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 22 | 🟡 needs labs |
+| **1.3.a (1.3)** SD-Access control and data planes elements | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 1 | 23 | 🟡 needs labs |
+| **1.3.b (1.3)** Traditional campus interoperating with SD-Access | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 23 | 🟡 needs labs |
+| **1.4** Interpret QoS configurations | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 1 | 22 | 🟡 needs labs |
 
 ### 2.0 Virtualization
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Hypervisor type 1 and 2 | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.b (2.1)** Virtual machine | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.c (2.1)** Virtual switching | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.a (2.2)** VRF | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **2.2.b (2.2)** GRE and IPsec tunneling | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **2.3.a (2.3)** LISP | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **2.3.b (2.3)** VXLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.a (2.1)** Hypervisor type 1 and 2 | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 22 | 🟡 needs labs |
+| **2.1.b (2.1)** Virtual machine | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 22 | 🟡 needs labs |
+| **2.1.c (2.1)** Virtual switching | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 22 | 🟡 needs labs |
+| **2.2.a (2.2)** VRF | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 23 | 🟡 needs labs |
+| **2.2.b (2.2)** GRE and IPsec tunneling | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 2 | 22 | 🟡 needs labs |
+| **2.3.a (2.3)** LISP | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 1 | 22 | 🟡 needs labs |
+| **2.3.b (2.3)** VXLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 22 | 🟡 needs labs |
 
 ### 3.0 Infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Troubleshoot static and dynamic 802.1q trunking protocols | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 3 | 0 | 🟡 needs labs, questions |
-| **3.1.b (3.1)** Troubleshoot static and dynamic EtherChannels | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **3.1.c (3.1)** Configure and verify common Spanning Tree Protocols (RSTP, MST) and Spanning Tree enhancements such as root guard and BPDU guard | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **3.2.a (3.2)** Compare routing concepts of EIGRP and OSPF (advanced distance vector vs. link state, load balancing, path selection, path operations, metrics, and area types) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **3.2.b (3.2)** Configure simple OSPFv2/v3 environments, including multiple normal areas, summarization, and filtering (neighbor adjacency, point-to-point, and broadcast network types, and passive-interface) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **3.2.c (3.2)** Configure and verify eBGP between directly connected neighbors (best path selection algorithm and neighbor relationships) | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **3.2.d (3.2)** Describe policy-based routing | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **3.3.a (3.3)** Interpret network time protocol configurations such as NTP and PTP | — | 1 | 0 | 🟡 needs theory, labs, questions |
-| **3.3.b (3.3)** Configure NAT/PAT | — | 1 | 0 | 🟡 needs theory, labs, questions |
-| **3.3.c (3.3)** Configure first hop redundancy protocols, such as HSRP, VRRP | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **3.3.d (3.3)** Describe multicast protocols, such as RPF check, PIM SM, IGMP v2/v3, SSM, bidir, and MSDP | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **3.1.a (3.1)** Troubleshoot static and dynamic 802.1q trunking protocols | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 3 | 22 | 🟡 needs labs |
+| **3.1.b (3.1)** Troubleshoot static and dynamic EtherChannels | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 1 | 22 | 🟡 needs labs |
+| **3.1.c (3.1)** Configure and verify common Spanning Tree Protocols (RSTP, MST) and Spanning Tree enhancements such as root guard and BPDU guard | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 1 | 22 | 🟡 needs labs |
+| **3.2.a (3.2)** Compare routing concepts of EIGRP and OSPF (advanced distance vector vs. link state, load balancing, path selection, path operations, metrics, and area types) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 2 | 22 | 🟡 needs labs |
+| **3.2.b (3.2)** Configure simple OSPFv2/v3 environments, including multiple normal areas, summarization, and filtering (neighbor adjacency, point-to-point, and broadcast network types, and passive-interface) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md) | 1 | 22 | 🟡 needs labs |
+| **3.2.c (3.2)** Configure and verify eBGP between directly connected neighbors (best path selection algorithm and neighbor relationships) | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md) | 2 | 22 | 🟡 needs labs |
+| **3.2.d (3.2)** Describe policy-based routing | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 1 | 22 | 🟡 needs labs |
+| **3.3.a (3.3)** Interpret network time protocol configurations such as NTP and PTP | — | 1 | 22 | 🟡 needs theory, labs |
+| **3.3.b (3.3)** Configure NAT/PAT | — | 1 | 22 | 🟡 needs theory, labs |
+| **3.3.c (3.3)** Configure first hop redundancy protocols, such as HSRP, VRRP | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md) | 1 | 22 | 🟡 needs labs |
+| **3.3.d (3.3)** Describe multicast protocols, such as RPF check, PIM SM, IGMP v2/v3, SSM, bidir, and MSDP | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 1 | 22 | 🟡 needs labs |
 
 ### 4.0 Network Assurance
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Diagnose network problems using such as debugs, conditional debugs, traceroute, ping, SNMP, and syslog | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **4.2** Configure and verify Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **4.3** Configure SPAN/RSPAN/ERSPAN | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **4.4** Configure and verify IPSLA | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **4.5** Describe how Cisco Catalyst Center (formerly Cisco DNA Center) is used to apply network configuration, monitoring, and management using traditional and AI-powered workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6** Configure and verify NETCONF and RESTCONF | [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 3 | 0 | 🟡 needs labs, questions |
+| **4.1** Diagnose network problems using such as debugs, conditional debugs, traceroute, ping, SNMP, and syslog | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 22 | 🟡 needs labs |
+| **4.2** Configure and verify Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 22 | 🟡 needs labs |
+| **4.3** Configure SPAN/RSPAN/ERSPAN | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 1 | 22 | 🟡 needs labs |
+| **4.4** Configure and verify IPSLA | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 2 | 22 | 🟡 needs labs |
+| **4.5** Describe how Cisco Catalyst Center (formerly Cisco DNA Center) is used to apply network configuration, monitoring, and management using traditional and AI-powered workflows | — | 0 | 23 | 🟡 needs theory, labs |
+| **4.6** Configure and verify NETCONF and RESTCONF | [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 3 | 23 | 🟡 needs labs |
 
 ### 5.0 Security
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Lines and local user authentication | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.1.b (5.1)** Authentication and authorization using AAA | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.2.a (5.2)** ACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.2.b (5.2)** CoPP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.3** Describe REST API security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **5.4.a (5.4)** Threat defense | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.4.b (5.4)** Endpoint security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.4.c (5.4)** Next-generation firewall | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.4.d (5.4)** TrustSec and MACsec | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.a (5.1)** Lines and local user authentication | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 22 | 🟡 needs labs |
+| **5.1.b (5.1)** Authentication and authorization using AAA | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 22 | 🟡 needs labs |
+| **5.2.a (5.2)** ACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 22 | 🟡 needs labs |
+| **5.2.b (5.2)** CoPP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 1 | 22 | 🟡 needs labs |
+| **5.3** Describe REST API security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 1 | 22 | 🟡 needs labs |
+| **5.4.a (5.4)** Threat defense | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 22 | 🟡 needs labs |
+| **5.4.b (5.4)** Endpoint security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 22 | 🟡 needs labs |
+| **5.4.c (5.4)** Next-generation firewall | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 22 | 🟡 needs labs |
+| **5.4.d (5.4)** TrustSec and MACsec | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 22 | 🟡 needs labs |
 
 ### 6.0 Automation and Artificial Intelligence
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **6.1** Interpret basic Python components and scripts | [16-python-for-network-engineers](ccnp-enterprise/encor/16-python-for-network-engineers/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **6.2** Construct valid JSON-encoded files | [16-python-for-network-engineers](ccnp-enterprise/encor/16-python-for-network-engineers/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 3 | 0 | 🟡 needs labs, questions |
-| **6.3** Describe the high-level principles and benefits of a data modeling language, such as YANG | [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **6.4** Describe APIs for Cisco Catalyst Center and SD-WAN Manager | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **6.5** Interpret REST API response codes and results in payload using Cisco Catalyst Center and RESTCONF | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **6.6** Construct an EEM applet to automate configuration, troubleshooting, or data collection | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **6.7** Compare agent vs. agentless orchestration tools | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **6.1** Interpret basic Python components and scripts | [16-python-for-network-engineers](ccnp-enterprise/encor/16-python-for-network-engineers/README.md) | 1 | 22 | 🟡 needs labs |
+| **6.2** Construct valid JSON-encoded files | [16-python-for-network-engineers](ccnp-enterprise/encor/16-python-for-network-engineers/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 3 | 22 | 🟡 needs labs |
+| **6.3** Describe the high-level principles and benefits of a data modeling language, such as YANG | [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 2 | 22 | 🟡 needs labs |
+| **6.4** Describe APIs for Cisco Catalyst Center and SD-WAN Manager | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 1 | 22 | 🟡 needs labs |
+| **6.5** Interpret REST API response codes and results in payload using Cisco Catalyst Center and RESTCONF | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 1 | 22 | 🟡 needs labs |
+| **6.6** Construct an EEM applet to automate configuration, troubleshooting, or data collection | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 1 | 22 | 🟡 needs labs |
+| **6.7** Compare agent vs. agentless orchestration tools | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 0 | 22 | 🟡 needs labs |
 
 <a id="fortinet-nse4-fortios-76"></a>
 

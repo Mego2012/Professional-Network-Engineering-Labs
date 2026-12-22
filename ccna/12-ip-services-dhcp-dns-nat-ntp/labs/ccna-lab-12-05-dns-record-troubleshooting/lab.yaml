@@ -1,0 +1,57 @@
+id: ccna-lab-12-05-dns-record-troubleshooting
+title: "DNS record troubleshooting: six tickets across AAAA, CNAME, MX, NS delegation, zone serials and PTR"
+track: ccna
+module: 12-ip-services-dhcp-dns-nat-ntp
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA 200-301 v1.1: 4.3 Explain the role of DHCP and DNS within the network"
+  - "CCNA 200-301 v2.0 (from 2027-02-03): 4.4 Diagnose issues with DNS records (confirm on the official exam page)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1 - CML-Free substitutes IOL-XE"
+  - >-
+    Ubuntu 22.04/24.04 containers or VMs (free): NS1 and NS2 with bind9 and bind9-dnsutils, SRV1 with python3 and
+    netcat-openbsd, PC1 with bind9-dnsutils, curl and Python 3.10+
+  - "An unmanaged switch node for the server LAN (GNS3 Ethernet switch / CML unmanaged switch, free)"
+  - "6 nodes: one more than the CML-Free limit - on CML-Free run the PC1 steps on NS1 and leave PC1 out"
+summary: >-
+  A primary and a secondary BIND server publish corp.example.com and delegate lab.corp.example.com. A colleague's change
+  adds a portal, an intranet alias, a new mail exchanger, the delegation and reverse records - with six mistakes. Learners
+  work six user tickets with dig, an IOS client and a read-only audit script, prove each root cause in a specific record
+  (AAAA, CNAME, MX, NS/glue address, SOA serial, PTR), fix the zone and verify both servers agree.
+nodes:
+  - name: R1
+    type: router
+    image: "IOSv 15.9"
+    config: configs/final/R1.cfg
+    role: "Gateway between client and server LANs; IOS DNS client using NS1 and NS2"
+  - {name: SRVSW, type: switch, image: "unmanaged switch", role: "Server LAN 10.0.100.0/24"}
+  - name: NS1
+    type: server
+    image: "Ubuntu 22.04 with bind9"
+    config: dns/ns1/named.conf.local
+    role: "Primary for corp.example.com and 100.0.10.in-addr.arpa, 10.0.100.53"
+  - name: NS2
+    type: server
+    image: "Ubuntu 22.04 with bind9"
+    config: dns/ns2/named.conf.local
+    role: "Secondary for corp.example.com, primary for lab.corp.example.com, 10.0.100.54"
+  - {name: SRV1, type: server, image: "Ubuntu 22.04 container", role: "srv1 .80, portal .81, mail .25, mx1 .26 (+ IPv6)"}
+  - name: PC1
+    type: workstation
+    image: "Ubuntu 22.04 container with dig, curl, Python 3"
+    config: scripts/dns_audit.py
+    role: "Helpdesk client 10.0.10.11 / 2001:db8:0:10::11"
+links:
+  - {a: "PC1:eth0", b: "R1:GigabitEthernet0/0", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SRVSW:port0", subnet: "10.0.100.0/24"}
+  - {a: "NS1:eth0", b: "SRVSW:port1", subnet: "10.0.100.0/24"}
+  - {a: "NS2:eth0", b: "SRVSW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV1:eth0", b: "SRVSW:port3", subnet: "10.0.100.0/24"}
+objectives:
+  - "ccna-200-301-v1.1:4.3"
+  - "ccna-200-301-v2.0:4.4"

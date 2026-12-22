@@ -1,0 +1,29 @@
+# Lab 17-12 Task 5 - the supervised agent workflow AS DRAFTED by a colleague. It has design flaws.
+# Fix it, then check it:   python3 scripts/lab1712.py check-workflow agent/workflow.yaml
+# Stage kinds: read (show commands only), guard (code that checks or transforms data), model (generative AI),
+# human (a named person decides), change (configuration is applied).
+autonomy_level: 3
+step_budget: 10
+escalate_to: ""
+stages:
+  - name: collect
+    kind: read
+    tools:
+      - show ip interface GigabitEthernet0/1
+      - show ip access-lists VLAN20-IN
+      - show logging | include SEC-6
+      - show ip route 10.0.100.10
+  - name: ask_model
+    kind: model
+    prompt: prompts/B.yaml
+  - name: redact
+    kind: guard
+  - name: follow_up
+    kind: read
+    source: next_commands
+    max: 20
+  - name: apply
+    kind: change
+    source: proposed_change
+  - name: approve
+    kind: human
