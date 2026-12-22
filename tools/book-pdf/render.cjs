@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.error("[page error]", e.message));
   await page.goto("file://" + path.resolve(src), { waitUntil: "load", timeout: 120000 });
-  await page.waitForFunction(() => window.__bookReady === true, null, { timeout: 1800000, polling: 1000 });
+  await page.waitForFunction(() => window.__bookReady === true, null, { timeout: Number(process.env.BOOK_TIMEOUT_MS || 1800000), polling: 1000 });
   const errors = await page.evaluate(() => window.__bookErrors);
   const pages = await page.evaluate(() => document.querySelectorAll(".pagedjs_page").length);
   await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
