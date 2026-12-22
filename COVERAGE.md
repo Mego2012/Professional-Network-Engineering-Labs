@@ -13,6 +13,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 45 | 41 | 0 | 0 | 2 | 92 | 0 | **0.0%** | 0 of 92 labs emulator-tested |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | **0.0%** | - |
+| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 0 | 0 | 0 | 4 | 19 | 0 | **0.0%** | 0 of 19 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 43 | 0 | 0 | 0 | 2 | 22 | 0 | **0.0%** | 0 of 22 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
@@ -930,6 +931,241 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/CCST
 | **5.2** Explain digital forensics and attack attribution processes: Cyber Kill Chain, MITRE ATT&CK Matrix, and Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody) | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.3** Explain the impact of compliance frameworks on incident handling: Compliance frameworks (GDPR, HIPAA, PCI-DSS, FERPA, FISMA), reporting and notification requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.4** Describe the elements of cybersecurity incident response: Policy, plan, and procedure elements; incident response lifecycle stages (NIST Special Publication 800-61 sections 2.3, 3.1-3.4) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="comptia-security-plus-sy0-801"></a>
+
+## CompTIA Security+ — SY0-801 (V8)
+
+Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928](https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928) (retrieved 2026-12-22) · Registry: [certifications/comptia-security-plus-sy0-801.yaml](certifications/comptia-security-plus-sy0-801.yaml)
+
+> Vendor-neutral exam; step 2 of the security path (docs/learning-path/SECURITY-PATH.md). The objectives PDF also holds an acronym list and a sample hardware/software list; those are study aids, not objectives, and are not registered.
+
+
+### 1.0 General Security Concepts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Defense in depth: Confidentiality, integrity, and availability (CIA); Authentication, authorization, accounting (AAA); Non-repudiation; Zero Trust principles; Least privilege | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Control categories: Technical/logical; Managerial/administrative; Physical/environmental; Operational | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Control types: Preventive; Deterring; Corrective; Detective; Compensating; Directive | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Business processes impacting security operations: Change advisory board (CAB) [Approval process]; Ownership; Stakeholders; Impact analysis; Test results; Backout planning; Fail forward; Maintenance window; Standard operating procedures (SOPs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Technical implications: Allow lists/deny lists; Restricted activities; Downtime; Service restart; Application restart; Legacy applications; Dependencies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Documentation: Updating diagrams; Updating policies/procedures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Version control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Public key infrastructure (PKI): Public key; Private key; Key escrow | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Certificates: Certificate authorities; Certificate revocation lists (CRLs); Online Certificate Status Protocol (OCSP); Self-signed; Third-party; Root of trust; Certificate signing request (CSR) generation; Wildcard | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Encryption: Protocols; Symmetric; Asymmetric; Level [Full disk, Partition, File, Volume, Database, Record]; Transport/communication; Key exchange; Algorithms; Key length | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Digital signatures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Salting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.f (1.3)** Tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.g (1.3)** Obfuscation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.h (1.3)** Hashing algorithms | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Threats, Vulnerabilities, and Attacks
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Threats: Threat feeds; Likelihood; Impact; Intelligence sources; Life cycle | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Vulnerabilities: Scoring [Common Vulnerability Scoring System (CVSS)]; Prioritization; Vulnerability types; Common Vulnerabilities and Exposures (CVE) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Threat actors: Crime syndicate/organized crime; Terrorist; Unskilled attacker; Hacktivist; Insider; Accidental/unintentional; Competitor; State-sponsored | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Motivations: Financial; Influence; Intellectual property; Notoriety; Espionage; Fear/chaos; Extortion; General curiosity; Revenge; Ideological; Political; Ethical | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Attributes of actors: Internal/external; Resources/funding; Level of sophistication/capability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Advanced persistent threat (APT) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Message-based: Email; Short Message Service (SMS); Rich Communication Services (RCS); Instant messaging; Collaboration tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Image-based: Quick response (QR) codes; Embedded content; Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Attachment-based: Embedded macros; Rich Text Format (RTF) documents; Portable Document Formats (PDFs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Browser-based: Extensions; JavaScript; Password managers; Cookies; Session tokens | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Network-based: Infrastructure devices; Virtualized devices; Session keys | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.g (2.3)** Remote access: Remote desktop; Virtual Network Computing (VNC); Virtual private network (VPN) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.h (2.3)** Endpoint-based: Mobile devices; Workstations; Servers; Tablets; Trusted devices; Built-in tools; Living-off-the-land tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.i (2.3)** Supply chain-based: Third-party providers; Managed service providers; Logistic providers; Software as a service (SaaS) providers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.j (2.3)** External media-based: Malicious Universal Serial Bus (USB) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.k (2.3)** Human-based: Impersonation; Contractor; Visitor; Biometric; Watering hole | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.l (2.3)** Internet of Things (IoT)-based: Cameras; Sensors; Printers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.m (2.3)** Operational technology (OT)-based | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Unsupported products | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Unpatched systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Obsolete systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Unmanaged systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.e (2.4)** Ports and services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.g (2.4)** Code: Hardcoded secrets; Unsafe exception handling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.h (2.4)** Operating system (OS)-based | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.i (2.4)** Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.j (2.4)** Zero-day | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.k (2.4)** Cryptographic vulnerabilities | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.l (2.4)** Unmanaged/stale credentials | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.m (2.4)** Rogue devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.n (2.4)** Shadow IT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.o (2.4)** Wireless and low-powered communications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.p (2.4)** Large language models (LLMs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.q (2.4)** Identity providers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.r (2.4)** Mobile devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.s (2.4)** Misconfiguration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.t (2.4)** Public repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.u (2.4)** Public object storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Malware attacks: Ransomware; Trojan; Worm; Spyware; Adware; Virus; Rootkit; Keylogger; Logic bomb; Fileless malware | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Physical attacks: Tailgating; Shoulder surfing; Skimming; Forced entry | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Network attacks: Distributed denial of service (DDoS); Protocol downgrade; Rogue; Sniffing; Spoofing; On-path; Domain Name System (DNS) attacks; Cache poisoning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.d (2.5)** Social engineering attacks: Smishing; Vishing; Phishing; Whaling; Spear phishing; Quishing; Impersonation; Deepfake | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.e (2.5)** Indicators of compromise: Hash; Internet Protocol (IP) address; Domain; Malicious processes; File system artifacts; Timestamp; Log manipulation; Excessive resource consumption; Plaintext strings; Account lockout; Impossible travel; Concurrent sessions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.f (2.5)** Application attacks: Injection; Buffer overflow; Replay; Privilege escalation; Forgery; Directory traversal | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.g (2.5)** Credential attacks: Password spraying; Brute force; User enumeration; Replay; Multifactor authentication (MFA) bypass | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.a (2.6)** Model manipulation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.b (2.6)** Poisoning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.c (2.6)** Prompt injection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.d (2.6)** Data loss | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.e (2.6)** Bias | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.f (2.6)** Explainability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.g (2.6)** Hallucinations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.h (2.6)** Jailbreaking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.i (2.6)** Evasion | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.j (2.6)** Privacy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.k (2.6)** Ethical considerations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.l (2.6)** Session hijacking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.m (2.6)** Code execution | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Security Architecture
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Architecture and infrastructure concepts: Cloud [Serverless, Multicloud, Deployment models [Hybrid, Private, Public, Community], Infrastructure as Code (IaC)]; OT; On-premises infrastructure; Air-gapped network; Microservices; Logical segmentation; Physical segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Technical considerations: Availability; Resilience; Proprietary vs. open source; Usability; Responsibility; Compute; Power requirements; Ease of recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Business considerations: Data sovereignty; Data classification; Cost; Ownership; Environmental requirements; Scalability; Risk | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.e (3.2)** Failure modes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Data types: Structured; Unstructured | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Data states: Data at rest; Data in use; Data in transit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Methods used to secure data: Masking; Hashing; Filtering; Tokenization; Encryption; Data transpose; Deidentification; Obfuscation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.e (3.3)** Data protection roles: Data owner; Data custodian; Data steward; Data operator; Data controller; Data subprocessor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.g (3.3)** Data management life cycle: Creation; Management; Distribution; Retention; Disposal | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.h (3.3)** Data compliance: Standards; Health data; Personal information; Financial; Child/minor data; Intellectual property; Legal data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** Site considerations: Hot; Cold; Warm; Environmental | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** Platform diversity: Vendor platform; Hardware; Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** Redundancy strategies and solutions: Load balancing; Clustering; Autoscaling; High availability; Multicloud systems; Power [Uninterruptible power supply (UPS), Redundant power supply (RPS), Power generator, Surge protector] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.d (3.4)** Storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.e (3.4)** Backups: Retention; Immutability; Scope; Restoration testing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.f (3.4)** Testing: Failover; Simulation; Parallel processing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.g (3.4)** Disaster recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.h (3.4)** Business continuity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.i (3.4)** Capacity planning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.j (3.4)** Recovery metrics: Recovery time objective (RTO); Recovery point objective (RPO); Mean time to repair (MTTR); Mean time between failures (MTBF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Security Operations
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Access controls | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Hardening | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Sandboxing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Deception and disruption technology: Honeypot; Honeynet; Honeyfile; Honeytoken; Canary account | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.f (4.1)** Monitoring/alerting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.g (4.1)** Mobile device management (MDM) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.h (4.1)** Application control: Allow lists; Block lists | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.i (4.1)** Intrusion detection/prevention systems: Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS); Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS); Wireless intrusion prevention system (WIPS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.j (4.1)** Firewalls: Rate-limiting requests; Web application firewall (WAF); Rule-based; Unified threat management (UTM); Layer 4/Layer 7 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.k (4.1)** Content filter: Data loss prevention (DLP); Agent-based; Centralized proxy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.l (4.1)** Endpoint security: Endpoint detection and response (EDR); Extended detection and response (XDR); Antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.m (4.1)** Network access control: Captive portals; 802.1X; Endpoint posture/compliance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.n (4.1)** Repositories: Secrets scanning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.o (4.1)** Application security: Input validation; Secure cookies; Static code analysis; Code signing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.q (4.1)** Operating systems security: Group Policy; Security-enhanced Linux (SELinux) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Asset management life cycle | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Planning/scoping | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Acquisition/procurement process | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Assignment/accounting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Monitoring/asset tracking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.f (4.2)** Disposal/decommissioning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Remediation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.d (4.3)** Verification | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.e (4.3)** Reporting: Internal; External [Bounty program, Responsible disclosure policies] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** Monitoring computing resources: Systems; Application; Infrastructure | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** Activities: Log aggregation; Alerting; Scanning; Archiving; Reporting; Alert tuning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.c (4.4)** Tools: Benchmarks; Agents/agentless; Security information and event management (SIEM); Antivirus; DLP; Vulnerability scanners; Orchestration; Packet analyzer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.d (4.4)** Protocols: NetFlow; Simple Network Management Protocol (SNMP); syslog; Security Content Automation Protocol (SCAP) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.e (4.4)** Automated alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.f (4.4)** Port mirroring | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.g (4.4)** Dashboards | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.h (4.4)** Network management systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.a (4.5)** Provisioning/deprovisioning user accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.b (4.5)** Permissions assignments and implications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.c (4.5)** Identity proofing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.d (4.5)** Federation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.e (4.5)** Single sign-on (SSO): Security Assertions Markup Language (SAML); Lightweight Directory Access Protocol (LDAP); Open authorization (OAuth) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.f (4.5)** Account types: User; Privileged [Global, Local]; Service; Third-party; Emergency access | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.g (4.5)** MFA: Hard token; Soft token; Biometrics; One-time password (OTP); Backup code | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.h (4.5)** Access control models: Rule-based; Role-based; Time-based; Mandatory; Discretionary; Just-in-time | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.i (4.5)** Access management: Authentication; Policies [Logical/technical, Administrative/business] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.j (4.5)** Access review | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.k (4.5)** Password concepts: Passkey; Password managers; Passwordless; Password best practices [Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.a (4.6)** Use cases of automation and scripting: User provisioning; Resource provisioning; Desired state management; Anomaly detection; Ticket management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.b (4.6)** Considerations: Guardrails; Automation logic; Process engineering; Complexity; Financial; Process risks; Deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.c (4.6)** AI: Capabilities [Agentic, Chatbot, Predictive analysis, AI-augmented baselines] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.d (4.6)** Intended outcomes: Efficiency/time saving; Enforcing baselines; Continuous improvements; Productivity improvements; Reduced downtime; Increased proactivity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.e (4.6)** SecOps: Continuous integration and continuous deployment (CI/CD) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.f (4.6)** Workflows: Automation; Integrations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.a (4.7)** Preparation: Training; Testing; Tabletop exercises; Playbooks; Simulation; Roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.b (4.7)** Identification: Detection; Internal advisory; External advisory; Threat hunting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.c (4.7)** Investigation: Digital forensics; Chain of custody; E-discovery; Preservation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.d (4.7)** Containment: Quarantine/isolation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.e (4.7)** Negotiation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.f (4.7)** Eradication/recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.g (4.7)** Notification/external reporting: Stakeholders; Customers; Law enforcement; Mandatory | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.h (4.7)** Post-incident: Lessons learned; Root cause analysis; Post-incident reporting (PIR) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.a (4.8)** Log and trace data types: Access and accounting [Logical, Physical]; Device; Server; Application; Authentication; Communication; Audit; Endpoint; Network; Metadata | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.b (4.8)** Data sources: Vulnerability scans; Automated reports; NetFlow/Internet Protocol Flow Information Export (IPFIX); Surveillance footage; Security tools; Dashboards; Packet captures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.c (4.8)** File/log integrity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.d (4.8)** System image: Memory dump; Bit-level copy; Snapshot | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.e (4.8)** Stakeholders: Human Resources (HR); Accounts; Legal | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8.f (4.8)** Log-parsing techniques | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Security Program Management and Oversight
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Guidelines: Benchmarks; Advisories; Implementation guides; Reference architecture | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Standards: Baselines; Passwords; Physical security; Request for comments (RFC); Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Procedures: Standard operating procedure (SOP); Runbooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Plans: Business continuity; Disaster recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.e (5.1)** Policies: Bring your own device (BYOD); Acceptable use policy (AUP); Clean desk; Information security; Incident response; Data classification and retention; Access control; Data disposal; Vulnerability disclosure; Privacy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Risk identification: Asset identification; Stakeholder ownership | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Risk assessment: Scoring; Categorization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.c (5.2)** Risk analysis: Impact; Likelihood/probability; Owner; Current mitigations; Qualitative vs. quantitative | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.d (5.2)** Risk register: Communication; Reviews | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.e (5.2)** Risk treatment: Transferring; Accepting; Avoiding; Mitigating | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.f (5.2)** Business-level considerations: Business impact analysis; Risk appetite; Residual risk; Stakeholder involvement; Management oversight; Regulatory; Legal; Single loss expectancy (SLE); Annualized loss expectancy (ALE); Annualized rate of occurrence (ARO) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.a (5.3)** Vendor selection: Request for proposal (RFP); Request for information (RFI); Request for quote (RFQ); Expression of interest (EOI); Due diligence; Conflict of interest | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.e (5.3)** Rules of engagement | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.d (5.4)** Privacy: Right to be forgotten; Opt-in or opt-out; Data correction; Processing restrictions; Processing prevention; Controller vs. processor; Ownership | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.b (5.5)** Scoping: Audit charter; Frequency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.c (5.5)** Engagement types: Gap analysis; Internal [Compliance, Audit committee, Self-assessments]; External [Examinations, Assessments, Regulatory, Independent third-party audits]; Benchmarking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.d (5.5)** Penetration testing: Known environment; Unknown environment; Partially known environment; Physical; Offensive; Defensive; Integrated; Reconnaissance [Passive, Active] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.e (5.5)** Frameworks and standards: Industry-based standards; International standards; Region-specific standards | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.f (5.5)** Functional testing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.g (5.5)** Behavioral testing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.a (5.6)** Types of training: Initial/onboarding; Ongoing; Targeted; Corrective | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.b (5.6)** Delivery mechanisms: Learning management system (LMS); Self-service portals; One-to-one; One-to-many | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.c (5.6)** Reporting and monitoring of effectiveness: Metrics; Managerial reports; Personnel behavior risk scoring | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6.d (5.6)** Common training topics: Social engineering; Emerging security topics; Password and credential management; Remote work/teleworking/hybrid; BYOD; Business email compromise (BEC); Removable media and cables; Situational awareness; Operational security | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="enarsi-300-410-v11"></a>
 
