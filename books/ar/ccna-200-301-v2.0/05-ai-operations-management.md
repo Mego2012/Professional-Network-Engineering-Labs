@@ -149,7 +149,7 @@ audit_log: siem://noc-agent
 - [لاب 17-08: كشف الشذوذ بخط أساس متعلم ومراجعة طلبات الذكاء التوليدي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-08-ai-ml-anomaly-and-genai-review/README.md) — المستوى الأساسي (أساس مفيد قبل هذا الموضوع).
 - [لاب 17-10: ضوابط التغيير المقترح بالذكاء الاصطناعي وتسييج أدوات الوكيل](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-10-ai-change-guardrails-and-agent-tools/README.md) — المستوى المتقدم.
 - لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
-- أقسام مرتبطة: [الذكاء الاصطناعي التنبؤي والتوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[Catalyst Center وسير العمل المعتمد على الذكاء الاصطناعي في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.5)، و[اختيار الطلب 5.2](#topic-5.2) و[AAA لحسابات الإدارة في الفصل 4](04-services-and-security.md).
+- أقسام مرتبطة: [الذكاء الاصطناعي التنبؤي والتوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[Catalyst Center وسير العمل المعتمد على الذكاء الاصطناعي في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.5)، و[اختيار الطلب 5.2](#topic-5.2) و[AAA لحسابات الإدارة في الفصل 4](04-services-and-security.md#topic-4.1).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
 <a id="topic-5.2"></a>
@@ -214,7 +214,7 @@ Instructions: Review the extended ACL below, applied inbound on the Internet-fac
   1. List every line that permits management protocols (Telnet, SSH, SNMP, HTTP) from any source.
   2. List lines that are shadowed by an earlier line and can never match.
   3. Propose corrected lines. Use only commands valid on IOS XE 17; if unsure, say "unsure".
-  Do not change anything that is not related to these two checks.
+  Do not change anything that is not related to these checks.
 Data note: secrets and public addresses were replaced with placeholders; do not ask for them.
 Output format: a Markdown table with columns: line, issue, risk (high/medium/low), proposed_fix.
 Context:
@@ -274,7 +274,7 @@ ip access-list extended EDGE-IN
 - [لاب 17-08: كشف الشذوذ ومراجعة طلبات الذكاء التوليدي بضوابط](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-08-ai-ml-anomaly-and-genai-review/README.md) — المستوى الأساسي.
 - [لاب 17-10: ضوابط التغيير المقترح بالذكاء الاصطناعي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-10-ai-change-guardrails-and-agent-tools/README.md) — المستوى المتقدم (تقييم مخرجات الذكاء التوليدي قبل التطبيق).
 - لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
-- أقسام مرتبطة: [الذكاء الاصطناعي التوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[الذكاء الاصطناعي الوكيل 5.1](#topic-5.1)، و[قوائم التحكم في الفصل 4](04-services-and-security.md).
+- أقسام مرتبطة: [الذكاء الاصطناعي التوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[الذكاء الاصطناعي الوكيل 5.1](#topic-5.1)، و[قوائم التحكم في الفصل 4](04-services-and-security.md#topic-4.6).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
 <a id="topic-5.3"></a>
@@ -776,7 +776,7 @@ $ ansible-playbook -i inventory.yml ntp.yml                  # second run: chang
 
 **الوجهات وأوامرها:**
 
-- **الكونسول:** `logging console <level>`؛ مستواه الافتراضي غالباً debugging، والإكثار منه يبطئ الجهاز.
+- **الكونسول:** `logging console <level>`؛ مستواه الافتراضي في IOS هو debugging (7)، والإكثار منه يبطئ الجهاز.
 - **جلسات VTY (SSH):** `logging monitor <level>`، ثم `terminal monitor` في الجلسة لرؤيتها.
 - **الذاكرة المؤقتة (Buffer):** `logging buffered <حجم> <level>`، وتُقرأ بـ `show logging`، وتضيع عند إعادة التشغيل.
 - **خادم Syslog خارجي:** `logging host <عنوان>` مع `logging trap <level>`، على **UDP 514** افتراضياً، والمستوى الافتراضي للإرسال إلى الخادم informational (6). هذا ما يحفظ السجلات طويلاً ويسمح بالبحث والربط عبر الأجهزة.
@@ -824,7 +824,7 @@ R1(config)# logging source-interface Loopback0
 | 202 | LINEPROTO / 5 (Notice) | بروتوكول الطبقة الثانية سقط تبعاً لذلك |
 | 203 | TRACK / 6 (Informational) | كائن التتبع 1 أصبح Down، فستنخفض أولوية HSRP |
 | 204 | HSRP / 5 (Notice) | R1 تخلى عن دور Active (لأن R2 لديه استباق وأولوية أعلى الآن) |
-| 205 | SYS / 5 (Notice) | تغيير إعداد بعد الحادث بدقيقة ونصف، من المستخدم netops عبر SSH |
+| 205 | SYS / 5 (Notice) | تغيير إعداد بعد بداية الحادث بنحو دقيقة و20 ثانية، من المستخدم netops عبر جلسة VTY (من 192.0.2.200) |
 
 لاحظ ما يخبرنا به التسلسل: السبب الجذري في السطر 201 (Error)، والباقي نتائج متتالية. ولو كان `logging trap warnings` مضبوطاً، لوصل السطر 201 وحده إلى خادم السجلات، وضاعت قصة الحادث كاملة. والفارق بين `LINK` و`LINEPROTO` مفيد في التشخيص: `LINK ... down` يعني الطبقة الأولى (كابل، أو منفذ، أو الطرف الآخر)، أما `LINEPROTO ... down` مع `LINK` في حالة up فيشير إلى مشكلة في الطبقة الثانية مثل عدم تطابق التغليف أو keepalive.
 
