@@ -155,6 +155,29 @@ def polish(soup) -> None:
         table.wrap(wrap)
     for det in soup.find_all("details"):
         det["open"] = ""
+    isolate_numbers(soup)
+
+
+# objective ids and dotted numbers (1.13.a, 2.5.d, 10.0.40.1) inside Arabic text: keep their order left to right
+DOTTED = re.compile(r"(?<![\w.])\d+(?:\.\d+)+(?:\.[a-z])?(?:/\d+)?(?![\w.])")
+
+
+def isolate_numbers(soup) -> None:
+    from bs4 import NavigableString
+
+    for text in list(soup.find_all(string=DOTTED)):
+        if not isinstance(text, NavigableString) or text.find_parent(["code", "pre", "script", "style", "svg"]):
+            continue
+        if text.parent.get("dir") == "ltr" or text.find_parent(class_="mermaid"):
+            continue
+        parts, last = [], 0
+        for m in DOTTED.finditer(text):
+            parts.append(html.escape(text[last:m.start()]))
+            parts.append(f'<span dir="ltr">{html.escape(m.group(0))}</span>')
+            last = m.end()
+        parts.append(html.escape(text[last:]))
+        from bs4 import BeautifulSoup
+        text.replace_with(BeautifulSoup("".join(parts), "html.parser"))
 
 
 def group_boxes(soup):
