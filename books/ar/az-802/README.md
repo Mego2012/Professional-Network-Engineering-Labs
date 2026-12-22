@@ -36,7 +36,7 @@
 
 **موضوعات من المناهج السابقة** (إثراء خارج أهداف الامتحان الحالي، بنفس بنية الأقسام): [L1 من MCSA Windows Server وAZ-800](L1-legacy-windows-server-topics.md) — إدارة العناوين IPAM، ودور Remote Access والـ VPN وDirectAccess، وNPS والـ RADIUS، وBranchCache، والـ Containers وNano Server، والـ Guarded fabric والـ Shielded VMs، وخدمات الشهادات AD CS، والهوية الهجينة بـ Microsoft Entra Connect Sync وCloud Sync (8 أقسام).
 
-**الملاحق** (تُضاف بعد اكتمال الفصول): الملحق A1 قاموس المصطلحات، والملحق A2 مرجع الأوامر والإعدادات، والملحق A3 دليل الامتحان وخطة المذاكرة.
+**الملاحق:** [A1 قاموس المصطلحات](A1-glossary.md)، و[A2 مرجع الأوامر والإعدادات](A2-command-reference.md)، و[A3 دليل الامتحان وخطة المذاكرة](A3-exam-guide.md).
 
 ## معيار الاكتمال
 
