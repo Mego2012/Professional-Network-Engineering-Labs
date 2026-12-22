@@ -187,7 +187,7 @@
 #### المجال 2.0 الوصول إلى الشبكة (20%)
 
 - ☐ **2.1.a** — منافذ الوصول للبيانات والصوت (Access ports (data and voice)) · [القسم](02-network-access.md#topic-2.1.a) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.a.yaml)
-- ☐ **2.1.b** — الشبكة الافتراضية الافتراضية VLAN 1 (Default VLAN) · [القسم](02-network-access.md#topic-2.1.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.b.yaml)
+- ☐ **2.1.b** — الـ VLAN الافتراضية VLAN 1 (Default VLAN) · [القسم](02-network-access.md#topic-2.1.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.b.yaml)
 - ☐ **2.1.c** — الاتصال بين شبكات VLAN (InterVLAN connectivity) · [القسم](02-network-access.md#topic-2.1.c) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.c.yaml)
 - ☐ **2.2.a** — منافذ الـ Trunk (Trunk ports) · [القسم](02-network-access.md#topic-2.2.a) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.2.a.yaml)
 - ☐ **2.2.b** — معيار الوسم 802.1Q (802.1Q) · [القسم](02-network-access.md#topic-2.2.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.2.b.yaml)

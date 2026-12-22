@@ -240,7 +240,7 @@ GigabitEthernet0/0 is up, line protocol is up
 - في هذا الكتاب: [1.4 عنونة IPv6](01-infrastructure-and-connectivity.md#topic-1.4) و[3.3.a OSPFv3 Adjacency](03-ip-routing.md#topic-3.3.a) و[4.7.d RA guard](04-services-and-security.md#topic-4.7.d).
 
 <a id="legacy-switching-concepts-default-vlan-bpdu-filter"></a>
-### L1.3 — مفاهيم التبديل والشبكة الافتراضية الافتراضية وBPDU filter (Switching concepts, default VLAN and BPDU filter)
+### L1.3 — مفاهيم التبديل والـ VLAN الافتراضية وBPDU filter (Switching concepts, default VLAN and BPDU filter)
 
 #### الشرح
 
