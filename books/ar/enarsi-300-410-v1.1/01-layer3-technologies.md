@@ -689,13 +689,15 @@ R4(config-router-af-interface)# summary-address 10.4.0.0 255.255.248.0
 
 R4# show ip route 10.4.0.0 255.255.248.0
 Routing entry for 10.4.0.0/21
-  Known via "eigrp 100", distance 5, metric 2816, type internal
+  Known via "eigrp 100", distance 5, metric 10240, type internal
   Routing Descriptor Blocks:
   * directly connected, via Null0
 
 R2# show ip route eigrp | include 10.4.
-D        10.4.0.0/21 [90/3072] via 10.255.24.2, 00:00:41, GigabitEthernet0/1
+D        10.4.0.0/21 [90/15360] via 10.255.24.2, 00:00:41, GigabitEthernet0/1
 ```
+
+(مخرجات تمثيلية.) لأن الإعداد بالوضع المسمى، فالأرقام في `show ip route` هي الـ Metrics الواسعة مقسومة على `metric rib-scale` (128): Metric الملخص على R4 يساوي أقل مكون (LAN Gi متصلة: 655360 + 655360 = 1310720 ÷ 128 = **10240**)، وعلى R2 يُضاف تأخير الـ Link Gi: 1966080 ÷ 128 = **15360** (القسم 1.9.f). ولو كان الإعداد كلاسيكياً لظهر 2816 و3072.
 
 **OSPF على ABR:** المكونات في الـ Area 1، فالأمر:
 
@@ -1588,7 +1590,7 @@ flowchart TD
 
 #### مثال عملي
 
-R1 يصل إلى شبكة R4 `10.4.10.0/24` عبر R2 أو R3. كل الـ Links GigabitEthernet (سعة 1 Gbps، تأخير افتراضي 10 µs أي 1 بوحدة عشرات الميكروثانية)، لكن Link R1–R3 مضبوط بـ `delay 3`. الـ Metric الكلاسيكي = 256 × (10⁷ ÷ أقل سعة بالكيلوبت + مجموع التأخير بعشرات الميكروثانية):
+R1 يصل إلى شبكة R4 `10.4.10.0/24` عبر R2 أو R3. كل الـ Links GigabitEthernet (سعة 1 Gbps، تأخير افتراضي 10 µs أي 1 بوحدة عشرات الميكروثانية)، لكن Link R1–R3 مضبوط بـ `delay 3`. المثال بالوضع الكلاسيكي (`router eigrp 100` مع `delay 3` على الـ Interface) لتبقى الحسابات بسيطة؛ ولو كان بالوضع المسمى لظهرت في `show eigrp address-family ipv4 topology` الـ Metrics الواسعة (القسم 1.9.f) بدل هذه الأرقام. الـ Metric الكلاسيكي = 256 × (10⁷ ÷ أقل سعة بالكيلوبت + مجموع التأخير بعشرات الميكروثانية):
 
 | المسار | التأخير الكلي | الـ Metric الكلي | RD (من الـ Neighbor) |
 |---|---|---|---|
@@ -1864,14 +1866,12 @@ flowchart TD
 
 #### مثال عملي
 
-نكمل مثال القسم 1.9.c: R1 يصل إلى `10.4.10.0/24` عبر R2 بـ Metric **3328** (FD) وعبر R3 بـ Metric **3840** وRD = 3072، فـ R3 خلف مجدٍ. بدون variance يُثبت مسار R2 فقط. الحساب: 2 × 3328 = 6656، و3840 ≤ 6656، إذن `variance 2` تكفي.
+نكمل مثال القسم 1.9.c: R1 يصل إلى `10.4.10.0/24` عبر R2 بـ Metric **3328** (FD) وعبر R3 بـ Metric **3840** وRD = 3072، فـ R3 خلف مجدٍ. بدون variance يُثبت مسار R2 فقط. الحساب: 2 × 3328 = 6656، و3840 ≤ 6656، إذن `variance 2` تكفي. الإعداد هنا بالوضع الكلاسيكي مثل القسم 1.9.c؛ في الوضع المسمى يُكتب `variance 2` تحت `topology base`، وتظهر الـ Metrics الواسعة بدل هذه الأرقام.
 
 ```text
-R1(config)# router eigrp ENT
-R1(config-router)# address-family ipv4 unicast autonomous-system 100
-R1(config-router-af)# topology base
-R1(config-router-af-topology)#  variance 2
-R1(config-router-af-topology)# end
+R1(config)# router eigrp 100
+R1(config-router)# variance 2
+R1(config-router)# end
 
 R1# show ip route 10.4.10.0
 Routing entry for 10.4.10.0/24
