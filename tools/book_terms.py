@@ -43,6 +43,7 @@ FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 ACRONYM = re.compile(r"(?:[A-Z]{2,}[A-Z0-9]*(?:v\d)?|IPv[46])")
 NEXT_WORD = re.compile(r" ([A-Za-z][A-Za-z0-9-]*)(?=$|[\s.,:;،؛)!?*])")
 PAIR = re.compile(r"(\*\*|\*)? ?\(([^()\n]{1,80})\)")
+ADJ_PAIR = re.compile(rf" ([{AR_LETTER}][{AR_LETTER}{DIACRITICS}]*)(\*\*|\*)? ?\(([A-Za-z0-9][^()\n]{{0,60}})\)")
 
 # clitic letters -> (definite output prefix, indefinite output prefix)
 CLITICS = {"": ("الـ ", ""), "و": ("والـ ", "و"), "ف": ("فالـ ", "فـ "), "ب": ("بالـ ", "بـ "),
@@ -178,6 +179,14 @@ def _pair_matches(term: Term, content: str) -> bool:
     return low in names or low.rstrip("s") in names or (low.endswith("es") and low[:-2] in names)
 
 
+def _adjective_pair(form: Form, adjective: str, content: str) -> bool:
+    """True when «term adjective (English)» names the term with its adjective, e.g. «4-Way Handshake»."""
+    if ARABIC_ANY.search(content) or len(content.split()) > 4 or strip(adjective).startswith("ال") != form.definite:
+        return False
+    low = content.strip().lower()
+    return any(low.endswith(" " + n) or low.endswith("-" + n) for n in form.term.names())
+
+
 def convert_segment(text: str, lex: Lexicon, book: str | None, found: list | None = None, line: str = "") -> str:
     """Convert one prose segment (no code, links or tags inside); `line` is the whole line, for term contexts."""
     tokens = list(TOKEN.finditer(text))
@@ -195,7 +204,7 @@ def convert_segment(text: str, lex: Lexicon, book: str | None, found: list | Non
         hit = None
         for n in range(min(lex.max_words, len(tokens) - i), 0, -1):
             group = tokens[i:i + n]
-            if any(text[a.end():b.start()] != " " for a, b in zip(group, group[1:])):
+            if any(text[a.end():b.start()] != " " for a, b in zip(group, group[1:], strict=False)):
                 continue
             key = " ".join(strip(t.group()) for t in group)
             for form in lex.candidates(key, book):
@@ -214,9 +223,14 @@ def convert_segment(text: str, lex: Lexicon, book: str | None, found: list | Non
         rest = text[end:]
         replacement, consumed = None, 0
         pair = PAIR.match(rest)
+        adj = ADJ_PAIR.match(rest)
         if pair and _pair_matches(form.term, pair.group(2)):
             replacement = _render(form, pair.group(2).strip()) + (pair.group(1) or "")
             consumed = pair.end()
+        elif adj and form.number != "dual" and _adjective_pair(form, adj.group(1), adj.group(3)):
+            # «المصافحة الرباعية (4-Way Handshake)» -> «الـ 4-Way Handshake»
+            replacement = _render(form, adj.group(3).strip()) + (adj.group(2) or "")
+            consumed = adj.end()
         elif not form.definite and form.number != "dual" and form.term.reorder:
             acr = NEXT_WORD.match(rest)
             if (acr and acr.group(1) != "VLAN" and (ACRONYM.fullmatch(acr.group(1)) or acr.group(1) in lex.reorder_words)
@@ -327,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
         if new == old:
             continue
         if args.diff:
-            for a, b in zip(old.split("\n"), new.split("\n")):
+            for a, b in zip(old.split("\n"), new.split("\n"), strict=True):
                 if a != b:
                     print(f"- {a}\n+ {b}")
         else:

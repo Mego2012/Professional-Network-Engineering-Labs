@@ -1,17 +1,17 @@
 ## الفصل 6 — الأتمتة والذكاء الاصطناعي (Automation and Artificial Intelligence)
 
-يغطي هذا الفصل المجال الرسمي 6.0، ووزنه 15% من الامتحان. الفكرة الجامعة: مهندس الشبكات المحترف اليوم لا يكتفي بسطر الأوامر، بل يقرأ سكربتات Python ويفهم بيانات JSON، ويعرف كيف تصف نماذج YANG إعدادات الأجهزة، ويستدعي واجهات Catalyst Center وSD-WAN Manager ويفسر ردودها، ويكتب تطبيقات EEM صغيرة تعمل داخل الجهاز، ويختار بين أدوات التنسيق التي تحتاج وكيلاً على الجهاز والتي لا تحتاجه. ترتيب الأقسام يتبع المخطط: Python (6.1)، ثم JSON (6.2)، ثم YANG (6.3)، ثم واجهات المتحكمات (6.4)، ثم رموز الاستجابة والحمولات (6.5)، ثم EEM (6.6)، ثم أدوات التنسيق (6.7).
+يغطي هذا الفصل المجال الرسمي 6.0، ووزنه 15% من الامتحان. الفكرة الجامعة: مهندس الشبكات المحترف اليوم لا يكتفي بالـ CLI، بل يقرأ Python Scripts ويفهم بيانات JSON، ويعرف كيف تصف نماذج YANG إعدادات الأجهزة، ويستدعي Interfaces Catalyst Center وSD-WAN Manager ويفسر ردودها، ويكتب تطبيقات EEM صغيرة تعمل داخل الجهاز، ويختار بين أدوات التنسيق التي تحتاج Agent على الجهاز والتي لا تحتاجه. ترتيب الأقسام يتبع المخطط: Python (6.1)، ثم JSON (6.2)، ثم YANG (6.3)، ثم Interfaces الـ Controllers (6.4)، ثم رموز الاستجابة والحمولات (6.5)، ثم EEM (6.6)، ثم أدوات التنسيق (6.7).
 
-أما «الذكاء الاصطناعي» في عنوان المجال، فيظهر في الإصدار 1.2 من خلال سير العمل المدعوم بالذكاء الاصطناعي في Catalyst Center (البند 4.5 في فصل ضمان الشبكة) ومن خلال الواجهات البرمجية التي تكشف نتائج التحليلات للأتمتة؛ لذلك تجد في القسمين 6.4 و6.7 فقرات عن دور الذكاء الاصطناعي التنبؤي والتوليدي في تشغيل الشبكات وحدوده. كل الأكواد في هذا الفصل صالحة نحوياً وتم التحقق منها بمحلل Python أو JSON أو YAML، وبيانات الاعتماد فيها تأتي دائماً من متغيرات البيئة أو من `getpass` وليس من نص مكتوب في الكود.
+أما «الذكاء الاصطناعي» في عنوان المجال، فيظهر في الإصدار 1.2 من خلال سير العمل المدعوم بالذكاء الاصطناعي في Catalyst Center (البند 4.5 في فصل ضمان الشبكة) ومن خلال الـ APIs التي تكشف نتائج التحليلات للأتمتة؛ لذلك تجد في القسمين 6.4 و6.7 فقرات عن دور الذكاء الاصطناعي التنبؤي والتوليدي في تشغيل الشبكات وحدوده. كل الأكواد في هذا الفصل صالحة نحوياً وتم التحقق منها بمحلل Python أو JSON أو YAML، وبيانات الاعتماد فيها تأتي دائماً من متغيرات البيئة أو من `getpass` وليس من نص مكتوب في الكود.
 
 <a id="topic-6.1"></a>
 ### 6.1 — تفسير مكونات Python الأساسية والسكربتات (Interpret basic Python components and scripts)
 
 #### الشرح
 
-فعل الهدف هنا هو **«تفسير» (Interpret)**: المطلوب أن تقرأ سكربت Python قصيراً فتفهم ماذا يفعل، وما نوع كل متغير، وما الذي سيُطبع، وأين قد يفشل. لا يُطلب منك كتابة برنامج كبير، لكن لا يمكن التفسير دون فهم اللغة نفسها.
+فعل الهدف هنا هو **«تفسير» (Interpret)**: المطلوب أن تقرأ Python Script قصيراً فتفهم ماذا يفعل، وما نوع كل متغير، وما الذي سيُطبع، وأين قد يفشل. لا يُطلب منك كتابة برنامج كبير، لكن لا يمكن التفسير دون فهم اللغة نفسها.
 
-**لماذا Python؟** لغة مفسَّرة (Interpreted) سهلة القراءة، ولها مكتبات جاهزة لكل ما يحتاجه مهندس الشبكات: `requests` لواجهات REST، و`ncclient` لـ NETCONF، و`netmiko` و`paramiko` لـ SSH، و`json` و`yaml` للبيانات، وحزم SDK رسمية لـ Catalyst Center وMeraki وغيرها. وتأتي Python أيضاً داخل IOS XE نفسه (Guest Shell) حسب المنصة.
+**لماذا Python؟** لغة مفسَّرة (Interpreted) سهلة القراءة، ولها مكتبات جاهزة لكل ما يحتاجه مهندس الشبكات: `requests` لـ REST Interfaces، و`ncclient` لـ NETCONF، و`netmiko` و`paramiko` لـ SSH، و`json` و`yaml` للبيانات، وSDK Packets رسمية لـ Catalyst Center وMeraki وغيرها. وتأتي Python أيضاً داخل IOS XE نفسه (Guest Shell) حسب المنصة.
 
 **المكونات الأساسية:**
 
@@ -33,11 +33,11 @@
 
 - **الوصول إلى البيانات المتداخلة:** `data["interfaces"][0]["name"]` يعني: مفتاح `interfaces` في القاموس، ثم أول عنصر في القائمة، ثم المفتاح `name`. و`intf.get("description", "none")` يعيد قيمة افتراضية إذا غاب المفتاح بدلاً من رفع `KeyError`.
 - **العمليات:** المقارنة `==` و`!=` و`<`، والمنطق `and` و`or` و`not`، والعضوية `in` (مثل `"up" in status`).
-- **التحكم في التدفق:** `if` / `elif` / `else`، وحلقة `for item in collection:` للمرور على قائمة أو مفاتيح قاموس (`for key, value in d.items():`)، وحلقة `while` مع شرط، و`break` و`continue`.
+- **التحكم في التدفق:** `if` / `elif` / `else`، وLoop `for item in collection:` للمرور على قائمة أو مفاتيح قاموس (`for key, value in d.items():`)، وLoop `while` مع شرط، و`break` و`continue`.
 - **الدوال (Functions):** تُعرّف بـ `def name(params):` وتعيد قيمة بـ `return`؛ والتلميحات مثل `-> list[str]` توثيق للنوع ولا تُفرض وقت التشغيل.
 - **الوحدات والمكتبات (Modules):** `import json` أو `from netmiko import ConnectHandler`. المكتبة القياسية تأتي مع Python، والخارجية تُثبت بـ `pip`.
-- **معالجة الأخطاء:** `try:` / `except <نوع الخطأ>:` / `finally:` لالتقاط الاستثناءات (Exceptions) مثل `FileNotFoundError` و`KeyError` و`requests.exceptions.ConnectionError` دون انهيار السكربت.
-- **مدير السياق `with`:** `with open(path) as f:` يغلق الملف تلقائياً حتى لو حدث خطأ؛ ويُستخدم أيضاً مع جلسات الاتصال.
+- **معالجة الأخطاء:** `try:` / `except <نوع الخطأ>:` / `finally:` لالتقاط الاستثناءات (Exceptions) مثل `FileNotFoundError` و`KeyError` و`requests.exceptions.ConnectionError` دون انهيار الـ Script.
+- **مدير السياق `with`:** `with open(path) as f:` يغلق الملف تلقائياً حتى لو حدث خطأ؛ ويُستخدم أيضاً مع Sessions الاتصال.
 - **الأصناف والكائنات (Classes/Objects):** كثير من المكتبات تعيد كائنات لها خصائص ودوال، مثل `resp.status_code` و`resp.json()` في `requests`.
 - **نقطة البدء:** `if __name__ == "__main__":` تعني «نفّذ هذا فقط عند تشغيل الملف مباشرة، لا عند استيراده».
 
@@ -58,7 +58,7 @@ flowchart TD
 
 #### مثال عملي
 
-اقرأ السكربت التالي، ثم توقع مخرجاته على ملف البيانات المرفق قبل قراءة الشرح.
+اقرأ الـ Script التالي، ثم توقع مخرجاته على ملف البيانات المرفق قبل قراءة الشرح.
 
 ```python
 #!/usr/bin/env python3
@@ -128,19 +128,19 @@ Checked 4 interfaces, 1 down
 **التفسير خطوة بخطوة:**
 
 1. `json.load` يحول `true` في JSON إلى `True` في Python، فيصبح كل عنصر في القائمة قاموساً.
-2. الحلقة تمر على أربع واجهات. `GigabitEthernet3` معطلة إدارياً (`enabled` = `False`) فلا تُحسب، رغم أن حالتها `down`، لأن الشرط يستخدم `and`.
+2. الـ Loop تمر على أربع Interfaces. `GigabitEthernet3` معطلة إدارياً (`enabled` = `False`) فلا تُحسب، رغم أن حالتها `down`، لأن الشرط يستخدم `and`.
 3. `GigabitEthernet2` تحقق الشرط فتضاف، وبما أن لها وصفاً يُطبع `LAN-A`؛ ولو غاب الوصف لطبعت `.get` القيمة الافتراضية `no description`.
-4. رمز الخروج 1 لأن عدد المعطل (1) ≥ `THRESHOLD`؛ ويمكن لأداة مراقبة أو خط CI أن تبني قرارها على هذا الرمز. وإذا لم يوجد الملف يُطبع خطأ ويكون الرمز 2 بدلاً من انهيار السكربت.
+4. رمز الخروج 1 لأن عدد المعطل (1) ≥ `THRESHOLD`؛ ويمكن لأداة مراقبة أو خط CI أن تبني قرارها على هذا الرمز. وإذا لم يوجد الملف يُطبع خطأ ويكون الرمز 2 بدلاً من انهيار الـ Script.
 
 #### الأخطاء الشائعة
 
-- **الخلط بين القائمة والقاموس** عند قراءة JSON: `data["interfaces"]["name"]` خطأ لأن `interfaces` قائمة تحتاج فهرساً أو حلقة.
+- **الخلط بين القائمة والقاموس** عند قراءة JSON: `data["interfaces"]["name"]` خطأ لأن `interfaces` قائمة تحتاج فهرساً أو Loop.
 - **الفهرس يبدأ من 0:** أول عنصر `[0]`، و`[len(x)]` يرفع `IndexError`.
 - **الإزاحة غير المتسقة** (خلط Tab ومسافات) أو إزاحة سطر خارج الكتلة المقصودة.
 - **`=` بدلاً من `==`** في الشرط، وهو خطأ نحوي في `if`.
 - **`true` بدلاً من `True`:** الأولى JSON والثانية Python.
 - **الوصول إلى مفتاح غير موجود** بالأقواس المربعة بدلاً من `.get()` فيرفع `KeyError`.
-- **كتابة كلمات المرور في السكربت:** استخدم `os.environ` أو `getpass.getpass()`.
+- **كتابة كلمات المرور في الـ Script:** استخدم `os.environ` أو `getpass.getpass()`.
 
 #### استكشاف الأعطال
 
@@ -148,7 +148,7 @@ Checked 4 interfaces, 1 down
 2. **اطبع البنية قبل الوصول إليها:** `print(type(data))` و`print(json.dumps(data, indent=2))` لترى هل هي قائمة أم قاموس وما المفاتيح.
 3. **`ModuleNotFoundError`:** المكتبة غير مثبتة في البيئة الحالية؛ ثبتها في بيئة افتراضية (`python3 -m venv` ثم `pip install`).
 4. **`IndentationError` أو `SyntaxError`:** شغّل `python3 -m py_compile script.py` للتحقق النحوي دون تنفيذ.
-5. **السكربت يعلق عند الاتصال:** أضف مهلة (`timeout`) لكل طلب شبكي.
+5. **الـ Script يعلق عند الاتصال:** أضف Timeout (`timeout`) لكل طلب شبكي.
 
 #### نقاط مهمة للامتحان
 
@@ -163,19 +163,19 @@ Checked 4 interfaces, 1 down
 
 1. ما الذي يطبعه السطر `print(d["vlans"][-1], len(d))` إذا كان `d = {"hostname": "R1", "vlans": [10, 20], "mgmt": None}`؟
    <details><summary>الإجابة</summary>`20 3`: آخر عنصر في القائمة هو 20، والقاموس فيه ثلاثة مفاتيح (`None` قيمة صحيحة لمفتاح موجود).</details>
-2. في المثال العملي، لو غيّرنا الشرط إلى `if intf["enabled"] or intf["oper_status"] != "up":`، كم واجهة ستظهر؟
-   <details><summary>الإجابة</summary>أربع: كل الواجهات المفعلة (ثلاث) تحقق الطرف الأول، و`GigabitEthernet3` المعطلة تحقق الطرف الثاني لأن حالتها `down`.</details>
-3. سكربت ينهار بالرسالة `KeyError: 'description'`. ما السبب وما الإصلاح؟
-   <details><summary>الإجابة</summary>بعض العناصر لا تحتوي المفتاح `description` والسكربت يصل إليه بالأقواس المربعة. الإصلاح `intf.get("description", "")` أو التحقق بـ `if "description" in intf`.</details>
+2. في المثال العملي، لو غيّرنا الشرط إلى `if intf["enabled"] or intf["oper_status"] != "up":`، كم Interface ستظهر؟
+   <details><summary>الإجابة</summary>أربع: كل الـ Interfaces المفعلة (ثلاث) تحقق الطرف الأول، و`GigabitEthernet3` المعطلة تحقق الطرف الثاني لأن حالتها `down`.</details>
+3. Script ينهار بالرسالة `KeyError: 'description'`. ما السبب وما الإصلاح؟
+   <details><summary>الإجابة</summary>بعض العناصر لا تحتوي المفتاح `description` والـ Script يصل إليه بالأقواس المربعة. الإصلاح `intf.get("description", "")` أو التحقق بـ `if "description" in intf`.</details>
 4. لماذا نستخدم `with open(...) as f:` بدلاً من `f = open(...)`؟
    <details><summary>الإجابة</summary>لأن `with` يغلق الملف تلقائياً عند الخروج من الكتلة حتى لو حدث استثناء، فلا تبقى مقابض ملفات مفتوحة.</details>
-5. سكربت يحتاج كلمة مرور الجهاز. ما الطريقتان المقبولتان للحصول عليها؟
+5. Script يحتاج كلمة مرور الجهاز. ما الطريقتان المقبولتان للحصول عليها؟
    <details><summary>الإجابة</summary>من متغير بيئة (`os.environ["DEVICE_PASSWORD"]`) أو بطلبها تفاعلياً دون عرضها (`getpass.getpass()`)، وليس كتابتها نصاً في الكود.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
-- [لاب 17-01: واجهات REST بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
+- [Lab 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
+- [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
 - [وحدة ENCOR 16: Python لمهندسي الشبكات](../../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - القسم التالي: [6.2 بناء ملفات JSON صالحة](#topic-6.2).
@@ -185,9 +185,9 @@ Checked 4 interfaces, 1 down
 
 #### الشرح
 
-فعل هذا الهدف **«بناء» (Construct)**: يجب أن تستطيع كتابة ملف JSON صحيح نحوياً، وأن تكتشف الخطأ في ملف غير صالح، وأن تبني حمولة (Payload) تطابق ما يتوقعه الـ API. وهذا أعمق من مستوى CCNA الذي يكتفي بالتعرف على المكونات.
+فعل هذا الهدف **«بناء» (Construct)**: يجب أن تستطيع كتابة ملف JSON صحيح نحوياً، وأن تكتشف الخطأ في ملف غير صالح، وأن تبني Payload تطابق ما يتوقعه الـ API. وهذا أعمق من مستوى CCNA الذي يكتفي بالتعرف على المكونات.
 
-**JSON (JavaScript Object Notation)** صيغة نصية لتبادل البيانات، معرّفة في RFC 8259، وهي الصيغة الافتراضية لمعظم واجهات REST الحديثة (Catalyst Center وSD-WAN Manager وMeraki) وإحدى صيغتي RESTCONF (مع XML). يقرؤها الإنسان والآلة بسهولة، وتتحول مباشرة إلى قواميس وقوائم في Python.
+**JSON (JavaScript Object Notation)** صيغة نصية لتبادل البيانات، معرّفة في RFC 8259، وهي الصيغة الافتراضية لمعظم REST Interfaces الحديثة (Catalyst Center وSD-WAN Manager وMeraki) وإحدى صيغتي RESTCONF (مع XML). يقرؤها الإنسان والآلة بسهولة، وتتحول مباشرة إلى قواميس وقوائم في Python.
 
 **أنواع القيم الستة في JSON:**
 
@@ -196,30 +196,30 @@ Checked 4 interfaces, 1 down
 | كائن (Object) | `{"name": "R1"}` | بين أقواس معقوفة `{}`، أزواج `"مفتاح": قيمة` مفصولة بفواصل؛ المفتاح نص بين علامتي تنصيص مزدوجتين دائماً |
 | مصفوفة (Array) | `[10, 20, 30]` | بين أقواس مربعة `[]`، قيم مرتبة مفصولة بفواصل، ويمكن أن تختلف أنواعها |
 | نص (String) | `"GigabitEthernet1"` | علامات تنصيص **مزدوجة** فقط، والهروب بالشرطة المائلة العكسية مثل `\"` و`\\` و`\n` |
-| رقم (Number) | `1500` أو `99.5` أو `-3` | بلا علامات تنصيص، ولا أصفار بادئة مثل `01`، ولا `NaN` |
+| رقم (Number) | `1500` أو `99.5` أو `-3` | بلا علامات تنصيص، ولا أصفار Prefix مثل `01`، ولا `NaN` |
 | منطقي (Boolean) | `true` / `false` | بأحرف صغيرة |
 | فارغ (Null) | `null` | بأحرف صغيرة |
 
 **قواعد الصلاحية الصارمة (ما يجعل الملف صالحاً أو لا):**
 
-1. الجذر قيمة واحدة، وغالباً كائن أو مصفوفة.
+1. الـ Root قيمة واحدة، وغالباً كائن أو مصفوفة.
 2. لا **فاصلة زائدة (Trailing comma)** بعد آخر عنصر في كائن أو مصفوفة.
 3. لا **تعليقات** من أي نوع (`//` أو `/* */` أو `#`).
 4. المفاتيح وكل النصوص بعلامات تنصيص مزدوجة، لا مفردة.
 5. كل قوس يُفتح يُغلق بالنوع نفسه وبالترتيب الصحيح (التداخل سليم).
-6. المسافات والأسطر الجديدة بين العناصر لا تهم، فالمسافة البادئة للقراءة فقط.
+6. المسافات والأسطر الجديدة بين العناصر لا تهم، فالمسافة الـ Prefix للقراءة فقط.
 7. يجب ألا تتكرر المفاتيح في الكائن الواحد (المعيار يحذر منها والسلوك غير مضمون بين المحللات).
 8. الترميز UTF-8.
 
 **نوع القيمة مهم:** `"1500"` نص، و`1500` رقم، و`"true"` نص، و`true` منطقي. الـ API المبني على نموذج YANG سيرفض النص حيث يتوقع رقماً أو منطقياً، أو يقبل القيمة بمعنى مختلف.
 
-**JSON في RESTCONF:** المفتاح الأعلى يُسبق باسم وحدة YANG ثم نقطتين، مثل `"ietf-interfaces:interface"`، وكلما دخلت عقدة من وحدة أخرى (Augment) يظهر اسمها، مثل `"ietf-ip:ipv4"` داخل الواجهة. ونوع الوسائط هو `application/yang-data+json` في الترويستين `Content-Type` و`Accept`، بينما تستخدم معظم واجهات المتحكمات `application/json`.
+**JSON في RESTCONF:** المفتاح الأعلى يُسبق باسم وحدة YANG ثم نقطتين، مثل `"ietf-interfaces:interface"`، وكلما دخلت عقدة من وحدة أخرى (Augment) يظهر اسمها، مثل `"ietf-ip:ipv4"` داخل الـ Interface. ونوع الوسائط هو `application/yang-data+json` في الترويستين `Content-Type` و`Accept`، بينما تستخدم معظم Interfaces الـ Controllers `application/json`.
 
 **مقارنة مع YAML وXML:**
 
 | الخاصية | JSON | YAML | XML |
 |---|---|---|---|
-| البنية | أقواس وفواصل | إزاحة بالمسافات | وسوم فتح وإغلاق |
+| البنية | أقواس وفواصل | إزاحة بالمسافات | Tags فتح وإغلاق |
 | التعليقات | غير مسموحة | مسموحة بـ `#` | مسموحة `<!-- -->` |
 | الاستخدام المعتاد | REST وRESTCONF | ملفات Ansible وملفات الإعداد | NETCONF وRESTCONF |
 | علاقة بينها | — | YAML 1.2 مجموعة شاملة لـ JSON تقريباً | — |
@@ -271,7 +271,7 @@ Illegal trailing comma before end of array: line 3 column 23 (char 44)
 }
 ```
 
-**الجزء الثاني — بناء حمولة RESTCONF** لإنشاء واجهة Loopback100 بعنوان `10.100.100.1/32` وفق نموذجي `ietf-interfaces` و`ietf-ip`:
+**الجزء الثاني — بناء RESTCONF Payload** لإنشاء Interface Loopback100 بعنوان `10.100.100.1/32` وفق نموذجي `ietf-interfaces` و`ietf-ip`:
 
 ```json
 {
@@ -292,7 +292,7 @@ Illegal trailing comma before end of array: line 3 column 23 (char 44)
 }
 ```
 
-**قراءة البنية:** الكائن الجذر له مفتاح واحد هو اسم العقدة مسبوقاً بالوحدة. `address` مصفوفة لأن الواجهة قد تحمل أكثر من عنوان (هي `list` في YANG)، وكل عنصر كائن. والقيمة `type` هوية (identity) من وحدة `iana-if-type` فتُكتب مسبوقة باسمها. وفي Python نصل إلى العنوان هكذا: `payload["ietf-interfaces:interface"]["ietf-ip:ipv4"]["address"][0]["ip"]`، والنتيجة `10.100.100.1`.
+**قراءة البنية:** الكائن الـ Root له مفتاح واحد هو اسم العقدة مسبوقاً بالوحدة. `address` مصفوفة لأن الـ Interface قد تحمل أكثر من عنوان (هي `list` في YANG)، وكل عنصر كائن. والقيمة `type` هوية (identity) من وحدة `iana-if-type` فتُكتب مسبوقة باسمها. وفي Python نصل إلى العنوان هكذا: `payload["ietf-interfaces:interface"]["ietf-ip:ipv4"]["address"][0]["ip"]`، والنتيجة `10.100.100.1`.
 
 **الجزء الثالث — بناء JSON من Python بدلاً من كتابته يدوياً** يضمن الصلاحية دائماً:
 
@@ -317,15 +317,15 @@ print(json.dumps(intf))
 - **علامات التنصيص المفردة** أو علامات التنصيص «الذكية» المنسوخة من مستند نصي (`“ ”`).
 - **التعليقات داخل JSON.**
 - **`True`/`False`/`None`** بصيغة Python بدلاً من `true`/`false`/`null`.
-- **الرقم كنص أو العكس** فيرفض الـ API الحمولة بـ 400.
-- **نسيان بادئة الوحدة** في RESTCONF (`"interface"` بدلاً من `"ietf-interfaces:interface"`).
+- **الرقم كنص أو العكس** فيرفض الـ API الـ Payload بـ 400.
+- **نسيان Prefix الوحدة** في RESTCONF (`"interface"` بدلاً من `"ietf-interfaces:interface"`).
 - **وضع كائن حيث يُتوقع مصفوفة** (عنوان واحد كائن مباشرة بدل مصفوفة فيها كائن).
 
 #### استكشاف الأعطال
 
 1. تحقق من الصلاحية محلياً قبل الإرسال: `python3 -m json.tool file.json` أو `jq . file.json`؛ رسالة الخطأ تحدد السطر والعمود.
 2. إذا رد الـ API بـ 400، اقرأ جسم الرد: RESTCONF يعيد كائن `ietf-restconf:errors` يحدد العقدة والسبب (`malformed-message` أو `invalid-value`).
-3. إذا رد بـ 415 Unsupported Media Type، فالترويسة `Content-Type` خاطئة (مثلاً `application/json` بدلاً من `application/yang-data+json` في RESTCONF).
+3. إذا رد بـ 415 Unsupported Media Type، فالـ Header `Content-Type` خاطئة (مثلاً `application/json` بدلاً من `application/yang-data+json` في RESTCONF).
 4. لمعرفة البنية الصحيحة، اقرأ الكائن الموجود أولاً بـ GET وابنِ حمولتك على شكله.
 
 #### نقاط مهمة للامتحان
@@ -341,21 +341,21 @@ print(json.dumps(intf))
 
 1. هل `{"vlans": [10, 20], "name": "core", }` صالح؟ ولماذا؟
    <details><summary>الإجابة</summary>غير صالح بسبب الفاصلة الزائدة بعد آخر زوج قبل القوس المعقوف.</details>
-2. اكتب حمولة JSON صالحة لكائن فيه اسم الجهاز `SW1`، وقائمة VLAN هي 10 و20، وحقل `stp_root` منطقي بقيمة صحيحة، وحقل `site` بلا قيمة.
+2. اكتب JSON Payload صالحة لكائن فيه اسم الجهاز `SW1`، وقائمة VLAN هي 10 و20، وحقل `stp_root` منطقي بقيمة صحيحة، وحقل `site` بلا قيمة.
    <details><summary>الإجابة</summary>`{"hostname": "SW1", "vlans": [10, 20], "stp_root": true, "site": null}`.</details>
-3. أرسلت حمولة RESTCONF مفتاحها الأعلى `"interface"` فرفضها الجهاز. ما الإصلاح؟
-   <details><summary>الإجابة</summary>إضافة بادئة الوحدة: `"ietf-interfaces:interface"`، لأن JSON في RESTCONF يحدد مساحة الأسماء باسم وحدة YANG.</details>
-4. في الحمولة `{"address": {"ip": "10.1.1.1", "netmask": "255.255.255.0"}}` لنموذج يعرّف `address` قائمة (list). ما الخطأ البنيوي؟
+3. أرسلت RESTCONF Payload مفتاحها الأعلى `"interface"` فرفضها الجهاز. ما الإصلاح؟
+   <details><summary>الإجابة</summary>إضافة Prefix الوحدة: `"ietf-interfaces:interface"`، لأن JSON في RESTCONF يحدد مساحة الأسماء باسم وحدة YANG.</details>
+4. في الـ Payload `{"address": {"ip": "10.1.1.1", "netmask": "255.255.255.0"}}` لنموذج يعرّف `address` قائمة (list). ما الخطأ البنيوي؟
    <details><summary>الإجابة</summary>القائمة في YANG تُرمّز في JSON كمصفوفة، فالصحيح `"address": [{"ip": "10.1.1.1", "netmask": "255.255.255.0"}]`.</details>
-5. لماذا يُفضل بناء الحمولة بقاموس Python ثم `json.dumps` بدلاً من تركيب نص JSON بدمج السلاسل؟
+5. لماذا يُفضل بناء الـ Payload بقاموس Python ثم `json.dumps` بدلاً من تركيب نص JSON بدمج السلاسل؟
    <details><summary>الإجابة</summary>لأن `json.dumps` يضمن الصلاحية النحوية (علامات التنصيص والهروب والتحويل الصحيح لـ `true` و`null`)، بينما دمج السلاسل يسهل فيه نسيان فاصلة أو علامة تنصيص أو هروب حرف خاص.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 17-01: واجهات REST بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
-- [لاب 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
-- [لاب 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
-- [وحدة ENCOR 17: واجهات REST](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 16: Python](../../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md) للشرح الكامل بالإنجليزية.
+- [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
+- [Lab 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
+- [Lab 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
+- [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 16: Python](../../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - للمراجعة من مستوى CCNA: [القسم 6.7 في كتاب CCNA: مكونات JSON](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.7).
 
@@ -364,14 +364,14 @@ print(json.dumps(intf))
 
 #### الشرح
 
-**المشكلة التي تحلها لغة النمذجة:** سطر الأوامر (CLI) صُمم للإنسان: صيغته تختلف بين المنصات والإصدارات، ومخرجاته نص حر يجب «كشطه» (Screen scraping) بتعابير نمطية تنكسر عند أي تغيير في التنسيق، ولا يخبرك بوضوح هل نجح الأمر. الأتمتة تحتاج عقداً واضحاً بين الآلة والجهاز: ما العناصر الموجودة، وما نوع كل قيمة، وما حدودها، وما الإلزامي منها. هذا العقد هو **نموذج البيانات (Data model)**.
+**المشكلة التي تحلها لغة النمذجة:** الـ CLI صُمم للإنسان: صيغته تختلف بين المنصات والإصدارات، ومخرجاته نص حر يجب «كشطه» (Screen scraping) بتعابير نمطية تنكسر عند أي تغيير في التنسيق، ولا يخبرك بوضوح هل نجح الأمر. الأتمتة تحتاج عقداً واضحاً بين الآلة والجهاز: ما العناصر الموجودة، وما نوع كل قيمة، وما حدودها، وما الإلزامي منها. هذا العقد هو **نموذج البيانات (Data model)**.
 
 **YANG (Yet Another Next Generation)** لغة لكتابة نماذج البيانات، عرّفها IETF في RFC 6020 (الإصدار 1.0) ثم RFC 7950 (الإصدار 1.1). هي **لا تنقل** البيانات ولا تحدد صيغتها على السلك؛ بل تصف **بنية** البيانات وقيودها. أما النقل فتتولاه بروتوكولات مثل NETCONF وRESTCONF وgNMI، والترميز يكون XML أو JSON (أو Protobuf في gNMI). أي: النموذج واحد، والبروتوكولات والترميزات متعددة.
 
 **المبادئ الأساسية:**
 
-- **الوحدة (Module):** ملف YANG واحد له اسم ومساحة أسماء (Namespace) وبادئة (Prefix) وتاريخ مراجعة (Revision). ويمكن أن يستورد وحدات أخرى (`import`) لإعادة استخدام أنواعها.
-- **التسلسل الهرمي (Hierarchy):** البيانات شجرة، كما في ملف الإعداد تماماً: واجهات، ثم واجهة، ثم عنوانها.
+- **الوحدة (Module):** ملف YANG واحد له اسم ومساحة أسماء (Namespace) وPrefix وتاريخ مراجعة (Revision). ويمكن أن يستورد وحدات أخرى (`import`) لإعادة استخدام أنواعها.
+- **التسلسل الهرمي (Hierarchy):** البيانات شجرة، كما في ملف الإعداد تماماً: Interfaces، ثم Interface، ثم عنوانها.
 - **الأنواع والقيود (Types and constraints):** كل عقدة نهائية لها نوع (`string` و`uint8` و`boolean` و`enumeration` و`inet:ip-address`...) وقيود مثل المدى (`range "1..15"`) والنمط (`pattern`) والطول. الجهاز يرفض القيمة المخالفة قبل تطبيقها.
 - **فصل الإعداد عن الحالة:** `config true` (الافتراضي) للبيانات القابلة للكتابة، و`config false` لبيانات الحالة التشغيلية والعدادات للقراءة فقط.
 - **قابلية التوسع:** `augment` تضيف عقداً إلى نموذج آخر دون تعديله (مثل `ietf-ip` يضيف عناوين IP إلى `ietf-interfaces`)، و`deviation` يعلن بها المصنّع أين يختلف تنفيذه عن النموذج المعياري.
@@ -405,7 +405,7 @@ print(json.dumps(intf))
 3. **الاتساق بين المصنعين والمنصات** عند استخدام نماذج IETF وOpenConfig.
 4. **استقلال النموذج عن البروتوكول والترميز:** نفس النموذج عبر NETCONF أو RESTCONF أو gNMI، وبـ XML أو JSON.
 5. **المعاملات (Transactions):** مع NETCONF ومخازن البيانات (candidate وcommit) تُطبق مجموعة التغييرات كلها أو لا شيء.
-6. **توليد الأدوات والكود تلقائياً:** من النموذج تُولّد الوثائق والشجرات ومكتبات العميل والتحقق.
+6. **توليد الأدوات والكود تلقائياً:** من النموذج تُولّد الوثائق والشجرات ومكتبات الـ Client والتحقق.
 7. **القياس عن بعد المبني على النماذج (Model-driven telemetry):** الاشتراك في مسار من النموذج لاستلام بياناته دورياً أو عند التغير.
 
 ```mermaid
@@ -478,7 +478,7 @@ module: corp-ntp
         +--ro current-stratum?   stratum-type
 ```
 
-**قراءة الشجرة:** `rw` قابل للقراءة والكتابة (إعداد)، و`ro` للقراءة فقط (حالة، لأن `state` عليها `config false`). علامة `?` تعني اختيارية، و`*` تعني متعددة (قائمة أو leaf-list)، و`[address]` مفتاح القائمة. والقيمة `min-stratum` لا تقبل إلا 1 إلى 15 بسبب `typedef`، فلو أرسل سكربت القيمة 16 لرُفضت قبل التطبيق.
+**قراءة الشجرة:** `rw` قابل للقراءة والكتابة (إعداد)، و`ro` للقراءة فقط (حالة، لأن `state` عليها `config false`). علامة `?` تعني اختيارية، و`*` تعني متعددة (قائمة أو leaf-list)، و`[address]` مفتاح القائمة. والقيمة `min-stratum` لا تقبل إلا 1 إلى 15 بسبب `typedef`، فلو أرسل Script القيمة 16 لرُفضت قبل التطبيق.
 
 البيانات نفسها وفق هذا النموذج، بترميز JSON (كما في RESTCONF):
 
@@ -510,7 +510,7 @@ module: corp-ntp
 </ntp>
 ```
 
-لاحظ أن النموذج واحد والترميز اثنان: في JSON تُحدد الوحدة ببادئة الاسم `corp-ntp:`، وفي XML بمساحة الأسماء `xmlns`.
+لاحظ أن النموذج واحد والترميز اثنان: في JSON تُحدد الوحدة بـ Prefix الاسم `corp-ntp:`، وفي XML بمساحة الأسماء `xmlns`.
 
 #### الأخطاء الشائعة
 
@@ -524,9 +524,9 @@ module: corp-ntp
 #### استكشاف الأعطال
 
 1. **معرفة النماذج المدعومة:** في NETCONF يعلن الجهاز قدراته (Capabilities) في رسالة `hello`، وفي RESTCONF تُقرأ قائمة الوحدات من مكتبة YANG على الجهاز (`ietf-yang-library`). ومستودع `YangModels/yang` على GitHub يحتوي نماذج كل إصدار.
-2. **الجهاز يرفض الحمولة:** اقرأ رسالة الخطأ، فهي تشير إلى العقدة والقيد المخالف (نوع أو مدى أو مفتاح مفقود). قارن حمولتك بشجرة `pyang -f tree` للنموذج.
-3. **العقدة غير موجودة:** ربما تأتي من `augment` في وحدة أخرى، فتحتاج بادئة تلك الوحدة.
-4. **على IOS XE** تأكد من أن واجهة النماذج تعمل (`netconf-yang` أو `restconf`)، وأن العمليات الداخلية جاهزة؛ راجع `show platform software yang-management process`.
+2. **الجهاز يرفض الـ Payload:** اقرأ رسالة الخطأ، فهي تشير إلى العقدة والقيد المخالف (نوع أو مدى أو مفتاح مفقود). قارن حمولتك بشجرة `pyang -f tree` للنموذج.
+3. **العقدة غير موجودة:** ربما تأتي من `augment` في وحدة أخرى، فتحتاج Prefix تلك الوحدة.
+4. **على IOS XE** تأكد من أن Interface النماذج تعمل (`netconf-yang` أو `restconf`)، وأن العمليات الداخلية جاهزة؛ راجع `show platform software yang-management process`.
 
 #### نقاط مهمة للامتحان
 
@@ -541,19 +541,19 @@ module: corp-ntp
 
 1. في شجرة pyang ظهر السطر `+--rw server* [address]`. ماذا يعني كل جزء منه؟
    <details><summary>الإجابة</summary>`rw` عقدة إعداد قابلة للكتابة، و`server` اسمها، و`*` أنها متعددة (list)، و`[address]` أن مفتاح كل مدخل هو `address` فيجب أن يكون فريداً وموجوداً.</details>
-2. فريق يدير أجهزة من ثلاثة مصنعين ويريد سكربتاً واحداً لإعداد الواجهات. أي عائلة نماذج يختار ولماذا؟
+2. فريق يدير أجهزة من ثلاثة مصنعين ويريد Script واحداً لإعداد الـ Interfaces. أي عائلة نماذج يختار ولماذا؟
    <details><summary>الإجابة</summary>OpenConfig (أو IETF للأساسيات)، لأنها نماذج موحدة بين المصنعين؛ أما Native فخاص بكل مصنع ومنصة.</details>
 3. ما الفرق بين YANG وNETCONF؟
    <details><summary>الإجابة</summary>YANG يصف بنية البيانات وقيودها، وNETCONF بروتوكول ينقل البيانات المطابقة لهذه النماذج (عبر SSH بترميز XML) وينفذ عمليات مثل get-config وedit-config.</details>
-4. سكربت يحاول كتابة القيمة `current-stratum` في نموذج المثال فيرفض الجهاز. لماذا؟
+4. Script يحاول كتابة القيمة `current-stratum` في نموذج المثال فيرفض الجهاز. لماذا؟
    <details><summary>الإجابة</summary>لأن العقدة داخل `container state` المعرّفة `config false`، فهي بيانات حالة للقراءة فقط (`ro` في الشجرة).</details>
 5. اذكر ثلاث فوائد عملية لاستخدام نموذج بيانات بدلاً من إرسال أوامر CLI عبر SSH.
    <details><summary>الإجابة</summary>منها: بيانات منظمة لا تحتاج كشط نص؛ وتحقق من الأنواع والقيود قبل التطبيق مع أخطاء واضحة؛ واستقلال عن تنسيق CLI الذي يتغير بين الإصدارات؛ وإمكانية المعاملات الكاملة مع NETCONF؛ وتوليد الأدوات والوثائق تلقائياً.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
-- [لاب 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
+- [Lab 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
+- [Lab 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 19: نماذج YANG](../../../ccnp-enterprise/encor/19-yang-models/README.md) و[وحدة ENCOR 18: NETCONF وRESTCONF](../../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - قسم مرتبط: [6.2 بناء ملفات JSON صالحة](#topic-6.2)، وإعداد NETCONF وRESTCONF في [فصل ضمان الشبكة](04-network-assurance.md).
@@ -563,54 +563,54 @@ module: corp-ntp
 
 #### الشرح
 
-المتحكمات (Controllers) تجمع إدارة مئات الأجهزة في نقطة واحدة، وتكشف هذه الإدارة عبر واجهات برمجية. بدلاً من أن يتصل سكربتك بكل جهاز عبر SSH، يطلب من المتحكم: «أعطني قائمة الأجهزة وصحتها» أو «طبّق هذا القالب على هذه المواقع». والهدف 6.4 يطلب **وصف** واجهات منصتين: **Catalyst Center** (المعروف سابقاً DNA Center) لشبكات الحرم والفروع، و**SD-WAN Manager** (المعروف سابقاً vManage) لنسيج Catalyst SD-WAN.
+الـ Controllers تجمع إدارة مئات الأجهزة في نقطة واحدة، وتكشف هذه الإدارة عبر APIs. بدلاً من أن يتصل سكربتك بكل جهاز عبر SSH، يطلب من الـ Controller: «أعطني قائمة الأجهزة وصحتها» أو «طبّق هذا الـ Template على هذه المواقع». والهدف 6.4 يطلب **وصف** Interfaces منصتين: **Catalyst Center** (المعروف سابقاً DNA Center) لشبكات الحرم والفروع، و**SD-WAN Manager** (المعروف سابقاً vManage) لـ Fabric Catalyst SD-WAN.
 
-**اتجاهات الواجهات حول المتحكم:**
+**اتجاهات الـ Interfaces حول الـ Controller:**
 
 | الاتجاه | المعنى | مثال |
 |---|---|---|
-| الشمالي (Northbound) | من التطبيقات والسكربتات إلى المتحكم | Intent API في Catalyst Center، وREST API في SD-WAN Manager |
-| الجنوبي (Southbound) | من المتحكم إلى الأجهزة | NETCONF وSSH وSNMP وRESTCONF، وفي SD-WAN بروتوكول OMP والقوالب عبر NETCONF |
+| الشمالي (Northbound) | من التطبيقات والـ Scripts إلى الـ Controller | Intent API في Catalyst Center، وREST API في SD-WAN Manager |
+| الجنوبي (Southbound) | من الـ Controller إلى الأجهزة | NETCONF وSSH وSNMP وRESTCONF، وفي SD-WAN بروتوكول OMP والـ Templates عبر NETCONF |
 | الشرقي والغربي (East/Westbound) | تكامل مع أنظمة أخرى وإشعارات | تكامل ITSM مثل ServiceNow، وإشعارات Webhook، وتكامل ISE وIPAM |
 
 **أولاً: Catalyst Center**
 
-- **Intent API (الشمالي):** واجهة REST «قائمة على النية» (Intent-based): تطلب النتيجة المرغوبة، والمتحكم يتولى التفاصيل. مساراتها تبدأ بـ `/dna/intent/api/v1/...`، وتُجمع في نطاقات منها: معرفة الشبكة (المواقع والأجهزة والعملاء والطوبولوجيا)، وإدارة المواقع (التصميم، وإعدادات الشبكة، وإدارة صور البرمجيات SWIM، وPnP، وقوالب الإعداد)، والاتصال (نسيج SD-Access والوايرلس)، والمهام التشغيلية (Command Runner وPath Trace والمهام والملفات والاكتشاف)، والسياسات، وإدارة الأحداث.
-- **المصادقة:** طلب `POST /dna/system/api/v1/auth/token` بمصادقة Basic يعيد `{"Token": "..."}`، ثم يُرسل الرمز في الترويسة `X-Auth-Token` مع كل طلب. للرمز عمر محدود (نحو ساعة حسب الإصدار).
-- **العمليات غير المتزامنة (Asynchronous):** العمليات الطويلة (تطبيق قالب، تشغيل Command Runner، اكتشاف) لا تعيد النتيجة مباشرة؛ ترد بـ `202 Accepted` ومعها `taskId`، فيستعلم السكربت عن `GET /dna/intent/api/v1/task/{taskId}` حتى تنتهي المهمة، وقد تشير النتيجة إلى ملف يُقرأ من `/dna/intent/api/v1/file/{fileId}`.
-- **الترقيم (Pagination):** بمعاملي `offset` و`limit`، وفي كثير من واجهات Catalyst Center يبدأ `offset` من 1.
+- **Intent API (الشمالي):** REST Interface «قائمة على النية» (Intent-based): تطلب النتيجة المرغوبة، والـ Controller يتولى التفاصيل. مساراتها تبدأ بـ `/dna/intent/api/v1/...`، وتُجمع في نطاقات منها: معرفة الشبكة (المواقع والأجهزة والـ Clients والـ Topology)، وإدارة المواقع (التصميم، وإعدادات الشبكة، وإدارة صور البرمجيات SWIM، وPnP، وTemplates الإعداد)، والاتصال (Fabric SD-Access والـ Wireless)، والمهام التشغيلية (Command Runner وPath Trace والمهام والملفات والاكتشاف)، والـ Policies، وإدارة الأحداث.
+- **المصادقة:** طلب `POST /dna/system/api/v1/auth/token` بمصادقة Basic يعيد `{"Token": "..."}`، ثم يُرسل الرمز في الـ Header `X-Auth-Token` مع كل طلب. للرمز عمر محدود (نحو ساعة حسب الإصدار).
+- **العمليات غير المتزامنة (Asynchronous):** العمليات الطويلة (تطبيق Template، تشغيل Command Runner، اكتشاف) لا تعيد النتيجة مباشرة؛ ترد بـ `202 Accepted` ومعها `taskId`، فيستعلم الـ Script عن `GET /dna/intent/api/v1/task/{taskId}` حتى تنتهي المهمة، وقد تشير النتيجة إلى ملف يُقرأ من `/dna/intent/api/v1/file/{fileId}`.
+- **الترقيم (Pagination):** بمعاملي `offset` و`limit`، وفي كثير من Interfaces Catalyst Center يبدأ `offset` من 1.
 - **الإشعارات (Events/Webhooks):** يرسل Catalyst Center أحداثاً (عطل جهاز، مشكلة Assurance) إلى عنوان Webhook أو بريد أو Syslog، فتتحول الأتمتة من الاستعلام الدوري (Polling) إلى رد الفعل على الحدث.
-- **Integration API وMultivendor SDK:** للتكامل مع أنظمة ITSM وIPAM، ولإضافة دعم أجهزة من مصنعين آخرين عبر حزم جنوبية.
+- **Integration API وMultivendor SDK:** للتكامل مع أنظمة ITSM وIPAM، ولإضافة دعم أجهزة من مصنعين آخرين عبر Packets جنوبية.
 - **الأدوات:** وثائق تفاعلية داخل المنصة (Platform ثم Developer Toolkit حسب الإصدار)، ومكتبة Python رسمية (`dnacentersdk`، ومع التسمية الجديدة `catalystcentersdk`)، ومجموعة Ansible ومزود Terraform.
 
 **ثانياً: SD-WAN Manager**
 
-- **REST API (الشمالي):** كل المسارات تحت `/dataservice/...`، وتغطي فئات منها: جرد الأجهزة (`/dataservice/device`)، والمراقبة والمراقبة اللحظية (مثل جلسات BFD والأنفاق والواجهات لجهاز محدد بمعامل `deviceId`)، والإعداد (القوالب ومجموعات الإعداد والسياسات)، وإدارة الشهادات، والإدارة (المستخدمون والأدوار)، وأدوات استكشاف الأعطال، وواجهات الإحصاءات بالجملة (Bulk) للبيانات الكبيرة.
-- **المصادقة:** تسجيل دخول بنموذج إلى `/j_security_check` بالحقلين `j_username` و`j_password`، فيعيد كوكي الجلسة `JSESSIONID`. ثم لعمليات الكتابة يُطلب رمز من `/dataservice/client/token` ويُرسل في الترويسة `X-XSRF-TOKEN` لحماية من تزوير الطلبات (CSRF). وتدعم الإصدارات الحديثة أساليب رموز أخرى حسب الإصدار.
+- **REST API (الشمالي):** كل المسارات تحت `/dataservice/...`، وتغطي فئات منها: جرد الأجهزة (`/dataservice/device`)، والمراقبة والمراقبة اللحظية (مثل BFD Sessions والـ Tunnels والـ Interfaces لجهاز محدد بمعامل `deviceId`)، والإعداد (الـ Templates ومجموعات الإعداد والـ Policies)، وإدارة الشهادات، والإدارة (المستخدمون والأدوار)، وأدوات استكشاف الأعطال، وInterfaces الإحصاءات بالجملة (Bulk) للبيانات الكبيرة.
+- **المصادقة:** تسجيل دخول بنموذج إلى `/j_security_check` بالحقلين `j_username` و`j_password`، فيعيد كوكي الـ Session `JSESSIONID`. ثم لعمليات الكتابة يُطلب رمز من `/dataservice/client/token` ويُرسل في الـ Header `X-XSRF-TOKEN` لحماية من تزوير الطلبات (CSRF). وتدعم الإصدارات الحديثة أساليب رموز أخرى حسب الإصدار.
 - **شكل الرد:** غالباً كائن فيه `header` (وصف الأعمدة) و`data` (مصفوفة النتائج)، وأسماء الحقول بشرطات مثل `host-name` و`system-ip`.
-- **الوثائق:** صفحة وثائق تفاعلية على المتحكم نفسه (عادة تحت المسار `/apidocs`)، وحزم SDK من Cisco DevNet.
+- **الوثائق:** صفحة وثائق تفاعلية على الـ Controller نفسه (عادة تحت المسار `/apidocs`)، وSDK Packets من Cisco DevNet.
 
 **مقارنة سريعة:**
 
 | الجانب | Catalyst Center | SD-WAN Manager |
 |---|---|---|
-| بادئة المسار | `/dna/intent/api/v1/` | `/dataservice/` |
-| المصادقة | رمز من `/dna/system/api/v1/auth/token` في `X-Auth-Token` | جلسة `JSESSIONID` من `/j_security_check` + `X-XSRF-TOKEN` للكتابة |
+| Prefix المسار | `/dna/intent/api/v1/` | `/dataservice/` |
+| المصادقة | رمز من `/dna/system/api/v1/auth/token` في `X-Auth-Token` | Session `JSESSIONID` من `/j_security_check` + `X-XSRF-TOKEN` للكتابة |
 | غلاف الرد | `{"response": ..., "version": "..."}` | `{"header": ..., "data": [...]}` |
-| العمليات الطويلة | `202` + `taskId` ثم `/task/{id}` | معرف عملية (Action/Process ID) يُتابع حالته حسب الواجهة |
+| العمليات الطويلة | `202` + `taskId` ثم `/task/{id}` | معرف عملية (Action/Process ID) يُتابع حالته حسب الـ Interface |
 | الأحداث | Webhooks وإشعارات | Webhooks وتنبيهات |
 
-**الذكاء الاصطناعي عبر الواجهات:** يضيف Catalyst Center وSD-WAN Manager تحليلات مدعومة بالذكاء الاصطناعي، مثل خطوط الأساس الديناميكية واكتشاف الشذوذ والتنبؤ في Assurance، وتوصيات تحسين الراديو في الوايرلس، ومساعدات بلغة طبيعية في الإصدارات الحديثة. نتائج هذه التحليلات (المشكلات Issues، ودرجات الصحة Health scores) متاحة عبر الواجهات البرمجية، فيستطيع سكربت أو منصة تذاكر أن يسحبها ويبني عليها إجراءً. أسماء الميزات وتوفرها تختلف حسب الإصدار والترخيص، والقاعدة الثابتة: الذكاء الاصطناعي يقترح، والأتمتة المنضبطة بموافقة بشرية تنفذ.
+**الذكاء الاصطناعي عبر الـ Interfaces:** يضيف Catalyst Center وSD-WAN Manager تحليلات مدعومة بالذكاء الاصطناعي، مثل خطوط الأساس الديناميكية واكتشاف الشذوذ والتنبؤ في Assurance، وتوصيات تحسين الراديو في الـ Wireless، ومساعدات بلغة طبيعية في الإصدارات الحديثة. نتائج هذه التحليلات (المشكلات Issues، ودرجات الصحة Health scores) متاحة عبر الـ APIs، فيستطيع Script أو منصة تذاكر أن يسحبها ويبني عليها إجراءً. أسماء الميزات وتوفرها تختلف حسب الإصدار والـ License، والقاعدة الثابتة: الذكاء الاصطناعي يقترح، والأتمتة المنضبطة بموافقة بشرية تنفذ.
 
 ولتمييز المصطلحات التي يشير إليها عنوان المجال «الأتمتة والذكاء الاصطناعي»:
 
 | النوع | ماذا يفعل | مثال في تشغيل الشبكة |
 |---|---|---|
-| التعلم الآلي والذكاء التنبؤي (ML / Predictive AI) | يتعلم من بيانات القياس التاريخية ليبني خطاً أساسياً ديناميكياً ويكتشف الشذوذ ويتنبأ بالمشكلة قبل وقوعها | إنذار بأن زمن الانضمام إلى الوايرلس في موقع ما خرج عن المعتاد، بدل عتبة ثابتة يضعها المسؤول |
-| الذكاء التوليدي (Generative AI) | نموذج لغوي ينشئ نصاً أو كوداً أو ملخصاً من وصف بلغة طبيعية | مساعد يجيب عن «لماذا صحة هذا السويتش منخفضة؟» أو يكتب مسودة قالب أو Playbook |
-| الذكاء الوكيلي (Agentic AI) | برنامج ذكاء اصطناعي يخطط لهدف ويستدعي الأدوات والواجهات بنفسه على عدة خطوات | وكيل يقرأ المشكلة من Assurance API، ويجمع الأدلة بـ Command Runner، ثم يقترح تغييراً ينتظر الموافقة |
+| التعلم الآلي والذكاء التنبؤي (ML / Predictive AI) | يتعلم من بيانات القياس التاريخية ليبني خطاً أساسياً ديناميكياً ويكتشف الشذوذ ويتنبأ بالمشكلة قبل وقوعها | إنذار بأن زمن الانضمام إلى الـ Wireless في موقع ما خرج عن المعتاد، بدل عتبة ثابتة يضعها المسؤول |
+| الذكاء التوليدي (Generative AI) | نموذج لغوي ينشئ نصاً أو كوداً أو ملخصاً من وصف بلغة طبيعية | مساعد يجيب عن «لماذا صحة هذا الـ Switch منخفضة؟» أو يكتب مسودة Template أو Playbook |
+| الذكاء الوكيلي (Agentic AI) | برنامج ذكاء اصطناعي يخطط لهدف ويستدعي الأدوات والـ Interfaces بنفسه على عدة خطوات | Agent يقرأ المشكلة من Assurance API، ويجمع الأدلة بـ Command Runner، ثم يقترح تغييراً ينتظر الموافقة |
 
-وكلها تعتمد على الواجهات البرمجية الموصوفة في هذا القسم: البيانات تدخل إلى النماذج من القياس والـ API، والإجراءات تخرج عبر الـ API نفسها، لذلك تبقى ضوابط القسم 5.3 (أقل صلاحية، وسجل التدقيق، والموافقة البشرية على التغيير) سارية عليها بالكامل.
+وكلها تعتمد على الـ APIs الموصوفة في هذا القسم: البيانات تدخل إلى النماذج من القياس والـ API، والإجراءات تخرج عبر الـ API نفسها، لذلك تبقى ضوابط القسم 5.3 (أقل صلاحية، وسجل التدقيق، والموافقة البشرية على التغيير) سارية عليها بالكامل.
 
 ```mermaid
 flowchart TB
@@ -625,7 +625,7 @@ flowchart TB
 
 #### مثال عملي
 
-**الجزء الأول — Catalyst Center:** سير طلب جرد الأجهزة بعد الحصول على الرمز (كما في السكربت الآمن في القسم 5.3):
+**الجزء الأول — Catalyst Center:** سير طلب جرد الأجهزة بعد الحصول على الرمز (كما في الـ Script الآمن في القسم 5.3):
 
 ```text
 POST /dna/system/api/v1/auth/token          (Basic auth)      → 200 {"Token": "..."}
@@ -651,9 +651,9 @@ GET  /dna/intent/api/v1/network-device?offset=1&limit=500   (X-Auth-Token) → 2
 }
 ```
 
-الحقل `id` هو المعرف الذي تستخدمه الطلبات التالية (مثل قراءة واجهات هذا الجهاز أو تشغيل Command Runner عليه).
+الحقل `id` هو المعرف الذي تستخدمه الطلبات التالية (مثل قراءة Interfaces هذا الجهاز أو تشغيل Command Runner عليه).
 
-**الجزء الثاني — SD-WAN Manager:** سكربت يسجل الدخول ويحصل على رمز XSRF ثم يقرأ الأجهزة. اسم المستخدم من متغير بيئة، وكلمة المرور تُطلب تفاعلياً:
+**الجزء الثاني — SD-WAN Manager:** Script يسجل الدخول ويحصل على رمز XSRF ثم يقرأ الأجهزة. اسم المستخدم من متغير بيئة، وكلمة المرور تُطلب تفاعلياً:
 
 ```python
 import getpass
@@ -707,62 +707,62 @@ for dev in resp.json()["data"]:
 }
 ```
 
-لاحظ الفرق في الشكل بين المنصتين: `response` وأسماء بنمط camelCase في Catalyst Center، و`data` وأسماء بشرطات في SD-WAN Manager. السكربت الجيد يعرف غلاف كل منصة قبل أن يحلل الرد.
+لاحظ الفرق في الشكل بين المنصتين: `response` وأسماء بنمط camelCase في Catalyst Center، و`data` وأسماء بشرطات في SD-WAN Manager. الـ Script الجيد يعرف غلاف كل منصة قبل أن يحلل الرد.
 
 #### الأخطاء الشائعة
 
-- **إرسال الرمز في ترويسة خاطئة:** `Authorization: Bearer` بدلاً من `X-Auth-Token` في Catalyst Center.
+- **إرسال الرمز في Header خاطئة:** `Authorization: Bearer` بدلاً من `X-Auth-Token` في Catalyst Center.
 - **نسيان رمز XSRF** في SD-WAN Manager فتفشل عمليات الكتابة مع نجاح القراءة.
-- **معاملة الرد `202` كنجاح نهائي** دون متابعة `taskId`، فيظن السكربت أن القالب طُبق وهو ما زال قيد التنفيذ أو فشل.
-- **تجاهل الترقيم** فيقرأ السكربت أول 500 جهاز فقط.
-- **عدم تسجيل الخروج وترك جلسات مفتوحة** في SD-WAN Manager حتى تبلغ حد الجلسات.
-- **الاعتماد على الاستعلام الدوري الكثيف** بدلاً من Webhooks، فيصطدم السكربت بحدود المعدل.
+- **معاملة الرد `202` كنجاح نهائي** دون متابعة `taskId`، فيظن الـ Script أن الـ Template طُبق وهو ما زال قيد التنفيذ أو فشل.
+- **تجاهل الترقيم** فيقرأ الـ Script أول 500 جهاز فقط.
+- **عدم تسجيل الخروج وترك Sessions مفتوحة** في SD-WAN Manager حتى تبلغ حد الـ Sessions.
+- **الاعتماد على الاستعلام الدوري الكثيف** بدلاً من Webhooks، فيصطدم الـ Script بحدود المعدل.
 
 #### استكشاف الأعطال
 
 1. **401 من Catalyst Center:** الرمز منتهٍ أو مفقود؛ اطلب رمزاً جديداً وأعد المحاولة.
-2. **SD-WAN Manager يعيد صفحة HTML بدلاً من JSON:** الجلسة غير صالحة أو تسجيل الدخول فشل؛ تحقق من بيانات الاعتماد ومن حفظ الكوكي في `Session`.
+2. **SD-WAN Manager يعيد صفحة HTML بدلاً من JSON:** الـ Session غير صالحة أو تسجيل الدخول فشل؛ تحقق من بيانات الاعتماد ومن حفظ الكوكي في `Session`.
 3. **مهمة Catalyst Center معلقة:** اقرأ `/task/{taskId}` وابحث عن `isError` و`failureReason` و`progress`.
 4. **حقل غير موجود في الرد:** الحقول تختلف حسب الإصدار ونوع الجهاز؛ استخدم `.get()` واطبع الرد كاملاً أولاً.
-5. **استخدم الوثائق التفاعلية على المتحكم** (Developer Toolkit في Catalyst Center و`/apidocs` في SD-WAN Manager) لتجربة الطلب يدوياً ومقارنة النتيجة بسكربتك.
+5. **استخدم الوثائق التفاعلية على الـ Controller** (Developer Toolkit في Catalyst Center و`/apidocs` في SD-WAN Manager) لتجربة الطلب يدوياً ومقارنة النتيجة بسكربتك.
 
 #### نقاط مهمة للامتحان
 
-- Catalyst Center: Intent API شمالية تحت `/dna/intent/api/v1/`، والرمز من `/dna/system/api/v1/auth/token` في الترويسة `X-Auth-Token`.
+- Catalyst Center: Intent API شمالية تحت `/dna/intent/api/v1/`، والرمز من `/dna/system/api/v1/auth/token` في الـ Header `X-Auth-Token`.
 - العمليات الطويلة في Catalyst Center ترد بـ `202` و`taskId`، وتُتابع عبر `/dna/intent/api/v1/task/{taskId}`.
 - SD-WAN Manager: مسارات `/dataservice/`، ودخول عبر `j_security_check` يعطي `JSESSIONID`، و`X-XSRF-TOKEN` لعمليات الكتابة.
-- الشمالي من التطبيقات إلى المتحكم، والجنوبي من المتحكم إلى الأجهزة، والشرقي/الغربي للتكامل والأحداث.
+- الشمالي من التطبيقات إلى الـ Controller، والجنوبي من الـ Controller إلى الأجهزة، والشرقي/الغربي للتكامل والأحداث.
 - غلاف الرد: `response` في Catalyst Center، و`data` في SD-WAN Manager.
 - Webhooks تتيح أتمتة مبنية على الأحداث بدلاً من الاستعلام الدوري.
 
 #### أسئلة مراجعة
 
-1. سكربت أرسل طلب تطبيق قالب إلى Catalyst Center فتلقى `202` مع `taskId`، ثم أعلن النجاح. ما الخطأ؟
+1. Script أرسل طلب تطبيق Template إلى Catalyst Center فتلقى `202` مع `taskId`، ثم أعلن النجاح. ما الخطأ؟
    <details><summary>الإجابة</summary>`202` يعني أن الطلب قُبل للمعالجة فقط. يجب الاستعلام عن `/dna/intent/api/v1/task/{taskId}` حتى تنتهي المهمة والتحقق من `isError` قبل إعلان النجاح.</details>
-2. ما الفرق بين الواجهة الشمالية والجنوبية في SD-WAN Manager؟ أعط مثالاً لكل منهما.
-   <details><summary>الإجابة</summary>الشمالية تستخدمها التطبيقات والسكربتات للتحدث مع المتحكم (REST تحت `/dataservice`)، والجنوبية يستخدمها المتحكم لإدارة الأجهزة (مثل NETCONF لدفع الإعداد إلى راوترات WAN Edge).</details>
+2. ما الفرق بين الـ Northbound API والجنوبية في SD-WAN Manager؟ أعط مثالاً لكل منهما.
+   <details><summary>الإجابة</summary>الشمالية تستخدمها التطبيقات والـ Scripts للتحدث مع الـ Controller (REST تحت `/dataservice`)، والجنوبية يستخدمها الـ Controller لإدارة الأجهزة (مثل NETCONF لدفع الإعداد إلى Routers WAN Edge).</details>
 3. نظام تذاكر يريد فتح تذكرة تلقائياً عندما يكتشف Catalyst Center مشكلة في جهاز. هل يستعلم كل دقيقة؟
    <details><summary>الإجابة</summary>الأفضل اشتراك في إشعارات الأحداث (Webhook أو تكامل ITSM) فيرسل Catalyst Center الحدث فور حدوثه، بدلاً من الاستعلام الدوري الذي يهدر الموارد ويصطدم بحدود المعدل.</details>
-4. سكربت SD-WAN Manager يقرأ `/dataservice/device` بنجاح، لكن أي طلب POST يفشل. ما أول ما تتحقق منه؟
-   <details><summary>الإجابة</summary>وجود الترويسة `X-XSRF-TOKEN` بقيمة صحيحة من `/dataservice/client/token`، فهي مطلوبة لعمليات الكتابة.</details>
+4. Script SD-WAN Manager يقرأ `/dataservice/device` بنجاح، لكن أي طلب POST يفشل. ما أول ما تتحقق منه؟
+   <details><summary>الإجابة</summary>وجود الـ Header `X-XSRF-TOKEN` بقيمة صحيحة من `/dataservice/client/token`، فهي مطلوبة لعمليات الكتابة.</details>
 5. كيف تصل من جسم رد Catalyst Center في المثال إلى عنوان الإدارة لأول جهاز في Python؟
    <details><summary>الإجابة</summary>`data["response"][0]["managementIpAddress"]` حيث `data = resp.json()`؛ `response` مصفوفة، وأول عنصر قاموس فيه المفتاح.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 17-01: واجهات REST بمكتبة requests — RESTCONF وCatalyst Center (اختياري عبر DevNet Sandbox)](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
-- [لاب 11-01: تصميم الطبقة السفلية والسياسات في SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم، لفهم مكونات النسيج التي يديرها SD-WAN Manager.
-- [وحدة ENCOR 17: واجهات REST](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 11: معمارية SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/README.md) للشرح الكامل بالإنجليزية.
+- [Lab 17-01: REST Interfaces بمكتبة requests — RESTCONF وCatalyst Center (اختياري عبر DevNet Sandbox)](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
+- [Lab 11-01: تصميم الطبقة السفلية والـ Policies في SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم، لفهم مكونات الـ Fabric التي يديرها SD-WAN Manager.
+- [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 11: معمارية SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
-- للمراجعة من مستوى CCNA: [القسم 6.3.b في كتاب CCNA: الواجهات الشمالية والجنوبية](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.3.b) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).
-- أقسام مرتبطة: [5.3 أمان واجهات REST](05-security.md#topic-5.3) و[6.5 رموز الاستجابة والحمولات](#topic-6.5).
+- للمراجعة من مستوى CCNA: [القسم 6.3.b في كتاب CCNA: الـ Northbound APIs والجنوبية](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.3.b) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).
+- أقسام مرتبطة: [5.3 أمان REST Interfaces](05-security.md#topic-5.3) و[6.5 رموز الاستجابة والحمولات](#topic-6.5).
 
 <a id="topic-6.5"></a>
 ### 6.5 — تفسير رموز استجابة REST والنتائج في الحمولة مع Catalyst Center وRESTCONF (Interpret REST API response codes and results in payload using Cisco Catalyst Center and RESTCONF)
 
 #### الشرح
 
-كل رد HTTP يحمل شيئين: **رمز الحالة (Status code)** من ثلاثة أرقام يلخص النتيجة، و**الجسم (Body/Payload)** الذي يحمل البيانات أو تفاصيل الخطأ. السكربت الاحترافي يقرأ الاثنين: الرمز يقول «ماذا حدث»، والجسم يقول «لماذا» أو «ما النتيجة». والهدف 6.5 يطلب تفسيرهما في سياق منصتين محددتين: Catalyst Center وRESTCONF على أجهزة IOS XE.
+كل رد HTTP يحمل شيئين: **رمز الحالة (Status code)** من ثلاثة أرقام يلخص النتيجة، و**الجسم (Body/Payload)** الذي يحمل البيانات أو تفاصيل الخطأ. الـ Script الاحترافي يقرأ الاثنين: الرمز يقول «ماذا حدث»، والجسم يقول «لماذا» أو «ما النتيجة». والهدف 6.5 يطلب تفسيرهما في سياق منصتين محددتين: Catalyst Center وRESTCONF على أجهزة IOS XE.
 
 **فئات الرموز (RFC 9110):**
 
@@ -770,9 +770,9 @@ for dev in resp.json()["data"]:
 |---|---|---|
 | 1xx | معلوماتية | نادرة في الأتمتة |
 | 2xx | نجاح | — |
-| 3xx | إعادة توجيه | العميل يتبع العنوان الجديد |
-| 4xx | خطأ من العميل | الطلب نفسه خاطئ: عدّله قبل الإعادة |
-| 5xx | خطأ من الخادم | الطلب قد يكون صحيحاً؛ أعد المحاولة لاحقاً أو افحص الخادم |
+| 3xx | إعادة توجيه | الـ Client يتبع العنوان الجديد |
+| 4xx | خطأ من الـ Client | الطلب نفسه خاطئ: عدّله قبل الإعادة |
+| 5xx | خطأ من الـ Server | الطلب قد يكون صحيحاً؛ أعد المحاولة لاحقاً أو افحص الـ Server |
 
 **الرموز التي يجب حفظها:**
 
@@ -782,15 +782,15 @@ for dev in resp.json()["data"]:
 | 201 | Created | أُنشئ مورد جديد (RESTCONF: POST لإنشاء، أو PUT لمورد لم يكن موجوداً) |
 | 202 | Accepted | قُبل الطلب وسيُنفذ لاحقاً؛ نمط Catalyst Center للعمليات الطويلة مع `taskId` |
 | 204 | No Content | نجح التغيير ولا جسم في الرد؛ رد RESTCONF المعتاد على PATCH وDELETE وعلى PUT الذي يستبدل موجوداً |
-| 400 | Bad Request | حمولة مشوهة أو قيمة لا تطابق النموذج |
+| 400 | Bad Request | Payload مشوهة أو قيمة لا تطابق النموذج |
 | 401 | Unauthorized | بيانات اعتماد أو رمز غير صالح أو مفقود (المصادقة) |
 | 403 | Forbidden | المصادقة نجحت لكن لا صلاحية للعملية (التفويض) |
-| 404 | Not Found | المسار خاطئ أو المورد غير موجود (مثل GET لواجهة غير موجودة) |
+| 404 | Not Found | المسار خاطئ أو المورد غير موجود (مثل GET لـ Interface غير موجودة) |
 | 405 | Method Not Allowed | الطريقة غير مسموحة على هذا المورد |
 | 409 | Conflict | تعارض مع الحالة: في RESTCONF غالباً POST لمورد موجود أصلاً (`data-exists`) |
 | 415 | Unsupported Media Type | `Content-Type` غير مدعوم |
 | 429 | Too Many Requests | تجاوز حد المعدل، احترم `Retry-After` |
-| 500 | Internal Server Error | خطأ داخلي في الخادم |
+| 500 | Internal Server Error | خطأ داخلي في الـ Server |
 | 503 | Service Unavailable | الخدمة غير جاهزة أو مشغولة مؤقتاً |
 
 **RESTCONF (RFC 8040) — ما يعيده كل فعل:**
@@ -808,7 +808,7 @@ for dev in resp.json()["data"]:
 **Catalyst Center — شكل الحمولات:**
 
 - **القراءة الناجحة:** `200` وجسم `{"response": [...], "version": "1.0"}`؛ النتائج داخل `response` قائمةً أو كائناً.
-- **العملية غير المتزامنة:** `202` وجسم فيه `response.taskId` و`response.url`. السكربت يقرأ `GET /dna/intent/api/v1/task/{taskId}`، ويكرر حتى يظهر `endTime`؛ ثم يفحص `isError`: إذا كان `true` فالسبب في `failureReason`، وإذا كان `false` ففي `progress` أو `data` ما يدل على النتيجة (أحياناً معرف ملف `fileId` يُقرأ منه الناتج).
+- **العملية غير المتزامنة:** `202` وجسم فيه `response.taskId` و`response.url`. الـ Script يقرأ `GET /dna/intent/api/v1/task/{taskId}`، ويكرر حتى يظهر `endTime`؛ ثم يفحص `isError`: إذا كان `true` فالسبب في `failureReason`، وإذا كان `false` ففي `progress` أو `data` ما يدل على النتيجة (أحياناً معرف ملف `fileId` يُقرأ منه الناتج).
 - **الأخطاء:** رمز 4xx أو 5xx مع جسم يصف الخطأ؛ شكله يختلف بين نقاط النهاية والإصدارات، لكنه يحمل عادة رسالة ووصفاً.
 - **رمز الحالة 200 لا يعني دائماً نجاح المهمة:** قراءة المهمة نفسها تنجح بـ 200 حتى لو كانت المهمة فشلت؛ النتيجة الحقيقية في `isError`.
 
@@ -832,7 +832,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-**السيناريو الأول — RESTCONF:** سكربت يرسل POST لإنشاء `Loopback100` على `R1`، لكنها موجودة من تشغيل سابق. الرد:
+**السيناريو الأول — RESTCONF:** Script يرسل POST لإنشاء `Loopback100` على `R1`، لكنها موجودة من تشغيل سابق. الرد:
 
 ```text
 HTTP/1.1 409 Conflict
@@ -856,7 +856,7 @@ Content-Type: application/yang-data+json
 }
 ```
 
-التفسير: الرمز 409 والوسم `data-exists` يقولان إن الطلب صحيح نحوياً لكنه يتعارض مع الحالة. الحل الإداري: استخدام PUT (إنشاء أو استبدال، فيعيد 201 أو 204) أو PATCH للتعديل، أو تجاهل الخطأ إن كان المقصود «تأكد أنها موجودة». هذا التصميم يجعل السكربت **متساوي الأثر (Idempotent)**: تشغيله مرتين لا يكسر شيئاً.
+التفسير: الرمز 409 والـ Tag `data-exists` يقولان إن الطلب صحيح نحوياً لكنه يتعارض مع الحالة. الحل الإداري: استخدام PUT (إنشاء أو استبدال، فيعيد 201 أو 204) أو PATCH للتعديل، أو تجاهل الخطأ إن كان المقصود «تأكد أنها موجودة». هذا التصميم يجعل الـ Script **متساوي الأثر (Idempotent)**: تشغيله مرتين لا يكسر شيئاً.
 
 **السيناريو الثاني — Catalyst Center:** طلب Command Runner يعيد:
 
@@ -946,25 +946,25 @@ if __name__ == "__main__":
 
 #### الأخطاء الشائعة
 
-- **استدعاء `resp.json()` على رد 204** فيفشل السكربت لأن الجسم فارغ.
+- **استدعاء `resp.json()` على رد 204** فيفشل الـ Script لأن الجسم فارغ.
 - **الخلط بين 401 و403:** الأول مشكلة هوية (المصادقة)، والثاني مشكلة صلاحية (التفويض).
 - **اعتبار 200 عند قراءة مهمة Catalyst Center نجاحاً للمهمة** دون فحص `isError`.
-- **استخدام POST في سكربت يُشغل مراراً** فيتلقى 409 في المرة الثانية؛ PUT أو PATCH أنسب للتكرار.
+- **استخدام POST في Script يُشغل مراراً** فيتلقى 409 في المرة الثانية؛ PUT أو PATCH أنسب للتكرار.
 - **إعادة المحاولة على أخطاء 4xx دون تعديل الطلب**؛ إعادة المحاولة منطقية لـ 429 و503 وبعض 5xx فقط.
-- **قراءة `error-message` فقط وإهمال `error-tag`** مع أن الوسم هو القيمة المعيارية الثابتة.
+- **قراءة `error-message` فقط وإهمال `error-tag`** مع أن الـ Tag هو القيمة المعيارية الثابتة.
 
 #### استكشاف الأعطال
 
 1. **ابدأ بالرمز ثم الجسم:** اطبع `resp.status_code` و`resp.headers.get("Content-Type")` و`resp.text` عند أي فشل.
-2. **404 في RESTCONF:** راجع المسار حرفياً: `/restconf/data/` ثم اسم الوحدة ثم العقدة، وأسماء الواجهات التي فيها `/` تُرمّز (`GigabitEthernet1%2F0%2F1`).
+2. **404 في RESTCONF:** راجع المسار حرفياً: `/restconf/data/` ثم اسم الوحدة ثم العقدة، وأسماء الـ Interfaces التي فيها `/` تُرمّز (`GigabitEthernet1%2F0%2F1`).
 3. **400 مع `invalid-value`:** القيمة لا تطابق نوع YANG (نص بدل رقم، أو خارج المدى).
-4. **415:** الترويسة `Content-Type` يجب أن تكون `application/yang-data+json` في RESTCONF.
-5. **مهمة Catalyst Center لا تنتهي:** تحقق من `progress` واستخدم مهلة قصوى في حلقة الاستعلام حتى لا يعلق السكربت.
-6. **5xx متكرر:** راجع حالة الخدمة على الجهاز أو المتحكم (على IOS XE: `show platform software yang-management process`).
+4. **415:** الـ Header `Content-Type` يجب أن تكون `application/yang-data+json` في RESTCONF.
+5. **مهمة Catalyst Center لا تنتهي:** تحقق من `progress` واستخدم Timeout قصوى في Loop الاستعلام حتى لا يعلق الـ Script.
+6. **5xx متكرر:** راجع حالة الخدمة على الجهاز أو الـ Controller (على IOS XE: `show platform software yang-management process`).
 
 #### نقاط مهمة للامتحان
 
-- 2xx نجاح، و4xx خطأ العميل، و5xx خطأ الخادم.
+- 2xx نجاح، و4xx خطأ الـ Client، و5xx خطأ الـ Server.
 - 200 قراءة ناجحة مع بيانات، و201 إنشاء، و202 قبول لمهمة غير متزامنة، و204 نجاح بلا جسم.
 - 401 مصادقة فاشلة، و403 لا صلاحية، و404 غير موجود، و409 تعارض (مورد موجود)، و415 نوع وسائط خاطئ، و429 تجاوز المعدل.
 - RESTCONF: POST ينشئ (201 أو 409)، وPUT ينشئ أو يستبدل (201 أو 204)، وPATCH وDELETE يعيدان 204 عادة.
@@ -973,31 +973,31 @@ if __name__ == "__main__":
 
 #### أسئلة مراجعة
 
-1. أرسلت PUT لإنشاء واجهة Loopback غير موجودة عبر RESTCONF. ما الرمز المتوقع؟ وماذا لو أعدت الطلب نفسه؟
+1. أرسلت PUT لإنشاء Loopback Interface غير موجودة عبر RESTCONF. ما الرمز المتوقع؟ وماذا لو أعدت الطلب نفسه؟
    <details><summary>الإجابة</summary>201 Created في المرة الأولى، ثم 204 No Content في الثانية لأن PUT يستبدل المورد الموجود بالمحتوى نفسه (عملية متساوية الأثر).</details>
-2. سكربت يتلقى 403 من Catalyst Center رغم أن الرمز صالح وحديث. ما التفسير؟
+2. Script يتلقى 403 من Catalyst Center رغم أن الرمز صالح وحديث. ما التفسير؟
    <details><summary>الإجابة</summary>المصادقة نجحت لكن الدور المرتبط بالحساب لا يملك صلاحية هذه العملية (مثلاً حساب قراءة فقط يحاول التعديل). الحل تعديل الدور وفق مبدأ أقل صلاحية.</details>
 3. رد RESTCONF هو 400 والجسم يحتوي `"error-tag": "invalid-value"` على العقدة `mtu`. ما الذي تراجعه؟
-   <details><summary>الإجابة</summary>قيمة `mtu` في الحمولة: ربما أُرسلت نصاً بدل رقم، أو خارج المدى المسموح في نموذج YANG.</details>
-4. سكربت يستدعي `resp.json()` بعد DELETE ناجح فينهار. لماذا؟
+   <details><summary>الإجابة</summary>قيمة `mtu` في الـ Payload: ربما أُرسلت نصاً بدل رقم، أو خارج المدى المسموح في نموذج YANG.</details>
+4. Script يستدعي `resp.json()` بعد DELETE ناجح فينهار. لماذا؟
    <details><summary>الإجابة</summary>لأن DELETE الناجح في RESTCONF يعيد 204 No Content بجسم فارغ، وتحليل نص فارغ كـ JSON يرفع خطأ. يجب فحص الرمز أو وجود الجسم قبل التحليل.</details>
 5. قراءة مهمة Catalyst Center أعادت 200 والحقل `isError` قيمته `true`. هل نجحت العملية؟
    <details><summary>الإجابة</summary>لا. 200 يعني أن قراءة حالة المهمة نجحت، أما المهمة نفسها ففشلت، والسبب في `failureReason`.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 17-01: واجهات REST بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط، ويتدرب على الرموز 200 و201 و204 و400 و401 و404 و409 و415.
-- [لاب 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
-- [وحدة ENCOR 17: واجهات REST](../../../ccnp-enterprise/encor/17-rest-apis/README.md) للشرح الكامل بالإنجليزية.
+- [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط، ويتدرب على الرموز 200 و201 و204 و400 و401 و404 و409 و415.
+- [Lab 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
+- [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
-- أقسام مرتبطة: [6.4 واجهات المتحكمات](#topic-6.4) و[5.3 أمان واجهات REST](05-security.md#topic-5.3).
+- أقسام مرتبطة: [6.4 Interfaces الـ Controllers](#topic-6.4) و[5.3 أمان REST Interfaces](05-security.md#topic-5.3).
 
 <a id="topic-6.6"></a>
 ### 6.6 — بناء تطبيق EEM لأتمتة الإعداد أو استكشاف الأعطال أو جمع البيانات (Construct an EEM applet to automate configuration, troubleshooting, or data collection)
 
 #### الشرح
 
-**مدير الأحداث المدمج (Embedded Event Manager – EEM)** محرك أتمتة يعمل **داخل** نظام Cisco IOS و IOS XE نفسه، دون خادم خارجي ولا سكربت على حاسوب. يراقب الجهاز حدثاً معيناً، وعندما يقع ينفذ سلسلة إجراءات. قيمته الكبرى أنه يعمل في اللحظة نفسها وفي المكان نفسه: يجمع الأدلة عند وقوع العطل، قبل أن تختفي، ويعمل حتى لو انقطع الاتصال بنظام الإدارة. والهدف 6.6 يطلب **بناء** تطبيق (Applet) لأحد ثلاثة أغراض: أتمتة الإعداد، أو استكشاف الأعطال، أو جمع البيانات.
+**مدير الأحداث المدمج (Embedded Event Manager – EEM)** محرك أتمتة يعمل **داخل** نظام Cisco IOS و IOS XE نفسه، دون Server خارجي ولا Script على حاسوب. يراقب الجهاز حدثاً معيناً، وعندما يقع ينفذ سلسلة إجراءات. قيمته الكبرى أنه يعمل في اللحظة نفسها وفي المكان نفسه: يجمع الأدلة عند وقوع العطل، قبل أن تختفي، ويعمل حتى لو انقطع الاتصال بنظام الإدارة. والهدف 6.6 يطلب **بناء** تطبيق (Applet) لأحد ثلاثة أغراض: أتمتة الإعداد، أو استكشاف الأعطال، أو جمع البيانات.
 
 **المكونات الثلاثة:**
 
@@ -1005,10 +1005,10 @@ if __name__ == "__main__":
 
 | الكاشف | الصيغة | مثال استخدام |
 |---|---|---|
-| Syslog | `event syslog pattern "<regex>"` (مع `occurs` و`period` اختيارياً) | تعطل جار OSPF أو BGP، واجهة تسقط |
-| Timer | `event timer cron cron-entry "<min hour day month weekday>"`، أو `watchdog time <sec>` (دوري)، أو `countdown time <sec>` (مرة واحدة)، أو `absolute` | نسخ احتياطي ليلي، جمع إحصاءات دوري |
+| Syslog | `event syslog pattern "<regex>"` (مع `occurs` و`period` اختيارياً) | تعطل OSPF Neighbor أو BGP، Interface تسقط |
+| Timer | `event timer cron cron-entry "<min hour day month weekday>"`، أو `watchdog time <sec>` (دوري)، أو `countdown time <sec>` (مرة واحدة)، أو `absolute` | Backup ليلي، جمع إحصاءات دوري |
 | CLI | `event cli pattern "<regex>" sync yes/no ...` | منع أمر خطير، أو التفاعل عند كتابة أمر |
-| Track | `event track <n> state up/down` | تغير حالة كائن تتبع (IP SLA، واجهة، مسار) |
+| Track | `event track <n> state up/down` | تغير حالة كائن تتبع (IP SLA، Interface، مسار) |
 | Interface | `event interface name <if> parameter <counter> ...` | تجاوز عداد أخطاء حداً |
 | SNMP | `event snmp oid <oid> ...` | قيمة OID تتجاوز عتبة (مثل استهلاك المعالج) |
 | None | `event none` | تشغيل يدوي بالأمر `event manager run <name>` |
@@ -1016,22 +1016,22 @@ if __name__ == "__main__":
 ومن الكاشفات الأخرى حسب الإصدار: `routing` وIP SLA وOIR وغيرها.
 
 2. **الإجراءات (Actions):** خطوات مرقمة بتسميات (Labels) مثل `1.0` و`2.0`. أهمها:
-   - `action <label> cli command "<command>"`: ينفذ أمراً في جلسة CLI خاصة بالتطبيق. أول أمر عادة `enable` ليدخل الوضع المميز، ولأوامر الإعداد `configure terminal` ثم الأوامر ثم `end`.
+   - `action <label> cli command "<command>"`: ينفذ أمراً في CLI Session خاصة بالتطبيق. أول أمر عادة `enable` ليدخل الوضع المميز، ولأوامر الإعداد `configure terminal` ثم الأوامر ثم `end`.
    - `action <label> syslog priority <level> msg "<text>"`: يكتب رسالة في السجل.
    - `action <label> mail server ... to ... from ... subject ... body ...`: يرسل بريداً.
    - `action <label> set <var> <value>`، و`if`/`else`/`end`، و`foreach`، و`wait <sec>`، و`puts`، و`regexp`، و`counter`، و`reload`.
    - **المتغيرات المدمجة:** مثل `$_syslog_msg` (نص الرسالة التي أطلقت الحدث)، و`$_cli_result` (مخرجات آخر أمر CLI)، و`$_event_pub_sec` (وقت الحدث بالثواني).
 
-3. **الخادم (EEM server):** يربط الأحداث بالسياسات المسجلة ويشغلها. وإلى جانب التطبيقات (Applets) المكتوبة في الإعداد، توجد **سياسات Tcl** للمنطق المعقد، تُخزن ملفات وتُسجل بالأمر `event manager policy`.
+3. **الـ Server (EEM server):** يربط الأحداث بالـ Policies المسجلة ويشغلها. وإلى جانب التطبيقات (Applets) المكتوبة في الإعداد، توجد **Policies Tcl** للمنطق المعقد، تُخزن ملفات وتُسجل بالأمر `event manager policy`.
 
 **قواعد مهمة عند البناء:**
 
 - **ترتيب الإجراءات بالترتيب الأبجدي للتسمية كنص**، لا كرقم. لذلك `10.0` تأتي قبل `2.0`. الحل: تسميات بطول ثابت مثل `010` و`020`، أو البقاء ضمن `1.0` إلى `9.9`.
 - **مدة التشغيل القصوى (maxrun)** الافتراضية 20 ثانية؛ إذا كان التطبيق يجمع مخرجات كثيرة يُرفع الحد بالخيار `maxrun` في سطر الحدث.
-- **مع تفويض الأوامر عبر AAA** يجب تحديد مستخدم لجلسات EEM بالأمر `event manager session cli username <user>`، وإلا رُفضت الأوامر.
+- **مع تفويض الأوامر عبر AAA** يجب تحديد مستخدم لـ EEM Sessions بالأمر `event manager session cli username <user>`، وإلا رُفضت الأوامر.
 - **المطابقة بالتعابير النمطية (Regex):** النمط يجب أن يطابق نص الرسالة الفعلي في `show logging`، مع الانتباه للمحارف الخاصة.
 - **`sync yes` في كاشف CLI:** ينفذ التطبيق قبل الأمر، وقيمة `_exit_status` تحدد هل يُنفذ الأمر الأصلي (`1`) أم يُلغى (`0`). و`sync no` مع `skip yes` يلغي الأمر ويشغل التطبيق بالتوازي.
-- **تجنب الحلقات:** تطبيق يكتب رسالة syslog تطابق نمطه نفسه سيستدعي نفسه بلا نهاية.
+- **تجنب الـ Loops:** تطبيق يكتب رسالة syslog تطابق نمطه نفسه سيستدعي نفسه بلا نهاية.
 
 ```mermaid
 flowchart LR
@@ -1047,7 +1047,7 @@ flowchart LR
 
 #### مثال عملي
 
-**التطبيق الأول — جمع البيانات واستكشاف الأعطال:** عند سقوط جار OSPF، اجمع الأدلة فوراً في ملف، ثم اكتب رسالة واضحة.
+**التطبيق الأول — جمع البيانات واستكشاف الأعطال:** عند سقوط OSPF Neighbor، اجمع الأدلة فوراً في ملف، ثم اكتب رسالة واضحة.
 
 ```text
 event manager applet OSPF-DOWN-EVIDENCE
@@ -1062,7 +1062,7 @@ event manager applet OSPF-DOWN-EVIDENCE
 
 لاحظ أن الرسالة في الإجراء 3.0 لا تحتوي `%OSPF-5-ADJCHG` فلا تُطلق التطبيق مرة أخرى.
 
-**التطبيق الثاني — أتمتة الإعداد:** عندما يفشل كائن التتبع 10 (IP SLA يراقب الوصول عبر المزود الأساسي)، فعّل واجهة احتياطية مغلقة عادة، وعند عودته أغلقها.
+**التطبيق الثاني — أتمتة الإعداد:** عندما يفشل كائن التتبع 10 (IP SLA يراقب الوصول عبر المزود الأساسي)، فعّل Interface احتياطية مغلقة عادة، وعند عودته أغلقها.
 
 ```text
 event manager applet ISP1-DOWN
@@ -1083,7 +1083,7 @@ event manager applet ISP1-UP
  action 3.0 syslog priority notifications msg "EEM: ISP1 restored, backup link Gi0/0/3 shut"
 ```
 
-**التطبيق الثالث — الحماية والتوثيق:** منع `write erase` من الجلسات التفاعلية، ونسخ الإعداد ليلياً بملف يحمل وقت الحدث.
+**التطبيق الثالث — الحماية والتوثيق:** منع `write erase` من الـ Sessions التفاعلية، ونسخ الإعداد ليلياً بملف يحمل وقت الحدث.
 
 ```text
 event manager applet BLOCK-WRITE-ERASE
@@ -1115,7 +1115,7 @@ No.  Job Id Proc Status   Time of Event             Event Type   Name
 - **تسميات إجراءات مثل `1` و`2` و`10`** فيُنفذ `10` قبل `2` لأن الترتيب نصي.
 - **نسيان `enable`** فتفشل أوامر الوضع المميز، أو نسيان `configure terminal` قبل أوامر الإعداد.
 - **نمط syslog لا يطابق النص الحقيقي** (مسافة زائدة، أو اختلاف الصيغة بين الإصدارات).
-- **رسالة EEM تطابق نمط الحدث نفسه** فتنشأ حلقة لا تنتهي.
+- **رسالة EEM تطابق نمط الحدث نفسه** فتنشأ Loop لا تنتهي.
 - **تجاوز `maxrun` الافتراضي (20 ثانية)** عند جمع مخرجات كثيرة فيُقطع التطبيق في منتصفه.
 - **تفويض أوامر AAA مفعل دون `event manager session cli username`** فتُرفض أوامر التطبيق.
 - **الاعتماد على الملفات دون متابعة مساحة flash** فتمتلئ مع الوقت.
@@ -1145,15 +1145,15 @@ No.  Job Id Proc Status   Time of Event             Event Type   Name
 2. اكتب سطر الحدث لتطبيق يعمل كل خمس دقائق دورياً.
    <details><summary>الإجابة</summary>`event timer watchdog time 300`، لأن watchdog مؤقت دوري يعيد الإطلاق كل 300 ثانية، بخلاف `countdown` الذي يعمل مرة واحدة.</details>
 3. تطبيق يُطلق عند رسالة `%LINEPROTO-5-UPDOWN` ويكتب رسالة syslog تبدأ بـ `%LINEPROTO-5-UPDOWN: EEM handled`. ما المشكلة؟
-   <details><summary>الإجابة</summary>رسالة التطبيق تطابق نمط حدثه نفسه، فيُطلق نفسه في حلقة متكررة. يجب أن تكون رسالة الإجراء مختلفة عن النمط.</details>
+   <details><summary>الإجابة</summary>رسالة التطبيق تطابق نمط حدثه نفسه، فيُطلق نفسه في Loop متكررة. يجب أن تكون رسالة الإجراء مختلفة عن النمط.</details>
 4. تطبيق مسجل لكن `show event manager history events` لا يُظهر أي تشغيل رغم ظهور الرسالة المقصودة في السجل. أين المشكلة؟
    <details><summary>الإجابة</summary>في الكاشف: التعبير النمطي لا يطابق نص الرسالة الفعلي (اختلاف حرف أو مسافة أو صيغة)، فلا يُعلن الحدث أصلاً.</details>
-5. على راوتر مفعل عليه `aaa authorization commands 15`، يُطلق التطبيق لكن أوامره تفشل. ما الحل؟
-   <details><summary>الإجابة</summary>تحديد مستخدم لجلسات EEM بالأمر `event manager session cli username <user>` وتفويض هذا المستخدم على خادم AAA لتنفيذ الأوامر المطلوبة.</details>
+5. على Router مفعل عليه `aaa authorization commands 15`، يُطلق التطبيق لكن أوامره تفشل. ما الحل؟
+   <details><summary>الإجابة</summary>تحديد مستخدم لـ EEM Sessions بالأمر `event manager session cli username <user>` وتفويض هذا المستخدم على AAA Server لتنفيذ الأوامر المطلوبة.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 15-01: إدارة إعدادات راوترات IOS بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، ويتضمن جزءاً عن تطبيقات EEM.
+- [Lab 15-01: إدارة إعدادات IOS Routers بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، ويتضمن جزءاً عن تطبيقات EEM.
 - [وحدة ENCOR 15: أتمتة البنية التحتية وEEM](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - قسم مرتبط: IP SLA وكائنات التتبع التي يستخدمها التطبيق الثاني في [فصل ضمان الشبكة](04-network-assurance.md).
@@ -1163,31 +1163,31 @@ No.  Job Id Proc Status   Time of Event             Event Type   Name
 
 #### الشرح
 
-**إدارة الإعدادات والتنسيق (Configuration management and orchestration):** بدلاً من ضبط كل جهاز يدوياً، تُكتب الحالة المرغوبة مرة واحدة في ملفات نصية تُحفظ في Git (البنية التحتية ككود – Infrastructure as Code)، وتتولى أداة متخصصة تطبيقها على عشرات أو آلاف الأجهزة وضمان بقائها متطابقة، واكتشاف **الانحراف (Configuration drift)** وإصلاحه. والسؤال المعماري الأول عند اختيار الأداة: هل تحتاج **برنامجاً وكيلاً (Agent)** مثبتاً على كل جهاز مُدار، أم تعمل **بلا وكيل (Agentless)** عبر بروتوكولات موجودة أصلاً مثل SSH وNETCONF وHTTPS؟
+**إدارة الإعدادات والتنسيق (Configuration management and orchestration):** بدلاً من ضبط كل جهاز يدوياً، تُكتب الحالة المرغوبة مرة واحدة في ملفات نصية تُحفظ في Git (البنية التحتية ككود – Infrastructure as Code)، وتتولى أداة متخصصة تطبيقها على عشرات أو آلاف الأجهزة وضمان بقائها متطابقة، واكتشاف **الانحراف (Configuration drift)** وإصلاحه. والسؤال المعماري الأول عند اختيار الأداة: هل تحتاج **برنامجاً Agent** مثبتاً على كل جهاز مُدار، أم تعمل **بلا Agent (Agentless)** عبر بروتوكولات موجودة أصلاً مثل SSH وNETCONF وHTTPS؟
 
-**الأداة ذات الوكيل (Agent-based):** برنامج يعمل باستمرار على العقدة المدارة، ويتصل بخادم مركزي (Master/Server) دورياً. النموذج الشائع **السحب (Pull)**: الوكيل يسأل الخادم «ما حالتي المرغوبة؟» ثم يطبقها محلياً ويبلغ بالنتيجة.
+**الأداة ذات الـ Agent (Agent-based):** برنامج يعمل باستمرار على العقدة المدارة، ويتصل بـ Server مركزي (Master/Server) دورياً. النموذج الشائع **السحب (Pull)**: الـ Agent يسأل الـ Server «ما حالتي المرغوبة؟» ثم يطبقها محلياً ويبلغ بالنتيجة.
 
-- **المزايا:** فرض مستمر للحالة حتى لو انقطع الاتصال بالمسؤول؛ قابلية توسع عالية لأن العمل يتوزع على العقد؛ جمع معلومات غنية عن العقدة (Facts)؛ مناسب للخوادم.
-- **العيوب:** يجب تثبيت الوكيل وتحديثه وتأمينه على كل عقدة؛ يحتاج بنية مركزية (خادم وشهادات)؛ و**معظم أجهزة الشبكة لا تسمح بتثبيت وكلاء**، فتُدار عبر وكيل وسيط (Proxy) يتحدث مع الجهاز بـ SSH أو API.
+- **المزايا:** فرض مستمر للحالة حتى لو انقطع الاتصال بالمسؤول؛ قابلية توسع عالية لأن العمل يتوزع على العقد؛ جمع معلومات غنية عن العقدة (Facts)؛ مناسب للـ Servers.
+- **العيوب:** يجب تثبيت الـ Agent وتحديثه وتأمينه على كل عقدة؛ يحتاج بنية مركزية (Server وشهادات)؛ و**معظم أجهزة الشبكة لا تسمح بتثبيت Agents**، فتُدار عبر Agent وسيط (Proxy) يتحدث مع الجهاز بـ SSH أو API.
 
-**الأداة الخالية من الوكيل (Agentless):** لا شيء يُثبت على الجهاز. عقدة تحكم (Control node) تتصل بالأجهزة عند التنفيذ عبر SSH أو NETCONF أو REST، وتدفع (Push) التغييرات.
+**الأداة الخالية من الـ Agent (Agentless):** لا شيء يُثبت على الجهاز. عقدة تحكم (Control node) تتصل بالأجهزة عند التنفيذ عبر SSH أو NETCONF أو REST، وتدفع (Push) التغييرات.
 
 - **المزايا:** بدء سريع وبنية بسيطة؛ مثالية لأجهزة الشبكة لأنها تدعم SSH وNETCONF وRESTCONF أصلاً؛ لا برمجيات إضافية تُصان على الأجهزة.
 - **العيوب:** لا فرض مستمر تلقائياً إلا بجدولة التشغيل؛ عقدة التحكم تتحمل الحمل وتحتاج وصولاً شبكياً إلى كل جهاز؛ تخزين بيانات الاعتماد على عقدة التحكم يتطلب عناية (Vault أو متغيرات بيئة).
 
 **الأدوات الرئيسية:**
 
-| الأداة | الوكيل | النموذج | اللغة / الصيغة | النقل والمنافذ | ملاحظات |
+| الأداة | الـ Agent | النموذج | اللغة / الصيغة | النقل والـ Ports | ملاحظات |
 |---|---|---|---|---|---|
-| Ansible | بلا وكيل | دفع (Push) | Playbooks بصيغة YAML مع قوالب Jinja2، ووحداتها مكتوبة بـ Python | SSH (منفذ 22)، وNETCONF، وHTTPS API | الأكثر انتشاراً في الشبكات؛ اتصالات الشبكة `network_cli` و`netconf` و`httpapi`؛ مجموعات `cisco.ios` و`cisco.nxos` و`cisco.dnac`/Catalyst Center |
-| Puppet | بوكيل | سحب (Pull) | Manifests بلغة Puppet التصريحية (مبنية على Ruby) | الوكيل يتصل بـ Puppet Server عبر HTTPS (منفذ 8140 افتراضياً) | للأجهزة الشبكية: إدارة عبر وكيل وسيط (`puppet device`)؛ وتوجد أداة Bolt للتنفيذ بلا وكيل |
-| Chef | بوكيل | سحب (Pull) | Recipes وCookbooks بلغة Ruby | Chef Infra Client يتصل بـ Chef Infra Server عبر HTTPS | محطة العمل (Workstation) وأداة `knife` لإدارة المحتوى |
-| SaltStack (Salt) | بوكيل في الأصل (Minion) | دفع سريع قائم على الأحداث، ويدعم السحب | ملفات حالة SLS بصيغة YAML مع Jinja2، وبايثون | الـ Master يتواصل مع Minions عبر ZeroMQ على المنفذين 4505 و4506 | `salt-ssh` للعمل بلا وكيل، و**Proxy minion** لإدارة أجهزة الشبكة |
-| Terraform | بلا وكيل | تصريحي عبر APIs | HCL | HTTPS إلى APIs الخاصة بالمزود | يحتفظ بملف حالة (State)، ودورة `plan` ثم `apply`؛ مزودات لـ IOS XE وCatalyst Center وSD-WAN؛ أقوى في التوفير (Provisioning) منه في الإعداد اليومي |
+| Ansible | بلا Agent | دفع (Push) | Playbooks بصيغة YAML مع Templates Jinja2، ووحداتها مكتوبة بـ Python | SSH (Port 22)، وNETCONF، وHTTPS API | الأكثر انتشاراً في الشبكات؛ اتصالات الشبكة `network_cli` و`netconf` و`httpapi`؛ مجموعات `cisco.ios` و`cisco.nxos` و`cisco.dnac`/Catalyst Center |
+| Puppet | بـ Agent | سحب (Pull) | Manifests بلغة Puppet التصريحية (مبنية على Ruby) | الـ Agent يتصل بـ Puppet Server عبر HTTPS (Port 8140 افتراضياً) | للأجهزة الشبكية: إدارة عبر Agent وسيط (`puppet device`)؛ وتوجد أداة Bolt للتنفيذ بلا Agent |
+| Chef | بـ Agent | سحب (Pull) | Recipes وCookbooks بلغة Ruby | Chef Infra Client يتصل بـ Chef Infra Server عبر HTTPS | محطة العمل (Workstation) وأداة `knife` لإدارة المحتوى |
+| SaltStack (Salt) | بـ Agent في الأصل (Minion) | دفع سريع قائم على الأحداث، ويدعم السحب | ملفات حالة SLS بصيغة YAML مع Jinja2، وبايثون | الـ Master يتواصل مع Minions عبر ZeroMQ على الـ Ports الاثنين 4505 و4506 | `salt-ssh` للعمل بلا Agent، و**Proxy minion** لإدارة أجهزة الشبكة |
+| Terraform | بلا Agent | تصريحي عبر APIs | HCL | HTTPS إلى APIs الخاصة بالمزود | يحتفظ بملف حالة (State)، ودورة `plan` ثم `apply`؛ مزودات لـ IOS XE وCatalyst Center وSD-WAN؛ أقوى في التوفير (Provisioning) منه في الإعداد اليومي |
 
 **تصريحي أم إجرائي (Declarative vs Procedural):** Puppet وTerraform تصريحيان: تصف الحالة النهائية والأداة تحسب الخطوات. Ansible يُنفذ المهام بالترتيب المكتوب (إجرائي في التدفق)، لكن وحداته الجيدة **متساوية الأثر (Idempotent)**: التشغيل الثاني لا يغير شيئاً إذا كانت الحالة مطابقة، فيظهر `changed: false`.
 
-**أين يدخل الذكاء الاصطناعي؟** أدوات الذكاء الاصطناعي التوليدي (GenAI) تستطيع اليوم كتابة مسودة Playbook أو قالب أو شرح مخرجات معقدة، والتحليلات التنبؤية في المتحكمات تقترح إجراءات. والمفهوم الأحدث «الوكيل الذكي (AI agent)» برنامج يستدعي الواجهات بنفسه لتحقيق هدف؛ وهذا **لا علاقة له** بمصطلح «الوكيل» في هذا الهدف الذي يعني برنامجاً مثبتاً على الجهاز المدار. والقاعدة المهنية: كل ما يولده الذكاء الاصطناعي يمر بالمراجعة البشرية والتحقق الآلي (`--syntax-check` و`--check --diff` وبيئة اختبار) والتحكم في الصلاحيات، تماماً مثل كود أي مهندس جديد.
+**أين يدخل الذكاء الاصطناعي؟** أدوات الذكاء الاصطناعي التوليدي (GenAI) تستطيع اليوم كتابة مسودة Playbook أو Template أو شرح مخرجات معقدة، والتحليلات التنبؤية في الـ Controllers تقترح إجراءات. والمفهوم الأحدث «الـ AI agent» برنامج يستدعي الـ Interfaces بنفسه لتحقيق هدف؛ وهذا **لا علاقة له** بمصطلح «الـ Agent» في هذا الهدف الذي يعني برنامجاً مثبتاً على الجهاز المدار. والقاعدة المهنية: كل ما يولده الذكاء الاصطناعي يمر بالمراجعة البشرية والتحقق الآلي (`--syntax-check` و`--check --diff` وبيئة اختبار) والتحكم في الصلاحيات، تماماً مثل كود أي مهندس جديد.
 
 ```mermaid
 flowchart TB
@@ -1205,7 +1205,7 @@ flowchart TB
 
 #### مثال عملي
 
-**الجزء الأول — Ansible بلا وكيل لفرض خط أساس NTP والسجل على راوترين.** ملف المخزون `inventory/hosts.yml`، وبيانات الاعتماد تُقرأ من متغيرات البيئة لا من الملف:
+**الجزء الأول — Ansible بلا Agent لفرض خط أساس NTP والسجل على اثنين من الـ Routers.** ملف المخزون `inventory/hosts.yml`، وبيانات الاعتماد تُقرأ من متغيرات البيئة لا من الملف:
 
 ```yaml
 all:
@@ -1264,21 +1264,21 @@ $ ansible-playbook -i inventory/hosts.yml ntp.yml --check --diff
 $ ansible-playbook -i inventory/hosts.yml ntp.yml
 ```
 
-فحص `--syntax-check` نُفذ فعلاً على هذين الملفين أثناء إعداد الكتاب وأعاد `playbook: ntp.yml`، أما خطوتا `--check --diff` والتطبيق فتحتاجان أجهزة حية. في التشغيل الحقيقي يظهر في الخلاصة `changed=1` لكل راوتر في المرة الأولى، و`changed=0` في المرة الثانية لأن `ios_config` يقارن الأسطر بالإعداد الحالي ولا يرسل إلا الناقص، وهذا هو تساوي الأثر. ولا يوجد أي برنامج مثبت على الراوترين: يكفي SSH وحساب بصلاحية مناسبة.
+فحص `--syntax-check` نُفذ فعلاً على هذين الملفين أثناء إعداد الكتاب وأعاد `playbook: ntp.yml`، أما خطوتا `--check --diff` والتطبيق فتحتاجان أجهزة حية. في التشغيل الحقيقي يظهر في الخلاصة `changed=1` لكل Router في المرة الأولى، و`changed=0` في المرة الثانية لأن `ios_config` يقارن الأسطر بالإعداد الحالي ولا يرسل إلا الناقص، وهذا هو تساوي الأثر. ولا يوجد أي برنامج مثبت على الـ Routers الاثنين: يكفي SSH وحساب بصلاحية مناسبة.
 
 **الجزء الثاني — اختيار الأداة لسيناريوهات مختلفة:**
 
 | السيناريو | الاختيار المقترح | السبب |
 |---|---|---|
-| 300 راوتر وسويتش IOS XE، والفريق جديد على الأتمتة | Ansible | بلا وكيل، وSSH متاح أصلاً، وYAML سهل التعلم |
-| 2000 خادم Linux يجب أن تبقى إعداداتها مطابقة باستمرار | Puppet أو Chef | الوكيل يفرض الحالة كل فترة ويصحح الانحراف تلقائياً |
+| 300 Router وSwitch IOS XE، والفريق جديد على الأتمتة | Ansible | بلا Agent، وSSH متاح أصلاً، وYAML سهل التعلم |
+| 2000 Linux Server يجب أن تبقى إعداداتها مطابقة باستمرار | Puppet أو Chef | الـ Agent يفرض الحالة كل فترة ويصحح الانحراف تلقائياً |
 | آلاف العقد مع حاجة لرد فعل لحظي على الأحداث | Salt | ناقل أحداث سريع عبر ZeroMQ، ودعم Proxy minion للشبكات |
 | إنشاء شبكات افتراضية في السحابة وربطها بمواقع SD-WAN | Terraform | توفير تصريحي عبر APIs مع ملف حالة وخطة قبل التطبيق |
 
 #### الأخطاء الشائعة
 
-- **الظن أن Ansible يحتاج وكيلاً أو Python على الراوتر:** مع `network_cli` تعمل الوحدات على عقدة التحكم وترسل أوامر CLI عبر SSH.
-- **الخلط بين اتجاه Puppet وAnsible:** Puppet سحب بوكيل، وAnsible دفع بلا وكيل.
+- **الظن أن Ansible يحتاج Agent أو Python على الـ Router:** مع `network_cli` تعمل الوحدات على عقدة التحكم وترسل أوامر CLI عبر SSH.
+- **الخلط بين اتجاه Puppet وAnsible:** Puppet سحب بـ Agent، وAnsible دفع بلا Agent.
 - **وضع كلمات المرور في ملف المخزون** أو في Git بدلاً من Ansible Vault أو متغيرات البيئة.
 - **كتابة مهام غير متساوية الأثر** (مثل إرسال أوامر خام في كل تشغيل) فتظهر `changed` دائماً ولا يُعرف الانحراف الحقيقي.
 - **تشغيل مباشر على كل الأجهزة** دون `--check --diff` ودون نشر تدريجي (`serial` أو `--limit`).
@@ -1287,36 +1287,36 @@ $ ansible-playbook -i inventory/hosts.yml ntp.yml
 #### استكشاف الأعطال
 
 1. **`--syntax-check` أولاً:** يكشف أخطاء YAML وأسماء الوحدات دون الاتصال بالأجهزة؛ و`yamllint` يكشف الإزاحة الخاطئة.
-2. **فشل الاتصال (Ansible):** شغّل بـ `-vvv` لرؤية تفاصيل SSH؛ تأكد من تصدير متغيرات البيئة ومن مفتاح المضيف في `known_hosts` بدلاً من تعطيل التحقق.
+2. **فشل الاتصال (Ansible):** شغّل بـ `-vvv` لرؤية تفاصيل SSH؛ تأكد من تصدير متغيرات البيئة ومن مفتاح الـ Host في `known_hosts` بدلاً من تعطيل التحقق.
 3. **أخطاء الصلاحية:** المستخدم ليس بالمستوى 15 ولا يوجد `ansible_become: true` مع `become_method: enable`.
 4. **المهمة تُظهر `changed` دائماً:** الأسطر لا تطابق صيغة IOS المخزنة (اختصار أوامر، أو صيغة مختلفة)، فيرى `ios_config` فرقاً في كل مرة.
-5. **أداة بوكيل لا تطبق التغيير:** تحقق من أن الوكيل يعمل ويصل إلى الخادم (الشهادات والمنفذ)، ومن سجل آخر تشغيل على العقدة.
+5. **أداة بـ Agent لا تطبق التغيير:** تحقق من أن الـ Agent يعمل ويصل إلى الـ Server (الشهادات والـ Port)، ومن سجل آخر تشغيل على العقدة.
 
 #### نقاط مهمة للامتحان
 
-- Ansible: بلا وكيل، دفع، YAML، عبر SSH/NETCONF/HTTPS، وعقدة تحكم واحدة.
-- Puppet: بوكيل، سحب، Manifests بلغة تصريحية مبنية على Ruby، وخادم Puppet على 8140.
-- Chef: بوكيل، سحب، Recipes وCookbooks بلغة Ruby.
-- SaltStack: Master وMinions عبر ZeroMQ (4505 و4506)، ودعم `salt-ssh` بلا وكيل وProxy minion للشبكات.
-- Terraform: بلا وكيل، تصريحي بلغة HCL، مع ملف حالة و`plan`/`apply`.
-- أجهزة الشبكة لا تستضيف وكلاء عادة، فالأدوات بلا وكيل أو بوكيل وسيط هي الأنسب لها.
+- Ansible: بلا Agent، دفع، YAML، عبر SSH/NETCONF/HTTPS، وعقدة تحكم واحدة.
+- Puppet: بـ Agent، سحب، Manifests بلغة تصريحية مبنية على Ruby، وServer Puppet على 8140.
+- Chef: بـ Agent، سحب، Recipes وCookbooks بلغة Ruby.
+- SaltStack: Master وMinions عبر ZeroMQ (4505 و4506)، ودعم `salt-ssh` بلا Agent وProxy minion للشبكات.
+- Terraform: بلا Agent، تصريحي بلغة HCL، مع ملف حالة و`plan`/`apply`.
+- أجهزة الشبكة لا تستضيف Agents عادة، فالأدوات بلا Agent أو بـ Agent وسيط هي الأنسب لها.
 
 #### أسئلة مراجعة
 
-1. مؤسسة تريد أداة تصحح أي تعديل يدوي على إعدادات 1500 خادم خلال دقائق دون تدخل المسؤول. هل الأداة ذات الوكيل أم الخالية منه أنسب؟
-   <details><summary>الإجابة</summary>ذات الوكيل بنموذج السحب (Puppet أو Chef)، لأن الوكيل على كل خادم يتحقق دورياً من الحالة المرغوبة ويصحح الانحراف تلقائياً. ويمكن تحقيق نتيجة قريبة بأداة بلا وكيل مع جدولة، لكن الفرض المستمر طبيعي في نموذج الوكيل.</details>
-2. لماذا يُعد Ansible مناسباً لإدارة راوترات Cisco دون تعديل عليها؟
-   <details><summary>الإجابة</summary>لأنه بلا وكيل ويتصل عبر SSH أو NETCONF أو HTTPS الموجودة أصلاً على الراوتر، وتعمل وحداته على عقدة التحكم، فلا يحتاج تثبيت أي برنامج على الجهاز.</details>
+1. مؤسسة تريد أداة تصحح أي تعديل يدوي على إعدادات 1500 Server خلال دقائق دون تدخل المسؤول. هل الأداة ذات الـ Agent أم الخالية منه أنسب؟
+   <details><summary>الإجابة</summary>ذات الـ Agent بنموذج السحب (Puppet أو Chef)، لأن الـ Agent على كل Server يتحقق دورياً من الحالة المرغوبة ويصحح الانحراف تلقائياً. ويمكن تحقيق نتيجة قريبة بأداة بلا Agent مع جدولة، لكن الفرض المستمر طبيعي في نموذج الـ Agent.</details>
+2. لماذا يُعد Ansible مناسباً لإدارة Cisco Routers دون تعديل عليها؟
+   <details><summary>الإجابة</summary>لأنه بلا Agent ويتصل عبر SSH أو NETCONF أو HTTPS الموجودة أصلاً على الـ Router، وتعمل وحداته على عقدة التحكم، فلا يحتاج تثبيت أي برنامج على الجهاز.</details>
 3. ما معنى أن تكون مهمة Ansible متساوية الأثر، وكيف تتحقق منها؟
    <details><summary>الإجابة</summary>أن تشغيلها مرة ثانية على جهاز مطابق لا يغير شيئاً. تتحقق بتشغيل الـ Playbook مرتين: الثانية يجب أن تُظهر `changed=0`، أو بـ `--check --diff` الذي لا يُظهر فروقاً.</details>
-4. كيف يدير SaltStack سويتشاً لا يمكن تثبيت Minion عليه؟
-   <details><summary>الإجابة</summary>عبر Proxy minion: عملية Minion تعمل على خادم آخر وتتحدث مع السويتش عبر SSH أو API نيابة عنه، أو عبر `salt-ssh` بلا وكيل.</details>
-5. زميل يقول: «سنستخدم AI agent لأتمتة الشبكة، إذن الأداة ذات وكيل». ما الخطأ في هذا الاستنتاج؟
-   <details><summary>الإجابة</summary>«الوكيل» في أدوات إدارة الإعدادات برنامج مثبت على الجهاز المدار، أما «AI agent» فبرنامج ذكاء اصطناعي يستدعي الواجهات لتحقيق هدف، وقد يستخدم أداة بلا وكيل مثل Ansible أو واجهات المتحكم. المصطلحان مختلفان تماماً.</details>
+4. كيف يدير SaltStack Switch لا يمكن تثبيت Minion عليه؟
+   <details><summary>الإجابة</summary>عبر Proxy minion: عملية Minion تعمل على Server آخر وتتحدث مع الـ Switch عبر SSH أو API نيابة عنه، أو عبر `salt-ssh` بلا Agent.</details>
+5. زميل يقول: «سنستخدم AI agent لأتمتة الشبكة، إذن الأداة ذات Agent». ما الخطأ في هذا الاستنتاج؟
+   <details><summary>الإجابة</summary>«الـ Agent» في أدوات إدارة الإعدادات برنامج مثبت على الجهاز المدار، أما «AI agent» فبرنامج ذكاء اصطناعي يستدعي الـ Interfaces لتحقيق هدف، وقد يستخدم أداة بلا Agent مثل Ansible أو Interfaces الـ Controller. المصطلحان مختلفان تماماً.</details>
 
 #### اللابات وبنك الأسئلة
 
-- [لاب 15-01: إدارة إعدادات راوترات IOS بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، وهو أقرب لاب لهذا الموضوع (Ansible بلا وكيل).
+- [Lab 15-01: إدارة إعدادات IOS Routers بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، وهو أقرب Lab لهذا الموضوع (Ansible بلا Agent).
 - [وحدة ENCOR 15: أتمتة البنية التحتية وإدارة الإعدادات](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية، بما في ذلك مقارنة Puppet وChef وSalt.
 - لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
 - للمراجعة من مستوى CCNA: [القسم 6.6 في كتاب CCNA: Ansible وTerraform](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.6) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).

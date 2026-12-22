@@ -1,6 +1,6 @@
 ## الملحق A3 — دليل الامتحان وخطة المذاكرة (Exam Guide)
 
-هذا الملحق هو خريطتك من أول يوم مذاكرة حتى لحظة الضغط على زر «إنهاء الامتحان». يجمع الحقائق الرسمية التي تنشرها Cisco عن امتحان 200-301، ويشرح طبيعة الأسئلة وإدارة الوقت، ويقدّم خطتين للمذاكرة (12 أسبوعاً و6 أسابيع) مرتبطتين بفصول الكتاب واللابات وبنوك الأسئلة ومحاكي الامتحانات في هذا المستودع. وفي آخره قائمة تقييم ذاتي بكل هدف رسمي، وجداول الأرقام التي يجب أن تحفظها.
+هذا الملحق هو خريطتك من أول يوم مذاكرة حتى لحظة الضغط على زر «إنهاء الامتحان». يجمع الحقائق الرسمية التي تنشرها Cisco عن امتحان 200-301، ويشرح طبيعة الأسئلة وإدارة الوقت، ويقدّم خطتين للمذاكرة (12 أسبوعاً و6 أسابيع) مرتبطتين بفصول الكتاب والـ Labs وبنوك الأسئلة ومحاكي الامتحانات في هذا المستودع. وفي آخره قائمة تقييم ذاتي بكل هدف رسمي، وجداول الأرقام التي يجب أن تحفظها.
 
 > **مبدأ هذا الملحق:** لا يحتوي أي سؤال حقيقي من الامتحان ولا أي «تسريبات» (Dumps). الاعتماد على التسريبات يخالف اتفاقية Cisco للمرشحين وقد يؤدي إلى إلغاء الشهادة، والأهم أنه لا يبني مهندساً. كل ما هنا مبني على قائمة الأهداف الرسمية المنشورة.
 
@@ -17,9 +17,9 @@
 | الشهادة التي يمنحها | CCNA (امتحان واحد فقط، دون متطلبات مسبقة رسمية) | صفحة الشهادة |
 | جهة التقديم | Pearson VUE (في مركز اختبار أو عن بعد بمراقبة عبر الإنترنت) | صفحة Cisco للتسجيل |
 | عدد الأسئلة | **لا تنشر Cisco عدداً ثابتاً للأسئلة** | — |
-| درجة النجاح | **لا تنشر Cisco درجة نجاح ثابتة**؛ قد تتغير حسب نسخة الامتحان | سياسة Cisco المعلنة |
+| درجة النجاح | **لا تنشر Cisco درجة نجاح ثابتة**؛ قد تتغير حسب نسخة الامتحان | Cisco Policy المعلنة |
 
-**تنبيه مهم:** أي رقم تقرؤه على الإنترنت عن «عدد الأسئلة» أو «درجة النجاح» هو تقدير من تجارب أشخاص، وليس رقماً رسمياً. لا تبنِ استعدادك على نسبة نجاح متوقعة؛ استعد لتفهم كل هدف. وقبل الحجز راجع صفحة الامتحان على موقع Cisco لتتأكد من الإصدار الحالي لقائمة الأهداف ومن السياسات (السعر، اللغات، إعادة الامتحان)، لأن هذه التفاصيل تتغير.
+**تنبيه مهم:** أي رقم تقرؤه على الإنترنت عن «عدد الأسئلة» أو «درجة النجاح» هو تقدير من تجارب أشخاص، وليس رقماً رسمياً. لا تبنِ استعدادك على نسبة نجاح متوقعة؛ استعد لتفهم كل هدف. وقبل الحجز راجع صفحة الامتحان على موقع Cisco لتتأكد من الإصدار الحالي لقائمة الأهداف ومن الـ Policies (السعر، اللغات، إعادة الامتحان)، لأن هذه التفاصيل تتغير.
 
 #### المجالات الستة وأوزانها
 
@@ -32,7 +32,7 @@
 | 5.0 | أساسيات الأمان (Security Fundamentals) | 15% | [الفصل 5](05-security-fundamentals.md) |
 | 6.0 | الأتمتة والبرمجة (Automation and Programmability) | 10% | [الفصل 6](06-automation-and-programmability.md) |
 
-**كيف تقرأ الأوزان؟** الوزن نسبة تقريبية من محتوى الامتحان، وليس عدد أسئلة مضموناً. المجالات 1 و2 و3 معاً تمثل 65%، وهي أيضاً الأساس الذي تُبنى عليه بقية المجالات: لا يمكنك فهم NAT دون التوجيه، ولا أمان الطبقة الثانية دون VLAN وDHCP. لذلك تخصص الخطتان أدناه أكثر من نصف الوقت لهذه المجالات الثلاثة. لكن لا تهمل المجال 6: وزنه 10% وهو من أسهل المجالات في جمع الدرجات إذا فهمت REST وJSON والفرق بين الشبكات التقليدية والمعتمدة على المتحكم.
+**كيف تقرأ الأوزان؟** الوزن نسبة تقريبية من محتوى الامتحان، وليس عدد أسئلة مضموناً. المجالات 1 و2 و3 معاً تمثل 65%، وهي أيضاً الأساس الذي تُبنى عليه بقية المجالات: لا يمكنك فهم NAT دون التوجيه، ولا أمان الطبقة الثانية دون VLAN وDHCP. لذلك تخصص الخطتان أدناه أكثر من نصف الوقت لهذه المجالات الثلاثة. لكن لا تهمل المجال 6: وزنه 10% وهو من أسهل المجالات في جمع الدرجات إذا فهمت REST وJSON والفرق بين الشبكات التقليدية والمعتمدة على الـ Controller.
 
 ---
 
@@ -45,10 +45,10 @@
 | اختيار من متعدد بإجابة واحدة (Multiple choice, single answer) | اختيار أفضل إجابة | اقرأ كل الخيارات قبل الاختيار؛ كثيراً ما تكون هناك إجابة «صحيحة جزئياً» وأخرى «أدق» |
 | اختيار من متعدد بعدة إجابات (Multiple choice, multiple answers) | اختيار عدد محدد من الإجابات («Choose two») | العدد المطلوب مكتوب في السؤال؛ التزم به تماماً |
 | السحب والإفلات (Drag and drop) | مطابقة مصطلحات بتعريفاتها، أو ترتيب خطوات، أو تصنيف عناصر | جداول المقارنة في الكتاب (TCP/UDP، أدوار STP، أنواع الهجمات، RADIUS/TACACS+) هي أفضل تمرين |
-| ملء الفراغ (Fill in the blank) | كتابة قيمة أو أمر | الدقة الحرفية مهمة؛ تدرب على الحساب الذهني للشبكات الفرعية |
+| ملء الفراغ (Fill in the blank) | كتابة قيمة أو أمر | الدقة الحرفية مهمة؛ تدرب على الحساب الذهني للـ Subnets |
 | مجموعة أسئلة على سيناريو واحد (Testlet) | عدة أسئلة اختيار من متعدد على مخطط أو مخرجات واحدة | اقرأ المخطط مرة واحدة بعناية ودوّن العناوين على اللوح |
 | محاكاة جزئية (Simlet) | تتصل بجهاز وتنفذ أوامر `show` للإجابة عن أسئلة | تعوّد على قراءة مخرجات `show` بسرعة: هذا ما تدربك عليه أقسام «مثال عملي» و«استكشاف الأعطال» |
-| محاكاة كاملة (Simulation / Lab) | إعداد أو إصلاح جهاز أو أكثر عبر سطر الأوامر | اللابات في المستودع؛ نفذها حتى تكتب الأوامر دون الرجوع إلى المرجع |
+| محاكاة كاملة (Simulation / Lab) | إعداد أو إصلاح جهاز أو أكثر عبر الـ CLI | الـ Labs في المستودع؛ نفذها حتى تكتب الأوامر دون الرجوع إلى المرجع |
 
 **ملاحظات عملية:**
 
@@ -67,25 +67,25 @@
 2. **قاعدة الدقيقتين:** إذا تجاوزت دقيقتين في سؤال اختيار من متعدد ولم تصل إلى إجابة، استبعد الخيارات الخاطئة واختر الأرجح وانتقل. السؤال المتروك لا يمنحك أي درجة، فلا تترك سؤالاً دون إجابة.
 3. **المحاكاة تستهلك الوقت:** قد تحتاج المحاكاة الواحدة 8 إلى 15 دقيقة. ادخل إليها بخطة: اقرأ المطلوب كاملاً، وارسم في ذهنك أو على اللوح ما ستفعله، ثم نفّذ، ثم تحقق.
 4. **نقاط المراجعة الزمنية:** عند ربع الوقت (30 دقيقة) يجب أن تكون قد أنهيت ربع الأسئلة تقريباً، وعند المنتصف نصفها. إذا تأخرت، سرّع في الأسئلة النظرية لتوفّر وقتاً للمحاكاة.
-5. **الحساب الذهني:** حسابات الشبكات الفرعية يجب أن تأخذ أقل من 30 ثانية. إذا كانت تأخذ أكثر، فهذا أهم ما تتدرب عليه قبل الامتحان (انظر [1.6](01-network-fundamentals.md#topic-1.6)).
-6. **اللوح والقلم:** استخدمهما لجدول الشبكات الفرعية (/24 إلى /30) في بداية الامتحان إذا سمحت التعليمات بذلك، ولتدوين العناوين في المخططات.
+5. **الحساب الذهني:** حسابات الـ Subnets يجب أن تأخذ أقل من 30 ثانية. إذا كانت تأخذ أكثر، فهذا أهم ما تتدرب عليه قبل الامتحان (انظر [1.6](01-network-fundamentals.md#topic-1.6)).
+6. **اللوح والقلم:** استخدمهما لجدول الـ Subnets (/24 إلى /30) في بداية الامتحان إذا سمحت التعليمات بذلك، ولتدوين العناوين في المخططات.
 
 ---
 
 ### A3.4 خطة الـ 12 أسبوعاً (للمبتدئ أو للعامل بدوام كامل)
 
-**الإيقاع المقترح:** 8 إلى 12 ساعة أسبوعياً: خمس جلسات قصيرة (قراءة القسم وأسئلة المراجعة) وجلسة طويلة في نهاية الأسبوع (لابان أو ثلاثة واختبار في المحاكي). كل أسبوع ينتهي باختبار مواضيع الأسبوع في [محاكي الامتحانات](../../../exam/index.html)؛ لا تنتقل إذا كانت نتيجتك أقل من 80%، بل راجع الأقسام الضعيفة.
+**الإيقاع المقترح:** 8 إلى 12 ساعة أسبوعياً: خمس Sessions قصيرة (قراءة القسم وأسئلة المراجعة) وSession طويلة في نهاية الأسبوع (لابان أو ثلاثة واختبار في المحاكي). كل أسبوع ينتهي باختبار مواضيع الأسبوع في [محاكي الامتحانات](../../../exam/index.html)؛ لا تنتقل إذا كانت نتيجتك أقل من 80%، بل راجع الأقسام الضعيفة.
 
-| الأسبوع | أقسام الكتاب | اللابات | بنك الأسئلة | هدف الأسبوع |
+| الأسبوع | أقسام الكتاب | الـ Labs | بنك الأسئلة | هدف الأسبوع |
 |---|---|---|---|---|
-| 1 | [1.1.a–1.1.h](01-network-fundamentals.md#topic-1.1.a)، [1.2.a–1.2.f](01-network-fundamentals.md#topic-1.2.a)، [1.3.a](01-network-fundamentals.md#topic-1.3.a)، [1.3.b](01-network-fundamentals.md#topic-1.3.b) | [01-01](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-01-small-office-network/README.md)، [01-04](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-04-soho-two-tier-campus-roles/README.md)، [01-06](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-06-three-tier-wan-ngfw-ips-media/README.md) | [1.1.a](../../../questions/ccna-200-301-v1.1/1.1.a.yaml)، [1.2.b](../../../questions/ccna-200-301-v1.1/1.2.b.yaml)، [1.3.a](../../../questions/ccna-200-301-v1.1/1.3.a.yaml) | تسمية كل جهاز ووظيفته، والمعماريات، وأنواع الكابلات |
-| 2 | [1.4](01-network-fundamentals.md#topic-1.4)، [1.5](01-network-fundamentals.md#topic-1.5)، [1.6](01-network-fundamentals.md#topic-1.6)، [1.7](01-network-fundamentals.md#topic-1.7) | [02-02](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md)، [05-01](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md)، [05-03](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-03-readdressing-overlap/README.md) | [1.4](../../../questions/ccna-200-301-v1.1/1.4.yaml)، [1.5](../../../questions/ccna-200-301-v1.1/1.5.yaml)، [1.6](../../../questions/ccna-200-301-v1.1/1.6.yaml)، [1.7](../../../questions/ccna-200-301-v1.1/1.7.yaml) | حساب أي شبكة فرعية ذهنياً في أقل من 30 ثانية |
+| 1 | [1.1.a–1.1.h](01-network-fundamentals.md#topic-1.1.a)، [1.2.a–1.2.f](01-network-fundamentals.md#topic-1.2.a)، [1.3.a](01-network-fundamentals.md#topic-1.3.a)، [1.3.b](01-network-fundamentals.md#topic-1.3.b) | [01-01](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-01-small-office-network/README.md)، [01-04](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-04-soho-two-tier-campus-roles/README.md)، [01-06](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-06-three-tier-wan-ngfw-ips-media/README.md) | [1.1.a](../../../questions/ccna-200-301-v1.1/1.1.a.yaml)، [1.2.b](../../../questions/ccna-200-301-v1.1/1.2.b.yaml)، [1.3.a](../../../questions/ccna-200-301-v1.1/1.3.a.yaml) | تسمية كل جهاز ووظيفته، والمعماريات، وأنواع الـ Cables |
+| 2 | [1.4](01-network-fundamentals.md#topic-1.4)، [1.5](01-network-fundamentals.md#topic-1.5)، [1.6](01-network-fundamentals.md#topic-1.6)، [1.7](01-network-fundamentals.md#topic-1.7) | [02-02](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md)، [05-01](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md)، [05-03](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-03-readdressing-overlap/README.md) | [1.4](../../../questions/ccna-200-301-v1.1/1.4.yaml)، [1.5](../../../questions/ccna-200-301-v1.1/1.5.yaml)، [1.6](../../../questions/ccna-200-301-v1.1/1.6.yaml)، [1.7](../../../questions/ccna-200-301-v1.1/1.7.yaml) | حساب أي Subnet ذهنياً في أقل من 30 ثانية |
 | 3 | [1.8](01-network-fundamentals.md#topic-1.8)، [1.9.a–1.9.d](01-network-fundamentals.md#topic-1.9.a)، [1.10](01-network-fundamentals.md#topic-1.10) | [04-01](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md)، [04-02](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-02-ipv6-dhcpv6-static-routing/README.md)، [04-05](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-05-eui64-derivation-anycast-ospfv3/README.md) | [1.8](../../../questions/ccna-200-301-v1.1/1.8.yaml)، [1.9.d](../../../questions/ccna-200-301-v1.1/1.9.d.yaml)، [1.10](../../../questions/ccna-200-301-v1.1/1.10.yaml) | اختصار عناوين IPv6، واشتقاق EUI-64، وقراءة ipconfig و`ip addr` |
 | 4 | [1.11.a–1.11.d](01-network-fundamentals.md#topic-1.11.a)، [1.12](01-network-fundamentals.md#topic-1.12)، [1.13.a–1.13.d](01-network-fundamentals.md#topic-1.13.a) | [03-01](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md)، [03-04](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-04-unknown-unicast-flooding-analysis/README.md)، [11-04](../../../ccna/11-wireless-networking/labs/ccna-lab-11-04-rf-math-24ghz-channel-plan/README.md)، [01-05](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-05-linux-host-virtualization-architectures/README.md) | [1.11.a](../../../questions/ccna-200-301-v1.1/1.11.a.yaml)، [1.12](../../../questions/ccna-200-301-v1.1/1.12.yaml)، [1.13.d](../../../questions/ccna-200-301-v1.1/1.13.d.yaml) | **اختبار المجال 1 كاملاً في المحاكي** |
 | 5 | [2.1.a–2.1.c](02-network-access.md#topic-2.1.a)، [2.2.a–2.2.c](02-network-access.md#topic-2.2.a)، [2.3](02-network-access.md#topic-2.3) | [06-01](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md)، [06-04](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-04-default-vlan-migration/README.md)، [07-01](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-01-router-on-a-stick/README.md)، [07-02](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) | [2.1.c](../../../questions/ccna-200-301-v1.1/2.1.c.yaml)، [2.2.c](../../../questions/ccna-200-301-v1.1/2.2.c.yaml)، [2.3](../../../questions/ccna-200-301-v1.1/2.3.yaml) | إعداد VLAN وTrunk وRouter on a stick وSVI من الذاكرة |
-| 6 | [2.4](02-network-access.md#topic-2.4)، [2.5.a–2.5.d](02-network-access.md#topic-2.5.a) | [08-01](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md)، [08-02](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md)، [08-03](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) | [2.4](../../../questions/ccna-200-301-v1.1/2.4.yaml)، [2.5.a](../../../questions/ccna-200-301-v1.1/2.5.a.yaml)، [2.5.d](../../../questions/ccna-200-301-v1.1/2.5.d.yaml) | تحديد الجذر وكل أدوار المنافذ على مخطط ورقي |
+| 6 | [2.4](02-network-access.md#topic-2.4)، [2.5.a–2.5.d](02-network-access.md#topic-2.5.a) | [08-01](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md)، [08-02](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md)، [08-03](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) | [2.4](../../../questions/ccna-200-301-v1.1/2.4.yaml)، [2.5.a](../../../questions/ccna-200-301-v1.1/2.5.a.yaml)، [2.5.d](../../../questions/ccna-200-301-v1.1/2.5.d.yaml) | تحديد الـ Root وكل أدوار الـ Ports على مخطط ورقي |
 | 7 | [2.6](02-network-access.md#topic-2.6)، [2.7](02-network-access.md#topic-2.7)، [2.8](02-network-access.md#topic-2.8)، [2.9](02-network-access.md#topic-2.9) | [11-01](../../../ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md)، [11-02](../../../ccna/11-wireless-networking/labs/ccna-lab-11-02-campus-wlc-integration/README.md)، [20-01](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-01-initial-router-setup/README.md) | [2.6](../../../questions/ccna-200-301-v1.1/2.6.yaml)، [2.8](../../../questions/ccna-200-301-v1.1/2.8.yaml)، [2.9](../../../questions/ccna-200-301-v1.1/2.9.yaml) | **اختبار المجال 2 كاملاً في المحاكي** |
-| 8 | [3.1.a–3.1.g](03-ip-connectivity.md#topic-3.1.a)، [3.2.a–3.2.c](03-ip-connectivity.md#topic-3.2.a)، [3.3.a–3.3.d](03-ip-connectivity.md#topic-3.3.a) | [09-01](../../../ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes/README.md)، [09-02](../../../ccna/09-static-routing/labs/ccna-lab-09-02-multisite-summary-routes/README.md)، [09-05](../../../ccna/09-static-routing/labs/ccna-lab-09-05-host-route-steering-and-blackholing/README.md) | [3.1.e](../../../questions/ccna-200-301-v1.1/3.1.e.yaml)، [3.2.a](../../../questions/ccna-200-301-v1.1/3.2.a.yaml)، [3.3.d](../../../questions/ccna-200-301-v1.1/3.3.d.yaml) | قراءة أي سطر في جدول التوجيه، وتطبيق أطول تطابق ثم AD ثم المقياس |
+| 8 | [3.1.a–3.1.g](03-ip-connectivity.md#topic-3.1.a)، [3.2.a–3.2.c](03-ip-connectivity.md#topic-3.2.a)، [3.3.a–3.3.d](03-ip-connectivity.md#topic-3.3.a) | [09-01](../../../ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes/README.md)، [09-02](../../../ccna/09-static-routing/labs/ccna-lab-09-02-multisite-summary-routes/README.md)، [09-05](../../../ccna/09-static-routing/labs/ccna-lab-09-05-host-route-steering-and-blackholing/README.md) | [3.1.e](../../../questions/ccna-200-301-v1.1/3.1.e.yaml)، [3.2.a](../../../questions/ccna-200-301-v1.1/3.2.a.yaml)، [3.3.d](../../../questions/ccna-200-301-v1.1/3.3.d.yaml) | قراءة أي سطر في الـ Routing Table، وتطبيق أطول تطابق ثم AD ثم الـ Metric |
 | 9 | [3.4.a–3.4.d](03-ip-connectivity.md#topic-3.4.a)، [3.5](03-ip-connectivity.md#topic-3.5) | [10-01](../../../ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md)، [10-02](../../../ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md)، [10-04](../../../ccna/10-ospf/labs/ccna-lab-10-04-ospf-router-id-conflicts/README.md)، [18-01](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-01-hsrp-active-standby/README.md) | [3.4.a](../../../questions/ccna-200-301-v1.1/3.4.a.yaml)، [3.4.c](../../../questions/ccna-200-301-v1.1/3.4.c.yaml)، [3.5](../../../questions/ccna-200-301-v1.1/3.5.yaml) | **اختبار المجال 3 كاملاً في المحاكي** |
 | 10 | [4.1](04-ip-services.md#topic-4.1) إلى [4.9](04-ip-services.md#topic-4.9) | [12-01](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md)، [15-01](../../../ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md)، [19-01](../../../ccna/19-qos-fundamentals/labs/ccna-lab-19-01-classification-marking/README.md)، [15-05](../../../ccna/15-device-management/labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) | [4.1](../../../questions/ccna-200-301-v1.1/4.1.yaml)، [4.5](../../../questions/ccna-200-301-v1.1/4.5.yaml)، [4.7](../../../questions/ccna-200-301-v1.1/4.7.yaml) | **اختبار المجال 4 كاملاً في المحاكي** |
 | 11 | [5.1](05-security-fundamentals.md#topic-5.1) إلى [5.10](05-security-fundamentals.md#topic-5.10)، ثم [6.1](06-automation-and-programmability.md#topic-6.1) إلى [6.7](06-automation-and-programmability.md#topic-6.7) | [13-01](../../../ccna/13-access-control-lists/labs/ccna-lab-13-01-standard-extended-ipv6-acls/README.md)، [14-01](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md)، [14-07](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-07-password-policy-aaa-tacacs-radius/README.md)، [17-02](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-02-json-yaml-data-models/README.md) | [5.6](../../../questions/ccna-200-301-v1.1/5.6.yaml)، [5.7](../../../questions/ccna-200-301-v1.1/5.7.yaml)، [6.5](../../../questions/ccna-200-301-v1.1/6.5.yaml)، [6.7](../../../questions/ccna-200-301-v1.1/6.7.yaml) | **اختبار المجالين 5 و6 في المحاكي** |
@@ -101,7 +101,7 @@
 
 **الإيقاع المقترح:** 15 إلى 20 ساعة أسبوعياً. هذه الخطة تفترض أنك تعرف أساسيات الشبكات (العنونة وVLAN والتوجيه البسيط) من العمل أو من دراسة سابقة. إذا فشلت في اختبار المجال 1 في نهاية الأسبوع الأول بأقل من 70%، فانتقل إلى خطة الـ 12 أسبوعاً.
 
-| الأسبوع | المحتوى | اللابات الأساسية | نقطة التحقق |
+| الأسبوع | المحتوى | الـ Labs الأساسية | نقطة التحقق |
 |---|---|---|---|
 | 1 | الفصل 1 كاملاً: [1.1.a](01-network-fundamentals.md#topic-1.1.a) إلى [1.13.d](01-network-fundamentals.md#topic-1.13.d)، مع التركيز على [1.6](01-network-fundamentals.md#topic-1.6) و[1.8](01-network-fundamentals.md#topic-1.8) و[1.9.a](01-network-fundamentals.md#topic-1.9.a) و[1.11.a](01-network-fundamentals.md#topic-1.11.a) | [05-01](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md)، [04-01](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-01-dual-stack-addressing/README.md)، [03-01](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-01-mac-learning-port-security/README.md) | اختبار المجال 1 في [المحاكي](../../../exam/index.html) ≥ 80% |
 | 2 | الفصل 2 كاملاً: [2.1.a](02-network-access.md#topic-2.1.a) إلى [2.9](02-network-access.md#topic-2.9) | [06-01](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md)، [07-01](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-01-router-on-a-stick/README.md)، [08-01](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md)، [08-02](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md)، [11-01](../../../ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) | اختبار المجال 2 ≥ 80% |
@@ -276,7 +276,7 @@
 | مصدر المسار | AD |
 |---|---|
 | متصل مباشرة (Connected) | 0 |
-| مسار ثابت (Static) | 1 |
+| Static Route (Static) | 1 |
 | ملخص EIGRP (EIGRP summary) | 5 |
 | BGP خارجي (eBGP) | 20 |
 | EIGRP داخلي | 90 |
@@ -286,24 +286,24 @@
 | RIP | 120 |
 | EIGRP خارجي | 170 |
 | BGP داخلي (iBGP) | 200 |
-| مسار افتراضي من DHCP (على أجهزة Cisco) | 254 |
+| Default Route من DHCP (على أجهزة Cisco) | 254 |
 | غير معروف / غير موثوق (لا يُثبّت في الجدول) | 255 |
 
-**تذكّر الترتيب:** القرار يبدأ بأطول تطابق للبادئة، ثم الأقل AD بين المصادر المختلفة للبادئة نفسها، ثم الأقل مقياساً داخل البروتوكول الواحد.
+**تذكّر الترتيب:** القرار يبدأ بأطول تطابق للـ Prefix، ثم الأقل AD بين المصادر المختلفة للـ Prefix نفسها، ثم الأقل Metric داخل البروتوكول الواحد.
 
 #### أرقام المنافذ والبروتوكولات
 
 انظر [1.5](01-network-fundamentals.md#topic-1.5).
 
-| الخدمة | البروتوكول والمنفذ |
+| الخدمة | البروتوكول والـ Port |
 |---|---|
 | FTP (بيانات / تحكم) | TCP 20 / TCP 21 |
 | SSH وSCP وSFTP | TCP 22 |
 | Telnet | TCP 23 |
 | SMTP | TCP 25 |
 | TACACS+ | TCP 49 |
-| DNS | UDP 53 (والاستعلامات الكبيرة ونقل المناطق على TCP 53) |
-| DHCP (خادم / عميل) | UDP 67 / UDP 68 |
+| DNS | UDP 53 (والاستعلامات الكبيرة ونقل الـ Areas على TCP 53) |
+| DHCP (Server / Client) | UDP 67 / UDP 68 |
 | TFTP | UDP 69 |
 | HTTP | TCP 80 |
 | POP3 | TCP 110 |
@@ -316,13 +316,13 @@
 | IKE (ISAKMP) / IPsec NAT-T | UDP 500 / UDP 4500 |
 | Syslog | UDP 514 |
 | RIP / RIPng (من المناهج السابقة) | UDP 520 / UDP 521 |
-| DHCPv6 (عميل / خادم) | UDP 546 / UDP 547 |
+| DHCPv6 (Client / Server) | UDP 546 / UDP 547 |
 | NETCONF فوق SSH | TCP 830 |
 | RADIUS (مصادقة / محاسبة) | UDP 1812 / UDP 1813 (والقديمة 1645 / 1646) |
 | HSRP | UDP 1985 |
 | RDP | TCP 3389 |
 | CAPWAP (تحكم / بيانات) | UDP 5246 / UDP 5247 |
-| المنافذ المعروفة / المسجلة / المؤقتة | 0–1023 / 1024–49151 / 49152–65535 |
+| الـ Ports المعروفة / المسجلة / المؤقتة | 0–1023 / 1024–49151 / 49152–65535 |
 
 | بروتوكول فوق IP مباشرة | رقم البروتوكول |
 |---|---|
@@ -348,7 +348,7 @@
 | 2 | Critical | `critical` | حالة حرجة |
 | 3 | Error | `errors` | خطأ |
 | 4 | Warning | `warnings` | تحذير |
-| 5 | Notice | `notifications` | حدث طبيعي لكنه مهم، مثل تغير حالة الواجهة |
+| 5 | Notice | `notifications` | حدث طبيعي لكنه مهم، مثل تغير حالة الـ Interface |
 | 6 | Informational | `informational` | معلومات |
 | 7 | Debug | `debugging` | مخرجات debug |
 
@@ -374,13 +374,13 @@
 | CS6 | 48 | 110000 | بروتوكولات التحكم في الشبكة (التوجيه) |
 | CS7 | 56 | 111000 | محجوز |
 
-**قواعد سريعة:** DSCP حقل من 6 بتات (0–63). AFxy = 8x + 2y، وكلما ارتفع y زاد احتمال الإسقاط داخل الفئة نفسها. CSn = 8n. وCoS في وسم 802.1Q من 3 بتات (0–7): الصوت 5، وإشارات الصوت 3.
+**قواعد سريعة:** DSCP حقل من 6 بتات (0–63). AFxy = 8x + 2y، وكلما ارتفع y زاد احتمال الإسقاط داخل الفئة نفسها. CSn = 8n. وCoS في Tag 802.1Q من 3 بتات (0–7): الصوت 5، وإشارات الصوت 3.
 
 #### STP وRSTP: التكاليف والمؤقتات والقيم
 
 انظر [2.5.a](02-network-access.md#topic-2.5.a) و[2.5.b](02-network-access.md#topic-2.5.b).
 
-| السرعة | التكلفة القصيرة (802.1D الأصلية، 16 بت) | التكلفة الطويلة (32 بت) |
+| السرعة | الـ Cost القصيرة (802.1D الأصلية، 16 بت) | الـ Cost الطويلة (32 بت) |
 |---|---|---|
 | 10 Mbps | 100 | 2,000,000 |
 | 100 Mbps | 19 | 200,000 |
@@ -394,34 +394,34 @@
 | Max age | 20 ثانية |
 | Forward delay | 15 ثانية (لكل من Listening وLearning) |
 | زمن التقارب النموذجي في STP التقليدي | 30 إلى 50 ثانية |
-| أولوية الجسر الافتراضية | 32768 (وتظهر 32768 + رقم VLAN بسبب Extended System ID) |
+| أولوية الـ Bridge الافتراضية | 32768 (وتظهر 32768 + رقم VLAN بسبب Extended System ID) |
 | خطوة الأولوية | مضاعفات 4096 (من 0 إلى 61440) |
-| أولوية المنفذ الافتراضية | 128 (مضاعفات 16) |
-| `root primary` / `root secondary` | 24576 (أو أقل من الجذر الحالي) / 28672 |
+| أولوية الـ Port الافتراضية | 128 (مضاعفات 16) |
+| `root primary` / `root secondary` | 24576 (أو أقل من الـ Root الحالي) / 28672 |
 | حالات STP (802.1D) | Disabled، Blocking، Listening، Learning، Forwarding |
 | حالات RSTP (802.1w) | Discarding، Learning، Forwarding |
 | أدوار RSTP | Root، Designated، Alternate، Backup، Disabled |
 
-**ترتيب انتخاب المنفذ الجذري:** أقل تكلفة إلى الجذر، ثم أقل Bridge ID للجار المرسل، ثم أقل أولوية منفذ للجار، ثم أقل رقم منفذ للجار.
+**ترتيب انتخاب الـ Root Port:** أقل Cost إلى الـ Root، ثم أقل Bridge ID للـ Neighbor المرسل، ثم أقل أولوية Port للـ Neighbor، ثم أقل رقم Port للـ Neighbor.
 
 #### أنواع عناوين IPv6
 
 انظر [1.9.a](01-network-fundamentals.md#topic-1.9.a) و[1.9.b](01-network-fundamentals.md#topic-1.9.b) و[1.9.c](01-network-fundamentals.md#topic-1.9.c).
 
-| النوع | البادئة / العنوان | ملاحظة |
+| النوع | الـ Prefix / العنوان | ملاحظة |
 |---|---|---|
 | غير محدد (Unspecified) | `::/128` | مصدر قبل الحصول على عنوان |
 | الاسترجاع (Loopback) | `::1/128` | يقابل 127.0.0.1 |
 | أحادي عالمي (Global unicast) | `2000::/3` | يبدأ بـ 2 أو 3 |
 | التوثيق (Documentation) | `2001:db8::/32` | للأمثلة فقط، لا يوجّه |
 | محلي فريد (ULA) | `fc00::/7` (عملياً `fd00::/8`) | يقابل العناوين الخاصة |
-| ربط محلي (Link-local) | `fe80::/10` | لكل واجهة IPv6، لا يعبر الراوتر |
-| متعدد (Multicast) | `ff00::/8` | لا يوجد بث في IPv6 |
-| كل الأجهزة على الرابط | `ff02::1` | |
-| كل الراوترات على الرابط | `ff02::2` | |
-| كل راوترات OSPFv3 / DR وBDR | `ff02::5` / `ff02::6` | |
-| كل راوترات RIPng / EIGRP | `ff02::9` / `ff02::a` | |
-| خوادم ووكلاء DHCPv6 | `ff02::1:2` | |
+| ربط محلي (Link-local) | `fe80::/10` | لكل IPv6 Interface، لا يعبر الـ Router |
+| متعدد (Multicast) | `ff00::/8` | لا يوجد Broadcast في IPv6 |
+| كل الأجهزة على الـ Link | `ff02::1` | |
+| كل الـ Routers على الـ Link | `ff02::2` | |
+| كل OSPFv3 Routers / DR وBDR | `ff02::5` / `ff02::6` | |
+| كل Routers RIPng / EIGRP | `ff02::9` / `ff02::a` | |
+| Servers وDHCPv6 Agents | `ff02::1:2` | |
 | Solicited-node | `ff02::1:ff00:0/104` + آخر 24 بتاً من العنوان | تستخدمه NS وDAD |
 | IPv4-mapped | `::ffff:0:0/96` | |
 | Anycast | من مدى Unicast نفسه | يُعرّف بالإعداد لا بالشكل |
@@ -440,13 +440,13 @@
 | `169.254.0.0/16` | الربط المحلي (APIPA) |
 | `192.0.2.0/24` و`198.51.100.0/24` و`203.0.113.0/24` | التوثيق (RFC 5737) |
 | `224.0.0.0/4` | متعدد (Multicast)؛ ومنه 224.0.0.5 و224.0.0.6 لـ OSPF |
-| `255.255.255.255` | بث محدود |
+| `255.255.255.255` | Broadcast محدود |
 
 #### جدول الشبكات الفرعية
 
 انظر [1.6](01-network-fundamentals.md#topic-1.6).
 
-| البادئة | القناع | حجم الكتلة | العناوين | المضيفون الصالحون | Wildcard |
+| الـ Prefix | الـ Mask | حجم الكتلة | العناوين | الـ Hosts الصالحون | Wildcard |
 |---|---|---|---|---|---|
 | /24 | 255.255.255.0 | 256 | 256 | 254 | 0.0.0.255 |
 | /25 | 255.255.255.128 | 128 | 128 | 126 | 0.0.0.127 |
@@ -455,10 +455,10 @@
 | /28 | 255.255.255.240 | 16 | 16 | 14 | 0.0.0.15 |
 | /29 | 255.255.255.248 | 8 | 8 | 6 | 0.0.0.7 |
 | /30 | 255.255.255.252 | 4 | 4 | 2 | 0.0.0.3 |
-| /31 | 255.255.255.254 | 2 | 2 | 2 (روابط نقطة إلى نقطة فقط، RFC 3021) | 0.0.0.1 |
-| /32 | 255.255.255.255 | 1 | 1 | مضيف واحد (Host route أو Loopback) | 0.0.0.0 |
+| /31 | 255.255.255.254 | 2 | 2 | 2 (Links نقطة إلى نقطة فقط، RFC 3021) | 0.0.0.1 |
+| /32 | 255.255.255.255 | 1 | 1 | Host واحد (Host route أو Loopback) | 0.0.0.0 |
 
-**القاعدة:** المضيفون = 2^(بتات المضيف) − 2. وحجم الكتلة = 256 − قيمة القناع في الخانة المهمة. والنمط نفسه يتكرر في الخانة الثالثة: /16 إلى /23.
+**القاعدة:** الـ Hosts = 2^(بتات الـ Host) − 2. وحجم الكتلة = 256 − قيمة الـ Mask في الخانة المهمة. والنمط نفسه يتكرر في الخانة الثالثة: /16 إلى /23.
 
 #### معايير الشبكات اللاسلكية
 
@@ -493,12 +493,12 @@
 | OSPFv2 | القيمة |
 |---|---|
 | AD / رقم البروتوكول | 110 / 89 |
-| عناوين Multicast | 224.0.0.5 (كل راوترات OSPF)، 224.0.0.6 (DR وBDR) |
+| عناوين Multicast | 224.0.0.5 (كل OSPF Routers)، 224.0.0.6 (DR وBDR) |
 | Hello / Dead على Broadcast وPoint-to-point | 10 / 40 ثانية |
-| عرض النطاق المرجعي الافتراضي | 100 Mbps (فكل واجهة 100 Mbps أو أسرع تكلفتها 1) |
-| أولوية الواجهة الافتراضية | 1 (من 0 إلى 255؛ 0 = لا يترشح) |
-| اختيار Router ID | يدوي ← أعلى Loopback ← أعلى عنوان واجهة فعالة |
-| حالات الجوار | Down ← Init ← 2-Way ← ExStart ← Exchange ← Loading ← Full |
+| الـ Bandwidth المرجعي الافتراضي | 100 Mbps (فكل Interface 100 Mbps أو أسرع تكلفتها 1) |
+| أولوية الـ Interface الافتراضية | 1 (من 0 إلى 255؛ 0 = لا يترشح) |
+| اختيار Router ID | يدوي ← أعلى Loopback ← أعلى عنوان Interface فعالة |
+| حالات الـ Adjacency | Down ← Init ← 2-Way ← ExStart ← Exchange ← Loading ← Full |
 
 | البند | HSRP | VRRP | GLBP |
 |---|---|---|---|
@@ -508,7 +508,7 @@
 | الاستباق افتراضياً | معطل | مفعّل | معطل لدور AVG |
 | MAC افتراضي | v1: `0000.0c07.acXX`، v2: `0000.0c9f.fXXX` | `0000.5e00.01XX` | `0007.b400.XXYY` |
 | Multicast | v1: 224.0.0.2، v2: 224.0.0.102 | 224.0.0.18 | 224.0.0.102 |
-| توزيع الحمل | لكل مجموعة/VLAN | لكل مجموعة/VLAN | داخل المجموعة الواحدة |
+| الـ Load Balancing | لكل مجموعة/VLAN | لكل مجموعة/VLAN | داخل المجموعة الواحدة |
 
 #### الأمان في لمحة
 
@@ -518,7 +518,7 @@
 |---|---|---|
 | المعيار | مفتوح (IETF) | Cisco (وأصبح موثقاً في RFC 8907) |
 | النقل | UDP 1812/1813 | TCP 49 |
-| التشفير | كلمة المرور فقط | الحمولة كاملة |
+| التشفير | كلمة المرور فقط | الـ Payload كاملة |
 | فصل AAA | يجمع المصادقة والتفويض | يفصل الثلاثة |
 | الاستخدام الأشيع | وصول المستخدمين إلى الشبكة (802.1X وVPN) | إدارة الأجهزة وتفويض الأوامر |
 
@@ -540,7 +540,7 @@
 | ACL | الأرقام | تطابق | موضعها المفضل |
 |---|---|---|---|
 | قياسية (Standard) | 1–99 و1300–1999 | المصدر فقط | قرب الوجهة |
-| ممتدة (Extended) | 100–199 و2000–2699 | المصدر والوجهة والبروتوكول والمنافذ | قرب المصدر |
+| ممتدة (Extended) | 100–199 و2000–2699 | المصدر والوجهة والبروتوكول والـ Ports | قرب المصدر |
 
 #### الأتمتة في لمحة
 
@@ -560,16 +560,16 @@
 | 401 Unauthorized | مصادقة مفقودة أو خاطئة |
 | 403 Forbidden | مصادَق لكن غير مخوّل |
 | 404 Not Found | المورد غير موجود |
-| 500 Internal Server Error | خطأ في الخادم |
+| 500 Internal Server Error | خطأ في الـ Server |
 
-| الأداة | النموذج | الوكيل | اللغة / الصيغة |
+| الأداة | النموذج | الـ Agent | اللغة / الصيغة |
 |---|---|---|---|
-| Ansible | Push، إجرائي في الغالب | دون وكيل (SSH/API) | YAML (Playbooks) |
-| Terraform | تصريحي (Declarative) مع ملف حالة | دون وكيل (عبر Providers وAPI) | HCL |
+| Ansible | Push، إجرائي في الغالب | دون Agent (SSH/API) | YAML (Playbooks) |
+| Terraform | تصريحي (Declarative) مع ملف حالة | دون Agent (عبر Providers وAPI) | HCL |
 
 ---
 
 ### A3.9 بعد الامتحان
 
-- **إذا نجحت:** الشهادة صالحة ثلاث سنوات وفق سياسة إعادة الاعتماد المعلنة من Cisco، ويمكن تجديدها بامتحان أو بنقاط التعليم المستمر (Continuing Education). راجع الشروط الحالية على موقع Cisco. والأهم: استمر في تنفيذ اللابات المتقدمة في المستودع، فالشهادة بداية وليست نهاية.
-- **إذا لم تنجح:** تقرير النتيجة يعرض أداءك في كل مجال. ارجع إلى قائمة التقييم الذاتي أعلاه، وأعد المجالات الأضعف بخطة مركزة من أسبوعين إلى أربعة، ثم أعد الامتحان بعد مراجعة سياسة الانتظار في صفحة Cisco. كثير من المهندسين الممتازين لم ينجحوا في المحاولة الأولى.
+- **إذا نجحت:** الشهادة صالحة ثلاث سنوات وفق Policy إعادة الاعتماد المعلنة من Cisco، ويمكن تجديدها بامتحان أو بنقاط التعليم المستمر (Continuing Education). راجع الشروط الحالية على موقع Cisco. والأهم: استمر في تنفيذ الـ Labs المتقدمة في المستودع، فالشهادة بداية وليست نهاية.
+- **إذا لم تنجح:** تقرير النتيجة يعرض أداءك في كل مجال. ارجع إلى قائمة التقييم الذاتي أعلاه، وأعد المجالات الأضعف بخطة مركزة من أسبوعين إلى أربعة، ثم أعد الامتحان بعد مراجعة Policy الانتظار في صفحة Cisco. كثير من المهندسين الممتازين لم ينجحوا في المحاولة الأولى.

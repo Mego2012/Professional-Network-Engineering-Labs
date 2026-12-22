@@ -23,6 +23,12 @@ technical review, and the appendices A1 (glossary),
 A2 (command reference) and A3 (exam guide) exist with real content. The prologue (00-*.md, if
 any) and each appendix also need their own "reviewed" row (ids: prologue, A1, A2, A3).
 
+Terms that Arab engineers say in English (books/terms-en.yaml: Router, Switch, Interface, Port, Packet,
+Routing Table ...) are written in English in the prose («الـ Router»), not translated or transliterated.
+tools/book_terms.py --apply converts them; the validator prints the number of Arabic forms left as a
+WARNING only (not an error), because some contexts are legitimate exceptions. List them with
+python3 tools/book_terms.py --check.
+
     python3 tools/books.py            validate, print per-book progress
     python3 tools/books.py --check    same, exit 1 on any error (CI)
     python3 tools/books.py --build    also render each book to build/books/<id>.html (right-to-left)
@@ -230,6 +236,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.build and not errors:
         for b in books.values():
             print(f"built {build(b).relative_to(REPO_ROOT)}")
+    try:
+        import book_terms  # optional: the books validate without the term list
+        left = book_terms.scan([BOOKS_DIR]) if book_terms.TERMS_FILE.is_file() else []
+    except ImportError:
+        left = []
+    if left:
+        print(f"WARNING {len(left)} Arabic form(s) of terms that stay in English (books/terms-en.yaml) "
+              f"in {len({f for f, *_ in left})} file(s); list them with: python3 tools/book_terms.py --check")
     status = "FAILED" if errors else "OK"
     print(f"[books] {status}: {len(books)} book(s), {sum(len(b['done']) for b in books.values())} topic section(s), "
           f"{len(errors)} error(s)")

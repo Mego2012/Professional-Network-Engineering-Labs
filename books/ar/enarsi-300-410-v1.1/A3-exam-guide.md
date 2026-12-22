@@ -1,8 +1,8 @@
 ## الملحق A3 — دليل الامتحان وخطة المذاكرة (Exam Guide)
 
-هذا الملحق خريطتك من أول يوم مذاكرة حتى يوم الامتحان. يجمع الحقائق الرسمية التي تنشرها Cisco عن امتحان 300-410 ENARSI كما هي محفوظة في بيانات هذا المستودع، ويقترح خطة مذاكرة موزعة حسب أوزان المجالات، ويشرح منهجية استكشاف الأعطال التي يقوم عليها الامتحان، ثم يقدم قائمة تقييم ذاتي لكل موضوع رسمي مرتبطة بقسمه في الكتاب وباللابات التي تغطيه.
+هذا الملحق خريطتك من أول يوم مذاكرة حتى يوم الامتحان. يجمع الحقائق الرسمية التي تنشرها Cisco عن امتحان 300-410 ENARSI كما هي محفوظة في بيانات هذا المستودع، ويقترح خطة مذاكرة موزعة حسب أوزان المجالات، ويشرح منهجية استكشاف الأعطال التي يقوم عليها الامتحان، ثم يقدم قائمة تقييم ذاتي لكل موضوع رسمي مرتبطة بقسمه في الكتاب وبالـ Labs التي تغطيه.
 
-> **مبدأ هذا الملحق:** لا يحتوي أي سؤال حقيقي من الامتحان ولا أي «تسريبات» (Dumps). استخدام التسريبات يخالف اتفاقية Cisco للمرشحين وقد يؤدي إلى إلغاء الشهادة، ولا يبني مهندساً يستطيع حل عطل حقيقي. كل ما هنا مبني على قائمة الأهداف الرسمية المنشورة وعلى محتوى الكتاب واللابات.
+> **مبدأ هذا الملحق:** لا يحتوي أي سؤال حقيقي من الامتحان ولا أي «تسريبات» (Dumps). استخدام التسريبات يخالف اتفاقية Cisco للمرشحين وقد يؤدي إلى إلغاء الشهادة، ولا يبني مهندساً يستطيع حل عطل حقيقي. كل ما هنا مبني على قائمة الأهداف الرسمية المنشورة وعلى محتوى الكتاب والـ Labs.
 
 ---
 
@@ -16,9 +16,9 @@
 | مدة الامتحان | 90 دقيقة | وثيقة الأهداف الرسمية، كما في [بيانات الامتحان في المستودع](../../../questions/enarsi-300-410-v1.1/_exam.yaml) |
 | موقعه في المسار | امتحان تركيز (Concentration) في مسار CCNP Enterprise، يُضاف إلى الامتحان الأساسي 350-401 ENCOR | [صفحة امتحانات CCNP Enterprise](https://cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/exams-and-training.html) |
 | عدد الأسئلة | **لا تنشر Cisco عدداً ثابتاً للأسئلة** | — |
-| درجة النجاح | **لا تنشر Cisco درجة نجاح ثابتة**، وقد تتغير بين نسخ الامتحان | سياسة Cisco المعلنة |
+| درجة النجاح | **لا تنشر Cisco درجة نجاح ثابتة**، وقد تتغير بين نسخ الامتحان | Cisco Policy المعلنة |
 
-**تنبيه مهم:** لا توجد في بيانات المستودع أرقام رسمية لعدد الأسئلة أو لدرجة النجاح، ولذلك لا يذكرها هذا الدليل. أي رقم تقرؤه على الإنترنت تقدير من تجارب أشخاص. قبل الحجز راجع [صفحة امتحانات CCNP Enterprise الرسمية](https://cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/exams-and-training.html) لتتأكد من الإصدار الحالي لقائمة الأهداف ومن المدة والسعر واللغات وسياسة إعادة الامتحان، لأن هذه التفاصيل تتغير. المعيار الذي يستخدمه المستودع لنفسه في التدريب هو **80%** في الاختبارات التجريبية قبل الحجز، وهو معيار تدريب داخلي وليس درجة نجاح رسمية.
+**تنبيه مهم:** لا توجد في بيانات المستودع أرقام رسمية لعدد الأسئلة أو لدرجة النجاح، ولذلك لا يذكرها هذا الدليل. أي رقم تقرؤه على الإنترنت تقدير من تجارب أشخاص. قبل الحجز راجع [صفحة امتحانات CCNP Enterprise الرسمية](https://cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/exams-and-training.html) لتتأكد من الإصدار الحالي لقائمة الأهداف ومن المدة والسعر واللغات وPolicy إعادة الامتحان، لأن هذه التفاصيل تتغير. المعيار الذي يستخدمه المستودع لنفسه في التدريب هو **80%** في الاختبارات التجريبية قبل الحجز، وهو معيار تدريب داخلي وليس درجة نجاح رسمية.
 
 #### المجالات الأربعة وأوزانها
 
@@ -29,7 +29,7 @@
 | 3.0 | أمان البنية التحتية (Infrastructure Security) | 20% | [الفصل 3](03-infrastructure-security.md) | 6 |
 | 4.0 | خدمات البنية التحتية (Infrastructure Services) | 25% | [الفصل 4](04-infrastructure-services.md) | 9 |
 
-**كيف تقرأ الأوزان؟** الوزن نسبة تقريبية من محتوى الامتحان وليس عدد أسئلة مضموناً. المجال الأول وحده أكثر من ثلث الامتحان، وفيه 23 موضوعاً من أصل 45، وهو أيضاً الأساس الذي تقوم عليه بقية المجالات: لا تفهم L3VPN دون BGP وVRF، ولا DMVPN دون EIGRP وsplit horizon، ولا تتبع IP SLA دون المسارات العائمة والمسافة الإدارية. لاحظ أيضاً أن أغلب أفعال المخطط «Troubleshoot»: الامتحان يعرض عليك مخرجات أو أعراضاً ويطلب السبب أو الإصلاح، لا مجرد كتابة الإعداد من الذاكرة.
+**كيف تقرأ الأوزان؟** الوزن نسبة تقريبية من محتوى الامتحان وليس عدد أسئلة مضموناً. المجال الأول وحده أكثر من ثلث الامتحان، وفيه 23 موضوعاً من أصل 45، وهو أيضاً الأساس الذي تقوم عليه بقية المجالات: لا تفهم L3VPN دون BGP وVRF، ولا DMVPN دون EIGRP وsplit horizon، ولا تتبع IP SLA دون الـ Floating Static Routes والـ Administrative Distance. لاحظ أيضاً أن أغلب أفعال المخطط «Troubleshoot»: الامتحان يعرض عليك مخرجات أو أعراضاً ويطلب السبب أو الإصلاح، لا مجرد كتابة الإعداد من الذاكرة.
 
 ---
 
@@ -37,38 +37,38 @@
 
 الخطة لمن يعمل بدوام كامل ويملك 8 إلى 12 ساعة أسبوعياً، وقد أنهى CCNA أو ما يعادله. وزعنا الأسابيع الأحد عشر الأولى على المجالات مع ترجيح المجال الأول لأنه الأثقل وزناً (35%) والأساس الذي تقوم عليه بقية المجالات: المجال الأول ستة أسابيع (آخرها للمراجعة)، والثاني أسبوعان، والثالث أسبوع، والرابع أسبوعان، ثم أسبوع أخير للدمج والمراجعة الشاملة. إن كانت خبرتك العملية في التوجيه قوية فاضغط كل أسبوعين في أسبوع واحد لتصبح الخطة ستة أسابيع.
 
-| الأسبوع | الأقسام | اللابات | هدف نهاية الأسبوع |
+| الأسبوع | الأقسام | الـ Labs | هدف نهاية الأسبوع |
 |---|---|---|---|
 | 1 | [1.1](01-layer3-technologies.md#topic-1.1)، [1.2](01-layer3-technologies.md#topic-1.2)، [1.3](01-layer3-technologies.md#topic-1.3) | [ENARSI 04-01](../../../ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/labs/enarsi-lab-04-01-route-maps-prefix-lists/README.md) | قراءة أي route-map وprefix-list والتنبؤ بما تطابقه |
-| 2 | [1.4](01-layer3-technologies.md#topic-1.4)، [1.5](01-layer3-technologies.md#topic-1.5) | [ENARSI 05-01](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md)، [ENCOR 06-01](../../../ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | إعادة توزيع متبادلة عند نقطتين دون حلقات |
-| 3 | [1.9.a–1.9.f](01-layer3-technologies.md#topic-1.9.a) | [ENARSI 02-01](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md)، [ENCOR 04-01](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | حساب FD وRD وFS وvariance من مخرجات الطوبولوجيا |
-| 4 | [1.10.a–1.10.d](01-layer3-technologies.md#topic-1.10.a) | [ENARSI 01-01](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md)، [ENCOR 03-01](../../../ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | إصلاح الأعطال الثمانية في لاب OSPF دون حلول |
+| 2 | [1.4](01-layer3-technologies.md#topic-1.4)، [1.5](01-layer3-technologies.md#topic-1.5) | [ENARSI 05-01](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md)، [ENCOR 06-01](../../../ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | إعادة توزيع متبادلة عند نقطتين دون Loops |
+| 3 | [1.9.a–1.9.f](01-layer3-technologies.md#topic-1.9.a) | [ENARSI 02-01](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md)، [ENCOR 04-01](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | حساب FD وRD وFS وvariance من مخرجات الـ Topology |
+| 4 | [1.10.a–1.10.d](01-layer3-technologies.md#topic-1.10.a) | [ENARSI 01-01](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md)، [ENCOR 03-01](../../../ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | إصلاح الأعطال الثمانية في OSPF Lab دون حلول |
 | 5 | [1.11.a–1.11.e](01-layer3-technologies.md#topic-1.11.a) | [ENARSI 03-01](../../../ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection/README.md)، [ENCOR 05-01](../../../ccnp-enterprise/encor/05-bgp/labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) | شرح سبب اختيار كل مسار في `show ip bgp <prefix>` |
 | 6 | [1.6](01-layer3-technologies.md#topic-1.6)، [1.7](01-layer3-technologies.md#topic-1.7)، [1.8](01-layer3-technologies.md#topic-1.8) + مراجعة المجال 1 | [ENCOR 02-01](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md)، [ENARSI 08-01 الجزء A](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | **مراجعة المجال 1 كاملاً بأسئلة المراجعة في نهاية كل قسم** |
-| 7 | [2.1](02-vpn-technologies.md#topic-2.1)، [2.2](02-vpn-technologies.md#topic-2.2) | [ENARSI 06-01](../../../ccnp-enterprise/enarsi/06-mpls-fundamentals/labs/enarsi-lab-06-01-mpls-ldp-core/README.md)، [ENARSI 08-01 الجزء B](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | تتبع حزمة من CE إلى CE مع كل ملصق |
+| 7 | [2.1](02-vpn-technologies.md#topic-2.1)، [2.2](02-vpn-technologies.md#topic-2.2) | [ENARSI 06-01](../../../ccnp-enterprise/enarsi/06-mpls-fundamentals/labs/enarsi-lab-06-01-mpls-ldp-core/README.md)، [ENARSI 08-01 الجزء B](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | تتبع Packet من CE إلى CE مع كل ملصق |
 | 8 | [2.3.a–2.3.e](02-vpn-technologies.md#topic-2.3.a) | [ENARSI 07-01](../../../ccnp-enterprise/enarsi/07-vpn-technologies/labs/enarsi-lab-07-01-dmvpn-phase3/README.md) | بناء DMVPN الطور الثالث مع IPsec من الذاكرة |
 | 9 | [3.1](03-infrastructure-security.md#topic-3.1)، [3.2.a–3.2.c](03-infrastructure-security.md#topic-3.2.a)، [3.3](03-infrastructure-security.md#topic-3.3)، [3.4](03-infrastructure-security.md#topic-3.4) | [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) | التفريق بين ERROR وFAIL، وبين uRPF الصارم والمرن |
 | 10 | [4.1.a–4.1.c](04-infrastructure-services.md#topic-4.1.a)، [4.2](04-infrastructure-services.md#topic-4.2)، [4.3](04-infrastructure-services.md#topic-4.3) | [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) | إعداد SNMPv3 وSyslog وdebug المشروط دون أخطاء |
 | 11 | [4.4](04-infrastructure-services.md#topic-4.4)، [4.5](04-infrastructure-services.md#topic-4.5)، [4.6](04-infrastructure-services.md#topic-4.6)، [4.7](04-infrastructure-services.md#topic-4.7) | [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 02-01](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) | تتبع DHCP عبر المرحِّل، ومسار احتياطي بـ IP SLA، ومصدِّر FNF يعمل |
-| 12 | دمج كل المجالات | [ENARSI 10-01 Capstone](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | **حل التذاكر العشر في لاب الختام ضمن الوقت، ثم قائمة A3.5** |
+| 12 | دمج كل المجالات | [ENARSI 10-01 Capstone](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | **حل التذاكر العشر في Lab الختام ضمن الوقت، ثم قائمة A3.5** |
 
-**الإيقاع المقترح:** خمس جلسات قصيرة (قراءة قسم واحد وأسئلة مراجعته) وجلسة طويلة في نهاية الأسبوع للاب. لا تنتقل إلى الأسبوع التالي إذا لم تصل إلى 80% في أسئلة المراجعة لأقسام الأسبوع؛ ارجع إلى «الأخطاء الشائعة» و«نقاط مهمة للامتحان» في كل قسم. [محاكي الامتحانات](../../../exam/index.html) في المستودع يعمل الآن ببنك CCNA فقط؛ عندما يُضاف بنك ENARSI سيظهر في قائمة البنوك فيه، وحتى ذلك الحين اعتمد على أسئلة المراجعة في نهاية كل قسم وعلى تذاكر لاب الختام.
+**الإيقاع المقترح:** خمس Sessions قصيرة (قراءة قسم واحد وأسئلة مراجعته) وSession طويلة في نهاية الأسبوع لـ Lab. لا تنتقل إلى الأسبوع التالي إذا لم تصل إلى 80% في أسئلة المراجعة لأقسام الأسبوع؛ ارجع إلى «الأخطاء الشائعة» و«نقاط مهمة للامتحان» في كل قسم. [محاكي الامتحانات](../../../exam/index.html) في المستودع يعمل الآن ببنك CCNA فقط؛ عندما يُضاف بنك ENARSI سيظهر في قائمة البنوك فيه، وحتى ذلك الحين اعتمد على أسئلة المراجعة في نهاية كل قسم وعلى تذاكر Lab الختام.
 
 ---
 
 ### A3.3 منهجية استكشاف الأعطال في ENARSI
 
-أغلب أهداف المخطط تبدأ بكلمة Troubleshoot، فطريقة تفكيرك أهم من حفظ الأوامر. استخدم المنهجية نفسها في كل لاب حتى تصبح عادة:
+أغلب أهداف المخطط تبدأ بكلمة Troubleshoot، فطريقة تفكيرك أهم من حفظ الأوامر. استخدم المنهجية نفسها في كل Lab حتى تصبح عادة:
 
-1. **حدّد العَرَض بدقة:** ما الذي لا يعمل، ومن أين إلى أين، ومنذ متى، وما الذي تغير؟ «فرع لا يصل إلى الخادم» يختلف عن «فرع لا يصل إلى أي شيء».
-2. **اختر الطريقة:** من الأسفل إلى الأعلى عندما يكون الجوار نفسه غائباً، ومن الأعلى إلى الأسفل عندما يعمل الجوار والمسار ناقص، و«اتبع المسار» (Follow the path) قفزة بعد قفزة بـ `traceroute` و`show ip route` على كل راوتر عندما تكون الشبكة متعددة البروتوكولات.
-3. **افصل المستويات:** هل المشكلة في مستوى التحكم (لا جوار، لا مسار، مسار من مصدر خاطئ) أم في مستوى التمرير (المسار موجود والحزم تُسقط بقائمة أو uRPF أو MTU) أم في مستوى الإدارة (لا دخول، لا SNMP، لا سجلات)؟
+1. **حدّد العَرَض بدقة:** ما الذي لا يعمل، ومن أين إلى أين، ومنذ متى، وما الذي تغير؟ «فرع لا يصل إلى الـ Server» يختلف عن «فرع لا يصل إلى أي شيء».
+2. **اختر الطريقة:** من الأسفل إلى الأعلى عندما يكون الـ Adjacency نفسه غائباً، ومن الأعلى إلى الأسفل عندما يعمل الـ Adjacency والمسار ناقص، و«اتبع المسار» (Follow the path) Hop بعد Hop بـ `traceroute` و`show ip route` على كل Router عندما تكون الشبكة متعددة البروتوكولات.
+3. **افصل المستويات:** هل المشكلة في الـ Control Plane (لا Adjacency، لا مسار، مسار من مصدر خاطئ) أم في الـ Forwarding Plane (المسار موجود والـ Packets تُسقط بقائمة أو uRPF أو MTU) أم في الـ Management Plane (لا دخول، لا SNMP، لا سجلات)؟
 4. **قارن مع الأساس:** قارن مخرجات الجهاز المعطل بجهاز سليم أو بالتصميم المكتوب. الفروق الصغيرة تكشف الأعطال الكبيرة: قيمة K، ورقم key، ونوع شبكة OSPF، وRT، وtunnel key.
 5. **ضع فرضية واحدة واختبرها:** غيّر شيئاً واحداً في كل مرة، وتحقق بأمر العرض نفسه قبل التغيير وبعده، ودوّن ما فعلت.
-6. **تحقق من النهاية إلى النهاية:** لا تكتفِ بظهور الجار؛ اختبر الحركة الفعلية بـ `ping` و`traceroute` مع `source` و`vrf` الصحيحين.
+6. **تحقق من النهاية إلى النهاية:** لا تكتفِ بظهور الـ Neighbor؛ اختبر الحركة الفعلية بـ `ping` و`traceroute` مع `source` و`vrf` الصحيحين.
 7. **وثّق وأغلق:** سجّل السبب الجذري لا العَرَض، وأزل أي `debug` أو تغيير مؤقت.
 
-**ترتيب الأسئلة الذهبي للمسار المفقود:** هل البادئة في جدول البروتوكول (topology أو LSDB أو BGP)؟ إن لم تكن فالمشكلة في الجوار أو الإعلان أو الفلترة. إن كانت ولم تدخل RIB، فقارن المسافة الإدارية وابحث عن RIB-failure أو قفزة تالية غير قابلة للوصول. إن دخلت RIB والحزم لا تصل، فانتقل إلى مستوى التمرير: القوائم وuRPF وPBR وMTU وNAT.
+**ترتيب الأسئلة الذهبي للمسار المفقود:** هل الـ Prefix في جدول البروتوكول (topology أو LSDB أو BGP)؟ إن لم تكن فالمشكلة في الـ Adjacency أو الإعلان أو الفلترة. إن كانت ولم تدخل RIB، فقارن الـ Administrative Distance وابحث عن RIB-failure أو Hop تالية غير قابلة للوصول. إن دخلت RIB والـ Packets لا تصل، فانتقل إلى الـ Forwarding Plane: القوائم وuRPF وPBR وMTU وNAT.
 
 **إدارة الوقت:** 90 دقيقة تمر بسرعة مع أسئلة المخرجات الطويلة. اقرأ السؤال أولاً لتعرف ما تبحث عنه، ثم اقرأ المخرجات. لا تتوقف طويلاً عند سؤال واحد؛ قرر بأفضل استنتاج وتابع، لأن الامتحان قد لا يسمح بالرجوع إلى الأسئلة السابقة.
 
@@ -76,7 +76,7 @@
 
 ### A3.4 قائمة التقييم الذاتي (كل الموضوعات الرسمية)
 
-ضع علامة ✔ بدل ☐ فقط عندما تستطيع، **دون النظر إلى الكتاب**: (1) شرح الموضوع بكلماتك، و(2) تنفيذ أوامره وقراءة مخرجاتها، و(3) الإجابة عن 80% على الأقل من أسئلة المراجعة في قسمه، و(4) حل عطل واحد على الأقل منه في لاب. الرابط الأول يفتح القسم في الكتاب، وبعده اللابات التي تغطي الموضوع بحسب ملفات `lab.yaml` في المستودع. الموضوعات التي لا يغطيها لاب مخصص بعد مكتوب بجانبها «لا لاب مخصص»؛ مارسها بالمثال العملي في قسمها.
+ضع علامة ✔ بدل ☐ فقط عندما تستطيع، **دون النظر إلى الكتاب**: (1) شرح الموضوع بكلماتك، و(2) تنفيذ أوامره وقراءة مخرجاتها، و(3) الإجابة عن 80% على الأقل من أسئلة المراجعة في قسمه، و(4) حل عطل واحد على الأقل منه في Lab. الرابط الأول يفتح القسم في الكتاب، وبعده الـ Labs التي تغطي الموضوع بحسب ملفات `lab.yaml` في المستودع. الموضوعات التي لا يغطيها Lab مخصص بعد مكتوب بجانبها «لا Lab مخصص»؛ مارسها بالمثال العملي في قسمها.
 
 
 #### المجال 1.0 تقنيات الطبقة الثالثة (35%)
@@ -165,7 +165,7 @@
 | المصدر | المسافة |
 |---|---|
 | متصل مباشرة | 0 |
-| مسار ثابت | 1 |
+| Static Route | 1 |
 | ملخص EIGRP | 5 |
 | eBGP | 20 |
 | EIGRP داخلي | 90 |
@@ -179,11 +179,11 @@
 
 #### منافذ وبروتوكولات
 
-| الخدمة | البروتوكول والمنفذ | القسم |
+| الخدمة | البروتوكول والـ Port | القسم |
 |---|---|---|
 | BGP | TCP 179 | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | OSPF / EIGRP | بروتوكول IP رقم 89 / رقم 88 | [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
-| LDP | UDP 646 للاكتشاف وTCP 646 للجلسة | [2.1](02-vpn-technologies.md#topic-2.1) |
+| LDP | UDP 646 للاكتشاف وTCP 646 للـ Session | [2.1](02-vpn-technologies.md#topic-2.1) |
 | GRE / ESP / AH | بروتوكول IP رقم 47 / 50 / 51 | [2.3.a](02-vpn-technologies.md#topic-2.3.a)، [2.3.c](02-vpn-technologies.md#topic-2.3.c) |
 | IKE / NAT-T | UDP 500 / UDP 4500 | [2.3.c](02-vpn-technologies.md#topic-2.3.c) |
 | TACACS+ | TCP 49 | [3.1](03-infrastructure-security.md#topic-3.1) |
@@ -194,7 +194,7 @@
 | SNMP | UDP 161 للطلبات وUDP 162 للإشعارات | [4.2](04-infrastructure-services.md#topic-4.2) |
 | Syslog | UDP 514 | [4.3](04-infrastructure-services.md#topic-4.3) |
 | DHCPv4 / DHCPv6 | UDP 67 و68 / UDP 546 و547 | [4.4](04-infrastructure-services.md#topic-4.4) |
-| NetFlow | منفذ UDP يحدده المصدِّر (2055 شائع) | [4.6](04-infrastructure-services.md#topic-4.6) |
+| NetFlow | UDP Port يحدده المصدِّر (2055 شائع) | [4.6](04-infrastructure-services.md#topic-4.6) |
 
 #### مؤقتات افتراضية شائعة
 
@@ -224,5 +224,5 @@
 
 ### A3.7 بعد الامتحان
 
-إذا نجحت، فقد أكملت امتحان التركيز، ومع اجتياز 350-401 ENCOR تحصل على CCNP Enterprise؛ تابع على صفحة Cisco شروط إعادة التصديق. وإذا لم تنجح، فتقرير النتيجة يبين أداءك في كل مجال: ارجع إلى قائمة A3.4، وأعد الأقسام الأضعف بلاباتها، وراجع [الملحق A2](A2-command-reference.md) لأوامر العرض، و[الملحق A1](A1-glossary.md) للمصطلحات التي التبست عليك، ثم أعد المحاولة وفق سياسة الانتظار المنشورة على صفحة Cisco.
+إذا نجحت، فقد أكملت امتحان التركيز، ومع اجتياز 350-401 ENCOR تحصل على CCNP Enterprise؛ تابع على صفحة Cisco شروط إعادة التصديق. وإذا لم تنجح، فتقرير النتيجة يبين أداءك في كل مجال: ارجع إلى قائمة A3.4، وأعد الأقسام الأضعف بلاباتها، وراجع [الملحق A2](A2-command-reference.md) لأوامر العرض، و[الملحق A1](A1-glossary.md) للمصطلحات التي التبست عليك، ثم أعد المحاولة وفق Policy الانتظار المنشورة على صفحة Cisco.
 
