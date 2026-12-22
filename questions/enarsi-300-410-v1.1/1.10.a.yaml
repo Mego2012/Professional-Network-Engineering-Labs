@@ -1,0 +1,592 @@
+certification: enarsi-300-410-v1.1
+topic: 1.10.a
+questions:
+- id: enarsi-300-410-v1.1-1.10.a-q0001
+  difficulty: easy
+  type: single
+  question: To which multicast address does OSPFv3 send Hello packets on a broadcast link?
+  choices:
+  - id: A
+    text: FF02::6
+    explanation: Incorrect. AllDRouters; used to send to the DR and BDR.
+  - id: B
+    text: 224.0.0.5
+    explanation: Incorrect. This is the OSPFv2 AllSPFRouters address.
+  - id: C
+    text: FF02::5
+    explanation: Correct. AllSPFRouters for OSPFv3.
+  - id: D
+    text: FF02::A
+    explanation: Incorrect. This is the EIGRP for IPv6 address.
+  answer:
+  - C
+  explanation: 'OSPFv3: FF02::5 (all OSPF routers), FF02::6 (DR/BDR). OSPFv2: 224.0.0.5 and 224.0.0.6.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0002
+  difficulty: easy
+  type: single
+  question: Which source address does OSPFv3 use for its packets on a link?
+  choices:
+  - id: A
+    text: The interface's link-local address
+    explanation: Correct. OSPFv3 runs per link and uses link-local addresses for adjacencies and next hops.
+  - id: B
+    text: The interface's global unicast address
+    explanation: Incorrect. Global addresses are advertised as prefixes, not used as the packet source.
+  - id: C
+    text: The router ID written as an IPv6 address
+    explanation: Incorrect. The router ID is a 32-bit value, not an IPv6 address.
+  - id: D
+    text: The IPv4 address of the interface
+    explanation: Incorrect. OSPFv3 packets are IPv6 packets.
+  answer:
+  - A
+  explanation: Neighbors appear with link-local next hops in 'show ipv6 route ospf'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0003
+  difficulty: easy
+  type: single
+  question: Which interface command enables the IPv6 address family of OSPFv3 process 1 in area 0 using the address-family configuration style?
+  choices:
+  - id: A
+    text: ip ospf 1 area 0
+    explanation: Incorrect. This enables OSPFv2 for IPv4.
+  - id: B
+    text: ospfv3 1 ipv6 area 0
+    explanation: Correct. The ospfv3 interface command selects the process, address family and area.
+  - id: C
+    text: ipv6 router ospf 1 area 0
+    explanation: Incorrect. This is not an interface command.
+  - id: D
+    text: ospfv3 area 0 ipv6 process 1
+    explanation: Incorrect. The keywords are in the wrong order; this syntax does not exist.
+  answer:
+  - B
+  explanation: 'AF style: ''ospfv3 <pid> ipv6|ipv4 area <id>''. The older style ''ipv6 ospf <pid> area <id>'' also runs OSPFv3 for IPv6.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0004
+  difficulty: medium
+  type: scenario
+  question: R5 has only IPv6 addresses on its interfaces. After the engineer enters 'router ospfv3 1' and enables OSPFv3 on its interfaces, no neighbors form and the process reports that it has no router ID. What is the fix?
+  choices:
+  - id: A
+    text: Add an IPv6 address to a loopback interface so that it becomes the router ID
+    explanation: Incorrect. OSPFv3 cannot derive its router ID from IPv6 addresses.
+  - id: B
+    text: Enable 'ipv6 multicast-routing'
+    explanation: Incorrect. OSPFv3 uses link-local multicast and does not need multicast routing.
+  - id: C
+    text: Change the process to 'ipv6 router ospf 1'
+    explanation: Incorrect. The older style also needs a router ID.
+  - id: D
+    text: Configure 'router-id 10.255.255.5' under router ospfv3 1
+    explanation: Correct. The router ID is a 32-bit value; with no IPv4 address it must be set manually.
+  answer:
+  - D
+  explanation: OSPFv3 still uses a 32-bit dotted router ID. If no IPv4 address is up on the router, configure it explicitly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0005
+  difficulty: medium
+  type: single
+  question: According to RFC 5838, which OSPFv3 Instance ID range is used for the IPv4 unicast address family?
+  choices:
+  - id: A
+    text: 64-95
+    explanation: Correct. IPv4 unicast uses 64-95; IOS XE picks 64 by default for the IPv4 AF.
+  - id: B
+    text: 0-31
+    explanation: Incorrect. 0-31 is for IPv6 unicast.
+  - id: C
+    text: 32-63
+    explanation: Incorrect. 32-63 is for IPv6 multicast.
+  - id: D
+    text: 96-127
+    explanation: Incorrect. 96-127 is for IPv4 multicast.
+  answer:
+  - A
+  explanation: The Instance ID in the OSPFv3 header keeps the address families apart on one link.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0006
+  difficulty: medium
+  type: multiple
+  question: Which two LSA types were introduced in OSPFv3 and do not exist in OSPFv2? (Choose two.)
+  choices:
+  - id: A
+    text: Intra-Area-Prefix LSA (type 9)
+    explanation: Correct. Carries the prefixes that OSPFv2 carried in router and network LSAs.
+  - id: B
+    text: AS External LSA (type 5)
+    explanation: Incorrect. External LSAs exist in both versions.
+  - id: C
+    text: NSSA External LSA (type 7)
+    explanation: Incorrect. Type 7 exists in both versions.
+  - id: D
+    text: Link LSA (type 8)
+    explanation: Correct. Carries the link-local address and the prefixes of a link to neighbors on that link.
+  - id: E
+    text: Network LSA (type 2)
+    explanation: Incorrect. Network LSAs exist in both versions.
+  answer:
+  - A
+  - D
+  explanation: In OSPFv3, router and network LSAs describe topology only; prefixes moved into Intra-Area-Prefix LSAs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0007
+  difficulty: medium
+  type: single
+  question: In OSPFv3, which LSA carries the IPv6 prefixes of a router's interfaces to other routers in the same area?
+  choices:
+  - id: A
+    text: Router LSA (type 1)
+    explanation: Incorrect. OSPFv3 router LSAs no longer carry prefixes.
+  - id: B
+    text: Link LSA (type 8)
+    explanation: Incorrect. Link LSAs are flooded only on the local link.
+  - id: C
+    text: Inter-Area-Prefix LSA (type 3)
+    explanation: Incorrect. It carries prefixes from other areas, generated by ABRs.
+  - id: D
+    text: Intra-Area-Prefix LSA (type 9)
+    explanation: Correct. It carries the router's (or transit network's) prefixes across the area.
+  answer:
+  - D
+  explanation: Separating topology from addressing means a prefix change does not trigger a full SPF in OSPFv3.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two are required on an interface before the OSPFv3 IPv4 address family can form an adjacency on it? (Choose two.)
+  choices:
+  - id: A
+    text: IPv6 enabled on the interface (for example 'ipv6 enable')
+    explanation: Correct. OSPFv3 packets are carried over IPv6 link-local addresses, even for the IPv4 AF.
+  - id: B
+    text: An IPv4 address on the interface
+    explanation: Correct. The IPv4 AF advertises the interface's IPv4 prefix.
+  - id: C
+    text: The same Instance ID as the IPv6 address family
+    explanation: Incorrect. Each AF uses its own Instance ID range.
+  - id: D
+    text: An OSPFv2 process on the same router
+    explanation: Incorrect. OSPFv3 IPv4 AF does not use OSPFv2.
+  - id: E
+    text: IPv4 multicast routing enabled globally
+    explanation: Incorrect. Link-local multicast does not need multicast routing.
+  answer:
+  - A
+  - B
+  explanation: The IPv4 AF still runs over IPv6. Also ensure 'ipv6 unicast-routing' is enabled globally.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0009
+  difficulty: easy
+  type: single
+  question: Which IP protocol number do OSPFv2 and OSPFv3 use?
+  choices:
+  - id: A
+    text: '88'
+    explanation: Incorrect. 88 is EIGRP.
+  - id: B
+    text: '89'
+    explanation: Correct. Both versions use protocol (next header) 89.
+  - id: C
+    text: '112'
+    explanation: Incorrect. 112 is VRRP.
+  - id: D
+    text: '6'
+    explanation: Incorrect. 6 is TCP; OSPF does not use TCP.
+  answer:
+  - B
+  explanation: An IPv6 ACL that blocks next header 89 breaks OSPFv3, just as an IPv4 ACL blocking protocol 89 breaks OSPFv2.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0010
+  difficulty: easy
+  type: single
+  question: Which OSPF version can carry both IPv4 and IPv6 prefixes by using address families?
+  choices:
+  - id: A
+    text: OSPFv2
+    explanation: Incorrect. OSPFv2 supports IPv4 only.
+  - id: B
+    text: Both OSPFv2 and OSPFv3
+    explanation: Incorrect. OSPFv2 has no IPv6 support.
+  - id: C
+    text: OSPFv3
+    explanation: Correct. RFC 5838 adds address families to OSPFv3.
+  - id: D
+    text: Neither; a separate process per protocol is always needed
+    explanation: Incorrect. OSPFv3 AF runs both under one 'router ospfv3' process.
+  answer:
+  - C
+  explanation: One 'router ospfv3' process can have 'address-family ipv4 unicast' and 'address-family ipv6 unicast'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0011
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the configurations. The IPv6 adjacency between R1 and R2 is FULL, but 'show ospfv3 ipv4 neighbor' on R1 is empty. What is the cause?
+    ```
+    R1# show running-config interface GigabitEthernet0/0
+     ip address 10.1.12.1 255.255.255.252
+     ipv6 address 2001:DB8:12::1/64
+     ospfv3 1 ipv4 area 0
+     ospfv3 1 ipv6 area 0
+    R2# show running-config interface GigabitEthernet0/0
+     ip address 10.1.12.2 255.255.255.252
+     ipv6 address 2001:DB8:12::2/64
+     ospfv3 1 ipv6 area 0
+    ```
+  choices:
+  - id: A
+    text: The IPv4 subnets do not match
+    explanation: Incorrect. Both are in 10.1.12.0/30.
+  - id: B
+    text: The IPv6 AF adjacency blocks a second adjacency on the same link
+    explanation: Incorrect. Each AF forms its own adjacency on the link.
+  - id: C
+    text: R1 needs a separate process number for the IPv4 address family
+    explanation: Incorrect. The same process can run both AFs.
+  - id: D
+    text: R2 has not enabled the OSPFv3 IPv4 address family on Gi0/0
+    explanation: Correct. R2 needs 'ospfv3 1 ipv4 area 0' and an IPv4 AF under router ospfv3 1.
+  answer:
+  - D
+  explanation: Each address family is a separate instance with its own Hellos and adjacency.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0012
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configurations. R1 and R2 never become OSPFv3 neighbors. What is the cause?
+    ```
+    R1(config-if)# ipv6 ospf 1 area 0
+    R2(config-if)# ipv6 ospf 1 area 0 instance 2
+    ```
+  choices:
+  - id: A
+    text: The Instance IDs differ (0 and 2), so each router ignores the other's Hellos
+    explanation: Correct. Neighbors on a link must use the same Instance ID.
+  - id: B
+    text: Both routers use process ID 1, which must be unique on a link
+    explanation: Incorrect. Process IDs are local and may be the same or different.
+  - id: C
+    text: The 'instance' keyword can only be used with the IPv4 AF
+    explanation: Incorrect. It is valid for IPv6 too.
+  - id: D
+    text: Instance 2 is reserved for IPv4 multicast
+    explanation: Incorrect. IPv4 multicast uses 96-127.
+  answer:
+  - A
+  explanation: The Instance ID allows several OSPFv3 instances on one link; it must match between neighbors.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0013
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement about the next hop is correct?
+    ```
+    R1# show ipv6 route 2001:DB8:30::/64
+    Routing entry for 2001:DB8:30::/64
+      Known via "ospf 1", distance 110, metric 2, type intra area
+      Route count is 1/1, share count 0
+      Routing paths:
+        FE80::2, GigabitEthernet0/0
+    ```
+  choices:
+  - id: A
+    text: The route is invalid because the next hop is not a global unicast address of the neighbor
+    explanation: Incorrect. Link-local next hops are normal for OSPFv3.
+  - id: B
+    text: FE80::2 is the neighbor's link-local address, so the outgoing interface is required
+    explanation: Correct. A link-local address is only meaningful with its interface.
+  - id: C
+    text: FE80::2 is the router ID of the neighbor
+    explanation: Incorrect. Router IDs are 32-bit values.
+  - id: D
+    text: The route was learned through the IPv4 address family
+    explanation: Incorrect. IPv4 AF routes appear in the IPv4 routing table.
+  answer:
+  - B
+  explanation: OSPFv3 next hops are link-local; the interface identifies on which link FE80::2 lives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0014
+  difficulty: easy
+  type: single
+  question: Which global command must be enabled for an IOS XE router to route IPv6 packets and run OSPFv3 for IPv6?
+  choices:
+  - id: A
+    text: ipv6 enable
+    explanation: Incorrect. This is an interface command that creates a link-local address.
+  - id: B
+    text: ip routing
+    explanation: Incorrect. This enables IPv4 routing only.
+  - id: C
+    text: ipv6 unicast-routing
+    explanation: Correct. Without it the router acts as an IPv6 host.
+  - id: D
+    text: ipv6 cef
+    explanation: Incorrect. CEF for IPv6 does not replace unicast routing.
+  answer:
+  - C
+  explanation: Enable 'ipv6 unicast-routing' before configuring OSPFv3 or any IPv6 routing protocol.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0015
+  difficulty: medium
+  type: config-task
+  question: Configure R1 to run OSPFv3 process 10 with router ID 10.0.0.1 for both IPv4 and IPv6 in area 0 on GigabitEthernet0/0, and advertise Loopback0 in both address families without sending Hellos on it. Interface addressing is already in place.
+  model_answer: |-
+    ipv6 unicast-routing
+    router ospfv3 10
+     router-id 10.0.0.1
+     address-family ipv4 unicast
+      passive-interface Loopback0
+     exit-address-family
+     address-family ipv6 unicast
+      passive-interface Loopback0
+     exit-address-family
+    interface GigabitEthernet0/0
+     ospfv3 10 ipv4 area 0
+     ospfv3 10 ipv6 area 0
+    interface Loopback0
+     ospfv3 10 ipv4 area 0
+     ospfv3 10 ipv6 area 0
+  explanation: Verify with 'show ospfv3 neighbor' (both AFs), 'show ip route ospf' and 'show ipv6 route ospf'. Gi0/0 also needs IPv6 enabled for the IPv4 AF.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0016
+  difficulty: medium
+  type: single
+  question: What is the OSPFv3 equivalent of the OSPFv2 type 3 Summary LSA?
+  choices:
+  - id: A
+    text: Link LSA
+    explanation: Incorrect. Link LSAs are local to one link.
+  - id: B
+    text: Inter-Area-Router LSA
+    explanation: Incorrect. It replaces the type 4 ASBR Summary LSA.
+  - id: C
+    text: Intra-Area-Prefix LSA
+    explanation: Incorrect. It carries prefixes within the area.
+  - id: D
+    text: Inter-Area-Prefix LSA
+    explanation: Correct. ABRs advertise prefixes from other areas with it.
+  answer:
+  - D
+  explanation: Type 3 -> Inter-Area-Prefix, type 4 -> Inter-Area-Router. The LS type codes are 0x2003 and 0x2004 in OSPFv3.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0017
+  difficulty: hard
+  type: single
+  question: R1 and R2 share an Ethernet link. R1 has 2001:DB8:A::1/64 and R2 has 2001:DB8:B::2/64 on it. Both run OSPFv3 in area 0 with matching settings. What happens?
+  choices:
+  - id: A
+    text: No adjacency forms because the global prefixes differ
+    explanation: Incorrect. OSPFv3 does not check subnets on the link.
+  - id: B
+    text: The adjacency forms because OSPFv3 runs per link and uses link-local addresses
+    explanation: Correct. Both prefixes are advertised, even though they differ.
+  - id: C
+    text: The adjacency forms only after 'ip ospf mtu-ignore'
+    explanation: Incorrect. MTU is unrelated to prefixes.
+  - id: D
+    text: The adjacency stays in INIT until both prefixes match
+    explanation: Incorrect. Prefix mismatch is not checked.
+  answer:
+  - B
+  explanation: Unlike OSPFv2, which checks that neighbors share a subnet, OSPFv3 runs per link. This can hide addressing mistakes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0018
+  difficulty: medium
+  type: single
+  question: Where do IPv4 prefixes learned through the OSPFv3 IPv4 address family appear?
+  choices:
+  - id: A
+    text: In the IPv6 routing table as IPv4-mapped IPv6 prefixes
+    explanation: Incorrect. IPv4 AF prefixes are not converted.
+  - id: B
+    text: Only in the OSPFv3 database; they are never installed
+    explanation: Incorrect. They are installed after SPF.
+  - id: C
+    text: In the IPv4 routing table with OSPF route codes (O, O IA, O E2)
+    explanation: Correct. They are normal IPv4 OSPF routes.
+  - id: D
+    text: In the IPv4 routing table with code B
+    explanation: Incorrect. B is for BGP routes.
+  answer:
+  - C
+  explanation: Use 'show ip route ospf' for IPv4 AF routes and 'show ospfv3 ipv4 database' for the LSAs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0019
+  difficulty: hard
+  type: single
+  question: R1 and R2 run both the IPv4 and IPv6 address families of OSPFv3 on one link. How many OSPFv3 adjacencies exist between them on that link?
+  choices:
+  - id: A
+    text: Two, one per address family
+    explanation: Correct. Each AF has its own Instance ID, Hellos and adjacency.
+  - id: B
+    text: One, shared by both address families
+    explanation: Incorrect. Each AF is a separate instance.
+  - id: C
+    text: 'Three: one for each AF plus one for the link'
+    explanation: Incorrect. There is no separate 'link' adjacency.
+  - id: D
+    text: None until a virtual link is configured
+    explanation: Incorrect. Virtual links are unrelated.
+  answer:
+  - A
+  explanation: '''show ospfv3 neighbor'' lists neighbors per address family.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0020
+  difficulty: hard
+  type: single
+  question: R1 uses 'ipv6 ospf 1 area 0' on an interface, and its neighbor R2 uses 'ospfv3 1 ipv6 area 0'. Both use default Instance IDs and matching timers. What is the result?
+  choices:
+  - id: A
+    text: They do not form an adjacency, because the configuration styles are incompatible
+    explanation: Incorrect. On the wire both send standard OSPFv3 packets.
+  - id: B
+    text: They form an adjacency only if both routers also enable the IPv4 address family
+    explanation: Incorrect. The IPv6 AF works on its own.
+  - id: C
+    text: They form an adjacency, but routes are not exchanged until both use the same style
+    explanation: Incorrect. Routes are exchanged normally.
+  - id: D
+    text: They form an adjacency, because both commands run OSPFv3 for IPv6 with Instance ID 0
+    explanation: Correct. The two styles differ only in configuration, not on the wire.
+  answer:
+  - D
+  explanation: Mixing the legacy 'ipv6 ospf' style and the AF 'ospfv3' style on different routers is interoperable.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0021
+  difficulty: easy
+  type: single
+  question: Which OSPFv3 multicast address is used to reach only the DR and BDR?
+  choices:
+  - id: A
+    text: FF02::5
+    explanation: Incorrect. This reaches all OSPF routers.
+  - id: B
+    text: FF02::2
+    explanation: Incorrect. This is all routers on the link, not OSPF-specific.
+  - id: C
+    text: FF02::6
+    explanation: Correct. AllDRouters in OSPFv3.
+  - id: D
+    text: 224.0.0.6
+    explanation: Incorrect. This is OSPFv2's AllDRouters address.
+  answer:
+  - C
+  explanation: DROthers send LSUs to FF02::6; the DR floods to FF02::5.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original
+- id: enarsi-300-410-v1.1-1.10.a-q0022
+  difficulty: hard
+  type: multiple
+  question: Which two statements about OSPFv2 and OSPFv3 are true? (Choose two.)
+  choices:
+  - id: A
+    text: Both use a 32-bit router ID
+    explanation: Correct. OSPFv3 keeps the 32-bit router ID.
+  - id: B
+    text: Both use the same SPF algorithm and LSA flooding mechanisms
+    explanation: Correct. OSPFv3 keeps the protocol mechanics.
+  - id: C
+    text: Both use 224.0.0.5 for Hellos
+    explanation: Incorrect. OSPFv3 uses FF02::5.
+  - id: D
+    text: OSPFv3 forms adjacencies using global unicast addresses
+    explanation: Incorrect. It uses link-local addresses.
+  - id: E
+    text: OSPFv3 router LSAs carry the router's IPv6 prefixes
+    explanation: Incorrect. Prefixes moved to Intra-Area-Prefix LSAs.
+  answer:
+  - A
+  - B
+  explanation: Same mechanics, area types and network types; differences are mainly in addressing, LSAs and authentication.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc5340
+  - https://www.rfc-editor.org/rfc/rfc5838
+  source: original

@@ -1,0 +1,572 @@
+certification: enarsi-300-410-v1.1
+topic: 1.9.f
+questions:
+- id: enarsi-300-410-v1.1-1.9.f-q0001
+  difficulty: easy
+  type: single
+  question: What are the default EIGRP K values?
+  choices:
+  - id: A
+    text: K1=1, K2=1, K3=1, K4=1, K5=1
+    explanation: Incorrect. Load and reliability are not used by default.
+  - id: B
+    text: K1=0, K2=0, K3=1, K4=0, K5=0
+    explanation: Incorrect. Bandwidth (K1) is part of the default metric.
+  - id: C
+    text: K1=1, K2=0, K3=0, K4=0, K5=1
+    explanation: Incorrect. Delay (K3) is used by default and reliability (K5) is not.
+  - id: D
+    text: K1=1, K2=0, K3=1, K4=0, K5=0
+    explanation: Correct. Only bandwidth (K1) and delay (K3) are used by default.
+  answer:
+  - D
+  explanation: Default 'metric weights 0 1 0 1 0 0' (ToS, K1-K5). In named mode a K6 value is added, also 0 by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0002
+  difficulty: easy
+  type: multiple
+  question: Which two values are used in the EIGRP composite metric with default K values? (Choose two.)
+  choices:
+  - id: A
+    text: The minimum bandwidth along the path
+    explanation: Correct. K1 uses the lowest bandwidth of all links on the path.
+  - id: B
+    text: The worst reliability along the path
+    explanation: Incorrect. Reliability is used only if K5 is not zero.
+  - id: C
+    text: The hop count to the destination
+    explanation: Incorrect. Hop count is carried and limited, but it is not part of the metric.
+  - id: D
+    text: The total delay along the path
+    explanation: Correct. K3 uses the sum of the delays of the outgoing interfaces.
+  - id: E
+    text: The lowest MTU along the path
+    explanation: Incorrect. MTU is carried in updates but is not part of the metric.
+  answer:
+  - A
+  - D
+  explanation: Classic metric = 256 x (10^7 / minimum bandwidth in kbps + total delay in tens of microseconds).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0003
+  difficulty: easy
+  type: single
+  question: In which unit is the value of the interface command 'delay' entered?
+  choices:
+  - id: A
+    text: Microseconds
+    explanation: Incorrect. 'show interfaces' displays microseconds, but the command takes a different unit.
+  - id: B
+    text: Milliseconds
+    explanation: Incorrect. The delay command does not use milliseconds.
+  - id: C
+    text: Tens of microseconds
+    explanation: Correct. 'delay 10' sets 100 microseconds, shown as DLY 100 usec.
+  - id: D
+    text: Hundreds of nanoseconds
+    explanation: Incorrect. The command does not use nanoseconds.
+  answer:
+  - C
+  explanation: Remember the factor of 10 when reading 'DLY ... usec' and when configuring 'delay'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0004
+  difficulty: medium
+  type: calculation
+  question: With default K values in classic mode, what is the EIGRP metric of a path whose minimum bandwidth is 100000 kbps and whose total delay is 200 microseconds?
+  choices:
+  - id: A
+    text: '30720'
+    explanation: Correct. 256 x (10^7/100000 + 200/10) = 256 x (100 + 20) = 30720.
+  - id: B
+    text: '28160'
+    explanation: Incorrect. 28160 corresponds to a total delay of 100 microseconds.
+  - id: C
+    text: '33280'
+    explanation: Incorrect. 33280 corresponds to a total delay of 300 microseconds.
+  - id: D
+    text: '51200'
+    explanation: Incorrect. 51200 would require doubling the whole sum, not only the delay part.
+  answer:
+  - A
+  explanation: Classic metric = 256 x (10^7 / BWmin_kbps + delay_total_usec / 10).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0005
+  difficulty: hard
+  type: calculation
+  question: In classic mode with default K values, a path has a minimum bandwidth of 1544 kbps and a total delay of 20010 microseconds. What is its EIGRP metric?
+  choices:
+  - id: A
+    text: '2169856'
+    explanation: Incorrect. This uses 2000 for the delay part, dropping 10 microseconds of delay.
+  - id: B
+    text: '2170112'
+    explanation: Correct. 10^7/1544 = 6476 (integer), 20010/10 = 2001, 256 x 8477 = 2170112.
+  - id: C
+    text: '2170368'
+    explanation: Incorrect. This rounds 6476.7 up to 6477 instead of truncating.
+  - id: D
+    text: '8477'
+    explanation: Incorrect. This omits the multiplication by 256.
+  answer:
+  - B
+  explanation: The bandwidth term is truncated to an integer before adding the delay term; the sum is then multiplied by 256.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the log message on R1. What is the cause?
+    ```
+    %DUAL-5-NBRCHANGE: EIGRP-IPv4 100: Neighbor 10.1.12.2 (GigabitEthernet0/0) is down: K-value mismatch
+    ```
+  choices:
+  - id: A
+    text: The two routers have different hello intervals
+    explanation: Incorrect. Hello intervals do not have to match.
+  - id: B
+    text: '''metric weights'' differs between R1 and 10.1.12.2'
+    explanation: Correct. K values are checked in hello packets and must match for an adjacency.
+  - id: C
+    text: The bandwidth of the two interfaces differs
+    explanation: Incorrect. Bandwidth does not need to match between neighbors.
+  - id: D
+    text: The authentication key strings configured on the two routers differ
+    explanation: Incorrect. Authentication failures are reported differently.
+  answer:
+  - B
+  explanation: Fix with matching 'metric weights' on both routers (default 0 1 0 1 0 0).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0007
+  difficulty: medium
+  type: single
+  question: How do bandwidth and delay combine along an EIGRP path?
+  choices:
+  - id: A
+    text: Both are summed along the path
+    explanation: Incorrect. Only delay is summed; bandwidth uses the lowest value.
+  - id: B
+    text: Both use the lowest value found along the path
+    explanation: Incorrect. Delay is cumulative, not a minimum.
+  - id: C
+    text: Bandwidth uses the lowest value along the path and delay is summed
+    explanation: Correct. This is how the composite metric is built.
+  - id: D
+    text: Bandwidth is summed and delay uses the highest value along the path
+    explanation: Incorrect. This reverses how the two values are combined.
+  answer:
+  - C
+  explanation: A bottleneck link sets the bandwidth term for the whole path; every hop adds its delay.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0008
+  difficulty: medium
+  type: single
+  question: What is the main benefit of EIGRP wide (64-bit) metrics in named mode?
+  choices:
+  - id: A
+    text: They distinguish links faster than 1 Gbps that classic metrics treat almost alike
+    explanation: Correct. Wide metrics use a larger scale and picosecond delays.
+  - id: B
+    text: They remove the need for the feasibility condition when paths are compared
+    explanation: Incorrect. Loop freedom still depends on the feasibility condition.
+  - id: C
+    text: They allow EIGRP to use hop count as the main metric
+    explanation: Incorrect. Hop count is still only a limit.
+  - id: D
+    text: They let EIGRP routes share the same AD as OSPF
+    explanation: Incorrect. AD is unrelated to the metric format.
+  answer:
+  - A
+  explanation: Classic metrics give 10, 25 and 40 Gbps links nearly the same bandwidth term. Named mode uses wide metrics with throughput and latency calculations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0009
+  difficulty: medium
+  type: single
+  question: What does the EIGRP named-mode 'metric rib-scale' value (default 128) do?
+  choices:
+  - id: A
+    text: It sets the maximum hop count for EIGRP routes
+    explanation: Incorrect. Hop limit is set by 'metric maximum-hops'.
+  - id: B
+    text: It sets the number of paths that can be installed in the RIB
+    explanation: Incorrect. That is maximum-paths.
+  - id: C
+    text: It sets the percentage of interface bandwidth that EIGRP packets may use on a link
+    explanation: Incorrect. That is 'bandwidth-percent'.
+  - id: D
+    text: It divides the 64-bit wide metric so that it fits in the 32-bit RIB metric field
+    explanation: Correct. The routing table shows the scaled value.
+  answer:
+  - D
+  explanation: The topology table shows wide metrics; 'show ip route' shows wide metric / rib-scale.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0010
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the named-mode outputs on R1. Why does the routing table show a different metric than the topology table?
+    ```
+    R1# show eigrp address-family ipv4 topology 10.20.0.0/24 | include Composite
+          Composite metric is (2621440/1966080), route is Internal
+    R1# show ip route 10.20.0.0 | include metric
+      Known via "eigrp 100", distance 90, metric 20480, type internal
+    ```
+  choices:
+  - id: A
+    text: The routing table shows the reported distance instead of the FD
+    explanation: Incorrect. 1966080 would be the RD; 20480 is not either value.
+  - id: B
+    text: The routing table subtracts the delay component from the composite metric value
+    explanation: Incorrect. No component is removed.
+  - id: C
+    text: The RIB value is the wide metric divided by the rib-scale (2621440 / 128 = 20480)
+    explanation: Correct. Wide metrics are scaled to fit the 32-bit RIB.
+  - id: D
+    text: The routes come from two different EIGRP processes
+    explanation: Incorrect. The same process produced both outputs.
+  answer:
+  - C
+  explanation: 2621440 / 128 = 20480. Compare paths using the topology table values in named mode.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0011
+  difficulty: easy
+  type: single
+  question: What is the default delay of a GigabitEthernet interface, as shown by 'show interfaces'?
+  choices:
+  - id: A
+    text: DLY 10 usec
+    explanation: Correct. GigabitEthernet defaults to 10 microseconds.
+  - id: B
+    text: DLY 100 usec
+    explanation: Incorrect. 100 usec is the default for FastEthernet.
+  - id: C
+    text: DLY 1000 usec
+    explanation: Incorrect. 1000 usec is the default for 10 Mbps Ethernet.
+  - id: D
+    text: DLY 5000 usec
+    explanation: Incorrect. 5000 usec is the default for a loopback interface.
+  answer:
+  - A
+  explanation: 'Typical defaults: Ethernet 1000 usec, FastEthernet 100 usec, GigabitEthernet 10 usec, Loopback 5000 usec.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0012
+  difficulty: easy
+  type: single
+  question: Which EIGRP router command changes the K values?
+  choices:
+  - id: A
+    text: metric maximum-hops
+    explanation: Incorrect. This sets the hop-count limit.
+  - id: B
+    text: default-metric
+    explanation: Incorrect. This sets the seed metric for redistributed routes.
+  - id: C
+    text: offset-list
+    explanation: Incorrect. This adds a value to route metrics.
+  - id: D
+    text: metric weights
+    explanation: Correct. 'metric weights tos k1 k2 k3 k4 k5' (plus k6 in named mode).
+  answer:
+  - D
+  explanation: Changing K values resets neighbors; all routers in the AS must use the same values.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0013
+  difficulty: hard
+  type: scenario
+  question: |-
+    R1 reaches 10.30.0.0/24 through Gi0/0 (1 Gbps) to R2, then over a serial link with bandwidth 1544 kbps. An engineer sets 'bandwidth 10000000' on R1 Gi0/0, but the EIGRP metric to 10.30.0.0/24 does not change. Why?
+    ```
+    R1# show ip eigrp topology 10.30.0.0/24 | include minimum
+          Vector metric:
+            Minimum bandwidth is 1544 Kbit
+    ```
+  choices:
+  - id: A
+    text: EIGRP ignores bandwidth changes until the neighbor is cleared
+    explanation: Incorrect. Metric changes take effect without clearing neighbors.
+  - id: B
+    text: The serial link is still the minimum bandwidth on the path, so the bandwidth term is unchanged
+    explanation: Correct. Only the lowest bandwidth on the path is used.
+  - id: C
+    text: The bandwidth command needs a value in Mbps, so the change is out of range
+    explanation: Incorrect. The bandwidth command takes kbps.
+  - id: D
+    text: Bandwidth only changes the metric of routes advertised out of the interface
+    explanation: Incorrect. Bandwidth on the outgoing interface is used for routes learned through it.
+  answer:
+  - B
+  explanation: To change this path's metric, change delay (cumulative) or the bottleneck link's bandwidth.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0014
+  difficulty: medium
+  type: single
+  question: What does an EIGRP offset-list do?
+  choices:
+  - id: A
+    text: It adds a value to the metric of routes matched by an ACL, inbound or outbound
+    explanation: Correct. It makes a path less preferred without changing interface settings.
+  - id: B
+    text: It changes the K values for selected routes
+    explanation: Incorrect. K values are process-wide.
+  - id: C
+    text: It filters routes that match an access list
+    explanation: Incorrect. Filtering is done with distribute-lists.
+  - id: D
+    text: It sets the delay of an interface for selected neighbors only
+    explanation: Incorrect. Interface delay is set with the delay command.
+  answer:
+  - A
+  explanation: 'Example: ''offset-list 10 in 5000 GigabitEthernet0/1'' adds 5000 to matching routes learned on Gi0/1.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0015
+  difficulty: medium
+  type: single
+  question: An engineer redistributes OSPF into classic EIGRP 100 with 'redistribute ospf 1' and no metric. What happens to the OSPF routes?
+  choices:
+  - id: A
+    text: They are advertised with a metric based on the OSPF cost
+    explanation: Incorrect. EIGRP does not translate OSPF cost.
+  - id: B
+    text: They get an infinite metric and are not usable by EIGRP neighbors
+    explanation: Correct. Without a seed metric, routes from another protocol are unreachable in EIGRP.
+  - id: C
+    text: They are advertised with the metric of a GigabitEthernet link
+    explanation: Incorrect. No interface metric is used for OSPF routes.
+  - id: D
+    text: They are advertised with metric 1
+    explanation: Incorrect. EIGRP has no default of 1 for redistributed routes.
+  answer:
+  - B
+  explanation: Use 'default-metric' or 'redistribute ospf 1 metric BW DLY REL LOAD MTU'. Connected, static and other EIGRP processes are exceptions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0016
+  difficulty: medium
+  type: config-task
+  question: Classic EIGRP 100 on R1 must redistribute OSPF process 1 with a seed metric of bandwidth 1000000 kbps, delay 100 microseconds, reliability 255, load 1 and MTU 1500. Configure it with a default metric.
+  model_answer: |-
+    router eigrp 100
+     default-metric 1000000 10 255 1 1500
+     redistribute ospf 1
+  explanation: The default-metric delay is in tens of microseconds, so 100 microseconds is entered as 10. Verify with 'show ip eigrp topology' on a neighbor.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0017
+  difficulty: medium
+  type: single
+  question: Why does interface reliability not affect the EIGRP metric by default?
+  choices:
+  - id: A
+    text: Reliability is not carried in EIGRP updates
+    explanation: Incorrect. Reliability is carried in updates.
+  - id: B
+    text: Reliability is only measured on serial interfaces
+    explanation: Incorrect. Reliability is measured on all interfaces.
+  - id: C
+    text: K5 is 0, so the reliability term is left out of the formula
+    explanation: Correct. The reliability part applies only when K5 is not zero.
+  - id: D
+    text: Reliability is part of the metric only in named mode
+    explanation: Incorrect. Named mode uses K5 the same way.
+  answer:
+  - C
+  explanation: With K5 = 0 the multiplier K5/(reliability + K4) is not used. Cisco recommends keeping the default K values.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0018
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. The engineer then enters 'delay 50' on FastEthernet0/1. What will 'show interfaces' display afterwards?
+    ```
+    R1# show interfaces FastEthernet0/1 | include BW
+      MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec,
+    ```
+  choices:
+  - id: A
+    text: DLY 50 usec
+    explanation: Incorrect. The command uses tens of microseconds, so 50 is not 50 usec.
+  - id: B
+    text: DLY 150 usec
+    explanation: Incorrect. The new value replaces the old one; it is not added.
+  - id: C
+    text: DLY 5000 usec
+    explanation: Incorrect. That would be 'delay 500'.
+  - id: D
+    text: DLY 500 usec
+    explanation: Correct. 50 tens of microseconds = 500 microseconds.
+  answer:
+  - D
+  explanation: The delay command replaces the interface delay. 'delay 50' = 500 usec.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0019
+  difficulty: hard
+  type: calculation
+  question: 'R1 reaches the loopback of R3 (default loopback values: 8000000 kbit, 5000 usec). The path leaves R1 on GigabitEthernet (1000000 kbit, 10 usec) and R2 on FastEthernet (100000 kbit, 100 usec). What is the classic EIGRP metric on R1?'
+  choices:
+  - id: A
+    text: '156160'
+    explanation: Incorrect. This drops the GigabitEthernet delay of 10 usec.
+  - id: B
+    text: '156416'
+    explanation: Correct. 256 x (10^7/100000 + (10 + 100 + 5000)/10) = 256 x (100 + 511) = 156416.
+  - id: C
+    text: '28416'
+    explanation: Incorrect. This ignores the loopback delay.
+  - id: D
+    text: '133376'
+    explanation: Incorrect. This uses the GigabitEthernet bandwidth (10) instead of the minimum bandwidth.
+  answer:
+  - B
+  explanation: The minimum bandwidth is 100000 kbps. Total delay = 10 + 100 + 5000 = 5110 usec, divided by 10 = 511.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0020
+  difficulty: medium
+  type: single
+  question: What are the default and the maximum values of 'metric maximum-hops' in EIGRP?
+  choices:
+  - id: A
+    text: 15 and 16
+    explanation: Incorrect. These are RIP's maximum hop count and infinity.
+  - id: B
+    text: 255 and 1024
+    explanation: Incorrect. 255 is the maximum, not the default.
+  - id: C
+    text: 32 and 128
+    explanation: Incorrect. These are not EIGRP hop-count values.
+  - id: D
+    text: 100 and 255
+    explanation: Correct. EIGRP drops routes above 100 hops by default; it can be raised to 255.
+  answer:
+  - D
+  explanation: Hop count is carried in updates and limited by 'metric maximum-hops', but it is not part of the metric.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0021
+  difficulty: hard
+  type: multiple
+  question: Which two statements about EIGRP named-mode metrics are true? (Choose two.)
+  choices:
+  - id: A
+    text: Load is included in the composite metric by default (K2 = 1)
+    explanation: Incorrect. K2 defaults to 0.
+  - id: B
+    text: MTU is included in the composite metric by default
+    explanation: Incorrect. MTU is not part of the metric.
+  - id: C
+    text: A K6 value exists for extended attributes such as jitter and energy, and it defaults to 0
+    explanation: Correct. named mode 'metric weights' takes seven values.
+  - id: D
+    text: Wide metrics express latency in picoseconds
+    explanation: Correct. This gives finer detail for fast links.
+  - id: E
+    text: Classic mode also uses 64-bit metrics
+    explanation: Incorrect. Classic mode uses 32-bit metrics.
+  answer:
+  - C
+  - D
+  explanation: 'Named mode: metric weights 0 K1 K2 K3 K4 K5 K6, default 0 1 0 1 0 0 0.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.f-q0022
+  difficulty: easy
+  type: single
+  question: Which value is carried in EIGRP updates but is never part of the composite metric, whatever the K values are?
+  choices:
+  - id: A
+    text: Minimum bandwidth
+    explanation: Incorrect. Bandwidth is used through K1.
+  - id: B
+    text: Total delay
+    explanation: Incorrect. Delay is used through K3.
+  - id: C
+    text: Minimum MTU
+    explanation: Correct. MTU is carried for information only.
+  - id: D
+    text: Load
+    explanation: Incorrect. Load is used when K2 is not zero.
+  answer:
+  - C
+  explanation: Bandwidth and delay are used by default; load and reliability only with non-zero K2/K5; MTU and hop count are carried but never used in the metric.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original

@@ -1,0 +1,615 @@
+certification: enarsi-300-410-v1.1
+topic: 1.11.e
+questions:
+- id: enarsi-300-410-v1.1-1.11.e-q0001
+  difficulty: easy
+  type: single
+  question: An enterprise with two ISP links wants all its routers to send Internet-bound traffic through ISP-A. Which attribute is set, and in which direction?
+  choices:
+  - id: A
+    text: MED, outbound toward ISP-A
+    explanation: Incorrect. MED influences how the neighbor AS sends traffic to you.
+  - id: B
+    text: AS-path prepending, outbound toward ISP-B on the border router
+    explanation: Incorrect. Prepending influences inbound traffic.
+  - id: C
+    text: Local preference, inbound on routes from ISP-A
+    explanation: Correct. Higher local preference is shared with all iBGP routers and controls the exit.
+  - id: D
+    text: Weight, outbound toward ISP-A
+    explanation: Incorrect. Weight is local and not sent.
+  answer:
+  - C
+  explanation: Outbound traffic is controlled with inbound policy (weight, local preference); inbound traffic with outbound policy (AS-path prepend, MED, communities).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0002
+  difficulty: easy
+  type: single
+  question: Which tool lets an AS make other networks prefer one of its two ISP links for traffic coming into the AS?
+  choices:
+  - id: A
+    text: Weight set inbound
+    explanation: Incorrect. Weight affects only the local router's outbound choice.
+  - id: B
+    text: Local preference set inbound
+    explanation: Incorrect. Local preference affects outbound traffic of your AS.
+  - id: C
+    text: Administrative distance changed for routes from ISP-A
+    explanation: Incorrect. AD is local to each router.
+  - id: D
+    text: AS-path prepending on the backup link, outbound
+    explanation: Correct. A longer AS path makes that entry less attractive.
+  answer:
+  - D
+  explanation: 'Inbound traffic is hard to control: prepending, MED and provider communities are hints to other ASes.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0003
+  difficulty: easy
+  type: single
+  question: Which routes does the AS-path regular expression '^$' match?
+  choices:
+  - id: A
+    text: Every route, whatever its AS path is
+    explanation: Incorrect. That is '.*'.
+  - id: B
+    text: Routes originated inside the local AS, which have an empty AS path
+    explanation: Correct. Nothing between start and end means no AS has been added yet.
+  - id: C
+    text: Routes that have an AS path with exactly one AS number in it
+    explanation: Incorrect. That would be '^[0-9]+$'.
+  - id: D
+    text: Routes learned from any eBGP neighbor of the router
+    explanation: Incorrect. eBGP-learned routes always have at least one AS in the path.
+  answer:
+  - B
+  explanation: Use '^$' in an outbound filter-list toward ISPs to avoid becoming a transit AS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0004
+  difficulty: medium
+  type: single
+  question: Which routes does the AS-path regular expression '_65030$' match?
+  choices:
+  - id: A
+    text: Routes originated in AS 65030, whichever neighbor they came from
+    explanation: Correct. 65030 is the last (originating) AS in the path.
+  - id: B
+    text: Routes learned directly from neighbor AS 65030
+    explanation: Incorrect. That is '^65030_'.
+  - id: C
+    text: Only routes whose whole AS path is the single AS 65030
+    explanation: Incorrect. That is '^65030$'.
+  - id: D
+    text: Routes that have passed through AS 65030 at any position
+    explanation: Incorrect. That is '_65030_'.
+  answer:
+  - A
+  explanation: '''^'' = start (neighbor AS), ''$'' = end (origin AS), ''_'' = delimiter such as a space or the start or end of the string.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0005
+  difficulty: medium
+  type: multiple
+  question: Which two prefixes match 'ip prefix-list P permit 10.0.0.0/8 ge 16 le 24'? (Choose two.)
+  choices:
+  - id: A
+    text: 10.1.0.0/16
+    explanation: Correct. Inside 10.0.0.0/8, length 16 is within 16-24.
+  - id: B
+    text: 10.2.3.0/24
+    explanation: Correct. Inside 10.0.0.0/8, length 24 is within 16-24.
+  - id: C
+    text: 10.0.0.0/8
+    explanation: Incorrect. Length 8 is below ge 16.
+  - id: D
+    text: 172.16.1.0/24
+    explanation: Incorrect. Not inside 10.0.0.0/8.
+  - id: E
+    text: 10.4.4.128/25
+    explanation: Incorrect. Length 25 is above le 24.
+  answer:
+  - A
+  - B
+  explanation: The first N bits must match the prefix; then the length must be between ge and le.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    R1 sets community 65010:100 on routes sent to R2, but R2 does not see it. Refer to R1's configuration. What is missing?
+    ```
+    route-map TAG permit 10
+     set community 65010:100
+    router bgp 65010
+     neighbor 10.1.12.2 remote-as 65020
+     neighbor 10.1.12.2 route-map TAG out
+    ```
+  choices:
+  - id: A
+    text: '''ip bgp-community new-format'' on R2'
+    explanation: Incorrect. This changes display format only.
+  - id: B
+    text: '''neighbor 10.1.12.2 send-community'''
+    explanation: Correct. IOS does not send communities unless configured.
+  - id: C
+    text: A match clause in route-map TAG
+    explanation: Incorrect. A route-map entry without match matches all routes.
+  - id: D
+    text: '''neighbor 10.1.12.2 soft-reconfiguration inbound'' on R1'
+    explanation: Incorrect. Inbound storage on R1 does not change what it sends.
+  answer:
+  - B
+  explanation: After adding it, run 'clear ip bgp 10.1.12.2 soft out'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc1997
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0007
+  difficulty: medium
+  type: single
+  question: What is the effect of the well-known community NO_EXPORT?
+  choices:
+  - id: A
+    text: The route is not advertised to any peer
+    explanation: Incorrect. That is NO_ADVERTISE.
+  - id: B
+    text: The route is not installed in the routing table
+    explanation: Incorrect. Communities do not stop installation.
+  - id: C
+    text: The route is not advertised to eBGP peers outside the AS
+    explanation: Correct. It can be used inside the receiving AS.
+  - id: D
+    text: The route is advertised only to route reflector clients inside the AS
+    explanation: Incorrect. That is not a community function.
+  answer:
+  - C
+  explanation: 'Others: NO_ADVERTISE (no peers at all), LOCAL_AS (not outside the local sub-AS of a confederation).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc1997
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0008
+  difficulty: hard
+  type: scenario
+  question: |-
+    After this policy was applied inbound from ISP-A, R1 kept only 10.10.0.0/16 from ISP-A. Why?
+    ```
+    ip prefix-list ONE permit 10.10.0.0/16
+    route-map FROM-A permit 10
+     match ip address prefix-list ONE
+     set local-preference 200
+    router bgp 65010
+     neighbor 10.1.12.2 route-map FROM-A in
+    ```
+  choices:
+  - id: A
+    text: Prefix-lists deny everything that is not a /16
+    explanation: Incorrect. The list matches one prefix exactly.
+  - id: B
+    text: Local preference 200 removes routes with lower values
+    explanation: Incorrect. Local preference compares, it does not filter.
+  - id: C
+    text: Inbound route-maps can only modify one prefix per sequence of the route-map
+    explanation: Incorrect. A route-map can match any number of prefixes.
+  - id: D
+    text: A route-map ends with an implicit deny, so unmatched routes are dropped
+    explanation: Correct. Add 'route-map FROM-A permit 20' with no match clause.
+  answer:
+  - D
+  explanation: Always end a policy route-map with an empty permit entry when other routes must pass unchanged.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0009
+  difficulty: easy
+  type: single
+  question: An outbound policy on neighbor 10.1.12.2 was changed. How is it applied without resetting the session?
+  choices:
+  - id: A
+    text: clear ip bgp 10.1.12.2 soft out
+    explanation: Correct. The router resends its updates through the new policy.
+  - id: B
+    text: clear ip bgp 10.1.12.2
+    explanation: Incorrect. This is a hard reset that drops the session.
+  - id: C
+    text: clear ip bgp 10.1.12.2 soft in
+    explanation: Incorrect. This re-applies inbound policy.
+  - id: D
+    text: clear ip route * followed by clear ip bgp *
+    explanation: Incorrect. This clears the RIB and hard-resets every BGP session.
+  answer:
+  - A
+  explanation: 'Inbound changes: ''soft in'' (uses route refresh or soft-reconfiguration inbound).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0010
+  difficulty: medium
+  type: single
+  question: Which statement about weight compared with local preference is correct?
+  choices:
+  - id: A
+    text: Both are advertised to all iBGP peers, but only local preference is also sent to eBGP peers
+    explanation: Incorrect. Weight is never advertised, and local preference is not sent to eBGP peers.
+  - id: B
+    text: Local preference is compared before weight
+    explanation: Incorrect. Weight is first.
+  - id: C
+    text: Lower values are preferred for both
+    explanation: Incorrect. Higher is preferred for both.
+  - id: D
+    text: Weight affects only the router where it is set; local preference affects the whole AS
+    explanation: Correct. Choose by scope.
+  answer:
+  - D
+  explanation: A weight set on one router can override the AS-wide local preference policy on that router.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0011
+  difficulty: hard
+  type: scenario
+  question: |-
+    To make inbound traffic arrive through ISP-A, the engineer applied this to ISP-B (10.1.13.3). Inbound traffic still arrives through ISP-B. Why?
+    ```
+    route-map PREPEND permit 10
+     set as-path prepend 65010 65010 65010
+    router bgp 65010
+     neighbor 10.1.13.3 route-map PREPEND in
+    ```
+  choices:
+  - id: A
+    text: Prepending must use the AS number of the neighbor instead of the local AS number
+    explanation: Incorrect. Prepending the local AS is the normal method.
+  - id: B
+    text: It is applied inbound, so it only changes R1's view of routes from ISP-B
+    explanation: Correct. Apply it outbound to ISP-B so other ASes see a longer path.
+  - id: C
+    text: Three prepends exceed the allowed maximum
+    explanation: Incorrect. There is no such limit at three.
+  - id: D
+    text: The route-map needs a match clause
+    explanation: Incorrect. An entry without match matches all routes.
+  answer:
+  - B
+  explanation: 'Direction matters: prepend outbound to influence inbound traffic.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0012
+  difficulty: hard
+  type: config-task
+  question: R1 (AS 65010) has ISP-A at 10.1.12.2 and ISP-B at 10.1.13.3. Make the AS prefer ISP-A for outbound traffic using local preference 200, and make inbound traffic prefer ISP-A by prepending the local AS twice toward ISP-B. Apply the changes without resetting sessions.
+  model_answer: |-
+    route-map ISP-A-IN permit 10
+     set local-preference 200
+    route-map ISP-B-OUT permit 10
+     set as-path prepend 65010 65010
+    router bgp 65010
+     neighbor 10.1.12.2 route-map ISP-A-IN in
+     neighbor 10.1.13.3 route-map ISP-B-OUT out
+    end
+    clear ip bgp 10.1.12.2 soft in
+    clear ip bgp 10.1.13.3 soft out
+  explanation: Each route-map has a single permit entry without match, so all routes pass and are modified.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0013
+  difficulty: easy
+  type: single
+  question: Which neighbor command filters routes with an AS-path access list?
+  choices:
+  - id: A
+    text: neighbor x distribute-list
+    explanation: Incorrect. distribute-list uses an IP ACL.
+  - id: B
+    text: neighbor x prefix-list
+    explanation: Incorrect. prefix-list matches prefixes.
+  - id: C
+    text: neighbor x filter-list
+    explanation: Correct. filter-list references 'ip as-path access-list'.
+  - id: D
+    text: neighbor x weight
+    explanation: Incorrect. weight sets a value, it does not filter.
+  answer:
+  - C
+  explanation: 'Example: ''ip as-path access-list 1 permit ^$'' with ''neighbor 10.1.12.2 filter-list 1 out''.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0014
+  difficulty: medium
+  type: single
+  question: AS 65010 has two links to AS 65020. Which attribute can AS 65010 set outbound to suggest which link AS 65020 should use to reach it?
+  choices:
+  - id: A
+    text: MED
+    explanation: Correct. Lower MED is preferred by the neighbor AS, when compared.
+  - id: B
+    text: Local preference
+    explanation: Incorrect. Not sent to eBGP peers.
+  - id: C
+    text: Weight
+    explanation: Incorrect. Never sent.
+  - id: D
+    text: ORIGINATOR_ID
+    explanation: Incorrect. Used only by route reflectors.
+  answer:
+  - A
+  explanation: Set with 'set metric' in an outbound route-map.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0015
+  difficulty: hard
+  type: single
+  question: Which prefix-list entry matches only the default route?
+  choices:
+  - id: A
+    text: ip prefix-list D permit 0.0.0.0/0 le 32
+    explanation: Incorrect. This matches every prefix.
+  - id: B
+    text: ip prefix-list D permit 0.0.0.0/0 ge 1
+    explanation: Incorrect. This matches every prefix except the default.
+  - id: C
+    text: ip prefix-list D permit 0.0.0.0/32
+    explanation: Incorrect. This matches only the host route 0.0.0.0/32.
+  - id: D
+    text: ip prefix-list D permit 0.0.0.0/0
+    explanation: Correct. Without ge/le, the length must be exactly 0.
+  answer:
+  - D
+  explanation: '''0.0.0.0/0 le 32'' is the usual ''permit any'' at the end of a prefix-list.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0016
+  difficulty: medium
+  type: scenario
+  question: |-
+    Enterprise AS 65010 is multihomed to AS 65020 and AS 65030. AS 65030 now reaches AS 65020 through the enterprise. Which outbound filter applied to both ISPs fixes this?
+    ```
+    ip as-path access-list 1 permit ^$
+    ```
+  choices:
+  - id: A
+    text: neighbor x filter-list 1 in on both ISPs
+    explanation: Incorrect. Inbound filtering would drop all ISP routes.
+  - id: B
+    text: neighbor x distribute-list 1 out on both ISPs
+    explanation: Incorrect. distribute-list uses an IP ACL, not an AS-path list.
+  - id: C
+    text: neighbor x filter-list 1 out on both ISPs
+    explanation: Correct. Only locally originated routes are advertised, so the enterprise is no longer a transit AS.
+  - id: D
+    text: neighbor x prefix-list 1 out on both ISPs
+    explanation: Incorrect. prefix-list references a prefix-list name.
+  answer:
+  - C
+  explanation: Also verify with 'show ip bgp neighbors x advertised-routes'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0017
+  difficulty: medium
+  type: single
+  question: Which command shows the routes received from 10.1.12.2 before inbound policy is applied?
+  choices:
+  - id: A
+    text: show ip bgp neighbors 10.1.12.2 routes
+    explanation: Incorrect. This shows accepted routes after inbound policy.
+  - id: B
+    text: show ip bgp neighbors 10.1.12.2 received-routes, which needs soft-reconfiguration inbound
+    explanation: Correct. Only stored copies can be displayed.
+  - id: C
+    text: show ip bgp neighbors 10.1.12.2 advertised-routes
+    explanation: Incorrect. This shows routes sent to the neighbor.
+  - id: D
+    text: show ip bgp summary
+    explanation: Incorrect. Shows counts only.
+  answer:
+  - B
+  explanation: Compare received-routes with routes to see what an inbound policy removed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0018
+  difficulty: medium
+  type: single
+  question: How does a route-map match BGP routes that carry community 65010:100?
+  choices:
+  - id: A
+    text: ip community-list 10 permit 65010:100 and 'match community 10'
+    explanation: Correct. The community-list defines the values.
+  - id: B
+    text: match community 65010:100
+    explanation: Incorrect. match community takes a community-list, not a value.
+  - id: C
+    text: match as-path 65010:100
+    explanation: Incorrect. as-path uses AS-path lists.
+  - id: D
+    text: match tag 65010:100
+    explanation: Incorrect. Tags are used in IGP redistribution.
+  answer:
+  - A
+  explanation: Use 'ip bgp-community new-format' to display communities as AA:NN.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc1997
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0019
+  difficulty: hard
+  type: single
+  question: R1 sets weight 300 for routes from ISP-B. R2 in the same AS sets local preference 200 for routes from ISP-A and advertises them to R1. Which exit does R1 use?
+  choices:
+  - id: A
+    text: ISP-B, because weight is compared before local preference on R1
+    explanation: Correct. Local weight overrides AS-wide policy.
+  - id: B
+    text: ISP-A, because local preference is shared across the AS
+    explanation: Incorrect. Weight is compared first on R1.
+  - id: C
+    text: Both, as BGP load-balances
+    explanation: Incorrect. Only one best path by default.
+  - id: D
+    text: ISP-A, because R2 is closer
+    explanation: Incorrect. IGP distance is a later step.
+  answer:
+  - A
+  explanation: Avoid mixing weight and local preference policies inconsistently.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0020
+  difficulty: medium
+  type: single
+  question: What does 'neighbor 10.1.12.2 maximum-prefix 1000' do?
+  choices:
+  - id: A
+    text: It advertises at most 1000 prefixes to the neighbor
+    explanation: Incorrect. It applies to received prefixes.
+  - id: B
+    text: It shuts down the session if more than 1000 prefixes are received
+    explanation: Correct. Protection against route leaks.
+  - id: C
+    text: It keeps the 1000 best prefixes and drops the rest
+    explanation: Incorrect. It acts on the session, not individual routes.
+  - id: D
+    text: It limits the BGP table to 1000 prefixes in total
+    explanation: Incorrect. It is per neighbor.
+  answer:
+  - B
+  explanation: 'Options: warning-only, a threshold percentage, and restart interval.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0021
+  difficulty: medium
+  type: multiple
+  question: Which two configurations filter BGP routes based on the AS path? (Choose two.)
+  choices:
+  - id: A
+    text: neighbor x weight 0
+    explanation: Incorrect. This sets a value.
+  - id: B
+    text: neighbor x prefix-list
+    explanation: Incorrect. This matches prefixes.
+  - id: C
+    text: neighbor x distribute-list with a standard ACL
+    explanation: Incorrect. This matches prefixes.
+  - id: D
+    text: A route-map with 'match as-path' applied to the neighbor
+    explanation: Correct. Route-maps can match AS-path lists.
+  - id: E
+    text: neighbor x filter-list with an AS-path access list
+    explanation: Correct. Direct AS-path filtering.
+  answer:
+  - D
+  - E
+  explanation: Route-maps combine matching (prefix, AS path, community) with setting attributes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0022
+  difficulty: easy
+  type: single
+  question: Which route-map command sets the MED on routes advertised to an eBGP peer?
+  choices:
+  - id: A
+    text: set local-preference 50
+    explanation: Incorrect. Local preference is not sent to eBGP peers.
+  - id: B
+    text: set weight 50
+    explanation: Incorrect. Weight is local.
+  - id: C
+    text: set metric 50
+    explanation: Correct. In BGP, 'set metric' sets MED.
+  - id: D
+    text: set origin igp
+    explanation: Incorrect. Changes ORIGIN, not MED.
+  answer:
+  - C
+  explanation: Apply the route-map outbound to the neighbor in the other AS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.e-q0023
+  difficulty: hard
+  type: calculation
+  question: |-
+    Which prefix is permitted by this prefix-list?
+    ```
+    ip prefix-list F seq 5 deny 10.10.0.0/16 le 24
+    ip prefix-list F seq 10 permit 0.0.0.0/0 le 32
+    ```
+  choices:
+  - id: A
+    text: 10.10.0.0/16
+    explanation: Incorrect. Matched by seq 5 (length 16 is within 16-24) and denied.
+  - id: B
+    text: 10.10.5.0/24
+    explanation: Incorrect. Matched by seq 5 and denied.
+  - id: C
+    text: 10.10.255.0/24
+    explanation: Incorrect. Matched by seq 5 and denied.
+  - id: D
+    text: 10.10.5.128/25
+    explanation: Correct. Length 25 is above le 24, so seq 5 does not match; seq 10 permits it.
+  answer:
+  - D
+  explanation: Prefix-lists are processed in sequence order and stop at the first match.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  source: original

@@ -1,0 +1,649 @@
+certification: enarsi-300-410-v1.1
+topic: 1.9.e
+questions:
+- id: enarsi-300-410-v1.1-1.9.e-q0001
+  difficulty: easy
+  type: single
+  question: On IOS XE, how many equal-cost EIGRP paths to one prefix are installed in the routing table by default?
+  choices:
+  - id: A
+    text: '1'
+    explanation: Incorrect. Installing a single path would require 'maximum-paths 1'; that is not the default.
+  - id: B
+    text: '8'
+    explanation: Incorrect. 8 is not the default; it can be configured where the platform supports it.
+  - id: C
+    text: '16'
+    explanation: Incorrect. 16 is not the default value of maximum-paths.
+  - id: D
+    text: '4'
+    explanation: Correct. The default EIGRP maximum-paths value is 4.
+  answer:
+  - D
+  explanation: 'EIGRP installs up to 4 equal-cost paths by default; ''maximum-paths'' changes the limit (classic: under router eigrp; named: under topology base).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0002
+  difficulty: easy
+  type: single
+  question: What is the default EIGRP variance value, and what does it mean?
+  choices:
+  - id: A
+    text: '1: only paths whose metric equals the best metric are installed'
+    explanation: Correct. With variance 1 only equal-cost paths are load-shared.
+  - id: B
+    text: '0: load balancing is disabled until variance is set'
+    explanation: Incorrect. Variance cannot be 0; the range starts at 1.
+  - id: C
+    text: '2: paths with a metric up to twice the best metric are installed as well'
+    explanation: Incorrect. 2 must be configured explicitly; it is not the default.
+  - id: D
+    text: '128: every feasible successor is installed'
+    explanation: Incorrect. 128 is the maximum configurable variance, not the default.
+  answer:
+  - A
+  explanation: Variance is a multiplier of the best metric (FD). The default of 1 gives equal-cost load balancing only; values 2-128 enable unequal-cost load balancing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0003
+  difficulty: easy
+  type: single
+  question: Which condition must an alternate EIGRP path meet before variance can install it for unequal-cost load balancing?
+  choices:
+  - id: A
+    text: Its interface bandwidth must be at least half of the bandwidth of the successor's outgoing interface
+    explanation: Incorrect. Variance does not compare bandwidths; it compares composite metrics.
+  - id: B
+    text: Its reported distance must be lower than the feasible distance of the successor
+    explanation: Correct. Only feasible successors (RD < FD) are eligible, which keeps unequal-cost paths loop-free.
+  - id: C
+    text: It must be learned from a neighbor configured as an EIGRP stub
+    explanation: Incorrect. Stub configuration limits queries and advertisements; it has no role in variance.
+  - id: D
+    text: Its hop count must be equal to the hop count of the successor
+    explanation: Incorrect. Hop count is not part of the variance check.
+  answer:
+  - B
+  explanation: 'Two tests: the path must be a feasible successor (RD < FD), and its metric must fall within variance x FD. The feasibility condition guarantees loop freedom.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0004
+  difficulty: easy
+  type: single
+  question: In EIGRP named mode, in which configuration mode are 'variance' and 'maximum-paths' entered?
+  choices:
+  - id: A
+    text: Router configuration mode directly under 'router eigrp NAME'
+    explanation: Incorrect. In named mode the top-level router mode only holds address families and a few global commands.
+  - id: B
+    text: Address-family interface mode ('af-interface')
+    explanation: Incorrect. af-interface mode holds per-interface settings such as hello timers and authentication.
+  - id: C
+    text: Address-family topology mode ('topology base')
+    explanation: Correct. Load-balancing parameters belong to the topology of an address family in named mode.
+  - id: D
+    text: Interface configuration mode of each egress interface
+    explanation: Incorrect. Variance is a routing-process setting, not an interface setting.
+  answer:
+  - C
+  explanation: 'Named mode: router eigrp NAME > address-family ipv4|ipv6 ... autonomous-system N > topology base > variance / maximum-paths / traffic-share.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0005
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the classic-mode EIGRP output on R1. What is the smallest variance value that installs both paths for 10.40.0.0/24?
+    ```
+    R1# show ip eigrp topology 10.40.0.0/24 | include via|FD
+    P 10.40.0.0/24, 1 successors, FD is 30720
+            via 10.1.12.2 (30720/28160), GigabitEthernet0/0
+            via 10.1.13.3 (46080/28160), GigabitEthernet0/1
+    ```
+  choices:
+  - id: A
+    text: '1'
+    explanation: Incorrect. With variance 1 only the 30720 path is installed because 46080 is not equal to the FD.
+  - id: B
+    text: '3'
+    explanation: Incorrect. 3 also works, but it is not the smallest value that does.
+  - id: C
+    text: No variance value can install it because the RDs are equal
+    explanation: Incorrect. Equal RDs do not matter; each RD only has to be lower than the FD.
+  - id: D
+    text: '2'
+    explanation: Correct. 46080 / 30720 = 1.5, so a multiplier of 2 (61440) covers the alternate, which is already a feasible successor (28160 < 30720).
+  answer:
+  - D
+  explanation: 'Divide the alternate metric by the FD and round up: 46080/30720 = 1.5, so variance 2. The alternate must also be a feasible successor, which it is.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. The engineer configured 'variance 5', but the path through 10.1.13.3 is still not in the routing table. Why?
+    ```
+    R1# show ip eigrp topology all-links | section 10.50.0.0
+    P 10.50.0.0/24, 1 successors, FD is 30720, serno 81
+            via 10.1.12.2 (30720/28160), GigabitEthernet0/0
+            via 10.1.13.3 (61440/33280), GigabitEthernet0/1
+    ```
+  choices:
+  - id: A
+    text: The path is not a feasible successor because its RD 33280 is higher than the FD 30720
+    explanation: Correct. Variance only considers feasible successors, so this path can never be installed with the current metrics.
+  - id: B
+    text: Variance 5 is too low; 61440 needs variance 6
+    explanation: Incorrect. 5 x 30720 = 153600, which is far above 61440.
+  - id: C
+    text: Unequal-cost load balancing also requires 'traffic-share min across-interfaces' under the process
+    explanation: Incorrect. That option changes how traffic is shared; it is not required to install paths.
+  - id: D
+    text: The 'all-links' keyword shows paths that are filtered by a distribute-list
+    explanation: Incorrect. all-links simply shows every path, including those that fail the feasibility condition.
+  answer:
+  - A
+  explanation: Without the all-links keyword this path would not even appear in the topology output. Lower the neighbor's metric (for example, delay on its links) until RD < FD.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0007
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the topology table. R1 runs classic EIGRP with 'variance 3' and the default maximum-paths. How many paths to 10.60.0.0/24 are installed in the routing table?
+    ```
+    P 10.60.0.0/24, 1 successors, FD is 20480
+            via 10.1.12.2 (20480/17920), GigabitEthernet0/0
+            via 10.1.13.3 (40960/15360), GigabitEthernet0/1
+            via 10.1.14.4 (71680/17920), GigabitEthernet0/2
+    ```
+  choices:
+  - id: A
+    text: '1'
+    explanation: Incorrect. Variance 3 allows metrics up to 61440, so at least one alternate qualifies.
+  - id: B
+    text: '2'
+    explanation: Correct. The successor plus 10.1.13.3 (40960 < 61440). 10.1.14.4 is a feasible successor but 71680 is above 3 x 20480.
+  - id: C
+    text: '3'
+    explanation: Incorrect. The 10.1.14.4 path would need variance 4 (81920) to be installed.
+  - id: D
+    text: '4'
+    explanation: Incorrect. Only three paths exist, and one of them is outside the variance range.
+  answer:
+  - B
+  explanation: Both alternates have RD below FD 20480, so both are feasible successors. 3 x 20480 = 61440 admits 40960 only. Variance 4 would admit all three.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0008
+  difficulty: medium
+  type: single
+  question: With the default 'traffic-share balanced' setting, how does EIGRP share traffic across paths installed by variance?
+  choices:
+  - id: A
+    text: Equally across all installed paths, regardless of metric
+    explanation: Incorrect. Equal sharing only happens when the metrics are equal.
+  - id: B
+    text: Only on the successor; the other paths are standby
+    explanation: Incorrect. That is the behavior of 'traffic-share min across-interfaces'.
+  - id: C
+    text: In inverse proportion to each path's metric, so lower-metric paths carry more traffic
+    explanation: Correct. The traffic share count in 'show ip route' reflects this ratio.
+  - id: D
+    text: Round-robin, one packet at a time, across every installed path regardless of its metric value
+    explanation: Incorrect. Per-packet sharing depends on the CEF load-sharing mode, not on the traffic-share setting.
+  answer:
+  - C
+  explanation: traffic-share balanced (default) weights each path inversely to its metric. CEF then hashes flows according to those shares.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0009
+  difficulty: medium
+  type: single
+  question: What is the effect of 'traffic-share min across-interfaces' in an EIGRP process that also has 'variance 2'?
+  choices:
+  - id: A
+    text: Paths within the variance are installed, but traffic uses only the lowest-metric path
+    explanation: Correct. The other installed paths are ready immediately if the best path fails.
+  - id: B
+    text: Traffic is split equally across all paths within the variance
+    explanation: 'Incorrect. This option does the opposite: it sends traffic only on the lowest-metric path.'
+  - id: C
+    text: Paths within the variance are removed from the topology table
+    explanation: Incorrect. The topology table is unchanged; the option affects forwarding only.
+  - id: D
+    text: The variance command is ignored and only paths whose metric equals the best metric are installed
+    explanation: Incorrect. Unequal-cost paths are still installed in the routing table.
+  answer:
+  - A
+  explanation: This option keeps unequal-cost paths in the RIB for faster failover while forwarding only on the minimum-metric path(s).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0010
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Which statement about forwarding to 10.70.0.0/24 is correct?
+    ```
+    R1# show ip route 10.70.0.0
+    Routing entry for 10.70.0.0/24
+      Known via "eigrp 100", distance 90, metric 30720, type internal
+      Routing Descriptor Blocks:
+      * 10.1.12.2, from 10.1.12.2, 00:04:11 ago, via GigabitEthernet0/0
+          Route metric is 30720, traffic share count is 240
+        10.1.13.3, from 10.1.13.3, 00:04:11 ago, via GigabitEthernet0/1
+          Route metric is 61440, traffic share count is 120
+    ```
+  choices:
+  - id: A
+    text: Both paths carry the same amount of traffic because both of them are installed in the routing table
+    explanation: Incorrect. The traffic share counts are different, so the shares are not equal.
+  - id: B
+    text: The path through 10.1.13.3 is a standby path and carries no traffic
+    explanation: Incorrect. A non-zero traffic share count means the path is used for forwarding.
+  - id: C
+    text: About twice as many flows are sent through 10.1.12.2 as through 10.1.13.3
+    explanation: Correct. The share counts 240:120 are 2:1, inversely proportional to the metrics 30720:61440.
+  - id: D
+    text: The path through 10.1.13.3 is preferred because it has the higher metric
+    explanation: Incorrect. A higher metric means a worse path, which gets the smaller share.
+  answer:
+  - C
+  explanation: 'Unequal-cost load balancing is active (variance >= 2). Shares are inversely proportional to metric: 61440/30720 = 2.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0011
+  difficulty: medium
+  type: single
+  question: Two EIGRP paths to a server are installed with equal metrics, but a single large file transfer between one client and that server uses only one of the links. What is the most likely reason?
+  choices:
+  - id: A
+    text: EIGRP only load-balances when variance is greater than 1
+    explanation: Incorrect. Equal-cost paths are shared with the default variance of 1.
+  - id: B
+    text: CEF load-shares per destination (per flow) by default, so one flow always hashes to the same path
+    explanation: Correct. Per-flow sharing avoids packet reordering; many flows are needed to use both links.
+  - id: C
+    text: The second path is a feasible successor that is not installed
+    explanation: Incorrect. The question states that both paths are installed.
+  - id: D
+    text: EIGRP load-balances only routes learned from stub neighbors
+    explanation: Incorrect. Stub status has nothing to do with load balancing.
+  answer:
+  - B
+  explanation: Routing installs multiple paths; CEF chooses per flow using a hash of source and destination addresses. 'ip load-sharing per-packet' changes this but can reorder packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0012
+  difficulty: hard
+  type: scenario
+  question: |-
+    R1 has an alternate path that is a feasible successor and whose metric is 1.4 times the FD, yet only one route is installed. Refer to the configuration. What is the cause?
+    ```
+    router eigrp 100
+     network 10.0.0.0
+     variance 2
+     maximum-paths 1
+    ```
+  choices:
+  - id: A
+    text: Variance 2 is too small for a metric that is 1.4 times the FD
+    explanation: Incorrect. 2 x FD covers 1.4 x FD.
+  - id: B
+    text: The 'network 10.0.0.0' statement is classful and disables load balancing
+    explanation: Incorrect. The network statement only selects interfaces; it does not limit paths.
+  - id: C
+    text: Classic mode supports only equal-cost load balancing
+    explanation: Incorrect. Classic mode supports variance just like named mode.
+  - id: D
+    text: '''maximum-paths 1'' limits the routing table to a single path'
+    explanation: Correct. With maximum-paths 1 no load balancing can occur, regardless of variance.
+  answer:
+  - D
+  explanation: Both variance and maximum-paths control what is installed. Restore 'maximum-paths 4' (default) or higher.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0013
+  difficulty: medium
+  type: multiple
+  question: Which two commands change how many EIGRP paths to the same prefix can be installed in the routing table? (Choose two.)
+  choices:
+  - id: A
+    text: maximum-paths
+    explanation: Correct. maximum-paths sets the upper limit of installed paths.
+  - id: B
+    text: ip load-sharing per-packet
+    explanation: Incorrect. This changes CEF forwarding behavior, not how many routes are installed.
+  - id: C
+    text: ip hello-interval eigrp
+    explanation: Incorrect. Hello timers affect neighbor detection, not path count.
+  - id: D
+    text: variance
+    explanation: Correct. Variance allows feasible successors with higher metrics to be installed.
+  - id: E
+    text: eigrp stub connected
+    explanation: Incorrect. Stub settings control what is advertised and queried.
+  answer:
+  - A
+  - D
+  explanation: Paths installed = equal-cost or within variance x FD (feasible successors only), up to maximum-paths.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0014
+  difficulty: easy
+  type: single
+  question: Which interior routing protocol can install unequal-cost paths using a metric multiplier?
+  choices:
+  - id: A
+    text: OSPFv2
+    explanation: Incorrect. OSPF installs equal-cost paths only.
+  - id: B
+    text: IS-IS
+    explanation: Incorrect. IS-IS installs equal-cost paths only.
+  - id: C
+    text: EIGRP
+    explanation: Correct. EIGRP supports unequal-cost load balancing with the variance command.
+  - id: D
+    text: RIPv2
+    explanation: Incorrect. RIP load-shares only across paths with the same hop count.
+  answer:
+  - C
+  explanation: Unequal-cost load balancing is a feature of EIGRP, made safe by the feasibility condition.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0015
+  difficulty: medium
+  type: config-task
+  question: R1 runs EIGRP named mode 'CORP' with IPv4 autonomous system 100. Configure it to install up to 6 paths and to load-share across feasible successors whose metric is up to three times the best metric.
+  model_answer: |-
+    router eigrp CORP
+     address-family ipv4 unicast autonomous-system 100
+      topology base
+       variance 3
+       maximum-paths 6
+      exit-af-topology
+     exit-address-family
+  explanation: In named mode, variance and maximum-paths live under 'topology base'. Verify with 'show ip protocols' (Maximum path, Variance) and 'show ip route'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    An engineer tries to enable unequal-cost load balancing on R1 and gets an error. Refer to the session. What must the engineer do?
+    ```
+    R1(config)# router eigrp CORP
+    R1(config-router)# address-family ipv4 unicast autonomous-system 100
+    R1(config-router-af)# variance 2
+                           ^
+    % Invalid input detected at '^' marker.
+    ```
+  choices:
+  - id: A
+    text: Use classic mode, because named mode does not support variance
+    explanation: Incorrect. Named mode supports variance under the topology.
+  - id: B
+    text: Enter 'topology base' and configure variance there
+    explanation: Correct. In named mode variance is a topology-level command.
+  - id: C
+    text: Configure 'metric weights' first so that variance is accepted
+    explanation: Incorrect. K values have no relationship with where variance is configured.
+  - id: D
+    text: Enter 'af-interface default' and configure variance there
+    explanation: Incorrect. af-interface mode is for per-interface settings.
+  answer:
+  - B
+  explanation: R1(config-router-af)# topology base, then R1(config-router-af-topology)# variance 2.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0017
+  difficulty: medium
+  type: single
+  question: To make a backup link a feasible successor for unequal-cost load balancing, why do engineers usually change interface delay rather than bandwidth?
+  choices:
+  - id: A
+    text: Bandwidth is not part of the EIGRP composite metric
+    explanation: Incorrect. With default K values, minimum bandwidth is part of the metric.
+  - id: B
+    text: The delay command takes effect without resetting EIGRP neighbors, but bandwidth always resets them
+    explanation: Incorrect. Neither command requires a neighbor reset in this way; the reason is side effects.
+  - id: C
+    text: Delay is the only value advertised to neighbors
+    explanation: Incorrect. Both bandwidth and delay are carried in EIGRP updates.
+  - id: D
+    text: Bandwidth is also used by QoS, OSPF cost and EIGRP pacing, so changing it has side effects
+    explanation: Correct. Delay is used by EIGRP only, and it is additive, which makes it predictable.
+  answer:
+  - D
+  explanation: Delay accumulates along the path, so a change has a clear effect. Bandwidth affects only the minimum along the path and other features.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    R1 runs named mode for IPv4 and IPv6. IPv4 shows two unequal-cost paths to a remote site, but IPv6 shows only one even though an IPv6 feasible successor exists within twice the FD. Refer to the configuration. What is the fix?
+    ```
+    router eigrp CORP
+     address-family ipv4 unicast autonomous-system 100
+      topology base
+       variance 2
+      exit-af-topology
+     exit-address-family
+     address-family ipv6 unicast autonomous-system 100
+     exit-address-family
+    ```
+  choices:
+  - id: A
+    text: Add 'variance 2' under 'topology base' of the IPv6 address family
+    explanation: Correct. Each address family has its own topology and its own load-balancing settings.
+  - id: B
+    text: Add 'ipv6 load-sharing per-packet' on the IPv6 interfaces
+    explanation: Incorrect. CEF mode does not install extra routes in the RIB.
+  - id: C
+    text: Change the IPv6 autonomous system number so it differs from IPv4
+    explanation: Incorrect. AS numbers per address family can be the same; this does not affect variance.
+  - id: D
+    text: Configure 'maximum-paths 2' globally with 'ipv6 unicast-routing'
+    explanation: Incorrect. There is no global maximum-paths command for EIGRP IPv6; it is per topology.
+  answer:
+  - A
+  explanation: Settings under one address family do not apply to another. IPv6 runs with variance 1 until configured.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0019
+  difficulty: medium
+  type: single
+  question: Which interface command makes CEF send consecutive packets of one flow across different equal-cost paths, at the risk of reordering?
+  choices:
+  - id: A
+    text: ip load-sharing per-packet
+    explanation: Correct. Per-packet mode alternates paths for each packet.
+  - id: B
+    text: ip load-sharing per-destination
+    explanation: Incorrect. This is the default per-flow mode.
+  - id: C
+    text: traffic-share balanced
+    explanation: Incorrect. This is an EIGRP routing command that sets traffic shares, not per-packet forwarding.
+  - id: D
+    text: variance 1
+    explanation: Incorrect. Variance controls which paths are installed, not how CEF uses them.
+  answer:
+  - A
+  explanation: Per-packet sharing uses links evenly but can reorder packets in a TCP flow. Per-destination is the default and usually preferred.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0020
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. The engineer configured 'variance 4'. Will the path through 10.1.13.3 be installed?
+    ```
+    P 10.80.0.0/24, 1 successors, FD is 30720
+            via 10.1.12.2 (30720/28160), GigabitEthernet0/0
+            via 10.1.13.3 (40960/30720), GigabitEthernet0/1
+    ```
+  choices:
+  - id: A
+    text: Yes, because 40960 is less than 4 x 30720
+    explanation: Incorrect. The metric test passes, but the feasibility test fails.
+  - id: B
+    text: Yes, because the RD of the alternate is equal to the FD
+    explanation: Incorrect. Equal is not enough.
+  - id: C
+    text: No, because the RD (30720) is not strictly lower than the FD (30720)
+    explanation: Correct. The feasibility condition requires RD < FD; an equal RD could hide a loop.
+  - id: D
+    text: No, because variance 4 is above the allowed maximum
+    explanation: Incorrect. Variance can be set up to 128.
+  answer:
+  - C
+  explanation: 'The feasibility condition is strict: RD must be less than FD. A path with RD = FD is not a feasible successor, so variance ignores it.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0021
+  difficulty: easy
+  type: single
+  question: Which command shows EIGRP paths that do not meet the feasibility condition, in addition to successors and feasible successors?
+  choices:
+  - id: A
+    text: show ip eigrp topology
+    explanation: Incorrect. Without a keyword only successors and feasible successors are listed.
+  - id: B
+    text: show ip eigrp topology all-links
+    explanation: Correct. all-links lists every path, including non-feasible ones.
+  - id: C
+    text: show ip eigrp neighbors detail
+    explanation: Incorrect. This shows neighbor details, not paths.
+  - id: D
+    text: show ip route eigrp
+    explanation: Incorrect. The routing table shows only installed routes.
+  answer:
+  - B
+  explanation: 'Use ''all-links'' to see why an alternate is not used: compare its RD with the FD.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0022
+  difficulty: hard
+  type: multiple
+  question: Which two statements about EIGRP unequal-cost load balancing are true? (Choose two.)
+  choices:
+  - id: A
+    text: It requires per-packet CEF load sharing to work
+    explanation: Incorrect. Per-flow (default) CEF works with unequal-cost paths.
+  - id: B
+    text: Any path in the topology table within variance x FD is installed
+    explanation: Incorrect. The path must also be a feasible successor.
+  - id: C
+    text: Only feasible successors are candidates for installation
+    explanation: Correct. The feasibility condition keeps all installed paths loop-free.
+  - id: D
+    text: Variance can mix paths learned from OSPF and EIGRP
+    explanation: Incorrect. Variance applies only within one EIGRP process.
+  - id: E
+    text: With traffic-share balanced, each path's share is inversely proportional to its metric
+    explanation: Correct. Lower metric means a larger share.
+  answer:
+  - C
+  - E
+  explanation: Variance + feasibility + maximum-paths decide installation; traffic-share decides how CEF weights the paths.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.9.e-q0023
+  difficulty: medium
+  type: scenario
+  question: |-
+    R1 has three equal-cost EIGRP paths to 10.90.0.0/24, but only two appear in the routing table. Refer to the output. What explains this?
+    ```
+    R1# show ip protocols | include Maximum|Variance
+      Maximum path: 2
+      Variance 1
+    ```
+  choices:
+  - id: A
+    text: Variance 1 prevents equal-cost load balancing
+    explanation: Incorrect. Variance 1 still installs equal-cost paths.
+  - id: B
+    text: One of the paths is not a feasible successor
+    explanation: Incorrect. Equal-cost paths are successors, not feasible successors.
+  - id: C
+    text: EIGRP supports only two equal-cost paths
+    explanation: Incorrect. The default is 4, and more can be configured.
+  - id: D
+    text: maximum-paths is set to 2
+    explanation: Correct. The routing table holds at most two paths for the prefix.
+  answer:
+  - D
+  explanation: '''show ip protocols'' displays the active Maximum path and Variance values for each EIGRP process.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc7868
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original

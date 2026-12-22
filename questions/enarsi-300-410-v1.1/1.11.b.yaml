@@ -1,0 +1,626 @@
+certification: enarsi-300-410-v1.1
+topic: 1.11.b
+questions:
+- id: enarsi-300-410-v1.1-1.11.b-q0001
+  difficulty: easy
+  type: single
+  question: What are the default BGP keepalive and hold timers on IOS XE?
+  choices:
+  - id: A
+    text: 10 and 40 seconds
+    explanation: Incorrect. These are OSPF hello and dead defaults.
+  - id: B
+    text: 60 and 180 seconds
+    explanation: Correct. Hold time is three times the keepalive.
+  - id: C
+    text: 30 and 120 seconds
+    explanation: Incorrect. These are OSPF NBMA hello and dead defaults.
+  - id: D
+    text: 30 and 90 seconds
+    explanation: Incorrect. These must be configured with 'timers bgp 30 90'.
+  answer:
+  - B
+  explanation: Peers use the lower of the two proposed hold times.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0002
+  difficulty: easy
+  type: single
+  question: A BGP neighbor stays in the Active state. What does this mean?
+  choices:
+  - id: A
+    text: The session is up and routes are being exchanged
+    explanation: Incorrect. That is Established.
+  - id: B
+    text: The router has sent an OPEN message and is waiting for the peer's OPEN message
+    explanation: Incorrect. That is OpenSent.
+  - id: C
+    text: The router is trying to open the TCP connection, and it keeps failing
+    explanation: Correct. Check reachability, update-source, TTL and ACLs.
+  - id: D
+    text: The neighbor has been administratively shut down
+    explanation: Incorrect. That shows 'Idle (Admin)'.
+  answer:
+  - C
+  explanation: 'Despite its name, Active is a failure symptom: the TCP connection is not completing.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0003
+  difficulty: easy
+  type: single
+  question: Which transport and port does BGP use?
+  choices:
+  - id: A
+    text: UDP 179
+    explanation: Incorrect. BGP needs reliable delivery.
+  - id: B
+    text: TCP 646
+    explanation: Incorrect. 646 is LDP.
+  - id: C
+    text: IP protocol 179
+    explanation: Incorrect. BGP is not an IP protocol number.
+  - id: D
+    text: TCP 179
+    explanation: Correct. BGP relies on TCP for reliability.
+  answer:
+  - D
+  explanation: Either peer can open the connection; one session remains after collision detection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0004
+  difficulty: medium
+  type: scenario
+  question: |-
+    R1 and R2 are directly connected eBGP peers that peer between loopbacks. Refer to R1's configuration. The session never leaves Idle/Active although the loopbacks can ping each other. What is missing?
+    ```
+    router bgp 65001
+     neighbor 10.255.0.2 remote-as 65002
+     neighbor 10.255.0.2 update-source Loopback0
+    ip route 10.255.0.2 255.255.255.255 10.1.12.2
+    ```
+  choices:
+  - id: A
+    text: '''neighbor 10.255.0.2 ebgp-multihop 2'''
+    explanation: Correct. eBGP uses TTL 1 and checks that the peer is directly connected by default.
+  - id: B
+    text: '''neighbor 10.255.0.2 next-hop-self'''
+    explanation: Incorrect. next-hop-self affects updates, not session setup.
+  - id: C
+    text: '''neighbor 10.255.0.2 route-reflector-client'''
+    explanation: Incorrect. Route reflection is for iBGP.
+  - id: D
+    text: '''neighbor 10.255.0.2 soft-reconfiguration inbound'''
+    explanation: Incorrect. This stores routes; it does not affect the session.
+  answer:
+  - A
+  explanation: Loopback eBGP peering needs update-source plus ebgp-multihop (or disable-connected-check for directly connected peers), on both routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0005
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R3, an iBGP peer of border router R2. Why is 203.0.113.0/24 not installed?
+    ```
+    R3# show ip bgp 203.0.113.0/24
+    BGP routing table entry for 203.0.113.0/24, version 0
+    Paths: (1 available, no best path)
+      65100
+        192.0.2.1 (inaccessible) from 10.255.0.2 (10.255.0.2)
+          Origin IGP, metric 0, localpref 100, valid, internal
+    ```
+  choices:
+  - id: A
+    text: The AS path contains 65100, so the route is rejected by the AS_PATH loop prevention check
+    explanation: Incorrect. Loop prevention rejects only the local AS.
+  - id: B
+    text: Local preference 100 is too low to install the route
+    explanation: Incorrect. Local preference compares paths; it does not block them.
+  - id: C
+    text: iBGP routes are never installed in the routing table
+    explanation: Incorrect. iBGP routes are installed when best.
+  - id: D
+    text: The eBGP next hop 192.0.2.1 is unchanged in iBGP and R3 has no route to it
+    explanation: Correct. Use 'neighbor 10.255.0.3 next-hop-self' on R2, or advertise the link into the IGP.
+  answer:
+  - D
+  explanation: An eBGP next hop is passed unchanged to iBGP peers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the log on R1. What is the cause?
+    ```
+    %TCP-6-BADAUTH: Invalid MD5 digest from 10.1.12.2(179) to 10.1.12.1(41234) tableid - 0
+    ```
+  choices:
+  - id: A
+    text: R2 has no password configured
+    explanation: Incorrect. That would log 'No MD5 digest'.
+  - id: B
+    text: The neighbor passwords differ
+    explanation: Correct. TCP MD5 signatures (RFC 2385) fail, so the segments are dropped.
+  - id: C
+    text: The BGP hold timers differ
+    explanation: Incorrect. Timers are negotiated.
+  - id: D
+    text: R2 has the wrong remote-as
+    explanation: Incorrect. That produces a BGP NOTIFICATION.
+  answer:
+  - B
+  explanation: Configure the same 'neighbor x password' on both sides. The session will stay in Active or Idle.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2385
+  - https://www.rfc-editor.org/rfc/rfc5082
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the log on R1. What is the cause?
+    ```
+    %BGP-3-NOTIFICATION: sent to neighbor 10.1.12.2 passive 2/2 (peer in wrong AS) 2 bytes FDEA
+    ```
+  choices:
+  - id: A
+    text: R1's remote-as for 10.1.12.2 does not match the AS that R2 uses
+    explanation: Correct. FDEA hex is 65002, the AS R2 actually uses.
+  - id: B
+    text: The MD5 password configured on R1 does not match the password on R2
+    explanation: Incorrect. Password errors are TCP-level.
+  - id: C
+    text: The hold time is too low
+    explanation: Incorrect. A hold time error is a different subcode.
+  - id: D
+    text: The router IDs are the same
+    explanation: Incorrect. That is subcode 3 (bad BGP identifier).
+  answer:
+  - A
+  explanation: NOTIFICATION code 2 = OPEN message error; subcode 2 = bad peer AS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0008
+  difficulty: medium
+  type: single
+  question: What is the purpose of AS 23456 (AS_TRANS)?
+  choices:
+  - id: A
+    text: It is a private AS number reserved for labs and documentation examples
+    explanation: Incorrect. Private ranges are 64512-65534 and 4200000000-4294967294.
+  - id: B
+    text: It marks routes that must not leave the AS
+    explanation: Incorrect. That is the no-export community.
+  - id: C
+    text: It stands in for a 4-byte ASN toward 2-byte-only speakers
+    explanation: Correct. The real path is kept in AS4_PATH.
+  - id: D
+    text: It is the AS of all route reflectors
+    explanation: Incorrect. Route reflectors use the local AS.
+  answer:
+  - C
+  explanation: RFC 6793 keeps 4-byte ASNs compatible with old speakers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc6793
+  - https://www.rfc-editor.org/rfc/rfc6996
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0009
+  difficulty: medium
+  type: calculation
+  question: What is AS 65546 in asdot notation?
+  choices:
+  - id: A
+    text: '0.65546'
+    explanation: Incorrect. asdot uses high.low 16-bit parts; 65546 is above 65535.
+  - id: B
+    text: '6.5546'
+    explanation: Incorrect. The decimal digits are not split.
+  - id: C
+    text: '1.65546'
+    explanation: Incorrect. The low part cannot exceed 65535.
+  - id: D
+    text: '1.10'
+    explanation: Correct. 65546 = 1 x 65536 + 10.
+  answer:
+  - D
+  explanation: asplain shows 65546; 'bgp asnotation dot' shows 1.10.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc6793
+  - https://www.rfc-editor.org/rfc/rfc6996
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0010
+  difficulty: easy
+  type: single
+  question: Which 2-byte AS range is reserved for private use?
+  choices:
+  - id: A
+    text: 1-64511
+    explanation: Incorrect. These are public ASNs.
+  - id: B
+    text: 64512-65534
+    explanation: Correct. RFC 6996 private range.
+  - id: C
+    text: 64496-64511
+    explanation: Incorrect. Reserved for documentation.
+  - id: D
+    text: 65535-65536
+    explanation: Incorrect. 65535 is reserved; 65536 is not a 2-byte value.
+  answer:
+  - B
+  explanation: '4-byte private range: 4200000000-4294967294.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc6793
+  - https://www.rfc-editor.org/rfc/rfc6996
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0011
+  difficulty: medium
+  type: single
+  question: What does 'neighbor 192.0.2.1 remove-private-as' do?
+  choices:
+  - id: A
+    text: It removes private ASNs from the AS_PATH of updates sent to eBGP peer 192.0.2.1
+    explanation: Correct. Used when a customer with a private AS reaches the Internet through a provider.
+  - id: B
+    text: It removes all private ASNs from the AS_PATH of the routes received from 192.0.2.1
+    explanation: Incorrect. It works on outbound updates.
+  - id: C
+    text: It rejects sessions from peers that use a private AS
+    explanation: Incorrect. It does not affect sessions.
+  - id: D
+    text: It changes the local AS to a public AS
+    explanation: Incorrect. That is 'local-as'.
+  answer:
+  - A
+  explanation: It acts only toward eBGP peers. The 'all' and 'replace-as' keywords extend what it removes or replaces.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc6793
+  - https://www.rfc-editor.org/rfc/rfc6996
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0012
+  difficulty: medium
+  type: single
+  question: What is the advantage of the route refresh capability?
+  choices:
+  - id: A
+    text: It speeds up convergence by sending incremental updates to the peer every 5 seconds
+    explanation: Incorrect. Route refresh is on request only.
+  - id: B
+    text: It resets the TCP session faster
+    explanation: Incorrect. It avoids resetting the session.
+  - id: C
+    text: Inbound policy can be re-applied without storing a copy of received routes
+    explanation: Correct. The router asks the peer to resend its routes; 'clear ip bgp x soft in' uses it automatically.
+  - id: D
+    text: It refreshes the BGP router ID
+    explanation: Incorrect. It does not touch the router ID.
+  answer:
+  - C
+  explanation: Without route refresh, soft inbound reset requires 'soft-reconfiguration inbound'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2918
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0013
+  difficulty: medium
+  type: single
+  question: What does 'neighbor 10.1.12.2 soft-reconfiguration inbound' add?
+  choices:
+  - id: A
+    text: Automatic route refresh requests every 60 seconds
+    explanation: Incorrect. It does not send requests.
+  - id: B
+    text: Faster session setup
+    explanation: Incorrect. It does not affect session setup.
+  - id: C
+    text: A stored copy of unmodified received routes, viewable with 'received-routes'
+    explanation: Correct. It costs memory but works without route refresh.
+  - id: D
+    text: MD5 authentication of incoming updates from that neighbor, using the configured key
+    explanation: Incorrect. That is the password command.
+  answer:
+  - C
+  explanation: '''show ip bgp neighbors 10.1.12.2 received-routes'' needs this; ''routes'' shows routes after inbound policy.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2918
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0014
+  difficulty: easy
+  type: single
+  question: What is the BGP synchronization rule, and is it enabled by default on IOS XE?
+  choices:
+  - id: A
+    text: iBGP peers must have equal timers; enabled
+    explanation: Incorrect. That is not synchronization.
+  - id: B
+    text: An iBGP route is not used or advertised to eBGP unless the IGP knows it; disabled
+    explanation: Correct. It dates from designs that redistributed BGP into the IGP.
+  - id: C
+    text: eBGP peers must use the same AS; enabled
+    explanation: Incorrect. Peers use different ASNs.
+  - id: D
+    text: All iBGP peers must have the same router ID; disabled
+    explanation: Incorrect. Router IDs must be unique.
+  answer:
+  - B
+  explanation: Modern designs rely on a full iBGP mesh or route reflectors instead.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0015
+  difficulty: medium
+  type: single
+  question: Why must iBGP peers be fully meshed, unless route reflectors or confederations are used?
+  choices:
+  - id: A
+    text: Because iBGP sessions use TTL 1 and cannot reach routers that are farther away
+    explanation: Incorrect. iBGP sessions are not limited to TTL 1.
+  - id: B
+    text: Because iBGP does not support next-hop-self
+    explanation: Incorrect. next-hop-self works on iBGP sessions.
+  - id: C
+    text: Because iBGP peers must be directly connected
+    explanation: Incorrect. iBGP peers are often not directly connected.
+  - id: D
+    text: Routes learned from one iBGP peer are not advertised to another iBGP peer
+    explanation: Correct. This iBGP split-horizon rule prevents loops, because AS_PATH does not change inside an AS.
+  answer:
+  - D
+  explanation: n routers need n(n-1)/2 iBGP sessions in a full mesh.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0016
+  difficulty: medium
+  type: multiple
+  question: Which two statements about BGP peer groups are true? (Choose two.)
+  choices:
+  - id: A
+    text: Members share the outbound policy configured on the group
+    explanation: Correct. Peer groups simplify configuration.
+  - id: B
+    text: Members must be in the same AS as the router
+    explanation: Incorrect. Peer groups can be used for eBGP peers.
+  - id: C
+    text: Members negotiate timers as a single TCP session
+    explanation: Incorrect. Each member has its own session.
+  - id: D
+    text: Peer groups replace the need for 'remote-as'
+    explanation: Incorrect. remote-as is still required (on the group or member).
+  - id: E
+    text: Updates are built once for the group, saving CPU
+    explanation: Correct. Update generation is shared.
+  answer:
+  - A
+  - E
+  explanation: 'Example: ''neighbor IBGP peer-group'', ''neighbor IBGP remote-as 65001'', ''neighbor 10.255.0.3 peer-group IBGP''.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0017
+  difficulty: hard
+  type: single
+  question: R1 has 'neighbor 10.1.12.2 timers 30 90'. R2 uses the defaults. Which hold time is used on the session?
+  choices:
+  - id: A
+    text: 90 seconds on both
+    explanation: Correct. The negotiated hold time is the lower of the two OPEN values.
+  - id: B
+    text: 180 seconds on R2 and 90 seconds on R1
+    explanation: Incorrect. Both peers use one negotiated value.
+  - id: C
+    text: 180 seconds on both
+    explanation: Incorrect. The lower value is chosen.
+  - id: D
+    text: 30 seconds on both
+    explanation: Incorrect. 30 is the keepalive, not the hold time.
+  answer:
+  - A
+  explanation: Keepalives are then sent at one third of the hold time. A hold time of 0 disables keepalives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0018
+  difficulty: hard
+  type: single
+  question: Two iBGP peers in AS 65001 have the same BGP router ID. What happens?
+  choices:
+  - id: A
+    text: The session comes up and the higher IP address wins ties
+    explanation: Incorrect. The identifier is checked in OPEN.
+  - id: B
+    text: Routes are exchanged but not installed
+    explanation: Incorrect. No session forms.
+  - id: C
+    text: The session comes up only if they use a route reflector
+    explanation: Incorrect. A route reflector does not solve this.
+  - id: D
+    text: The OPEN is rejected (bad BGP identifier) and the session does not come up
+    explanation: Correct. Set unique IDs with 'bgp router-id'.
+  answer:
+  - D
+  explanation: Duplicate router IDs also break route-reflector loop checks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0019
+  difficulty: hard
+  type: config-task
+  question: R1 and R3 are iBGP peers in AS 65001 between loopbacks (R1 10.255.0.1, R3 10.255.0.3). R1 is the border router. Configure R1 so that the session uses Loopback0, is authenticated with password CHANGE_ME_LAB_ONLY, and R3 can reach the eBGP next hops learned by R1.
+  model_answer: |-
+    router bgp 65001
+     neighbor 10.255.0.3 remote-as 65001
+     neighbor 10.255.0.3 update-source Loopback0
+     neighbor 10.255.0.3 password CHANGE_ME_LAB_ONLY
+     neighbor 10.255.0.3 next-hop-self
+  explanation: R3 needs the matching remote-as, update-source and password. The IGP must carry both loopbacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about 'neighbor x ttl-security hops n' is true?
+  choices:
+  - id: A
+    text: It sets TTL 1 on outgoing BGP packets
+    explanation: Incorrect. GTSM sends packets with TTL 255.
+  - id: B
+    text: It encrypts BGP updates
+    explanation: Incorrect. GTSM does not encrypt.
+  - id: C
+    text: It cannot be configured together with ebgp-multihop for the same neighbor
+    explanation: Correct. Both commands control TTL behavior.
+  - id: D
+    text: It works only on iBGP sessions
+    explanation: Incorrect. It is mainly used on eBGP.
+  answer:
+  - C
+  explanation: GTSM (RFC 5082) drops packets whose TTL shows they came from too far away, which protects against remote spoofed packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2385
+  - https://www.rfc-editor.org/rfc/rfc5082
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0021
+  difficulty: medium
+  type: single
+  question: What does 'neighbor 10.255.0.2 disable-connected-check' allow?
+  choices:
+  - id: A
+    text: eBGP between loopbacks of directly connected routers without ebgp-multihop
+    explanation: Correct. The TTL stays 1 but the connected check is skipped.
+  - id: B
+    text: iBGP peers to skip update-source
+    explanation: Incorrect. update-source is still needed.
+  - id: C
+    text: eBGP peers that are several hops away
+    explanation: Incorrect. Those still need ebgp-multihop.
+  - id: D
+    text: Routes with an unreachable next hop to be installed
+    explanation: Incorrect. Next hop reachability is still required.
+  answer:
+  - A
+  explanation: It is used when the peers are one hop apart but peer between loopbacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0022
+  difficulty: hard
+  type: multiple
+  question: Which two statements about BGP message types are true? (Choose two.)
+  choices:
+  - id: A
+    text: A NOTIFICATION closes the session
+    explanation: Correct. It carries an error code and subcode.
+  - id: B
+    text: KEEPALIVE messages carry a list of prefixes
+    explanation: Incorrect. They contain only the header.
+  - id: C
+    text: OPEN carries the AS number, hold time, BGP identifier and capabilities
+    explanation: Correct. These are negotiated at session start.
+  - id: D
+    text: ROUTE-REFRESH resets the TCP connection
+    explanation: Incorrect. It asks the peer to resend routes.
+  - id: E
+    text: UPDATE messages can only advertise routes, not withdraw them
+    explanation: Incorrect. UPDATE can include withdrawn routes.
+  answer:
+  - A
+  - C
+  explanation: 'Message types: OPEN (1), UPDATE (2), NOTIFICATION (3), KEEPALIVE (4), ROUTE-REFRESH (5).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0023
+  difficulty: medium
+  type: single
+  question: Which BGP state means that the router has sent an OPEN message and is waiting for the peer's OPEN?
+  choices:
+  - id: A
+    text: Connect
+    explanation: Incorrect. In Connect the router waits for TCP to complete.
+  - id: B
+    text: OpenSent
+    explanation: Correct. The OPEN was sent after TCP completed.
+  - id: C
+    text: OpenConfirm
+    explanation: Incorrect. In OpenConfirm the OPENs were exchanged and the router waits for a KEEPALIVE.
+  - id: D
+    text: Established
+    explanation: Incorrect. The session is up.
+  answer:
+  - B
+  explanation: Idle -> Connect -> (Active) -> OpenSent -> OpenConfirm -> Established.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4271
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.11.b-q0024
+  difficulty: hard
+  type: single
+  question: R1 (AS 4200000010) peers with an old router R2 that supports only 2-byte ASNs. Which remote-as must R2 configure for R1?
+  choices:
+  - id: A
+    text: '4200000010'
+    explanation: Incorrect. R2 cannot configure a 4-byte value.
+  - id: B
+    text: '64512'
+    explanation: Incorrect. That is a private 2-byte AS, unrelated to R1.
+  - id: C
+    text: '23456'
+    explanation: Correct. R1 uses AS_TRANS in its OPEN toward a 2-byte speaker.
+  - id: D
+    text: '65535'
+    explanation: Incorrect. 65535 is reserved.
+  answer:
+  - C
+  explanation: R1 still keeps its real ASN in the AS4_PATH attribute, which R2 passes on unchanged.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc6793
+  - https://www.rfc-editor.org/rfc/rfc6996
+  source: original

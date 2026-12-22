@@ -1,0 +1,606 @@
+certification: enarsi-300-410-v1.1
+topic: 1.11.d
+questions:
+- id: enarsi-300-410-v1.1-1.11.d-q0001
+  difficulty: easy
+  type: single
+  question: Which iBGP limitation does a route reflector remove?
+  choices:
+  - id: A
+    text: iBGP sessions must be between directly connected routers
+    explanation: Incorrect. iBGP peers are usually loopback-to-loopback anyway.
+  - id: B
+    text: The need for a full mesh of iBGP sessions
+    explanation: Correct. The RR may re-advertise iBGP routes to other iBGP peers.
+  - id: C
+    text: iBGP cannot carry IPv6 prefixes
+    explanation: Incorrect. MP-BGP handles IPv6.
+  - id: D
+    text: iBGP routes have AD 200
+    explanation: Incorrect. AD is unchanged.
+  answer:
+  - B
+  explanation: Without an RR, routes from one iBGP peer are not advertised to another iBGP peer.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0002
+  difficulty: easy
+  type: single
+  question: Where is 'neighbor x route-reflector-client' configured?
+  choices:
+  - id: A
+    text: On the route reflector, for each client
+    explanation: Correct. The RR marks which peers are clients.
+  - id: B
+    text: On each client, pointing to the RR
+    explanation: Incorrect. Clients need no special configuration.
+  - id: C
+    text: On both the RR and the client
+    explanation: Incorrect. Only the RR needs it.
+  - id: D
+    text: On eBGP peers of the AS, pointing at the RR loopback
+    explanation: Incorrect. Route reflection is an iBGP feature.
+  answer:
+  - A
+  explanation: Clients run normal iBGP sessions to the RR.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0003
+  difficulty: easy
+  type: calculation
+  question: AS 65010 has 8 BGP routers. How many iBGP sessions are needed for a full mesh, and how many with one route reflector serving the other 7 routers as clients?
+  choices:
+  - id: A
+    text: 56 and 7
+    explanation: Incorrect. 56 counts each session twice.
+  - id: B
+    text: 28 and 8
+    explanation: Incorrect. The RR does not peer with itself.
+  - id: C
+    text: 28 and 7
+    explanation: Correct. 8 x 7 / 2 = 28; the RR peers once with each of the 7 clients.
+  - id: D
+    text: 16 and 7
+    explanation: Incorrect. 16 is not n(n-1)/2 for n = 8.
+  answer:
+  - C
+  explanation: Full mesh = n(n-1)/2. With one RR and all others as clients = n - 1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0004
+  difficulty: medium
+  type: single
+  question: The RR receives a route from a client. To whom does it advertise the route?
+  choices:
+  - id: A
+    text: Only to other clients, never to the non-client iBGP peers
+    explanation: Incorrect. It also reflects to non-clients.
+  - id: B
+    text: Only to non-clients
+    explanation: Incorrect. It also reflects to clients.
+  - id: C
+    text: Only to eBGP peers
+    explanation: Incorrect. Reflection is about iBGP peers.
+  - id: D
+    text: To all other clients, to non-clients and to eBGP peers
+    explanation: Correct. A client route is reflected to everybody.
+  answer:
+  - D
+  explanation: The RR does not send the route back to the client it came from.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0005
+  difficulty: medium
+  type: single
+  question: The RR receives a route from a non-client iBGP peer. To whom does it reflect the route?
+  choices:
+  - id: A
+    text: To all clients and all non-clients
+    explanation: Incorrect. Non-client to non-client is not allowed.
+  - id: B
+    text: To nobody, because only client routes are reflected
+    explanation: Incorrect. Non-client routes go to clients.
+  - id: C
+    text: To clients only (and to eBGP peers)
+    explanation: Correct. Non-client routes are not reflected to other non-clients.
+  - id: D
+    text: To other non-clients only
+    explanation: Incorrect. It is the opposite.
+  answer:
+  - C
+  explanation: Non-clients must be fully meshed with each other and with the RR.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0006
+  difficulty: medium
+  type: single
+  question: What is the purpose of the ORIGINATOR_ID attribute?
+  choices:
+  - id: A
+    text: It records the eBGP neighbor that first sent the route into the AS
+    explanation: Incorrect. It identifies the router that injected the route into the AS.
+  - id: B
+    text: It identifies the cluster that reflected the route
+    explanation: Incorrect. That is CLUSTER_LIST.
+  - id: C
+    text: It replaces the next hop with the RR's address
+    explanation: Incorrect. The next hop is not changed.
+  - id: D
+    text: It lets the originating router recognize and drop its own route
+    explanation: Correct. Loop prevention inside the AS.
+  answer:
+  - D
+  explanation: The RR sets ORIGINATOR_ID if it is not already present.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0007
+  difficulty: medium
+  type: single
+  question: What does the CLUSTER_LIST attribute prevent?
+  choices:
+  - id: A
+    text: Routes leaving the AS through the wrong exit point toward the provider
+    explanation: Incorrect. It is about reflection loops.
+  - id: B
+    text: Reflection loops, since an RR drops routes listing its own cluster ID
+    explanation: Correct. Each RR prepends its cluster ID when reflecting.
+  - id: C
+    text: Clients from peering with each other
+    explanation: Incorrect. Clients can peer if needed.
+  - id: D
+    text: Routes with private ASNs being advertised
+    explanation: Incorrect. That is remove-private-as.
+  answer:
+  - B
+  explanation: With one RR the list normally has one entry; the RR drops updates already listing its cluster ID.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0008
+  difficulty: easy
+  type: single
+  question: What is the default cluster ID of a route reflector?
+  choices:
+  - id: A
+    text: The RR's BGP router ID
+    explanation: Correct. It can be changed with 'bgp cluster-id'.
+  - id: B
+    text: 0.0.0.0
+    explanation: Incorrect. Not a default cluster ID.
+  - id: C
+    text: The AS number
+    explanation: Incorrect. Cluster ID is a 4-byte ID, not the AS.
+  - id: D
+    text: The IP address of the first client
+    explanation: Incorrect. Clients do not define it.
+  answer:
+  - A
+  explanation: Seen in 'Cluster list' of reflected routes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0009
+  difficulty: hard
+  type: scenario
+  question: |-
+    R2 (client) learns 203.0.113.0/24 from eBGP peer 192.0.2.9 and sends it to RR R1. Refer to the output on client R4. What is the fix?
+    ```
+    R4# show ip bgp 203.0.113.0/24 | include from|Originator
+        192.0.2.9 (inaccessible) from 10.255.0.1 (10.255.0.1)
+          Originator: 10.255.0.2, Cluster list: 10.255.0.1
+    ```
+  choices:
+  - id: A
+    text: Configure 'neighbor 10.255.0.1 next-hop-self' on R2
+    explanation: Correct. The RR does not change the next hop by default.
+  - id: B
+    text: Configure 'next-hop-self' on R4 toward R1 so that R4 rewrites the next hop
+    explanation: Incorrect. R4 receives the route; changing its outbound next hop does not help.
+  - id: C
+    text: Configure R4 as a route-reflector-client on R2
+    explanation: Incorrect. Clients are configured on the RR, and R2 is not an RR.
+  - id: D
+    text: Change R1's cluster ID
+    explanation: Incorrect. Cluster ID does not affect next hops.
+  answer:
+  - A
+  explanation: Reflected routes keep the original next hop; clients must be able to reach it. Advertising the eBGP link subnet into the IGP also works.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0010
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R5. Which router originated the route into the AS, and which router reflected it?
+    ```
+    R5# show ip bgp 10.40.0.0/16 | include from|Originator
+        10.255.0.4 (metric 3) from 10.255.0.1 (10.255.0.1)
+          Originator: 10.255.0.4, Cluster list: 10.255.0.1
+    ```
+  choices:
+  - id: A
+    text: Originated by 10.255.0.1, reflected by 10.255.0.4
+    explanation: Incorrect. The roles are reversed.
+  - id: B
+    text: Originated by 10.255.0.5, reflected by 10.255.0.1
+    explanation: Incorrect. R5 is the receiver.
+  - id: C
+    text: Originated by 10.255.0.1, no reflection
+    explanation: Incorrect. Cluster list shows it was reflected.
+  - id: D
+    text: Originated by 10.255.0.4, reflected by 10.255.0.1
+    explanation: Correct. ORIGINATOR_ID and the cluster ID tell you this.
+  answer:
+  - D
+  explanation: '''from 10.255.0.1'' is the peer that sent it (the RR).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0011
+  difficulty: hard
+  type: scenario
+  question: |-
+    R5 and R6 are non-clients of RR R1; neither peers with the other. Refer to R1's configuration. Why don't R6 routes reach R5?
+    ```
+    router bgp 65010
+     neighbor 10.255.0.2 route-reflector-client
+     neighbor 10.255.0.3 route-reflector-client
+     neighbor 10.255.0.5 remote-as 65010
+     neighbor 10.255.0.6 remote-as 65010
+    ```
+  choices:
+  - id: A
+    text: The RR must be in a different AS from non-clients
+    explanation: Incorrect. Route reflection is inside one AS.
+  - id: B
+    text: Routes from a non-client are not reflected to another non-client
+    explanation: Correct. Make R5 and R6 clients, or peer them with each other.
+  - id: C
+    text: R5 and R6 need 'route-reflector-client' configured toward R1 on their side
+    explanation: Incorrect. Client configuration is on the RR.
+  - id: D
+    text: The RR needs 'bgp cluster-id' to reflect to non-clients
+    explanation: Incorrect. Cluster ID does not enable reflection.
+  answer:
+  - B
+  explanation: Remote-as statements for 10.255.0.2/3 are omitted from the excerpt; the key point is the client flag.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0012
+  difficulty: medium
+  type: single
+  question: When the RR knows several paths to a prefix, what does it advertise to its clients by default?
+  choices:
+  - id: A
+    text: All paths, so clients can choose
+    explanation: Incorrect. That needs ADD-PATH.
+  - id: B
+    text: Only the path with the shortest cluster list
+    explanation: Incorrect. It advertises its best path.
+  - id: C
+    text: Only its own best path
+    explanation: Correct. Standard BGP advertises only the best path.
+  - id: D
+    text: Nothing until the clients request a route refresh
+    explanation: Incorrect. It advertises normally.
+  answer:
+  - C
+  explanation: Clients may therefore see a path that is best from the RR's position, not from theirs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0013
+  difficulty: medium
+  type: config-task
+  question: R1 (10.255.0.1) is the route reflector of AS 65010. R2, R3 and R4 (10.255.0.2-4) are clients. All sessions use Loopback0. Configure R1.
+  model_answer: |-
+    router bgp 65010
+     neighbor 10.255.0.2 remote-as 65010
+     neighbor 10.255.0.2 update-source Loopback0
+     neighbor 10.255.0.2 route-reflector-client
+     neighbor 10.255.0.3 remote-as 65010
+     neighbor 10.255.0.3 update-source Loopback0
+     neighbor 10.255.0.3 route-reflector-client
+     neighbor 10.255.0.4 remote-as 65010
+     neighbor 10.255.0.4 update-source Loopback0
+     neighbor 10.255.0.4 route-reflector-client
+  explanation: A peer group can shorten this. Clients only need a normal iBGP session to 10.255.0.1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0014
+  difficulty: easy
+  type: single
+  question: What special BGP configuration does a route reflector client need?
+  choices:
+  - id: A
+    text: '''bgp client-to-client reflection'''
+    explanation: Incorrect. This is an RR command.
+  - id: B
+    text: A cluster ID matching the RR
+    explanation: Incorrect. Clients do not set it.
+  - id: C
+    text: '''neighbor x route-reflector-client'' toward the RR'
+    explanation: Incorrect. This is configured on the RR only.
+  - id: D
+    text: None; it uses a normal iBGP session to the RR
+    explanation: Correct. Clients are unaware of being clients.
+  answer:
+  - D
+  explanation: This makes migration from full mesh to RR easy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0015
+  difficulty: hard
+  type: single
+  question: When is 'no bgp client-to-client reflection' used on an RR?
+  choices:
+  - id: A
+    text: When the RR has no non-clients
+    explanation: Incorrect. Non-clients do not matter here.
+  - id: B
+    text: When the RR must change the next hop of reflected routes
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: When the clients are already fully meshed with each other
+    explanation: Correct. Reflection between clients is then unnecessary.
+  - id: D
+    text: When clients are in different ASes and use eBGP to the RR
+    explanation: Incorrect. Clients are always in the same AS.
+  answer:
+  - C
+  explanation: The RR still reflects between clients and non-clients.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0016
+  difficulty: hard
+  type: single
+  question: Why can route reflection lead to suboptimal routing?
+  choices:
+  - id: A
+    text: The RR advertises only the path that is best from its own IGP position
+    explanation: Correct. A client may then use an exit that is far from it.
+  - id: B
+    text: The RR always prefers the path with the longest AS path to spread the load
+    explanation: Incorrect. Normal best-path rules apply.
+  - id: C
+    text: Clients ignore the IGP metric
+    explanation: Incorrect. Clients compare paths they receive normally.
+  - id: D
+    text: Reflected routes use AD 255
+    explanation: Incorrect. Reflected iBGP routes still use AD 200.
+  answer:
+  - A
+  explanation: Place the RR thoughtfully or use features such as ADD-PATH or optimal route reflection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0017
+  difficulty: medium
+  type: single
+  question: Which attributes does a route reflector change by default when it reflects a route?
+  choices:
+  - id: A
+    text: NEXT_HOP and LOCAL_PREF
+    explanation: Incorrect. These remain unchanged.
+  - id: B
+    text: Only ORIGINATOR_ID (if absent) and CLUSTER_LIST
+    explanation: Correct. Other attributes are kept so clients make the same decisions.
+  - id: C
+    text: AS_PATH, by prepending its own AS
+    explanation: Incorrect. AS_PATH is not changed inside the AS.
+  - id: D
+    text: MED, which it resets to 0
+    explanation: Incorrect. MED is not changed.
+  answer:
+  - B
+  explanation: Keeping attributes intact avoids loops and inconsistent decisions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0018
+  difficulty: hard
+  type: single
+  question: R2 receives a reflected update whose ORIGINATOR_ID equals R2's own router ID. What does R2 do?
+  choices:
+  - id: A
+    text: Installs it with a lower preference
+    explanation: Incorrect. It is discarded.
+  - id: B
+    text: Re-advertises it to its eBGP peers
+    explanation: Incorrect. It is dropped.
+  - id: C
+    text: Discards it, because the route came back to its originator
+    explanation: Correct. ORIGINATOR_ID loop prevention.
+  - id: D
+    text: Sends a NOTIFICATION and resets the session
+    explanation: Incorrect. No error is raised.
+  answer:
+  - C
+  explanation: Duplicate router IDs in an AS break this check.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0019
+  difficulty: medium
+  type: multiple
+  question: Which two attributes can a route reflector add to a reflected route? (Choose two.)
+  choices:
+  - id: A
+    text: AS_PATH prepend of the local AS
+    explanation: Incorrect. Not inside the AS.
+  - id: B
+    text: CLUSTER_LIST
+    explanation: Correct. The RR prepends its cluster ID.
+  - id: C
+    text: A new NEXT_HOP
+    explanation: Incorrect. Unchanged by default.
+  - id: D
+    text: ORIGINATOR_ID
+    explanation: Correct. Added if not already present.
+  - id: E
+    text: LOCAL_PREF 200
+    explanation: Incorrect. Unchanged.
+  answer:
+  - B
+  - D
+  explanation: Both are optional non-transitive attributes defined in RFC 4456.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0020
+  difficulty: easy
+  type: single
+  question: An RR learns a route from an eBGP peer. To which iBGP peers does it advertise it?
+  choices:
+  - id: A
+    text: Only to clients
+    explanation: Incorrect. eBGP routes go to all iBGP peers.
+  - id: B
+    text: Only to non-clients
+    explanation: Incorrect. eBGP routes go to all iBGP peers.
+  - id: C
+    text: To no iBGP peers
+    explanation: Incorrect. eBGP routes are always advertised to iBGP peers.
+  - id: D
+    text: To all clients and non-clients
+    explanation: Correct. Normal BGP behavior for eBGP-learned routes.
+  answer:
+  - D
+  explanation: Reflection rules apply only to routes learned from iBGP peers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0021
+  difficulty: hard
+  type: scenario
+  question: |-
+    R2 and R3 each peer only with R1. Refer to R1's configuration. R3 never receives R2's prefixes. What is the fix?
+    ```
+    router bgp 65010
+     neighbor 10.255.0.2 remote-as 65010
+     neighbor 10.255.0.2 update-source Loopback0
+     neighbor 10.255.0.3 remote-as 65010
+     neighbor 10.255.0.3 update-source Loopback0
+    ```
+  choices:
+  - id: A
+    text: Add 'next-hop-self' on R1 for both neighbors
+    explanation: Incorrect. Next hop is not the issue; nothing is advertised.
+  - id: B
+    text: Add 'route-reflector-client' for R2 and R3 on R1
+    explanation: Correct. Without it, R1 follows the iBGP split-horizon rule.
+  - id: C
+    text: Add 'bgp cluster-id 1' on R2 and R3
+    explanation: Incorrect. Cluster ID is an RR setting.
+  - id: D
+    text: Add 'ebgp-multihop 2' for both neighbors
+    explanation: Incorrect. These are iBGP sessions.
+  answer:
+  - B
+  explanation: Making either R2 or R3 a client would already allow reflection in that direction pair; making both clients is the usual design.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0022
+  difficulty: medium
+  type: single
+  question: Which type of BGP attribute are ORIGINATOR_ID and CLUSTER_LIST?
+  choices:
+  - id: A
+    text: Optional non-transitive
+    explanation: Correct. Defined in RFC 4456 for use inside the AS.
+  - id: B
+    text: Well-known mandatory
+    explanation: Incorrect. Not required in all updates.
+  - id: C
+    text: Well-known discretionary
+    explanation: Incorrect. They are not well-known.
+  - id: D
+    text: Optional transitive
+    explanation: Incorrect. They are not passed out of the AS.
+  answer:
+  - A
+  explanation: They are used only inside the AS and are not sent to eBGP peers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.d-q0023
+  difficulty: hard
+  type: single
+  question: In best-path selection, how are ORIGINATOR_ID and CLUSTER_LIST used?
+  choices:
+  - id: A
+    text: A longer CLUSTER_LIST is preferred, and ORIGINATOR_ID is ignored
+    explanation: Incorrect. Shorter is preferred.
+  - id: B
+    text: ORIGINATOR_ID replaces the router ID in the router ID step, and a shorter CLUSTER_LIST is preferred
+    explanation: Correct. Both are late tie-breakers.
+  - id: C
+    text: They are compared before local preference
+    explanation: Incorrect. They are compared at the end.
+  - id: D
+    text: They are not used in path selection
+    explanation: Incorrect. They are used as tie-breakers.
+  answer:
+  - B
+  explanation: 'Order at the end: router ID (or ORIGINATOR_ID), cluster list length, neighbor address.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4456
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original

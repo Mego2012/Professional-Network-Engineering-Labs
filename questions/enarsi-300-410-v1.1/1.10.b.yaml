@@ -1,0 +1,637 @@
+certification: enarsi-300-410-v1.1
+topic: 1.10.b
+questions:
+- id: enarsi-300-410-v1.1-1.10.b-q0001
+  difficulty: easy
+  type: single
+  question: Which OSPF neighbor state shows that the LSDBs are synchronized and the adjacency is complete?
+  choices:
+  - id: A
+    text: 2WAY
+    explanation: Incorrect. 2WAY means bidirectional communication; DROthers stay here with each other.
+  - id: B
+    text: LOADING
+    explanation: Incorrect. LOADING means LSRs are still outstanding.
+  - id: C
+    text: FULL
+    explanation: Correct. The databases are synchronized.
+  - id: D
+    text: EXCHANGE
+    explanation: Incorrect. EXCHANGE means DBD packets are being exchanged.
+  answer:
+  - C
+  explanation: 'Order: Down, (Attempt), Init, 2-Way, ExStart, Exchange, Loading, Full.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0002
+  difficulty: easy
+  type: single
+  question: What are the default OSPF hello and dead intervals on a broadcast or point-to-point network?
+  choices:
+  - id: A
+    text: 10 and 40 seconds
+    explanation: Correct. Dead = 4 x hello.
+  - id: B
+    text: 30 and 120 seconds
+    explanation: Incorrect. These apply to non-broadcast and point-to-multipoint networks.
+  - id: C
+    text: 5 and 15 seconds
+    explanation: Incorrect. These are EIGRP defaults on fast links.
+  - id: D
+    text: 60 and 180 seconds
+    explanation: Incorrect. These are BGP keepalive and hold defaults.
+  answer:
+  - A
+  explanation: Hello and dead intervals must match between neighbors.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0003
+  difficulty: easy
+  type: single
+  question: Which OSPFv2 authentication type sends the key in clear text?
+  choices:
+  - id: A
+    text: Type 0
+    explanation: Incorrect. Type 0 is null (no authentication).
+  - id: B
+    text: Type 1
+    explanation: Correct. Simple password authentication.
+  - id: C
+    text: Type 2
+    explanation: Incorrect. Type 2 is cryptographic (MD5 or HMAC-SHA).
+  - id: D
+    text: Type 3
+    explanation: Incorrect. There is no type 3 in OSPFv2.
+  answer:
+  - B
+  explanation: Use type 2 (cryptographic). HMAC-SHA (RFC 5709) is configured on IOS XE with a key chain.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0004
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output, which stays the same for several minutes. What is the most likely cause?
+    ```
+    R1# show ip ospf neighbor
+    Neighbor ID     Pri   State           Dead Time   Address         Interface
+    10.0.0.2          1   EXSTART/DR      00:00:36    10.1.12.2       GigabitEthernet0/0
+    ```
+  choices:
+  - id: A
+    text: The hello intervals differ
+    explanation: Incorrect. With different timers the neighbor would not appear at all.
+  - id: B
+    text: The area IDs differ
+    explanation: Incorrect. An area mismatch prevents the neighbor from appearing.
+  - id: C
+    text: Both routers have priority 0
+    explanation: Incorrect. Then no DR would exist and the state would be 2WAY.
+  - id: D
+    text: The interface MTUs differ
+    explanation: Correct. DBD packets are rejected when the MTU is larger than the local MTU, so the exchange never ends.
+  answer:
+  - D
+  explanation: Fix the MTU on one side or use 'ip ospf mtu-ignore' as a workaround.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0005
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R3, a DROTHER on a broadcast segment. Which statement is correct?
+    ```
+    R3# show ip ospf neighbor
+    Neighbor ID     Pri   State           Dead Time   Address         Interface
+    10.0.0.1          1   FULL/DR         00:00:38    10.1.0.1        GigabitEthernet0/0
+    10.0.0.2          1   FULL/BDR        00:00:35    10.1.0.2        GigabitEthernet0/0
+    10.0.0.4          1   2WAY/DROTHER    00:00:33    10.1.0.4        GigabitEthernet0/0
+    ```
+  choices:
+  - id: A
+    text: 'This is normal: DROTHERs form full adjacencies only with the DR and BDR'
+    explanation: Correct. 2WAY between DROthers is expected.
+  - id: B
+    text: R3 and 10.0.0.4 have an MTU mismatch
+    explanation: Incorrect. MTU problems show EXSTART or EXCHANGE.
+  - id: C
+    text: R3 must lower its priority to 0 to reach the FULL state with 10.0.0.4 on this segment
+    explanation: Incorrect. Priority does not change DROTHER-to-DROTHER adjacencies.
+  - id: D
+    text: Authentication fails between R3 and 10.0.0.4
+    explanation: Incorrect. With an authentication failure the neighbor would not be listed.
+  answer:
+  - A
+  explanation: On broadcast and NBMA networks, DROthers stay in 2-Way with each other.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0006
+  difficulty: medium
+  type: multiple
+  question: Which two values must match for two OSPFv2 routers on a broadcast segment to become neighbors? (Choose two.)
+  choices:
+  - id: A
+    text: Interface cost
+    explanation: Incorrect. Cost is local.
+  - id: B
+    text: Hello and dead intervals
+    explanation: Correct. They are checked in every Hello.
+  - id: C
+    text: Router priority
+    explanation: Incorrect. Priority only affects DR election.
+  - id: D
+    text: OSPF process ID
+    explanation: Incorrect. The process ID is locally significant.
+  - id: E
+    text: Area ID
+    explanation: Correct. Both interfaces must be in the same area.
+  answer:
+  - B
+  - E
+  explanation: 'Also checked: subnet and mask (on broadcast), authentication, stub flags and unique router IDs; MTU affects the database exchange.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0007
+  difficulty: easy
+  type: single
+  question: R1 runs 'router ospf 1' and R2 runs 'router ospf 20' on the same link, with matching area, timers and subnet. What happens?
+  choices:
+  - id: A
+    text: No adjacency forms because the process IDs differ
+    explanation: Incorrect. The process ID is not carried in OSPF packets.
+  - id: B
+    text: The adjacency stays in INIT
+    explanation: Incorrect. There is no reason for one-way Hellos here.
+  - id: C
+    text: The adjacency forms normally
+    explanation: Correct. The process ID is only locally significant.
+  - id: D
+    text: The adjacency forms only on point-to-point links
+    explanation: Incorrect. Process IDs do not matter on any network type.
+  answer:
+  - C
+  explanation: Don't confuse process ID (local) with area ID or router ID.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0008
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the debug output on R1. What should be changed on R1?
+    ```
+    R1# debug ip ospf adj
+    OSPF-1 ADJ   Gi0/0: Rcv pkt from 10.1.12.2 : Mismatched Authentication type. Input packet specified type 2, we use type 0
+    ```
+  choices:
+  - id: A
+    text: Configure a clear-text password on Gi0/0 with the 'ip ospf authentication-key' command
+    explanation: Incorrect. The neighbor uses type 2, not type 1.
+  - id: B
+    text: Disable authentication on R1
+    explanation: Incorrect. R1 already has no authentication (type 0).
+  - id: C
+    text: Change the area ID on Gi0/0
+    explanation: Incorrect. The error is about authentication type.
+  - id: D
+    text: Enable message-digest authentication on Gi0/0 and add the matching key
+    explanation: Correct. R1 must use type 2 with the same key ID and key.
+  answer:
+  - D
+  explanation: '''ip ospf authentication message-digest'' plus ''ip ospf message-digest-key <id> md5 <key>'' (or a key chain for HMAC-SHA).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0009
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the debug output. Both routers use message-digest authentication. What is wrong?
+    ```
+    OSPF-1 ADJ   Gi0/0: Rcv pkt from 10.1.12.2 : Mismatched Authentication Key - Message Digest Key 1
+    ```
+  choices:
+  - id: A
+    text: One router uses type 1 authentication
+    explanation: Incorrect. Both sides use message digest; key 1 is found.
+  - id: B
+    text: The key strings for key ID 1 differ
+    explanation: Correct. The computed digest does not match the received one.
+  - id: C
+    text: The key IDs differ
+    explanation: Incorrect. Key ID 1 is present on both; the digest does not verify.
+  - id: D
+    text: The MTU differs
+    explanation: Incorrect. This is an authentication error.
+  answer:
+  - B
+  explanation: Re-enter the key string for key ID 1 on both routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0010
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configurations. The adjacency does not form. What is the cause?
+    ```
+    R1
+     router ospf 1
+      area 0 authentication message-digest
+     interface GigabitEthernet0/0
+      ip ospf message-digest-key 1 md5 CHANGE_ME_LAB_ONLY
+    R2
+     interface GigabitEthernet0/0
+      ip ospf authentication message-digest
+      ip ospf message-digest-key 2 md5 CHANGE_ME_LAB_ONLY
+    ```
+  choices:
+  - id: A
+    text: Area-level authentication on R1 cannot work with interface-level authentication on R2
+    explanation: Incorrect. Both enable type 2 on the link; mixing methods is allowed.
+  - id: B
+    text: R1 needs 'ip ospf authentication message-digest' as well
+    explanation: Incorrect. The area command already enables type 2 on all area 0 interfaces.
+  - id: C
+    text: The key IDs differ (1 and 2), so each router cannot find the key the other used
+    explanation: Correct. The key ID in each packet must exist on the receiver with the same key string.
+  - id: D
+    text: MD5 is not supported on IOS XE 17
+    explanation: Incorrect. MD5 is supported, although HMAC-SHA is preferred.
+  answer:
+  - C
+  explanation: Use the same key ID and key string on both sides. The enable method (area or interface) can differ.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0011
+  difficulty: hard
+  type: config-task
+  question: Configure HMAC-SHA-256 OSPFv2 authentication on R1 GigabitEthernet0/0 using a key chain named OSPF-KC, key ID 1, key string CHANGE_ME_LAB_ONLY.
+  model_answer: |-
+    key chain OSPF-KC
+     key 1
+      key-string CHANGE_ME_LAB_ONLY
+      cryptographic-algorithm hmac-sha-256
+    interface GigabitEthernet0/0
+     ip ospf authentication key-chain OSPF-KC
+  explanation: The neighbor needs the same key ID, key string and algorithm. Verify with 'show ip ospf interface Gi0/0' (cryptographic authentication enabled).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0012
+  difficulty: medium
+  type: single
+  question: R1 logs '%OSPF-4-DUP_RTRID_NBR' for a neighbor on GigabitEthernet0/0. What is the problem and the result?
+  choices:
+  - id: A
+    text: Two interfaces share a subnet; the route is installed twice
+    explanation: Incorrect. The message is about router IDs.
+  - id: B
+    text: The neighbor uses the same router ID as R1; the adjacency does not form
+    explanation: Correct. Router IDs must be unique.
+  - id: C
+    text: Two DRs exist on the segment; both stay in FULL
+    explanation: Incorrect. DR conflicts do not produce this message.
+  - id: D
+    text: The neighbor has a duplicate IP address on the link; OSPF disables the interface
+    explanation: Incorrect. OSPF does not shut interfaces.
+  answer:
+  - B
+  explanation: Set a unique 'router-id' and run 'clear ip ospf process' for it to take effect.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0013
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R1. R2 lists R1 as a neighbor in a different state. What is the most likely issue?
+    ```
+    R1# show ip ospf neighbor
+    Neighbor ID     Pri   State           Dead Time   Address         Interface
+    10.0.0.2          1   INIT/DROTHER    00:00:34    10.1.12.2       GigabitEthernet0/0
+    ```
+  choices:
+  - id: A
+    text: The dead intervals on the two routers differ, so the adjacency cannot progress
+    explanation: Incorrect. With mismatched timers, Hellos are dropped and no neighbor appears.
+  - id: B
+    text: The MTUs differ
+    explanation: Incorrect. An MTU mismatch shows EXSTART or EXCHANGE.
+  - id: C
+    text: The area types differ
+    explanation: Incorrect. Hellos with mismatched stub flags are discarded.
+  - id: D
+    text: R2 is not receiving R1's Hellos, so R1's router ID is missing from R2's Hellos
+    explanation: Correct. For example, an ACL on R2 drops OSPF from R1.
+  answer:
+  - D
+  explanation: INIT = Hellos received but not bidirectional yet. Check ACLs, filters and Layer 2 in the direction toward R2.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0014
+  difficulty: easy
+  type: single
+  question: Which protocol number must an ACL permit for OSPFv2 adjacencies to form?
+  choices:
+  - id: A
+    text: IP protocol 89
+    explanation: Correct. OSPF runs directly over IP.
+  - id: B
+    text: TCP port 89
+    explanation: Incorrect. OSPF does not use TCP.
+  - id: C
+    text: UDP port 520
+    explanation: Incorrect. UDP 520 is RIP.
+  - id: D
+    text: IP protocol 88
+    explanation: Incorrect. 88 is EIGRP.
+  answer:
+  - A
+  explanation: 'Example ACE: ''permit ospf any any'' (protocol 89).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0015
+  difficulty: medium
+  type: single
+  question: Which interface command enables OSPFv3 authentication with IPsec using SHA-1?
+  choices:
+  - id: A
+    text: ipv6 ospf authentication ipsec spi 500 sha1 <40-hex-digit key>
+    explanation: Correct. OSPFv3 relies on IPsec AH for authentication; SPI must be 256 or higher.
+  - id: B
+    text: ipv6 ospf message-digest-key 1 md5 <key>
+    explanation: Incorrect. OSPFv3 has no OSPFv2-style message-digest command.
+  - id: C
+    text: ipv6 ospf authentication-key <key>
+    explanation: Incorrect. There is no clear-text authentication in OSPFv3.
+  - id: D
+    text: ipv6 ospf authentication ipsec spi 100 sha1 <40-hex-digit key>
+    explanation: Incorrect. SPI values below 256 are not accepted.
+  answer:
+  - A
+  explanation: OSPFv3 (RFC 4552) removed its own authentication fields and uses IPsec. Newer releases also support the authentication trailer (RFC 7166) with key chains.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4552
+  - https://www.rfc-editor.org/rfc/rfc7166
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0016
+  difficulty: medium
+  type: single
+  question: R1 has area 1 configured as stub; R2's interface in area 1 is not configured as stub. What happens?
+  choices:
+  - id: A
+    text: They become neighbors and R2 becomes the ABR
+    explanation: Incorrect. The stub flag mismatch stops the adjacency.
+  - id: B
+    text: They become neighbors, but external routes are filtered on R1's interface in area 1
+    explanation: Incorrect. No adjacency forms.
+  - id: C
+    text: They do not become neighbors because the stub flag (E-bit) in the Hellos differs
+    explanation: Correct. All routers in an area must agree on the area type.
+  - id: D
+    text: R2 automatically becomes stub after the first Hello
+    explanation: Incorrect. OSPF does not change area types itself.
+  answer:
+  - C
+  explanation: Configure 'area 1 stub' on every router in area 1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0017
+  difficulty: hard
+  type: single
+  question: 'Two routers are connected with mismatched subnet masks: 10.1.12.1/29 and 10.1.12.2/30. When can they still become OSPF neighbors?'
+  choices:
+  - id: A
+    text: Never; the mask is checked on all network types
+    explanation: Incorrect. The mask is not checked on every network type.
+  - id: B
+    text: When the interfaces use network type point-to-point
+    explanation: Correct. RFC 2328 skips the mask check on point-to-point networks and virtual links.
+  - id: C
+    text: Only if both use network type broadcast
+    explanation: Incorrect. Broadcast networks check the mask.
+  - id: D
+    text: Only after 'ip ospf mtu-ignore'
+    explanation: Incorrect. MTU has nothing to do with masks.
+  answer:
+  - B
+  explanation: On broadcast/NBMA networks the network mask in the Hello must match.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0018
+  difficulty: medium
+  type: single
+  question: What does 'passive-interface GigabitEthernet0/1' do in an OSPF process?
+  choices:
+  - id: A
+    text: It stops advertising the Gi0/1 subnet while keeping neighbors
+    explanation: Incorrect. Neighbors go away; the subnet stays.
+  - id: B
+    text: It sends Hellos but ignores received LSAs
+    explanation: Incorrect. Passive interfaces send no Hellos.
+  - id: C
+    text: It makes the router ineligible to be DR on Gi0/1 only
+    explanation: Incorrect. That is 'ip ospf priority 0'.
+  - id: D
+    text: It stops sending and processing Hellos on Gi0/1, while the subnet is still advertised
+    explanation: Correct. No neighbors form on that interface.
+  answer:
+  - D
+  explanation: A passive interface used by mistake on a transit link explains a missing neighbor.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0019
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the outputs. Why don't R1 and R2 become neighbors?
+    ```
+    R1# show ip ospf interface Gi0/0 | include Timer
+      Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    R2# show ip ospf interface Gi0/0 | include Timer
+      Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5
+    ```
+  choices:
+  - id: A
+    text: The retransmit intervals must be different
+    explanation: Incorrect. They are equal and do not need to match.
+  - id: B
+    text: Wait intervals must be 4 times the dead interval
+    explanation: Incorrect. Wait equals the dead interval by default.
+  - id: C
+    text: Hello and dead intervals differ, so each router discards the other's Hellos
+    explanation: Correct. Both values must match.
+  - id: D
+    text: Hello 5 is below the minimum allowed value
+    explanation: Incorrect. 5 seconds is valid.
+  answer:
+  - C
+  explanation: Match 'ip ospf hello-interval' and 'ip ospf dead-interval' on both sides.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0020
+  difficulty: hard
+  type: single
+  question: Area 0 uses 'area 0 authentication message-digest'. A virtual link through area 1 connects ABR R2 to area 0. What is needed for the virtual link?
+  choices:
+  - id: A
+    text: A matching key on the virtual link, for example 'area 1 virtual-link 10.0.0.3 message-digest-key 1 md5 <key>'
+    explanation: Correct. The area 0 authentication type applies to the virtual link too.
+  - id: B
+    text: Nothing; virtual links never use authentication
+    explanation: Incorrect. A virtual link is an area 0 interface and uses area 0 authentication.
+  - id: C
+    text: Authentication configured for area 1 instead of area 0
+    explanation: Incorrect. The virtual link belongs to area 0.
+  - id: D
+    text: An IPsec tunnel between the virtual link endpoints
+    explanation: Incorrect. OSPFv2 virtual links use OSPF authentication.
+  answer:
+  - A
+  explanation: 'A common failure: area 0 authentication is added and the virtual link goes down because it has no key.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0021
+  difficulty: medium
+  type: multiple
+  question: Which two misconfigurations prevent a neighbor from appearing at all in 'show ip ospf neighbor'? (Choose two.)
+  choices:
+  - id: A
+    text: Mismatched authentication
+    explanation: Correct. Packets that fail authentication are dropped.
+  - id: B
+    text: Mismatched dead interval
+    explanation: Correct. Hellos with different timers are discarded.
+  - id: C
+    text: Both DROthers on a broadcast segment
+    explanation: Incorrect. The neighbor appears in 2WAY.
+  - id: D
+    text: Mismatched MTU
+    explanation: Incorrect. The neighbor appears in EXSTART or EXCHANGE.
+  - id: E
+    text: Different OSPF process IDs
+    explanation: Incorrect. Process IDs do not matter.
+  answer:
+  - A
+  - B
+  explanation: 'Read the neighbor state first: no entry, INIT, 2WAY or EXSTART point to different causes.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0022
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to R1's configuration. On which interface does R1 send OSPF packets without authentication?
+    ```
+    router ospf 1
+     area 0 authentication message-digest
+    interface GigabitEthernet0/0
+     ip ospf 1 area 0
+     ip ospf message-digest-key 1 md5 CHANGE_ME_LAB_ONLY
+    interface GigabitEthernet0/1
+     ip ospf 1 area 0
+     ip ospf authentication null
+    ```
+  choices:
+  - id: A
+    text: GigabitEthernet0/0
+    explanation: Incorrect. Gi0/0 inherits message-digest from the area command.
+  - id: B
+    text: Both interfaces
+    explanation: Incorrect. Gi0/0 uses message-digest.
+  - id: C
+    text: Neither interface
+    explanation: Incorrect. Gi0/1 explicitly uses null authentication.
+  - id: D
+    text: GigabitEthernet0/1
+    explanation: Correct. Interface-level 'ip ospf authentication null' overrides the area setting.
+  answer:
+  - D
+  explanation: Interface-level authentication settings take precedence over area-level ones.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original
+- id: enarsi-300-410-v1.1-1.10.b-q0023
+  difficulty: easy
+  type: single
+  question: By default, how is the OSPF dead interval related to the hello interval?
+  choices:
+  - id: A
+    text: It is equal to the hello interval
+    explanation: Incorrect. It is longer than the hello interval.
+  - id: B
+    text: It is four times the hello interval
+    explanation: Correct. Changing the hello interval also changes the default dead interval.
+  - id: C
+    text: It is twice the hello interval
+    explanation: Incorrect. The default factor is larger.
+  - id: D
+    text: It is three times the hello interval
+    explanation: Incorrect. 3x is the BGP keepalive/hold ratio.
+  answer:
+  - B
+  explanation: Hello 10 -> dead 40; hello 30 -> dead 120.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.rfc-editor.org/rfc/rfc5709
+  source: original

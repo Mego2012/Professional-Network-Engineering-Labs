@@ -1,0 +1,574 @@
+certification: enarsi-300-410-v1.1
+topic: 1.10.d
+questions:
+- id: enarsi-300-410-v1.1-1.10.d-q0001
+  difficulty: easy
+  type: single
+  question: R1 learns 10.5.0.0/24 as O, O IA, O E1 and O E2 routes. Which one is installed, regardless of cost?
+  choices:
+  - id: A
+    text: O IA (inter-area)
+    explanation: Incorrect. Inter-area is preferred only over external routes.
+  - id: B
+    text: O E1
+    explanation: Incorrect. E1 is preferred only over E2.
+  - id: C
+    text: The route with the lowest cost
+    explanation: Incorrect. Cost is compared only between routes of the same type.
+  - id: D
+    text: O (intra-area)
+    explanation: Correct. OSPF prefers intra-area over inter-area over external type 1 over external type 2.
+  answer:
+  - D
+  explanation: Route type is compared before cost. All OSPF route types share AD 110 by default.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0002
+  difficulty: easy
+  type: single
+  question: What is the default OSPF reference bandwidth on IOS XE?
+  choices:
+  - id: A
+    text: 1 Gbps
+    explanation: Incorrect. This must be configured with 'auto-cost reference-bandwidth 1000'.
+  - id: B
+    text: 100 Mbps
+    explanation: Correct. Cost = 100 Mbps / interface bandwidth, minimum 1.
+  - id: C
+    text: 155 Mbps
+    explanation: Incorrect. This is not a default value; it would have to be configured.
+  - id: D
+    text: 10 Gbps
+    explanation: Incorrect. This must be configured with 'auto-cost reference-bandwidth 10000'.
+  answer:
+  - B
+  explanation: With the default, FastEthernet, GigabitEthernet and faster links all get cost 1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0003
+  difficulty: easy
+  type: single
+  question: What metric type and cost does OSPF assign by default to routes redistributed from EIGRP?
+  choices:
+  - id: A
+    text: E2 with cost 20
+    explanation: Correct. Default seed metric is 20 (1 for routes from BGP), metric type 2.
+  - id: B
+    text: E1 with cost 20
+    explanation: Incorrect. The default metric type is 2.
+  - id: C
+    text: E2 with cost 1
+    explanation: Incorrect. Cost 1 is the default only for routes redistributed from BGP.
+  - id: D
+    text: E1 with the EIGRP metric converted to cost
+    explanation: Incorrect. OSPF does not convert EIGRP metrics.
+  answer:
+  - A
+  explanation: Use 'metric-type 1' and 'metric' on the redistribute command to change it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0004
+  difficulty: medium
+  type: calculation
+  question: All routers use 'auto-cost reference-bandwidth 10000'. A path leaves R1 on a 1 Gbps link, crosses a second 1 Gbps link and ends on a 100 Mbps link. What is the total OSPF cost?
+  choices:
+  - id: A
+    text: '3'
+    explanation: Incorrect. This is the cost with the default reference bandwidth (1 + 1 + 1).
+  - id: B
+    text: '21'
+    explanation: Incorrect. This uses 1 for the 100 Mbps link.
+  - id: C
+    text: '120'
+    explanation: Correct. 10 + 10 + 100 = 120, because 10000 Mbps / 1000 Mbps = 10 and 10000 / 100 = 100.
+  - id: D
+    text: '1200'
+    explanation: Incorrect. This uses a reference bandwidth of 100000.
+  answer:
+  - C
+  explanation: Cost per interface = reference bandwidth / interface bandwidth (Mbps), counted on outgoing interfaces along the path.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0005
+  difficulty: medium
+  type: single
+  question: With the default reference bandwidth, why can't OSPF prefer a 10 Gbps path over a 1 Gbps path with the same number of hops?
+  choices:
+  - id: A
+    text: Both get cost 1, because the result is below 1 and is rounded up to 1
+    explanation: Correct. Raise the reference bandwidth on all routers.
+  - id: B
+    text: OSPF ignores bandwidth and only counts hops
+    explanation: Incorrect. OSPF cost is derived from bandwidth.
+  - id: C
+    text: 10 Gbps interfaces always have cost 0, which OSPF treats as unusable
+    explanation: Incorrect. Minimum cost is 1.
+  - id: D
+    text: OSPF only supports interfaces up to 1 Gbps
+    explanation: Incorrect. OSPF supports any speed.
+  answer:
+  - A
+  explanation: Use 'auto-cost reference-bandwidth' with a value at or above the fastest link, on every router.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0006
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output. R1 knows two paths to 10.9.0.0/24: an intra-area path with cost 50 and an inter-area path with cost 20. Which path is installed?
+    ```
+    R1# show ip ospf database router adv-router 10.0.0.9 | include 10.9.0.0
+        Link ID: 10.9.0.0 (Network/subnet number)
+    R1# show ip ospf database summary 10.9.0.0 | include Advertising|Metric
+      Advertising Router: 10.0.0.2
+            Metric: 15
+    ```
+  choices:
+  - id: A
+    text: The inter-area path, because its cost is lower
+    explanation: Incorrect. Costs are compared only within the same route type.
+  - id: B
+    text: The intra-area path with cost 50
+    explanation: Correct. Intra-area routes are always preferred over inter-area routes.
+  - id: C
+    text: Both, as equal-cost paths
+    explanation: Incorrect. Different route types are never load-shared.
+  - id: D
+    text: Neither; the conflict removes the prefix
+    explanation: Incorrect. Both are valid; one is preferred.
+  answer:
+  - B
+  explanation: This can produce suboptimal routing when a prefix appears in two areas, for example a backdoor link.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0007
+  difficulty: medium
+  type: single
+  question: What is the difference between O E1 and O E2 routes?
+  choices:
+  - id: A
+    text: E1 routes come from EIGRP and E2 routes come from BGP
+    explanation: Incorrect. Metric type does not depend on the source protocol.
+  - id: B
+    text: E1 routes are allowed in stub areas and E2 routes are not
+    explanation: Incorrect. Stub areas block both.
+  - id: C
+    text: E2 routes are always preferred over E1 routes
+    explanation: Incorrect. E1 is preferred over E2.
+  - id: D
+    text: E1 cost includes the internal cost to the ASBR; E2 cost is only the external cost
+    explanation: Correct. E2 cost stays the same everywhere in the domain.
+  answer:
+  - D
+  explanation: Use E1 when several ASBRs advertise the same prefix and the internal distance should count.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0008
+  difficulty: hard
+  type: scenario
+  question: |-
+    ASBR1 and ASBR2 both redistribute 192.0.2.0/24 as E2 with cost 20. Refer to the output on R1. Why does R1 use ASBR2?
+    ```
+    R1# show ip route 192.0.2.0
+    Routing entry for 192.0.2.0/24
+      Known via "ospf 1", distance 110, metric 20, type extern 2, forward metric 30
+      Last update from 10.1.13.3 on GigabitEthernet0/1, 00:12:44 ago
+      Routing Descriptor Blocks:
+      * 10.1.13.3, from 10.0.0.12, 00:12:44 ago, via GigabitEthernet0/1
+          Route metric is 20, traffic share count is 1
+    R1# show ip ospf border-routers | include 10.0.0.1[12]
+    i 10.0.0.11 [40] via 10.1.12.2, GigabitEthernet0/0, ASBR, Area 0, SPF 9
+    i 10.0.0.12 [30] via 10.1.13.3, GigabitEthernet0/1, ASBR, Area 0, SPF 9
+    ```
+  choices:
+  - id: A
+    text: ASBR2 has the higher router ID
+    explanation: Incorrect. Router ID is not an E2 tie-breaker.
+  - id: B
+    text: E2 routes are installed from the ASBR that was learned first
+    explanation: Incorrect. The age of the LSA is not used.
+  - id: C
+    text: The E2 costs tie, so the lower forward metric (cost to the ASBR, 30 versus 40) wins
+    explanation: Correct. OSPF breaks E2 ties with the internal cost to the ASBR.
+  - id: D
+    text: Gi0/1 has a higher bandwidth
+    explanation: Incorrect. Only the forward metric matters here.
+  answer:
+  - C
+  explanation: If forward metrics were also equal, both paths would be installed (up to maximum-paths).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0009
+  difficulty: medium
+  type: single
+  question: ASBR1 advertises 198.51.100.0/24 as E1 and ASBR2 advertises it as E2 with a much lower total cost. Which route does R1 install?
+  choices:
+  - id: A
+    text: The E2 route, because its cost is lower
+    explanation: Incorrect. Cost is compared only for routes of the same type.
+  - id: B
+    text: Both, using unequal-cost load balancing
+    explanation: Incorrect. OSPF does not do unequal-cost load balancing.
+  - id: C
+    text: Neither, because of the metric type conflict
+    explanation: Incorrect. Both are valid routes.
+  - id: D
+    text: The E1 route
+    explanation: Correct. E1 is preferred over E2 regardless of cost.
+  answer:
+  - D
+  explanation: 'Order: O > O IA > O E1 > O E2 (NSSA N1/N2 follow the same logic).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0010
+  difficulty: medium
+  type: single
+  question: Which interface command sets an OSPF cost directly, overriding the cost from the reference bandwidth?
+  choices:
+  - id: A
+    text: bandwidth 50000
+    explanation: Incorrect. This changes the calculated cost but also affects other features.
+  - id: B
+    text: ip ospf cost 50
+    explanation: Correct. It sets the interface cost regardless of bandwidth.
+  - id: C
+    text: auto-cost reference-bandwidth 50
+    explanation: Incorrect. This is a router command that changes all calculated costs.
+  - id: D
+    text: ip ospf priority 50
+    explanation: Incorrect. Priority affects DR election only.
+  answer:
+  - B
+  explanation: '''ip ospf cost'' is the precise tool to steer intra-area paths.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0011
+  difficulty: easy
+  type: single
+  question: What is the default administrative distance of OSPF routes on IOS XE?
+  choices:
+  - id: A
+    text: '110'
+    explanation: Correct. All OSPF route types use 110 by default.
+  - id: B
+    text: '90'
+    explanation: Incorrect. 90 is EIGRP internal.
+  - id: C
+    text: '120'
+    explanation: Incorrect. 120 is RIP.
+  - id: D
+    text: '20'
+    explanation: Incorrect. 20 is eBGP.
+  answer:
+  - A
+  explanation: '''distance ospf intra-area X inter-area Y external Z'' can set different values per route type.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0012
+  difficulty: easy
+  type: single
+  question: How many equal-cost OSPF paths are installed by default?
+  choices:
+  - id: A
+    text: '1'
+    explanation: Incorrect. Load balancing is enabled by default.
+  - id: B
+    text: '2'
+    explanation: Incorrect. The default is higher.
+  - id: C
+    text: '4'
+    explanation: Correct. 'maximum-paths' changes it.
+  - id: D
+    text: '16'
+    explanation: Incorrect. Not the default.
+  answer:
+  - C
+  explanation: OSPF supports only equal-cost multipath.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0013
+  difficulty: hard
+  type: single
+  question: After 'auto-cost reference-bandwidth 10000' is configured on R1 only, users report suboptimal paths. What is the cause?
+  choices:
+  - id: A
+    text: The command requires a reload to take effect
+    explanation: Incorrect. It takes effect immediately.
+  - id: B
+    text: R1 stops forming adjacencies with routers using the default
+    explanation: Incorrect. Reference bandwidth is not checked in Hellos.
+  - id: C
+    text: Routers calculate costs with different references, so their SPF results are inconsistent
+    explanation: Correct. IOS XE warns that the reference bandwidth must be consistent on all routers.
+  - id: D
+    text: R1 starts advertising its own connected links to neighbors as external routes with type E2
+    explanation: Incorrect. Costs change, not route types.
+  answer:
+  - C
+  explanation: Configure the same reference bandwidth on every OSPF router.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0014
+  difficulty: medium
+  type: calculation
+  question: R1 is in area 1. Its cost to the ABR is 15. The ABR advertises 10.70.0.0/24 into area 1 in a type 3 LSA with metric 30. What cost does R1 install?
+  choices:
+  - id: A
+    text: '15'
+    explanation: Incorrect. This ignores the type 3 metric.
+  - id: B
+    text: '30'
+    explanation: Incorrect. This ignores R1's cost to the ABR.
+  - id: C
+    text: '450'
+    explanation: Incorrect. Costs are added, not multiplied.
+  - id: D
+    text: '45'
+    explanation: Correct. 15 + 30.
+  answer:
+  - D
+  explanation: Inter-area cost = cost to the ABR + metric in the type 3 LSA.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0015
+  difficulty: medium
+  type: config-task
+  question: The network has 1 Gbps and 10 Gbps links. Configure OSPF process 1 on a router so that a 10 Gbps link has cost 1 and a 1 Gbps link cost 10, and state where else this must be done.
+  model_answer: |-
+    router ospf 1
+     auto-cost reference-bandwidth 10000
+    ! Repeat the same command on every OSPF router in the domain.
+  explanation: 'The value is in Mbps: 10000 Mbps / 10000 Mbps = 1, 10000 / 1000 = 10.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0016
+  difficulty: hard
+  type: calculation
+  question: ASBR1 advertises 203.0.113.0/24 as E1 with external cost 20; R1's cost to ASBR1 is 35. ASBR2 advertises the same prefix as E2 with cost 10. Which route does R1 install, and with which metric?
+  choices:
+  - id: A
+    text: The E2 route with metric 10
+    explanation: Incorrect. E1 is preferred over E2.
+  - id: B
+    text: The E1 route with metric 55
+    explanation: Correct. E1 metric = 20 + 35 = 55, and E1 wins over E2.
+  - id: C
+    text: The E1 route with metric 20
+    explanation: Incorrect. E1 adds the internal cost.
+  - id: D
+    text: The E2 route with metric 45
+    explanation: Incorrect. E2 metrics do not include internal cost.
+  answer:
+  - B
+  explanation: Compare the route type first (E1 beats E2), then the cost within the same type.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0017
+  difficulty: medium
+  type: single
+  question: What is required for 'default-information originate' (without 'always') to advertise a default route into OSPF?
+  choices:
+  - id: A
+    text: A default route must exist in the router's routing table
+    explanation: Correct. Without it, nothing is advertised.
+  - id: B
+    text: The router must be an ABR
+    explanation: Incorrect. An ASBR originates the default route.
+  - id: C
+    text: The area must be a stub area
+    explanation: Incorrect. Stub areas get defaults from ABRs automatically.
+  - id: D
+    text: '''redistribute static'' must also be configured'
+    explanation: Incorrect. Redistribution is not required.
+  answer:
+  - A
+  explanation: With 'always', the default is advertised even without a default route in the RIB. Default type is E2 with cost 1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the costs on the outgoing interfaces. Which path does R1 use to reach the LAN behind R4?
+    ```
+    R1 Gi0/0 -> R2: cost 1        R1 Gi0/1 -> R3: cost 10
+    R2 Gi0/0 (link toward R1): cost 100
+    R2 Gi0/1 -> R4: cost 1        R3 Gi0/1 -> R4: cost 1
+    R4 Gi0/2 (LAN): cost 1
+    ```
+  choices:
+  - id: A
+    text: Through R3, because the R1-R2 link has cost 100 on R2
+    explanation: Incorrect. R2's cost toward R1 is used only for traffic leaving R2 toward R1.
+  - id: B
+    text: Both paths equally
+    explanation: Incorrect. The totals differ.
+  - id: C
+    text: Through R3 with total cost 11
+    explanation: Incorrect. The R3 path costs 12 (10 + 1 + 1), and the R2 path is lower.
+  - id: D
+    text: Through R2 with total cost 3 (1 + 1 + 1)
+    explanation: Correct. Only outgoing interface costs along the path count.
+  answer:
+  - D
+  explanation: OSPF cost is directional. Asymmetric costs can give asymmetric routing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0019
+  difficulty: medium
+  type: multiple
+  question: Which two settings change OSPF intra-area path selection? (Choose two.)
+  choices:
+  - id: A
+    text: ip ospf cost
+    explanation: Correct. Sets the interface cost directly.
+  - id: B
+    text: delay
+    explanation: Incorrect. Delay is an EIGRP metric component.
+  - id: C
+    text: distance ospf intra-area
+    explanation: Incorrect. AD only matters between routing sources.
+  - id: D
+    text: auto-cost reference-bandwidth
+    explanation: Correct. Changes calculated costs.
+  - id: E
+    text: ip ospf priority
+    explanation: Incorrect. Affects DR election only.
+  answer:
+  - A
+  - D
+  explanation: Interface bandwidth also changes the calculated cost, but it affects other features too.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0020
+  difficulty: medium
+  type: single
+  question: R1 has two OSPF paths to a prefix with costs 20 and 30. What does OSPF do?
+  choices:
+  - id: A
+    text: Installs only the cost 20 path
+    explanation: Correct. The higher cost path is not installed.
+  - id: B
+    text: Installs both and shares traffic 3:2
+    explanation: Incorrect. OSPF does not do unequal-cost load balancing.
+  - id: C
+    text: Installs both and uses the second only as backup
+    explanation: Incorrect. Only the best path is installed.
+  - id: D
+    text: Installs the path learned first
+    explanation: Incorrect. Cost decides.
+  answer:
+  - A
+  explanation: To share traffic, make costs equal; OSPF has no variance feature.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0021
+  difficulty: medium
+  type: single
+  question: In the route entry 'O E2 192.0.2.0/24 [110/20] via 10.1.12.2', what does 20 represent?
+  choices:
+  - id: A
+    text: The cost to the ASBR
+    explanation: Incorrect. That is the forward metric, not shown here.
+  - id: B
+    text: The external cost set by the ASBR, without internal cost
+    explanation: Correct. E2 metric does not grow inside the domain.
+  - id: C
+    text: The AD of the route
+    explanation: Incorrect. 110 is the AD.
+  - id: D
+    text: The sum of external and internal costs
+    explanation: Incorrect. That would be an E1 route.
+  answer:
+  - B
+  explanation: See the forward metric with 'show ip route <prefix>'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original
+- id: enarsi-300-410-v1.1-1.10.d-q0022
+  difficulty: easy
+  type: single
+  question: How is the OSPF cost of an interface calculated by default?
+  choices:
+  - id: A
+    text: 256 times the sum of bandwidth and delay
+    explanation: Incorrect. That resembles the EIGRP formula.
+  - id: B
+    text: Interface delay divided by 10
+    explanation: Incorrect. Delay is not used by OSPF.
+  - id: C
+    text: Reference bandwidth divided by interface bandwidth
+    explanation: Correct. Default reference is 100 Mbps.
+  - id: D
+    text: Number of hops to the destination
+    explanation: Incorrect. OSPF is not hop-count based.
+  answer:
+  - C
+  explanation: Results below 1 are rounded up to 1; 'ip ospf cost' overrides the calculation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc2328
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+  source: original

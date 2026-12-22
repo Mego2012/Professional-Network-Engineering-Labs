@@ -1,0 +1,596 @@
+certification: enarsi-300-410-v1.1
+topic: 1.11.a
+questions:
+- id: enarsi-300-410-v1.1-1.11.a-q0001
+  difficulty: easy
+  type: single
+  question: Which BGP path attribute carries IPv6 NLRI and its next hop in an UPDATE message?
+  choices:
+  - id: A
+    text: NEXT_HOP
+    explanation: Incorrect. NEXT_HOP is a 4-byte IPv4 field.
+  - id: B
+    text: AS_PATH
+    explanation: Incorrect. AS_PATH lists ASNs only.
+  - id: C
+    text: MP_REACH_NLRI
+    explanation: Correct. RFC 4760 carries AFI/SAFI, next hop and NLRI for other address families.
+  - id: D
+    text: EXTENDED COMMUNITY
+    explanation: Incorrect. Extended communities carry values such as route targets, not NLRI.
+  answer:
+  - C
+  explanation: MP_UNREACH_NLRI withdraws routes of other address families.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0002
+  difficulty: easy
+  type: single
+  question: Which AFI/SAFI pair identifies IPv6 unicast in MP-BGP?
+  choices:
+  - id: A
+    text: AFI 1 / SAFI 1
+    explanation: Incorrect. This is IPv4 unicast.
+  - id: B
+    text: AFI 2 / SAFI 1
+    explanation: Correct. AFI 2 = IPv6, SAFI 1 = unicast.
+  - id: C
+    text: AFI 2 / SAFI 128
+    explanation: Incorrect. SAFI 128 is MPLS-labeled VPN.
+  - id: D
+    text: AFI 1 / SAFI 2
+    explanation: Incorrect. This is IPv4 multicast.
+  answer:
+  - B
+  explanation: Capabilities in the OPEN message list the AFI/SAFI pairs each speaker supports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0003
+  difficulty: easy
+  type: single
+  question: Which command makes an IPv6 BGP neighbor exchange IPv6 unicast prefixes?
+  choices:
+  - id: A
+    text: neighbor 2001:DB8:12::2 activate (under address-family ipv6 unicast)
+    explanation: Correct. IPv6 neighbors must be activated in the IPv6 AF.
+  - id: B
+    text: neighbor 2001:DB8:12::2 remote-as 65002 ipv6
+    explanation: Incorrect. There is no such option on remote-as.
+  - id: C
+    text: bgp default ipv6-unicast
+    explanation: Incorrect. This command does not exist; only IPv4 has an auto-activate default.
+  - id: D
+    text: network 2001:DB8:12::/64 route-map ACTIVATE under address-family ipv6 unicast
+    explanation: Incorrect. network statements advertise prefixes; they do not enable neighbors.
+  answer:
+  - A
+  explanation: Define the neighbor (remote-as) under router bgp, then activate it in the address family.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0004
+  difficulty: medium
+  type: single
+  question: What is the effect of 'no bgp default ipv4-unicast'?
+  choices:
+  - id: A
+    text: IPv4 BGP routes are removed from the routing table until the process is cleared
+    explanation: Incorrect. Existing activations are kept.
+  - id: B
+    text: All neighbors use IPv6 transport
+    explanation: Incorrect. Transport depends on the neighbor address.
+  - id: C
+    text: BGP stops listening on TCP port 179
+    explanation: Incorrect. BGP still uses TCP 179.
+  - id: D
+    text: New neighbors are no longer activated in the IPv4 unicast AF automatically
+    explanation: Correct. Each neighbor must be activated in the AF where it should exchange routes.
+  answer:
+  - D
+  explanation: Common in dual-stack designs so that IPv6 neighbors do not also negotiate IPv4 unicast.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0005
+  difficulty: hard
+  type: scenario
+  question: |-
+    IPv6 prefixes are exchanged over an IPv4 eBGP session between R1 and R2. Refer to the output on R1. What fixes the problem?
+    ```
+    R1# show bgp ipv6 unicast 2001:DB8:20::/48
+    BGP routing table entry for 2001:DB8:20::/48, version 0
+    Paths: (1 available, no best path)
+      65002
+        ::FFFF:10.1.12.2 (inaccessible) from 10.1.12.2 (10.0.0.2)
+          Origin IGP, metric 0, localpref 100, valid, external
+    ```
+  choices:
+  - id: A
+    text: On R2, set a global IPv6 next hop outbound with a route-map
+    explanation: Correct. Over an IPv4 session the next hop becomes an IPv4-mapped address that R1 cannot reach.
+  - id: B
+    text: Enable 'ipv6 unicast-routing' on R2 and clear the BGP session afterwards
+    explanation: Incorrect. R2 is already sending the prefix.
+  - id: C
+    text: Clear the session with 'clear bgp ipv6 unicast * soft'
+    explanation: Incorrect. A refresh does not change the next hop.
+  - id: D
+    text: Add 'neighbor 10.1.12.2 ebgp-multihop 2'
+    explanation: Incorrect. The session is up; the problem is the next hop.
+  answer:
+  - A
+  explanation: For example 'set ipv6 next-hop 2001:DB8:12::2' in an outbound route-map on R2. Either set a global IPv6 next hop, or use a separate IPv6 session for the IPv6 AF.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0006
+  difficulty: medium
+  type: single
+  question: R9 has only IPv6 addresses. Why must 'bgp router-id' be configured before its BGP sessions come up?
+  choices:
+  - id: A
+    text: IPv6 sessions require the local router ID to match the router ID of the neighbor
+    explanation: Incorrect. Router IDs must be different.
+  - id: B
+    text: The router ID is used as the IPv6 next hop
+    explanation: Incorrect. Next hops are IPv6 addresses.
+  - id: C
+    text: The BGP identifier is a 32-bit value and cannot be derived from IPv6 addresses
+    explanation: Correct. Without an IPv4 address the router has no router ID.
+  - id: D
+    text: It is not needed; BGP uses the lowest IPv6 address
+    explanation: Incorrect. BGP cannot use an IPv6 address as its identifier.
+  answer:
+  - C
+  explanation: Configure 'bgp router-id 10.255.0.9' (any unique 32-bit value).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the configuration. The IPv6 session to 2001:DB8:12::2 is not shown in 'show bgp ipv6 unicast summary'. What is missing?
+    ```
+    router bgp 65001
+     no bgp default ipv4-unicast
+     neighbor 2001:DB8:12::2 remote-as 65002
+     address-family ipv6 unicast
+      network 2001:DB8:10::/48
+     exit-address-family
+    ```
+  choices:
+  - id: A
+    text: '''bgp default ipv4-unicast'' must stay enabled'
+    explanation: Incorrect. It only controls IPv4 activation.
+  - id: B
+    text: The network statement must be moved outside the address family to router mode
+    explanation: Incorrect. IPv6 networks go under the IPv6 AF.
+  - id: C
+    text: An update-source for the IPv6 neighbor
+    explanation: Incorrect. A directly connected neighbor does not need it.
+  - id: D
+    text: '''neighbor 2001:DB8:12::2 activate'' under address-family ipv6 unicast'
+    explanation: Correct. Without activation, the neighbor is not part of the IPv6 AF.
+  answer:
+  - D
+  explanation: Defining the neighbor is not enough; it must be activated in each AF it should exchange.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0008
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the configuration. R1 rejects 'address-family ipv4 vrf RED' under router bgp 65001, although OSPF and static routing work in VRF RED. What is the cause?
+    ```
+    vrf definition RED
+     address-family ipv4
+     exit-address-family
+    interface GigabitEthernet0/2
+     vrf forwarding RED
+     ip address 10.20.1.1 255.255.255.0
+    ```
+  choices:
+  - id: A
+    text: VRF-Lite cannot use BGP; only OSPF and EIGRP support VRF address families
+    explanation: Incorrect. BGP supports VRF address families.
+  - id: B
+    text: BGP needs a route distinguisher in the VRF, even without MPLS
+    explanation: Correct. Add 'rd 65001:1' under the VRF definition.
+  - id: C
+    text: The VRF must be defined with the legacy 'ip vrf' command
+    explanation: Incorrect. Both styles work.
+  - id: D
+    text: The BGP process must be in a private AS
+    explanation: Incorrect. Any AS works.
+  answer:
+  - B
+  explanation: BGP keeps VRF routes as VPN prefixes internally, so an RD is required even in VRF-Lite, unlike OSPF, EIGRP or static routes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0009
+  difficulty: medium
+  type: single
+  question: Why does 'network 2001:DB8:50::/48' under the IPv6 address family not originate the prefix?
+  choices:
+  - id: A
+    text: IPv6 network statements need the 'mask' keyword
+    explanation: Incorrect. IPv6 uses prefix-length notation.
+  - id: B
+    text: IPv6 prefixes must be redistributed; network does not work
+    explanation: Incorrect. network works for IPv6.
+  - id: C
+    text: The /48 prefix is too short to be carried in an IPv6 BGP UPDATE message
+    explanation: Incorrect. Any prefix length can be carried.
+  - id: D
+    text: Only the /64 is in the RIB, and network needs an exact match
+    explanation: Correct. Add a static route for the /48 to Null0 or summarize.
+  answer:
+  - D
+  explanation: Both IPv4 and IPv6 network statements need an exact match (prefix and length) in the RIB.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0010
+  difficulty: medium
+  type: config-task
+  question: 'R1 (AS 65001) peers with R2 (AS 65002) over two directly connected sessions: 192.0.2.2 for IPv4 and 2001:DB8:12::2 for IPv6. Disable automatic IPv4 activation, activate each neighbor only in its matching AF, and advertise 198.51.100.0/24 and 2001:DB8:100::/48 (both already in the RIB).'
+  model_answer: |-
+    router bgp 65001
+     bgp router-id 10.0.0.1
+     no bgp default ipv4-unicast
+     neighbor 192.0.2.2 remote-as 65002
+     neighbor 2001:DB8:12::2 remote-as 65002
+     address-family ipv4 unicast
+      network 198.51.100.0 mask 255.255.255.0
+      neighbor 192.0.2.2 activate
+     exit-address-family
+     address-family ipv6 unicast
+      network 2001:DB8:100::/48
+      neighbor 2001:DB8:12::2 activate
+     exit-address-family
+  explanation: Verify with 'show bgp ipv4 unicast summary' and 'show bgp ipv6 unicast summary'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0011
+  difficulty: medium
+  type: single
+  question: In VRF-Lite with BGP, where is a neighbor that belongs to VRF RED configured?
+  choices:
+  - id: A
+    text: Under router bgp, outside any address family
+    explanation: Incorrect. Those neighbors belong to the global table.
+  - id: B
+    text: Under the VRF definition
+    explanation: Incorrect. The VRF definition holds RD and route targets.
+  - id: C
+    text: Under 'address-family ipv4 vrf RED'
+    explanation: Correct. Neighbors and networks for the VRF are configured there.
+  - id: D
+    text: On the interface with 'ip bgp vrf RED'
+    explanation: Incorrect. There is no such interface command.
+  answer:
+  - C
+  explanation: The neighbor address must be reachable through an interface assigned to VRF RED.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0012
+  difficulty: medium
+  type: single
+  question: On IOS XE, what happens to an established BGP session when a new address family is activated for that neighbor?
+  choices:
+  - id: A
+    text: Nothing changes; the new AF is simply used from the next keepalive message
+    explanation: Incorrect. Capabilities are exchanged only in OPEN.
+  - id: B
+    text: The session is reset so that the new capability can be negotiated
+    explanation: Correct. Plan this in a change window.
+  - id: C
+    text: The session switches to IPv6 transport
+    explanation: Incorrect. Transport does not change.
+  - id: D
+    text: The new AF is rejected until the router reloads
+    explanation: Incorrect. No reload is needed.
+  answer:
+  - B
+  explanation: Multiprotocol capabilities are advertised in OPEN messages, so a new AF needs a new session.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0013
+  difficulty: hard
+  type: multiple
+  question: Which two statements about multiprotocol BGP are true? (Choose two.)
+  choices:
+  - id: A
+    text: IPv6 sessions use a different TCP port than IPv4 sessions
+    explanation: Incorrect. Both use TCP 179.
+  - id: B
+    text: The next hop for IPv6 NLRI is carried inside MP_REACH_NLRI
+    explanation: Correct. The NEXT_HOP attribute is IPv4-only.
+  - id: C
+    text: Each address family needs its own AS number
+    explanation: Incorrect. One AS number covers all AFs.
+  - id: D
+    text: Supported address families are negotiated as capabilities in the OPEN message
+    explanation: Correct. Each side lists its AFI/SAFI pairs.
+  - id: E
+    text: An IPv6 session can only carry IPv6 prefixes
+    explanation: Incorrect. A session can carry several AFs.
+  answer:
+  - B
+  - D
+  explanation: One TCP session can carry several AFs, or separate sessions can be used per AF.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0014
+  difficulty: easy
+  type: single
+  question: Which command shows the IPv6 unicast BGP table?
+  choices:
+  - id: A
+    text: show bgp ipv6 unicast
+    explanation: Correct. It lists all IPv6 unicast paths with their attributes.
+  - id: B
+    text: show ip bgp
+    explanation: Incorrect. This shows IPv4 unicast.
+  - id: C
+    text: show bgp ipv6 unicast summary
+    explanation: Incorrect. summary shows neighbors and prefix counts, not the paths.
+  - id: D
+    text: show ip bgp ipv6
+    explanation: Incorrect. Not a valid command form.
+  answer:
+  - A
+  explanation: Add 'summary' for neighbor status in this AF.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0015
+  difficulty: medium
+  type: single
+  question: Two VRFs on the same router both carry 10.10.0.0/16 in BGP. What keeps the two BGP entries apart?
+  choices:
+  - id: A
+    text: Each VRF's route distinguisher makes the prefixes unique
+    explanation: Correct. RD:prefix forms a unique VPN prefix.
+  - id: B
+    text: The route targets are compared first
+    explanation: Incorrect. Route targets control import and export.
+  - id: C
+    text: BGP chooses one of them as best and drops the other
+    explanation: Incorrect. Both are kept.
+  - id: D
+    text: The AS path of each prefix, which includes the VRF identifier
+    explanation: Incorrect. AS path does not include any VRF information.
+  answer:
+  - A
+  explanation: This is why BGP requires an RD for each VRF it serves.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    An iBGP IPv6 session between loopbacks stays in Active. Refer to R1's configuration. What is missing?
+    ```
+    router bgp 65001
+     neighbor 2001:DB8:FF::2 remote-as 65001
+     address-family ipv6 unicast
+      neighbor 2001:DB8:FF::2 activate
+    interface Loopback0
+     ipv6 address 2001:DB8:FF::1/128
+    ```
+  choices:
+  - id: A
+    text: ebgp-multihop for the iBGP peer
+    explanation: Incorrect. iBGP is not limited to TTL 1.
+  - id: B
+    text: '''neighbor 2001:DB8:FF::2 update-source Loopback0'''
+    explanation: Correct. Without it, R1 sources from the outgoing interface and R2 rejects the connection.
+  - id: C
+    text: '''no bgp default ipv4-unicast'' so that the IPv6 session can be established'
+    explanation: Incorrect. It does not affect TCP setup.
+  - id: D
+    text: '''neighbor 2001:DB8:FF::2 send-community'''
+    explanation: Incorrect. Communities do not affect the session.
+  answer:
+  - B
+  explanation: update-source works for IPv6 peers too; also confirm the IGP carries the loopbacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0017
+  difficulty: easy
+  type: single
+  question: Which transport do IPv4 and IPv6 BGP sessions use?
+  choices:
+  - id: A
+    text: UDP port 179
+    explanation: Incorrect. BGP uses TCP.
+  - id: B
+    text: IP protocol 89
+    explanation: Incorrect. That is OSPF.
+  - id: C
+    text: TCP port 179
+    explanation: Correct. Both address families use TCP 179.
+  - id: D
+    text: TCP port 646
+    explanation: Incorrect. That is LDP.
+  answer:
+  - C
+  explanation: A firewall must permit TCP 179 in both directions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0018
+  difficulty: medium
+  type: single
+  question: By default on IOS XE, an IPv6 neighbor defined with 'neighbor 2001:DB8:12::2 remote-as 65002' is activated in which address family?
+  choices:
+  - id: A
+    text: IPv6 unicast
+    explanation: Incorrect. IPv6 activation is never automatic.
+  - id: B
+    text: Both IPv4 unicast and IPv6 unicast, based on the neighbor address
+    explanation: Incorrect. Only IPv4 is automatic.
+  - id: C
+    text: None
+    explanation: Incorrect. IPv4 unicast is automatic unless disabled.
+  - id: D
+    text: IPv4 unicast, because 'bgp default ipv4-unicast' is enabled
+    explanation: Correct. This is why many designs disable it.
+  answer:
+  - D
+  explanation: With the default left on, the IPv6 session also negotiates IPv4 unicast.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0019
+  difficulty: medium
+  type: single
+  question: Which command shows BGP routes that are installed in the routing table of VRF RED?
+  choices:
+  - id: A
+    text: show ip route bgp
+    explanation: Incorrect. This shows the global table.
+  - id: B
+    text: show bgp ipv4 unicast
+    explanation: Incorrect. This shows the global BGP table.
+  - id: C
+    text: show ip vrf interfaces RED
+    explanation: Incorrect. It lists the interfaces in the VRF, not its routes.
+  - id: D
+    text: show ip route vrf RED bgp
+    explanation: Correct. It filters the VRF routing table for BGP routes.
+  answer:
+  - D
+  explanation: For the BGP table itself, use 'show bgp vpnv4 unicast vrf RED' or 'show ip bgp vpnv4 vrf RED'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0020
+  difficulty: hard
+  type: multiple
+  question: IPv6 prefixes sent over an IPv4 BGP session arrive with an IPv4-mapped next hop. Which two solutions work? (Choose two.)
+  choices:
+  - id: A
+    text: An outbound route-map on the sender that sets a global IPv6 next hop
+    explanation: Correct. 'set ipv6 next-hop' replaces the mapped address.
+  - id: B
+    text: Enabling 'bgp default ipv4-unicast'
+    explanation: Incorrect. It controls IPv4 activation only.
+  - id: C
+    text: Adding 'ebgp-multihop 255'
+    explanation: Incorrect. TTL does not change the next hop.
+  - id: D
+    text: Running the IPv6 AF over a separate IPv6 neighbor session
+    explanation: Correct. The next hop is then the IPv6 peer address.
+  - id: E
+    text: Configuring 'soft-reconfiguration inbound'
+    explanation: Incorrect. It stores received routes; it does not change them.
+  answer:
+  - A
+  - D
+  explanation: An inbound route-map on the receiver that sets the next hop also works.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0021
+  difficulty: medium
+  type: single
+  question: What is the role of AFI and SAFI in MP-BGP?
+  choices:
+  - id: A
+    text: They identify the protocol family and the kind of NLRI carried
+    explanation: Correct. For example AFI 1/SAFI 1 = IPv4 unicast.
+  - id: B
+    text: They identify the BGP version and the type of message carried in the packet
+    explanation: Incorrect. Message type is in the header.
+  - id: C
+    text: They identify the neighbor's AS and router ID
+    explanation: Incorrect. Those are in the OPEN message.
+  - id: D
+    text: They identify the TCP session and port
+    explanation: Incorrect. TCP identifies sessions.
+  answer:
+  - A
+  explanation: 'AFI: address family (IPv4, IPv6). SAFI: unicast, multicast, VPN, etc.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original
+- id: enarsi-300-410-v1.1-1.11.a-q0022
+  difficulty: easy
+  type: single
+  question: In which BGP message do two speakers advertise the address families they support?
+  choices:
+  - id: A
+    text: UPDATE
+    explanation: Incorrect. UPDATE carries routes, after the session is established.
+  - id: B
+    text: OPEN
+    explanation: Correct. Capabilities, including multiprotocol AFI/SAFI pairs, are exchanged in OPEN.
+  - id: C
+    text: KEEPALIVE
+    explanation: Incorrect. KEEPALIVE has no payload apart from the header.
+  - id: D
+    text: NOTIFICATION
+    explanation: Incorrect. NOTIFICATION reports an error and closes the session.
+  answer:
+  - B
+  explanation: If the peers share no address family capability, no routes can be exchanged.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.rfc-editor.org/rfc/rfc4760
+  - https://www.rfc-editor.org/rfc/rfc2545
+  source: original

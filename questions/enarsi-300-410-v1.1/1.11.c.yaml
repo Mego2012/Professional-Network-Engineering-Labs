@@ -1,0 +1,638 @@
+certification: enarsi-300-410-v1.1
+topic: 1.11.c
+questions:
+- id: enarsi-300-410-v1.1-1.11.c-q0001
+  difficulty: easy
+  type: single
+  question: On a Cisco router, which attribute is compared first in the BGP best-path algorithm, after the next hop is confirmed reachable?
+  choices:
+  - id: A
+    text: Local preference
+    explanation: Incorrect. Compared right after weight.
+  - id: B
+    text: AS_PATH length
+    explanation: Incorrect. Compared after weight, local preference and locally originated.
+  - id: C
+    text: Weight
+    explanation: Correct. Cisco-specific, highest wins.
+  - id: D
+    text: MED
+    explanation: Incorrect. Compared much later.
+  answer:
+  - C
+  explanation: Weight > local preference > locally originated > AS_PATH > origin > MED > eBGP over iBGP > IGP metric to next hop > ... > router ID > neighbor address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0002
+  difficulty: easy
+  type: single
+  question: What is the default BGP local preference?
+  choices:
+  - id: A
+    text: '0'
+    explanation: Incorrect. 0 is the default weight for learned routes.
+  - id: B
+    text: '32768'
+    explanation: Incorrect. 32768 is the weight of locally originated routes.
+  - id: C
+    text: '200'
+    explanation: Incorrect. 200 must be configured.
+  - id: D
+    text: '100'
+    explanation: Correct. Highest local preference wins.
+  answer:
+  - D
+  explanation: Change it for the whole router with 'bgp default local-preference' or per route with a route-map.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0003
+  difficulty: easy
+  type: single
+  question: What is the scope of the BGP weight attribute?
+  choices:
+  - id: A
+    text: It is sent to all iBGP peers
+    explanation: Incorrect. Weight is never sent.
+  - id: B
+    text: It is local to the router where it is set
+    explanation: Correct. It influences only that router's choice.
+  - id: C
+    text: It is sent to eBGP peers only
+    explanation: Incorrect. Weight is never sent.
+  - id: D
+    text: It is carried across all ASes like AS_PATH
+    explanation: Incorrect. Weight is not a BGP path attribute on the wire.
+  answer:
+  - B
+  explanation: Weight is Cisco-specific. Use local preference to influence the whole AS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0004
+  difficulty: easy
+  type: single
+  question: Which ORIGIN value is preferred in BGP best-path selection?
+  choices:
+  - id: A
+    text: IGP (i)
+    explanation: Correct. IGP < EGP < incomplete.
+  - id: B
+    text: EGP (e)
+    explanation: Incorrect. EGP is preferred over incomplete only.
+  - id: C
+    text: Incomplete (?)
+    explanation: Incorrect. Incomplete is least preferred.
+  - id: D
+    text: All are equal
+    explanation: Incorrect. Origin is a tie-breaker step.
+  answer:
+  - A
+  explanation: Routes from 'network' get origin IGP; redistributed routes get incomplete.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0005
+  difficulty: medium
+  type: single
+  question: By default, when does a Cisco router compare MED between two paths?
+  choices:
+  - id: A
+    text: Always, for every path to the prefix, from any neighbor AS
+    explanation: Incorrect. That requires 'bgp always-compare-med'.
+  - id: B
+    text: Only for iBGP paths
+    explanation: Incorrect. MED is set by and compared for eBGP neighbors' routes.
+  - id: C
+    text: Only when both paths come from the same neighboring AS
+    explanation: Correct. MED is a hint from one neighbor AS.
+  - id: D
+    text: Never, unless 'bgp deterministic-med' is set
+    explanation: Incorrect. deterministic-med changes the comparison order, not whether MED is compared.
+  answer:
+  - C
+  explanation: Lower MED wins when compared; 'bgp always-compare-med' compares across ASes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0006
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R1. Which path is best, and why?
+    ```
+         Network          Next Hop            Metric LocPrf Weight Path
+     *   198.51.100.0/24  10.255.0.2               0    200      0 65020 65050 i
+     *>                   10.1.13.3                0           100 65030 65050 65050 i
+    ```
+  choices:
+  - id: A
+    text: The path through 10.255.0.2, because its local preference is higher
+    explanation: Incorrect. Weight is compared before local preference.
+  - id: B
+    text: The path through 10.1.13.3, because its weight is higher
+    explanation: Correct. Weight 100 beats 0 before any other attribute is compared.
+  - id: C
+    text: The path through 10.255.0.2, because its AS path is shorter
+    explanation: Incorrect. AS path is compared after weight and local preference.
+  - id: D
+    text: The path through 10.1.13.3, because it is an eBGP path
+    explanation: Incorrect. eBGP over iBGP comes much later.
+  answer:
+  - B
+  explanation: Weight is local and is checked first. This is why weight can override a policy set with local preference elsewhere in the AS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0007
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output on R1. Weight and local preference are equal. Which path is best?
+    ```
+         Network          Next Hop            Metric LocPrf Weight Path
+     *   203.0.113.0/24   10.1.12.2                0             0 65020 65040 65060 i
+     *                    10.1.13.3               50             0 65030 65060 i
+    ```
+  choices:
+  - id: A
+    text: The path through 10.1.12.2, because its MED is lower
+    explanation: Incorrect. AS path length is compared before MED.
+  - id: B
+    text: Both, as BGP multipath is on by default
+    explanation: Incorrect. BGP installs one path by default.
+  - id: C
+    text: The path through 10.1.12.2, because it was learned first from its neighbor
+    explanation: Incorrect. Shorter AS path wins first.
+  - id: D
+    text: The path through 10.1.13.3, because its AS path is shorter
+    explanation: Correct. 2 ASNs beat 3 ASNs before MED is considered.
+  answer:
+  - D
+  explanation: Shortest AS_PATH wins (an AS_SET counts as 1, confederation segments are not counted).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0008
+  difficulty: medium
+  type: single
+  question: Two paths to a prefix tie on weight, local preference, AS path, origin and MED. One is learned from eBGP and one from iBGP. Which is preferred?
+  choices:
+  - id: A
+    text: The eBGP path
+    explanation: Correct. eBGP over iBGP is the next step.
+  - id: B
+    text: The iBGP path
+    explanation: Incorrect. eBGP is preferred.
+  - id: C
+    text: The path with the lower router ID, before anything else
+    explanation: Incorrect. Router ID is a late tie-breaker.
+  - id: D
+    text: Both are installed as equal paths
+    explanation: Incorrect. Only one best path by default.
+  answer:
+  - A
+  explanation: eBGP routes have AD 20 and iBGP 200 as well.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0009
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output on R1. Paths have equal weight, local preference, AS path length and origin. Why isn't the path with MED 10 the best?
+    ```
+         Network          Next Hop            Metric LocPrf Weight Path
+     *>  192.0.2.0/24     10.1.12.2               50             0 65020 65090 i
+     *                    10.1.13.3               10             0 65030 65090 i
+    ```
+  choices:
+  - id: A
+    text: Higher MED is preferred
+    explanation: Incorrect. Lower MED is preferred.
+  - id: B
+    text: MED is compared only for iBGP paths
+    explanation: Incorrect. MED is compared for paths from the same neighbor AS.
+  - id: C
+    text: MED 10 is treated as missing
+    explanation: Incorrect. A value of 10 is a real MED.
+  - id: D
+    text: The paths come from different neighboring ASes (65020 and 65030), so MED is not compared
+    explanation: Correct. Selection falls through to later steps, such as the oldest eBGP path.
+  answer:
+  - D
+  explanation: Use 'bgp always-compare-med' (consistently on all routers) to compare MED across ASes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0010
+  difficulty: medium
+  type: single
+  question: How does IOS XE treat a path that has no MED, by default?
+  choices:
+  - id: A
+    text: As MED 0, the best possible value
+    explanation: Correct. Missing MED is treated as 0 by default.
+  - id: B
+    text: As the worst possible MED (4294967295)
+    explanation: Incorrect. This requires 'bgp bestpath med missing-as-worst'.
+  - id: C
+    text: It is not valid for best-path selection
+    explanation: Incorrect. It remains valid.
+  - id: D
+    text: As MED 100
+    explanation: Incorrect. 100 is the default local preference.
+  answer:
+  - A
+  explanation: This can make paths without MED win unexpectedly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0011
+  difficulty: medium
+  type: single
+  question: What weight does a Cisco router assign to a route it originates with a 'network' statement?
+  choices:
+  - id: A
+    text: '0'
+    explanation: Incorrect. 0 is the default for learned routes.
+  - id: B
+    text: '32768'
+    explanation: Correct. Locally originated routes get weight 32768.
+  - id: C
+    text: '100'
+    explanation: Incorrect. 100 is the default local preference.
+  - id: D
+    text: '65535'
+    explanation: Incorrect. 65535 is not a default weight value.
+  answer:
+  - B
+  explanation: Together with the 'locally originated' step, this makes a router prefer its own routes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0012
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the output on R1. What does 'r>' mean for 10.30.0.0/16?
+    ```
+         Network          Next Hop            Metric LocPrf Weight Path
+     r>i 10.30.0.0/16     10.255.0.4               0    100      0 i
+    R1# show ip route 10.30.0.0
+    Routing entry for 10.30.0.0/16
+      Known via "ospf 1", distance 110, metric 3, type intra area
+    ```
+  choices:
+  - id: A
+    text: The route is rejected by an inbound route-map
+    explanation: Incorrect. Filtered routes are not shown.
+  - id: B
+    text: The route was removed by route dampening after it flapped several times
+    explanation: Incorrect. Dampened routes show 'd'.
+  - id: C
+    text: 'The best path is not installed: OSPF (AD 110) beats iBGP (AD 200)'
+    explanation: Correct. This is a RIB failure, not an error.
+  - id: D
+    text: The route was learned from a route reflector
+    explanation: Incorrect. Reflection is shown in the path detail.
+  answer:
+  - C
+  explanation: '''show ip bgp rib-failure'' lists such routes. BGP still advertises them unless ''bgp suppress-inactive'' is configured.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0013
+  difficulty: medium
+  type: single
+  question: Two iBGP paths tie on all attributes up to eBGP over iBGP. Which attribute decides next?
+  choices:
+  - id: A
+    text: The highest router ID
+    explanation: Incorrect. Router ID comes later and lowest wins.
+  - id: B
+    text: The oldest path among the iBGP paths received
+    explanation: Incorrect. Oldest path applies to eBGP paths.
+  - id: C
+    text: The lowest IGP metric to the BGP next hop
+    explanation: 'Correct. Hot-potato routing: leave the AS as soon as possible.'
+  - id: D
+    text: The highest weight
+    explanation: Incorrect. Weight is the first step, already equal.
+  answer:
+  - C
+  explanation: 'Then: multipath check, oldest eBGP path, lowest router ID, shortest cluster list, lowest neighbor address.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0014
+  difficulty: hard
+  type: single
+  question: Two eBGP paths tie through the IGP metric step. Path A was learned 2 hours ago from router ID 10.0.0.9; path B 5 minutes ago from router ID 10.0.0.2. Which is best by default?
+  choices:
+  - id: A
+    text: Path A, because it is the oldest eBGP path
+    explanation: Correct. This reduces route flapping.
+  - id: B
+    text: Path B, because of the lower router ID
+    explanation: Incorrect. The oldest-path step comes first for eBGP paths.
+  - id: C
+    text: Path B, because it is the most recently received path
+    explanation: Incorrect. Older wins.
+  - id: D
+    text: Both are installed
+    explanation: Incorrect. Multipath is not enabled by default.
+  answer:
+  - A
+  explanation: '''bgp bestpath compare-routerid'' skips the oldest-path step.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0015
+  difficulty: medium
+  type: single
+  question: What is the final tie-breaker in the Cisco BGP best-path algorithm?
+  choices:
+  - id: A
+    text: Highest router ID
+    explanation: Incorrect. Lowest router ID is used, and it is not the last step.
+  - id: B
+    text: Shortest CLUSTER_LIST length
+    explanation: Incorrect. Cluster list length comes before the last step.
+  - id: C
+    text: Highest MED
+    explanation: Incorrect. Lowest MED, and much earlier.
+  - id: D
+    text: Lowest neighbor IP address
+    explanation: Correct. This is the final step.
+  answer:
+  - D
+  explanation: Neighbor address is the address configured in the neighbor statement.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to R1's BGP table (all paths eBGP, weight 0, no local preference changes). Which path is best?
+    ```
+         Network          Next Hop            Metric LocPrf Weight Path
+     *   172.16.0.0/16    10.1.12.2                0             0 65020 65070 ?
+     *                    10.1.13.3               30             0 65030 65070 i
+     *                    10.1.14.4                0             0 65040 65050 65070 i
+    ```
+  choices:
+  - id: A
+    text: Through 10.1.12.2, because its MED is 0
+    explanation: Incorrect. Origin is checked before MED.
+  - id: B
+    text: Through 10.1.13.3, because origin IGP beats incomplete when AS paths tie
+    explanation: Correct. 10.1.14.4 loses on AS path length first.
+  - id: C
+    text: Through 10.1.14.4, because its MED is 0 and origin is IGP
+    explanation: Incorrect. Its AS path is longer.
+  - id: D
+    text: Through 10.1.12.2, because it has the lowest neighbor address
+    explanation: Incorrect. The neighbor address is the last tie-breaker.
+  answer:
+  - B
+  explanation: 'Step by step: AS path removes 10.1.14.4; origin removes the ''?'' path.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0017
+  difficulty: medium
+  type: scenario
+  question: |-
+    Refer to the output. Why is this path not used?
+    ```
+    R1# show ip bgp 10.80.0.0/16
+    BGP routing table entry for 10.80.0.0/16, version 0
+    Paths: (1 available, no best path)
+      65080
+        10.1.80.1 (inaccessible) from 10.255.0.2 (10.255.0.2)
+          Origin IGP, metric 0, localpref 100, valid, internal
+    ```
+  choices:
+  - id: A
+    text: Its next hop is not reachable in the routing table
+    explanation: Correct. Paths with unreachable next hops are not candidates.
+  - id: B
+    text: Local preference 100 is too low for the route to be installed
+    explanation: Incorrect. Local preference only compares paths.
+  - id: C
+    text: It is an internal path
+    explanation: Incorrect. Internal paths are used normally.
+  - id: D
+    text: The origin is IGP
+    explanation: Incorrect. IGP origin is the best value.
+  answer:
+  - A
+  explanation: Fix with next-hop-self on the advertising iBGP peer, or advertise the next-hop network into the IGP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0018
+  difficulty: medium
+  type: multiple
+  question: For which two BGP attributes is the higher value preferred? (Choose two.)
+  choices:
+  - id: A
+    text: MED
+    explanation: Incorrect. Lowest MED wins.
+  - id: B
+    text: Router ID
+    explanation: Incorrect. Lowest router ID wins.
+  - id: C
+    text: AS_PATH length
+    explanation: Incorrect. Shortest wins.
+  - id: D
+    text: Local preference
+    explanation: Correct. Highest local preference wins.
+  - id: E
+    text: Weight
+    explanation: Correct. Highest weight wins.
+  answer:
+  - D
+  - E
+  explanation: 'Higher: weight, local preference. Lower: AS path length, origin code, MED, IGP metric, router ID, neighbor address.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0019
+  difficulty: medium
+  type: single
+  question: In the line ' *>i 10.40.0.0/16  10.255.0.4  0  100  0 65010 i', what do the two 'i' characters mean?
+  choices:
+  - id: A
+    text: Both mean the route is internal
+    explanation: Incorrect. They have different meanings.
+  - id: B
+    text: The first means IGP origin and the last means internal
+    explanation: Incorrect. It is the other way around.
+  - id: C
+    text: Both mean ORIGIN IGP
+    explanation: Incorrect. The first is a status code.
+  - id: D
+    text: The first (after '>') means learned from iBGP; the last means ORIGIN IGP
+    explanation: Correct. Status code and origin code are separate.
+  answer:
+  - D
+  explanation: Status codes appear at the start of the line; origin codes at the end of the Path column.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0020
+  difficulty: hard
+  type: single
+  question: An engineer enables 'maximum-paths 2' for eBGP. Which condition must two paths meet to be installed together?
+  choices:
+  - id: A
+    text: They must have different neighbor ASes
+    explanation: Incorrect. They must have the same AS path.
+  - id: B
+    text: They must match on weight, local preference, AS path, origin, MED and IGP metric
+    explanation: Correct. Equal attributes up to the multipath step.
+  - id: C
+    text: They must have different origin codes
+    explanation: Incorrect. Origin must match.
+  - id: D
+    text: They must be learned within the same minute
+    explanation: Incorrect. Age is not a condition.
+  answer:
+  - B
+  explanation: '''bgp bestpath as-path multipath-relax'' allows different AS paths of the same length.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0021
+  difficulty: easy
+  type: single
+  question: Which BGP attribute is well-known mandatory?
+  choices:
+  - id: A
+    text: MED (MULTI_EXIT_DISC)
+    explanation: Incorrect. Optional non-transitive.
+  - id: B
+    text: LOCAL_PREF
+    explanation: Incorrect. Well-known discretionary.
+  - id: C
+    text: AS_PATH
+    explanation: Correct. ORIGIN, AS_PATH and NEXT_HOP are well-known mandatory.
+  - id: D
+    text: COMMUNITY
+    explanation: Incorrect. Optional transitive.
+  answer:
+  - C
+  explanation: Well-known mandatory attributes are in every UPDATE that advertises a route.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0022
+  difficulty: medium
+  type: single
+  question: Which statement about LOCAL_PREF is correct?
+  choices:
+  - id: A
+    text: It is sent to eBGP peers to influence their outbound traffic
+    explanation: Incorrect. It is not sent to eBGP peers.
+  - id: B
+    text: It is exchanged only between iBGP peers inside one AS
+    explanation: Correct. It influences how the whole AS leaves toward a prefix.
+  - id: C
+    text: Lower values are preferred
+    explanation: Incorrect. Higher values are preferred.
+  - id: D
+    text: It is compared before weight
+    explanation: Incorrect. Weight is compared first.
+  answer:
+  - B
+  explanation: Set it inbound on eBGP routes so all iBGP routers prefer the same exit.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0023
+  difficulty: hard
+  type: single
+  question: What does 'bgp bestpath med missing-as-worst' change?
+  choices:
+  - id: A
+    text: MED is compared between different neighbor ASes
+    explanation: Incorrect. That is always-compare-med.
+  - id: B
+    text: Paths without MED are deleted
+    explanation: Incorrect. They remain valid.
+  - id: C
+    text: A path without MED is treated as MED 4294967295 instead of 0
+    explanation: Correct. Paths without MED then lose MED comparisons.
+  - id: D
+    text: MED becomes a higher-is-better value
+    explanation: Incorrect. Lower MED still wins.
+  answer:
+  - C
+  explanation: Apply it consistently on all routers in the AS to avoid inconsistent decisions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
+- id: enarsi-300-410-v1.1-1.11.c-q0024
+  difficulty: medium
+  type: config-task
+  question: R1 receives the same prefixes from ISP-A (10.1.12.2) and ISP-B (10.1.13.3). Make R1 alone prefer all routes from ISP-A, without affecting other routers in the AS.
+  model_answer: |-
+    router bgp 65001
+     neighbor 10.1.12.2 weight 200
+    ! then: clear ip bgp 10.1.12.2 soft in
+  explanation: Weight is local and is compared first. For an AS-wide preference, set local preference inbound instead.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1.pdf
+  - https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+  - https://www.rfc-editor.org/rfc/rfc4271
+  source: original
