@@ -121,7 +121,7 @@ vlan 10
 
 **في الشبكة المعتمدة على الـ Controller (Controller-based)** يوجد برنامج مركزي هو **الـ Controller** يرى كل الأجهزة، ويتولى إعدادها ومراقبتها، وأحياناً يتولى جزءاً من قرارات التحكم. يعبر المهندس عن **النية (Intent)**، مثل «الكاميرات معزولة عن المستخدمين»، والـ Controller يترجمها إلى إعدادات تُدفع إلى كل الأجهزة المعنية. يتصل الـ Controller بالتطبيقات عبر **Northbound API** وبالأجهزة عبر **Southbound API**، وهما موضوع القسم 6.3.b.
 
-أمثلة من Cisco: **Catalyst Center** (المعروف سابقاً DNA Center) لشبكات الحرم، و**Catalyst SD-WAN Manager** (المعروف سابقاً vManage) لشبكات الفروع الواسعة، و**APIC** لمراكز البيانات في ACI، ولوحة **Meraki** السحابية، بل إن الـ Wireless LAN Controller WLC نفسه مثال قديم على الفكرة.
+ومن أمثلة Cisco على ذلك **Catalyst Center** (المعروف سابقاً DNA Center) لشبكات الحرم، و**Catalyst SD-WAN Manager** (المعروف سابقاً vManage) لشبكات الفروع الواسعة، و**APIC** لمراكز البيانات في ACI، ولوحة **Meraki** السحابية، بل إن الـ Wireless LAN Controller WLC نفسه مثال قديم على الفكرة.
 
 | وجه المقارنة | الشبكة التقليدية | الشبكة المعتمدة على الـ Controller |
 |---|---|---|
@@ -183,7 +183,7 @@ flowchart TB
 
 - التقليدي: Control Plane موزع وإدارة جهاز بجهاز. المعتمد على الـ Controller: إدارة مركزية وPolicies ونية.
 - الـ Controller يتصل بالتطبيقات عبر الـ Northbound API (REST) وبالأجهزة عبر الـ Southbound API.
-- أمثلة Cisco: Catalyst Center، وCatalyst SD-WAN Manager، وAPIC، وMeraki، وWLC.
+- من أمثلة Cisco على ذلك Catalyst Center، وCatalyst SD-WAN Manager، وAPIC، وMeraki، وWLC.
 - الفوائد: الاتساق، والرؤية الشاملة، والتوسع بجهد ثابت، والتكامل عبر API.
 - الـ Controller نقطة حرجة، فيُنشر كعنقود، وتستمر الأجهزة في الـ Forwarding عند تعطله في أغلب الحلول.
 
@@ -267,7 +267,7 @@ R1# show ip cef 10.30.0.0/24
 
 #### الأخطاء الشائعة
 
-- **الخلط بين الـ Control Plane والـ Management Plane.** SSH وSNMP إدارة، أما OSPF وSTP فتحكم.
+- **الخلط بين الـ Control Plane والـ Management Plane.** فبروتوكولا SSH وSNMP للإدارة، أما OSPF وSTP فللتحكم.
 - **الظن أن الـ Packets الخاصة بالمستخدمين تمر عبر معالج التحكم.** هي تُمرر في الـ Data Plane، ولا يصل إلى معالج التحكم إلا ما يتجه إلى الجهاز نفسه أو ما يحتاج معالجة خاصة.
 - **الخلط بين Underlay وOverlay.** السفلية هي الوصول الفيزيائي والتوجيه، والعلوية هي الـ Tunnels والشبكات الافتراضية فوقها.
 - **نسيان أثر الـ Encapsulation على MTU**، فتفشل الـ Packets الكبيرة فقط عبر الـ Fabric.
@@ -284,7 +284,7 @@ R1# show ip cef 10.30.0.0/24
 - الـ Data Plane يمرر الـ Packets، والـ Control Plane يبني الجداول، والـ Management Plane لإعداد الجهاز ومراقبته.
 - في SDN يُفصل الـ Control Plane ويُركز في Controller، ويبقى الـ Data Plane في الأجهزة.
 - Underlay = الشبكة الفيزيائية وتوجيهها، وOverlay = Tunnels وشبكات افتراضية فوقها، وFabric = الاثنان مع التحكم والـ Policies كنظام واحد.
-- في SD-Access: IS-IS للسفلية، وLISP للتحكم، وVXLAN للبيانات، وSGT للـ Policies.
+- في SD-Access يُستخدم IS-IS للسفلية، وLISP للتحكم، وVXLAN للبيانات، وSGT للـ Policies.
 - VXLAN Encapsulation يضيف 50 بايت فوق IPv4.
 
 #### أسئلة مراجعة
@@ -404,7 +404,7 @@ CORE1.lab.example.com 10.0.99.1 17.12.3
 
 #### أسئلة مراجعة
 
-1. Python Script يطلب من الـ Controller قائمة الأجهزة. أي API يستخدم؟
+1. لديك Python Script يطلب من الـ Controller قائمة الأجهزة. أي API يستخدم؟
    <details><summary>الإجابة</summary>الـ Northbound API.</details>
 2. ما البروتوكول الجنوبي الذي يعمل فوق SSH على الـ Port 830 ويستخدم XML؟
    <details><summary>الإجابة</summary>NETCONF.</details>
@@ -614,7 +614,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -X PATCH \
 
 #### نقاط مهمة للامتحان
 
-- POST إنشاء، وGET قراءة، وPUT استبدال، وPATCH تعديل جزئي، وDELETE حذف.
+- POST للإنشاء، وGET للقراءة، وPUT للاستبدال، وPATCH للتعديل الجزئي، وDELETE للحذف.
 - REST عديم الحالة: كل طلب يحمل مصادقته وكل ما يحتاجه.
 - 200 نجاح، و201 أُنشئ، و204 نجاح دون محتوى، و401 غير مصادق، و403 ممنوع، و404 غير موجود.
 - أنواع المصادقة: Basic، ومفتاح API، ورمز الحامل، وOAuth 2.0.
