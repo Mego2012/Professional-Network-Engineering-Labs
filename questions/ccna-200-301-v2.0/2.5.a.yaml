@@ -1,0 +1,320 @@
+certification: ccna-200-301-v2.0
+topic: "2.5.a"
+questions:
+  - id: ccna-200-301-v2.0-2.5.a-q0001
+    difficulty: easy
+    type: single
+    question: "How is the STP root bridge elected?"
+    choices:
+      - {id: A, text: "The switch with the fastest uplinks wins", explanation: "Incorrect. Link speed affects path cost, not root election."}
+      - {id: B, text: "The switch with the most active trunk ports wins, because it is assumed to be the most central switch in the topology", explanation: "Incorrect. Port count is not part of the election."}
+      - {id: C, text: "The switch with the lowest bridge ID (priority, then MAC address) wins", explanation: "Correct. Lower priority wins; ties are broken by the lowest MAC."}
+      - {id: D, text: "The switch with the highest bridge ID wins", explanation: "Incorrect. The lowest value wins."}
+    answer: [C]
+    explanation: "Leaving the election to chance often makes the oldest switch (lowest MAC) the root."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default STP bridge priority on Cisco switches?"
+    choices:
+      - {id: A, text: "0", explanation: "Incorrect. 0 is the lowest configurable priority."}
+      - {id: B, text: "32768", explanation: "Correct. The displayed value adds the VLAN ID."}
+      - {id: C, text: "24576", explanation: "Incorrect. That is what 'root primary' usually sets."}
+      - {id: D, text: "4096", explanation: "Incorrect. 4096 is the increment, not the default."}
+    answer: [B]
+    explanation: "Configured priorities must be multiples of 4096 from 0 to 61440."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which command enables Rapid PVST+ on a Cisco switch?"
+    choices:
+      - {id: A, text: "spanning-tree rapid enable", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "spanning-tree mode mst followed by spanning-tree mst configuration with one instance per VLAN", explanation: "Incorrect. That enables Multiple Spanning Tree."}
+      - {id: C, text: "spanning-tree mode pvst", explanation: "Incorrect. That enables classic PVST+."}
+      - {id: D, text: "spanning-tree mode rapid-pvst", explanation: "Correct. It runs a separate RSTP (802.1w) instance per VLAN."}
+    answer: [D]
+    explanation: "Verify the mode with show spanning-tree summary."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0004
+    difficulty: medium
+    type: single
+    question: "A switch with default priority runs STP in VLAN 10 with the extended system ID enabled. What priority does it display?"
+    choices:
+      - {id: A, text: "40960", explanation: "Incorrect. That would be 32768 + 8192."}
+      - {id: B, text: "32768", explanation: "Incorrect. The VLAN ID is added to the displayed priority."}
+      - {id: C, text: "32778", explanation: "Correct. 32768 + VLAN 10."}
+      - {id: D, text: "32758", explanation: "Incorrect. The VLAN ID is added, not subtracted."}
+    answer: [C]
+    explanation: "The 16-bit priority field holds 4 bits of priority and 12 bits of VLAN ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0005
+    difficulty: medium
+    type: single
+    question: "An engineer enters 'spanning-tree vlan 10 priority 10000'. What happens?"
+    choices:
+      - {id: A, text: "IOS adds 10 and stores 10010", explanation: "Incorrect. The VLAN ID is added only for display."}
+      - {id: B, text: "IOS accepts it and the switch becomes root", explanation: "Incorrect. The value is invalid."}
+      - {id: C, text: "IOS rejects it because the priority must be a multiple of 4096", explanation: "Correct. IOS lists the allowed values."}
+      - {id: D, text: "IOS silently rounds the value down to the nearest valid multiple of 4096, which is 8192", explanation: "Incorrect. IOS does not round the value."}
+    answer: [C]
+    explanation: "Use values such as 8192, 12288, 24576 or 28672."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0006
+    difficulty: medium
+    type: single
+    question: "The current root for VLAN 10 has priority 32778. What priority does 'spanning-tree vlan 10 root primary' configure on DSW1?"
+    choices:
+      - {id: A, text: "32768", explanation: "Incorrect. That is the default."}
+      - {id: B, text: "0", explanation: "Incorrect. The macro does not use the minimum value."}
+      - {id: C, text: "28672", explanation: "Incorrect. That is what root secondary configures."}
+      - {id: D, text: "24576", explanation: "Correct. It sets 24576 when that is lower than the current root."}
+    answer: [D]
+    explanation: "If the current root were already below 24576, the macro would set 4096 less than it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0007
+    difficulty: medium
+    type: single
+    question: "What priority does 'spanning-tree vlan 20 root secondary' configure?"
+    choices:
+      - {id: A, text: "36864", explanation: "Incorrect. That is higher than the default."}
+      - {id: B, text: "24576", explanation: "Incorrect. That is the usual root primary value."}
+      - {id: C, text: "16384", explanation: "Incorrect. That is not the secondary macro value."}
+      - {id: D, text: "28672", explanation: "Correct. It is lower than the default 32768, so the switch takes over if the primary fails."}
+    answer: [D]
+    explanation: "This keeps the secondary root predictable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0008
+    difficulty: hard
+    type: single
+    question: "DSW1 was configured with 'root primary' and became root with priority 24576. Later a new switch with priority 4096 joins VLAN 10. What happens?"
+    choices:
+      - {id: A, text: "The new switch is ignored until DSW1 reloads", explanation: "Incorrect. Election happens immediately on superior BPDUs."}
+      - {id: B, text: "The new switch becomes root because the macro does not recalculate", explanation: "Correct. root primary writes a value only once."}
+      - {id: C, text: "Both switches share the root role", explanation: "Incorrect. There is only one root per VLAN instance."}
+      - {id: D, text: "DSW1 lowers its priority automatically to stay root", explanation: "Incorrect. The macro does not monitor later changes."}
+    answer: [B]
+    explanation: "Use explicit low priorities and Root guard to protect the root placement."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0009
+    difficulty: medium
+    type: single
+    question: "Which value determines a non-root switch's root port first?"
+    choices:
+      - {id: A, text: "The lowest root path cost", explanation: "Correct. Ties are broken by lowest neighbor BID, then lowest neighbor port ID."}
+      - {id: B, text: "The highest port number", explanation: "Incorrect. Port ID is only a late tie breaker, and lower wins."}
+      - {id: C, text: "The lowest local MAC address", explanation: "Incorrect. The local MAC is not used to select the root port."}
+      - {id: D, text: "The port with the most learned MAC addresses", explanation: "Incorrect. MAC table size does not matter."}
+    answer: [A]
+    explanation: "Root path cost is the sum of the costs of inbound ports toward the root."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0010
+    difficulty: easy
+    type: single
+    question: "What is the short-method STP port cost of a 1 Gbps link?"
+    choices:
+      - {id: A, text: "19", explanation: "Incorrect. 19 is the cost for 100 Mbps."}
+      - {id: B, text: "4", explanation: "Correct. 10 Gbps is 2, 100 Mbps is 19 and 10 Mbps is 100."}
+      - {id: C, text: "20000", explanation: "Incorrect. 20000 is the long-method cost for 1 Gbps."}
+      - {id: D, text: "2", explanation: "Incorrect. 2 is the cost for 10 Gbps."}
+    answer: [B]
+    explanation: "Change the method with spanning-tree pathcost method long and use the same method everywhere."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output, which statement is correct?
+      ```
+      ASW1# show spanning-tree vlan 10
+      VLAN0010
+        Spanning tree enabled protocol rstp
+        Root ID    Priority    24586
+                   Address     0011.2233.4401
+                   Cost        4
+                   Port        49 (GigabitEthernet1/0/49)
+        Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+                   Address     0011.2233.4403
+      Interface           Role Sts Cost      Prio.Nbr Type
+      ------------------- ---- --- --------- -------- -----------
+      Gi1/0/5             Desg FWD 4         128.5    P2p Edge
+      Gi1/0/49            Root FWD 4         128.49   P2p
+      Gi1/0/50            Altn BLK 4         128.50   P2p
+      ```
+    choices:
+      - {id: A, text: "ASW1 is the root bridge for VLAN 10", explanation: "Incorrect. ASW1 has a root port, so it is not the root."}
+      - {id: B, text: "Gi1/0/5 is the root port", explanation: "Incorrect. Gi1/0/49 is the root port."}
+      - {id: C, text: "ASW1 is not root; the root's configured priority is 24576 and Gi1/0/50 is an alternate path", explanation: "Correct. 24586 = 24576 + 10, and Gi1/0/50 is Altn BLK."}
+      - {id: D, text: "The root bridge uses the default priority", explanation: "Incorrect. 24586 means a configured priority of 24576."}
+    answer: [C]
+    explanation: "'protocol rstp' confirms Rapid PVST+. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: The root bridge has no root port, and all of its active ports are designated."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The root is the reference point of the tree."}
+      - {id: B, text: "False", explanation: "Incorrect. The root never needs a root port."}
+    answer: [A]
+    explanation: "Every segment has exactly one designated port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: Rapid PVST+ allows a different root bridge for each VLAN."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. It runs a separate instance per VLAN, enabling load balancing."}
+      - {id: B, text: "False", explanation: "Incorrect. Per-VLAN instances allow different roots."}
+    answer: [A]
+    explanation: "For example, DSW1 can be root for VLAN 10 and DSW2 for VLAN 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0014
+    difficulty: hard
+    type: single
+    question: "Three switches use default priority in VLAN 30 with MACs 0011.1111.0003, 0011.1111.0001 and 0011.1111.0002. Which is root and what is its displayed priority?"
+    choices:
+      - {id: A, text: "0011.1111.0003 with 32798", explanation: "Incorrect. The highest MAC loses."}
+      - {id: B, text: "0011.1111.0001 with 32768", explanation: "Incorrect. The VLAN ID is added to the display."}
+      - {id: C, text: "0011.1111.0002 with 32798", explanation: "Incorrect. 0001 is lower."}
+      - {id: D, text: "0011.1111.0001 with 32798", explanation: "Correct. Equal priorities are broken by lowest MAC; 32768 + 30 = 32798."}
+    answer: [D]
+    explanation: "Configure the root explicitly in the distribution or core layer."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0015
+    difficulty: hard
+    type: single
+    question: "Using the short cost method, a switch has a direct 1 Gbps path to the root (cost 4) and a path through two 10 Gbps links (cost 2 + 2). Which path is chosen?"
+    choices:
+      - {id: A, text: "The direct 1 Gbps path, because costs tie and the root itself has the lowest neighbor BID", explanation: "Correct. The tie breaker favors the direct path."}
+      - {id: B, text: "The 10 Gbps path, because it is faster", explanation: "Incorrect. With the short method the costs tie at 4."}
+      - {id: C, text: "Both paths load-share traffic", explanation: "Incorrect. STP chooses one root port."}
+      - {id: D, text: "Neither, because equal costs block both ports", explanation: "Incorrect. A tie breaker always selects one."}
+    answer: [A]
+    explanation: "With the long method (20000 vs 4000), the 10 Gbps path would win."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0016
+    difficulty: medium
+    type: single
+    question: "Why should the STP root for VLAN 10 be the same distribution switch that is the active HSRP gateway for VLAN 10?"
+    choices:
+      - {id: A, text: "It prevents topology changes in VLAN 10 because the active gateway never sends topology change notifications", explanation: "Incorrect. Topology changes still occur."}
+      - {id: B, text: "It disables the alternate ports", explanation: "Incorrect. Alternate ports remain."}
+      - {id: C, text: "HSRP does not work unless the switch is STP root", explanation: "Incorrect. HSRP works regardless of root placement."}
+      - {id: D, text: "Layer 2 and Layer 3 paths then align, avoiding an extra hop across the inter-distribution link", explanation: "Correct. Traffic goes directly to the active gateway."}
+    answer: [D]
+    explanation: "Make the other distribution switch the secondary root."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two commands make DSW2 root for VLAN 20 and secondary root for VLAN 10? (Choose two.)"
+    choices:
+      - {id: A, text: "spanning-tree vlan 20 priority 32768", explanation: "Incorrect. That is the default and would not make it root."}
+      - {id: B, text: "spanning-tree vlan 10 root primary", explanation: "Incorrect. That would make DSW2 root for VLAN 10."}
+      - {id: C, text: "spanning-tree vlan 20 root primary", explanation: "Correct. DSW2 becomes root for VLAN 20."}
+      - {id: D, text: "spanning-tree vlan 20 cost 4", explanation: "Incorrect. Cost does not determine the root."}
+      - {id: E, text: "spanning-tree vlan 10 root secondary", explanation: "Correct. DSW2 becomes the backup root for VLAN 10."}
+    answer: [C, E]
+    explanation: "Explicit priorities 24576 and 28672 achieve the same result."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which three criteria are used, in order, to select a root port? (Choose three.)"
+    choices:
+      - {id: A, text: "Lowest sender bridge ID", explanation: "Correct. This breaks cost ties."}
+      - {id: B, text: "Lowest root path cost", explanation: "Correct. This is the first criterion."}
+      - {id: C, text: "Highest interface bandwidth", explanation: "Incorrect. Bandwidth is reflected only through cost."}
+      - {id: D, text: "Lowest local IP address", explanation: "Incorrect. STP does not use IP addresses."}
+      - {id: E, text: "Lowest sender port ID", explanation: "Correct. This breaks remaining ties."}
+    answer: [A, B, E]
+    explanation: "Port ID combines the port priority (default 128, multiples of 16) and port number."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0019
+    difficulty: medium
+    type: single
+    question: "Which command adjusts the port priority used as an STP tie breaker?"
+    choices:
+      - {id: A, text: "spanning-tree vlan 10 port-priority 64", explanation: "Correct. Port priority is set in multiples of 16."}
+      - {id: B, text: "spanning-tree vlan 10 priority 64", explanation: "Incorrect. That sets bridge priority and must be a multiple of 4096."}
+      - {id: C, text: "priority-queue out", explanation: "Incorrect. That is a QoS command."}
+      - {id: D, text: "spanning-tree portfast priority 64", explanation: "Incorrect. This is not valid syntax."}
+    answer: [A]
+    explanation: "The neighbor's port ID is compared, so the change is made on the upstream switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which command shows the root bridge, root cost and root port for every VLAN at a glance?"
+    choices:
+      - {id: A, text: "show interfaces trunk", explanation: "Incorrect. It shows trunk status and VLAN lists."}
+      - {id: B, text: "show spanning-tree root", explanation: "Correct. It summarizes root information per VLAN."}
+      - {id: C, text: "show spanning-tree inconsistentports", explanation: "Incorrect. It lists ports blocked by guard features."}
+      - {id: D, text: "show vlan brief", explanation: "Incorrect. It lists VLANs and access ports."}
+    answer: [B]
+    explanation: "show spanning-tree bridge shows the local switch's priority per VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.a-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      DSW2 should be root for VLAN 20 and backup root for VLAN 10. Based on the configuration, which statement is correct?
+      ```
+      DSW1# show running-config | include spanning-tree vlan
+      spanning-tree vlan 10 priority 24576
+      spanning-tree vlan 20 priority 24576
+      DSW2# show running-config | include spanning-tree vlan
+      spanning-tree vlan 10 priority 28672
+      spanning-tree vlan 20 priority 28672
+      ```
+    choices:
+      - {id: A, text: "DSW2 is root for both VLANs because 28672 is the higher and therefore preferred priority value", explanation: "Incorrect. Lower priority wins."}
+      - {id: B, text: "The design is correct because each VLAN has a primary and a secondary root configured", explanation: "Incorrect. DSW1 wins both VLANs with 24576."}
+      - {id: C, text: "DSW1 is root for both VLANs; DSW2 needs a lower priority than 24576 for VLAN 20, such as 'spanning-tree vlan 20 priority 20480'", explanation: "Correct. DSW2 must beat DSW1 in VLAN 20 while staying behind it in VLAN 10."}
+      - {id: D, text: "DSW2 is already root for VLAN 20 because it has a higher MAC address than DSW1", explanation: "Incorrect. Priority is compared first, and a higher MAC would lose anyway."}
+    answer: [C]
+    explanation: "Alternatively set DSW1 to 28672 for VLAN 20 and DSW2 to 24576 for VLAN 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

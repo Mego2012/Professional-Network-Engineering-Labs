@@ -1,0 +1,312 @@
+certification: ccna-200-301-v2.0
+topic: "2.2.b"
+questions:
+  - id: ccna-200-301-v2.0-2.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "How should a switch port be configured for a controller-based AP in local mode?"
+    choices:
+      - {id: A, text: "As a trunk carrying every SSID VLAN", explanation: "Incorrect. In local mode the switch sees only the AP's own CAPWAP packets."}
+      - {id: B, text: "As a routed port with the AP's gateway address", explanation: "Incorrect. The AP connects at Layer 2 in its VLAN."}
+      - {id: C, text: "As an access port in the AP VLAN", explanation: "Correct. All client traffic is tunneled in CAPWAP to the controller."}
+      - {id: D, text: "As a LACP channel in mode active", explanation: "Incorrect. Local-mode APs normally use a single access port."}
+    answer: [C]
+    explanation: "The controller places client traffic onto VLANs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which UDP ports does CAPWAP use?"
+    choices:
+      - {id: A, text: "161 for control and 162 for data", explanation: "Incorrect. These are SNMP ports."}
+      - {id: B, text: "5246 for control and 5247 for data", explanation: "Correct. Both must be allowed between APs and the controller."}
+      - {id: C, text: "67 for control and 68 for data", explanation: "Incorrect. These are DHCP ports."}
+      - {id: D, text: "1812 for control and 1813 for data", explanation: "Incorrect. These are RADIUS authentication and accounting ports."}
+    answer: [B]
+    explanation: "A firewall between APs and the WLC must permit UDP 5246 and 5247."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0003
+    difficulty: medium
+    type: single
+    question: "How should the switch port for an autonomous (standalone) AP serving SSIDs on VLANs 10 and 30 be configured?"
+    choices:
+      - {id: A, text: "As an access port in VLAN 10, with the other SSIDs reaching the switch through CAPWAP", explanation: "Incorrect. Only untagged traffic in one VLAN would work."}
+      - {id: B, text: "As an 802.1Q trunk with the AP management VLAN as native and VLANs 10 and 30 allowed", explanation: "Correct. The AP places each SSID's traffic on its tagged VLAN."}
+      - {id: C, text: "As an access port in the AP VLAN only", explanation: "Incorrect. That fits a local-mode AP, not an autonomous one."}
+      - {id: D, text: "As a routed port with subinterfaces", explanation: "Incorrect. Switch access ports to APs are Layer 2."}
+    answer: [B]
+    explanation: "The AP sends its management traffic untagged, so the native VLAN is its management VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0004
+    difficulty: medium
+    type: single
+    question: "An AP was moved from local mode to FlexConnect with local switching, and wireless clients stopped getting addresses. What must change on the switch port?"
+    choices:
+      - {id: A, text: "Disable PoE on the port", explanation: "Incorrect. The AP needs PoE."}
+      - {id: B, text: "Enable LACP active on the port", explanation: "Incorrect. A single AP uplink does not need a channel."}
+      - {id: C, text: "Change the access VLAN to the guest VLAN so that both SSIDs share a single untagged VLAN on the port", explanation: "Incorrect. Only one SSID would then work, and AP management would break."}
+      - {id: D, text: "Change it from access to trunk with the AP VLAN as native and the SSID VLANs allowed", explanation: "Correct. The AP now tags client traffic locally."}
+    answer: [D]
+    explanation: "In FlexConnect local switching, the switch sees CAPWAP from the AP plus tagged client frames."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, which AP mode is most likely in use on Gi1/0/20?
+      ```
+      ASW1# show mac address-table interface GigabitEthernet1/0/20
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+       100    00a2.ee11.2201    DYNAMIC     Gi1/0/20
+      ASW1# show interfaces GigabitEthernet1/0/20 switchport | include Mode
+      Administrative Mode: static access
+      Operational Mode: static access
+      ```
+    choices:
+      - {id: A, text: "A controller-based AP in local mode", explanation: "Correct. Only the AP's own MAC in the AP VLAN is learned, on an access port."}
+      - {id: B, text: "A wireless LAN controller with a LAG", explanation: "Incorrect. A WLC uses trunks to carry client VLANs."}
+      - {id: C, text: "An autonomous AP bridging three SSIDs", explanation: "Incorrect. Client MACs in several VLANs would appear on a trunk."}
+      - {id: D, text: "A FlexConnect AP with local switching", explanation: "Incorrect. Client MACs would appear in the SSID VLANs."}
+    answer: [A]
+    explanation: "On a FlexConnect or autonomous AP port, user MAC addresses appear in the SSID VLANs too."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "A new Wi-Fi 6 AP works but one radio is disabled, and the log indicates limited power. The port is 802.3af. What is the fix?"
+    choices:
+      - {id: A, text: "Change the port to a trunk", explanation: "Incorrect. Port mode does not change available power."}
+      - {id: B, text: "Provide higher PoE, such as PoE+ (802.3at) or 802.3bt/UPOE as the model requires", explanation: "Correct. 802.3af supplies at most 15.4 W at the port."}
+      - {id: C, text: "Enable PortFast on the port", explanation: "Incorrect. PortFast does not affect power."}
+      - {id: D, text: "Configure power inline never and power the AP from a local adapter so that the radio budget is reset", explanation: "Incorrect. That removes PoE entirely."}
+    answer: [B]
+    explanation: "Check the model's power table and verify with show power inline."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which EtherChannel mode must be configured on the switch for a LAG to an AireOS wireless LAN controller?"
+    choices:
+      - {id: A, text: "mode on", explanation: "Correct. AireOS LAG is static and does not negotiate LACP or PAgP."}
+      - {id: B, text: "mode desirable", explanation: "Incorrect. AireOS does not run PAgP."}
+      - {id: C, text: "mode active", explanation: "Incorrect. AireOS does not run LACP."}
+      - {id: D, text: "mode passive", explanation: "Incorrect. A passive LACP port waits for LACPDUs that never arrive."}
+    answer: [A]
+    explanation: "Newer Catalyst 9800 controllers support other options depending on release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: The switch port for a lightweight AP in local mode must allow every SSID VLAN."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Client traffic is tunneled to the controller, so the port needs only the AP VLAN."}
+      - {id: B, text: "False", explanation: "Correct. An access port in the AP VLAN is sufficient."}
+    answer: [B]
+    explanation: "The trunk toward the controller must carry the client VLANs instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: An AP connected to a trunk port is an edge device, so 'spanning-tree portfast trunk' (or 'portfast edge trunk') is appropriate."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The AP does not send BPDUs and the port can forward immediately."}
+      - {id: B, text: "False", explanation: "Incorrect. PortFast on a trunk is appropriate for an edge device such as an AP or server."}
+    answer: [A]
+    explanation: "Use plain PortFast on an access port for a local-mode AP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0010
+    difficulty: hard
+    type: single
+    question: "Lightweight APs on a remote VLAN get addresses but never join the controller, which is in another subnet. What should be added?"
+    choices:
+      - {id: A, text: "DHCP option 43 or the DNS name CISCO-CAPWAP-CONTROLLER for the APs' domain", explanation: "Correct. APs need a discovery method when the WLC is not on their subnet."}
+      - {id: B, text: "A trunk to each AP carrying all SSID VLANs with the AP management VLAN set as the native VLAN", explanation: "Incorrect. Port mode does not help the AP find the controller."}
+      - {id: C, text: "power inline static on the AP port", explanation: "Incorrect. The APs already have power and addresses."}
+      - {id: D, text: "ip routing on the access switch", explanation: "Incorrect. Routing is provided elsewhere; discovery is the issue."}
+    answer: [A]
+    explanation: "Also confirm UDP 5246/5247 reachability between the APs and the controller."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      A local-mode AP connected to Gi1/0/22 does not obtain an address in VLAN 100. Based on the configuration, what is wrong?
+      ```
+      ASW1# show running-config interface GigabitEthernet1/0/22
+      interface GigabitEthernet1/0/22
+       description AP-FLOOR3-02 (local mode)
+       switchport mode trunk
+       switchport trunk allowed vlan 10,30,100
+       power inline auto
+      ```
+    choices:
+      - {id: A, text: "The AP sends untagged frames, which land in native VLAN 1 instead of VLAN 100", explanation: "Correct. Make it an access port in VLAN 100, or set native VLAN 100."}
+      - {id: B, text: "The allowed list is missing VLAN 1", explanation: "Incorrect. Adding VLAN 1 would not place the AP in VLAN 100."}
+      - {id: C, text: "The description is too long", explanation: "Incorrect. Descriptions do not affect operation."}
+      - {id: D, text: "PoE must be static for APs", explanation: "Incorrect. auto is normal for APs."}
+    answer: [A]
+    explanation: "For a local-mode AP, the preferred configuration is switchport mode access and switchport access vlan 100."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0012
+    difficulty: medium
+    type: single
+    question: "Which command confirms which AP model is connected to a switch port without logging in to the AP?"
+    choices:
+      - {id: A, text: "show vlan brief", explanation: "Incorrect. It lists VLANs and ports."}
+      - {id: B, text: "show ip interface brief", explanation: "Incorrect. It lists Layer 3 interfaces."}
+      - {id: C, text: "show cdp neighbors GigabitEthernet1/0/20", explanation: "Correct. CDP (or LLDP) shows the neighbor's device ID and platform."}
+      - {id: D, text: "show etherchannel summary | include Gi1/0/20", explanation: "Incorrect. It lists EtherChannels."}
+    answer: [C]
+    explanation: "show power inline <if> also shows the device name reported for PoE."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "What does the switch see from a FlexConnect AP that uses local switching?"
+    choices:
+      - {id: A, text: "CAPWAP packets from the AP plus tagged client frames in the SSID VLANs", explanation: "Correct. Control stays in the tunnel while data is bridged locally."}
+      - {id: B, text: "Routed packets from the AP's SVI", explanation: "Incorrect. APs do not route between SSID VLANs."}
+      - {id: C, text: "Only untagged frames in VLAN 1", explanation: "Incorrect. Client traffic is tagged per SSID."}
+      - {id: D, text: "Only CAPWAP control and data packets sourced from the AP's own IP address", explanation: "Incorrect. That describes local mode."}
+    answer: [A]
+    explanation: "FlexConnect is typical in remote branches to keep client traffic local."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about controller-based APs in local mode are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The switch port must allow all SSID VLANs", explanation: "Incorrect. That is needed for autonomous or FlexConnect local switching."}
+      - {id: B, text: "The AP sends client traffic tagged with 802.1Q", explanation: "Incorrect. Client traffic is inside CAPWAP."}
+      - {id: C, text: "The switch port is an access port in the AP VLAN", explanation: "Correct. Only one VLAN is needed at the AP port."}
+      - {id: D, text: "Client traffic is encapsulated in a CAPWAP tunnel to the WLC", explanation: "Correct. The WLC places traffic on VLANs."}
+      - {id: E, text: "The AP must be configured locally through its own GUI", explanation: "Incorrect. Lightweight APs receive configuration from the WLC."}
+    answer: [C, D]
+    explanation: "Local mode is the default mode for lightweight APs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0015
+    difficulty: hard
+    type: multiple
+    question: "Wireless clients on an autonomous AP connect to SSID STAFF (VLAN 10) but not to SSID GUEST (VLAN 30). Which two items should be checked on the switch? (Choose two.)"
+    choices:
+      - {id: A, text: "Whether VLAN 30 is in the trunk allowed list toward the AP", explanation: "Correct. A missing VLAN blocks the GUEST traffic."}
+      - {id: B, text: "Whether the port uses power inline never", explanation: "Incorrect. The AP is working, so it has power."}
+      - {id: C, text: "Whether CAPWAP ports are open", explanation: "Incorrect. Autonomous APs do not use CAPWAP."}
+      - {id: D, text: "Whether VLAN 30 exists in the switch VLAN database", explanation: "Correct. The VLAN must exist to forward its frames."}
+      - {id: E, text: "Whether the AP is in local mode", explanation: "Incorrect. Autonomous APs do not use a controller mode."}
+    answer: [A, D]
+    explanation: "Check show interfaces trunk and show vlan brief."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which three items should be verified when an AP port shows the AP rebooting repeatedly? (Choose three.)"
+    choices:
+      - {id: A, text: "Whether the SSID uses WPA3", explanation: "Incorrect. Security settings do not cause power-related reboots."}
+      - {id: B, text: "Whether the PoE budget of the switch is exhausted", explanation: "Correct. The switch may deny or limit power."}
+      - {id: C, text: "PoE status and power class in show power inline", explanation: "Correct. Insufficient power can cause reboots."}
+      - {id: D, text: "Whether the power standard of the port meets the AP's requirement", explanation: "Correct. Modern APs often need PoE+ or higher."}
+      - {id: E, text: "Whether the native VLAN is 1", explanation: "Incorrect. VLAN settings do not cause reboots."}
+    answer: [B, C, D]
+    explanation: "Using a suitable power injector is another option."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0017
+    difficulty: easy
+    type: single
+    question: "Which kind of device does the WLC connect to on the wired side, and how is that link usually configured?"
+    choices:
+      - {id: A, text: "To a switch, using an 802.1Q trunk carrying the client VLANs", explanation: "Correct. The WLC places client traffic onto VLANs."}
+      - {id: B, text: "To a router, using a serial link", explanation: "Incorrect. WLCs use Ethernet uplinks."}
+      - {id: C, text: "To a switch, using an access port in VLAN 1 so that the controller can learn every client VLAN dynamically", explanation: "Incorrect. One access VLAN cannot carry all client VLANs."}
+      - {id: D, text: "To an AP, using a crossover cable", explanation: "Incorrect. The WLC connects to the switching infrastructure."}
+    answer: [A]
+    explanation: "Controller ports can be aggregated (LAG) toward the switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0018
+    difficulty: hard
+    type: single
+    question: "Objective 2.2.b in CCNA v2.0 focuses on which aspect of wireless APs?"
+    choices:
+      - {id: A, text: "Designing outdoor bridge links", explanation: "Incorrect. That is not part of the objective."}
+      - {id: B, text: "Configuring WLANs through the WLC GUI", explanation: "Incorrect. That was a v1.1 objective."}
+      - {id: C, text: "Describing every AP mode in detail", explanation: "Incorrect. v2.0 focuses on edge-port connectivity."}
+      - {id: D, text: "Configuring the switch port attributes for standalone and controller-based APs", explanation: "Correct. Detailed WLC GUI and architecture items were removed from v2.0."}
+    answer: [D]
+    explanation: "The answer depends on where client traffic enters the wired network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0019
+    difficulty: medium
+    type: single
+    question: "Many cloud-managed APs bridge client traffic onto VLANs locally. How does this affect the switch port?"
+    choices:
+      - {id: A, text: "It needs CAPWAP ports opened on the switch", explanation: "Incorrect. The switch does not filter CAPWAP by default, and local bridging does not tunnel data."}
+      - {id: B, text: "It must be a Layer 3 routed port", explanation: "Incorrect. The AP connects at Layer 2."}
+      - {id: C, text: "It must be an access port in the guest VLAN", explanation: "Incorrect. Several SSIDs need several VLANs."}
+      - {id: D, text: "It is configured like an autonomous AP port: a trunk with the AP management VLAN as native", explanation: "Correct. Client frames arrive tagged per SSID."}
+    answer: [D]
+    explanation: "Always ask where client traffic is placed onto the wired network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which STP command is appropriate on an access port connected to a local-mode lightweight AP?"
+    choices:
+      - {id: A, text: "spanning-tree guard root", explanation: "Incorrect. Root guard protects ports facing downstream switches that must not become root."}
+      - {id: B, text: "spanning-tree portfast", explanation: "Correct. The AP is an edge device on an access port."}
+      - {id: C, text: "spanning-tree vlan 100 root primary", explanation: "Incorrect. Root bridge placement is configured on distribution switches, not on an AP edge port."}
+      - {id: D, text: "spanning-tree portfast trunk", explanation: "Incorrect. The trunk form is used when the AP port is a trunk, such as for FlexConnect or autonomous APs."}
+    answer: [B]
+    explanation: "The AP does not send BPDUs, so the port can move to forwarding immediately."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.b-q0021
+    difficulty: hard
+    type: true-false
+    question: "True or false: Modern Wi-Fi 6/6E/7 enterprise APs always operate with full capability on an 802.3af (15.4 W) port."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Many modern APs need PoE+ or higher and may disable radios or antennas on less power."}
+      - {id: B, text: "False", explanation: "Correct. Depending on the model, lower power can reduce capabilities."}
+    answer: [B]
+    explanation: "Check the AP model's power requirements and the port's PoE standard with show power inline."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

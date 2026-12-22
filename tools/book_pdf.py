@@ -444,7 +444,12 @@ def mock_exams_html(cert: str, id_prefix: str = "") -> tuple[str, list[tuple[str
         items, keys = [], []
         for n, q in enumerate(qs, start=1):
             choices = "".join(f'<li><b>{html.escape(c["id"])}.</b> {html.escape(c["text"])}</li>' for c in q.get("choices", []))
-            items.append(f'<li class="mq" id="{fid}-q{n}"><div class="mq-text" dir="ltr">{html.escape(q["question"])}</div>'
+            qsoup = md_to_soup(q["question"])
+            polish(qsoup)
+            exhibit = (f'<pre class="mq-exhibit" dir="ltr">{html.escape(q["exhibit"].rstrip())}</pre>'
+                       if q.get("exhibit") else "")
+            items.append(f'<li class="mq" id="{fid}-q{n}"><div class="mq-num">{n}</div>'
+                         f'<div class="mq-text" dir="ltr">{qsoup.decode()}</div>{exhibit}'
                          f'<ol class="mq-choices" dir="ltr">{choices}</ol>'
                          f'<div class="mq-meta">{html.escape(q.get("topic") or q["id"].rsplit("-q", 1)[0].split("-")[-1])}</div></li>')
             keys.append(f'<li><b dir="ltr">{", ".join(q.get("answer", []))}</b> '

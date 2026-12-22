@@ -1,0 +1,333 @@
+certification: ccna-200-301-v2.0
+topic: "1.7"
+questions:
+  - id: ccna-200-301-v2.0-1.7-q0001
+    difficulty: easy
+    type: single
+    question: "What is the correct order of the four DHCPv4 messages used to obtain a lease?"
+    choices:
+      - {id: A, text: "Offer, Discover, Acknowledgment, Request", explanation: "Incorrect. The client starts the exchange with a Discover message."}
+      - {id: B, text: "Discover, Request, Offer, Acknowledgment", explanation: "Incorrect. The server's Offer comes before the client's Request."}
+      - {id: C, text: "Request, Offer, Discover, Acknowledgment", explanation: "Incorrect. The client must discover a server before requesting an address from it."}
+      - {id: D, text: "Discover, Offer, Request, Acknowledgment", explanation: "Correct. This is the DORA exchange."}
+    answer: [D]
+    explanation: "The client broadcasts Discover from 0.0.0.0 to 255.255.255.255, and the Request is also broadcast so that other servers know their offers were declined."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0002
+    difficulty: easy
+    type: single
+    question: "Which UDP ports do a DHCPv4 server and client use?"
+    choices:
+      - {id: A, text: "Server 53, client 53", explanation: "Incorrect. Port 53 is used by DNS, not by DHCP."}
+      - {id: B, text: "Server 67, client 68", explanation: "Correct. The server listens on UDP 67 and the client on UDP 68."}
+      - {id: C, text: "Server 68, client 67", explanation: "Incorrect. The roles are reversed: the server listens on 67 and the client uses 68."}
+      - {id: D, text: "Server 546, client 547", explanation: "Incorrect. Those ports belong to DHCPv6, and the roles are reversed as well."}
+    answer: [B]
+    explanation: "An ACL that blocks UDP 67/68 between the relay and the server breaks DHCP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0003
+    difficulty: easy
+    type: single
+    question: "Where should the 'ip helper-address' command be configured?"
+    choices:
+      - {id: A, text: "On the DHCP server itself in global configuration mode", explanation: "Incorrect. The server does not need a helper address to answer relayed requests."}
+      - {id: B, text: "On the router interface that faces the DHCP server", explanation: "Incorrect. Broadcasts from the clients never arrive on that interface, so nothing would be relayed."}
+      - {id: C, text: "On the router interface or SVI that faces the DHCP clients", explanation: "Correct. It must be on the interface that receives the clients' broadcasts."}
+      - {id: D, text: "On every access port where a DHCP client is connected", explanation: "Incorrect. Layer 2 access ports do not relay DHCP messages."}
+    answer: [C]
+    explanation: "The relay agent converts the broadcast to a unicast toward the server and fills in giaddr."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1542"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0004
+    difficulty: medium
+    type: single
+    question: "What does a DHCP server use the giaddr field for?"
+    choices:
+      - {id: A, text: "To store the DNS server address that will be offered to the client", explanation: "Incorrect. DNS servers are carried in DHCP options, not in giaddr."}
+      - {id: B, text: "To identify the client's hardware MAC address and record it in the binding table", explanation: "Incorrect. The client hardware address is carried in the chaddr field, not in giaddr."}
+      - {id: C, text: "To select the pool that matches the client subnet and to know where to send the reply", explanation: "Correct. giaddr carries the relay interface address."}
+      - {id: D, text: "To encrypt the Offer message so only the relay agent can read it", explanation: "Incorrect. DHCPv4 does not encrypt Offer messages."}
+    answer: [C]
+    explanation: "The server also needs a return route to the giaddr subnet so that replies reach the relay agent."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Clients in VLAN 10 receive 169.254.x.x addresses after a change on DSW1. Based on the output, what is the cause?
+      ```
+      DSW1# show ip interface Vlan10 | include Helper
+        Helper address is not set
+      DSW1# show running-config interface Vlan100
+      interface Vlan100
+       ip address 192.168.100.2 255.255.255.0
+       ip helper-address 192.168.100.1
+      ```
+    choices:
+      - {id: A, text: "VLAN 100 is missing from the trunk between DSW1 and the access switch", explanation: "Incorrect. The output shows the helper is missing from VLAN 10, which explains the symptom."}
+      - {id: B, text: "The helper address is on the server-facing SVI instead of the client-facing SVI 10", explanation: "Correct. Discover broadcasts from VLAN 10 are not relayed."}
+      - {id: C, text: "The DHCP server address 192.168.100.1 is the wrong server and must be changed", explanation: "Incorrect. The address may be correct, but it is configured on the wrong interface."}
+      - {id: D, text: "The DHCP pool for VLAN 10 is exhausted on the server", explanation: "Incorrect. No request even reaches the server because nothing is relayed."}
+    answer: [B]
+    explanation: "Move ip helper-address 192.168.100.1 to interface Vlan10. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      A printer was given the static address 192.168.10.20. Afterward, a client briefly gets an address and then loses connectivity, and the server shows the output below. What is the correct fix?
+      ```
+      R1# show ip dhcp conflict
+      IP address        Detection method   Detection time          VRF
+      192.168.10.20     Ping               Dec 22 2026 09:12 AM
+      ```
+    choices:
+      - {id: A, text: "Exclude 192.168.10.20 from the pool, then clear the conflict entry", explanation: "Correct. The static address is inside the pool and was not excluded."}
+      - {id: B, text: "Disable the server ping check with 'ip dhcp ping packets 0'", explanation: "Incorrect. That hides conflicts and leads to duplicate address assignments."}
+      - {id: C, text: "Clear the conflict table every morning with a scheduled script", explanation: "Incorrect. The conflict returns because the root cause, the missing exclusion, remains."}
+      - {id: D, text: "Shorten the lease time to one hour so the conflict ages out faster", explanation: "Incorrect. The lease time is not the cause of the duplicate address."}
+    answer: [A]
+    explanation: "Use 'ip dhcp excluded-address 192.168.10.20' (or a reservation) and then 'clear ip dhcp conflict 192.168.10.20'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0007
+    difficulty: easy
+    type: single
+    question: "Which IOS command configures an interface as a DHCPv4 client?"
+    choices:
+      - {id: A, text: "ip dhcp client request", explanation: "Incorrect. That is not the command that enables DHCP addressing on an interface."}
+      - {id: B, text: "ip address dhcp", explanation: "Correct. It is common on interfaces facing a service provider."}
+      - {id: C, text: "service dhcp client", explanation: "Incorrect. service dhcp enables the DHCP server and relay functions, not client addressing."}
+      - {id: D, text: "ip helper-address dhcp", explanation: "Incorrect. A helper address relays requests for other hosts; it does not make the interface a client."}
+    answer: [B]
+    explanation: "Verify with show dhcp lease and show ip interface brief (Method column shows DHCP)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output from branch router BR1, when will the router first try to renew its lease?
+      ```
+      BR1# show dhcp lease
+      Temp IP addr: 203.0.113.36  for peer on Interface: GigabitEthernet0/0
+      Temp  sub net mask: 255.255.255.0
+         DHCP Lease server: 203.0.113.1, state: 5 Bound
+         Lease: 86400 secs,  Renewal: 43200 secs,  Rebind: 75600 secs
+      ```
+    choices:
+      - {id: A, text: "After 43200 seconds, half of the lease", explanation: "Correct. Renewal (T1) occurs at 50% of the lease time."}
+      - {id: B, text: "After 75600 seconds, which is when the lease ends", explanation: "Incorrect. 75600 seconds is the rebind time (87.5%), not the end of the lease."}
+      - {id: C, text: "Immediately, because the state is Bound and the lease is temporary", explanation: "Incorrect. Bound is the normal state for a valid lease."}
+      - {id: D, text: "After 86400 seconds, only when the lease has fully expired", explanation: "Incorrect. The client tries to renew well before expiration."}
+    answer: [A]
+    explanation: "At T1 the client unicasts a renewal to the same server; at T2 (87.5%) it tries any server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0009
+    difficulty: medium
+    type: single
+    question: "Clients obtain correct addresses and can communicate only within their own subnet. What is the most likely error in the DHCP pool?"
+    choices:
+      - {id: A, text: "The excluded-address range is missing from the configuration", explanation: "Incorrect. That causes conflicts, not missing gateways."}
+      - {id: B, text: "The lease time is too short for the number of clients", explanation: "Incorrect. A short lease does not prevent clients from using a gateway."}
+      - {id: C, text: "The default-router value is wrong or missing", explanation: "Correct. Clients without a valid gateway cannot leave their subnet."}
+      - {id: D, text: "The network statement does not match the giaddr subnet", explanation: "Incorrect. Then clients would get no address at all."}
+    answer: [C]
+    explanation: "Check 'show running-config | section dhcp' for default-router and dns-server values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0010
+    difficulty: hard
+    type: single
+    question: "A relay is configured correctly and debugging shows the server receives the Discover, but clients still get no address. Which server-side cause is most likely?"
+    choices:
+      - {id: A, text: "The server has 'service dhcp' enabled in its configuration", explanation: "Incorrect. service dhcp is required and is enabled by default."}
+      - {id: B, text: "The clients are using UDP 68 as their source port", explanation: "Incorrect. UDP 68 is the normal client port."}
+      - {id: C, text: "There is no pool matching the giaddr subnet, or no return route to it", explanation: "Correct. The server cannot choose a pool or deliver the Offer."}
+      - {id: D, text: "The relay agent converted the broadcast to a unicast", explanation: "Incorrect. That is exactly what a relay agent is supposed to do."}
+    answer: [C]
+    explanation: "An exhausted pool is another server-side cause to check with show ip dhcp pool."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: Routers forward DHCP Discover broadcasts to other subnets by default."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Routers do not forward broadcasts between subnets."}
+      - {id: B, text: "False", explanation: "Correct. A relay agent (ip helper-address) is needed when the server is on another subnet."}
+    answer: [B]
+    explanation: "The relay agent turns the broadcast into a unicast toward the configured server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: Before an IOS DHCP server offers an address, it pings the address to check whether it is already in use."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. If a reply is received, the address is recorded in the conflict table."}
+      - {id: B, text: "False", explanation: "Incorrect. The IOS server performs a ping check by default."}
+    answer: [A]
+    explanation: "Conflicting addresses are not offered again until the conflict table is cleared."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0013
+    difficulty: hard
+    type: calculation
+    question: |-
+      Based on the configuration and output, how many addresses in pool VLAN10 can still be leased?
+      ```
+      R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
+      R1(config)# ip dhcp pool VLAN10
+      R1(dhcp-config)# network 192.168.10.0 255.255.255.0
+      R1# show ip dhcp pool VLAN10
+       Total addresses                : 254
+       Leased addresses               : 1
+       Excluded addresses             : 10
+      ```
+    choices:
+      - {id: A, text: "254", explanation: "Incorrect. Exclusions and the existing lease are not subtracted."}
+      - {id: B, text: "244", explanation: "Incorrect. That is the total leasable count before the current lease is subtracted."}
+      - {id: C, text: "243", explanation: "Correct. 254 - 10 excluded = 244 leasable addresses; one is already leased."}
+      - {id: D, text: "253", explanation: "Incorrect. The excluded addresses must be subtracted as well."}
+    answer: [C]
+    explanation: "A /24 has 254 usable addresses; subtract exclusions and existing bindings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0014
+    difficulty: medium
+    type: single
+    question: "Which command shows the IP addresses currently leased by an IOS DHCP server and the client identifiers?"
+    choices:
+      - {id: A, text: "show ip helper-address", explanation: "Incorrect. That is not a valid IOS show command for leases."}
+      - {id: B, text: "show ip dhcp binding", explanation: "Correct. It lists active leases with client IDs and expiration times."}
+      - {id: C, text: "show dhcp lease", explanation: "Incorrect. It shows the lease obtained by the router acting as a DHCP client."}
+      - {id: D, text: "show ip dhcp conflict", explanation: "Incorrect. It lists addresses found in use during the ping check."}
+    answer: [B]
+    explanation: "Use show ip dhcp pool for utilization and show ip dhcp server statistics for message counters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0015
+    difficulty: hard
+    type: single
+    question: "A Layer 2 switch running DHCP snooping inserts option 82 with a zero giaddr, and the upstream IOS relay router now drops client requests. Which change addresses the problem on the router?"
+    choices:
+      - {id: A, text: "Remove 'service dhcp' from the router", explanation: "Incorrect. That disables the relay and server functions entirely."}
+      - {id: B, text: "Configure 'ip dhcp relay information trusted' on the receiving interface", explanation: "Correct. The router then accepts option 82 messages with giaddr 0.0.0.0."}
+      - {id: C, text: "Configure 'ip dhcp snooping trust' on the router interface", explanation: "Incorrect. DHCP snooping trust is a switch port setting, not a router relay setting."}
+      - {id: D, text: "Configure 'ip address dhcp' on the client-facing interface", explanation: "Incorrect. That makes the router a DHCP client."}
+    answer: [B]
+    explanation: "Alternatives are 'ip dhcp relay information trust-all' globally or 'no ip dhcp snooping information option' on the switch, depending on the design."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two show commands are most useful on an IOS DHCP server when clients report no address? (Choose two.)"
+    choices:
+      - {id: A, text: "show ip dhcp pool", explanation: "Correct. It shows total, leased and excluded addresses."}
+      - {id: B, text: "show spanning-tree", explanation: "Incorrect. It is unrelated to DHCP server operation."}
+      - {id: C, text: "show dhcp lease", explanation: "Incorrect. It applies to the router's own DHCP client interface."}
+      - {id: D, text: "show ip dhcp server statistics", explanation: "Correct. It shows counters for Discover, Offer, Request and ACK messages."}
+      - {id: E, text: "show ip nat translations", explanation: "Incorrect. NAT does not affect DHCP lease assignment."}
+    answer: [A, D]
+    explanation: "Also check show ip dhcp binding and show ip dhcp conflict."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0017
+    difficulty: hard
+    type: multiple
+    question: "Clients in VLAN 30 receive addresses from the VLAN 20 subnet. The relay is on SVI 30 and the server has two pools. Which two items should be checked? (Choose two.)"
+    choices:
+      - {id: A, text: "The lease time configured for VLAN 30", explanation: "Incorrect. Lease time does not change which subnet is offered."}
+      - {id: B, text: "The DNS server address in the VLAN 20 pool", explanation: "Incorrect. DNS options do not influence pool selection."}
+      - {id: C, text: "The spanning-tree root for VLAN 30", explanation: "Incorrect. STP does not affect address selection."}
+      - {id: D, text: "The network statement of the VLAN 30 pool on the server", explanation: "Correct. A pool defined with the wrong network does not match giaddr."}
+      - {id: E, text: "The IP address of SVI 30, because it becomes giaddr", explanation: "Correct. A wrong SVI address makes the server pick the wrong pool."}
+    answer: [D, E]
+    explanation: "Also verify that the client ports are really in VLAN 30 and not VLAN 20."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which three conditions can prevent relayed DHCP requests from being answered? (Choose three.)"
+    choices:
+      - {id: A, text: "A missing return route on the server to the giaddr subnet", explanation: "Correct. Offers cannot reach the relay agent."}
+      - {id: B, text: "An untrusted DHCP snooping port toward the server or relay", explanation: "Correct. Snooping drops server messages received on untrusted ports."}
+      - {id: C, text: "The server pool containing a domain-name option", explanation: "Incorrect. Optional parameters do not block replies."}
+      - {id: D, text: "An ACL blocking UDP 67/68 between the relay and the server", explanation: "Correct. DHCP messages are dropped on the path."}
+      - {id: E, text: "Clients using broadcast for the Request message", explanation: "Incorrect. Broadcast Request is normal behavior."}
+    answer: [A, B, D]
+    explanation: "Work through client, relay and server in order."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0019
+    difficulty: medium
+    type: single
+    question: "What does a DHCP client send when it detects that an offered address is already in use?"
+    choices:
+      - {id: A, text: "DHCPRELEASE", explanation: "Incorrect. Release gives up a valid lease voluntarily."}
+      - {id: B, text: "DHCPDECLINE", explanation: "Correct. The client declines the address and restarts the process."}
+      - {id: C, text: "DHCPNAK", explanation: "Incorrect. A NAK is sent by the server to refuse a client request."}
+      - {id: D, text: "DHCPINFORM", explanation: "Incorrect. Inform requests configuration parameters only."}
+    answer: [B]
+    explanation: "A server sends NAK when, for example, the client requests an address from another subnet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0020
+    difficulty: easy
+    type: single
+    question: "What is the default lease duration of an IOS DHCP pool if the lease command is not configured?"
+    choices:
+      - {id: A, text: "Infinite", explanation: "Incorrect. An infinite lease must be configured explicitly."}
+      - {id: B, text: "Eight hours", explanation: "Incorrect. Eight hours must be configured explicitly, for example with 'lease 0 8'."}
+      - {id: C, text: "One day", explanation: "Correct. The IOS default lease is one day."}
+      - {id: D, text: "Seven days", explanation: "Incorrect. Seven days is a common default on some other servers, not IOS."}
+    answer: [C]
+    explanation: "The lease command syntax is lease days [hours] [minutes]."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.7-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Branch router BR1 should obtain its WAN address from the provider. Based on the output, what should be checked first?
+      ```
+      BR1# show ip interface brief | include 0/0
+      GigabitEthernet0/0     unassigned      YES DHCP   down       down
+      ```
+    choices:
+      - {id: A, text: "The excluded-address range on the branch router's DHCP pool", explanation: "Incorrect. BR1 is acting as a client on this interface, not a server."}
+      - {id: B, text: "The DHCP conflict table on the branch router", explanation: "Incorrect. The conflict table belongs to a DHCP server."}
+      - {id: C, text: "The ip helper-address on GigabitEthernet0/0", explanation: "Incorrect. A helper address does not obtain an address for the interface."}
+      - {id: D, text: "The physical interface and cabling, because the interface is down/down", explanation: "Correct. A DHCP client cannot obtain a lease on an interface that is down."}
+    answer: [D]
+    explanation: "Once the link is up, use show dhcp lease, and in a lab debug dhcp detail, to follow the client exchange. 'release dhcp' and 'renew dhcp' restart it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

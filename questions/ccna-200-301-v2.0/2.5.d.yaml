@@ -1,0 +1,295 @@
+certification: ccna-200-301-v2.0
+topic: "2.5.d"
+questions:
+  - id: ccna-200-301-v2.0-2.5.d-q0001
+    difficulty: easy
+    type: single
+    question: "A port protected by BPDU guard receives a BPDU. What does the switch do?"
+    choices:
+      - {id: A, text: "It places the port in err-disabled state", explanation: "Correct. The port is shut down immediately."}
+      - {id: B, text: "It makes the port a root port", explanation: "Incorrect. BPDU guard never changes roles."}
+      - {id: C, text: "It places the port in root-inconsistent state", explanation: "Incorrect. That is Root guard."}
+      - {id: D, text: "It drops the BPDU and keeps forwarding", explanation: "Incorrect. That resembles BPDU filter behavior."}
+    answer: [A]
+    explanation: "Recover manually with shutdown/no shutdown or with errdisable recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0002
+    difficulty: easy
+    type: single
+    question: "On which ports should Root guard be configured?"
+    choices:
+      - {id: A, text: "Root ports on access switches facing the distribution layer", explanation: "Incorrect. That would block the legitimate path to the root."}
+      - {id: B, text: "Designated ports on distribution switches facing downstream access switches", explanation: "Correct. The root must never be learned through them."}
+      - {id: C, text: "Alternate ports on access switches", explanation: "Incorrect. Loop guard is for root and alternate ports."}
+      - {id: D, text: "Access ports connected to PCs and printers, so that end devices can never take over the root role", explanation: "Incorrect. BPDU guard protects edge ports."}
+    answer: [B]
+    explanation: "Root guard protects the root placement designed in 2.5.a."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which interface command enables Loop guard?"
+    choices:
+      - {id: A, text: "spanning-tree guard root", explanation: "Incorrect. That enables Root guard."}
+      - {id: B, text: "spanning-tree bpduguard enable", explanation: "Incorrect. That enables BPDU guard."}
+      - {id: C, text: "spanning-tree loop-detect", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "spanning-tree guard loop", explanation: "Correct. 'spanning-tree loopguard default' enables it globally."}
+    answer: [D]
+    explanation: "Loop guard belongs on non-designated ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0004
+    difficulty: medium
+    type: single
+    question: "What triggers Root guard to block a port?"
+    choices:
+      - {id: A, text: "Receiving a superior BPDU that advertises a better root", explanation: "Correct. The port becomes root-inconsistent."}
+      - {id: B, text: "A duplex mismatch detected through CDP on a designated port that faces another switch", explanation: "Incorrect. Root guard reacts to BPDU content."}
+      - {id: C, text: "No longer receiving BPDUs", explanation: "Incorrect. That triggers Loop guard."}
+      - {id: D, text: "Receiving any BPDU", explanation: "Incorrect. That triggers BPDU guard."}
+    answer: [A]
+    explanation: "The port recovers automatically when the superior BPDUs stop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0005
+    difficulty: medium
+    type: single
+    question: "What problem does Loop guard specifically prevent?"
+    choices:
+      - {id: A, text: "A user connecting a small switch to an access port", explanation: "Incorrect. BPDU guard handles that."}
+      - {id: B, text: "An alternate or root port becoming designated and forwarding after BPDUs stop arriving, for example on a unidirectional link", explanation: "Correct. The port becomes loop-inconsistent instead."}
+      - {id: C, text: "A new switch with a lower priority becoming root", explanation: "Incorrect. Root guard handles that."}
+      - {id: D, text: "Excessive broadcast traffic from a host", explanation: "Incorrect. Storm control handles that."}
+    answer: [B]
+    explanation: "UDLD complements Loop guard by detecting unidirectional links directly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0006
+    difficulty: medium
+    type: single
+    question: "An employee connected a small switch to a desk port and the port stopped working. Which feature caused this and how is it restored?"
+    choices:
+      - {id: A, text: "BPDU guard; remove the switch, then shutdown and no shutdown the port", explanation: "Correct. Automatic recovery is possible with errdisable recovery."}
+      - {id: B, text: "Root guard; the port recovers automatically", explanation: "Incorrect. The port is err-disabled, which is BPDU guard."}
+      - {id: C, text: "Loop guard; re-enable with spanning-tree loopguard default", explanation: "Incorrect. Loop guard reacts to missing BPDUs."}
+      - {id: D, text: "Port security; clear the MAC address table and raise the maximum number of secure addresses", explanation: "Incorrect. The symptom matches BPDU reception on an edge port."}
+    answer: [A]
+    explanation: "show interfaces status err-disabled shows the reason bpduguard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0007
+    difficulty: medium
+    type: single
+    question: "What is the default err-disable recovery interval when automatic recovery is enabled?"
+    choices:
+      - {id: A, text: "60 seconds", explanation: "Incorrect. That is not the default."}
+      - {id: B, text: "3600 seconds", explanation: "Incorrect. That is not the default."}
+      - {id: C, text: "30 seconds", explanation: "Incorrect. That is not the default."}
+      - {id: D, text: "300 seconds", explanation: "Correct. Change it with errdisable recovery interval."}
+    answer: [D]
+    explanation: "Enable recovery per cause, for example errdisable recovery cause bpduguard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output from DSW1 (the intended root), what happened?
+      ```
+      DSW1# show spanning-tree inconsistentports
+      Name                 Interface                Inconsistency
+      -------------------- ------------------------ ------------------
+      VLAN0010             GigabitEthernet1/0/1     Root Inconsistent
+      DSW1# show spanning-tree vlan 10 | include Gi1/0/1
+      Gi1/0/1             Desg BKN*4         128.1    P2p *ROOT_Inc
+      ```
+    choices:
+      - {id: A, text: "A downstream switch sent superior BPDUs for VLAN 10, so Root guard blocked Gi1/0/1 in that VLAN only", explanation: "Correct. DSW1 remains root."}
+      - {id: B, text: "DSW1 lost the root role for VLAN 10", explanation: "Incorrect. Root guard keeps DSW1 as root."}
+      - {id: C, text: "Gi1/0/1 stopped receiving BPDUs because of a unidirectional fiber link, so it was blocked to prevent a loop toward ASW1", explanation: "Incorrect. That would show LOOP_Inc."}
+      - {id: D, text: "Gi1/0/1 is err-disabled by BPDU guard", explanation: "Incorrect. The port is blocked, not err-disabled."}
+    answer: [A]
+    explanation: "The port recovers automatically once the downstream priority is corrected. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output from ASW1, which feature acted and what will happen next?
+      ```
+      ASW1# show spanning-tree vlan 10 | include Gi1/0/50
+      Gi1/0/50            Altn BKN*4         128.50   P2p *LOOP_Inc
+      ```
+    choices:
+      - {id: A, text: "Loop guard blocked the port after BPDUs stopped arriving; it recovers automatically when BPDUs return", explanation: "Correct. This prevents a loop on a unidirectional link."}
+      - {id: B, text: "Root guard blocked a superior BPDU; it recovers when the BPDU stops", explanation: "Incorrect. Root guard shows ROOT_Inc."}
+      - {id: C, text: "BPDU guard err-disabled the port; manual recovery is required", explanation: "Incorrect. BPDU guard shows err-disabled, not LOOP_Inc."}
+      - {id: D, text: "The port is a normal alternate port and is functioning correctly", explanation: "Incorrect. BKN* indicates an inconsistency."}
+    answer: [A]
+    explanation: "Investigate the fiber link with UDLD and interface counters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: Root guard and Loop guard should both be enabled on the same port."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. They target opposite port roles."}
+      - {id: B, text: "False", explanation: "Correct. Root guard is for designated ports; Loop guard is for root and alternate ports."}
+    answer: [B]
+    explanation: "Choose the guard based on the port's expected role."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: A port blocked by Root guard must be manually re-enabled with shutdown and no shutdown."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Root guard recovery is automatic."}
+      - {id: B, text: "False", explanation: "Correct. The port resumes when superior BPDUs stop."}
+    answer: [B]
+    explanation: "Manual recovery applies to err-disabled ports, such as with BPDU guard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which command lists ports blocked by Root guard or Loop guard and the affected VLAN?"
+    choices:
+      - {id: A, text: "show errdisable recovery, which lists every blocked port with its inconsistency type per VLAN", explanation: "Incorrect. That shows recovery timers."}
+      - {id: B, text: "show spanning-tree root", explanation: "Incorrect. That summarizes root information."}
+      - {id: C, text: "show interfaces status err-disabled", explanation: "Incorrect. That lists err-disabled ports such as BPDU guard."}
+      - {id: D, text: "show spanning-tree inconsistentports", explanation: "Correct. It shows the interface and inconsistency type."}
+    answer: [D]
+    explanation: "Use show interfaces status err-disabled for BPDU guard events."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0013
+    difficulty: medium
+    type: single
+    question: "Why should Root guard be enabled on the downlinks of both distribution switches, not only on the root?"
+    choices:
+      - {id: A, text: "Root guard works only in pairs", explanation: "Incorrect. Each port acts independently."}
+      - {id: B, text: "It doubles the hello frequency", explanation: "Incorrect. Root guard does not change timers."}
+      - {id: C, text: "The secondary root must be err-disabled on its downlinks to stop it from sending BPDUs toward the access layer", explanation: "Incorrect. Root guard does not err-disable."}
+      - {id: D, text: "Otherwise a superior BPDU could enter through the other distribution switch and change the root", explanation: "Correct. Every downlink must be protected."}
+    answer: [D]
+    explanation: "With both protected, the misconfigured access switch is isolated only in the affected VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0014
+    difficulty: hard
+    type: single
+    question: "Which BPDU-related feature was removed from the CCNA v2.0 list for objective 2.5.d while still existing in IOS?"
+    choices:
+      - {id: A, text: "Root guard (spanning-tree guard root)", explanation: "Incorrect. It remains in the objective."}
+      - {id: B, text: "BPDU filter", explanation: "Correct. v2.0 lists Root guard, Loop guard and BPDU guard."}
+      - {id: C, text: "Loop guard", explanation: "Incorrect. It remains in the objective."}
+      - {id: D, text: "BPDU guard", explanation: "Incorrect. It remains in the objective."}
+    answer: [B]
+    explanation: "BPDU filter still exists in IOS but is no longer named in this objective."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0015
+    difficulty: medium
+    type: single
+    question: "Which log message indicates that BPDU guard has disabled a port?"
+    choices:
+      - {id: A, text: "%SPANTREE-2-ROOTGUARD_BLOCK", explanation: "Incorrect. That is Root guard."}
+      - {id: B, text: "%SPANTREE-2-LOOPGUARD_BLOCK", explanation: "Incorrect. That is Loop guard."}
+      - {id: C, text: "%SPANTREE-2-BLOCK_BPDUGUARD", explanation: "Correct. It is usually followed by %PM-4-ERR_DISABLE."}
+      - {id: D, text: "%LINEPROTO-5-UPDOWN", explanation: "Incorrect. That reports line protocol changes."}
+    answer: [C]
+    explanation: "Exact message formats vary by platform and software release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about BPDU guard are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It only reacts to superior BPDUs", explanation: "Incorrect. Any BPDU triggers it."}
+      - {id: B, text: "It belongs on links between distribution switches", explanation: "Incorrect. It would shut those links down."}
+      - {id: C, text: "It recovers automatically when BPDUs stop", explanation: "Incorrect. err-disabled ports need recovery."}
+      - {id: D, text: "It can be enabled globally for edge ports with 'spanning-tree portfast bpduguard default'", explanation: "Correct. It applies to ports operating as edge ports."}
+      - {id: E, text: "It is intended for edge ports connected to end devices", explanation: "Correct. Those ports should never receive BPDUs."}
+    answer: [D, E]
+    explanation: "The interface form is spanning-tree bpduguard enable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0017
+    difficulty: hard
+    type: multiple
+    question: "Match the protection to the correct trigger. Which three pairings are correct? (Choose three.)"
+    choices:
+      - {id: A, text: "BPDU guard - receiving any BPDU", explanation: "Correct. The port is err-disabled."}
+      - {id: B, text: "Loop guard - BPDUs stop arriving on a non-designated port", explanation: "Correct. The port becomes loop-inconsistent."}
+      - {id: C, text: "Root guard - BPDUs stop arriving", explanation: "Incorrect. That is Loop guard."}
+      - {id: D, text: "Loop guard - receiving any BPDU", explanation: "Incorrect. That is BPDU guard."}
+      - {id: E, text: "Root guard - receiving a superior BPDU", explanation: "Correct. The port becomes root-inconsistent."}
+    answer: [A, B, E]
+    explanation: "Only BPDU guard results in err-disabled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0018
+    difficulty: hard
+    type: multiple
+    question: "Automatic recovery for bpduguard is enabled, and a desk port goes down and up every few minutes. Which two actions are appropriate? (Choose two.)"
+    choices:
+      - {id: A, text: "Find and remove the device sending BPDUs behind the port", explanation: "Correct. Recovery without fixing the cause repeats the shutdown."}
+      - {id: B, text: "Increase the hello timer", explanation: "Incorrect. Timers do not fix the cause."}
+      - {id: C, text: "Check show errdisable recovery and the logs to confirm the cycle", explanation: "Correct. They show the cause and timers."}
+      - {id: D, text: "Configure Root guard on the desk port", explanation: "Incorrect. Root guard does not address an unauthorized switch on an edge port."}
+      - {id: E, text: "Disable STP on the VLAN", explanation: "Incorrect. That risks loops."}
+    answer: [A, C]
+    explanation: "Automatic recovery is a convenience; it does not fix the root cause."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0019
+    difficulty: medium
+    type: single
+    question: "Which global command enables Loop guard on all point-to-point ports?"
+    choices:
+      - {id: A, text: "spanning-tree portfast bpduguard default", explanation: "Incorrect. That enables BPDU guard on edge ports."}
+      - {id: B, text: "spanning-tree guard root default", explanation: "Incorrect. This is not valid syntax."}
+      - {id: C, text: "spanning-tree loopguard default", explanation: "Correct. It applies to non-designated ports when relevant."}
+      - {id: D, text: "udld enable", explanation: "Incorrect. UDLD is a separate protocol."}
+    answer: [C]
+    explanation: "The interface command is spanning-tree guard loop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.d-q0020
+    difficulty: hard
+    type: single
+    question: "An engineer enables Root guard on an access switch uplink toward the distribution root. What happens?"
+    choices:
+      - {id: A, text: "Nothing changes because Root guard is ignored on uplinks that already have a root port role assigned", explanation: "Incorrect. Root guard reacts on any port."}
+      - {id: B, text: "The access switch becomes root", explanation: "Incorrect. Root guard does not change priority."}
+      - {id: C, text: "The uplink is err-disabled", explanation: "Incorrect. Root guard blocks rather than err-disables."}
+      - {id: D, text: "The uplink becomes root-inconsistent because it receives the legitimate root's superior BPDUs", explanation: "Correct. Root guard must not be placed on root ports."}
+    answer: [D]
+    explanation: "Place Root guard on distribution downlinks instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

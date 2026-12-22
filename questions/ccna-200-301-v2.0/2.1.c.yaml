@@ -1,0 +1,305 @@
+certification: ccna-200-301-v2.0
+topic: "2.1.c"
+questions:
+  - id: ccna-200-301-v2.0-2.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which EtherChannel negotiation protocol is an open IEEE standard?"
+    choices:
+      - {id: A, text: "LACP", explanation: "Correct. LACP is defined in IEEE 802.3ad, now 802.1AX."}
+      - {id: B, text: "PAgP", explanation: "Incorrect. PAgP is a Cisco-proprietary negotiation protocol."}
+      - {id: C, text: "VTP", explanation: "Incorrect. VTP distributes VLAN information between switches."}
+      - {id: D, text: "DTP", explanation: "Incorrect. DTP negotiates trunking, not link aggregation."}
+    answer: [A]
+    explanation: "LACP interoperates with servers, firewalls and other vendors' switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which pair of LACP modes fails to form an EtherChannel?"
+    choices:
+      - {id: A, text: "passive and passive", explanation: "Correct. Neither side sends LACPDUs to start negotiation."}
+      - {id: B, text: "active on both ends with lacp rate fast", explanation: "Incorrect. The LACPDU rate does not prevent the channel from forming."}
+      - {id: C, text: "active and active", explanation: "Incorrect. Both sides initiate and the channel forms."}
+      - {id: D, text: "active and passive", explanation: "Incorrect. The active side initiates and the passive side responds."}
+    answer: [A]
+    explanation: "Making one side active is the minimal fix."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which EtherChannel mode bundles ports without any negotiation protocol?"
+    choices:
+      - {id: A, text: "auto", explanation: "Incorrect. auto is a passive PAgP mode that responds to a desirable peer."}
+      - {id: B, text: "active", explanation: "Incorrect. active is an LACP mode that sends LACPDUs and negotiates with the peer."}
+      - {id: C, text: "on", explanation: "Correct. It works only with 'on' at the other end and performs no checks."}
+      - {id: D, text: "desirable", explanation: "Incorrect. desirable is a PAgP mode that actively negotiates with the peer."}
+    answer: [C]
+    explanation: "Because 'on' does not verify the peer, a cabling error can create a loop or black-hole traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, what is the state of Gi1/0/2?
+      ```
+      ASW1# show etherchannel summary
+      Flags:  D - down        P - bundled in port-channel
+              I - stand-alone s - suspended
+              R - Layer3      S - Layer2      U - in use
+      Group  Port-channel  Protocol    Ports
+      ------+-------------+-----------+-----------------------------------
+      1      Po1(SU)         LACP      Gi1/0/1(P)      Gi1/0/2(s)
+      ```
+    choices:
+      - {id: A, text: "It is suspended because its configuration does not match the other members", explanation: "Correct. A lowercase s means suspended, usually for a mismatched setting."}
+      - {id: B, text: "It is bundled and forwarding traffic normally", explanation: "Incorrect. Bundled ports show P."}
+      - {id: C, text: "It is in hot-standby because more than eight ports are configured", explanation: "Incorrect. Hot-standby is shown as H."}
+      - {id: D, text: "It is a stand-alone port because the far end does not run LACP", explanation: "Incorrect. Stand-alone is shown as I, not s."}
+    answer: [A]
+    explanation: "Compare speed, duplex, mode, native VLAN and allowed list of each member, and configure Layer 2 settings on the Port-channel interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0005
+    difficulty: medium
+    type: single
+    question: "Where should the IP address be configured for a Layer 3 EtherChannel?"
+    choices:
+      - {id: A, text: "On the SVI of the native VLAN", explanation: "Incorrect. A Layer 3 EtherChannel does not use VLANs."}
+      - {id: B, text: "On the first member port only", explanation: "Incorrect. Members carry no addresses."}
+      - {id: C, text: "On each physical member port", explanation: "Incorrect. That would turn the members into independent routed interfaces outside the bundle."}
+      - {id: D, text: "On the interface Port-channel", explanation: "Correct. The logical interface represents the entire routed link."}
+    answer: [D]
+    explanation: "Configure 'no switchport' on the members before 'channel-group' so that the Port-channel is created as a routed interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0006
+    difficulty: medium
+    type: single
+    question: "A four-link 1 Gbps EtherChannel connects two servers, but one backup job between them never exceeds about 1 Gbps. Why?"
+    choices:
+      - {id: A, text: "EtherChannel hashes each flow onto a single member link", explanation: "Correct. One flow between fixed addresses always uses the same link."}
+      - {id: B, text: "Three members are in hot-standby state", explanation: "Incorrect. Up to eight members can be active."}
+      - {id: C, text: "LACP limits each channel to 1 Gbps", explanation: "Incorrect. The channel's aggregate bandwidth is the sum of the members."}
+      - {id: D, text: "STP blocks three of the four member links", explanation: "Incorrect. STP sees only the Port-channel."}
+    answer: [A]
+    explanation: "Load balancing is per flow; the hash method is set with port-channel load-balance and shown with show etherchannel load-balance."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0007
+    difficulty: medium
+    type: single
+    question: "How many member links can be active in a single EtherChannel on most Catalyst switches?"
+    choices:
+      - {id: A, text: "2", explanation: "Incorrect. Far more than two members are supported."}
+      - {id: B, text: "16", explanation: "Incorrect. 16 can be negotiated, but only 8 are active at once."}
+      - {id: C, text: "4", explanation: "Incorrect. Up to eight members can be active."}
+      - {id: D, text: "8", explanation: "Correct. LACP can negotiate up to 16 ports, with 8 active and the rest in hot-standby."}
+    answer: [D]
+    explanation: "LACP system and port priority (lower is better) choose which ports are active."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the configuration, why does DSW1 fail to build a routed Port-channel2 that matches its members?
+      ```
+      DSW1(config)# interface range TenGigabitEthernet1/1/1 - 2
+      DSW1(config-if-range)# channel-group 2 mode active
+      DSW1(config-if-range)# no switchport
+      DSW1(config-if-range)# exit
+      DSW1(config)# interface Port-channel2
+      DSW1(config-if)# ip address 10.0.1.1 255.255.255.252
+      ```
+    choices:
+      - {id: A, text: "A /30 mask cannot be used on a Port-channel", explanation: "Incorrect. /30 is a normal mask on routed links."}
+      - {id: B, text: "LACP active mode cannot be used on Layer 3 EtherChannels", explanation: "Incorrect. LACP works for both Layer 2 and Layer 3 channels."}
+      - {id: C, text: "channel-group was entered before no switchport, so Port-channel2 was created as Layer 2", explanation: "Correct. The members must be routed before they join the channel."}
+      - {id: D, text: "Ten Gigabit ports cannot be bundled", explanation: "Incorrect. Any matching ports can be bundled."}
+    answer: [C]
+    explanation: "Order matters for routed EtherChannels - no switchport first, then channel-group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: Spanning Tree treats a working EtherChannel as a single logical link."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. STP sees the Port-channel, so no member is blocked."}
+      - {id: B, text: "False", explanation: "Incorrect. STP sees only the Port-channel interface."}
+    answer: [A]
+    explanation: "show spanning-tree should list Po1, not the individual physical ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: An EtherChannel can be formed between one switch and two completely independent switches that do not act as one logical device."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. All members must terminate on one logical device."}
+      - {id: B, text: "False", explanation: "Correct. Stacks or technologies such as StackWise Virtual are needed to span two chassis."}
+    answer: [B]
+    explanation: "Cross-stack EtherChannel works because the stack is a single logical switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0011
+    difficulty: medium
+    type: single
+    question: "What is the main advantage of LACP over mode 'on' even when both ends are Cisco switches?"
+    choices:
+      - {id: A, text: "LACP removes the need for matching VLAN settings", explanation: "Incorrect. Members must still match."}
+      - {id: B, text: "LACP verifies that every member connects to the same compatible peer and excludes a wrong member", explanation: "Correct. Mode on bundles without checking, which risks loops."}
+      - {id: C, text: "LACP disables STP on the channel", explanation: "Incorrect. STP still runs on the Port-channel."}
+      - {id: D, text: "LACP doubles the bandwidth of each member link", explanation: "Incorrect. Member bandwidth is unchanged."}
+    answer: [B]
+    explanation: "Mismatched or miscabled members stay out of the bundle (I or s flags)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output from DSW1, which statement is correct?
+      ```
+      DSW1# show etherchannel summary
+      Group  Port-channel  Protocol    Ports
+      ------+-------------+-----------+-----------------------------------
+      1      Po1(SD)         LACP      Gi1/0/1(I)      Gi1/0/2(I)
+      ```
+    choices:
+      - {id: A, text: "Both ports are in LACP hot-standby", explanation: "Incorrect. Hot-standby is shown as H."}
+      - {id: B, text: "The far end is not negotiating LACP, so both ports run stand-alone", explanation: "Correct. I means stand-alone; the channel itself is down."}
+      - {id: C, text: "The channel is a working Layer 3 EtherChannel", explanation: "Incorrect. S means Layer 2 and D means down."}
+      - {id: D, text: "Both members are suspended because of a speed mismatch", explanation: "Incorrect. Suspended members show s, not I."}
+    answer: [B]
+    explanation: "Typical causes are passive on both ends, LACP versus PAgP or on, or miscabling to another device. Check show lacp neighbor."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0013
+    difficulty: medium
+    type: single
+    question: "Where should trunk settings such as the allowed VLAN list be configured for a Layer 2 EtherChannel?"
+    choices:
+      - {id: A, text: "On the interface Port-channel", explanation: "Correct. Settings applied there are inherited by the members."}
+      - {id: B, text: "On only one member port", explanation: "Incorrect. That member would no longer match the others and would be suspended."}
+      - {id: C, text: "In global configuration mode under the vlan database", explanation: "Incorrect. Allowed lists are configured per trunk interface."}
+      - {id: D, text: "On the SVI of each VLAN", explanation: "Incorrect. SVIs do not carry trunk settings."}
+    answer: [A]
+    explanation: "Editing a single member is a common cause of suspended ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two LACP mode combinations form an EtherChannel? (Choose two.)"
+    choices:
+      - {id: A, text: "active and active", explanation: "Correct. Both sides initiate."}
+      - {id: B, text: "passive and passive", explanation: "Incorrect. Neither initiates."}
+      - {id: C, text: "active and desirable", explanation: "Incorrect. desirable is a PAgP mode and does not interoperate with LACP."}
+      - {id: D, text: "active and passive", explanation: "Correct. The passive side responds to the active side."}
+      - {id: E, text: "active and on", explanation: "Incorrect. on does not negotiate."}
+    answer: [A, D]
+    explanation: "Configure active on both ends for predictable results."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0015
+    difficulty: hard
+    type: multiple
+    question: "Which three settings must match across all member ports of a Layer 2 trunk EtherChannel? (Choose three.)"
+    choices:
+      - {id: A, text: "Native VLAN", explanation: "Correct. Trunk settings must match."}
+      - {id: B, text: "Interface description", explanation: "Incorrect. Descriptions are informational."}
+      - {id: C, text: "Port number on the far-end switch", explanation: "Incorrect. Port numbering need not match."}
+      - {id: D, text: "Allowed VLAN list", explanation: "Correct. Trunk settings must match."}
+      - {id: E, text: "Speed and duplex", explanation: "Correct. Members must operate identically."}
+    answer: [A, D, E]
+    explanation: "A member with a different setting is suspended."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which two commands help determine why an LACP member does not bundle? (Choose two.)"
+    choices:
+      - {id: A, text: "show running-config interface for each member", explanation: "Correct. It reveals configuration mismatches."}
+      - {id: B, text: "show ip nat statistics", explanation: "Incorrect. NAT is unrelated."}
+      - {id: C, text: "show vtp status", explanation: "Incorrect. VTP does not affect EtherChannel bundling."}
+      - {id: D, text: "show lacp neighbor", explanation: "Correct. It shows whether an LACP partner is detected on each port and its mode."}
+      - {id: E, text: "show ip dhcp binding", explanation: "Incorrect. DHCP is unrelated."}
+    answer: [A, D]
+    explanation: "Also check show interfaces status and show logging for suspension messages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0017
+    difficulty: hard
+    type: single
+    question: "Ten links between two switches are configured with LACP. On most Catalyst switches, how many carry traffic and what happens to the others?"
+    choices:
+      - {id: A, text: "2 carry traffic and 8 are suspended", explanation: "Incorrect. Suspension is caused by mismatches, not by count."}
+      - {id: B, text: "8 carry traffic and 2 remain in hot-standby", explanation: "Correct. A standby link becomes active if an active member fails."}
+      - {id: C, text: "10 carry traffic because LACP supports 16 active links", explanation: "Incorrect. 16 can be negotiated but only 8 can be active."}
+      - {id: D, text: "5 carry traffic and 5 are blocked by STP", explanation: "Incorrect. STP sees only the logical channel."}
+    answer: [B]
+    explanation: "Lower LACP port and system priority values determine which ports become active."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0018
+    difficulty: medium
+    type: single
+    question: "Which flags in show etherchannel summary indicate a Layer 3 EtherChannel that is in use?"
+    choices:
+      - {id: A, text: "SU", explanation: "Incorrect. SU is a Layer 2 channel in use."}
+      - {id: B, text: "SD", explanation: "Incorrect. SD is a Layer 2 channel that is down."}
+      - {id: C, text: "P", explanation: "Incorrect. P marks a member port bundled in the channel."}
+      - {id: D, text: "RU", explanation: "Correct. R means Layer 3 and U means in use."}
+    answer: [D]
+    explanation: "Member flags include P (bundled), I (stand-alone), s (suspended), H (hot-standby) and D (down)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0019
+    difficulty: easy
+    type: single
+    question: "Which interface command adds a port to EtherChannel group 1 using LACP and initiates negotiation?"
+    choices:
+      - {id: A, text: "channel-group 1 mode desirable", explanation: "Incorrect. desirable is a PAgP mode."}
+      - {id: B, text: "channel-protocol pagp group 1", explanation: "Incorrect. This selects PAgP rather than LACP."}
+      - {id: C, text: "channel-group 1 mode active", explanation: "Correct. active is the initiating LACP mode."}
+      - {id: D, text: "port-channel 1 lacp passive", explanation: "Incorrect. This is not valid syntax, and passive does not initiate."}
+    answer: [C]
+    explanation: "The switch creates interface Port-channel1 automatically when the first member joins."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.c-q0020
+    difficulty: hard
+    type: true-false
+    question: "True or false: EtherChannel load balancing splits a single packet across several member links to increase speed."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Each flow is hashed to one member; packets are never split across links."}
+      - {id: B, text: "False", explanation: "Correct. Hashing assigns each flow to a single member link."}
+    answer: [B]
+    explanation: "Distribution can be uneven when most traffic is between only two addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

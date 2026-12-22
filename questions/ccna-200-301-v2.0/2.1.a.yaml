@@ -1,0 +1,297 @@
+certification: ccna-200-301-v2.0
+topic: "2.1.a"
+questions:
+  - id: ccna-200-301-v2.0-2.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which interface command converts a port on a Catalyst multilayer switch into a routed port?"
+    choices:
+      - {id: A, text: "no switchport", explanation: "Correct. The port then behaves like a router interface and can hold an IP address."}
+      - {id: B, text: "switchport mode routed", explanation: "Incorrect. There is no such switchport mode; routed operation is enabled by removing switchport."}
+      - {id: C, text: "switchport access vlan 0", explanation: "Incorrect. VLAN 0 is reserved and cannot be assigned to an access port."}
+      - {id: D, text: "ip routing", explanation: "Incorrect. ip routing is a global command that enables routing between interfaces, not a per-port conversion."}
+    answer: [A]
+    explanation: "A routed port has no VLAN membership and does not participate in STP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default administrative state of most Cisco router interfaces compared with Catalyst switch ports?"
+    choices:
+      - {id: A, text: "Both are enabled by default and need no further command", explanation: "Incorrect. Most router interfaces start in the administratively down state."}
+      - {id: B, text: "Both are err-disabled until a description is configured", explanation: "Incorrect. A description has no effect on interface state."}
+      - {id: C, text: "Switch ports are shut down; router interfaces are enabled", explanation: "Incorrect. It is the other way around."}
+      - {id: D, text: "Router interfaces are shut down by default; switch ports are enabled", explanation: "Correct. Router interfaces need 'no shutdown'."}
+    answer: [D]
+    explanation: "A switch port facing a router that was never enabled shows notconnect even with a good cable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0003
+    difficulty: easy
+    type: true-false
+    question: "True or false: A routed port on a multilayer switch sends and processes spanning-tree BPDUs."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Routed ports do not participate in STP."}
+      - {id: B, text: "False", explanation: "Correct. A routed port behaves like a router interface and is outside STP."}
+    answer: [B]
+    explanation: "Redundant routed links are handled by the routing protocol, so no port is blocked."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0004
+    difficulty: medium
+    type: single
+    question: "An engineer types 'ip address 10.0.0.1 255.255.255.252' on GigabitEthernet1/0/48 of a Catalyst switch and receives an error. What is the most likely reason?"
+    choices:
+      - {id: A, text: "The port is still a Layer 2 switchport; 'no switchport' is required first", explanation: "Correct. Layer 2 ports cannot hold an IP address."}
+      - {id: B, text: "The global 'ip routing' command must be removed", explanation: "Incorrect. ip routing has no effect on whether an address can be assigned."}
+      - {id: C, text: "A /30 mask cannot be used on switch interfaces", explanation: "Incorrect. /30 and /31 masks are commonly used on routed links."}
+      - {id: D, text: "The port must first be shut down before any address can be assigned", explanation: "Incorrect. Addresses can be configured on an enabled routed port."}
+    answer: [A]
+    explanation: "Remember that 'no switchport' removes Layer 2 settings and 'switchport' removes the IP address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, which statement about DSW1 is correct?
+      ```
+      DSW1# show interfaces status | include Gi1/0/1 |Gi1/0/48
+      Gi1/0/1   TO-ASW1-Gi1/0/49   connected    trunk      a-full a-1000 10/100/1000BaseTX
+      Gi1/0/48  TO-R1-Gi0/0/0      connected    routed     a-full a-1000 10/100/1000BaseTX
+      ```
+    choices:
+      - {id: A, text: "Gi1/0/48 is an access port in VLAN 1 that has not been assigned", explanation: "Incorrect. 'routed' means the port is not a switchport at all."}
+      - {id: B, text: "Gi1/0/1 is err-disabled because both ports cannot run at 1000 Mbps", explanation: "Incorrect. Both ports show connected at 1000 Mbps full duplex."}
+      - {id: C, text: "Both ports have manually configured speed and duplex", explanation: "Incorrect. The a- prefix means the values were autonegotiated."}
+      - {id: D, text: "Gi1/0/48 is a Layer 3 routed port and Gi1/0/1 is an 802.1Q trunk", explanation: "Correct. The Vlan column shows routed and trunk."}
+    answer: [D]
+    explanation: "show interfaces status is a quick way to see status, mode, speed and duplex for every port. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0006
+    difficulty: medium
+    type: single
+    question: "A switch port connected to a router shows notconnect, and the cable has been tested good. What should be checked first on the router?"
+    choices:
+      - {id: A, text: "Whether the router interface is administratively down", explanation: "Correct. Router interfaces are shut by default and appear down from the switch side."}
+      - {id: B, text: "Whether the router's hostname matches the switch description", explanation: "Incorrect. Names and descriptions do not influence the link."}
+      - {id: C, text: "Whether the router's routing table contains a default route", explanation: "Incorrect. Routing table entries do not affect the physical link state."}
+      - {id: D, text: "Whether CDP has been disabled globally on the router", explanation: "Incorrect. CDP has no effect on link state."}
+    answer: [A]
+    explanation: "Configure 'no shutdown' on the router interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0007
+    difficulty: medium
+    type: single
+    question: "A multilayer switch answers pings to all its interface addresses, but a host on one routed link cannot reach a network behind another interface of the switch. Which command is most likely missing?"
+    choices:
+      - {id: A, text: "ip routing", explanation: "Correct. Without it, the switch acts like a host and does not route between its networks."}
+      - {id: B, text: "spanning-tree portfast", explanation: "Incorrect. PortFast affects STP convergence on edge ports."}
+      - {id: C, text: "ip default-gateway", explanation: "Incorrect. That is used when routing is disabled and does not route for other hosts."}
+      - {id: D, text: "switchport mode trunk", explanation: "Incorrect. Trunking is unrelated to routing between routed ports."}
+    answer: [A]
+    explanation: "The default for ip routing varies by Catalyst platform and release, so verify it explicitly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0008
+    difficulty: hard
+    type: single
+    question: "One end of a link is a routed port and the other end is configured as an 802.1Q trunk. Both ends show up/up. What is the expected behavior?"
+    choices:
+      - {id: A, text: "The link goes err-disabled immediately due to a mode mismatch", explanation: "Incorrect. The link stays up even though it does not work correctly."}
+      - {id: B, text: "Tagged frames are dropped by the routed port; only untagged native VLAN traffic can work if its subnet matches", explanation: "Correct. The routed port does not understand VLAN tags."}
+      - {id: C, text: "DTP converts the routed port into a trunk", explanation: "Incorrect. Routed ports do not participate in DTP."}
+      - {id: D, text: "All VLANs are routed automatically by the routed port", explanation: "Incorrect. A routed port cannot process 802.1Q tags without subinterfaces."}
+    answer: [B]
+    explanation: "Compare 'show running-config interface' on both ends when a link is up/up but traffic fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, what is the operating mode of the interface?
+      ```
+      DSW1# show interfaces GigabitEthernet1/0/48 switchport
+      Name: Gi1/0/48
+      Switchport: Disabled
+      ```
+    choices:
+      - {id: A, text: "It is a Layer 3 routed port", explanation: "Correct. 'Switchport: Disabled' indicates no switchport was configured."}
+      - {id: B, text: "It is an inactive trunk waiting for DTP negotiation", explanation: "Incorrect. Trunks are switchports, so the output would show Enabled."}
+      - {id: C, text: "It is an access port in VLAN 1", explanation: "Incorrect. An access port would show 'Switchport: Enabled'."}
+      - {id: D, text: "It is shut down and cannot be used", explanation: "Incorrect. This output reports switchport mode, not shutdown state."}
+    answer: [A]
+    explanation: "Use show ip interface brief to see the routed port's address and status."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0010
+    difficulty: easy
+    type: single
+    question: "What does the 'a-' prefix in 'a-full a-1000' mean in show interfaces status output?"
+    choices:
+      - {id: A, text: "The port uses an active fiber transceiver", explanation: "Incorrect. The media type is shown in the Type column."}
+      - {id: B, text: "The speed and duplex were autonegotiated", explanation: "Correct. Without 'a-', the values were set manually."}
+      - {id: C, text: "The port is administratively down", explanation: "Incorrect. Status is shown in a separate column."}
+      - {id: D, text: "The port is an access port", explanation: "Incorrect. The mode is shown in the Vlan column."}
+    answer: [B]
+    explanation: "Leave both ends on auto or set both ends to the same fixed values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0011
+    difficulty: medium
+    type: calculation
+    question: "A routed link between DSW1 and R1 uses 10.0.0.0/30. DSW1 is 10.0.0.1. Which address must R1 use?"
+    choices:
+      - {id: A, text: "10.0.0.3", explanation: "Incorrect. .3 is the broadcast address of 10.0.0.0/30."}
+      - {id: B, text: "10.0.0.4", explanation: "Incorrect. .4 belongs to the next /30 subnet."}
+      - {id: C, text: "10.0.0.0", explanation: "Incorrect. .0 is the network address."}
+      - {id: D, text: "10.0.0.2", explanation: "Correct. A /30 has only two usable addresses: .1 and .2."}
+    answer: [D]
+    explanation: "A /31 is also valid on point-to-point routed links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0012
+    difficulty: medium
+    type: single
+    question: "Two distribution switches each have their own subnets and exchange routes with OSPF. Which link type best avoids blocked ports and Layer 2 loops between them?"
+    choices:
+      - {id: A, text: "A Layer 3 routed link", explanation: "Correct. Each link is its own subnet and the routing protocol handles redundancy."}
+      - {id: B, text: "An access link in VLAN 1", explanation: "Incorrect. This still extends Layer 2 and carries only one VLAN."}
+      - {id: C, text: "A rollover cable between console ports", explanation: "Incorrect. Console cables do not carry data traffic."}
+      - {id: D, text: "An 802.1Q trunk carrying all VLANs", explanation: "Incorrect. A trunk extends Layer 2 and depends on STP."}
+    answer: [A]
+    explanation: "Routed links can be bundled into a Layer 3 EtherChannel for bandwidth and resilience."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "A small branch has no Layer 3 switch. Several VLANs must be routed by the router through a single physical link. How should the link be configured?"
+    choices:
+      - {id: A, text: "As an access port on the switch and a single IP address on the router", explanation: "Incorrect. That carries only one VLAN."}
+      - {id: B, text: "As an EtherChannel with PAgP on the router", explanation: "Incorrect. Bundling does not provide per-VLAN routing."}
+      - {id: C, text: "As a routed port on the switch and subinterfaces on the router", explanation: "Incorrect. The switch is Layer 2 only, and a routed port cannot carry tagged VLANs."}
+      - {id: D, text: "As an 802.1Q trunk on the switch and subinterfaces with encapsulation dot1Q on the router", explanation: "Correct. This is router-on-a-stick."}
+    answer: [D]
+    explanation: "Each router subinterface acts as the gateway for one VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0014
+    difficulty: easy
+    type: true-false
+    question: "True or false: A routed port appears under a VLAN in the output of 'show vlan brief'."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Routed ports do not belong to any VLAN."}
+      - {id: B, text: "False", explanation: "Correct. A routed port is not listed under any VLAN."}
+    answer: [B]
+    explanation: "Trunk ports are also absent from show vlan brief, which is normal."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0015
+    difficulty: medium
+    type: true-false
+    question: "True or false: Entering the 'switchport' command on a routed port removes its IP address."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Converting back to Layer 2 removes the Layer 3 configuration."}
+      - {id: B, text: "False", explanation: "Incorrect. The IP address is removed when the port becomes a switchport."}
+    answer: [A]
+    explanation: "Likewise, 'no switchport' removes VLAN and trunk settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two parameters must match on both ends of a physical link between two switches? (Choose two.)"
+    choices:
+      - {id: A, text: "Speed and duplex, or both ends set to auto", explanation: "Correct. Mixing manual and auto causes duplex mismatches."}
+      - {id: B, text: "The hostname of each switch", explanation: "Incorrect. Hostnames do not need to match."}
+      - {id: C, text: "The interface numbering", explanation: "Incorrect. Gi1/0/1 can connect to Gi2/0/48."}
+      - {id: D, text: "The interface description text", explanation: "Incorrect. Descriptions are local documentation."}
+      - {id: E, text: "Optical transceiver type and wavelength on fiber links", explanation: "Correct. SR must face SR, LR must face LR."}
+    answer: [A, E]
+    explanation: "MTU should also match; a mismatch shows up later in OSPF or applications rather than in interface state."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which three statements describe a routed port on a Catalyst switch? (Choose three.)"
+    choices:
+      - {id: A, text: "It does not belong to any VLAN", explanation: "Correct. VLAN membership is removed."}
+      - {id: B, text: "It holds an IP address directly", explanation: "Correct. It behaves like a router interface."}
+      - {id: C, text: "It must use subinterfaces for its single subnet", explanation: "Incorrect. A single subnet is configured directly on the port."}
+      - {id: D, text: "It does not participate in STP", explanation: "Correct. It sends no BPDUs."}
+      - {id: E, text: "It negotiates trunking with DTP", explanation: "Incorrect. DTP applies to switchports only."}
+    answer: [A, B, D]
+    explanation: "Routed ports are typical between distribution and core or toward an edge router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users report a slow inter-switch link. Based on the output, what is the most likely cause?
+      ```
+      ASW2# show interfaces GigabitEthernet1/0/24 | include duplex|collision
+        Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+           0 output errors, 3410 collisions, 0 interface resets
+           0 babbles, 296 late collision, 0 deferred
+      ```
+    choices:
+      - {id: A, text: "The native VLAN does not match on both ends of the link", explanation: "Incorrect. Native VLAN mismatches produce CDP messages, not late collisions."}
+      - {id: B, text: "The port is a routed port that should be configured as a switchport", explanation: "Incorrect. Port mode does not create late collisions."}
+      - {id: C, text: "The link is too short for 1000BASE-T and must be replaced", explanation: "Incorrect. Short copper links do not cause collisions."}
+      - {id: D, text: "A duplex mismatch: the far end is likely fixed at full while this end fell back to half", explanation: "Correct. Late collisions on a half-duplex port point to a mismatch."}
+    answer: [D]
+    explanation: "Set both ends to auto, or both to the same fixed speed and duplex."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0019
+    difficulty: easy
+    type: single
+    question: "Which command configures the same settings on GigabitEthernet1/0/1 through 1/0/24 at once?"
+    choices:
+      - {id: A, text: "interface range GigabitEthernet1/0/1 - 24", explanation: "Correct. interface range applies the same commands to several ports."}
+      - {id: B, text: "interface group 1 to 24", explanation: "Incorrect. This is not valid IOS syntax for configuring a range of ports."}
+      - {id: C, text: "interface GigabitEthernet1/0/1-24 all", explanation: "Incorrect. This is not valid IOS syntax for configuring several ports."}
+      - {id: D, text: "macro apply GigabitEthernet1/0/1 to 24", explanation: "Incorrect. This is not valid IOS syntax for configuring a range of ports."}
+    answer: [A]
+    explanation: "Interface names follow type then stack member/module/port, for example GigabitEthernet1/0/1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.a-q0020
+    difficulty: hard
+    type: single
+    question: "After configuring a routed link, no connected route for its subnet appears in 'show ip route connected'. What does this indicate?"
+    choices:
+      - {id: A, text: "OSPF is not yet configured on the link", explanation: "Incorrect. Connected routes do not depend on a routing protocol."}
+      - {id: B, text: "The interface is not up/up", explanation: "Correct. Connected routes appear only for interfaces that are up/up with an address."}
+      - {id: C, text: "The link must be a trunk to install connected routes", explanation: "Incorrect. Routed ports install connected routes directly."}
+      - {id: D, text: "The switch needs a default gateway configured", explanation: "Incorrect. A default gateway does not create connected routes."}
+    answer: [B]
+    explanation: "Check show ip interface brief and the physical layer when a connected route is missing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

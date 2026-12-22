@@ -1,0 +1,303 @@
+certification: ccna-200-301-v2.0
+topic: "2.2.a"
+questions:
+  - id: ccna-200-301-v2.0-2.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which switch port mode is normally used for a desktop PC, a network printer or an IP camera?"
+    choices:
+      - {id: A, text: "Dynamic desirable to let the host negotiate", explanation: "Incorrect. Hosts do not run DTP; ports should be set statically to access."}
+      - {id: B, text: "Access mode in a single VLAN", explanation: "Correct. These devices send a single untagged stream of traffic."}
+      - {id: C, text: "Routed port with no switchport", explanation: "Incorrect. Hosts connect at Layer 2 to their VLAN, with the gateway on an SVI or router."}
+      - {id: D, text: "802.1Q trunk mode carrying all VLANs", explanation: "Incorrect. Simple end devices do not send tagged frames for several VLANs."}
+    answer: [B]
+    explanation: "Configure switchport mode access and switchport access vlan <id>."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which interface command prevents a switch port from supplying PoE power?"
+    choices:
+      - {id: A, text: "power inline auto", explanation: "Incorrect. auto is the default and powers detected devices."}
+      - {id: B, text: "no power budget", explanation: "Incorrect. This is not a valid interface command."}
+      - {id: C, text: "power inline never", explanation: "Correct. It disables PoE on the port and avoids reserving budget."}
+      - {id: D, text: "power inline static", explanation: "Incorrect. static reserves power in advance."}
+    answer: [C]
+    explanation: "Desktops have their own power supplies, so 'never' keeps the budget for devices that need it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0003
+    difficulty: medium
+    type: single
+    question: "What does 'power inline static max 15400' do on a Catalyst access port?"
+    choices:
+      - {id: A, text: "It converts the port to 802.3bt mode", explanation: "Incorrect. It does not change the PoE standard."}
+      - {id: B, text: "It disables PoE above 15.4 W for the whole switch", explanation: "Incorrect. It applies only to the interface."}
+      - {id: C, text: "It reserves 15.4 W for the port in advance, even before a device connects", explanation: "Correct. Static allocation guarantees power to that port."}
+      - {id: D, text: "It limits the port to 15.4 W but reserves power only after a device is detected", explanation: "Incorrect. That describes 'power inline auto max 15400'."}
+    answer: [C]
+    explanation: "Use static allocation to prioritize critical devices such as door controllers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0004
+    difficulty: medium
+    type: calculation
+    question: "A switch has a 370 W PoE budget. It must power 20 Class 3 cameras (15.4 W each), 10 Class 2 sensors (7 W each) and 4 Class 1 readers (4 W each). What is the result?"
+    choices:
+      - {id: A, text: "The total of 332.4 W fits with 37.6 W remaining", explanation: "Incorrect. That is the total after removing four cameras."}
+      - {id: B, text: "The total of 394 W exceeds the budget by 24 W, so some devices are denied power", explanation: "Correct. 308 + 70 + 16 = 394 W."}
+      - {id: C, text: "The total of 370 W exactly matches the budget", explanation: "Incorrect. The sum is 394 W."}
+      - {id: D, text: "The total of 308 W fits because only cameras use PoE", explanation: "Incorrect. Sensors and readers also draw PoE."}
+    answer: [B]
+    explanation: "Ports beyond the budget show power-deny. Move devices, disable unneeded PoE or add a larger power supply."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      A new camera does not power on although the cable tested good. Based on the output, what is the cause?
+      ```
+      ASW2# show power inline GigabitEthernet1/0/32
+      Interface Admin  Oper       Power   Device              Class Max
+                                  (Watts)
+      --------- ------ ---------- ------- ------------------- ----- ----
+      Gi1/0/32  auto   power-deny 0.0     n/a                 n/a   30.0
+      ```
+    choices:
+      - {id: A, text: "The port is err-disabled by BPDU guard", explanation: "Incorrect. That would appear in show interfaces status as err-disabled."}
+      - {id: B, text: "The port is configured with power inline never", explanation: "Incorrect. Admin shows auto, not never."}
+      - {id: C, text: "The camera is in the wrong VLAN", explanation: "Incorrect. A VLAN mismatch does not prevent power delivery."}
+      - {id: D, text: "The switch PoE budget is exhausted", explanation: "Correct. power-deny means the switch did not grant power because of the budget."}
+    answer: [D]
+    explanation: "Check 'show power inline' for available, used and remaining watts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0006
+    difficulty: medium
+    type: single
+    question: "Why should IP cameras and other IoT devices be placed in a separate VLAN from employee PCs?"
+    choices:
+      - {id: A, text: "Because PoE works only in VLANs above 50", explanation: "Incorrect. PoE is unrelated to VLAN number."}
+      - {id: B, text: "To isolate less secure devices so traffic between them must pass a gateway where policy is enforced", explanation: "Correct. Separation limits Layer 2 reach of a compromised device."}
+      - {id: C, text: "Because IoT devices cannot use the same IP subnet mask as PCs", explanation: "Incorrect. Masks are independent of device type."}
+      - {id: D, text: "Because switches cannot learn MAC addresses of IoT devices in a user VLAN", explanation: "Incorrect. Switches learn any MAC address."}
+    answer: [B]
+    explanation: "ACLs or firewalls at the gateway then restrict IoT traffic, and the broadcast domain is smaller."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "A PC using PXE network boot sometimes fails to get an address in time after link-up. Which port feature should be checked?"
+    choices:
+      - {id: A, text: "Port security sticky learning", explanation: "Incorrect. Sticky learning does not delay forwarding."}
+      - {id: B, text: "PortFast", explanation: "Correct. Without PortFast, the port waits through STP states before forwarding."}
+      - {id: C, text: "power inline static", explanation: "Incorrect. PoE does not affect the forwarding delay."}
+      - {id: D, text: "Storm control", explanation: "Incorrect. Storm control limits broadcast floods."}
+    answer: [B]
+    explanation: "A port that does not complete an RSTP handshake can take about 30 seconds to forward without PortFast."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: 'power inline auto' is the default setting on PoE-capable Catalyst ports."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The switch detects, classifies and powers devices if budget allows."}
+      - {id: B, text: "False", explanation: "Incorrect. auto is the default on PoE ports."}
+    answer: [A]
+    explanation: "An upper limit can be added with 'power inline auto max <mW>'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: Configuring an EtherChannel toward a desktop PC is recommended to increase its bandwidth even if the PC is not configured for link aggregation."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A channel only works if the end device is configured for it."}
+      - {id: B, text: "False", explanation: "Correct. Without matching configuration on the device, the ports run stand-alone or misbehave."}
+    answer: [B]
+    explanation: "Use a channel only for devices such as NAS units or dual-NIC workstations that support LACP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0010
+    difficulty: hard
+    type: single
+    question: "A NAS with two NICs supports LACP and is set to active mode. How should the switch ports be configured?"
+    choices:
+      - {id: A, text: "channel-group <n> mode active or passive on both ports, with VLAN settings on the Port-channel", explanation: "Correct. The channel's access VLAN belongs on the logical interface."}
+      - {id: B, text: "channel-group <n> mode desirable on both ports", explanation: "Incorrect. desirable is PAgP and does not interoperate with LACP."}
+      - {id: C, text: "Each port as a separate trunk with different native VLANs", explanation: "Incorrect. Members must match, and a NAS usually needs one access VLAN."}
+      - {id: D, text: "One port in VLAN 10 and the other in VLAN 20 without a channel", explanation: "Incorrect. That does not create an aggregated link."}
+    answer: [A]
+    explanation: "Verify with show etherchannel summary that both members show (P)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      A printer port stopped working after a technician swapped the printer. Based on the output, what happened?
+      ```
+      ASW2# show interfaces status err-disabled
+      Port      Name           Status       Reason               Err-disabled Vlans
+      Gi1/0/40  PRINTER-2F     err-disabled psecure-violation
+      ```
+    choices:
+      - {id: A, text: "The PoE budget was exhausted", explanation: "Incorrect. PoE problems do not err-disable the port."}
+      - {id: B, text: "The printer requires a trunk port", explanation: "Incorrect. Printers use access ports."}
+      - {id: C, text: "BPDU guard detected a switch on the port", explanation: "Incorrect. The reason would be bpduguard."}
+      - {id: D, text: "Port security detected a new MAC address and shut down the port", explanation: "Correct. The new printer's MAC violated the sticky or static MAC limit."}
+    answer: [D]
+    explanation: "Clear the old secure address, then shut/no shut the port (or use errdisable recovery)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0012
+    difficulty: medium
+    type: single
+    question: "Which command shows the total PoE power available, used and remaining on a switch?"
+    choices:
+      - {id: A, text: "show environment temperature", explanation: "Incorrect. It shows temperature readings."}
+      - {id: B, text: "show interfaces status", explanation: "Incorrect. It shows link status, VLAN, speed and duplex."}
+      - {id: C, text: "show port-security", explanation: "Incorrect. It shows secure MAC information."}
+      - {id: D, text: "show power inline", explanation: "Correct. It shows the module budget and per-port status."}
+    answer: [D]
+    explanation: "show power inline <if> detail gives per-device information."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0013
+    difficulty: hard
+    type: single
+    question: "An IP phone with a PC behind it is connected to a port with port security set to a maximum of one MAC address. What is the likely result?"
+    choices:
+      - {id: A, text: "The PoE budget is exceeded", explanation: "Incorrect. PoE is unrelated to MAC limits."}
+      - {id: B, text: "A violation occurs when the second MAC is learned", explanation: "Correct. Two devices behind the port require a higher maximum."}
+      - {id: C, text: "The port converts to a trunk automatically", explanation: "Incorrect. Port security does not change port mode."}
+      - {id: D, text: "Both devices work because the phone's MAC is not counted", explanation: "Incorrect. Port security counts MAC addresses learned on the port."}
+    answer: [B]
+    explanation: "Size the maximum for every device expected behind the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two features are commonly enabled on access ports for desktops and printers? (Choose two.)"
+    choices:
+      - {id: A, text: "spanning-tree bpduguard enable", explanation: "Correct. It err-disables the port if a switch is connected."}
+      - {id: B, text: "spanning-tree portfast", explanation: "Correct. The port forwards immediately for end devices."}
+      - {id: C, text: "switchport mode dynamic desirable", explanation: "Incorrect. Ports for hosts should be static access."}
+      - {id: D, text: "spanning-tree vlan 10 root primary", explanation: "Incorrect. Root selection belongs on distribution switches."}
+      - {id: E, text: "channel-group 1 mode on", explanation: "Incorrect. Simple hosts do not use EtherChannel."}
+    answer: [A, B]
+    explanation: "Port security and storm control are also common on edge ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two items does objective 2.2 explicitly list as edge-port attributes? (Choose two.)"
+    choices:
+      - {id: A, text: "HSRP", explanation: "Incorrect. HSRP is a gateway redundancy protocol."}
+      - {id: B, text: "NAT", explanation: "Incorrect. NAT is a router service."}
+      - {id: C, text: "OSPF", explanation: "Incorrect. OSPF is a routing protocol."}
+      - {id: D, text: "VLAN", explanation: "Correct. The objective lists VLAN, PoE, port channel and LACP."}
+      - {id: E, text: "PoE", explanation: "Correct. PoE is one of the listed attributes."}
+    answer: [D, E]
+    explanation: "The objective wording is 'VLAN, PoE, port channel, and LACP'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0016
+    difficulty: hard
+    type: multiple
+    question: "A building-control sensor port should be protected and documented. Which three configurations are appropriate? (Choose three.)"
+    choices:
+      - {id: A, text: "A clear interface description naming the device and location", explanation: "Correct. Documentation speeds troubleshooting."}
+      - {id: B, text: "switchport port-security with mac-address sticky", explanation: "Correct. Fixed IoT devices suit sticky MAC learning."}
+      - {id: C, text: "switchport mode trunk with all VLANs allowed", explanation: "Incorrect. A sensor needs one access VLAN."}
+      - {id: D, text: "spanning-tree vlan 50 priority 0", explanation: "Incorrect. Root priority does not belong on an edge port design."}
+      - {id: E, text: "switchport mode access with an IoT VLAN", explanation: "Correct. IoT devices belong in their own VLAN."}
+    answer: [A, B, E]
+    explanation: "PoE settings, PortFast and BPDU guard complete a typical IoT port profile."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users on Gi1/0/5 report that their PC receives an address from the printer subnet. Based on the output, what is the cause?
+      ```
+      ASW2# show interfaces status | include Gi1/0/5
+      Gi1/0/5   USER-DESK-05   connected    60         a-full a-1000 10/100/1000BaseTX
+      ASW2# show vlan brief | include 10 |60
+      10   USERS                            active    Gi1/0/1, Gi1/0/2, Gi1/0/3, Gi1/0/4
+      60   PRINTERS                         active    Gi1/0/5, Gi1/0/40
+      ```
+    choices:
+      - {id: A, text: "The port is a trunk with native VLAN 60", explanation: "Incorrect. The Vlan column shows an access VLAN number, not trunk."}
+      - {id: B, text: "Gi1/0/5 is assigned to access VLAN 60 instead of VLAN 10", explanation: "Correct. The PC is in the printer VLAN, so DHCP gives a printer-subnet address."}
+      - {id: C, text: "The PC has a duplex mismatch", explanation: "Incorrect. The port negotiated full duplex at 1000 Mbps."}
+      - {id: D, text: "The DHCP server's user pool is exhausted", explanation: "Incorrect. The PC gets an address, just from the wrong subnet."}
+    answer: [B]
+    explanation: "Configure switchport access vlan 10 on Gi1/0/5."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0018
+    difficulty: easy
+    type: single
+    question: "Which command assigns access port Gi1/0/5 to VLAN 10?"
+    choices:
+      - {id: A, text: "switchport trunk native vlan 10", explanation: "Incorrect. This sets a trunk's native VLAN."}
+      - {id: B, text: "vlan 10 interface Gi1/0/5", explanation: "Incorrect. This is not valid IOS syntax."}
+      - {id: C, text: "interface vlan 10", explanation: "Incorrect. This creates an SVI."}
+      - {id: D, text: "switchport access vlan 10", explanation: "Correct. It sets the access VLAN for the port."}
+    answer: [D]
+    explanation: "Combine with switchport mode access to disable DTP negotiation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0019
+    difficulty: hard
+    type: single
+    question: "Why might the PoE power actually reserved for a device be lower than its class maximum?"
+    choices:
+      - {id: A, text: "The cable is shorter than 10 meters", explanation: "Incorrect. Cable length is not used to lower the reservation."}
+      - {id: B, text: "The device negotiated a more precise value through CDP or LLDP", explanation: "Correct. Layer 2 power negotiation can refine the allocation."}
+      - {id: C, text: "The device is in a different VLAN from the switch management SVI", explanation: "Incorrect. VLAN membership does not affect power."}
+      - {id: D, text: "The port is configured with spanning-tree portfast", explanation: "Incorrect. PortFast does not affect power."}
+    answer: [B]
+    explanation: "Column names and accounting in show power inline vary slightly by platform."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which feature protects the network from a faulty device flooding broadcasts through its access port?"
+    choices:
+      - {id: A, text: "spanning-tree portfast", explanation: "Incorrect. PortFast only speeds up forwarding."}
+      - {id: B, text: "power inline never", explanation: "Incorrect. PoE settings do not limit traffic."}
+      - {id: C, text: "storm-control broadcast level", explanation: "Correct. It limits broadcast traffic on the port."}
+      - {id: D, text: "switchport nonegotiate", explanation: "Incorrect. It disables DTP."}
+    answer: [C]
+    explanation: "Storm control is part of the security objectives but is commonly applied to edge ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

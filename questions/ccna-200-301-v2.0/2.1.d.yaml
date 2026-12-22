@@ -1,0 +1,293 @@
+certification: ccna-200-301-v2.0
+topic: "2.1.d"
+questions:
+  - id: ccna-200-301-v2.0-2.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which command creates a switch virtual interface for VLAN 10?"
+    choices:
+      - {id: A, text: "vlan 10", explanation: "Incorrect. This creates the VLAN in the VLAN database, not the SVI."}
+      - {id: B, text: "switchport access vlan 10", explanation: "Incorrect. This assigns an access port to VLAN 10."}
+      - {id: C, text: "interface vlan 10", explanation: "Correct. It creates the Layer 3 interface that represents VLAN 10."}
+      - {id: D, text: "interface GigabitEthernet1/0/10", explanation: "Incorrect. This enters a physical interface."}
+    answer: [C]
+    explanation: "Creating the SVI does not create the VLAN itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0002
+    difficulty: medium
+    type: single
+    question: "An engineer creates interface vlan 50 with an address and 'no shutdown', but it shows down/down. What should be checked first?"
+    choices:
+      - {id: A, text: "Whether VLAN 50 exists in the VLAN database with show vlan brief", explanation: "Correct. Creating the SVI does not create the VLAN."}
+      - {id: B, text: "Whether ip routing is enabled globally", explanation: "Incorrect. ip routing does not determine SVI line state."}
+      - {id: C, text: "Whether a default gateway is configured", explanation: "Incorrect. A default gateway does not affect SVI state."}
+      - {id: D, text: "Whether CDP is enabled on the SVI so that the neighbor switch can see the new VLAN interface", explanation: "Incorrect. CDP does not affect SVI state."}
+    answer: [A]
+    explanation: "Create the VLAN with 'vlan 50' so that the access port becomes active in it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0003
+    difficulty: medium
+    type: single
+    question: "VLAN 40 exists, but SVI 40 is up/down. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The SVI address is in the wrong subnet compared with the hosts in VLAN 40, so the line protocol cannot come up", explanation: "Incorrect. Addressing does not affect the line protocol."}
+      - {id: B, text: "The SVI has the shutdown command applied", explanation: "Incorrect. A shutdown SVI shows administratively down."}
+      - {id: C, text: "No Layer 2 port in VLAN 40 is up and in the STP forwarding state", explanation: "Correct. Autostate keeps the SVI down until at least one port in the VLAN forwards."}
+      - {id: D, text: "ip routing is disabled on the switch", explanation: "Incorrect. ip routing affects forwarding between networks, not SVI line state."}
+    answer: [C]
+    explanation: "Check access ports in VLAN 40 and whether VLAN 40 is allowed and forwarding on trunks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0004
+    difficulty: easy
+    type: single
+    question: "On a Layer 2 access switch, which command lets the switch answer management sessions from other subnets?"
+    choices:
+      - {id: A, text: "spanning-tree portfast", explanation: "Incorrect. This affects edge port STP behavior."}
+      - {id: B, text: "ip helper-address", explanation: "Incorrect. This relays DHCP requests."}
+      - {id: C, text: "ip routing", explanation: "Incorrect. Layer 2 switches do not route, and ip routing would disable the use of ip default-gateway."}
+      - {id: D, text: "ip default-gateway", explanation: "Correct. A Layer 2 switch uses it to send replies to remote networks."}
+    answer: [D]
+    explanation: "The management address is placed on an SVI in the management VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0005
+    difficulty: medium
+    type: single
+    question: "A PC in VLAN 10 can ping its gateway 10.10.10.1 and the SVI address 10.10.20.1 on DSW1, but not a server at 10.10.20.50. What should be checked first on DSW1?"
+    choices:
+      - {id: A, text: "Whether the PC's subnet mask is wrong", explanation: "Incorrect. The PC already reaches remote SVI addresses through its gateway."}
+      - {id: B, text: "Whether the SVI for VLAN 10 is shut down", explanation: "Incorrect. The PC reaches it, so it is up."}
+      - {id: C, text: "Whether ip routing is enabled", explanation: "Correct. Reaching the switch's own SVI addresses does not prove that it routes to other hosts."}
+      - {id: D, text: "Whether VLAN 10 exists", explanation: "Incorrect. The PC already reaches its gateway in VLAN 10."}
+    answer: [C]
+    explanation: "Then check SVI 20 status, the server's gateway and any ACLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0006
+    difficulty: easy
+    type: true-false
+    question: "True or false: Creating 'interface vlan 30' automatically creates VLAN 30 in the VLAN database."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The VLAN must be created separately with 'vlan 30'."}
+      - {id: B, text: "False", explanation: "Correct. Without the VLAN, the SVI stays down/down."}
+    answer: [B]
+    explanation: "This is one of the most common SVI problems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0007
+    difficulty: medium
+    type: true-false
+    question: "True or false: When the last forwarding port in a VLAN goes down, its SVI goes to up/down and the connected route is removed."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Autostate prevents advertising a network no one can reach."}
+      - {id: B, text: "False", explanation: "Incorrect. This is the intended autostate behavior."}
+    answer: [A]
+    explanation: "The SVI returns to up/up when a port in the VLAN is forwarding again."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, which SVI has a problem in the VLAN database or Layer 2 path?
+      ```
+      DSW1# show ip interface brief | include Vlan
+      Vlan10                 10.10.10.1      YES manual up                    up
+      Vlan20                 10.10.20.1      YES manual up                    up
+      Vlan30                 10.10.30.1      YES manual down                  down
+      Vlan99                 10.99.0.1       YES manual administratively down down
+      ```
+    choices:
+      - {id: A, text: "Vlan20, because two SVIs cannot be up at the same time", explanation: "Incorrect. Many SVIs can be up simultaneously."}
+      - {id: B, text: "Vlan30, which is down/down rather than administratively down", explanation: "Correct. down/down points to a missing VLAN or no forwarding port in the VLAN."}
+      - {id: C, text: "Vlan10, because it uses the first address of its subnet", explanation: "Incorrect. Using the first address for the gateway is common."}
+      - {id: D, text: "Vlan99, because it shows administratively down", explanation: "Incorrect. That only needs no shutdown; it is not a VLAN database or Layer 2 problem."}
+    answer: [B]
+    explanation: "For Vlan30, run show vlan brief and check trunks and STP for VLAN 30. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0009
+    difficulty: medium
+    type: single
+    question: "Which design uses SVIs on a multilayer switch as the default gateways for user VLANs?"
+    choices:
+      - {id: A, text: "A Layer 2 access switch with a management SVI and the ip default-gateway command pointing to the router", explanation: "Incorrect. A Layer 2 switch does not route between VLANs."}
+      - {id: B, text: "Router-on-a-stick with router subinterfaces", explanation: "Incorrect. That design places the gateways on router subinterfaces."}
+      - {id: C, text: "Routed ports between distribution and core", explanation: "Incorrect. Routed ports are point-to-point transport links."}
+      - {id: D, text: "Inter-VLAN routing on a Layer 3 switch with ip routing", explanation: "Correct. Each VLAN has an SVI holding its gateway address."}
+    answer: [D]
+    explanation: "SVI routing is performed in hardware and is the modern replacement for router-on-a-stick."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0010
+    difficulty: medium
+    type: single
+    question: "Which interface command on SVI 10 forwards DHCP requests from VLAN 10 clients to a server at 10.200.0.10?"
+    choices:
+      - {id: A, text: "ip dhcp server 10.200.0.10", explanation: "Incorrect. This is not the relay command on an interface."}
+      - {id: B, text: "ip helper-address 10.200.0.10", explanation: "Correct. The SVI is the client-facing interface."}
+      - {id: C, text: "ip default-gateway 10.200.0.10", explanation: "Incorrect. This sets a gateway for the switch itself."}
+      - {id: D, text: "ip forward-protocol dhcp 10.200.0.10", explanation: "Incorrect. This is not the interface relay command."}
+    answer: [B]
+    explanation: "ACLs and HSRP/VRRP are also commonly configured on SVIs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0011
+    difficulty: medium
+    type: single
+    question: "What is the recommended practice for the default VLAN 1 SVI?"
+    choices:
+      - {id: A, text: "Shut it down and use a dedicated management VLAN", explanation: "Correct. This reduces exposure on the default VLAN."}
+      - {id: B, text: "Delete VLAN 1 from the switch", explanation: "Incorrect. VLAN 1 cannot be deleted."}
+      - {id: C, text: "Enable DTP on it so that it negotiates trunking automatically with the distribution switches", explanation: "Incorrect. DTP is a switchport protocol, not an SVI feature."}
+      - {id: D, text: "Configure it as the gateway for all user VLANs", explanation: "Incorrect. One SVI cannot be the gateway for several subnets."}
+    answer: [A]
+    explanation: "Management traffic belongs in a dedicated VLAN such as VLAN 99."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      An administrator can SSH to ASW1 from a PC in VLAN 99 but not from a branch office. Based on the configuration, what is missing?
+      ```
+      ASW1# show running-config | section interface Vlan99|ip default|ip routing
+      interface Vlan99
+       ip address 10.99.0.11 255.255.255.0
+      ```
+    choices:
+      - {id: A, text: "switchport mode trunk on Vlan99", explanation: "Incorrect. SVIs do not take switchport commands."}
+      - {id: B, text: "ip helper-address 10.99.0.1", explanation: "Incorrect. That relays DHCP and does not provide a return path."}
+      - {id: C, text: "ip default-gateway 10.99.0.1", explanation: "Correct. Without a gateway, the Layer 2 switch cannot reply to remote networks."}
+      - {id: D, text: "ip routing", explanation: "Incorrect. A Layer 2 access switch should not route; it needs a default gateway."}
+    answer: [C]
+    explanation: "The output also shows no 'no shutdown' issue because the SVI answers locally."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0013
+    difficulty: hard
+    type: single
+    question: "On a multilayer switch with ip routing enabled, an engineer also configures ip default-gateway. What is the effect?"
+    choices:
+      - {id: A, text: "The switch creates an SVI for the gateway subnet", explanation: "Incorrect. No SVI is created automatically."}
+      - {id: B, text: "The switch disables ip routing automatically", explanation: "Incorrect. The commands do not change each other."}
+      - {id: C, text: "ip default-gateway is ignored; a default route is needed instead", explanation: "Correct. With routing enabled, the switch uses its routing table."}
+      - {id: D, text: "The switch forwards all routed traffic to the default gateway", explanation: "Incorrect. The command is used only when routing is disabled."}
+    answer: [C]
+    explanation: "Use 'ip route 0.0.0.0 0.0.0.0 <next-hop>' for a default route on a routing switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which three conditions are required for an SVI to be up/up? (Choose three.)"
+    choices:
+      - {id: A, text: "A DHCP helper is configured on the SVI", explanation: "Incorrect. DHCP relay is optional."}
+      - {id: B, text: "The SVI is not administratively shut down", explanation: "Correct. Some platforms create SVIs shut down."}
+      - {id: C, text: "The VLAN exists and is active in the VLAN database", explanation: "Correct. A missing VLAN keeps the SVI down/down."}
+      - {id: D, text: "At least one Layer 2 port in the VLAN is up and forwarding", explanation: "Correct. Autostate requires a forwarding port."}
+      - {id: E, text: "ip routing is enabled globally", explanation: "Incorrect. SVIs come up on Layer 2 switches without routing."}
+    answer: [B, C, D]
+    explanation: "Check each condition in order when an SVI is not up/up."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two statements compare SVIs with routed ports correctly? (Choose two.)"
+    choices:
+      - {id: A, text: "A routed port represents one physical link and is outside STP", explanation: "Correct. It is a point-to-point Layer 3 port."}
+      - {id: B, text: "Routed ports require the VLAN to exist before coming up", explanation: "Incorrect. That is an SVI requirement."}
+      - {id: C, text: "SVIs are created with no switchport", explanation: "Incorrect. SVIs are created with interface vlan."}
+      - {id: D, text: "An SVI represents a VLAN that can span many ports and switches", explanation: "Correct. It is a logical interface for the whole VLAN."}
+      - {id: E, text: "Routed ports are typically used as gateways for many access ports", explanation: "Incorrect. That is the role of an SVI."}
+    answer: [A, D]
+    explanation: "SVIs serve host gateways; routed ports serve transport links between Layer 3 devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0016
+    difficulty: hard
+    type: multiple
+    question: "Users in VLAN 60 cannot reach their gateway on SVI 60, which is up/down. Which two checks are most relevant? (Choose two.)"
+    choices:
+      - {id: A, text: "Whether any access port in VLAN 60 on this switch is up", explanation: "Correct. A local up access port would also bring the SVI up."}
+      - {id: B, text: "Whether ip routing is enabled", explanation: "Incorrect. Routing does not affect SVI line state."}
+      - {id: C, text: "Whether VLAN 60 is allowed and forwarding on the trunk toward the access switch", explanation: "Correct. Without a forwarding path, the SVI has no active port."}
+      - {id: D, text: "Whether NTP is synchronized", explanation: "Incorrect. NTP is unrelated to SVI state."}
+      - {id: E, text: "Whether the SVI has a description", explanation: "Incorrect. Descriptions are informational."}
+    answer: [A, C]
+    explanation: "Use show interfaces trunk and show spanning-tree vlan 60."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which command lists SVIs with their addresses and Layer 1/Layer 2 status in one table?"
+    choices:
+      - {id: A, text: "show interfaces trunk", explanation: "Incorrect. It lists trunk ports."}
+      - {id: B, text: "show spanning-tree summary", explanation: "Incorrect. It summarizes STP."}
+      - {id: C, text: "show vlan brief", explanation: "Incorrect. It lists VLANs and access ports, not SVI addresses."}
+      - {id: D, text: "show ip interface brief", explanation: "Correct. Filter with '| include Vlan' to see SVIs only."}
+    answer: [D]
+    explanation: "show ip route connected then confirms which SVI subnets are installed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0018
+    difficulty: hard
+    type: single
+    question: "A new SVI was created on a platform that creates SVIs administratively down, and the VLAN exists with active ports. What does show ip interface brief display for it?"
+    choices:
+      - {id: A, text: "up / up", explanation: "Incorrect. A shut-down interface cannot be up."}
+      - {id: B, text: "up / down", explanation: "Incorrect. up/down indicates no forwarding port, but here the SVI is shut down."}
+      - {id: C, text: "down / up", explanation: "Incorrect. This combination is not a normal SVI state."}
+      - {id: D, text: "administratively down / down", explanation: "Correct. The SVI needs 'no shutdown'."}
+    answer: [D]
+    explanation: "Always configure 'no shutdown' on new SVIs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0019
+    difficulty: medium
+    type: single
+    question: "Which connected route appears after SVI 20 with address 10.10.20.1/24 becomes up/up on a routing switch?"
+    choices:
+      - {id: A, text: "C 10.10.20.1/32 is directly connected, Vlan1", explanation: "Incorrect. The subnet is connected via Vlan20."}
+      - {id: B, text: "C 10.10.20.0/24 is directly connected, Vlan20", explanation: "Correct. The SVI subnet is installed as a connected route."}
+      - {id: C, text: "O 10.10.20.0/24 via Vlan20", explanation: "Incorrect. OSPF routes come from neighbors."}
+      - {id: D, text: "S 10.10.20.0/24 via Vlan20", explanation: "Incorrect. A static route is not created automatically."}
+    answer: [B]
+    explanation: "IOS also installs a local /32 route (L) for the interface address itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.d-q0020
+    difficulty: hard
+    type: true-false
+    question: "True or false: A Layer 2 switch needs ip routing enabled for its management SVI to come up."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The SVI comes up based on VLAN and port state, not routing."}
+      - {id: B, text: "False", explanation: "Correct. A Layer 2 switch uses a management SVI with ip default-gateway."}
+    answer: [B]
+    explanation: "Enabling ip routing on a Layer 2-only design would make the switch ignore ip default-gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

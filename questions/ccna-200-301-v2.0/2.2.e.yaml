@@ -1,0 +1,295 @@
+certification: ccna-200-301-v2.0
+topic: "2.2.e"
+questions:
+  - id: ccna-200-301-v2.0-2.2.e-q0001
+    difficulty: easy
+    type: single
+    question: "A routed-mode firewall with two ports protects four internal VLANs. Which switch-side design is most typical?"
+    choices:
+      - {id: A, text: "A SPAN destination port so the firewall receives copies of all VLANs", explanation: "Incorrect. SPAN is for passive monitoring, not inline firewalling."}
+      - {id: B, text: "A routed port on the switch with one /30 subnet to the firewall for all VLANs", explanation: "Incorrect. That would make the switch, not the firewall, the gateway for the VLANs."}
+      - {id: C, text: "An LACP Port-channel configured as a trunk carrying the four VLANs, with a subinterface per VLAN on the firewall", explanation: "Correct. This provides bandwidth, redundancy and one gateway per zone."}
+      - {id: D, text: "Four access ports, each in one VLAN, using the two physical ports in turns", explanation: "Incorrect. Two ports cannot provide four separate access links."}
+    answer: [C]
+    explanation: "An outside zone toward the ISP is sometimes placed on its own physical port for clear separation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "How should a switch port be configured for a passive IDS/NDR sensor that must see a copy of the firewall's traffic?"
+    choices:
+      - {id: A, text: "As a SPAN destination port", explanation: "Correct. The sensor receives copies without being in the traffic path."}
+      - {id: B, text: "As a routed port with an IP address", explanation: "Incorrect. A passive sensor does not need routing on that port."}
+      - {id: C, text: "As a trunk with all VLANs allowed", explanation: "Incorrect. A trunk carries live traffic, not copies of another port's traffic."}
+      - {id: D, text: "As an LACP member of the firewall's Port-channel", explanation: "Incorrect. That would put the sensor in the forwarding path."}
+    answer: [A]
+    explanation: "Configure monitor session <n> source ... and monitor session <n> destination interface ..."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which PoE setting is usually appropriate on ports connected to firewalls and load balancers?"
+    choices:
+      - {id: A, text: "power inline never", explanation: "Correct. These appliances have their own power supplies."}
+      - {id: B, text: "power inline static", explanation: "Incorrect. Reserving power for an appliance wastes budget."}
+      - {id: C, text: "power inline auto max 90000", explanation: "Incorrect. Appliances do not draw PoE."}
+      - {id: D, text: "power inline consumption 0", explanation: "Incorrect. Disabling PoE is done with 'never'."}
+    answer: [A]
+    explanation: "Of the objective 2.2 attributes, VLAN, port channel and LACP matter most for appliances."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0004
+    difficulty: medium
+    type: single
+    question: "After a firewall failover from FW-A to FW-B, only the guest network loses connectivity. What should be checked first?"
+    choices:
+      - {id: A, text: "Whether the switch is the STP root for VLAN 1", explanation: "Incorrect. STP root placement does not explain one VLAN failing after failover."}
+      - {id: B, text: "Whether FW-A still has PoE enabled on its ports, which would keep it partially active after the failover event", explanation: "Incorrect. Firewalls do not use PoE."}
+      - {id: C, text: "Whether the guest SSID uses WPA3", explanation: "Incorrect. Wireless security does not explain a VLAN-specific failover issue."}
+      - {id: D, text: "Whether the guest VLAN is allowed on FW-B's Port-channel trunk", explanation: "Correct. HA pair ports must carry identical VLAN lists."}
+    answer: [D]
+    explanation: "Compare show interfaces trunk for the ports of both firewalls."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0005
+    difficulty: medium
+    type: single
+    question: "Why are the two members of a firewall's EtherChannel placed on different members of a switch stack?"
+    choices:
+      - {id: A, text: "So that the firewall stays connected if one stack member fails", explanation: "Correct. A stack is one logical switch, so a cross-stack channel is possible."}
+      - {id: B, text: "To avoid configuring a trunk on the Port-channel", explanation: "Incorrect. The Port-channel still carries the trunk settings."}
+      - {id: C, text: "To double the bandwidth available to a single TCP flow between two hosts behind the firewall", explanation: "Incorrect. A single flow still uses one member."}
+      - {id: D, text: "Because LACP requires members on different chassis", explanation: "Incorrect. LACP works fine on one chassis."}
+    answer: [A]
+    explanation: "Two independent switches that are not one logical device cannot form a single channel with the firewall."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0006
+    difficulty: medium
+    type: single
+    question: "A legacy AireOS wireless controller is connected with two ports, and the switch uses 'channel-group 31 mode active'. Why does the channel not form?"
+    choices:
+      - {id: A, text: "AireOS LAG is static and sends no LACP, so mode on is required", explanation: "Correct. The active LACP side finds no partner."}
+      - {id: B, text: "The controller needs PAgP desirable mode", explanation: "Incorrect. AireOS does not run PAgP either."}
+      - {id: C, text: "Mode active must be combined with power inline static and a trunk native VLAN that matches the controller's management VLAN", explanation: "Incorrect. PoE is unrelated to channel formation."}
+      - {id: D, text: "The controller supports only one VLAN per port", explanation: "Incorrect. Controllers use trunks for many VLANs."}
+    answer: [A]
+    explanation: "Newer Catalyst 9800 controllers support other options depending on the release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "What is the risk of carrying the failover link of a firewall HA pair in the user VLAN?"
+    choices:
+      - {id: A, text: "Congestion or faults in the user VLAN can drop heartbeats so both firewalls become active (split brain)", explanation: "Correct. The failover link should be isolated in its own VLAN or cable."}
+      - {id: B, text: "The user VLAN loses its default gateway permanently", explanation: "Incorrect. The concern is heartbeat reliability."}
+      - {id: C, text: "The firewalls stop sending gratuitous ARP after failover, so the switches keep forwarding toward the failed unit forever", explanation: "Incorrect. Gratuitous ARP is unaffected by the link's VLAN."}
+      - {id: D, text: "PoE is disabled on the failover ports", explanation: "Incorrect. PoE is unrelated."}
+    answer: [A]
+    explanation: "Split brain causes duplicate IP and MAC addresses on the network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: After an HA failover, the new active firewall usually sends gratuitous ARP so that switches update their MAC tables."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The switch then forwards traffic toward the new active unit's port."}
+      - {id: B, text: "False", explanation: "Incorrect. Gratuitous ARP is the usual mechanism to move the MAC entry quickly."}
+    answer: [A]
+    explanation: "The standby takes over the IP addresses and often the virtual MAC addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: A switch port configured as a SPAN destination also continues to work as a normal access port for user traffic."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A SPAN destination port does not operate as a normal access port."}
+      - {id: B, text: "False", explanation: "Correct. Dedicate the port to the monitoring device."}
+    answer: [B]
+    explanation: "Do not reuse SPAN destination ports for other devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output, which statement about the firewall connections is correct?
+      ```
+      CORE-STK# show etherchannel summary | include Po21|Po22
+      21     Po21(SU)        LACP      Gi1/0/10(P)     Gi2/0/10(P)
+      22     Po22(SU)        LACP      Gi1/0/11(P)     Gi2/0/11(P)
+      ```
+    choices:
+      - {id: A, text: "Both channels are Layer 3 routed bundles", explanation: "Incorrect. R would indicate Layer 3."}
+      - {id: B, text: "The channels are static mode on", explanation: "Incorrect. The protocol column shows LACP."}
+      - {id: C, text: "Both firewall channels are Layer 2 LACP bundles spread across stack members 1 and 2", explanation: "Correct. SU means Layer 2 in use, and the members are on switches 1 and 2."}
+      - {id: D, text: "One member of each channel is suspended", explanation: "Incorrect. All members show P (bundled)."}
+    answer: [C]
+    explanation: "A failure of one stack member leaves each firewall with one working link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output, what does the IDS sensor on Gi1/0/48 receive?
+      ```
+      CORE-STK# show monitor session 1
+      Session 1
+      ---------
+      Type                     : Local Session
+      Source Ports             :
+          Both                 : Po21
+      Destination Ports        : Gi1/0/48
+      ```
+    choices:
+      - {id: A, text: "Copies of traffic received and transmitted on Port-channel21", explanation: "Correct. Both means both directions of the source are mirrored."}
+      - {id: B, text: "Only traffic transmitted by Gi1/0/48", explanation: "Incorrect. Gi1/0/48 is the destination, not the source."}
+      - {id: C, text: "All traffic of every VLAN on the switch", explanation: "Incorrect. Only Po21 is a source."}
+      - {id: D, text: "Traffic redirected from Po21, so the firewall no longer receives it", explanation: "Incorrect. SPAN copies traffic; it does not redirect it."}
+    answer: [A]
+    explanation: "SPAN keeps the sensor out of the traffic path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0012
+    difficulty: medium
+    type: single
+    question: "Which STP setting is appropriate on a trunk Port-channel to a routed-mode firewall?"
+    choices:
+      - {id: A, text: "No STP command, because STP is disabled on Port-channels", explanation: "Incorrect. STP runs on Port-channels."}
+      - {id: B, text: "spanning-tree vlan 1 root primary", explanation: "Incorrect. Root placement is unrelated to an edge device port."}
+      - {id: C, text: "spanning-tree portfast edge trunk", explanation: "Correct. The firewall does not participate in STP, so the port can forward immediately."}
+      - {id: D, text: "spanning-tree guard loop", explanation: "Incorrect. Loop guard is meant for ports that should receive BPDUs."}
+    answer: [C]
+    explanation: "Without PortFast, the port can take about 30 seconds to forward after a reboot or link flap, prolonging failover outages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0013
+    difficulty: hard
+    type: single
+    question: "Some firewalls in transparent mode bridge between interfaces and may pass BPDUs. What should a designer do before enabling BPDU guard on their ports?"
+    choices:
+      - {id: A, text: "Understand how the firewall handles BPDUs so BPDU guard does not err-disable a needed path", explanation: "Correct. A transparent firewall can legitimately forward BPDUs depending on model and configuration."}
+      - {id: B, text: "Always enable BPDU guard because firewalls never forward BPDUs", explanation: "Incorrect. Transparent-mode behavior varies."}
+      - {id: C, text: "Disable STP globally on the switch so that BPDUs can no longer reach the firewall's bridged interfaces at all", explanation: "Incorrect. That would risk loops."}
+      - {id: D, text: "Convert the ports to SPAN destinations", explanation: "Incorrect. The firewall must be inline."}
+    answer: [A]
+    explanation: "Routed-mode firewalls are treated as STP edge devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0014
+    difficulty: medium
+    type: single
+    question: "What is a key difference between connecting a network appliance and a simple end device such as a printer?"
+    choices:
+      - {id: A, text: "Appliances cannot use LACP", explanation: "Incorrect. Most modern appliances support LACP."}
+      - {id: B, text: "Appliances often need several VLANs, aggregated bandwidth and HA pairing", explanation: "Correct. Firewalls, WLCs and load balancers usually carry many networks and critical traffic."}
+      - {id: C, text: "Appliances always require PoE+ on every port, and the switch must reserve the power statically in advance", explanation: "Incorrect. Appliances generally have their own power supplies."}
+      - {id: D, text: "Appliances must use access ports in VLAN 1", explanation: "Incorrect. They usually need trunks."}
+    answer: [B]
+    explanation: "Clear interface descriptions are especially important on appliance ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two practices apply to switch ports connecting an active/standby firewall pair? (Choose two.)"
+    choices:
+      - {id: A, text: "Port security maximum 1 on each data port", explanation: "Incorrect. Virtual MACs move between units during failover."}
+      - {id: B, text: "Different native VLANs on each unit", explanation: "Incorrect. Settings must match."}
+      - {id: C, text: "Identical VLAN lists on the ports of both firewalls", explanation: "Correct. Otherwise failover breaks specific VLANs."}
+      - {id: D, text: "An isolated VLAN or direct cable for the failover link", explanation: "Correct. This protects the heartbeat."}
+      - {id: E, text: "PoE static allocation on data ports", explanation: "Incorrect. Firewalls do not use PoE."}
+    answer: [C, D]
+    explanation: "Spread each unit's channel members across stack members for resilience."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which two configurations are required for a SPAN session that copies Port-channel21 traffic to a sensor on Gi1/0/48? (Choose two.)"
+    choices:
+      - {id: A, text: "channel-group 21 mode active on Gi1/0/48", explanation: "Incorrect. The sensor port is not part of the channel."}
+      - {id: B, text: "monitor session 1 destination interface GigabitEthernet1/0/48", explanation: "Correct. It defines where copies are sent."}
+      - {id: C, text: "monitor session 1 source interface Port-channel21 both", explanation: "Correct. It defines the source and direction."}
+      - {id: D, text: "power inline static on Gi1/0/48", explanation: "Incorrect. PoE is unrelated."}
+      - {id: E, text: "switchport mode trunk on Gi1/0/48", explanation: "Incorrect. The destination does not need trunk mode for local SPAN."}
+    answer: [B, C]
+    explanation: "Verify the source, direction and destination with show monitor session 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0017
+    difficulty: hard
+    type: multiple
+    question: "A load balancer in a one-arm design connects to a switch. Which two statements are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "LACP can be used if the device supports it", explanation: "Correct. Aggregation is optional for capacity and redundancy."}
+      - {id: B, text: "It must be connected with two routed ports", explanation: "Incorrect. Two-arm designs need two networks, but not necessarily routed switch ports."}
+      - {id: C, text: "A single trunk or access port can be sufficient", explanation: "Correct. One-arm uses one network path for both directions."}
+      - {id: D, text: "It must use a SPAN destination port", explanation: "Incorrect. A load balancer is inline in its arm."}
+      - {id: E, text: "It requires PoE+", explanation: "Incorrect. Load balancers have their own power."}
+    answer: [A, C]
+    explanation: "A two-arm design needs two networks, usually carried on a trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0018
+    difficulty: easy
+    type: single
+    question: "Which item is a new topic in objective 2.2 of CCNA v2.0?"
+    choices:
+      - {id: A, text: "Interpreting a routing table", explanation: "Incorrect. That is an IP routing objective."}
+      - {id: B, text: "Switch port attributes for network appliances", explanation: "Correct. 2.2.e did not exist in v1.1."}
+      - {id: C, text: "Rapid PVST+ port roles", explanation: "Incorrect. STP roles existed in v1.1."}
+      - {id: D, text: "Configuring VLANs on access ports", explanation: "Incorrect. VLAN configuration existed in v1.1."}
+    answer: [B]
+    explanation: "The objective covers firewalls, load balancers, WLCs, sensors and similar appliances."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0019
+    difficulty: medium
+    type: single
+    question: "Where should trunk settings be configured for a firewall connected through an LACP channel?"
+    choices:
+      - {id: A, text: "On the interface Port-channel", explanation: "Correct. Members inherit the settings and stay consistent."}
+      - {id: B, text: "On the firewall's failover link", explanation: "Incorrect. The failover link is separate."}
+      - {id: C, text: "On the SPAN destination port", explanation: "Incorrect. SPAN is unrelated."}
+      - {id: D, text: "On only one physical member", explanation: "Incorrect. Mismatched members are suspended."}
+    answer: [A]
+    explanation: "Use show etherchannel summary and show lacp neighbor to confirm negotiation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.e-q0020
+    difficulty: hard
+    type: true-false
+    question: "True or false: An EtherChannel to a firewall can be split across two independent switches that do not operate as one logical device."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. All members must terminate on one logical switch."}
+      - {id: B, text: "False", explanation: "Correct. Use a stack or a technology such as StackWise Virtual for multi-chassis channels."}
+    answer: [B]
+    explanation: "Cross-stack EtherChannel works because the stack is one logical device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

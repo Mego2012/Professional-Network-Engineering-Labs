@@ -1,0 +1,303 @@
+certification: ccna-200-301-v2.0
+topic: "2.2.c"
+questions:
+  - id: ccna-200-301-v2.0-2.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "An IP phone with a PC connected behind it uses VLAN 110 for voice and VLAN 10 for data. Which configuration is correct?"
+    choices:
+      - {id: A, text: "switchport mode trunk with VLANs 10 and 110 allowed", explanation: "Incorrect. A trunk is not needed and opens the port to more VLANs than necessary."}
+      - {id: B, text: "switchport access vlan 10 only, because phones learn VLANs through DHCP", explanation: "Incorrect. The voice VLAN must be configured so CDP or LLDP-MED can advertise it."}
+      - {id: C, text: "switchport access vlan 10 and switchport voice vlan 110", explanation: "Correct. Data is untagged in VLAN 10; voice is tagged in VLAN 110."}
+      - {id: D, text: "switchport access vlan 110 and switchport voice vlan 10", explanation: "Incorrect. The VLANs are reversed, so the PC would get a voice-subnet address."}
+    answer: [C]
+    explanation: "IOS treats the port as an access port with an additional voice VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which Layer 2 CoS value does an IP phone usually mark on voice traffic?"
+    choices:
+      - {id: A, text: "3", explanation: "Incorrect. CS3 is commonly used for call signaling, not voice media."}
+      - {id: B, text: "7", explanation: "Incorrect. CoS 7 is reserved for network control."}
+      - {id: C, text: "5", explanation: "Correct. Voice is typically CoS 5 and DSCP EF (46)."}
+      - {id: D, text: "0", explanation: "Incorrect. CoS 0 is best effort."}
+    answer: [C]
+    explanation: "CoS lives in the 3-bit PCP field of the 802.1Q tag, so untagged frames carry no CoS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "How does a Cisco IP phone learn its voice VLAN from the switch?"
+    choices:
+      - {id: A, text: "Through DTP negotiation with the access port", explanation: "Incorrect. DTP negotiates trunking between switches."}
+      - {id: B, text: "Through CDP messages from the switch", explanation: "Correct. Non-Cisco phones typically use LLDP-MED network policy instead."}
+      - {id: C, text: "Through STP BPDUs on the port", explanation: "Incorrect. BPDUs carry spanning-tree information."}
+      - {id: D, text: "Through the DHCP option for the default gateway", explanation: "Incorrect. The gateway option does not carry a VLAN ID."}
+    answer: [B]
+    explanation: "The phone starts untagged, learns the voice VLAN, then requests DHCP again in the voice VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0004
+    difficulty: medium
+    type: single
+    question: "A non-Cisco phone obtains an address from the data VLAN although the port has 'switchport voice vlan 110'. What is the most likely cause?"
+    choices:
+      - {id: A, text: "VLAN 110 must be configured as the native VLAN so that untagged voice frames from third-party phones are placed into it", explanation: "Incorrect. Voice traffic should be tagged in its own VLAN."}
+      - {id: B, text: "LLDP is not enabled, so the phone never learns the voice VLAN through LLDP-MED", explanation: "Correct. LLDP is disabled by default on IOS; enable it with 'lldp run'."}
+      - {id: C, text: "The port must be a trunk for non-Cisco phones", explanation: "Incorrect. The voice VLAN feature works for any phone that learns the VLAN."}
+      - {id: D, text: "The phone needs CoS 0 on its traffic", explanation: "Incorrect. Marking does not determine the VLAN."}
+    answer: [B]
+    explanation: "Disabling CDP on a Cisco phone port without LLDP causes the same symptom."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0005
+    difficulty: medium
+    type: single
+    question: "Port security is enabled with default settings on a port that has an IP phone and a PC. What happens when both are active?"
+    choices:
+      - {id: A, text: "The second MAC causes a violation and the default shutdown action err-disables the port", explanation: "Correct. The default maximum is one MAC address."}
+      - {id: B, text: "The phone's MAC is exempt, so both work", explanation: "Incorrect. Port security counts the phone's MAC address as well."}
+      - {id: C, text: "The PC is moved to the voice VLAN automatically", explanation: "Incorrect. Port security does not change VLAN membership."}
+      - {id: D, text: "The switch disables PoE to the phone but keeps the port up so that the PC continues to work normally in the data VLAN", explanation: "Incorrect. PoE is unrelated to port security."}
+    answer: [A]
+    explanation: "Set switchport port-security maximum 2 or 3 on phone ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, which statement about Gi1/0/5 is correct?
+      ```
+      ASW1# show mac address-table interface GigabitEthernet1/0/5
+      Vlan    Mac Address       Type        Ports
+      ----    -----------       --------    -----
+        10    0050.56aa.0101    STATIC      Gi1/0/5
+       110    00ae.f4bb.0202    STATIC      Gi1/0/5
+      ```
+    choices:
+      - {id: A, text: "The PC is in data VLAN 10 and the phone has learned voice VLAN 110", explanation: "Correct. Each device's MAC appears in its own VLAN on the same port."}
+      - {id: B, text: "Port security is disabled on the port, because secured addresses are always shown as DYNAMIC in the MAC table", explanation: "Incorrect. STATIC entries are typical of secured addresses here."}
+      - {id: C, text: "The port is a trunk carrying VLANs 10 and 110", explanation: "Incorrect. A voice VLAN port is an access port with an extra voice VLAN."}
+      - {id: D, text: "The phone failed to learn its voice VLAN", explanation: "Incorrect. The phone MAC appears in VLAN 110."}
+    answer: [A]
+    explanation: "If the phone's MAC appeared in VLAN 10, it would mean the phone never learned the voice VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, why does Gi1/0/5 not appear in 'show interfaces trunk'?
+      ```
+      ASW1# show interfaces GigabitEthernet1/0/5 switchport | include Mode|VLAN
+      Administrative Mode: static access
+      Operational Mode: static access
+      Access Mode VLAN: 10 (DATA)
+      Voice VLAN: 110 (VOICE)
+      ```
+    choices:
+      - {id: A, text: "Because DTP is disabled with nonegotiate, so the trunk is operational but hidden from the trunk table", explanation: "Incorrect. The port is access by configuration, not by DTP."}
+      - {id: B, text: "Because the phone is not powered", explanation: "Incorrect. Power has no effect on trunk listing."}
+      - {id: C, text: "Because the voice VLAN is not created", explanation: "Incorrect. The VLAN name VOICE shows it exists."}
+      - {id: D, text: "Because a voice VLAN port is an access port, not a trunk", explanation: "Correct. IOS treats it as an access port with a voice VLAN."}
+    answer: [D]
+    explanation: "This is sometimes called a multi-VLAN access port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: EtherChannel and LACP are typically used on the switch port of a desk IP phone."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A phone has a single uplink port."}
+      - {id: B, text: "False", explanation: "Correct. VLANs, PoE and a discovery protocol apply; port channels do not."}
+    answer: [B]
+    explanation: "Recognizing which objective 2.2 attributes apply to each device type is part of the objective."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: LLDP is enabled by default on Cisco IOS switches."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. LLDP must be enabled with 'lldp run'."}
+      - {id: B, text: "False", explanation: "Correct. CDP is enabled by default, LLDP is not."}
+    answer: [B]
+    explanation: "Enable LLDP when non-Cisco phones depend on LLDP-MED."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0010
+    difficulty: hard
+    type: single
+    question: "What does 'switchport voice vlan dot1p' instruct the phone to do?"
+    choices:
+      - {id: A, text: "Use VLAN 1 for voice", explanation: "Incorrect. dot1p uses VLAN ID 0 for priority tagging."}
+      - {id: B, text: "Disable voice VLAN instructions entirely so the phone keeps whatever VLAN it used during its previous boot", explanation: "Incorrect. That is the none keyword."}
+      - {id: C, text: "Send voice untagged in the voice VLAN", explanation: "Incorrect. That describes the untagged keyword."}
+      - {id: D, text: "Tag voice frames with VLAN ID 0 and a priority value, carrying them in the data VLAN", explanation: "Correct. CoS is preserved without a separate voice VLAN."}
+    answer: [D]
+    explanation: "The common form is switchport voice vlan <id>."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "A phone reboots each time a key expansion module is attached. What should be checked on the switch first?"
+    choices:
+      - {id: A, text: "show interfaces trunk on the uplinks", explanation: "Incorrect. Uplink trunking does not cause phone reboots."}
+      - {id: B, text: "show power inline for the port and the remaining PoE budget", explanation: "Correct. The phone plus module probably needs more power than is allocated."}
+      - {id: C, text: "show vlan brief to confirm that VLAN 1 still exists and that the phone port is listed under it", explanation: "Incorrect. VLAN 1 always exists."}
+      - {id: D, text: "show spanning-tree root", explanation: "Incorrect. STP root placement does not cause reboots."}
+    answer: [B]
+    explanation: "Phones may negotiate precise power over CDP or LLDP after boot."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0012
+    difficulty: medium
+    type: single
+    question: "Which DSCP value is typically used for voice media packets?"
+    choices:
+      - {id: A, text: "EF (46)", explanation: "Correct. Expedited Forwarding is the standard marking for voice."}
+      - {id: B, text: "Default (0)", explanation: "Incorrect. Default is best effort."}
+      - {id: C, text: "AF11 (10)", explanation: "Incorrect. AF11 is a low-priority data class."}
+      - {id: D, text: "CS3 (24)", explanation: "Incorrect. CS3 is commonly used for call signaling."}
+    answer: [A]
+    explanation: "Phones mark CoS 5 at Layer 2 and DSCP EF at Layer 3."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3246"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0013
+    difficulty: hard
+    type: single
+    question: "On older platforms with mls qos enabled, what does 'mls qos trust device cisco-phone' achieve?"
+    choices:
+      - {id: A, text: "It trusts all markings from any device on the port", explanation: "Incorrect. Trust is conditional on detecting a Cisco phone."}
+      - {id: B, text: "It enables PoE for Cisco phones only", explanation: "Incorrect. PoE is configured with power inline commands."}
+      - {id: C, text: "It assigns the port to the voice VLAN", explanation: "Incorrect. VLAN assignment uses switchport voice vlan."}
+      - {id: D, text: "It trusts markings only when a Cisco phone is detected via CDP", explanation: "Correct. A PC connected directly to the port does not get trusted markings."}
+    answer: [D]
+    explanation: "Catalyst 9000 switches trust incoming markings by default unless an ingress policy remarks them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users report that PCs on phone ports receive addresses from the voice subnet. Based on the configuration, what is wrong?
+      ```
+      interface GigabitEthernet1/0/14
+       switchport mode access
+       switchport access vlan 110
+       switchport voice vlan 10
+       spanning-tree portfast
+      ```
+    choices:
+      - {id: A, text: "The port must be a trunk to carry two VLANs", explanation: "Incorrect. An access port with a voice VLAN carries both."}
+      - {id: B, text: "The data and voice VLAN numbers are reversed", explanation: "Correct. VLAN 110 is voice and VLAN 10 is data in this network."}
+      - {id: C, text: "The voice VLAN must also be the native VLAN", explanation: "Incorrect. Voice traffic is tagged."}
+      - {id: D, text: "PortFast prevents the PC from reaching DHCP", explanation: "Incorrect. PortFast helps DHCP by forwarding immediately."}
+    answer: [B]
+    explanation: "Configure switchport access vlan 10 and switchport voice vlan 110."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two attributes from objective 2.2 apply to a desk IP phone port? (Choose two.)"
+    choices:
+      - {id: A, text: "Port channel", explanation: "Incorrect. The phone has one uplink."}
+      - {id: B, text: "Routed port", explanation: "Incorrect. Phones connect at Layer 2."}
+      - {id: C, text: "PoE", explanation: "Correct. The phone is powered by the switch."}
+      - {id: D, text: "LACP", explanation: "Incorrect. LACP applies to bundled links."}
+      - {id: E, text: "VLAN (data and voice)", explanation: "Correct. The port carries two VLANs."}
+    answer: [C, E]
+    explanation: "CDP or LLDP-MED delivers the voice VLAN to the phone."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "Phones on a new floor power up and learn VLAN 110 but cannot obtain an address. Which two items should be checked? (Choose two.)"
+    choices:
+      - {id: A, text: "Whether CDP is disabled on the uplinks", explanation: "Incorrect. The phones already learned the voice VLAN."}
+      - {id: B, text: "Whether VLAN 110 is allowed on the uplink trunks", explanation: "Correct. A missing VLAN on the trunk blocks the DHCP exchange."}
+      - {id: C, text: "Whether the phones use CoS 5", explanation: "Incorrect. Markings do not affect address assignment."}
+      - {id: D, text: "Whether the VLAN 110 SVI has an ip helper-address toward the DHCP server", explanation: "Correct. A missing relay prevents remote DHCP service."}
+      - {id: E, text: "Whether port security allows one MAC", explanation: "Incorrect. Too low a maximum err-disables the port rather than blocking only DHCP."}
+    answer: [B, D]
+    explanation: "Also verify that the voice SVI is up/up."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which three features are commonly configured on a port with an IP phone and a PC? (Choose three.)"
+    choices:
+      - {id: A, text: "switchport voice vlan", explanation: "Correct. It carries the phone's tagged traffic."}
+      - {id: B, text: "channel-group 1 mode active", explanation: "Incorrect. Phones do not use EtherChannel."}
+      - {id: C, text: "switchport mode dynamic desirable", explanation: "Incorrect. Edge ports should not negotiate trunking."}
+      - {id: D, text: "switchport port-security maximum 2 or 3", explanation: "Correct. At least two MACs appear on the port."}
+      - {id: E, text: "spanning-tree portfast", explanation: "Correct. The port is an edge port."}
+    answer: [A, D, E]
+    explanation: "BPDU guard and power inline auto are also typical."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0018
+    difficulty: easy
+    type: single
+    question: "Which command shows whether a switch sees an IP phone via LLDP on a port?"
+    choices:
+      - {id: A, text: "show etherchannel summary", explanation: "Incorrect. Phones do not use EtherChannel."}
+      - {id: B, text: "show ip route", explanation: "Incorrect. The routing table is unrelated."}
+      - {id: C, text: "show interfaces trunk", explanation: "Incorrect. Voice ports are not trunks."}
+      - {id: D, text: "show lldp neighbors GigabitEthernet1/0/5 detail", explanation: "Correct. It lists LLDP information received on the port."}
+    answer: [D]
+    explanation: "show cdp neighbors <if> detail is the CDP equivalent for Cisco phones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0019
+    difficulty: hard
+    type: single
+    question: "An engineer disables CDP globally for security, and Cisco phones fall back to the data VLAN. Which change restores correct operation while keeping CDP disabled?"
+    choices:
+      - {id: A, text: "Set the voice VLAN as the access VLAN", explanation: "Incorrect. PCs would then join the voice VLAN."}
+      - {id: B, text: "Convert all phone ports to trunks", explanation: "Incorrect. That is unnecessary and less secure."}
+      - {id: C, text: "Enable LLDP with 'lldp run' and ensure LLDP-MED network policy is sent to phones that support it", explanation: "Correct. LLDP-MED can advertise the voice VLAN."}
+      - {id: D, text: "Disable PoE on phone ports", explanation: "Incorrect. Phones would lose power."}
+    answer: [C]
+    explanation: "The phones must support LLDP-MED for this to work."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.c-q0020
+    difficulty: medium
+    type: true-false
+    question: "True or false: Separating voice into its own VLAN helps prioritize voice traffic and protects it from data VLAN broadcasts."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. A dedicated voice VLAN also allows a separate DHCP scope and phone-specific options."}
+      - {id: B, text: "False", explanation: "Incorrect. A dedicated voice VLAN has these benefits."}
+    answer: [A]
+    explanation: "Voice and data share the cable but not the broadcast domain."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

@@ -1,0 +1,294 @@
+certification: ccna-200-301-v2.0
+topic: "2.2.d"
+questions:
+  - id: ccna-200-301-v2.0-2.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "In the most common design, the hypervisor's virtual switch tags VM traffic per port group. How should the physical switch port facing the host be configured?"
+    choices:
+      - {id: A, text: "As an access port with a voice VLAN so the hypervisor's VMs receive tagged frames", explanation: "Incorrect. Voice VLAN applies to IP phones."}
+      - {id: B, text: "As an access port in VLAN 1", explanation: "Incorrect. Only one untagged VLAN would work."}
+      - {id: C, text: "As an 802.1Q trunk with a specific allowed VLAN list", explanation: "Correct. This is virtual switch tagging (VST)."}
+      - {id: D, text: "As a routed port with an IP address", explanation: "Incorrect. The host connects at Layer 2."}
+    answer: [C]
+    explanation: "Allow only the VLANs the host needs (VMs, host management, live migration, storage)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which PoE setting is appropriate on a PoE-capable switch port connected to a virtualization server?"
+    choices:
+      - {id: A, text: "power inline police", explanation: "Incorrect. Policing is irrelevant for a device that draws no PoE."}
+      - {id: B, text: "power inline static max 30000", explanation: "Incorrect. Reserving power for a server is wasteful."}
+      - {id: C, text: "power inline never", explanation: "Correct. Servers do not use PoE."}
+      - {id: D, text: "power inline auto max 60000", explanation: "Incorrect. Servers do not draw PoE."}
+    answer: [C]
+    explanation: "Of the four objective 2.2 attributes, PoE is the one that does not apply to virtualized hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0003
+    difficulty: medium
+    type: single
+    question: "An ESXi host uses a standard vSwitch with the default 'route based on originating virtual port' teaming. How should its two switch ports be configured?"
+    choices:
+      - {id: A, text: "As a static EtherChannel in mode on", explanation: "Incorrect. Mode on is used with IP-hash teaming."}
+      - {id: B, text: "As two independent trunk ports with identical settings and no EtherChannel", explanation: "Correct. Switch-independent teaming must not face an EtherChannel."}
+      - {id: C, text: "As two access ports in different VLANs so that each uplink carries the VMs of one port group", explanation: "Incorrect. The host needs several VLANs on each uplink."}
+      - {id: D, text: "As an LACP channel in mode active", explanation: "Incorrect. A standard vSwitch does not run LACP."}
+    answer: [B]
+    explanation: "Each VM is pinned to one uplink, so its MAC appears on a single port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0004
+    difficulty: medium
+    type: single
+    question: "An ESXi standard vSwitch uses 'route based on IP hash'. What is required on the switch?"
+    choices:
+      - {id: A, text: "A static EtherChannel (mode on)", explanation: "Correct. IP hash is switch-dependent, and vSS does not support LACP."}
+      - {id: B, text: "Two independent ports without a channel", explanation: "Incorrect. That produces MAC flapping."}
+      - {id: C, text: "An LACP channel in mode passive", explanation: "Incorrect. vSS does not negotiate LACP."}
+      - {id: D, text: "A PAgP channel in mode desirable", explanation: "Incorrect. VMware does not run PAgP."}
+    answer: [A]
+    explanation: "LACP in VMware requires a vSphere Distributed Switch (vDS) LAG."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0005
+    difficulty: medium
+    type: single
+    question: "Which VMware component is required to run LACP toward a Catalyst switch?"
+    choices:
+      - {id: A, text: "vSphere Standard Switch with IP hash", explanation: "Incorrect. vSS supports only static channels with IP hash."}
+      - {id: B, text: "vSphere Distributed Switch with a LAG", explanation: "Correct. vDS supports LACP; vSS does not."}
+      - {id: C, text: "A Type 2 hypervisor", explanation: "Incorrect. The hypervisor type is unrelated."}
+      - {id: D, text: "A VM that runs LACP itself inside its guest operating system on one of its vNICs", explanation: "Incorrect. LACP is configured at the virtual switch."}
+    answer: [B]
+    explanation: "On Linux, bonding mode 802.3ad (mode 4) is the LACP equivalent."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      An ESXi host uses default switch-independent teaming. After a colleague changed the switch configuration, VMs lose traffic intermittently. Based on the output, what is wrong?
+      ```
+      DC-SW1# show etherchannel 5 summary | include Po5
+      5      Po5(SU)         -         Te1/0/1(P)      Te1/0/2(P)
+      DC-SW1# show running-config interface Te1/0/1 | include channel
+       channel-group 5 mode on
+      ```
+    choices:
+      - {id: A, text: "A static EtherChannel faces a host using switch-independent teaming", explanation: "Correct. The two sides disagree on how traffic is distributed across the links."}
+      - {id: B, text: "The TenGigabit ports must be routed", explanation: "Incorrect. The host needs Layer 2 trunks."}
+      - {id: C, text: "The trunk is missing the native VLAN", explanation: "Incorrect. The symptom matches a teaming mismatch."}
+      - {id: D, text: "The channel should use LACP mode passive", explanation: "Incorrect. The host does not run LACP with a standard vSwitch."}
+    answer: [A]
+    explanation: "Remove the channel and use two independent trunks, or change the host to IP hash with mode on."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0007
+    difficulty: medium
+    type: single
+    question: "Which log message on the switch often reveals a NIC teaming mismatch with a virtualized host?"
+    choices:
+      - {id: A, text: "%IP-4-DUPADDR", explanation: "Incorrect. That reports a duplicate IP address."}
+      - {id: B, text: "%CDP-4-NATIVE_VLAN_MISMATCH", explanation: "Incorrect. That reports native VLAN differences."}
+      - {id: C, text: "%SW_MATM-4-MACFLAP_NOTIF", explanation: "Correct. A VM MAC address moves repeatedly between the two host ports."}
+      - {id: D, text: "%PM-4-ERR_DISABLE", explanation: "Incorrect. That reports a port being err-disabled."}
+    answer: [C]
+    explanation: "Some platforms require MAC move notifications to be enabled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0008
+    difficulty: medium
+    type: single
+    question: "A new VM in port group VLAN 30 cannot reach its gateway while all other VMs work. What should be checked first on the physical switch?"
+    choices:
+      - {id: A, text: "Whether the port uses PortFast, which can drop frames of newly created VLANs on edge trunks", explanation: "Incorrect. PortFast does not filter VLANs."}
+      - {id: B, text: "Whether VLAN 30 is allowed (and exists) on the host trunk", explanation: "Correct. A missing VLAN on the trunk isolates the new VM."}
+      - {id: C, text: "Whether PoE is enabled on the host port", explanation: "Incorrect. Servers do not use PoE."}
+      - {id: D, text: "Whether the host port is the STP root", explanation: "Incorrect. Root placement is unrelated."}
+    answer: [B]
+    explanation: "Also confirm the port group VLAN ID matches a VLAN allowed on the trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "Why is a low port security maximum unsuitable on a port facing a virtualization host?"
+    choices:
+      - {id: A, text: "Dozens of VM MAC addresses appear on the port and change with live migration", explanation: "Correct. The port would quickly exceed the limit and shut down."}
+      - {id: B, text: "Port security is not supported on trunk ports", explanation: "Incorrect. The issue is the number of changing MAC addresses."}
+      - {id: C, text: "Hosts use the same MAC for all VMs", explanation: "Incorrect. Each vNIC has its own MAC address."}
+      - {id: D, text: "Port security disables STP on the port", explanation: "Incorrect. Port security does not affect STP."}
+    answer: [A]
+    explanation: "The new host sends notification frames (such as RARP or gratuitous ARP) after a migration so the switch updates its MAC table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: Most hypervisor virtual switches participate in STP and send BPDUs to the physical switch."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Most virtual switches do not run STP and avoid loops on their own."}
+      - {id: B, text: "False", explanation: "Correct. They typically do not forward frames from one uplink to another."}
+    answer: [B]
+    explanation: "This is why the host port can be treated as an STP edge port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: 'spanning-tree portfast edge trunk' is appropriate on a trunk to a virtualization host."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The host is an edge device, so the trunk can forward immediately."}
+      - {id: B, text: "False", explanation: "Incorrect. PortFast is avoided only on trunks between switches."}
+    answer: [A]
+    explanation: "Older releases use 'spanning-tree portfast trunk'. Add BPDU guard in case a VM bridges two vNICs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0012
+    difficulty: hard
+    type: single
+    question: "VMs on an iSCSI storage network work with small packets but large transfers fail. What is the most likely cause?"
+    choices:
+      - {id: A, text: "PoE budget exhaustion", explanation: "Incorrect. Hosts do not use PoE."}
+      - {id: B, text: "An MTU mismatch for jumbo frames between the host and the switch", explanation: "Correct. Large frames are dropped if the switch MTU is smaller."}
+      - {id: C, text: "A native VLAN mismatch between the host uplinks and the switch trunk ports", explanation: "Incorrect. That would affect untagged traffic regardless of size."}
+      - {id: D, text: "A missing voice VLAN", explanation: "Incorrect. Voice VLANs apply to phones."}
+    answer: [B]
+    explanation: "Test with a large ping that has the do-not-fragment bit set from a device on the same network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0013
+    difficulty: medium
+    type: single
+    question: "Which tagging model places the VLAN tag inside the guest VM, such as a virtual firewall?"
+    choices:
+      - {id: A, text: "Virtual Switch Tagging (VST)", explanation: "Incorrect. In VST the vSwitch tags per port group."}
+      - {id: B, text: "External Switch Tagging (EST)", explanation: "Incorrect. In EST the physical switch port is an access port."}
+      - {id: C, text: "Virtual Guest Tagging (VGT)", explanation: "Correct. The virtual switch passes tagged frames unchanged."}
+      - {id: D, text: "Native VLAN tagging", explanation: "Incorrect. This is not a hypervisor tagging model."}
+    answer: [C]
+    explanation: "VGT and VST both require a trunk on the physical switch port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0014
+    difficulty: medium
+    type: single
+    question: "In External Switch Tagging (EST), how is the physical switch port configured?"
+    choices:
+      - {id: A, text: "As a voice VLAN port", explanation: "Incorrect. Voice VLAN is for phones."}
+      - {id: B, text: "As an access port in one VLAN", explanation: "Correct. Nothing inside the host tags frames, so all VMs on that uplink share one VLAN."}
+      - {id: C, text: "As a trunk allowing all VLANs", explanation: "Incorrect. That fits VST or VGT."}
+      - {id: D, text: "As a Layer 3 routed port", explanation: "Incorrect. VMs connect at Layer 2."}
+    answer: [B]
+    explanation: "VST is the most common model in practice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two objective 2.2 attributes are most important for a virtualized host port? (Choose two.)"
+    choices:
+      - {id: A, text: "VLAN trunking with a specific allowed list", explanation: "Correct. The host carries many VLANs."}
+      - {id: B, text: "Voice VLAN", explanation: "Incorrect. Voice VLAN is for IP phones."}
+      - {id: C, text: "DTP dynamic desirable", explanation: "Incorrect. Ports should be static."}
+      - {id: D, text: "PoE class selection", explanation: "Incorrect. Servers do not use PoE."}
+      - {id: E, text: "Port channel/LACP settings that match the host teaming policy", explanation: "Correct. Teaming mismatch is the main pitfall."}
+    answer: [A, E]
+    explanation: "PortFast edge trunk and BPDU guard complete the profile."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which two host-side teaming configurations are compatible with an LACP channel on the switch? (Choose two.)"
+    choices:
+      - {id: A, text: "Linux bonding mode 802.3ad (mode 4)", explanation: "Correct. This mode runs LACP."}
+      - {id: B, text: "vSphere Standard Switch with IP hash", explanation: "Incorrect. This requires a static channel, not LACP."}
+      - {id: C, text: "vSphere Standard Switch with originating virtual port", explanation: "Incorrect. This is switch-independent."}
+      - {id: D, text: "vSphere Distributed Switch LAG in LACP mode", explanation: "Correct. vDS supports LACP."}
+      - {id: E, text: "Hyper-V Switch Embedded Teaming", explanation: "Incorrect. SET is switch-independent."}
+    answer: [A, D]
+    explanation: "Both sides must agree on whether the links are bundled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which three items belong in the switch port profile for an ESXi host using switch-independent teaming? (Choose three.)"
+    choices:
+      - {id: A, text: "spanning-tree portfast edge trunk", explanation: "Correct. The host is an edge device."}
+      - {id: B, text: "switchport port-security maximum 2", explanation: "Incorrect. Many VM MACs appear on the port."}
+      - {id: C, text: "switchport mode trunk with a specific allowed VLAN list", explanation: "Correct. The vSwitch tags VM traffic."}
+      - {id: D, text: "channel-group 10 mode active", explanation: "Incorrect. Switch-independent teaming must not face a channel."}
+      - {id: E, text: "spanning-tree bpduguard enable", explanation: "Correct. It protects against a VM bridging BPDUs."}
+    answer: [A, C, E]
+    explanation: "switchport nonegotiate and a non-user native VLAN are also good practice."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output from a switch facing an ESXi host with default teaming, which statement is correct?
+      ```
+      DC-SW1# show mac address-table vlan 10 | include Te1/0/1|Te1/0/2
+        10    0050.56aa.1001    DYNAMIC     Te1/0/1
+        10    0050.56aa.1002    DYNAMIC     Te1/0/2
+      ```
+    choices:
+      - {id: A, text: "An EtherChannel must be configured because two ports are used", explanation: "Incorrect. Switch-independent teaming must not face a channel."}
+      - {id: B, text: "The host is flapping MAC addresses between the two ports", explanation: "Incorrect. Each MAC appears on only one port."}
+      - {id: C, text: "Each VM is pinned to one uplink, which is the expected switch-independent behavior", explanation: "Correct. Different VMs use different uplinks, each on a single port."}
+      - {id: D, text: "The VMs are in different VLANs", explanation: "Incorrect. Both entries are in VLAN 10."}
+    answer: [C]
+    explanation: "MAC flapping would show the same MAC alternating between Te1/0/1 and Te1/0/2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0019
+    difficulty: easy
+    type: single
+    question: "Which item is a new topic in CCNA v2.0 objective 2.2?"
+    choices:
+      - {id: A, text: "Switch port configuration for virtualized hosts", explanation: "Correct. 2.2.d did not exist in v1.1."}
+      - {id: B, text: "Root bridge election with priority and MAC address comparison", explanation: "Incorrect. STP root election existed in v1.1."}
+      - {id: C, text: "Configuring 802.1Q trunks between switches", explanation: "Incorrect. Trunking existed in v1.1."}
+      - {id: D, text: "Subnetting IPv4", explanation: "Incorrect. Subnetting existed in v1.1."}
+    answer: [A]
+    explanation: "The hypervisor concepts themselves are covered under objective 1.2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.2.d-q0020
+    difficulty: hard
+    type: single
+    question: "A Hyper-V host uses Switch Embedded Teaming (SET). How should the two switch ports be configured?"
+    choices:
+      - {id: A, text: "As a static channel in mode on", explanation: "Incorrect. SET does not require a channel."}
+      - {id: B, text: "As independent trunks without an EtherChannel", explanation: "Correct. SET is a switch-independent teaming method."}
+      - {id: C, text: "As access ports in VLAN 1", explanation: "Incorrect. The host carries several VLANs."}
+      - {id: D, text: "As an LACP channel in mode active", explanation: "Incorrect. SET does not use LACP."}
+    answer: [B]
+    explanation: "Always match the switch configuration to the host's teaming policy."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

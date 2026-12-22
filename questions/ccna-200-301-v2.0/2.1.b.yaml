@@ -1,0 +1,316 @@
+certification: ccna-200-301-v2.0
+topic: "2.1.b"
+questions:
+  - id: ccna-200-301-v2.0-2.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "An 802.1Q tag is inserted into an Ethernet frame on a trunk. How many bytes does it add?"
+    choices:
+      - {id: A, text: "26 bytes", explanation: "Incorrect. 26 bytes would encapsulate a whole header, which 802.1Q does not do."}
+      - {id: B, text: "4 bytes", explanation: "Correct. The tag is inserted after the source MAC address and before the EtherType."}
+      - {id: C, text: "12 bytes", explanation: "Incorrect. 12 is the number of bits in the VLAN ID field."}
+      - {id: D, text: "2 bytes", explanation: "Incorrect. 2 bytes is only the TPID field, not the complete tag."}
+    answer: [B]
+    explanation: "The tagged frame can reach 1522 bytes, and the FCS is recalculated."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "What value does the TPID field contain in an 802.1Q tag?"
+    choices:
+      - {id: A, text: "0x0800", explanation: "Incorrect. 0x0800 is the EtherType for IPv4."}
+      - {id: B, text: "0x8100", explanation: "Correct. It identifies the frame as 802.1Q-tagged."}
+      - {id: C, text: "0x86DD", explanation: "Incorrect. 0x86DD is the EtherType for IPv6."}
+      - {id: D, text: "0x0806", explanation: "Incorrect. 0x0806 is the EtherType for ARP."}
+    answer: [B]
+    explanation: "The tag fields are TPID (16 bits), PCP (3 bits), DEI (1 bit) and VID (12 bits)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "How are frames of the native VLAN sent on an 802.1Q trunk by default?"
+    choices:
+      - {id: A, text: "With a double tag", explanation: "Incorrect. Double tagging is an attack technique."}
+      - {id: B, text: "With VLAN ID 0", explanation: "Incorrect. VID 0 is reserved and is not used for the native VLAN."}
+      - {id: C, text: "Untagged", explanation: "Correct. The native VLAN is the only VLAN sent without a tag by default."}
+      - {id: D, text: "Encapsulated in ISL", explanation: "Incorrect. ISL is a legacy Cisco protocol, not 802.1Q."}
+    answer: [C]
+    explanation: "The default native VLAN is VLAN 1, and it must match on both ends."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0004
+    difficulty: medium
+    type: single
+    question: "Both ports between two new switches are in the default 'dynamic auto' mode. What is the result?"
+    choices:
+      - {id: A, text: "The link becomes a trunk carrying only the native VLAN", explanation: "Incorrect. It remains an access link."}
+      - {id: B, text: "The link becomes a trunk after DTP negotiation completes", explanation: "Incorrect. Two auto ports never initiate."}
+      - {id: C, text: "The link goes err-disabled because of a DTP negotiation loop", explanation: "Incorrect. There is no error; the ports simply remain access ports."}
+      - {id: D, text: "The link stays an access link in VLAN 1 because neither side initiates trunking", explanation: "Correct. auto only responds to a peer that asks for a trunk."}
+    answer: [D]
+    explanation: "Setting one side to trunk or dynamic desirable forms the trunk; best practice is trunk with nonegotiate on both sides."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0005
+    difficulty: medium
+    type: single
+    question: "An existing trunk carries VLANs 10 and 20. A colleague enters 'switchport trunk allowed vlan 30'. What happens?"
+    choices:
+      - {id: A, text: "The allowed list is replaced so that only VLAN 30 is carried", explanation: "Correct. Without 'add', the list is overwritten and VLANs 10 and 20 are cut off."}
+      - {id: B, text: "VLAN 30 is added to the existing VLANs 10 and 20", explanation: "Incorrect. That requires 'switchport trunk allowed vlan add 30'."}
+      - {id: C, text: "VLAN 30 becomes the native VLAN of the trunk", explanation: "Incorrect. The native VLAN is set with switchport trunk native vlan."}
+      - {id: D, text: "The command is rejected because a list already exists on the trunk", explanation: "Incorrect. IOS accepts the command and replaces the list."}
+    answer: [A]
+    explanation: "Use add and remove to modify an existing allowed list safely."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      VLAN 40 hosts on ASW1 cannot reach DSW1. Based on the output, what is the cause?
+      ```
+      ASW1# show interfaces trunk
+      Port        Mode         Encapsulation  Status        Native vlan
+      Gi1/0/49    on           802.1q         trunking      999
+
+      Port        Vlans allowed on trunk
+      Gi1/0/49    10,20,40,99
+
+      Port        Vlans allowed and active in management domain
+      Gi1/0/49    10,20,99
+      ```
+    choices:
+      - {id: A, text: "The native VLAN must be changed to 40", explanation: "Incorrect. The native VLAN is unrelated to whether VLAN 40 exists."}
+      - {id: B, text: "The trunk is not operational because it uses mode 'on'", explanation: "Incorrect. Mode on with status trunking is a working trunk."}
+      - {id: C, text: "VLAN 40 does not exist in ASW1's VLAN database", explanation: "Correct. It is allowed but not active; create it with 'vlan 40'."}
+      - {id: D, text: "VLAN 40 is blocked by STP on the trunk", explanation: "Incorrect. STP blocking would show in the last section, after the VLAN is active."}
+    answer: [C]
+    explanation: "A VLAN that disappears between sections of show interfaces trunk shows where the problem is. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which log message indicates that the two ends of a trunk use different native VLANs?"
+    choices:
+      - {id: A, text: "%LINK-3-UPDOWN: Interface GigabitEthernet1/0/49, changed state to up", explanation: "Incorrect. This reports interface state changes."}
+      - {id: B, text: "%CDP-4-NATIVE_VLAN_MISMATCH", explanation: "Correct. CDP detects and reports the mismatch."}
+      - {id: C, text: "%SW_MATM-4-MACFLAP_NOTIF", explanation: "Incorrect. This reports MAC address flapping between ports."}
+      - {id: D, text: "%IP-4-DUPADDR", explanation: "Incorrect. This reports a duplicate IP address."}
+    answer: [B]
+    explanation: "A native VLAN mismatch can leak traffic between VLANs and may cause PVST+ to block the port as inconsistent."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0008
+    difficulty: medium
+    type: single
+    question: "Why is it recommended to use an unused VLAN as the native VLAN on trunks?"
+    choices:
+      - {id: A, text: "It increases the trunk bandwidth", explanation: "Incorrect. Native VLAN selection has no effect on bandwidth."}
+      - {id: B, text: "It reduces the risk of VLAN hopping by double tagging and accidental leaks", explanation: "Correct. Untagged native traffic cannot be used against a VLAN that no host uses."}
+      - {id: C, text: "It is required for DTP negotiation to succeed between switches from different vendors and software releases", explanation: "Incorrect. DTP works with any native VLAN."}
+      - {id: D, text: "It prevents STP from running on the trunk", explanation: "Incorrect. STP runs regardless of the native VLAN."}
+    answer: [B]
+    explanation: "Where supported, 'vlan dot1q tag native' tags the native VLAN as well."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0009
+    difficulty: medium
+    type: single
+    question: "An older Catalyst switch rejects 'switchport mode trunk' with a message about the encapsulation being Auto. What must be configured first?"
+    choices:
+      - {id: A, text: "switchport trunk encapsulation dot1q", explanation: "Correct. Platforms that also support ISL need the encapsulation set explicitly."}
+      - {id: B, text: "vlan dot1q tag native, entered in global configuration mode before the trunk command", explanation: "Incorrect. This tags the native VLAN; it does not choose the encapsulation."}
+      - {id: C, text: "switchport trunk native vlan 1", explanation: "Incorrect. VLAN 1 is already the default native VLAN."}
+      - {id: D, text: "switchport nonegotiate", explanation: "Incorrect. Disabling DTP does not set the trunk encapsulation."}
+    answer: [A]
+    explanation: "Catalyst 9000 switches support only 802.1Q and do not require this command."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: The 12-bit VLAN ID field allows 4094 usable VLAN numbers."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. 4096 values minus the reserved 0 and 4095 leaves 1-4094."}
+      - {id: B, text: "False", explanation: "Incorrect. 1 through 4094 are usable."}
+    answer: [A]
+    explanation: "The PCP field carries the CoS priority (0-7), with voice usually marked 5."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: 'switchport mode trunk' on one end and 'switchport mode dynamic auto' on the other end forms a trunk."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The trunk side sends DTP, and the auto side accepts."}
+      - {id: B, text: "False", explanation: "Incorrect. auto accepts a trunk request from a trunk or desirable peer."}
+    answer: [A]
+    explanation: "If the trunk side also has switchport nonegotiate, it sends no DTP and the auto side remains an access port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      In a router-on-a-stick design, VLAN 20 hosts reach their gateway but VLAN 10 hosts do not. Based on the configuration, what is the problem?
+      ```
+      R1# show running-config | section interface GigabitEthernet0/0/1
+      interface GigabitEthernet0/0/1
+       no ip address
+      interface GigabitEthernet0/0/1.10
+       encapsulation dot1Q 100
+       ip address 10.10.10.1 255.255.255.0
+      interface GigabitEthernet0/0/1.20
+       encapsulation dot1Q 20
+       ip address 10.10.20.1 255.255.255.0
+      ```
+    choices:
+      - {id: A, text: "VLAN 10 must be configured as native on the router", explanation: "Incorrect. VLAN 10 should be tagged like VLAN 20."}
+      - {id: B, text: "Subinterface numbers must match the native VLAN", explanation: "Incorrect. Subinterface numbers are arbitrary labels."}
+      - {id: C, text: "The physical interface needs an IP address in VLAN 10", explanation: "Incorrect. Subinterfaces carry the VLAN addresses."}
+      - {id: D, text: "Subinterface .10 uses encapsulation dot1Q 100 instead of 10", explanation: "Correct. The subinterface number does not set the VLAN; the encapsulation command does."}
+    answer: [D]
+    explanation: "Also verify that VLAN 10 is allowed on the switch trunk facing the router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which command, entered on a router subinterface, sets that subinterface to process untagged frames of native VLAN 999?"
+    choices:
+      - {id: A, text: "encapsulation isl 999", explanation: "Incorrect. ISL is a legacy encapsulation and has no native keyword."}
+      - {id: B, text: "encapsulation dot1Q 999 native", explanation: "Correct. The native keyword makes the subinterface handle untagged frames."}
+      - {id: C, text: "vlan 999 native", explanation: "Incorrect. This is not valid router syntax."}
+      - {id: D, text: "switchport trunk native vlan 999", explanation: "Incorrect. This is a switchport command, not a router subinterface command."}
+    answer: [B]
+    explanation: "Alternatively, the native VLAN address can be configured on the physical interface itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output, why is the link not trunking?
+      ```
+      SW3# show interfaces GigabitEthernet1/0/24 switchport | include Mode|Negotiation
+      Administrative Mode: dynamic auto
+      Operational Mode: static access
+      Negotiation of Trunking: On
+      SW4# show interfaces GigabitEthernet1/0/24 switchport | include Mode|Negotiation
+      Administrative Mode: dynamic auto
+      Operational Mode: static access
+      Negotiation of Trunking: On
+      ```
+    choices:
+      - {id: A, text: "The native VLANs do not match on the two switches", explanation: "Incorrect. Native VLAN mismatch does not prevent DTP from forming a trunk."}
+      - {id: B, text: "The ports must be routed ports to carry multiple VLANs", explanation: "Incorrect. Routed ports cannot carry VLAN tags."}
+      - {id: C, text: "DTP is disabled on both ends with nonegotiate", explanation: "Incorrect. Negotiation of Trunking shows On."}
+      - {id: D, text: "Both ends are dynamic auto, so neither initiates a trunk", explanation: "Correct. Two passive DTP ports remain access ports."}
+    answer: [D]
+    explanation: "Configure switchport mode trunk on both ends and disable DTP with switchport nonegotiate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two port mode combinations form a trunk through DTP? (Choose two.)"
+    choices:
+      - {id: A, text: "dynamic auto and dynamic auto", explanation: "Incorrect. Neither side initiates."}
+      - {id: B, text: "trunk and dynamic auto", explanation: "Correct. A trunk port without nonegotiate sends DTP that auto accepts."}
+      - {id: C, text: "trunk and access", explanation: "Incorrect. This creates an inconsistent, broken link."}
+      - {id: D, text: "dynamic desirable and dynamic auto", explanation: "Correct. desirable initiates, auto accepts."}
+      - {id: E, text: "access and dynamic desirable", explanation: "Incorrect. An access port does not trunk."}
+    answer: [B, D]
+    explanation: "dynamic desirable with desirable or trunk also forms a trunk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two commands modify an existing trunk allowed list without replacing it? (Choose two.)"
+    choices:
+      - {id: A, text: "switchport trunk allowed vlan remove 20", explanation: "Correct. It removes VLAN 20 from the list."}
+      - {id: B, text: "switchport trunk native vlan 30", explanation: "Incorrect. It changes the native VLAN."}
+      - {id: C, text: "switchport trunk allowed vlan 30", explanation: "Incorrect. It replaces the whole list."}
+      - {id: D, text: "switchport trunk allowed vlan add 30", explanation: "Correct. It adds VLAN 30 to the list."}
+      - {id: E, text: "switchport access vlan 30", explanation: "Incorrect. It applies to access mode."}
+    answer: [A, D]
+    explanation: "The except, all and none keywords also exist for special cases."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which three items can explain why VLAN 50 traffic does not cross a trunk? (Choose three.)"
+    choices:
+      - {id: A, text: "VLAN 50 does not exist on one of the switches", explanation: "Correct. It will not appear as allowed and active."}
+      - {id: B, text: "The trunk port does not appear in show vlan brief", explanation: "Incorrect. Trunk ports are never listed there; that is normal."}
+      - {id: C, text: "STP is blocking VLAN 50 on the trunk port", explanation: "Correct. The port is not forwarding for that VLAN."}
+      - {id: D, text: "The trunk uses 802.1Q instead of ISL", explanation: "Incorrect. 802.1Q is the standard encapsulation."}
+      - {id: E, text: "VLAN 50 is not in the allowed list", explanation: "Correct. The trunk drops frames of VLANs that are not allowed."}
+    answer: [A, C, E]
+    explanation: "Read the four sections of show interfaces trunk to locate where VLAN 50 disappears."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0018
+    difficulty: hard
+    type: single
+    question: "Which interface command stops a trunk port from sending DTP frames?"
+    choices:
+      - {id: A, text: "spanning-tree bpduguard enable", explanation: "Incorrect. This is an STP protection feature."}
+      - {id: B, text: "switchport nonegotiate", explanation: "Correct. It disables DTP on a port configured as access or trunk."}
+      - {id: C, text: "no cdp enable", explanation: "Incorrect. That disables CDP, not DTP."}
+      - {id: D, text: "switchport mode dynamic auto", explanation: "Incorrect. This enables passive DTP negotiation."}
+    answer: [B]
+    explanation: "Statically configuring trunks and disabling DTP is the professional recommendation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0019
+    difficulty: easy
+    type: single
+    question: "Which command displays all operational trunks on a switch with their native VLANs and allowed VLAN lists?"
+    choices:
+      - {id: A, text: "show vlan brief", explanation: "Incorrect. It lists access ports per VLAN and does not show trunks."}
+      - {id: B, text: "show ip interface brief", explanation: "Incorrect. It shows Layer 3 status and addresses."}
+      - {id: C, text: "show mac address-table", explanation: "Incorrect. It shows learned MAC addresses."}
+      - {id: D, text: "show interfaces trunk", explanation: "Correct. A port that does not appear in this output is not trunking."}
+    answer: [D]
+    explanation: "show interfaces <if> switchport gives per-port administrative and operational modes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.1.b-q0020
+    difficulty: medium
+    type: single
+    question: "Where in the Ethernet frame is the 802.1Q tag inserted?"
+    choices:
+      - {id: A, text: "Between the source MAC address and the EtherType field", explanation: "Correct. The FCS is then recalculated."}
+      - {id: B, text: "Inside the IP header", explanation: "Incorrect. 802.1Q is a Layer 2 tag."}
+      - {id: C, text: "After the payload, before the FCS", explanation: "Incorrect. The tag is part of the header."}
+      - {id: D, text: "Before the destination MAC address", explanation: "Incorrect. The destination MAC remains the first field after the preamble."}
+    answer: [A]
+    explanation: "The 3-bit PCP field inside the tag carries Layer 2 CoS priority."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

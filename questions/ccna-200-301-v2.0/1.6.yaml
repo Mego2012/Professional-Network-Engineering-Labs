@@ -1,0 +1,339 @@
+certification: ccna-200-301-v2.0
+topic: "1.6"
+questions:
+  - id: ccna-200-301-v2.0-1.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which Windows command shows the IPv4 address, mask, default gateway, DNS servers and DHCP status of all adapters?"
+    choices:
+      - {id: A, text: "netsh wlan show profiles", explanation: "Incorrect. It lists saved wireless profiles, not the IP configuration of each adapter."}
+      - {id: B, text: "arp -a", explanation: "Incorrect. It shows the ARP cache."}
+      - {id: C, text: "route print -4", explanation: "Incorrect. It shows the routing table, not DNS or DHCP details for each adapter."}
+      - {id: D, text: "ipconfig /all", explanation: "Correct. It displays full IP configuration including DHCP and DNS details."}
+    answer: [D]
+    explanation: "Get-NetIPConfiguration provides similar information in PowerShell."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0002
+    difficulty: easy
+    type: single
+    question: "Which Linux command displays the IPv4 and IPv6 addresses assigned to interfaces?"
+    choices:
+      - {id: A, text: "ip neigh", explanation: "Incorrect. It shows the neighbor (ARP/NDP) table rather than the addresses on each interface."}
+      - {id: B, text: "tracepath", explanation: "Incorrect. It traces the path to a destination."}
+      - {id: C, text: "ip address", explanation: "Correct. It shows addresses on each interface."}
+      - {id: D, text: "resolvectl query", explanation: "Incorrect. It resolves a DNS name."}
+    answer: [C]
+    explanation: "Use ip route for the routing table and resolvectl status for DNS settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0003
+    difficulty: easy
+    type: single
+    question: "Which macOS command displays the DNS resolver configuration?"
+    choices:
+      - {id: A, text: "netstat -rn", explanation: "Incorrect. It displays the routing table."}
+      - {id: B, text: "arp -a", explanation: "Incorrect. It displays the ARP cache."}
+      - {id: C, text: "scutil --dns", explanation: "Correct. It lists the resolvers and nameservers in use."}
+      - {id: D, text: "ifconfig en0 down", explanation: "Incorrect. It disables an interface."}
+    answer: [C]
+    explanation: "networksetup -getinfo \"<service>\" shows the IP address, mask and router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0004
+    difficulty: medium
+    type: single
+    question: "A user can ping 192.0.2.10 but cannot open any website by name. Which layer of the troubleshooting sequence should be checked next?"
+    choices:
+      - {id: A, text: "The wireless security type", explanation: "Incorrect. The client is already connected and passing traffic."}
+      - {id: B, text: "The physical cable", explanation: "Incorrect. A successful ping proves the physical link works."}
+      - {id: C, text: "DNS name resolution", explanation: "Correct. Reachability by IP proves the lower layers work."}
+      - {id: D, text: "The default gateway configuration", explanation: "Incorrect. Reaching a remote IP proves the gateway works."}
+    answer: [C]
+    explanation: "Check DNS servers with ipconfig /all and test with nslookup or Resolve-DnsName."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      After the staff WLAN CORP-SAE was changed to WPA3, a user says the laptop is connected but cannot reach internal services. Based on the output, what is the problem?
+      ```
+      C:\> netsh wlan show interfaces
+          State                  : connected
+          SSID                   : GUEST
+          Authentication         : WPA2-Personal
+          Cipher                 : CCMP
+          Band                   : 5 GHz
+          Signal                 : 86%
+      C:\> ipconfig
+         IPv4 Address. . . . . . . . . . . : 192.168.99.57
+         Default Gateway . . . . . . . . . : 192.168.99.1
+      ```
+    choices:
+      - {id: A, text: "The signal is too weak for internal applications", explanation: "Incorrect. 86% signal on 5 GHz is good."}
+      - {id: B, text: "CCMP indicates the laptop uses TKIP", explanation: "Incorrect. CCMP is AES; TKIP would indicate an old configuration."}
+      - {id: C, text: "The laptop failed to join CORP-SAE and fell back to the isolated GUEST SSID", explanation: "Correct. The SSID and addressing belong to the guest network."}
+      - {id: D, text: "The laptop received an APIPA address because the DHCP server for the staff WLAN is down", explanation: "Incorrect. The address is a valid guest DHCP address."}
+    answer: [C]
+    explanation: "Delete the stale profile with netsh wlan delete profile name=\"CORP-SAE\", reconnect, and confirm the NIC supports WPA3. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      An Ubuntu laptop fails to join CORP-SAE after the WLAN was changed to WPA3-only. Based on the output, what should be changed?
+      ```
+      $ nmcli -f 802-11-wireless-security.key-mgmt connection show CORP-SAE
+      802-11-wireless-security.key-mgmt:      wpa-psk
+      $ nmcli device wifi list | grep CORP-SAE
+        3C:22:FB:10:20:01  CORP-SAE  Infra  44  270 Mbit/s  84  WPA3
+      ```
+    choices:
+      - {id: A, text: "Change the channel to a non-DFS channel", explanation: "Incorrect. Channel 44 is U-NII-1, not DFS."}
+      - {id: B, text: "Renew the DHCP lease", explanation: "Incorrect. The failure happens before IP addressing."}
+      - {id: C, text: "Move the laptop closer to the AP because the 270 Mbit/s rate shows a weak signal", explanation: "Incorrect. Signal quality 84 is strong."}
+      - {id: D, text: "Change the saved key management from wpa-psk to sae", explanation: "Correct. The profile still uses WPA2-PSK while the network requires SAE."}
+    answer: [D]
+    explanation: "Use nmcli connection modify CORP-SAE wifi-sec.key-mgmt sae and confirm WPA3/PMF support in the NIC driver."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      A wired macOS user can browse by IP address but not by name. Based on the output, where is the fault?
+      ```
+      $ networksetup -getinfo "USB 10/100/1000 LAN"
+      IP address: 192.168.20.45
+      Subnet mask: 255.255.255.0
+      Router: 192.168.20.1
+      $ ping -c 2 192.0.2.10
+      2 packets transmitted, 2 packets received, 0.0% packet loss
+      $ scutil --dns | grep nameserver
+        nameserver[0] : 192.168.30.53
+      $ nslookup intranet.corp.example.com
+      ;; connection timed out; no servers could be reached
+      ```
+    choices:
+      - {id: A, text: "The default gateway 192.168.20.1 is unreachable from the client's subnet", explanation: "Incorrect. A remote IP responds, so the gateway works."}
+      - {id: B, text: "The configured DNS server does not respond", explanation: "Correct. Name resolution times out while IP reachability works."}
+      - {id: C, text: "The Ethernet cable is faulty", explanation: "Incorrect. Pings succeed with no loss."}
+      - {id: D, text: "The IP address and mask are invalid", explanation: "Incorrect. The address works for remote IP reachability."}
+    answer: [B]
+    explanation: "Check the DNS option in the DHCP scope and reachability of the DNS server itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0008
+    difficulty: medium
+    type: single
+    question: "Which Windows PowerShell command tests whether TCP port 443 on a server is reachable?"
+    choices:
+      - {id: A, text: "Test-NetConnection server1 -Port 443", explanation: "Correct. It tests a TCP connection to the given port."}
+      - {id: B, text: "pathping server1 -p 443 -n -q 10", explanation: "Incorrect. pathping measures ICMP path loss, not TCP ports."}
+      - {id: C, text: "Get-NetIPConfiguration -Port 443", explanation: "Incorrect. It displays IP configuration."}
+      - {id: D, text: "Resolve-DnsName server1 -Port 443", explanation: "Incorrect. Resolve-DnsName performs DNS lookups only."}
+    answer: [A]
+    explanation: "On macOS and Linux, nc -vz <host> 443 performs a similar test."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0009
+    difficulty: medium
+    type: single
+    question: "Which Windows command shows the SSID, authentication type, cipher, band and signal of the current wireless connection?"
+    choices:
+      - {id: A, text: "ipconfig /displaydns", explanation: "Incorrect. It shows the DNS cache."}
+      - {id: B, text: "Get-NetAdapter", explanation: "Incorrect. It lists adapters without wireless security details."}
+      - {id: C, text: "netsh wlan show interfaces", explanation: "Correct. It shows the current wireless association and security parameters."}
+      - {id: D, text: "netsh wlan show drivers all", explanation: "Incorrect. It shows driver capabilities, not the current association."}
+    answer: [C]
+    explanation: "netsh wlan show profiles lists saved networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0010
+    difficulty: medium
+    type: single
+    question: "Which Linux command shows the currently associated SSID, frequency and signal level for a wireless interface?"
+    choices:
+      - {id: A, text: "nc -vz wlp2s0 443", explanation: "Incorrect. nc tests TCP ports on a host."}
+      - {id: B, text: "iw dev wlp2s0 link", explanation: "Correct. It shows the current association details."}
+      - {id: C, text: "dig wlp2s0", explanation: "Incorrect. dig performs DNS lookups."}
+      - {id: D, text: "ip route show dev wlp2s0", explanation: "Incorrect. It shows routes for the interface."}
+    answer: [B]
+    explanation: "nmcli device wifi list shows visible networks and their security."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0011
+    difficulty: easy
+    type: true-false
+    question: "True or false: A failed ping to a Windows PC always means the PC is disconnected from the network."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The Windows firewall may block inbound ICMP echo requests."}
+      - {id: B, text: "False", explanation: "Correct. Verify with the ARP table or by testing an open service port."}
+    answer: [B]
+    explanation: "ICMP filtering is common on host firewalls."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: A client that shows 'connected' in its Wi-Fi status is necessarily connected to the intended SSID."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Clients can automatically join another saved SSID."}
+      - {id: B, text: "False", explanation: "Correct. Always verify the SSID and security type."}
+    answer: [B]
+    explanation: "Fallback to a saved guest SSID is a common cause of 'connected but no access'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0013
+    difficulty: medium
+    type: single
+    question: "A macOS wireless client receives 169.254.10.20, while all other clients on the same SSID work normally. What does this suggest?"
+    choices:
+      - {id: A, text: "The ip helper-address relay agent is missing on the distribution switch SVI for that SSID's VLAN", explanation: "Incorrect. Other clients are relayed successfully."}
+      - {id: B, text: "The WLAN uses an incorrect channel width", explanation: "Incorrect. Channel width does not cause APIPA addressing."}
+      - {id: C, text: "A client-specific issue, such as a private MAC address breaking a reservation or a transient DHCP failure", explanation: "Correct. The problem is isolated to one client."}
+      - {id: D, text: "A general failure of the DHCP server for that SSID", explanation: "Incorrect. Other clients on the same SSID obtain addresses."}
+    answer: [C]
+    explanation: "Compare with working clients to decide whether the fault is client-side or network-side."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0014
+    difficulty: hard
+    type: single
+    question: "On an 802.1X WLAN, company laptops connect, but a new laptop is rejected even with the correct username and password. Which client-side cause is most likely?"
+    choices:
+      - {id: A, text: "The laptop does not trust the RADIUS server certificate or uses a different EAP method", explanation: "Correct. Certificate trust and EAP method must match the server policy."}
+      - {id: B, text: "The laptop's MAC address is too long", explanation: "Incorrect. All MAC addresses are 48 bits."}
+      - {id: C, text: "The laptop's DNS cache is full", explanation: "Incorrect. DNS is not involved in 802.1X authentication."}
+      - {id: D, text: "The laptop uses DHCP instead of a static IP address", explanation: "Incorrect. IP addressing occurs after authentication."}
+    answer: [A]
+    explanation: "Never disable server certificate validation to make the network work; install the issuing CA instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0015
+    difficulty: medium
+    type: single
+    question: "What is the recommended order of checks when troubleshooting client connectivity?"
+    choices:
+      - {id: A, text: "DNS, link, application, gateway, IP configuration", explanation: "Incorrect. This sequence is not layered."}
+      - {id: B, text: "Application, DNS, remote destination, gateway, IP configuration, link", explanation: "Incorrect. Starting at the top wastes time when the lower layers fail."}
+      - {id: C, text: "Gateway, DNS, link, application, IP configuration, remote destination", explanation: "Incorrect. This sequence skips over basic verification."}
+      - {id: D, text: "Link or association, IP configuration, gateway, remote destination, DNS, application", explanation: "Correct. Work from the bottom up and verify each layer before moving on."}
+    answer: [D]
+    explanation: "A successful step proves all layers beneath it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two Windows commands renew a DHCP-assigned IPv4 address? (Choose two.)"
+    choices:
+      - {id: A, text: "ipconfig /flushdns", explanation: "Incorrect. It clears the DNS cache."}
+      - {id: B, text: "ipconfig /renew", explanation: "Correct. It requests a new lease."}
+      - {id: C, text: "ipconfig /release", explanation: "Correct. It releases the current lease."}
+      - {id: D, text: "arp -d", explanation: "Incorrect. It deletes ARP entries."}
+      - {id: E, text: "netsh wlan show interfaces", explanation: "Incorrect. It shows wireless status."}
+    answer: [B, C]
+    explanation: "On macOS, sudo ipconfig set en0 DHCP renews; on Linux, nmcli connection down/up or dhclient depending on the distribution."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two wireless security parameters should be checked on a client that cannot join a WPA2-Enterprise WLAN? (Choose two.)"
+    choices:
+      - {id: A, text: "The ARP cache contents", explanation: "Incorrect. ARP is unrelated to 802.1X."}
+      - {id: B, text: "The client's default gateway", explanation: "Incorrect. IP settings come after authentication."}
+      - {id: C, text: "Trust of the server certificate and its issuing CA", explanation: "Correct. Clients that validate the server certificate refuse an untrusted server."}
+      - {id: D, text: "The client's DNS suffix", explanation: "Incorrect. DNS is unrelated to authentication."}
+      - {id: E, text: "The EAP method, such as PEAP or EAP-TLS", explanation: "Correct. The client must use the method the server accepts."}
+    answer: [C, E]
+    explanation: "Also verify the SSID and that the profile is set to Enterprise rather than Personal."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0018
+    difficulty: hard
+    type: multiple
+    question: "A random (private) MAC address feature on clients can cause which two issues? (Choose two.)"
+    choices:
+      - {id: A, text: "The client receives an IPv6 address only", explanation: "Incorrect. MAC randomization does not change address families."}
+      - {id: B, text: "DHCP reservations based on the hardware MAC no longer match", explanation: "Correct. The client presents a different MAC per network."}
+      - {id: C, text: "The SSID is hidden from the client", explanation: "Incorrect. SSID visibility is unrelated."}
+      - {id: D, text: "MAC-based access policies fail to identify the device", explanation: "Correct. Policies tied to MAC addresses see an unknown address."}
+      - {id: E, text: "The client cannot use WPA3", explanation: "Incorrect. Random MAC addresses work with WPA3."}
+    answer: [B, D]
+    explanation: "Account for private MAC addressing when troubleshooting reservations and policies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0019
+    difficulty: hard
+    type: single
+    question: "A ping to a remote server fails. Which tool shows where along the path the packets stop?"
+    choices:
+      - {id: A, text: "nslookup on Windows", explanation: "Incorrect. nslookup tests DNS resolution."}
+      - {id: B, text: "tracert on Windows or traceroute on macOS/Linux", explanation: "Correct. Traceroute reveals the hops and where replies stop."}
+      - {id: C, text: "ipconfig /all on Windows", explanation: "Incorrect. It shows local configuration only."}
+      - {id: D, text: "arp -a on any OS", explanation: "Incorrect. ARP covers only the local segment."}
+    answer: [B]
+    explanation: "Ping reports only that the destination does not answer; traceroute locates the failing hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0020
+    difficulty: easy
+    type: single
+    question: "Which Linux command shows the neighbor (ARP) table?"
+    choices:
+      - {id: A, text: "resolvectl status", explanation: "Incorrect. It shows DNS settings."}
+      - {id: B, text: "nmcli connection show", explanation: "Incorrect. It shows saved connections."}
+      - {id: C, text: "ip address", explanation: "Incorrect. It shows interface addresses."}
+      - {id: D, text: "ip neigh", explanation: "Correct. It shows IPv4 ARP and IPv6 neighbor entries."}
+    answer: [D]
+    explanation: "arp -a provides the same information on Windows and macOS."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-1.6-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      A Windows client cannot reach anything beyond its subnet. Based on the output, what is the most likely cause?
+      ```
+      C:\> ipconfig
+         IPv4 Address. . . . . . . . . . . : 192.168.20.45
+         Subnet Mask . . . . . . . . . . . : 255.255.255.0
+         Default Gateway . . . . . . . . . : 192.168.20.1
+      C:\> ping 192.168.20.1
+      Request timed out.
+      C:\> arp -a | findstr 192.168.20.1
+        192.168.20.1        00-00-00-00-00-00     invalid
+      ```
+    choices:
+      - {id: A, text: "The remote server's firewall is blocking ICMP", explanation: "Incorrect. Even the local gateway is unreachable."}
+      - {id: B, text: "The subnet mask is wrong", explanation: "Incorrect. The address and gateway are in the same /24."}
+      - {id: C, text: "DNS is misconfigured", explanation: "Incorrect. The failure occurs before name resolution."}
+      - {id: D, text: "The client cannot resolve or reach its gateway at Layer 2", explanation: "Correct. ARP for the gateway fails, so the issue is local (VLAN, port or gateway interface)."}
+    answer: [D]
+    explanation: "Check the access port VLAN, port state and the gateway interface on the router or SVI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

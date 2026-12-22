@@ -1,0 +1,298 @@
+certification: ccna-200-301-v2.0
+topic: "2.5.c"
+questions:
+  - id: ccna-200-301-v2.0-2.5.c-q0001
+    difficulty: easy
+    type: single
+    question: "What does PortFast do on a Rapid PVST+ access port?"
+    choices:
+      - {id: A, text: "It disables STP completely on the port", explanation: "Incorrect. STP still runs and the port loses edge status if a BPDU arrives."}
+      - {id: B, text: "It makes the port an edge port that forwards immediately when the link comes up", explanation: "Correct. It skips Discarding and Learning."}
+      - {id: C, text: "It increases the negotiated port speed and duplex so that the host link comes up faster after a reboot", explanation: "Incorrect. PortFast affects STP timing only."}
+      - {id: D, text: "It assigns the port to the voice VLAN", explanation: "Incorrect. VLAN assignment is unrelated."}
+    answer: [B]
+    explanation: "Edge ports also do not generate topology changes when they flap."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which device type is an appropriate target for PortFast?"
+    choices:
+      - {id: A, text: "A single end device such as a PC, printer or server", explanation: "Correct. These cannot create a bridging loop."}
+      - {id: B, text: "A distribution switch", explanation: "Incorrect. Inter-switch links must not use PortFast."}
+      - {id: C, text: "A hub with several hosts, because a hub does not send BPDUs and therefore behaves like a single end device", explanation: "Incorrect. Hubs and bridges can create loops."}
+      - {id: D, text: "Another access switch", explanation: "Incorrect. Inter-switch links use proposal/agreement."}
+    answer: [A]
+    explanation: "IOS warns that PortFast should only be enabled on ports connected to a single host."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0003
+    difficulty: easy
+    type: single
+    question: "Without PortFast, approximately how long does a PC's access port take to start forwarding after the link comes up?"
+    choices:
+      - {id: A, text: "6 seconds", explanation: "Incorrect. That is RSTP neighbor-loss detection."}
+      - {id: B, text: "Immediately", explanation: "Incorrect. Immediate forwarding requires PortFast."}
+      - {id: C, text: "30 seconds", explanation: "Correct. Discarding then Learning, each 15 seconds of forward delay."}
+      - {id: D, text: "2 seconds", explanation: "Incorrect. That is the hello time."}
+    answer: [C]
+    explanation: "A PC does not run the proposal/agreement handshake."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0004
+    difficulty: medium
+    type: single
+    question: "Users report that PCs get a 169.254.x.x address at boot and a correct address a minute later. What should be checked first on the switch?"
+    choices:
+      - {id: A, text: "Whether the VLAN is allowed on the access port", explanation: "Incorrect. Access ports do not use allowed lists."}
+      - {id: B, text: "Whether the uplinks are bundled with LACP, since an unbundled uplink drops DHCP broadcasts for the first minute", explanation: "Incorrect. LACP does not cause boot-time DHCP delays."}
+      - {id: C, text: "Whether the DHCP server pool is exhausted", explanation: "Incorrect. PCs eventually get addresses, so the pool works."}
+      - {id: D, text: "Whether PortFast is enabled on their access ports", explanation: "Correct. A 30-second delay can make DHCP time out."}
+    answer: [D]
+    explanation: "169.254.0.0/16 is the APIPA range used when DHCP fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0005
+    difficulty: medium
+    type: single
+    question: "An engineer configures 'spanning-tree portfast default', but the trunk to an ESXi host does not show Edge. Why?"
+    choices:
+      - {id: A, text: "The global command applies only to access ports; the trunk needs 'spanning-tree portfast trunk'", explanation: "Correct. Newer releases use 'portfast edge trunk'."}
+      - {id: B, text: "The trunk must be converted to an EtherChannel first", explanation: "Incorrect. Channels are not required."}
+      - {id: C, text: "PortFast requires the native VLAN to be 1", explanation: "Incorrect. The native VLAN is unrelated."}
+      - {id: D, text: "ESXi hosts do not support PortFast, so the switch automatically disables edge status when it detects a hypervisor through CDP", explanation: "Incorrect. PortFast is a switch-side setting."}
+    answer: [A]
+    explanation: "The host does not bridge between its uplinks, so it is an edge device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0006
+    difficulty: medium
+    type: single
+    question: "In RSTP, what happens if a BPDU arrives on a PortFast port without BPDU guard?"
+    choices:
+      - {id: A, text: "The port ignores the BPDU and keeps forwarding as an edge port", explanation: "Incorrect. RSTP removes edge status."}
+      - {id: B, text: "The switch becomes the root bridge for that VLAN because the edge port treats the received BPDU as its own", explanation: "Incorrect. The BPDU does not change local priority."}
+      - {id: C, text: "The port loses edge status and participates in STP as a normal port", explanation: "Correct. It is not shut down."}
+      - {id: D, text: "The port is err-disabled", explanation: "Incorrect. That happens only with BPDU guard."}
+    answer: [C]
+    explanation: "A short loop may still form initially, which is why BPDU guard is paired with PortFast."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0007
+    difficulty: medium
+    type: single
+    question: "Which global command enables BPDU guard on all ports operating as edge ports?"
+    choices:
+      - {id: A, text: "spanning-tree bpduguard enable", explanation: "Incorrect. That is an interface command."}
+      - {id: B, text: "spanning-tree guard root applied under interface range for all access ports", explanation: "Incorrect. That is an interface Root guard command."}
+      - {id: C, text: "spanning-tree loopguard default", explanation: "Incorrect. That enables Loop guard."}
+      - {id: D, text: "spanning-tree portfast bpduguard default", explanation: "Correct. Some releases use 'portfast edge bpduguard default'."}
+    answer: [D]
+    explanation: "Combining PortFast and BPDU guard protects user ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0008
+    difficulty: medium
+    type: single
+    question: "Which interface command excludes one access port from 'spanning-tree portfast default'?"
+    choices:
+      - {id: A, text: "spanning-tree portfast disable", explanation: "Correct. The port will not become an edge port."}
+      - {id: B, text: "spanning-tree bpdufilter enable", explanation: "Incorrect. That filters BPDUs."}
+      - {id: C, text: "no spanning-tree vlan 10", explanation: "Incorrect. That disables STP for a VLAN."}
+      - {id: D, text: "switchport nonegotiate", explanation: "Incorrect. That disables DTP."}
+    answer: [A]
+    explanation: "Use it on ports that may connect to small switches or bridges."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: PortFast should be configured on links between access and distribution switches to speed up convergence."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. PortFast on inter-switch links can create temporary loops."}
+      - {id: B, text: "False", explanation: "Correct. Inter-switch links already converge quickly with proposal/agreement."}
+    answer: [B]
+    explanation: "PortFast is only for ports that connect to a single end device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: PortFast reduces flooding in the network because edge port flaps do not trigger topology change notifications."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. MAC tables are not flushed when edge ports flap."}
+      - {id: B, text: "False", explanation: "Incorrect. Edge ports do not generate TCs."}
+    answer: [A]
+    explanation: "Fewer flushes mean less unknown-unicast flooding."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Based on the output, which statement is correct?
+      ```
+      ASW1# show spanning-tree vlan 10 | begin Interface
+      Interface           Role Sts Cost      Prio.Nbr Type
+      ------------------- ---- --- --------- -------- ----------
+      Gi1/0/5             Desg FWD 4         128.5    P2p Edge
+      Gi1/0/40            Desg FWD 4         128.40   P2p Edge
+      Gi1/0/49            Root FWD 4         128.49   P2p
+      Gi1/0/50            Altn BLK 4         128.50   P2p
+      ```
+    choices:
+      - {id: A, text: "Gi1/0/5 and Gi1/0/40 are edge ports, while the uplinks are not", explanation: "Correct. Edge appears in the Type column only for those two ports."}
+      - {id: B, text: "All ports are edge ports, because Rapid PVST+ marks forwarding and discarding ports with Edge only when they flap", explanation: "Incorrect. Only two show Edge."}
+      - {id: C, text: "Gi1/0/50 must have PortFast because it is blocked", explanation: "Incorrect. PortFast is not used on uplinks."}
+      - {id: D, text: "Gi1/0/49 is an edge port because it is forwarding", explanation: "Incorrect. Forwarding does not imply edge."}
+    answer: [A]
+    explanation: "Gi1/0/40 is a trunk to a server with 'spanning-tree portfast trunk'. Output is representative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Based on the output, what is the most likely situation on Gi1/0/12?
+      ```
+      ASW1# show spanning-tree interface GigabitEthernet1/0/12 detail | include portfast|BPDU
+       The port is in the portfast edge mode by default
+       BPDU: sent 1203, received 57
+      ASW1# show spanning-tree vlan 10 | include Gi1/0/12
+      Gi1/0/12            Desg FWD 4         128.12   P2p
+      ```
+    choices:
+      - {id: A, text: "PortFast is not configured", explanation: "Incorrect. Portfast edge mode is enabled by default."}
+      - {id: B, text: "The port is a root port toward the distribution layer", explanation: "Incorrect. Its role is Desg."}
+      - {id: C, text: "A device that sends BPDUs, such as a small switch, is connected, so the port lost edge status", explanation: "Correct. A healthy edge port receives no BPDUs and shows Edge."}
+      - {id: D, text: "The port is err-disabled by BPDU guard", explanation: "Incorrect. It is forwarding."}
+    answer: [C]
+    explanation: "Enable BPDU guard and investigate the device behind the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0013
+    difficulty: hard
+    type: single
+    question: "Why does a PC port need PortFast even though RSTP converges quickly on switch-to-switch links?"
+    choices:
+      - {id: A, text: "PCs require the port to be a trunk before RSTP can complete the proposal and agreement exchange with them", explanation: "Incorrect. PCs use access ports."}
+      - {id: B, text: "A PC does not answer the proposal/agreement handshake, so without edge status the port waits for timers", explanation: "Correct. Edge status gives immediate forwarding."}
+      - {id: C, text: "RSTP disables fast convergence on access ports", explanation: "Incorrect. It is the missing handshake partner that matters."}
+      - {id: D, text: "PCs send BPDUs that slow down convergence", explanation: "Incorrect. PCs do not send BPDUs."}
+    answer: [B]
+    explanation: "The delay is two forward delay periods, about 30 seconds."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0014
+    difficulty: medium
+    type: single
+    question: "Which command verifies whether PortFast is enabled on Gi1/0/5 for each VLAN?"
+    choices:
+      - {id: A, text: "show cdp neighbors GigabitEthernet1/0/5", explanation: "Incorrect. It shows discovered neighbors."}
+      - {id: B, text: "show spanning-tree root", explanation: "Incorrect. It summarizes root information."}
+      - {id: C, text: "show interfaces GigabitEthernet1/0/5 switchport", explanation: "Incorrect. It shows VLAN and trunking details."}
+      - {id: D, text: "show spanning-tree interface GigabitEthernet1/0/5 portfast", explanation: "Correct. It shows the PortFast status per VLAN."}
+    answer: [D]
+    explanation: "Edge also appears in the Type column of show spanning-tree vlan."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "An engineer reviews PortFast before a rollout. Which two statements are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It should be paired with BPDU guard on user ports", explanation: "Correct. BPDU guard shuts down the port if a switch is connected."}
+      - {id: B, text: "It disables BPDU transmission", explanation: "Incorrect. That is BPDU filter behavior."}
+      - {id: C, text: "It changes the access VLAN of the port", explanation: "Incorrect. It changes only STP timing."}
+      - {id: D, text: "It applies to trunks when configured with the global default command", explanation: "Incorrect. The global command covers access ports only."}
+      - {id: E, text: "It is intended for ports connected to a single end device", explanation: "Correct. Hosts cannot create loops."}
+    answer: [A, E]
+    explanation: "PortFast changes STP timing only, not security or VLANs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which three ports are appropriate candidates for PortFast? (Choose three.)"
+    choices:
+      - {id: A, text: "An access port to a network printer", explanation: "Correct. A single end device."}
+      - {id: B, text: "An access port where users sometimes connect small switches", explanation: "Incorrect. Such ports may create loops; exclude them."}
+      - {id: C, text: "An access port to a desktop PC", explanation: "Correct. A single end device."}
+      - {id: D, text: "A trunk to a distribution switch", explanation: "Incorrect. Inter-switch links must not be edge ports."}
+      - {id: E, text: "A trunk to a virtualization host using 'portfast trunk'", explanation: "Correct. The host does not bridge between uplinks."}
+    answer: [A, C, E]
+    explanation: "Protect all edge ports with BPDU guard in case a switch is connected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0017
+    difficulty: medium
+    type: single
+    question: "An engineer enables PortFast on an access port. What message does IOS typically display?"
+    choices:
+      - {id: A, text: "A prompt for the DHCP server address", explanation: "Incorrect. PortFast has no DHCP setting."}
+      - {id: B, text: "An error stating that PortFast requires a trunk", explanation: "Incorrect. PortFast applies to access ports."}
+      - {id: C, text: "A warning that PortFast should only be enabled on ports connected to a single host, as other devices may cause temporary bridging loops", explanation: "Correct. The exact text varies by release."}
+      - {id: D, text: "A message that STP is now disabled on the port", explanation: "Incorrect. STP stays enabled."}
+    answer: [C]
+    explanation: "The warning is a reminder of the loop risk."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0018
+    difficulty: hard
+    type: single
+    question: "A PXE network boot fails intermittently on new workstations, while a later manual retry succeeds. Which switch setting is most likely missing?"
+    choices:
+      - {id: A, text: "Loop guard on the workstation ports", explanation: "Incorrect. Loop guard is for root and alternate ports."}
+      - {id: B, text: "Root guard on the workstation ports", explanation: "Incorrect. Root guard is for designated downlinks to other switches."}
+      - {id: C, text: "PortFast on the workstation ports", explanation: "Correct. The PXE DHCP request times out while the port is still not forwarding."}
+      - {id: D, text: "LACP on the workstation ports", explanation: "Incorrect. Workstations use a single port."}
+    answer: [C]
+    explanation: "The same symptom often appears as an APIPA address at boot."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0019
+    difficulty: easy
+    type: single
+    question: "Which keyword do newer IOS XE releases add to PortFast commands?"
+    choices:
+      - {id: A, text: "edge", explanation: "Correct. For example 'spanning-tree portfast edge trunk'."}
+      - {id: B, text: "host", explanation: "Incorrect. This is not the keyword used."}
+      - {id: C, text: "access", explanation: "Incorrect. This is not the keyword used."}
+      - {id: D, text: "fast", explanation: "Incorrect. This is not the keyword used."}
+    answer: [A]
+    explanation: "Older releases use the forms without 'edge'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-2.5.c-q0020
+    difficulty: medium
+    type: single
+    question: "A port to a server shows Edge, but users still see a 30-second outage after the server reboots. Which item can be ruled out as the cause?"
+    choices:
+      - {id: A, text: "The server's NIC teaming taking time to activate", explanation: "Incorrect. Teaming can delay forwarding on the host."}
+      - {id: B, text: "Slow DHCP or application startup on the server", explanation: "Incorrect. Application delays are possible."}
+      - {id: C, text: "Slow NIC driver initialization on the server", explanation: "Incorrect. This can cause delays outside STP, so it cannot be ruled out."}
+      - {id: D, text: "PortFast on the server port", explanation: "Correct. The port already forwards immediately as an edge port, so STP timing is not the cause."}
+    answer: [D]
+    explanation: "When the port is already Edge, look beyond STP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
