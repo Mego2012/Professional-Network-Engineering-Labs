@@ -855,3 +855,2237 @@ Remove-DfsnFolderTarget -Path '\\corp.example.com\Files\Projects' -TargetPath '\
 - لا يوجد في المستودع حالياً لاب لترحيل المشاركات إلى Azure Files، ولا بنك أسئلة لهذا الموضوع.
 - أقرب لاب لفهم ACLs قبل نقلها: [لاب 04-01-03: البحث عن أسباب رفض الوصول في ACLs وطبقة المشاركة](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) — المستوى المتقدم.
 - [وحدة 04-01: تخزين الملفات وصلاحياتها](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، والأقسام [5.1.a](#topic-5.1.a) و[5.1.b](#topic-5.1.b) و[5.1.c](#topic-5.1.c).
+
+<a id="topic-5.2.a"></a>
+### 5.2.a — إعداد الوصول إلى مشاركات Windows Server (Configure access to Windows Server file shares)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.2 «إعداد مشاركات ملفات Windows Server وإدارتها». عندما يفتح مستخدم `\\FS01\Finance` تمر محاولته عبر **بوابتين** متتاليتين، وفهم هاتين البوابتين هو نصف ما يُسأل عنه في هذا الموضوع:
+
+| | صلاحيات المشاركة (Share permissions) | صلاحيات NTFS |
+|---|---|---|
+| متى تُطبق | عند الوصول عبر الشبكة (SMB) فقط | محلياً وعبر الشبكة |
+| الدقة | ثلاث صلاحيات على جذر المشاركة: Full Control وChange وRead | Full Control وModify وRead & Execute وList folder contents وRead وWrite، وصلاحيات خاصة كثيرة، لكل ملف ومجلد، مع الوراثة |
+| أين تُخزن | في تعريف المشاركة لدى خدمة Server | في واصف الأمان (Security descriptor) على كل كائن في نظام الملفات |
+
+**القاعدة الذهبية:** داخل كل طبقة تُجمع صلاحيات المستخدم من كل مجموعاته (تراكمية)، ثم **الصلاحية الفعلية عبر الشبكة هي الأشد تقييداً بين الطبقتين**. مستخدم له Change على المشاركة وRead في NTFS يقرأ فقط؛ وآخر له Full Control في NTFS وRead على المشاركة يقرأ فقط عبر الشبكة، لكنه يكتب لو جلس على الخادم نفسه.
+
+**ترتيب التقييم داخل NTFS:** الرفض الصريح (Explicit Deny) ثم السماح الصريح ثم الرفض الموروث ثم السماح الموروث. ولذلك فسماح صريح على مجلد فرعي يتغلب على رفض موروث من الأب، وهي نقطة يحب الامتحان اختبارها. ويُفضل عموماً تجنب Deny واستخدام غياب السماح بدلاً منه.
+
+**التصميم الموصى به:** امنح على المشاركة صلاحية واسعة (مثل Authenticated Users: Full Control أو Change)، وضع التحكم الحقيقي كله في NTFS، فيكون مكان الخطأ واحداً. وطبق نموذج **AGDLP**: الحسابات (Accounts) في مجموعات عامة (Global) تمثل الأدوار، والمجموعات العامة في مجموعات محلية للمجال (Domain Local) تمثل الصلاحية على المورد، مثل `DL-FS-Finance-Modify`، والصلاحية تُمنح للمجموعة المحلية فقط. وتذكر أن تغيير عضوية المجموعات لا يظهر إلا بعد تسجيل دخول جديد، لأن المجموعات مضمنة في رمز الوصول (Access token).
+
+**الملكية (Owner) وCREATOR OWNER:** مالك الكائن يستطيع دائماً تغيير صلاحياته. والمسؤول يستطيع **أخذ الملكية** لاستعادة الوصول إلى مجلد أُغلق على الجميع. والمدخل `CREATOR OWNER` في ACL يمنح من ينشئ الملف صلاحيات معينة عليه، وهو مفيد في مجلدات الاستلام (Drop folders).
+
+**إعدادات المشاركة الأخرى المهمة:**
+
+- **التعداد المبني على الوصول (Access-Based Enumeration - ABE):** يخفي عن المستخدم الملفات والمجلدات التي لا يملك عليها صلاحية قراءة، فلا يرى أسماء مجلدات الأقسام الأخرى. هو خاصية للمشاركة، ومتاح كذلك لمساحات أسماء DFS.
+- **التخزين المؤقت دون اتصال (Offline files caching):** `Manual` (الافتراضي)، أو `Documents`، أو `Programs`، أو `None`، أو `BranchCache`. يُعطل لمشاركات بيانات التطبيقات.
+- **التوافر المستمر (Continuous availability):** للمشاركات على عنقود فشل، تسمح بتجاوز الفشل الشفاف دون انقطاع مقابض الملفات، وهي أساسية لـ Hyper-V وSQL Server على SMB.
+- **التشفير لكل مشاركة** و**الحد الأقصى للمستخدمين**، ويُشرحان في [5.2.e](#topic-5.2.e).
+
+**إنشاء المشاركة:** من **Server Manager > File and Storage Services > Shares > Tasks > New Share** تختار ملفاً شخصياً (Profile): **SMB Share – Quick** للمشاركة العامة، و**SMB Share – Advanced** الذي يضيف ملكية المجلد وتصنيفه وحصص FSRM، و**SMB Share – Applications** لـ Hyper-V وقواعد البيانات، و**NFS Share – Quick/Advanced** لعملاء UNIX/Linux. أو بالأمر `New-SmbShare`، ولاحظ أنه إذا لم تحدد صلاحيات تُمنح Everyone صلاحية Read افتراضياً. وتوجد مشاركات إدارية مخفية (C$ وADMIN$ وIPC$)، وأي مشاركة ينتهي اسمها بـ `$` لا تظهر في التصفح لكنها ليست محمية بذلك.
+
+**أداة الحسم:** تبويب **Effective Access** في **Advanced Security Settings** يحسب الصلاحية الفعلية لمستخدم أو مجموعة أو جهاز، بما فيها صلاحيات المشاركة عند فتحه من مسار المشاركة.
+
+```mermaid
+flowchart LR
+    U["CORP\\omar<br/>رمز الوصول: المستخدم + مجموعاته"] --> S{"طبقة المشاركة<br/>تراكمي من كل المجموعات"}
+    U --> N{"طبقة NTFS<br/>Deny صريح > Allow صريح > Deny موروث > Allow موروث"}
+    S --> M["الأشد تقييداً"]
+    N --> M
+    M --> R["الوصول الفعلي عبر SMB"]
+```
+
+#### مثال عملي
+
+المطلوب على `FS01`: مجلد `D:\Shares\Finance`، تقرأ فيه مجموعة `DL-FS-Finance-Read` وتعدل `DL-FS-Finance-Modify`، والمسؤولون Full Control، مع ABE ودون تخزين مؤقت.
+
+```powershell
+New-Item -Path 'D:\Shares\Finance' -ItemType Directory | Out-Null
+
+# NTFS: remove inheritance, keep SYSTEM and Administrators, add AGDLP groups
+icacls 'D:\Shares\Finance' /inheritance:r /grant:r 'SYSTEM:(OI)(CI)F' 'BUILTIN\Administrators:(OI)(CI)F' `
+    'CORP\DL-FS-Finance-Modify:(OI)(CI)M' 'CORP\DL-FS-Finance-Read:(OI)(CI)RX'
+
+# Share: wide share permission, real control in NTFS
+New-SmbShare -Name 'Finance' -Path 'D:\Shares\Finance' -FullAccess 'CORP\Authenticated Users' `
+    -FolderEnumerationMode AccessBased -CachingMode None
+
+Get-SmbShareAccess -Name 'Finance'
+```
+
+مخرجات تمثيلية:
+
+```text
+Name    ScopeName AccountName               AccessControlType AccessRight
+----    --------- -----------               ----------------- -----------
+Finance *         NT AUTHORITY\Authenticated Users Allow        Full
+```
+
+ثم نختبر مستخدماً من مجموعة القراءة: نفتح **Properties > Security > Advanced > Effective Access** على `\\FS01\Finance`، ونختار `CORP\omar`، فتظهر Read وList وExecute فقط. ولو أُضيف `omar` حديثاً إلى `GG-Finance` فيجب أن يسجل الخروج والدخول قبل أن يعمل الوصول.
+
+#### الأخطاء الشائعة
+
+- **ترك صلاحية المشاركة الافتراضية Everyone: Read** ثم الاستغراب من عدم قدرة أحد على الكتابة رغم صلاحيات NTFS.
+- **استخدام Deny لمجموعة كبيرة** (مثل Domain Users) فيُرفض معها المسؤولون أعضاء تلك المجموعة.
+- **منح الصلاحيات للمستخدمين مباشرة** بدلاً من مجموعات AGDLP، فتصبح ACLs غير قابلة للصيانة.
+- **قطع الوراثة بـ `/inheritance:r` دون إعادة SYSTEM والمسؤولين**، فيفقد النسخ الاحتياطي ومضاد الفيروسات الوصول.
+- **الاعتقاد بأن الشرطة `$` تؤمن المشاركة**؛ هي تخفيها فقط.
+- **نسيان أن ABE يخفي فقط** ولا يمنع الوصول بالمسار المباشر إذا كانت ACL تسمح.
+
+#### استكشاف الأعطال
+
+1. **«Access is denied» عبر الشبكة ومحلياً يعمل:** المشكلة في طبقة المشاركة؛ راجع `Get-SmbShareAccess`.
+2. **مرفوض في الحالتين:** راجع NTFS بتبويب Effective Access، وابحث عن Deny صريح أو مجلد أب دون صلاحية Traverse.
+3. **أُضيف إلى المجموعة ولا يعمل:** نفذ `whoami /groups` على جهاز المستخدم؛ إذا لم تظهر المجموعة فالرمز قديم ويحتاج تسجيل دخول جديداً.
+4. **مجلد لا يستطيع أحد فتحه:** خذ الملكية بـ `takeown /f <path> /r /d y` (أو من Advanced Security) ثم أصلح ACL.
+5. **التدقيق:** فعّل تدقيق File System وFile Share في نهج التدقيق المتقدم، وراجع الأحداث 4663 و5145 في سجل Security لمعرفة من رُفض ولماذا.
+
+#### نقاط مهمة للامتحان
+
+- الصلاحية الفعلية عبر الشبكة = الأشد تقييداً بين المشاركة وNTFS؛ وداخل كل طبقة الصلاحيات تراكمية.
+- ترتيب NTFS: Deny صريح، Allow صريح، Deny موروث، Allow موروث.
+- صلاحيات المشاركة ثلاث فقط: Full Control وChange وRead، ولا تُطبق على الوصول المحلي.
+- ABE يخفي ما لا يملك المستخدم قراءته، والتوافر المستمر للمشاركات العنقودية.
+- Effective Access يحسب الصلاحية الفعلية، وتغيير العضوية يحتاج رمزاً جديداً.
+
+#### أسئلة مراجعة
+
+1. مستخدم له Full Control على المشاركة، وModify في NTFS، ورفض Write صريح من مجموعة أخرى في NTFS. ماذا يستطيع عبر الشبكة؟
+   <details><summary>الإجابة</summary>القراءة والتنفيذ دون الكتابة، لأن الرفض الصريح للكتابة يتغلب على السماح داخل NTFS، ثم الفعلي هو الأشد تقييداً مع المشاركة.</details>
+2. المجلد الأب يرفض بالوراثة صلاحية Read لمجموعة، والمجلد الفرعي يسمح لها صراحة بـ Read. هل تقرأ المجموعة الفرعي؟
+   <details><summary>الإجابة</summary>نعم، لأن السماح الصريح يتقدم على الرفض الموروث في ترتيب تقييم NTFS.</details>
+3. تريد ألا يرى موظفو المبيعات أسماء مجلدات قسم الموارد البشرية في المشاركة نفسها. ما الإعداد؟
+   <details><summary>الإجابة</summary>تفعيل Access-Based Enumeration على المشاركة (`-FolderEnumerationMode AccessBased`) مع ACLs لا تمنحهم القراءة على تلك المجلدات.</details>
+4. مسؤول أنشأ مشاركة بالأمر `New-SmbShare -Name Data -Path D:\Data` دون تحديد صلاحيات، ومنح المستخدمين Modify في NTFS، لكنهم لا يستطيعون الحفظ. لماذا؟
+   <details><summary>الإجابة</summary>لأن المشاركة أُنشئت بصلاحية Everyone: Read الافتراضية، والأشد تقييداً هو Read. الحل منح Change أو Full Control على المشاركة.</details>
+5. لماذا يُنصح بمنح صلاحية واسعة على المشاركة وضبط NTFS بدقة؟
+   <details><summary>الإجابة</summary>لأن NTFS أدق ويُطبق محلياً وعبر الشبكة ويدعم الوراثة، فيصبح مكان التحكم واحداً وتقل أخطاء التعارض بين الطبقتين.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- [لاب 04-05: عنقود خادم ملفات بعقدتين مع Disk Witness وCAU](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-failover-cluster-fs/README.md) — المستوى الأساسي.
+- [لاب 04-01-03: البحث عن أسباب رفض الوصول: ACLs المحمية والملاك اليتامى وTraverse وطبقة المشاركة وتدقيق الوصول](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) — المستوى المتقدم.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [1.3.a](01-ad-ds.md#topic-1.3.a) لأنواع المجموعات ونطاقاتها.
+
+<a id="topic-5.2.b"></a>
+### 5.2.b — إعداد مدير موارد خادم الملفات (Configure File Server Resource Manager (FSRM))
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.2 «إعداد مشاركات ملفات Windows Server وإدارتها». **مدير موارد خادم الملفات (File Server Resource Manager - FSRM)** خدمة دور ضمن File and Storage Services تعطي المسؤول أدوات للتحكم في **كمية** ما يُخزن و**نوعه**، ولمعرفة **ماذا** يوجد على الخادم، ولأتمتة التعامل مع الملفات حسب خصائصها. يُثبت بالميزة `FS-Resource-Manager` ويُدار من وحدة MMC «File Server Resource Manager» أو من وحدة PowerShell المسماة FileServerResourceManager. وخمس وظائف رئيسية:
+
+**1) الحصص (Quotas):** تحدد الحجم الأقصى **لمجلد** (لا لمستخدم):
+
+- **حصة صارمة (Hard quota):** تمنع الكتابة عند بلوغ الحد.
+- **حصة مرنة (Soft quota):** لا تمنع شيئاً، بل للمراقبة والتنبيه فقط.
+- **العتبات (Thresholds):** نسب مئوية (مثل 85% و95% و100%) يُنفذ عند بلوغها إجراء أو أكثر: بريد إلكتروني إلى المسؤول أو المستخدم، وحدث في سجل الأحداث، وتشغيل أمر، وإنشاء تقرير.
+- **قالب الحصة (Quota template):** تعريف قابل لإعادة الاستخدام؛ إذا عُدّل القالب يمكن تطبيق التعديل على كل الحصص المشتقة منه.
+- **الحصة التلقائية (Auto-apply quota):** تطبق القالب على كل مجلد فرعي موجود **وكل مجلد فرعي يُنشأ لاحقاً**، وهي الحل المثالي لمجلدات المستخدمين الشخصية (Home folders).
+
+والفرق عن **حصص NTFS القديمة (Disk quotas)**: تلك تُحسب لكل مستخدم على الوحدة كلها حسب ملكية الملفات، أما حصص FSRM فتُحسب لكل مجلد بغض النظر عن المالك.
+
+**2) حجب الملفات (File screening):** يمنع أو يرصد حفظ أنواع معينة من الملفات بناءً على **مجموعات الملفات (File groups)** المعرفة بأنماط أسماء مثل `*.mp4` و`*.iso`. وهناك مجموعات جاهزة مثل «Audio and Video Files» و«Executable Files». والحجب نوعان: **نشط (Active)** يمنع الحفظ، و**سلبي (Passive)** يسمح ويسجل وينبه فقط. ويمكن إنشاء **استثناء (File screen exception)** لمجلد فرعي يحتاج تلك الأنواع. تذكر أن الحجب يعتمد على **امتداد الاسم** لا على محتوى الملف؛ إعادة تسمية الملف تتجاوزه. ومن الاستخدامات المعروفة حجب أنماط ملفات برامج الفدية المعروفة كإنذار مبكر.
+
+**3) تقارير التخزين (Storage reports):** تقارير جاهزة مجدولة أو فورية: الملفات الكبيرة، والملفات المكررة، والملفات حسب المالك أو مجموعة الملفات، والملفات غير المستخدمة منذ مدة، واستخدام الحصص، وتدقيق الحجب، وغيرها، بصيغ HTML أو CSV أو غيرهما، وتُرسل بالبريد.
+
+**4) تصنيف الملفات (File Classification Infrastructure - FCI):** تعرّف **خصائص تصنيف (Classification properties)** مثل `Confidentiality` بقيم High/Medium/Low، ثم **قواعد تصنيف (Classification rules)** تعطي الملفات قيمها تلقائياً بإحدى الطرق: **مصنف المجلد (Folder classifier)** حسب مكان الملف، أو **مصنف المحتوى (Content classifier)** حسب نص أو تعبير نمطي داخل الملف (مثل نمط رقم بطاقة)، أو مصنف PowerShell مخصص. والتصنيف يمكن أن يُشغل بجدول أو باستمرار للملفات الجديدة. وتُستخدم الخصائص في التقارير، وفي مهام إدارة الملفات، وفي **التحكم الديناميكي بالوصول (Dynamic Access Control)** عبر سياسات الوصول المركزية.
+
+**5) مهام إدارة الملفات (File management tasks):** تنفذ إجراء على الملفات التي تطابق شروطاً (خاصية تصنيف، أو عمر الملف، أو تاريخ آخر وصول/تعديل): **انتهاء الصلاحية (File expiration)** ينقل الملفات القديمة إلى مجلد أرشيف، أو **أمر مخصص (Custom)**. وتُشغل بجدول وتنبه المالكين قبل التنفيذ بعدد أيام.
+
+**إعدادات البريد:** الإشعارات تحتاج ضبط خادم SMTP وعناوين المرسل والمسؤول في **FSRM Options**، أو بالأمر `Set-FsrmSetting`. وهناك حد افتراضي يمنع تكرار الإشعار نفسه كثيراً (فاصل زمني بين الرسائل).
+
+```mermaid
+flowchart TB
+    FSRM["FSRM على FS01"] --> Q["الحصص<br/>صارمة / مرنة - قوالب - تلقائية"]
+    FSRM --> FS["حجب الملفات<br/>نشط / سلبي - مجموعات - استثناءات"]
+    FSRM --> R["تقارير التخزين"]
+    FSRM --> C["التصنيف<br/>خصائص + قواعد"]
+    C --> FMT["مهام إدارة الملفات<br/>انتهاء صلاحية - أمر مخصص"]
+    C --> DAC["Dynamic Access Control"]
+```
+
+#### مثال عملي
+
+المطلوب على `FS01`: حصة صارمة 5 GiB لكل مجلد شخصي تحت `D:\Home` الحالي والمستقبلي مع تنبيه عند 85%، وحجب نشط لملفات الفيديو في `D:\Shares` مع استثناء لمجلد التسويق، وتقرير أسبوعي بالملفات الكبيرة.
+
+```powershell
+Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools
+Set-FsrmSetting -SmtpServer 'smtp.corp.example.com' -AdminEmailAddress 'fileops@corp.example.com' `
+    -FromEmailAddress 'fsrm-fs01@corp.example.com'
+
+# Quota template with an e-mail at 85 %
+$mail = New-FsrmAction -Type Email -MailTo '[Admin Email];[Source Io Owner Email]' `
+    -Subject 'Quota at 85% on [Quota Path]' -Body '[Source Io Owner] used [Quota Used Percent]% of [Quota Limit MB] MB.'
+$th   = New-FsrmQuotaThreshold -Percentage 85 -Action $mail
+New-FsrmQuotaTemplate -Name 'Home 5GB Hard' -Size 5GB -Threshold $th
+New-FsrmAutoQuota -Path 'D:\Home' -Template 'Home 5GB Hard'
+
+# File screening
+New-FsrmFileScreen -Path 'D:\Shares' -IncludeGroup 'Audio and Video Files' -Active
+New-FsrmFileScreenException -Path 'D:\Shares\Marketing' -IncludeGroup 'Audio and Video Files'
+
+# Weekly large-files report
+$sched = New-FsrmScheduledTask -Time (Get-Date '2027-01-04 06:00') -Weekly Monday
+New-FsrmStorageReport -Name 'Weekly large files' -Namespace 'D:\Shares' -ReportType LargeFiles `
+    -LargeFileMinimum 500MB -Schedule $sched -MailTo 'fileops@corp.example.com'
+
+Get-FsrmQuota -Path 'D:\Home\*' | Select-Object Path, Size, Usage, SoftLimit
+```
+
+مخرجات تمثيلية:
+
+```text
+Path          Size       Usage      SoftLimit
+----          ----       -----      ---------
+D:\Home\omar  5368709120 4721139712     False
+D:\Home\sara  5368709120  812646400     False
+```
+
+`SoftLimit = False` تعني حصة صارمة. المستخدم `omar` استهلك قرابة 88% (4721139712 ÷ 5368709120 ≈ 0.879)، فيكون قد وصله بريد العتبة 85%. القيم بين أقواس مربعة مثل `[Quota Path]` متغيرات جاهزة في FSRM تُستبدل عند الإرسال.
+
+ولتصنيف تلقائي بالمكان: خاصية `Department` وقاعدة تضع القيمة Finance لكل ما تحت `D:\Shares\Finance`:
+
+```powershell
+New-FsrmClassificationPropertyDefinition -Name 'Department' -Type SingleChoice `
+    -PossibleValue (New-FsrmClassificationPropertyValue -Name 'Finance'), (New-FsrmClassificationPropertyValue -Name 'HR')
+New-FsrmClassificationRule -Name 'Finance folder' -Property 'Department' -PropertyValue 'Finance' `
+    -Namespace @('D:\Shares\Finance') -ClassificationMechanism 'Folder Classifier'
+Start-FsrmClassification -Confirm:$false
+```
+
+#### الأخطاء الشائعة
+
+- **تطبيق حصة عادية على D:\Home** بدلاً من الحصة التلقائية، فلا تشمل المجلدات الجديدة للمستخدمين الجدد.
+- **الخلط بين حصة FSRM لكل مجلد وحصة NTFS لكل مستخدم.**
+- **حجب نشط دون استثناءات** يوقف عمل قسم يحتاج تلك الملفات فعلاً، أو تجربة الحجب مباشرة في الإنتاج بدلاً من البدء بحجب سلبي.
+- **الاعتماد على الحجب كحماية أمنية**؛ هو مبني على الامتداد ويُتجاوز بإعادة التسمية.
+- **عدم ضبط SMTP** فلا تصل أي إشعارات رغم تعريف العتبات.
+- **تعديل القالب دون تطبيق التعديل على الحصص المشتقة**، فتبقى الحصص الموجودة على القيم القديمة.
+
+#### استكشاف الأعطال
+
+1. **المستخدم يرى «There is not enough space» والقرص فيه مساحة:** حصة صارمة؛ راجع `Get-FsrmQuota -Path`. والمساحة التي يراها العميل في المستكشف هي حد الحصة لا حجم القرص.
+2. **لا تصل رسائل التنبيه:** اختبر الإعداد بـ `Send-FsrmTestEmail -ToEmailAddress ...` وراجع السماح بالترحيل (Relay) على خادم SMTP.
+3. **ملف يُرفض حفظه:** ابحث في سجل Application عن أحداث المصدر SRMSVC، وفيها اسم الحجب ومجموعة الملفات.
+4. **الاستخدام في الحصة لا يطابق حجم المجلد:** نفذ `Update-FsrmQuota` لإعادة فحص الاستخدام.
+5. **التصنيف لا يعطي قيماً:** تحقق من نطاق القاعدة (Namespace) ومن تشغيل التصنيف، ومن أن الملفات تدعم تخزين الخصائص.
+
+#### نقاط مهمة للامتحان
+
+- الحصة الصارمة تمنع، والمرنة تراقب؛ الحصة التلقائية تشمل المجلدات الفرعية الحالية والمستقبلية.
+- حجب الملفات النشط يمنع، والسلبي يسجل فقط، ويعتمد على مجموعات ملفات بأنماط الأسماء، مع استثناءات للمجلدات الفرعية.
+- التصنيف: خاصية + قاعدة (مجلد أو محتوى أو PowerShell)، ويُستخدم في مهام إدارة الملفات وDynamic Access Control.
+- مهام إدارة الملفات تنفذ انتهاء الصلاحية أو أمراً مخصصاً على الملفات المطابقة.
+- الإشعارات تحتاج إعداد SMTP في خيارات FSRM.
+
+#### أسئلة مراجعة
+
+1. تريد حداً 10 GiB لكل مجلد شخصي للموظفين الحاليين والجدد دون تدخل يدوي. ما الحل؟
+   <details><summary>الإجابة</summary>قالب حصة صارمة 10 GiB ثم حصة تلقائية (Auto-apply quota) على المجلد الأب للمجلدات الشخصية، فتُطبق على كل مجلد فرعي موجود أو جديد.</details>
+2. الإدارة تريد معرفة من يحفظ ملفات فيديو قبل منعها. أي نوع حجب تبدأ به؟
+   <details><summary>الإجابة</summary>حجب سلبي (Passive) يسمح بالحفظ ويسجل وينبه، فتعرف الحجم والمستخدمين قبل التحول إلى حجب نشط.</details>
+3. هل يمنع الحجب النشط لملفات `*.exe` مستخدماً يعيد تسمية الملف إلى `setup.txt`؟
+   <details><summary>الإجابة</summary>لا، لأن حجب الملفات يعتمد على نمط الاسم والامتداد لا على محتوى الملف.</details>
+4. تحتاج نقل الملفات التي لم تُعدل منذ ثلاث سنوات في مشاركة المشاريع إلى مجلد أرشيف شهرياً. أي ميزة تستخدم؟
+   <details><summary>الإجابة</summary>مهمة إدارة ملفات (File management task) من نوع انتهاء الصلاحية (File expiration) بشرط تاريخ آخر تعديل، مجدولة شهرياً.</details>
+5. ما الفرق في الحساب بين حصة FSRM وحصة NTFS القديمة؟
+   <details><summary>الإجابة</summary>حصة FSRM تُحسب على مجلد بغض النظر عن مالك الملفات، وحصة NTFS تُحسب لكل مستخدم على الوحدة كلها حسب ملكية الملفات.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- [لاب 04-01-02: الأقراص والوحدات وتصنيف FSRM وإدارة الملفات ونسخ الظل وتقوية SMB وSMB عبر QUIC](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md).
+
+<a id="topic-5.2.c"></a>
+### 5.2.c — تنفيذ DFS وإعداده (Implement and configure DFS)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.2 «إعداد مشاركات ملفات Windows Server وإدارتها». **نظام الملفات الموزع (Distributed File System - DFS)** في Windows Server تقنيتان مستقلتان تُستخدمان معاً عادةً، ولكل منهما خدمة دور منفصلة:
+
+**1) مساحات أسماء DFS (DFS Namespaces - DFS-N):** طبقة **أسماء** افتراضية. المستخدم يفتح `\\corp.example.com\Files\Finance`، والمسار لا يمثل خادماً حقيقياً بل يحيله إلى خادم أو أكثر يحمل البيانات فعلاً. المكونات:
+
+- **خادم مساحة الأسماء (Namespace server):** يستضيف الجذر ويجيب طلبات الإحالة.
+- **جذر مساحة الأسماء (Namespace root)** و**المجلدات (Folders)** داخله.
+- **أهداف المجلد (Folder targets):** مسارات UNC حقيقية مثل `\\HQ-FS01\Finance` و`\\BR-FS01\Finance`.
+
+ونوعان من مساحات الأسماء:
+
+| | قائمة على المجال (Domain-based) | مستقلة (Stand-alone) |
+|---|---|---|
+| المسار | `\\corp.example.com\Files` لا يعتمد على اسم خادم | `\\FS01\Files` |
+| التخزين | في AD DS | في سجل الخادم |
+| الإتاحة | عدة خوادم مساحة أسماء | عنقود فشل للإتاحة العالية |
+| ملاحظات | وضع Windows Server 2008 يدعم ABE وأكثر من 5000 مجلد | لبيئات بلا مجال أو تحتاج عنقوداً |
+
+**الإحالات (Referrals):** عندما يطلب العميل مجلداً يعطيه الخادم قائمة أهداف مرتبة. والترتيب الافتراضي يضع الأهداف في **موقع AD DS** الخاص بالعميل أولاً، ثم البقية حسب الإعداد: **أقل تكلفة (Lowest cost)** حسب تكلفة روابط المواقع، أو **عشوائي (Random order)**، أو **استبعاد الأهداف خارج موقع العميل**. ويمكن تجاوز الترتيب لكل هدف بأولوية (First/Last among all targets أو among same-cost targets). و**إعادة العميل إلى الهدف المفضل (Client failback)** تعيده إلى هدف موقعه بعد عودته من العطل. ويخزن العميل الإحالة مدة (TTL)، افتراضياً 300 ثانية للجذر و1800 ثانية للمجلدات، ولذلك لا يظهر أثر تغيير الأهداف فوراً.
+
+**2) نسخ DFS المتماثل (DFS Replication - DFS-R):** محرك **نسخ** متعدد الرئيسيين (Multi-master) يبقي مجلدات متطابقة على عدة خوادم، ويعتمد على USN journal لاكتشاف التغييرات على NTFS، وعلى **ضغط الفروق عن بعد (Remote Differential Compression - RDC)** لنقل الأجزاء المتغيرة من الملف فقط عبر الروابط البطيئة. المكونات:
+
+- **مجموعة النسخ (Replication group):** أعضاء (خوادم) واتصالات بينهم، وطوبولوجيا **شبكة كاملة (Full mesh)** أو **محور وأطراف (Hub and spoke)**.
+- **المجلد المنسوخ (Replicated folder):** المجلد الذي يُنسخ، ولكل عضو مساره المحلي.
+- **العضو الأساسي (Primary member):** مصدر البيانات المرجعي أثناء **المزامنة الأولية** فقط؛ محتواه يفوز على الأعضاء الآخرين في هذه المرحلة.
+- **مجلد التجهيز (Staging):** منطقة مؤقتة لتجهيز الملفات قبل الإرسال؛ حصته الافتراضية 4 GB، والتوصية أن تساوي على الأقل حجم أكبر 32 ملفاً في المجلد المنسوخ (وأكبر 16 للمجلدات للقراءة فقط).
+- **مجلد ConflictAndDeleted:** يحفظ الخاسر عند تعارض تعديلين، والملفات المحذوفة، ضمن حصة افتراضية 660 MB.
+- **الجدول وعرض النطاق (Schedule and bandwidth throttling):** لتقييد النسخ أثناء ساعات العمل.
+- **المجلدات للقراءة فقط (Read-only replicated folders):** لعضو في فرع يجب ألا يغير البيانات.
+- **المرشحات (Filters):** افتراضياً تُستبعد الملفات `~*` و`*.bak` و`*.tmp`، ولا تُنسخ الملفات ذات السمة المؤقتة (Temporary).
+
+**صحة DFS-R:** **الـ Backlog** هو عدد التغييرات المنتظرة بين عضوين، ويُقرأ بـ `Get-DfsrBacklog`. والحدث 4104 يعلن اكتمال المزامنة الأولية. والحدث 2213 يعني أن قاعدة البيانات أُغلقت إغلاقاً غير نظيف وأن النسخ **متوقف** حتى يستأنفه المسؤول (السلوك الافتراضي منذ Windows Server 2012). وإذا انقطع عضو أكثر من **60 يوماً** (القيمة الافتراضية لـ MaxOfflineTimeInDays) يتوقف النسخ معه بالحدث 4012 لمنع إعادة ملفات قديمة محذوفة. وللمزامنة الأولية لمجموعات ضخمة يمكن **استنساخ قاعدة البيانات (Database cloning)** بـ `Export-DfsrClone` و`Import-DfsrClone` بعد نقل البيانات مسبقاً (Pre-seeding).
+
+**ملاحظات تصميم:** لا تستخدم DFS-R لملفات تتغير باستمرار وتُفتح من عدة مواقع (لا يوجد قفل موزع للملفات، فيفوز آخر من يكتب)، ولا لملفات قواعد البيانات أو ملفات VHDX المشغلة. وللحالات الهجينة الحديثة يحل Azure File Sync محل DFS-R ([5.1.e](#topic-5.1.e)).
+
+```mermaid
+flowchart LR
+    C["عميل في موقع BR1"] -- "1 طلب \\\\corp.example.com\\Files\\Finance" --> NS["خادم مساحة الأسماء"]
+    NS -- "2 إحالة: BR-FS01 أولاً (الموقع نفسه) ثم HQ-FS01" --> C
+    C -- "3 SMB" --> B["BR-FS01\\Finance"]
+    B <-- "DFS-R مع RDC وجدول عرض نطاق" --> H["HQ-FS01\\Finance<br/>العضو الأساسي"]
+```
+
+#### مثال عملي
+
+مساحة أسماء على مستوى المجال `\\corp.example.com\Files` على خادمين، فيها مجلد `Finance` بهدفين، مع نسخ DFS-R بينهما.
+
+```powershell
+Install-WindowsFeature FS-DFS-Namespace, FS-DFS-Replication, RSAT-DFS-Mgmt-Con -IncludeManagementTools  # on each server
+
+# Namespace (root shares \\NS01\Files and \\NS02\Files must exist)
+New-DfsnRoot -Path '\\corp.example.com\Files' -TargetPath '\\NS01\Files' -Type DomainV2 -EnableAccessBasedEnumeration $true
+New-DfsnRootTarget -Path '\\corp.example.com\Files' -TargetPath '\\NS02\Files'
+New-DfsnFolder -Path '\\corp.example.com\Files\Finance' -TargetPath '\\HQ-FS01\Finance' -EnableTargetFailback $true
+New-DfsnFolderTarget -Path '\\corp.example.com\Files\Finance' -TargetPath '\\BR-FS01\Finance'
+
+# Replication
+New-DfsReplicationGroup -GroupName 'RG-Finance' |
+    New-DfsReplicatedFolder -FolderName 'Finance' |
+    Add-DfsrMember -ComputerName 'HQ-FS01','BR-FS01'
+Add-DfsrConnection -GroupName 'RG-Finance' -SourceComputerName 'HQ-FS01' -DestinationComputerName 'BR-FS01'
+Set-DfsrMembership -GroupName 'RG-Finance' -FolderName 'Finance' -ComputerName 'HQ-FS01' `
+    -ContentPath 'D:\Shares\Finance' -PrimaryMember $true -StagingPathQuotaInMB 16384 -Force
+Set-DfsrMembership -GroupName 'RG-Finance' -FolderName 'Finance' -ComputerName 'BR-FS01' `
+    -ContentPath 'E:\Shares\Finance' -StagingPathQuotaInMB 16384 -Force
+Update-DfsrConfigurationFromAD -ComputerName 'HQ-FS01','BR-FS01'
+```
+
+**حساب حصة التجهيز:** إذا كان مجموع أحجام أكبر 32 ملفاً في المجلد 14.2 GiB، فإن 16384 MB (16 GiB) تكفي:
+
+```powershell
+$sum = (Get-ChildItem 'D:\Shares\Finance' -Recurse -File | Sort-Object Length -Descending |
+        Select-Object -First 32 | Measure-Object Length -Sum).Sum
+'{0:N1} GiB' -f ($sum / 1GB)
+```
+
+ثم التحقق من الإحالة على عميل في الفرع ومن الـ Backlog:
+
+```powershell
+dfsutil client property state '\\corp.example.com\Files\Finance'
+Get-DfsrBacklog -GroupName 'RG-Finance' -FolderName 'Finance' -SourceComputerName 'HQ-FS01' -DestinationComputerName 'BR-FS01'
+```
+
+وعلى العميل يُظهر تبويب **DFS** في خصائص المجلد الهدف النشط حالياً.
+
+#### الأخطاء الشائعة
+
+- **اعتبار DFS-N حلاً للنسخ**؛ هي أسماء فقط، والأهداف تبقى مختلفة المحتوى ما لم يُعد DFS-R أو Azure File Sync.
+- **ترك حصة التجهيز الافتراضية 4 GB** مع ملفات كبيرة، فيتباطأ النسخ وتتكرر أحداث تنظيف التجهيز.
+- **تحديد العضو الأساسي الخطأ**، فتطغى بيانات قديمة على البيانات الصحيحة في المزامنة الأولية.
+- **استخدام DFS-R لملفات يعدلها مستخدمون في موقعين في الوقت نفسه**، فتضيع تعديلات في ConflictAndDeleted.
+- **ترك عضو منقطعاً أكثر من 60 يوماً** ثم إعادته فجأة.
+- **نسيان أن تغيير الأهداف يظهر بعد انتهاء TTL الإحالة** على العملاء.
+
+#### استكشاف الأعطال
+
+1. **العميل يذهب إلى خادم بعيد:** تحقق من موقع العميل في AD DS (`nltest /dsgetsite`)، ومن ترتيب الإحالة وتكاليف المواقع، وامسح ذاكرة الإحالات بـ `dfsutil cache referral flush`.
+2. **الملفات لا تصل إلى الفرع:** اقرأ الـ Backlog، ثم سجل **DFS Replication** في Event Viewer؛ الحدث 2213 يحتاج استئناف النسخ بالأمر الوارد في نص الحدث نفسه.
+3. **ملف عُدل في الموقعين واختفى تعديل:** ابحث عنه في `DfsrPrivate\ConflictAndDeleted` وفي ملف البيان `ConflictAndDeletedManifest.xml`.
+4. **ملفات معينة لا تُنسخ أبداً:** راجع المرشحات والسمة المؤقتة (`fsutil usn readdata <file>` يظهر السمات).
+5. **تقرير شامل:** `Write-DfsrHealthReport` ينشئ تقرير صحة لكل الأعضاء.
+
+#### نقاط مهمة للامتحان
+
+- DFS-N أسماء وإحالات، وDFS-R نسخ متعدد الرئيسيين؛ تقنيتان منفصلتان.
+- مساحة الأسماء القائمة على المجال تعطي مساراً مستقلاً عن الخوادم وإتاحة بعدة خوادم؛ المستقلة تُتاح بعنقود.
+- الإحالة ترتب أهداف موقع العميل أولاً، ثم حسب التكلفة أو عشوائياً، وClient failback يعيده إلى المفضل.
+- حصة التجهيز الافتراضية 4 GB، والتوصية حجم أكبر 32 ملفاً؛ ConflictAndDeleted افتراضياً 660 MB.
+- العضو الأساسي مهم في المزامنة الأولية فقط؛ و`Get-DfsrBacklog` لقياس التأخر.
+- المجلدات للقراءة فقط مناسبة لخوادم الفروع التي لا يجب أن تغير البيانات.
+
+#### أسئلة مراجعة
+
+1. تريد أن يبقى مسار المستخدمين صالحاً حتى لو استُبدل خادم الملفات باسم جديد. أي نوع مساحة أسماء تختار؟
+   <details><summary>الإجابة</summary>مساحة أسماء قائمة على المجال، لأن مسارها يبدأ باسم المجال لا باسم خادم، ويكفي تعديل أهداف المجلد عند الاستبدال.</details>
+2. في المزامنة الأولية بين خادمين فيهما نسخ مختلفة من البيانات، أيهما يفوز؟
+   <details><summary>الإجابة</summary>العضو الأساسي (Primary member)، لأن محتواه يُعامل مرجعاً في المزامنة الأولية فقط، ثم يصبح كل الأعضاء متساوين.</details>
+3. أكبر 32 ملفاً في مجلد منسوخ مجموعها 20 GiB. هل تكفي حصة التجهيز الافتراضية؟
+   <details><summary>الإجابة</summary>لا، فالافتراضي 4 GB، والتوصية ألا تقل الحصة عن مجموع أكبر 32 ملفاً، أي 20 GiB على الأقل في هذه الحالة.</details>
+4. بعد انقطاع كهرباء ظهر الحدث 2213 على خادم فرع وتوقف النسخ. ما المعنى وما الإجراء؟
+   <details><summary>الإجابة</summary>قاعدة بيانات DFS-R أُغلقت إغلاقاً غير نظيف، والإعداد الافتراضي يوقف النسخ لحماية البيانات. يُراجع الوضع ثم يُستأنف النسخ يدوياً بالأمر الوارد في نص الحدث.</details>
+5. موظفو الفرع يجب أن يقرؤوا الكتالوج المنسوخ من المقر دون أن يعدلوه على خادم الفرع. ما الإعداد؟
+   <details><summary>الإجابة</summary>جعل عضوية خادم الفرع في المجلد المنسوخ للقراءة فقط (Read-only replicated folder)، فلا تُقبل التعديلات المحلية ولا تُنسخ إلى الأعضاء الآخرين.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-02: مساحة أسماء على مستوى المجال مع DFS Replication](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-dfs-namespace-replication/README.md) — المستوى الأساسي.
+- [لاب 04-02-02: DFS متعدد المواقع: تكلفة المواقع وخوادم مساحة أسماء في الفروع وHub-and-Spoke وجداول عرض النطاق والنسخ للقراءة فقط](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-02-multisite-dfs-hub-spoke-readonly/README.md) — المستوى المتوسط.
+- [لاب 04-02-03: Backlog في DFSR والتعافي: الإيقاف غير النظيف والتعارضات والمرشحات وإعادة المزامنة](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-03-dfsr-backlog-recovery/README.md) — المستوى المتقدم.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-02](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md)، ونسخ SYSVOL في [1.2.c](01-ad-ds.md#topic-1.2.c).
+
+<a id="topic-5.2.d"></a>
+### 5.2.d — إعداد SMB عبر QUIC (Configure Server Message Block (SMB) over QUIC)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.2 «إعداد مشاركات ملفات Windows Server وإدارتها». المشكلة التي يحلها: موظف يعمل من فندق أو من المنزل يحتاج ملفات من خادم الشركة. نشر المنفذ TCP 445 على الإنترنت خطأ أمني جسيم، وVPN مرهق للمستخدمين ويحتاج بنية خاصة. **SMB عبر QUIC (SMB over QUIC)** يقدم بديلاً: SMB نفسه يعمل داخل **نفق TLS 1.3** يحمله بروتوكول **QUIC** على **UDP 443**، وهو منفذ مفتوح تقريباً في كل الشبكات. كل حركة SMB، بما فيها المصادقة والتفويض، تمر داخل النفق المشفر ولا تظهر للشبكة الوسيطة، وداخل النفق يعمل SMB كما هو: التوقيع والتشفير والصلاحيات وKerberos. ولذلك توصف الميزة أحياناً بأنها «VPN خاص بـ SMB».
+
+**أين تتوفر؟**
+
+| الجهة | الأنظمة المدعومة |
+|---|---|
+| الخادم | **كل إصدارات Windows Server 2025** (Standard وDatacenter)، وWindows Server 2022 Datacenter: Azure Edition |
+| العميل | Windows 11 (وبعض أنظمة الأجهزة المحمولة حسب الإصدار) |
+
+وفي Windows Server 2022 العادي (Standard وDatacenter غير Azure Edition) لا يتوفر الخادم، وهذا فرق يُسأل عنه كثيراً.
+
+**متطلبات الشهادة:** الشهادة هي أساس النفق، ويجب أن يثق بها العميل. مواصفاتها كما توثقها Microsoft:
+
+- استخدام المفتاح: توقيع رقمي (Digital signature)، والغرض: **مصادقة الخادم (Server Authentication)**.
+- خوارزمية التوقيع SHA256 أو أقوى، والمفتاح ECDSA P-256 أو أقوى، أو RSA بطول 2048 على الأقل.
+- **اسم بديل للموضوع (SAN)** لكل اسم DNS كامل يستخدمه العملاء للوصول إلى الخادم، وحقل Subject موجود.
+- مثبتة في مخزن **Local Computer > Personal** مع مفتاحها الخاص.
+- صادرة من جهة موثوقة لدى العملاء: جهة إصدار مؤسسية (AD CS) للأجهزة المُدارة، أو جهة عامة.
+
+ولا تضع **عناوين IP** في SAN ولا تتصل بالخادم بعنوان IP، لأن ذلك يجبر المصادقة على NTLM حتى لو كان Kerberos متاحاً.
+
+**ربط الشهادة:** بعد تثبيت الشهادة تُربط بالاسم بالأمر `New-SmbServerCertificateMapping -Name <FQDN> -Thumbprint <thumbprint> -StoreName My`، مرة لكل اسم في SAN. ويمكن الإعداد أيضاً من **Windows Admin Center > Files & file sharing > File server settings > SMB over QUIC** الذي يختار الشهادة وينشئ الربط.
+
+**المصادقة عبر الإنترنت:** داخل النفق يحاول العميل Kerberos، لكن العميل خارج الشبكة لا يصل إلى وحدة تحكم. الحل الموصى به **وكيل KDC (KDC Proxy)**: خدمة على الخادم (`kpssvc`) تستقبل طلبات Kerberos عبر HTTPS وتمررها إلى وحدات التحكم، مع نهج مجموعة على العملاء يحدد عنوان الوكيل للمجال. بدون وكيل KDC يرجع العميل إلى NTLMv2 داخل النفق المشفر، وهو أقل أماناً ولا يُنصح بالاعتماد عليه.
+
+**التحكم بوصول العملاء (Client access control):** افتراضياً يتصل أي عميل يثق بسلسلة شهادة الخادم. في Windows Server 2025 يمكن اشتراط أن يقدم العميل **شهادته الخاصة** وأن يكون في **قائمة سماح**: يُفعل ذلك بـ `Set-SmbServerCertificateMapping -RequireClientAuthentication $true`، ثم تُدار القوائم بـ `Grant-SmbClientAccessToServer` و`Revoke-SmbClientAccessToServer` للسماح، و`Block-SmbClientAccessToServer` للحظر، بمعرف الشهادة (بصمة SHA256 أو اسم الجهة المصدرة). هذا يضيف طبقة «الجهاز» قبل أن يبدأ أي حوار SMB.
+
+**الشبكة والجدار الناري:** اسمح بـ **UDP 443 وارداً** إلى خادم الملفات على الواجهة العامة، و**لا تسمح بـ TCP 445 وارداً** من الإنترنت. ويمكن تغيير المنفذ الافتراضي إذا كان 443 مستخدماً (المنافذ البديلة في 2025)، لكن العميل يجب أن يُعد لاستخدامه. وفي أجهزة Azure التي تعمل خلف ترجمة العناوين (NAT) يجب الاتصال بالاسم لا بالعنوان.
+
+**الاتصال من العميل:** إذا لم يصل العميل إلى الخادم عبر TCP، فإنه يجرب QUIC تلقائياً. ويمكن فرض QUIC بالأمر `net use Z: \\fs-edge.corp.example.com\Projects /TRANSPORT:QUIC`. وفي Windows 11 24H2 يسجل العميل اتصالات QUIC في سجل **Microsoft > Windows > SMBClient > Connectivity** بالحدث 30832، مما يسهل التحقق من استخدام QUIC فعلاً.
+
+```mermaid
+sequenceDiagram
+    participant C as "عميل Windows 11 خارج الشبكة"
+    participant FW as "الجدار الناري: UDP 443 فقط"
+    participant FS as "FS-EDGE01 (Windows Server 2025)"
+    participant DC as "وحدة تحكم بالمجال"
+    C->>FW: QUIC + TLS 1.3 إلى fs-edge.corp.example.com:443
+    FW->>FS: تمرير UDP 443
+    FS-->>C: شهادة الخادم (SAN = fs-edge.corp.example.com)
+    C->>FS: طلب Kerberos عبر وكيل KDC (HTTPS)
+    FS->>DC: تمرير الطلب
+    DC-->>C: بطاقة الخدمة عبر الوكيل
+    C->>FS: جلسة SMB 3.1.1 داخل النفق
+```
+
+#### مثال عملي
+
+الخادم `FS-EDGE01` (Windows Server 2025 Standard) يُنشر في شبكة طرفية، واسمه الخارجي `fs-edge.corp.example.com` يُحل من الإنترنت إلى عنوان عام (نستخدم في المثال `203.0.113.40`). جهة الإصدار المؤسسية أصدرت شهادة من قالب «SMB over QUIC Server» يحقق المتطلبات.
+
+```powershell
+# 1) Find the certificate by SAN and map it
+$cert = Get-ChildItem Cert:\LocalMachine\My |
+    Where-Object { $_.DnsNameList.Unicode -contains 'fs-edge.corp.example.com' -and
+                   $_.EnhancedKeyUsageList.ObjectId -contains '1.3.6.1.5.5.7.3.1' }
+New-SmbServerCertificateMapping -Name 'fs-edge.corp.example.com' -Thumbprint $cert.Thumbprint -StoreName My
+Get-SmbServerCertificateMapping | Select-Object Name, Subject, Flags
+
+# 2) Firewall: QUIC in, no SMB/TCP from the internet profile
+New-NetFirewallRule -DisplayName 'SMB over QUIC (UDP 443)' -Direction Inbound -Protocol UDP -LocalPort 443 `
+    -Action Allow -Profile Public
+Get-NetFirewallRule -DisplayGroup 'File and Printer Sharing' | Where-Object Profile -match 'Public' |
+    Disable-NetFirewallRule
+
+# 3) Optional: require client certificates and allow one device certificate
+Set-SmbServerCertificateMapping -Name 'fs-edge.corp.example.com' -RequireClientAuthentication $true
+Grant-SmbClientAccessToServer -Name 'fs-edge.corp.example.com' -IdentifierType SHA256 -Identifier '<client-cert-sha256-hash>'
+```
+
+مخرجات تمثيلية للربط:
+
+```text
+Name                     Subject                      Flags
+----                     -------                      -----
+fs-edge.corp.example.com CN=fs-edge.corp.example.com  None
+```
+
+على جهاز Windows 11 للموظف خارج الشبكة:
+
+```powershell
+net use Z: \\fs-edge.corp.example.com\Projects /TRANSPORT:QUIC
+Get-SmbConnection -ServerName fs-edge.corp.example.com | Select-Object ServerName, ShareName, Dialect
+```
+
+```text
+ServerName               ShareName Dialect
+----------               --------- -------
+fs-edge.corp.example.com Projects  3.1.1
+```
+
+ولوكيل KDC يُعد على الخادم حجز URL لـ `https://+:443/KdcProxy` وتُشغل خدمة `kpssvc` تلقائياً، ويُنشر على العملاء نهج «Specify KDC proxy servers for Kerberos clients» يربط المجال `corp.example.com` بالعنوان `fs-edge.corp.example.com:443:kdcproxy`. وإذا أُعدّ SMB over QUIC من WAC بإصدار حديث فإنه يفعّل وكيل KDC تلقائياً.
+
+#### الأخطاء الشائعة
+
+- **محاولة تفعيله على Windows Server 2022 Standard/Datacenter** العادي؛ يحتاج 2025 أو 2022 Azure Edition.
+- **شهادة دون SAN صحيح**، أو بعنوان IP، أو من جهة لا يثق بها العميل، فيفشل النفق.
+- **ترك TCP 445 مفتوحاً من الإنترنت** «احتياطاً»، فيُلغى سبب الميزة.
+- **نسيان وكيل KDC**، فتعمل الاتصالات بـ NTLM فقط، أو تفشل إذا كان NTLM محجوباً.
+- **تفعيل اشتراط شهادة العميل دون إضافة الأجهزة إلى قائمة السماح**، فيُرفض الجميع.
+- **الربط بالاسم الداخلي** بينما الشهادة تحمل الاسم الخارجي فقط.
+
+#### استكشاف الأعطال
+
+1. **لا اتصال إطلاقاً:** تأكد أن الجدار الناري والمزود يمرران UDP 443، وأن الاسم يُحل إلى العنوان العام الصحيح من خارج الشبكة.
+2. **خطأ في الشهادة:** راجع `Get-SmbServerCertificateMapping` (هل الاسم مطابق؟) وصلاحية الشهادة وسلسلتها لدى العميل، ووجود المفتاح الخاص.
+3. **الاتصال يعمل لكن بـ NTLM:** راجع إعداد وكيل KDC ونهج العملاء، وتأكد من عدم استخدام عنوان IP، ومن تسجيل أسماء الخادم الخارجية كأسماء أساسية للخدمة (SPN) عند الحاجة.
+4. **عميل مرفوض بعد تفعيل التحكم بالوصول:** تحقق من أن شهادة العميل موجودة وأن معرفها في قائمة السماح، وأنه ليس في قائمة الحظر.
+5. **التحقق من النقل المستخدم:** سجل SMBClient Connectivity (الحدث 30832) على Windows 11 24H2، أو `Get-SmbConnection` مع `Get-SmbMultichannelConnection`.
+
+#### نقاط مهمة للامتحان
+
+- SMB عبر QUIC: TLS 1.3 على **UDP 443**، بديل عن VPN للوصول إلى الملفات، ولا يُفتح TCP 445 من الإنترنت.
+- الخادم: كل إصدارات Windows Server 2025، أو 2022 Datacenter: Azure Edition؛ العميل: Windows 11.
+- الشهادة: Server Authentication، SAN بكل الأسماء الكاملة، مفتاح ECDSA P-256 أو RSA 2048+، ثم `New-SmbServerCertificateMapping`.
+- وكيل KDC يسمح بـ Kerberos من خارج الشبكة؛ بدونه يرجع العميل إلى NTLM.
+- التحكم بوصول العملاء يشترط شهادة للعميل وقائمة سماح عبر `Grant-SmbClientAccessToServer`.
+
+#### أسئلة مراجعة
+
+1. شركة تملك Windows Server 2022 Datacenter على عتاد محلي وتريد SMB عبر QUIC. ما الخيار؟
+   <details><summary>الإجابة</summary>الترقية أو النشر على Windows Server 2025 (أي إصدار)، أو استخدام Windows Server 2022 Datacenter: Azure Edition، لأن الإصدار العادي من 2022 لا يدعم خادم SMB عبر QUIC.</details>
+2. ما المنافذ التي تفتحها واردة على الجدار الناري لخادم QUIC، وما الذي تغلقه؟
+   <details><summary>الإجابة</summary>تفتح UDP 443 (أو المنفذ البديل المعد)، ولا تفتح TCP 445 من الإنترنت.</details>
+3. المستخدمون يتصلون بنجاح، لكن سجلات الأمان تظهر مصادقة NTLM لكل جلساتهم. ما الإضافة المطلوبة؟
+   <details><summary>الإجابة</summary>وكيل KDC على الخادم مع نهج المجموعة على العملاء الذي يحدد الوكيل، ليحصل العملاء على بطاقات Kerberos عبر HTTPS دون خط رؤية إلى وحدات التحكم.</details>
+4. لماذا يُنصح بعدم وضع عنوان IP في SAN شهادة خادم QUIC؟
+   <details><summary>الإجابة</summary>لأن الاتصال بعنوان IP يجبر المصادقة على NTLM حتى لو كان Kerberos متاحاً، كما أن الاتصال عبر NAT بعنوان IP غير مدعوم.</details>
+5. الإدارة تريد ألا يتصل بالخادم إلا أجهزة الشركة المحمولة حتى لو عرف شخص كلمة مرور مستخدم. ما الميزة؟
+   <details><summary>الإجابة</summary>التحكم بوصول عملاء SMB عبر QUIC: `Set-SmbServerCertificateMapping -RequireClientAuthentication $true` ثم السماح لشهادات أجهزة الشركة بـ `Grant-SmbClientAccessToServer`، فيُرفض أي جهاز لا يقدم شهادة مسموحة قبل بدء SMB.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01-02: الأقراص والوحدات وتصنيف FSRM ونسخ الظل وتقوية SMB وSMB عبر QUIC](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
+- [لاب 05-03-02: شهادات الخدمات: HTTPS مع SANs وLDAPS وSMB عبر QUIC](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/labs/win-lab-05-03-02-service-certificates-ldaps-smb-quic/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) و[وحدة 05-03: PKI والشهادات](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/README.md).
+
+<a id="topic-5.2.e"></a>
+### 5.2.e — إعداد إعدادات SMB وإدارتها (Configure SMB settings and management)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.2 «إعداد مشاركات ملفات Windows Server وإدارتها». بروتوكول **كتلة رسائل الخادم (Server Message Block - SMB)** هو لغة مشاركة الملفات في Windows، وإعداداته تحدد الأمان والأداء والتوافق مع الأجهزة القديمة. تُدار الإعدادات على مستويين: **إعدادات الخادم** بـ `Get/Set-SmbServerConfiguration` و**إعدادات العميل** بـ `Get/Set-SmbClientConfiguration`، إضافة إلى خصائص كل مشاركة بـ `Set-SmbShare`، ويمكن فرض كثير منها بنهج المجموعة.
+
+**1) إصدارات البروتوكول (Dialects):** SMB 1 قديم وخطير (استغلته برامج فدية شهيرة)، وهو **معطل وغير مثبت افتراضياً** في الأنظمة الحديثة، ويجب أن يبقى كذلك: `Set-SmbServerConfiguration -EnableSMB1Protocol $false` وإزالة الميزة `FS-SMB1`. ثم SMB 2.x، ثم SMB 3.0 الذي أضاف التشفير وSMB Multichannel وSMB Direct والتوافر المستمر، ثم **SMB 3.1.1** الذي أضاف التحقق من سلامة ما قبل المصادقة (Pre-authentication integrity) وخوارزميات GCM. الطرفان يتفاوضان تلقائياً على أعلى إصدار مشترك. وفي Windows Server 2025 وWindows 11 24H2 يمكن تحديد **حد أدنى وأقصى** للإصدار على الخادم والعميل، مثل `-Smb2DialectMin SMB311` لرفض كل ما دون 3.1.1.
+
+**2) التوقيع (SMB signing):** يضيف توقيعاً لكل رسالة يمنع التعديل في الطريق وهجمات الترحيل (Relay). يمكن أن يكون مطلوباً على الاتجاه الصادر (العميل) أو الوارد (الخادم) أو كليهما. وتغير الافتراضي مؤخراً: **Windows Server 2025 يتطلب التوقيع للاتصالات الصادرة**، وWindows 11 24H2 (Enterprise وPro وEducation) يتطلبه صادراً ووارداً، ووحدات التحكم بالمجال تتطلبه وارداً منذ زمن. اشتراط التوقيع يكسر الاتصال بالأجهزة القديمة أو أجهزة NAS التي لا تدعمه، ويرفض الدخول كضيف (Guest). الإعداد: `-RequireSecuritySignature $true` على الخادم أو العميل، أو نهج «Microsoft network server/client: Digitally sign communications (always)».
+
+**3) التشفير (SMB encryption):** يشفر البيانات من طرف إلى طرف دون حاجة إلى IPsec. يُفعل **لكل مشاركة** (`Set-SmbShare -EncryptData $true`) أو **للخادم كله** (`Set-SmbServerConfiguration -EncryptData $true`). العملاء القدامى (SMB 2.x) الذين لا يدعمون التشفير يُرفضون إذا كان `RejectUnencryptedAccess` مفعلاً (وهو الافتراضي). وفي 3.1.1 تُستخدم AES-128/256 بنمطي GCM وCCM، ويمكن ترتيب الخوارزميات بـ `-EncryptionCiphers`. وفي 2025 يمكن للعميل نفسه أن **يفرض** التشفير على كل اتصالاته الصادرة: `Set-SmbClientConfiguration -RequireEncryption $true`. والتشفير لا يُفعل افتراضياً لأن له كلفة في المعالج، وإن كانت صغيرة على المعالجات الحديثة.
+
+**4) حماية المصادقة في Windows Server 2025:**
+
+- **محدد معدل المصادقة (Authentication rate limiter):** مفعل افتراضياً، يضيف تأخيراً **2 ثانية** بعد كل محاولة مصادقة فاشلة (NTLM أو PKU2U)، فيبطئ هجمات تخمين كلمات المرور بشكل هائل. يُضبط بـ `-InvalidAuthenticationDelayTimeInMs`.
+- **حظر NTLM على عميل SMB:** `Set-SmbClientConfiguration -BlockNTLM $true` يمنع العميل من إرسال NTLM إلى الخوادم البعيدة، مع استثناءات لخوادم محددة.
+- **منع الدخول كضيف غير الآمن** وإزالة منافذ NetBIOS من قواعد الجدار الناري الافتراضية لمشاركة الملفات.
+- **التدقيق:** يمكن تدقيق العملاء الذين لا يدعمون التوقيع أو التشفير قبل فرضهما، ومعرفة استخدام QUIC.
+
+**5) الأداء:** **SMB Multichannel** (مفعل افتراضياً) يستخدم عدة واجهات شبكة أو عدة مسارات بين العميل والخادم معاً لزيادة الإنتاجية والتحمل. و**SMB Direct** ينقل عبر RDMA ([5.3.f](#topic-5.3.f)). و**ضغط SMB (SMB compression)** يضغط البيانات أثناء النقل، ويفيد للملفات الكبيرة القابلة للضغط على الروابط البطيئة، ويُفعل لكل مشاركة (`-CompressData $true`) أو يطلبه العميل. و**حدود عرض النطاق لـ SMB** (ميزة `FS-SMBBW`) تحدد نصيب فئات مثل الترحيل الحي (LiveMigration) أو حركة الأجهزة الافتراضية من SMB.
+
+**6) إدارة الجلسات والملفات المفتوحة:** `Get-SmbSession` لمعرفة من متصل وبأي إصدار، و`Get-SmbOpenFile` و`Close-SmbOpenFile` لإغلاق ملف عالق، و`Get-SmbConnection` على العميل لمعرفة الإصدار المتفاوض عليه وهل الاتصال مشفر وموقع.
+
+| الإعداد | الأمر | الافتراضي في Windows Server 2025 |
+|---|---|---|
+| SMB 1 | `EnableSMB1Protocol` | معطل والميزة غير مثبتة |
+| التوقيع الصادر | `Set-SmbClientConfiguration -RequireSecuritySignature` | مطلوب |
+| التوقيع الوارد | `Set-SmbServerConfiguration -RequireSecuritySignature` | غير مطلوب (مطلوب على وحدات التحكم) |
+| تشفير الخادم/المشاركة | `EncryptData` | معطل |
+| تأخير المصادقة الفاشلة | `InvalidAuthenticationDelayTimeInMs` | 2000 مللي ثانية |
+| Multichannel | `EnableMultiChannel` | مفعل |
+
+```mermaid
+flowchart TD
+    A["عميل يتصل بـ \\\\FS01\\HR"] --> B{"تفاوض الإصدار<br/>ضمن الحد الأدنى والأقصى"}
+    B -- "SMB 1 أو أقل من الحد" --> X["رفض"]
+    B -- "3.1.1" --> C{"توقيع مطلوب؟"}
+    C --> D{"المشاركة مشفرة؟"}
+    D -- "نعم والعميل لا يدعم التشفير" --> X2["رفض (RejectUnencryptedAccess)"]
+    D -- "نعم" --> E["جلسة موقعة ومشفرة AES-GCM"]
+```
+
+#### مثال عملي
+
+خادم `FS01` فيه مشاركة `HR` حساسة. المطلوب: التأكد من غياب SMB 1، وتشفير `HR` فقط، وفرض التوقيع الوارد، ومعرفة من سيتأثر قبل رفع الحد الأدنى للإصدار إلى 3.0.
+
+```powershell
+# Baseline
+Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol, RequireSecuritySignature, EncryptData,
+    RejectUnencryptedAccess, EnableMultiChannel, InvalidAuthenticationDelayTimeInMs
+Get-WindowsFeature FS-SMB1 | Select-Object Name, InstallState
+
+# Who is connected and with which dialect?
+Get-SmbSession | Group-Object Dialect | Select-Object Name, Count
+```
+
+مخرجات تمثيلية:
+
+```text
+EnableSMB1Protocol                 : False
+RequireSecuritySignature           : False
+EncryptData                        : False
+RejectUnencryptedAccess            : True
+EnableMultiChannel                 : True
+InvalidAuthenticationDelayTimeInMs : 2000
+
+Name     InstallState
+----     ------------
+FS-SMB1     Available
+
+Name  Count
+----  -----
+3.1.1   212
+2.1       3
+```
+
+ثلاث جلسات بإصدار 2.1 (جهاز NAS قديم وطابعات مسح ضوئي غالباً)؛ لذلك لن نرفع الحد الأدنى قبل استبدالها. ننفذ الباقي:
+
+```powershell
+Set-SmbShare -Name 'HR' -EncryptData $true -Force
+Set-SmbServerConfiguration -RequireSecuritySignature $true -Force
+
+# Later, after the legacy devices are replaced (Windows Server 2025):
+Set-SmbServerConfiguration -Smb2DialectMin SMB300 -Force
+```
+
+وعلى عميل نتحقق من الاتصال بالمشاركة المشفرة:
+
+```powershell
+Get-SmbConnection -ServerName FS01 | Select-Object ShareName, Dialect, Encrypted, Signed
+```
+
+```text
+ShareName Dialect Encrypted Signed
+--------- ------- --------- ------
+HR        3.1.1        True  False
+```
+
+`Signed = False` مع `Encrypted = True` طبيعي: التشفير بنمط GCM يوفر السلامة أيضاً، فلا تُضاف طبقة توقيع منفصلة على الرسائل المشفرة.
+
+#### الأخطاء الشائعة
+
+- **إعادة تثبيت SMB 1** لتشغيل جهاز قديم بدلاً من تحديثه أو عزله.
+- **فرض التوقيع أو رفع الحد الأدنى للإصدار دون تدقيق مسبق**، فتنقطع أجهزة NAS والطابعات القديمة.
+- **تفعيل `EncryptData` على مستوى الخادم بينما بعض العملاء SMB 2.x**، فيُرفضون بسبب `RejectUnencryptedAccess`.
+- **الاعتقاد بأن التشفير يغني عن صلاحيات NTFS**؛ التشفير يحمي الطريق لا الملف.
+- **تعطيل Multichannel** لحل مشكلة أداء لم تُشخص.
+- **الخلط بين التوقيع الصادر (العميل) والوارد (الخادم)** عند قراءة الافتراضيات الجديدة.
+
+#### استكشاف الأعطال
+
+1. **جهاز قديم لا يتصل بعد التحديث إلى 2025:** تحقق إن كان يطلب SMB 1 أو الدخول كضيف أو لا يدعم التوقيع؛ سجل **Microsoft > Windows > SMBServer > Security** وسجل **SMBClient** يكشفان السبب.
+2. **«Access denied» على مشاركة مشفرة لعميل قديم:** العميل لا يدعم SMB 3؛ أحدثه بدلاً من إيقاف `RejectUnencryptedAccess`.
+3. **ملف «مستخدم بواسطة عملية أخرى» على الخادم:** `Get-SmbOpenFile | Where-Object Path -like '*budget*'` ثم `Close-SmbOpenFile -FileId <id>`.
+4. **بطء غير مبرر:** راجع `Get-SmbMultichannelConnection` لمعرفة عدد المسارات، ومراقب الأداء لعدادات SMB Server Shares.
+5. **مصادقة بطيئة جداً لحساب معين:** قد يكون محدد المعدل يؤخر محاولات فاشلة من خدمة تستخدم كلمة مرور قديمة؛ راجع أحداث الأمان 4625.
+
+#### نقاط مهمة للامتحان
+
+- SMB 1 معطل وغير مثبت افتراضياً، وSMB 3.1.1 هو الأحدث ويضيف سلامة ما قبل المصادقة وAES-GCM.
+- Windows Server 2025 يتطلب التوقيع للاتصالات الصادرة افتراضياً؛ وحدات التحكم تتطلبه وارداً.
+- التشفير لكل مشاركة أو للخادم كله، و`RejectUnencryptedAccess` يرفض العملاء الذين لا يدعمونه؛ العميل في 2025 يستطيع فرض التشفير.
+- محدد معدل المصادقة مفعل افتراضياً بتأخير 2 ثانية، و`BlockNTLM` على العميل يمنع NTLM.
+- `Get-SmbSession` و`Get-SmbConnection` و`Get-SmbOpenFile` لإدارة الجلسات والتحقق.
+
+#### أسئلة مراجعة
+
+1. تريد تشفير حركة مشاركة الرواتب فقط دون التأثير على المشاركات الأخرى. ما الأمر؟
+   <details><summary>الإجابة</summary>`Set-SmbShare -Name Payroll -EncryptData $true`، لأن التشفير يمكن تفعيله لكل مشاركة بدلاً من الخادم كله.</details>
+2. بعد ترقية خادم ملفات إلى Windows Server 2025 توقف جهاز NAS قديم عن الاتصال به كعميل. ما أول شيء تفحصه؟
+   <details><summary>الإجابة</summary>دعم الجهاز لتوقيع SMB والإصدار والمصادقة: الإعدادات الافتراضية الجديدة تتطلب التوقيع في اتجاهات معينة وترفض الضيف، وقد يحتاج الجهاز SMB 1 غير المثبت. سجلات SMBServer تحدد السبب، والحل تحديث الجهاز لا إضعاف الخادم.</details>
+3. ما فائدة محدد معدل المصادقة في Windows Server 2025، وما قيمته الافتراضية؟
+   <details><summary>الإجابة</summary>يؤخر كل محاولة مصادقة فاشلة ثانيتين افتراضياً، فيصبح تخمين كلمات المرور عبر SMB بطيئاً جداً وغير مجدٍ.</details>
+4. كيف تعرف قبل رفع الحد الأدنى لإصدار SMB أي العملاء سيتأثرون؟
+   <details><summary>الإجابة</summary>بقراءة الجلسات الحالية `Get-SmbSession` وتجميعها حسب `Dialect` على فترة كافية، واستخدام التدقيق المتاح في 2025 للعملاء الذين لا يدعمون التوقيع أو التشفير.</details>
+5. ما الأمر الذي يمنع أجهزة Windows 11 في الشركة من إرسال NTLM إلى أي خادم SMB؟
+   <details><summary>الإجابة</summary>`Set-SmbClientConfiguration -BlockNTLM $true` (أو النهج المكافئ)، مع استثناءات لخوادم محددة إن لزم.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وABE وFSRM](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- [لاب 04-05: عنقود خادم ملفات بعقدتين](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-failover-cluster-fs/README.md) — المستوى الأساسي.
+- [لاب 05-01: خط الأساس الأمني وتقوية SMB وWindows LAPS](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-baseline-hardening-and-laps/README.md) — المستوى الأساسي.
+- [لاب 04-01-02: تقوية SMB وSMB عبر QUIC](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
+- [لاب 04-01-03: طبقة المشاركة وتشفير SMB وتدقيق الوصول](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) — المستوى المتقدم.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الوحدتان: [04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) و[05-01: التقوية والسياسات الأمنية](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md).
+
+<a id="topic-5.3.a"></a>
+### 5.3.a — إعداد الأقراص والوحدات (Configure disks and volumes)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». قبل أي مشاركة أو Storage Spaces يجب أن يتحول القرص الخام إلى **وحدة تخزين (Volume)** عليها نظام ملفات. والسلسلة دائماً: **قرص (Disk)** ← **تهيئة بنمط أقسام (Partition style)** ← **قسم (Partition)** ← **تنسيق بنظام ملفات** ← **حرف أو مسار ربط**.
+
+**أنماط الأقسام:**
+
+| | MBR | GPT |
+|---|---|---|
+| أقصى حجم للقرص المستخدم | 2 TiB (بقطاعات 512 بايت) | ضخم جداً (عملياً حدود نظام الملفات) |
+| عدد الأقسام | 4 أساسية (أو 3 وقسم ممتد) | 128 قسماً في Windows |
+| الحماية | جدول واحد | نسختان من الجدول مع تحقق CRC |
+| الإقلاع | BIOS القديم | UEFI (المطلوب في الأجهزة الحديثة والجيل الثاني في Hyper-V) |
+
+القاعدة العملية: **GPT لكل قرص جديد**، وMBR فقط لتوافق قديم. ويمكن التحويل بين النمطين في الأداة دون فقد بيانات فقط إذا كان القرص فارغاً من الأقسام، أما قرص النظام فيُحول بالأداة `mbr2gpt`.
+
+**الأقراص الأساسية والديناميكية:** **الأساسية (Basic)** هي المعيار، وفيها أقسام عادية. **الديناميكية (Dynamic)** تقنية قديمة تتيح وحدات بسيطة وممتدة ومخططة ومنعكسة وRAID-5 برمجياً، وهي **مُهملة (Deprecated)** لكل الاستخدامات تقريباً، وMicrosoft توصي بـ **Storage Spaces** بدلاً منها ([5.3.b](#topic-5.3.b)). فلا تختر الديناميكي في تصميم جديد.
+
+**عمليات الوحدة الأساسية:**
+
+- **التمديد (Extend):** يحتاج مساحة غير مخصصة **ملاصقة** بعد القسم على القرص نفسه. يعمل مع NTFS وReFS، ويمكن تنفيذه والوحدة متصلة.
+- **التقليص (Shrink):** متاح لـ NTFS فقط (ReFS لا يُقلص)، ومحدود بموقع الملفات غير القابلة للنقل.
+- **مسارات الربط (Mount points):** بدلاً من حرف، تُربط الوحدة بمجلد فارغ على وحدة NTFS، مثل `D:\Data\Archive`، لتجاوز حد الأحرف أو لتوسيع شجرة مجلدات.
+- **حجم وحدة التخصيص (Allocation unit size):** 4 KB افتراضي مناسب لمعظم الحالات، و64 KB شائع لوحدات Hyper-V وSQL Server والنسخ الاحتياطي ذات الكتل الكبيرة. ويؤثر الحجم على الحد الأقصى لحجم وحدة NTFS.
+
+**حالة القرص الجديد:** على Windows Server تجعل **سياسة SAN** الافتراضية الأقراص المشتركة الجديدة **غير متصلة (Offline)**، ولذلك يظهر قرص iSCSI أو قرص مضاف حديثاً Offline، ويجب جعله Online وإزالة القراءة فقط قبل تهيئته. وقرص جديد تماماً يظهر بنمط **RAW** حتى تُهيئه.
+
+**الأقراص الافتراضية (VHD/VHDX):** ملفات تمثل أقراصاً كاملة. VHDX أحدث ويدعم حتى 64 TB والحماية من التلف عند انقطاع الكهرباء. يمكن **ربطها (Mount)** في نظام المضيف من Disk Management أو بالأمر `Mount-VHD` (وحدة Hyper-V) أو `Mount-DiskImage`، فتظهر كقرص عادي. وإدارتها من منظور Hyper-V في [3.1.j](03-virtual-machines.md#topic-3.1.j).
+
+**أدوات الإدارة:** **Disk Management** (`diskmgmt.msc`)، و**Server Manager > File and Storage Services > Volumes > Disks**، و**Windows Admin Center > Storage**، و`diskpart` النصية، ووحدة **Storage** في PowerShell (`Get-Disk` و`Initialize-Disk` و`New-Partition` و`Format-Volume` و`Resize-Partition` و`Get-PartitionSupportedSize` و`Add-PartitionAccessPath` و`Set-Disk`)، وهي الأنسب للأتمتة وServer Core.
+
+**نسخ الظل للمجلدات المشتركة (Shadow Copies of Shared Folders):** خاصية للوحدة تأخذ لقطات VSS مجدولة (افتراضياً مرتين يومياً في أيام العمل عند تفعيلها من الواجهة) فيستعيد المستخدمون الإصدارات السابقة بأنفسهم من تبويب Previous Versions، مع تخزين اللقطات في مساحة ظل محدودة، ويُفضل وضعها على وحدة أخرى. هي ليست نسخاً احتياطياً لأنها على العتاد نفسه.
+
+```mermaid
+flowchart LR
+    D["Disk 2<br/>RAW / Offline"] --> O["Set-Disk: Online + ليس للقراءة فقط"]
+    O --> I["Initialize-Disk GPT"]
+    I --> P["New-Partition<br/>حرف أو مسار ربط"]
+    P --> F["Format-Volume<br/>NTFS/ReFS + حجم وحدة التخصيص"]
+    F --> V["وحدة جاهزة: مشاركة - نسخ ظل - حصص"]
+```
+
+#### مثال عملي
+
+أُضيف إلى `FS01` قرص 2 TB لبيانات المشاريع، وقرص 500 GB سيُربط كمسار تحت `D:\Projects\Archive`، ثم نمدد الوحدة `E:` بعد توسيع قرصها الافتراضي.
+
+```powershell
+Get-Disk | Select-Object Number, FriendlyName, PartitionStyle, OperationalStatus, IsReadOnly, @{n='GB';e={[int]($_.Size/1GB)}}
+```
+
+مخرجات تمثيلية:
+
+```text
+Number FriendlyName       PartitionStyle OperationalStatus IsReadOnly   GB
+------ ------------       -------------- ----------------- ----------   --
+     0 Msft Virtual Disk  GPT            Online                 False  127
+     1 Msft Virtual Disk  GPT            Online                 False  200
+     2 Msft Virtual Disk  RAW            Offline                 True 2048
+     3 Msft Virtual Disk  RAW            Offline                 True  500
+```
+
+```powershell
+foreach ($n in 2,3) { Set-Disk -Number $n -IsOffline $false; Set-Disk -Number $n -IsReadOnly $false
+                      Initialize-Disk -Number $n -PartitionStyle GPT }
+
+New-Partition -DiskNumber 2 -UseMaximumSize -DriveLetter D |
+    Format-Volume -FileSystem NTFS -AllocationUnitSize 4096 -NewFileSystemLabel 'Projects' -Confirm:$false
+
+New-Item 'D:\Projects\Archive' -ItemType Directory | Out-Null
+$p = New-Partition -DiskNumber 3 -UseMaximumSize
+$p | Format-Volume -FileSystem NTFS -NewFileSystemLabel 'Archive' -Confirm:$false
+$p | Add-PartitionAccessPath -AccessPath 'D:\Projects\Archive\'
+
+# Extend E: after its virtual disk grew from 200 GB to 300 GB
+Update-HostStorageCache
+$max = (Get-PartitionSupportedSize -DriveLetter E).SizeMax
+Resize-Partition -DriveLetter E -Size $max
+Get-Volume -DriveLetter D,E | Select-Object DriveLetter, FileSystem, @{n='SizeGB';e={[int]($_.Size/1GB)}}
+```
+
+مخرجات تمثيلية:
+
+```text
+DriveLetter FileSystem SizeGB
+----------- ---------- ------
+          D NTFS         2048
+          E NTFS          300
+```
+
+لاحظ أن القرص 2 بحجم 2 TB كان سيعمل بنمط MBR أيضاً لأنه لا يتجاوز الحد، لكن GPT هو الاختيار الصحيح لأي قرص جديد ولأي توسيع مستقبلي يتجاوز 2 TiB. وفي diskpart تُنفذ عملية التمديد بـ `select volume E` ثم `extend`.
+
+#### الأخطاء الشائعة
+
+- **تهيئة قرص كبير بـ MBR** ثم اكتشاف أن ما بعد 2 TiB غير قابل للاستخدام.
+- **محاولة تمديد وحدة لا تليها مساحة غير مخصصة ملاصقة**، أو تمديدها إلى قرص آخر (يتطلب قرصاً ديناميكياً، وهو غير موصى به).
+- **محاولة تقليص وحدة ReFS.**
+- **نسيان أن القرص الجديد Offline وللقراءة فقط** بسبب سياسة SAN.
+- **تحويل الأقراص إلى ديناميكية** لتصميم جديد بدلاً من Storage Spaces.
+- **وضع مساحة نسخ الظل على الوحدة نفسها المزدحمة** فتُحذف اللقطات القديمة بسرعة.
+
+#### استكشاف الأعطال
+
+1. **القرص لا يظهر:** نفذ `Update-HostStorageCache` أو **Rescan Disks**، وتحقق من وجوده في Device Manager ومن اتصال iSCSI/SAN.
+2. **«The disk is offline because of policy set by an administrator»:** سياسة SAN؛ اجعله Online بـ `Set-Disk -IsOffline $false`.
+3. **Extend Volume رمادي:** لا توجد مساحة ملاصقة؛ تحقق من ترتيب الأقسام بـ `Get-Partition -DiskNumber`، فقد يكون قسم الاسترداد بعد القسم.
+4. **التقليص يتوقف عند حجم أكبر من المتوقع:** ملفات غير قابلة للنقل (ملف الترحيل، أو بيانات VSS)؛ راجع حدث Defrag 259 في سجل Application.
+5. **مسار ربط لا يعمل:** يجب أن يكون المجلد فارغاً وعلى وحدة NTFS.
+
+#### نقاط مهمة للامتحان
+
+- MBR حتى 2 TiB و4 أقسام أساسية؛ GPT للأقراص الكبيرة وإقلاع UEFI وحتى 128 قسماً.
+- الأقراص الديناميكية مهملة، والبديل Storage Spaces.
+- التمديد يحتاج مساحة ملاصقة؛ التقليص لـ NTFS فقط.
+- سياسة SAN تجعل الأقراص الجديدة المشتركة Offline على Windows Server.
+- الأوامر: `Initialize-Disk` و`New-Partition` و`Format-Volume` و`Resize-Partition` و`Get-PartitionSupportedSize` و`Add-PartitionAccessPath`.
+
+#### أسئلة مراجعة
+
+1. قرص 6 TB جديد على خادم ملفات. أي نمط أقسام تختار ولماذا؟
+   <details><summary>الإجابة</summary>GPT، لأن MBR لا يستطيع استخدام أكثر من 2 TiB، وGPT يدعم الأقراص الكبيرة ويحمي جدول الأقسام بنسختين.</details>
+2. وسعت قرص VHDX لخادم من 200 GB إلى 300 GB، لكن الوحدة ما زالت 200 GB. ما الخطوات داخل الخادم؟
+   <details><summary>الإجابة</summary>إعادة فحص التخزين (`Update-HostStorageCache`)، ثم قراءة الحجم الأقصى بـ `Get-PartitionSupportedSize`، ثم `Resize-Partition` إلى هذا الحجم، بشرط أن تكون المساحة الجديدة ملاصقة للقسم.</details>
+3. تحتاج مساحة 500 GB إضافية داخل المجلد `D:\Projects\Archive` دون حرف جديد. ما الحل؟
+   <details><summary>الإجابة</summary>تنسيق الوحدة الجديدة وربطها بمسار ربط (Mount point) على المجلد الفارغ `D:\Projects\Archive` بالأمر `Add-PartitionAccessPath`.</details>
+4. قرص iSCSI جديد يظهر في Disk Management بحالة Offline. لماذا؟
+   <details><summary>الإجابة</summary>بسبب سياسة SAN الافتراضية في Windows Server التي تجعل الأقراص المشتركة الجديدة Offline لحمايتها من الكتابة المتزامنة من عدة خوادم؛ يُجعل Online يدوياً بعد التأكد.</details>
+5. مسؤول يريد إنشاء RAID-5 برمجي بأقراص ديناميكية على خادم جديد. ما توصيتك؟
+   <details><summary>الإجابة</summary>استخدام Storage Spaces بمساحة Parity بدلاً من ذلك، لأن الأقراص الديناميكية مهملة، وStorage Spaces يقدم المرونة والتوسع وإدارة أفضل.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-03-02: أساسيات iSCSI: الهدف والبادئ والأقراص والوحدات](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-02-iscsi-target-basics/README.md) — المستوى الأساسي.
+- [لاب 04-01-02: الأقراص والوحدات وتصنيف FSRM ونسخ الظل وتقوية SMB](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [3.1.j](03-virtual-machines.md#topic-3.1.j) لإدارة الأقراص الافتراضية في Hyper-V.
+
+<a id="topic-5.3.b"></a>
+### 5.3.b — إعداد Storage Spaces وإدارتها (Configure and manage Storage Spaces)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». **مساحات التخزين (Storage Spaces)** هي طريقة Windows Server لبناء تخزين مرن ومحمي من أقراص عادية **دون وحدة RAID عتادية**. بدلاً من أن يرى النظام كل قرص منفصلاً، تجمع الأقراص في مجمع واحد، ثم تُقتطع منه أقراص افتراضية بالحماية والحجم المطلوبين. وهي الأساس الذي يقوم عليه Storage Spaces Direct ([5.3.c](#topic-5.3.c))، والبديل الحديث عن الأقراص الديناميكية.
+
+**الطبقات الثلاث:**
+
+1. **الأقراص المادية (Physical disks):** أقراص SAS أو SATA أو NVMe متصلة مباشرة أو عبر وحدة HBA بنمط التمرير (Pass-through)، وليس عبر RAID عتادي يخفي الأقراص. يجب أن تكون فارغة بلا أقسام وليست قرص النظام. الأقراص المؤهلة تظهر في **المجمع البدائي (Primordial pool)** وتحمل `CanPool = True`. ولا تُستخدم أقراص iSCSI أو Fibre Channel في Storage Spaces.
+2. **مجمع التخزين (Storage pool):** مجموعة أقراص مادية تُدار ككتلة واحدة. يمكن إضافة أقراص لاحقاً لزيادة السعة، وتحديد قرص بوصفه **احتياطياً ساخناً (Hot spare)** يحل محل القرص المعطل تلقائياً.
+3. **القرص الافتراضي (Virtual disk / Storage space):** يُقتطع من المجمع، ويظهر للنظام قرصاً عادياً يُهيأ ويُقسم ويُنسق. وعند إنشائه تختار:
+
+**نوع المرونة (Resiliency):**
+
+| النوع | أقل عدد أقراص | يتحمل | كفاءة السعة | الاستخدام |
+|---|---|---|---|---|
+| بسيط (Simple) | 1 | لا شيء | 100% | بيانات مؤقتة يمكن إعادة إنشائها |
+| انعكاس ثنائي (Two-way mirror) | 2 | قرصاً واحداً | 50% | أغلب الأحمال العامة |
+| انعكاس ثلاثي (Three-way mirror) | 5 | قرصين | حوالي 33% | أحمال حرجة مع أداء جيد |
+| تكافؤ (Parity) | 3 | قرصاً واحداً | (n-1)/n تقريباً | أرشيف ونسخ احتياطي، كتابة أبطأ |
+| تكافؤ مزدوج (Dual parity) | 7 | قرصين | أفضل في المجمعات الكبيرة | أرشيف كبير |
+
+**نوع التجهيز (Provisioning):** **ثابت (Fixed)** يحجز المساحة كاملة من المجمع فوراً، و**رقيق (Thin)** يحجز عند الكتابة فقط، فيمكن الوعد بسعة أكبر من المتاح فعلاً (Over-provisioning)، لكن يجب مراقبة امتلاء المجمع لأن امتلاءه يوقف الكتابة على كل الأقراص الرقيقة.
+
+**الأعمدة (Columns):** عدد الأقراص التي تُوزع عليها البيانات بالتوازي في كل شريحة؛ أعمدة أكثر تعني أداء أعلى، لكن **التوسع لاحقاً يحتاج إضافة أقراص بعدد يتناسب مع الأعمدة ونسخ البيانات**، فقرص افتراضي بانعكاس ثنائي وعمودين يحتاج إضافة أربعة أقراص ليتوسع بالطريقة نفسها.
+
+**المستويات (Storage tiers):** إذا جمع المجمع أقراص SSD وHDD يمكن إنشاء قرص افتراضي بطبقتين: سريعة وسعوية، ومهمة مجدولة لتحسين المستويات (Storage Tiers Optimization) تنقل الكتل الساخنة إلى SSD. وتُستخدم SSD أيضاً **ذاكرة كتابة مؤقتة (Write-back cache)** تمتص دفعات الكتابة.
+
+**الوعي بالحاويات (Enclosure awareness):** في التصاميم التي تتصل فيها الأقراص عبر عدة حاويات JBOD، يوزع Storage Spaces النسخ على الحاويات المختلفة فيتحمل تعطل حاوية كاملة.
+
+**صيانة الأقراص:** عند تعطل قرص يصبح القرص الافتراضي بحالة **Degraded** لكنه يعمل. الإصلاح: أضف قرصاً جديداً إلى المجمع، وعلّم القرص المعطل **متقاعداً (Retired)**، ثم شغّل **إصلاح القرص الافتراضي (Repair-VirtualDisk)** الذي يعيد بناء النسخ على الأقراص السليمة، ثم أزل القرص القديم من المجمع. وتُتابع عمليات الإصلاح بـ `Get-StorageJob`.
+
+**Storage Spaces على عنقود:** مع أقراص SAS مشتركة في حاويات JBOD متصلة بعدة عقد يُستخدم «Clustered Storage Spaces» بوصفه تخزيناً مشتركاً للعنقود. أما الأقراص الداخلية لكل عقدة فهي مجال Storage Spaces Direct.
+
+```mermaid
+flowchart TB
+    PD["أقراص مادية: 2 SSD + 4 HDD<br/>CanPool = True"] --> POOL["Storage pool: Pool-Data"]
+    POOL --> VD1["قرص افتراضي VD-Files<br/>انعكاس ثنائي - ثابت - مستويان"]
+    POOL --> VD2["قرص افتراضي VD-Archive<br/>Parity - رقيق"]
+    VD1 --> V1["وحدة F: ReFS"]
+    VD2 --> V2["وحدة G: NTFS"]
+```
+
+#### مثال عملي
+
+خادم ملفات `FS02` فيه أربعة أقراص HDD بسعة 2 TB لكل منها. المطلوب قرص افتراضي بانعكاس ثنائي للملفات ووحدة ReFS، ثم استبدال قرص معطل.
+
+```powershell
+Get-PhysicalDisk -CanPool $true | Select-Object FriendlyName, SerialNumber, MediaType, BusType, @{n='GB';e={[int]($_.Size/1GB)}}
+
+$disks = Get-PhysicalDisk -CanPool $true
+New-StoragePool -FriendlyName 'Pool-Data' -StorageSubSystemFriendlyName 'Windows Storage*' -PhysicalDisks $disks
+
+New-VirtualDisk -StoragePoolFriendlyName 'Pool-Data' -FriendlyName 'VD-Files' `
+    -ResiliencySettingName Mirror -NumberOfDataCopies 2 -ProvisioningType Fixed -UseMaximumSize
+
+Get-VirtualDisk -FriendlyName 'VD-Files' | Get-Disk | Initialize-Disk -PartitionStyle GPT -PassThru |
+    New-Partition -DriveLetter F -UseMaximumSize |
+    Format-Volume -FileSystem ReFS -NewFileSystemLabel 'Files' -Confirm:$false
+```
+
+**حساب السعة:** السعة الخام 4 × 2 TB = 8 TB، والانعكاس الثنائي يحفظ نسختين، فالسعة الصافية قرابة 4 TB، مطروحاً منها مساحة صغيرة للبيانات الوصفية للمجمع. ولو اخترنا Parity على الأقراص الأربعة لكانت السعة قرابة 6 TB (ثلاثة أعمدة بيانات وعمود تكافؤ)، لكن الكتابة ستكون أبطأ بوضوح.
+
+**بعد أشهر تعطل قرص:**
+
+```powershell
+Get-VirtualDisk | Select-Object FriendlyName, OperationalStatus, HealthStatus
+Get-PhysicalDisk | Where-Object HealthStatus -ne 'Healthy' | Select-Object FriendlyName, SerialNumber, OperationalStatus
+```
+
+مخرجات تمثيلية:
+
+```text
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+VD-Files     Degraded          Warning
+
+FriendlyName SerialNumber OperationalStatus
+------------ ------------ -----------------
+PhysicalDisk3 Z1X0A7QK    Lost Communication
+```
+
+```powershell
+$bad = Get-PhysicalDisk -SerialNumber 'Z1X0A7QK'
+Add-PhysicalDisk -StoragePoolFriendlyName 'Pool-Data' -PhysicalDisks (Get-PhysicalDisk -CanPool $true)
+Set-PhysicalDisk -InputObject $bad -Usage Retired
+Repair-VirtualDisk -FriendlyName 'VD-Files'
+Get-StorageJob            # wait until the repair job completes
+Remove-PhysicalDisk -StoragePoolFriendlyName 'Pool-Data' -PhysicalDisks $bad -Confirm:$false
+```
+
+المسار المكافئ في الواجهة: **Server Manager > File and Storage Services > Volumes > Storage Pools**، ومنها New Storage Pool وNew Virtual Disk وRepair.
+
+#### الأخطاء الشائعة
+
+- **وضع الأقراص خلف RAID عتادي** ثم بناء Storage Spaces فوقه؛ Storage Spaces يحتاج رؤية الأقراص مباشرة.
+- **اختيار Parity لأحمال كتابة عشوائية كثيفة** مثل الأجهزة الافتراضية، فيسوء الأداء.
+- **التجهيز الرقيق دون مراقبة المجمع**، فيمتلئ فجأة وتتوقف كل الأقراص الرقيقة.
+- **إضافة قرص واحد لتوسيع قرص افتراضي متعدد الأعمدة** ثم الاستغراب من عدم القدرة على التمديد.
+- **إزالة القرص المعطل من المجمع قبل اكتمال الإصلاح.**
+- **الظن أن الانعكاس نسخة احتياطية**؛ الحذف والتشفير بالفدية يُنسخان فوراً إلى كل النسخ.
+
+#### استكشاف الأعطال
+
+1. **قرص لا يظهر في المجمع البدائي:** تحقق من `CanPool` و`CannotPoolReason` في `Get-PhysicalDisk`؛ الأسباب المعتادة: فيه أقسام (امسحه بـ `Clear-Disk`)، أو نوع الناقل غير مدعوم، أو هو قرص النظام.
+2. **قرص افتراضي Degraded:** حدد القرص غير السليم، واتبع الاستبدال والإصلاح، وراقب `Get-StorageJob`.
+3. **قرص افتراضي Detached بعد إعادة التشغيل:** قد يكون عدد الأقراص المفقودة أكبر مما تتحمله المرونة؛ أعد توصيل الأقراص، ثم `Connect-VirtualDisk`.
+4. **المجمع للقراءة فقط:** فقد النصاب (Quorum) من أقراص المجمع؛ أعد الأقراص المفقودة قبل أي تعديل.
+5. **أداء ضعيف:** راجع عدد الأعمدة ونوع المرونة، ووجود ذاكرة كتابة مؤقتة على SSD.
+
+#### نقاط مهمة للامتحان
+
+- السلسلة: أقراص مادية ← مجمع ← قرص افتراضي ← وحدة.
+- أقل عدد أقراص: Simple 1، وTwo-way mirror 2، وThree-way mirror 5، وParity 3، وDual parity 7.
+- التجهيز الثابت يحجز فوراً، والرقيق يحجز عند الكتابة ويسمح بتجاوز السعة الفعلية.
+- استبدال القرص: إضافة جديد، ثم Retired، ثم `Repair-VirtualDisk`، ثم إزالة القديم.
+- Storage Spaces لا يعمل فوق RAID عتادي ولا على أقراص iSCSI/FC.
+
+#### أسئلة مراجعة
+
+1. لديك خمسة أقراص وتريد تحمل تعطل قرصين مع أداء كتابة جيد. أي مرونة تختار؟
+   <details><summary>الإجابة</summary>الانعكاس الثلاثي (Three-way mirror)، لأنه يتحمل تعطل قرصين وحده الأدنى خمسة أقراص، وأداؤه في الكتابة أفضل من التكافؤ المزدوج الذي يحتاج سبعة أقراص.</details>
+2. ستة أقراص بسعة 4 TB في انعكاس ثنائي. ما السعة الصافية التقريبية؟
+   <details><summary>الإجابة</summary>حوالي 12 TB، لأن السعة الخام 24 TB والانعكاس الثنائي يحفظ نسختين من كل البيانات.</details>
+3. قرص لا يظهر عند إنشاء المجمع، و`CannotPoolReason` يقول «Insufficient Capacity» أو أن عليه أقسام. ماذا تفعل؟
+   <details><summary>الإجابة</summary>إذا كانت المشكلة أقساماً موجودة فامسح القرص بعد التأكد من عدم الحاجة لبياناته (`Clear-Disk -RemoveData`) ليصبح مؤهلاً؛ وإذا كانت السعة فالقرص أصغر من الحد الأدنى المقبول.</details>
+4. ما خطورة إنشاء أقراص افتراضية رقيقة مجموعها أكبر من سعة المجمع؟
+   <details><summary>الإجابة</summary>إذا امتلأ المجمع فعلياً تتوقف الكتابة على كل الأقراص الرقيقة فيه وقد تصبح غير متصلة، لذلك يجب مراقبة استهلاك المجمع وإضافة أقراص قبل امتلائه.</details>
+5. قرص في مجمع بانعكاس ثنائي أصبح Lost Communication. ما الخطوات الصحيحة بالترتيب؟
+   <details><summary>الإجابة</summary>إضافة قرص بديل إلى المجمع، ثم تعليم القرص المعطل Retired، ثم تشغيل `Repair-VirtualDisk` ومتابعة `Get-StorageJob` حتى الاكتمال، ثم إزالة القرص المعطل من المجمع.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن (Storage Spaces)](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، والقسم [5.3.c](#topic-5.3.c) لـ Storage Spaces Direct.
+
+<a id="topic-5.3.c"></a>
+### 5.3.c — تنفيذ Storage Spaces Direct وإدارتها (Implement and manage Storage Spaces Direct)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». **مساحات التخزين المباشرة (Storage Spaces Direct - S2D)** تأخذ فكرة Storage Spaces وتمدها عبر عنقود فشل: كل عقدة فيها أقراص **داخلية محلية**، وS2D يجمع أقراص كل العقد في **مجمع واحد مشترك افتراضياً**، ثم تُنشأ منه وحدات بمرونة موزعة على العقد، فتبقى البيانات متاحة حتى لو تعطل قرص أو عقدة كاملة. إنها **تخزين معرف بالبرمجيات (Software-defined storage)** بلا SAN ولا حاويات مشتركة.
+
+**كيف تعمل؟** طبقة **ناقل التخزين البرمجي (Software Storage Bus)** تجعل كل عقدة ترى أقراص كل العقد الأخرى عبر شبكة Ethernet باستخدام SMB 3 مع **SMB Direct (RDMA)** و**SMB Multichannel**. فوقها مجمع واحد، وعليه وحدات تُنسق عادة بـ **ReFS** وتُعرض بوصفها **وحدات مشتركة للعنقود (Cluster Shared Volumes - CSV)** تحت `C:\ClusterStorage\`، فتراها كل العقد في الوقت نفسه.
+
+**نمطا النشر:**
+
+- **متقارب فائق (Hyperconverged):** Hyper-V وS2D على العقد نفسها؛ الأجهزة الافتراضية تعمل على CSV المحلية. الأبسط والأكثر شيوعاً.
+- **متقارب (Converged / Disaggregated):** عنقود S2D يقدم التخزين عبر **خادم ملفات موسع (Scale-Out File Server - SOFS)** بمشاركات SMB 3، وعنقود Hyper-V منفصل يستهلكه؛ يسمح بتوسيع الحوسبة والتخزين بشكل مستقل.
+
+**المتطلبات الرئيسية** (لـ Windows Server):
+
+| البند | المتطلب |
+|---|---|
+| الإصدار | **Datacenter** |
+| عدد الخوادم | من 2 إلى 16، ويُفضل الطراز نفسه |
+| العتاد | معتمد في Windows Server Catalog، ويُفضل بتأهيل SDDC؛ ويجب اجتياز `Test-Cluster` |
+| الأقراص | SATA أو SAS أو NVMe أو ذاكرة دائمة متصلة بخادم واحد فقط؛ عبر HBA بنمط التمرير؛ **لا RAID ولا SAN ولا MPIO ولا حاويات SAS مشتركة** |
+| تماثل الأقراص | عدد ونوع الأقراص نفسه في كل خادم |
+| أقراص الذاكرة المؤقتة | 32 GB على الأقل، واثنان على الأقل لكل خادم عند استخدامها |
+| الذاكرة | ذاكرة النظام والأحمال، **إضافة إلى 4 GB لكل TB** من سعة أقراص الذاكرة المؤقتة في كل خادم |
+| الشبكة | 10 Gbps على الأقل لعنقود من 2-3 عقد؛ و25 Gbps مع RDMA (iWARP أو RoCE) موصى بها للعقد الأكثر؛ ويمكن الربط المباشر دون سويتش (Switchless) |
+| الشاهد (Witness) | مطلوب، خاصة لعنقود العقدتين: شاهد سحابي (Cloud witness) أو مشاركة ملفات |
+
+**الذاكرة المؤقتة (Cache):** يختار S2D تلقائياً **أسرع الأقراص** (NVMe أو SSD) لتكون ذاكرة مؤقتة، ويربط كل قرص منها بعدد من أقراص السعة. مع HDD تخدم الذاكرة القراءة والكتابة، ومع أقراص سعة SSD تخدم الكتابة فقط. وفي نشر كله من النوع نفسه (All-flash) يمكن ألا توجد ذاكرة مؤقتة.
+
+**المرونة حسب عدد العقد:**
+
+| العقد | الخيارات المعتادة |
+|---|---|
+| 2 | انعكاس ثنائي، أو **المرونة المتداخلة (Nested resiliency)** التي تتحمل فشلين متزامنين (عقدة وقرص) بسعة أقل |
+| 3 | انعكاس ثلاثي (يتحمل فشلين) |
+| 4 فأكثر | انعكاس ثلاثي، أو تكافؤ مزدوج، أو **تكافؤ مسرع بالانعكاس (Mirror-accelerated parity)** الذي يكتب في طبقة انعكاس وينقل الكتل الباردة إلى التكافؤ |
+
+ويُترك **احتياطي سعة (Reserve capacity)** غير مخصص يعادل قرص سعة واحداً لكل خادم (حتى أربعة أقراص) ليتمكن S2D من **الإصلاح في المكان** فور تعطل قرص دون انتظار البديل.
+
+**الإدارة اليومية:**
+
+- **خدمة الصحة (Health Service):** مدمجة، تراقب العنقود وتعرض الأعطال (`Get-HealthFault`) والأداء (`Get-ClusterPerformanceHistory`).
+- **صيانة عقدة:** `Suspend-ClusterNode -Drain` ينقل الأدوار ويوقف العقدة مؤقتاً، ثم بعد العودة `Resume-ClusterNode -Failback Immediate`، ثم **انتظار اكتمال مهام الإصلاح** (`Get-StorageJob`) قبل إيقاف أي عقدة أخرى. هذه أهم قاعدة تشغيلية: إيقاف عقدة ثانية قبل اكتمال المزامنة قد يفقدك الوصول إلى البيانات.
+- **التوسع:** إضافة أقراص أو عقد؛ S2D يضمها تلقائياً ويعيد التوازن.
+- **التحديث المدرك للعنقود (Cluster-Aware Updating)** يطبق خطوات الصيانة نفسها تلقائياً.
+- **WAC** يقدم لوحات كاملة لـ S2D والأقراص والوحدات.
+
+```mermaid
+flowchart TB
+    subgraph N1["Node1"]
+        C1["2 NVMe ذاكرة مؤقتة"] --- H1["4 HDD سعة"]
+    end
+    subgraph N2["Node2"]
+        C2["2 NVMe"] --- H2["4 HDD"]
+    end
+    subgraph N3["Node3"]
+        C3["2 NVMe"] --- H3["4 HDD"]
+    end
+    N1 & N2 & N3 -- "Software Storage Bus عبر SMB Direct/RDMA" --> POOL["S2D pool واحد"]
+    POOL --> CSV["وحدة CSV بـ ReFS<br/>انعكاس ثلاثي<br/>C:\\ClusterStorage\\VMs"]
+    CSV --> VM["أجهزة Hyper-V افتراضية"]
+```
+
+#### مثال عملي
+
+عنقود متقارب فائق من أربع عقد `HCI01`–`HCI04` (Windows Server 2025 Datacenter)، في كل منها قرصا NVMe بسعة 1.6 TB للذاكرة المؤقتة وأربعة أقراص HDD بسعة 4 TB.
+
+```powershell
+$nodes = 'HCI01','HCI02','HCI03','HCI04'
+Invoke-Command -ComputerName $nodes -ScriptBlock {
+    Install-WindowsFeature Hyper-V, Failover-Clustering, Data-Center-Bridging -IncludeManagementTools -Restart }
+
+Test-Cluster -Node $nodes -Include 'Storage Spaces Direct','Inventory','Network','System Configuration'
+New-Cluster -Name 'HCI-CL01' -Node $nodes -NoStorage -StaticAddress 10.10.20.50
+Set-ClusterQuorum -Cluster 'HCI-CL01' -CloudWitness -AccountName 'stwitnesscorp' -AccessKey (Read-Host -AsSecureString 'Storage key' | ForEach-Object { [Net.NetworkCredential]::new('', $_).Password })
+
+Enable-ClusterStorageSpacesDirect -CimSession 'HCI-CL01'
+New-Volume -CimSession 'HCI-CL01' -StoragePoolFriendlyName 'S2D*' -FriendlyName 'VMs01' `
+    -FileSystem CSVFS_ReFS -ResiliencySettingName Mirror -PhysicalDiskRedundancy 2 -Size 4TB
+```
+
+**حسابات التصميم:** السعة الخام 4 عقد × 4 أقراص × 4 TB = 64 TB. نحجز قرص سعة لكل عقدة (حتى أربعة) = 16 TB، فيبقى 48 TB. والانعكاس الثلاثي يحفظ ثلاث نسخ، فالسعة الصافية القصوى 16 TB، أي 25% من الخام. والذاكرة الإضافية لكل عقدة: ذاكرة مؤقتة 2 × 1.6 = 3.2 TB × 4 GB = 12.8 GB فوق احتياج النظام والأجهزة الافتراضية.
+
+**صيانة عقدة لتحديث البرامج الثابتة:**
+
+```powershell
+Suspend-ClusterNode -Cluster 'HCI-CL01' -Name 'HCI02' -Drain -Wait
+# ... firmware update and reboot ...
+Resume-ClusterNode -Cluster 'HCI-CL01' -Name 'HCI02' -Failback Immediate
+Get-StorageJob -CimSession 'HCI-CL01' | Select-Object Name, JobState, PercentComplete
+Get-VirtualDisk -CimSession 'HCI-CL01' | Select-Object FriendlyName, OperationalStatus, HealthStatus
+```
+
+مخرجات تمثيلية أثناء الإصلاح:
+
+```text
+Name   JobState PercentComplete
+----   -------- ---------------
+Repair Running               63
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+VMs01        Degraded          Warning
+```
+
+لا تنتقل إلى `HCI03` حتى تختفي مهمة الإصلاح ويعود `HealthStatus` إلى Healthy.
+
+ملاحظة على الشاهد السحابي: المعامل `-AccessKey` يستقبل نصاً، فقرأناه من المستخدم كسلسلة آمنة ثم حولناه في الذاكرة فقط بدلاً من كتابته في السكربت؛ والمسار البديل الأسهل هو إعداد الشاهد من **Failover Cluster Manager > Configure Cluster Quorum Settings** أو من WAC.
+
+#### الأخطاء الشائعة
+
+- **استخدام Windows Server Standard**؛ S2D يتطلب Datacenter.
+- **أقراص خلف وحدة RAID بلا نمط تمرير**، أو أقراص SAN، أو حاوية SAS مشتركة.
+- **عدم تماثل الأقراص بين العقد**، أو نسيان الذاكرة الإضافية 4 GB لكل TB من الذاكرة المؤقتة.
+- **عنقود عقدتين بلا شاهد**، فيفقد النصاب عند تعطل عقدة.
+- **إيقاف عقدة ثانية قبل اكتمال مهام الإصلاح** بعد صيانة الأولى.
+- **تخصيص كل سعة المجمع للوحدات** دون احتياطي، فلا يستطيع S2D الإصلاح في المكان.
+- **إهمال إعداد RDMA** (وDCB/PFC مع RoCE) فيتراجع الأداء إلى TCP العادي.
+
+#### استكشاف الأعطال
+
+1. **فشل `Enable-ClusterStorageSpacesDirect`:** أعد `Test-Cluster` بفئة Storage Spaces Direct؛ الأسباب المعتادة أقراص عليها أقسام قديمة، أو نوع ناقل غير مدعوم، أو أقراص غير متماثلة.
+2. **وحدة Degraded:** `Get-HealthFault` يحدد القرص أو العقدة، و`Get-StorageJob` يظهر الإصلاح الجاري.
+3. **وحدة Detached أو CSV في Redirected access:** غالباً فقدت عدة عقد في الوقت نفسه أو شبكة التخزين؛ أعد العقد وتحقق من الشبكة قبل أي إجراء.
+4. **أداء ضعيف:** تحقق أن RDMA يعمل فعلاً (`Get-SmbClientNetworkInterface` و`Get-NetAdapterRdma`)، وراجع تاريخ الأداء في WAC.
+5. **تشخيص شامل:** `Get-StorageSubSystem Cluster* | Debug-StorageSubSystem` وتقرير `Get-ClusterLog`.
+
+#### نقاط مهمة للامتحان
+
+- S2D: من 2 إلى 16 خادماً بأقراص محلية، Datacenter، عنقود فشل، ووحدات CSV عادة بـ ReFS.
+- لا RAID ولا SAN ولا MPIO؛ أقراص متماثلة؛ أسرع الأقراص تصبح ذاكرة مؤقتة (32 GB على الأقل).
+- ذاكرة إضافية 4 GB لكل TB من سعة الذاكرة المؤقتة.
+- عقدتان: انعكاس ثنائي أو مرونة متداخلة مع شاهد؛ ثلاث: انعكاس ثلاثي؛ أربع فأكثر: يضاف التكافؤ والتكافؤ المسرع بالانعكاس.
+- الصيانة: `Suspend-ClusterNode -Drain`، ثم `Resume-ClusterNode`، ثم انتظار `Get-StorageJob`.
+- `Test-Cluster` و`Enable-ClusterStorageSpacesDirect` و`New-Volume` هي أوامر النشر الأساسية.
+
+#### أسئلة مراجعة
+
+1. فرع يريد عنقود S2D من عقدتين يتحمل تعطل عقدة وقرص في الوقت نفسه. ما خيار المرونة، وما الشرط الإضافي؟
+   <details><summary>الإجابة</summary>المرونة المتداخلة (Nested resiliency) على عقدتين، مع شاهد للعنقود (سحابي أو مشاركة ملفات) للحفاظ على النصاب.</details>
+2. كل عقدة فيها 4 TB من أقراص الذاكرة المؤقتة. كم ذاكرة RAM إضافية يحتاج S2D لكل عقدة؟
+   <details><summary>الإجابة</summary>16 GB تقريباً، لأن المتطلب 4 GB لكل TB من سعة أقراص الذاكرة المؤقتة، فوق احتياج النظام والأحمال.</details>
+3. بعد صيانة العقدة الأولى أعدتها للعمل وأردت فوراً صيانة الثانية. ما الذي يجب التحقق منه أولاً ولماذا؟
+   <details><summary>الإجابة</summary>اكتمال مهام الإصلاح (`Get-StorageJob`) وعودة الوحدات إلى Healthy، لأن البيانات التي كُتبت أثناء غياب الأولى لم تُنسخ إليها بعد، وإيقاف عقدة أخرى قد يفقد آخر نسخة سليمة.</details>
+4. خوادمك متصلة بوحدة SAN عبر Fibre Channel. هل يمكن استخدام أقراص SAN في S2D؟
+   <details><summary>الإجابة</summary>لا. S2D يتطلب أقراصاً محلية متصلة بخادم واحد فقط؛ تخزين SAN يُستخدم مع العنقود بطريقة تقليدية لا مع S2D.</details>
+5. عنقود من أربع عقد بأربعة أقراص 8 TB لكل عقدة، مع احتياطي قرص لكل عقدة وانعكاس ثلاثي. ما السعة الصافية القصوى التقريبية؟
+   <details><summary>الإجابة</summary>32 TB: الخام 128 TB، ناقص 32 TB احتياطي = 96 TB، مقسومة على 3 نسخ.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع حالياً لاب مرتبط مباشرة بـ S2D، ولا بنك أسئلة لهذا الموضوع.
+- أقرب لاب: [لاب 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط، لأساسيات العنقود وCSV.
+- [وحدة 04-05: عنقدة تجاوز الفشل](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md)، والأقسام [5.3.b](#topic-5.3.b) و[5.3.f](#topic-5.3.f) و[3.1.i](03-virtual-machines.md#topic-3.1.i).
+
+<a id="topic-5.3.d"></a>
+### 5.3.d — إعداد Storage Replica وإدارتها (Configure and manage Storage Replica)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». **النسخ المتماثل للتخزين (Storage Replica - SR)** ينسخ **وحدات كاملة على مستوى الكتل (Block-level)** من خادم أو عنقود إلى آخر، للتعافي من الكوارث أو لعناقيد ممتدة بين موقعين. لأنه يعمل تحت نظام الملفات، فهو لا يهتم بنوع البيانات: ملفات، أو أجهزة افتراضية، أو قواعد بيانات؛ كل كتلة تُكتب على المصدر تُنسخ.
+
+**الفرق عن DFS-R:** DFS-R ينسخ **ملفات** بعد إغلاقها، ووجهته قابلة للكتابة، وتأخيره قد يصل ساعات. SR ينسخ **كتلاً** باستمرار، ووجهته **غير متاحة للاستخدام** أثناء النسخ (الوحدة مُنزلة Dismounted)، ويمكن أن يكون تأخيره صفراً في الوضع المتزامن.
+
+**الوضعان:**
+
+- **متزامن (Synchronous):** الكتابة تُسجل في سجل المصدر **وسجل الوجهة** قبل أن يُبلغ التطبيق بنجاحها، فلا تُفقد أي بيانات عند الفشل (RPO = 0)، لكن كل كتابة تنتظر رحلة الشبكة ذهاباً وإياباً. التوصية: متوسط زمن ذهاب وإياب **5 مللي ثانية أو أقل** وعرض نطاق يكفي حمل الكتابة، أي مواقع قريبة.
+- **غير متزامن (Asynchronous):** يُبلغ التطبيق بعد الكتابة في سجل المصدر، والنسخ يتبع بأسرع ما يمكن؛ يصلح للمسافات البعيدة، مع احتمال فقد آخر الكتابات. لا توصية زمنية له.
+
+الافتراضي متزامن، ويُغير بـ `-ReplicationMode Asynchronous`.
+
+**الطوبولوجيات:**
+
+| الطوبولوجيا | الوصف |
+|---|---|
+| خادم إلى خادم (Server-to-server) | خادمان مستقلان، والتجاوز يدوي |
+| عنقود إلى عنقود (Cluster-to-cluster) | عنقودان منفصلان في موقعين، والتجاوز يدوي أو منسق |
+| عنقود ممتد (Stretch cluster) | عنقود واحد عقده في موقعين، وكل موقع بتخزين غير متماثل؛ التجاوز تلقائي |
+| خادم إلى نفسه (Server-to-self) | بين وحدتين على الخادم نفسه |
+
+**المكونات:** **مجموعة النسخ (Replication group)** على كل طرف تضم وحدة بيانات أو أكثر **ووحدة سجل (Log volume)**، و**الشراكة (Partnership)** تربط مجموعة المصدر بمجموعة الوجهة. وSR يعتمد على السجل في كل أداء الكتابة، لذلك:
+
+- وحدة السجل يجب أن تكون **أسرع من وحدة البيانات** (SSD أو NVMe)، ولا يُشغل عليها أي حمل آخر.
+- حجم السجل الافتراضي **8 GB**، ويُعدل بـ `-LogSizeInBytes` حسب توصية `Test-SRTopology`.
+- وحدات البيانات على الطرفين **بالحجم نفسه تماماً**، ووحدات السجل بالحجم نفسه، والأقراص بنمط **GPT** لا MBR.
+- لا تُنسخ وحدة النظام ولا وحدة فيها ملف ترحيل الصفحات أو ملفات التفريغ.
+
+**المتطلبات الأخرى:** ميزة **Storage Replica** على كل خادم، وعضوية في مجال AD DS، و**Windows Server Datacenter**، أو **Standard** بقيود: منذ Windows Server 2019 تنسخ Standard **وحدة واحدة فقط بحجم حتى 2 TB**. والشبكة: SMB على **TCP 445** (و**5445** لـ SMB Direct مع iWARP)، وWS-Man على **5985** للإدارة، وICMP مطلوب لـ `Test-SRTopology` فقط. ويدعم SR تقييد الشبكة (`Set-SRNetworkConstraint`) لحصر النسخ في واجهات محددة، ويدعم ضغط البيانات المنقولة في الإصدارات الحديثة حسب الإصدار.
+
+**دورة الحياة:**
+
+1. `Test-SRTopology` لفترة تمثل الحمل الحقيقي، ينتج تقرير HTML بالتوصيات (حجم السجل، والقدرة على المتزامن).
+2. `New-SRPartnership` لإنشاء المجموعتين والشراكة، فيبدأ **النسخ الأولي للكتل (Initial block copy)**. ويمكن **البذر المسبق (Seeding)** إذا كانت الوجهة تحتوي نسخة قريبة من البيانات لتقليل النقل.
+3. المراقبة بـ `Get-SRGroup` و`(Get-SRGroup).Replicas` وعدادات الأداء وسجل الأحداث **Microsoft-Windows-StorageReplica/Admin**.
+4. **التجاوز (Failover):** عند الكارثة يُعكس الاتجاه بـ `Set-SRPartnership` فتصبح الوجهة مصدراً وتُنزل الوحدة للاستخدام.
+5. **اختبار التجاوز** دون قطع النسخ: منذ Windows Server 2019 يمكن ربط لقطة قابلة للكتابة من الوجهة مؤقتاً (`Mount-SRDestination`) ثم إزالتها.
+
+```mermaid
+sequenceDiagram
+    participant App as "تطبيق على SR-SRV01"
+    participant L1 as "سجل المصدر G:"
+    participant L2 as "سجل الوجهة G: على SR-SRV02"
+    participant D2 as "بيانات الوجهة F: (غير متاحة)"
+    App->>L1: كتابة
+    L1->>L2: نسخ عبر SMB 3 (445)
+    L2-->>L1: تأكيد
+    L1-->>App: نجاح الكتابة (متزامن: بعد تأكيد الوجهة)
+    L2->>D2: تفريغ إلى وحدة البيانات لاحقاً
+```
+
+#### مثال عملي
+
+موقعان متقاربان بزمن ذهاب وإياب 2 مللي ثانية. الخادمان `SR-SRV01` و`SR-SRV02` (Windows Server 2025 Datacenter)، على كل منهما `F:` للبيانات (2 TB) و`G:` للسجل (SSD بسعة 64 GB).
+
+```powershell
+Invoke-Command -ComputerName SR-SRV01, SR-SRV02 -ScriptBlock {
+    Install-WindowsFeature Storage-Replica, FS-FileServer -IncludeManagementTools -Restart }
+
+New-Item -Path C:\Temp -ItemType Directory -Force | Out-Null
+Test-SRTopology -SourceComputerName SR-SRV01 -SourceVolumeName F: -SourceLogVolumeName G: `
+    -DestinationComputerName SR-SRV02 -DestinationVolumeName F: -DestinationLogVolumeName G: `
+    -DurationInMinutes 30 -ResultPath C:\Temp
+
+New-SRPartnership -SourceComputerName SR-SRV01 -SourceRGName RG01 -SourceVolumeName F: -SourceLogVolumeName G: `
+    -DestinationComputerName SR-SRV02 -DestinationRGName RG02 -DestinationVolumeName F: -DestinationLogVolumeName G: `
+    -LogSizeInBytes 32GB -ReplicationMode Synchronous
+
+(Get-SRGroup -ComputerName SR-SRV02 -Name RG02).Replicas |
+    Select-Object DataVolume, ReplicationMode, ReplicationStatus, NumOfBytesRemaining
+```
+
+مخرجات تمثيلية أثناء النسخ الأولي ثم بعده:
+
+```text
+DataVolume ReplicationMode ReplicationStatus NumOfBytesRemaining
+---------- --------------- ----------------- -------------------
+F:\        Synchronous     InitialBlockCopy        30851203072
+
+DataVolume ReplicationMode ReplicationStatus NumOfBytesRemaining
+---------- --------------- ----------------- -------------------
+F:\        Synchronous     ContinuouslyReplicating            0
+```
+
+**التجاوز المخطط إلى الموقع الثاني** (مثلاً قبل صيانة الموقع الأول):
+
+```powershell
+Set-SRPartnership -NewSourceComputerName SR-SRV02 -SourceRGName RG02 `
+    -DestinationComputerName SR-SRV01 -DestinationRGName RG01
+```
+
+بعده تصبح `F:` على `SR-SRV02` متاحة، و`F:` على `SR-SRV01` غير متاحة وتستقبل النسخ. ولو كان أحدهما Windows Server Standard، فهذا التصميم مقبول ما دامت وحدة واحدة فقط بحجم لا يتجاوز 2 TB.
+
+#### الأخطاء الشائعة
+
+- **أقراص MBR** أو وحدات بيانات بأحجام غير متطابقة، فيرفض SR إنشاء الشراكة.
+- **وضع السجل على قرص أبطأ من البيانات** أو مشاركته مع أحمال أخرى، فتتباطأ كل كتابات التطبيق.
+- **الوضع المتزامن عبر رابط بعيد** بزمن مرتفع، فيصبح التطبيق بطيئاً جداً.
+- **محاولة فتح وحدة الوجهة لقراءة البيانات** أثناء النسخ؛ هي غير متاحة بالتصميم (استخدم اختبار التجاوز).
+- **نسخ أكثر من وحدة على Standard** أو وحدة أكبر من 2 TB.
+- **حجب المنافذ 445 و5985** بين الموقعين، أو حجب ICMP ثم الاستغراب من فشل `Test-SRTopology`.
+- **الاعتقاد أن SR بديل عن النسخ الاحتياطي**؛ الحذف والتلف يُنسخان فوراً.
+
+#### استكشاف الأعطال
+
+1. **فشل `New-SRPartnership`:** أعد `Test-SRTopology` واقرأ تقريره؛ الأسباب المعتادة: نمط القسم، أو اختلاف الأحجام، أو الجدار الناري، أو الميزة غير مثبتة على أحد الطرفين.
+2. **النسخ عالق في InitialBlockCopy طويلاً:** راقب `NumOfBytesRemaining` وعرض النطاق؛ ففكر في البذر المسبق أو تقييد الشبكة إلى واجهة أسرع.
+3. **تباطؤ التطبيقات بعد تفعيل SR:** قِس زمن الكتابة في السجل وزمن الشبكة؛ قد يلزم سجل أسرع أو التحول إلى غير المتزامن.
+4. **أحداث الخطأ:** سجل **Applications and Services Logs > Microsoft > Windows > StorageReplica > Admin** على الطرفين.
+5. **الوجهة تبدو فارغة بعد تجاوز طارئ:** تأكد أن التجاوز تم بـ `Set-SRPartnership` (أو بإزالة الشراكة في الكارثة الكاملة) وأن الوحدة أُنزلت فعلاً.
+
+#### نقاط مهمة للامتحان
+
+- SR ينسخ الكتل على مستوى الوحدة، متزامناً (RPO صفر، زمن 5 ms أو أقل) أو غير متزامن.
+- الوجهة غير متاحة أثناء النسخ؛ `Set-SRPartnership` يعكس الاتجاه، و`Mount-SRDestination` لاختبار التجاوز.
+- المتطلبات: GPT، وحدات بيانات متطابقة الحجم، وحدات سجل سريعة، سجل افتراضي 8 GB.
+- Standard (2019+): وحدة واحدة حتى 2 TB؛ Datacenter بلا هذا القيد.
+- المنافذ: 445 (و5445 لـ iWARP) و5985، وICMP لـ `Test-SRTopology`.
+- الطوبولوجيات: خادم إلى خادم، عنقود إلى عنقود، عنقود ممتد، خادم إلى نفسه.
+
+#### أسئلة مراجعة
+
+1. موقعان بينهما 40 مللي ثانية ذهاباً وإياباً، والمطلوب حماية وحدة 1 TB. أي وضع نسخ تختار؟
+   <details><summary>الإجابة</summary>غير متزامن، لأن الوضع المتزامن يوصى به لزمن 5 مللي ثانية أو أقل، و40 مللي ثانية ستبطئ كل كتابة للتطبيق بشكل كبير.</details>
+2. هل يمكن استخدام Windows Server 2025 Standard لنسخ وحدتين بحجم 1 TB لكل منهما؟
+   <details><summary>الإجابة</summary>لا، فقيود Standard هي وحدة واحدة فقط حتى 2 TB. يلزم Datacenter، أو دمج البيانات في وحدة واحدة لا تتجاوز 2 TB.</details>
+3. فريق التدقيق يريد التحقق من صلاحية البيانات في الموقع الثاني دون إيقاف النسخ. ما الطريقة؟
+   <details><summary>الإجابة</summary>اختبار التجاوز بربط لقطة قابلة للكتابة من وحدة الوجهة مؤقتاً (`Mount-SRDestination`) ثم إزالتها، وهذا متاح منذ Windows Server 2019.</details>
+4. بعد تفعيل SR المتزامن أصبحت كتابة قاعدة البيانات أبطأ بكثير، والشبكة سريعة. أين تبحث أولاً؟
+   <details><summary>الإجابة</summary>في وحدة السجل: يجب أن تكون أسرع من وحدة البيانات (SSD) ومخصصة لـ SR، لأن كل الكتابات تمر عبرها أولاً.</details>
+5. ما الأمر الذي يقيس قدرة البيئة ويوصي بحجم السجل قبل إنشاء الشراكة؟
+   <details><summary>الإجابة</summary>`Test-SRTopology`، الذي يُشغل لفترة تمثل الحمل وينتج تقريراً بالتوصيات.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع حالياً لاب مرتبط بـ Storage Replica، ولا بنك أسئلة لهذا الموضوع.
+- أقرب وحدة: [وحدة 04-05: عنقدة تجاوز الفشل](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md) للعناقيد الممتدة، و[وحدة 05-05: النسخ الاحتياطي والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
+- الأقسام المرتبطة: [5.2.c](#topic-5.2.c) للمقارنة مع DFS-R، و[3.1.n](03-virtual-machines.md#topic-3.1.n) عن Hyper-V Replica.
+
+<a id="topic-5.3.e"></a>
+### 5.3.e — إعداد إزالة تكرار البيانات (Configure Data Deduplication)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». في أي خادم ملفات توجد آلاف النسخ من الأجزاء نفسها: عروض تقديمية بإصدارات متعددة، وصور ISO متشابهة، وأقراص افتراضية لأجهزة VDI تحمل نظام التشغيل نفسه. **إزالة تكرار البيانات (Data Deduplication)** تجد هذه الأجزاء المكررة وتحفظها مرة واحدة، فتوفر مساحة كبيرة دون أن يلاحظ المستخدم أي تغيير.
+
+**كيف تعمل؟** إزالة التكرار في Windows **لاحقة للكتابة (Post-processing)**: الملفات تُكتب على القرص بشكل عادي، ثم تمر عليها لاحقاً **مهمة التحسين (Optimization job)** التي:
+
+1. تقسم الملف إلى **أجزاء متغيرة الحجم (Chunks)** بين 32 و128 KB تقريباً.
+2. تحسب بصمة لكل جزء، وتحفظ الأجزاء الجديدة فقط في **مخزن الأجزاء (Chunk store)** داخل مجلد `System Volume Information`، مع ضغطها.
+3. تستبدل الملف الأصلي **بنقطة إعادة توجيه (Reparse point)** تشير إلى أجزائه في المخزن.
+
+عند فتح الملف يعيد مرشح نظام الملفات تجميعه من الأجزاء بشكل شفاف. والكتابة الجديدة على ملف محسّن تُكتب بشكل عادي ثم يُعاد تحسينها لاحقاً. ولهذا لا تؤثر إزالة التكرار على أداء الكتابة لحظياً.
+
+**المهام الأربع:**
+
+| المهمة | العمل |
+|---|---|
+| التحسين (Optimization) | تقسيم الملفات وإزالة التكرار وضغطها |
+| جمع المهملات (Garbage Collection) | استعادة مساحة الأجزاء التي لم يعد أي ملف يشير إليها (بعد حذف الملفات) |
+| الفحص (Scrubbing) | التحقق من سلامة المخزن وإصلاح التلف من نسخ احتياطية للأجزاء الأكثر استخداماً |
+| إلغاء التحسين (Unoptimization) | إعادة الملفات إلى شكلها الكامل، عند تعطيل الميزة على الوحدة |
+
+وتعمل المهام بجدول افتراضي، ويمكن تشغيلها يدوياً بـ `Start-DedupJob`.
+
+**أنواع الاستخدام (Usage types):** عند تفعيل الميزة على وحدة تختار نوعاً يضبط الإعدادات تلقائياً:
+
+| النوع | الحمل | خصائص |
+|---|---|---|
+| Default | خادم ملفات عام: مشاركات الفرق ومجلدات المستخدمين وبرامج التطوير | لا يحسّن الملفات الحديثة جداً (حد أدنى لعمر الملف)، ويعمل في الخلفية |
+| HyperV | **VDI** (أقراص الأجهزة الافتراضية لأسطح المكتب) | يحسّن الملفات المفتوحة، ومخصص لهذا الحمل تحديداً |
+| Backup | تطبيقات النسخ الاحتياطي الافتراضية مثل DPM | إعدادات أكثر عدوانية لبيانات النسخ الاحتياطي |
+
+**الأحمال المناسبة وغير المناسبة:** موصى بها دائماً: خوادم الملفات العامة، وVDI، ومستودعات النسخ الاحتياطي الافتراضية. تُقيَّم أولاً: مضيفات Hyper-V العامة، وخوادم SQL، وخوادم تطبيقات الأعمال. وغير مناسبة: الملفات التي تتغير باستمرار وتبقى مفتوحة (قواعد بيانات تعمل، وأجهزة افتراضية عامة غير VDI).
+
+**القيود المهمة:**
+
+- لا تعمل على **وحدة النظام أو الإقلاع**، ولا على الأقراص القابلة للإزالة.
+- تعمل على **NTFS**، وعلى **ReFS** منذ Windows Server 2019.
+- الملفات الصغيرة جداً (أقل من 32 KB) لا تُحسّن، وكذلك الملفات ذات السمات الممتدة وبعض الملفات المشفرة.
+- النسخ الاحتياطي يجب أن يكون **واعياً بإزالة التكرار** لنسخ المخزن بكفاءة، وإلا قرأ الملفات كاملة.
+- نسخ ملف محسّن إلى وحدة أخرى ينقله **كاملاً** بعد إعادة تجميعه.
+- إلغاء التحسين يحتاج مساحة حرة تكفي الملفات بحجمها الكامل.
+- في عنقود الفشل يجب تثبيت الميزة على **كل العقد**.
+
+**التقييم قبل التفعيل:** الأداة **DDPEval.exe** (في `C:\Windows\System32` بعد تثبيت الميزة) تقدر التوفير المتوقع على مجلد أو مشاركة قبل تفعيل أي شيء.
+
+```mermaid
+flowchart LR
+    W["كتابة عادية للملفات"] --> OPT["مهمة التحسين<br/>حسب العمر والجدول"]
+    OPT --> CH["تقسيم إلى أجزاء 32-128 KB<br/>بصمة + ضغط"]
+    CH --> CS["مخزن الأجزاء<br/>System Volume Information"]
+    OPT --> RP["الملف يصبح Reparse point"]
+    DEL["حذف ملفات"] --> GC["جمع المهملات يستعيد المساحة"]
+    CS --> SC["الفحص يتحقق من السلامة"]
+```
+
+#### مثال عملي
+
+وحدة `E:` على `FS01` حجمها 4 TB، فيها 3.2 TB من مشاركات الأقسام.
+
+```powershell
+Install-WindowsFeature FS-Data-Deduplication
+DDPEval.exe E:\Shares
+```
+
+مقتطف تمثيلي من التقييم:
+
+```text
+Evaluated folder: E:\Shares
+Processed files size: 3.20TB
+Optimized files size: 1.34TB
+Space savings percent: 58
+```
+
+التقدير 58% يعني أن 3.2 TB ستصبح نحو 1.34 TB (3.2 × 0.42). نفعّل الميزة:
+
+```powershell
+Enable-DedupVolume -Volume 'E:' -UsageType Default
+Set-DedupVolume -Volume 'E:' -MinimumFileAgeDays 3 -ExcludeFolder 'E:\Shares\Scratch'
+Start-DedupJob -Volume 'E:' -Type Optimization -Memory 50
+Get-DedupJob
+# after the job finishes
+Get-DedupStatus -Volume 'E:' | Select-Object Volume, FreeSpace, SavedSpace, OptimizedFilesCount, InPolicyFilesCount
+```
+
+مخرجات تمثيلية:
+
+```text
+Volume FreeSpace SavedSpace OptimizedFilesCount InPolicyFilesCount
+------ --------- ---------- ------------------- ------------------
+E:     2.61 TB   1.83 TB                 912337             915004
+```
+
+`InPolicyFilesCount` أكبر قليلاً من `OptimizedFilesCount` لأن بعض الملفات ما زالت أحدث من حد العمر أو مفتوحة. وبعد حذف أرشيف كبير نشغل `Start-DedupJob -Volume E: -Type GarbageCollection` لاستعادة المساحة فوراً بدلاً من انتظار الجدول الأسبوعي.
+
+ولمضيف VDI نفعّل على وحدة أقراص أسطح المكتب: `Enable-DedupVolume -Volume 'V:' -UsageType HyperV`.
+
+#### الأخطاء الشائعة
+
+- **تفعيلها على وحدة النظام C:**؛ غير مدعوم.
+- **اختيار HyperV لمضيف أجهزة افتراضية عامة** (خوادم وقواعد بيانات)؛ هذا النوع مخصص لـ VDI.
+- **حذف بيانات كثيرة وانتظار تحرر المساحة فوراً**؛ المساحة تعود بعد جمع المهملات.
+- **تعطيل الميزة دون مساحة كافية** لإلغاء التحسين، فتمتلئ الوحدة.
+- **برنامج نسخ احتياطي غير واعٍ بها** يقرأ كل الملفات مجمعة، فتطول النسخ وتزيد.
+- **تثبيتها على عقدة واحدة من عنقود** فتظهر الملفات تالفة عند انتقال الوحدة إلى عقدة أخرى بلا الميزة.
+
+#### استكشاف الأعطال
+
+1. **لا توفير بعد التفعيل:** الملفات أحدث من `MinimumFileAgeDays` أو المهمة لم تعمل؛ راجع `Get-DedupJob` و`Get-DedupSchedule`.
+2. **أخطاء في قراءة ملفات محسنة:** شغّل `Start-DedupJob -Type Scrubbing -Full` وراجع سجل **Microsoft > Windows > Deduplication > Scrubbing**.
+3. **المساحة لا تعود بعد الحذف:** شغّل GarbageCollection يدوياً (و`-Full` لاستعادة أعمق).
+4. **أداء قراءة أبطأ لملفات معينة:** الملفات كثيرة التجزئة على HDD؛ استثنِ المجلدات النشطة جداً بـ `-ExcludeFolder`.
+5. **الحالة العامة:** `Get-DedupVolume` و`Get-DedupStatus` و`Get-DedupMetadata` للمخزن.
+
+#### نقاط مهمة للامتحان
+
+- الميزة `FS-Data-Deduplication`، والتفعيل بـ `Enable-DedupVolume -UsageType Default|HyperV|Backup`.
+- لاحقة للكتابة: أجزاء متغيرة الحجم في مخزن الأجزاء، والملف يصبح Reparse point.
+- المهام: Optimization وGarbageCollection وScrubbing وUnoptimization.
+- لا تعمل على وحدة النظام أو الإقلاع؛ تعمل على NTFS، وعلى ReFS منذ 2019.
+- HyperV لـ VDI فقط، وBackup لتطبيقات النسخ الاحتياطي الافتراضية، وDDPEval لتقدير التوفير.
+
+#### أسئلة مراجعة
+
+1. تريد تقدير التوفير على مشاركة قبل تفعيل أي ميزة. أي أداة تستخدم؟
+   <details><summary>الإجابة</summary>DDPEval.exe، التي تقدر التوفير المتوقع على مجلد محلي أو مشاركة شبكية دون تغيير البيانات.</details>
+2. حذفت 500 GB من وحدة مفعّل عليها إزالة التكرار، لكن المساحة الحرة لم تزد. لماذا؟
+   <details><summary>الإجابة</summary>الأجزاء ما زالت في مخزن الأجزاء حتى تعمل مهمة جمع المهملات وتزيل الأجزاء التي لم يعد يشير إليها أي ملف. شغّلها يدوياً بـ `Start-DedupJob -Type GarbageCollection`.</details>
+3. أي نوع استخدام تختار لوحدة تحمل أقراص أسطح مكتب افتراضية VDI؟
+   <details><summary>الإجابة</summary>HyperV، لأنه مصمم لأحمال VDI ويحسّن الملفات المفتوحة.</details>
+4. هل يمكن تفعيل إزالة التكرار على وحدة ReFS في Windows Server 2025؟
+   <details><summary>الإجابة</summary>نعم، فدعم ReFS متاح منذ Windows Server 2019.</details>
+5. عنقود فشل بعقدتين فيه وحدة مزالة التكرار، وبعد انتقالها إلى العقدة الثانية لم تُفتح الملفات. ما السبب المرجح؟
+   <details><summary>الإجابة</summary>الميزة غير مثبتة على العقدة الثانية؛ يجب تثبيت Data Deduplication على كل عقد العنقود لأن المرشح مطلوب لقراءة الملفات المحسنة.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن (يشمل Data Deduplication)](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [5.1.c](#topic-5.1.c) لتعامل Azure File Sync مع إزالة التكرار.
+
+<a id="topic-5.3.f"></a>
+### 5.3.f — إعداد SMB Direct (SMB عبر RDMA) (Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]))
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». في الاتصال العادي تمر كل حزمة عبر مكدس TCP/IP في نظام التشغيل، فيستهلك المعالج وقتاً في النسخ بين الذاكرة والبطاقة. مع سرعات 25 و100 Gbps يصبح المعالج نفسه عنق الزجاجة. **الوصول المباشر عن بعد إلى الذاكرة (Remote Direct Memory Access - RDMA)** يسمح لبطاقة الشبكة بنقل البيانات **مباشرة بين ذاكرة الجهازين** دون إشراك المعالج تقريباً، فيحقق إنتاجية عالية جداً وزمن استجابة منخفضاً واستهلاكاً قليلاً للمعالج. و**SMB Direct** هو استخدام SMB 3 لهذه البطاقات.
+
+**أين يُستخدم؟** حركة التخزين بين العقد في **Storage Spaces Direct**، والوصول من مضيفات Hyper-V إلى **Scale-Out File Server**، و**الترحيل الحي (Live Migration) عبر SMB**، و**Storage Replica**. باختصار: حيثما تكون حركة SMB كثيفة بين الخوادم في مركز البيانات، لا بين المستخدمين والخادم.
+
+**أنواع RDMA:**
+
+| النوع | الأساس | متطلبات الشبكة |
+|---|---|---|
+| iWARP | يعمل فوق TCP | لا يحتاج إعداداً خاصاً للسويتشات؛ منفذ SMB Direct هو 5445 |
+| RoCE (الإصدار 2 هو الشائع) | يعمل فوق UDP/IP | يحتاج شبكة **دون فقد (Lossless)**: إعداد **DCB** مع **PFC** وETS على المضيفات **والسويتشات** |
+| InfiniBand | شبكة خاصة | بطاقات وسويتشات InfiniBand |
+
+لذلك فإن iWARP أبسط تشغيلياً، وRoCE شائع لكنه حساس جداً لإعداد السويتشات: خطأ في PFC يعني فقد حزم وأداء أسوأ من TCP.
+
+**كيف يُفعّل؟** لا يوجد «زر» خاص لتشغيل SMB Direct: إذا كانت البطاقات تدعم RDMA وكان RDMA مفعلاً عليها في **الطرفين**، فإن SMB 3 يكتشف ذلك عبر **SMB Multichannel** ويستخدم RDMA تلقائياً. لذلك فالشروط:
+
+1. بطاقات تدعم RDMA ومشغلات معتمدة، وRDMA مفعل (`Enable-NetAdapterRdma`).
+2. **SMB Multichannel مفعل** (الافتراضي) على العميل والخادم.
+3. لـ RoCE: ميزة **Data Center Bridging** وإعداد سياسات QoS: تعليم حركة SMB Direct بأولوية (عادة 3)، وتفعيل التحكم بالتدفق لهذه الأولوية فقط، وحجز نسبة من عرض النطاق، وتعطيل قبول إعدادات DCBX من السويتش إذا كان التصميم يقتضي ذلك.
+4. **التجميع (Teaming):** تجميع LBFO التقليدي **لا يدعم RDMA**؛ أما **Switch Embedded Teaming (SET)** في المحول الافتراضي لـ Hyper-V فيدعمه عبر بطاقات افتراضية للمضيف مفعل عليها RDMA.
+
+وفي Windows Server 2025 تتوفر **Network ATC** التي تطبق إعدادات الشبكة المقصودة (إدارة، وحوسبة، وتخزين) بما فيها RDMA وDCB بشكل متسق على كل العقد، فتقلل أخطاء الإعداد اليدوي.
+
+**التحقق:** `Get-NetAdapterRdma` يظهر البطاقات وحالة RDMA. `Get-SmbClientNetworkInterface` و`Get-SmbServerNetworkInterface` يظهران «RDMA Capable». و`Get-SmbMultichannelConnection` يظهر هل الاتصال الحالي يستخدم RDMA. وفي Performance Monitor عدادات **SMB Direct Connection** و**RDMA Activity**؛ إذا كانت صفراً أثناء نسخ كبير فالحركة تمر عبر TCP.
+
+**التعطيل للاختبار:** `Disable-NetAdapterRdma <name>` لبطاقة، أو `Set-NetOffloadGlobalSetting -NetworkDirect Disabled` لكل البطاقات؛ ومقارنة الأداء قبل وبعد طريقة جيدة لإثبات أن RDMA يعمل.
+
+```mermaid
+flowchart LR
+    subgraph H1["Hyper-V Host1"]
+        A1["SMB client"] --> N1["NIC RDMA<br/>RoCE v2 + PFC أولوية 3"]
+    end
+    subgraph S1["SOFS Node1"]
+        N2["NIC RDMA"] --> B1["SMB server"]
+    end
+    N1 -- "SMB Direct: ذاكرة إلى ذاكرة دون مكدس TCP" --> SW["سويتش: DCB/PFC أولوية 3<br/>(ليس مطلوباً لـ iWARP)"] --> N2
+```
+
+#### مثال عملي
+
+مضيف Hyper-V `HV01` يصل إلى `SOFS01` ببطاقتي 25 Gbps من نوع RoCE v2. نضبط DCB على المضيف (ويجب ضبط السويتشات بالأولوية نفسها من فريق الشبكات):
+
+```powershell
+Install-WindowsFeature Data-Center-Bridging
+
+New-NetQosPolicy -Name 'SMB' -NetDirectPortMatchCondition 445 -PriorityValue8021Action 3
+New-NetQosPolicy -Name 'Cluster' -Cluster -PriorityValue8021Action 7
+Enable-NetQosFlowControl -Priority 3
+Disable-NetQosFlowControl -Priority 0,1,2,4,5,6,7
+New-NetQosTrafficClass -Name 'SMB' -Priority 3 -BandwidthPercentage 50 -Algorithm ETS
+Set-NetQosDcbxSetting -Willing $false -Confirm:$false
+Enable-NetAdapterQos -Name 'Storage1','Storage2'
+Enable-NetAdapterRdma -Name 'Storage1','Storage2'
+```
+
+التحقق على الطرفين:
+
+```powershell
+Get-NetAdapterRdma | Select-Object Name, Enabled
+Get-SmbClientNetworkInterface | Where-Object RdmaCapable | Select-Object FriendlyName, RdmaCapable, Speed
+# while copying a large file to \\SOFS01\VMs
+Get-SmbMultichannelConnection -ServerName SOFS01 |
+    Select-Object ClientInterfaceFriendlyName, ClientRdmaCapable, ServerRdmaCapable
+```
+
+مخرجات تمثيلية:
+
+```text
+Name     Enabled
+----     -------
+Storage1    True
+Storage2    True
+
+FriendlyName RdmaCapable Speed
+------------ ----------- -----
+Storage1            True 25 Gbps
+Storage2            True 25 Gbps
+
+ClientInterfaceFriendlyName ClientRdmaCapable ServerRdmaCapable
+--------------------------- ----------------- -----------------
+Storage1                                 True              True
+Storage2                                 True              True
+```
+
+ثم نستخدم SMB للترحيل الحي ليستفيد من RDMA:
+
+```powershell
+Set-VMHost -VirtualMachineMigrationPerformanceOption SMB
+```
+
+#### الأخطاء الشائعة
+
+- **ضبط PFC على المضيفات دون السويتشات** (أو بأولوية مختلفة) مع RoCE، فتُفقد الحزم ويسوء الأداء.
+- **تجميع البطاقات بـ LBFO** ثم توقع RDMA؛ استخدم SET أو بطاقات منفصلة.
+- **تعطيل SMB Multichannel**، فلا يكتشف SMB قدرة RDMA.
+- **تفعيل RDMA على طرف واحد فقط.**
+- **إغلاق المنفذ 5445** في بيئة iWARP.
+- **الحكم على عمل RDMA من `Get-NetAdapterRdma` وحده** دون التحقق من عدادات الأداء أثناء نقل فعلي.
+
+#### استكشاف الأعطال
+
+1. **الحركة تمر عبر TCP:** `Get-SmbMultichannelConnection` يظهر `RdmaCapable = False` لأحد الطرفين؛ راجع المشغل والبرامج الثابتة وتفعيل RDMA.
+2. **أداء متذبذب مع RoCE:** راجع عدادات PFC على البطاقات والسويتشات، و`Get-NetQosFlowControl` و`Get-NetAdapterQos` للتأكد من تطابق الأولويات.
+3. **عدادات RDMA Activity صفر:** تحقق من أن الوجهة تُخاطب عبر عنوان على البطاقة الداعمة لـ RDMA، ومن عدم تقييد Multichannel بواجهات أخرى (`Get-SmbMultichannelConstraint`).
+4. **عزل المشكلة:** عطّل RDMA مؤقتاً بـ `Set-NetOffloadGlobalSetting -NetworkDirect Disabled` وقارن، ثم أعد تفعيله.
+5. **في S2D:** `Test-Cluster` بفئة Network، وأداة Validate-DCB من Microsoft إن توفرت لبيئتك.
+
+#### نقاط مهمة للامتحان
+
+- SMB Direct = SMB 3 فوق RDMA: إنتاجية عالية، وزمن منخفض، واستهلاك قليل للمعالج.
+- أنواع RDMA: iWARP (فوق TCP، دون إعداد خاص للسويتشات، المنفذ 5445)، وRoCE (يحتاج DCB/PFC على المضيفات والسويتشات)، وInfiniBand.
+- يعمل تلقائياً عبر SMB Multichannel عندما يدعم الطرفان RDMA.
+- LBFO لا يدعم RDMA؛ SET يدعمه.
+- التحقق: `Get-NetAdapterRdma` و`Get-SmbClientNetworkInterface` و`Get-SmbMultichannelConnection` وعدادات SMB Direct.
+
+#### أسئلة مراجعة
+
+1. فريق الشبكات لا يستطيع ضبط DCB على السويتشات. أي نوع RDMA يناسب العنقود الجديد؟
+   <details><summary>الإجابة</summary>iWARP، لأنه يعمل فوق TCP ولا يحتاج شبكة دون فقد، بينما RoCE يتطلب إعداد PFC على السويتشات.</details>
+2. مضيف Hyper-V يجمع بطاقتي RDMA بفريق LBFO، والحركة إلى SOFS لا تستخدم RDMA. لماذا؟
+   <details><summary>الإجابة</summary>لأن تجميع LBFO لا يدعم RDMA. الحل استخدام Switch Embedded Teaming مع بطاقات افتراضية للمضيف مفعل عليها RDMA، أو استخدام البطاقتين منفصلتين.</details>
+3. ما الإعداد الذي يجب أن يبقى مفعلاً لكي يكتشف SMB قدرة RDMA ويستخدمها؟
+   <details><summary>الإجابة</summary>SMB Multichannel على العميل والخادم، لأنه الآلية التي تكتشف الواجهات وقدراتها وتختار RDMA.</details>
+4. كيف تثبت أن نسخ ملف كبير يستخدم SMB Direct فعلاً؟
+   <details><summary>الإجابة</summary>أثناء النسخ: `Get-SmbMultichannelConnection` يظهر RDMA Capable للطرفين، وعدادات Performance Monitor «SMB Direct Connection» و«RDMA Activity» تتحرك. ومقارنة الأداء مع تعطيل RDMA مؤقتاً تؤكد ذلك.</details>
+5. في بيئة RoCE v2، ما الأولوية التي يجب تفعيل التحكم بالتدفق (PFC) لها؟
+   <details><summary>الإجابة</summary>الأولوية المخصصة لحركة SMB Direct في سياسة QoS (عادة 3)، وحدها، مع تعطيل PFC لبقية الأولويات، وبالقيمة نفسها على السويتشات.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع حالياً لاب مرتبط بـ SMB Direct (يحتاج بطاقات RDMA حقيقية)، ولا بنك أسئلة لهذا الموضوع.
+- أقرب لاب لمفاهيم الشبكات في Hyper-V: [لاب 04-04-03: تجميع SET وQoS في Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط.
+- [وحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md)، والأقسام [3.1.l](03-virtual-machines.md#topic-3.1.l) و[5.3.c](#topic-5.3.c) و[5.2.e](#topic-5.2.e).
+
+<a id="topic-5.3.g"></a>
+### 5.3.g — إعداد جودة خدمة التخزين (Configure Storage QoS)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». عندما تتشارك عشرات الأجهزة الافتراضية تخزيناً واحداً تظهر مشكلة **الجار المزعج (Noisy neighbor)**: جهاز واحد يشغل نسخاً احتياطياً أو تقريراً ثقيلاً فيستهلك معظم عمليات الإدخال والإخراج، وتتباطأ بقية الأجهزة. **جودة خدمة التخزين (Storage Quality of Service - Storage QoS)** تقيس أداء كل قرص افتراضي مركزياً وتفرض **حدوداً دنيا وقصوى**.
+
+**أين تعمل؟** في سيناريوهين:
+
+1. **Hyper-V مع Scale-Out File Server:** عنقود SOFS يقدم المشاركات، ومضيفات Hyper-V تستهلكها.
+2. **Hyper-V مع Cluster Shared Volumes:** على عنقود Hyper-V نفسه، بما فيه العناقيد المتقاربة الفائقة على S2D.
+
+وفي العنقود يوجد مورد **Storage QoS Policy Manager** (يظهر كمورد «Storage Qos Resource» في مجموعة العنقود الأساسية) يجمع القياسات من كل المضيفات ويرسل إليها التعديلات، فيعمل الضبط كحلقة مستمرة. ودعم Hyper-V لـ Storage QoS مفعل افتراضياً.
+
+**المفاهيم:**
+
+- **IOPS المعيارية (Normalized IOPS):** كل عملية حجمها **8 KB أو أقل** تُحسب عملية واحدة، والأكبر تُحسب عدة عمليات؛ فطلب بحجم 256 KB يُحسب 32 عملية معيارية. يمكن تغيير حجم المعيار على مستوى العنقود، والافتراضي 8 KB.
+- **التدفق (Flow):** كل مقبض ملف يفتحه Hyper-V لقرص VHD/VHDX، أي عملياً كل قرص افتراضي لكل جهاز.
+- **السياسة (Policy):** تُخزن في قاعدة بيانات العنقود، وخصائصها: `MinimumIOPS` (الحجز Reservation)، و`MaximumIOPS` (الحد Limit)، و`MaximumIOBandwidth`، ونوع السياسة.
+
+**نوعا السياسات:**
+
+| النوع | الاسم القديم | السلوك |
+|---|---|---|
+| مخصصة (Dedicated) | MultiInstance | الحد الأدنى والأقصى يُطبقان على **كل قرص افتراضي منفرداً** |
+| مجمعة (Aggregated) | SingleInstance | الحد الأدنى والأقصى **مشتركان** بين كل الأقراص المرتبطة بالسياسة |
+
+مثال للفرق: سياسة بحد أقصى 500 IOPS ترتبط بثلاثة أقراص. إن كانت مخصصة فكل قرص يصل إلى 500 (المجموع حتى 1500). وإن كانت مجمعة فالثلاثة معاً لا يتجاوزون 500. المخصصة مناسبة لفئات الخدمة («كل جهاز من الفئة الذهبية يحصل على...»)، والمجمعة مناسبة لحصة مستأجر أو تطبيق كامل. ويمكن تعديل الاسم والحدود بعد الإنشاء، لكن **نوع السياسة لا يتغير** بعد إنشائها.
+
+**الحد الأدنى ليس سحراً:** إذا كان مجموع الحدود الدنيا أكبر مما يستطيع التخزين تقديمه، لا يمكن تحقيقها، وتظهر الحالة **InsufficientThroughput**. وإذا ربطت قرصاً بمعرف سياسة غير موجودة تظهر **UnknownPolicyId**.
+
+**المراقبة دون سياسات:** حتى بلا أي سياسة يقيس Storage QoS أداء كل التدفقات، فيمكن معرفة الجار المزعج بـ `Get-StorageQosFlow` مرتبة حسب IOPS، ومعرفة أداء كل وحدة بـ `Get-StorageQosVolume`.
+
+**تمييز عن QoS المحلي القديم في Hyper-V:** يمكن ضبط `MinimumIOPS` و`MaximumIOPS` مباشرة على قرص جهاز على تخزين محلي غير عنقودي (`Set-VMHardDiskDrive`)، لكنه ضبط محلي لكل قرص دون إدارة مركزية. أما Storage QoS بالسياسات فهو المقصود في سيناريوهات SOFS وCSV.
+
+```mermaid
+flowchart LR
+    HV1["مضيف Hyper-V 1<br/>VM-SQL01.vhdx"] -- "قياسات التدفق" --> PM["Storage QoS Policy Manager<br/>(مورد في العنقود)"]
+    HV2["مضيف Hyper-V 2<br/>VM-Web01..03"] -- "قياسات" --> PM
+    PM -- "حدود معدلة لكل تدفق" --> HV1
+    PM -- "حدود معدلة" --> HV2
+    POL["سياسات: Gold مخصصة 500-5000<br/>Tenant-A مجمعة حد 3000"] --> PM
+```
+
+#### مثال عملي
+
+عنقود Hyper-V على CSV اسمه `HVCL01`. أجهزة الويب الثلاثة لمستأجر واحد يجب ألا تتجاوز معاً 3000 IOPS، وجهاز SQL يجب أن يضمن 1000 IOPS على الأقل ولا يتجاوز 8000.
+
+```powershell
+Get-ClusterResource -Cluster HVCL01 -Name 'Storage Qos Resource'
+
+$tenant = New-StorageQosPolicy -CimSession HVCL01 -Name 'Tenant-A-Web' -PolicyType Aggregated -MaximumIops 3000
+$sql    = New-StorageQosPolicy -CimSession HVCL01 -Name 'Gold-SQL' -PolicyType Dedicated -MinimumIops 1000 -MaximumIops 8000
+
+Get-VM -ComputerName (Get-ClusterNode -Cluster HVCL01).Name -Name 'VM-Web*' |
+    Get-VMHardDiskDrive | Set-VMHardDiskDrive -QoSPolicyID $tenant.PolicyId
+Get-VM -ComputerName (Get-ClusterNode -Cluster HVCL01).Name -Name 'VM-SQL01' |
+    Get-VMHardDiskDrive | Set-VMHardDiskDrive -QoSPolicyID $sql.PolicyId
+
+Get-StorageQosFlow -CimSession HVCL01 | Sort-Object StorageNodeIOPS -Descending |
+    Format-Table InitiatorName, Status, MinimumIops, MaximumIops, StorageNodeIOPS -AutoSize
+```
+
+مخرجات تمثيلية:
+
+```text
+InitiatorName Status MinimumIops MaximumIops StorageNodeIOPS
+------------- ------ ----------- ----------- ---------------
+VM-SQL01      Ok            1000        8000            6120
+VM-Web02      Ok               0        1650            1590
+VM-Web01      Ok               0         900             870
+VM-Web03      Ok               0         450             410
+```
+
+لاحظ كيف وزع مدير السياسات الحد المجمع 3000 على أجهزة الويب حسب حملها (1650 + 900 + 450 = 3000). وحساب المعيار: جهاز يرسل 1000 طلب في الثانية بحجم 64 KB يُحسب 1000 × 8 = 8000 IOPS معيارية، أي أنه يصل إلى حد `Gold-SQL` رغم أن عدد طلباته الفعلي 1000 فقط.
+
+#### الأخطاء الشائعة
+
+- **اختيار Aggregated عندما يُقصد حد لكل جهاز**، فتتقاسم الأجهزة حداً صغيراً وتتباطأ كلها.
+- **محاولة تغيير نوع السياسة بعد إنشائها**؛ يجب إنشاء سياسة جديدة وإعادة الربط.
+- **ضبط حدود دنيا مجموعها يفوق قدرة التخزين**، فتظهر InsufficientThroughput ولا يُضمن شيء.
+- **نسيان أن IOPS معيارية**، فتُفاجأ بأن جهازاً بطلبات كبيرة يصطدم بالحد سريعاً.
+- **توقع عمل السياسات على تخزين محلي غير عنقودي**؛ Storage QoS بالسياسات لـ CSV وSOFS.
+- **حذف سياسة ما زالت أقراص مرتبطة بها**، فتظهر حالة UnknownPolicyId.
+
+#### استكشاف الأعطال
+
+1. **السياسات لا تُطبق:** تحقق أن مورد «Storage Qos Resource» في حالة Online في العنقود.
+2. **حالة InsufficientThroughput:** قارن مجموع الحدود الدنيا بقدرة التخزين الفعلية بـ `Get-StorageQosVolume`، وخفض الحجوزات أو وسّع التخزين.
+3. **UnknownPolicyId:** أعد ربط القرص بسياسة موجودة أو أعد إنشاء السياسة.
+4. **معرفة الجار المزعج:** `Get-StorageQosFlow | Sort-Object StorageNodeIOPS -Descending | Select-Object -First 5`.
+5. **أداء سياسة معينة:** `Get-StorageQosPolicy -Name 'Gold-SQL' | Get-StorageQosFlow` يعرض كل تدفقاتها وحالتها.
+
+#### نقاط مهمة للامتحان
+
+- Storage QoS لـ Hyper-V على CSV أو مع SOFS، ويديره مورد Policy Manager في العنقود.
+- IOPS معيارية بحجم 8 KB افتراضياً؛ طلب 256 KB = 32 عملية.
+- Dedicated: الحدود لكل قرص؛ Aggregated: الحدود مشتركة. النوع لا يتغير بعد الإنشاء.
+- `New-StorageQosPolicy`، ثم `Set-VMHardDiskDrive -QoSPolicyID`، ثم `Get-StorageQosFlow` للتحقق.
+- الحالات: Ok وInsufficientThroughput وUnknownPolicyId.
+
+#### أسئلة مراجعة
+
+1. تريد أن يحصل كل جهاز من فئة «فضية» على حد أقصى 1000 IOPS مستقلاً. أي نوع سياسة؟
+   <details><summary>الإجابة</summary>مخصصة (Dedicated)، لأن الحدود تُطبق على كل قرص افتراضي منفرداً.</details>
+2. مستأجر لديه عشرة أجهزة يجب ألا يتجاوز مجموع استهلاكها 5000 IOPS. أي نوع؟
+   <details><summary>الإجابة</summary>مجمعة (Aggregated)، لأن الحد الأقصى يُشارك بين كل الأقراص المرتبطة بالسياسة.</details>
+3. جهاز يرسل طلبات بحجم 32 KB بمعدل 500 طلب في الثانية. كم IOPS معيارية يستهلك؟
+   <details><summary>الإجابة</summary>2000، لأن كل طلب 32 KB يُحسب 4 عمليات معيارية بحجم 8 KB (500 × 4).</details>
+4. أنشأت سياسة Aggregated بالخطأ وتريدها Dedicated. ما الإجراء؟
+   <details><summary>الإجابة</summary>نوع السياسة لا يتغير بعد الإنشاء؛ أنشئ سياسة Dedicated جديدة، وأعد ربط الأقراص بها بـ `Set-VMHardDiskDrive -QoSPolicyID`، ثم احذف القديمة.</details>
+5. تظهر الحالة InsufficientThroughput على سياسة. ماذا تعني؟
+   <details><summary>الإجابة</summary>أن الحد الأدنى المطلوب لا يمكن تقديمه، لأن مجموع الحجوزات أكبر من قدرة التخزين أو التخزين مشغول؛ يجب تخفيض الحجوزات أو زيادة قدرة التخزين.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-05: عنقدة تجاوز الفشل](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md)، وانظر [3.1.i](03-virtual-machines.md#topic-3.1.i) و[5.3.c](#topic-5.3.c).
+
+<a id="topic-5.3.h"></a>
+### 5.3.h — اختيار أنظمة الملفات وإعدادها، ومنها NTFS وReFS (Select and configure file systems, including NTFS and ReFS)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». يقدم Windows Server نظامي ملفات رئيسيين للخوادم: **NTFS** نظام الملفات العام الناضج منذ عقود، و**ReFS** (Resilient File System) الأحدث المصمم للسلامة والحجم الكبير وأحمال الأجهزة الافتراضية. السؤال في الامتحان وفي العمل ليس «أيهما أفضل؟» بل «**أيهما يناسب هذا الحمل؟**»، والإجابة تأتي من معرفة ما ينفرد به كل منهما.
+
+**ما يقدمه ReFS:**
+
+- **تدفقات السلامة (Integrity streams):** مجاميع تحقق (Checksums) للبيانات الوصفية دائماً، واختيارياً لبيانات الملفات، فيكتشف التلف الصامت بدقة.
+- **الإصلاح الذاتي مع Storage Spaces:** على مساحة منعكسة أو تكافؤ، إذا اكتشف ReFS كتلة تالفة قرأ النسخة السليمة الأخرى وأصلح التالفة **والوحدة متصلة**. وإذا لم توجد نسخة بديلة أزال البيانات التالفة من مساحة الأسماء وأبقى الوحدة تعمل غالباً.
+- **الماسح (Scrubber):** مهمة دورية تفحص الوحدة وتكتشف التلف الكامن وتصلحه قبل أن يُقرأ.
+- **استنساخ الكتل (Block cloning):** نسخ ملف أو جزء منه بتعديل البيانات الوصفية فقط دون نسخ الكتل فعلياً؛ يسرّع دمج نقاط التفتيش (Checkpoints) في Hyper-V، ويستفيد منه برنامج النسخ الاحتياطي في المستودعات (Synthetic full backups).
+- **طول البيانات الصالحة المتناثر (Sparse VDL):** إنشاء أقراص VHDX ثابتة الحجم في ثوانٍ بدلاً من دقائق، لأن التصفير لا يُكتب فعلياً.
+- **التكافؤ المسرع بالانعكاس (Mirror-accelerated parity):** طبقتان في وحدة واحدة، وهو مدعوم في Windows Server على **S2D فقط**.
+- **الحجم:** حتى 35 PB للملف والوحدة.
+- **لقطات على مستوى الملف (File-level snapshots)** منذ Windows Server 2022، وإزالة التكرار منذ 2019.
+
+**ما لا يدعمه ReFS (ويبقى لـ NTFS):**
+
+| الميزة | NTFS | ReFS |
+|---|---|---|
+| الإقلاع من الوحدة (قرص النظام) | نعم | لا |
+| حصص الأقراص لكل مستخدم (Disk quotas) | نعم | لا |
+| تقليص الوحدة (Shrink) | نعم | لا |
+| نقل البيانات المفرغ إلى SAN (ODX) | نعم | لا |
+| المعاملات (Transactions) ومعرفات الكائنات (Object IDs) | نعم | لا |
+| الأسماء القصيرة 8.3 | نعم | لا (رسمياً) |
+| الوسائط القابلة للإزالة | نعم | لا |
+| تشفير نظام الملفات EFS | نعم | في Windows Server 2025 فقط |
+| BitLocker وACLs ونقاط الإعادة والارتباطات والـ USN journal ونسخ الظل | نعم | نعم |
+| أقصى حجم للملف والوحدة | 256 TB | 35 PB |
+
+**إرشادات الاختيار:**
+
+| الحمل | الاختيار | السبب |
+|---|---|---|
+| وحدة النظام والإقلاع | NTFS | ReFS غير قابل للإقلاع |
+| خادم ملفات عام يحتاج حصص المستخدمين أو EFS أو ضغط NTFS أو التقليص | NTFS | ميزات غير موجودة في ReFS |
+| وحدات CSV في S2D لأقراص Hyper-V | ReFS | استنساخ الكتل وSparse VDL والإصلاح مع المرونة |
+| مستودع نسخ احتياطي | ReFS | استنساخ الكتل وتدفقات السلامة |
+| CSV على SAN (iSCSI/FC) | NTFS | ReFS على CSV لا يستخدم الإدخال والإخراج المباشر (Direct I/O) ويعمل بوضع إعادة التوجيه، وODX والتجهيز الرقيق من المصفوفة تحتاج NTFS |
+| خدمات تحتاج المعاملات (برامج قديمة) | NTFS | لا معاملات في ReFS |
+
+**حجم وحدة التخصيص:** ReFS يدعم 4 KB و64 KB، و4 KB موصى به لمعظم الحالات، و64 KB للأحمال التسلسلية الكبيرة. وNTFS يدعم أحجاماً متعددة، و4 KB افتراضي لمعظم الوحدات.
+
+**تنبيهات تشغيلية:**
+
+- **لا تحويل في المكان** بين NTFS وReFS؛ يلزم نقل البيانات وإعادة التنسيق.
+- **إصدار ReFS على القرص** يُرقّى تلقائياً عند ربط الوحدة على نظام أحدث، فلا تعود الوحدة قابلة للقراءة على نظام أقدم؛ انتبه عند نقل الأقراص بين خوادم بإصدارات مختلفة.
+- **أدوات الإصلاح مختلفة:** NTFS يُصلح بـ `chkdsk` (مع `/scan` للفحص المتصل و`/spotfix` لإصلاح سريع)، أما ReFS فيصلح نفسه ولا يُستخدم معه `chkdsk` بالطريقة نفسها، وتوجد أداة `refsutil` للحالات الخاصة كاستخراج البيانات من وحدة تالفة.
+
+```mermaid
+flowchart TD
+    Q1{"وحدة إقلاع؟"} -- "نعم" --> NTFS1["NTFS"]
+    Q1 -- "لا" --> Q2{"تحتاج حصص مستخدمين أو EFS (قبل 2025) أو تقليص أو ODX؟"}
+    Q2 -- "نعم" --> NTFS2["NTFS"]
+    Q2 -- "لا" --> Q3{"CSV على SAN؟"}
+    Q3 -- "نعم" --> NTFS3["NTFS (Direct I/O)"]
+    Q3 -- "لا" --> Q4{"أقراص Hyper-V على S2D أو مستودع نسخ احتياطي؟"}
+    Q4 -- "نعم" --> REFS["ReFS"]
+    Q4 -- "لا" --> ANY["NTFS افتراضياً، أو ReFS مع Storage Spaces للسلامة"]
+```
+
+#### مثال عملي
+
+على `FS02` نجهز وحدتين: `F:` بـ ReFS لمستودع النسخ الاحتياطي على مساحة منعكسة، و`H:` بـ NTFS لمجلدات المستخدمين التي تحتاج حصص NTFS.
+
+```powershell
+Format-Volume -DriveLetter F -FileSystem ReFS -AllocationUnitSize 65536 -SetIntegrityStreams $true `
+    -NewFileSystemLabel 'BackupRepo' -Confirm:$false
+Format-Volume -DriveLetter H -FileSystem NTFS -AllocationUnitSize 4096 -NewFileSystemLabel 'Home' -Confirm:$false
+
+Get-Volume -DriveLetter F,H | Select-Object DriveLetter, FileSystem, AllocationUnitSize, FileSystemLabel
+Get-FileIntegrity -FileName 'F:\'
+fsutil fsinfo refsinfo F:
+```
+
+مخرجات تمثيلية:
+
+```text
+DriveLetter FileSystem AllocationUnitSize FileSystemLabel
+----------- ---------- ------------------ ---------------
+          F ReFS                    65536 BackupRepo
+          H NTFS                     4096 Home
+
+FileName Enabled Enforced
+-------- ------- --------
+F:\         True     True
+```
+
+اختيار 64 KB هنا لأن ملفات النسخ الاحتياطي كبيرة وتُكتب تسلسلياً. وتدفقات السلامة مفيدة في المستودع لأن التلف الصامت في ملف نسخ احتياطي لا يُكتشف إلا عند الاستعادة. ولملف كبير يُعاد كتابته باستمرار يمكن تعطيل السلامة عليه وحده: `Set-FileIntegrity -FileName 'F:\Temp\scratch.bin' -Enable $false`.
+
+ثم نحاول تفعيل حصص NTFS على `F:` لنرى الفرق: علامة التبويب **Quota** غير موجودة في خصائص وحدة ReFS، بينما تظهر في `H:`. والبديل على ReFS هو حصص FSRM على مستوى المجلد ([5.2.b](#topic-5.2.b)) إن كان متاحاً لبيئتك.
+
+#### الأخطاء الشائعة
+
+- **محاولة تثبيت Windows على وحدة ReFS** أو اختيار ReFS لقرص النظام.
+- **تنسيق CSV على SAN بـ ReFS** ثم ملاحظة أداء منخفض بسبب وضع إعادة التوجيه.
+- **انتظار الإصلاح الذاتي من ReFS على قرص بسيط**؛ يحتاج نسخة بديلة من Storage Spaces منعكسة أو تكافؤ.
+- **الحاجة لاحقاً إلى تقليص وحدة ReFS**؛ غير ممكن.
+- **نقل قرص ReFS من خادم أحدث إلى أقدم**، فيظهر RAW بسبب ترقية إصدار ReFS.
+- **تشغيل `chkdsk /f` بشكل روتيني على وحدات NTFS كبيرة** في ساعات العمل بدلاً من `/scan` ثم `/spotfix`.
+
+#### استكشاف الأعطال
+
+1. **وحدة NTFS تحتاج فحصاً:** `chkdsk E: /scan` أثناء التشغيل، ثم `chkdsk E: /spotfix` في نافذة قصيرة لإصلاح ما وُجد فقط. وحالة الحاجة إلى الفحص تظهر في `Get-Volume` (HealthStatus) وفي أحداث النظام.
+2. **أحداث تلف على ReFS:** راجع سجل **Microsoft > Windows > ReFS** (أو أحداث النظام)، وتحقق من وجود مرونة بنسختين لتمكين الإصلاح، وشغّل الماسح يدوياً من مهمة Data Integrity Scan المجدولة إذا لزم.
+3. **وحدة ReFS تظهر RAW بعد نقلها:** تحقق من إصدار ReFS ونسخة النظام؛ تُربط على نظام بالإصدار نفسه أو أحدث.
+4. **أداء CSV منخفض:** `Get-ClusterSharedVolumeState` يظهر هل الوحدة في وضع إعادة التوجيه وسبب ذلك (مثلاً ReFS على SAN).
+5. **ميزة غير متاحة في الواجهة:** تحقق من نظام الملفات أولاً بـ `Get-Volume`؛ كثير من «المشكلات» هي ميزات NTFS غير موجودة في ReFS.
+
+#### نقاط مهمة للامتحان
+
+- ReFS: تدفقات السلامة، والإصلاح المتصل مع Storage Spaces المرنة، والماسح، واستنساخ الكتل، وSparse VDL، وحتى 35 PB.
+- ReFS لا يدعم: الإقلاع، وحصص الأقراص، والتقليص، وODX، والمعاملات، والأسماء القصيرة، والوسائط القابلة للإزالة؛ وEFS فقط في 2025.
+- NTFS للنظام والإقلاع ولخوادم الملفات التي تحتاج ميزاته، ولـ CSV على SAN.
+- ReFS موصى به لـ CSV على S2D ولأقراص Hyper-V ولمستودعات النسخ الاحتياطي.
+- Mirror-accelerated parity على S2D فقط، وإزالة التكرار على ReFS منذ 2019.
+- لا تحويل في المكان بين النظامين.
+
+#### أسئلة مراجعة
+
+1. مستودع نسخ احتياطي يستخدم برنامجاً يدعم النسخ الكاملة الاصطناعية. أي نظام ملفات يسرّع ذلك ويوفر المساحة؟
+   <details><summary>الإجابة</summary>ReFS، لأن استنساخ الكتل يسمح بإنشاء النسخ الاصطناعية بالإشارة إلى الكتل الموجودة بدلاً من نسخها، فتكون أسرع وأقل استهلاكاً للمساحة.</details>
+2. خادم ملفات يحتاج حصصاً لكل مستخدم على مستوى الوحدة وتشفير EFS لبعض المجلدات، ويعمل بـ Windows Server 2022. أي نظام ملفات؟
+   <details><summary>الإجابة</summary>NTFS، لأن ReFS لا يدعم حصص الأقراص لكل مستخدم، وEFS على ReFS متاح في Windows Server 2025 فقط.</details>
+3. عنقود Hyper-V يستخدم CSV على مصفوفة iSCSI. أي نظام ملفات لـ CSV؟
+   <details><summary>الإجابة</summary>NTFS، لأن CSV بـ ReFS على SAN لا يستخدم الإدخال والإخراج المباشر ويعمل بوضع إعادة التوجيه، كما أن ODX يحتاج NTFS.</details>
+4. وحدة ReFS على قرص بسيط واحد، فهل تستطيع إصلاح كتلة تالفة تلقائياً؟
+   <details><summary>الإجابة</summary>لا تستطيع إعادة بنائها لأنها لا تملك نسخة بديلة؛ تكتشف التلف بتدفقات السلامة وتعزل البيانات التالفة. الإصلاح التلقائي يحتاج مساحة Storage Spaces منعكسة أو تكافؤ.</details>
+5. تحتاج تقليص وحدة F: بـ ReFS لإفساح مساحة لقسم جديد. ما الحل؟
+   <details><summary>الإجابة</summary>ReFS لا يدعم التقليص؛ يلزم نقل البيانات إلى مكان آخر وإعادة إنشاء الوحدة بالحجم المطلوب ثم إعادة البيانات.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-01: صلاحيات NTFS والمشاركة وFSRM والتخزين المرن (NTFS مقابل ReFS)](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
+- [لاب 04-03-02: أساسيات iSCSI: الهدف والبادئ والأقراص والوحدات](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-02-iscsi-target-basics/README.md) — المستوى الأساسي.
+- [لاب 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md).
+
+<a id="topic-5.3.i"></a>
+### 5.3.i — إعداد iSCSI وإدارته (Configure and manage iSCSI)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». **iSCSI** ينقل أوامر SCSI الخاصة بالأقراص عبر شبكة TCP/IP عادية، فيرى الخادم قرصاً بعيداً كأنه قرص محلي (تخزين على مستوى **الكتل Block-level**، لا مشاركة ملفات). وهو طريقة شائعة لتقديم **تخزين مشترك** لعناقيد الفشل دون شبكة Fibre Channel.
+
+**المصطلحات الأساسية:**
+
+| المصطلح | المعنى |
+|---|---|
+| البادئ (Initiator) | العميل الذي يرسل أوامر SCSI؛ مدمج في Windows (خدمة `MSiSCSI` وواجهة `iscsicpl.exe`) |
+| الهدف (Target) | الكائن على خادم التخزين الذي يعرض الأقراص للبادئات المسموح لها |
+| IQN | الاسم الفريد بصيغة `iqn.<سنة-شهر>.<نطاق معكوس>:<معرف>` |
+| البوابة (Portal) | عنوان IP ومنفذ للهدف، والمنفذ الافتراضي **TCP 3260** |
+| LUN | وحدة منطقية؛ في خادم iSCSI من Windows هي **ملف VHDX** |
+| الاكتشاف (Discovery) | سؤال البوابة عن الأهداف المتاحة (SendTargets)، أو عبر خادم iSNS |
+| الجلسة والاتصال | جلسة دخول بين البادئ والهدف، وفيها اتصال TCP أو أكثر |
+
+**خادم iSCSI في Windows (iSCSI Target Server):** خدمة دور ضمن File and Storage Services (الميزة `FS-iSCSITarget-Server`). الأقراص فيه **أقراص iSCSI افتراضية** بصيغة VHDX حتى 64 TB، ديناميكية افتراضياً أو ثابتة الحجم أو تفاضلية. والهدف يحدد البادئات المسموح لها بمعرفاتها: IQN (الأفضل لأنه لا يتغير بتغير العنوان)، أو عنوان IP أو MAC أو اسم DNS. ويمكن أن يكون الدور نفسه عنقودياً لإتاحة عالية. ويُدار من **Server Manager > File and Storage Services > iSCSI** أو من وحدة PowerShell `IscsiTarget`.
+
+**المصادقة:** **CHAP** يجعل البادئ يثبت هويته بسر مشترك قبل الدخول، و**CHAP المتبادل (Mutual CHAP)** يجعل الهدف يثبت هويته أيضاً. وسر CHAP في بادئ Microsoft بين 12 و16 حرفاً. وCHAP **مصادقة فقط وليس تشفيراً**؛ لذلك تُعزل شبكة التخزين.
+
+**تصميم شبكة iSCSI:**
+
+- شبكة أو VLAN **مخصصة** للتخزين، ويُفضل مساران منفصلان بشبكتين فرعيتين.
+- بطاقات التخزين **بلا بوابة افتراضية ولا تسجيل في DNS**.
+- لتعدد المسارات استخدم **MPIO** وليس تجميع البطاقات (Teaming غير مدعوم لمسار بيانات البادئ البرمجي).
+- الإطارات الكبيرة (Jumbo frames) من الطرف إلى الطرف أو لا تستخدمها أبداً.
+- عطّل استماع الهدف على واجهة الإدارة.
+
+**MPIO (Multipath I/O):** ميزة `Multipath-IO`، ويُطالب برنامج DSM من Microsoft بأقراص iSCSI بالأمر `Enable-MSDSMAutomaticClaim -BusType iSCSI` (يحتاج إعادة تشغيل أول مرة). **بدون MPIO تظهر جلستان إلى LUN واحد كقرصين منفصلين**، وهذا خطر على البيانات. وسياسات موازنة الحمل:
+
+| السياسة | السلوك |
+|---|---|
+| Failover Only | مسار نشط واحد والبقية احتياط |
+| Round Robin | كل المسارات نشطة بالتناوب |
+| Round Robin with Subset | مجموعة نشطة ومسارات احتياط |
+| Least Queue Depth | المسار ذو أقل طلبات معلقة |
+| Weighted Paths | أوزان يحددها المسؤول |
+| Least Blocks | المسار ذو أقل بايتات معلقة |
+
+**دورة العمل على البادئ:** تشغيل خدمة MSiSCSI تلقائياً، ثم إضافة بوابة الهدف، ثم الاتصال بالهدف **بشكل دائم (Persistent)** ليعود بعد إعادة التشغيل مع تفعيل تعدد المسارات، ثم القرص يظهر Offline بسبب سياسة SAN، فيُجعل Online ويُهيأ ويُنسق ([5.3.a](#topic-5.3.a)). وفي العنقود يُهيأ القرص على عقدة واحدة فقط ثم يُضاف إلى العنقود.
+
+```mermaid
+flowchart LR
+    subgraph I["SRV-CLN01 (بادئ + MPIO)"]
+        A["iSCSI-A 10.0.110.71"]
+        B["iSCSI-B 10.0.111.71"]
+    end
+    subgraph T["SRV-ISCSI01 (هدف)"]
+        TA["10.0.110.50:3260"]
+        TB["10.0.111.50:3260"]
+        L["LUN: Data1.vhdx"]
+    end
+    A -- "VLAN 110 مسار A" --> TA
+    B -- "VLAN 111 مسار B" --> TB
+    TA --> L
+    TB --> L
+```
+
+#### مثال عملي
+
+**على الهدف `SRV-ISCSI01`:**
+
+```powershell
+Install-WindowsFeature FS-iSCSITarget-Server -IncludeManagementTools
+Set-IscsiTargetServerSetting -IP 10.0.100.50 -Enable $false      # no iSCSI on the management NIC
+New-IscsiVirtualDisk -Path 'E:\iSCSI\Data1.vhdx' -SizeBytes 500GB
+New-IscsiServerTarget -TargetName 'fs-target' -InitiatorIds 'IQN:iqn.1991-05.com.microsoft:srv-cln01.corp.example.com'
+Add-IscsiVirtualDiskTargetMapping -TargetName 'fs-target' -Path 'E:\iSCSI\Data1.vhdx'
+Set-IscsiServerTarget -TargetName 'fs-target' -EnableChap $true -Chap (Get-Credential -UserName 'cln01' -Message 'CHAP secret 12-16 chars')
+```
+
+**على البادئ `SRV-CLN01`** (معرفه من `(Get-InitiatorPort).NodeAddress`):
+
+```powershell
+Set-Service MSiSCSI -StartupType Automatic; Start-Service MSiSCSI
+Install-WindowsFeature Multipath-IO
+Enable-MSDSMAutomaticClaim -BusType iSCSI          # reboot once
+Set-MSDSMGlobalDefaultLoadBalancePolicy -Policy RR
+
+New-IscsiTargetPortal -TargetPortalAddress 10.0.110.50 -InitiatorPortalAddress 10.0.110.71
+New-IscsiTargetPortal -TargetPortalAddress 10.0.111.50 -InitiatorPortalAddress 10.0.111.71
+```
+
+ثم الاتصال مع CHAP من الواجهة لتجنب كتابة السر في سكربت: **iscsicpl.exe > Targets > fs-target > Connect > Enable multi-path > Advanced**، نختار البادئ المحلي `10.0.110.71` والبوابة `10.0.110.50`، ونفعّل **Enable CHAP log on** وندخل الاسم والسر، ونكرر للمسار الثاني. بعدها:
+
+```powershell
+Get-IscsiSession | Select-Object TargetNodeAddress, InitiatorPortalAddress, IsConnected, IsPersistent, AuthenticationType
+mpclaim -s -d
+Get-Disk | Where-Object BusType -eq 'iSCSI' | Select-Object Number, OperationalStatus, @{n='GB';e={[int]($_.Size/1GB)}}
+```
+
+مخرجات تمثيلية:
+
+```text
+TargetNodeAddress                                    InitiatorPortalAddress IsConnected IsPersistent AuthenticationType
+-----------------                                    ---------------------- ----------- ------------ ------------------
+iqn.1991-05.com.microsoft:srv-iscsi01-fs-target-target 10.0.110.71                 True         True ONEWAYCHAP
+iqn.1991-05.com.microsoft:srv-iscsi01-fs-target-target 10.0.111.71                 True         True ONEWAYCHAP
+
+MPIO Disk    System Disk  LB Policy   DSM Name
+-------------------------------------------------------------------------------
+MPIO Disk0   Disk 2       RR          Microsoft DSM
+
+Number OperationalStatus  GB
+------ -----------------  --
+     2 Offline           500
+```
+
+جلستان وقرص **واحد** (Disk 2) يدل على أن MPIO يطالب بالقرص؛ لو ظهر قرصان بالحجم نفسه لكان MPIO غير مفعل. ثم: `Set-Disk 2 -IsOffline $false` و`Initialize-Disk 2 -PartitionStyle GPT` وإنشاء الوحدة. ولتوسيع LUN لاحقاً: `Resize-IscsiVirtualDisk` على الهدف ثم تمديد القسم على البادئ.
+
+#### الأخطاء الشائعة
+
+- **تجميع بطاقات iSCSI بـ LBFO أو SET** بدلاً من MPIO.
+- **تفعيل جلستين دون MPIO**، فيظهر القرص مرتين ويمكن أن يُكتب عليه من «قرصين» فيتلف.
+- **ترك بوابة افتراضية على بطاقات التخزين**، فتخرج حركة iSCSI عبر مسار خاطئ.
+- **الاتصال غير الدائم**، فيختفي القرص بعد إعادة التشغيل.
+- **السماح للبادئات بعنوان IP** بدلاً من IQN، ثم تغيير العنوان.
+- **ربط LUN واحد بخادمين خارج عنقود** وتنسيقه NTFS عليهما؛ NTFS ليس نظام ملفات مشتركاً، والبيانات ستتلف.
+- **اعتبار CHAP تشفيراً.**
+
+#### استكشاف الأعطال
+
+1. **الهدف لا يظهر في الاكتشاف:** `Test-NetConnection 10.0.110.50 -Port 3260`، وتأكد أن البادئ مدرج في معرفات الهدف، وأن الاستماع مفعل على هذه الواجهة.
+2. **فشل المصادقة:** راجع اسم وسر CHAP (12-16 حرفاً) ونوعه (أحادي أو متبادل)، وسجل **iScsiPrt** في System.
+3. **القرص يظهر مرتين:** MPIO غير مثبت أو لا يطالب بأقراص iSCSI؛ `Enable-MSDSMAutomaticClaim -BusType iSCSI` ثم إعادة التشغيل، و`mpclaim -s -d` للتحقق.
+4. **فقد مسار:** `Get-IscsiConnection` و`mpclaim -s -d <n>` يظهران المسارات؛ تحقق من الكابل والـ VLAN ومن عدم تطابق MTU.
+5. **القرص Offline بعد كل إعادة تشغيل:** الاتصال غير دائم، أو سياسة SAN؛ اجعل الاتصال Persistent وتحقق من `Get-Disk`.
+6. **أحداث iScsiPrt 9 أو 39 أو 129** في سجل System تدل على انتهاء مهلة أو إعادة تعيين، وغالباً مشكلة شبكة أو حمل زائد على الهدف.
+
+#### نقاط مهمة للامتحان
+
+- iSCSI تخزين على مستوى الكتل عبر TCP **3260**؛ البادئ مدمج، والهدف ميزة `FS-iSCSITarget-Server` بأقراص VHDX حتى 64 TB.
+- معرفات البادئات في الهدف: IQN أو IP أو MAC أو DNS، وIQN هو الأفضل.
+- CHAP أحادي أو متبادل، سر 12-16 حرفاً، ومصادقة لا تشفير.
+- MPIO لتعدد المسارات (لا Teaming)، و`Enable-MSDSMAutomaticClaim -BusType iSCSI`، وسياسات مثل Round Robin وFailover Only.
+- الاتصال الدائم، وشبكة تخزين معزولة بلا بوابة افتراضية.
+
+#### أسئلة مراجعة
+
+1. بعد إنشاء جلستين إلى الهدف نفسه عبر مسارين، ظهر في Disk Management قرصان بحجم 500 GB. ما المشكلة؟
+   <details><summary>الإجابة</summary>MPIO غير مثبت أو لا يطالب بأقراص iSCSI، فيرى النظام كل مسار قرصاً مستقلاً. يجب تثبيت Multipath-IO وتنفيذ `Enable-MSDSMAutomaticClaim -BusType iSCSI` ثم إعادة التشغيل.</details>
+2. تريد أن يثبت الهدف هويته للبادئ أيضاً لا العكس فقط. ما الإعداد؟
+   <details><summary>الإجابة</summary>CHAP المتبادل (Mutual CHAP)، حيث يصادق كل طرف الآخر بسر خاص.</details>
+3. مسؤول جمع بطاقتي iSCSI في فريق LBFO لزيادة الإتاحة. ما رأيك؟
+   <details><summary>الإجابة</summary>غير صحيح؛ التجميع غير مدعوم لمسار بيانات بادئ iSCSI البرمجي. الصحيح بطاقتان منفصلتان على شبكتين فرعيتين مع MPIO.</details>
+4. لماذا يُفضل تعريف البادئات في الهدف بـ IQN بدلاً من عنوان IP؟
+   <details><summary>الإجابة</summary>لأن IQN يبقى ثابتاً إذا تغير عنوان الخادم أو بطاقته، بينما يقطع تغيير العنوان الوصول إذا كان التعريف بالعنوان.</details>
+5. القرص iSCSI يختفي من الخادم بعد كل إعادة تشغيل. ما السبب المرجح؟
+   <details><summary>الإجابة</summary>الاتصال بالهدف غير دائم (لم يُضف إلى قائمة الأهداف المفضلة/Persistent)، أو خدمة MSiSCSI لا تبدأ تلقائياً.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 04-03-02: أساسيات iSCSI: الهدف والبادئ والأقراص والوحدات](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-02-iscsi-target-basics/README.md) — المستوى الأساسي.
+- [لاب 04-03: خادم iSCSI وCHAP وMPIO](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md) — المستوى المتوسط.
+- [لاب 04-03-03: استكشاف أعطال iSCSI المتعددة: LUNs مفقودة ومسارات معطلة](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-03-iscsi-path-troubleshooting/README.md) — المستوى المتقدم.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 04-03: تخزين iSCSI](../../../windows-server/04-infrastructure-services/03-iscsi-storage/README.md).
+
+<a id="topic-5.3.j"></a>
+### 5.3.j — إدارة تشفير محركات الأقراص BitLocker (Manage BitLocker Drive Encryption)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». **تشفير محركات الأقراص BitLocker** يشفر وحدات كاملة، فلو سُرق قرص الخادم أو قرص النسخ الاحتياطي أو ملف VHDX فلن تُقرأ بياناته دون المفتاح. وهو مهم خاصة لوحدات التحكم بالمجال في الفروع، وأقراص النسخ الاحتياطي التي تحمل حالة النظام بكل كلمات المرور المشفرة، والخوادم في مواقع غير مؤمنة مادياً.
+
+**التثبيت:** على Windows Server يجب تثبيت الميزة أولاً، وهي ليست مثبتة افتراضياً كما في Windows للعملاء: `Install-WindowsFeature BitLocker -IncludeAllSubFeature -IncludeManagementTools -Restart`. وهناك ميزات مرتبطة: **BitLocker Network Unlock** على خادم WDS، و**عارض كلمات الاسترداد (BitLocker Recovery Password Viewer)** ضمن أدوات RSAT لإظهار تبويب الاسترداد في Active Directory Users and Computers.
+
+**أنواع الوحدات:** **وحدة نظام التشغيل (Operating system drive)** وتحتاج فتحاً قبل الإقلاع، و**وحدات البيانات الثابتة (Fixed data drives)**، و**الوحدات القابلة للإزالة (BitLocker To Go)**. ولكل نوع مجموعة إعدادات خاصة في نهج المجموعة.
+
+**الحماة (Key protectors):** المفتاح الرئيسي للوحدة محمي بواحد أو أكثر من «الحماة»، وأي حامٍ منها يكفي لفتحها:
+
+| الحامي | الوصف | الاستخدام |
+|---|---|---|
+| TPM | شريحة الثقة تفك المفتاح إذا كانت سلسلة الإقلاع سليمة | وحدة النظام، دون تدخل المستخدم |
+| TPM + PIN / مفتاح بدء USB | عامل إضافي قبل الإقلاع | حماية أقوى، لكن الخادم لا يقلع دون شخص |
+| Network Unlock | TPM + مفتاح من الشبكة عبر خادم WDS عند الإقلاع داخل الشبكة المؤسسية | خوادم بـ TPM+PIN تُعاد تشغيلها دون حضور أحد |
+| كلمة مرور (Password) | لوحدات البيانات، أو لوحدة النظام دون TPM إذا سمح النهج | حالات خاصة |
+| كلمة مرور الاسترداد (Recovery password) | **48 رقماً** في ثماني مجموعات | الاسترداد، وتُحفظ في AD DS |
+| مفتاح الاسترداد (Recovery key) | ملف `.BEK` على وسيط خارجي | الاسترداد |
+| حساب أو مجموعة AD (AD account/group) | مبني على SID | وحدات CSV في العنقود (حساب الكائن CNO) |
+| شهادة / وكيل استرداد البيانات (DRA) | شهادة مؤسسية تفتح كل الوحدات المحمية بها | استرداد مركزي |
+
+ووحدات البيانات يمكن ضبطها بـ **الفتح التلقائي (Auto-unlock)** بحيث تُفتح تلقائياً عند فتح وحدة النظام المشفرة.
+
+**طريقة التشفير:** الافتراضي **XTS-AES 128-bit**، ويمكن اختيار **XTS-AES 256** عبر النهج أو المعامل، مع AES-CBC للوحدات القابلة للإزالة التي تُقرأ على أنظمة قديمة. ويمكن تشفير **المساحة المستخدمة فقط (Used space only)**، وهو أسرع ومناسب للأقراص الجديدة، أو الوحدة كاملة لأقراص استُخدمت سابقاً وقد تحمل بقايا بيانات محذوفة.
+
+**الخوادم الافتراضية:** الأجهزة من الجيل الثاني في Hyper-V يمكن منحها **TPM افتراضياً (vTPM)** فتعمل مثل الأجهزة الحقيقية. وفي Azure تُشفر أقراص الأجهزة الافتراضية بآليات Azure الخاصة (مثل التشفير من جهة الخادم، والتشفير على المضيف، وAzure Disk Encryption الذي يستخدم BitLocker داخل نظام Windows ويحفظ المفاتيح في Key Vault)، ويُختار بينها حسب توصيات Azure الحالية لأن بعضها في طور الاستبدال.
+
+**وحدات CSV في العنقود:** يمكن تشفير CSV بـ BitLocker، مع إضافة حامٍ من نوع حساب AD لـ **كائن اسم العنقود (Cluster Name Object - CNO)** حتى تستطيع كل عقدة فتح الوحدة عند امتلاكها، ويُنفذ ذلك والوحدة في وضع الصيانة على العقدة المالكة.
+
+**الإدارة المركزية بنهج المجموعة:** المسار **Computer Configuration > Administrative Templates > Windows Components > BitLocker Drive Encryption**، وأهم الإعدادات:
+
+- **Choose drive encryption method and cipher strength** لتحديد الخوارزمية.
+- **Require additional authentication at startup** لوحدة النظام (السماح بـ TPM فقط أو اشتراط PIN، والسماح بالعمل دون TPM).
+- **Choose how BitLocker-protected operating system / fixed / removable drives can be recovered** مع **Save BitLocker recovery information to AD DS** و**Do not enable BitLocker until recovery information is stored to AD DS**. هذا الخيار الأخير هو الضمانة الأهم: لا تشفير دون مفتاح محفوظ.
+
+**التعليق (Suspend):** قبل تحديث البرامج الثابتة (BIOS/UEFI) أو تعديل إعدادات الإقلاع، علّق الحماية مؤقتاً (`Suspend-BitLocker -RebootCount 1`) لأن TPM سيرى سلسلة إقلاع مختلفة ويطلب الاسترداد. التعليق لا يفك التشفير، بل يترك المفتاح مكشوفاً على القرص مؤقتاً، ثم تُستأنف الحماية تلقائياً بعد عدد عمليات الإقلاع المحدد أو يدوياً بـ `Resume-BitLocker`.
+
+```mermaid
+flowchart TB
+    GPO["GPO: XTS-AES 256<br/>حفظ الاسترداد في AD DS قبل التشفير"] --> SRV["BR-DC01 (vTPM)"]
+    SRV --> OS["C: نظام التشغيل<br/>حامٍ TPM + كلمة استرداد"]
+    SRV --> DATA["E: النسخ الاحتياطي<br/>كلمة استرداد + فتح تلقائي"]
+    OS -- "msFVE-RecoveryInformation" --> AD["كائن الكمبيوتر في AD DS"]
+    DATA -- "msFVE-RecoveryInformation" --> AD
+```
+
+#### مثال عملي
+
+وحدة تحكم في فرع `BR-DC01` (جهاز Hyper-V من الجيل الثاني بـ vTPM) فيها `C:` للنظام و`E:` للنسخ الاحتياطي. نشرنا GPO على وحدة Domain Controllers يحفظ الاسترداد في AD DS ويمنع التشفير قبل الحفظ، ويختار XTS-AES 256.
+
+على مضيف Hyper-V (والجهاز متوقف):
+
+```powershell
+Set-VMKeyProtector -VMName 'BR-DC01' -NewLocalKeyProtector
+Enable-VMTPM -VMName 'BR-DC01'
+```
+
+داخل `BR-DC01`:
+
+```powershell
+Install-WindowsFeature BitLocker -IncludeAllSubFeature -IncludeManagementTools -Restart
+# after restart
+Get-Tpm | Select-Object TpmPresent, TpmReady
+
+Enable-BitLocker -MountPoint 'C:' -EncryptionMethod XtsAes256 -UsedSpaceOnly -TpmProtector
+Add-BitLockerKeyProtector -MountPoint 'C:' -RecoveryPasswordProtector
+
+Enable-BitLocker -MountPoint 'E:' -EncryptionMethod XtsAes256 -UsedSpaceOnly -RecoveryPasswordProtector
+Enable-BitLockerAutoUnlock -MountPoint 'E:'
+
+Get-BitLockerVolume | Select-Object MountPoint, VolumeStatus, EncryptionMethod, EncryptionPercentage, ProtectionStatus,
+    @{n='Protectors';e={($_.KeyProtector.KeyProtectorType) -join ','}}
+```
+
+مخرجات تمثيلية:
+
+```text
+MountPoint VolumeStatus      EncryptionMethod EncryptionPercentage ProtectionStatus Protectors
+---------- ------------      ---------------- -------------------- ---------------- ----------
+C:         FullyEncrypted    XtsAes256                         100               On Tpm,RecoveryPassword
+E:         FullyEncrypted    XtsAes256                         100               On RecoveryPassword,ExternalKey
+```
+
+الحامي `ExternalKey` على `E:` هو الذي أُنشئ للفتح التلقائي. نتأكد أن كلمة الاسترداد لـ `C:` محفوظة في AD DS، وإذا كان الحامي قد أُضيف قبل تطبيق النهج نحفظه يدوياً:
+
+```powershell
+$kp = (Get-BitLockerVolume -MountPoint 'C:').KeyProtector | Where-Object KeyProtectorType -eq 'RecoveryPassword'
+Backup-BitLockerKeyProtector -MountPoint 'C:' -KeyProtectorId $kp.KeyProtectorId
+manage-bde -status C:
+```
+
+وقبل تحديث البرامج الثابتة للمضيف المادي لخادم آخر: `Suspend-BitLocker -MountPoint 'C:' -RebootCount 1`.
+
+#### الأخطاء الشائعة
+
+- **تفعيل BitLocker دون حفظ كلمة الاسترداد في مكان آمن**، أو دون النهج الذي يمنع التشفير قبل الحفظ.
+- **نسيان تثبيت الميزة على Windows Server** ثم البحث عن الخيار في الواجهة.
+- **تحديث BIOS/UEFI دون تعليق الحماية**، فيطلب الخادم كلمة الاسترداد عند الإقلاع وقد لا يكون أحد في الفرع.
+- **TPM + PIN على خادم بعيد دون Network Unlock**، فلا يقلع بعد إعادة التشغيل الليلية.
+- **الظن أن التعليق يفك التشفير**، أو ترك الوحدة معلقة بلا حد.
+- **تشفير CSV دون إضافة حامي حساب العنقود (CNO)**، فلا تستطيع العقد الأخرى فتحها.
+- **اعتبار BitLocker حماية أثناء التشغيل**؛ هو يحمي البيانات الساكنة (At rest)، أما الوصول أثناء التشغيل فتحكمه الصلاحيات.
+
+#### استكشاف الأعطال
+
+1. **`Enable-BitLocker` يفشل برسالة عن AD DS:** النهج يشترط الحفظ في AD أولاً، والجهاز لا يستطيع الكتابة إلى كائنه (اتصال بوحدة التحكم أو صلاحية SELF). راجع `gpresult /h` وسجل **Microsoft-Windows-BitLocker/BitLocker Management**.
+2. **TPM غير جاهز:** `Get-Tpm`؛ في Hyper-V فعّل vTPM، وفي العتاد فعّل TPM من UEFI.
+3. **التشفير متوقف عند نسبة معينة:** `manage-bde -status` يظهر الحالة؛ قد يكون التشفير متوقفاً مؤقتاً لانخفاض المساحة أو لاستئنافه يدوياً بـ `manage-bde -resume`.
+4. **الحماية Off رغم التشفير الكامل:** الوحدة معلقة؛ `Resume-BitLocker`.
+5. **لا يظهر تبويب BitLocker Recovery في ADUC:** ثبّت `RSAT-Feature-Tools-BitLocker-BdeAducExt` على جهاز الإدارة.
+
+#### نقاط مهمة للامتحان
+
+- BitLocker ميزة تُثبت على Windows Server (`Install-WindowsFeature BitLocker`).
+- الحماة: TPM، وTPM+PIN/USB، وNetwork Unlock، وكلمة مرور، وكلمة استرداد 48 رقماً، ومفتاح استرداد BEK، وحساب AD (لـ CSV)، وDRA.
+- الافتراضي XTS-AES 128، وXTS-AES 256 بالنهج؛ وUsed space only أسرع.
+- نهج «Do not enable BitLocker until recovery information is stored to AD DS» يضمن حفظ المفتاح.
+- `Suspend-BitLocker` قبل تحديث البرامج الثابتة، والتعليق لا يفك التشفير.
+- أجهزة Hyper-V من الجيل الثاني تستخدم vTPM.
+
+#### أسئلة مراجعة
+
+1. خادم فروع بـ TPM+PIN يجب أن يعود للعمل بعد إعادة تشغيل التحديثات ليلاً دون حضور أحد. ما الحل؟
+   <details><summary>الإجابة</summary>BitLocker Network Unlock: عند الإقلاع داخل الشبكة المؤسسية يحصل الخادم على المفتاح من خادم WDS الذي عليه ميزة Network Unlock، فيُتجاوز إدخال PIN، وخارج الشبكة يبقى PIN مطلوباً.</details>
+2. تريد ضمان ألا يُشفر أي خادم ما لم تُحفظ كلمة استرداده في AD DS. أي إعداد؟
+   <details><summary>الإجابة</summary>في نهج «Choose how BitLocker-protected ... drives can be recovered» فعّل «Save BitLocker recovery information to AD DS» و«Do not enable BitLocker until recovery information is stored to AD DS».</details>
+3. ستحدث البرامج الثابتة UEFI لخادم مشفر. ما الإجراء قبلها ولماذا؟
+   <details><summary>الإجابة</summary>تعليق الحماية بـ `Suspend-BitLocker -RebootCount 1`، لأن تغيير البرامج الثابتة يغير قياسات TPM فيطلب الخادم كلمة الاسترداد عند الإقلاع.</details>
+4. جهاز Hyper-V افتراضي من الجيل الثاني لا يظهر فيه TPM. ما المطلوب؟
+   <details><summary>الإجابة</summary>تعيين حامي مفاتيح للجهاز (`Set-VMKeyProtector -NewLocalKeyProtector` أو عبر Host Guardian Service) ثم تفعيل vTPM بـ `Enable-VMTPM` والجهاز متوقف.</details>
+5. وحدة CSV مشفرة لا تُفتح عندما تنتقل ملكيتها إلى عقدة أخرى. ما الناقص؟
+   <details><summary>الإجابة</summary>حامٍ من نوع حساب AD لكائن اسم العنقود (CNO)، الذي يسمح لأي عقدة في العنقود بفتح الوحدة عند امتلاكها.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 05-05-02: لقطات AD واستعادة السمات ونسخ GPO الاحتياطية ومزامنة كلمة DSRM والنسخ الاحتياطي المحمي بـ BitLocker](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 05-05: النسخ الاحتياطي والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، وانظر [1.4.a](01-ad-ds.md#topic-1.4.a) لنهج المجموعة و[الفصل 6: تأمين البنية](06-security.md).
+
+<a id="topic-5.3.k"></a>
+### 5.3.k — إدارة الوحدات المشفرة واستردادها (Manage and recover encrypted volumes)
+
+#### الشرح
+
+يقع هذا الموضوع تحت الهدف 5.3 «إعداد تخزين Windows Server». التشفير الذي لا يمكن استرداده عند الحاجة يتحول من حماية إلى **سبب لفقد البيانات**. لذلك يركز هذا الموضوع على اليوم الصعب: خادم يعرض شاشة استرداد BitLocker، أو قرص نسخ احتياطي مقفل نُقل إلى خادم آخر، أو وحدة تالفة جزئياً.
+
+**لماذا يدخل BitLocker وضع الاسترداد؟** لأن الحامي العادي لم يعد يكفي، وأشهر الأسباب:
+
+- تغيير في سلسلة الإقلاع أو البرامج الثابتة (تحديث BIOS/UEFI، أو تغيير ترتيب الإقلاع، أو تعديل Secure Boot) دون تعليق الحماية.
+- تغيير لوحة النظام أو مسح TPM أو نقل القرص إلى جهاز آخر.
+- إدخال PIN خطأ عدداً كبيراً من المرات (آلية منع التخمين في TPM).
+- نقل قرص بيانات مشفر إلى خادم آخر لا يملك الفتح التلقائي له.
+- تلف جزئي في القرص أو في بيانات BitLocker الوصفية.
+
+**مصادر كلمة الاسترداد (حسب ما خُطط مسبقاً):**
+
+| المصدر | كيف تصل إليه |
+|---|---|
+| AD DS | كائنات `msFVE-RecoveryInformation` تحت كائن الكمبيوتر؛ تبويب **BitLocker Recovery** في ADUC (مع عارض كلمات الاسترداد)، أو البحث بمعرف كلمة المرور من جذر المجال، أو PowerShell |
+| Microsoft Entra ID / Intune | للأجهزة المنضمة إلى Entra؛ من صفحة الجهاز في المركز الإداري |
+| ملف مفتاح الاسترداد (.BEK) أو نسخة مطبوعة أو ملف نصي محفوظ | حسب سياسة المؤسسة |
+| وكيل استرداد البيانات (DRA) | شهادة مؤسسية مع مفتاحها الخاص تفتح كل وحدات البيانات المحمية بها |
+| Azure Key Vault | لأجهزة Azure المشفرة بـ Azure Disk Encryption |
+
+**مطابقة المعرف:** شاشة الاسترداد تعرض **معرف المفتاح (Key ID)**؛ ولكل كلمة استرداد معرف كلمة مرور (Password ID) بصيغة GUID، فيطابق المسؤول أول ثمانية أحرف منه مع ما يظهر على الشاشة ليختار الكلمة الصحيحة إذا كان للجهاز أكثر من كلمة محفوظة. وفي AD DS يتضمن اسم كائن الاسترداد التاريخ ومعرف كلمة المرور.
+
+**فتح الوحدة:**
+
+- **وحدة النظام:** تُدخل كلمة الاسترداد في شاشة ما قبل الإقلاع، أو من سطر الأوامر في بيئة الاسترداد Windows RE بالأمر `manage-bde -unlock C: -RecoveryPassword ...`.
+- **وحدة بيانات:** `Unlock-BitLocker -MountPoint E: -RecoveryPassword ...` أو `manage-bde -unlock E: -RecoveryKey <path-to-.BEK>`، أو من File Explorer: **More options > Enter recovery key**.
+
+**بعد الفتح، ثلاث خطوات لا تُنسى:**
+
+1. **اعرف السبب** من سجل **Microsoft-Windows-BitLocker/BitLocker Management** وسجل النظام، حتى لا يتكرر (مثلاً تحديث برامج ثابتة دون تعليق).
+2. **دوّر كلمة الاسترداد (Rotate):** الكلمة المستخدمة أصبحت معروفة لمن قرأها؛ احذف الحامي القديم وأضف جديداً واحفظه في AD DS.
+3. **أعد الحماية العادية:** تحقق أن TPM يعمل وأن `ProtectionStatus` عاد On.
+
+**التلف الجزئي: أداة `repair-bde`:** إذا تلفت الوحدة ولا يمكن فتحها حتى بكلمة الاسترداد، تحاول الأداة استخراج البيانات بفك التشفير **إلى وحدة أخرى** لا يقل حجمها عن الوحدة التالفة (ويُمسح محتوى الوجهة). وتحتاج كلمة الاسترداد أو مفتاح الاسترداد، وتستفيد من **حزمة المفاتيح (Key package)** إذا كانت البيانات الوصفية نفسها تالفة؛ والحزمة يمكن حفظها في AD DS عبر النهج أو تصديرها مسبقاً بـ `manage-bde -KeyPackage`. ولا تُشغّل `chkdsk` على وحدة مشفرة مقفلة.
+
+**إدارة دورية للوحدات المشفرة:** جرد حالة التشفير والحماة على كل الخوادم (`Get-BitLockerVolume` عن بعد)، والتحقق من أن لكل وحدة كلمة استرداد محفوظة في AD DS، وحذف الحماة غير المستخدمة، وفك التشفير قبل التخلص من وحدة إذا لزم (`Disable-BitLocker`)، أو الأفضل محو القرص بعد الاستغناء عنه لأن التشفير نفسه يجعل البيانات غير قابلة للقراءة دون المفتاح.
+
+```mermaid
+flowchart TD
+    S["شاشة استرداد BitLocker<br/>Key ID: 1F3A2B7C"] --> F{"أين كلمة الاسترداد؟"}
+    F -- "AD DS" --> AD["ADUC تبويب BitLocker Recovery<br/>أو Get-ADObject msFVE-RecoveryInformation"]
+    F -- "Entra ID / Intune" --> EN["صفحة الجهاز"]
+    F -- "DRA" --> DRA["شهادة المؤسسة"]
+    AD --> U["فتح الوحدة"]
+    EN --> U
+    DRA --> U
+    U --> R["معرفة السبب + تدوير كلمة الاسترداد + Resume"]
+    S -- "الوحدة تالفة ولا تُفتح" --> RB["repair-bde إلى وحدة أخرى<br/>+ كلمة الاسترداد + حزمة المفاتيح"]
+```
+
+#### مثال عملي
+
+القرص `E:` (نسخ احتياطي مشفر) نُقل من `BR-DC01` المعطل إلى الخادم `SRV02`، فظهر مقفلاً. نسترد كلمة المرور من AD DS دون عرضها على الشاشة، ونفتح الوحدة، ثم ندوّر الكلمة.
+
+```powershell
+Get-BitLockerVolume -MountPoint 'E:' | Select-Object MountPoint, LockStatus, VolumeStatus
+manage-bde -protectors -get E:
+```
+
+مخرجات تمثيلية:
+
+```text
+MountPoint LockStatus VolumeStatus
+---------- ---------- ------------
+E:         Locked     FullyEncrypted
+
+Volume E: [Backup]
+All Key Protectors
+    Numerical Password:
+      ID: {1F3A2B7C-5D6E-4F80-9A1B-2C3D4E5F6071}
+```
+
+الأمر يعرض معرفات الحماة حتى والوحدة مقفلة. نبحث عن الكائن المطابق في AD DS (يتطلب صلاحية قراءة كلمات الاسترداد، وهي للمسؤولين افتراضياً):
+
+```powershell
+$id  = '1F3A2B7C-5D6E-4F80-9A1B-2C3D4E5F6071'
+$dn  = (Get-ADComputer -Identity 'BR-DC01').DistinguishedName
+$rec = Get-ADObject -SearchBase $dn -Filter "objectClass -eq 'msFVE-RecoveryInformation'" -Properties 'msFVE-RecoveryPassword' |
+       Where-Object { $_.Name -like "*{$id}" }
+Unlock-BitLocker -MountPoint 'E:' -RecoveryPassword $rec.'msFVE-RecoveryPassword'
+Get-BitLockerVolume -MountPoint 'E:' | Select-Object MountPoint, LockStatus
+```
+
+```text
+MountPoint LockStatus
+---------- ----------
+E:         Unlocked
+```
+
+**تدوير كلمة الاسترداد** بعد استخدامها وحفظ الجديدة في AD DS (على الخادم الذي سيحتفظ بالقرص):
+
+```powershell
+$old = (Get-BitLockerVolume -MountPoint 'E:').KeyProtector | Where-Object KeyProtectorType -eq 'RecoveryPassword'
+Add-BitLockerKeyProtector -MountPoint 'E:' -RecoveryPasswordProtector | Out-Null
+$new = (Get-BitLockerVolume -MountPoint 'E:').KeyProtector |
+       Where-Object { $_.KeyProtectorType -eq 'RecoveryPassword' -and $_.KeyProtectorId -ne $old.KeyProtectorId }
+Backup-BitLockerKeyProtector -MountPoint 'E:' -KeyProtectorId $new.KeyProtectorId
+Remove-BitLockerKeyProtector -MountPoint 'E:' -KeyProtectorId $old.KeyProtectorId
+```
+
+**وحدة تالفة:** لو فشل الفتح بسبب تلف، نجهز قرصاً سليماً `F:` بحجم لا يقل عن حجم `E:` ونشغل `repair-bde E: F: -RecoveryPassword <48-digit-password> -KeyPackage <path-to-key-package>` من موجه أوامر بصلاحيات مسؤول، ثم نتحقق من الملفات على `F:`. (القيم بين الأقواس الزاوية تُستبدل بالقيم الفعلية التي تُقرأ من AD DS، ولا تُحفظ في سكربتات.)
+
+#### الأخطاء الشائعة
+
+- **عدم التخطيط للاسترداد قبل التشفير**: لا AD DS، ولا ملف، ولا DRA، فتضيع البيانات نهائياً.
+- **استخدام كلمة الاسترداد دون تدويرها بعد ذلك.**
+- **اختيار كلمة استرداد خاطئة** دون مطابقة معرف المفتاح عندما يكون للجهاز أكثر من كلمة.
+- **تشغيل `repair-bde` إلى وجهة تحتوي بيانات مهمة**؛ الوجهة تُمسح.
+- **تشغيل `chkdsk` أو أدوات إصلاح القرص على وحدة مقفلة** بدلاً من فتحها أولاً.
+- **عدم معالجة سبب دخول الاسترداد**، فيتكرر عند كل تحديث للبرامج الثابتة.
+- **منح صلاحية قراءة كلمات الاسترداد لمجموعات واسعة** في AD DS.
+
+#### استكشاف الأعطال
+
+1. **لا توجد كلمة استرداد في AD DS:** تحقق من النهج في وقت التشفير (`gpresult`)، وابحث في Entra ID أو الملفات المحفوظة، أو استخدم DRA إن كان مضبوطاً. وبعد الفتح احفظ كل الحماة بـ `Backup-BitLockerKeyProtector`.
+2. **الكلمة لا تعمل:** طابق معرف المفتاح؛ قد تكون الكلمة لوحدة أخرى أو لإصدار قديم من الحماة.
+3. **الخادم يدخل الاسترداد بعد كل إعادة تشغيل:** قياسات TPM تتغير؛ راجع ترتيب الإقلاع ووسائط USB المتصلة وتحديثات البرامج الثابتة، ثم أعد ربط TPM (احذف حامي TPM وأضفه من جديد).
+4. **الوحدة تُفتح لكن الملفات تالفة:** شغّل `chkdsk` بعد الفتح، أو `repair-bde` إلى وحدة أخرى إذا كان التلف في بيانات BitLocker الوصفية.
+5. **السجلات:** **Applications and Services Logs > Microsoft > Windows > BitLocker-API** و**BitLocker Management** على الخادم.
+
+#### نقاط مهمة للامتحان
+
+- كلمة الاسترداد 48 رقماً، ومعرفها يطابق Key ID المعروض على شاشة الاسترداد.
+- AD DS يحفظها في كائنات `msFVE-RecoveryInformation` تحت كائن الكمبيوتر؛ وعارض كلمات الاسترداد يضيف التبويب في ADUC.
+- الفتح: `Unlock-BitLocker -RecoveryPassword` أو `manage-bde -unlock` بكلمة أو بملف BEK، أو DRA.
+- `repair-bde` يستخرج البيانات من وحدة تالفة إلى وحدة أخرى بحجم مساوٍ أو أكبر، بمساعدة حزمة المفاتيح.
+- بعد الاسترداد: معرفة السبب، وتدوير كلمة الاسترداد، واستئناف الحماية.
+
+#### أسئلة مراجعة
+
+1. خادم يعرض شاشة استرداد BitLocker بعد تحديث UEFI. ما الإجراءات بالترتيب؟
+   <details><summary>الإجابة</summary>استرداد كلمة الاسترداد المطابقة لمعرف المفتاح من AD DS وإدخالها، ثم بعد الإقلاع التأكد من عودة حماية TPM (وإعادة ربطه إن لزم)، ثم تدوير كلمة الاسترداد المستخدمة وحفظ الجديدة في AD DS، وفي المرات القادمة تعليق الحماية قبل التحديث.</details>
+2. للجهاز ثلاث كلمات استرداد محفوظة في AD DS. كيف تختار الصحيحة؟
+   <details><summary>الإجابة</summary>بمطابقة معرف المفتاح (Key ID) المعروض على شاشة الاسترداد أو في `manage-bde -protectors -get` مع معرف كلمة المرور في اسم كائن الاسترداد.</details>
+3. وحدة مشفرة تالفة لا تُفتح حتى بكلمة الاسترداد. ما الأداة، وما شرط الوجهة؟
+   <details><summary>الإجابة</summary>`repair-bde` مع كلمة الاسترداد أو مفتاح الاسترداد وحزمة المفاتيح إن وجدت، والوجهة وحدة أخرى لا يقل حجمها عن حجم الوحدة التالفة وسيُمسح محتواها.</details>
+4. لماذا يجب تدوير كلمة الاسترداد بعد استخدامها؟
+   <details><summary>الإجابة</summary>لأنها أصبحت معروفة لمن قرأها أو أدخلها، ويمكن استخدامها لاحقاً لفتح الوحدة دون أي عامل آخر؛ التدوير يبطلها ويحفظ بديلاً جديداً.</details>
+5. مؤسسة تريد مفتاحاً مركزياً واحداً يفتح كل وحدات البيانات المشفرة حتى لو ضاعت كلمات الاسترداد الفردية. ما الميزة؟
+   <details><summary>الإجابة</summary>وكيل استرداد البيانات (Data Recovery Agent): شهادة مؤسسية تُضاف بنهج المجموعة حامياً على الوحدات المشفرة، ويفتح حاملها (مع المفتاح الخاص) أي وحدة محمية بها.</details>
+
+#### اللابات وبنك الأسئلة
+
+- [لاب 05-05-02: لقطات AD ونسخ GPO الاحتياطية والنسخ الاحتياطي المحمي بـ BitLocker واستعادته](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
+- لا يوجد بنك أسئلة لهذا الموضوع حالياً. الشرح بالإنجليزية في [وحدة 05-05](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، والقسم [5.3.j](#topic-5.3.j)، واستكشاف أعطال التشفير في [الفصل 7](07-monitoring-troubleshooting.md).
