@@ -311,7 +311,7 @@ sequenceDiagram
 - **عميل OpenSSH:** الأوامر `ssh` و`scp` و`sftp` و`ssh-keygen` و`ssh-add`، ومثبت افتراضياً في الإصدارات الحديثة.
 - **خادم OpenSSH:** خدمة **`sshd`**، وخدمة مساعدة اختيارية **`ssh-agent`** لحفظ المفاتيح الخاصة للمستخدم في جلسته.
 
-**التثبيت حسب الإصدار:** في Windows Server 2019 و2022 يُثبت خادم OpenSSH كـ **قدرة اختيارية (Windows capability)** باسم `OpenSSH.Server~~~~0.0.1.0` عبر `Add-WindowsCapability`، أو من **Settings > System > Optional features**. أما في **Windows Server 2025** فخادم OpenSSH مضمّن مسبقاً لكنه **معطل افتراضياً**، ويُفعَّل من **Server Manager > Local Server > Remote SSH Access** أو بتشغيل الخدمة `sshd` وضبط بدء تشغيلها تلقائياً. وعند التثبيت تُنشأ قاعدة جدار ناري واردة للمنفذ 22 باسم `OpenSSH-Server-In-TCP`.
+**التثبيت حسب الإصدار:** في Windows Server 2019 و2022 يُثبت خادم OpenSSH كـ **قدرة اختيارية (Windows capability)** باسم `OpenSSH.Server~~~~0.0.1.0` عبر `Add-WindowsCapability`، أو من **Settings > System > Optional features**. أما في **Windows Server 2025** فخادم OpenSSH **مثبت افتراضياً**، لكن الخدمة `sshd` لا تعمل حتى تفعّلها: من **Server Manager > Local Server > Remote SSH Access** (اختر Enabled)، أو بـ `Start-Service sshd` ثم `Set-Service sshd -StartupType Automatic`. وفي 2025 تُستخدم المجموعة المحلية **OpenSSH Users** لتحديد المستخدمين والمجموعات المسموح لهم بالوصول عبر SSH. وعند التثبيت تُنشأ وتُفعّل قاعدة جدار ناري واردة للمنفذ 22 باسم `OpenSSH-Server-In-TCP` (تحقق من وجودها وأنشئها إن غابت).
 
 **ملف الإعداد والمسارات:**
 
@@ -328,15 +328,16 @@ sequenceDiagram
 **طرق المصادقة:**
 
 - **كلمة المرور:** حساب محلي (`ssh admin@srv01`) أو حساب مجال بصيغة `corp\user` أو `user@corp.example.com`. وكلمات المرور عرضة للتخمين، لذلك يُفضل تعطيلها في الإنتاج بالتوجيه `PasswordAuthentication no` بعد التأكد من عمل المفاتيح.
+- طرق المصادقة المتاحة في OpenSSH لـ Windows هي `password` و`publickey` (وGSSAPI/Kerberos اختيارياً بدءاً من Windows Server 2022 وهو معطل افتراضياً)، ولا تُدعم المصادقة بحساب Microsoft Entra على خوادم Windows.
 - **المفاتيح العامة (Public key):** يُنشأ زوج مفاتيح بـ `ssh-keygen -t ed25519`، ويوضع المفتاح العام في ملف المفاتيح المسموح بها على الخادم، ويبقى المفتاح الخاص لدى المستخدم ويُحمى بعبارة مرور (Passphrase) ويُحمَّل في `ssh-agent`.
 
 **الصدفة الافتراضية (Default shell):** عند الدخول بـ SSH تبدأ افتراضياً جلسة `cmd.exe`. لتكون PowerShell هي الصدفة الافتراضية تُضبط قيمة السجل `DefaultShell` تحت `HKLM:\SOFTWARE\OpenSSH` على مسار `powershell.exe` أو `pwsh.exe`.
 
-**PowerShell remoting فوق SSH:** في PowerShell 7 يمكن استخدام SSH بدلاً من WinRM كناقل للجلسات، وهو مفيد مع Linux والأجهزة خارج المجال. يتطلب سطر **Subsystem** في `sshd_config` على الخادم يشير إلى `pwsh.exe` مع المعامل `-sshs`، ويُكتب المسار بالصيغة القصيرة 8.3 (مثل `c:/progra~1/powershell/7/pwsh.exe`) لأن OpenSSH لا يقبل المسافات في هذا السطر. ثم تُستخدم المعاملات `-HostName` و`-UserName` و`-KeyFilePath` بدلاً من `-ComputerName`. لاحظ أن JEA وإعدادات نقاط النهاية الخاصة بـ WinRM لا تنطبق على remoting فوق SSH.
+**PowerShell remoting فوق SSH:** في PowerShell 7 يمكن استخدام SSH بدلاً من WinRM كناقل للجلسات، وهو مفيد مع Linux والأجهزة خارج المجال. يتطلب سطر **Subsystem** في `sshd_config` على الخادم يشير إلى `pwsh.exe` مع المعامل `-sshs`، ويُكتب المسار بالصيغة القصيرة 8.3 (مثل `c:/progra~1/powershell/7/pwsh.exe`) لأن OpenSSH على Windows لا يتعامل صحيحاً مع المسافات في مسار هذا السطر. ثم تُستخدم المعاملات `-HostName` و`-UserName` و`-KeyFilePath` بدلاً من `-ComputerName`. لاحظ أن JEA وإعدادات نقاط النهاية الخاصة بـ WinRM لا تنطبق على remoting فوق SSH.
 
-**إدارة الوصول وتقويته (Hardening):** توجيهات `sshd_config` الأهم: `AllowGroups` و`AllowUsers` و`DenyUsers` (أسماء المجموعات بأحرف صغيرة، وحسابات المجال بصيغة `corp\group` حسب توثيق OpenSSH لـ Windows)، و`PasswordAuthentication`، و`PubkeyAuthentication`، و`Port`. وبعد أي تعديل تُعاد خدمة sshd. ويُقيد نطاق قاعدة الجدار الناري بشبكة الإدارة فقط.
+**إدارة الوصول وتقويته (Hardening):** توجيهات `sshd_config` الأهم: `AllowGroups` و`AllowUsers` و`DenyUsers` و`DenyGroups`، و`PasswordAuthentication`، و`PubkeyAuthentication`، و`Port`. تُعالج توجيهات السماح والمنع بالترتيب `DenyUsers` ثم `AllowUsers` ثم `DenyGroups` ثم `AllowGroups`، وتُكتب كل أسماء الحسابات **بأحرف صغيرة**، وحسابات المجال بصيغة `domain_short_name\name` (مثل `AllowGroups corp\sshadmins`)، ويمكن استخدام النمط `user?domain*` لتغطية صيغ الأسماء الأخرى. ولا يوجد `PermitRootLogin` في Windows؛ لمنع المسؤولين استخدم `DenyGroups administrators`. وبعد أي تعديل تُعاد خدمة sshd لأنها تقرأ الملف عند بدء التشغيل فقط. ويُقيد نطاق قاعدة الجدار الناري بشبكة الإدارة فقط.
 
-**SSH في البيئة الهجينة:** تدعم Azure Arc ميزة **SSH عبر Arc** التي تتيح الاتصال بـ SSH بخادم Arc عبر الاتصال الصادر نفسه دون فتح المنفذ 22 للإنترنت، باستخدام الأمر `az ssh arc` من Azure CLI بعد تفعيل نقطة الاتصال الهجين للمنفذ المطلوب على الجهاز. وتختلف طرق المصادقة المدعومة فيها بين Windows وLinux حسب الإصدار، فتحقق من التوثيق الحالي.
+**SSH في البيئة الهجينة:** تدعم Azure Arc ميزة **SSH عبر Arc** التي تتيح الاتصال بـ SSH بخادم Arc عبر الاتصال الصادر نفسه دون فتح المنفذ 22 للإنترنت، باستخدام الأمر `az ssh arc` (من إضافة Azure CLI المسماة `ssh`: `az extension add --name ssh`) أو وحدتي Az.Ssh وAz.Ssh.ArcProxy في PowerShell. المتطلبات: تسجيل موفر الموارد `Microsoft.HybridConnectivity` مرة لكل اشتراك، ووكيل Connected Machine بالإصدار 1.31 أو أحدث، وخدمة `sshd` مفعلة على الخادم، ودور Owner أو Contributor على مورد الخادم، وإعداد خدمة SSH في نقطة الاتصال الافتراضية (Connectivity endpoint) على منفذ واحد (تحاول أدوات CLI ضبطه تلقائياً). على Windows يكون الدخول بحساب محلي (أو حساب مجال) بكلمة مرور أو مفتاح؛ أما الدخول بحساب Microsoft Entra فمدعوم لـ Linux فقط. ولإيقاف كل وصول وارد عبر Arc على جهاز: `azcmagent config set incomingconnections.enabled false`.
 
 #### مثال عملي
 
@@ -419,6 +420,8 @@ flowchart TD
 - مفاتيح أعضاء Administrators في **`administrators_authorized_keys`** بصلاحيات Administrators وSYSTEM فقط.
 - الصدفة الافتراضية `cmd.exe`، وتُغير بقيمة السجل `DefaultShell` تحت `HKLM:\SOFTWARE\OpenSSH`.
 - remoting فوق SSH يحتاج PowerShell 7 وسطر `Subsystem powershell` ويستخدم `-HostName` بدلاً من `-ComputerName`.
+- أسماء الحسابات في `AllowGroups`/`AllowUsers` بأحرف صغيرة وبصيغة `domain\name`؛ والمصادقة المتاحة على Windows: كلمة المرور والمفتاح العام (وGSSAPI اختيارياً)، ولا Entra ID.
+- SSH عبر Arc (`az ssh arc`) لا يحتاج منفذاً وارداً ولا IP عاماً، ويتطلب `Microsoft.HybridConnectivity` ووكيلاً 1.31+.
 
 #### أسئلة مراجعة
 
@@ -470,9 +473,9 @@ flowchart TD
 |---|---|---|
 | RDP العادي | تُرسل بيانات الاعتماد إلى الخادم البعيد وتُخزن في ذاكرته (LSASS) | لو كان الخادم مخترقاً أمكن سرقتها |
 | **Restricted Admin mode** (`mstsc /restrictedAdmin`) | لا تُرسل بيانات الاعتماد؛ تعمل الجلسة البعيدة بهوية حساب الكمبيوتر عند الوصول للشبكة | للمسؤولين فقط، ويُفعَّل على الهدف، ولا تصل الجلسة إلى موارد الشبكة بهويتك |
-| **Remote Credential Guard** (`mstsc /remoteGuard`) | تبقى بيانات الاعتماد على جهازك، وتُعاد طلبات Kerberos إليه | Kerberos فقط (لا NTLM)، والجهازان في المجال نفسه أو مجالات موثوقة |
+| **Remote Credential Guard** (`mstsc /remoteGuard`) | تبقى بيانات الاعتماد على جهازك، وتُعاد طلبات Kerberos إليه | Kerberos فقط (لا NTLM)، والجهازان في المجال نفسه أو مجالات بينها ثقة، ويجب السماح به على الهدف (قيمة السجل `DisableRestrictedAdmin = 0` تحت `HKLM:\System\CurrentControlSet\Control\Lsa`، وهي القيمة نفسها التي تفعّل Restricted Admin) |
 
-ويُفرض الخياران على أجهزة الإدارة بالسياسة **Restrict delegation of credentials to remote servers** تحت **System > Credentials Delegation**.
+ويُفرض الخياران على أجهزة الإدارة (العملاء) بالسياسة **Restrict delegation of credentials to remote servers** تحت **Computer Configuration > Administrative Templates > System > Credentials Delegation**، وفيها أوضاع: اشتراط Remote Credential Guard، أو اشتراط Restricted Admin، أو تقييد التفويض (يُستخدم أيهما متاح).
 
 **شهادة RDP:** افتراضياً ينشئ الخادم شهادة ذاتية التوقيع، فيرى المستخدم تحذيراً لا يميز بين الخادم الحقيقي وخادم منتحل. في بيئة المجال تُوزع شهادات من AD CS عبر السياسة «Server authentication certificate template» تحت **Remote Desktop Session Host > Security**.
 
@@ -537,7 +540,7 @@ flowchart LR
 2. على الخادم: قيمة `fDenyTSConnections`، وأن الخدمة **TermService** تعمل، و`Get-NetTCPConnection -LocalPort 3389` للاستماع.
 3. رسالة عن عدم امتلاك الحق في الدخول: تحقق من عضوية Remote Desktop Users ومن سياسة **Allow/Deny log on through Remote Desktop Services** النافذة (`gpresult /h`).
 4. أخطاء NLA أو CredSSP: تحقق من تحديث العميل والخادم، ومن قدرة العميل على الوصول إلى وحدة تحكم بالمجال للمصادقة.
-5. السجلات: **TerminalServices-RemoteConnectionManager/Operational** (الحدث 1149 لنجاح مصادقة الشبكة)، و**TerminalServices-LocalSessionManager/Operational** لأحداث تسجيل الدخول والانفصال، وسجل Security للحدث 4624 بنوع الدخول 10 (RemoteInteractive).
+5. السجلات: **TerminalServices-RemoteConnectionManager/Operational** (الحدث 1149 «User authentication succeeded»، ويُسجَّل عند إنشاء الاتصال الشبكي فلا يعني وحده أن الدخول إلى الجلسة اكتمل)، و**TerminalServices-LocalSessionManager/Operational** لأحداث تسجيل الدخول والانفصال، وسجل Security للحدث 4624 بنوع الدخول 10 (RemoteInteractive).
 
 #### نقاط مهمة للامتحان
 
@@ -605,16 +608,16 @@ flowchart LR
 
 **الأدوار:** **Azure Connected Machine Onboarding** للتسجيل فقط (مثالي لكيان الخدمة في السكربتات)، و**Azure Connected Machine Resource Administrator** لإدارة الموارد بعد التسجيل.
 
-**حالات الجهاز في Azure:** **Connected** عند وصول نبض الحياة، و**Disconnected** عند انقطاعه لفترة قصيرة، و**Expired** عند الانقطاع مدة طويلة تنتهي فيها شهادة الهوية المُدارة، فيلزم حذف المورد وإعادة التسجيل. (المدد الدقيقة موثقة في صفحة حالة الوكيل، وتحقق منها عند الحاجة.)
+**حالات الجهاز في Azure:** يرسل الوكيل نبض حياة كل خمس دقائق تقريباً. **Connected** ما دام النبض يصل، و**Disconnected** إذا توقف النبض (تتغير الحالة خلال 15 إلى 30 دقيقة، وتعود Connected تلقائياً عند عودة النبض)، و**Expired** إذا بقي الجهاز منقطعاً نحو 45 يوماً، لأن بيانات اعتماد الهوية المُدارة صالحة حتى 90 يوماً وتتجدد كل 45 يوماً. الجهاز المنتهي لا يُدار عبر Arc حتى يفصله المسؤول ويعيد ربطه.
 
 **ما الذي يتيحه Arc لـ Windows Server تحديداً؟**
 
 - **ترخيص الدفع حسب الاستخدام (Pay-as-you-go)** لـ Windows Server 2025 عبر اشتراك Azure بدلاً من التراخيص الدائمة.
-- **التحديثات الساخنة (Hotpatching)** لـ Windows Server 2025 Standard وDatacenter خارج Azure، كخدمة باشتراك عبر Arc.
+- **التحديثات الساخنة (Hotpatching)** لـ Windows Server 2025 Standard وDatacenter خارج Azure عبر Arc (كانت اشتراكاً مدفوعاً، وتشير الوثائق الحالية إلى إتاحتها دون تكلفة إضافية).
 - **تحديثات الأمان الممتدة (ESU)** لـ Windows Server 2012/2012 R2 تُشترى وتُفعّل عبر Arc.
 - **Windows Server Management enabled by Azure Arc**: مزايا إدارة (مثل Update Manager وMachine Configuration وWAC في Azure وغيرها) تُتاح دون رسوم إضافية لعملاء Software Assurance أو الاشتراكات المؤهلة، حسب شروط Microsoft الحالية.
 
-ملاحظة مهمة: **لا يُسجل جهاز Azure VM في Arc**؛ فهو مورد Azure أصلاً، والوكيل يكتشف ذلك ويرفض التثبيت إلا في سيناريوهات اختبار خاصة.
+ملاحظة مهمة: **Azure Arc–enabled servers غير مصمم ولا مدعوم لإدارة أجهزة تعمل في Azure**؛ فجهاز Azure VM مورد Azure أصلاً. ويكتشف الوكيل عادةً أنه على Azure ويرفض الربط، ولا يُتجاوز ذلك إلا في بيئات تقييم واختبار موثقة.
 
 #### مثال عملي
 
@@ -678,8 +681,9 @@ flowchart LR
 1. `azcmagent check` يختبر الوصول إلى نقاط النهاية المطلوبة (مع الوكيل أو Private Link) ويبين أيها فشل.
 2. `azcmagent show` يعرض الحالة وآخر نبض وحالة الخدمات الثلاث.
 3. السجلات في `%ProgramData%\AzureConnectedMachineAgent\Log\` (مثل `himds.log` و`azcmagent.log`)، و`azcmagent logs` يجمعها في ملف مضغوط للدعم.
-4. حالة **Expired**: افصل محلياً (`azcmagent disconnect --force-local-only`) واحذف المورد القديم ثم أعد التسجيل.
+4. حالة **Expired**: افصل الوكيل (`azcmagent disconnect`، أو `azcmagent disconnect --force-local-only` إن تعذر الوصول إلى Azure ثم احذف المورد القديم يدوياً) وأعد الربط بـ `azcmagent connect`.
 5. أخطاء الصلاحية عند التسجيل: تحقق من دور الكيان ونطاقه ومن انتهاء صلاحية سره.
+6. أخطاء 429 أو حالة تتقلب بين Connected وDisconnected قد تعني خادماً مستنسخاً بطريقة خاطئة يشارك هوية خادم آخر.
 
 #### نقاط مهمة للامتحان
 
@@ -698,7 +702,7 @@ flowchart LR
 3. أي منفذ وارد يجب فتحه على الخادم ليعمل وكيل Arc؟
    <details><summary>الإجابة</summary>لا شيء؛ الوكيل يبدأ كل الاتصالات صادرةً عبر HTTPS 443.</details>
 4. ظهر خادم في البوابة بحالة Expired بعد أن بقي مطفأً أشهراً. ما الإجراء؟
-   <details><summary>الإجابة</summary>انتهت شهادة الهوية المُدارة؛ يُفصل الوكيل محلياً، ويُحذف المورد القديم من Azure، ثم يُعاد التسجيل بـ `azcmagent connect`.</details>
+   <details><summary>الإجابة</summary>بقي منقطعاً أكثر من نحو 45 يوماً فانتهت بيانات اعتماد الهوية المُدارة؛ يُفصل الوكيل (محلياً بـ `--force-local-only` مع حذف المورد القديم من Azure إن لزم)، ثم يُعاد الربط بـ `azcmagent connect`.</details>
 5. شركة تريد تشغيل Windows Server 2025 في مركز بياناتها والدفع شهرياً حسب عدد الأنوية بدلاً من شراء التراخيص. ما المتطلب؟
    <details><summary>الإجابة</summary>ربط الخادم بـ Azure Arc وتفعيل ترخيص الدفع حسب الاستخدام (Pay-as-you-go) من خلاله، فتُحتسب التكلفة على اشتراك Azure.</details>
 
@@ -722,7 +726,7 @@ flowchart LR
 | Azure Policy العادية | خصائص **المورد** في Azure Resource Manager | «يجب أن يحمل كل خادم Arc الوسم Site»، أو «ثبّت امتداد Azure Monitor Agent» |
 | **Machine Configuration** | إعدادات **داخل نظام التشغيل** | سياسة كلمات المرور المحلية، والخدمات، ومفاتيح السجل، وبروتوكولات TLS، وأعضاء المجموعات المحلية |
 
-**كيف تعمل؟** تُسند تعريف سياسة (Policy definition) من فئة **Guest Configuration** إلى نطاق (اشتراك أو مجموعة موارد). ينشئ Azure Policy لكل جهاز داخل النطاق مورداً فرعياً يسمى **تعيين الضيف (Guest assignment)** من النوع `Microsoft.GuestConfiguration/guestConfigurationAssignments`. يقرأ **وكيل إعداد الجهاز** على الخادم (في Arc هو الخدمة `GCArcService` ضمن الوكيل نفسه؛ وفي أجهزة Azure يلزم امتداد Machine Configuration وهوية مُدارة يعينها النظام) التعيين، فينزّل **حزمة الإعداد (Configuration package)**، وهي ملف مضغوط يضم إعداداً مكتوباً بـ **PowerShell DSC** (ملف MOF والموارد اللازمة)، ثم يقيّم الجهاز دورياً ويرسل النتيجة إلى Azure فتظهر في **Azure Policy > Compliance** وفي صفحة **Machine Configuration** للجهاز.
+**كيف تعمل؟** تُسند تعريف سياسة (Policy definition) من فئة **Guest Configuration** إلى نطاق (اشتراك أو مجموعة موارد). ينشئ Azure Policy لكل جهاز داخل النطاق مورداً فرعياً يسمى **تعيين الضيف (Guest assignment)** من النوع `Microsoft.GuestConfiguration/guestConfigurationAssignments`. يقرأ **وكيل إعداد الجهاز** على الخادم (في Arc هو الخدمة `GCArcService` ضمن الوكيل نفسه؛ وفي أجهزة Azure يلزم امتداد Machine Configuration وهوية مُدارة يعينها النظام) التعيين، فينزّل **حزمة الإعداد (Configuration package)**، وهي ملف مضغوط يضم إعداداً مكتوباً بـ **PowerShell DSC** (ملف MOF والموارد اللازمة)، ثم يقيّم الجهاز دورياً (يبحث الوكيل عن تعيينات جديدة أو معدلة كل 5 دقائق، ويعيد فحص إعدادات كل تعيين كل 15 دقيقة، ولا يتجاوز 5% من المعالج) ويرسل النتيجة إلى Azure فتظهر في **Azure Policy > Compliance** وفي صفحة **Machine Configuration** للجهاز.
 
 **أوضاع التعيين (Assignment types):**
 
@@ -734,9 +738,9 @@ flowchart LR
 
 وتأثيرات السياسات المقابلة: **AuditIfNotExists** للتدقيق فقط، و**DeployIfNotExists** عندما تُنشئ السياسة التعيين وتطبق الإعداد، ويحتاج هذا الأخير **مهمة معالجة (Remediation task)** للأجهزة الموجودة قبل إسناد السياسة، و**هوية مُدارة** للتعيين نفسه لها صلاحية إنشاء الموارد.
 
-**السياسات الجاهزة (Built-in):** أشهرها مبادرة **«Windows machines should meet requirements of the Azure compute security baseline»** التي تدقق مئات الإعدادات الأمنية، وسياسات مثل تدقيق المجموعات المحلية، والتحقق من إعدادات المنطقة الزمنية، وغيرها. وفي Windows Server 2025 توجد خطوط أمان أساسية مبنية على **OSConfig** يمكن تطبيقها على خوادم Arc عبر Machine Configuration أيضاً (يُشرح OSConfig في فصل الأمان).
+**السياسات الجاهزة (Built-in):** أشهرها تعريف السياسة **«Windows machines should meet requirements of the Azure compute security baseline»** الذي يدقق عدداً كبيراً من الإعدادات الأمنية، وسياسات مثل تدقيق المجموعات المحلية، والتحقق من إعدادات المنطقة الزمنية، وغيرها. ولـ Windows Server 2025 خط أمان أساسي مبني على **OSConfig** تتيح Microsoft تطبيقه ومراقبته على أجهزة Azure وخوادم Arc عبر Machine Configuration (وبعض هذه التعريفات قد يكون في المعاينة، فتحقق من حالتها الحالية؛ ويُشرح OSConfig في فصل الأمان). ولأجهزة Azure تنشر المبادرة الجاهزة «Deploy prerequisites to enable Guest Configuration policies on virtual machines» الامتداد والهوية المُدارة دفعة واحدة.
 
-**الإعدادات المخصصة (Custom):** تُكتب بـ **PowerShell 7** ووحدة `PSDesiredStateConfiguration` الإصدار 2 ووحدة **`GuestConfiguration`**:
+**الإعدادات المخصصة (Custom):** تُكتب بـ **PowerShell 7** ووحدة `PSDesiredStateConfiguration` الإصدار 2 (2.0.7 في الوثائق) ووحدة **`GuestConfiguration`**:
 
 1. اكتب إعداد DSC وولّد ملف MOF.
 2. `New-GuestConfigurationPackage` لإنشاء الحزمة، بنوع `Audit` أو `AuditAndSet`.
@@ -764,6 +768,7 @@ az policy assignment create --name "win-baseline-audit" \
 **2) حزمة مخصصة لتعطيل Spooler** (PowerShell 7 على محطة التطوير):
 
 ```powershell
+Install-Module -Name PSDesiredStateConfiguration -RequiredVersion 2.0.7 -Scope CurrentUser
 Install-Module -Name GuestConfiguration, PSDscResources -Scope CurrentUser
 Configuration DisableSpooler {
     Import-DscResource -ModuleName PSDscResources
@@ -816,7 +821,7 @@ sequenceDiagram
 
 1. في **Azure Policy > Compliance** افتح السياسة ثم الجهاز لترى «Reasons» لكل إعداد غير ممتثل.
 2. افحص تعيين الضيف نفسه من صفحة الجهاز (**Settings > Machine Configuration**) وحالته (Pending/Compliant/NonCompliant).
-3. على الخادم: تأكد أن خدمة `GCArcService` تعمل، وراجع سجلات الوكيل في `C:\ProgramData\GuestConfig\` (مجلد سجلات الوكيل وتحميلات الحزم).
+3. على الخادم: تأكد أن خدمة `GCArcService` تعمل، وراجع سجلات الوكيل تحت `C:\ProgramData\GuestConfig\` (على خوادم Arc الملف `arc_policy_logs\gc_agent.log`، وعلى أجهزة Azure `gc_agent_logs\gc_agent.log`)، وفيه أيضاً مجلد الحزم المنزّلة.
 4. اختبر الحزمة محلياً بـ `Get-GuestConfigurationPackageComplianceStatus` قبل اتهام الخدمة.
 5. لعدم وصول الحزمة: تحقق من وصول الجهاز إلى حساب التخزين ومن صلاحية رابط SAS.
 
@@ -861,7 +866,7 @@ sequenceDiagram
 | `Microsoft.Azure.Monitor` / `AzureMonitorWindowsAgent` | **وكيل Azure Monitor (AMA)** لجمع الأحداث وعدادات الأداء إلى Log Analytics، ويحتاج **قاعدة جمع بيانات (DCR)** مرتبطة بالجهاز ليجمع شيئاً |
 | `Microsoft.Azure.AzureDefenderForServers` / `MDE.Windows` | دمج **Microsoft Defender for Endpoint** ضمن Defender for Servers، وغالباً يُنشر تلقائياً من Defender for Cloud |
 | `Microsoft.Compute` / `CustomScriptExtension` | تشغيل سكربت مرة واحدة (تنزيل ملفات ثم تنفيذ أمر) |
-| `Microsoft.Azure.KeyVault` / `KeyVaultForWindows` | تحديث الشهادات تلقائياً من Azure Key Vault إلى مخزن الشهادات المحلي |
+| `Microsoft.Azure.Key.Vault` / `KeyVaultForWindows` | تحديث الشهادات تلقائياً من Azure Key Vault إلى مخزن الشهادات المحلي |
 | `Microsoft.Azure.Automation.HybridWorker` / `HybridWorkerForWindows` | تحويل الخادم إلى Hybrid Runbook Worker (القسم 2.2.e) |
 | `Microsoft.AdminCenter` / `AdminCenter` | Windows Admin Center في بوابة Azure (القسم 2.1.a) |
 | `Microsoft.Azure.Monitoring.DependencyAgent` / `DependencyAgentWindows` | خريطة الاتصالات بين العمليات في VM Insights |
@@ -870,7 +875,7 @@ sequenceDiagram
 
 **طرق النشر:** بوابة Azure (**Azure Arc > Machines > <الخادم> > Settings > Extensions > Add**)، وAzure PowerShell (`New-AzConnectedMachineExtension`)، وAzure CLI (`az connectedmachine extension create`)، وقوالب ARM/Bicep، و**Azure Policy بتأثير DeployIfNotExists** وهي الطريقة الأفضل على نطاق واسع لأنها تثبت الامتداد على كل خادم جديد تلقائياً (مثل سياسة «Configure Windows Arc-enabled machines to run Azure Monitor Agent»). كما تنشر بعض الخدمات امتداداتها بنفسها عند تفعيلها، مثل Defender for Cloud وVM Insights.
 
-**الإعدادات العامة والمحمية:** لكل امتداد إعدادات عامة (`settings`) تظهر في المورد، وإعدادات محمية (`protectedSettings`) تُشفر ولا تُعرض بعد الحفظ؛ أي سر (مثل رمز وصول أو كلمة مرور) يوضع في المحمية فقط.
+**الإعدادات العامة والمحمية:** لكل امتداد إعدادات عامة (`settings`) تظهر في المورد، وإعدادات محمية (`protectedSettings`) لا تُحفظ في Azure ولا تُعرض بعد الإرسال، وتُخزن مشفرة على الخادم؛ أي سر (مثل رمز وصول أو كلمة مرور) يوضع في المحمية فقط. وكل عملية تثبيت أو تحديث لامتداد تبدأ من Azure فتُسجل في سجل النشاط (Activity Log)، ويتحقق مدير الامتدادات من سلامة الحزمة بملف كتالوج موقّع قبل تشغيلها.
 
 **التحديث التلقائي:** يمكن تفعيل **Automatic extension upgrade** (`-EnableAutomaticUpgrade`) لامتدادات تدعمه، فيحدثها Azure بإصدارات فرعية جديدة على مراحل آمنة. وإلا يحدَّث الامتداد يدوياً.
 
@@ -882,9 +887,9 @@ sequenceDiagram
 | `extensions.blocklist` | منع امتدادات بعينها (مثل Custom Script) |
 | `extensions.enabled false` | تعطيل إدارة الامتدادات كلياً |
 | `guestconfiguration.enabled false` | تعطيل Machine Configuration |
-| `config.mode monitor` | **وضع المراقبة**: قائمة سماح جاهزة من Microsoft لامتدادات المراقبة والأمان فقط، مع منع تغيير الإعداد من بعيد |
+| `config.mode monitor` | **وضع المراقبة**: قائمة سماح تديرها Microsoft لامتدادات المراقبة والأمان فقط (مثل AMA وDefender)، ويعطل وكيل Machine Configuration، ولا يمكن تعديل قوائم السماح والمنع ما دام مفعلاً (العودة بـ `config.mode full`) |
 
-وهذه الإعدادات ممتازة للخوادم الحساسة: حتى لو حصل مهاجم على صلاحية Contributor في Azure، لن يستطيع تشغيل سكربت على الخادم إذا كان Custom Script في قائمة المنع.
+هذه الإعدادات **لا تُضبط إلا بأمر على الخادم نفسه** ولا يمكن تغييرها من Azure، وهي ممتازة للخوادم الحساسة (وحدات التحكم بالمجال وخوادم PKI مثلاً): حتى لو حصل مهاجم على صلاحية Owner في Azure، لن يستطيع تشغيل سكربت على الخادم إذا كان Custom Script ممنوعاً. وتفضّل Microsoft **قائمة السماح** على قائمة المنع لأنها تحجب تلقائياً أي امتداد جديد مستقبلاً. انتبه: ضبط القوائم لا يزيل امتداداً مثبتاً مسبقاً، وطلبات الحذف مقبولة دائماً؛ ولمنع تنفيذ السكربتات كلياً احجب أيضاً Run Command (`Microsoft.CPlat.Core/RunCommandHandlerWindows`). وتعطيل `extensions.enabled` يوقف الامتدادات التي يستضيفها مدير الامتدادات (مثل AMA) دون أن يزيلها.
 
 **أين تعيش الامتدادات على الخادم؟** تُنزّل الحزم إلى `C:\Packages\Plugins\<Publisher.Type>\<version>\`، وسجلات مدير الامتدادات في `C:\ProgramData\GuestConfig\extension_logs\`.
 
@@ -955,7 +960,7 @@ flowchart TD
 - امتدادات Arc تُدار بـ **ExtensionService** وتُنشر من البوابة أو `New-AzConnectedMachineExtension` أو `az connectedmachine extension create` أو **Azure Policy**.
 - وكيل المراقبة الحالي **AMA** ويحتاج **DCR**؛ وMMA متوقف منذ أغسطس 2024.
 - الأسرار في `protectedSettings` فقط.
-- التحكم المحلي: `azcmagent config set extensions.allowlist/blocklist`، و`config.mode monitor`.
+- التحكم المحلي: `azcmagent config set extensions.allowlist/blocklist`، و`config.mode monitor`؛ تُضبط على الخادم فقط ولا يتجاوزها حتى Owner في Azure، وقائمة السماح أفضل من قائمة المنع.
 - للنشر على نطاق واسع: سياسات **DeployIfNotExists** مع مهمة معالجة.
 
 #### أسئلة مراجعة
@@ -996,8 +1001,8 @@ flowchart TD
 | **الجدولة (Scheduled patching)** | عبر **إعداد صيانة (Maintenance configuration)** من النوع `InGuestPatch` يحدد النافذة الزمنية والتكرار والتصنيفات وخيار إعادة التشغيل |
 | **النطاقات الديناميكية (Dynamic scopes)** | ربط الجدول بمعايير (اشتراكات، مجموعات موارد، مواقع، نوع نظام التشغيل، وسوم) بدلاً من قائمة أجهزة ثابتة، فيدخل كل خادم جديد يحمل الوسم المناسب تلقائياً |
 | **أحداث قبل وبعد (Pre/Post events)** | تشغيل كتيب Automation أو Function أو Webhook عبر Event Grid قبل النافذة أو بعدها، مثل إيقاف تطبيق أو أخذ لقطة |
-| **التحديث الساخن (Hotpatching)** | لـ Windows Server 2025 (أجهزة Azure Edition، وخوادم Arc باشتراك Hotpatch) |
-| **التقارير** | لوحة امتثال في البوابة، والسجل محفوظ في **Azure Resource Graph** لمدة 30 يوماً للاستعلام والتقارير |
+| **التحديث الساخن (Hotpatching)** | لأجهزة Azure بصور Windows Server 2022/2025 Datacenter: Azure Edition، ولخوادم Windows Server 2025 Standard وDatacenter المتصلة بـ Arc بعد تفعيل الميزة من بوابة Arc |
+| **التقارير** | لوحة امتثال في البوابة ومصنفات (Workbooks) وتنبيهات، والسجل محفوظ في **Azure Resource Graph**: آخر تقييمات 7 أيام، وسجل عمليات التثبيت 30 يوماً، للاستعلام والتقارير |
 
 **إعداد الصيانة بالتفصيل:** يحدد:
 
@@ -1007,9 +1012,9 @@ flowchart TD
 
 **شرط مهم لأجهزة Azure فقط:** لكي يعمل الجدول على جهاز Azure يجب ضبط **وضع تنسيق التحديث (Patch orchestration)** على **Customer Managed Schedules** (أي `AutomaticByPlatform` مع خاصية تجاوز فحوص المنصة عند الجدولة). أما خوادم Arc فلا تحتاج هذا الإعداد. وفي أجهزة Azure يجب أيضاً ألا يتعارض الجدول مع التحديث التلقائي داخل Windows؛ من الأفضل أن يتولى Update Manager التحكم ويُعطل التثبيت التلقائي المحلي.
 
-**التحديث الساخن:** يثبت تحديثات الأمان الشهرية **دون إعادة تشغيل** لأنه يعدل الكود في الذاكرة. لكن كل ثلاثة أشهر يأتي **تحديث أساس (Baseline)** تراكمي يتطلب إعادة تشغيل، فتصبح إعادات التشغيل نحو أربع في السنة بدلاً من اثنتي عشرة. ويتطلب تفعيل الأمان المبني على المحاكاة الافتراضية (VBS) على الخادم.
+**التحديث الساخن:** يثبت تحديثات الأمان الشهرية **دون إعادة تشغيل** لأنه يعدل الكود في الذاكرة للعمليات العاملة. لكن كل ثلاثة أشهر يأتي **تحديث أساس مخطط (Planned baseline)** تراكمي يتطلب إعادة تشغيل (مثلاً يناير ثم Hotpatch في فبراير ومارس)، فتصبح إعادات التشغيل المخططة نحو أربع في السنة مع ثمانية إصدارات Hotpatch، وقد يأتي **أساس غير مخطط** لثغرة طارئة لا تصلح كـ Hotpatch. ولا يشمل Hotpatch التحديثات غير الأمنية ولا تحديثات .NET ولا التعريفات والبرامج الثابتة، فهذه ما زالت تتطلب إعادة تشغيل. ومن متطلباته على خوادم Arc تفعيل الأمان المبني على المحاكاة الافتراضية (VBS). وكان Hotpatch لخوادم Arc اشتراكاً مدفوعاً، ثم أعلنت Microsoft إتاحته دون تكلفة إضافية لـ Windows Server 2025 عبر Arc؛ راجع الشروط الحالية.
 
-**التسعير والصلاحيات:** لأجهزة Azure لا رسوم إضافية للخدمة، أما خوادم Arc فتُحتسب رسوم شهرية لكل خادم إلا إذا كانت مشمولة بـ ESU عبر Arc أو Defender for Servers Plan 2 أو Windows Server Management enabled by Azure Arc، حسب شروط Microsoft الحالية. وتنفيذ العمليات يحتاج صلاحيات على الأجهزة وعلى موارد `Microsoft.Maintenance`.
+**التسعير والصلاحيات:** لأجهزة Azure لا رسوم إضافية للخدمة، أما خوادم Arc فتُحتسب رسوم شهرية لكل خادم إلا إذا كانت مشمولة بـ ESU عبر Arc أو Defender for Servers Plan 2 أو Windows Server Management enabled by Azure Arc، حسب شروط Microsoft الحالية. وتنفيذ العمليات يحتاج صلاحيات على الأجهزة وعلى موارد `Microsoft.Maintenance`. ويُثبت على خوادم Arc امتداد التحديث `Microsoft.SoftwareUpdateManagement/WindowsOsUpdateExtension` تلقائياً عند أول عملية.
 
 #### مثال عملي
 
@@ -1028,13 +1033,15 @@ $params = @{
     StartDateTime                             = '2027-01-02 01:00'
     TimeZone                                  = 'Arab Standard Time'
     Duration                                  = '03:00'
-    RecurEvery                                = '1Week Saturday'
+    RecurEvery                                = 'Week Saturday'
     InstallPatchRebootSetting                 = 'IfRequired'
     WindowParameterClassificationToInclude    = 'Critical','Security'
     ExtensionProperty                         = @{ InGuestPatchMode = 'User' }
 }
 New-AzMaintenanceConfiguration @params
 ```
+
+إنشاء إعداد الصيانة وحده لا يحدّث شيئاً؛ يجب ربط الأجهزة به، إما بنطاق ديناميكي (Dynamic scope) كما في البوابة، أو بإسناد مباشر لكل جهاز بـ `New-AzConfigurationAssignment` (مع `-ProviderName Microsoft.HybridCompute -ResourceType machines` لخوادم Arc).
 
 **تقييم فوري لخادم Arc واحد** قبل الجدول (وحدة Az.ConnectedMachine):
 
@@ -1057,7 +1064,7 @@ flowchart LR
     MC --> PRE["حدث قبلي<br/>كتيب يوقف التطبيق"]
     PRE --> I["تثبيت على BR-FS01 وBR-FS02...<br/>من مصدر التحديث المضبوط (WU أو WSUS)"]
     I --> POST["حدث بعدي<br/>كتيب يتحقق من الخدمات"]
-    I --> ARG["النتائج في Azure Resource Graph<br/>30 يوماً"]
+    I --> ARG["النتائج في Azure Resource Graph<br/>التثبيت 30 يوماً — التقييم 7 أيام"]
 ```
 
 #### الأخطاء الشائعة
@@ -1083,7 +1090,7 @@ flowchart LR
 - الجدولة عبر **Maintenance configuration** بنطاق **InGuestPatch**، مع **Dynamic scopes** حسب الوسوم والمجموعات.
 - التقييم الدوري كل 24 ساعة تقريباً، ويُفعَّل على نطاق واسع بسياسة Azure Policy.
 - أجهزة Azure تحتاج Patch orchestration = **Customer Managed Schedules** للجدولة؛ Arc لا يحتاج ذلك.
-- يحترم مصدر التحديث المحلي (WSUS)؛ والسجل في Azure Resource Graph لمدة 30 يوماً.
+- يحترم مصدر التحديث المحلي (WSUS)؛ وسجل التثبيت في Azure Resource Graph لمدة 30 يوماً (وتاريخ التقييمات 7 أيام).
 - Hotpatch لـ Windows Server 2025: تحديثات شهرية دون إعادة تشغيل، وتحديث أساس كل ثلاثة أشهر يتطلبها.
 
 #### أسئلة مراجعة
@@ -1097,7 +1104,7 @@ flowchart LR
 4. تطبيق على الخوادم يجب إيقافه بشكل منظم قبل التحديث وتشغيله بعده. ما الميزة المناسبة؟
    <details><summary>الإجابة</summary>الأحداث القبلية والبعدية (Pre/Post events) في إعداد الصيانة، التي تشغل مثلاً كتيب Azure Automation أو Azure Function عبر Event Grid.</details>
 5. لماذا تنخفض إعادات التشغيل بسبب التحديث في خادم Windows Server 2025 يستخدم Hotpatch، ولماذا لا تختفي تماماً؟
-   <details><summary>الإجابة</summary>لأن تحديثات Hotpatch الشهرية تُطبق في الذاكرة دون إعادة تشغيل، لكن تحديثات الأساس التراكمية كل ثلاثة أشهر تتطلب إعادة تشغيل.</details>
+   <details><summary>الإجابة</summary>لأن تحديثات Hotpatch الشهرية تُطبق في الذاكرة دون إعادة تشغيل، لكن تحديثات الأساس التراكمية كل ثلاثة أشهر (والأساس غير المخطط عند الطوارئ) تتطلب إعادة تشغيل، وكذلك التحديثات غير المشمولة مثل .NET والتعريفات.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -1141,9 +1148,9 @@ flowchart LR
 | المكان | بيئة معزولة مؤقتة في Azure | خادمك: جهاز Azure أو **خادم Arc** محلي |
 | الوصول | موارد Azure العامة فقط | موارد شبكتك المحلية: AD وملفات وخدمات Windows |
 | مدة التشغيل | محدودة بمبدأ **الحصة العادلة (Fair share)**: تُوقف المهمة بعد **3 ساعات** (ويستأنف Workflow من آخر نقطة حفظ) | لا يخضع لحد الساعات الثلاث |
-| الهوية داخل الجهاز | — | حساب **SYSTEM** المحلي افتراضياً، أو بيانات اعتماد Run As مخصصة لمجموعة العمال |
+| الهوية داخل الجهاز | — | حساب **Local System** افتراضياً، أو بيانات اعتماد مخصصة (Hybrid worker credentials) تُحدد لمجموعة العمال |
 
-**العامل الهجين المبني على الامتداد (Extension-based):** هو الطريقة الحالية: تُنشئ **مجموعة عمال هجينة (Hybrid worker group)** في حساب Automation، وتضيف إليها خوادم Arc أو أجهزة Azure، فيُثبت امتداد `HybridWorkerForWindows` تلقائياً. أما العامل القديم المعتمد على وكيل Log Analytics (Agent-based) فتوقف في أغسطس 2024. وعند التشغيل تختار **«Run on: Hybrid Worker»** واسم المجموعة، فينفذ الكتيب أي عامل متاح فيها، ما يعطيك إتاحة عالية بوضع عاملين أو أكثر.
+**العامل الهجين المبني على الامتداد (Extension-based):** هو الطريقة الحالية: تُنشئ **مجموعة عمال هجينة (Hybrid worker group)** في حساب Automation، وتضيف إليها خوادم Arc أو أجهزة Azure، فيُثبت امتداد `HybridWorkerForWindows` تلقائياً. أما العامل القديم المعتمد على وكيل Log Analytics (Agent-based) فتوقف في أغسطس 2024. وعند التشغيل تختار **«Run on: Hybrid Worker»** واسم المجموعة، فينفذ الكتيب أي عامل متاح فيها، ما يعطيك إتاحة عالية بوضع عاملين أو أكثر. ويتطلب العامل المبني على الامتداد هوية مُدارة معينة من النظام على الجهاز (تُفعَّل تلقائياً عند الإضافة إن لم تكن مفعلة)، وانتبه إلى الهوية التي يستخدمها `Connect-AzAccount -Identity` على عامل هجين: إن كانت الهوية المُدارة المعينة من النظام مفعلة على حساب Automation فهي المستخدمة (ولا تُستخدم الهوية المعينة من المستخدم لحساب Automation على العامل الهجين)، وإلا فتُستخدم هوية الجهاز نفسه (هوية خادم Arc أو جهاز Azure). امنح أدوار RBAC للهوية التي ستُستخدم فعلاً. ولاحظ أن الوحدات (Modules) التي يحتاجها الكتيب يجب أن تكون مثبتة على العامل نفسه.
 
 **حالات المهمة (Job statuses):** Queued ثم Starting ثم Running، وتنتهي بـ Completed أو Failed أو Stopped أو Suspended. والمخرجات مقسمة إلى مسارات (Output وError وWarning وVerbose)، و**Verbose** لا يُسجل إلا إذا فعّلته في إعدادات تسجيل الكتيب.
 
@@ -1177,6 +1184,8 @@ New-AzAutomationSchedule @aa -Name 'daily-0600' -StartTime (Get-Date '2027-01-01
 Register-AzAutomationScheduledRunbook @aa -RunbookName 'Restart-StuckSpooler' -ScheduleName 'daily-0600' -RunOn 'hwg-branch'
 
 $job = Start-AzAutomationRunbook @aa -Name 'Restart-StuckSpooler' -RunOn 'hwg-branch'
+# المهمة غير متزامنة: انتظر انتهاءها قبل قراءة المخرجات
+do { Start-Sleep -Seconds 15; $j = Get-AzAutomationJob @aa -Id $job.JobId } while ($j.Status -notin 'Completed','Failed','Stopped','Suspended')
 Get-AzAutomationJobOutput @aa -Id $job.JobId -Stream Output
 ```
 
@@ -1216,7 +1225,7 @@ flowchart LR
 2. كتيب عالق في **Queued** على مجموعة هجينة: لا يوجد عامل متاح؛ تحقق من حالة العمال في المجموعة، ومن امتداد `HybridWorkerForWindows` على خادم Arc، ومن اتصال الخادم.
 3. أخطاء الصلاحية من `Connect-AzAccount -Identity`: تحقق من تفعيل الهوية المُدارة ومن أدوار RBAC الممنوحة لها.
 4. وحدة غير موجودة: تأكد أن الوحدة مستوردة في بيئة التشغيل الصحيحة (إصدار PowerShell المناسب)، وعلى العامل الهجين تأكد أنها مثبتة على الخادم نفسه.
-5. على العامل: سجلات العامل الهجين وسجلات الامتداد تحت `C:\Packages\Plugins\` ومجلدات سجلات العامل حسب الإصدار.
+5. على العامل: سجلات الامتداد ووقت تشغيل المهام تحت `C:\WindowsAzure\Logs\Plugins\Microsoft.Azure.Automation.HybridWorker.HybridWorkerForWindows`، وأحداث حالة المهام في سجل **Applications and Services Logs > Microsoft-SMA > Operational**، وملفات الامتداد نفسه تحت `C:\Packages\Plugins\`. وإن استخدمت بيانات اعتماد مخصصة لمجموعة العمال فامنح الحساب صلاحيات القراءة على هذه المجلدات (وعلى `C:\ProgramData\AzureConnectedMachineAgent\Tokens` في خوادم Arc) وإلا عُلّقت المهام (Suspended).
 
 #### نقاط مهمة للامتحان
 
