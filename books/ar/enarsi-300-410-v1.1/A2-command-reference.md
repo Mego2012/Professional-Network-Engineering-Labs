@@ -167,8 +167,8 @@
 | `no bfd echo` | interface config | تعطيل وظيفة الصدى (لازم مع uRPF أحياناً أو عند عدم الدعم) | [1.8](01-layer3-technologies.md#topic-1.8) |
 | `bfd slow-timers <ms>` | global config | فاصل حزم التحكم البطيئة عند تفعيل الصدى | [1.8](01-layer3-technologies.md#topic-1.8) |
 | `ip ospf bfd` | interface config | تسجيل OSPF عميلاً لـ BFD على الواجهة | [1.8](01-layer3-technologies.md#topic-1.8) |
-| `bfd all-interfaces` | router config (OSPF / EIGRP) | تفعيل BFD لكل واجهات البروتوكول | [1.8](01-layer3-technologies.md#topic-1.8) |
-| `bfd interface <if>` | router config (EIGRP classic) / af config | تفعيل BFD لـ EIGRP على واجهة | [1.8](01-layer3-technologies.md#topic-1.8) |
+| `bfd all-interfaces` | router config (OSPF / EIGRP classic) | تفعيل BFD لكل واجهات البروتوكول | [1.8](01-layer3-technologies.md#topic-1.8) |
+| `bfd interface <if>` | router config (EIGRP classic) | تفعيل BFD لـ EIGRP على واجهة؛ والمقابل في الوضع المسمى الأمر `bfd` تحت af-interface | [1.8](01-layer3-technologies.md#topic-1.8) |
 | `neighbor <ip> fall-over bfd` | router config (BGP) | إسقاط جلسة BGP فور إعلان BFD سقوط الجار | [1.8](01-layer3-technologies.md#topic-1.8)، [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | `ip route static bfd <if> <next-hop>` | global config | ربط مسارات ثابتة بجلسة BFD | [1.8](01-layer3-technologies.md#topic-1.8) |
 | `standby bfd` | interface config | استخدام BFD مع HSRP **⚑ حسب الإصدار** | [1.8](01-layer3-technologies.md#topic-1.8) |

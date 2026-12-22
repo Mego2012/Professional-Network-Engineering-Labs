@@ -551,7 +551,7 @@
 | Unequal-cost load balancing | — | ميزة EIGRP لتوزيع الحمل على مسارات غير متساوية بشرط أن تكون خلفاء ممكنين وضمن variance مضروبة في المسافة الممكنة. | [1.9.e](01-layer3-technologies.md#topic-1.9.e) |
 | Update (BGP) | — | رسالة BGP تعلن بادئات جديدة مع سماتها أو تسحب بادئات. | [1.11.a](01-layer3-technologies.md#topic-1.11.a) |
 | Update group | — | تجميع IOS التلقائي للجيران الذين لهم السياسة الصادرة نفسها لحساب التحديث مرة واحدة. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
-| Update source | — | الواجهة التي يأخذ منها BGP عنوان المصدر لجلسة TCP، غالباً Loopback0 في iBGP، ويجب أن يطابق عنوانها العنوان الذي عرّفه الجار في أمر neighbor <address> remote-as، وإلا رفض الجار الاتصال. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
+| Update source | — | الواجهة التي يأخذ منها BGP عنوان المصدر لجلسة TCP، غالباً Loopback0 في iBGP، ويجب أن يطابق عنوانها العنوان الذي عرّفه الجار في أمر `neighbor <address> remote-as`، وإلا رفض الجار الاتصال. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | uRPF | Unicast Reverse Path Forwarding | فحص عنوان مصدر الحزمة في FIB لإسقاط المزيف منها؛ له نمطان صارم ومرن، ويحتاج CEF. | [3.2.c](03-infrastructure-security.md#topic-3.2.c) |
 | USM | User-based Security Model | نموذج أمان SNMPv3 للمستخدمين والمصادقة والتشفير. | [4.2](04-infrastructure-services.md#topic-4.2) |
 
