@@ -159,7 +159,7 @@ def polish(soup) -> None:
 
 
 # objective ids and dotted numbers (1.13.a, 2.5.d, 10.0.40.1) inside Arabic text: keep their order left to right
-DOTTED = re.compile(r"(?<![\w.])\d+(?:\.\d+)+(?:\.[a-z])?(?:/\d+)?(?![\w.])")
+DOTTED = re.compile(r"(?<![A-Za-z0-9_.])\d+(?:\.\d+)+(?:\.[a-z])?(?:/\d+)?(?![A-Za-z0-9_]|\.[A-Za-z0-9])")
 
 
 def isolate_numbers(soup) -> None:
