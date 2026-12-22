@@ -86,10 +86,10 @@ R1# show login
 #### نقاط مهمة للامتحان
 
 - الثغرة ضعف، والاستغلال أداة تستفيد من الضعف، والتهديد احتمال أن يستخدم فاعل هذه الأداة، والحد من المخاطر ضابط يقلل الاحتمال أو الأثر.
-- اربط كل هجوم بضابطه: MAC Flooding مع Port Security، والـ DHCP Server المزيف مع DHCP Snooping، وتسميم ARP مع DAI، والقفز بين VLANs مع Access Ports ثابتة وتعطيل DTP.
+- اربط كل هجوم بضابطه: MAC Flooding مع Port Security، والـ Rogue DHCP Server مع DHCP Snooping، وتسميم ARP مع DAI، والقفز بين VLANs مع Access Ports ثابتة وتعطيل DTP.
 - هجمات الاستطلاع تسبق الهجوم الفعلي غالباً، ويقللها إيقاف الخدمات غير المستخدمة ومنها CDP على الـ Edge Ports.
 - الـ Phishing والتسلل خلف الموظفين أمثلة على الهندسة الاجتماعية، وعلاجها التوعية لا الإعدادات.
-- DDoS يأتي من مصادر كثيرة موزعة، ولذلك يُعالج غالباً بالتنقية لدى مزود الخدمة.
+- هجوم DDoS يأتي من مصادر كثيرة موزعة، ولذلك يُعالج غالباً بالتنقية لدى مزود الخدمة.
 
 #### أسئلة مراجعة
 
@@ -297,7 +297,7 @@ line vty 0 15
 - `enable secret` يتقدم دائماً على `enable password`، والنوعان 8 و9 هما التجزئة الموصى بها.
 - `login` يستخدم كلمة مرور الخط، و`login local` يستخدم قاعدة المستخدمين المحلية.
 - `service password-encryption` يُنتج النوع 7 القابل للعكس، فهو إخفاء وليس حماية.
-- SSH يحتاج Hostname غير افتراضي واسم نطاق ومفاتيح RSA وحساب مستخدم، ويُفضَّل الإصدار 2.
+- يحتاج SSH إلى Hostname غير افتراضي واسم نطاق ومفاتيح RSA وحساب مستخدم، ويُفضَّل الإصدار 2.
 - `transport input ssh` على خطوط VTY يمنع Telnet، و`exec-timeout` يغلق الـ Sessions الخاملة.
 
 #### أسئلة مراجعة
@@ -388,7 +388,7 @@ R1# clear aaa local user lockout username netops2
 
 #### نقاط مهمة للامتحان
 
-- MFA تعني عاملين من فئتين مختلفتين على الأقل: شيء تعرفه، وشيء تملكه، وشيء أنت هو.
+- الـ MFA تعني عاملين من فئتين مختلفتين على الأقل: شيء تعرفه، وشيء تملكه، وشيء أنت هو.
 - الطول أهم من التعقيد، وعبارة المرور الطويلة أقوى وأسهل تذكراً.
 - الشهادات الرقمية تعتمد على PKI وجهة إصدار موثوقة، ومثالها EAP-TLS في 802.1X.
 - القياسات الحيوية لا يمكن تغييرها إذا سُرقت، ولذلك تُستخدم عاملاً إضافياً.
@@ -420,7 +420,7 @@ R1# clear aaa local user lockout username netops2
 
 #### الشرح
 
-**الـ VPN** Tunnel منطقي يعبر شبكة غير موثوقة، كالإنترنت، ويحمي البيانات داخله. والحماية المطلوبة أربع خدمات: **السرية (Confidentiality)** بالتشفير، و**سلامة البيانات (Integrity)** بالتأكد أن الـ Packet لم تُعدَّل، و**مصادقة المصدر (Origin Authentication)** بالتأكد أن الطرف الآخر هو من يدعي، و**منع إعادة الإرسال (Anti-replay)** برفض Packet قديمة يعيد المهاجم إرسالها.
+**الـ VPN** هو Tunnel منطقي يعبر شبكة غير موثوقة، كالإنترنت، ويحمي البيانات داخله. والحماية المطلوبة أربع خدمات: **السرية (Confidentiality)** بالتشفير، و**سلامة البيانات (Integrity)** بالتأكد أن الـ Packet لم تُعدَّل، و**مصادقة المصدر (Origin Authentication)** بالتأكد أن الطرف الآخر هو من يدعي، و**منع إعادة الإرسال (Anti-replay)** برفض Packet قديمة يعيد المهاجم إرسالها.
 
 **IPsec** إطار عمل (Framework) من المعايير يوفر هذه الخدمات في طبقة الشبكة، ويتكون من:
 
@@ -430,7 +430,7 @@ R1# clear aaa local user lockout username netops2
 
 ولـ IPsec وضعان: **وضع الـ Tunnel (Tunnel mode)** الذي يغلف الـ Packet الأصلية كاملة داخل IP Header جديد، وهو المستخدم بين المواقع، و**وضع النقل (Transport mode)** الذي يحمي الـ Payload في الـ Packet فقط ويُبقي الـ Header الأصلي.
 
-**VPN بين المواقع (Site-to-Site):** جهازا Router أو Firewall في موقعين يبنيان Tunnel دائماً بينهما. الأجهزة خلفهما لا تعرف بوجود الـ Tunnel ولا تحتاج أي برنامج؛ الحاسوب في الفرع يرسل الـ Packet إلى بوابته كالمعتاد، والـ Gateway يشفرها ويرسلها إلى المقر. يُبنى على أجهزة Cisco إما بـ **Crypto Map** مرتبطة بقائمة ACL تحدد «الحركة المهمة» (Interesting traffic)، أو بـ Tunnel Interface افتراضية (**VTI**) تسمح بتشغيل Routing Protocol عبر الـ Tunnel.
+**VPN بين المواقع (Site-to-Site):** جهازا Router أو Firewall في موقعين يبنيان Tunnel دائماً بينهما. الأجهزة خلفهما لا تعرف بوجود الـ Tunnel ولا تحتاج أي برنامج؛ الحاسوب في الفرع يرسل الـ Packet إلى بوابته كالمعتاد، والـ Gateway يشفرها ويرسلها إلى المقر. يُبنى على أجهزة Cisco إما بـ **Crypto Map** مرتبطة بقائمة ACL تحدد «الحركة المهمة» (Interesting traffic)، أو بـ **Virtual Tunnel Interface (VTI)** تسمح بتشغيل Routing Protocol عبر الـ Tunnel.
 
 **VPN للوصول عن بعد (Remote Access):** مستخدم فردي يتصل من حاسوبه أو هاتفه بجهاز Headend في المؤسسة، مثل Firewall. يحتاج غالباً برنامج Client مثل Cisco Secure Client (المعروف سابقاً باسم AnyConnect)، ويبني الـ Tunnel إما بـ IPsec IKEv2 أو بـ TLS/DTLS. الـ Tunnel يُبنى عند الحاجة ويُغلق عند انتهاء العمل، والمستخدم يُصادَق غالباً عبر AAA مع MFA. وهناك أيضاً **VPN بلا Client (Clientless)** يعمل عبر المتصفح ويتيح تطبيقات ويب محددة فقط.
 
@@ -491,7 +491,7 @@ R1# show crypto ipsec sa | include ident|encaps|decaps
 
 - IKE يتفاوض ويولد المفاتيح على UDP 500، وNAT-T يستخدم UDP 4500.
 - ESP هو البروتوكول 50 ويشفر، وAH هو البروتوكول 51 ولا يشفر.
-- Site-to-Site Tunnel دائم بين بوابتين ولا تعلم به الأجهزة الطرفية، وRemote Access Tunnel من جهاز المستخدم إلى VPN Headend عبر Client مثل Cisco Secure Client.
+- الـ Site-to-Site VPN هو Tunnel دائم بين بوابتين لا تعلم به الأجهزة الطرفية، والـ Remote Access VPN هو Tunnel من جهاز المستخدم إلى VPN Headend عبر Client مثل Cisco Secure Client.
 - وضع الـ Tunnel يغلف الـ Packet الأصلية كاملة بـ IP Header جديد، ووضع النقل يحمي الـ Payload فقط.
 - خدمات IPsec: السرية، والسلامة، ومصادقة المصدر، ومنع إعادة الإرسال.
 
@@ -647,7 +647,7 @@ R1(config-ext-nacl)# 25 permit icmp 10.10.10.0 0.0.0.255 10.20.20.0 0.0.0.255 ec
 
 القيم الافتراضية عند تفعيل الميزة: عنوان واحد كحد أقصى، والوضع `shutdown`. ولا تعمل الميزة على Port في الوضع الديناميكي، بل يجب ضبطه `switchport mode access` أولاً.
 
-**2. التطفل على DHCP (DHCP Snooping).** يمنع **الـ DHCP Server المزيف (Rogue DHCP server)** الذي يوزع على الضحايا Default Gateway هو جهاز المهاجم. يقسم الـ Ports إلى **موثوقة (Trusted)** وهي المتجهة نحو الـ DHCP Server الحقيقي أو نحو الـ Switches الأعلى، و**غير موثوقة (Untrusted)** وهي كل الـ Ports افتراضياً. على الـ Port غير الموثوق يرفض الـ Switch رسائل الـ Server (OFFER وACK وNAK)، ويمكن تحديد معدل رسائل DHCP لمنع استنزاف العناوين. والأهم أنه يبني **جدول الربط (Binding table)** الذي يسجل لكل Client: عنوان MAC، وعنوان IP الذي حصل عليه، ومدة الإيجار، والـ VLAN، والـ Port. ويضيف الـ Switch افتراضياً الخيار 82 إلى طلبات DHCP.
+**2. التطفل على DHCP (DHCP Snooping).** يمنع **الـ Rogue DHCP Server**، أي الـ Server المزيف الذي يوزع على الضحايا Default Gateway هو جهاز المهاجم. يقسم الـ Ports إلى **موثوقة (Trusted)** وهي المتجهة نحو الـ DHCP Server الحقيقي أو نحو الـ Switches الأعلى، و**غير موثوقة (Untrusted)** وهي كل الـ Ports افتراضياً. على الـ Port غير الموثوق يرفض الـ Switch رسائل الـ Server (OFFER وACK وNAK)، ويمكن تحديد معدل رسائل DHCP لمنع استنزاف العناوين. والأهم أنه يبني **جدول الربط (Binding table)** الذي يسجل لكل Client: عنوان MAC، وعنوان IP الذي حصل عليه، ومدة الإيجار، والـ VLAN، والـ Port. ويضيف الـ Switch افتراضياً الخيار 82 إلى طلبات DHCP.
 
 **3. الفحص الديناميكي لـ ARP (Dynamic ARP Inspection - DAI).** يمنع **تسميم ARP (ARP Poisoning)** الذي يدعي فيه المهاجم أن عنوان IP للـ Gateway يقابل عنوان MAC الخاص به، فتمر كل الحركة عبره. يعترض DAI رسائل ARP على الـ Ports غير الموثوقة، ويقارن زوج IP وMAC فيها بجدول الربط الذي بناه DHCP Snooping، ويرفض أي رسالة لا تطابقه. لذلك يعتمد DAI على DHCP Snooping، والأجهزة ذات العناوين الثابتة تحتاج **قائمة ARP ACL** تسمح بها. ويحدد DAI افتراضياً 15 رسالة ARP في الثانية على الـ Port غير الموثوق، فإذا تجاوزها انتقل الـ Port إلى err-disabled.
 
@@ -661,7 +661,7 @@ flowchart LR
 
 #### مثال عملي
 
-Access Switch عليه VLAN 10 للمستخدمين، والـ Port `Gi0/0` متجه إلى R1 الذي يوزع العناوين:
+لدينا Access Switch عليه VLAN 10 للمستخدمين، والـ Port `Gi0/0` متجه إلى R1 الذي يوزع العناوين:
 
 ```text
 SW1(config)# ip dhcp snooping
@@ -718,14 +718,14 @@ SW1# show ip arp inspection statistics vlan 10
 
 #### استكشاف الأعطال
 
-1. Port متوقف: `show interfaces status err-disabled` يعرض السبب، مثل `psecure-violation` أو `dhcp-rate-limit` أو `arp-inspection`. عالج السبب ثم أعد تشغيل الـ Port بـ `shutdown` و`no shutdown`، أو فعّل الاستعادة التلقائية بـ `errdisable recovery cause psecure-violation`.
-2. Clients بلا عناوين: `show ip dhcp snooping` يعرض الـ Ports الموثوقة؛ تأكد أن الـ Port المتجه نحو الـ Server بينها، وراجع مسألة الخيار 82.
+1. عند توقف Port: `show interfaces status err-disabled` يعرض السبب، مثل `psecure-violation` أو `dhcp-rate-limit` أو `arp-inspection`. عالج السبب ثم أعد تشغيل الـ Port بـ `shutdown` و`no shutdown`، أو فعّل الاستعادة التلقائية بـ `errdisable recovery cause psecure-violation`.
+2. عند بقاء الـ Clients بلا عناوين: `show ip dhcp snooping` يعرض الـ Ports الموثوقة؛ تأكد أن الـ Port المتجه نحو الـ Server بينها، وراجع مسألة الخيار 82.
 3. جهاز بعنوان ثابت فقد الاتصال بعد DAI: أضف ARP ACL وطبقها بالأمر `ip arp inspection filter`.
 4. انتهاكات متكررة على Port: `show port-security address` يعرض العناوين المتعلمة، فقارنها بالأجهزة الموصولة فعلاً.
 
 #### نقاط مهمة للامتحان
 
-- Port Security افتراضياً: عنوان واحد، ووضع `shutdown`، ويعمل على الـ Access Ports أو الـ Trunk Ports الثابتة فقط.
+- القيم الافتراضية لـ Port Security: عنوان واحد، ووضع `shutdown`، ويعمل على الـ Access Ports أو الـ Trunk Ports الثابتة فقط.
 - `protect` يرفض بصمت، و`restrict` يرفض ويسجل ويزيد العداد، و`shutdown` يوقف الـ Port في err-disabled.
 - كل الـ Ports غير موثوقة افتراضياً في DHCP Snooping، والـ Port غير الموثوق يرفض رسائل الـ Server: OFFER وACK وNAK.
 - DAI يعتمد على جدول ربط DHCP Snooping، ويحد افتراضياً 15 رسالة ARP في الثانية على الـ Ports غير الموثوقة.
@@ -739,7 +739,7 @@ SW1# show ip arp inspection statistics vlan 10
    <details><summary>الإجابة</summary>DHCP Snooping، لأن الـ Port الموصول بجهاز الموظف غير موثوق، فيرفض الـ Switch رسائل OFFER وACK القادمة منه.</details>
 3. لماذا لا يعمل DAI بشكل صحيح دون DHCP Snooping؟
    <details><summary>الإجابة</summary>لأنه يتحقق من رسائل ARP بمقارنتها بجدول الربط الذي يبنيه DHCP Snooping، وبدونه لا توجد مرجعية فتُرفض الرسائل من الأجهزة غير المعرفة.</details>
-4. Port أصبح err-disabled بسبب `psecure-violation`. ما خطوات إعادته؟
+4. دخل Port في حالة err-disabled بسبب `psecure-violation`. ما خطوات إعادته؟
    <details><summary>الإجابة</summary>إزالة الجهاز المخالف أو تعديل الإعداد، ثم `shutdown` و`no shutdown` على الـ Port، أو الاعتماد على `errdisable recovery cause psecure-violation`.</details>
 5. ما الفرق بين العناوين الديناميكية والعناوين اللاصقة في Port Security؟
    <details><summary>الإجابة</summary>الديناميكية تُتعلم وتضيع عند إعادة التشغيل، واللاصقة تُتعلم وتُكتب في الإعدادات الجارية، فتبقى بعد إعادة التشغيل إذا حُفظت الإعدادات.</details>
@@ -788,7 +788,7 @@ SW1# show ip arp inspection statistics vlan 10
 
 #### مثال عملي
 
-Router يستخدم TACACS+ Server لمصادقة المهندسين، مع حساب محلي احتياطي:
+إعداد Router يستخدم TACACS+ Server لمصادقة المهندسين، مع حساب محلي احتياطي:
 
 ```text
 R1(config)# aaa new-model
@@ -870,7 +870,7 @@ R1(config)# aaa accounting commands 15 default start-stop group TAC-GRP
 - **WEP:** الجيل الأول، يستخدم مفتاحاً ثابتاً مشتركاً مع خوارزمية RC4، وكُسر تماماً، فلا يُستخدم أبداً.
 - **WPA (Wi-Fi Protected Access):** حل مؤقت صدر عن تحالف Wi-Fi Alliance ليعمل على الأجهزة القديمة. أضاف **TKIP** الذي يغير المفتاح لكل Packet مع فحص سلامة اسمه MIC، لكنه ما زال مبنياً على RC4، ويُعد اليوم متقادماً.
 - **WPA2:** يعتمد معيار 802.11i، ويفرض **CCMP** المبني على **AES** بمفتاح 128 بت. هو الأكثر انتشاراً حالياً.
-- **WPA3:** الأحدث، ويضيف ثلاث تحسينات رئيسية: **SAE (Simultaneous Authentication of Equals)** بديلاً عن PSK في الوضع الشخصي، وهو تبادل يجعل التخمين دون اتصال بعد التقاط الحركة غير ممكن ويوفر **السرية الأمامية (Forward Secrecy)**، فلا تكشف معرفة كلمة المرور لاحقاً الحركة القديمة المسجلة. وثانياً **حماية الـ Management Frames (PMF، 802.11w)** إلزامية، فلا يستطيع المهاجم تزوير رسائل فصل الـ Clients. وثالثاً وضع اختياري بقوة 192 بت في النسخة المؤسسية للبيئات الحساسة.
+- **WPA3:** الأحدث، ويضيف ثلاث تحسينات رئيسية: **SAE (Simultaneous Authentication of Equals)** بديلاً عن PSK في الوضع الشخصي، وهو تبادل يجعل التخمين دون اتصال بعد التقاط الحركة غير ممكن ويوفر **السرية الأمامية (Forward Secrecy)**، فلا تكشف معرفة كلمة المرور لاحقاً الحركة القديمة المسجلة. وثانياً **حماية الـ Management Frames (PMF، وفق 802.11w)** إلزامية، فلا يستطيع المهاجم تزوير رسائل فصل الـ Clients. وثالثاً وضع اختياري بقوة 192 بت في النسخة المؤسسية للبيئات الحساسة.
 
 ولكل جيل من WPA وWPA2 وWPA3 **وضعان** للمصادقة:
 
@@ -888,7 +888,7 @@ R1(config)# aaa accounting commands 15 default start-stop group TAC-GRP
 
 #### مثال عملي
 
-**حساب الـ PMK في WPA2-PSK.** الصيغة: PMK = PBKDF2-HMAC-SHA1(عبارة المرور، SSID، 4096 تكراراً، 256 بت). لشبكة اسمها `CORP-PSK` وعبارة المرور `CHANGE_ME_LAB_ONLY`:
+**حساب الـ PMK في WPA2-PSK.** الصيغة: PMK = PBKDF2-HMAC-SHA1، ومدخلاتها عبارة المرور واسم الـ SSID، مع 4096 تكراراً وطول ناتج 256 بت. لشبكة اسمها `CORP-PSK` وعبارة المرور `CHANGE_ME_LAB_ONLY`:
 
 ```python
 import hashlib
@@ -913,14 +913,14 @@ print(len(pmk) * 8, pmk.hex()[:16] + "...")
 
 #### الأخطاء الشائعة
 
-- **ربط WPA2 بـ TKIP.** WPA2 يعني AES-CCMP، وTKIP من بقايا WPA.
+- **ربط WPA2 بـ TKIP.** الصحيح أن WPA2 يعني AES-CCMP، وأن TKIP من بقايا WPA.
 - **الظن أن الوضع الشخصي يحدد هوية كل مستخدم.** الجميع يتشاركون كلمة واحدة، والهوية الفردية تحتاج الوضع المؤسسي.
 - **تفعيل WPA3 فقط في شبكة فيها أجهزة قديمة** لا تدعمه، فتعجز عن الاتصال. الحل هو الوضع الانتقالي.
 - **الاعتماد على إخفاء SSID أو تصفية عناوين MAC كوسيلة أمان.** كلاهما يُتجاوز بسهولة.
 
 #### استكشاف الأعطال
 
-1. Client لا يتصل بشبكة WPA3: تحقق من دعمه لـ SAE وPMF، أو فعّل الوضع الانتقالي.
+1. عدم اتصال Client بشبكة WPA3: تحقق من دعمه لـ SAE وPMF، أو فعّل الوضع الانتقالي.
 2. فشل متكرر في الـ Handshake الرباعية مع WPA2-PSK: السبب الأول غالباً كلمة مرور خاطئة على الـ Client.
 3. فشل في الوضع المؤسسي: افحص الوصول إلى RADIUS Server، وصلاحية الشهادات، وتطابق طريقة EAP بين الـ Client والـ Server.
 4. انقطاع مفاجئ لعدة Clients معاً دون سبب ظاهر قد يدل على هجوم بتزوير رسائل الفصل، وعلاجه تفعيل PMF.
@@ -979,14 +979,14 @@ print(len(pmk) * 8, pmk.hex()[:16] + "...")
 
 | الخطوة | Controller بنظام AireOS (مثل 3504) | Controller من نوع Catalyst 9800 |
 |---|---|---|
-| 1 | Controller ← Interfaces ← New: الاسم `printers` وVLAN 40 والعنوان `10.0.40.5/24` والـ Gateway `10.0.40.1` | (تُحدد الـ VLAN لاحقاً في ملف الـ Policy) |
-| 2 | WLANs ← Create New ← Go: النوع WLAN، والملف `CORP-PSK`، وSSID `CORP-PSK`، والرقم 2 | Configuration ← Tags & Profiles ← WLANs ← Add: الملف وSSID والرقم 2 |
+| 1 | Controller → Interfaces → New: الاسم `printers` وVLAN 40 والعنوان `10.0.40.5/24` والـ Gateway `10.0.40.1` | (تُحدد الـ VLAN لاحقاً في ملف الـ Policy) |
+| 2 | WLANs → Create New → Go: النوع WLAN، والملف `CORP-PSK`، وSSID `CORP-PSK`، والرقم 2 | Configuration → Tags & Profiles → WLANs → Add: الملف وSSID والرقم 2 |
 | 3 | General: تفعيل Status واختيار الـ Interface `printers` | General: Status مفعلة |
-| 4 | Security ← Layer 2: WPA+WPA2، وتفعيل WPA2 Policy، والتشفير AES، وإلغاء 802.1X وتفعيل PSK، والصيغة ASCII، وكتابة عبارة المرور | Security ← Layer2: WPA2 Policy، والتشفير AES (CCMP128)، وAuth Key Mgmt على PSK، والصيغة ASCII، وكتابة عبارة المرور |
+| 4 | Security → Layer 2: WPA+WPA2، وتفعيل WPA2 Policy، والتشفير AES، وإلغاء 802.1X وتفعيل PSK، والصيغة ASCII، وكتابة عبارة المرور | Security → Layer2: WPA2 Policy، والتشفير AES (CCMP128)، وAuth Key Mgmt على PSK، والصيغة ASCII، وكتابة عبارة المرور |
 | 5 | QoS: Silver | Policy Profile جديد فيه VLAN 40، ثم Policy Tag يربط WLAN بملف الـ Policy ويُطبق على الـ Access Points |
 | 6 | Apply | Apply to Device |
 
-عبارة المرور في المختبر هي `CHANGE_ME_LAB_ONLY`، وطولها 18 حرفاً، فهي ضمن المدى المسموح. ثم نتحقق من صفحة WLANs ومن قائمة الـ Clients في Monitor ← Clients، ويمكن أيضاً من الـ CLI:
+عبارة المرور في المختبر هي `CHANGE_ME_LAB_ONLY`، وطولها 18 حرفاً، فهي ضمن المدى المسموح. ثم نتحقق من صفحة WLANs ومن قائمة الـ Clients في Monitor → Clients، ويمكن أيضاً من الـ CLI:
 
 ```text
 (Cisco Controller) > show wlan summary
@@ -1019,18 +1019,18 @@ ID   Profile Name                     SSID                             Status Se
 
 #### استكشاف الأعطال
 
-1. SSID غير ظاهر: تحقق من Status، ومن أن الـ Access Points منضمة (Wireless ← All APs)، ومن ربط الشبكة بالنطاق الترددي الصحيح، ومن Policy Tag في 9800.
+1. عدم ظهور الـ SSID: تحقق من Status، ومن أن الـ Access Points منضمة (Wireless → All APs)، ومن ربط الشبكة بالنطاق الترددي الصحيح، ومن Policy Tag في 9800.
 2. الـ Client يفشل في المصادقة: راجع إدارة المفاتيح (PSK) والتشفير (AES)، وأعد إدخال عبارة المرور على الـ Client.
 3. الـ Client يتصل دون عنوان IP: افحص الـ Interface أو الـ VLAN المرتبطة، والـ Trunk على الـ Switch، والـ DHCP Server.
 4. صفحة تفاصيل الـ Client في Monitor تعرض حالته ورقم VLAN والعنوان، وهي أسرع طريقة لتحديد مرحلة الفشل.
 
 #### نقاط مهمة للامتحان
 
-- إعدادات WPA2-PSK في Security ← Layer 2: الأمان WPA2، والتشفير AES، وإدارة المفاتيح PSK، والصيغة ASCII أو HEX.
+- إعدادات WPA2-PSK في Security → Layer 2: الأمان WPA2، والتشفير AES، وإدارة المفاتيح PSK، والصيغة ASCII أو HEX.
 - عبارة PSK بصيغة ASCII بين 8 و63 حرفاً، وبصيغة HEX 64 رمزاً.
 - الـ WLAN تُربط بـ Interface ديناميكية في AireOS أو بملف Policy فيه VLAN في 9800.
 - ملفات QoS: Platinum للصوت، وGold للفيديو، وSilver افتراضي، وBronze للخلفية.
-- WLAN الجديدة في AireOS معطلة افتراضياً حتى تُفعل Status.
+- الـ WLAN الجديدة في AireOS معطلة افتراضياً حتى تُفعَّل Status.
 
 #### أسئلة مراجعة
 

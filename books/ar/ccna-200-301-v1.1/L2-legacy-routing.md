@@ -37,7 +37,7 @@
 - **تسميم المسار (Route poisoning):** عند سقوط شبكة يعلنها الـ Router فوراً بـ Metric 16 بدل انتظار انتهاء الـ Timers.
 - **التحديثات المحفَّزة (Triggered updates):** يرسل التغيير فوراً دون انتظار الثلاثين ثانية.
 
-**الـ Summarization التلقائي (Auto-summary):** عند حدود الشبكات الرئيسية (Classful boundary) يلخص RIP الـ Subnets إلى الشبكة الكاملة من الفئة A أو B أو C. هذا يسبب مشكلة كبيرة مع **الشبكات المتقطعة (Discontiguous networks)**، أي حين تفصل شبكة أخرى بين جزأين من الشبكة الرئيسية نفسها، لذلك يُلغى في RIPv2 بالأمر `no auto-summary` (أما RIPv1 فيلخص عند الحدود دائماً لأنه لا يحمل الـ Mask أصلاً، فلا يغير الأمر شيئاً فيه). والـ Summarization التلقائي في RIPv2 كان مفعلاً افتراضياً في إصدارات IOS الكلاسيكية، وقد يختلف الافتراضي في بعض الإصدارات الأحدث، فاكتب `no auto-summary` صراحة دائماً وتحقق من النتيجة في `show ip protocols`.
+**الـ Summarization التلقائي (Auto-summary):** عند حدود الشبكات الرئيسية (Classful boundary) يلخص RIP الـ Subnets إلى الشبكة الكاملة من الفئة A أو B أو C. هذا يسبب مشكلة كبيرة مع **الشبكات المتقطعة (Discontiguous networks)**، أي حين تفصل شبكة أخرى بين جزأين من الشبكة الرئيسية نفسها، لذلك يُلغى في RIPv2 بالأمر `no auto-summary` (أما RIPv1 فيلخص عند الحدود دائماً لأنه لا يحمل الـ Mask أصلاً، فلا يغير الأمر شيئاً فيه). والـ Summarization التلقائي في RIPv2 كان مفعلاً افتراضياً في الإصدارات الكلاسيكية من IOS، وقد يختلف الافتراضي في بعض الإصدارات الأحدث، فاكتب `no auto-summary` صراحة دائماً وتحقق من النتيجة في `show ip protocols`.
 
 **الأمر `network`** في RIP يقبل **شبكة رئيسية كاملة (Classful)** ولا يقبل wildcard، فكتابة `network 10.1.12.0` تُحوَّل إلى `network 10.0.0.0` وتفعّل RIP على كل الـ Interfaces التي تبدأ بـ 10. أما **`passive-interface`** فيوقف إرسال التحديثات على الـ Interface لكنه يبقي شبكتها معلنة ويستمر في استقبال التحديثات عليها. والأمر **`default-information originate`** يجعل الـ Router يعلن مساراً افتراضياً `0.0.0.0/0` لجيرانه، ويُستخدم عادة على الـ Router الواقع على حافة الشبكة والمتصل بالإنترنت.
 
@@ -102,7 +102,7 @@ R1(config-if)# ipv6 rip LAB default-information originate
 #### الأخطاء الشائعة
 
 - **ترك Auto-summary مفعلاً** مع شبكات متقطعة فتصل Summary Routes متضاربة من اتجاهين.
-- **خلط الإصدارات:** Router يرسل v1 وآخر يستقبل v2 فقط، فتُتجاهل التحديثات.
+- **خلط الإصدارات:** أحد الـ Routers يرسل v1 والآخر يستقبل v2 فقط، فتُتجاهل التحديثات.
 - **كتابة wildcard أو Mask بعد `network`** كما في OSPF؛ RIP لا يقبلهما.
 - **جعل الـ Interface التي تربط بين الـ Routers من نوع Passive** فيتوقف الإعلان للـ Neighbor.
 - **الظن أن RIP يختار الطريق الأسرع:** هو يختار الأقل Hops ولو كان عبر Link بطيء.
@@ -171,7 +171,7 @@ R1(config-if)# ipv6 rip LAB default-information originate
 - **المسافة المعلنة (Reported distance, RD):** الـ Metric لدى الـ Neighbor نفسه إلى الوجهة، كما يعلنه لنا. وتسمى أيضاً Advertised distance.
 - **المسافة المُثلى (Feasible distance, FD):** أفضل Metric لدينا نحن إلى الوجهة، أي الـ RD لدى الـ Neighbor مضافاً إليها كلفة الـ Link الموصل إليه.
 - **الخلَف (Successor):** الـ Neighbor الذي يعطي أقل FD؛ مساره هو الذي يدخل الـ Routing Table.
-- **الخلَف الممكن (Feasible successor, FS):** Neighbor احتياطي جاهز، وهو الذي يحقق **شرط الإمكانية (Feasibility condition)**: أن تكون **RD الخاصة به أقل تماماً من FD الحالية** للخلَف. معنى الشرط أن الـ Neighbor أقرب إلى الوجهة منا، فمستحيل أن يمر طريقه عبرنا، وبالتالي لا Loop. وعند سقوط الخلَف ينتقل الـ Router إلى FS فوراً دون أي حساب أو استعلام.
+- **الخلَف الممكن (Feasible successor, FS):** Neighbor احتياطي جاهز، وهو الذي يحقق **شرط الإمكانية (Feasibility condition)**: أن تكون **الـ RD الخاصة به أقل تماماً من الـ FD الحالية** للخلَف. معنى الشرط أن الـ Neighbor أقرب إلى الوجهة منا، فمستحيل أن يمر طريقه عبرنا، وبالتالي لا Loop. وعند سقوط الخلَف ينتقل الـ Router إلى FS فوراً دون أي حساب أو استعلام.
 - إذا سقط الخلَف ولا يوجد FS يدخل المسار حالة **Active** ويرسل الـ Router **Query** لجيرانه وينتظر **Reply**؛ والمسار المستقر حالته **Passive**. وإن تأخرت الردود كثيراً تظهر حالة **SIA (Stuck in active)**.
 
 **الـ Administrative Distance:** **90** للمسارات الداخلية (`D`)، و**170** للخارجية المعاد توزيعها (`D EX`)، و**5** للملخصات المحلية نحو Null0.
@@ -186,15 +186,15 @@ R1(config-if)# ipv6 rip LAB default-information originate
 
 **التوزيع على مسارات غير متساوية (Unequal-cost load balancing):** ميزة ينفرد بها EIGRP بين البروتوكولات الداخلية الشائعة. الأمر `variance N` يجعل الـ Router يستخدم أي مسار **هو FS** ومقياسه **أقل من N × FD** للخلَف، ويوزع الحركة بنسبة عكسية للـ Metric.
 
-**الـ Router الطرفي (Stub):** الأمر `eigrp stub` على Router الفرع يخبر الـ Neighbors أنه ليس طريق عبور، فلا يرسلون إليه Query، وهذا يقلل مشكلة SIA. الافتراضي `eigrp stub connected summary`.
+**الـ Router الطرفي (Stub):** الأمر `eigrp stub` على الـ Branch Router يخبر الـ Neighbors أنه ليس طريق عبور، فلا يرسلون إليه Query، وهذا يقلل مشكلة SIA. الافتراضي `eigrp stub connected summary`.
 
 **الـ Summarization التلقائي:** معطل افتراضياً منذ IOS 15.0(1)M، ويُلخص يدوياً على الـ Interface بأمر `ip summary-address eigrp`.
 
 #### مثال عملي
 
-R1 يصل إلى الشبكة `192.168.50.0/24` على R4 بطريقين: عبر R2 (Links جيجابت كلها) وعبر R3 (الـ Link بين R1 وR3 ضُبط بـ `bandwidth 100000` و`delay 10`، أي 100 ميغابت و100 ميكروثانية). وكل الـ Gigabit Interfaces تأخيرها 10 ميكروثانٍ.
+يصل R1 إلى الشبكة `192.168.50.0/24` على R4 بطريقين: عبر R2 (Links جيجابت كلها) وعبر R3 (الـ Link بين R1 وR3 ضُبط بـ `bandwidth 100000` و`delay 10`، أي 100 ميغابت و100 ميكروثانية). وكل الـ Gigabit Interfaces تأخيرها 10 ميكروثانٍ.
 
-| الطريق | أقل BW (kbps) | مجموع التأخير (µs) | الـ Metric (FD) | RD المعلنة من الـ Neighbor |
+| الطريق | أقل BW (kbps) | مجموع التأخير (µs) | الـ Metric (FD) | الـ RD المعلنة من الـ Neighbor |
 |---|---|---|---|---|
 | عبر R2 | 1000000 | 10+10+10 = 30 | 3328 | 3072 |
 | عبر R3 | 100000 | 100+10+10 = 120 | 28672 | 3072 |
@@ -211,7 +211,7 @@ rd_r3 = eigrp_classic(1_000_000, [10, 10])       # 256*(10+2)  = 3072
 print(fd_r2, fd_r3, rd_r3 < fd_r2)               # 3328 28672 True
 ```
 
-RD لـ R3 (3072) أقل من FD الحالية (3328)، فـ R3 **خلَف ممكن**. ونسبة 28672 إلى 3328 تساوي 8.6 تقريباً، فأقل `variance` يُدخل R3 في التوزيع هو **9** (لأن 8 × 3328 = 26624 وهو أقل من 28672).
+الـ RD لـ R3 (3072) أقل من الـ FD الحالية (3328)، فـ R3 **خلَف ممكن**. ونسبة 28672 إلى 3328 تساوي 8.6 تقريباً، فأقل `variance` يُدخل R3 في التوزيع هو **9** (لأن 8 × 3328 = 26624 وهو أقل من 28672).
 
 الإعداد الكلاسيكي ثم المسمى على R1:
 
@@ -256,7 +256,7 @@ D     192.168.50.0/24 [90/3328] via 10.1.12.2, 00:12:40, GigabitEthernet0/0
                       [90/28672] via 10.1.13.3, 00:12:40, GigabitEthernet0/1
 ```
 
-في `(28672/3072)` الرقم الأول FD عبر هذا الـ Neighbor والثاني RD الخاصة به.
+في `(28672/3072)` الرقم الأول هو الـ FD عبر هذا الـ Neighbor والثاني هو الـ RD الخاصة به.
 
 #### الأخطاء الشائعة
 
@@ -278,15 +278,15 @@ D     192.168.50.0/24 [90/3328] via 10.1.12.2, 00:12:40, GigabitEthernet0/0
 
 هذه النقاط للمقابلات ولـ ENCOR وENARSI:
 
-- AD: 90 داخلي، 170 خارجي، 5 ملخص. البروتوكول IP 88 والعنوان `224.0.0.10`.
+- الـ AD: 90 للداخلي، و170 للخارجي، و5 للملخص. والبروتوكول IP 88 والعنوان `224.0.0.10`.
 - شرط الإمكانية: الـ RD لدى الـ Neighbor أقل تماماً من الـ FD الخاصة بالخلَف.
 - القيم الافتراضية `K1=1, K3=1` والبقية صفر: الـ Bandwidth الأدنى ومجموع التأخير فقط.
-- Hello 5 وHold 15 على الـ Links السريعة، ولا يُشترط تطابقها.
+- مؤقت Hello 5 ثوانٍ وHold 15 ثانية على الـ Links السريعة، ولا يُشترط تطابقهما.
 - `variance` يتيح التوزيع غير المتساوي بين مسارات FS فقط؛ و`eigrp stub` يمنع إرسال Query إلى الفرع.
 
 #### أسئلة مراجعة
 
-1. Neighbor يعلن RD = 4000، وFD الحالية لدينا 3500. هل هو خلَف ممكن؟
+1. يعلن Neighbor أن الـ RD = 4000، والـ FD الحالية لدينا 3500. هل هو خلَف ممكن؟
    <details><summary>الإجابة</summary>لا، لأن 4000 ليست أقل من 3500، فلا يتحقق شرط الإمكانية.</details>
 2. احسب الـ Metric الكلاسيكي لطريق أقل عرض نطاق فيه 10000 kbps ومجموع تأخيره 1010 µs.
    <details><summary>الإجابة</summary>256 × (10^7 ÷ 10000 + 1010 ÷ 10) = 256 × (1000 + 101) = 281856.</details>
@@ -324,7 +324,7 @@ D     192.168.50.0/24 [90/3328] via 10.1.12.2, 00:12:40, GigabitEthernet0/0
 | شرط الـ Subnet للـ Adjacency | نعم | لا، الـ Adjacency يتم عبر Link-local |
 | الـ Administrative Distance | 90 / 170 | 90 / 170 |
 
-**معرّف الـ Router (Router ID)** في EIGRP لـ IPv6 ما زال رقماً بطول 32 بت يُكتب بصيغة IPv4. فإن كان الـ Router في شبكة IPv6 خالصة دون أي عنوان IPv4 فعال، فلن تبدأ العملية حتى تضبطه بأمر `eigrp router-id`. وفي الوضع الكلاسيكي على إصدارات IOS الأقدم كانت العملية تُنشأ **في حالة إيقاف (shutdown)**، فيلزم أمر `no shutdown` داخلها؛ وهذا من أشهر أسباب «لا شيء يعمل» في الـ Labs القديمة.
+**معرّف الـ Router (Router ID)** في EIGRP لـ IPv6 ما زال رقماً بطول 32 بت يُكتب بصيغة IPv4. فإن كان الـ Router في شبكة IPv6 خالصة دون أي عنوان IPv4 فعال، فلن تبدأ العملية حتى تضبطه بأمر `eigrp router-id`. وفي الوضع الكلاسيكي على الإصدارات الأقدم من IOS كانت العملية تُنشأ **في حالة إيقاف (shutdown)**، فيلزم أمر `no shutdown` داخلها؛ وهذا من أشهر أسباب «لا شيء يعمل» في الـ Labs القديمة.
 
 **الوضعان:**
 
@@ -336,8 +336,8 @@ D     192.168.50.0/24 [90/3328] via 10.1.12.2, 00:12:40, GigabitEthernet0/0
 **ما الذي بقي كما هو وما الذي تغير في التفاصيل؟**
 
 - **النقل:** رسائل EIGRP لـ IPv6 تُحمل مباشرة في IPv6 بقيمة **Next Header 88** (الرقم نفسه في IPv4)، والرسائل الخمس (Hello وUpdate وQuery وReply وAck) ونقل RTP الموثوق كما هي. فأي ACL لـ IPv6 على الـ Interface يجب أن تسمح بـ Next Header 88 من عناوين `FE80::/10` إلى `FF02::A`.
-- **الـ Timers:** Hello 5 ثوانٍ وHold 15 ثانية على الـ Links السريعة، وتُعدَّل في الوضع الكلاسيكي على الـ Interface بـ `ipv6 hello-interval eigrp <AS> <sec>` و`ipv6 hold-time eigrp <AS> <sec>`، ولا يُشترط تطابقها بين الـ Neighbors الاثنين.
-- **الـ Metric:** الصيغة الكلاسيكية نفسها (الـ Bandwidth الأدنى ومجموع التأخير)، وفي الوضع المسمى الـ Metric الواسع افتراضياً. و`variance` و`maximum-paths` يعملان كما في IPv4.
+- **الـ Timers:** مؤقت Hello 5 ثوانٍ وHold 15 ثانية على الـ Links السريعة، وتُعدَّل في الوضع الكلاسيكي على الـ Interface بـ `ipv6 hello-interval eigrp <AS> <sec>` و`ipv6 hold-time eigrp <AS> <sec>`، ولا يُشترط تطابقها بين الـ Neighbors الاثنين.
+- **الـ Metric:** الصيغة الكلاسيكية نفسها (الـ Bandwidth الأدنى ومجموع التأخير)، وفي الوضع المسمى يُستخدم الـ Wide Metric افتراضياً. و`variance` و`maximum-paths` يعملان كما في IPv4.
 - **الـ Summarization:** لا يوجد في IPv6 مفهوم «الفئات»، فلا يوجد تلخيص تلقائي أصلاً. والـ Summarization اليدوي في الوضع الكلاسيكي على الـ Interface: `ipv6 summary-address eigrp <AS> 2001:db8:50::/48`، وفي الوضع المسمى تحت `af-interface` بأمر `summary-address`.
 - **الـ Router الطرفي:** الأمر `eigrp stub` متاح في العمليتين ويؤدي الدور نفسه في تقليل نطاق Query.
 - **المصادقة:** في الوضع الكلاسيكي MD5 فقط على الـ Interface (`ipv6 authentication mode eigrp <AS> md5` مع `ipv6 authentication key-chain eigrp <AS> <name>`)، وفي الوضع المسمى MD5 أو HMAC-SHA-256 تحت `af-interface`.
@@ -347,7 +347,7 @@ D     192.168.50.0/24 [90/3328] via 10.1.12.2, 00:12:40, GigabitEthernet0/0
 
 #### مثال عملي
 
-R1 وR2 متصلان عبر `2001:db8:12::/64`، ولدى R2 شبكة `2001:db8:50::/64`. الـ Router R1 لا يملك أي عنوان IPv4.
+يتصل R1 وR2 عبر `2001:db8:12::/64`، ولدى R2 شبكة `2001:db8:50::/64`. الـ Router R1 لا يملك أي عنوان IPv4.
 
 الوضع الكلاسيكي على R1:
 
@@ -400,7 +400,7 @@ D   2001:DB8:50::/64 [90/3072]
 - **عدم ضبط Router ID** على Router بلا IPv4، فتبقى العملية متوقفة.
 - **نسيان `no shutdown`** داخل العملية الكلاسيكية في الإصدارات التي تنشئها متوقفة.
 - **البحث عن أمر `network`** في الوضع الكلاسيكي لـ IPv6؛ التفعيل على الـ Interface.
-- **ACL لـ IPv6 على الـ Interface** لا تسمح بـ Next Header 88 أو بالعنوان `FF02::A`، فلا تصل رسائل Hello.
+- **وجود ACL لـ IPv6 على الـ Interface** لا تسمح بـ Next Header 88 أو بالعنوان `FF02::A`، فلا تصل رسائل Hello.
 - **الدهشة من تفعيل كل الـ Interfaces** في الوضع المسمى، ونسيان جعل الـ Interfaces المتجهة إلى المستخدمين سلبية.
 
 #### استكشاف الأعطال
@@ -416,7 +416,7 @@ D   2001:DB8:50::/64 [90/3072]
 للمقابلات ولـ ENARSI:
 
 - العنوان المتعدد `FF02::A` والمصدر والعنوان التالي من نوع Link-local.
-- Router ID بطول 32 بت ويجب ضبطه إن لم يوجد عنوان IPv4.
+- الـ Router ID بطول 32 بت ويجب ضبطه إن لم يوجد عنوان IPv4.
 - الكلاسيكي يُفعَّل على الـ Interface بـ `ipv6 eigrp <AS>`، والمسمى يفعّل كل الـ IPv6 Interfaces تلقائياً.
 - الـ Administrative Distance والـ Metric وقواعد DUAL هي نفسها في IPv4.
 - لا يوجد تلخيص تلقائي في IPv6، والـ Summarization اليدوي بـ `ipv6 summary-address eigrp`، والنقل Next Header 88.
@@ -425,7 +425,7 @@ D   2001:DB8:50::/64 [90/3072]
 
 1. لماذا يظهر العنوان التالي في مسارات EIGRP لـ IPv6 بصيغة `FE80::`؟
    <details><summary>الإجابة</summary>لأن الـ Neighbors يتخاطبون بعناوين Link-local، فيصبح عنوان الـ Neighbor المحلي للـ Link هو العنوان التالي.</details>
-2. Router يعمل بـ IPv6 فقط ضُبط عليه `ipv6 router eigrp 100` ولم يتكون أي Adjacency. ما أول ما تتحقق منه؟
+2. لدينا Router يعمل بـ IPv6 فقط ضُبط عليه `ipv6 router eigrp 100` ولم يتكون أي Adjacency. ما أول ما تتحقق منه؟
    <details><summary>الإجابة</summary>وجود Router ID (يدوياً بـ `eigrp router-id`) وأن العملية ليست في حالة shutdown، ثم وجود `ipv6 eigrp 100` على الـ Interfaces.</details>
 3. كيف تمنع Interface ما من المشاركة في الوضع المسمى لـ IPv6؟
    <details><summary>الإجابة</summary>تحت `af-interface <if>` بأمر `shutdown` لاستبعادها كلياً، أو `passive-interface` لإعلان شبكتها دون Adjacency.</details>
@@ -492,7 +492,7 @@ D   2001:DB8:50::/64 [90/3072]
 
 #### مثال عملي
 
-R1 هو Router داخلي في الـ Area 1 لديه أربع شبكات `10.1.0.0/24` حتى `10.1.3.0/24` (كلفة كل Interface 1). R2 هو الـ ABR بين الـ Area 1 والـ Area 0. R3 في الـ Area 0 وهو ASBR يعيد توزيع Static Route نحو `198.51.100.0/24`. كل الـ Links جيجابت؛ ومع الـ Bandwidth المرجعي الافتراضي 100 ميغابت تكون كلفة كل Interface 1 (القسمة تعطي 0.1 فتُرفع إلى الحد الأدنى 1).
+R1 هو Router داخلي في الـ Area 1 لديه أربع شبكات `10.1.0.0/24` حتى `10.1.3.0/24` (كلفة كل Interface 1)، وR2 هو الـ ABR بين الـ Area 1 والـ Area 0، أما R3 ففي الـ Area 0 وهو ASBR يعيد توزيع Static Route نحو `198.51.100.0/24`. كل الـ Links جيجابت؛ ومع الـ Reference Bandwidth الافتراضي 100 ميغابت تكون كلفة كل Interface 1 (القسمة تعطي 0.1 فتُرفع إلى الحد الأدنى 1).
 
 ```text
 R2(config)# router ospf 1
@@ -549,10 +549,10 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
 
 #### الأخطاء الشائعة
 
-- **Area غير متصلة بالـ Area 0**، فلا تصل مساراتها إلى بقية الشبكة.
+- **وجود Area غير متصلة بالـ Area 0**، فلا تصل مساراتها إلى بقية الشبكة.
 - **اختلاف نوع الـ Area** بين اثنين من الـ Routers (أحدهما `stub` والآخر لا)، فلا يتكون الـ Adjacency.
 - **محاولة `area range` على Router داخلي** أو بمعرّف Area خاطئ؛ يجب أن يكون على الـ ABR وبرقم الـ Area التي تقع فيها الشبكات.
-- **نسيان `subnets`** في `redistribute` على إصدارات IOS الكلاسيكية، فتُعاد الشبكات الرئيسية فقط.
+- **نسيان `subnets`** في `redistribute` على الإصدارات الكلاسيكية من IOS، فتُعاد الشبكات الرئيسية فقط.
 - **الظن أن E2 يعكس المسافة الحقيقية** إلى الوجهة.
 
 #### استكشاف الأعطال
@@ -568,9 +568,9 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
 لـ ENCOR وENARSI وللمقابلات:
 
 - كل Area يجب أن تتصل بالـ Area 0، والـ Summarization على الـ ABR والـ ASBR فقط.
-- LSA: 1 Router، 2 Network، 3 Summary، 4 ASBR Summary، 5 External، 7 NSSA External.
-- Stub يمنع 5، وTotally stubby يمنع 3 و4 و5، وNSSA يسمح بالنوع 7 الذي يتحول إلى 5 عند الـ ABR.
-- E2 هو الافتراضي بكلفة 20 ثابتة، وE1 يضيف الكلفة الداخلية.
+- أنواع LSA: النوع 1 Router، والنوع 2 Network، والنوع 3 Summary، والنوع 4 ASBR Summary، والنوع 5 External، والنوع 7 NSSA External.
+- الـ Stub يمنع النوع 5، والـ Totally stubby يمنع 3 و4 و5، والـ NSSA يسمح بالنوع 7 الذي يتحول إلى 5 عند الـ ABR.
+- النوع E2 هو الافتراضي بكلفة 20 ثابتة، وE1 يضيف الكلفة الداخلية.
 - الـ Virtual link يعبر Area عادية فقط، ولا يعبر Stub أو NSSA.
 
 #### أسئلة مراجعة
@@ -579,7 +579,7 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
    <details><summary>الإجابة</summary>النوع 3 (Summary LSA)، وينشئه الـ ABR.</details>
 2. ما الفرق بين Stub وTotally stubby؟
    <details><summary>الإجابة</summary>الأول يمنع الإعلانات الخارجية (5 و4) ويقبل النوع 3 مع Default Route، والثاني يمنع 3 و4 و5 ولا يدخله إلا Default Route واحد.</details>
-3. Area فرعية تحتاج إلى ASBR محلي لكنك تريد منع النوع 5. ما النوع المناسب؟
+3. لديك Area فرعية تحتاج إلى ASBR محلي لكنك تريد منع النوع 5. ما النوع المناسب؟
    <details><summary>الإجابة</summary>NSSA، فيعلن الـ ASBR المحلي مساراته بالنوع 7 ويحولها الـ ABR إلى النوع 5 للـ Areas الأخرى.</details>
 4. لماذا تبقى كلفة مسار O E2 ثابتة على كل الـ Routers؟
    <details><summary>الإجابة</summary>لأن E2 لا يضيف الكلفة الداخلية حتى الـ ASBR، فتبقى قيمة الـ ASBR (افتراضياً 20) كما هي.</details>
@@ -603,23 +603,23 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
 
 > **من المنهج السابق:** كان إعداد OSPFv3 لـ IPv6 (Area واحدة ومتعدد الـ Areas) والتحقق منه ضمن ICND2 200-105 ومنهج 200-125. لا يطلب 200-301 إعداد أي بروتوكول ديناميكي لـ IPv6، ويُدرس OSPFv3 اليوم في ENCOR 350-401 (بيئات OSPFv2/v3 بسيطة) وفي ENARSI 300-410 (التعمق واستكشاف الأعطال).
 
-**OSPFv3** (RFC 5340) هو إعادة كتابة لـ OSPF ليعمل مع IPv6. المفاهيم نفسها لم تتغير: حالة الـ Links، والـ Areas، وDR/BDR، وخوارزمية SPF، والكلفة المبنية على الـ Bandwidth المرجعي، والـ Administrative Distance 110، وأنواع الرسائل الخمسة. التغيير الأهم أن **العناوين فُصلت عن الـ Topology**: في OSPFv2 يحمل الـ LSA من النوع 1 و2 عناوين الشبكات، أما في OSPFv3 فهذان النوعان يصفان الـ Links والـ Neighbors فقط، وانتقلت الـ Prefixes إلى أنواع جديدة.
+**OSPFv3** (RFC 5340) هو إعادة كتابة لـ OSPF ليعمل مع IPv6. المفاهيم نفسها لم تتغير: حالة الـ Links، والـ Areas، وDR/BDR، وخوارزمية SPF، والكلفة المبنية على الـ Reference Bandwidth، والـ Administrative Distance 110، وأنواع الرسائل الخمسة. التغيير الأهم أن **العناوين فُصلت عن الـ Topology**: في OSPFv2 يحمل الـ LSA من النوع 1 و2 عناوين الشبكات، أما في OSPFv3 فهذان النوعان يصفان الـ Links والـ Neighbors فقط، وانتقلت الـ Prefixes إلى أنواع جديدة.
 
 **الفروق الرئيسية بين OSPFv2 وOSPFv3:**
 
 | الخاصية | OSPFv2 | OSPFv3 |
 |---|---|---|
 | العائلة | IPv4 | IPv6 (وIPv4 أيضاً في وضع Address families) |
-| النقل | IP البروتوكول 89 | IPv6 Next Header 89 |
+| النقل | بروتوكول IP رقم 89 | IPv6 Next Header 89 |
 | العناوين المتعددة | `224.0.0.5` و`224.0.0.6` | `FF02::5` و`FF02::6` |
 | مصدر الرسائل | عنوان الـ Interface | Link-local |
 | التفعيل | `network` أو أمر الـ Interface | أمر على الـ Interface فقط |
 | Router ID | 32 بت | 32 بت أيضاً، ويُضبط يدوياً إن لم يوجد IPv4 |
-| المصادقة | داخل الـ OSPF Header (نص أو MD5، أو HMAC-SHA عبر Key chain) | لا حقل مصادقة في الـ Header؛ تقليدياً عبر IPsec (AH أو ESP، RFC 4552)، وأضاف RFC 7166 مقطورة مصادقة (Authentication trailer) تدعمها إصدارات IOS XE الحديثة |
+| المصادقة | داخل الـ OSPF Header (نص أو MD5، أو HMAC-SHA عبر Key chain) | لا حقل مصادقة في الـ Header؛ تقليدياً عبر IPsec (AH أو ESP وفق RFC 4552)، وأضاف RFC 7166 مقطورة مصادقة (Authentication trailer) تدعمها إصدارات IOS XE الحديثة |
 | أكثر من عملية على الـ Link | لا | نعم، بحقل Instance ID |
 | أنواع LSA الجديدة | — | النوع 8 Link LSA، والنوع 9 Intra-Area-Prefix LSA |
 
-**Link LSA (النوع 8)** لا يخرج من الـ Link، ويخبر الـ Neighbors بعنوان Link-local الخاص بالـ Router وبالـ IPv6 Prefixes على هذا الـ Link. و**Intra-Area-Prefix LSA (النوع 9)** يحمل الـ Prefixes داخل الـ Area، وهو الذي حل محل جزء العناوين في النوعين 1 و2. أما النوع 3 فاسمه في OSPFv3 Inter-Area-Prefix، والنوع 4 Inter-Area-Router. والـ Adjacency يقوم عبر Link-local، فلا يُشترط أن تكون عناوين الطرفين العامة في الـ Subnet نفسها (بخلاف OSPFv2 على شبكات Broadcast).
+**Link LSA (النوع 8)** لا يخرج من الـ Link، ويخبر الـ Neighbors بعنوان Link-local الخاص بالـ Router وبالـ IPv6 Prefixes على هذا الـ Link. و**Intra-Area-Prefix LSA (النوع 9)** يحمل الـ Prefixes داخل الـ Area، وهو الذي حل محل جزء العناوين في النوعين 1 و2. أما النوع 3 فاسمه في OSPFv3 هو Inter-Area-Prefix، واسم النوع 4 هو Inter-Area-Router. والـ Adjacency يقوم عبر Link-local، فلا يُشترط أن تكون عناوين الطرفين العامة في الـ Subnet نفسها (بخلاف OSPFv2 على شبكات Broadcast).
 
 **أنواع LSA في OSPFv3 بالتفصيل:**
 
@@ -636,7 +636,7 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
 
 فائدة هذا الفصل عملية: تغيير عنوان IPv6 على Interface يولّد LSA من النوع 9 فقط، ولا يغير الـ Topology الخاصة بالـ Links (النوعان 1 و2)، فلا يلزم إعادة حساب شجرة SPF كاملة بل تحديث الـ Prefixes فقط. وأنواع الـ Areas (Stub وTotally stubby وNSSA) ومفاهيم ABR وASBR والـ Summarization (`area <id> range` بصيغة IPv6) كلها كما في OSPFv2.
 
-**أمور أخرى تغيرت في الـ Header والتشغيل:** الـ Header في رسائل OSPFv3 أصغر (16 بايت بدل 24) لأن حقول المصادقة حُذفت منه وأضيف حقل Instance ID؛ ويمكن أن تحمل الـ Interface الواحدة عدة IPv6 Prefixes يُعلن عنها جميعاً؛ ويُعرَّف كل Neighbor في قاعدة البيانات بـ Router ID ومعرّف واجهته (Interface ID) لا بعنوان IP. أما الكلفة فتُحسب بالصيغة نفسها (الـ Bandwidth المرجعي ÷ عرض نطاق الـ Interface، افتراضياً 100 ميغابت) وتُعدَّل بـ `auto-cost reference-bandwidth` تحت العملية أو بـ `ipv6 ospf cost` على الـ Interface.
+**أمور أخرى تغيرت في الـ Header والتشغيل:** الـ Header في رسائل OSPFv3 أصغر (16 بايت بدل 24) لأن حقول المصادقة حُذفت منه وأضيف حقل Instance ID؛ ويمكن أن تحمل الـ Interface الواحدة عدة IPv6 Prefixes يُعلن عنها جميعاً؛ ويُعرَّف كل Neighbor في قاعدة البيانات بـ Router ID ومعرّف واجهته (Interface ID) لا بعنوان IP. أما الكلفة فتُحسب بالصيغة نفسها (الـ Reference Bandwidth ÷ عرض نطاق الـ Interface، افتراضياً 100 ميغابت) وتُعدَّل بـ `auto-cost reference-bandwidth` تحت العملية أو بـ `ipv6 ospf cost` على الـ Interface.
 
 **طريقتا الإعداد:**
 
@@ -647,7 +647,7 @@ Link ID         ADV Router      Age    Seq#       Checksum Tag
 
 #### مثال عملي
 
-R1 وR2 على الـ Link `2001:db8:12::/64`، وR1 لديه شبكة المستخدمين `2001:db8:10::/64`. R1 بلا IPv4، فيلزم ضبط Router ID.
+يقع R1 وR2 على الـ Link `2001:db8:12::/64`، ولدى R1 شبكة المستخدمين `2001:db8:10::/64`، ولأن R1 بلا IPv4 يلزم ضبط Router ID.
 
 ```text
 R1(config)# ipv6 unicast-routing
@@ -714,7 +714,7 @@ R1(config-if)# ospfv3 1 ipv6 area 0
 
 #### استكشاف الأعطال
 
-1. `show ipv6 protocols` و`show ipv6 ospf`: هل العملية تعمل؟ وما Router ID؟
+1. `show ipv6 protocols` و`show ipv6 ospf`: هل العملية تعمل؟ وما الـ Router ID؟
 2. `show ipv6 ospf interface brief`: هل الـ Interfaces في العملية والـ Area الصحيحتين؟
 3. `show ipv6 ospf neighbor`: الحالة وتوقفها (ExStart يشير إلى MTU كما في OSPFv2).
 4. `show ipv6 ospf database` لرؤية أنواع LSA ومنها Link وIntra-Area-Prefix.
@@ -725,7 +725,7 @@ R1(config-if)# ospfv3 1 ipv6 area 0
 لـ ENARSI وللمقابلات:
 
 - `FF02::5` لكل الـ OSPFv3 Routers و`FF02::6` للـ DR والـ BDR، والمصدر Link-local.
-- Router ID بطول 32 بت ويُضبط يدوياً عند غياب IPv4.
+- الـ Router ID بطول 32 بت ويُضبط يدوياً عند غياب IPv4.
 - التفعيل على الـ Interface بـ `ipv6 ospf <pid> area <id>`، ولا يوجد `network`.
 - النوعان الجديدان: 8 (Link) و9 (Intra-Area-Prefix)، والنوعان 3 و4 أعيدت تسميتهما Inter-Area-Prefix وInter-Area-Router.
 - لا حقل مصادقة في الـ OSPFv3 Header: المصادقة تقليدياً عبر IPsec (RFC 4552)، أو بمقطورة المصادقة (RFC 7166) في الإصدارات الحديثة.
@@ -764,12 +764,12 @@ R1(config-if)# ospfv3 1 ipv6 area 0
 
 **ما الذي يميز BGP عن الـ Routing Protocols الداخلية؟**
 
-- **متجه المسار (Path vector):** لا يحسب «أقصر طريق» بـ Metric واحد، بل يحمل مع كل Prefix قائمة الـ Autonomous Systems التي عبرتها (**AS_PATH**)، ويختار بناءً على **سمات (Attributes)** وPolicies. ووجود رقم النظام نفسه داخل AS_PATH الواردة يعني Loop فيُرفض المسار.
+- **متجه المسار (Path vector):** لا يحسب «أقصر طريق» بـ Metric واحد، بل يحمل مع كل Prefix قائمة الـ Autonomous Systems التي عبرتها (**AS_PATH**)، ويختار بناءً على **سمات (Attributes)** وPolicies. ووجود رقم النظام نفسه داخل سمة AS_PATH الواردة يعني Loop فيُرفض المسار.
 - **لا يكتشف جيرانه تلقائياً:** يُعرَّف كل Neighbor يدوياً بأمر `neighbor`.
 - **يعمل فوق TCP على الـ Port 179**، فالموثوقية من TCP، والتحديثات تُرسل مرة واحدة ثم عند التغيير فقط، مع رسائل **Keepalive** كل 60 ثانية افتراضياً و**Hold time** 180 ثانية.
 - **الـ Administrative Distance:** **20** لمسارات eBGP و**200** لمسارات iBGP.
 
-**رسائل BGP:** Open (فتح الـ Session والتفاوض على ASN وHold time وRouter ID)، وUpdate (إعلان الـ Prefixes أو سحبها)، وKeepalive، وNotification (إغلاق الـ Session بسبب خطأ). **حالات الـ Session:** Idle ثم Connect ثم Active ثم OpenSent ثم OpenConfirm ثم **Established**. وحالة **Active** رغم اسمها تعني أن الـ Router يحاول ولا ينجح في إقامة اتصال TCP.
+**رسائل BGP:** هي Open (فتح الـ Session والتفاوض على ASN وHold time وRouter ID)، وUpdate (إعلان الـ Prefixes أو سحبها)، وKeepalive، وNotification (إغلاق الـ Session بسبب خطأ). **حالات الـ Session:** هي بالترتيب Idle ثم Connect ثم Active ثم OpenSent ثم OpenConfirm ثم **Established**. وحالة **Active** رغم اسمها تعني أن الـ Router يحاول ولا ينجح في إقامة اتصال TCP.
 
 **الاتصال بمزود واحد (Single-homed):** للفرع أو الشركة Link واحد بمزود واحد. في أبسط صورة يكفي Default Route ثابت، لكن BGP يُستخدم عندما تملك الشركة كتلة عناوين تريد إعلانها للمزود ديناميكياً، أو عندما يشترط المزود ذلك، أو تحضيراً للانتقال لاحقاً إلى عدة مزودين. يرسل المزود للـ Client عادة مساراً افتراضياً فقط، ويعلن الـ Client الـ Prefixes الخاصة به.
 
@@ -779,16 +779,16 @@ R1(config-if)# ospfv3 1 ipv6 area 0
 
 | الفئة | أمثلة | المعنى |
 |---|---|---|
-| معروفة وإلزامية (Well-known mandatory) | `ORIGIN`، `AS_PATH`، `NEXT_HOP` | يجب أن تحملها كل تحديثات Update |
-| معروفة واختيارية الإرسال (Well-known discretionary) | `LOCAL_PREF`، `ATOMIC_AGGREGATE` | يفهمها الجميع لكن لا يلزم إرسالها؛ `LOCAL_PREF` داخل النظام فقط |
-| اختيارية عابرة (Optional transitive) | `COMMUNITY`، `AGGREGATOR` | تمرر حتى لو لم يفهمها الـ Router |
+| معروفة وإلزامية (Well-known mandatory) | `ORIGIN` و`AS_PATH` و`NEXT_HOP` | يجب أن تحملها كل تحديثات Update |
+| معروفة واختيارية الإرسال (Well-known discretionary) | `LOCAL_PREF` و`ATOMIC_AGGREGATE` | يفهمها الجميع لكن لا يلزم إرسالها؛ `LOCAL_PREF` داخل النظام فقط |
+| اختيارية عابرة (Optional transitive) | `COMMUNITY` و`AGGREGATOR` | تمرر حتى لو لم يفهمها الـ Router |
 | اختيارية غير عابرة (Optional non-transitive) | `MULTI_EXIT_DISC` (MED) | لا تمرر إلى نظام ثالث |
 
-و**Weight** قيمة خاصة بـ Cisco محلية على الـ Router وليست سمة تُرسل. في eBGP يكون `NEXT_HOP` هو عنوان الـ Neighbor، ويُضاف رقم الـ Autonomous System للمرسل إلى بداية AS_PATH. ورمز **ORIGIN**: `i` للـ Prefixes التي دخلت بأمر `network`، و`?` (Incomplete) لما دخل بالـ Redistribution، و`e` من بروتوكول EGP القديم.
+و**Weight** قيمة خاصة بـ Cisco محلية على الـ Router وليست سمة تُرسل. في eBGP يكون `NEXT_HOP` هو عنوان الـ Neighbor، ويُضاف رقم الـ Autonomous System للمرسل إلى بداية AS_PATH. أما رمز **ORIGIN** فهو `i` للـ Prefixes التي دخلت بأمر `network`، و`?` (Incomplete) لما دخل بالـ Redistribution، و`e` من بروتوكول EGP القديم.
 
 #### مثال عملي
 
-الفرع R1 في AS 65010 يملك الـ Prefix `198.51.100.0/24`، والمزود ISP في AS 65020. الـ Link `203.0.113.0/30`: R1 على `.1` وISP على `.2`.
+الفرع R1 في AS 65010 يملك الـ Prefix `198.51.100.0/24`، والمزود ISP في AS 65020. والـ Link بينهما هو `203.0.113.0/30`، وعليه R1 بالعنوان `.1` وISP بالعنوان `.2`.
 
 ```text
 R1(config)# ip route 198.51.100.0 255.255.255.0 Null0
@@ -856,7 +856,7 @@ B*    0.0.0.0/0 [20/0] via 203.0.113.2, 00:09:40
 
 لـ ENCOR وENARSI وللمقابلات:
 
-- BGP يعمل فوق TCP 179، وهو بروتوكول متجه مسار، وAD لـ eBGP 20 ولـ iBGP 200.
+- BGP يعمل فوق TCP 179، وهو بروتوكول متجه مسار، والـ AD لـ eBGP هي 20 ولـ iBGP هي 200.
 - الـ Neighbors يُعرّفون يدوياً بـ `neighbor <ip> remote-as <asn>`، والمدى الخاص 64512–65534.
 - `network` في BGP يعلن Prefix موجوداً **بالضبط** في الـ Routing Table ولا يفعّل البروتوكول على الـ Interfaces.
 - السمات الإلزامية: ORIGIN وAS_PATH وNEXT_HOP؛ وWeight محلية خاصة بـ Cisco.
@@ -910,7 +910,7 @@ B*    0.0.0.0/0 [20/0] via 203.0.113.2, 00:09:40
 | داخلي/خارجي | IGP | IGP | IGP | IGP | EGP |
 | المعيار | مفتوح | من Cisco، منشور في RFC 7868 | مفتوح | مفتوح (ISO ثم IETF) | مفتوح |
 | الـ Metric | عدد الـ Hops | مركب: الـ Bandwidth والتأخير | كلفة من الـ Bandwidth | قيمة لكل Interface، افتراضياً 10 | سمات وPolicies |
-| الـ Administrative Distance | 120 | 90 داخلي، 170 خارجي | 110 | 115 | 20 eBGP، 200 iBGP |
+| الـ Administrative Distance | 120 | 90 داخلي، 170 خارجي | 110 | 115 | 20 لـ eBGP، و200 لـ iBGP |
 | النقل | UDP 520 | IP 88 | IP 89 | مباشرة فوق الطبقة الثانية | TCP 179 |
 | التحديثات | الجدول كاملاً كل 30 ث | جزئية عند التغيير | LSA عند التغيير مع تحديث دوري كل 30 دقيقة | LSP عند التغيير مع تحديث دوري (افتراضياً كل 15 دقيقة في Cisco IOS) | تزايدية عند التغيير |
 | التقارب | بطيء | سريع جداً مع FS | سريع | سريع | بطيء عمداً |
@@ -944,7 +944,7 @@ Branch# show ip route | include EX
 D EX     172.16.0.0/16 [170/28416] via 10.1.24.2, 00:01:12, GigabitEthernet0/0
 ```
 
-التحقق من الـ Metric 28416 ببايثون: R2 يعلن المسار بالـ Metric البذري كما هو (عرض نطاق 100000 kbps وتأخير 100 µs)، والـ Router في الفرع يضيف تأخير الـ Gigabit Interface لديه نحو R2 (10 µs). أما الـ Bandwidth الأدنى فيبقى 100000 لأن الجيجابت أسرع:
+التحقق من الـ Metric 28416 ببايثون: يعلن R2 المسار بالـ Seed Metric كما هو (عرض نطاق 100000 kbps وتأخير 100 µs)، والـ Router في الفرع يضيف تأخير الـ Gigabit Interface لديه نحو R2 (10 µs). أما الـ Bandwidth الأدنى فيبقى 100000 لأن الجيجابت أسرع:
 
 ```python
 seed_bw_kbps, seed_delay_us, branch_if_delay_us = 100_000, 100, 10
@@ -956,8 +956,8 @@ print(256 * (10**7 // seed_bw_kbps + (seed_delay_us + branch_if_delay_us) // 10)
 
 #### الأخطاء الشائعة
 
-- **نسيان الـ Metric البذري** عند التوزيع إلى RIP أو EIGRP، فلا تظهر المسارات أبداً.
-- **نسيان `subnets`** عند التوزيع إلى OSPF على IOS الكلاسيكي.
+- **نسيان الـ Seed Metric** عند التوزيع إلى RIP أو EIGRP، فلا تظهر المسارات أبداً.
+- **نسيان `subnets`** عند التوزيع إلى OSPF على الإصدارات الكلاسيكية من IOS.
 - **إعادة توزيع متبادلة على نقطتين دون Tags أو تصفية**، فتنشأ Loops.
 - **الخلط بين «الأسرع تقارباً» و«الأفضل»:** اختيار البروتوكول يعتمد على الحجم والمعايير والفريق والتصميم.
 - **ظن أن الـ AD تقارن بين الـ Metrics في بروتوكولات مختلفة:** الـ AD تختار بين مصادر مختلفة للـ Prefix نفسه فقط، ولا معنى لمقارنة الـ Metric في EIGRP بكلفة OSPF.
@@ -965,7 +965,7 @@ print(256 * (10**7 // seed_bw_kbps + (seed_delay_us + branch_if_delay_us) // 10)
 #### استكشاف الأعطال
 
 1. `show ip protocols` على الـ Router الذي يجري التوزيع: تأكد من أسطر `Redistributing` ومن الـ Metric الافتراضي.
-2. `show ip route <prefix>` على الطرفين: ما مصدر المسار، وما AD، ومن أين يأتي؟
+2. `show ip route <prefix>` على الطرفين: ما مصدر المسار، وما الـ AD، ومن أين يأتي؟
 3. `show ip eigrp topology <prefix>` أو `show ip ospf database external <prefix>` لرؤية المسار الخارجي في قاعدة البروتوكول.
 4. عند تأرجح المسارات بين مصدرين، تحقق من الـ Administrative Distance ومن عودة المسار عبر نقطة التوزيع الأخرى.
 5. `traceroute` لكشف الـ Loops (العناوين نفسها تتكرر).
@@ -974,19 +974,19 @@ print(256 * (10**7 // seed_bw_kbps + (seed_delay_us + branch_if_delay_us) // 10)
 
 لـ ENCOR وENARSI وللمقابلات:
 
-- AD: متصل 0، ثابت 1، eBGP 20، EIGRP 90، OSPF 110، IS-IS 115، RIP 120، EIGRP External 170، iBGP 200.
-- RIPv1 وIGRP Classful، والبقية Classless.
-- OSPF وIS-IS حالة Links، وEIGRP متجه مسافة متقدم، وBGP متجه مسار.
-- الـ Metric البذري الافتراضي في OSPF هو 20 (E2)، بينما RIP وEIGRP يحتاجان Metric صريحاً للمسارات القادمة من بروتوكول آخر.
+- الـ AD: المتصل 0، والثابت 1، وeBGP 20، وEIGRP 90، وOSPF 110، وIS-IS 115، وRIP 120، وEIGRP External 170، وiBGP 200.
+- البروتوكولان RIPv1 وIGRP من نوع Classful، والبقية Classless.
+- OSPF وIS-IS بروتوكولا حالة Links، وEIGRP متجه مسافة متقدم، وBGP متجه مسار.
+- الـ Seed Metric الافتراضي في OSPF هو 20 (E2)، بينما يحتاج RIP وEIGRP إلى Metric صريح للمسارات القادمة من بروتوكول آخر.
 - EIGRP هو البروتوكول الداخلي الشائع الوحيد الذي يدعم التوزيع على مسارات غير متساوية الكلفة.
 
 #### أسئلة مراجعة
 
 1. لماذا يُوصف OSPF بأنه بروتوكول حالة Links بينما يوصف RIP بأنه متجه مسافة؟
    <details><summary>الإجابة</summary>لأن كل OSPF Router يملك خريطة كاملة للـ Area ويحسب المسارات بنفسه، أما RIP Router فيعرف فقط المسافة والـ Neighbor الذي أعلنها.</details>
-2. Router يتعلم الـ Prefix نفسه من OSPF ومن EIGRP الداخلي. أيهما يدخل الـ Routing Table ولماذا؟
+2. يتعلم Router الـ Prefix نفسه من OSPF ومن EIGRP (مسار داخلي). أيهما يدخل الـ Routing Table ولماذا؟
    <details><summary>الإجابة</summary>مسار EIGRP، لأن مسافته الإدارية 90 أقل من 110.</details>
-3. ما المقصود بالـ Metric البذري؟
+3. ما المقصود بالـ Seed Metric؟
    <details><summary>الإجابة</summary>الـ Metric الابتدائي الذي يُعطى للمسارات عند إدخالها بالـ Redistribution إلى بروتوكول آخر، لأن الـ Metrics في البروتوكولات المختلفة غير قابلة للتحويل.</details>
 4. ما المشكلة الأساسية للبروتوكولات Classful؟
    <details><summary>الإجابة</summary>أنها لا تحمل الـ Mask، فلا تدعم VLSM ولا الشبكات المتقطعة.</details>

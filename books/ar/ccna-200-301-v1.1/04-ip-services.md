@@ -7,7 +7,7 @@
 
 #### الشرح
 
-**الـ NAT (Network Address Translation)** تغيّر عنوان IP في الـ Header الخاص بالـ Packet أثناء مرورها بالـ Router. السبب الأصلي لظهورها نقص عناوين IPv4 العامة: الشبكة الداخلية تستخدم عناوين خاصة من RFC 1918 لا تُوجَّه على الإنترنت، فيترجمها الـ Router الحدودي إلى عناوين عامة عند الخروج، ويعيد الترجمة في الاتجاه المعاكس عند عودة الرد.
+**الـ NAT (Network Address Translation)** تغيّر عنوان IP في الـ Header الخاص بالـ Packet أثناء مرورها بالـ Router. السبب الأصلي لظهورها نقص عناوين IPv4 العامة: الشبكة الداخلية تستخدم عناوين خاصة من RFC 1918 لا تُوجَّه على الإنترنت، فيترجمها الـ Edge Router إلى عناوين عامة عند الخروج، ويعيد الترجمة في الاتجاه المعاكس عند عودة الرد.
 
 **«ترجمة المصدر الداخلية» (Inside source NAT)** تعني أن الـ Router يغير **عنوان المصدر** للـ Packets القادمة من الـ Interface الداخلية والمتجهة إلى الخارجية، ويغير **عنوان الوجهة** في الردود العائدة. لذلك نعلّم كل Interface بدورها: `ip nat inside` على الـ Interface المتجهة إلى الشبكة الداخلية، و`ip nat outside` على الـ Interface المتجهة إلى الإنترنت.
 
@@ -24,8 +24,8 @@
 
 **أنواع ترجمة المصدر الداخلية:**
 
-1. **NAT الثابتة (Static NAT):** ربط دائم واحد إلى واحد بين عنوان داخلي وعنوان عام، بالأمر `ip nat inside source static <local> <global>`. تُستخدم للـ Servers التي يجب الوصول إليها من الإنترنت، لأن الربط موجود دائماً ويعمل في الاتجاهين.
-2. **NAT الديناميكية بمجمّع (Dynamic NAT with a pool):** مجموعة عناوين عامة تُعرّف بـ `ip nat pool`، وقائمة تحكم (ACL) تحدد العناوين الداخلية المسموح بترجمتها، ويربطهما الأمر `ip nat inside source list <acl> pool <name>`. كل جهاز داخلي يأخذ عنواناً عاماً من المجمّع **لمدة**، والترجمة تبقى واحداً إلى واحد. إذا نفد المجمّع، تُرفض ترجمة الأجهزة الإضافية.
+1. **الترجمة الثابتة (Static NAT):** ربط دائم واحد إلى واحد بين عنوان داخلي وعنوان عام، بالأمر `ip nat inside source static <local> <global>`. تُستخدم للـ Servers التي يجب الوصول إليها من الإنترنت، لأن الربط موجود دائماً ويعمل في الاتجاهين.
+2. **الترجمة الديناميكية بمجمّع (Dynamic NAT with a pool):** مجموعة عناوين عامة تُعرّف بـ `ip nat pool`، وقائمة تحكم (ACL) تحدد العناوين الداخلية المسموح بترجمتها، ويربطهما الأمر `ip nat inside source list <acl> pool <name>`. كل جهاز داخلي يأخذ عنواناً عاماً من المجمّع **لمدة**، والترجمة تبقى واحداً إلى واحد. إذا نفد المجمّع، تُرفض ترجمة الأجهزة الإضافية.
 3. **PAT أو التحميل الزائد (Port Address Translation / Overload):** إضافة الكلمة `overload` تجعل عدة أجهزة داخلية تشترك في عنوان عام واحد، ويميز الـ Router بينها **بأرقام الـ Ports** في طبقة النقل. يمكن تطبيقها على مجمّع أو على عنوان الـ Interface الخارجية مباشرة (`ip nat inside source list 1 interface <if> overload`)، وهي ما يعمل في كل Router منزلي.
 
 **مدة الترجمة:** الترجمات الديناميكية تُحذف بعد فترة خمول، والافتراضي العام 24 ساعة، بينما ترجمات PAT لبروتوكولات مثل UDP وDNS لها مدد أقصر. ويمكن حذف الترجمات الديناميكية يدوياً بـ `clear ip nat translation *`، أما الثابتة فتبقى ما دام إعدادها موجوداً.
@@ -95,7 +95,7 @@ Hits: 1520  Misses: 0
    <details><summary>الإجابة</summary>Inside global.</details>
 2. مجمّع من 5 عناوين دون `overload`، و8 مستخدمين يحاولون الخروج في الوقت نفسه. ماذا يحدث؟
    <details><summary>الإجابة</summary>يحصل خمسة على ترجمات، وتفشل محاولات الثلاثة الباقين حتى تنتهي ترجمة أحد الخمسة.</details>
-3. لماذا تُستخدم NAT الثابتة لـ Web Server الداخلي بدلاً من الديناميكية؟
+3. لماذا تُستخدم الـ Static NAT بدلاً من الـ Dynamic NAT لإتاحة Web Server داخلي؟
    <details><summary>الإجابة</summary>لأن الترجمة الثابتة موجودة دائماً، فيستطيع الـ Clients الخارجيون بدء الاتصال بالعنوان العام في أي وقت، أما الديناميكية فلا تنشأ إلا عندما يبدأ الجهاز الداخلي الاتصال.</details>
 4. اكتب الأمر الذي يترجم كل الأجهزة المطابقة لـ ACL 10 إلى عنوان الـ Interface `Gi0/0/0` مع PAT.
    <details><summary>الإجابة</summary>`ip nat inside source list 10 interface GigabitEthernet0/0/0 overload`.</details>
@@ -199,14 +199,14 @@ Clock is synchronized, stratum 5, reference is 10.10.99.1
 #### نقاط مهمة للامتحان
 
 - NTP على **UDP 123**.
-- Stratum أصغر = أدق، والـ Client = طبقة الـ Server + 1، والطبقة 16 = غير متزامن.
+- الـ Stratum الأصغر = أدق، والـ Client = طبقة الـ Server + 1، والطبقة 16 = غير متزامن.
 - الـ Client: `ntp server <ip>`؛ المصدر الموثوق دون مرجع خارجي: `ntp master [stratum]` (الافتراضي 8).
 - الجهاز المتزامن في IOS يخدم غيره تلقائياً.
 - التحقق: `show ntp status` و`show ntp associations` (`*` = المصدر المعتمد).
 
 #### أسئلة مراجعة
 
-1. Router يتزامن من Server طبقته 2. ما طبقة الـ Router؟
+1. لدينا Router يتزامن من Server طبقته 2. ما طبقة الـ Router؟
    <details><summary>الإجابة</summary>3.</details>
 2. ما الأمر الذي يجعل Router في مختبر معزول مصدراً للوقت بطبقة 4؟
    <details><summary>الإجابة</summary>`ntp master 4`.</details>
@@ -241,9 +241,9 @@ Clock is synchronized, stratum 5, reference is 10.10.99.1
 | الرسالة | من → إلى | الطريقة | المضمون |
 |---|---|---|---|
 | Discover | الـ Client → الكل | Broadcast | «أحتاج عنواناً» |
-| Offer | الـ Server → الـ Client | Broadcast أو أحادي | «أعرض عليك هذا العنوان وهذه الخيارات» |
+| Offer | الـ Server → الـ Client | Broadcast أو Unicast | «أعرض عليك هذا العنوان وهذه الخيارات» |
 | Request | الـ Client → الكل | Broadcast | «أقبل عرض هذا الـ Server» (فتعرف الـ Servers الأخرى أن عرضها رُفض) |
-| Acknowledgment | الـ Server → الـ Client | Broadcast أو أحادي | «تم، العنوان لك لمدة كذا» |
+| Acknowledgment | الـ Server → الـ Client | Broadcast أو Unicast | «تم، العنوان لك لمدة كذا» |
 
 العنوان **مؤجر (Lease)** لمدة محددة. يحاول الـ Client التجديد مع الـ Server نفسه عند منتصف المدة (T1 = 50%)، فإن لم ينجح حاول مع أي Server عند 87.5% (T2)، فإن انتهت المدة تخلى عن العنوان. ومن الخيارات المهمة: الـ Gateway (الخيار 3)، والـ DNS Servers (الخيار 6)، واسم النطاق (الخيار 15)، وعنوان الـ Wireless LAN Controller (الخيار 43)، وTFTP Server للهواتف (الخيار 150).
 
@@ -251,19 +251,20 @@ Clock is synchronized, stratum 5, reference is 10.10.99.1
 
 **نظام أسماء النطاقات (Domain Name System – DNS)** قاعدة بيانات موزعة هرمية: الجذر (Root) (`.`) ثم نطاقات المستوى الأعلى مثل `.com` و`.org`، ثم نطاقات المؤسسات. يعمل أساساً على **UDP 53**، ويستخدم **TCP 53** للردود الكبيرة ولنقل المناطق (Zone transfer) بين الـ Servers. من أنواع السجلات:
 
-- **A:** اسم إلى عنوان IPv4. **AAAA:** اسم إلى عنوان IPv6.
+- **A:** اسم إلى عنوان IPv4.
+- **AAAA:** اسم إلى عنوان IPv6.
 - **CNAME:** اسم بديل يشير إلى اسم آخر.
 - **MX:** الـ Mail Server الخاص بالنطاق.
 - **PTR:** عنوان إلى اسم (البحث العكسي).
 - **NS:** الـ Servers المسؤولة عن النطاق.
 
-**عملية الحل:** يسأل الجهاز **DNS Server المحلي (Resolver)** سؤالاً **عَوديّاً (Recursive)**: «أعطني الجواب النهائي». يسأل الـ Server المحلي بدوره أسئلة **تكرارية (Iterative)**، كل منها يُجاب بإحالة: Server الجذر (Root) يحيله إلى الـ Servers المسؤولة عن `.com`، وهذه تحيله إلى الـ Server المسؤول عن النطاق، الذي يعطي الجواب. يحفظ الـ Server المحلي الجواب في **الـ Cache** مدة صلاحيته (TTL)، فتُجاب الأسئلة التالية فوراً.
+**عملية الحل:** يسأل الجهاز **الـ Local DNS Server (Resolver)** سؤالاً **عَوديّاً (Recursive)**: «أعطني الجواب النهائي». يسأل الـ Server المحلي بدوره أسئلة **تكرارية (Iterative)**، كل منها يُجاب بإحالة: الـ Root Server يحيله إلى الـ Servers المسؤولة عن `.com`، وهذه تحيله إلى الـ Server المسؤول عن النطاق، الذي يعطي الجواب. يحفظ الـ Server المحلي الجواب في **الـ Cache** مدة صلاحيته (TTL)، فتُجاب الأسئلة التالية فوراً.
 
 على أجهزة Cisco نفسها: `ip name-server` يحدد DNS Server للـ Router، و`ip domain lookup` يفعل الحل (مفعّل افتراضياً)، و`ip host` يضيف اسماً محلياً ثابتاً. وفي المختبرات يُستخدم `no ip domain lookup` حتى لا يحاول الـ Router حل كل أمر مكتوب خطأ كأنه اسم جهاز.
 
 #### مثال عملي
 
-**Router فرع كـ DHCP Server مع إعداد DNS:**
+**إعداد Branch Router كـ DHCP Server مع DNS:**
 
 ```text
 R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.20
@@ -327,8 +328,8 @@ Address:  10.10.20.15
 - DHCP: **UDP 67 للـ Server و68 للـ Client**، والتسلسل **DORA**؛ وتُرسل Discover وRequest بشكل Broadcast.
 - التجديد عند **50% (T1)** ثم **87.5% (T2)**، وفشل DHCP يعطي عنوان APIPA `169.254.0.0/16`.
 - DNS: **UDP 53** للاستعلامات و**TCP 53** لنقل المناطق (Zone transfer) والردود الكبيرة.
-- السجلات: A (IPv4)، AAAA (IPv6)، CNAME (اسم بديل)، MX (بريد)، PTR (عكسي)، NS (الـ Servers المسؤولة عن النطاق).
-- أوامر IOS: `ip dhcp excluded-address`، `ip dhcp pool`، `ip name-server`، `ip domain lookup`.
+- السجلات: A لـ IPv4، وAAAA لـ IPv6، وCNAME للاسم البديل، وMX للبريد، وPTR للبحث العكسي، وNS للـ Servers المسؤولة عن النطاق.
+- أوامر IOS: `ip dhcp excluded-address` و`ip dhcp pool` و`ip name-server` و`ip domain lookup`.
 
 #### أسئلة مراجعة
 
@@ -339,7 +340,7 @@ Address:  10.10.20.15
 3. أي نوع من سجلات DNS يُستخدم لمعرفة اسم جهاز من عنوانه؟
    <details><summary>الإجابة</summary>سجل PTR.</details>
 4. ما الفرق بين الاستعلام العَودي والاستعلام التكراري في DNS؟
-   <details><summary>الإجابة</summary>العَودي (Recursive) يطلب الجواب النهائي من الـ Server المحلي، والتكراري (Iterative) هو ما يرسله الـ Server المحلي إلى Servers الجذر (Root) ثم إلى الـ Servers في المستويات التالية، فيرد كل منها بإحالة إلى الـ Server الأقرب للجواب.</details>
+   <details><summary>الإجابة</summary>العَودي (Recursive) يطلب الجواب النهائي من الـ Server المحلي، والتكراري (Iterative) هو ما يرسله الـ Server المحلي إلى الـ Root Servers ثم إلى الـ Servers في المستويات التالية، فيرد كل منها بإحالة إلى الـ Server الأقرب للجواب.</details>
 5. مستخدم يستطيع `ping 10.10.20.15` لكن لا يستطيع فتح `intranet.example.internal`. أين تبحث أولاً؟
    <details><summary>الإجابة</summary>في DNS: هل عنوان الـ DNS Server صحيح على الـ Client، وهل يرد، وهل يوجد سجل A صحيح للاسم.</details>
 
@@ -363,7 +364,7 @@ Address:  10.10.20.15
 **المكونات:**
 
 - **مدير SNMP (Manager):** نظام إدارة الشبكة (NMS)، وهو البرنامج الذي يسأل ويجمع ويرسم البيانات ويطلق الإنذارات.
-- **الـ SNMP Agent:** برنامج يعمل على الجهاز المُدار (Router، Switch، Server) ويرد على المدير.
+- **الـ SNMP Agent:** برنامج يعمل على الجهاز المُدار (مثل Router أو Switch أو Server) ويرد على المدير.
 - **قاعدة معلومات الإدارة (Management Information Base – MIB):** هيكل شجري يصف المتغيرات التي يعرفها الـ Agent.
 - **معرف الكائن (Object Identifier – OID):** عنوان رقمي لكل متغير في الشجرة. مثلاً `1.3.6.1.2.1.1.5.0` هو اسم النظام (sysName)، و`1.3.6.1.2.1.1.3.0` مدة التشغيل منذ الإقلاع (sysUpTime).
 
@@ -449,10 +450,10 @@ Group-name: NMS-GROUP
 #### نقاط مهمة للامتحان
 
 - المكونات: **Manager (NMS)** و**Agent** و**MIB** و**OID**.
-- **UDP 161** للاستعلامات، **UDP 162** للـ Traps والـ Informs.
-- **Trap دون إقرار، Inform مع إقرار**؛ GetBulk وInform ظهرا في v2c.
-- v1 وv2c: سلاسل مجتمع بنص صريح (RO/RW)؛ v3: مستخدمون، وأقوى مستوى **authPriv**.
-- Set لتغيير القيم، وGet/GetNext/GetBulk للقراءة.
+- **UDP 161** للاستعلامات، و**UDP 162** للـ Traps والـ Informs.
+- **الـ Trap دون إقرار، والـ Inform مع إقرار**؛ وقد ظهر GetBulk وInform في v2c.
+- في v1 وv2c سلاسل مجتمع بنص صريح (RO/RW)، أما v3 فيعتمد على المستخدمين، وأقوى مستوياته **authPriv**.
+- العملية Set لتغيير القيم، وGet/GetNext/GetBulk للقراءة.
 
 #### أسئلة مراجعة
 
@@ -579,7 +580,7 @@ Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, ...)
 #### نقاط مهمة للامتحان
 
 - Syslog على **UDP 514**.
-- المستويات: **0 Emergency، 1 Alert، 2 Critical، 3 Error، 4 Warning، 5 Notification، 6 Informational، 7 Debugging**.
+- المستويات: **0 Emergency، و1 Alert، و2 Critical، و3 Error، و4 Warning، و5 Notification، و6 Informational، و7 Debugging**.
 - اختيار مستوى يشمل **ذلك المستوى وكل الأرقام الأصغر**.
 - التنسيق: `%FACILITY-SEVERITY-MNEMONIC: description`، والمنشأة الافتراضية للـ Server **local7**.
 - `terminal monitor` لرؤية الرسائل في SSH/Telnet، و`logging buffered` للذاكرة، و`logging host` للـ Server.
@@ -620,7 +621,7 @@ Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, ...)
 **كيف يعمل الترحيل؟** نضع على الـ Interface التي تستقبل الـ Broadcast من الـ Clients، أي **بوابتهم الافتراضية** (الـ Interface في الـ Router أو الـ SVI)، الأمر `ip helper-address <server-ip>`. عندها:
 
 1. يستقبل الـ Router رسالة Discover المرسلة Broadcast من الـ Client على تلك الـ Interface.
-2. يحوله إلى رسالة **أحادية (Unicast)** موجهة إلى عنوان الـ Server.
+2. يحوّلها إلى رسالة **أحادية (Unicast)** موجهة إلى عنوان الـ Server.
 3. يضع في الحقل **giaddr (Gateway IP address)** عنوان الـ Interface التي وصل منها الطلب، مثل `192.168.10.1`.
 4. يرى الـ Server قيمة giaddr، فيختار **المجمّع الذي يطابق تلك الشبكة**، ويرد إلى الـ Router.
 5. يمرر الـ Router الرد إلى الـ Client في شبكته.
@@ -659,7 +660,7 @@ DSW1# show ip interface Vlan10 | include Helper
 
 وعلى الـ Server (إن كان Cisco Router) مجمّع للشبكة `192.168.10.0/24` كما في 4.3، وبعد حصول الـ Client على عنوان يظهر في `show ip dhcp binding` على الـ Server.
 
-**R1 كـ DHCP Client على الـ Interface الخارجية:**
+**إعداد R1 كـ DHCP Client على الـ Interface الخارجية:**
 
 ```text
 R1(config)# interface GigabitEthernet0/0/0
@@ -704,7 +705,7 @@ S*    0.0.0.0/0 [254/0] via 203.0.113.1
 - الترحيل: `ip helper-address <server>` على **الـ Interface المواجهة للـ Clients**.
 - الـ Agent يحول الـ Broadcast إلى **Unicast** ويضع عنوان الـ Interface في **giaddr** ليختار الـ Server المجمّع الصحيح.
 - `ip helper-address` يرحّل افتراضياً 8 UDP Ports: 37 و49 و53 و67 و68 و69 و137 و138.
-- التحقق: `show ip interface` (Helper address)، `show dhcp lease`، `show ip dhcp binding`.
+- التحقق: `show ip interface` (Helper address)، و`show dhcp lease`، و`show ip dhcp binding`.
 
 #### أسئلة مراجعة
 
@@ -779,7 +780,7 @@ S*    0.0.0.0/0 [254/0] via 203.0.113.1
 
 #### مثال عملي
 
-Router الفرع متصل بمزود خدمة بـ Link فعلي سرعته 1 جيجابت، لكن العقد 50 ميجابت فقط. نشكّل الحركة إلى 50 ميجابت، وداخل هذا الحد نعطي الصوت أولوية صارمة والفيديو حداً مضموناً:
+يتصل الـ Branch Router بمزود خدمة عبر Link فعلي سرعته 1 جيجابت، لكن العقد 50 ميجابت فقط. نشكّل الحركة إلى 50 ميجابت، وداخل هذا الحد نعطي الصوت أولوية صارمة والفيديو حداً مضموناً:
 
 ```text
 R1(config)# class-map match-any VOICE
@@ -838,10 +839,10 @@ R1(config-if)# service-policy output WAN-SHAPE-50M
 #### نقاط مهمة للامتحان
 
 - أدوات PHB: **التصنيف، الوسم (Marking)، الـ Queues، تجنب الازدحام، التقييد، التشكيل**.
-- **EF = 46** للصوت، **AFxy = 8x + 2y**، وCS3 = 24، والافتراضي 0. DSCP 6 بتات، CoS 3 بتات.
+- **EF = 46** للصوت، **AFxy = 8x + 2y**، وCS3 = 24، والافتراضي 0. ويتكون DSCP من 6 بتات وCoS من 3 بتات.
 - **LLQ = Queue أولوية صارم + CBWFQ**؛ الصوت في الـ Priority Queue.
 - **WRED** يمنع التزامن العام لـ TCP بإسقاط مبكر عشوائي.
-- **Policing يُسقط/يعيد الوسم**، **Shaping يؤخر** ويعمل على الحركة الصادرة.
+- **الـ Policing يُسقط/يعيد الوسم**، و**الـ Shaping يؤخر** ويعمل على الحركة الصادرة.
 - أهداف الصوت: تأخير ≤ 150 ms، تذبذب ≤ 30 ms، فقد ≤ 1%.
 
 #### أسئلة مراجعة
@@ -874,7 +875,7 @@ R1(config-if)# service-policy output WAN-SHAPE-50M
 
 **المتطلبات على جهاز Cisco بالترتيب:**
 
-1. **Hostname غير الافتراضي:** `hostname R1`، لأن اسم المفاتيح يُبنى منه.
+1. **تغيير الـ Hostname الافتراضي:** `hostname R1`، لأن اسم المفاتيح يُبنى منه.
 2. **اسم نطاق:** `ip domain name example.internal`، وهو الجزء الثاني من اسم المفاتيح.
 3. **زوج مفاتيح RSA:** `crypto key generate rsa modulus 2048`. توليد المفاتيح هو ما **يفعّل SSH**، وطول 768 بت على الأقل مطلوب لـ SSHv2، والموصى به 2048 أو أكثر.
 4. **فرض النسخة الثانية:** `ip ssh version 2`.
@@ -987,7 +988,7 @@ Connection Version Mode Encryption  Hmac         State           Username
    <details><summary>الإجابة</summary>تعني أن الجهاز يقبل SSHv1 وSSHv2 معاً. يُفرض SSHv2 فقط بالأمر `ip ssh version 2`.</details>
 4. كيف تحصر الوصول بـ SSH في محطات الشبكة `10.10.99.0/24` فقط؟
    <details><summary>الإجابة</summary>بقائمة تحكم قياسية تسمح بهذه الشبكة، ثم `access-class <acl> in` تحت `line vty`.</details>
-5. Switch من الطبقة الثانية يُدار بـ SSH من شبكة الإدارة نفسها، لكن ليس من شبكة أخرى. ما الأمر الناقص غالباً؟
+5. لديك Switch من الطبقة الثانية يُدار بـ SSH من شبكة الإدارة نفسها، لكن ليس من شبكة أخرى. ما الأمر الناقص غالباً؟
    <details><summary>الإجابة</summary>`ip default-gateway` بعنوان الـ Router، لأن الـ Switch يحتاجه لإرسال الردود إلى الشبكات البعيدة.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1049,7 +1050,7 @@ Connection Version Mode Encryption  Hmac         State           Username
 
 #### مثال عملي
 
-**Backup لملف الإعداد إلى TFTP Server:**
+**أخذ Backup لملف الإعداد إلى TFTP Server:**
 
 ```text
 R1# copy running-config tftp:
@@ -1097,8 +1098,8 @@ R1# verify /md5 flash:isr4300-universalk9.17.09.05.SPA.bin
 #### استكشاف الأعطال
 
 1. `ping` من الجهاز إلى الـ Server، ويفضل من الـ Interface نفسها المضبوطة مصدراً.
-2. TFTP يفشل بـ `Timed out`: تحقق من أن خدمة TFTP تعمل وأن UDP 69 مسموح، ومن صلاحيات الكتابة في مجلد الـ Server.
-3. FTP يدخل ولا ينقل: تحقق من الوضع النشط/السلبي وقوائم التحكم وNAT على المسار.
+2. فشل TFTP برسالة `Timed out`: تحقق من أن خدمة TFTP تعمل وأن UDP 69 مسموح، ومن صلاحيات الكتابة في مجلد الـ Server.
+3. ينجح دخول FTP ويفشل النقل: تحقق من الوضع النشط/السلبي وقوائم التحكم وNAT على المسار.
 4. `show flash:` أو `dir flash:` للتأكد من المساحة ووجود الملف بعد النقل.
 5. `verify /md5` ومقارنة القيمة؛ عدم التطابق يعني إعادة النقل.
 6. `show running-config | include ip ftp|ip tftp` لمراجعة بيانات الدخول والـ Interface المستخدمة مصدراً.
@@ -1109,7 +1110,7 @@ R1# verify /md5 flash:isr4300-universalk9.17.09.05.SPA.bin
 - FTP: **TCP 21 للتحكم**، و**TCP 20 للبيانات** في الوضع النشط، مع مصادقة بنص صريح.
 - FTP يدعم الوضعين **النشط والسلبي**، والسلبي أنسب مع الـ Firewalls.
 - البدائل الآمنة: **SCP وSFTP** فوق SSH.
-- في IOS: `copy running-config tftp:`، `copy ftp://... flash:`، و`verify /md5` للتحقق.
+- في IOS: `copy running-config tftp:` و`copy ftp://... flash:`، و`verify /md5` للتحقق.
 
 #### أسئلة مراجعة
 

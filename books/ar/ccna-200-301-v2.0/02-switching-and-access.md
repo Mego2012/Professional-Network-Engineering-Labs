@@ -11,29 +11,29 @@
 
 يطلب الهدف 2.1 أن **تُعِدّ اتصال البنية التحتية بين Switch وSwitch، وبين Switch وRouter** (switch-to-switch and switch-to-router). وأول قرار في أي Link من هذا النوع: هل الـ Interface الفيزيائية ستعمل في **الطبقة الثانية** (Layer 2) أم في **الطبقة الثالثة** (Layer 3)؟ هذا القرار يحدد كل ما بعده: هل للـ Interface رقم VLAN أم عنوان IP، وهل تشارك في STP أم لا، وهل تنقل الـ Frames بالتبديل أم الـ Packets بالتوجيه.
 
-**الـ Interface في الطبقة الثانية (Switchport)** هي Port تبديل عادي، لا يحمل عنوان IP، وينتمي إلى VLAN واحدة إذا كان Access Port أو إلى عدة VLANs إذا كان Trunk. يتعلم الـ Switch عناوين MAC من الـ Frames الداخلة إليه، ويشارك الـ Port في STP لكل VLAN يحملها. وهذا هو الوضع الافتراضي للـ Ports في أغلب Switches Catalyst المخصصة للـ Access Layer.
+**الـ Interface في الطبقة الثانية (Switchport)** هي Port تبديل عادي، لا يحمل عنوان IP، وينتمي إلى VLAN واحدة إذا كان Access Port أو إلى عدة VLANs إذا كان Trunk. يتعلم الـ Switch عناوين MAC من الـ Frames الداخلة إليه، ويشارك الـ Port في STP لكل VLAN يحملها. وهذا هو الوضع الافتراضي للـ Ports في أغلب Catalyst Switches المخصصة للـ Access Layer.
 
-**الـ Interface في الطبقة الثالثة (Routed port)** هي Port فيزيائي في Switch متعدد الطبقات (Multilayer switch) نُزعت عنه خصائص التبديل بالأمر `no switchport`، فصار يتصرف كأنه Interface في Router: يحمل عنوان IP مباشرة، ولا ينتمي إلى أي VLAN، ولا يرسل وحدات BPDU ولا يشارك في STP، ولا يتعلم عناوين MAC لأغراض التبديل. يُستخدم غالباً بين الـ Distribution Layer والـ Core Layer، أو بين Switch من الطبقة الثالثة وRouter الحافة، لأن كل Link يصبح شبكة نقطة إلى نقطة مستقلة يتعامل معها الـ Routing Protocol، فلا توجد Loops في الطبقة الثانية ولا Ports محجوبة.
+**الـ Interface في الطبقة الثالثة (Routed port)** هي Port فيزيائي في Switch متعدد الطبقات (Multilayer switch) نُزعت عنه خصائص التبديل بالأمر `no switchport`، فصار يتصرف كأنه Interface في Router: يحمل عنوان IP مباشرة، ولا ينتمي إلى أي VLAN، ولا يرسل وحدات BPDU ولا يشارك في STP، ولا يتعلم عناوين MAC لأغراض التبديل. يُستخدم غالباً بين الـ Distribution Layer والـ Core Layer، أو بين Switch من الطبقة الثالثة والـ Edge Router، لأن كل Link يصبح شبكة نقطة إلى نقطة مستقلة يتعامل معها الـ Routing Protocol، فلا توجد Loops في الطبقة الثانية ولا Ports محجوبة.
 
 **الـ Interface في الـ Router** تعمل في الطبقة الثالثة بطبيعتها. وعلى أغلب Cisco Routers تكون الـ Interface مغلقة إدارياً في الإعداد الافتراضي (`administratively down`) حتى تكتب `no shutdown`، بينما تكون الـ Ports في الـ Switch مفتوحة افتراضياً. وعند ربط Switch بـ Router لدينا خياران:
 
 | تصميم الـ Link | طرف الـ Switch | طرف الـ Router | متى يُستخدم |
 |---|---|---|---|
-| شبكة واحدة فقط بين الجهازين | Access Port في VLAN واحدة، أو Port موجّه بـ `no switchport` | Interface فيزيائية بعنوان IP | Link إلى Router الحافة أو الـ WAN |
-| عدة VLANs تُوجَّه على الـ Router | Trunk Port بمعيار 802.1Q | Interfaces فرعية (Subinterfaces) لكل VLAN، وهو تصميم Router-on-a-stick | فرع صغير دون Switch من الطبقة الثالثة |
-| Link موجّه بين Switch متعدد الطبقات والـ Router | Port موجّه `no switchport` | Interface فيزيائية بعنوان IP | تصميم حديث يمنع امتداد الطبقة الثانية |
+| شبكة واحدة فقط بين الجهازين | Access Port في VLAN واحدة، أو Routed Port بـ `no switchport` | Interface فيزيائية بعنوان IP | Link إلى الـ Edge Router أو الـ WAN |
+| عدة VLANs تُوجَّه على الـ Router | Trunk Port بمعيار 802.1Q | Subinterfaces لكل VLAN، وهو تصميم Router-on-a-stick | فرع صغير دون Switch من الطبقة الثالثة |
+| Routed Link بين Switch متعدد الطبقات والـ Router | Routed Port `no switchport` | Interface فيزيائية بعنوان IP | تصميم حديث يمنع امتداد الطبقة الثانية |
 
-أما بين جهازي Switch، فالخيار إما **Trunk** في الطبقة الثانية حين يجب أن تمتد الـ VLANs بين الجهازين (الموضوع 2.1.b)، وإما **Link موجّه** في الطبقة الثالثة حين يكون لكل Switch شبكاته الخاصة ويتبادلان المسارات بـ OSPF أو بـ Static Routes. وكل من الخيارين يمكن تجميعه في EtherChannel (الموضوع 2.1.c).
+أما بين جهازي Switch، فالخيار إما **Trunk** في الطبقة الثانية حين يجب أن تمتد الـ VLANs بين الجهازين (الموضوع 2.1.b)، وإما **Routed Link** في الطبقة الثالثة حين يكون لكل Switch شبكاته الخاصة ويتبادلان المسارات بـ OSPF أو بـ Static Routes. وكل من الخيارين يمكن تجميعه في EtherChannel (الموضوع 2.1.c).
 
-**الخصائص الفيزيائية المشتركة** بين النوعين يجب أن تتطابق على طرفي الـ Link: السرعة (Speed) ونمط الاتجاه (Duplex) أو تركهما على التفاوض التلقائي (auto) في الطرفين معاً، ونوع الوحدة الضوئية (Transceiver/SFP) وطول الموجة في الألياف، و**MTU**. في الـ Switch يُضبط الحد الأقصى لحجم الـ Frame غالباً بأمر عام على مستوى النظام (مثل `system mtu` حسب المنصة)، أما في الـ Interface الموجّهة فيمكن ضبط `ip mtu` لكل Interface، وعدم تطابقه يظهر لاحقاً في مشكلات OSPF والتطبيقات لا في حالة الـ Interface. وتتولى ميزة **Auto-MDIX** على أغلب الـ Ports النحاسية الحديثة تعديل الأزواج تلقائياً، فلم يعد الـ Cable المتقاطع (Crossover) شرطاً بين جهازي Switch، لكن الامتحان قد يسأل عنه في سياق تشخيص الـ Cables (الهدف 1.1).
+**الخصائص الفيزيائية المشتركة** بين النوعين يجب أن تتطابق على طرفي الـ Link: السرعة (Speed) ونمط الاتجاه (Duplex) أو تركهما على التفاوض التلقائي (auto) في الطرفين معاً، ونوع الوحدة الضوئية (Transceiver/SFP) وطول الموجة في الألياف، و**MTU**. في الـ Switch يُضبط الحد الأقصى لحجم الـ Frame غالباً بأمر عام على مستوى النظام (مثل `system mtu` حسب المنصة)، أما في الـ Routed Interface فيمكن ضبط `ip mtu` لكل Interface، وعدم تطابقه يظهر لاحقاً في مشكلات OSPF والتطبيقات لا في حالة الـ Interface. وتتولى ميزة **Auto-MDIX** على أغلب الـ Ports النحاسية الحديثة تعديل الأزواج تلقائياً، فلم يعد الـ Cable المتقاطع (Crossover) شرطاً بين جهازي Switch، لكن الامتحان قد يسأل عنه في سياق تشخيص الـ Cables (الهدف 1.1).
 
-**التوجيه داخل الـ Switch** يحتاج إلى تفعيل `ip routing`. على بعض منصات Catalyst يكون مفعلاً افتراضياً وعلى بعضها لا، حسب المنصة والإصدار، لذلك تحقق دائماً بـ `show running-config | include ip routing` أو بوجود مسارات Connected للـ Interfaces الموجّهة في الـ Routing Table. وتذكّر أن الـ Interface الموجّهة لا تظهر تحت أي VLAN في `show vlan brief`، وتظهر في `show interfaces status` بكلمة `routed` في عمود Vlan.
+**التوجيه داخل الـ Switch** يحتاج إلى تفعيل `ip routing`. على بعض منصات Catalyst يكون مفعلاً افتراضياً وعلى بعضها لا، حسب المنصة والإصدار، لذلك تحقق دائماً بـ `show running-config | include ip routing` أو بوجود مسارات Connected للـ Routed Interfaces في الـ Routing Table. وتذكّر أن الـ Routed Interface لا تظهر تحت أي VLAN في `show vlan brief`، وتظهر في `show interfaces status` بكلمة `routed` في عمود Vlan.
 
 **أسماء الـ Interfaces** تتبع صيغة النوع ثم الرقم: `GigabitEthernet1/0/1` تعني العضو 1 في المكدّس (Stack) ثم الوحدة 0 ثم الـ Port 1، و`TenGigabitEthernet1/1/1` هو Port ربط علوي (Uplink) في وحدة توسعة، ويمكن اختصارها عند الكتابة (`gi1/0/1`، `te1/1/1`). ولتهيئة مجموعة Ports دفعة واحدة استخدم `interface range`.
 
 #### مثال عملي
 
-الـ Switch متعدد الطبقات DSW1 في الـ Distribution Layer يتصل بـ Switch الوصول ASW1 عبر Link في الطبقة الثانية، وبـ Router الحافة R1 عبر Link موجّه `/30`.
+الـ Switch متعدد الطبقات DSW1 في الـ Distribution Layer يتصل بالـ Access Switch ASW1 عبر Link في الطبقة الثانية، وبالـ Edge Router R1 عبر Routed Link `/30`.
 
 ```text
 DSW1(config)# ip routing
@@ -77,13 +77,13 @@ flowchart LR
 - **نسيان أن `no switchport` يمسح إعدادات الطبقة الثانية للـ Port** (VLAN والـ Trunk)، والعكس: الأمر `switchport` يمسح عنوان IP.
 - **إغلاق الـ Interface في الـ Router:** الـ Cable سليم لكن الـ Port في الـ Switch يظهر `notconnect` (أو `down/down`)، والسبب أن الـ Interface في الـ Router ما زالت `administratively down`.
 - **ضبط السرعة أو الـ Duplex يدوياً في طرف وتركهما تلقائيين في الطرف الآخر**، فتنتج حالة Duplex mismatch مع تصادمات متأخرة (Late collisions) وبطء.
-- **ربط Port موجّه بـ Trunk Port** في الطرف الآخر: الطرف الموجّه يُسقط الـ Frames الـ Tagged لأنه لا يفهم الـ Tag، فلا تمر إلا حركة الـ Native VLAN غير الـ Tagged (إن تطابقت شبكتها مع عنوان الـ Port الموجّه)، رغم أن الحالة `up/up` في الطرفين.
+- **ربط Routed Port بـ Trunk Port** في الطرف الآخر: الطرف الموجّه يُسقط الـ Tagged Frames لأنه لا يفهم الـ Tag، فلا تمر إلا حركة الـ Native VLAN لأنها Untagged (إن تطابقت شبكتها مع عنوان الـ Routed Port)، رغم أن الحالة `up/up` في الطرفين.
 - **عدم تفعيل `ip routing`** على الـ Switch متعدد الطبقات، فيرد على ping لعناوينه لكنه لا يوجّه بين الشبكات.
 
 #### استكشاف الأعطال
 
 1. `show interfaces status`: الحالة (`connected`، `notconnect`، `err-disabled`، `disabled`) وعمود Vlan (`routed` أو `trunk` أو رقم) والسرعة وDuplex.
-2. `show ip interface brief`: الحالة في الطبقتين، وهل للـ Interface الموجّهة عنوان. الحالة `administratively down` تعني `shutdown`، و`down/down` تعني مشكلة فيزيائية، و`up/down` تعني مشكلة في الطبقة الثانية أو بروتوكول الـ Encapsulation.
+2. `show ip interface brief`: الحالة في الطبقتين، وهل للـ Routed Interface عنوان. الحالة `administratively down` تعني `shutdown`، و`down/down` تعني مشكلة فيزيائية، و`up/down` تعني مشكلة في الطبقة الثانية أو بروتوكول الـ Encapsulation.
 3. `show interfaces <if>`: عدادات الأخطاء `CRC` و`input errors` و`late collision` وسطر `Full-duplex, 1000Mb/s`.
 4. `show interfaces <if> switchport`: السطر `Switchport: Disabled` يؤكد أن الـ Port موجّه.
 5. `show running-config interface <if>` على الطرفين وقارن: هل أحدهما Trunk والآخر موجّه؟ هل الـ Subnet واحد؟
@@ -91,22 +91,22 @@ flowchart LR
 
 #### نقاط مهمة للامتحان
 
-- `no switchport` يحوّل الـ Port في Switch متعدد الطبقات إلى **Port موجّه** يحمل عنوان IP ولا يشارك في STP ولا ينتمي إلى VLAN.
+- `no switchport` يحوّل الـ Port في Switch متعدد الطبقات إلى **Routed Port** يحمل عنوان IP ولا يشارك في STP ولا ينتمي إلى VLAN.
 - الـ Ports في الـ Switch مفتوحة افتراضياً، والـ Interfaces في الـ Router مغلقة افتراضياً وتحتاج `no shutdown`.
 - التوجيه بين الـ Interfaces في الـ Switch يحتاج `ip routing` (وقيمته الافتراضية تختلف حسب المنصة).
-- `show interfaces status` يعرض `routed` للـ Port الموجّه و`trunk` للـ Trunk Port.
+- `show interfaces status` يعرض `routed` للـ Routed Port و`trunk` للـ Trunk Port.
 - السرعة وDuplex يُتركان تلقائيين في الطرفين أو يُثبّتان في الطرفين؛ الخلط يسبب Duplex mismatch.
 
 #### أسئلة مراجعة
 
 1. تريد ربط Switch من الطبقة الثالثة بالـ Router بـ Link واحد تمر عليه شبكة واحدة فقط، ولا تريد أي امتداد للطبقة الثانية. ماذا تكتب على الـ Port في الـ Switch؟
-   <details><summary>الإجابة</summary>`no switchport` ثم `ip address` بعنوان من شبكة الـ Link (مثل `/30` أو `/31`) ثم `no shutdown`. يصبح الـ Port موجّهاً ولا يشارك في STP، ويرى الـ Router الـ Switch Neighbor في الطبقة الثالثة مباشرة.</details>
+   <details><summary>الإجابة</summary>`no switchport` ثم `ip address` بعنوان من شبكة الـ Link (مثل `/30` أو `/31`) ثم `no shutdown`. يصبح الـ Port موجّهاً ولا يشارك في STP، ويصبح الـ Switch في نظر الـ Router هو الـ Neighbor المباشر في الطبقة الثالثة.</details>
 2. كتبت `ip address 10.0.0.1 255.255.255.252` على `Gi1/0/48` فظهرت رسالة خطأ. ما السبب الأرجح؟
-   <details><summary>الإجابة</summary>الـ Port ما زال Port تبديل (Switchport). لا تقبل Ports الطبقة الثانية عنوان IP؛ يجب كتابة `no switchport` أولاً.</details>
+   <details><summary>الإجابة</summary>الـ Port ما زال Port تبديل (Switchport). لا تقبل الـ Ports في الطبقة الثانية عنوان IP؛ يجب كتابة `no switchport` أولاً.</details>
 3. الـ Link بين الـ Switch والـ Router حالته في الـ Switch `notconnect`، والـ Cable سليم. ما أول ما تفحصه في الـ Router؟
    <details><summary>الإجابة</summary>هل الـ Interface `administratively down`. الـ Interfaces في الـ Router مغلقة افتراضياً، فتظهر من الطرف الآخر كأنها غير متصلة حتى يُكتب `no shutdown`.</details>
-4. ما الفرق في سلوك STP بين Trunk Link وLink موجّه بين جهازي Switch؟
-   <details><summary>الإجابة</summary>الـ Trunk يشارك في STP لكل VLAN، وقد يُحجب أحد المسارات المتكررة. الـ Link الموجّه لا يشارك في STP أصلاً، والتكرار فيها يديره الـ Routing Protocol بمسارات متساوية الـ Cost، فلا يوجد Port محجوب.</details>
+4. ما الفرق في سلوك STP بين Trunk Link وRouted Link بين جهازي Switch؟
+   <details><summary>الإجابة</summary>الـ Trunk يشارك في STP لكل VLAN، وقد يُحجب أحد المسارات المتكررة. الـ Routed Link لا يشارك في STP أصلاً، والتكرار فيها يديره الـ Routing Protocol بمسارات متساوية الـ Cost، فلا يوجد Port محجوب.</details>
 5. يرد الـ Switch متعدد الطبقات على ping لعنوان كل Interface من الـ Interfaces فيه، لكن جهازاً في شبكة الـ Link لا يصل إلى شبكة أخرى خلف الـ Switch. ما الأمر الناقص على الأرجح؟
    <details><summary>الإجابة</summary>`ip routing`. دون التوجيه يتصرف الـ Switch كـ Host له عناوين، يرد على ما يخصه فقط ولا يمرر الـ Packets بين شبكاته.</details>
 6. تظهر على الـ Port الخاص بالـ Link أخطاء `late collision` متزايدة وبطء شديد. ما الفرضية الأولى؟
@@ -114,18 +114,18 @@ flowchart LR
 
 #### اللابات وبنك الأسئلة
 
-- [Lab 07-02: Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) — المستوى المتوسط، وفيه Port موجّه نحو الـ Router.
-- لا يوجد في المستودع بعد Lab أساسي ولا متقدم مخصص لهذا الموضوع في الإصدار 2.0؛ يغطي [Lab 08-04: First LACP Bundles - Layer 2 Trunk and Layer 3 Routed EtherChannel from Scratch](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-04-first-lacp-bundles/README.md) (المستوى الأساسي) الفرق بين الـ Link في الطبقة الثانية والـ Link الموجّه عملياً.
+- [Lab 07-02: Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) — المستوى المتوسط، وفيه Routed Port نحو الـ Router.
+- لا يوجد في المستودع بعد Lab أساسي ولا متقدم مخصص لهذا الموضوع في الإصدار 2.0؛ يغطي [Lab 08-04: First LACP Bundles - Layer 2 Trunk and Layer 3 Routed EtherChannel from Scratch](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-04-first-lacp-bundles/README.md) (المستوى الأساسي) الفرق بين الـ Link في الطبقة الثانية والـ Routed Link عملياً.
 - [بنك أسئلة الموضوع 2.1.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لا يوجد بنك مطابق لهذا الموضوع بعد، والأقرب [بنك أسئلة الموضوع 1.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.4.yaml) عن مشكلات الـ Interfaces والـ Cables، و[بنك 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين الـ VLANs.
 - [وحدة CCNA 07: Inter-VLAN Routing](../../../ccna/07-inter-vlan-routing/README.md) و[وحدة CCNA 03: Ethernet and Switching](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.
-- أقسام مرتبطة في كتاب الإصدار 1.1: [1.1.b Switches الطبقة الثانية والثالثة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.b)، و[1.4 مشكلات الـ Interfaces والـ Cables](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.4)، و[2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c).
+- أقسام مرتبطة في كتاب الإصدار 1.1: [1.1.b الـ Switches في الطبقتين الثانية والثالثة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.b)، و[1.4 مشكلات الـ Interfaces والـ Cables](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.4)، و[2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c).
 
 <a id="topic-2.1.b"></a>
 ### 2.1.b — واجهات الـ Trunk بمعيار 802.1Q في الطبقة الثانية (Layer 2 802.1Q trunk interfaces)
 
 #### الشرح
 
-**الـ Trunk** هو Link في الطبقة الثانية يحمل Frames **عدة VLANs** على Cable واحد (أو على EtherChannel واحد). وفي سياق الهدف 2.1 هو الـ Link المعتاد بين Switch وSwitch حين يجب أن تمتد الـ VLANs بينهما، وبين Switch وRouter في تصميم **Router-on-a-stick** حيث يوجّه الـ Router بين VLANs عبر Interfaces فرعية، وبين الـ Switch وأي جهاز يحتاج إلى أكثر من VLAN على Port واحد مثل الـ Server الافتراضي أو الـ Wireless LAN Controller.
+**الـ Trunk** هو Link في الطبقة الثانية يحمل Frames **عدة VLANs** على Cable واحد (أو على EtherChannel واحد). وفي سياق الهدف 2.1 هو الـ Link المعتاد بين Switch وSwitch حين يجب أن تمتد الـ VLANs بينهما، وبين Switch وRouter في تصميم **Router-on-a-stick** حيث يوجّه الـ Router بين VLANs عبر Subinterfaces، وبين الـ Switch وأي جهاز يحتاج إلى أكثر من VLAN على Port واحد مثل الـ Server الافتراضي أو الـ Wireless LAN Controller.
 
 كيف يعرف الـ Switch المستقبِل إلى أي VLAN ينتمي الـ Frame؟ بـ **الـ Tag** الذي يضيفه معيار **IEEE 802.1Q**. يُدخل الـ Switch المرسِل أربعة بايتات بين حقل عنوان المصدر (Source MAC) وحقل النوع (EtherType)، ثم يعيد حساب حقل التحقق FCS لأن الـ Frame تغير:
 
@@ -136,9 +136,9 @@ flowchart LR
 | DEI (Drop Eligible Indicator) | 1 بت | علامة «قابل للإسقاط عند الازدحام» |
 | VID (VLAN Identifier) | 12 بت | رقم VLAN، ومن 1 إلى 4094 صالحة (0 و4095 محجوزان) |
 
-12 بتاً تعطي 4096 قيمة، يُحجز منها اثنتان، فيبقى 4094 رقماً صالحاً. وبما أن الـ Tag يضيف أربعة بايتات، يصل الـ Frame الـ Tagged إلى 1522 بايتاً بدلاً من 1518، وتدعم الـ Switches ذلك تلقائياً.
+12 بتاً تعطي 4096 قيمة، يُحجز منها اثنتان، فيبقى 4094 رقماً صالحاً. وبما أن الـ Tag يضيف أربعة بايتات، يصل الـ Tagged Frame إلى 1522 بايتاً بدلاً من 1518، وتدعم الـ Switches ذلك تلقائياً.
 
-**الـ Native VLAN (الشبكة الأصلية)** هي الـ VLAN الوحيدة التي تُرسَل الـ Frames الخاصة بها على الـ Trunk **Untagged**، والـ Frame غير الـ Tagged الذي يصل إلى Trunk Port يُنسب إليها. القيمة الافتراضية VLAN 1. يجب أن تتطابق في الطرفين، وإلا تسربت حركة VLAN إلى أخرى، ويكشف CDP هذا الخطأ برسالة `%CDP-4-NATIVE_VLAN_MISMATCH`. الممارسة الآمنة: اجعلها VLAN غير مستخدمة لأي جهاز (مثل 999)، أو اطلب وضع Tag على الـ Native VLAN أيضاً بالأمر العام `vlan dot1q tag native` على المنصات التي تدعمه، لتقليل خطر هجوم القفز بين الـ VLANs بالـ Tag المزدوج (Double tagging).
+**الـ Native VLAN (الشبكة الأصلية)** هي الـ VLAN الوحيدة التي تُرسَل الـ Frames الخاصة بها على الـ Trunk **Untagged**، والـ Untagged Frame الذي يصل إلى Trunk Port يُنسب إليها. القيمة الافتراضية VLAN 1. يجب أن تتطابق في الطرفين، وإلا تسربت حركة VLAN إلى أخرى، ويكشف CDP هذا الخطأ برسالة `%CDP-4-NATIVE_VLAN_MISMATCH`. الممارسة الآمنة: اجعلها VLAN غير مستخدمة لأي جهاز (مثل 999)، أو اطلب وضع Tag على الـ Native VLAN أيضاً بالأمر العام `vlan dot1q tag native` على المنصات التي تدعمه، لتقليل خطر هجوم القفز بين الـ VLANs بالـ Tag المزدوج (Double tagging).
 
 **قائمة الشبكات المسموح بها (Allowed VLAN list)** تحدد أي VLANs يحملها الـ Trunk. الافتراضي كل الأرقام من 1 إلى 4094. والأوامر:
 
@@ -156,15 +156,15 @@ flowchart LR
 | `switchport mode dynamic desirable` | يبادر بطلب الـ Trunk |
 | `switchport mode dynamic auto` | يقبل الـ Trunk إذا طلبه الطرف الآخر فقط |
 
-النتيجة: `auto` مع `auto` = وصول (لا أحد يبادر)، و`desirable` مع `auto` أو `desirable` أو `trunk` = Trunk، و`trunk` مع `auto` = Trunk، و`trunk` مع `access` = Link معطوب غير متسق. الوضع الافتراضي في كثير من Switches Catalyst هو `dynamic auto`، ويختلف حسب المنصة. التوصية المهنية: ثبّت كل Port يدوياً (`trunk` أو `access`) وأوقف DTP بـ `switchport nonegotiate` على الـ Trunk.
+النتيجة: `auto` مع `auto` = وصول (لا أحد يبادر)، و`desirable` مع `auto` أو `desirable` أو `trunk` = Trunk، و`trunk` مع `auto` = Trunk، و`trunk` مع `access` = Link معطوب غير متسق. الوضع الافتراضي في كثير من Catalyst Switches هو `dynamic auto`، ويختلف حسب المنصة. التوصية المهنية: ثبّت كل Port يدوياً (`trunk` أو `access`) وأوقف DTP بـ `switchport nonegotiate` على الـ Trunk.
 
 **الـ Encapsulation.** المنصات القديمة التي تدعم ISL أيضاً تطلب `switchport trunk encapsulation dot1q` قبل `switchport mode trunk`، وإلا ظهر خطأ يقول إن الـ Port الذي يكون فيه الـ Encapsulation في الوضع التلقائي لا يمكن أن يكون Trunk. أما الـ Switches الحديثة مثل Catalyst 9000 فتدعم 802.1Q فقط، ولا تحتاج إلى هذا الأمر.
 
-**مع الـ Router** يكون الطرف المقابل Interfaces فرعية: `interface Gi0/0/1.10` ثم `encapsulation dot1Q 10` ثم العنوان. وللـ Native VLAN على الـ Router يُكتب `encapsulation dot1Q 99 native`، أو يوضع عنوانها على الـ Interface الفيزيائية نفسها.
+**مع الـ Router** يكون الطرف المقابل Subinterfaces: `interface Gi0/0/1.10` ثم `encapsulation dot1Q 10` ثم العنوان. وللـ Native VLAN على الـ Router يُكتب `encapsulation dot1Q 99 native`، أو يوضع عنوانها على الـ Interface الفيزيائية نفسها.
 
 #### مثال عملي
 
-Trunk بين ASW1 وDSW1 يحمل الـ VLANs 10 و20 و99 (للإدارة)، والـ Native VLAN هي 999 غير المستخدمة.
+لدينا Trunk بين ASW1 وDSW1 يحمل الـ VLANs 10 و20 و99 (للإدارة)، والـ Native VLAN هي 999 غير المستخدمة.
 
 ```text
 ASW1(config)# vlan 999
@@ -222,7 +222,7 @@ flowchart LR
 - **ترك الـ Port في الطرفين على `dynamic auto`**: لا يتشكل Trunk، ويبقى الطرفان Access Ports في VLAN 1.
 - **`trunk` في طرف و`access` في الآخر**: كل طرف يفسر الـ Frames بطريقة مختلفة.
 - **نسيان إنشاء الـ VLAN على الـ Switch الوسيط**: تظهر في «allowed» ولا تظهر في «allowed and active».
-- **رقم خاطئ في `encapsulation dot1Q`** على الـ Interface الفرعية في الـ Router، فلا تصل الحركة رغم صحة العنوان.
+- **رقم خاطئ في `encapsulation dot1Q`** على الـ Subinterface في الـ Router، فلا تصل الحركة رغم صحة العنوان.
 
 #### استكشاف الأعطال
 
@@ -231,7 +231,7 @@ flowchart LR
 3. `show vlan brief`: هل الـ VLAN موجودة على كل Switch في المسار؟ (الـ Trunk Ports لا تظهر في هذا الجدول، وهذا طبيعي.)
 4. `show cdp neighbors detail` أو `show logging | include NATIVE`: رسائل عدم تطابق الـ Native VLAN.
 5. `show spanning-tree vlan <id>`: هل الـ Port في حالة `FWD` لهذه الـ VLAN أم محجوب؟
-6. على الـ Router: `show running-config interface Gi0/0/1.10` و`show ip interface brief` للتأكد من أن الـ Interface الأم `up`.
+6. على الـ Router: `show running-config interface Gi0/0/1.10` و`show ip interface brief` للتأكد من أن الـ Parent Interface `up`.
 
 #### نقاط مهمة للامتحان
 
@@ -240,7 +240,7 @@ flowchart LR
 - `dynamic auto` + `dynamic auto` لا يكوّن Trunk؛ أي طرف `desirable` أو `trunk` مع `auto` يكوّنه.
 - `switchport trunk allowed vlan add` يضيف، والصيغة دون `add` تستبدل القائمة.
 - `show interfaces trunk` يعرض أربعة أقسام؛ الـ Port الذي لا يظهر فيه ليس Trunk.
-- على الـ Router: `encapsulation dot1Q <vlan>` لكل Interface فرعية، و`native` للـ Native VLAN.
+- على الـ Router: `encapsulation dot1Q <vlan>` لكل Subinterface، و`native` للـ Native VLAN.
 
 #### أسئلة مراجعة
 
@@ -254,8 +254,8 @@ flowchart LR
    <details><summary>الإجابة</summary>لأن الـ Frames الخاصة بها تمر Untagged، فلو كانت هي شبكة المستخدمين يمكن لمهاجم إرسال Frame يحمل Tag مزدوجاً يُنزع الخارجي منهما فيصل الداخلي إلى VLAN أخرى (Double tagging). جعلها VLAN لا يستخدمها أي جهاز يعطّل هذا الأسلوب ويمنع التسرب العرضي.</details>
 5. كم بايتاً يضيف Tag 802.1Q إلى الـ Frame، وأين يوضع؟
    <details><summary>الإجابة</summary>أربعة بايتات بعد عنوان المصدر وقبل حقل النوع EtherType، ويُعاد حساب FCS.</details>
-6. في Router-on-a-stick يصل جهاز في VLAN 20 إلى الـ Gateway الخاص به ولا يصل جهاز في VLAN 10، والـ Interface الفرعية `.10` عنوانها صحيح. ما الذي تفحصه؟
-   <details><summary>الإجابة</summary>رقم `encapsulation dot1Q` على الـ Interface الفرعية `.10` (قد يكون 100 مثلاً)، ووجود VLAN 10 في قائمة السماح على الـ Trunk في الـ Switch المواجه للـ Router.</details>
+6. في Router-on-a-stick يصل جهاز في VLAN 20 إلى الـ Gateway الخاص به ولا يصل جهاز في VLAN 10، والـ Subinterface `.10` عنوانها صحيح. ما الذي تفحصه؟
+   <details><summary>الإجابة</summary>رقم `encapsulation dot1Q` على الـ Subinterface `.10` (قد يكون 100 مثلاً)، ووجود VLAN 10 في قائمة السماح على الـ Trunk في الـ Switch المواجه للـ Router.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -285,27 +285,27 @@ flowchart LR
 | الطريقة | الأوضاع | متى تتكون القناة |
 |---|---|---|
 | **LACP** (معيار IEEE، مطلوب في هذا الهدف) | `active` يرسل رسائل LACPDU ويبادر، `passive` يرد فقط | active مع active، أو active مع passive. أما passive مع passive فلا تتكون |
-| PAgP (خاص بـ Cisco) | `desirable` يبادر، `auto` يرد | desirable مع desirable أو auto. auto مع auto لا تتكون |
+| PAgP (خاص بـ Cisco) | `desirable` يبادر، `auto` يرد | desirable مع desirable أو auto. أما auto مع auto فلا تتكون |
 | ثابت (Static) | `on` | on مع on فقط، دون أي تفاوض |
 
 يُفضَّل LACP لأنه معيار تفهمه أجهزة كل الشركات (Servers وFirewalls وSwitches أخرى)، ولأنه يكتشف الأخطاء: إذا وُصل Cable بـ Switch خاطئ أو اختلف إعداد عضو، لا يدخل العضو في القناة. أما الوضع `on` فلا يتحقق من شيء، والخطأ فيه قد يُنتج Loop.
 
 **حدود LACP:** يمكن أن يتفاوض على ما يصل إلى 16 Port، منها 8 نشطة كحد أقصى في أغلب Switches Catalyst، والباقي في حالة احتياط ساخن (Hot-standby) تنتقل إلى النشاط إذا تعطل عضو. لكل نظام **أولوية نظام LACP** (System priority، وقيمتها الافتراضية 32768) ولكل Port **أولوية Port** (Port priority، وقيمتها الافتراضية 32768)؛ القيمة الأقل أفضل، وتحدد أي الـ Ports تكون نشطة حين يزيد العدد على الحد. وتُرسل رسائل LACPDU كل 30 ثانية في الوضع البطيء الافتراضي، أو كل ثانية مع `lacp rate fast` على المنصات التي تدعمه.
 
-**شروط التطابق بين الأعضاء:** يجب أن تكون كل الـ Ports الأعضاء في القناة متطابقة في السرعة والـ Duplex، وفي نوع الـ Port (Access أو Trunk أو موجّه)، وفي VLAN الوصول، أو في الشبكة الأصلية وقائمة السماح إن كانت Trunk. العضو المختلف يظهر بحالة **معلّق (suspended)** ولا يحمل حركة.
+**شروط التطابق بين الأعضاء:** يجب أن تكون كل الـ Member Ports في القناة متطابقة في السرعة والـ Duplex، وفي نوع الـ Port (Access أو Trunk أو موجّه)، وفي الـ Access VLAN، أو في الشبكة الأصلية وقائمة السماح إن كانت Trunk. العضو المختلف يظهر بحالة **معلّق (suspended)** ولا يحمل حركة.
 
 **الطبقة الثانية مقابل الطبقة الثالثة:**
 
-- **EtherChannel في الطبقة الثانية:** الـ Ports الأعضاء من نوع Switchport، وتصبح الـ Interface `Port-channel` إما Trunk Port أو Access Port. وهو الشائع بين Switch الوصول وSwitch التوزيع، ونحو الـ Servers.
+- **EtherChannel في الطبقة الثانية:** الـ Member Ports من نوع Switchport، وتصبح الـ Interface `Port-channel` إما Trunk Port أو Access Port. وهو الشائع بين الـ Access Switch والـ Distribution Switch، ونحو الـ Servers.
 - **EtherChannel في الطبقة الثالثة:** الأعضاء والـ Interface المنطقية كلها `no switchport`، والعنوان يوضع على `interface Port-channel` فقط. وهو الشائع بين طبقتي التوزيع والنواة، ونحو الـ Router أو الـ Firewall. ترتيب الإعداد مهم: اجعل الـ Ports الفيزيائية موجّهة (`no switchport`) **قبل** `channel-group`، كي تُنشأ الـ Interface المنطقية موجّهة كذلك، ثم ضع العنوان على `Port-channel`.
 
-**الـ Load balancing:** لا يقسم EtherChannel الـ Packet الواحدة على عدة Cables، بل يحسب **دالة تجزئة (Hash)** من حقول مثل عناوين MAC أو IP أو الـ Ports، ويرسل كل تدفق (Flow) على عضو واحد. لذلك لا يتجاوز تدفق واحد سرعة Cable واحد، وقد يكون التوزيع غير متساوٍ إذا كانت الحركة كلها بين عنوانين فقط. تختار الطريقة بالأمر العام `port-channel load-balance` (مثل `src-dst-ip`) وتراها بـ `show etherchannel load-balance`. الطريقة الافتراضية تختلف حسب المنصة.
+**الـ Load balancing:** لا يقسم EtherChannel أي Packet على عدة Cables، بل يحسب **دالة تجزئة (Hash)** من حقول مثل عناوين MAC أو IP أو الـ Ports، ويرسل كل تدفق (Flow) على عضو واحد. لذلك لا يتجاوز تدفق واحد سرعة Cable واحد، وقد يكون التوزيع غير متساوٍ إذا كانت الحركة كلها بين عنوانين فقط. تختار الطريقة بالأمر العام `port-channel load-balance` (مثل `src-dst-ip`) وتراها بـ `show etherchannel load-balance`. الطريقة الافتراضية تختلف حسب المنصة.
 
 **قيود التصميم:** يجب أن تنتهي الأعضاء كلها على جهاز منطقي واحد في الطرف الآخر. يمكن توزيعها على أعضاء مكدّس (Stack) واحد من الـ Switches (Cross-stack EtherChannel)، أو على جهازي Switch يعملان كجهاز منطقي واحد بتقنيات مثل StackWise Virtual، أما جهازا Switch مستقلان تماماً فلا يكوّنان مع طرف ثالث قناة واحدة.
 
 #### مثال عملي
 
-EtherChannel في الطبقة الثانية (Trunk) بين ASW1 وDSW1 باستخدام اثنين من الـ Ports، وEtherChannel في الطبقة الثالثة بين DSW1 وSwitch النواة CORE1.
+نبني EtherChannel في الطبقة الثانية (Trunk) بين ASW1 وDSW1 باستخدام اثنين من الـ Ports، وEtherChannel في الطبقة الثالثة بين DSW1 والـ Core Switch المسمى CORE1.
 
 ```text
 ! Layer 2 LACP على ASW1 (والإعداد المقابل على DSW1)
@@ -381,12 +381,12 @@ flowchart LR
 2. في `show etherchannel summary` ظهر `Gi1/0/2(s)` بينما `Gi1/0/1(P)`. ماذا تفحص؟
    <details><summary>الإجابة</summary>عدم تطابق إعداد `Gi1/0/2` مع بقية الأعضاء: السرعة أو الـ Duplex أو وضع الـ Port أو الـ Native VLAN أو قائمة السماح. قارن `show running-config interface` للعضوين واجعل الإعداد على `Port-channel` فقط.</details>
 3. لماذا تضع العنوان على `Port-channel2` وليس على الـ Ports الفيزيائية في القناة الموجّهة؟
-   <details><summary>الإجابة</summary>لأن الـ Interface المنطقية هي التي تمثل الـ Link كله في الطبقة الثالثة. الـ Ports الأعضاء مجرد ناقلات فيزيائية لها، ووضع عنوان عليها يجعلها Interfaces مستقلة خارج القناة.</details>
+   <details><summary>الإجابة</summary>لأن الـ Interface المنطقية هي التي تمثل الـ Link كله في الطبقة الثالثة. الـ Member Ports مجرد ناقلات فيزيائية لها، ووضع عنوان عليها يجعلها Interfaces مستقلة خارج القناة.</details>
 4. قناة من أربعة Cables بسرعة 1 جيجابت، لكن Backup واحداً بين جهازي Server لا يتجاوز نحو 1 جيجابت. لماذا؟
    <details><summary>الإجابة</summary>لأن EtherChannel يوزع لكل تدفق بالتجزئة؛ التدفق الواحد بين عنوانين ثابتين يمر دائماً على عضو واحد، فحده سرعة Cable واحد.</details>
 5. لماذا يُفضَّل LACP على الوضع `on` حتى لو كان الطرفان من Cisco؟
    <details><summary>الإجابة</summary>لأن LACP يتحقق من أن كل الأعضاء متصلون بالجهاز نفسه بإعداد متوافق، ويستبعد العضو الخاطئ، بينما `on` يجمّع دون تحقق فقد يُحدث Loop أو فقداً للحركة عند خطأ التوصيل.</details>
-6. مجموعة (Bundle) من 10 Cables بين جهازي Switch بـ LACP. كم Cable يحمل الحركة فعلاً على أغلب Switches Catalyst؟ وماذا يحدث للباقي؟
+6. مجموعة (Bundle) من 10 Cables بين جهازي Switch بـ LACP. كم Cable يحمل الحركة فعلاً على أغلب Catalyst Switches؟ وماذا يحدث للباقي؟
    <details><summary>الإجابة</summary>8 Cables نشطة كحد أقصى، واثنان في حالة احتياط ساخن (`H`) ينتقل أحدهما إلى النشاط عند تعطل عضو نشط. أولوية الـ Port والنظام تحدد أيها نشط.</details>
 
 #### اللابات وبنك الأسئلة
@@ -403,9 +403,9 @@ flowchart LR
 
 #### الشرح
 
-**الـ Interface الافتراضية للـ Switch (Switch Virtual Interface — SVI)** هي Interface منطقية في الطبقة الثالثة تمثل VLAN كاملة داخل الـ Switch. تُنشأ بالأمر `interface vlan <id>`، ويوضع عليها عنوان IP، فتصبح «باب» الـ Switch إلى تلك الـ VLAN. وتظهر في سياق الهدف 2.1 بدورين:
+**الـ SVI (Switch Virtual Interface)** هي Interface منطقية في الطبقة الثالثة تمثل VLAN كاملة داخل الـ Switch. تُنشأ بالأمر `interface vlan <id>`، ويوضع عليها عنوان IP، فتصبح «باب» الـ Switch إلى تلك الـ VLAN. وتظهر في سياق الهدف 2.1 بدورين:
 
-1. **Interface إدارة على Switch من الطبقة الثانية.** Switch الوصول لا يوجّه، لكنه يحتاج إلى عنوان كي تدخل إليه بـ SSH وترسل منه سجلات Syslog وبيانات SNMP. يوضع هذا العنوان على SVI واحدة في VLAN الإدارة (مثل VLAN 99)، ويُضاف `ip default-gateway` كي يرد الـ Switch على أجهزة خارج تلك الشبكة. ولا يحتاج الـ Switch هنا إلى `ip routing`، بل إن `ip default-gateway` لا يُستخدم إذا كان التوجيه مفعلاً.
+1. **Management Interface على Switch من الطبقة الثانية.** الـ Access Switch لا يوجّه، لكنه يحتاج إلى عنوان كي تدخل إليه بـ SSH وترسل منه سجلات Syslog وبيانات SNMP. يوضع هذا العنوان على SVI واحدة في الـ Management VLAN (مثل VLAN 99)، ويُضاف `ip default-gateway` كي يرد الـ Switch على أجهزة خارج تلك الشبكة. ولا يحتاج الـ Switch هنا إلى `ip routing`، بل إن `ip default-gateway` لا يُستخدم إذا كان التوجيه مفعلاً.
 2. **Default Gateway للأجهزة على Switch متعدد الطبقات.** لكل VLAN من شبكات المستخدمين SVI تحمل عنوان الـ Gateway (مثل `10.10.10.1/24` لـ VLAN 10)، ومع `ip routing` يوجّه الـ Switch بين الـ VLANs بسرعة الـ Hardware دون الحاجة إلى Router خارجي. هذا هو البديل الحديث لتصميم Router-on-a-stick.
 
 **متى تكون SVI في حالة `up/up`؟** هذه القاعدة (وتسمى Autostate) من أكثر ما يُسأل عنه:
@@ -414,11 +414,11 @@ flowchart LR
 - يجب أن يكون في الـ VLAN **Port واحد على الأقل في الطبقة الثانية حالته up وفي حالة Forwarding في STP**، سواء كان Access Port أو Trunk يحمل تلك الـ VLAN.
 - يجب ألا تكون الـ SVI نفسها مغلقة بـ `shutdown`. في بعض المنصات تُنشأ الـ SVI الجديدة مغلقة إدارياً، فاكتب `no shutdown` دائماً.
 
-إذا اختفى آخر Port نشط في الـ VLAN تنتقل الـ SVI إلى `up/down` ويُسحب الـ Route المتصل الخاص بها من الـ Routing Table. هذا سلوك مقصود يمنع الـ Switch من الإعلان عن شبكة لا يصل إليها أحد.
+إذا اختفى آخر Port نشط في الـ VLAN تنتقل الـ SVI إلى `up/down` ويُسحب الـ Connected Route الخاص بها من الـ Routing Table. هذا سلوك مقصود يمنع الـ Switch من الإعلان عن شبكة لا يصل إليها أحد.
 
 **مقارنة بين SVI والـ Routed port:**
 
-| المعيار | SVI | Port موجّه |
+| المعيار | SVI | Routed Port |
 |---|---|---|
 | ما يمثله | VLAN كاملة قد تمتد عبر عدة Ports وSwitches | Link فيزيائي واحد |
 | الإنشاء | `interface vlan 10` | `no switchport` على Port فيزيائي |
@@ -426,11 +426,11 @@ flowchart LR
 | STP | الـ VLAN التي يمثلها تشارك في STP | لا يشارك في STP |
 | الاستخدام المعتاد | Gateway للأجهزة، وعنوان إدارة | Link بين التوزيع والنواة أو نحو الـ Router |
 
-**خدمات تُضبط على SVI عادةً:** `ip helper-address` لتمرير طلبات DHCP إلى Server في شبكة أخرى (الهدف 1.7)، والـ ACL، وبروتوكولات تكرار الـ Gateway مثل HSRP/VRRP (الهدف 3.4) حين يكون لدينا أكثر من Switch توزيع. وتذكّر أن الـ SVI الخاصة بـ VLAN 1 موجودة في الإعداد الافتراضي لكل Switch، والممارسة الآمنة إغلاقها ونقل الإدارة إلى VLAN مخصصة.
+**خدمات تُضبط على SVI عادةً:** `ip helper-address` لتمرير طلبات DHCP إلى Server في شبكة أخرى (الهدف 1.7)، والـ ACL، وبروتوكولات تكرار الـ Gateway مثل HSRP/VRRP (الهدف 3.4) حين يكون لدينا أكثر من Distribution Switch. وتذكّر أن الـ SVI الخاصة بـ VLAN 1 موجودة في الإعداد الافتراضي لكل Switch، والممارسة الآمنة إغلاقها ونقل الإدارة إلى VLAN مخصصة.
 
 #### مثال عملي
 
-**Switch وصول (طبقة ثانية) — عنوان إدارة:**
+**Access Switch (طبقة ثانية) — عنوان إدارة:**
 
 ```text
 ASW1(config)# vlan 99
@@ -445,7 +445,7 @@ ASW1(config)# interface vlan 1
 ASW1(config-if)# shutdown
 ```
 
-**Switch توزيع (متعدد الطبقات) — الـ Gateways للـ VLANs 10 و20 و99:**
+**Distribution Switch (متعدد الطبقات) — الـ Gateways للـ VLANs 10 و20 و99:**
 
 ```text
 DSW1(config)# ip routing
@@ -489,8 +489,8 @@ flowchart TB
 - **إنشاء SVI دون إنشاء الـ VLAN**، فتبقى `down/down`.
 - **نسيان `no shutdown`** على الـ SVI في المنصات التي تنشئها مغلقة.
 - **عدم وجود أي Port نشط في الـ VLAN** (مثلاً الـ VLAN غير مسموح بها على الـ Trunk)، فتبقى الـ SVI `up/down`.
-- **نسيان `ip default-gateway`** على Switch الطبقة الثانية: يمكن الوصول إليه من الشبكة نفسها فقط.
-- **نسيان `ip routing`** على Switch التوزيع: تصل الأجهزة إلى الـ Default Gateway الخاص بها لكنها لا تعبر إلى VLAN أخرى.
+- **نسيان `ip default-gateway`** على الـ Layer 2 Switch: يمكن الوصول إليه من الشبكة نفسها فقط.
+- **نسيان `ip routing`** على الـ Distribution Switch: تصل الأجهزة إلى الـ Default Gateway الخاص بها لكنها لا تعبر إلى VLAN أخرى.
 - **ترك الـ SVI الخاصة بـ VLAN 1 مفتوحة وعليها عنوان** في كل الـ Switches.
 
 #### استكشاف الأعطال
@@ -514,12 +514,12 @@ flowchart TB
 
 1. أنشأت `interface vlan 50` وأعطيتها عنواناً و`no shutdown`، لكنها `down/down`. ما أول أمر تكتبه؟
    <details><summary>الإجابة</summary>`show vlan brief`: الأرجح أن VLAN 50 غير موجودة في قاعدة VLAN. إنشاء الـ SVI لا ينشئ الـ VLAN، فأنشئها بـ `vlan 50`.</details>
-2. VLAN 40 موجودة، والـ SVI 40 حالتها `up/down`. ما السبب المحتمل؟
+2. الشبكة VLAN 40 موجودة، والـ SVI 40 حالتها `up/down`. ما السبب المحتمل؟
    <details><summary>الإجابة</summary>لا يوجد أي Port في الطبقة الثانية نشط وفي حالة Forwarding ينتمي إلى VLAN 40: لا Access Port متصل فيها، أو أنها غير مسموح بها على الـ Trunk.</details>
-3. يمكنك فتح SSH إلى Switch الوصول من حاسوب في VLAN الإدارة، ولا يمكنك ذلك من مكتب في فرع آخر. ما الأمر الناقص على الأرجح؟
-   <details><summary>الإجابة</summary>`ip default-gateway` على Switch الطبقة الثانية، فهو لا يعرف كيف يرسل الرد إلى شبكة خارج شبكته.</details>
-4. ما الفرق بين وضع عنوان الـ Gateway على SVI ووضعه على Port موجّه؟
-   <details><summary>الإجابة</summary>الـ SVI تمثل VLAN قد تضم Ports كثيرة على عدة Switches، فتصلح Gateway للأجهزة. أما الـ Port الموجّه فيمثل Link فيزيائياً واحداً لا ينتمي إلى VLAN، ويصلح لـ Links النقل بين أجهزة التوجيه.</details>
+3. يمكنك فتح SSH إلى الـ Access Switch من حاسوب في الـ Management VLAN، ولا يمكنك ذلك من مكتب في فرع آخر. ما الأمر الناقص على الأرجح؟
+   <details><summary>الإجابة</summary>`ip default-gateway` على الـ Layer 2 Switch، فهو لا يعرف كيف يرسل الرد إلى شبكة خارج شبكته.</details>
+4. ما الفرق بين وضع عنوان الـ Gateway على SVI ووضعه على Routed Port؟
+   <details><summary>الإجابة</summary>الـ SVI تمثل VLAN قد تضم Ports كثيرة على عدة Switches، فتصلح Gateway للأجهزة. أما الـ Routed Port فيمثل Link فيزيائياً واحداً لا ينتمي إلى VLAN، ويصلح للـ Transit Links بين أجهزة التوجيه.</details>
 5. حاسوب في VLAN 10 يصل إلى الـ Gateway الخاص به `10.10.10.1` وإلى عنوان SVI 20 (`10.10.20.1`) على DSW1، لكنه لا يصل إلى Server في VLAN 20 عنوانه `10.10.20.50`. ما الذي تفحصه أولاً على DSW1؟
    <details><summary>الإجابة</summary>تفعيل `ip routing`. وصول الحاسوب إلى عنوان SVI 20 لا يثبت التوجيه، لأن الـ Packet موجهة إلى عنوان يملكه الـ Switch نفسه فيرد عليها كـ Host. أما تمرير الـ Packet إلى جهاز آخر في VLAN 20 فيحتاج إلى التوجيه. ثم تفحص حالة SVI 20، والـ Default Gateway المضبوط على الـ Server، وأي ACL مطبقة.</details>
 
@@ -531,7 +531,7 @@ flowchart TB
 - [Lab 07-03: Inter-VLAN Routing Fault Hunt - ROAS, SVIs and DHCP Relay](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
 - [بنك أسئلة الموضوع 2.1.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: الأقرب [بنك أسئلة الموضوع 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين شبكات VLAN.
 - [وحدة CCNA 07: Inter-VLAN Routing](../../../ccna/07-inter-vlan-routing/README.md).
-- أقسام مرتبطة: [2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c) و[2.1.b الـ VLAN الافتراضية VLAN 1](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.b) في كتاب الإصدار 1.1.
+- أقسام مرتبطة: [2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c) و[2.1.b الـ Default VLAN (VLAN 1)](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.b) في كتاب الإصدار 1.1.
 
 <a id="topic-2.2.a"></a>
 ### 2.2.a — منافذ الحواسيب المكتبية والطابعات وأجهزة إنترنت الأشياء (Desktop, printer, and IOT appliances)
@@ -544,13 +544,13 @@ flowchart TB
 
 | الفئة | VLAN مقترحة | السبب |
 |---|---|---|
-| حواسيب الموظفين | VLAN بيانات المستخدمين | وصول كامل إلى خدمات المؤسسة |
-| الطابعات | VLAN طابعات مستقلة | تقليل الـ Broadcast وعزل أجهزة نادراً ما تُحدَّث برمجياتها، وتطبيق ACL لا تسمح إلا بـ Ports الطباعة |
+| حواسيب الموظفين | Data VLAN للمستخدمين | وصول كامل إلى خدمات المؤسسة |
+| الطابعات | VLAN مستقلة للطابعات | تقليل الـ Broadcast وعزل أجهزة نادراً ما تُحدَّث برمجياتها، وتطبيق ACL لا تسمح إلا بالـ Ports الخاصة بالطباعة |
 | أجهزة IoT والكاميرات | VLAN خاصة بـ IoT أو أكثر | أجهزة محدودة الأمان، يجب ألا تصل إلى شبكة المستخدمين، وتُقيَّد بـ ACL أو Firewall على الـ Gateway |
 
 الفصل في VLANs منفصلة هو أول خط دفاع: الكاميرا المخترقة لا ترى حواسيب الموظفين في الطبقة الثانية، وأي اتصال بينهما يمر بالـ Gateway حيث تُطبَّق الـ Policy.
 
-**2. تغذية الطاقة PoE.** الحاسوب والطابعة لهما مصدر طاقة خاص، أما كثير من أجهزة IoT (الكاميرات، ونقاط التحكم في الأبواب، والحساسات، وبعض الشاشات الصغيرة) فتُغذّى من الـ Port في الـ Switch. والأوامر على Port في Switch Catalyst:
+**2. تغذية الطاقة PoE.** الحاسوب والطابعة لهما مصدر طاقة خاص، أما كثير من أجهزة IoT (الكاميرات، ونقاط التحكم في الأبواب، والحساسات، وبعض الشاشات الصغيرة) فتُغذّى من الـ Port في الـ Switch. والأوامر على Port في Catalyst Switch:
 
 - `power inline auto` (الافتراضي على الـ Ports التي تدعم PoE): يكتشف الـ Switch الجهاز ويصنفه ثم يغذيه إذا سمحت الميزانية. ويمكن تحديد سقف: `power inline auto max 15400` (بالملّي واط).
 - `power inline static [max <mW>]`: يحجز الطاقة مسبقاً للـ Port حتى قبل اتصال الجهاز، فيضمن له الأولوية.
@@ -569,7 +569,7 @@ flowchart TB
 
 #### مثال عملي
 
-Switch وصول فيه ثمانية وأربعون Port وميزانية PoE قدرها 370 واطاً. الـ Ports 1–12 للحواسيب (VLAN 10، دون PoE)، والـ Ports 13–32 لعشرين كاميرا من الفئة 3 (VLAN 50 الخاصة بـ IoT)، والـ Ports 33–42 لعشرة حساسات من الفئة 2، والـ Ports 43–46 لأربعة قارئات بطاقات من الفئة 1، والـ Ports 47–48 للربط العلوي (Uplink). لنحسب الحجز أولاً:
+Access Switch فيه ثمانية وأربعون Port وميزانية PoE قدرها 370 واطاً. الـ Ports 1–12 للحواسيب (VLAN 10، دون PoE)، والـ Ports 13–32 لعشرين كاميرا من الفئة 3 (VLAN 50 الخاصة بـ IoT)، والـ Ports 33–42 لعشرة حساسات من الفئة 2، والـ Ports 43–46 لأربعة قارئات بطاقات من الفئة 1، والـ Ports 47–48 للربط العلوي (Uplink). لنحسب الحجز أولاً:
 
 | الأجهزة | العدد | الحجز لكل جهاز | المجموع |
 |---|---|---|---|
@@ -624,9 +624,9 @@ flowchart LR
 
 #### الأخطاء الشائعة
 
-- **وضع أجهزة IoT في VLAN المستخدمين** «لأنها تعمل»، فتصبح الكاميرا نقطة دخول إلى كل الحواسيب.
+- **وضع أجهزة IoT في الـ VLAN الخاصة بالمستخدمين** «لأنها تعمل»، فتصبح الكاميرا نقطة دخول إلى كل الحواسيب.
 - **تجاهل ميزانية PoE**: الأجهزة الأخيرة لا تعمل والـ Ports سليمة، والسجل يذكر نقص الطاقة.
-- **نسيان PortFast على الـ Ports الموصولة بالحواسيب**، فيتأخر تشغيل الـ Port ويفشل طلب DHCP الأول أو الإقلاع من الشبكة (PXE).
+- **نسيان PortFast على الـ Ports الموصولة بالحواسيب**، فيتأخر تشغيل الـ Port ويفشل أول طلب DHCP أو الإقلاع من الشبكة (PXE).
 - **تفعيل port-security بحد أقصى واحد** على Port خلفه هاتف وحاسوب، أو على Port لجهاز يغير عنوان MAC.
 - **تكوين EtherChannel نحو جهاز طرفي لم يُضبط للتجميع**، فتعمل الـ Ports منفردة أو تُعلَّق.
 
@@ -656,7 +656,7 @@ flowchart LR
 3. لماذا يُستحسن `power inline never` على الـ Ports الموصولة بالحواسيب المكتبية؟
    <details><summary>الإجابة</summary>الحواسيب لا تحتاج إلى طاقة من الـ Port؛ إيقافها يمنع أي حجز غير مقصود من الميزانية ويُبقي الطاقة لأجهزة تحتاجها فعلاً.</details>
 4. حاسوب يقلع من الشبكة (PXE) ويفشل أحياناً لأنه لا يحصل على عنوان في الوقت المناسب. أي خاصية في الـ Port تفحص؟
-   <details><summary>الإجابة</summary>PortFast. دونها يمر الـ Port بمراحل STP قبل الـ Forwarding (نحو 30 ثانية في Port لا يتلقى اتفاق RSTP)، فينتهي الـ Timeout الخاص بطلب DHCP الأول.</details>
+   <details><summary>الإجابة</summary>PortFast. دونها يمر الـ Port بمراحل STP قبل الـ Forwarding (نحو 30 ثانية في Port لا يتلقى اتفاق RSTP)، فينتهي الـ Timeout الخاص بأول طلب DHCP.</details>
 5. جهاز تخزين شبكي ببطاقتين يدعم LACP. كيف تضبط الـ Ports الموصولة به في الـ Switch؟
    <details><summary>الإجابة</summary>تضع الـ Ports الموصولة بالبطاقتين في `channel-group <n> mode active` (أو passive إذا كان الجهاز active)، وتضبط `Port-channel <n>` بوصفه Access Port في الـ VLAN المطلوبة، وتتحقق بـ `show etherchannel summary` أن العضوين `(P)`.</details>
 
@@ -676,30 +676,30 @@ flowchart LR
 
 #### الشرح
 
-في الإصدار 1.1 كان على الطالب أن يشرح معماريات الشبكات اللاسلكية وأوضاع الـ Access Points والـ Interface الرسومية للـ Controller. أما الإصدار 2.0 فحذف ذلك كله وأبقى سؤالاً عملياً واحداً في هذا المجال: **كيف تضبط الـ Port في الـ Switch الذي يتصل به الـ AP؟** والإجابة تتوقف على سؤال آخر: **أين تُوضع حركة المستخدمين اللاسلكيين على الشبكة السلكية؟** هل يضعها الـ AP نفسه على VLANs، أم يغلفها في Tunnel ويرسلها إلى الـ Controller؟
+في الإصدار 1.1 كان على الطالب أن يشرح معماريات الشبكات اللاسلكية وأوضاع الـ Access Points والـ GUI الخاصة بالـ Controller. أما الإصدار 2.0 فحذف ذلك كله وأبقى سؤالاً عملياً واحداً في هذا المجال: **كيف تضبط الـ Port في الـ Switch الذي يتصل به الـ AP؟** والإجابة تتوقف على سؤال آخر: **أين تُوضع حركة المستخدمين اللاسلكيين على الشبكة السلكية؟** هل يضعها الـ AP نفسه على VLANs، أم يغلفها في Tunnel ويرسلها إلى الـ Controller؟
 
-**الـ Standalone / Autonomous AP.** يعمل وحده دون Controller: يُضبط عليه كل شيء (الشبكات اللاسلكية SSIDs، والأمان، والقنوات)، ويربط كل SSID بـ VLAN، ويضع Frames المستخدمين مباشرة على تلك الـ VLAN. لذلك يرى الـ Switch على الـ Port الموصول بالـ AP Frames Tagged لعدة VLANs، فيجب أن يكون الـ Port **Trunk** بمعيار 802.1Q، وتكون **الـ Native VLAN عادةً هي VLAN إدارة الـ AP** لأن الـ AP يرسل حركة إدارته Untagged، وقائمة السماح تضم VLANs الشبكات اللاسلكية فقط. ويشبهها في سلوك الـ Port كثير من الـ Access Points المُدارة سحابياً، لأنها تضع حركة المستخدمين على VLANs محلياً أيضاً.
+**الـ Standalone / Autonomous AP.** يعمل وحده دون Controller: يُضبط عليه كل شيء (الشبكات اللاسلكية SSIDs، والأمان، والقنوات)، ويربط كل SSID بـ VLAN، ويضع Frames المستخدمين مباشرة على تلك الـ VLAN. لذلك يستقبل الـ Switch من الـ AP على الـ Port الموصول به Tagged Frames لعدة VLANs، فيجب أن يكون الـ Port **Trunk** بمعيار 802.1Q، وتكون **الـ Native VLAN عادةً هي الـ Management VLAN الخاصة بالـ AP** لأن الـ AP يرسل حركة إدارته Untagged، وقائمة السماح تضم الـ VLANs الخاصة بالشبكات اللاسلكية فقط. ويشبهها في سلوك الـ Port كثير من الـ Access Points المُدارة سحابياً، لأنها تضع حركة المستخدمين على VLANs محلياً أيضاً.
 
 **الـ Access Point المعتمد على الـ Controller (Controller-based / Lightweight AP).** يتلقى إعداده من **الـ WLC**، ويبني معه Tunnel **CAPWAP** على UDP 5246 (التحكم) وUDP 5247 (البيانات). وهنا نميز بين وضعين:
 
-- **الوضع المحلي (Local mode)**، وهو الافتراضي: كل حركة المستخدمين تُغلَّف داخل CAPWAP وتذهب إلى الـ Controller، والـ Controller يضعها على VLANs. الـ Switch لا يرى من الـ AP إلا IP Packets صادرة من عنوانه هو، في VLAN واحدة. لذلك يكون الـ Port **Access Port** في VLAN الـ Access Points.
-- **وضع FlexConnect مع التبديل المحلي (Local switching)**: في الفروع البعيدة يبقى التحكم عبر الـ Tunnel، لكن الـ AP يضع حركة المستخدمين على VLANs محلية بنفسه. فيعود الـ Port **Trunk** وتكون الـ Native VLAN هي VLAN إدارة الـ AP، كما في الـ AP المستقل.
+- **الوضع المحلي (Local mode)**، وهو الافتراضي: كل حركة المستخدمين تُغلَّف داخل CAPWAP وتذهب إلى الـ Controller، والـ Controller يضعها على VLANs. الـ Switch لا يرى من الـ AP إلا IP Packets صادرة من عنوانه هو، في VLAN واحدة. لذلك يكون الـ Port **Access Port** في الـ VLAN الخاصة بالـ Access Points.
+- **وضع FlexConnect مع التبديل المحلي (Local switching)**: في الفروع البعيدة يبقى التحكم عبر الـ Tunnel، لكن الـ AP يضع حركة المستخدمين على VLANs محلية بنفسه. فيعود الـ Port **Trunk** وتكون الـ Native VLAN هي الـ Management VLAN الخاصة بالـ AP، كما في الـ AP المستقل.
 
 | نوع الـ AP | وضع الـ Port | الـ Native VLAN | ما يراه الـ Switch |
 |---|---|---|---|
-| مستقل (Autonomous) أو سحابي يبدّل محلياً | Trunk | VLAN إدارة الـ AP | Frames Tagged لكل SSID |
-| معتمد على الـ Controller — Local mode | Access في VLAN الـ APs | لا ينطبق | CAPWAP Packets من عنوان الـ AP فقط |
-| معتمد على الـ Controller — FlexConnect local switching | Trunk | VLAN إدارة الـ AP | CAPWAP Packets + Frames Tagged للمستخدمين |
+| مستقل (Autonomous) أو سحابي يبدّل محلياً | Trunk | الـ Management VLAN للـ AP | Tagged Frames لكل SSID |
+| معتمد على الـ Controller — Local mode | Access في الـ VLAN الخاصة بالـ APs | لا ينطبق | CAPWAP Packets من عنوان الـ AP فقط |
+| معتمد على الـ Controller — FlexConnect local switching | Trunk | الـ Management VLAN للـ AP | CAPWAP Packets + Tagged Frames للمستخدمين |
 
 **الطاقة PoE.** كل الـ Access Points المؤسسية تقريباً تُغذّى من الـ Port. والـ Access Points الحديثة (Wi-Fi 6 وWi-Fi 6E وWi-Fi 7) تحتاج غالباً PoE+ (802.3at) على الأقل، وبعضها يحتاج 802.3bt أو UPOE لتشغيل كل الراديوهات والـ Ports. وإذا حصلت على طاقة أقل فقد تعمل بقدرات منقوصة (تعطيل راديو أو تقليل عدد الهوائيات)، حسب الطراز. لذلك راجع جدول الطاقة في وثيقة الطراز، وتحقق بـ `show power inline`، واستخدم Ports من نوع **mGig** (2.5 أو 5 جيجابت) إن كان الـ AP يدعمها.
 
-**قناة الـ Ports وLACP.** لبعض الـ Access Points عالية الأداء اثنان من الـ Ports السلكية، ويمكن حسب الطراز والبرمجيات تجميعهما بـ LACP نحو الـ Switch لزيادة السعة والتكرار. والأكثر شيوعاً في هذا الهدف هو تجميع الـ Ports في **الـ Controller** نفسه (LAG) نحو الـ Switch، وتفاصيله في 2.2.e. وتذكّر قاعدة قديمة مهمة: Controllers AireOS تدعم LAG ثابتاً فقط (`channel-group <n> mode on` في الـ Switch) ولا تتفاوض بـ LACP، أما الـ Controllers الأحدث من عائلة Catalyst 9800 فتدعم أنماطاً أخرى حسب الإصدار.
+**قناة الـ Ports وLACP.** لبعض الـ Access Points عالية الأداء اثنان من الـ Ports السلكية، ويمكن حسب الطراز والبرمجيات تجميعهما بـ LACP نحو الـ Switch لزيادة السعة والتكرار. والأكثر شيوعاً في هذا الهدف هو تجميع الـ Ports في **الـ Controller** نفسه (LAG) نحو الـ Switch، وتفاصيله في 2.2.e. وتذكّر قاعدة قديمة مهمة: الـ AireOS Controllers تدعم LAG ثابتاً فقط (`channel-group <n> mode on` في الـ Switch) ولا تتفاوض بـ LACP، أما الـ Controllers الأحدث من عائلة Catalyst 9800 فتدعم أنماطاً أخرى حسب الإصدار.
 
 **خصائص إضافية:** الـ Port الموصول بالـ AP في وضع الوصول (Access) يأخذ `spanning-tree portfast`؛ والـ Trunk Port نحو AP مستقل أو FlexConnect يأخذ `spanning-tree portfast trunk` (أو صيغته الأحدث `spanning-tree portfast edge trunk`) لأن الـ AP جهاز طرفي لا يرسل BPDU. ويجب أن تحصل الـ Access Points المعتمدة على الـ Controller على عنوان من DHCP في الـ VLAN الخاصة بها، ومعه طريقة لاكتشاف الـ Controller، مثل **الخيار 43 في DHCP** أو اسم DNS `CISCO-CAPWAP-CONTROLLER` في نطاقها، إذا لم يكن الـ Controller في الشبكة نفسها.
 
 #### مثال عملي
 
-ثلاثة Ports على Switch وصول: AP في الوضع المحلي، وAP في FlexConnect، وAP مستقل. VLAN 100 للـ APs، والشبكات اللاسلكية على VLANs 10 (موظفون) و30 (ضيوف).
+ثلاثة Ports على Access Switch: الأول لـ AP في الوضع المحلي، والثاني لـ AP في FlexConnect، والثالث لـ AP مستقل. VLAN 100 للـ APs، والشبكات اللاسلكية على VLANs 10 (موظفون) و30 (ضيوف).
 
 ```text
 ! AP معتمدة على المتحكم - Local mode
@@ -744,26 +744,26 @@ flowchart LR
 
 #### الأخطاء الشائعة
 
-- **Trunk Port لـ AP في الوضع المحلي** دون ضبط الـ Native VLAN على VLAN الـ APs: الـ AP يرسل Untagged فيقع في VLAN 1 ولا يحصل على عنوان صحيح.
+- **Trunk Port لـ AP في الوضع المحلي** دون ضبط الـ Native VLAN على الـ VLAN الخاصة بالـ APs: الـ AP يرسل Untagged فيقع في VLAN 1 ولا يحصل على عنوان صحيح.
 - **Access Port لـ AP مستقل أو FlexConnect**: الشبكة اللاسلكية الأولى تعمل والباقي لا يعمل لأن الـ Frames الخاصة بها Tagged.
-- **عدم السماح بـ VLANs المستخدمين** على الـ Trunk نحو الـ AP أو نحو الـ Controller.
+- **عدم السماح بالـ VLANs الخاصة بالمستخدمين** على الـ Trunk نحو الـ AP أو نحو الـ Controller.
 - **طاقة غير كافية**: الـ AP يعمل لكن براديو واحد أو بقدرات منقوصة، أو يعيد التشغيل باستمرار.
-- **LACP نحو Controller AireOS**: لا تتكون القناة لأنه يدعم الوضع الثابت فقط.
+- **LACP نحو AireOS Controller**: لا تتكون القناة لأنه يدعم الوضع الثابت فقط.
 - **غياب الخيار 43 أو سجل DNS** في شبكة APs بعيدة عن الـ Controller، فلا ينضم الـ AP إليه.
 
 #### استكشاف الأعطال
 
-1. `show cdp neighbors` أو `show lldp neighbors`: هل يرى الـ Switch الـ AP على الـ Port المتوقع؟
+1. `show cdp neighbors` أو `show lldp neighbors`: هل يظهر الـ AP للـ Switch على الـ Port المتوقع؟
 2. `show power inline <if>`: الحالة `on` والقدرة والفئة، وهل الطاقة كافية لطراز الـ AP.
 3. `show interfaces <if> switchport`: الوضع (Access أو Trunk) والـ Native VLAN وقائمة السماح، ومطابقتها لوضع الـ AP.
 4. `show mac address-table interface <if>`: عناوين في أي VLANs؟
-5. حصول الـ AP على عنوان: `show ip dhcp binding` على IOS Server أو سجلات الـ DHCP Server، ووجود `ip helper-address` على الـ SVI الخاصة بشبكة الـ APs إذا كان الـ Server بعيداً.
+5. حصول الـ AP على عنوان: `show ip dhcp binding` إذا كان الـ Server يعمل بنظام IOS، أو سجلات الـ DHCP Server، ووجود `ip helper-address` على الـ SVI الخاصة بشبكة الـ APs إذا كان الـ Server بعيداً.
 6. من جهة الـ Controller: هل انضم الـ AP؟ وإن لم ينضم فافحص الوصول إلى UDP 5246/5247 وطريقة الاكتشاف.
 
 #### نقاط مهمة للامتحان
 
 - AP في **الوضع المحلي (Local mode)** = **Access Port**؛ حركة المستخدمين داخل CAPWAP Tunnel إلى الـ Controller.
-- AP **مستقل** أو **FlexConnect بتبديل محلي** = Port **Trunk** والـ Native VLAN هي VLAN إدارة الـ AP.
+- AP **مستقل** أو **FlexConnect بتبديل محلي** = Port **Trunk** والـ Native VLAN هي الـ Management VLAN الخاصة بالـ AP.
 - CAPWAP يستخدم UDP 5246 للتحكم وUDP 5247 للبيانات.
 - الـ Controller يتصل بالـ Switch بـ Trunk، وLAG في AireOS ثابت (`mode on`) دون LACP.
 - الـ Access Points الحديثة تحتاج غالباً PoE+ أو أعلى؛ الطاقة الأقل قد تقلل قدراتها.
@@ -772,12 +772,12 @@ flowchart LR
 #### أسئلة مراجعة
 
 1. نقلت AP من الوضع المحلي إلى FlexConnect مع تبديل محلي، فتوقف المستخدمون عن الحصول على عناوين. ما التغيير المطلوب على الـ Port في الـ Switch؟
-   <details><summary>الإجابة</summary>تحويله من Access Port إلى Trunk تكون الـ Native VLAN فيه هي VLAN إدارة الـ AP، ويسمح بـ VLANs الشبكات اللاسلكية، لأن الـ AP صار يضع حركة المستخدمين Tagged على تلك الـ VLANs بنفسه.</details>
+   <details><summary>الإجابة</summary>تحويله من Access Port إلى Trunk تكون الـ Native VLAN فيه هي الـ Management VLAN الخاصة بالـ AP، ويسمح بالـ VLANs الخاصة بالشبكات اللاسلكية، لأن الـ AP صار يضع حركة المستخدمين Tagged على تلك الـ VLANs بنفسه.</details>
 2. لماذا يكفي Access Port لـ AP في الوضع المحلي رغم أنه يخدم ثلاث شبكات لاسلكية على ثلاث VLANs؟
    <details><summary>الإجابة</summary>لأن الـ AP يغلّف كل حركة المستخدمين داخل CAPWAP ويرسلها إلى الـ Controller من عنوانه الوحيد؛ الـ Controller هو الذي يضعها على الـ VLANs، فلا يرى الـ Switch إلا VLAN واحدة.</details>
-3. AP جديد من الجيل السادس يعمل لكن أحد راديوهاته معطل، والسجل يشير إلى طاقة محدودة. والـ Port من نوع 802.3af. ما الحل؟
+3. لديك AP جديد من الجيل السادس يعمل لكن أحد راديوهاته معطل، والسجل يشير إلى طاقة محدودة. والـ Port من نوع 802.3af. ما الحل؟
    <details><summary>الإجابة</summary>استخدام Port يقدم طاقة أعلى (PoE+ أو 802.3bt/UPOE حسب متطلبات الطراز)، أو حاقن طاقة مناسب. 802.3af يقدم حتى 15.4 واط عند الـ Port فقط.</details>
-4. Controller بنظام AireOS متصل باثنين من الـ Ports إلى Switch واحد. ما وضع `channel-group` الصحيح؟ ولماذا؟
+4. لديك Controller بنظام AireOS متصل باثنين من الـ Ports إلى Switch واحد. ما وضع `channel-group` الصحيح؟ ولماذا؟
    <details><summary>الإجابة</summary>`mode on` (ثابت)، لأن LAG في AireOS لا يتفاوض بـ LACP ولا PAgP؛ أي وضع تفاوض في الـ Switch لن يكوّن القناة.</details>
 5. ما الـ Ports التي يجب أن تمر بين شبكة الـ Access Points والـ Controller إذا كان بينهما Firewall؟
    <details><summary>الإجابة</summary>UDP 5246 (تحكم CAPWAP) وUDP 5247 (بيانات CAPWAP)، إضافة إلى ما يلزم لاكتشاف الـ Controller والحصول على العنوان مثل DHCP وDNS.</details>
@@ -798,29 +798,29 @@ flowchart LR
 
 هاتف الصوت عبر IP (VoIP phone) حالة خاصة بين الأجهزة الطرفية، لأنه يجمع في Port واحد ثلاثاً من الخصائص الأربع في نص الهدف 2.2: **شبكتا VLAN** على الـ Port نفسه، و**طاقة PoE** تشغّل الهاتف، و**بروتوكول اكتشاف** يخبره بإعداداته. أما قناة الـ Ports وLACP فلا تنطبقان على الهاتف لأن له Port علوياً (Uplink) واحداً، وهذه بحد ذاتها معلومة يُختبر فيها الفهم.
 
-**لماذا شبكتا VLAN؟** داخل الهاتف Switch صغير بثلاثة Ports: Port نحو Switch الشبكة، وPort للحاسوب المتصل خلف الهاتف (PC port)، وPort داخلي للهاتف نفسه. فيحمل الـ Cable الواحد نوعين من الحركة:
+**لماذا شبكتا VLAN؟** داخل الهاتف Switch صغير بثلاثة Ports: الأول نحو الـ Access Switch، والثاني للحاسوب المتصل خلف الهاتف (PC port)، والثالث داخلي للهاتف نفسه. فيحمل الـ Cable الواحد نوعين من الحركة:
 
-- **حركة الحاسوب** تمر **Untagged** في **VLAN البيانات**: `switchport access vlan 10`.
-- **حركة الهاتف** تمر **Tagged بـ 802.1Q** في **VLAN الصوت**: `switchport voice vlan 110`. ويضع الهاتف في حقل الأولوية من الـ Tag قيمة **CoS 5**، وفي الـ IP Header قيمة **DSCP EF (46)** لـ Packets الصوت، وقيمة CS3 عادةً لـ Packets الإشارة (Signaling).
+- **حركة الحاسوب** تمر **Untagged** في **الـ Data VLAN**: `switchport access vlan 10`.
+- **حركة الهاتف** تمر **Tagged بـ 802.1Q** في **الـ Voice VLAN**: `switchport voice vlan 110`. ويضع الهاتف في حقل الأولوية من الـ Tag قيمة **CoS 5**، وفي الـ IP Header قيمة **DSCP EF (46)** للـ Voice Packets، وقيمة CS3 عادةً للـ Signaling Packets.
 
-فصل الصوت في VLAN خاصة يسهّل إعطاءه أولوية، ويحميه من الـ Broadcast في شبكة البيانات، ويسمح بنطاق عناوين وDHCP Server وخيارات خاصة بالهواتف (مثل عنوان Server الاتصال). ورغم وجود الـ Tag، يبقى الـ Port في نظر IOS **Access Port مع VLAN صوت** (يُسمى أحياناً Multi-VLAN access port) وليس Trunk، فلا يظهر في `show interfaces trunk`.
+فصل الصوت في VLAN خاصة يسهّل إعطاءه أولوية، ويحميه من الـ Broadcast في شبكة البيانات، ويسمح بنطاق عناوين وDHCP Server وخيارات خاصة بالهواتف (مثل عنوان الـ Call Server). ورغم وجود الـ Tag، يبقى الـ Port في نظر IOS **Access Port مع Voice VLAN** (يُسمى أحياناً Multi-VLAN access port) وليس Trunk، فلا يظهر في `show interfaces trunk`.
 
-**كيف يعرف الهاتف رقم VLAN الصوت؟** يرسله الـ Switch في رسائل **CDP** إلى هواتف Cisco، أو في رسائل **LLDP-MED** (امتداد LLDP لأجهزة الوسائط) إلى هواتف الشركات الأخرى، ضمن معلومات **الـ Network Policy** التي تحمل رقم الـ VLAN وقيم الأولوية. يبدأ الهاتف Untagged، ثم يتعلم الرقم، ثم يطلب عنوان DHCP من جديد داخل VLAN الصوت. وتذكّر أن LLDP متوقف افتراضياً في IOS، فيجب كتابة `lldp run` إذا كانت الهواتف تعتمد عليه، وأن تعطيل CDP على الـ Port الموصول بهاتف Cisco يحرمه من معرفة VLAN الصوت.
+**كيف يعرف الهاتف رقم الـ Voice VLAN؟** يرسله الـ Switch في رسائل **CDP** إلى هواتف Cisco، أو في رسائل **LLDP-MED** (امتداد LLDP لأجهزة الوسائط) إلى هواتف الشركات الأخرى، ضمن معلومات **الـ Network Policy** التي تحمل رقم الـ VLAN وقيم الأولوية. يبدأ الهاتف Untagged، ثم يتعلم الرقم، ثم يطلب عنوان DHCP من جديد داخل الـ Voice VLAN. وتذكّر أن LLDP متوقف افتراضياً في IOS، فيجب كتابة `lldp run` إذا كانت الهواتف تعتمد عليه، وأن تعطيل CDP على الـ Port الموصول بهاتف Cisco يحرمه من معرفة الـ Voice VLAN.
 
 **صيغ أخرى لأمر `switchport voice vlan`:**
 
 | الصيغة | معناها |
 |---|---|
-| `switchport voice vlan <id>` | الهاتف يرسل Tagged في VLAN الصوت المحددة (الشائع) |
-| `switchport voice vlan dot1p` | الهاتف يضع Tag رقم الـ VLAN فيه 0 مع قيمة الأولوية، فتُحمل حركته في VLAN البيانات مع الحفاظ على CoS |
+| `switchport voice vlan <id>` | الهاتف يرسل Tagged في الـ Voice VLAN المحددة (الشائع) |
+| `switchport voice vlan dot1p` | الهاتف يضع Tag رقم الـ VLAN فيه 0 مع قيمة الأولوية، فتُحمل حركته في الـ Data VLAN مع الحفاظ على CoS |
 | `switchport voice vlan untagged` | الهاتف يرسل Untagged |
 | `switchport voice vlan none` | لا يُرسل إلى الهاتف أي توجيه بشأن الـ VLAN (الافتراضي) |
 
 **الطاقة PoE.** أغلب الهواتف المكتبية تحتاج إلى طاقة 802.3af (فئة 1 إلى 3)، وبعض الهواتف الكبيرة ذات الشاشات أو وحدات المفاتيح الإضافية (Key expansion modules) تحتاج أكثر، وقد يتفاوض الهاتف على قيمة أدق عبر CDP أو LLDP بعد التشغيل. وإعادة الهاتف للتشغيل حين تُوصل به وحدة إضافية علامة على نقص الطاقة.
 
-**الأولوية والثقة (Trust).** حذف الإصدار 2.0 هدف الـ QoS المستقل، لكن يبقى أن يعرف المهندس أن علامات الهاتف تُحترم فقط إذا كان الـ Port يثق بها. سلوك الثقة الافتراضي يختلف حسب المنصة: Switches Catalyst 9000 تحترم العلامات الواردة افتراضياً (ومنها علامات الحاسوب خلف الهاتف، ما لم تُطبَّق Policy على الدخول تعيد وسمها)، أما المنصات القديمة التي فُعّل فيها `mls qos` فتمسحها ما لم يُضبط الـ Port للثقة. والأمر `mls qos trust device cisco-phone` (أو `auto qos voip cisco-phone`) على تلك المنصات يجعل الثقة مشروطة بوجود هاتف Cisco يكتشفه الـ Switch عبر CDP، فلا يستفيد حاسوب موصول مباشرة بالـ Port من الثقة.
+**الأولوية والثقة (Trust).** حذف الإصدار 2.0 هدف الـ QoS المستقل، لكن يبقى أن يعرف المهندس أن علامات الهاتف تُحترم فقط إذا كان الـ Port يثق بها. سلوك الثقة الافتراضي يختلف حسب المنصة: Catalyst 9000 Switches تحترم العلامات الواردة افتراضياً (ومنها علامات الحاسوب خلف الهاتف، ما لم تُطبَّق Ingress Policy تعيد وسمها)، أما المنصات القديمة التي فُعّل فيها `mls qos` فتمسحها ما لم يُضبط الـ Port للثقة. والأمر `mls qos trust device cisco-phone` (أو `auto qos voip cisco-phone`) على تلك المنصات يجعل الثقة مشروطة بوجود هاتف Cisco يكتشفه الـ Switch عبر CDP، فلا يستفيد حاسوب موصول مباشرة بالـ Port من الثقة.
 
-**خصائص الـ Port الأخرى:** `spanning-tree portfast` (وفي بعض المنصات يُفعَّل تلقائياً مع `switchport voice vlan`)، و`spanning-tree bpduguard enable`، و`switchport port-security maximum 2` أو 3 إذا فُعل أمن الـ Ports، لأن على الـ Port عنوانين على الأقل: عنوان الهاتف في VLAN الصوت وعنوان الحاسوب في VLAN البيانات.
+**خصائص الـ Port الأخرى:** `spanning-tree portfast` (وفي بعض المنصات يُفعَّل تلقائياً مع `switchport voice vlan`)، و`spanning-tree bpduguard enable`، و`switchport port-security maximum 2` أو 3 إذا فُعل أمن الـ Ports، لأن على الـ Port عنوانين على الأقل: عنوان الهاتف في الـ Voice VLAN وعنوان الحاسوب في الـ Data VLAN.
 
 #### مثال عملي
 
@@ -856,7 +856,7 @@ Vlan    Mac Address       Type        Ports
  110    00ae.f4bb.0202    STATIC      Gi1/0/5
 ```
 
-المخرجات تمثيلية مختصرة؛ يظهر النوع `STATIC` لأن أمن الـ Ports يثبّت العناوين المؤمّنة، وقد يظهر `DYNAMIC` على Port دونه. عنوان الحاسوب في VLAN 10 وعنوان الهاتف في VLAN 110 على الـ Port نفسه، وهذا هو الدليل على أن الهاتف تعلّم VLAN الصوت ويرسل Tagged. ثم تحقق من جهة الاكتشاف:
+المخرجات تمثيلية مختصرة؛ يظهر النوع `STATIC` لأن أمن الـ Ports يثبّت العناوين المؤمّنة، وقد يظهر `DYNAMIC` على Port دونه. عنوان الحاسوب في VLAN 10 وعنوان الهاتف في VLAN 110 على الـ Port نفسه، وهذا هو الدليل على أن الهاتف تعلّم الـ Voice VLAN ويرسل Tagged. ثم تحقق من جهة الاكتشاف:
 
 ```text
 ASW1# show cdp neighbors GigabitEthernet1/0/5 detail | include Device|Platform|Port
@@ -881,25 +881,25 @@ sequenceDiagram
 #### الأخطاء الشائعة
 
 - **عكس الرقمين**: رقم الصوت في `access vlan` ورقم البيانات في `voice vlan`، فيأخذ الحاسوب عنواناً من شبكة الهواتف.
-- **تعطيل CDP دون تفعيل LLDP** على الـ Ports الموصولة بالهواتف، فيبقى الهاتف في VLAN البيانات.
+- **تعطيل CDP دون تفعيل LLDP** على الـ Ports الموصولة بالهواتف، فيبقى الهاتف في الـ Data VLAN.
 - **`port-security maximum 1`** على Port موصول بهاتف وحاسوب، فيُغلق الـ Port عند أول اتصال للحاسوب.
 - **تحويل الـ Port إلى Trunk** «ليحمل شبكتي VLAN»، وهو غير لازم ويفتح الـ Port لكل الـ VLANs.
-- **غياب VLAN الصوت عن قائمة السماح** في الـ Trunks العلوية، أو غياب `ip helper-address` على الـ SVI الخاصة بالصوت.
+- **غياب الـ Voice VLAN عن قائمة السماح** في الـ Uplink Trunks، أو غياب `ip helper-address` على الـ SVI الخاصة بالصوت.
 - **نقص ميزانية PoE** بعد إضافة هواتف بوحدات مفاتيح إضافية.
 
 #### استكشاف الأعطال
 
 1. `show interfaces <if> switchport`: هل `Access Mode VLAN` و`Voice VLAN` صحيحان؟
 2. `show cdp neighbors <if> detail` أو `show lldp neighbors <if> detail`: هل يُرى الهاتف؟ وهل البروتوكول المناسب مفعل؟
-3. `show mac address-table interface <if>`: هل عنوان الهاتف في VLAN الصوت؟ إن ظهر في VLAN البيانات فالهاتف لم يتعلم VLAN الصوت.
+3. `show mac address-table interface <if>`: هل عنوان الهاتف في الـ Voice VLAN؟ إن ظهر في الـ Data VLAN فالهاتف لم يتعلم الـ Voice VLAN.
 4. `show power inline <if>`: الحالة والاستهلاك.
 5. `show port-security interface <if>` و`show interfaces status err-disabled`: هل أُغلق الـ Port بسبب عدد العناوين؟
-6. `show interfaces trunk` على الـ Links العلوية و`show ip interface brief | include Vlan110`: هل VLAN الصوت مسموح بها والـ Gateway الخاص بها يعمل؟
+6. `show interfaces trunk` على الـ Uplinks و`show ip interface brief | include Vlan110`: هل الـ Voice VLAN مسموح بها والـ Gateway الخاص بها يعمل؟
 
 #### نقاط مهمة للامتحان
 
-- الـ Port الموصول بالهاتف **Access Port** فيه **VLAN بيانات Untagged** و**VLAN صوت Tagged**؛ لا حاجة إلى Trunk.
-- الهاتف يتعلم VLAN الصوت من **CDP** أو **LLDP-MED**؛ وLLDP يحتاج `lldp run` في IOS.
+- الـ Port الموصول بالهاتف **Access Port** فيه **Data VLAN** تمر Untagged و**Voice VLAN** تمر Tagged؛ لا حاجة إلى Trunk.
+- الهاتف يتعلم الـ Voice VLAN من **CDP** أو **LLDP-MED**؛ وLLDP يحتاج `lldp run` في IOS.
 - علامات الصوت المعتادة: **CoS 5** و**DSCP EF (46)**.
 - مع أمن الـ Ports اسمح بعنوانين على الأقل (غالباً 2 أو 3).
 - الـ Port channel وLACP لا ينطبقان على الهاتف، أما PoE فأساسية له.
@@ -907,13 +907,13 @@ sequenceDiagram
 #### أسئلة مراجعة
 
 1. هاتف من شركة غير Cisco يحصل على عنوان من شبكة البيانات بدلاً من شبكة الصوت، والـ Port مضبوط بـ `switchport voice vlan 110`. ما السبب الأرجح؟
-   <details><summary>الإجابة</summary>LLDP غير مفعل (أو لا يرسل LLDP-MED)، والهاتف لا يفهم CDP، فلا يعرف رقم VLAN الصوت فيرسل Untagged في VLAN البيانات. الحل `lldp run` والتأكد من إرسال الـ Network Policy.</details>
+   <details><summary>الإجابة</summary>LLDP غير مفعل (أو لا يرسل LLDP-MED)، والهاتف لا يفهم CDP، فلا يعرف رقم الـ Voice VLAN فيرسل Untagged في الـ Data VLAN. الحل `lldp run` والتأكد من إرسال الـ Network Policy.</details>
 2. لماذا لا يظهر الـ Port الموصول بالهاتف في `show interfaces trunk` رغم أن عليه حركة Tagged؟
-   <details><summary>الإجابة</summary>لأن IOS يعامله كـ Access Port له VLAN صوت إضافية، وليس Trunk Port. يظهر في `show interfaces switchport` بوضع `static access` مع سطر `Voice VLAN`.</details>
+   <details><summary>الإجابة</summary>لأن IOS يعامله كـ Access Port له Voice VLAN إضافية، وليس Trunk Port. يظهر في `show interfaces switchport` بوضع `static access` مع سطر `Voice VLAN`.</details>
 3. فُعّل `switchport port-security` بالقيمة الافتراضية على Port موصول بهاتف وحاسوب. ماذا يحدث؟
    <details><summary>الإجابة</summary>الحد الافتراضي عنوان واحد، فحين يظهر العنوان الثاني تقع مخالفة، والإجراء الافتراضي `shutdown` يضع الـ Port في `err-disabled` فيتوقف الهاتف والحاسوب معاً.</details>
 4. ما قيمة CoS التي يضعها الهاتف عادةً على حركة الصوت، وأين توجد في الـ Frame؟
-   <details><summary>الإجابة</summary>CoS 5، في حقل PCP المكون من ثلاث بتات داخل الـ Tag الخاص بـ 802.1Q. لذلك لا توجد قيمة CoS في Frame Untagged.</details>
+   <details><summary>الإجابة</summary>CoS 5، في حقل PCP المكون من ثلاث بتات داخل الـ Tag الخاص بـ 802.1Q. لذلك لا توجد قيمة CoS في Untagged Frame.</details>
 5. يعيد الهاتف التشغيل كلما وُصلت به وحدة مفاتيح إضافية. ماذا تفحص على الـ Switch؟
    <details><summary>الإجابة</summary>`show power inline` للـ Port والميزانية: الأرجح أن الطاقة المخصصة لا تكفي الهاتف مع الوحدة، أو أن الميزانية الكلية نفدت.</details>
 
@@ -938,26 +938,26 @@ sequenceDiagram
 
 | النموذج | من يضع الـ Tag | الـ Port في الـ Switch الفيزيائي |
 |---|---|---|
-| Tag في الـ Virtual Switch (VST — Virtual Switch Tagging)، وهو الشائع | الـ Virtual Switch حسب مجموعة الـ Ports (Port group) التي ينتمي إليها كل جهاز | **Trunk** يسمح بـ VLANs الـ VMs وشبكات إدارة الـ Host |
+| Tag في الـ Virtual Switch (VST — Virtual Switch Tagging)، وهو الشائع | الـ Virtual Switch حسب مجموعة الـ Ports (Port group) التي ينتمي إليها كل جهاز | **Trunk** يسمح بالـ VLANs الخاصة بالـ VMs وبشبكات إدارة الـ Host |
 | Tag في الـ Switch الخارجي (EST — External Switch Tagging) | لا أحد داخل الـ Host | **Access Port** في VLAN واحدة؛ كل الأجهزة على هذا الـ Port في الشبكة نفسها |
-| Tag داخل الـ VM (VGT — Virtual Guest Tagging) | نظام الـ VM نفسه (مثل Router أو Firewall افتراضي) | **Trunk**، ويمرر الـ Virtual Switch الـ Frames الـ Tagged دون تعديل |
+| Tag داخل الـ VM (VGT — Virtual Guest Tagging) | نظام الـ VM نفسه (مثل Router أو Firewall افتراضي) | **Trunk**، ويمرر الـ Virtual Switch الـ Tagged Frames دون تعديل |
 
 النموذج الأول هو المعتاد: Trunk بقائمة سماح **محددة** بالـ VLANs التي يحتاجها الـ Host فقط (VMs، وإدارة الـ Host، والترحيل الحي مثل vMotion، والتخزين الشبكي)، وNative VLAN غير مستخدمة، أو شبكة إدارة الـ Host إذا صُمم هكذا. ويجب أن يكون **رقم الـ VLAN في مجموعة الـ Ports على الـ Host** مطابقاً لرقم مسموح به على الـ Trunk، وهذا أكثر أسباب «الـ VM الجديد لا يصل إلى الشبكة».
 
-**2. قناة الـ Ports وLACP — يجب أن تتطابق Policy التجميع على الـ Host مع إعداد الـ Switch.** للـ Host عادةً اثنان أو أكثر من الـ Uplinks، ويسمى توزيع الحركة عليها **تجميع البطاقات (NIC teaming)**. القاعدة الأهم في هذا الموضوع:
+**2. قناة الـ Ports وLACP — يجب أن تتطابق الـ Teaming Policy على الـ Host مع إعداد الـ Switch.** للـ Host عادةً اثنان أو أكثر من الـ Uplinks، ويسمى توزيع الحركة عليها **تجميع البطاقات (NIC teaming)**. القاعدة الأهم في هذا الموضوع:
 
 - **Policies مستقلة عن الـ Switch (Switch-independent)**: مثل «التوجيه حسب الـ Port الافتراضي الأصلي» (Route based on originating virtual port) في VMware، وهي الافتراضية، وSwitch Embedded Teaming (SET) في Hyper-V. يثبّت الـ Host كل VM على Link واحد، فيظهر عنوان MAC للجهاز على Port واحد فقط. هنا **يجب ألا تضبط EtherChannel** على الـ Switch؛ يكفي اثنان من الـ Trunk Ports المستقلة بالإعداد نفسه.
 - **Policies تعتمد على الـ Switch (Switch-dependent)**: «التوجيه حسب تجزئة IP» (Route based on IP hash) في vSS تحتاج **EtherChannel ثابتاً** (`mode on`) لأن vSS لا يدعم LACP، أما **vDS** فيدعم LACP بإنشاء مجموعة تجميع (LAG). وفي Linux يقابل ذلك وضع الربط **802.3ad** (mode 4) في bonding، وهو LACP.
 
 الخلط بين النوعين يسبب أعطالاً متقطعة يصعب تتبعها. إذا وزّع الـ Host حركة الـ VM الواحد على الـ Links كليهما (تجزئة IP) بينما يرى الـ Switch اثنين من الـ Ports المستقلة، ظهر **تذبذب عناوين MAC (MAC flapping)**: يرى الـ Switch عنوان الجهاز يقفز بين الـ Ports، فتظهر رسائل تنقّل العنوان وتضيع Packets. وإذا كانت القناة على الـ Switch والـ Host يعمل بـ Policy مستقلة، اختلف الطرفان على الـ Link الذي يجب أن تصل عليه حركة كل جهاز، فيحدث فقد متقطع. وإذا كانت قناة LACP في الـ Switch والـ Host لا يتفاوض، عملت الـ Ports منفردة `(I)` أو عُلّقت حسب المنصة.
 
-**3. STP وPortFast.** الـ Host جهاز طرفي لا يرسل BPDU، فاجعل الـ Port **حافة (Edge)** كي ينتقل إلى Forwarding فوراً بعد إعادة تشغيل الـ Server: `spanning-tree portfast trunk` في الإصدارات الأقدم، أو `spanning-tree portfast edge trunk` في IOS XE الحديث. وأضف **BPDU guard** ليُغلق الـ Port إذا ظهر عليه BPDU (مثلاً VM يعمل Bridge بين بطاقتين).
+**3. STP وPortFast.** الـ Host جهاز طرفي لا يرسل BPDU، فاجعله **Edge Port** كي ينتقل إلى Forwarding فوراً بعد إعادة تشغيل الـ Server: `spanning-tree portfast trunk` في الإصدارات الأقدم، أو `spanning-tree portfast edge trunk` في إصدارات IOS XE الحديثة. وأضف **BPDU guard** ليُغلق الـ Port إذا ظهر عليه BPDU (مثلاً VM يعمل Bridge بين بطاقتين).
 
 **4. خصائص أخرى:** الـ VMs تتنقل بين الـ Hosts (vMotion أو Live Migration)، فيرسل الـ Host الجديد عادةً Frames إعلام (مثل RARP أو ARP غير مطلوب) ليُحدّث الـ Switch جدول MAC فوراً؛ لذلك **لا تفعّل أمن الـ Ports بحد منخفض** على الـ Ports الموصولة بالـ Hosts، فعلى الـ Port الواحد عشرات العناوين المتغيرة. وشبكات التخزين والترحيل كثيراً ما تستخدم **الـ Jumbo frames**، فيجب أن يُضبط MTU متطابقاً في الـ Host والـ Switch (على Catalyst بأمر MTU على مستوى النظام، حتى 9198 بايتاً على كثير من منصات Catalyst 9000 حسب المنصة). أما **PoE** فلا ينطبق على الـ Servers، فأوقفه بـ `power inline never` إن كانت الـ Ports تدعمه.
 
 #### مثال عملي
 
-Host بنظام ESXi اسمه ESX01 ببطاقتين بسرعة 10 جيجابت متصلتين بـ Switch واحد (أو بعضوين في مكدّس (Stack) من الـ Switches). الشبكات: 10 و20 للـ VMs، و98 لإدارة الـ Host، و97 لـ vMotion.
+لدينا Host بنظام ESXi اسمه ESX01 ببطاقتين بسرعة 10 جيجابت متصلتين بـ Switch واحد (أو بعضوين في مكدّس (Stack) من الـ Switches). الشبكات: 10 و20 للـ VMs، و98 لإدارة الـ Host، و97 لـ vMotion.
 
 **الحالة أ — vSS بالـ Policy الافتراضية (مستقلة عن الـ Switch): اثنان من الـ Ports المستقلة، دون EtherChannel.**
 
@@ -1019,26 +1019,26 @@ flowchart LR
 
 1. `show interfaces <if> switchport` و`show interfaces trunk`: الوضع والـ Native VLAN وقائمة السماح.
 2. `show mac address-table address <vm-mac>`: على أي Port وأي VLAN يظهر الـ VM؟ وهل يتنقل؟
-3. `show logging | include MACFLAP`: رسائل تذبذب العنوان بين اثنين من الـ Ports (`%SW_MATM-4-MACFLAP_NOTIF`، وقد تحتاج بعض المنصات تفعيل إشعارات تنقل العناوين)، وهي علامة على عدم تطابق Policy التجميع.
+3. `show logging | include MACFLAP`: رسائل تذبذب العنوان بين اثنين من الـ Ports (`%SW_MATM-4-MACFLAP_NOTIF`، وقد تحتاج بعض المنصات تفعيل إشعارات تنقل العناوين)، وهي علامة على عدم تطابق الـ Teaming Policy.
 4. `show etherchannel summary` و`show lacp neighbor`: إن وُجدت قناة، فهل يتفاوض الـ Host؟
-5. على الـ Host: رقم الـ VLAN في مجموعة الـ Ports، وPolicy التجميع، وحالة كل Uplink.
-6. ping بحجم كبير مع منع التجزئة من جهاز في الشبكة نفسها لاختبار الـ Frames الضخمة.
+5. على الـ Host: رقم الـ VLAN في مجموعة الـ Ports، والـ Teaming Policy، وحالة كل Uplink.
+6. نفّذ ping بحجم كبير مع منع التجزئة من جهاز في الشبكة نفسها لاختبار الـ Jumbo Frames.
 
 #### نقاط مهمة للامتحان
 
 - الـ Port الموصول بالـ Host الافتراضي غالباً **Trunk 802.1Q** بقائمة سماح محددة، لأن الـ Virtual Switch يضع الـ Tag (VST).
-- **Policy التجميع على الـ Host يجب أن تطابق إعداد الـ Switch**: مستقلة = Ports مستقلة دون EtherChannel؛ تجزئة IP = EtherChannel ثابت؛ LACP = vDS أو bonding 802.3ad.
+- **الـ Teaming Policy على الـ Host يجب أن تطابق إعداد الـ Switch**: مستقلة = Ports مستقلة دون EtherChannel؛ تجزئة IP = EtherChannel ثابت؛ LACP = vDS أو bonding 802.3ad.
 - الـ Host جهاز طرفي: `spanning-tree portfast trunk` (أو `portfast edge trunk`) مع BPDU guard.
 - الـ Virtual Switches لا تشارك في STP عادةً.
 - عدم التطابق يظهر كتذبذب MAC في السجلات.
 
 #### أسئلة مراجعة
 
-1. Host بنظام ESXi على vSS بالـ Policy الافتراضية، وزميلك جمع الـ Ports الموصولة به في `channel-group 5 mode on`. ما العرض المتوقع؟
-   <details><summary>الإجابة</summary>اتصال غير مستقر وفقد متقطع للحركة، لأن الطرفين لا يتفقان: الـ Switch يعامل الـ Ports كـ Link منطقي واحد ويوزع الحركة عليها بالتجزئة، بينما يعامل الـ Host كل Link على أنه مستقل ويثبّت كل VM على واحد منهما. الحل أن يتطابق الطرفان: إلغاء القناة مع بقاء الـ Policy الافتراضية، أو تغيير Policy الـ Host إلى تجزئة IP مع قناة `mode on`.</details>
+1. لديك Host بنظام ESXi على vSS بالـ Policy الافتراضية، وزميلك جمع الـ Ports الموصولة به في `channel-group 5 mode on`. ما العرض المتوقع؟
+   <details><summary>الإجابة</summary>اتصال غير مستقر وفقد متقطع للحركة، لأن الطرفين لا يتفقان: الـ Switch يعامل الـ Ports كـ Link منطقي واحد ويوزع الحركة عليها بالتجزئة، بينما يعامل الـ Host كل Link على أنه مستقل ويثبّت كل VM على واحد منهما. الحل أن يتطابق الطرفان: إلغاء القناة مع بقاء الـ Policy الافتراضية، أو تغيير الـ Teaming Policy على الـ Host إلى تجزئة IP مع قناة `mode on`.</details>
 2. تريد LACP بين Host من VMware وSwitch من Catalyst. ما الشرط على الـ Host؟
    <details><summary>الإجابة</summary>أن يستخدم vSphere Distributed Switch مع مجموعة LAG بوضع LACP؛ الـ Standard vSwitch لا يدعم LACP.</details>
-3. VM جديد في مجموعة Ports على VLAN 30 لا يصل إلى الـ Gateway الخاص به، وكل الأجهزة الأخرى تعمل. ما أول ما تفحصه في الـ Switch؟
+3. لديك VM جديد في مجموعة Ports على VLAN 30 لا يصل إلى الـ Gateway الخاص به، وكل الأجهزة الأخرى تعمل. ما أول ما تفحصه في الـ Switch؟
    <details><summary>الإجابة</summary>قائمة السماح على الـ Trunk الموصول بالـ Host (`show interfaces trunk`)، فالأرجح أن VLAN 30 غير مسموح بها أو غير موجودة على الـ Switch.</details>
 4. لماذا لا يُستحسن `switchport port-security maximum 2` على Port موصول بـ Host افتراضي؟
    <details><summary>الإجابة</summary>لأن عشرات الـ VMs تظهر بعناوينها على الـ Port نفسه، وتتغير مع الترحيل الحي، فيتجاوز العدد الحد فوراً ويُغلق الـ Port.</details>
@@ -1063,15 +1063,15 @@ flowchart LR
 
 **1. الـ VLAN — Trunk أم Access Ports؟**
 
-- **Trunk مع Interfaces فرعية على الجهاز:** الـ Firewall في الوضع الموجّه (Routed mode) يأخذ Trunk واحداً (أو قناة واحدة) يحمل VLANs كل المناطق الأمنية الداخلية (مستخدمون، Servers، ضيوف)، ويُنشئ لكل VLAN Interface فرعية تكون Gateway تلك الشبكة ومنطقة أمنية. التصميم مرن ويوفر الـ Ports.
+- **Trunk مع Subinterfaces على الجهاز:** الـ Firewall في الوضع الموجّه (Routed mode) يأخذ Trunk واحداً (أو قناة واحدة) يحمل الـ VLANs الخاصة بكل المناطق الأمنية الداخلية (مستخدمون، Servers، ضيوف)، ويُنشئ لكل VLAN Subinterface تكون Gateway تلك الشبكة ومنطقة أمنية. التصميم مرن ويوفر الـ Ports.
 - **Access Port لكل منطقة أمنية:** بعض التصاميم تفضل Port فيزيائياً لكل منطقة، خاصة للمنطقة الخارجية (Outside) نحو مزود الإنترنت، لفصل فيزيائي واضح.
-- **WLC:** Trunk يحمل VLAN الإدارة وكل VLANs المستخدمين اللاسلكيين.
+- **WLC:** يكفيه Trunk يحمل الـ Management VLAN وكل الـ VLANs الخاصة بالمستخدمين اللاسلكيين.
 - **الـ Load Balancer:** في تصميم الذراع الواحدة (One-arm) يكفيه Trunk واحد أو Port واحد، وفي تصميم الذراعين (Two-arm) يحتاج شبكتين، غالباً على Trunk.
 - **مستشعر سلبي (IDS/NDR):** لا يحتاج إلى VLAN بالمعنى المعتاد؛ فالـ Port الموصول به **وجهة نسخ للـ Ports (SPAN destination)** يتلقى نسخة من حركة Ports أو VLANs أخرى، ولا يرسل إلى الشبكة من هذا الـ Port.
 
-**2. قناة الـ Ports وLACP.** أغلب الـ Firewalls والـ Load Balancers والـ Controllers الحديثة تدعم تجميع الـ Ports، وأغلبها يدعم **LACP** (تسميها بعض الشركات «Aggregate interface» أو «802.3ad» أو «EtherChannel»)، وبعضها يدعم الوضع الثابت فقط، مثل Controllers AireOS القديمة. اضبط القناة على الـ Switch بالوضع المطابق، وضع إعدادات الـ Trunk على `Port-channel`. وللتكرار الحقيقي وزّع أعضاء القناة على **عضوين في مكدّس (Stack) من الـ Switches** (Cross-stack EtherChannel) أو على جهازي Switch يعملان جهازاً منطقياً واحداً، فلا يقطع تعطل Switch واحد الجهاز.
+**2. قناة الـ Ports وLACP.** أغلب الـ Firewalls والـ Load Balancers والـ Controllers الحديثة تدعم تجميع الـ Ports، وأغلبها يدعم **LACP** (تسميها بعض الشركات «Aggregate interface» أو «802.3ad» أو «EtherChannel»)، وبعضها يدعم الوضع الثابت فقط، مثل الـ AireOS Controllers القديمة. اضبط القناة على الـ Switch بالوضع المطابق، وضع إعدادات الـ Trunk على `Port-channel`. وللتكرار الحقيقي وزّع أعضاء القناة على **عضوين في مكدّس (Stack) من الـ Switches** (Cross-stack EtherChannel) أو على جهازي Switch يعملان جهازاً منطقياً واحداً، فلا يقطع تعطل Switch واحد الجهاز.
 
-**3. زوج التوافر العالي.** في زوج نشط/احتياطي (Active/Standby)، يتصل كل جهاز بـ Interfaces البيانات نفسها في الـ VLANs نفسها، وبينهما **Link مراقبة وتزامن** (Failover/HA link) تُخصَّص له VLAN معزولة أو Cable مباشر. عند الانتقال يستلم الجهاز الاحتياطي عناوين IP (وغالباً عناوين MAC الافتراضية) ويرسل **ARP غير مطلوب (Gratuitous ARP)** فيُحدّث الـ Switch جدول MAC، فتنتقل الحركة إليه. لذلك يجب أن تكون كل VLANs البيانات **مسموحاً بها على الـ Ports الموصولة بالجهازين كليهما**، وإلا ينجح الانتقال على الجهاز ويفشل على الشبكة.
+**3. زوج التوافر العالي.** في زوج نشط/احتياطي (Active/Standby)، يتصل كل جهاز بالـ Data Interfaces نفسها في الـ VLANs نفسها، وبينهما **Link مراقبة وتزامن** (Failover/HA link) تُخصَّص له VLAN معزولة أو Cable مباشر. عند الانتقال يستلم الجهاز الاحتياطي عناوين IP (وغالباً عناوين MAC الافتراضية) ويرسل **ARP غير مطلوب (Gratuitous ARP)** فيُحدّث الـ Switch جدول MAC، فتنتقل الحركة إليه. لذلك يجب أن تكون كل الـ Data VLANs **مسموحاً بها على الـ Ports الموصولة بالجهازين كليهما**، وإلا ينجح الانتقال على الجهاز ويفشل على الشبكة.
 
 **4. STP.** الجهاز في الوضع الموجّه لا يشارك في STP، فاجعل الـ Port الموصول به Edge: `spanning-tree portfast trunk` أو `spanning-tree portfast edge trunk` حسب الإصدار، ليعود إلى Forwarding فوراً بعد الانتقال أو إعادة التشغيل. لكن انتبه: بعض الـ Firewalls في **الوضع الشفاف (Transparent mode)** تعمل كـ Bridge وقد تمرر BPDU بين الـ Interfaces الخاصة بها حسب الطراز والإعداد؛ حينها يجب أن يعرف المصمم كيف يتعامل STP مع الجهاز قبل تفعيل BPDU guard.
 
@@ -1079,15 +1079,15 @@ flowchart LR
 
 | الجهاز | وضع الـ Port المعتاد | التجميع | STP |
 |---|---|---|---|
-| Firewall موجّه بـ Interfaces فرعية | Trunk بقائمة سماح محددة | LACP غالباً | Edge trunk + BPDU guard |
+| Firewall موجّه بـ Subinterfaces | Trunk بقائمة سماح محددة | LACP غالباً | Edge trunk + BPDU guard |
 | زوج Firewall نشط/احتياطي | Trunk متطابق على الجهازين + VLAN مستقلة للـ Link الخاص بالمراقبة | LACP لكل جهاز | Edge trunk |
-| WLC | Trunk (إدارة + VLANs المستخدمين) | LAG: ثابت في AireOS، وحسب الإصدار في 9800 | Edge trunk |
+| WLC | Trunk (الإدارة + الـ VLANs الخاصة بالمستخدمين) | LAG: ثابت في AireOS، وحسب الإصدار في 9800 | Edge trunk |
 | Load Balancer One-arm | Trunk أو Access Port | LACP اختياري | Edge |
 | مستشعر IDS سلبي | وجهة SPAN | لا | لا ينطبق |
 
 #### مثال عملي
 
-زوج Firewall FW-A وFW-B (نشط/احتياطي) يتصل كل منهما بقناة LACP من اثنين من الـ Ports الموزعة على عضوين في مكدّس الـ Switches (Stack) المسمى CORE-STK، ويحمل الـ Trunk الـ VLANs 10 و20 و30. والـ Link الخاص بالمراقبة على VLAN 900 بـ Access Port لكل جهاز. وأخيراً مستشعر IDS يتلقى نسخة من حركة القناة الموصولة بـ FW-A.
+زوج Firewall FW-A وFW-B (نشط/احتياطي) يتصل كل منهما بقناة LACP من اثنين من الـ Ports الموزعة على عضوين في مكدّس الـ Switches (Stack) المسمى CORE-STK، ويحمل كل Trunk منهما الـ VLANs 10 و20 و30. والـ Link الخاص بالمراقبة على VLAN 900 بـ Access Port لكل جهاز. وأخيراً مستشعر IDS يتلقى نسخة من حركة القناة الموصولة بـ FW-A.
 
 ```text
 CORE-STK(config)# vlan 900
@@ -1164,7 +1164,7 @@ flowchart TB
 
 #### نقاط مهمة للامتحان
 
-- الـ Firewall الموجّه يأخذ عادةً **Trunk** يحمل VLANs المناطق الأمنية، مع **Interface فرعية** لكل VLAN على الجهاز.
+- الـ Firewall الموجّه يأخذ عادةً **Trunk** يحمل الـ VLANs الخاصة بالمناطق الأمنية، مع **Subinterface** لكل VLAN على الجهاز.
 - التجميع نحو الأجهزة بـ **LACP** في الغالب، مع **وضع مطابق** لما يدعمه الجهاز (بعضها ثابت فقط).
 - للتكرار: وزّع أعضاء القناة على عضوين في مكدّس (Stack) أو على زوج Switches يعمل جهازاً منطقياً واحداً.
 - زوج HA: الـ VLANs نفسها على الـ Ports الموصولة بالجهازين، وLink مراقبة معزول، وARP غير مطلوب (Gratuitous ARP) عند الانتقال.
@@ -1173,17 +1173,17 @@ flowchart TB
 
 #### أسئلة مراجعة
 
-1. Firewall في الوضع الموجّه يحمي أربع شبكات داخلية، وله اثنان من الـ Ports فقط. كيف تصمم توصيله بالـ Switch؟
-   <details><summary>الإجابة</summary>تجمع الـ Ports في قناة LACP (`channel-group <n> mode active`)، وتجعل `Port-channel` Trunk Port يحمل VLANs الشبكات الأربع فقط، وعلى الـ Firewall تُنشأ Interface فرعية لكل VLAN تكون الـ Gateway لها. ويمكن بدلاً من ذلك تخصيص Port للمنطقة الخارجية إن لزم فصلها فيزيائياً.</details>
+1. لديك Firewall في الوضع الموجّه يحمي أربع شبكات داخلية، وله اثنان من الـ Ports فقط. كيف تصمم توصيله بالـ Switch؟
+   <details><summary>الإجابة</summary>تجمع الـ Ports في قناة LACP (`channel-group <n> mode active`)، وتجعل `Port-channel` Trunk Port يحمل الـ VLANs الخاصة بالشبكات الأربع فقط، وعلى الـ Firewall تُنشأ Subinterface لكل VLAN تكون الـ Gateway لها. ويمكن بدلاً من ذلك تخصيص Port للمنطقة الخارجية إن لزم فصلها فيزيائياً.</details>
 2. بعد انتقال الـ Firewall من FW-A إلى FW-B انقطعت شبكة الضيوف وحدها. ما أول ما تفحصه؟
-   <details><summary>الإجابة</summary>قائمة السماح على قناة FW-B: الأرجح أن VLAN الضيوف مسموح بها على الـ Ports الموصولة بـ FW-A فقط. والـ Ports الموصولة بجهازي الزوج يجب أن تكون متطابقة.</details>
+   <details><summary>الإجابة</summary>قائمة السماح على قناة FW-B: الأرجح أن الـ Guest VLAN مسموح بها على الـ Ports الموصولة بـ FW-A فقط. والـ Ports الموصولة بجهازي الزوج يجب أن تكون متطابقة.</details>
 3. لماذا توزع عضوي قناة الـ Firewall على عضوين مختلفين في مكدّس الـ Switches (Stack)؟
    <details><summary>الإجابة</summary>كي يبقى الـ Firewall متصلاً إذا تعطل أحد أعضاء المكدّس. والمكدّس يظهر جهازاً منطقياً واحداً، فتقبل قناة واحدة موزعة على عضوين (Cross-stack EtherChannel).</details>
 4. تريد أن يرى مستشعر IDS كل حركة قناة الـ Firewall دون أن يكون في مسارها. ماذا تضبط؟
    <details><summary>الإجابة</summary>SPAN Session: `monitor session 1 source interface Port-channel21 both` و`monitor session 1 destination interface <منفذ المستشعر>`، والتحقق بـ `show monitor session 1`.</details>
-5. Controller لاسلكي قديم يعمل بـ AireOS، وضبطت قناته على الـ Switch بـ `mode active`. لماذا لم تتكون؟
+5. لديك Controller لاسلكي قديم يعمل بـ AireOS، وضبطت قناته على الـ Switch بـ `mode active`. لماذا لم تتكون؟
    <details><summary>الإجابة</summary>لأن LAG في AireOS ثابت لا يرسل رسائل LACP، فالـ Switch في وضع active لا يجد شريكاً يتفاوض معه. يجب `channel-group <n> mode on`.</details>
-6. ما خطر وضع الـ Link الخاص بالمراقبة بين جهازي الـ Firewall في الزوج داخل VLAN المستخدمين؟
+6. ما خطر وضع الـ Link الخاص بالمراقبة بين جهازي الـ Firewall في الزوج داخل الـ VLAN الخاصة بالمستخدمين؟
    <details><summary>الإجابة</summary>ازدحام أو عطل في شبكة المستخدمين قد يقطع رسائل المراقبة، فيظن كل جهاز أن الآخر تعطل ويصبح الاثنان نشطين، فتتعارض عناوين IP وMAC. لذلك تُعزل في VLAN أو Cable خاص.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1250,7 +1250,7 @@ PRN-2F-01           Gi1/0/23       98         S               001122334455
 | الـ Port المحلي | التوثيق | الواقع من CDP/LLDP | النتيجة |
 |---|---|---|---|
 | Gi1/0/49 | DSW1 Gi1/0/1 | DSW1 Gi1/0/1 | صحيح |
-| Gi1/0/50 | DSW2 Gi1/0/1 | **DSW1** Gi1/0/2 | خطأ: الـ Link الثاني متصل بـ DSW1 وليس DSW2، فلا تكرار حقيقي بين جهازي Switch التوزيع |
+| Gi1/0/50 | DSW2 Gi1/0/1 | **DSW1** Gi1/0/2 | خطأ: الـ Link الثاني متصل بـ DSW1 وليس DSW2، فلا تكرار حقيقي بين الـ Distribution Switches |
 | Gi1/0/24 | طابعة | لا Neighbor؛ الطابعة على **Gi1/0/23** | التوثيق يحتاج تحديثاً (أو الـ Cable نُقل) |
 
 الطابعة لا تدعم CDP لكنها ترسل LLDP، لذلك ظهرت في جدول LLDP فقط، والـ Port ID عندها عنوان MAC لأن بعض الأجهزة تعرّف الـ Port لديها بهذه الطريقة. وللوصول إلى عنوان الإدارة والإصدار:
@@ -1297,7 +1297,7 @@ flowchart LR
 #### نقاط مهمة للامتحان
 
 - CDP: خاص بـ Cisco، مفعل افتراضياً، إرسال كل 60 ثانية واحتفاظ 180 ثانية، CDPv2 افتراضياً.
-- LLDP: IEEE 802.1AB، متوقف افتراضياً في IOS (`lldp run`)، إرسال كل 30 ثانية واحتفاظ 120 ثانية.
+- LLDP: معيار IEEE 802.1AB، متوقف افتراضياً في IOS (`lldp run`)، إرسال كل 30 ثانية واحتفاظ 120 ثانية.
 - `Local Intrfce` هو الـ Port لديك، و`Port ID` هو الـ Port لدى الـ Neighbor.
 - `detail` يعرض عنوان الإدارة والإصدار، وفي CDP أيضاً الـ Native VLAN والـ Duplex.
 - على الـ Port: `no cdp enable`، و`no lldp transmit`/`no lldp receive` كل اتجاه منفصل.
@@ -1307,7 +1307,7 @@ flowchart LR
 
 1. التوثيق يقول إن `Gi1/0/50` في ASW1 متصل بـ DSW2، و`show cdp neighbors` يظهر عليه `DSW1` بـ `Port ID Gig 1/0/2`. ماذا تستنتج وما أثره؟
    <details><summary>الإجابة</summary>الـ Link متصل فعلياً بـ DSW1 على الـ Port `Gi1/0/2` لديه، فالتوثيق أو التوصيل خاطئ. الأثر أن ASW1 لا يملك مساراً إلى DSW2، فتعطل DSW1 يعزله كلياً رغم أن المخطط يوحي بالتكرار.</details>
-2. Server بنظام Linux يرسل LLDP، ولا يظهر في `show lldp neighbors` على Switch من Cisco، بينما الهواتف تظهر في CDP. ما أول أمر تفحصه؟
+2. لديك Server بنظام Linux يرسل LLDP، ولا يظهر في `show lldp neighbors` على Switch من Cisco، بينما الهواتف تظهر في CDP. ما أول أمر تفحصه؟
    <details><summary>الإجابة</summary>`show lldp`: الأرجح أن LLDP غير مفعل عموماً على الـ Switch لأنه متوقف افتراضياً في IOS؛ الحل `lldp run`، ثم التحقق من أن الـ Port لم يُعطل عليه `lldp receive`.</details>
 3. فصلت Cable بين جهازي Switch وما زال الـ Neighbor يظهر في `show cdp neighbors`. لماذا؟ ومتى يختفي؟
    <details><summary>الإجابة</summary>لأن المعلومة تبقى حتى ينتهي الـ Holdtime الذي بدأ عند آخر تحديث، وأقصاه 180 ثانية افتراضياً. يمكن مسحها فوراً بـ `clear cdp table`.</details>
@@ -1375,9 +1375,9 @@ flowchart LR
 
 النقطة الأولى في `.!!!!` أمر طبيعي غالباً: احتاج الـ Router إلى ARP لحل عنوان الـ Next Hop فأسقط الـ Packet الأولى.
 
-**4. ping الممتد (Extended ping).** اكتب `ping` وحدها في الوضع المميز فيسألك عن الحقول: عدد التكرار، وحجم الـ Packet، والـ Timeout، وعنوان أو **Interface المصدر**، وعلامة **DF**، ونوع الخدمة، ونمط البيانات، و**مدى أحجام متدرج** (Sweep). أهم استخداماته: **اختيار المصدر** لاختبار مسار العودة (الوجهة قد تعرف طريقها إلى شبكة الـ Interface الخارجة ولا تعرف طريقها إلى شبكة المستخدمين)، و**اختبار MTU** بحجم كبير مع DF، و**تكرار مرتفع** لكشف الفقد المتقطع. ويمكن كتابة كثير من ذلك في سطر واحد: `ping 10.20.20.10 source vlan 10 repeat 100 size 1500 df-bit`.
+**4. ping الممتد (Extended ping).** اكتب `ping` وحدها في الوضع المميز فيسألك عن الحقول: عدد التكرار، وحجم الـ Packet، والـ Timeout، ووعنوان المصدر أو **الـ Source Interface**، وعلامة **DF**، ونوع الخدمة، ونمط البيانات، و**مدى أحجام متدرج** (Sweep). أهم استخداماته: **اختيار المصدر** لاختبار مسار العودة (الوجهة قد تعرف طريقها إلى شبكة الـ Exit Interface ولا تعرف طريقها إلى شبكة المستخدمين)، و**اختبار MTU** بحجم كبير مع DF، و**تكرار مرتفع** لكشف الفقد المتقطع. ويمكن كتابة كثير من ذلك في سطر واحد: `ping 10.20.20.10 source vlan 10 repeat 100 size 1500 df-bit`.
 
-**5. traceroute.** يرسل Packets بقيم TTL متزايدة (1 ثم 2 ثم 3...)، فيرد كل Router في الطريق برسالة «انتهى العمر» (ICMP Time Exceeded)، فتعرف الـ Hops واحداً واحداً. في IOS يرسل UDP Packets إلى Ports عالية (تبدأ عادةً من 33434)، وفي Windows يرسل الأمر `tracert` Packets ICMP Echo. في المخرجات: `*` لا رد خلال الـ Timeout، و`!H` الجهاز غير قابل للوصول، و`!N` الشبكة غير قابلة للوصول، و`!A` ممنوع إدارياً (غالباً ACL)، و`!P` البروتوكول غير قابل للوصول. وتوقف التتبع عند Hop معين مع نجوم متتالية يدل غالباً على أن العطل بعد آخر Hop رد: مسار مفقود، أو ACL، أو مشكلة في مسار العودة. وصيغته الممتدة تسمح أيضاً باختيار المصدر.
+**5. traceroute.** يرسل Packets بقيم TTL متزايدة (1 ثم 2 ثم 3...)، فيرد كل Router في الطريق برسالة «انتهى العمر» (ICMP Time Exceeded)، فتعرف الـ Hops واحداً واحداً. في IOS يرسل UDP Packets إلى Ports عالية (تبدأ عادةً من 33434)، وفي Windows يرسل الأمر `tracert` رسائل ICMP Echo. في المخرجات: `*` لا رد خلال الـ Timeout، و`!H` الجهاز غير قابل للوصول، و`!N` الشبكة غير قابلة للوصول، و`!A` ممنوع إدارياً (غالباً ACL)، و`!P` البروتوكول غير قابل للوصول. وتوقف التتبع عند Hop معين مع نجوم متتالية يدل غالباً على أن العطل بعد آخر Hop رد: مسار مفقود، أو ACL، أو مشكلة في مسار العودة. وصيغته الممتدة تسمح أيضاً باختيار المصدر.
 
 **6. التقاط الـ Packets (Packet capture).** حين لا تكفي الأوامر، ترى الـ Packets نفسها. الوسائل: **Wireshark** على حاسوب، أو **SPAN** (نسخ حركة Port أو VLAN إلى Port عليه جهاز التقاط)، أو **الالتقاط المضمن (Embedded Packet Capture)** في IOS XE بالأمر `monitor capture`. والمطلوب في الامتحان «مخرجات» الالتقاط: أن تقرأ عناوين المصدر والوجهة في الطبقتين الثانية والثالثة، والبروتوكول، وعلامات TCP (SYN ثم SYN-ACK ثم ACK للـ Handshake، وRST للرفض)، وطلبات ARP بلا ردود، وطلبات DHCP بلا عروض، وإعادة الإرسال المتكررة. مثلاً: SYN يتكرر دون SYN-ACK يعني أن الـ Packet لا تصل أو أن الرد لا يعود، أما SYN يليه RST فيعني أن الـ Server وصل ورفض لأن الخدمة غير مستمعة على الـ Port.
 
@@ -1465,7 +1465,7 @@ flowchart TD
 
 #### الأخطاء الشائعة
 
-- **تنفيذ ping من الـ Router دون تحديد المصدر**، فينجح لأن عنوان الـ Interface الخارجة معروف، بينما لا يوجد مسار عودة إلى شبكة المستخدمين.
+- **تنفيذ ping من الـ Router دون تحديد المصدر**، فينجح لأن عنوان الـ Exit Interface معروف، بينما لا يوجد مسار عودة إلى شبكة المستخدمين.
 - **تفسير النقطة الأولى في `.!!!!` على أنها مشكلة**؛ هي غالباً ARP.
 - **الاعتماد على traceroute وحده** مع أن بعض الأجهزة لا ترد عند انتهاء الـ TTL أو تُقيَّد رسائل ICMP عندها، فتظهر `*` دون عطل حقيقي.
 - **سجلات بلا طوابع زمنية دقيقة أو بلا NTP**، فيستحيل ربط الأحداث بين جهازين.
@@ -1476,11 +1476,11 @@ flowchart TD
 
 هذا القسم نفسه دليل للاستكشاف، والخلاصة كخطوات عملية لأي عطل اتصال:
 
-1. ping الـ Gateway من الجهاز، ثم ping من الـ Gateway إلى الوجهة **بمصدر شبكة المستخدم**.
+1. نفّذ ping إلى الـ Gateway من الجهاز، ثم ping من الـ Gateway إلى الوجهة **بمصدر شبكة المستخدم**.
 2. إذا فشل: `show ip interface brief` و`show ip route <dest>` و`show ip arp` على كل جهاز في المسار.
 3. في الطبقة الثانية: `show mac address-table address <mac>` و`show interfaces status` و`show interfaces trunk` و`show spanning-tree vlan <id>`.
 4. `show logging` بحثاً عن: `UPDOWN` و`ERR_DISABLE` و`BPDUGUARD` و`MACFLAP` و`NATIVE_VLAN_MISMATCH` وتغيرات OSPF Neighbors.
-5. traceroute بالمصدر نفسه لتحديد آخر Hop سليم، ثم ping الممتد بحجم كبير وDF إذا كانت الشكوى في الملفات الكبيرة فقط.
+5. نفّذ traceroute بالمصدر نفسه لتحديد آخر Hop سليم، ثم ping الممتد بحجم كبير وDF إذا كانت الشكوى في الملفات الكبيرة فقط.
 6. إذا كان الاتصال في الطبقة الثالثة سليماً والتطبيق لا يعمل: التقاط الـ Packets لرؤية الـ Handshake وأي RST أو إعادة إرسال، ومراجعة `show access-lists`.
 7. لتشغيل الجهاز: `show version` (هل أعيد التشغيل؟ ولماذا؟) و`show processes cpu sorted` و`show environment`.
 
@@ -1505,7 +1505,7 @@ flowchart TD
    <details><summary>الإجابة</summary>في الجهاز الثاني وما بعده: هل يملك مساراً إلى الوجهة؟ وهل الـ Hop الثالث يعمل؟ وهل يوجد مسار عودة من الـ Hop الثالث إلى المصدر؟ وهل توجد ACL أو Firewall يمنع الحركة بعد الـ Hop الثاني؟</details>
 5. التقاط على الـ Port الموصول بالـ Server يظهر SYN من الـ Client يليه RST من الـ Server. ما المعنى؟
    <details><summary>الإجابة</summary>الاتصال في الطبقتين الثانية والثالثة سليم، فالـ Packet وصلت والـ Server رد، لكن لا خدمة تستمع على الـ Port المطلوب أو أن الـ Server يرفض الاتصال. المشكلة في التطبيق أو الـ Port، لا في الشبكة.</details>
-6. Server لا يصل إليه أحد، و`show ip arp` على الـ Gateway الخاص به يُظهر عنوانه `Incomplete`. ما الخطوة التالية؟
+6. لديك Server لا يصل إليه أحد، و`show ip arp` على الـ Gateway الخاص به يُظهر عنوانه `Incomplete`. ما الخطوة التالية؟
    <details><summary>الإجابة</summary>النزول إلى الطبقة الثانية: `show mac address-table` (هل تعلّم الـ Switch عنوان الـ Server؟)، و`show interfaces status` للـ Port الموصول به (`err-disabled`؟ VLAN خاطئة؟)، و`show logging` لمعرفة سبب أي إغلاق، و`show interfaces trunk` إن كان الـ Server على Switch آخر.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1541,7 +1541,7 @@ flowchart TD
 
 الهدف 2.5 تغير فعله من «فسّر» (Interpret) في الإصدار 1.1 إلى **«اضبط» (Configure) عمليات Rapid PVST+**. أي أن المطلوب الآن أن تختار أنت أين يكون الـ Root Bridge، وأن تكتب الأوامر، ثم تتنبأ بأدوار الـ Ports وتتحقق منها.
 
-**لماذا الـ Spanning Tree؟** الـ Links المتكررة بين الـ Switches ضرورية للتوافر، لكنها تصنع Loops في الطبقة الثانية. والـ Ethernet Frame ليس فيه عمر (TTL)، فيدور الـ Broadcast Frame في الـ Loop إلى ما لا نهاية (عاصفة Broadcast أو Broadcast storm)، وتتذبذب جداول MAC. وبروتوكول STP يبني من الشبكة شجرة بلا Loops بحجب بعض الـ Ports، ويعيد فتحها إذا تعطل المسار الأساسي. و**Rapid PVST+** هو تطبيق Cisco الذي يشغّل نسخة مستقلة من **RSTP (IEEE 802.1w)** لكل VLAN، فيمكن أن يكون لكل VLAN Root Bridge مختلف ومسار مختلف. يُفعَّل بالأمر `spanning-tree mode rapid-pvst`، وهو الوضع الافتراضي في كثير من Switches Catalyst الحديثة، بينما كان PVST+ الكلاسيكي هو الافتراضي في المنصات الأقدم؛ تحقق بـ `show spanning-tree summary`.
+**لماذا الـ Spanning Tree؟** الـ Links المتكررة بين الـ Switches ضرورية للتوافر، لكنها تصنع Loops في الطبقة الثانية. والـ Ethernet Frame ليس فيه عمر (TTL)، فيدور الـ Broadcast Frame في الـ Loop إلى ما لا نهاية (عاصفة Broadcast أو Broadcast storm)، وتتذبذب جداول MAC. وبروتوكول STP يبني من الشبكة شجرة بلا Loops بحجب بعض الـ Ports، ويعيد فتحها إذا تعطل المسار الأساسي. و**Rapid PVST+** هو تطبيق من Cisco يشغّل نسخة مستقلة من **RSTP (IEEE 802.1w)** لكل VLAN، فيمكن أن يكون لكل VLAN Root Bridge مختلف ومسار مختلف. يُفعَّل بالأمر `spanning-tree mode rapid-pvst`، وهو الوضع الافتراضي في كثير من Catalyst Switches الحديثة، بينما كان الإصدار الكلاسيكي PVST+ هو الافتراضي في المنصات الأقدم؛ تحقق بـ `show spanning-tree summary`.
 
 **معرف الـ Bridge (Bridge ID — BID)** ثمانية بايتات: **أولوية** (Priority) طولها 16 بتاً ثم **عنوان MAC** للـ Switch. ومع **معرف النظام الممتد (Extended System ID)** المفعل افتراضياً، تنقسم الأولوية إلى 4 بتات للأولوية الفعلية و12 بتاً لرقم الـ VLAN. لذلك:
 
@@ -1552,9 +1552,9 @@ flowchart TD
 
 - `spanning-tree vlan 10 priority 24576` قيمة صريحة.
 - `spanning-tree vlan 10 root primary`: **أمر ماكرو** يحسب القيمة مرة واحدة ويكتبها في الإعداد: 24576، أو إذا كان الـ Root الحالي أولويته أقل من ذلك، قيمة أقل منه بـ 4096. وليس «ضماناً دائماً»: لو أُضيف لاحقاً Switch بأولوية أقل لأصبح هو الـ Root.
-- `spanning-tree vlan 10 root secondary`: يكتب **28672**، فيصبح هذا الـ Switch **الـ Root الثانوي** الذي يتولى إذا تعطل الأساسي، لأن قيمته أقل من 32768 الافتراضية في بقية الـ Switches.
+- `spanning-tree vlan 10 root secondary`: يكتب **28672**، فيصبح هذا الـ Switch **الـ Secondary Root** الذي يتولى إذا تعطل الأساسي، لأن قيمته أقل من 32768 الافتراضية في بقية الـ Switches.
 
-**الخطوة 2 — الـ Root port.** كل Switch ليس Root يختار Port **واحداً** هو أقرب الـ Ports لديه إلى الـ Root بمعيار **الـ Cost الكلي للمسار إلى الـ Root (Root path cost)**، وهو مجموع الـ Cost للـ Ports **الداخلة** على الطريق. وعند التساوي: أقل BID للـ Neighbor المرسِل، ثم أقل **معرف Port** (Port ID) للمرسِل، وهو أولوية الـ Port (وقيمتها الافتراضية 128، وتُضبط بمضاعفات 16 بالأمر `spanning-tree vlan <id> port-priority`) مع رقم الـ Port.
+**الخطوة 2 — الـ Root port.** كل Switch ليس Root يختار Port **واحداً** هو أقرب الـ Ports لديه إلى الـ Root بمعيار **الـ Root Path Cost**، أي الـ Cost الكلي للمسار إلى الـ Root، وهو مجموع الـ Cost للـ Ports **الداخلة** على الطريق. وعند التساوي: أقل BID للـ Neighbor المرسِل، ثم أقل **معرف Port** (Port ID) للمرسِل، وهو أولوية الـ Port (وقيمتها الافتراضية 128، وتُضبط بمضاعفات 16 بالأمر `spanning-tree vlan <id> port-priority`) مع رقم الـ Port.
 
 | السرعة | الـ Cost بالطريقة القصيرة (short) | الـ Cost بالطريقة الطويلة (long) |
 |---|---|---|
@@ -1565,15 +1565,15 @@ flowchart TD
 
 الطريقة الافتراضية تختلف حسب المنصة والإصدار، وتُغيَّر بـ `spanning-tree pathcost method long`، ويجب توحيدها في كل الـ Switches. ويمكن تعديل الـ Cost لـ Port معين يدوياً بـ `spanning-tree vlan <id> cost <value>`.
 
-**الخطوة 3 — الـ Designated port.** لكل **مقطع** (Segment، أي Link) Designated Port واحد يمرر الحركة نحو ذلك المقطع: الـ Port الذي يعلن أقل Cost إلى الـ Root، ثم أقل BID. **كل الـ Ports على الـ Root Bridge معيّنة (Designated)** دائماً.
+**الخطوة 3 — الـ Designated port.** لكل **مقطع** (Segment، أي Link) يوجد Designated Port واحد يمرر الحركة نحو ذلك المقطع: الـ Port الذي يعلن أقل Cost إلى الـ Root، ثم أقل BID. **كل الـ Ports على الـ Root Bridge معيّنة (Designated)** دائماً.
 
-**الخطوة 4 — بقية الـ Ports.** الـ Port الذي ليس Root Port ولا Designated Port يصبح في RSTP **بديلاً (Alternate)** إذا كان يتلقى BPDU أفضل من Switch آخر (مسار احتياطي إلى الـ Root جاهز للتحول فوراً)، أو **احتياطياً (Backup)** إذا كان يتلقى BPDU من Port آخر على الـ Switch نفسه (وسط مشترك، نادر اليوم). والـ **Edge Port (Port الحافة)** هو الـ Port المتجه نحو جهاز طرفي (PortFast). والـ **Disabled** Port مغلق. هذه هي «أسماء الـ Ports الأخرى» في نص الموضوع، وتفاصيل الأدوار والحالات في 2.5.b.
+**الخطوة 4 — بقية الـ Ports.** الـ Port الذي ليس Root Port ولا Designated Port يصبح في RSTP **بديلاً (Alternate)** إذا كان يتلقى BPDU أفضل من Switch آخر (مسار احتياطي إلى الـ Root جاهز للتحول فوراً)، أو **احتياطياً (Backup)** إذا كان يتلقى BPDU من Port آخر على الـ Switch نفسه (وسط مشترك، نادر اليوم). والـ **Edge Port** هو الـ Port المتجه نحو جهاز طرفي (PortFast). والـ **Disabled** Port مغلق. هذه هي «أسماء الـ Ports الأخرى» في نص الموضوع، وتفاصيل الأدوار والحالات في 2.5.b.
 
-**تصميم مهم:** ضع الـ Root الأساسي لكل VLAN على Switch التوزيع الذي يحمل **الـ Gateway النشط** في HSRP/VRRP لتلك الـ VLAN (الهدف 3.4)، والـ Root الثانوي على الآخر، فيسلك المسار في الطبقتين الطريق نفسه. ومع Rapid PVST+ يمكنك تطبيق **الـ Load Balancing**: DSW1 هو الـ Root لـ VLAN 10 والثانوي لـ 20، وDSW2 بالعكس.
+**تصميم مهم:** ضع الـ Primary Root لكل VLAN على الـ Distribution Switch الذي يحمل **الـ Active Gateway** في HSRP/VRRP لتلك الـ VLAN (الهدف 3.4)، والـ Secondary Root على الآخر، فيسلك المسار في الطبقتين الطريق نفسه. ومع Rapid PVST+ يمكنك تطبيق **الـ Load Balancing**: DSW1 هو الـ Root لـ VLAN 10 والثانوي لـ 20، وDSW2 بالعكس.
 
 #### مثال عملي
 
-ثلاثة Switches: DSW1 وDSW2 للتوزيع، وASW1 للوصول. الـ Links: ASW1–DSW1 بسرعة 1 جيجابت (الـ Cost 4)، وASW1–DSW2 بسرعة 1 جيجابت (4)، وDSW1–DSW2 بسرعة 10 جيجابت (2). نريد أن يكون DSW1 الـ Root الأساسي لـ VLAN 10 وDSW2 الثانوي، والعكس لـ VLAN 20.
+ثلاثة Switches: DSW1 وDSW2 للتوزيع، وASW1 للوصول. والـ Links هي ASW1–DSW1 بسرعة 1 جيجابت (الـ Cost 4)، وASW1–DSW2 بسرعة 1 جيجابت (4)، وDSW1–DSW2 بسرعة 10 جيجابت (2). نريد أن يكون DSW1 هو الـ Primary Root لـ VLAN 10 وDSW2 هو الـ Secondary Root، والعكس لـ VLAN 20.
 
 ```text
 DSW1(config)# spanning-tree mode rapid-pvst
@@ -1594,7 +1594,7 @@ ASW1(config)# spanning-tree mode rapid-pvst
 | DSW2 | مباشرة إلى DSW1 | 2 | الـ Port نحو DSW1 |
 | DSW2 | عبر ASW1 | 4 + 4 = 8 | — |
 
-على المقطع ASW1–DSW2: يعلن DSW2 قيمة Cost تساوي 2 ويعلن ASW1 القيمة 4، فيكون الـ Port في DSW2 **معيّناً**، والـ Port `Gi1/0/50` في ASW1 **بديلاً** (محجوباً). وبالطريقة الطويلة تبقى النتيجة نفسها: الـ Cost من ASW1 إلى الـ Root يساوي 20,000 مباشرة مقابل 22,000 عبر DSW2، وعلى المقطع ASW1–DSW2 يعلن DSW2 Cost 2,000 مقابل 20,000 من ASW1.
+على المقطع ASW1–DSW2: يعلن DSW2 قيمة Cost تساوي 2 ويعلن ASW1 القيمة 4، فيكون الـ Port في DSW2 **معيّناً**، والـ Port `Gi1/0/50` في ASW1 **بديلاً** (محجوباً). وبالطريقة الطويلة تبقى النتيجة نفسها: الـ Cost من ASW1 إلى الـ Root يساوي 20,000 مباشرة مقابل 22,000 عبر DSW2، وعلى المقطع ASW1–DSW2 يعلن DSW2 قيمة Cost تساوي 2,000 مقابل 20,000 من ASW1.
 
 ```text
 ASW1# show spanning-tree vlan 10
@@ -1634,7 +1634,7 @@ flowchart TB
 - **حساب الـ Cost على الـ Ports الخارجة** بدلاً من الداخلة باتجاه الـ Root.
 - **نسيان أن الـ Root Bridge لا يملك Root Port**، وأن كل الـ Ports فيه معيّنة.
 - **خلط طريقتي الـ Cost** بين الـ Switches، فتنتج مسارات غير متوقعة.
-- **ترك الـ Root على Switch وصول** لأنه أقدم جهاز بأقل MAC.
+- **ترك الـ Root على Access Switch** لأنه أقدم جهاز بأقل MAC.
 
 #### استكشاف الأعطال
 
@@ -1660,13 +1660,13 @@ flowchart TB
    <details><summary>الإجابة</summary>صاحب العنوان `0011.1111.0001` لأن الأولويات متساوية (32768 + 30 = 32798) فيُحسم بأقل MAC. الأولوية المعروضة 32798.</details>
 2. ضبطت `spanning-tree vlan 10 root primary` على DSW1 والـ Root الحالي أولويته 32778. ماذا يكتب الأمر؟ وماذا يحدث لو أُضيف لاحقاً Switch بأولوية 4096؟
    <details><summary>الإجابة</summary>يكتب `priority 24576`. والـ Switch الجديد بأولوية 4096 (المعروضة 4106) يصبح الـ Root لأن الماكرو لا يعيد الحساب. الحماية من ذلك بأولوية صريحة منخفضة وبـ Root guard.</details>
-3. Switch ليس Root له مساران إلى الـ Root: الأول عبر Link مباشر بسرعة 1 جيجابت، والثاني عبر اثنين من الـ Links بسرعة 10 جيجابت. أيهما يختار بالطريقة القصيرة؟
+3. لديك Switch ليس Root له مساران إلى الـ Root: الأول عبر Link مباشر بسرعة 1 جيجابت، والثاني عبر اثنين من الـ Links بسرعة 10 جيجابت. أيهما يختار بالطريقة القصيرة؟
    <details><summary>الإجابة</summary>بالطريقة القصيرة تتعادل قيمتا الـ Cost: المسار المباشر 4، والمسار عبر الـ Links بسرعة 10 جيجابت 2 + 2 = 4. فيُحسم التعادل بأقل BID للـ Neighbor المرسِل، والـ Neighbor في المسار المباشر هو الـ Root نفسه، وهو صاحب أقل BID في الشبكة، فيُختار **المسار المباشر** رغم أنه أبطأ. أما بالطريقة الطويلة فقيمتا الـ Cost هما 20,000 مقابل 2,000 + 2,000 = 4,000، فيُختار المسار عبر 10 جيجابت. وهذا مثال على فائدة الطريقة الطويلة مع السرعات العالية.</details>
-4. لماذا يُستحسن أن يكون الـ Root في VLAN 10 هو نفسه الـ Switch النشط في HSRP لـ VLAN 10؟
-   <details><summary>الإجابة</summary>كي تسلك الحركة من الـ Access Layer إلى الـ Gateway النشط أقصر مسار في الطبقة الثانية مباشرة، بدلاً من أن تذهب إلى الـ Switch الآخر ثم تعبر الـ Link بين جهازي Switch التوزيع.</details>
+4. لماذا يُستحسن أن يكون الـ Root في VLAN 10 هو نفسه الـ Switch الذي يكون Active في HSRP لـ VLAN 10؟
+   <details><summary>الإجابة</summary>كي تسلك الحركة من الـ Access Layer إلى الـ Active Gateway أقصر مسار في الطبقة الثانية مباشرة، بدلاً من أن تذهب إلى الـ Switch الآخر ثم تعبر الـ Link بين الـ Distribution Switches.</details>
 5. ما الفرق بين Alternate Port وBackup Port؟
    <details><summary>الإجابة</summary>الـ Alternate يتلقى BPDU أفضل من Switch **آخر**، فهو مسار بديل إلى الـ Root. والـ Backup يتلقى BPDU من Port آخر على **الـ Switch نفسه** عبر وسط مشترك، فهو احتياط لـ Designated Port، ونادر في الشبكات الحديثة.</details>
-6. تريد أن يصبح DSW2 الـ Root لـ VLAN 20 والثانوي لـ VLAN 10. اكتب الأمرين.
+6. تريد أن يصبح DSW2 هو الـ Primary Root لـ VLAN 20 والـ Secondary Root لـ VLAN 10. اكتب الأمرين.
    <details><summary>الإجابة</summary>`spanning-tree vlan 20 root primary` و`spanning-tree vlan 10 root secondary` (أو أولويات صريحة: `spanning-tree vlan 20 priority 24576` و`spanning-tree vlan 10 priority 28672`).</details>
 
 #### اللابات وبنك الأسئلة
@@ -1683,7 +1683,7 @@ flowchart TB
 
 #### الشرح
 
-في Rapid PVST+ يُوصف كل Port في كل VLAN بصفتين منفصلتين: **الدور (Role)**، أي وظيفته في الشجرة، و**الحالة (State)**، أي ما يفعله بالـ Frames الآن. الفصل بينهما هو أحد أهم تحسينات RSTP على STP الكلاسيكي (802.1D).
+في Rapid PVST+ يُوصف كل Port في كل VLAN بصفتين منفصلتين: **الدور (Role)**، أي وظيفته في الشجرة، و**الحالة (State)**، أي ما يفعله بالـ Frames الآن. الفصل بينهما هو أحد أهم تحسينات RSTP على الإصدار الكلاسيكي من STP (802.1D).
 
 **الأدوار:**
 
@@ -1695,7 +1695,7 @@ flowchart TB
 | احتياطي (Backup) | `Back` | احتياط لـ Designated Port على الـ Switch نفسه (وسط مشترك) | Discarding |
 | معطّل (Disabled) | — | Port مغلق إدارياً أو غير متصل | لا يشارك |
 
-ويُضاف إلى ذلك مفهوم **الـ Edge port (Port الحافة)**: وهو ليس دوراً مستقلاً بل خاصية، فالـ Edge Port يكون عادةً معيّناً، ويظهر في عمود Type بكلمة `Edge`.
+ويُضاف إلى ذلك مفهوم **الـ Edge Port**: وهو ليس دوراً مستقلاً بل خاصية، فالـ Edge Port يكون عادةً معيّناً، ويظهر في عمود Type بكلمة `Edge`.
 
 **الحالات:** اختصر RSTP حالات 802.1D الخمس إلى ثلاث:
 
@@ -1711,15 +1711,15 @@ flowchart TB
 
 **لماذا RSTP سريع؟** في 802.1D كان الـ Port ينتظر انقضاء Max Age (20 ثانية) ثم Listening (15) ثم Learning (15)، أي حتى 50 ثانية. أما RSTP فيتجنب الانتظار بثلاث آليات:
 
-1. **الـ Port البديل جاهز مسبقاً.** إذا تعطل الـ Root Port، يتحول الـ Port البديل إلى Root Port وإلى Forwarding فوراً تقريباً، دون انتظار الـ Timers.
-2. **الـ Handshake (Proposal/Agreement)** على الـ Links **من نقطة إلى نقطة** (Point-to-point): الـ Designated Port الجديد يرسل BPDU فيه علامة «اقتراح»، فيحجب الـ Switch المجاور الـ Ports غير الطرفية (Non-edge) لديه مؤقتاً (Sync) ويرد «موافقة»، فينتقل الـ Port إلى Forwarding خلال جزء من الثانية، ثم تنتقل الـ Handshake إلى الأسفل خطوة خطوة.
+1. **الـ Alternate Port جاهز مسبقاً.** إذا تعطل الـ Root Port، يتحول الـ Alternate Port إلى Root Port وإلى Forwarding فوراً تقريباً، دون انتظار الـ Timers.
+2. **الـ Handshake (Proposal/Agreement)** على الـ Links **من نقطة إلى نقطة** (Point-to-point): الـ Designated Port الجديد يرسل BPDU فيه علامة «اقتراح»، فيحجب الـ Switch المجاور الـ Non-edge Ports لديه مؤقتاً (Sync) ويرد «موافقة»، فينتقل الـ Port إلى Forwarding خلال جزء من الثانية، ثم تنتقل الـ Handshake إلى الأسفل خطوة خطوة.
 3. **الـ Edge Ports** تنتقل إلى Forwarding مباشرة (الموضوع 2.5.c).
 
 **نوع الـ Link (Link type)** يحدد إمكان الـ Handshake: `P2p` تُستنتج تلقائياً من Full duplex، و`Shr` (Shared) من Half duplex، وفي الـ Link المشترك يرجع الـ Port إلى الـ Timers البطيئة. يمكن فرض النوع بـ `spanning-tree link-type point-to-point`.
 
 **الـ Timers ورسائل BPDU:** في RSTP يرسل **كل Switch** BPDU كل **Hello time (2 ثانية)** على الـ Designated Ports لديه، وليس الـ Root وحده كما في 802.1D، ويُعتبر الـ Neighbor مفقوداً بعد **ثلاث** رسائل Hello فائتة (نحو 6 ثوانٍ) بدلاً من انتظار Max Age. وتبقى الـ Timers Max Age = 20 وForward Delay = 15 موجودة للتوافق ولحالات الـ Links المشتركة أو الـ Neighbors من 802.1D.
 
-**تغير الـ Topology (Topology change).** في RSTP لا يُعد تغييراً إلا انتقال **Port ليس Edge** إلى Forwarding. حينها يرسل الـ Switch BPDU بعلامة TC على الـ Ports لديه، ويمسح عناوين MAC المتعلمة على الـ Ports الأخرى غير الطرفية (Non-edge)، كي يُعاد تعلمها على المسار الجديد. أما الـ Edge Ports التي تتذبذب (حاسوب يُطفأ ويُشغَّل) فلا تُسبب أي تغيير، وهذا سبب إضافي لتفعيل PortFast.
+**تغير الـ Topology (Topology change).** في RSTP لا يُعد تغييراً إلا انتقال **Port ليس Edge** إلى Forwarding. حينها يرسل الـ Switch BPDU بعلامة TC على الـ Ports لديه، ويمسح عناوين MAC المتعلمة على الـ Non-edge Ports الأخرى، كي يُعاد تعلمها على المسار الجديد. أما الـ Edge Ports التي تتذبذب (حاسوب يُطفأ ويُشغَّل) فلا تُسبب أي تغيير، وهذا سبب إضافي لتفعيل PortFast.
 
 #### مثال عملي
 
@@ -1763,10 +1763,10 @@ sequenceDiagram
 
 #### الأخطاء الشائعة
 
-- **خلط الدور بالحالة**: «الـ Port Alternate» دور، و«Discarding» حالة؛ والـ Designated Port قد يكون مؤقتاً في Discarding أثناء الـ Handshake.
+- **خلط الدور بالحالة**: «Alternate Port» دور، و«Discarding» حالة؛ والـ Designated Port قد يكون مؤقتاً في Discarding أثناء الـ Handshake.
 - **الظن أن Discarding يتعلم عناوين MAC**؛ التعلم يبدأ في Learning.
 - **توقع تقارب سريع على Link يعمل بـ Half duplex**؛ نوعه `Shr` فتعود الـ Timers البطيئة.
-- **قراءة `BLK` في RSTP على أنها Blocking الكلاسيكية**؛ هي Discarding.
+- **قراءة `BLK` في RSTP على أنها حالة Blocking القديمة في 802.1D**؛ هي Discarding.
 - **نسيان أن الـ Edge Ports لا تولد تغيير Topology**، فيُبحث عن سبب TC في الـ Ports الموصولة بالحواسيب بدلاً من الـ Links بين الـ Switches.
 
 #### استكشاف الأعطال
@@ -1790,10 +1790,10 @@ sequenceDiagram
 #### أسئلة مراجعة
 
 1. ما الفرق بين حالتي Discarding وLearning في RSTP؟
-   <details><summary>الإجابة</summary>كلتاهما لا تمرر Frames البيانات، لكن Learning يتعلم عناوين MAC من الـ Frames الواردة تمهيداً للـ Forwarding، بينما Discarding لا يتعلم ولا يمرر.</details>
-2. Port يظهر `Altn BLK`. ماذا يحدث له إذا تعطل الـ Root Port على الـ Switch نفسه؟
+   <details><summary>الإجابة</summary>كلتاهما لا تمرر Data Frames، لكن Learning يتعلم عناوين MAC من الـ Frames الواردة تمهيداً للـ Forwarding، بينما Discarding لا يتعلم ولا يمرر.</details>
+2. لديك Port يظهر `Altn BLK`. ماذا يحدث له إذا تعطل الـ Root Port على الـ Switch نفسه؟
    <details><summary>الإجابة</summary>يتحول فوراً تقريباً إلى Root Port في حالة Forwarding، لأن RSTP أعده مسبقاً بديلاً، دون انتظار الـ Timers مثل Max Age أو Forward Delay.</details>
-3. Link بين جهازي Switch يعمل بـ Half duplex بسبب خطأ في التفاوض. كيف يؤثر ذلك على تقارب RSTP؟
+3. لديك Link بين جهازي Switch يعمل بـ Half duplex بسبب خطأ في التفاوض. كيف يؤثر ذلك على تقارب RSTP؟
    <details><summary>الإجابة</summary>يصبح نوع الـ Link `Shr` (مشترك)، فلا تجري الـ Handshake السريعة (Proposal/Agreement)، ويعود الـ Port إلى الانتقال بالـ Timers (Forward Delay)، فيبطؤ التقارب. والحل إصلاح الـ Duplex أو فرض `link-type point-to-point` إن كان الـ Link فعلاً من نقطة إلى نقطة.</details>
 4. لماذا لا يسبب إطفاء حاسوب على Port مفعّل عليه PortFast تغيير Topology في RSTP؟
    <details><summary>الإجابة</summary>لأن RSTP لا يعد تغييراً إلا انتقال Port ليس Edge إلى Forwarding؛ والـ Edge Ports مستثناة، فلا تُرسل علامة TC ولا تُمسح جداول MAC.</details>
@@ -1837,7 +1837,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-Switch وصول: كل الـ Ports الموصولة بالحواسيب تصبح Edge بأمر عام مع BPDU guard، والـ Trunk Port نحو Server افتراضي يُضبط Edge صراحة، والـ Links العلوية بلا PortFast.
+على Access Switch: كل الـ Ports الموصولة بالحواسيب تصبح Edge بأمر عام مع BPDU guard، والـ Trunk Port نحو Server افتراضي يُضبط Edge صراحة، والـ Uplinks بلا PortFast.
 
 ```text
 ASW1(config)# spanning-tree mode rapid-pvst
@@ -1864,7 +1864,7 @@ Gi1/0/49            Root FWD 4         128.49   P2p
 Gi1/0/50            Altn BLK 4         128.50   P2p
 ```
 
-المخرجات تمثيلية، ونص التحذير يختلف حسب الإصدار. لاحظ `Edge` في عمود Type للـ Port `Gi1/0/5` (حاسوب) و`Gi1/0/40` (Trunk نحو Server)، وغيابها عن الـ Links العلوية لأنها Trunks لم نطبق عليها `portfast trunk`، والأمر العام لا يشمل الـ Trunks.
+المخرجات تمثيلية، ونص التحذير يختلف حسب الإصدار. لاحظ `Edge` في عمود Type للـ Port `Gi1/0/5` (حاسوب) و`Gi1/0/40` (Trunk نحو Server)، وغيابها عن الـ Uplinks لأنها Trunks لم نطبق عليها `portfast trunk`، والأمر العام لا يشمل الـ Trunks.
 
 **مقارنة زمنية** لحاسوب يُشغَّل على Access Port:
 
@@ -1898,7 +1898,7 @@ flowchart LR
 3. `show spanning-tree vlan <id>`: كلمة `Edge` في عمود Type.
 4. `show running-config | include portfast`: الأوامر العامة الموجودة.
 5. جهاز يأخذ عنوان APIPA بعد الإقلاع ثم يحصل على عنوان صحيح لاحقاً: علامة كلاسيكية على غياب PortFast.
-6. Port مفعّل عليه PortFast يفقد صفة Edge: إنه يستقبل BPDU، فابحث عن جهاز يعمل كـ Bridge خلفه.
+6. إذا فقد Port مفعّل عليه PortFast صفة Edge فهو يستقبل BPDU، فابحث عن جهاز يعمل كـ Bridge خلفه.
 
 #### نقاط مهمة للامتحان
 
@@ -1916,9 +1916,9 @@ flowchart LR
    <details><summary>الإجابة</summary>لأن الأمر العام يطبَّق على الـ Access Ports فقط. الحل على الـ Port نفسه: `spanning-tree portfast trunk` (أو `spanning-tree portfast edge trunk` حسب الإصدار).</details>
 3. ماذا يحدث في RSTP إذا وصلت BPDU إلى Port مفعّل عليه PortFast دون BPDU guard؟
    <details><summary>الإجابة</summary>يفقد الـ Port صفة الـ Edge ويصبح Port عادياً يشارك في حساب الشجرة، فقد يُحجب أو يبقى في حالة Forwarding حسب دوره. لا يُغلق الـ Port.</details>
-4. لماذا لا تضع PortFast على الـ Link بين Switch الوصول وSwitch التوزيع لتسريع التقارب؟
+4. لماذا لا تضع PortFast على الـ Link بين الـ Access Switch والـ Distribution Switch لتسريع التقارب؟
    <details><summary>الإجابة</summary>لأن الـ Port سيمرر الحركة فوراً قبل أن تتحقق الشجرة من عدم وجود Loop، فقد تتكون Loop مؤقتة. والـ Links بين الـ Switches تتقارب أصلاً بسرعة بالـ Handshake (Proposal/Agreement) دون حاجة إلى PortFast.</details>
-5. لماذا يقلل PortFast الغمر (Flooding) في الشبكة؟
+5. لماذا يؤدي PortFast إلى تقليل الغمر (Flooding) في الشبكة؟
    <details><summary>الإجابة</summary>لأن تذبذب الـ Edge Ports لا يُرسل إشعار تغيير Topology، فلا تُمسح جداول MAC في الـ Switches الأخرى، فلا تضطر إلى غمر الـ Frames حتى تعيد التعلم.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1944,12 +1944,12 @@ flowchart LR
 - عاماً: `spanning-tree portfast bpduguard default` (أو `portfast edge bpduguard default`)، ويطبَّق على الـ Ports التي تعمل كـ Edge فعلياً.
 - الاسترجاع: يدوياً بـ `shutdown` ثم `no shutdown` بعد إزالة السبب، أو تلقائياً بـ `errdisable recovery cause bpduguard` مع `errdisable recovery interval <ثوانٍ>` (الافتراضي 300 ثانية). الاسترجاع التلقائي دون إزالة السبب يعني أن الـ Port سيُغلق مجدداً.
 
-**2. حماية الـ Root (Root guard).** تُفعَّل على **الـ Designated Ports** التي يجب ألا يأتي منها الـ Root أبداً، أي الـ Ports في Switches التوزيع النازلة نحو Switches الوصول، أو الـ Ports نحو شبكة شريك أو Client. إذا استقبل الـ Port **BPDU أفضل (Superior)**، أي BPDU تعلن Root أفضل من الـ Root الحالي، لا يقبلها الـ Switch، بل يضع الـ Port في حالة **root-inconsistent** (محجوب، لا يمرر) لتلك الـ VLAN. وعندما تتوقف الـ BPDU الأفضل يعود الـ Port **تلقائياً** إلى عمله دون تدخل.
+**2. حماية الـ Root (Root guard).** تُفعَّل على **الـ Designated Ports** التي يجب ألا يأتي منها الـ Root أبداً، أي الـ Downlink Ports في الـ Distribution Switches نحو الـ Access Switches، أو الـ Ports نحو شبكة شريك أو Client. إذا استقبل الـ Port **Superior BPDU**، أي BPDU تعلن Root أفضل من الـ Root الحالي، لا يقبلها الـ Switch، بل يضع الـ Port في حالة **root-inconsistent** (محجوب، لا يمرر) لتلك الـ VLAN. وعندما تتوقف الـ Superior BPDU يعود الـ Port **تلقائياً** إلى عمله دون تدخل.
 
 - على الـ Port: `spanning-tree guard root`.
 - تحمي **مكان الـ Root** الذي صممته في 2.5.a.
 
-**3. حماية الـ Loop (Loop guard).** تُفعَّل على الـ Ports **غير المعيّنة**، أي الـ **Root Ports والـ Alternate Ports** على الـ Links من نقطة إلى نقطة بين الـ Switches. المشكلة التي تعالجها: Link ألياف يفقد اتجاه الاستقبال (Unidirectional link)، فيتوقف وصول BPDU إلى Port بديل محجوب، فيظن الـ Switch أن الـ Neighbor اختفى ويحوّل الـ Port إلى Designated Port يمرر الحركة، فتتكون Loop. ومع Loop guard، إذا توقفت BPDU عن الوصول إلى Port غير معيّن، يوضع في حالة **loop-inconsistent** (محجوب) بدلاً من أن يمرر الحركة. وحين تعود BPDU يعود **تلقائياً**.
+**3. حماية الـ Loop (Loop guard).** تُفعَّل على الـ Ports **غير المعيّنة**، أي الـ **Root Ports والـ Alternate Ports** على الـ Links من نقطة إلى نقطة بين الـ Switches. المشكلة التي تعالجها: Link ألياف يفقد اتجاه الاستقبال (Unidirectional link)، فيتوقف وصول BPDU إلى Alternate Port محجوب، فيظن الـ Switch أن الـ Neighbor اختفى ويحوّل الـ Port إلى Designated Port يمرر الحركة، فتتكون Loop. ومع Loop guard، إذا توقفت BPDU عن الوصول إلى Port غير معيّن، يوضع في حالة **loop-inconsistent** (محجوب) بدلاً من أن يمرر الحركة. وحين تعود BPDU يعود **تلقائياً**.
 
 - على الـ Port: `spanning-tree guard loop`، أو عاماً: `spanning-tree loopguard default`.
 - Root guard وLoop guard **لا يُجمعان على الـ Port نفسه**: الأول للـ Designated Ports والثاني للـ Root Ports والـ Alternate Ports.
@@ -1958,14 +1958,14 @@ flowchart LR
 | الميزة | أين | ما يطلقها | النتيجة | الاسترجاع |
 |---|---|---|---|---|
 | BPDU guard | الـ Edge Ports (أجهزة طرفية) | استقبال **أي** BPDU | **err-disabled** (الـ Port مغلق) | يدوي، أو `errdisable recovery` |
-| Root guard | الـ Designated Ports نحو الأسفل | BPDU **أفضل** | **root-inconsistent** (محجوب) | تلقائي عند توقف BPDU الأفضل |
+| Root guard | الـ Designated Ports نحو الأسفل | BPDU **أفضل** | **root-inconsistent** (محجوب) | تلقائي عند توقف الـ Superior BPDU |
 | Loop guard | الـ Root Ports والـ Alternate Ports | **توقف** BPDU | **loop-inconsistent** (محجوب) | تلقائي عند عودة BPDU |
 
 **رسائل السجل** المرتبطة (الصيغة حسب الإصدار): `%SPANTREE-2-BLOCK_BPDUGUARD` ثم `%PM-4-ERR_DISABLE` لحماية BPDU، و`%SPANTREE-2-ROOTGUARD_BLOCK` لحماية الـ Root، و`%SPANTREE-2-LOOPGUARD_BLOCK` لحماية الـ Loop.
 
 #### مثال عملي
 
-التصميم: DSW1 هو الـ Root، وASW1 تحته. الـ Ports الطرفية على ASW1 محمية بـ BPDU guard، والـ Port النازل من DSW1 نحو ASW1 محمي بـ Root guard، والحماية من الـ Loop عامة على ASW1.
+التصميم: DSW1 هو الـ Root، وASW1 تحته. الـ Edge Ports على ASW1 محمية بـ BPDU guard، والـ Downlink Port من DSW1 نحو ASW1 محمي بـ Root guard، والحماية من الـ Loop عامة على ASW1.
 
 ```text
 ASW1(config)# spanning-tree portfast default
@@ -2002,9 +2002,9 @@ DSW1# show spanning-tree vlan 10 | include Gi1/0/1
 Gi1/0/1             Desg BKN*4         128.1    P2p *ROOT_Inc
 ```
 
-المخرجات تمثيلية. بقي DSW1 هو الـ Root، وحُجب الـ Port نحو ASW1 في VLAN 10 وحدها. ولأن Root guard مفعل أيضاً على الـ Port النازل في DSW2، يُحجب ذلك الـ Port كذلك، فتنعزل VLAN 10 على ASW1 عن التوزيع حتى يُصحَّح الخطأ، بينما تبقى بقية الشبكة سليمة. لو كان Root guard على DSW1 وحده لدخلت الـ BPDU الأفضل عبر DSW2 وأصبح ASW1 هو الـ Root للشبكة كلها، ولهذا يُفعَّل على كل الـ Ports النازلة في التوزيع. عند إرجاع الأولوية الصحيحة تتوقف الـ BPDU الأفضل ويعود الـ Port تلقائياً.
+المخرجات تمثيلية. بقي DSW1 هو الـ Root، وحُجب الـ Port نحو ASW1 في VLAN 10 وحدها. ولأن Root guard مفعل أيضاً على الـ Downlink Port في DSW2، يُحجب ذلك الـ Port كذلك، فتنعزل VLAN 10 على ASW1 عن التوزيع حتى يُصحَّح الخطأ، بينما تبقى بقية الشبكة سليمة. لو كان Root guard على DSW1 وحده لدخلت الـ Superior BPDU عبر DSW2 وأصبح ASW1 هو الـ Root للشبكة كلها، ولهذا يُفعَّل على كل الـ Downlink Ports في الـ Distribution Layer. عند إرجاع الأولوية الصحيحة تتوقف الـ Superior BPDU ويعود الـ Port تلقائياً.
 
-**الحدث 3 — Link الألياف بين ASW1 وDSW2 فقد اتجاه الاستقبال نحو ASW1:** توقف الـ Port البديل `Gi1/0/50` عن تلقي BPDU، فبدلاً من تحوله إلى Designated Port يمرر الحركة يظهر `BKN*` مع `*LOOP_Inc`، ويمنع Loop guard الـ Loop.
+**الحدث 3 — الـ Fiber Link بين ASW1 وDSW2 فقد اتجاه الاستقبال نحو ASW1:** توقف الـ Alternate Port `Gi1/0/50` عن تلقي BPDU، فبدلاً من تحوله إلى Designated Port يمرر الحركة يظهر `BKN*` مع `*LOOP_Inc`، ويمنع Loop guard الـ Loop.
 
 ```mermaid
 flowchart TB
@@ -2016,7 +2016,7 @@ flowchart TB
 
 #### الأخطاء الشائعة
 
-- **Root guard على الـ Root Port** في Switch الوصول (نحو التوزيع): يحجب المسار الشرعي إلى الـ Root نفسه.
+- **Root guard على الـ Root Port** في الـ Access Switch (نحو التوزيع): يحجب المسار الشرعي إلى الـ Root نفسه.
 - **BPDU guard على Link بين جهازي Switch**: يُغلق الـ Link فوراً.
 - **الخلط بين النتائج**: BPDU guard يُغلق الـ Port (err-disabled، ويحتاج استرجاعاً)، بينما Root guard وLoop guard يحجبان الـ Port ثم يعود وحده.
 - **تفعيل الاسترجاع التلقائي ونسيان السبب**: الـ Port يعود كل بضع دقائق ثم يُغلق، مع اضطراب متكرر.
@@ -2036,7 +2036,7 @@ flowchart TB
 #### نقاط مهمة للامتحان
 
 - **BPDU guard**: الـ Edge Ports؛ أي BPDU ← **err-disabled**؛ استرجاع يدوي أو `errdisable recovery` (افتراضي 300 ثانية).
-- **Root guard**: Designated Ports؛ BPDU **أفضل** ← **root-inconsistent**؛ يعود تلقائياً. الأمر `spanning-tree guard root`.
+- **Root guard**: على الـ Designated Ports؛ وأي BPDU **أفضل** ← **root-inconsistent**؛ يعود تلقائياً. الأمر `spanning-tree guard root`.
 - **Loop guard**: الـ Root Ports والـ Alternate Ports؛ **توقف** BPDU ← **loop-inconsistent**؛ يعود تلقائياً. الأمر `spanning-tree guard loop` أو `spanning-tree loopguard default`.
 - عاماً: `spanning-tree portfast bpduguard default` يطبق BPDU guard على الـ Edge Ports.
 - `show spanning-tree inconsistentports` و`show interfaces status err-disabled` هما أمرا التحقق الرئيسيان.
@@ -2046,12 +2046,12 @@ flowchart TB
 
 1. وصل موظف Switch صغيراً بالـ Port في مكتبه فتوقف الـ Port تماماً. ما الميزة التي فعلت ذلك؟ وكيف تعيده؟
    <details><summary>الإجابة</summary>BPDU guard: استقبل الـ Port BPDU فوُضع في `err-disabled`. يُزال الـ Switch ثم `shutdown` و`no shutdown` على الـ Port، أو ينتظر الاسترجاع التلقائي إن كان `errdisable recovery cause bpduguard` مفعلاً.</details>
-2. أين تضع Root guard في تصميم من طبقتين: التوزيع (الـ Root) والوصول؟ ولماذا ليس على الـ Ports العلوية (Uplinks) في Switches الوصول؟
-   <details><summary>الإجابة</summary>على الـ Ports في Switches التوزيع النازلة نحو Switches الوصول، لأنها Designated Ports يجب ألا يأتي منها Root. أما الـ Ports العلوية على Switches الوصول فهي Root Ports أو Alternate Ports، ومن خلالها تصل رسائل BPDU من الـ Root الشرعي، فوضع Root guard عليها يحجب المسار الصحيح.</details>
-3. Port ظهر `BKN*` مع `*ROOT_Inc`، ثم عاد إلى `FWD` بعد دقيقة دون أن يلمسه أحد. ماذا حدث؟
+2. أين تضع Root guard في تصميم من طبقتين: التوزيع (الـ Root) والوصول؟ ولماذا ليس على الـ Uplink Ports في الـ Access Switches؟
+   <details><summary>الإجابة</summary>على الـ Downlink Ports في الـ Distribution Switches نحو الـ Access Switches، لأنها Designated Ports يجب ألا يأتي منها Root. أما الـ Uplink Ports على الـ Access Switches فهي Root Ports أو Alternate Ports، ومن خلالها تصل رسائل BPDU من الـ Root الشرعي، فوضع Root guard عليها يحجب المسار الصحيح.</details>
+3. لديك Port ظهر `BKN*` مع `*ROOT_Inc`، ثم عاد إلى `FWD` بعد دقيقة دون أن يلمسه أحد. ماذا حدث؟
    <details><summary>الإجابة</summary>وصلت إلى الـ Port BPDU أفضل فحجبه Root guard، ثم توقفت تلك الـ BPDU (صُحح الإعداد أو فُصل الجهاز) فعاد الـ Port تلقائياً؛ Root guard لا يحتاج استرجاعاً يدوياً.</details>
 4. ما المشكلة التي يمنعها Loop guard تحديداً؟
-   <details><summary>الإجابة</summary>تحول Port بديل أو Root Port إلى Designated Port يمرر الحركة لأن BPDU توقفت عن الوصول إليه بسبب عطل أحادي الاتجاه أو مشكلة برمجية، مع أن الـ Neighbor ما زال يرسل بيانات، فتتكون Loop. Loop guard يضعه في `loop-inconsistent` بدلاً من ذلك.</details>
+   <details><summary>الإجابة</summary>تحول Alternate Port أو Root Port إلى Designated Port يمرر الحركة لأن BPDU توقفت عن الوصول إليه بسبب عطل أحادي الاتجاه أو مشكلة برمجية، مع أن الـ Neighbor ما زال يرسل بيانات، فتتكون Loop. أما Loop guard فيضعه في `loop-inconsistent` بدلاً من ذلك.</details>
 5. لماذا لا تجمع Root guard وLoop guard على الـ Port نفسه؟
    <details><summary>الإجابة</summary>لأن Root guard مصمم للـ Designated Ports التي يجب ألا تصبح Root Ports، وLoop guard مصمم للـ Root Ports والـ Alternate Ports التي يجب ألا تصبح معيّنة عند انقطاع BPDU؛ الدوران متعاكسان، وIOS لا يسمح بالاثنين معاً على Port.</details>
 6. فعّلت `errdisable recovery cause bpduguard` ولاحظت أن أحد الـ Ports يعود ثم يُغلق كل 5 دقائق. ماذا يعني ذلك؟
