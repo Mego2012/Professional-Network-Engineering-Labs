@@ -102,7 +102,7 @@
 | `nltest /dsgetsite` | يعرض اسم الموقع الذي يرى الجهاز أنه ينتمي إليه. | [1.2.b](01-ad-ds.md#topic-1.2.b) |
 | `repadmin /replsummary` | ملخص صحة النسخ لكل الـ DCs: أكبر فارق زمني وعدد الإخفاقات. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
 | `repadmin /showrepl DC02` | يعرض شركاء النسخ الواردين لكل قسم ونتيجة آخر محاولة. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
-| `repadmin /syncall DC02 /AdeP` | يفرض نسخ كل الأقسام عبر الـ Forest كله من الـ DC وإليه بأسماء DN. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
+| `repadmin /syncall DC02 /AdeP` | يدفع (`/P`) تغييرات كل الأقسام (`/A`) من DC02 إلى شركائه في كل المواقع (`/e`) ويعرض الأسماء بصيغة DN (`/d`)؛ دون `/P` يسحب DC02 من شركائه. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
 | `repadmin /replicate DC03 DC01 "DC=corp,DC=example,DC=com"` | يفرض نسخ قسم واحد من شريك محدد إلى الـ DC الهدف. | [7.3.d](07-monitoring-troubleshooting.md#topic-7.3.d) |
 | `repadmin /showobjmeta DC01 "<DN>"` | يعرض البيانات الوصفية لكل خاصية في الكائن (الإصدار والمصدر والوقت) لتتبع التغيير. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
 | `repadmin /removelingeringobjects DC03.corp.example.com <DSA GUID> "DC=corp,DC=example,DC=com" /advisory_mode` | يكشف الكائنات المتبقية دون حذفها (أزل `/advisory_mode` للحذف بعد المراجعة). | [1.2.c](01-ad-ds.md#topic-1.2.c) |
@@ -178,7 +178,7 @@
 | `ssh-keygen -t ed25519` | ينشئ زوج مفاتيح Ed25519 للمصادقة بالمفتاح. | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
 | `icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant 'Administrators:F' /grant 'SYSTEM:F'` | يضبط الأذونات الإلزامية لملف مفاتيح المسؤولين وإلا يتجاهله sshd. | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
 | `Enter-PSSession -HostName SRV-CORE01 -UserName 'corp\adm-ali' -KeyFilePath <key>` | PowerShell Remoting فوق SSH (PowerShell 7). | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
-| `az ssh arc --resource-group <rg> --name <machine> --local-user <user>` | اتصال SSH بجهاز Arc عبر Azure دون Port وارد (يحتاج امتداد ssh في az؛ الخيارات حسب الإصدار). | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
+| `az ssh arc --resource-group <rg> --name <machine> --local-user <user>` | اتصال SSH بجهاز Arc عبر Azure دون عنوان عام أو Port وارد، بحساب محلي على الجهاز. يحتاج امتداد Azure CLI (`az extension add --name ssh`)، ومزود الموارد `Microsoft.HybridConnectivity` مسجلاً في الـ Subscription، وخدمة sshd عاملة على الجهاز، ووكيل Arc 1.31 أو أحدث؛ تسجيل الدخول بحساب Microsoft Entra لأجهزة Linux فقط. | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
 | `Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0` | يفعّل Remote Desktop. | [2.1.d](02-hybrid-workloads.md#topic-2.1.d) |
 | `Set-ItemProperty '...\Terminal Server\WinStations\RDP-Tcp' -Name UserAuthentication -Value 1` | يفرض NLA على RDP. | [2.1.d](02-hybrid-workloads.md#topic-2.1.d) |
 | `Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'` | يفعّل قواعد Firewall الخاصة بـ RDP. | [2.1.d](02-hybrid-workloads.md#topic-2.1.d) |
@@ -201,7 +201,7 @@
 | `New-AzConnectedMachineExtension -ResourceGroupName <rg> -MachineName BR-FS01 -Location <region> -Name AzureMonitorWindowsAgent -Publisher Microsoft.Azure.Monitor -ExtensionType AzureMonitorWindowsAgent -EnableAutomaticUpgrade` | ينشر امتداد Azure Monitor Agent على جهاز Arc. | [2.2.c](02-hybrid-workloads.md#topic-2.2.c) |
 | `Get-AzConnectedMachineExtension -ResourceGroupName <rg> -MachineName BR-FS01` | يعرض الامتدادات وحالة الإعداد (ProvisioningState) وإصداراتها. | [2.2.c](02-hybrid-workloads.md#topic-2.2.c) |
 | `Remove-AzConnectedMachineExtension -ResourceGroupName <rg> -MachineName FS01 -Name AzureMonitorWindowsAgent` | يزيل امتداداً معطلاً قبل إعادة نشره. | [7.2.f](07-monitoring-troubleshooting.md#topic-7.2.f) |
-| `az connectedmachine extension list --machine-name FS01 --resource-group <rg> -o table` | المقابل في Azure CLI لسرد الامتدادات. | [7.2.f](07-monitoring-troubleshooting.md#topic-7.2.f) |
+| `az connectedmachine extension list --machine-name FS01 --resource-group <rg> -o table` | المقابل في Azure CLI لسرد الامتدادات (`--machine-name` و`--resource-group` إلزاميان؛ الأمر من امتداد connectedmachine الذي يُثبت تلقائياً عند أول استخدام). | [7.2.f](07-monitoring-troubleshooting.md#topic-7.2.f) |
 
 #### Azure Policy وMachine Configuration
 
@@ -472,7 +472,7 @@
 | `Get-HealthFault` / `Get-StorageSubSystem Cluster* ` ثم `Debug-StorageSubSystem` | يعرض أعطال Health Service ويشخص نظام التخزين. | [5.3.c](05-storage-and-files.md#topic-5.3.c) |
 | `Test-SRTopology -SourceComputerName SR-SRV01 -SourceVolumeName F: -SourceLogVolumeName G: -DestinationComputerName SR-SRV02 -DestinationVolumeName F: -DestinationLogVolumeName G: -DurationInMinutes 30 -ResultPath C:\Temp` | يقيس المتطلبات والأداء قبل إنشاء الشراكة. | [5.3.d](05-storage-and-files.md#topic-5.3.d) |
 | `New-SRPartnership -SourceComputerName SR-SRV01 -SourceRGName RG01 ... -LogSizeInBytes 32GB -ReplicationMode Synchronous` | ينشئ شراكة Storage Replica متزامنة. | [5.3.d](05-storage-and-files.md#topic-5.3.d) |
-| `Get-SRGroup` / `Get-SRPartnership` | يعرض حالة النسخ والبايتات المتبقية. | [5.3.d](05-storage-and-files.md#topic-5.3.d) |
+| `Get-SRGroup` / `Get-SRPartnership` | الأول يعرض مجموعات النسخ وحالة كل وحدة فيها (الخاصية `Replicas` ومنها `ReplicationStatus` و`NumOfBytesRemaining`)، والثاني يعرض الشراكات واتجاهها (المصدر والوجهة). | [5.3.d](05-storage-and-files.md#topic-5.3.d) |
 | `Set-SRPartnership -NewSourceComputerName SR-SRV02 -SourceRGName RG02 -DestinationComputerName SR-SRV01 -DestinationRGName RG01` | يعكس الاتجاه (Failover) فتصبح الوجهة مصدراً. | [5.3.d](05-storage-and-files.md#topic-5.3.d) |
 
 #### Deduplication وSMB Direct وStorage QoS وأنظمة الملفات وiSCSI
@@ -635,7 +635,7 @@
 | `Get-NetTCPConnection -State Listen -LocalPort 445` | يتحقق من أن الخدمة تستمع على الـ Port. | [7.2.a](07-monitoring-troubleshooting.md#topic-7.2.a) |
 | `tracert` / `pathping` / `Get-NetRoute` / `Get-NetNeighbor` | يتتبع المسار ونسب الفقد ويعرض جدول المسارات وجدول ARP. | [7.2.a](07-monitoring-troubleshooting.md#topic-7.2.a) |
 | `netsh trace start capture=yes tracefile=C:\Temp\net.etl` / `netsh trace stop` | يلتقط الـ Packets دون تثبيت أدوات إضافية. | [7.2.a](07-monitoring-troubleshooting.md#topic-7.2.a) |
-| `Resolve-DnsName FS01.corp.example.com -Type A -Server 10.10.0.10 -DnsOnly` | يستعلم Server محدداً متجاوزاً hosts وLLMNR. | [7.2.b](07-monitoring-troubleshooting.md#topic-7.2.b) |
+| `Resolve-DnsName FS01.corp.example.com -Type A -Server 10.10.0.10 -DnsOnly` | يستعلم Server DNS محدداً بـ DNS فقط دون LLMNR وNetBIOS. | [7.2.b](07-monitoring-troubleshooting.md#topic-7.2.b) |
 | `Get-DnsClientServerAddress` / `Get-DnsClientCache` / `Clear-DnsClientCache` | يعرض DNS Servers المضبوطة وذاكرة الـ Client ويمسحها. | [7.2.b](07-monitoring-troubleshooting.md#topic-7.2.b) |
 | `Clear-DnsServerCache` | يمسح ذاكرة DNS Server بعد تصحيح سجل. | [7.2.b](07-monitoring-troubleshooting.md#topic-7.2.b) |
 | `nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.example.com` | الأداة التقليدية لاستعلام DNS. | [7.2.b](07-monitoring-troubleshooting.md#topic-7.2.b) |
@@ -694,7 +694,7 @@
 | الأمران | الفرق |
 |---|---|
 | `Move-ADDirectoryServerOperationMasterRole` بلا `-Force` ومعه | بلا `-Force` نقل بالتعاون مع المالك الحالي (Transfer)، ومعه انتزاع (Seize) عند فقدان المالك نهائياً. |
-| `repadmin /syncall` و`repadmin /replicate` | الأول يفرض نسخ كل الأقسام مع كل الشركاء (مع `/AdeP` عبر الـ Forest كله)، والثاني يفرض قسماً واحداً من شريك محدد. |
+| `repadmin /syncall` و`repadmin /replicate` | الأول يزامن الـ DC مع كل شركائه (مع `/AdeP`: كل الأقسام، دفعاً إلى الشركاء، وعبر المواقع)، والثاني يفرض نسخ قسم واحد من شريك مصدر محدد إلى DC هدف. |
 | `gpupdate /force` و`Invoke-GPUpdate` | الأول محلي على الجهاز، والثاني يجدول التحديث على أجهزة بعيدة من محطة الإدارة. |
 | `gpresult /r` و`Get-GPResultantSetOfPolicy` | الأول ملخص نصي محلي، والثاني تقرير HTML أو XML لجهاز ومستخدم محددين. |
 | `Enter-PSSession -ComputerName` و`-VMName` و`-HostName` | WinRM عبر الشبكة، وPowerShell Direct عبر VMBus من الـ Host، وSSH في PowerShell 7. |

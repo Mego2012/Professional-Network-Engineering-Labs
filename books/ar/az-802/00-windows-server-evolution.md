@@ -38,7 +38,7 @@
 
 #### Windows Server 2003 وR2: الثقة بين الـ Forests وDFS Replication
 
-في **أبريل 2003** صدر **Windows Server 2003**، ومن أبرز ما قدمه لـ Active Directory **الثقة بين الـ Forests (Forest trust)** التي تتطلب مستوى الـ Forest الوظيفي 2003، فصار بإمكان مؤسستين مندمجتين ربط الـ Forest لدى كل منهما بالأخرى بثقة متعدية واحدة بدل ثقات بين كل الـ Domains (القسم 1.2.a). وظهرت **مستويات الأداء الوظيفي (Functional levels)** بصيغتها المعروفة، وهي فكرة ستراها في كل ترقية: ميزات الـ Domain الجديدة لا تعمل حتى يصبح كل Domain Controller من الإصدار المطلوب.
+في **أبريل 2003** صدر **Windows Server 2003**، ومن أبرز ما قدمه لـ Active Directory **الثقة بين الـ Forests (Forest trust)** التي تتطلب مستوى الـ Forest الوظيفي 2003، فصار بإمكان مؤسستين مندمجتين ربط الـ Forest لدى كل منهما بالأخرى بثقة متعدية واحدة بدل ثقات بين كل الـ Domains (القسم 1.2.a). وظهرت **مستويات الأداء الوظيفي (Functional levels)** بصيغتها المعروفة، وهي فكرة ستراها في كل ترقية: ميزات الـ Domain أو الـ Forest الجديدة لا تعمل حتى يُرفع المستوى الوظيفي، ولا يُرفع المستوى إلا بعد أن يصبح كل Domain Controller من الإصدار المطلوب أو أحدث.
 
 وفي أواخر **2005** صدر **Windows Server 2003 R2**، وأهم ما جاء به لهذا الكتاب **DFS Replication (DFSR)**: محرك Replication جديد يعتمد على ضغط الفروقات (Remote Differential Compression) فلا ينقل إلا الأجزاء المتغيرة من الملف. وكان SYSVOL حتى ذلك الحين يُنسخ بالمحرك القديم **FRS (File Replication Service)** المعروف ببطئه وأعطاله، ثم صار ممكناً من Windows Server 2008 نقل SYSVOL إلى DFSR. وما زال هذا التاريخ حياً في الامتحان: في القسم 7.3.c تتعلم استعادة SYSVOL المنسوخ بـ DFSR، وفي القسم 5.2.c تبني DFS Namespaces وReplication، وفي القسم 5.1.e تنقل DFS إلى Azure File Sync.
 
@@ -56,7 +56,7 @@
 
 #### PowerShell: من Monad إلى أداة الإدارة الأولى
 
-في عام **2002** كتب **جيفري سنوفر (Jeffrey Snover)** وثيقة داخلية في Microsoft عُرفت باسم «Monad Manifesto»، يقترح فيها Shell جديداً يمرر **كائنات (Objects)** بين الأوامر لا نصوصاً. صدر **Windows PowerShell 1.0** في **نوفمبر 2006**، ثم جاء **PowerShell 2.0** مع Windows Server 2008 R2 وWindows 7 بميزة غيّرت الإدارة: **الإدارة عن بعد (PowerShell remoting)** فوق WinRM. ثم أضاف الإصدار 4.0 تقنية **Desired State Configuration (DSC)**، وجاء الإصدار 5.0 ثم **5.1**، وهو آخر إصدار من «Windows PowerShell» المبني على .NET Framework ويُشحن مع Windows Server 2016 وما بعده.
+في عام **2002** كتب **جيفري سنوفر (Jeffrey Snover)** وثيقة داخلية في Microsoft عُرفت باسم «Monad Manifesto»، يقترح فيها Shell جديداً يمرر **كائنات (Objects)** بين الأوامر لا نصوصاً. صدر **Windows PowerShell 1.0** في **نوفمبر 2006**، ثم جاء **PowerShell 2.0** مع Windows Server 2008 R2 وWindows 7 بميزة غيّرت الإدارة: **الإدارة عن بعد (PowerShell remoting)** فوق WinRM. ثم أضاف الإصدار 4.0 تقنية **Desired State Configuration (DSC)**، وجاء الإصدار 5.0 ثم **5.1**، وهو آخر إصدار من «Windows PowerShell» المبني على .NET Framework ويُشحن مع Windows Server 2016 وما بعده. وفي **نوفمبر 2026** أدرجت Microsoft إصدار Windows PowerShell 5.1 في قائمة الميزات المهملة (Deprecated)، مع بقائه متاحاً ومدعوماً، ونصحت باختبار الـ Scripts على PowerShell 7 تمهيداً للانتقال.
 
 وفي **أغسطس 2016** فتحت Microsoft مصدر PowerShell، ثم صدر **PowerShell Core 6.0** في **يناير 2018** متعدد المنصات، ثم **PowerShell 7** في **مارس 2020**. ولهذا تجد في هذا الكتاب أوامر تعمل على Windows PowerShell 5.1 وأخرى على PowerShell 7، وتجد Just Enough Administration (JEA) ومشكلة الـ Double-hop في القسم 2.1.b، وكلها مبنية على البنية التي وضعها PowerShell remoting.
 
@@ -96,7 +96,7 @@
 
 في **سبتمبر 2017** كشفت Microsoft عن مشروع باسم **Project Honolulu**، وهو أداة إدارة عبر المتصفح تحل محل كثير من أدوات MMC وServer Manager، ثم صدرت نسخته العامة باسم **Windows Admin Center** في **أبريل 2018** (القسم 2.1.a). ومع الوقت صار Windows Admin Center أيضاً نقطة الربط بخدمات Azure، ثم صار متاحاً داخل Azure portal لإدارة الـ VMs والأجهزة المتصلة بـ Azure Arc.
 
-وفي **أكتوبر 2018** صدر **Windows Server 2019**، وجاء بميزة **System Insights** للتحليل التنبئي لاستهلاك الموارد (القسم 7.1.d)، و**خدمة ترحيل التخزين (Storage Migration Service)**، و**OpenSSH** مدمجاً لأول مرة ميزةً اختيارية (القسم 2.1.c)، ودعم عُقد Kubernetes. وهكذا صار Windows Server يُدار بـ SSH كما تُدار أنظمة Linux.
+وفي **أكتوبر 2018** صدر **Windows Server 2019**، وجاء بميزة **System Insights** للتحليل التنبئي لاستهلاك الموارد (القسم 7.1.d)، و**خدمة ترحيل التخزين (Storage Migration Service)**، و**OpenSSH Server** ميزةً اختيارية (Feature on Demand) مدعومة في إصدار طويل الدعم لأول مرة، بعد أن ظهر تجريبياً في إصدارات القناة نصف السنوية (القسم 2.1.c)، ودعم عُقد Kubernetes. وهكذا صار Windows Server يُدار بـ SSH كما تُدار أنظمة Linux.
 
 ### المرحلة السادسة: الهجين صار الأصل (Azure وEntra ID وAzure Arc وWindows Server 2022 و2025)
 

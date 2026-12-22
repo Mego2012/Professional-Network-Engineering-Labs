@@ -1001,7 +1001,7 @@ flowchart TD
 | **الجدولة (Scheduled patching)** | عبر **إعداد صيانة (Maintenance configuration)** من النوع `InGuestPatch` يحدد النافذة الزمنية والتكرار والتصنيفات وخيار إعادة التشغيل |
 | **النطاقات الديناميكية (Dynamic scopes)** | ربط الجدول بمعايير (Subscriptions، Resource Groups، مواقع، نوع نظام التشغيل، Tags) بدلاً من قائمة أجهزة ثابتة، فيدخل كل Server جديد يحمل الـ Tag المناسب تلقائياً |
 | **أحداث قبل وبعد (Pre/Post events)** | تشغيل كتيب Automation أو Function أو Webhook عبر Event Grid قبل النافذة أو بعدها، مثل إيقاف تطبيق أو أخذ Snapshot |
-| **التحديث الساخن (Hotpatching)** | لأجهزة Azure بصور Windows Server 2022/2025 Datacenter: Azure Edition، ولـ Servers Windows Server 2025 Standard وDatacenter المتصلة بـ Arc بعد تفعيل الميزة من Gateway Arc |
+| **التحديث الساخن (Hotpatching)** | لأجهزة Azure وAzure Local بصور Windows Server 2022/2025 Datacenter: Azure Edition المدعومة، ولـ Servers Windows Server 2025 Standard وDatacenter المتصلة بـ Arc بعد تفعيل الميزة من صفحة الجهاز في Azure portal (Azure Arc ← Machines ← Hotpatch)؛ وUpdate Manager أحد أدوات تنسيق تثبيته |
 | **التقارير** | لوحة امتثال في الـ Gateway ومصنفات (Workbooks) وتنبيهات، والسجل محفوظ في **Azure Resource Graph**: آخر تقييمات 7 أيام، وسجل عمليات التثبيت 30 يوماً، للاستعلام والتقارير |
 
 **إعداد الصيانة بالتفصيل:** يحدد:
@@ -1012,7 +1012,7 @@ flowchart TD
 
 **شرط مهم لأجهزة Azure فقط:** لكي يعمل الجدول على جهاز Azure يجب ضبط **وضع تنسيق التحديث (Patch orchestration)** على **Customer Managed Schedules** (أي `AutomaticByPlatform` مع خاصية تجاوز فحوص المنصة عند الجدولة). أما Servers Arc فلا تحتاج هذا الإعداد. وفي أجهزة Azure يجب أيضاً ألا يتعارض الجدول مع التحديث التلقائي داخل Windows؛ من الأفضل أن يتولى Update Manager التحكم ويُعطل التثبيت التلقائي المحلي.
 
-**التحديث الساخن:** يثبت تحديثات الأمان الشهرية **دون إعادة تشغيل** لأنه يعدل الكود في الذاكرة للعمليات العاملة. لكن كل ثلاثة أشهر يأتي **تحديث أساس مخطط (Planned baseline)** تراكمي يتطلب إعادة تشغيل (مثلاً يناير ثم Hotpatch في فبراير ومارس)، فتصبح إعادات التشغيل المخططة نحو أربع في السنة مع ثمانية إصدارات Hotpatch، وقد يأتي **أساس غير مخطط** لثغرة طارئة لا تصلح كـ Hotpatch. ولا يشمل Hotpatch التحديثات غير الأمنية ولا تحديثات .NET ولا التعريفات والـ Firmware، فهذه ما زالت تتطلب إعادة تشغيل. ومن متطلباته على Servers Arc تفعيل الأمان المبني على المحاكاة الافتراضية (VBS). وكان Hotpatch لـ Servers Arc Subscription مدفوعاً، ثم أعلنت Microsoft إتاحته دون تكلفة إضافية لـ Windows Server 2025 عبر Arc؛ راجع الشروط الحالية.
+**التحديث الساخن:** يثبت تحديثات الأمان في أشهر الـ Hotpatch **دون إعادة تشغيل** لأنه يعدل الكود في الذاكرة للعمليات العاملة. لكن كل ثلاثة أشهر يأتي **تحديث أساس مخطط (Planned baseline)** تراكمي يتطلب إعادة تشغيل (مثلاً يناير ثم Hotpatch في فبراير ومارس)، فتصبح إعادات التشغيل المخططة نحو أربع في السنة مع ثمانية إصدارات Hotpatch، وقد يأتي **أساس غير مخطط** لثغرة طارئة لا تصلح كـ Hotpatch. ولا يشمل Hotpatch التحديثات غير الأمنية ولا تحديثات .NET ولا التعريفات والـ Firmware، فهذه ما زالت تتطلب إعادة تشغيل. ومن متطلباته على Servers Arc حسب صفحة Microsoft Learn «Enable Hotpatch for Azure Arc-enabled servers»: Windows Server 2025 Standard أو Datacenter بالبناء 26100.1742 أو أحدث (لا إصدارات Preview أو Insider)، وأن يعمل الأمان المبني على المحاكاة الافتراضية (VBS، ويُسمى أيضاً Virtual Secure Mode) فعلاً، وحده الأدنى UEFI مع Secure Boot (أي جهاز Hyper-V من الجيل الثاني)، وأن يكون الجهاز متصلاً بـ Arc. أما Datacenter: Azure Edition فـ Hotpatch مفعل فيه افتراضياً ولا يحتاج Arc. **التسعير:** عند الإتاحة العامة في يوليو 2025 كان Hotpatch عبر Arc Subscription مدفوعاً (1.50 دولار لكل نواة معالج شهرياً)، ثم أعلنت Microsoft في مايو 2026 إتاحته **دون تكلفة إضافية** لـ Windows Server 2025 المتصل بـ Arc، وهذا ما تنص عليه صفحات Microsoft Learn الحالية (اطّلعنا عليها في ديسمبر 2026). لا يغني ذلك عن License الـ Windows Server نفسه، وراجع الصفحة قبل الاعتماد على السعر لأنه قد يتغير.
 
 **التسعير والصلاحيات:** لأجهزة Azure لا رسوم إضافية للخدمة، أما Servers Arc فتُحتسب رسوم شهرية لكل Server إلا إذا كانت مشمولة بـ ESU عبر Arc أو Defender for Servers Plan 2 أو Windows Server Management enabled by Azure Arc، حسب شروط Microsoft الحالية. وتنفيذ العمليات يحتاج صلاحيات على الأجهزة وعلى موارد `Microsoft.Maintenance`. ويُثبت على Servers Arc امتداد التحديث `Microsoft.SoftwareUpdateManagement/WindowsOsUpdateExtension` تلقائياً عند أول عملية.
 
@@ -1091,7 +1091,7 @@ flowchart LR
 - التقييم الدوري كل 24 ساعة تقريباً، ويُفعَّل على نطاق واسع بـ Policy Azure Policy.
 - أجهزة Azure تحتاج Patch orchestration = **Customer Managed Schedules** للجدولة؛ Arc لا يحتاج ذلك.
 - يحترم مصدر التحديث المحلي (WSUS)؛ وسجل التثبيت في Azure Resource Graph لمدة 30 يوماً (وتاريخ التقييمات 7 أيام).
-- Hotpatch لـ Windows Server 2025: تحديثات شهرية دون إعادة تشغيل، وتحديث أساس كل ثلاثة أشهر يتطلبها.
+- Hotpatch لـ Windows Server 2025: تحديثات أمنية دون إعادة تشغيل في شهرين من كل ثلاثة، وتحديث أساس كل ثلاثة أشهر يتطلبها؛ عبر Arc يحتاج VBS عاملاً، وهو دون تكلفة إضافية حسب الوثائق الحالية (كان مدفوعاً حتى 2026).
 
 #### أسئلة مراجعة
 
@@ -1104,7 +1104,7 @@ flowchart LR
 4. تطبيق على الـ Servers يجب إيقافه بشكل منظم قبل التحديث وتشغيله بعده. ما الميزة المناسبة؟
    <details><summary>الإجابة</summary>الأحداث القبلية والبعدية (Pre/Post events) في إعداد الصيانة، التي تشغل مثلاً كتيب Azure Automation أو Azure Function عبر Event Grid.</details>
 5. لماذا تنخفض إعادات التشغيل بسبب التحديث في Server Windows Server 2025 يستخدم Hotpatch، ولماذا لا تختفي تماماً؟
-   <details><summary>الإجابة</summary>لأن تحديثات Hotpatch الشهرية تُطبق في الذاكرة دون إعادة تشغيل، لكن تحديثات الأساس التراكمية كل ثلاثة أشهر (والأساس غير المخطط عند الطوارئ) تتطلب إعادة تشغيل، وكذلك التحديثات غير المشمولة مثل .NET والتعريفات.</details>
+   <details><summary>الإجابة</summary>لأن تحديثات Hotpatch (في شهرين من كل ثلاثة) تُطبق في الذاكرة دون إعادة تشغيل، لكن تحديثات الأساس التراكمية كل ثلاثة أشهر (والأساس غير المخطط عند الطوارئ) تتطلب إعادة تشغيل، وكذلك التحديثات غير المشمولة مثل .NET والتعريفات.</details>
 
 #### اللابات وبنك الأسئلة
 

@@ -188,7 +188,7 @@
 | Differencing disk | — | قرص ابن يكتب التغييرات فوق قرص أب للقراءة فقط؛ تعديل الأب يفسد كل الأبناء. | [3.1.j](03-virtual-machines.md#topic-3.1.j) |
 | Directory partition | — | قسم من قاعدة AD DS له نطاق نسخ خاص: Schema وConfiguration على مستوى الـ Forest، وDomain، وأقسام التطبيقات مثل DomainDnsZones وForestDnsZones. | [1.2.c](01-ad-ds.md#topic-1.2.c) |
 | Directory Services Restore Mode | DSRM | وضع إقلاع خاص في الـ Domain Controller تُوقف فيه خدمة AD DS لاستعادة قاعدة البيانات أو صيانتها، ويستخدم حساب مسؤول محلياً بكلمة مرور تُحدد عند الترقية. | [7.3.b](07-monitoring-troubleshooting.md#topic-7.3.b) |
-| Discrete Device Assignment | DDA | تمرير جهاز PCIe كامل (GPU أو NVMe) من الـ Host إلى جهاز افتراضي واحد بمسار الموقع (Location path)؛ يمنع Live migration ونقاط الاستعادة. | [3.1.f](03-virtual-machines.md#topic-3.1.f) |
+| Discrete Device Assignment | DDA | تمرير جهاز PCIe كامل (GPU أو NVMe) من الـ Host إلى جهاز افتراضي واحد بمسار الموقع (Location path)؛ يفقد الجهاز حفظ/استعادة الحالة (Save/Restore) والترحيل الحي (Live migration) والذاكرة الديناميكية. | [3.1.f](03-virtual-machines.md#topic-3.1.f) |
 | Disk Encryption Set | — | مورد يربط أقراص Azure بمفتاح يديره العميل (CMK) في Key Vault لتشفير SSE. | [7.2.g](07-monitoring-troubleshooting.md#topic-7.2.g) |
 | Disk latency | — | زمن استجابة القرص (Avg. Disk sec/Read وWrite)؛ قيم بعشرات الملّي ثانية باستمرار تدل على مشكلة تخزين. | [7.2.e](07-monitoring-troubleshooting.md#topic-7.2.e) |
 | DISM | — | أداة صيانة صور Windows؛ /Cleanup-Image /RestoreHealth يصلح مخزن المكونات من مصدر سليم. | [7.2.c](07-monitoring-troubleshooting.md#topic-7.2.c) |
@@ -249,7 +249,7 @@
 | Folder target | — | المسار الفعلي (مشاركة) الذي تحيل إليه مجلدات الـ Namespace، ويمكن أن يكون للمجلد عدة أهداف. | [5.2.c](05-storage-and-files.md#topic-5.2.c) |
 | Foreign security principal | FSP | كائن يمثل في الـ Domain حساباً أو مجموعة من Forest موثوق عند إضافته إلى مجموعة محلية. | [1.3.b](01-ad-ds.md#topic-1.3.b) |
 | Forest | — | أعلى حدود الأمان والإدارة في AD DS: مجموعة Domains تشترك في Schema واحد وقسم Configuration واحد وGlobal Catalog واحد. | [1.1.a](01-ad-ds.md#topic-1.1.a) |
-| Forest functional level | FFL | مستوى وظيفي يحدد الميزات المتاحة في الـ Forest كلها ويفرض أقل إصدار مسموح لكل الـ Domain Controllers؛ رفعه لا يُتراجع عنه عادةً. | [1.1.a](01-ad-ds.md#topic-1.1.a) |
+| Forest functional level | FFL | مستوى وظيفي يحدد الميزات المتاحة في الـ Forest كلها ويفرض أقل إصدار مسموح لكل الـ Domain Controllers؛ يمكن خفضه في حالات موثقة ما لم تُفعَّل ميزة تمنع ذلك (مثل AD Recycle Bin)، ولا يُخفض عن 2016 في وجود وحدات تحكم 2025. | [1.1.a](01-ad-ds.md#topic-1.1.a) |
 | Forest trust | — | ثقة بين Domain الجذر في Forestين، متعدية داخل كل Forest، وتعتمد Kerberos وتوجيه لاحقات الأسماء. | [1.2.a](01-ad-ds.md#topic-1.2.a) |
 | Forwarder | — | Server DNS يُرسل إليه الاستعلام الذي لا يستطيع الـ Server حله محلياً بدلاً من الاعتماد على Root hints. | [4.1.c](04-networking.md#topic-4.1.c) |
 | FRS to DFSR migration | — | ترحيل نسخ SYSVOL من خدمة FRS القديمة إلى DFSR بالأداة dfsrmig؛ FRS لم يعد مدعوماً للـ DCs الحديثة. | [7.3.c](07-monitoring-troubleshooting.md#topic-7.3.c) |
@@ -286,7 +286,7 @@
 | Health Service | — | خدمة في S2D تجمع حالة المكونات والأعطال (Get-HealthFault) وتنفذ إجراءات تلقائية. | [5.3.c](05-storage-and-files.md#topic-5.3.c) |
 | Host caching | — | التخزين المؤقت للقرص على الـ Host في Azure: None أو ReadOnly أو ReadWrite؛ أقراص قاعدة AD DS تُضبط على None. | [3.2.a](03-virtual-machines.md#topic-3.2.a) |
 | Hot standby mode | — | نمط Failover يعمل فيه Server نشط وآخر احتياطي يحتفظ بنسبة عناوين (الافتراضي 5%). | [4.2.e](04-networking.md#topic-4.2.e) |
-| Hotpatching | — | تثبيت تحديثات أمنية شهرية في الذاكرة دون إعادة تشغيل، مع تحديث أساس تراكمي كل ثلاثة أشهر يتطلب إعادة التشغيل؛ متاح لـ Azure Edition ولـ Windows Server 2025 المتصل بـ Azure Arc وفق شروط Microsoft الحالية. | [2.2.d](02-hybrid-workloads.md#topic-2.2.d) |
+| Hotpatching | — | تثبيت تحديثات الأمان في الذاكرة دون إعادة تشغيل في شهرين من كل ثلاثة، مع تحديث أساس (Baseline) تراكمي كل ثلاثة أشهر يتطلب إعادة التشغيل (نحو 4 أساسات و8 Hotpatches سنوياً)؛ متاح لصور Datacenter: Azure Edition في Azure وAzure Local، ولـ Windows Server 2025 Standard/Datacenter المتصل بـ Azure Arc مع VBS عامل، وصار عبر Arc دون تكلفة إضافية في 2026 بعد أن كان Subscription مدفوعاً. | [2.2.d](02-hybrid-workloads.md#topic-2.2.d) |
 | HvSocket | — | نقل Hyper-V socket الذي يُستخدم لـ Enhanced Session Mode مع ضيوف Linux (مع xrdp)، ويُضبط بـ EnhancedSessionTransportType. | [3.1.a](03-virtual-machines.md#topic-3.1.a) |
 | Hybrid Runbook Worker | — | جهاز خارج بيئة Azure Automation السحابية (محلي أو Arc أو VM) يشغّل الـ Runbooks محلياً للوصول إلى موارد الشبكة الداخلية. | [2.2.e](02-hybrid-workloads.md#topic-2.2.e) |
 | Hyper-converged infrastructure | HCI | تشغيل الحوسبة (Hyper-V) والتخزين (S2D) على الـ Cluster نفسه، مقابل Converged حيث يقدم Scale-Out File Server التخزين لـ Cluster حوسبة منفصل. | [5.3.c](05-storage-and-files.md#topic-5.3.c) |
@@ -363,7 +363,7 @@
 | Log Analytics workspace | — | مستودع سجلات Azure Monitor تُخزن فيه البيانات في جداول وتُستعلم بلغة KQL. | [7.1.f](07-monitoring-troubleshooting.md#topic-7.1.f) |
 | logman | — | أداة سطر أوامر لإنشاء Data Collector Sets وتشغيلها وتصديرها واستيرادها محلياً وعن بعد. | [7.1.b](07-monitoring-troubleshooting.md#topic-7.1.b) |
 | Logon workstations | — | تقييد الحساب بتسجيل الدخول من حواسيب معينة فقط. | [6.2.f](06-security.md#topic-6.2.f) |
-| Loopback processing | — | معالجة تطبق إعدادات المستخدم حسب موقع الحاسوب لا المستخدم، بوضع Merge أو Replace؛ شائعة في Servers الـ RDS. | [1.4.a](01-ad-ds.md#topic-1.4.a) |
+| Loopback processing | — | معالجة تطبق على المستخدم إعدادات المستخدم في الـ GPOs المطبقة على كائن الحاسوب (حسب الـ OU الذي فيه الحاسوب) لا حسب موقع حساب المستخدم، بوضع Merge أو Replace؛ شائعة في Servers الـ RDS. | [1.4.a](01-ad-ds.md#topic-1.4.a) |
 | LSA protection | RunAsPPL | تشغيل عملية LSASS كعملية محمية لمنع قراءة ذاكرتها أو حقن الشيفرة فيها. | [6.2.d](06-security.md#topic-6.2.d) |
 | LSDOU | — | ترتيب معالجة GPOs: Local ثم Site ثم Domain ثم OU؛ الأخير يفوز عند التعارض ما لم يكن هناك Enforced. | [1.4.a](01-ad-ds.md#topic-1.4.a) |
 
@@ -408,7 +408,7 @@
 | Name Resolution Policy Table | NRPT | جدول سياسة في Client Windows يحدد لكل نطاق متطلبات خاصة مثل وجوب التحقق بـ DNSSEC. | [4.1.f](04-networking.md#topic-4.1.f) |
 | Name suffix routing | — | إعداد في ثقة الـ Forest يحدد لاحقات الأسماء (UPN وDNS) التي تُوجَّه طلبات المصادقة لها إلى الـ Forest الآخر. | [1.2.a](01-ad-ds.md#topic-1.2.a) |
 | Nested resiliency | — | مرونة خاصة بـ S2D على Nodeين تتحمل فشل Node وقرص في الوقت نفسه. | [5.3.c](05-storage-and-files.md#topic-5.3.c) |
-| Nested virtualization | — | تشغيل Hyper-V داخل جهاز افتراضي بتمرير امتدادات الافتراضية إليه (ExposeVirtualizationExtensions)؛ يحتاج إيقاف الجهاز وتعطيل Dynamic Memory. | [3.1.c](03-virtual-machines.md#topic-3.1.c) |
+| Nested virtualization | — | تشغيل Hyper-V داخل جهاز افتراضي بتمرير امتدادات الافتراضية إليه (ExposeVirtualizationExtensions) والجهاز متوقف؛ وما دام Hyper-V يعمل داخله لا تتغير ذاكرته (حتى مع Dynamic Memory). | [3.1.c](03-virtual-machines.md#topic-3.1.c) |
 | Network Level Authentication | NLA | مصادقة المستخدم قبل إنشاء جلسة RDP كاملة، تقلل استهلاك الموارد وهجمات ما قبل المصادقة. | [2.1.d](02-hybrid-workloads.md#topic-2.1.d) |
 | Network Location Awareness | NLA (service) | خدمة تصنف كل شبكة (DomainAuthenticated أو Private أو Public) فتحدد Firewall profile المطبق. | [7.2.a](07-monitoring-troubleshooting.md#topic-7.2.a) |
 | Network security group | NSG | قائمة قواعد Allow/Deny بأولويات تُطبق على Subnet أو NIC لتصفية الحركة. | [3.2.e](03-virtual-machines.md#topic-3.2.e) |
@@ -520,7 +520,7 @@
 | Router Guard | — | إعداد يسقط رسائل Router Advertisement وRedirect الصادرة من الجهاز الافتراضي. | [3.1.k](03-virtual-machines.md#topic-3.1.k) |
 | RRSIG | — | سجل التوقيع المرافق لكل مجموعة سجلات موقعة. | [4.1.f](04-networking.md#topic-4.1.f) |
 | Runbook | — | سكربت (PowerShell أو Python أو رسومي) يُنشر في Automation account ويُشغّل يدوياً أو بجدول أو Webhook. | [2.2.e](02-hybrid-workloads.md#topic-2.2.e) |
-| Runtime memory resize | — | تغيير ذاكرة جهاز يعمل: رفع الحد الأقصى وخفض الأدنى مع Dynamic Memory، أو تعديل الحجم الثابت لأجهزة الجيل الثاني الحديثة. | [3.1.d](03-virtual-machines.md#topic-3.1.d) |
+| Runtime memory resize | — | تغيير ذاكرة جهاز يعمل: رفع الحد الأقصى وخفض الأدنى مع Dynamic Memory، أو تعديل الذاكرة الثابتة منذ Windows Server 2016 لضيوف Windows 10/Server 2016 فما بعد. | [3.1.d](03-virtual-machines.md#topic-3.1.d) |
 
 <a id="gl-s"></a>
 
@@ -569,7 +569,7 @@
 | SR-IOV | — | تقسيم بطاقة شبكة فعلية إلى وظائف افتراضية تُعطى للأجهزة مباشرة متجاوزة الـ Virtual Switch، ويجب تفعيله عند إنشاء الـ Switch. | [3.1.k](03-virtual-machines.md#topic-3.1.k) |
 | SRV record | — | سجل خدمة يحدد اسم الـ Host والـ Port لخدمة مثل LDAP وKerberos؛ عليه يعتمد DC Locator. | [4.1.a](04-networking.md#topic-4.1.a) |
 | SSH Direct (hvc) | — | اتصال SSH بضيف Linux من الـ Host عبر Hyper-V socket بالأمر hvc ssh، دون حاجة إلى شبكة بين الطرفين. | [3.1.b](03-virtual-machines.md#topic-3.1.b) |
-| SSH for Arc-enabled servers | — | اتصال SSH بجهاز Arc عبر Azure (az ssh arc) دون فتح Port وارد على الجهاز، مع مصادقة Microsoft Entra أو مفاتيح محلية. | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
+| SSH for Arc-enabled servers | — | اتصال SSH بجهاز Arc عبر Azure (az ssh arc مع امتداد ssh في Azure CLI) دون عنوان عام أو Port وارد مفتوح، بحساب محلي على الجهاز أو بحساب Microsoft Entra (لأجهزة Linux فقط). | [2.1.c](02-hybrid-workloads.md#topic-2.1.c) |
 | Staged RODC installation | — | نشر RODC على مرحلتين: إنشاء حساب الـ RODC مسبقاً من حساب Domain Admin، ثم إكمال الترقية في الفرع بحساب مفوَّض. | [1.1.c](01-ad-ds.md#topic-1.1.c) |
 | Staging folder | — | مجلد مؤقت تُجهز فيه الملفات قبل نسخها؛ يُنصح بأن تساوي حصته حجم أكبر 32 ملفاً على الأقل (الافتراضي 4 GB). | [5.2.c](05-storage-and-files.md#topic-5.2.c) |
 | Standard checkpoint | — | نقطة استعادة تحفظ الذاكرة وحالة الأجهزة كما هي، فلا تضمن اتساق التطبيقات وقد تضر بـ Domain Controller أو قاعدة بيانات. | [3.1.h](03-virtual-machines.md#topic-3.1.h) |
