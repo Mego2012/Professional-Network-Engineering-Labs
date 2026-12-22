@@ -156,6 +156,27 @@ def polish(soup) -> None:
     for det in soup.find_all("details"):
         det["open"] = ""
     isolate_numbers(soup)
+    anchor_punctuation(soup)
+
+
+# Punctuation right after an English word, before more English (".. IPv4. **AAAA:** ..") is a
+# neutral between two left-to-right runs, so the browser shows it on the wrong side and swaps the
+# runs. A Right-to-Left Mark after it ties the punctuation back to the Arabic sentence.
+RLM = "\u200f"
+PUNCT_END = re.compile(r"(?<=[A-Za-z0-9)\]])([.,:;!?\u060c\u061b])(?=\s|$)|^([.,:;!?\u060c\u061b])(?=\s|$)")
+
+
+def anchor_punctuation(soup) -> None:
+    from bs4 import NavigableString
+
+    for text in list(soup.find_all(string=PUNCT_END)):
+        if not isinstance(text, NavigableString):
+            continue
+        if text.find_parent(["code", "pre", "script", "style", "svg"]) or text.find_parent(class_="mermaid"):
+            continue
+        if any(p.get("dir") == "ltr" for p in text.parents if hasattr(p, "get")):
+            continue
+        text.replace_with(NavigableString(PUNCT_END.sub(lambda m: (m.group(1) or m.group(2)) + RLM, str(text))))
 
 
 # objective ids and dotted numbers (1.13.a, 2.5.d, 10.0.40.1) inside Arabic text: keep their order left to right
