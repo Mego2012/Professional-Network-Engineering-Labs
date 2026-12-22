@@ -176,7 +176,7 @@ L   2001:DB8:10::2/128 [0/0]
 - [Lab 07-03: البحث عن أعطال التوجيه بين الشبكات](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 21-03: استكشاف أعطال RIP](../../../ccna/21-rip-ripv2-ripng/labs/ccna-lab-21-03-rip-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 22-03: استكشاف أعطال IS-IS](../../../ccna/22-is-is/labs/ccna-lab-22-03-isis-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ للتدريب استخدم بنوك الإصدار 1.1 المقابلة: [رمز البروتوكول](../../../questions/ccna-200-301-v1.1/3.1.a.yaml) و[الـ Prefix](../../../questions/ccna-200-301-v1.1/3.1.b.yaml) و[الـ Administrative Distance](../../../questions/ccna-200-301-v1.1/3.1.e.yaml) و[الـ Metric](../../../questions/ccna-200-301-v1.1/3.1.f.yaml) و[Gateway الملاذ الأخير](../../../questions/ccna-200-301-v1.1/3.1.g.yaml) و[أطول تطابق](../../../questions/ccna-200-301-v1.1/3.2.a.yaml).
+- [بنك أسئلة الموضوع 3.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.1.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ للتدريب استخدم بنوك الإصدار 1.1 المقابلة: [رمز البروتوكول](../../../questions/ccna-200-301-v1.1/3.1.a.yaml) و[الـ Prefix](../../../questions/ccna-200-301-v1.1/3.1.b.yaml) و[الـ Administrative Distance](../../../questions/ccna-200-301-v1.1/3.1.e.yaml) و[الـ Metric](../../../questions/ccna-200-301-v1.1/3.1.f.yaml) و[Gateway الملاذ الأخير](../../../questions/ccna-200-301-v1.1/3.1.g.yaml) و[أطول تطابق](../../../questions/ccna-200-301-v1.1/3.2.a.yaml).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [رمز البروتوكول](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.1.a) و[الـ Next Hop](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.1.d) و[أطول تطابق للـ Prefix](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.a) و[الـ Administrative Distance في القرار](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.b).
 - [وحدة CCNA 09: التوجيه الثابت](../../../ccna/09-static-routing/README.md) و[وحدة CCNA 10: OSPF](../../../ccna/10-ospf/README.md) للشرح الكامل بالإنجليزية.
 
@@ -321,7 +321,7 @@ R1#
 - [Lab 07-02: Switch متعدد الطبقات مع Link موجَّه](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) — المستوى المتوسط.
 - [Lab 04-03: استكشاف أعطال الشبكة المزدوجة](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 01-03: تشخيص شبكة مكتب سيئة التوصيل والعنونة](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-03-office-fault-diagnosis/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ استخدم [بنك الإصدار 1.1 للموضوع 3.3.a](../../../questions/ccna-200-301-v1.1/3.3.a.yaml) و[بنك Gateway الملاذ الأخير 3.1.g](../../../questions/ccna-200-301-v1.1/3.1.g.yaml).
+- [بنك أسئلة الموضوع 3.2.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.2.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ استخدم [بنك الإصدار 1.1 للموضوع 3.3.a](../../../questions/ccna-200-301-v1.1/3.3.a.yaml) و[بنك Gateway الملاذ الأخير 3.1.g](../../../questions/ccna-200-301-v1.1/3.1.g.yaml).
 - أقسام مرتبطة: [الـ Default Route في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.3.a) و[Gateway الملاذ الأخير](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.1.g)، و[تفسير الـ Routing Table 3.1](#topic-3.1) في هذا الفصل.
 - [وحدة CCNA 09: التوجيه الثابت](../../../ccna/09-static-routing/README.md) للشرح الكامل بالإنجليزية.
 
@@ -474,7 +474,7 @@ S        192.168.10.0/24 [1/0] via 10.1.13.1
 - [Lab 07-03: البحث عن أعطال التوجيه بين الشبكات](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 02-03: عزل عطل المسار طبقة بطبقة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-03-layered-path-isolation/README.md) — المستوى المتقدم.
 - [Lab 05-03: إعادة الترقيم والشبكات المتداخلة](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-03-readdressing-overlap/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.3.b](../../../questions/ccna-200-301-v1.1/3.3.b.yaml).
+- [بنك أسئلة الموضوع 3.2.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.2.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.3.b](../../../questions/ccna-200-301-v1.1/3.3.b.yaml).
 - أقسام مرتبطة: [مسار الشبكة في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.3.b)، و[3.1](#topic-3.1) و[3.2.c](#topic-3.2.c) في هذا الفصل.
 - [وحدة CCNA 09: التوجيه الثابت](../../../ccna/09-static-routing/README.md) للشرح الكامل بالإنجليزية.
 
@@ -608,7 +608,7 @@ srv$ traceroute -n 192.168.10.50
 - [Lab 05-01: تصميم خطة عناوين VLSM](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-01-vlsm-design/README.md) — المستوى الأساسي.
 - [Lab 04-02: خطة IPv6 مع DHCPv6 وStatic Routes](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-02-ipv6-dhcpv6-static-routing/README.md) — المستوى المتوسط.
 - [Lab 09-05: الـ Host Routes لتوجيه الحركة والوصول للإدارة والإسقاط](../../../ccna/09-static-routing/labs/ccna-lab-09-05-host-route-steering-and-blackholing/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.3.c](../../../questions/ccna-200-301-v1.1/3.3.c.yaml).
+- [بنك أسئلة الموضوع 3.2.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.2.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.3.c](../../../questions/ccna-200-301-v1.1/3.3.c.yaml).
 - أقسام مرتبطة: [الـ Host Route في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.3.c) و[أطول تطابق للـ Prefix](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.a).
 - [وحدة CCNA 09: التوجيه الثابت](../../../ccna/09-static-routing/README.md) للشرح الكامل بالإنجليزية.
 
@@ -738,7 +738,7 @@ Routing entry for 10.20.0.0/16
 - [Lab 09-01: الـ Static Routes والافتراضية والـ Host والعائمة](../../../ccna/09-static-routing/labs/ccna-lab-09-01-static-floating-routes/README.md) — المستوى الأساسي.
 - [Lab 09-04: Floating Static Routes احتياطية لمسار OSPF في IPv4 وIPv6](../../../ccna/09-static-routing/labs/ccna-lab-09-04-floating-static-backup-for-ospf/README.md) — المستوى المتوسط.
 - [Lab 09-03: أعطال الـ Next Hop وفشل تحويل الـ Floating Static Route](../../../ccna/09-static-routing/labs/ccna-lab-09-03-static-failover-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.3.d](../../../questions/ccna-200-301-v1.1/3.3.d.yaml).
+- [بنك أسئلة الموضوع 3.2.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.2.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.3.d](../../../questions/ccna-200-301-v1.1/3.3.d.yaml).
 - أقسام مرتبطة: [الـ Floating Static Route في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.3.d) و[الـ Administrative Distance في القرار](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.b)، و[IP SLA في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.4).
 - [وحدة CCNA 09: التوجيه الثابت](../../../ccna/09-static-routing/README.md) للشرح الكامل بالإنجليزية.
 
@@ -898,7 +898,7 @@ R2# show ipv6 ospf interface GigabitEthernet0/0
 - [Lab 10-04: قواعد Router ID وتكراره](../../../ccna/10-ospf/labs/ccna-lab-10-04-ospf-router-id-conflicts/README.md) — المستوى المتقدم.
 - [Lab 13-03: البحث عن أعطال قوائم التحكم](../../../ccna/13-access-control-lists/labs/ccna-lab-13-03-acl-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 16-01: استكشاف أعطال متعددة بمنهجية](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.4.a](../../../questions/ccna-200-301-v1.1/3.4.a.yaml).
+- [بنك أسئلة الموضوع 3.3.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.3.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.4.a](../../../questions/ccna-200-301-v1.1/3.4.a.yaml).
 - أقسام مرتبطة: [الـ Adjacencies في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.a)، و[OSPF في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.2.b) للعمق الأكبر.
 - [وحدة CCNA 10: OSPF](../../../ccna/10-ospf/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1023,7 +1023,7 @@ Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
 - [Lab 10-01: OSPFv2 في Area واحدة](../../../ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md) — المستوى الأساسي.
 - [Lab 10-02: نوع الشبكة نقطة إلى نقطة مع OSPFv2 وOSPFv3](../../../ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) — المستوى المتوسط.
 - [Lab 10-03: استكشاف أعطال OSPFv2](../../../ccna/10-ospf/labs/ccna-lab-10-03-ospf-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.4.b](../../../questions/ccna-200-301-v1.1/3.4.b.yaml).
+- [بنك أسئلة الموضوع 3.3.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.3.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.4.b](../../../questions/ccna-200-301-v1.1/3.4.b.yaml).
 - أقسام مرتبطة: [نقطة إلى نقطة في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.b) و[الـ Adjacency 3.3.a](#topic-3.3.a).
 - [وحدة CCNA 10: OSPF](../../../ccna/10-ospf/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1144,7 +1144,7 @@ R1# show ip ospf interface GigabitEthernet0/0 | include State|Designated|Backup
 - [Lab 10-01: OSPFv2 في Area واحدة مع انتخاب DR/BDR](../../../ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md) — المستوى الأساسي.
 - [Lab 10-02: نقطة إلى نقطة وOSPFv3](../../../ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) — المستوى المتوسط.
 - [Lab 10-03: استكشاف أعطال OSPFv2 والـ Neighbors وDR/BDR](../../../ccna/10-ospf/labs/ccna-lab-10-03-ospf-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.4.c](../../../questions/ccna-200-301-v1.1/3.4.c.yaml).
+- [بنك أسئلة الموضوع 3.3.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.3.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.4.c](../../../questions/ccna-200-301-v1.1/3.4.c.yaml).
 - أقسام مرتبطة: [انتخاب DR/BDR في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.c) و[نوع P2P 3.3.b](#topic-3.3.b).
 - [وحدة CCNA 10: OSPF](../../../ccna/10-ospf/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1261,7 +1261,7 @@ R6# show ip protocols | include Router ID
 - [Lab 10-01: OSPFv2 في Area واحدة](../../../ccna/10-ospf/labs/ccna-lab-10-01-single-area-ospfv2/README.md) — المستوى الأساسي.
 - [Lab 10-02: نقطة إلى نقطة وOSPFv3 مع RID يدوي](../../../ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) — المستوى المتوسط.
 - [Lab 10-04: قواعد اختيار Router ID وتكراره وIPv6 Router فقط](../../../ccna/10-ospf/labs/ccna-lab-10-04-ospf-router-id-conflicts/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.4.d](../../../questions/ccna-200-301-v1.1/3.4.d.yaml).
+- [بنك أسئلة الموضوع 3.3.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.3.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.4.d](../../../questions/ccna-200-301-v1.1/3.4.d.yaml).
 - أقسام مرتبطة: [معرّف الـ Router في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.d) و[الـ Adjacency 3.3.a](#topic-3.3.a).
 - [وحدة CCNA 10: OSPF](../../../ccna/10-ospf/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1443,6 +1443,6 @@ R2# show vrrp brief
 - [Lab 18-01: HSRP بين Gateway نشطة واحتياطية](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-01-hsrp-active-standby/README.md) — المستوى الأساسي.
 - [Lab 18-02: الـ Load Balancing في HSRP مع تأخير الاستباق والتتبع](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-02-hsrp-load-sharing-tracking/README.md) — المستوى المتوسط.
 - [Lab 18-03: VRRPv3 واستكشاف أعطال FHRP](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-03-vrrpv3-fhrp-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 3.5](../../../questions/ccna-200-301-v1.1/3.5.yaml).
+- [بنك أسئلة الموضوع 3.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/3.4.yaml) (22 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 3.5](../../../questions/ccna-200-301-v1.1/3.5.yaml).
 - أقسام مرتبطة: [مفاهيم FHRP في كتاب v1.1](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.5)، و[FHRP في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.3.c) للعمق الأكبر.
 - [وحدة CCNA 18: بروتوكولات التكرار في الـ Gateway الأولى](../../../ccna/18-first-hop-redundancy/README.md) للشرح الكامل بالإنجليزية.

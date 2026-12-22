@@ -149,7 +149,7 @@ R1# show users
 - [Lab 14-02: AAA مركزي مع RADIUS واحتياط محلي و802.1X](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-02-aaa-radius-8021x/README.md) — المستوى المتوسط.
 - [Lab 14-07: Policy كلمات المرور وTACACS+ مقابل RADIUS مع تفويض الأوامر](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-07-password-policy-aaa-tacacs-radius/README.md) — المستوى المتقدم.
 - [Lab 15-03: استعادة الـ Management Plane بعد انقطاعه](../../../ccna/15-device-management/labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.3](../../../questions/ccna-200-301-v1.1/5.3.yaml) و[بنك أسئلة 5.8](../../../questions/ccna-200-301-v1.1/5.8.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.1.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.3](../../../questions/ccna-200-301-v1.1/5.3.yaml) و[بنك أسئلة 5.8](../../../questions/ccna-200-301-v1.1/5.8.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [5.3 كلمات المرور المحلية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.3) و[5.8 مفاهيم AAA](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.8) و[4.8 SSH](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8) في كتاب الإصدار 1.1، و[3.1 استكشاف أعطال AAA](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.1) في كتاب ENARSI.
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -279,7 +279,7 @@ R1(config)# ip scp server enable
 - [Lab 15-02: أرشيف الإعدادات ودورة حياة الصورة](../../../ccna/15-device-management/labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) — المستوى المتوسط.
 - [Lab 20-02: الـ Backup والاسترجاع عبر TFTP وSCP والرجوع](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-02-config-backup-restore-rollback/README.md) — المستوى المتوسط.
 - [Lab 15-05: مقارنة TFTP وFTP وSCP بالالتقاط والسلامة](../../../ccna/15-device-management/labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.9 (TFTP/FTP)](../../../questions/ccna-200-301-v1.1/4.9.yaml) و[بنك أسئلة 4.8 (SSH)](../../../questions/ccna-200-301-v1.1/4.8.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.2 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.2.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.9 (TFTP/FTP)](../../../questions/ccna-200-301-v1.1/4.9.yaml) و[بنك أسئلة 4.8 (SSH)](../../../questions/ccna-200-301-v1.1/4.8.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [4.9 TFTP وFTP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.9) و[4.8 SSH](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8) في كتاب الإصدار 1.1، و[4.1.b بروتوكولات الإدارة وSCP](../enarsi-300-410-v1.1/04-infrastructure-services.md#topic-4.1.b) في كتاب ENARSI.
 - [وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md) للشرح الكامل بالإنجليزية.
 
@@ -412,7 +412,7 @@ Hits: 1520  Misses: 12
 - [Lab 13-02: حماية الحافة وDMZ والـ Management Plane بالقوائم](../../../ccna/13-access-control-lists/labs/ccna-lab-13-02-mgmt-plane-dmz-acls/README.md) — المستوى المتوسط.
 - [Lab 12-03: البحث عن أعطال خدمات IP ومنها قائمة NAT](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — المستوى المتقدم.
 - الـ Labs تستخدم IOS التقليدي، والصيغة مطابقة لـ IOS XE؛ إن توفر لديك Catalyst 8000V فأعد الـ Lab عليه بأسماء الـ Interfaces الجديدة.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.1 (NAT)](../../../questions/ccna-200-301-v1.1/4.1.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.3.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.1 (NAT)](../../../questions/ccna-200-301-v1.1/4.1.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [4.1 NAT في كتاب الإصدار 1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.1) و[3.3.b NAT وPAT في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.3.b).
 - [وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 
@@ -533,7 +533,7 @@ $ dig -x 203.0.113.25 +noall +comments | grep status
 
 - [Lab 02-03: عزل عطل المسار طبقة بطبقة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-03-layered-path-isolation/README.md) — المستوى المتقدم، وفيه عطل في حل الأسماء ضمن السلسلة.
 - لا يوجد بعد Lab أساسي أو متوسط مخصص لسجلات DNS؛ الأقرب [Lab 12-01: DHCP وDNS Client وNAT](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) و[Lab 12-03: البحث عن أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md).
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.3 (DHCP وDNS)](../../../questions/ccna-200-301-v1.1/4.3.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.4.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 4.3 (DHCP وDNS)](../../../questions/ccna-200-301-v1.1/4.3.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [4.3 دور DHCP وDNS في كتاب الإصدار 1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.3).
 - [وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 
@@ -657,7 +657,7 @@ R1# show crypto ipsec sa | include pkts|in use|spi|transform
 - [Lab 14-05: Tunnel IPsec بين موقعين بـ Crypto map والتحقق بالالتقاط](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-05-site-to-site-ipsec-crypto-map/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع IKEv2 VTI وOSPF](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-08: استكشاف أعطال IPsec وتصميم الوصول عن بعد](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-08-ipsec-vpn-troubleshooting-remote-access/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.5 (IPsec VPN)](../../../questions/ccna-200-301-v1.1/5.5.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.5 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.5.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.5 (IPsec VPN)](../../../questions/ccna-200-301-v1.1/5.5.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [5.5 IPsec في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.5) و[2.2.b GRE Tunnels وIPsec في كتاب ENCOR](../encor-350-401-v1.2/02-virtualization.md#topic-2.2.b) و[2.3.c حماية DMVPN بـ IPsec في كتاب ENARSI](../enarsi-300-410-v1.1/02-vpn-technologies.md#topic-2.3.c).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -802,7 +802,7 @@ R-BR(config-ext-nacl)# 25 permit tcp 192.168.50.64 0.0.0.63 host 10.0.60.10 eq 4
 - [Lab 13-03: البحث عن أعطال القوائم: الترتيب والاتجاه والـ Masks](../../../ccna/13-access-control-lists/labs/ccna-lab-13-03-acl-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 02-03: عزل عطل المسار طبقة بطبقة](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-03-layered-path-isolation/README.md) — المستوى المتقدم.
 - [Lab 16-01: استكشاف أعطال متعددة من الطبقة 1 إلى 4](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.6 (ACL)](../../../questions/ccna-200-301-v1.1/5.6.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.6 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.6.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.6 (ACL)](../../../questions/ccna-200-301-v1.1/5.6.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [5.6 الـ ACLs في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.6) و[5.2.a قوائم ACL في كتاب ENCOR](../encor-350-401-v1.2/05-security.md#topic-5.2.a) و[3.2.a قوائم IPv4 في كتاب ENARSI](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.2.a).
 - [وحدة CCNA 13: الـ ACLs](../../../ccna/13-access-control-lists/README.md) للشرح الكامل بالإنجليزية.
 
@@ -933,7 +933,7 @@ Total number of bindings: 1
 - [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-03: الاستجابة لحادثة DHCP Server مزيف وتسميم ARP](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[4.7.b DAI في هذا الفصل](#topic-4.7.b) و[4.4 استكشاف أعطال DHCP في كتاب ENARSI](../enarsi-300-410-v1.1/04-infrastructure-services.md#topic-4.4).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1062,7 +1062,7 @@ SW-ACC# show ip arp inspection statistics vlan 10
 - [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) — المستوى الأساسي.
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 14-03: الاستجابة لحادثة DHCP Server مزيف وتسميم ARP](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [4.7.a DHCP Snooping في هذا الفصل](#topic-4.7.a) و[5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[حارس مصدر IP والتحكم بالعواصف في كتاب ENCOR](../encor-350-401-v1.2/L1-legacy-ccnp-rs.md#legacy-ipsg-storm-control).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1189,7 +1189,7 @@ SW-ACC# show logging | include STORM
 
 - [Lab 03-02: معايير الـ Access Ports والتحكم بالعواصف وجدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط، وهو الـ Lab الوحيد المرتبط بالموضوع حالياً.
 - للتدريب الأساسي والمتقدم، الأقرب [Lab 03-03: الـ Ports المتوقفة ومعالجة الانتهاكات وتنقل عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) لأحداث err-disabled وتنقل MAC، و[Lab 03-04: تحليل Flooding الـ Unicast المجهول](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-04-unknown-unicast-flooding-analysis/README.md) وفيه أثر جانبي للتحكم بالعواصف.
-- لا يوجد بنك أسئلة لهذا الموضوع في أي من الإصدارين حتى الآن.
+- [بنك أسئلة الموضوع 4.7.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). لم يكن لهذا الموضوع بنك في الإصدار 1.1.
 - أقسام مرتبطة: [حارس مصدر IP والتحكم بالعواصف في كتاب ENCOR](../encor-350-401-v1.2/L1-legacy-ccnp-rs.md#legacy-ipsg-storm-control).
 - [وحدة CCNA 03: الإيثرنت والـ Switches](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.
 
@@ -1314,7 +1314,7 @@ Gi1/0/2              PORT  HOSTS                RA guard       vlan all
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab مرتبط بـ RA Guard، وتحليل الفجوات يقترح ثلاثة Labs له. أقرب مادة عملية [Lab 14-01: أمان الطبقة الثانية وتقوية الأجهزة](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-01-l2-security-device-hardening/README.md) لمنطق الـ Ports الموثوقة وغير الموثوقة، و[وحدة CCNA 04: عناوين IPv4 وIPv6](../../../ccna/04-ipv4-and-ipv6-addressing/README.md) لرسائل NDP وSLAAC.
-- لا يوجد بنك أسئلة لهذا الموضوع حتى الآن.
+- [بنك أسئلة الموضوع 4.7.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). لم يكن لهذا الموضوع بنك في الإصدار 1.1.
 - أقسام مرتبطة: [3.4 أمان الحافة الأولى في IPv6 في كتاب ENARSI](../enarsi-300-410-v1.1/03-infrastructure-security.md#topic-3.4) للتعمق في DHCPv6 Guard وND Inspection وSource Guard، و[4.7.a DHCP Snooping في هذا الفصل](#topic-4.7.a).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 - [تحليل الفجوات للإصدار 2.0](../../../docs/gap-analysis/ccna-200-301-v2.0.md) لما هو مخطط من Labs لهذا الموضوع.
@@ -1446,6 +1446,6 @@ Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
 - [Lab 14-06: نموذج تهديدات الفرع مع DHCP Snooping وDAI وPort Security](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-06-branch-threat-model-vti-l2-security/README.md) — المستوى المتوسط.
 - [Lab 03-03: الـ Ports المتوقفة ومعالجة الانتهاكات وتنقل عناوين MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
 - [Lab 14-03: الاستجابة لحادثة في الطبقة الثانية](../../../ccna/14-network-security-fundamentals/labs/ccna-lab-14-03-l2-attack-incident-response/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
+- [بنك أسئلة الموضوع 4.7.e في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/4.7.e.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع؛ تدرب بـ [بنك أسئلة 5.7 (أمان الطبقة الثانية)](../../../questions/ccna-200-301-v1.1/5.7.yaml) من الإصدار 1.1.
 - أقسام مرتبطة: [5.7 أمان الطبقة الثانية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) و[4.7.c التحكم بالعواصف في هذا الفصل](#topic-4.7.c).
 - [وحدة CCNA 14: أساسيات أمان الشبكات](../../../ccna/14-network-security-fundamentals/README.md) و[وحدة CCNA 03: الإيثرنت والـ Switches](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.

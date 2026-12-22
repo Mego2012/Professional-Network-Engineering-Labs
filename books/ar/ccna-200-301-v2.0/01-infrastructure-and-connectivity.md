@@ -135,7 +135,7 @@ flowchart TD
 - [Lab 03-02: معايير الـ Access Ports وStorm Control وإدارة جدول MAC](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 01-03: تشخيص شبكة مكتب بـ Cables وعناوين خاطئة](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-03-office-fault-diagnosis/README.md) — المستوى المتقدم.
 - [Lab 01-08: مجموعة تذاكر أعطال في معمارية المؤسسة](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-08-architecture-ticket-set/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات الإصدار 2.0؛ استخدم [بنك أسئلة الموضوع 1.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.4.yaml) و[بنك الموضوع 1.3.a](../../../questions/ccna-200-301-v1.1/1.3.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.1.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 1.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.4.yaml) و[بنك الموضوع 1.3.a](../../../questions/ccna-200-301-v1.1/1.3.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 03: Ethernet والـ Switches](../../../ccna/03-ethernet-and-switching/README.md) و[وحدة CCNA 01: أساسيات الشبكات](../../../ccna/01-network-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة في كتاب الإصدار 1.1: [1.4 مشكلات الـ Interfaces والـ Cables](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.4) و[1.3.a أنواع الألياف والنحاس](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.3.a).
 
@@ -271,7 +271,7 @@ LISTEN 0  4096  0.0.0.0:8080  0.0.0.0:*
 - [Lab 01-05: بيئة افتراضية على Linux Host: Switches افتراضية ونطاقات أسماء وVRF](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-05-linux-host-virtualization-architectures/README.md) — المستوى الأساسي.
 - [Lab 01-07: Fabric Spine-Leaf مع Containers وسحابة هجينة](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-07-spine-leaf-containers-hybrid-cloud/README.md) — المستوى المتوسط.
 - [Lab 01-08: مجموعة تذاكر أعطال في معمارية المؤسسة](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-08-architecture-ticket-set/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك أسئلة الموضوع 1.12 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.12.yaml) في [محاكي الامتحانات](../../../exam/index.html) مع تجاهل أسئلة VRF.
+- [بنك أسئلة الموضوع 1.2 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.2.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 1.12 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.12.yaml) في [محاكي الامتحانات](../../../exam/index.html) مع تجاهل أسئلة VRF.
 - [وحدة CCNA 01: أساسيات الشبكات](../../../ccna/01-network-fundamentals/README.md) للشرح الكامل بالإنجليزية، و[وحدة CCNA 06: VLANs وTrunking](../../../ccna/06-vlans-and-trunking/README.md) لإعداد Trunk Port نحو الـ Host.
 - القسم المقابل في كتاب الإصدار 1.1: [1.12 أساسيات الافتراضية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.12).
 
@@ -409,7 +409,7 @@ flowchart TD
 - [Lab 04-03: استكشاف أعطال المكدس المزدوج](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 05-03: إعادة الترقيم وحل التداخل](../../../ccna/05-subnetting-and-vlsm/labs/ccna-lab-05-03-readdressing-overlap/README.md) — المستوى المتقدم.
 - [Lab 16-01: استكشاف أعطال متعددة بمنهجية](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم بنكي الإصدار 1.1 [للموضوع 1.6](../../../questions/ccna-200-301-v1.1/1.6.yaml) و[للموضوع 1.7](../../../questions/ccna-200-301-v1.1/1.7.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.3.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنكي الإصدار 1.1 [للموضوع 1.6](../../../questions/ccna-200-301-v1.1/1.6.yaml) و[للموضوع 1.7](../../../questions/ccna-200-301-v1.1/1.7.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 04: عناوين IPv4 وIPv6](../../../ccna/04-ipv4-and-ipv6-addressing/README.md) و[وحدة CCNA 05: تقسيم الشبكات وVLSM](../../../ccna/05-subnetting-and-vlsm/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة في كتاب الإصدار 1.1: [1.6 إعداد IPv4 وتقسيم الشبكات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.6) و[1.7 العناوين الخاصة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.7).
 
@@ -545,7 +545,7 @@ GigabitEthernet0/1     [up/up]
 - [Lab 04-05: اشتقاق EUI-64 وخدمة Anycast موجهة](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-05-eui64-derivation-anycast-ospfv3/README.md) — المستوى المتوسط.
 - [Lab 04-03: استكشاف أعطال المكدس المزدوج](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 04-06: تحليل أنواع عناوين IPv6 وأعطالها](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-06-ipv6-multicast-anycast-eui64-faults/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم بنوك الإصدار 1.1 [للموضوع 1.8](../../../questions/ccna-200-301-v1.1/1.8.yaml) و[للموضوع 1.9.a](../../../questions/ccna-200-301-v1.1/1.9.a.yaml) و[للموضوع 1.9.d](../../../questions/ccna-200-301-v1.1/1.9.d.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.4.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنوك الإصدار 1.1 [للموضوع 1.8](../../../questions/ccna-200-301-v1.1/1.8.yaml) و[للموضوع 1.9.a](../../../questions/ccna-200-301-v1.1/1.9.a.yaml) و[للموضوع 1.9.d](../../../questions/ccna-200-301-v1.1/1.9.d.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 04: عناوين IPv4 وIPv6](../../../ccna/04-ipv4-and-ipv6-addressing/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة في كتاب الإصدار 1.1: [1.8 إعداد IPv6](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.8) و[1.9.a عناوين الـ Unicast](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.9.a) و[1.9.d صيغة EUI-64 المعدّلة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.9.d).
 
@@ -665,7 +665,7 @@ flowchart LR
 - [Lab 11-04: حسابات RF وخطة قنوات 2.4 GHz](../../../ccna/11-wireless-networking/labs/ccna-lab-11-04-rf-math-24ghz-channel-plan/README.md) — المستوى الأساسي.
 - [Lab 11-05: خطة قنوات 5 GHz مع DFS ومسح RF](../../../ccna/11-wireless-networking/labs/ccna-lab-11-05-5ghz-channel-plan-rf-survey/README.md) — المستوى المتوسط.
 - [Lab 11-06: استكشاف أعطال الترددات وشبكة WPA2-PSK وإعادة بنائها من الـ GUI](../../../ccna/11-wireless-networking/labs/ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك أسئلة الموضوع 1.11.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.11.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.5.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.5.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 1.11.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.11.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 11: الشبكات اللاسلكية](../../../ccna/11-wireless-networking/README.md) للشرح الكامل بالإنجليزية.
 - القسم المقابل في كتاب الإصدار 1.1: [1.11.a قنوات Wi-Fi غير المتداخلة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.11.a).
 
@@ -784,7 +784,7 @@ flowchart LR
 - [Lab 11-04: حسابات RF وخطة قنوات 2.4 GHz](../../../ccna/11-wireless-networking/labs/ccna-lab-11-04-rf-math-24ghz-channel-plan/README.md) — المستوى الأساسي.
 - [Lab 11-05: خطة قنوات 5 GHz مع DFS ومسح RF](../../../ccna/11-wireless-networking/labs/ccna-lab-11-05-5ghz-channel-plan-rf-survey/README.md) — المستوى المتوسط.
 - [Lab 11-06: استكشاف أعطال الترددات وشبكة WPA2-PSK وإعادة بنائها من الـ GUI](../../../ccna/11-wireless-networking/labs/ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك أسئلة الموضوع 1.11.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.11.c.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.5.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.5.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 1.11.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.11.c.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 11: الشبكات اللاسلكية](../../../ccna/11-wireless-networking/README.md) للشرح الكامل بالإنجليزية.
 - القسم المقابل في كتاب الإصدار 1.1: [1.11.c الترددات الراديوية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.11.c).
 
@@ -913,7 +913,7 @@ Authentication Key Management : SAE
 - [Lab 11-02: دمج WLC في شبكة الحرم مع LAG وفرع FlexConnect](../../../ccna/11-wireless-networking/labs/ccna-lab-11-02-campus-wlc-integration/README.md) — المستوى المتوسط.
 - [Lab 11-03: استكشاف أعطال الشبكات اللاسلكية](../../../ccna/11-wireless-networking/labs/ccna-lab-11-03-wireless-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 11-06: استكشاف أعطال الترددات وشبكة WPA2-PSK وإعادة بنائها من الـ GUI](../../../ccna/11-wireless-networking/labs/ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم بنكي الإصدار 1.1 [للموضوع 5.9](../../../questions/ccna-200-301-v1.1/5.9.yaml) و[للموضوع 1.11.d](../../../questions/ccna-200-301-v1.1/1.11.d.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.5.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.5.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنكي الإصدار 1.1 [للموضوع 5.9](../../../questions/ccna-200-301-v1.1/5.9.yaml) و[للموضوع 1.11.d](../../../questions/ccna-200-301-v1.1/1.11.d.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 11: الشبكات اللاسلكية](../../../ccna/11-wireless-networking/README.md) و[وحدة CCNA 14: أساسيات أمن الشبكات](../../../ccna/14-network-security-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة في كتاب الإصدار 1.1: [5.9 بروتوكولات أمان الشبكات اللاسلكية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.9) و[1.11.d التشفير في الشبكات اللاسلكية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.11.d).
 
@@ -1020,7 +1020,7 @@ flowchart TD
 - [Lab 11-05: خطة قنوات 5 GHz مع DFS ومسح RF](../../../ccna/11-wireless-networking/labs/ccna-lab-11-05-5ghz-channel-plan-rf-survey/README.md) — المستوى المتوسط.
 - [Lab 11-06: استكشاف أعطال الترددات وشبكة WPA2-PSK وإعادة بنائها من الـ GUI](../../../ccna/11-wireless-networking/labs/ccna-lab-11-06-rf-wlan-troubleshooting-wpa2-psk/README.md) — المستوى المتقدم.
 - لا يوجد في المستودع Lab أساسي مخصص لهذا الموضوع بعد؛ ابدأ بـ [Lab 11-04: حسابات RF وخطة قنوات 2.4 GHz](../../../ccna/11-wireless-networking/labs/ccna-lab-11-04-rf-math-24ghz-channel-plan/README.md) لأنه يبني مفاهيم الضجيج وSNR اللازمة.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0، ولم يكن للموضوع بند مستقل في الإصدار 1.1؛ أقرب بنكين هما [1.11.a](../../../questions/ccna-200-301-v1.1/1.11.a.yaml) و[1.11.c](../../../questions/ccna-200-301-v1.1/1.11.c.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.5.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.5.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: أقرب بنكين هما [1.11.a](../../../questions/ccna-200-301-v1.1/1.11.a.yaml) و[1.11.c](../../../questions/ccna-200-301-v1.1/1.11.c.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 11: الشبكات اللاسلكية](../../../ccna/11-wireless-networking/README.md) للشرح الكامل بالإنجليزية.
 - أقسام مرتبطة في هذا الكتاب: [1.5.a اختيار النطاق والقناة](#topic-1.5.a) و[1.5.b خصائص الترددات الراديوية](#topic-1.5.b)، وفي كتاب الإصدار 1.1: [1.11.c الترددات الراديوية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.11.c).
 
@@ -1193,7 +1193,7 @@ $ nslookup intranet.corp.example.com
 - [Lab 04-03: استكشاف أعطال المكدس المزدوج](../../../ccna/04-ipv4-and-ipv6-addressing/labs/ccna-lab-04-03-dual-stack-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 11-03: استكشاف أعطال الشبكات اللاسلكية](../../../ccna/11-wireless-networking/labs/ccna-lab-11-03-wireless-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 12-03: البحث عن أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك أسئلة الموضوع 1.10 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.10.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.6 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.6.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 1.10 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.10.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 01: أساسيات الشبكات](../../../ccna/01-network-fundamentals/README.md) و[وحدة CCNA 16: استكشاف أعطال الشبكات](../../../ccna/16-network-troubleshooting/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة: [1.10 التحقق من إعدادات IP على أنظمة الـ Clients في كتاب الإصدار 1.1](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.10)، و[1.5.c بروتوكولات الأمان اللاسلكي](#topic-1.5.c) في هذا الكتاب.
 
@@ -1357,6 +1357,6 @@ Temp  sub net mask: 255.255.255.0
 - [Lab 11-02: دمج WLC في شبكة الحرم مع LAG وفرع FlexConnect](../../../ccna/11-wireless-networking/labs/ccna-lab-11-02-campus-wlc-integration/README.md) — المستوى المتوسط.
 - [Lab 07-03: البحث عن أعطال التوجيه بين VLANs](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 12-03: البحث عن أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم بنكي الإصدار 1.1 [للموضوع 4.6](../../../questions/ccna-200-301-v1.1/4.6.yaml) و[للموضوع 4.3](../../../questions/ccna-200-301-v1.1/4.3.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 1.7 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/1.7.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنكي الإصدار 1.1 [للموضوع 4.6](../../../questions/ccna-200-301-v1.1/4.6.yaml) و[للموضوع 4.3](../../../questions/ccna-200-301-v1.1/4.3.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 12: خدمات IP (DHCP وDNS وNAT وNTP)](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 - الأقسام المقابلة في كتاب الإصدار 1.1: [4.6 إعداد DHCP Client والـ Relay Agent](../ccna-200-301-v1.1/04-ip-services.md#topic-4.6) و[4.3 دور DHCP وDNS](../ccna-200-301-v1.1/04-ip-services.md#topic-4.3).

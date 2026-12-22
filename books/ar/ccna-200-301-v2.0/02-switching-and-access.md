@@ -116,7 +116,7 @@ flowchart LR
 
 - [Lab 07-02: Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) — المستوى المتوسط، وفيه Port موجّه نحو الـ Router.
 - لا يوجد في المستودع بعد Lab أساسي ولا متقدم مخصص لهذا الموضوع في الإصدار 2.0؛ يغطي [Lab 08-04: First LACP Bundles - Layer 2 Trunk and Layer 3 Routed EtherChannel from Scratch](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-04-first-lacp-bundles/README.md) (المستوى الأساسي) الفرق بين الـ Link في الطبقة الثانية والـ Link الموجّهة عملياً.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 لهذا الموضوع بعد. الأقرب [بنك أسئلة الموضوع 1.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.4.yaml) عن مشكلات الـ Interfaces والـ Cables، و[بنك 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين الـ VLANs.
+- [بنك أسئلة الموضوع 2.1.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: لهذا الموضوع بعد. الأقرب [بنك أسئلة الموضوع 1.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.4.yaml) عن مشكلات الـ Interfaces والـ Cables، و[بنك 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين الـ VLANs.
 - [وحدة CCNA 07: Inter-VLAN Routing](../../../ccna/07-inter-vlan-routing/README.md) و[وحدة CCNA 03: Ethernet and Switching](../../../ccna/03-ethernet-and-switching/README.md) للشرح الكامل بالإنجليزية.
 - أقسام مرتبطة في كتاب الإصدار 1.1: [1.1.b Switches الطبقة الثانية والثالثة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.b)، و[1.4 مشكلات الـ Interfaces والـ Cables](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.4)، و[2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c).
 
@@ -269,7 +269,7 @@ flowchart LR
 - [Lab 06-05: Finishing a Half-Done VLAN 1 Cutover - Audit, Fault Hunt and Runbook](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-05-vlan1-cutover-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 07-03: Inter-VLAN Routing Fault Hunt - ROAS, SVIs and DHCP Relay](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
 - [Lab 16-01: Structured multi-fault troubleshooting across Layers 1 to 4](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم بنوك الإصدار 1.1: [2.2.a Ports الـ Trunk](../../../questions/ccna-200-301-v1.1/2.2.a.yaml) و[2.2.b معيار 802.1Q](../../../questions/ccna-200-301-v1.1/2.2.b.yaml) و[2.2.c الشبكة الأصلية](../../../questions/ccna-200-301-v1.1/2.2.c.yaml)، ويمكن حلها في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 2.1.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنوك الإصدار 1.1: [2.2.a Ports الـ Trunk](../../../questions/ccna-200-301-v1.1/2.2.a.yaml) و[2.2.b معيار 802.1Q](../../../questions/ccna-200-301-v1.1/2.2.b.yaml) و[2.2.c الشبكة الأصلية](../../../questions/ccna-200-301-v1.1/2.2.c.yaml)، ويمكن حلها في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 06: VLANs and Trunking](../../../ccna/06-vlans-and-trunking/README.md) و[وحدة CCNA 07: Inter-VLAN Routing](../../../ccna/07-inter-vlan-routing/README.md).
 - أقسام مرتبطة: [2.2.a](../ccna-200-301-v1.1/02-network-access.md#topic-2.2.a) و[2.2.b](../ccna-200-301-v1.1/02-network-access.md#topic-2.2.b) و[2.2.c](../ccna-200-301-v1.1/02-network-access.md#topic-2.2.c) في كتاب الإصدار 1.1، و[استكشاف أعطال الـ Trunk في كتاب ENCOR 3.1.a](../encor-350-401-v1.2/03-infrastructure.md#topic-3.1.a).
 
@@ -394,7 +394,7 @@ flowchart LR
 - [Lab 08-04: First LACP Bundles - Layer 2 Trunk and Layer 3 Routed EtherChannel from Scratch](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-04-first-lacp-bundles/README.md) — المستوى الأساسي.
 - [Lab 08-02: LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — المستوى المتوسط.
 - [Lab 08-03: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.4.yaml) (EtherChannel وLACP) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 2.1.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.4 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.4.yaml) (EtherChannel وLACP) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md).
 - أقسام مرتبطة: [2.4 في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.4)، و[استكشاف أعطال EtherChannel في كتاب ENCOR 3.1.b](../encor-350-401-v1.2/03-infrastructure.md#topic-3.1.b).
 
@@ -529,7 +529,7 @@ flowchart TB
 - [Lab 06-02: VTP Domains, Voice VLAN and a Dedicated Management VLAN](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-02-vtp-voice-management-vlan/README.md) — المستوى المتوسط.
 - [Lab 07-02: Inter-VLAN Routing on a Multilayer Switch with SVIs and a Routed Uplink](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-02-multilayer-switch-svi/README.md) — المستوى المتوسط.
 - [Lab 07-03: Inter-VLAN Routing Fault Hunt - ROAS, SVIs and DHCP Relay](../../../ccna/07-inter-vlan-routing/labs/ccna-lab-07-03-inter-vlan-fault-hunt/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ الأقرب [بنك أسئلة الموضوع 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين شبكات VLAN.
+- [بنك أسئلة الموضوع 2.1.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.1.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: الأقرب [بنك أسئلة الموضوع 2.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.c.yaml) عن الاتصال بين شبكات VLAN.
 - [وحدة CCNA 07: Inter-VLAN Routing](../../../ccna/07-inter-vlan-routing/README.md).
 - أقسام مرتبطة: [2.1.c الاتصال بين شبكات VLAN](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.c) و[2.1.b الـ VLAN VLAN 1](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.b) في كتاب الإصدار 1.1.
 
@@ -667,7 +667,7 @@ flowchart LR
 - [Lab 03-02: Access-Port Standards, Storm Control and MAC Address Table Management](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 01-08: Enterprise Architecture Troubleshooting - Twelve Tickets across Campus, Edge, Fabric, Virtual Hosts, SOHO and Cloud](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-08-architecture-ticket-set/README.md) — المستوى المتقدم.
 - [Lab 06-03: Multi-Switch VLAN and Trunk Fault Hunt](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-03-multi-switch-vlan-fault-hunt/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم بنوك الإصدار 1.1: [2.1.a الـ Access Ports](../../../questions/ccna-200-301-v1.1/2.1.a.yaml) و[1.1.h تغذية الطاقة PoE](../../../questions/ccna-200-301-v1.1/1.1.h.yaml).
+- [بنك أسئلة الموضوع 2.2.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.2.a.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنوك الإصدار 1.1: [2.1.a الـ Access Ports](../../../questions/ccna-200-301-v1.1/2.1.a.yaml) و[1.1.h تغذية الطاقة PoE](../../../questions/ccna-200-301-v1.1/1.1.h.yaml).
 - [وحدة CCNA 06: VLANs and Trunking](../../../ccna/06-vlans-and-trunking/README.md) و[وحدة CCNA 03: Ethernet and Switching](../../../ccna/03-ethernet-and-switching/README.md).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [2.1.a الـ Access Ports](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.a)، و[1.1.h PoE](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.h)، و[1.1.f الأجهزة الطرفية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.f)، و[5.7 أمن الطبقة الثانية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7).
 
@@ -787,7 +787,7 @@ flowchart LR
 - [Lab 11-01: WLC-based WLAN with WPA2/WPA3-PSK and an 802.1X enterprise SSID](../../../ccna/11-wireless-networking/labs/ccna-lab-11-01-wlc-wlan-wpa2-wpa3/README.md) — المستوى الأساسي.
 - [Lab 11-02: Campus WLC Integration - LAG, DHCP Relay, AP Groups, Guest Isolation and a FlexConnect Branch](../../../ccna/11-wireless-networking/labs/ccna-lab-11-02-campus-wlc-integration/README.md) — المستوى المتوسط.
 - [Lab 11-03: Wireless Troubleshooting - AP Join, VLAN Mapping, RADIUS/802.1X and Guest Isolation Faults](../../../ccna/11-wireless-networking/labs/ccna-lab-11-03-wireless-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم بنوك الإصدار 1.1: [2.7 توصيلات مكونات الشبكة اللاسلكية](../../../questions/ccna-200-301-v1.1/2.7.yaml) و[2.6 المعماريات وأوضاع الـ AP](../../../questions/ccna-200-301-v1.1/2.6.yaml).
+- [بنك أسئلة الموضوع 2.2.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.2.b.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنوك الإصدار 1.1: [2.7 توصيلات مكونات الشبكة اللاسلكية](../../../questions/ccna-200-301-v1.1/2.7.yaml) و[2.6 المعماريات وأوضاع الـ AP](../../../questions/ccna-200-301-v1.1/2.6.yaml).
 - [وحدة CCNA 11: Wireless Networking](../../../ccna/11-wireless-networking/README.md).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [2.6 معماريات Cisco اللاسلكية وأوضاع الـ AP](../ccna-200-301-v1.1/02-network-access.md#topic-2.6)، و[2.7 التوصيلات الفيزيائية لمكونات الشبكة اللاسلكية](../ccna-200-301-v1.1/02-network-access.md#topic-2.7)، و[1.1.d الـ Access Points](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.d).
 
@@ -921,7 +921,7 @@ sequenceDiagram
 
 - [Lab 06-02: VTP Domains, Voice VLAN and a Dedicated Management VLAN](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-02-vtp-voice-management-vlan/README.md) — المستوى المتوسط.
 - لا يوجد في المستودع بعد Lab أساسي ولا متقدم مخصص لـ Ports الهواتف في الإصدار 2.0؛ أقرب تدريب أساسي على الـ Access Ports هو [Lab 06-01: VLANs, Access Ports and 802.1Q Trunking](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-01-vlans-trunking/README.md).
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.1.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.a.yaml) (Ports البيانات والصوت) و[بنك 2.3](../../../questions/ccna-200-301-v1.1/2.3.yaml) (CDP وLLDP).
+- [بنك أسئلة الموضوع 2.2.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.2.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.1.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.1.a.yaml) (Ports البيانات والصوت) و[بنك 2.3](../../../questions/ccna-200-301-v1.1/2.3.yaml) (CDP وLLDP).
 - [وحدة CCNA 06: VLANs and Trunking](../../../ccna/06-vlans-and-trunking/README.md).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [2.1.a الـ Access Ports للبيانات والصوت](../ccna-200-301-v1.1/02-network-access.md#topic-2.1.a)، و[1.1.h PoE](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.h)، و[4.7 الـ QoS](../ccna-200-301-v1.1/04-ip-services.md#topic-4.7).
 
@@ -1050,7 +1050,7 @@ flowchart LR
 - [Lab 01-07: Spine-Leaf Pod with Containerized Workloads, a SOHO Teleworker and a Cloud VPC](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-07-spine-leaf-containers-hybrid-cloud/README.md) — المستوى المتوسط.
 - [Lab 01-08: Enterprise Architecture Troubleshooting - Twelve Tickets across Campus, Edge, Fabric, Virtual Hosts, SOHO and Cloud](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-08-architecture-ticket-set/README.md) — المستوى المتقدم.
 - لا يوجد في المستودع بعد Lab أساسي مخصص لـ Port الـ Host الافتراضي؛ أقرب تدريب على قنوات LACP من الصفر هو [Lab 08-04: First LACP Bundles - Layer 2 Trunk and Layer 3 Routed EtherChannel from Scratch](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-04-first-lacp-bundles/README.md) (المستوى الأساسي)، وتحقيق تذبذب MAC في [Lab 03-03: Err-Disabled Ports, Violation Handling and MAC Flapping Investigation](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) (المستوى المتقدم).
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ الأقرب [بنك أسئلة الموضوع 1.12 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.12.yaml) (أساسيات الافتراضية).
+- [بنك أسئلة الموضوع 2.2.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.2.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: الأقرب [بنك أسئلة الموضوع 1.12 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.12.yaml) (أساسيات الافتراضية).
 - [وحدة CCNA 06: VLANs and Trunking](../../../ccna/06-vlans-and-trunking/README.md) و[وحدة CCNA 01: Network Fundamentals](../../../ccna/01-network-fundamentals/README.md) (الـ Hypervisor والـ Containers).
 - أقسام مرتبطة: [1.12 أساسيات الافتراضية في كتاب الإصدار 1.1](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.12)، و[2.1.c التحويل الافتراضي في كتاب ENCOR](../encor-350-401-v1.2/02-virtualization.md#topic-2.1.c).
 
@@ -1189,7 +1189,7 @@ flowchart TB
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab مربوط بهذا الموضوع في الإصدار 2.0 (أساسي أو متوسط أو متقدم). الأقرب عملياً: [Lab 11-02: Campus WLC Integration - LAG, DHCP Relay, AP Groups, Guest Isolation and a FlexConnect Branch](../../../ccna/11-wireless-networking/labs/ccna-lab-11-02-campus-wlc-integration/README.md) (المستوى المتوسط) لتوصيل Controller بقناة LAG، و[Lab 08-02: LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) (المستوى المتوسط) لأوضاع التجميع.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ الأقرب [بنك أسئلة الموضوع 1.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.1.c.yaml) (الـ Firewalls وIPS) و[بنك 2.4](../../../questions/ccna-200-301-v1.1/2.4.yaml) (EtherChannel).
+- [بنك أسئلة الموضوع 2.2.e في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.2.e.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: الأقرب [بنك أسئلة الموضوع 1.1.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/1.1.c.yaml) (الـ Firewalls وIPS) و[بنك 2.4](../../../questions/ccna-200-301-v1.1/2.4.yaml) (EtherChannel).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md) و[وحدة CCNA 06: VLANs and Trunking](../../../ccna/06-vlans-and-trunking/README.md) و[وحدة CCNA 11: Wireless Networking](../../../ccna/11-wireless-networking/README.md).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [1.1.c الـ Firewalls وIPS](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.c)، و[1.1.e الـ Controllers](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.1.e)، و[2.4 EtherChannel](../ccna-200-301-v1.1/02-network-access.md#topic-2.4)، و[2.7 توصيلات مكونات الشبكة اللاسلكية](../ccna-200-301-v1.1/02-network-access.md#topic-2.7).
 
@@ -1327,7 +1327,7 @@ flowchart LR
 - [Lab 06-02: VTP Domains, Voice VLAN and a Dedicated Management VLAN](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-02-vtp-voice-management-vlan/README.md) — المستوى المتوسط.
 - [Lab 01-03: Diagnosing a Mis-Cabled and Mis-Addressed Office Network](../../../ccna/01-network-fundamentals/labs/ccna-lab-01-03-office-fault-diagnosis/README.md) — المستوى المتقدم.
 - [Lab 20-03: Router boot and recovery fault hunt: configuration register, lost startup-config, interface and SSH faults](../../../ccna/20-router-fundamentals/labs/ccna-lab-20-03-boot-and-recovery-faults/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.3 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.3.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 2.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.3.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.3 في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.3.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 01: Network Fundamentals](../../../ccna/01-network-fundamentals/README.md) و[وحدة CCNA 15: Device Management](../../../ccna/15-device-management/README.md).
 - قسم مرتبط: [2.3 بروتوكولات الاكتشاف في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.3).
 
@@ -1530,7 +1530,7 @@ flowchart TD
 - [Lab 15-03: Management-plane outage recovery: lost SSH, broken NTP, syslog and SNMP, config-register and password recovery](../../../ccna/15-device-management/labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) — المستوى المتقدم.
 - [Lab 16-01: Structured multi-fault troubleshooting across Layers 1 to 4](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-01-multi-fault-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 18-03: VRRPv3 gateways and FHRP troubleshooting - group, VIP, version, tracking and preemption faults](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-03-vrrpv3-fhrp-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ الأقرب من الإصدار 1.1: [1.4 مشكلات الـ Interfaces](../../../questions/ccna-200-301-v1.1/1.4.yaml) و[4.5 Syslog](../../../questions/ccna-200-301-v1.1/4.5.yaml).
+- [بنك أسئلة الموضوع 2.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.4.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: الأقرب من الإصدار 1.1: [1.4 مشكلات الـ Interfaces](../../../questions/ccna-200-301-v1.1/1.4.yaml) و[4.5 Syslog](../../../questions/ccna-200-301-v1.1/4.5.yaml).
 - [وحدة CCNA 16: Network Troubleshooting](../../../ccna/16-network-troubleshooting/README.md) و[وحدة CCNA 15: Device Management](../../../ccna/15-device-management/README.md).
 - أقسام مرتبطة في كتاب الإصدار 1.1: [1.4 مشكلات الـ Interfaces والـ Cables](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.4)، و[4.5 Syslog](../ccna-200-301-v1.1/04-ip-services.md#topic-4.5)، و[3.1.a مكونات الـ Routing Table](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.1.a).
 
@@ -1674,7 +1674,7 @@ flowchart TB
 - [Lab 08-01: Rapid PVST+ Root Tuning, PortFast, BPDU Guard and Root Guard](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) — المستوى الأساسي.
 - [Lab 08-02: LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — المستوى المتوسط.
 - [Lab 08-03: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.5.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
+- [بنك أسئلة الموضوع 2.5.a في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.5.a.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.5.a في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.a.yaml) في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md).
 - أقسام مرتبطة: [2.5.a في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.a)، و[3.1.c في كتاب ENCOR (RSTP وMST)](../encor-350-401-v1.2/03-infrastructure.md#topic-3.1.c).
 
@@ -1807,7 +1807,7 @@ sequenceDiagram
 - [Lab 08-01: Rapid PVST+ Root Tuning, PortFast, BPDU Guard and Root Guard](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) — المستوى الأساسي.
 - [Lab 08-02: LACP, PAgP and Static EtherChannel (Layer 2 and Layer 3)](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — المستوى المتوسط.
 - [Lab 08-03: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.5.b في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.b.yaml).
+- [بنك أسئلة الموضوع 2.5.b في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.5.b.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.5.b في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.b.yaml).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md).
 - أقسام مرتبطة: [2.5.b في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.b)، و[3.1.c في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.1.c).
 
@@ -1927,7 +1927,7 @@ flowchart LR
 - [Lab 03-02: Access-Port Standards, Storm Control and MAC Address Table Management](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 03-03: Err-Disabled Ports, Violation Handling and MAC Flapping Investigation](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
 - [Lab 08-03: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.5.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.c.yaml).
+- [بنك أسئلة الموضوع 2.5.c في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.5.c.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.5.c في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.c.yaml).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md).
 - أقسام مرتبطة: [2.5.c في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.c).
 
@@ -2063,6 +2063,6 @@ flowchart TB
 - [Lab 03-02: Access-Port Standards, Storm Control and MAC Address Table Management](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-02-interface-tuning-storm-control/README.md) — المستوى المتوسط.
 - [Lab 03-03: Err-Disabled Ports, Violation Handling and MAC Flapping Investigation](../../../ccna/03-ethernet-and-switching/labs/ccna-lab-03-03-errdisable-mac-flapping/README.md) — المستوى المتقدم.
 - [Lab 08-03: Redundant Layer 2 Design - Failure Drills and Latent-Fault Analysis](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة خاص بالإصدار 2.0 بعد؛ استخدم [بنك أسئلة الموضوع 2.5.d في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.d.yaml) (يشمل BPDU filter أيضاً، وهو خارج الإصدار 2.0).
+- [بنك أسئلة الموضوع 2.5.d في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/2.5.d.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك أسئلة الموضوع 2.5.d في الإصدار 1.1](../../../questions/ccna-200-301-v1.1/2.5.d.yaml) (يشمل BPDU filter أيضاً، وهو خارج الإصدار 2.0).
 - [وحدة CCNA 08: STP and EtherChannel](../../../ccna/08-stp-and-etherchannel/README.md).
 - أقسام مرتبطة: [2.5.d في كتاب الإصدار 1.1](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.d)، و[3.1.c في كتاب ENCOR](../encor-350-401-v1.2/03-infrastructure.md#topic-3.1.c).

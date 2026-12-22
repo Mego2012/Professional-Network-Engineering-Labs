@@ -148,7 +148,7 @@ audit_log: siem://noc-agent
 
 - [Lab 17-08: كشف الشذوذ بخط أساس متعلم ومراجعة طلبات الذكاء التوليدي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-08-ai-ml-anomaly-and-genai-review/README.md) — المستوى الأساسي (أساس مفيد قبل هذا الموضوع).
 - [Lab 17-10: ضوابط التغيير المقترح بالذكاء الاصطناعي وتسييج أدوات الـ Agent](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-10-ai-change-guardrails-and-agent-tools/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
+- [بنك أسئلة الموضوع 5.1 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.1.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
 - أقسام مرتبطة: [الذكاء الاصطناعي التنبؤي والتوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[Catalyst Center وسير العمل المعتمد على الذكاء الاصطناعي في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.5)، و[اختيار الطلب 5.2](#topic-5.2) و[AAA لحسابات الإدارة في الفصل 4](04-services-and-security.md#topic-4.1).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
@@ -273,7 +273,7 @@ ip access-list extended EDGE-IN
 
 - [Lab 17-08: كشف الشذوذ ومراجعة طلبات الذكاء التوليدي بضوابط](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-08-ai-ml-anomaly-and-genai-review/README.md) — المستوى الأساسي.
 - [Lab 17-10: ضوابط التغيير المقترح بالذكاء الاصطناعي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-10-ai-change-guardrails-and-agent-tools/README.md) — المستوى المتقدم (تقييم مخرجات الذكاء التوليدي قبل التطبيق).
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
+- [بنك أسئلة الموضوع 5.2 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.2.yaml) (20 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: أقرب بنك هو [بنك الإصدار 1.1 للموضوع 6.4](../../../questions/ccna-200-301-v1.1/6.4.yaml).
 - أقسام مرتبطة: [الذكاء الاصطناعي التوليدي في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4)، و[الذكاء الاصطناعي الوكيل 5.1](#topic-5.1)، و[قوائم التحكم في الفصل 4](04-services-and-security.md#topic-4.6).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
@@ -392,7 +392,7 @@ $ ansible-playbook -i inventory.yml site.yml                    # apply after ap
 - [Lab 17-06: Controller معتمد على النماذج مع RESTCONF وNETCONF](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-06-model-driven-controller-restconf-netconf/README.md) — المستوى المتوسط.
 - [Lab 17-03: خط إعداد قائم على النية مع تحقق وتراجع تلقائي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-03-config-pipeline-rollback/README.md) — المستوى المتقدم.
 - [Lab 17-07: SDN تحت الأعطال والمصالحة المغلقة](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-07-sdn-failure-modes-copp-reconcile/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم بنوك الإصدار 1.1: [أثر الأتمتة 6.1](../../../questions/ccna-200-301-v1.1/6.1.yaml) و[الشبكات المعتمدة على الـ Controller 6.2](../../../questions/ccna-200-301-v1.1/6.2.yaml) و[الـ Northbound APIs والجنوبية 6.3.b](../../../questions/ccna-200-301-v1.1/6.3.b.yaml).
+- [بنك أسئلة الموضوع 5.3 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.3.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: بنوك الإصدار 1.1: [أثر الأتمتة 6.1](../../../questions/ccna-200-301-v1.1/6.1.yaml) و[الشبكات المعتمدة على الـ Controller 6.2](../../../questions/ccna-200-301-v1.1/6.2.yaml) و[الـ Northbound APIs والجنوبية 6.3.b](../../../questions/ccna-200-301-v1.1/6.3.b.yaml).
 - أقسام مرتبطة في كتاب v1.1: [أثر الأتمتة](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.1) و[الـ Controllers](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.2) و[الـ Northbound APIs والجنوبية](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.3.b) و[Ansible وTerraform](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.6)، و[الأدوات ذات الـ Agent والخالية منه في ENCOR](../encor-350-401-v1.2/06-automation-and-ai.md#topic-6.7).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
@@ -532,7 +532,7 @@ SNMPv2-MIB::sysName.0 = STRING: R1.corp.example.com
 - [Lab 15-01: خط أساس الـ Management Plane: Syslog وSNMPv3 وNTP والـ Backup](../../../ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) — المستوى الأساسي.
 - [Lab 15-04: SNMP في التشغيل: MIB Views واستطلاع الاستخدام وTraps مقابل Informs](../../../ccna/15-device-management/labs/ccna-lab-15-04-snmp-polling-traps-informs/README.md) — المستوى المتوسط.
 - [Lab 15-03: استعادة الـ Management Plane بعد الأعطال](../../../ccna/15-device-management/labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 4.4](../../../questions/ccna-200-301-v1.1/4.4.yaml).
+- [بنك أسئلة الموضوع 5.4 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.4.yaml) (21 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 4.4](../../../questions/ccna-200-301-v1.1/4.4.yaml).
 - أقسام مرتبطة: [SNMP في كتاب v1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.4)، و[استخدام SNMP في التشخيص في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.1)، و[Syslog 5.6](#topic-5.6).
 - [وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md) للشرح الكامل بالإنجليزية.
 
@@ -726,7 +726,7 @@ $ ansible-playbook -i inventory.yml ntp.yml                  # second run: chang
 - [Lab 17-04: التغيير اليدوي مقابل المؤتمت بـ CLI وNetmiko وAnsible](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-04-manual-vs-automated-change/README.md) — المستوى الأساسي.
 - [Lab 17-01: RESTCONF مع Python وAnsible على IOS XE](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-01-restconf-python-ansible/README.md) — المستوى المتوسط.
 - [Lab 17-03: خط إعداد مع تحقق وتراجع تلقائي](../../../ccna/17-automation-and-programmability/labs/ccna-lab-17-03-config-pipeline-rollback/README.md) — المستوى المتقدم (ممارسة إضافية على مبادئ الأتمتة).
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 6.6](../../../questions/ccna-200-301-v1.1/6.6.yaml).
+- [بنك أسئلة الموضوع 5.5 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.5.yaml) (22 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 6.6](../../../questions/ccna-200-301-v1.1/6.6.yaml).
 - أقسام مرتبطة: [Ansible وTerraform في كتاب v1.1](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.6)، و[الأدوات ذات الـ Agent والخالية منه في ENCOR](../encor-350-401-v1.2/06-automation-and-ai.md#topic-6.7)، و[أساليب الإدارة 5.3](#topic-5.3).
 - [وحدة CCNA 17: الأتمتة والبرمجة](../../../ccna/17-automation-and-programmability/README.md) للشرح الكامل بالإنجليزية.
 
@@ -877,6 +877,6 @@ R1(config)# logging source-interface Loopback0
 - [Lab 15-02: أرشيف الإعدادات وتسجيل التغييرات والتراجع الآمن](../../../ccna/15-device-management/labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) — المستوى المتوسط.
 - [Lab 12-02: NAT/PAT متعدد الشبكات مع تسلسل NTP وطوابع Syslog الزمنية](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-02-multi-subnet-nat-ntp-syslog/README.md) — المستوى المتوسط.
 - [Lab 15-03: استعادة الـ Management Plane بعد أعطال SSH وNTP وSyslog وSNMP](../../../ccna/15-device-management/labs/ccna-lab-15-03-mgmt-plane-outage-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بالإصدار 2.0؛ استخدم [بنك الإصدار 1.1 للموضوع 4.5](../../../questions/ccna-200-301-v1.1/4.5.yaml).
+- [بنك أسئلة الموضوع 5.6 في الإصدار 2.0](../../../questions/ccna-200-301-v2.0/5.6.yaml) (22 سؤالاً أصلياً، وتجده أيضاً في [محاكي الامتحان](../../../exam/index.html)). وللتدريب الإضافي من الإصدار 1.1: [بنك الإصدار 1.1 للموضوع 4.5](../../../questions/ccna-200-301-v1.1/4.5.yaml).
 - أقسام مرتبطة: [Syslog في كتاب v1.1](../ccna-200-301-v1.1/04-ip-services.md#topic-4.5)، و[التشخيص بـ Syslog وSNMP في كتاب ENCOR](../encor-350-401-v1.2/04-network-assurance.md#topic-4.1)، و[SNMP 5.4](#topic-5.4) و[حالة HSRP 3.4](03-ip-routing.md#topic-3.4).
 - [وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md) للشرح الكامل بالإنجليزية.
