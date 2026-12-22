@@ -1,0 +1,356 @@
+certification: ccna-200-301-v2.0
+topic: "3.1"
+questions:
+  - id: ccna-200-301-v2.0-3.1-q0001
+    difficulty: easy
+    type: single
+    question: "In the routing table entry 'O 10.40.0.0/16 [110/20] via 10.0.12.2', what does the value 110 represent?"
+    choices:
+      - {id: A, text: "The OSPF process ID configured on the router", explanation: "Incorrect. The process ID is not shown in the bracket pair."}
+      - {id: B, text: "The OSPF cost to reach 10.40.0.0/16", explanation: "Incorrect. The cost (metric) is the second number, 20."}
+      - {id: C, text: "The number of seconds since the route was learned", explanation: "Incorrect. Route age appears after the next hop, for example 00:03:12."}
+      - {id: D, text: "The administrative distance of the OSPF source", explanation: "Correct. OSPF routes carry AD 110 by default; it is the first number in the brackets."}
+    answer: [D]
+    explanation: "In [AD/metric], the first value is the administrative distance (trust in the source) and the second is the metric used inside that protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0002
+    difficulty: easy
+    type: single
+    question: "Which route code in 'show ip route' identifies the router's own interface address as a /32 entry?"
+    choices:
+      - {id: A, text: "C", explanation: "Incorrect. C marks the connected network, such as 10.1.1.0/24."}
+      - {id: B, text: "O IA", explanation: "Incorrect. O IA marks an OSPF inter-area route."}
+      - {id: C, text: "L", explanation: "Correct. Local routes are host routes for addresses configured on the router's interfaces."}
+      - {id: D, text: "S", explanation: "Incorrect. S marks a static route."}
+    answer: [C]
+    explanation: "Packets that match an L route are destined to the router itself and are processed locally, not forwarded."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0003
+    difficulty: easy
+    type: single
+    question: "What is the default administrative distance of a static route configured with a next-hop address?"
+    choices:
+      - {id: A, text: "90", explanation: "Incorrect. 90 is internal EIGRP."}
+      - {id: B, text: "0", explanation: "Incorrect. 0 is used for connected routes."}
+      - {id: C, text: "110", explanation: "Incorrect. 110 is OSPF."}
+      - {id: D, text: "1", explanation: "Correct. Static routes default to AD 1 whether they use a next hop or an exit interface."}
+    answer: [D]
+    explanation: "Default ADs: connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0004
+    difficulty: medium
+    type: single
+    question: |-
+      A router has the routes shown. Which entry is used for a packet to 172.16.9.200?
+      ```
+      S     172.16.0.0/16 [1/0] via 10.0.0.1
+      O     172.16.8.0/22 [110/30] via 10.0.0.5
+      D     172.16.9.0/25 [90/3072] via 10.0.0.9
+      ```
+    choices:
+      - {id: A, text: "The packet is load-balanced across the /22 and /25 routes", explanation: "Incorrect. Routes with different prefixes are never load-balanced; the longest matching one wins."}
+      - {id: B, text: "The /22 OSPF route via 10.0.0.5", explanation: "Correct. 172.16.9.200 is inside 172.16.8.0/22 (8.0-11.255) but outside 172.16.9.0/25 (9.0-9.127)."}
+      - {id: C, text: "The EIGRP /25 route via 10.0.0.9, because it is the longest prefix", explanation: "Incorrect. The /25 covers only .0-.127, so it does not match .200."}
+      - {id: D, text: "The /16 static route, because static routes have the lowest AD", explanation: "Incorrect. AD is compared only between routes for the same prefix and length."}
+    answer: [B]
+    explanation: "Longest prefix match applies only to routes that actually contain the destination. Check each range first, then pick the longest matching mask."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0005
+    difficulty: medium
+    type: single
+    question: "Two routes exist for exactly 10.50.0.0/24: one from OSPF with metric 2 and one from EIGRP with metric 30720. Which one is installed?"
+    choices:
+      - {id: A, text: "Whichever was learned first", explanation: "Incorrect. Learning order does not decide between sources."}
+      - {id: B, text: "The EIGRP route, because AD 90 is lower than AD 110", explanation: "Correct. For identical prefixes from different sources, the lower AD wins."}
+      - {id: C, text: "Both, with equal-cost load sharing", explanation: "Incorrect. Load sharing happens only between equal routes from the same source."}
+      - {id: D, text: "The OSPF route, because its metric is lower", explanation: "Incorrect. Metrics from different protocols are not comparable."}
+    answer: [B]
+    explanation: "Order: longest prefix, then lowest AD for the same prefix/length, then lowest metric within one protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Where does R1 forward a packet destined to 203.0.113.77?
+      ```
+      R1# show ip route
+      Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+
+      S*    0.0.0.0/0 [1/0] via 198.51.100.1
+            10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+      C        10.1.1.0/24 is directly connected, GigabitEthernet0/1
+      L        10.1.1.1/32 is directly connected, GigabitEthernet0/1
+      O        10.2.0.0/16 [110/2] via 10.1.1.2, 00:12:44, GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "To 10.1.1.2, because OSPF is the only dynamic source", explanation: "Incorrect. 10.2.0.0/16 does not contain 203.0.113.77."}
+      - {id: B, text: "It is flooded out all interfaces", explanation: "Incorrect. Routers do not flood unknown unicast; they route or drop."}
+      - {id: C, text: "To 198.51.100.1 using the default route", explanation: "Correct. No specific route matches, so the 0.0.0.0/0 entry is used."}
+      - {id: D, text: "It is dropped because no network route matches", explanation: "Incorrect. A default route exists, so the packet is not dropped."}
+    answer: [C]
+    explanation: "The default route (S*) matches every destination with a /0 mask, so it is used only when nothing longer matches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What happens to a packet for 192.0.2.50?
+      ```
+      R2# show ip route
+      Gateway of last resort is not set
+
+            10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+      C        10.0.23.0/30 is directly connected, Serial0/1/0
+      L        10.0.23.2/32 is directly connected, Serial0/1/0
+      O     192.0.2.0/25 [110/65] via 10.0.23.1, 00:00:41, Serial0/1/0
+      ```
+    choices:
+      - {id: A, text: "It is flooded out of every serial interface", explanation: "Incorrect. Routers forward on one chosen path per lookup and never flood unicast."}
+      - {id: B, text: "It is delivered to the local address 10.0.23.2 on Serial0/1/0", explanation: "Incorrect. The L entry is the router's own address, not a forwarding path."}
+      - {id: C, text: "It is dropped because the gateway of last resort is not set", explanation: "Incorrect. A matching OSPF route exists, so the missing default does not matter here."}
+      - {id: D, text: "It is forwarded to 10.0.23.1 using the OSPF route", explanation: "Correct. 192.0.2.0/25 covers .0-.127, which includes .50."}
+    answer: [D]
+    explanation: "Check the ranges: 192.0.2.0/25 = .0-.127. The OSPF route matches, so the packet goes to 10.0.23.1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. A packet arrives for 192.0.2.130. What does R2 do?
+      ```
+      R2# show ip route
+      Gateway of last resort is not set
+
+      C        10.0.23.0/30 is directly connected, Serial0/1/0
+      L        10.0.23.2/32 is directly connected, Serial0/1/0
+      O     192.0.2.0/25 [110/65] via 10.0.23.1, 00:00:41, Serial0/1/0
+      ```
+    choices:
+      - {id: A, text: "Sends an ARP request for 192.0.2.130 on Serial0/1/0", explanation: "Incorrect. ARP is used only for destinations on a connected Ethernet subnet."}
+      - {id: B, text: "Forwards it out Serial0/1/0 because that is the only interface", explanation: "Incorrect. There is no implicit default route via the only interface."}
+      - {id: C, text: "Forwards it to 10.0.23.1 because 192.0.2.0 is the closest match", explanation: "Incorrect. 192.0.2.0/25 ends at .127, so .130 is outside it."}
+      - {id: D, text: "Drops it and can send an ICMP destination unreachable message", explanation: "Correct. No route matches and no default route exists."}
+    answer: [D]
+    explanation: "Without a matching prefix and without 'Gateway of last resort', the router drops the packet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0009
+    difficulty: medium
+    type: single
+    question: "In the entry 'D 10.9.0.0/16 [90/2816] via 10.0.0.2, 00:05:10, GigabitEthernet0/0', which field is the next hop?"
+    choices:
+      - {id: A, text: "10.0.0.2", explanation: "Correct. The address after 'via' is the next-hop router."}
+      - {id: B, text: "10.9.0.0/16", explanation: "Incorrect. This is the destination prefix and mask."}
+      - {id: C, text: "[90/2816]", explanation: "Incorrect. This pair is AD and metric."}
+      - {id: D, text: "00:05:10", explanation: "Incorrect. This is how long ago the route was learned or refreshed."}
+    answer: [A]
+    explanation: "Read an entry as: code, prefix/length, [AD/metric], via next hop, age, outgoing interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0010
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which next hop or hops are used for 10.70.4.9?
+      ```
+      O     10.70.0.0/16 [110/20] via 10.0.1.2, 00:10:02, GigabitEthernet0/1
+                         [110/20] via 10.0.2.2, 00:10:02, GigabitEthernet0/2
+      O     10.70.4.0/24 [110/40] via 10.0.2.2, 00:10:02, GigabitEthernet0/2
+      ```
+    choices:
+      - {id: A, text: "10.0.1.2 only, because it is listed first", explanation: "Incorrect. Order of display does not decide."}
+      - {id: B, text: "10.0.2.2 only, using the /24 route", explanation: "Correct. The /24 is the longest match for 10.70.4.9, regardless of its higher cost."}
+      - {id: C, text: "10.0.1.2 and 10.0.2.2, because the /16 route has the lower cost", explanation: "Incorrect. Cost is compared only between paths to the same prefix."}
+      - {id: D, text: "10.0.2.2 for half the flows and 10.0.1.2 for the other half", explanation: "Incorrect. Load sharing applies to the /16 entry, which is not selected."}
+    answer: [B]
+    explanation: "Equal-cost paths are shown as two 'via' lines under one prefix; they matter only when that prefix is the longest match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0011
+    difficulty: easy
+    type: single
+    question: "Which line in 'show ip route' shows the next hop that the router uses when no specific route matches?"
+    choices:
+      - {id: A, text: "Codes: L - local, C - connected", explanation: "Incorrect. The codes legend only explains the letters."}
+      - {id: B, text: "is directly connected, GigabitEthernet0/0", explanation: "Incorrect. This text belongs to connected routes."}
+      - {id: C, text: "Gateway of last resort is 192.0.2.1 to network 0.0.0.0", explanation: "Correct. This header line reports the active default route."}
+      - {id: D, text: "10.0.0.0/8 is variably subnetted", explanation: "Incorrect. This summary line groups subnets of a classful network."}
+    answer: [C]
+    explanation: "When no default route is installed, the header shows 'Gateway of last resort is not set'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about comparing routes are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A static route always wins over a connected route for the same prefix", explanation: "Incorrect. Connected (AD 0) beats static (AD 1)."}
+      - {id: B, text: "OSPF cost and EIGRP metric can be compared directly to pick the best path", explanation: "Incorrect. Metrics of different protocols use different scales."}
+      - {id: C, text: "The metric is used to choose between paths learned from the same routing protocol", explanation: "Correct. Each protocol computes its own metric."}
+      - {id: D, text: "Administrative distance is used to choose between two sources offering the same prefix and length", explanation: "Correct. AD expresses trust in the source."}
+      - {id: E, text: "A lower AD route wins even when another route has a longer matching prefix", explanation: "Incorrect. Longest match is always evaluated first."}
+    answer: [C, D]
+    explanation: "Decision order: longest prefix match, then AD, then metric."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the IPv6 output. What is the next hop for traffic to 2001:db8:44::10?
+      ```
+      R1# show ipv6 route
+      S   ::/0 [1/0]
+           via 2001:db8:ff::1
+      O   2001:db8:44::/64 [110/2]
+           via FE80::2, GigabitEthernet0/1
+      C   2001:db8:12::/64 [0/0]
+           via GigabitEthernet0/1, directly connected
+      L   2001:db8:12::1/128 [0/0]
+           via GigabitEthernet0/1, receive
+      ```
+    choices:
+      - {id: A, text: "2001:db8:12::1, the local address", explanation: "Incorrect. The L entry is the router's own address."}
+      - {id: B, text: "2001:db8:ff::1, through the default route", explanation: "Incorrect. The /64 OSPF route is more specific than ::/0."}
+      - {id: C, text: "Directly to 2001:db8:44::10 because it is on a connected network", explanation: "Incorrect. 2001:db8:44::/64 is not connected; it is learned via OSPF."}
+      - {id: D, text: "FE80::2 out GigabitEthernet0/1", explanation: "Correct. OSPFv3 uses the neighbor's link-local address as next hop, with the interface."}
+    answer: [D]
+    explanation: "In IPv6, routes learned from a routing protocol usually point to a link-local next hop, so the outgoing interface is shown too."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0014
+    difficulty: easy
+    type: true-false
+    question: "True or false: if a router has both a default route and a matching /24 route, it uses the default route because it was configured manually."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. A /24 is longer than /0, so it always wins."}
+      - {id: B, text: "False", explanation: "Correct. The default route is a last resort, used only when nothing longer matches."}
+    answer: [B]
+    explanation: "Longest prefix match is evaluated before any AD or metric comparison."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0015
+    difficulty: easy
+    type: true-false
+    question: "True or false: in the entry 'O 10.8.0.0/24 [110/12]', the value 12 is the OSPF cost to reach that network."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The second number in the brackets is the metric, and OSPF's metric is cost."}
+      - {id: B, text: "False", explanation: "Incorrect. 12 is the metric; 110 is the AD."}
+    answer: [A]
+    explanation: "[AD/metric]: the first number is administrative distance, the second is the metric."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0016
+    difficulty: medium
+    type: true-false
+    question: "True or false: when a router forwards a packet to a remote network via next hop 10.0.0.2, it rewrites the destination IP address to 10.0.0.2."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The destination IP stays the same; only the Layer 2 header changes."}
+      - {id: B, text: "False", explanation: "Correct. The next hop's MAC address is used in the new frame; the IP destination is unchanged."}
+    answer: [B]
+    explanation: "The router ARPs for the next hop and uses its MAC as the frame destination, while the IP header keeps the original destination (NAT aside)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0017
+    difficulty: hard
+    type: scenario
+    question: "R3 learns 10.30.0.0/24 from OSPF [110/3] and has the static route 'ip route 10.30.0.0 255.255.255.0 10.0.0.9 120'. Which statement describes the routing table?"
+    choices:
+      - {id: A, text: "The OSPF route is installed; the static route is held as a backup and appears only if OSPF loses the prefix", explanation: "Correct. AD 110 beats 120, so the static is a floating route."}
+      - {id: B, text: "Both routes are installed and traffic is load-balanced", explanation: "Incorrect. Different sources with different ADs are not load-balanced."}
+      - {id: C, text: "The static route is installed with [120/0] and OSPF is ignored", explanation: "Incorrect. Lower AD wins; 110 is lower than 120."}
+      - {id: D, text: "The static route is installed because static routes always beat dynamic routes", explanation: "Incorrect. Here the static AD was raised to 120."}
+    answer: [A]
+    explanation: "Raising the AD of a static route above the dynamic protocol's AD turns it into a floating static."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0018
+    difficulty: medium
+    type: single
+    question: "A router learns 10.5.5.0/24 from RIP (AD 120) and from OSPF (AD 110). Which source appears in the routing table for that prefix?"
+    choices:
+      - {id: A, text: "RIP, because hop count is a simpler metric", explanation: "Incorrect. Metric simplicity does not matter."}
+      - {id: B, text: "Neither until one of them is removed", explanation: "Incorrect. The router resolves the conflict automatically with AD."}
+      - {id: C, text: "Both, with RIP marked as a backup", explanation: "Incorrect. Only the best source is installed in the table."}
+      - {id: D, text: "OSPF, because its AD is lower", explanation: "Correct. Lower AD is preferred for the same prefix and length."}
+    answer: [D]
+    explanation: "The losing source is not shown in 'show ip route'; it would only be installed if the better one disappears."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is true?
+      ```
+      R4# show ip route 10.60.1.1
+      Routing entry for 10.60.0.0/16
+        Known via "ospf 1", distance 110, metric 3, type intra area
+        Last update from 10.0.45.5 on GigabitEthernet0/2, 00:02:11 ago
+        Routing Descriptor Blocks:
+        * 10.0.45.5, from 172.31.255.5, 00:02:11 ago, via GigabitEthernet0/2
+            Route metric is 3, traffic share count is 1
+      ```
+    choices:
+      - {id: A, text: "R4 uses the 10.60.0.0/16 OSPF route with next hop 10.0.45.5", explanation: "Correct. 'show ip route <address>' shows the entry that the address actually matches."}
+      - {id: B, text: "The route has an AD of 3", explanation: "Incorrect. Distance is 110; 3 is the metric."}
+      - {id: C, text: "10.60.1.1 is directly connected to R4", explanation: "Incorrect. The route is known via OSPF through a next hop."}
+      - {id: D, text: "The next hop is 172.31.255.5", explanation: "Incorrect. 172.31.255.5 is the OSPF router ID that originated the information ('from'), not the next hop."}
+    answer: [A]
+    explanation: "'show ip route <address>' is the quickest way to see which entry a specific destination uses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two pieces of information are shown in a typical OSPF entry of 'show ip route'? (Choose two.)"
+    choices:
+      - {id: A, text: "The MAC address of the next hop", explanation: "Incorrect. MAC addresses are in the ARP table, not the routing table."}
+      - {id: B, text: "The prefix and its mask length", explanation: "Correct. For example 10.40.0.0/16."}
+      - {id: C, text: "The administrative distance and metric in brackets", explanation: "Correct. For example [110/20]."}
+      - {id: D, text: "The VLAN of the outgoing port", explanation: "Incorrect. VLANs are not part of the routing entry."}
+      - {id: E, text: "The OSPF area of every router in the path", explanation: "Incorrect. Area details are in the OSPF database, not the route entry."}
+    answer: [B, C]
+    explanation: "The entry also shows the next hop, route age and outgoing interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.1-q0021
+    difficulty: easy
+    type: single
+    question: "What does the code 'S*' indicate in an IOS routing table?"
+    choices:
+      - {id: A, text: "A route learned from a SLAAC router advertisement", explanation: "Incorrect. RA-learned defaults appear in IPv6 tables with code ND."}
+      - {id: B, text: "A static route that is the candidate default route", explanation: "Correct. The asterisk marks the candidate default."}
+      - {id: C, text: "A summary route created by OSPF", explanation: "Incorrect. OSPF summaries use code O."}
+      - {id: D, text: "A static route that is currently down", explanation: "Incorrect. Routes that are down are removed, not marked."}
+    answer: [B]
+    explanation: "The asterisk marks the candidate default, and the header shows it as the gateway of last resort."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"]
+    source: original

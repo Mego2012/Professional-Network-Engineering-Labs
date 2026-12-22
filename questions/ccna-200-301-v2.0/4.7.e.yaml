@@ -1,0 +1,308 @@
+certification: ccna-200-301-v2.0
+topic: "4.7.e"
+questions:
+  - id: ccna-200-301-v2.0-4.7.e-q0001
+    difficulty: easy
+    type: single
+    question: "What are the port security defaults after 'switchport port-security' is enabled?"
+    choices:
+      - {id: A, text: "Unlimited addresses, violation trap", explanation: "Incorrect. No."}
+      - {id: B, text: "Maximum 1, violation shutdown, no aging", explanation: "Correct. IOS defaults."}
+      - {id: C, text: "Maximum 2 MAC addresses, violation mode restrict, aging 5 minutes", explanation: "Incorrect. Not the defaults."}
+      - {id: D, text: "Maximum 1, violation protect, sticky learning", explanation: "Incorrect. Not the defaults."}
+    answer: [B]
+    explanation: "The port must be a static access (or trunk where supported) port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which violation mode drops offending frames silently without logging or counting?"
+    choices:
+      - {id: A, text: "shutdown", explanation: "Incorrect. Err-disables the port."}
+      - {id: B, text: "restrict", explanation: "Incorrect. Restrict drops, logs and increments the counter."}
+      - {id: C, text: "trap", explanation: "Incorrect. Not a port security mode."}
+      - {id: D, text: "protect", explanation: "Correct. Silent drop."}
+    answer: [D]
+    explanation: "Protect drops frames from unknown MACs but leaves no log or counter, so there is no audit trail."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0003
+    difficulty: medium
+    type: single
+    question: "Which violation mode drops offending frames, logs a message and increments the violation counter while keeping the port up?"
+    choices:
+      - {id: A, text: "protect", explanation: "Incorrect. No log or counter."}
+      - {id: B, text: "restrict", explanation: "Correct. Drop, log and count."}
+      - {id: C, text: "shutdown vlan", explanation: "Incorrect. Err-disables the VLAN on the port."}
+      - {id: D, text: "shutdown", explanation: "Incorrect. Err-disables the port."}
+    answer: [B]
+    explanation: "Restrict is useful when an audit trail is needed without interrupting the legitimate user."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      An engineer configured the commands below on a port that connects a PC. Port security does not work. Refer to the output. What is missing?
+      ```
+      interface GigabitEthernet1/0/10
+       switchport mode access
+       switchport port-security maximum 2
+       switchport port-security violation restrict
+      ```
+    choices:
+      - {id: A, text: "The command 'switchport port-security'", explanation: "Correct. The feature is not enabled."}
+      - {id: B, text: "A sticky MAC address entry for the PC", explanation: "Incorrect. Not required."}
+      - {id: C, text: "switchport mode trunk", explanation: "Incorrect. Access mode is correct."}
+      - {id: D, text: "The violation mode must be shutdown for port security to start", explanation: "Incorrect. Any mode works."}
+    answer: [A]
+    explanation: "Configuring options without the enabling command does nothing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What is the state of the port?
+      ```
+      SW1# show port-security interface Gi1/0/10
+      Port Security              : Enabled
+      Port Status                : Secure-shutdown
+      Violation Mode             : Shutdown
+      Maximum MAC Addresses      : 1
+      Total MAC Addresses        : 1
+      Last Source Address:Vlan   : 0050.7966.6801:10
+      Security Violation Count   : 1
+      ```
+    choices:
+      - {id: A, text: "Err-disabled after a violation by 0050.7966.6801", explanation: "Correct. Secure-shutdown with one violation."}
+      - {id: B, text: "The port is in restrict mode", explanation: "Incorrect. Violation mode is Shutdown."}
+      - {id: C, text: "The port is up and only the unknown MAC is being dropped", explanation: "Incorrect. Shutdown mode err-disables the port."}
+      - {id: D, text: "Port security is disabled", explanation: "Incorrect. It is enabled."}
+    answer: [A]
+    explanation: "Recover with shutdown/no shutdown or errdisable recovery after removing the cause."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0006
+    difficulty: medium
+    type: single
+    question: "What does 'switchport port-security mac-address sticky' do?"
+    choices:
+      - {id: A, text: "Locks the port to the switch's own MAC address", explanation: "Incorrect. No."}
+      - {id: B, text: "Disables MAC learning on the port", explanation: "Incorrect. Learning continues up to the maximum."}
+      - {id: C, text: "Ages out secure addresses every minute", explanation: "Incorrect. Unrelated to aging."}
+      - {id: D, text: "Writes dynamically learned MACs into the running-config", explanation: "Correct. Save to keep them after reload."}
+    answer: [D]
+    explanation: "Without saving, sticky entries are lost on reload."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0007
+    difficulty: hard
+    type: scenario
+    question: "A desk has an IP phone with a PC connected behind it. The port is configured with port security maximum 1, and the port goes err-disabled when the PC boots. What is the fix?"
+    choices:
+      - {id: A, text: "Configure the port as a trunk", explanation: "Incorrect. Unnecessary."}
+      - {id: B, text: "Change the violation mode to protect so that the PC's frames are dropped silently", explanation: "Incorrect. Hides the problem and blocks the PC."}
+      - {id: C, text: "Raise the maximum to allow both devices", explanation: "Correct. Phone and PC need at least two."}
+      - {id: D, text: "Disable the voice VLAN on the port so that the phone uses the data VLAN", explanation: "Incorrect. Not the right fix."}
+    answer: [C]
+    explanation: "Many designs use maximum 2 or 3 on phone ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two methods recover a port that was err-disabled by a port security violation? (Choose two.)"
+    choices:
+      - {id: A, text: "switchport port-security aging time 1", explanation: "Incorrect. Aging does not recover err-disabled ports."}
+      - {id: B, text: "shutdown followed by no shutdown on the interface", explanation: "Correct. Manual recovery."}
+      - {id: C, text: "no spanning-tree portfast", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "errdisable recovery cause psecure-violation", explanation: "Correct. Automatic recovery after the interval."}
+      - {id: E, text: "clear mac address-table dynamic", explanation: "Incorrect. Does not re-enable the port."}
+    answer: [B, D]
+    explanation: "The default errdisable recovery interval is 300 seconds."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: port security can be enabled on a port in dynamic desirable mode."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The port must be static access (or trunk where supported)."}
+      - {id: B, text: "False", explanation: "Correct. Dynamic ports reject the command."}
+    answer: [B]
+    explanation: "Configure 'switchport mode access' first; dynamic ports reject port security."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: sticky MAC addresses survive a reload only if the configuration is saved."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. They are stored in running-config."}
+      - {id: B, text: "False", explanation: "Incorrect. Save to startup-config to keep them."}
+    answer: [A]
+    explanation: "Use 'copy running-config startup-config'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: in protect mode the violation counter increments for each offending frame."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Protect does not count or log."}
+      - {id: B, text: "False", explanation: "Correct. Only restrict and shutdown count violations."}
+    answer: [B]
+    explanation: "Use restrict when violations must be visible in logs and counters without shutting the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0012
+    difficulty: hard
+    type: scenario
+    question: "A laptop with secure MAC 0011.2233.4455 was moved from Gi1/0/3 to Gi1/0/7 in the same VLAN. Both ports use port security. Gi1/0/7 immediately reports a violation. Why?"
+    choices:
+      - {id: A, text: "The VLAN must be changed when moving devices", explanation: "Incorrect. No."}
+      - {id: B, text: "Laptops cannot be moved when port security is enabled anywhere in the VLAN", explanation: "Incorrect. They can after the old entry is cleared."}
+      - {id: C, text: "Gi1/0/7 has a lower maximum than Gi1/0/3", explanation: "Incorrect. Not the cause."}
+      - {id: D, text: "The MAC is still secured on Gi1/0/3 in the same VLAN", explanation: "Correct. The same secure MAC on another port is a violation."}
+    answer: [D]
+    explanation: "Clear the old secure entry (or use aging) before moving devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0013
+    difficulty: medium
+    type: single
+    question: "Which command sets the maximum number of secure MAC addresses on a port to 3?"
+    choices:
+      - {id: A, text: "switchport port-security maximum 3", explanation: "Correct. Sets the maximum."}
+      - {id: B, text: "switchport port-security limit 3", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "port-security max-mac 3", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "switchport mac maximum 3", explanation: "Incorrect. Not valid."}
+    answer: [A]
+    explanation: "The default maximum is 1 secure MAC address per port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0014
+    difficulty: medium
+    type: single
+    question: "Which command shows all secure MAC addresses on the switch?"
+    choices:
+      - {id: A, text: "show port-security address", explanation: "Correct. Lists secure MACs per port."}
+      - {id: B, text: "show mac address-table dynamic", explanation: "Incorrect. Shows dynamic entries, not specifically secure ones."}
+      - {id: C, text: "show running-config | include sticky", explanation: "Incorrect. Only sticky entries."}
+      - {id: D, text: "show interfaces status", explanation: "Incorrect. Status only."}
+    answer: [A]
+    explanation: "'show port-security' gives a summary per interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      A switch reloaded overnight. Ports configured with sticky learning now accept whatever device is connected first. Refer to the startup configuration. What happened?
+      ```
+      interface GigabitEthernet1/0/15
+       switchport mode access
+       switchport port-security
+       switchport port-security mac-address sticky
+      ```
+    choices:
+      - {id: A, text: "The learned sticky entries were never saved", explanation: "Correct. No sticky MAC lines are in startup-config."}
+      - {id: B, text: "Sticky learning is not supported on access ports", explanation: "Incorrect. It is supported."}
+      - {id: C, text: "Port security was disabled by the reload", explanation: "Incorrect. It is enabled in the config."}
+      - {id: D, text: "The maximum was reset to unlimited after the reload", explanation: "Incorrect. Maximum defaults to 1."}
+    answer: [A]
+    explanation: "Save the running configuration after sticky addresses are learned."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements describe the shutdown violation mode? (Choose two.)"
+    choices:
+      - {id: A, text: "It requires 'errdisable recovery' to be configured", explanation: "Incorrect. Recovery is optional."}
+      - {id: B, text: "The port stays up for known MACs", explanation: "Incorrect. The whole port goes down."}
+      - {id: C, text: "Only frames from the unknown MAC are dropped", explanation: "Incorrect. That is protect/restrict behavior."}
+      - {id: D, text: "The port is placed in err-disabled state", explanation: "Correct. Port down."}
+      - {id: E, text: "A log message is generated and the violation counter increments", explanation: "Correct. Violation is recorded."}
+    answer: [D, E]
+    explanation: "Shutdown is the default violation mode and the strictest of the three."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0017
+    difficulty: easy
+    type: single
+    question: "Which threat does port security help mitigate?"
+    choices:
+      - {id: A, text: "MAC flooding and unauthorized devices", explanation: "Correct. Limits MACs per port."}
+      - {id: B, text: "ARP poisoning", explanation: "Incorrect. DAI."}
+      - {id: C, text: "Rogue DHCP servers handing out false gateways", explanation: "Incorrect. DHCP snooping."}
+      - {id: D, text: "Rogue IPv6 RAs", explanation: "Incorrect. RA guard."}
+    answer: [A]
+    explanation: "Limiting MACs prevents CAM table overflow from a single port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log. What does it indicate?
+      ```
+      %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC address 0050.7966.6802 on port GigabitEthernet1/0/10.
+      %PM-4-ERR_DISABLE: psecure-violation error detected on Gi1/0/10, putting Gi1/0/10 in err-disable state
+      ```
+    choices:
+      - {id: A, text: "A violation in shutdown mode err-disabled Gi1/0/10", explanation: "Correct. The PM message confirms err-disable."}
+      - {id: B, text: "BPDU guard shut the port down", explanation: "Incorrect. The cause is psecure-violation."}
+      - {id: C, text: "Storm control shut the port down", explanation: "Incorrect. The cause is psecure-violation."}
+      - {id: D, text: "The port is in restrict mode and stays up for the secure MAC", explanation: "Incorrect. The port was err-disabled."}
+    answer: [A]
+    explanation: "The err-disable cause name 'psecure-violation' is used for automatic recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0019
+    difficulty: hard
+    type: scenario
+    question: "Security requires that only two known printers ever connect to Gi1/0/20, and violations must be logged without disabling the port. Which configuration fits?"
+    choices:
+      - {id: A, text: "No port security, only a VLAN ACL", explanation: "Incorrect. Does not restrict MACs."}
+      - {id: B, text: "Maximum 2 with violation shutdown and sticky learning", explanation: "Incorrect. Shutdown disables the port; sticky learns any first device."}
+      - {id: C, text: "Maximum 2, two static secure MACs, violation restrict", explanation: "Correct. Static MACs, logging, port stays up."}
+      - {id: D, text: "switchport port-security maximum 2 with violation protect", explanation: "Incorrect. Protect does not log."}
+    answer: [C]
+    explanation: "switchport port-security mac-address <mac> defines static secure addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.e-q0020
+    difficulty: medium
+    type: single
+    question: "What is the default errdisable recovery interval?"
+    choices:
+      - {id: A, text: "3600 seconds", explanation: "Incorrect. Too long."}
+      - {id: B, text: "30 seconds", explanation: "Incorrect. Too short."}
+      - {id: C, text: "300 seconds", explanation: "Correct. Default interval."}
+      - {id: D, text: "There is no automatic recovery interval", explanation: "Incorrect. There is when recovery is enabled."}
+    answer: [C]
+    explanation: "Change it with 'errdisable recovery interval <seconds>'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

@@ -1,0 +1,306 @@
+certification: ccna-200-301-v2.0
+topic: "4.4"
+questions:
+  - id: ccna-200-301-v2.0-4.4-q0001
+    difficulty: easy
+    type: single
+    question: "Which DNS record maps a name to an IPv6 address?"
+    choices:
+      - {id: A, text: "PTR", explanation: "Incorrect. PTR is reverse lookup."}
+      - {id: B, text: "AAAA", explanation: "Correct. Quad-A for IPv6."}
+      - {id: C, text: "CNAME", explanation: "Incorrect. CNAME is an alias."}
+      - {id: D, text: "A", explanation: "Incorrect. A maps to IPv4."}
+    answer: [B]
+    explanation: "RFC 3596 defines the AAAA record; A records hold IPv4 addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0002
+    difficulty: easy
+    type: single
+    question: "Which record identifies the mail server for a domain?"
+    choices:
+      - {id: A, text: "A", explanation: "Incorrect. A records map names to IPv4 addresses."}
+      - {id: B, text: "PTR", explanation: "Incorrect. PTR is for reverse lookups."}
+      - {id: C, text: "MX", explanation: "Correct. Mail exchanger with a preference value."}
+      - {id: D, text: "NS", explanation: "Incorrect. NS lists authoritative name servers."}
+    answer: [C]
+    explanation: "Lower MX preference values are tried first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0003
+    difficulty: easy
+    type: single
+    question: "Which record type is used for reverse lookups (address to name)?"
+    choices:
+      - {id: A, text: "CNAME", explanation: "Incorrect. Alias record."}
+      - {id: B, text: "NS", explanation: "Incorrect. Name server record."}
+      - {id: C, text: "AAAA", explanation: "Incorrect. IPv6 forward record."}
+      - {id: D, text: "PTR", explanation: "Correct. Pointer record in in-addr.arpa or ip6.arpa."}
+    answer: [D]
+    explanation: "Mail servers often check that PTR and forward records match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0004
+    difficulty: medium
+    type: single
+    question: "What is the reverse lookup name for 192.0.2.25?"
+    choices:
+      - {id: A, text: "arpa.in-addr.192.0.2.25", explanation: "Incorrect. Wrong order."}
+      - {id: B, text: "192.0.2.25.in-addr.arpa", explanation: "Incorrect. The octets must be reversed."}
+      - {id: C, text: "25.2.0.192.in-addr.arpa", explanation: "Correct. Octets reversed under in-addr.arpa."}
+      - {id: D, text: "25.2.0.192.ip6.arpa", explanation: "Incorrect. ip6.arpa is for IPv6."}
+    answer: [C]
+    explanation: "IPv6 reverses every hex nibble under ip6.arpa."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the zone excerpt. Mail for example.com is delivered to mx2 even when mx1 is up. Why?
+      ```
+      example.com.   IN MX 20 mx1.example.com.
+      example.com.   IN MX 10 mx2.example.com.
+      ```
+    choices:
+      - {id: A, text: "mx1 is listed first, so the sending server should use it", explanation: "Incorrect. Order in the file does not matter."}
+      - {id: B, text: "mx2 has the lower preference value", explanation: "Correct. Lower value = higher preference."}
+      - {id: C, text: "MX records must point to IP addresses", explanation: "Incorrect. MX points to names."}
+      - {id: D, text: "MX records are always load-balanced evenly between all mail servers", explanation: "Incorrect. Preference values decide."}
+    answer: [B]
+    explanation: "Sending servers try the lowest preference value first, so swap the values to make mx1 primary."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Users can open www.example.com by IPv4 but browsers are very slow on dual-stack PCs. Refer to the query output. What is the likely cause?
+      ```
+      $ nslookup -type=AAAA www.example.com
+      www.example.com  has AAAA address 2001:db8:80::10
+      ```
+    choices:
+      - {id: A, text: "An AAAA record points to an address where the service does not work", explanation: "Correct. Clients try IPv6 first, fail, then fall back."}
+      - {id: B, text: "The TTL is too long, which makes every new connection wait for the record to expire", explanation: "Incorrect. TTL affects caching, not speed."}
+      - {id: C, text: "PTR records for the IPv6 address are missing, which slows down every browser connection", explanation: "Incorrect. Browsers do not need PTR."}
+      - {id: D, text: "The A record is missing, so the browser has to wait for an IPv4 lookup to time out", explanation: "Incorrect. IPv4 works."}
+    answer: [A]
+    explanation: "Remove the AAAA record or fix IPv6 service on the server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0007
+    difficulty: medium
+    type: single
+    question: "Which record type delegates a subdomain or identifies authoritative servers for a zone?"
+    choices:
+      - {id: A, text: "CNAME", explanation: "Incorrect. Alias."}
+      - {id: B, text: "A", explanation: "Incorrect. Address."}
+      - {id: C, text: "NS", explanation: "Correct. Name server record."}
+      - {id: D, text: "MX", explanation: "Incorrect. Mail."}
+    answer: [C]
+    explanation: "NS records point to names, which need A/AAAA records (glue for in-zone servers)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      An administrator adds the records below and the zone fails to load. Why?
+      ```
+      shop.example.com.  IN CNAME web1.example.com.
+      shop.example.com.  IN MX 10 mail.example.com.
+      ```
+    choices:
+      - {id: A, text: "MX records cannot be added for any subdomain of a zone", explanation: "Incorrect. MX records are allowed on subdomains."}
+      - {id: B, text: "web1 must be an IP address in the CNAME", explanation: "Incorrect. CNAME targets are names."}
+      - {id: C, text: "A CNAME cannot coexist with other records for the same name", explanation: "Correct. CNAME must be the only record for that name."}
+      - {id: D, text: "The trailing dots are invalid", explanation: "Incorrect. Trailing dots are correct for FQDNs."}
+    answer: [C]
+    explanation: "Use an A/AAAA record for shop if other record types are needed at that name."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0009
+    difficulty: medium
+    type: single
+    question: "Which port and transport are used for normal DNS queries?"
+    choices:
+      - {id: A, text: "UDP 67", explanation: "Incorrect. DHCP server."}
+      - {id: B, text: "TCP 25", explanation: "Incorrect. SMTP."}
+      - {id: C, text: "UDP 53", explanation: "Correct. TCP 53 is used for zone transfers and large responses."}
+      - {id: D, text: "TCP 443", explanation: "Incorrect. HTTPS."}
+    answer: [C]
+    explanation: "DNS falls back to TCP 53 when a response is truncated."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: an MX record should point to a host name, not directly to an IP address."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. MX targets must be names with A/AAAA records."}
+      - {id: B, text: "False", explanation: "Incorrect. MX records reference names."}
+    answer: [A]
+    explanation: "The same applies to NS records, which also name servers rather than addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: after correcting an A record, all clients immediately get the new address."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Old answers may stay cached until their TTL expires."}
+      - {id: B, text: "False", explanation: "Correct. Caches keep the old value until the TTL expires."}
+    answer: [B]
+    explanation: "Clear client caches (ipconfig /flushdns) and wait for resolver caches to expire."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: an MX record may point to a name that is a CNAME."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. MX targets must not be aliases."}
+      - {id: B, text: "False", explanation: "Correct. Standards forbid an MX pointing to a CNAME."}
+    answer: [B]
+    explanation: "Point MX records to names with A or AAAA records."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      A mail server sends mail to partner domains, but many reject it as suspicious. Refer to the output. What is the most likely issue?
+      ```
+      $ nslookup mail.example.com
+      Address: 198.51.100.25
+      $ nslookup 198.51.100.25
+      ** server can't find 25.100.51.198.in-addr.arpa: NXDOMAIN
+      ```
+    choices:
+      - {id: A, text: "The A record must be replaced with an AAAA record before mail is accepted", explanation: "Incorrect. IPv4 is fine."}
+      - {id: B, text: "There is no PTR record for 198.51.100.25", explanation: "Correct. Receiving servers check reverse DNS."}
+      - {id: C, text: "NXDOMAIN means the A record has expired", explanation: "Incorrect. NXDOMAIN refers to the reverse name."}
+      - {id: D, text: "The MX record is missing, so other servers cannot find where to deliver replies", explanation: "Incorrect. The issue is outgoing mail reputation."}
+    answer: [B]
+    explanation: "Ask the owner of the address block (usually the ISP) to create a matching PTR record."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0014
+    difficulty: medium
+    type: scenario
+    question: "A host resolves a name differently than the authoritative server. Which tool usage helps compare answers?"
+    choices:
+      - {id: A, text: "ipconfig /all, which lists the records cached for each name", explanation: "Incorrect. It shows resolver addresses, not records."}
+      - {id: B, text: "nslookup www.example.com <authoritative-server-IP>", explanation: "Correct. Queries a specific server directly."}
+      - {id: C, text: "ping www.example.com, which always queries the authoritative server directly", explanation: "Incorrect. ping uses the client's resolver."}
+      - {id: D, text: "tracert www.example.com, which shows the DNS servers on the path", explanation: "Incorrect. tracert shows routers."}
+    answer: [B]
+    explanation: "nslookup without a server uses the client's configured resolver."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two records point to names rather than addresses? (Choose two.)"
+    choices:
+      - {id: A, text: "CNAME", explanation: "Correct. Points to the canonical name."}
+      - {id: B, text: "AAAA", explanation: "Incorrect. Points to an IPv6 address."}
+      - {id: C, text: "None of the records in a zone file point to names", explanation: "Incorrect. MX, NS, CNAME and PTR contain names."}
+      - {id: D, text: "A", explanation: "Incorrect. Points to an IPv4 address."}
+      - {id: E, text: "MX", explanation: "Correct. Points to the mail server's name."}
+    answer: [A, E]
+    explanation: "NS and PTR records also contain names; only A and AAAA hold addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0016
+    difficulty: hard
+    type: scenario
+    question: "In the zone file for example.com, an engineer writes 'www IN CNAME web1.example.com' without a trailing dot. Lookups for www fail. Why?"
+    choices:
+      - {id: A, text: "CNAME records must not use a host name as the target", explanation: "Incorrect. CNAME targets are names."}
+      - {id: B, text: "www cannot be an alias", explanation: "Incorrect. It can."}
+      - {id: C, text: "Lowercase letters are not allowed in zone files", explanation: "Incorrect. DNS is case-insensitive."}
+      - {id: D, text: "Without the dot the origin is appended, producing web1.example.com.example.com", explanation: "Correct. Names without a trailing dot are relative."}
+    answer: [D]
+    explanation: "Always end fully qualified names with a dot in zone files."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0017
+    difficulty: medium
+    type: single
+    question: "Which record lets www.example.com be an alias of lb.cloud.example.net?"
+    choices:
+      - {id: A, text: "CNAME", explanation: "Correct. Alias to a canonical name."}
+      - {id: B, text: "A", explanation: "Incorrect. A needs an address."}
+      - {id: C, text: "MX", explanation: "Incorrect. MX is for mail."}
+      - {id: D, text: "PTR", explanation: "Incorrect. PTR is reverse."}
+    answer: [A]
+    explanation: "The resolver follows the CNAME and returns the target's A/AAAA records."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0018
+    difficulty: medium
+    type: single
+    question: "Which IOS command lets a router resolve names using the server 192.0.2.53?"
+    choices:
+      - {id: A, text: "ip name-server 192.0.2.53", explanation: "Correct. Sets the resolver used by the router."}
+      - {id: B, text: "ip host dns 192.0.2.53", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "ip dns server 192.0.2.53, which makes R1 forward lookups to that server", explanation: "Incorrect. This makes the router a DNS server."}
+      - {id: D, text: "dns-server 192.0.2.53", explanation: "Incorrect. That is a DHCP pool command."}
+    answer: [A]
+    explanation: "Name lookup must also be enabled with 'ip domain lookup'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Users reach the old IP of app.example.com after it moved. What explains it and what should be done?
+      ```
+      $ nslookup -debug app.example.com
+          app.example.com
+          internet address = 192.0.2.40
+          ttl = 82800
+      ```
+    choices:
+      - {id: A, text: "The cached answer has a long TTL; flush caches or wait, and lower the TTL before future changes", explanation: "Correct. TTL controls caching time."}
+      - {id: B, text: "Add a second A record so clients pick the new address", explanation: "Incorrect. Both addresses would be served."}
+      - {id: C, text: "The authoritative server is down, so clients are using a backup record that never expires", explanation: "Incorrect. The answer is a cached record."}
+      - {id: D, text: "PTR records override A records during migrations", explanation: "Incorrect. They do not."}
+    answer: [A]
+    explanation: "Lowering the TTL a day before a planned change shortens the transition."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.4-q0020
+    difficulty: medium
+    type: single
+    question: "Which record type is checked first when a resolver needs the authoritative servers of a delegated subdomain?"
+    choices:
+      - {id: A, text: "PTR", explanation: "Incorrect. Reverse lookup."}
+      - {id: B, text: "NS", explanation: "Correct. Delegation records."}
+      - {id: C, text: "AAAA", explanation: "Incorrect. IPv6 address of a host."}
+      - {id: D, text: "MX", explanation: "Incorrect. Mail delivery."}
+    answer: [B]
+    explanation: "The parent zone contains NS records (and glue) for delegated children."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1034", "https://www.rfc-editor.org/rfc/rfc1035", "https://www.rfc-editor.org/rfc/rfc3596"]
+    source: original

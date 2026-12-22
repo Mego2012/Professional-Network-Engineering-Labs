@@ -1,0 +1,305 @@
+certification: ccna-200-301-v2.0
+topic: "5.4"
+questions:
+  - id: ccna-200-301-v2.0-5.4-q0001
+    difficulty: easy
+    type: single
+    question: "On which port does an SNMP agent listen for Get and Set requests?"
+    choices:
+      - {id: A, text: "UDP 514", explanation: "Incorrect. That is syslog."}
+      - {id: B, text: "UDP 162", explanation: "Incorrect. This is where the manager receives traps and informs."}
+      - {id: C, text: "TCP 161", explanation: "Incorrect. SNMP normally uses UDP."}
+      - {id: D, text: "UDP 161", explanation: "Correct. Agent port."}
+    answer: [D]
+    explanation: "UDP 161 for requests to the agent, UDP 162 for notifications to the manager."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0002
+    difficulty: easy
+    type: single
+    question: "Which SNMP message is sent by an agent and is acknowledged by the manager?"
+    choices:
+      - {id: A, text: "GetBulk", explanation: "Incorrect. Manager request."}
+      - {id: B, text: "Inform", explanation: "Correct. Informs require a response."}
+      - {id: C, text: "Trap", explanation: "Incorrect. Traps are not acknowledged."}
+      - {id: D, text: "Set", explanation: "Incorrect. Manager request that changes a value."}
+    answer: [B]
+    explanation: "Informs were added in SNMPv2c; traps remain unacknowledged."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0003
+    difficulty: easy
+    type: single
+    question: "What identifies each variable in a MIB?"
+    choices:
+      - {id: A, text: "An OID", explanation: "Correct. Object identifiers form a tree."}
+      - {id: B, text: "A MAC address", explanation: "Incorrect. Not used in SNMP naming."}
+      - {id: C, text: "A TCP port", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "A VLAN number", explanation: "Incorrect. Unrelated."}
+    answer: [A]
+    explanation: "Example: 1.3.6.1.2.1.1.5.0 is sysName.0."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0004
+    difficulty: medium
+    type: single
+    question: "A security policy requires SNMP messages to be both authenticated and encrypted. Which SNMPv3 security level meets the policy?"
+    choices:
+      - {id: A, text: "authPriv", explanation: "Correct. Authentication and privacy (encryption)."}
+      - {id: B, text: "noAuthNoPriv", explanation: "Incorrect. No authentication, no encryption."}
+      - {id: C, text: "authNoPriv", explanation: "Incorrect. Authentication only."}
+      - {id: D, text: "privNoAuth", explanation: "Incorrect. Not a valid level."}
+    answer: [A]
+    explanation: "Use authPriv with SHA and AES where possible."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two features were added in SNMPv2c compared with SNMPv1? (Choose two.)"
+    choices:
+      - {id: A, text: "Removal of community strings", explanation: "Incorrect. v2c still uses communities."}
+      - {id: B, text: "User-based authentication and encryption", explanation: "Incorrect. That is SNMPv3."}
+      - {id: C, text: "GetBulk", explanation: "Correct. Retrieves large tables efficiently."}
+      - {id: D, text: "TCP transport by default", explanation: "Incorrect. SNMP uses UDP."}
+      - {id: E, text: "Inform notifications", explanation: "Correct. Acknowledged notifications."}
+    answer: [C, E]
+    explanation: "SNMPv2c also added 64-bit counters such as ifHCInOctets for fast links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. Which statement is correct?
+      ```
+      snmp-server view NMS-VIEW iso included
+      snmp-server group NMS-GRP v3 priv read NMS-VIEW
+      snmp-server user nms-user NMS-GRP v3 auth sha CHANGE_ME_LAB_ONLY priv aes 128 CHANGE_ME_LAB_ONLY
+      snmp-server host 192.0.2.50 version 3 priv nms-user
+      ```
+    choices:
+      - {id: A, text: "Community strings are sent in clear text", explanation: "Incorrect. v3 uses users, not communities."}
+      - {id: B, text: "Traps are sent to UDP 161 on 192.0.2.50", explanation: "Incorrect. Notifications go to UDP 162."}
+      - {id: C, text: "The manager can change configuration with Set requests through NMS-VIEW", explanation: "Incorrect. Only a read view is assigned."}
+      - {id: D, text: "SNMPv3 authPriv read-only access, with notifications to 192.0.2.50", explanation: "Correct. 'priv' means authPriv."}
+    answer: [D]
+    explanation: "Verify with 'show snmp user' and 'show snmp group'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0007
+    difficulty: medium
+    type: single
+    question: "What is the main security weakness of SNMPv1 and SNMPv2c?"
+    choices:
+      - {id: A, text: "They use TCP, which is slow", explanation: "Incorrect. They use UDP."}
+      - {id: B, text: "The community string is sent in clear text", explanation: "Correct. Anyone who captures it can reuse it."}
+      - {id: C, text: "They cannot send traps to a manager", explanation: "Incorrect. Both can send traps."}
+      - {id: D, text: "They cannot read interface counters", explanation: "Incorrect. They can."}
+    answer: [B]
+    explanation: "Use SNMPv3 with authPriv, and at minimum restrict v2c with ACLs and read-only access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: SNMP traps are acknowledged by the manager."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Traps are unacknowledged."}
+      - {id: B, text: "False", explanation: "Correct. Only Informs are acknowledged."}
+    answer: [B]
+    explanation: "Use Informs where delivery confirmation is important."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: a 32-bit interface counter can wrap quickly on a 10 Gbps link, giving wrong utilization values."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. High-speed links need 64-bit counters such as ifHCInOctets."}
+      - {id: B, text: "False", explanation: "Incorrect. 32-bit counters wrap in seconds at high speed."}
+    answer: [A]
+    explanation: "64-bit counters were introduced with SNMPv2c."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: the manager sends Get requests to UDP port 162 on the agent."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Get requests go to UDP 161."}
+      - {id: B, text: "False", explanation: "Correct. 162 is the manager's notification port."}
+    answer: [B]
+    explanation: "Firewalls must allow 161 toward agents and 162 toward the manager."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0011
+    difficulty: hard
+    type: calculation
+    question: "An NMS reads ifHCInOctets on a 100 Mbps interface twice, 300 seconds apart: 850,000,000 then 3,100,000,000. What is the average inbound utilization?"
+    choices:
+      - {id: A, text: "75 percent", explanation: "Incorrect. Arithmetic error."}
+      - {id: B, text: "60 percent", explanation: "Correct. (2,250,000,000 x 8) / 300 = 60 Mbps, which is 60% of 100 Mbps."}
+      - {id: C, text: "6 percent", explanation: "Incorrect. The byte difference must be converted to bits."}
+      - {id: D, text: "7.5 percent", explanation: "Incorrect. Forgot to multiply by 8."}
+    answer: [B]
+    explanation: "Utilization = (delta octets x 8) / interval / interface speed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0012
+    difficulty: medium
+    type: scenario
+    question: "An NMS cannot poll R1 with SNMPv3 and receives authentication errors. The NMS uses authPriv; R1's group is configured with 'v3 auth'. What is the cause?"
+    choices:
+      - {id: A, text: "The security levels differ (authPriv versus authNoPriv)", explanation: "Correct. Both sides must use the same level."}
+      - {id: B, text: "UDP 162 is blocked toward R1", explanation: "Incorrect. Polling uses UDP 161."}
+      - {id: C, text: "R1 needs SNMPv1 enabled as a fallback for the NMS", explanation: "Incorrect. Not the cause."}
+      - {id: D, text: "SNMPv3 does not support SHA", explanation: "Incorrect. It does."}
+    answer: [A]
+    explanation: "Match the user's group level, authentication and privacy settings on both sides."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0013
+    difficulty: medium
+    type: single
+    question: "Which SNMP operation would a manager use to change a value on a device?"
+    choices:
+      - {id: A, text: "Trap", explanation: "Incorrect. Sent by the agent."}
+      - {id: B, text: "GetNext", explanation: "Incorrect. Walks the MIB."}
+      - {id: C, text: "Get", explanation: "Incorrect. Reads a value."}
+      - {id: D, text: "Set", explanation: "Correct. Writes a value."}
+    answer: [D]
+    explanation: "Avoid read-write access unless required, and never with weak communities."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two are SNMP components? (Choose two.)"
+    choices:
+      - {id: A, text: "The manager (NMS)", explanation: "Correct. Polls agents and receives notifications."}
+      - {id: B, text: "The DHCP relay", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "The syslog facility", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "The routing information base", explanation: "Incorrect. Unrelated."}
+      - {id: E, text: "The agent on the managed device", explanation: "Correct. Answers requests and sends notifications."}
+    answer: [A, E]
+    explanation: "The MIB defines the variables the agent exposes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0015
+    difficulty: hard
+    type: scenario
+    question: "Polling of all switches fails after a new firewall was installed between the NMS and the devices. Traps still arrive at the NMS. Which rule is most likely missing?"
+    choices:
+      - {id: A, text: "UDP 161 from the NMS to the switches", explanation: "Correct. Polling requests are blocked."}
+      - {id: B, text: "TCP 22 from the NMS to the switches", explanation: "Incorrect. SSH is unrelated to SNMP polling."}
+      - {id: C, text: "UDP 514 from the switches to the NMS", explanation: "Incorrect. That is syslog."}
+      - {id: D, text: "UDP 162 from the switches to the NMS", explanation: "Incorrect. Traps already arrive."}
+    answer: [A]
+    explanation: "Polling and notifications use different directions and ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0016
+    difficulty: medium
+    type: single
+    question: "Which SNMP operation efficiently retrieves a large table, such as an interface table?"
+    choices:
+      - {id: A, text: "Get", explanation: "Incorrect. One object per request in basic use."}
+      - {id: B, text: "Set", explanation: "Incorrect. Writes values."}
+      - {id: C, text: "Inform", explanation: "Incorrect. Agent notification."}
+      - {id: D, text: "GetBulk", explanation: "Correct. Retrieves many objects in one request."}
+    answer: [D]
+    explanation: "GetBulk was introduced in SNMPv2c to reduce the number of round trips."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0017
+    difficulty: easy
+    type: single
+    question: "Which SNMP version adds user-based authentication and encryption?"
+    choices:
+      - {id: A, text: "SNMPv3", explanation: "Correct. User-based Security Model."}
+      - {id: B, text: "SNMPv2c", explanation: "Incorrect. Community strings only."}
+      - {id: C, text: "SNMPv2b", explanation: "Incorrect. Not the deployed standard."}
+      - {id: D, text: "SNMPv1", explanation: "Incorrect. Community strings only."}
+    answer: [A]
+    explanation: "RFC 3414 defines the User-based Security Model (USM)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Which risk does it create?
+      ```
+      snmp-server community public RO
+      snmp-server community private RW
+      ```
+    choices:
+      - {id: A, text: "SNMP will only send traps", explanation: "Incorrect. Communities allow polling."}
+      - {id: B, text: "No risk, because the community names are only used inside the network", explanation: "Incorrect. Default names are widely known and sent in clear text."}
+      - {id: C, text: "Anyone who reaches UDP 161 can read and change settings", explanation: "Correct. Well-known RW community."}
+      - {id: D, text: "SNMPv3 becomes disabled", explanation: "Incorrect. Unrelated."}
+    answer: [C]
+    explanation: "Remove RW communities, use SNMPv3 authPriv, and restrict SNMP with ACLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0019
+    difficulty: medium
+    type: single
+    question: "What is the operational role of SNMP traps in a NOC?"
+    choices:
+      - {id: A, text: "To change device configurations in bulk", explanation: "Incorrect. That is configuration management."}
+      - {id: B, text: "Event-driven alerts, for example when a link goes down", explanation: "Correct. Agents notify the manager without being polled."}
+      - {id: C, text: "To synchronize clocks", explanation: "Incorrect. That is NTP."}
+      - {id: D, text: "To transfer software images", explanation: "Incorrect. That is SCP/SFTP."}
+    answer: [B]
+    explanation: "Polling measures trends; traps and informs report events."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0020
+    difficulty: medium
+    type: single
+    question: "Which command on IOS sends SNMPv2c traps for link up and link down events to 192.0.2.50 with community CHANGE_ME_LAB_ONLY?"
+    choices:
+      - {id: A, text: "snmp-server host 192.0.2.50 version 2c CHANGE_ME_LAB_ONLY, plus snmp-server enable traps snmp linkdown linkup", explanation: "Correct. Destination and enabled traps."}
+      - {id: B, text: "snmp-server enable traps snmp linkdown linkup only", explanation: "Incorrect. Enables traps but does not define a destination."}
+      - {id: C, text: "logging host 192.0.2.50", explanation: "Incorrect. That is syslog."}
+      - {id: D, text: "snmp-server trap-source 192.0.2.50", explanation: "Incorrect. trap-source sets the local source interface."}
+    answer: [A]
+    explanation: "Both a destination and enabled trap types are needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.4-q0021
+    difficulty: medium
+    type: multiple
+    question: "Which two are typical operational uses of SNMP? (Choose two.)"
+    choices:
+      - {id: A, text: "Capacity planning from long-term traffic trends", explanation: "Correct. Trends from polled data."}
+      - {id: B, text: "Electing a root bridge", explanation: "Incorrect. That is STP."}
+      - {id: C, text: "Encrypting user data between sites", explanation: "Incorrect. That is IPsec."}
+      - {id: D, text: "Assigning IP addresses to hosts", explanation: "Incorrect. That is DHCP."}
+      - {id: E, text: "Polling interface counters for utilization and errors", explanation: "Correct. Monitoring."}
+    answer: [A, E]
+    explanation: "SNMP also delivers alerts via traps and informs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3411", "https://www.rfc-editor.org/rfc/rfc3414", "https://www.rfc-editor.org/rfc/rfc3416"]
+    source: original

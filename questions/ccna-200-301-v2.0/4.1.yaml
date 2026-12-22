@@ -1,0 +1,305 @@
+certification: ccna-200-301-v2.0
+topic: "4.1"
+questions:
+  - id: ccna-200-301-v2.0-4.1-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport and port does TACACS+ use?"
+    choices:
+      - {id: A, text: "UDP 49, because TACACS+ needs fast, connectionless replies", explanation: "Incorrect. TACACS+ uses TCP."}
+      - {id: B, text: "TCP 49", explanation: "Correct. TACACS+ runs over TCP port 49."}
+      - {id: C, text: "UDP 1812 for authentication and UDP 1813 for accounting", explanation: "Incorrect. These are the RADIUS ports."}
+      - {id: D, text: "TCP 22, because TACACS+ is carried inside SSH", explanation: "Incorrect. TCP 22 is SSH itself."}
+    answer: [B]
+    explanation: "TACACS+ is defined in RFC 8907; RADIUS in RFC 2865 (authentication) and RFC 2866 (accounting)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0002
+    difficulty: easy
+    type: single
+    question: "Which statement about RADIUS encryption is correct?"
+    choices:
+      - {id: A, text: "RADIUS encrypts the entire packet body between client and server", explanation: "Incorrect. That describes TACACS+."}
+      - {id: B, text: "Only the password attribute is hidden", explanation: "Correct. The rest of the RADIUS packet is in clear text."}
+      - {id: C, text: "RADIUS uses TLS for every packet by default", explanation: "Incorrect. Classic RADIUS does not use TLS."}
+      - {id: D, text: "RADIUS encrypts nothing, including the password", explanation: "Incorrect. The User-Password attribute is hidden with the shared secret."}
+    answer: [B]
+    explanation: "TACACS+ encrypts the whole body; RADIUS hides only the password."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0003
+    difficulty: easy
+    type: single
+    question: "Which command creates a local administrator account with a hashed password at privilege 15?"
+    choices:
+      - {id: A, text: "aaa username admin level 15 key CHANGE_ME_LAB_ONLY", explanation: "Incorrect. Not a valid IOS command."}
+      - {id: B, text: "username admin privilege 15 secret CHANGE_ME_LAB_ONLY", explanation: "Correct. 'secret' stores a hash."}
+      - {id: C, text: "enable password CHANGE_ME_LAB_ONLY privilege 15", explanation: "Incorrect. This sets the enable password, not a user."}
+      - {id: D, text: "username admin password CHANGE_ME_LAB_ONLY", explanation: "Incorrect. 'password' stores clear text or reversible type 7."}
+    answer: [B]
+    explanation: "Modern IOS XE supports 'algorithm-type scrypt' (type 9) or 'sha256' (type 8) for even stronger hashes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0004
+    difficulty: medium
+    type: single
+    question: "Which command forces VTY lines to use the local user database when AAA is not enabled?"
+    choices:
+      - {id: A, text: "login local", explanation: "Correct. Uses the local username database."}
+      - {id: B, text: "password local", explanation: "Incorrect. Not a valid command."}
+      - {id: C, text: "login authentication default", explanation: "Incorrect. Method lists require 'aaa new-model'."}
+      - {id: D, text: "login", explanation: "Incorrect. 'login' uses the line password, not usernames."}
+    answer: [A]
+    explanation: "After 'aaa new-model', method lists replace 'login local'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. If the TACACS+ server responds with a reject for user 'bob', what happens?
+      ```
+      aaa new-model
+      aaa authentication login default group TAC-GRP local
+      ```
+    choices:
+      - {id: A, text: "Bob is logged in at privilege level 1", explanation: "Incorrect. A reject means no login."}
+      - {id: B, text: "R1 tries the local database next, because 'local' is listed after the group", explanation: "Incorrect. Fallback happens only on no response (ERROR)."}
+      - {id: C, text: "Login is denied", explanation: "Correct. A server reject (FAIL) is final."}
+      - {id: D, text: "R1 retries the same server three times and then tries the local user database", explanation: "Incorrect. A reject is not retried."}
+    answer: [C]
+    explanation: "The next method is used only when the previous one returns an ERROR (no answer), never after a FAIL."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0006
+    difficulty: medium
+    type: scenario
+    question: "An engineer connected by SSH entered 'aaa new-model' and was immediately locked out on the next login. Which earlier step was missing?"
+    choices:
+      - {id: A, text: "The 'transport input ssh' command under the VTY lines before AAA was enabled", explanation: "Incorrect. SSH transport was already working."}
+      - {id: B, text: "The 'service password-encryption' command to protect the existing line password", explanation: "Incorrect. It does not prevent lockout."}
+      - {id: C, text: "A local privilege-15 account", explanation: "Correct. With AAA and no method list, VTY lines use the local database."}
+      - {id: D, text: "A RADIUS server definition before the TACACS+ server", explanation: "Incorrect. Order of server types is not the issue."}
+    answer: [C]
+    explanation: "Always create a local fallback account before enabling AAA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0007
+    difficulty: medium
+    type: single
+    question: "Which command makes the AAA server assign the privilege level at login, so the user lands directly in privileged EXEC?"
+    choices:
+      - {id: A, text: "privilege exec level 15 login", explanation: "Incorrect. Not the correct mechanism."}
+      - {id: B, text: "aaa authorization exec default group TAC-GRP local", explanation: "Correct. EXEC authorization applies the server's privilege level."}
+      - {id: C, text: "aaa accounting exec default start-stop group TAC-GRP", explanation: "Incorrect. Accounting only records sessions."}
+      - {id: D, text: "aaa authentication enable default group TAC-GRP", explanation: "Incorrect. This authenticates the enable command."}
+    answer: [B]
+    explanation: "Without exec authorization, the user lands at privilege 1 (R1>) even if the server returns priv-lvl 15."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0008
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users authenticate successfully against TACACS+ but land at 'R1>' instead of 'R1#'. Refer to the configuration. What is missing?
+      ```
+      aaa new-model
+      tacacs server TAC1
+       address ipv4 10.0.100.21
+       key CHANGE_ME_LAB_ONLY
+      aaa group server tacacs+ TAC-GRP
+       server name TAC1
+      aaa authentication login default group TAC-GRP local
+      ```
+    choices:
+      - {id: A, text: "aaa authorization exec default group TAC-GRP local", explanation: "Correct. Without exec authorization, the server's level is not applied."}
+      - {id: B, text: "ip tacacs source-interface Loopback0", explanation: "Incorrect. Authentication already works."}
+      - {id: C, text: "aaa accounting exec default start-stop group TAC-GRP", explanation: "Incorrect. Accounting does not affect privilege level."}
+      - {id: D, text: "The server key must be configured as a type 7 string", explanation: "Incorrect. The key format is not the problem."}
+    answer: [A]
+    explanation: "Authentication proves identity; authorization assigns what the user may do."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What does it show?
+      ```
+      R1# show aaa servers
+      TACACS+: id 1, priority 1, host 10.0.100.21, auth-port 49, acct-port 49
+           State: current UP, duration 3600s, previous duration 0s
+           Authen: request 4, timeouts 0, failover 0, retransmission 0
+                   Response: accept 3, reject 1, challenge 0
+      ```
+    choices:
+      - {id: A, text: "The server uses RADIUS on port 49", explanation: "Incorrect. It is TACACS+ on port 49."}
+      - {id: B, text: "The shared key is wrong, which is why one request was rejected by the server", explanation: "Incorrect. A key mismatch normally causes errors for all requests."}
+      - {id: C, text: "The server is unreachable and R1 falls back to the local user database for every login", explanation: "Incorrect. State UP and no timeouts show it answers."}
+      - {id: D, text: "The server answers; one login was rejected", explanation: "Correct. Reachability is fine; one user had wrong credentials."}
+    answer: [D]
+    explanation: "Rejects point to user credentials or server policy; timeouts point to reachability or keys."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0010
+    difficulty: hard
+    type: scenario
+    question: "R1 sends TACACS+ requests from Gi0/0 (10.0.12.1), but the server has R1 registered as 10.0.99.1 (Loopback0). Requests are ignored. Which command fixes this?"
+    choices:
+      - {id: A, text: "tacacs server TAC1 address ipv4 10.0.99.1, so the server learns R1's loopback address", explanation: "Incorrect. That changes the server address that R1 contacts."}
+      - {id: B, text: "ip tacacs source-interface Loopback0", explanation: "Correct. Requests are then sourced from 10.0.99.1."}
+      - {id: C, text: "ip route 10.0.99.1 255.255.255.255 Loopback0", explanation: "Incorrect. Routing to its own loopback is not the issue."}
+      - {id: D, text: "aaa authentication login default local", explanation: "Incorrect. This bypasses the server instead of fixing it."}
+    answer: [B]
+    explanation: "The AAA server accepts requests only from registered client addresses with the right shared key."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two are characteristics of TACACS+ compared with RADIUS? (Choose two.)"
+    choices:
+      - {id: A, text: "It uses UDP 1812 and 1813", explanation: "Incorrect. Those are RADIUS ports."}
+      - {id: B, text: "It is the most common protocol for 802.1X network access", explanation: "Incorrect. RADIUS is used for 802.1X."}
+      - {id: C, text: "It separates authentication, authorization and accounting", explanation: "Correct. Each function can use different servers or policies."}
+      - {id: D, text: "It encrypts only the password field", explanation: "Incorrect. That describes RADIUS."}
+      - {id: E, text: "It supports per-command authorization", explanation: "Correct. With 'aaa authorization commands'."}
+    answer: [C, E]
+    explanation: "TACACS+ is the usual choice for device administration; RADIUS for network access such as 802.1X, wireless and VPN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: a password stored as type 7 by 'service password-encryption' is strongly protected and cannot be reversed."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Type 7 is easily reversible obfuscation."}
+      - {id: B, text: "False", explanation: "Correct. Type 7 can be decoded easily."}
+    answer: [B]
+    explanation: "Use 'secret' (type 5, 8 or 9) for real protection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: after 'aaa new-model', the 'login local' command on VTY lines is replaced by AAA method lists."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Method lists control login once AAA is enabled."}
+      - {id: B, text: "False", explanation: "Incorrect. With AAA enabled, method lists apply."}
+    answer: [A]
+    explanation: "With no explicit default list, IOS uses local authentication on non-console lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: with 'aaa authentication login default group TAC-GRP local', the local database is used when the TACACS+ server does not respond."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. No response is an ERROR, so the next method is tried."}
+      - {id: B, text: "False", explanation: "Incorrect. Fallback to local happens on timeout."}
+    answer: [A]
+    explanation: "This keeps emergency access available during a server outage."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0015
+    difficulty: hard
+    type: scenario
+    question: "The engineer wants the console to always use local accounts, while VTY lines use TACACS+ with local fallback. Which configuration is correct?"
+    choices:
+      - {id: A, text: "Put 'login local' under line console 0 while AAA remains enabled", explanation: "Incorrect. With AAA enabled, method lists control login."}
+      - {id: B, text: "aaa authentication login default local group TAC-GRP, then apply it to the console only", explanation: "Incorrect. Local first would skip the server for VTY users with local accounts."}
+      - {id: C, text: "Define 'aaa authentication login CONSOLE local' and apply it with 'login authentication CONSOLE' under line console 0", explanation: "Correct. A named list on the console, default list on VTY."}
+      - {id: D, text: "aaa authentication login default group TAC-GRP and no local accounts", explanation: "Incorrect. This removes the fallback entirely."}
+    answer: [C]
+    explanation: "Named method lists override the default list on the lines where they are applied."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0016
+    difficulty: medium
+    type: single
+    question: "Which privilege level corresponds to privileged EXEC mode (R1#)?"
+    choices:
+      - {id: A, text: "7", explanation: "Incorrect. Custom levels 2-14 must be defined by the administrator."}
+      - {id: B, text: "1", explanation: "Incorrect. Level 1 is user EXEC (R1>)."}
+      - {id: C, text: "15", explanation: "Correct. Level 15 is privileged EXEC."}
+      - {id: D, text: "0", explanation: "Incorrect. Level 0 allows only a few commands."}
+    answer: [C]
+    explanation: "Users without an explicit level start at 1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      After placing 'local' first in the list below, the AAA server stopped receiving any logs from engineers who also have local accounts. Why?
+      ```
+      aaa authentication login default local group TAC-GRP
+      ```
+    choices:
+      - {id: A, text: "The 'local' method encrypts the request, so the server cannot read it", explanation: "Incorrect. No."}
+      - {id: B, text: "TACACS+ does not support authentication of users that also have local accounts", explanation: "Incorrect. TACACS+ supports any user known to the server."}
+      - {id: C, text: "Users with local accounts are authenticated locally and the server is never asked", explanation: "Correct. The server is consulted only if 'local' returns an error."}
+      - {id: D, text: "Accounting is disabled automatically when 'local' is configured in any method list", explanation: "Incorrect. Accounting is a separate command."}
+    answer: [C]
+    explanation: "Put the server group first and 'local' last, as a fallback."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two commands harden SSH management access on VTY lines? (Choose two.)"
+    choices:
+      - {id: A, text: "no login", explanation: "Incorrect. Removes authentication."}
+      - {id: B, text: "exec-timeout 10 0", explanation: "Correct. Ends idle sessions after 10 minutes."}
+      - {id: C, text: "transport input ssh", explanation: "Correct. Blocks Telnet."}
+      - {id: D, text: "privilege level 15 on all VTY lines for every user", explanation: "Incorrect. Gives full rights without authorization."}
+      - {id: E, text: "transport input all", explanation: "Incorrect. Allows Telnet and other insecure protocols."}
+    answer: [B, C]
+    explanation: "Also consider 'login block-for' and an access-class ACL."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0019
+    difficulty: medium
+    type: single
+    question: "Which RADIUS ports are the current standard for authentication and accounting?"
+    choices:
+      - {id: A, text: "UDP 1645 and 1646 only", explanation: "Incorrect. Legacy ports still seen on some servers."}
+      - {id: B, text: "TCP 1812 and TCP 1813", explanation: "Incorrect. RADIUS uses UDP."}
+      - {id: C, text: "UDP 1812 and UDP 1813", explanation: "Correct. Current standard ports."}
+      - {id: D, text: "TCP 49 for both", explanation: "Incorrect. That is TACACS+."}
+    answer: [C]
+    explanation: "Some devices and servers still use the older 1645/1646 ports; both sides must agree."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.1-q0020
+    difficulty: hard
+    type: scenario
+    question: "All TACACS+ requests from R1 time out, while ping to the server works. The server log shows 'bad shared secret from 10.0.99.1'. What is the fix?"
+    choices:
+      - {id: A, text: "Add 'local' before the server group in the method list", explanation: "Incorrect. This hides the problem."}
+      - {id: B, text: "Change the server port to UDP 1812", explanation: "Incorrect. TACACS+ uses TCP 49."}
+      - {id: C, text: "Configure 'ip tacacs source-interface' with a physical interface", explanation: "Incorrect. The source address is already recognized."}
+      - {id: D, text: "Make the key on R1 match the one registered for R1 on the server", explanation: "Correct. Mismatched keys break decryption."}
+    answer: [D]
+    explanation: "With TACACS+ the whole body is encrypted with the shared key, so a mismatch makes every request unreadable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc8907", "https://www.rfc-editor.org/rfc/rfc2865"]
+    source: original

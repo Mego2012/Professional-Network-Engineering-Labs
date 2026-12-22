@@ -1,0 +1,310 @@
+certification: ccna-200-301-v2.0
+topic: "3.2.c"
+questions:
+  - id: ccna-200-301-v2.0-3.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which mask makes an IPv4 static route a host route?"
+    choices:
+      - {id: A, text: "255.255.255.255", explanation: "Correct. A /32 matches exactly one address."}
+      - {id: B, text: "255.255.255.0", explanation: "Incorrect. That is a /24 network route."}
+      - {id: C, text: "0.0.0.0", explanation: "Incorrect. That is the default route mask."}
+      - {id: D, text: "255.255.255.254", explanation: "Incorrect. That is /31, two addresses."}
+    answer: [A]
+    explanation: "Host routes are the most specific possible entries."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "What prefix length is used for an IPv6 host route?"
+    choices:
+      - {id: A, text: "/128", explanation: "Correct. All 128 bits are fixed."}
+      - {id: B, text: "/48", explanation: "Incorrect. /48 is a typical site allocation."}
+      - {id: C, text: "/64", explanation: "Incorrect. /64 is a typical subnet."}
+      - {id: D, text: "/127", explanation: "Incorrect. /127 covers two addresses."}
+    answer: [A]
+    explanation: "Example: ipv6 route 2001:db8:a::10/128 2001:db8:12::2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0003
+    difficulty: medium
+    type: single
+    question: "Which command sends only traffic for server 192.168.50.10 through the firewall at 10.0.0.254?"
+    choices:
+      - {id: A, text: "ip route 192.168.50.10 0.0.0.0 10.0.0.254", explanation: "Incorrect. Mask 0.0.0.0 with a non-zero prefix is invalid."}
+      - {id: B, text: "ip route 192.168.50.0 255.255.255.0 10.0.0.254", explanation: "Incorrect. This sends the whole /24 to the firewall."}
+      - {id: C, text: "ip route 192.168.50.10 255.255.255.255 10.0.0.254", explanation: "Correct. Only the server's /32 is steered."}
+      - {id: D, text: "ip host 192.168.50.10 10.0.0.254", explanation: "Incorrect. ip host is a name mapping, not a route."}
+    answer: [C]
+    explanation: "The /32 is preferred for that address only; other hosts still follow the /24 route."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Where does R2 send traffic for 172.16.5.10 and for 172.16.5.11?
+      ```
+      R2# show ip route | include 172.16.5
+      O        172.16.5.0/24 [110/3] via 10.0.0.1, 00:09:41, GigabitEthernet0/0
+      S        172.16.5.10/32 [1/0] via 10.0.0.9
+      ```
+    choices:
+      - {id: A, text: "Both to 10.0.0.9 because static AD is lower", explanation: "Incorrect. The /32 only matches .10."}
+      - {id: B, text: "Both to 10.0.0.1 because OSPF is dynamic", explanation: "Incorrect. Longest match decides first."}
+      - {id: C, text: ".10 to 10.0.0.9 and .11 to 10.0.0.1", explanation: "Correct. The host route matches only .10."}
+      - {id: D, text: "Both are dropped because the routes conflict", explanation: "Incorrect. They do not conflict; they have different lengths."}
+    answer: [C]
+    explanation: "Host routes override broader routes only for their single address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0005
+    difficulty: easy
+    type: single
+    question: "Which route code represents host routes that IOS creates automatically for its own interface addresses?"
+    choices:
+      - {id: A, text: "H", explanation: "Incorrect. H is not used for local routes in IOS (it is used for NHRP)."}
+      - {id: B, text: "L", explanation: "Correct. Local /32 or /128 routes."}
+      - {id: C, text: "C", explanation: "Incorrect. C is the connected subnet."}
+      - {id: D, text: "S", explanation: "Incorrect. S is configured static."}
+    answer: [B]
+    explanation: "L routes tell the router to process packets locally."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      A server was moved from the DMZ to the data center, keeping its IP 192.0.2.40. Users still reach the old location. Refer to the output.
+      ```
+      R1# show ip route 192.0.2.40
+      Routing entry for 192.0.2.40/32
+        Known via "static", distance 1, metric 0
+        Routing Descriptor Blocks:
+        * 10.0.99.2
+      R1# show ip route 192.0.2.0
+      Routing entry for 192.0.2.0/24
+        Known via "ospf 1", distance 110, metric 20
+      ```
+    choices:
+      - {id: A, text: "OSPF has not converged yet", explanation: "Incorrect. OSPF has the /24; the issue is the /32."}
+      - {id: B, text: "The server needs a new default gateway", explanation: "Incorrect. The router's table is the problem."}
+      - {id: C, text: "A stale static /32 overrides the OSPF /24", explanation: "Correct. Remove the stale host route."}
+      - {id: D, text: "The static route has a higher AD than OSPF, so OSPF should be winning but the router is caching the old path", explanation: "Incorrect. Distance 1 is lower, but longest match decides anyway."}
+    answer: [C]
+    explanation: "Forgotten host routes pull traffic for one address. 'show ip route <address>' shows which entry wins."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0007
+    difficulty: medium
+    type: single
+    question: "Why does OSPF advertise a loopback interface configured as 10.255.0.1/24 as 10.255.0.1/32 by default?"
+    choices:
+      - {id: A, text: "Because loopbacks are always host routes in the routing table of every protocol", explanation: "Incorrect. It is OSPF's behavior for loopback network type."}
+      - {id: B, text: "Because OSPF cannot carry /24 routes", explanation: "Incorrect. OSPF carries any length."}
+      - {id: C, text: "Because the mask was entered incorrectly", explanation: "Incorrect. The configured mask is /24."}
+      - {id: D, text: "OSPF treats loopbacks as stub host addresses and advertises them as /32", explanation: "Correct. Changeable with 'ip ospf network point-to-point'."}
+    answer: [D]
+    explanation: "The book notes that OSPF advertises loopback addresses as /32 by default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291", "https://www.rfc-editor.org/rfc/rfc2328"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Users report that 10.9.9.9 is unreachable while the rest of 10.9.9.0/24 works. Refer to the output.
+      ```
+      R1# show ip route 10.9.9.9
+      Routing entry for 10.9.9.9/32
+        Known via "static", distance 1, metric 0 (connected)
+        Routing Descriptor Blocks:
+        * directly connected, via Null0
+      ```
+    choices:
+      - {id: A, text: "The /24 route is missing", explanation: "Incorrect. Other hosts in the /24 work."}
+      - {id: B, text: "10.9.9.9 is the router's own interface address", explanation: "Incorrect. That would be an L route on a real interface."}
+      - {id: C, text: "Null0 forwards to the default route", explanation: "Incorrect. Null0 discards packets."}
+      - {id: D, text: "A host route to Null0 discards traffic for 10.9.9.9", explanation: "Correct. It was likely added to block an attacker and never removed."}
+    answer: [D]
+    explanation: "Null0 host routes are a quick way to blackhole one address. Document and remove them when no longer needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: a /32 static route for a host is preferred over a /24 OSPF route that contains the same host."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Longest prefix match prefers the /32."}
+      - {id: B, text: "False", explanation: "Incorrect. Longer prefixes always win, regardless of AD."}
+    answer: [A]
+    explanation: "AD would only matter if both routes had the same prefix length."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: an IPv6 host route must use a link-local next hop."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Either a global or link-local next hop is allowed (link-local needs the interface)."}
+      - {id: B, text: "False", explanation: "Correct. A global next hop like 2001:db8:12::2 is valid."}
+    answer: [B]
+    explanation: "Example: ipv6 route 2001:db8:cafe::25/128 2001:db8:12::2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: a host route can be used to send one server's traffic along a different path from the rest of its subnet."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is the main use of a host route."}
+      - {id: B, text: "False", explanation: "Incorrect. It changes the path only for that single address."}
+    answer: [A]
+    explanation: "Typical cases: a server behind a firewall, or a remote loopback for management."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0012
+    difficulty: hard
+    type: scenario
+    question: "After adding 'ip route 192.168.80.5 255.255.255.255 10.0.0.254' on R1 (toward a firewall), sessions to 192.168.80.5 start but then fail. Return traffic from the server goes directly to R1 through R3, bypassing the firewall. What is the issue?"
+    choices:
+      - {id: A, text: "The host route has the wrong mask", explanation: "Incorrect. /32 is correct."}
+      - {id: B, text: "Host routes cannot point to a firewall interface because firewalls do not answer ARP for transit traffic", explanation: "Incorrect. They can point to any next hop."}
+      - {id: C, text: "The route should use AD 255", explanation: "Incorrect. AD 255 is never installed."}
+      - {id: D, text: "Asymmetric routing around the stateful firewall", explanation: "Correct. Add a matching return path through the firewall."}
+    answer: [D]
+    explanation: "When steering one host through a stateful device, both directions must traverse it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two commands create valid host routes? (Choose two.)"
+    choices:
+      - {id: A, text: "ip route 10.1.1.1/32 10.0.0.2", explanation: "Incorrect. Slash notation is not accepted in IPv4 ip route."}
+      - {id: B, text: "ipv6 route 2001:db8:1::1/64 2001:db8:f::1", explanation: "Incorrect. A /64 is a subnet."}
+      - {id: C, text: "ip route 10.1.1.1 255.255.255.255 10.0.0.2", explanation: "Correct. IPv4 /32."}
+      - {id: D, text: "ipv6 route 2001:db8:1::1/128 GigabitEthernet0/0 fe80::2", explanation: "Correct. IPv6 /128 with link-local next hop and interface."}
+      - {id: E, text: "ip route 10.1.1.1 255.255.255.0 10.0.0.2", explanation: "Incorrect. Host bits set in a /24; IOS rejects it, and it is not a host route anyway."}
+    answer: [C, D]
+    explanation: "Host routes are /32 for IPv4 and /128 for IPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0014
+    difficulty: medium
+    type: single
+    question: "What happens if an engineer enters 'ip route 10.1.1.10 255.255.255.0 10.0.0.2'?"
+    choices:
+      - {id: A, text: "A default route is created", explanation: "Incorrect. No."}
+      - {id: B, text: "IOS rejects it as an inconsistent address and mask", explanation: "Correct. 10.1.1.10 is not the network address of a /24."}
+      - {id: C, text: "A host route for 10.1.1.10 is created", explanation: "Incorrect. The mask is /24."}
+      - {id: D, text: "A route for 10.1.1.0/24 is created silently and the host bits are cleared in the configuration", explanation: "Incorrect. IOS rejects it instead."}
+    answer: [B]
+    explanation: "The prefix in ip route must be a valid network address for the given mask."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the routing table. A packet arrives for 10.200.0.1. Which entry is used?
+      ```
+      S*    0.0.0.0/0 [1/0] via 203.0.113.1
+      O     10.200.0.0/16 [110/5] via 10.0.0.2
+      S     10.200.0.0/24 [1/0] via 10.0.0.6
+      L     10.200.0.1/32 is directly connected, Loopback0
+      ```
+    choices:
+      - {id: A, text: "The /16 OSPF route", explanation: "Incorrect. Longer matches exist."}
+      - {id: B, text: "The /24 static route via 10.0.0.6", explanation: "Incorrect. A longer match exists."}
+      - {id: C, text: "The L route: the packet is for R1 itself and is processed locally", explanation: "Correct. The /32 local route is the longest match."}
+      - {id: D, text: "The default route", explanation: "Incorrect. Many longer matches exist."}
+    answer: [C]
+    explanation: "Local routes are host routes; a packet matching one is delivered to the router's own process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which output confirms which route a specific address uses?"
+    choices:
+      - {id: A, text: "show ip interface brief", explanation: "Incorrect. This shows interface status only."}
+      - {id: B, text: "show ip route 10.5.5.5", explanation: "Correct. Shows the entry that matches that address."}
+      - {id: C, text: "show running-config | include route", explanation: "Incorrect. Shows configuration, not the decision."}
+      - {id: D, text: "show arp", explanation: "Incorrect. Shows Layer 2 mappings."}
+    answer: [B]
+    explanation: "Use 'show ip route <address>' (IPv4) and 'show ipv6 route <address>' (IPv6) to confirm longest-match decisions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0017
+    difficulty: easy
+    type: single
+    question: "How many addresses does an IPv4 route with mask 255.255.255.255 match?"
+    choices:
+      - {id: A, text: "2", explanation: "Incorrect. That is /31."}
+      - {id: B, text: "256", explanation: "Incorrect. That is /24."}
+      - {id: C, text: "4", explanation: "Incorrect. That is /30."}
+      - {id: D, text: "1", explanation: "Correct. Exactly one address."}
+    answer: [D]
+    explanation: "A /32 mask fixes all 32 bits, so it matches one single host address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0018
+    difficulty: hard
+    type: scenario
+    question: "R1 reaches remote loopback 2001:db8:ff::3 via OSPFv3, but management traffic must use a direct out-of-band link instead. Which configuration achieves this without affecting the rest of 2001:db8:ff::/64?"
+    choices:
+      - {id: A, text: "ipv6 route ::/0 GigabitEthernet0/3 fe80::3", explanation: "Incorrect. This changes the default route."}
+      - {id: B, text: "ipv6 route 2001:db8:ff::3/64 GigabitEthernet0/3 fe80::3 200", explanation: "Incorrect. Host bits set and AD 200 would lose to OSPFv3."}
+      - {id: C, text: "ipv6 route 2001:db8:ff::3/128 GigabitEthernet0/3 fe80::3", explanation: "Correct. A /128 host route only affects that address."}
+      - {id: D, text: "ipv6 route 2001:db8:ff::/64 GigabitEthernet0/3 fe80::3", explanation: "Incorrect. This moves the whole /64."}
+    answer: [C]
+    explanation: "Host routes give precise per-address steering without touching broader routes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about the L routes in an IOS routing table are true? (Choose two.)"
+    choices:
+      - {id: A, text: "They use /32 in IPv4 and /128 in IPv6", explanation: "Correct. They are host routes."}
+      - {id: B, text: "They must be configured with 'ip route ... local'", explanation: "Incorrect. No configuration is needed."}
+      - {id: C, text: "They point to the next-hop neighbors on each link", explanation: "Incorrect. They represent the router itself."}
+      - {id: D, text: "They are created automatically for each address configured on an up interface", explanation: "Correct. IOS adds them."}
+      - {id: E, text: "They have AD 1", explanation: "Incorrect. They are shown as directly connected with AD 0."}
+    answer: [A, D]
+    explanation: "L routes and C routes appear in pairs for each configured interface address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.c-q0020
+    difficulty: medium
+    type: single
+    question: "R1 must discard all traffic to the single address 198.51.100.66 without affecting the rest of its subnet. Which command does this?"
+    choices:
+      - {id: A, text: "ip route 198.51.100.66 255.255.255.255 Null0", explanation: "Correct. A /32 to Null0 drops one address only."}
+      - {id: B, text: "ip route 0.0.0.0 0.0.0.0 Null0", explanation: "Incorrect. This would discard every destination without a more specific route."}
+      - {id: C, text: "ip route 198.51.100.0 255.255.255.0 Null0", explanation: "Incorrect. This discards the whole /24."}
+      - {id: D, text: "ip route 198.51.100.66 255.255.255.255 GigabitEthernet0/0 0", explanation: "Incorrect. This forwards the host out Gi0/0 instead of dropping it, and AD 0 is not valid for static routes."}
+    answer: [A]
+    explanation: "Null0 host routes are a fast way to blackhole one address; document them so they are removed later."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original

@@ -1,0 +1,331 @@
+certification: ccna-200-301-v2.0
+topic: "5.5"
+questions:
+  - id: ccna-200-301-v2.0-5.5-q0001
+    difficulty: easy
+    type: single
+    question: "Which statement describes how Ansible manages Cisco IOS devices?"
+    choices:
+      - {id: A, text: "Routers pull their configuration from Ansible every 30 minutes", explanation: "Incorrect. That is a pull model."}
+      - {id: B, text: "It pushes tasks from a control node over SSH, with no agent", explanation: "Correct. Push model."}
+      - {id: C, text: "An Ansible agent must be installed on every router", explanation: "Incorrect. Ansible is agentless."}
+      - {id: D, text: "It uses SNMP Set requests to apply configuration", explanation: "Incorrect. Ansible network modules use SSH (or APIs)."}
+    answer: [B]
+    explanation: "The control node is a Linux or macOS host with Ansible installed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0002
+    difficulty: easy
+    type: single
+    question: "Which Ansible module runs EXEC commands such as 'show version' on IOS devices?"
+    choices:
+      - {id: A, text: "cisco.ios.ios_facts", explanation: "Incorrect. Collects facts into variables."}
+      - {id: B, text: "ansible.builtin.copy", explanation: "Incorrect. Copies files on Linux hosts."}
+      - {id: C, text: "cisco.ios.ios_config", explanation: "Incorrect. Used for configuration lines."}
+      - {id: D, text: "cisco.ios.ios_command", explanation: "Correct. Runs EXEC commands and returns output."}
+    answer: [D]
+    explanation: "ios_command does not enter configuration mode."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0003
+    difficulty: easy
+    type: single
+    question: "Which file lists the devices and groups that Ansible manages?"
+    choices:
+      - {id: A, text: "The inventory", explanation: "Correct. Hosts, groups and connection variables."}
+      - {id: B, text: "ansible.cfg only", explanation: "Incorrect. Settings, not the device list."}
+      - {id: C, text: "The playbook", explanation: "Incorrect. Playbooks list plays and tasks."}
+      - {id: D, text: "The running-config", explanation: "Incorrect. Device configuration."}
+    answer: [A]
+    explanation: "Inventories can be written in INI or YAML and can hold group variables."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which two inventory variables are needed for Ansible to manage Cisco IOS XE devices over CLI? (Choose two.)"
+    choices:
+      - {id: A, text: "ansible_connection: ansible.netcommon.network_cli", explanation: "Correct. CLI session over SSH."}
+      - {id: B, text: "ansible_snmp_community: public", explanation: "Incorrect. Not used."}
+      - {id: C, text: "ansible_agent_port: 8443", explanation: "Incorrect. No agent exists."}
+      - {id: D, text: "ansible_network_os: cisco.ios.ios", explanation: "Correct. Tells Ansible the command syntax and prompts."}
+      - {id: E, text: "ansible_python_interpreter: /usr/bin/python3 on the router", explanation: "Incorrect. IOS does not run Python for Ansible."}
+    answer: [A, D]
+    explanation: "Without these, Ansible treats the router like a Linux server and fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the task. What is wrong?
+      ```yaml
+      - name: Configure NTP
+        cisco.ios.ios_command:
+          commands:
+            - ntp server 192.0.2.123
+      ```
+    choices:
+      - {id: A, text: "The task needs 'register' to work", explanation: "Incorrect. register only stores results."}
+      - {id: B, text: "The address must be a host name", explanation: "Incorrect. An address is fine."}
+      - {id: C, text: "It uses ios_command for a configuration line", explanation: "Correct. Use cisco.ios.ios_config with 'lines'."}
+      - {id: D, text: "NTP servers cannot be configured with Ansible network modules, only with SNMP", explanation: "Incorrect. Ansible can configure NTP with ios_config."}
+    answer: [C]
+    explanation: "ios_config compares with the running configuration and only adds missing lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the PLAY RECAP. Which statement is correct?
+      ```
+      PLAY RECAP *********************************************************************
+      r1    : ok=2    changed=0    unreachable=0    failed=0    skipped=0
+      r2    : ok=1    changed=0    unreachable=1    failed=0    skipped=0
+      ```
+    choices:
+      - {id: A, text: "The playbook applied configuration to r1", explanation: "Incorrect. changed=0 means nothing was changed."}
+      - {id: B, text: "r2 failed because one of the show commands returned an error from the router CLI", explanation: "Incorrect. failed=0; the problem is reachability."}
+      - {id: C, text: "Ansible could not connect to r2", explanation: "Correct. unreachable=1 on r2."}
+      - {id: D, text: "Both routers were changed successfully", explanation: "Incorrect. changed=0 on both."}
+    answer: [C]
+    explanation: "Check SSH reachability, credentials and connection variables for r2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0007
+    difficulty: medium
+    type: single
+    question: "Which keyword saves a task's result in a variable so a later task can display it?"
+    choices:
+      - {id: A, text: "debug", explanation: "Incorrect. debug displays a variable."}
+      - {id: B, text: "vars", explanation: "Incorrect. Defines variables up front."}
+      - {id: C, text: "register", explanation: "Correct. Stores the task result."}
+      - {id: D, text: "hosts", explanation: "Incorrect. Selects target hosts."}
+    answer: [C]
+    explanation: "Use 'ansible.builtin.debug: var: out.stdout_lines' to print the result."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0008
+    difficulty: medium
+    type: single
+    question: "Which option runs a playbook in simulation mode without making changes?"
+    choices:
+      - {id: A, text: "--limit", explanation: "Incorrect. Restricts hosts."}
+      - {id: B, text: "-vvvv", explanation: "Incorrect. Increases verbosity."}
+      - {id: C, text: "--check", explanation: "Correct. Dry run."}
+      - {id: D, text: "--ask-pass", explanation: "Incorrect. Prompts for the SSH password."}
+    answer: [C]
+    explanation: "Combine with --diff to see the configuration lines that would change."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: Ansible requires an agent to be installed on each managed network device."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Ansible is agentless."}
+      - {id: B, text: "False", explanation: "Correct. It connects over SSH or APIs without an agent."}
+    answer: [B]
+    explanation: "This is one of Ansible's key characteristics."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: running a well-written configuration playbook a second time on unchanged devices should report changed=0."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is idempotency."}
+      - {id: B, text: "False", explanation: "Incorrect. Configuration modules compare before changing."}
+    answer: [A]
+    explanation: "Idempotency makes automation safe to re-run."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: tab characters are acceptable for indentation in Ansible YAML files."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. YAML indentation must use spaces."}
+      - {id: B, text: "False", explanation: "Correct. Tabs cause YAML parsing errors."}
+    answer: [B]
+    explanation: "Indentation is part of YAML structure, so only spaces may be used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the ad-hoc command and its output. Which statement is correct?
+      ```text
+      $ ansible routers -i inventory.yml -m cisco.ios.ios_command -a "commands='show clock'" --ask-pass
+      r1 | SUCCESS => { "changed": false, "stdout": ["*10:41:07.512 UTC Tue Dec 22 2026"], ... }
+      r2 | SUCCESS => { "changed": false, "stdout": ["*10:41:07.498 UTC Tue Dec 22 2026"], ... }
+      ```
+    choices:
+      - {id: A, text: "It is an ad-hoc run of one EXEC command", explanation: "Correct. Ad-hoc execution without a playbook."}
+      - {id: B, text: "The command changed the clock on both routers", explanation: "Incorrect. changed is false; show commands do not change state."}
+      - {id: C, text: "The routers are unreachable", explanation: "Incorrect. Both returned SUCCESS."}
+      - {id: D, text: "The asterisk in the time means the command failed", explanation: "Incorrect. The asterisk means the clock is not authoritative (no NTP sync)."}
+    answer: [A]
+    explanation: "Ad-hoc commands are useful for quick, single tasks; playbooks are for repeatable workflows."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0013
+    difficulty: medium
+    type: single
+    question: "Which command installs the Cisco IOS collection on the control node?"
+    choices:
+      - {id: A, text: "pip install cisco-ios-router", explanation: "Incorrect. Not the collection."}
+      - {id: B, text: "ansible-galaxy collection install cisco.ios", explanation: "Correct. Installs the collection."}
+      - {id: C, text: "ansible-playbook install cisco.ios", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "apt install ios-modules", explanation: "Incorrect. Not valid."}
+    answer: [B]
+    explanation: "Network modules such as ios_command come from the cisco.ios collection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0014
+    difficulty: hard
+    type: scenario
+    question: "A playbook task needs privileged EXEC on routers where the login user lands in user EXEC. Which inventory settings fix it?"
+    choices:
+      - {id: A, text: "ansible_become with become_method enable", explanation: "Correct. Ansible enters enable mode."}
+      - {id: B, text: "ansible_network_os: enable", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "ansible_user: root", explanation: "Incorrect. IOS has no root user."}
+      - {id: D, text: "ansible_connection: local together with ansible_network_os: ios", explanation: "Incorrect. Legacy connection type and not the fix."}
+    answer: [A]
+    explanation: "Also provide the enable password securely, for example with Ansible Vault."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two are secure ways to provide device passwords to Ansible? (Choose two.)"
+    choices:
+      - {id: A, text: "Hard-coded in the playbook", explanation: "Incorrect. Exposes secrets."}
+      - {id: B, text: "Plain text in the inventory", explanation: "Incorrect. Exposes secrets."}
+      - {id: C, text: "Ansible Vault-encrypted variable files", explanation: "Correct. Encrypted at rest."}
+      - {id: D, text: "In the task name field", explanation: "Incorrect. Exposes secrets."}
+      - {id: E, text: "--ask-pass at runtime", explanation: "Correct. Prompts interactively."}
+    answer: [C, E]
+    explanation: "External secret managers are another option."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0016
+    difficulty: medium
+    type: single
+    question: "In a playbook, what does 'hosts: routers' define?"
+    choices:
+      - {id: A, text: "The SSH port", explanation: "Incorrect. Not this keyword."}
+      - {id: B, text: "The inventory group the play targets", explanation: "Correct. Selects managed nodes."}
+      - {id: C, text: "The module collection", explanation: "Incorrect. Collections are referenced in module names."}
+      - {id: D, text: "The list of tasks to run", explanation: "Incorrect. Tasks are under 'tasks'."}
+    answer: [B]
+    explanation: "Each play targets hosts and runs its tasks in order."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the outputs of three runs of the same playbook. What do they show?
+      ```text
+      $ ansible-playbook -i inventory.yml ntp.yml --check --diff   # shows + ntp server 192.0.2.123
+      $ ansible-playbook -i inventory.yml ntp.yml                  # r1: changed=1  r2: changed=1
+      $ ansible-playbook -i inventory.yml ntp.yml                  # r1: changed=0  r2: changed=0
+      ```
+    choices:
+      - {id: A, text: "The first run changed the routers and the next two runs failed", explanation: "Incorrect. The first run was a dry run; no failures shown."}
+      - {id: B, text: "The playbook uses ios_command", explanation: "Incorrect. ios_command never reports changes."}
+      - {id: C, text: "A dry run, a real change, then an idempotent rerun", explanation: "Correct. Preview, apply, verify idempotency."}
+      - {id: D, text: "The routers rejected the third run", explanation: "Incorrect. changed=0 means nothing was needed."}
+    answer: [C]
+    explanation: "This is the safe workflow: --check --diff, apply, rerun to confirm changed=0."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0018
+    difficulty: medium
+    type: single
+    question: "Which field of a registered ios_command result shows the output split into lines?"
+    choices:
+      - {id: A, text: "changed", explanation: "Incorrect. Boolean."}
+      - {id: B, text: "stdout_lines", explanation: "Correct. List with one element per command, each split into lines."}
+      - {id: C, text: "rc", explanation: "Incorrect. Return code for Linux commands."}
+      - {id: D, text: "stderr", explanation: "Incorrect. Error output."}
+    answer: [B]
+    explanation: "stdout contains one string per command; stdout_lines splits each string into lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0019
+    difficulty: medium
+    type: single
+    question: "Which option restricts a playbook run to the host r1 only?"
+    choices:
+      - {id: A, text: "--check r1", explanation: "Incorrect. --check does not select hosts."}
+      - {id: B, text: "--limit r1", explanation: "Correct. Limits targets."}
+      - {id: C, text: "--host r1", explanation: "Incorrect. Not the option name."}
+      - {id: D, text: "-i r1", explanation: "Incorrect. -i selects the inventory file."}
+    answer: [B]
+    explanation: "Test changes on one device before rolling out to all."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0020
+    difficulty: hard
+    type: scenario
+    question: "A playbook fails with 'unable to open shell' on all routers. The inventory has ansible_host and ansible_user only. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The YAML file uses spaces", explanation: "Incorrect. Spaces are required."}
+      - {id: B, text: "The playbook uses gather_facts: false", explanation: "Incorrect. That is recommended for network devices."}
+      - {id: C, text: "The routers are running the wrong IOS XE version for Ansible", explanation: "Incorrect. Unlikely to be the cause."}
+      - {id: D, text: "ansible_connection and ansible_network_os are missing", explanation: "Correct. Ansible does not know how to talk to IOS."}
+    answer: [D]
+    explanation: "Set network_cli and cisco.ios.ios for the group, then use -vvvv to debug further."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0021
+    difficulty: easy
+    type: single
+    question: "Which language are Ansible playbooks written in?"
+    choices:
+      - {id: A, text: "C", explanation: "Incorrect. Not used for playbooks."}
+      - {id: B, text: "JSON only", explanation: "Incorrect. Ansible reads YAML playbooks."}
+      - {id: C, text: "YAML", explanation: "Correct. Human-readable data format."}
+      - {id: D, text: "XML", explanation: "Incorrect. Not used for playbooks."}
+    answer: [C]
+    explanation: "Indentation with spaces defines the YAML structure."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.5-q0022
+    difficulty: medium
+    type: single
+    question: "Which module gathers device facts such as version, model and interfaces into variables?"
+    choices:
+      - {id: A, text: "ansible.builtin.debug", explanation: "Incorrect. Displays variables."}
+      - {id: B, text: "cisco.ios.ios_command", explanation: "Incorrect. Returns raw command output."}
+      - {id: C, text: "cisco.ios.ios_config", explanation: "Incorrect. Applies configuration."}
+      - {id: D, text: "cisco.ios.ios_facts", explanation: "Correct. Collects facts."}
+    answer: [D]
+    explanation: "Facts can drive conditional tasks later in the play."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://docs.ansible.com/", "https://yaml.org/spec/1.2.2/"]
+    source: original

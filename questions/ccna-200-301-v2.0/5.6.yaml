@@ -1,0 +1,328 @@
+certification: ccna-200-301-v2.0
+topic: "5.6"
+questions:
+  - id: ccna-200-301-v2.0-5.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which number marks the most serious messages on the syslog severity scale used by IOS?"
+    choices:
+      - {id: A, text: "3 (Error)", explanation: "Incorrect. Mid-range."}
+      - {id: B, text: "0 (Emergency)", explanation: "Correct. The system is unusable."}
+      - {id: C, text: "1 (Alert)", explanation: "Incorrect. Second most severe."}
+      - {id: D, text: "7 (Debugging)", explanation: "Incorrect. The least severe."}
+    answer: [B]
+    explanation: "0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debugging."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0002
+    difficulty: easy
+    type: single
+    question: "In the message '%LINEPROTO-5-UPDOWN: Line protocol on Interface Gi0/1, changed state to down', what is the severity?"
+    choices:
+      - {id: A, text: "LINEPROTO", explanation: "Incorrect. That is the facility."}
+      - {id: B, text: "5 (Notice)", explanation: "Correct. The number after the facility."}
+      - {id: C, text: "down", explanation: "Incorrect. Part of the description."}
+      - {id: D, text: "UPDOWN", explanation: "Incorrect. That is the mnemonic."}
+    answer: [B]
+    explanation: "Format: %FACILITY-SEVERITY-MNEMONIC: description."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0003
+    difficulty: easy
+    type: single
+    question: "Which syslog severity name corresponds to level 4?"
+    choices:
+      - {id: A, text: "Critical", explanation: "Incorrect. Level 2."}
+      - {id: B, text: "Warning", explanation: "Correct. Level 4."}
+      - {id: C, text: "Error", explanation: "Incorrect. Level 3."}
+      - {id: D, text: "Notice", explanation: "Incorrect. Level 5."}
+    answer: [B]
+    explanation: "A common mnemonic helps remember the order from 0 to 7."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0004
+    difficulty: medium
+    type: single
+    question: "Which messages are sent to the syslog server with 'logging trap warnings'?"
+    choices:
+      - {id: A, text: "Only level 4 messages", explanation: "Incorrect. Levels 0-4 are sent."}
+      - {id: B, text: "Levels 4 through 7", explanation: "Incorrect. That would include less severe messages."}
+      - {id: C, text: "All levels", explanation: "Incorrect. Levels 5-7 are filtered."}
+      - {id: D, text: "Levels 0 through 4", explanation: "Correct. The configured level and everything more severe."}
+    answer: [D]
+    explanation: "Each destination (console, monitor, buffer, trap) has its own level."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log sequence. What is the root cause of the incident?
+      ```
+      000201: Dec 22 09:10:40.902 UTC: %LINK-3-UPDOWN: Interface GigabitEthernet0/3, changed state to down
+      000202: Dec 22 09:10:41.517 UTC: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/3, changed state to down
+      000203: Dec 22 09:10:41.530 UTC: %TRACK-6-STATE: 1 interface Gi0/3 line-protocol Up -> Down
+      000204: Dec 22 09:10:44.120 UTC: %HSRP-5-STATECHANGE: GigabitEthernet0/2 Grp 10 state Active -> Speak
+      ```
+    choices:
+      - {id: A, text: "An HSRP misconfiguration on Gi0/2 that caused the tracking object to fail", explanation: "Incorrect. HSRP reacted to the tracking change."}
+      - {id: B, text: "A configuration change by an administrator", explanation: "Incorrect. No CONFIG_I message appears in this sequence."}
+      - {id: C, text: "The tracking object failed on its own and brought Gi0/3 down", explanation: "Incorrect. Tracking followed the interface."}
+      - {id: D, text: "Gi0/3 went down at Layer 1", explanation: "Correct. The first message (LINK-3) starts the chain."}
+    answer: [D]
+    explanation: "The other messages are consequences: line protocol, tracking, then HSRP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0006
+    difficulty: medium
+    type: single
+    question: "What is the default syslog facility used by Cisco IOS when sending to a syslog server?"
+    choices:
+      - {id: A, text: "local7", explanation: "Correct. Change it with 'logging facility'."}
+      - {id: B, text: "user", explanation: "Incorrect. Not the default."}
+      - {id: C, text: "auth", explanation: "Incorrect. Not the default."}
+      - {id: D, text: "kern", explanation: "Incorrect. Not the IOS default."}
+    answer: [A]
+    explanation: "Do not confuse the syslog protocol facility (local7) with the Cisco message facility (such as OSPF or LINK)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about '%SYS-5-CONFIG_I: Configured from console by netops on vty0 (192.0.2.200)' are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The change was made by user netops over a VTY session from 192.0.2.200", explanation: "Correct. Details are in the description."}
+      - {id: B, text: "It reports a configuration change", explanation: "Correct. CONFIG_I means configured interactively."}
+      - {id: C, text: "Its severity is Error", explanation: "Incorrect. 5 is Notice."}
+      - {id: D, text: "It was generated by the OSPF process", explanation: "Incorrect. The facility is SYS."}
+      - {id: E, text: "It indicates the router rebooted", explanation: "Incorrect. No reboot is reported."}
+    answer: [A, B]
+    explanation: "CONFIG_I messages are key evidence when correlating incidents with changes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: a syslog severity of 7 is more serious than a severity of 2."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Lower numbers are more severe."}
+      - {id: B, text: "False", explanation: "Correct. 7 is Debugging, the least severe."}
+    answer: [B]
+    explanation: "Level 0 (Emergency) is the most severe and level 7 (Debugging) the least."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: an asterisk before the timestamp in an IOS log message usually means the clock is not synchronized with an authoritative source."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. It shows the time is not authoritative (no NTP sync)."}
+      - {id: B, text: "False", explanation: "Incorrect. The asterisk indicates an unsynchronized clock."}
+    answer: [A]
+    explanation: "Configure NTP so that logs from different devices can be correlated."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: log messages are not shown in an SSH session until 'terminal monitor' is entered."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Monitor logging to VTY sessions requires terminal monitor."}
+      - {id: B, text: "False", explanation: "Incorrect. It is off by default for each session."}
+    answer: [A]
+    explanation: "Console logging is separate from monitor logging."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0011
+    difficulty: hard
+    type: calculation
+    question: "A router uses 'logging facility local5'. What is the syslog PRI value of a severity 3 message? (Facility local5 = 21.)"
+    choices:
+      - {id: A, text: "24", explanation: "Incorrect. That is 21 + 3, without multiplying."}
+      - {id: B, text: "173", explanation: "Incorrect. That is the value for severity 5."}
+      - {id: C, text: "171", explanation: "Correct. 21 x 8 + 3 = 171."}
+      - {id: D, text: "63", explanation: "Incorrect. That is 3 x 21."}
+    answer: [C]
+    explanation: "PRI = facility x 8 + severity (RFC 5424)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0012
+    difficulty: medium
+    type: single
+    question: "Which command sets the minimum severity for messages sent to a syslog server?"
+    choices:
+      - {id: A, text: "logging console", explanation: "Incorrect. Console destination."}
+      - {id: B, text: "logging buffered", explanation: "Incorrect. Sets the local buffer level."}
+      - {id: C, text: "logging trap", explanation: "Correct. Applies to remote syslog servers."}
+      - {id: D, text: "logging monitor", explanation: "Incorrect. VTY sessions with terminal monitor."}
+    answer: [C]
+    explanation: "Example: logging host 192.0.2.60 and logging trap notifications."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 is configured as shown. Which messages reach the syslog server?
+      ```
+      logging host 192.0.2.60
+      logging trap notifications
+      logging buffered 64000 informational
+      ```
+    choices:
+      - {id: A, text: "Nothing, because the buffer level is higher", explanation: "Incorrect. Destinations are independent."}
+      - {id: B, text: "Only notification messages (severity 5)", explanation: "Incorrect. Levels 0-5 are sent."}
+      - {id: C, text: "Severities 0 through 5", explanation: "Correct. Notifications = 5 and everything more severe."}
+      - {id: D, text: "Severities 0 through 6", explanation: "Incorrect. That is the buffer level."}
+    answer: [C]
+    explanation: "The local buffer keeps 0-6, while the server receives 0-5."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0014
+    difficulty: medium
+    type: single
+    question: "Which transport and port does classic syslog use to send messages to a server?"
+    choices:
+      - {id: A, text: "TCP 22", explanation: "Incorrect. SSH."}
+      - {id: B, text: "TCP 49", explanation: "Incorrect. TACACS+."}
+      - {id: C, text: "UDP 162", explanation: "Incorrect. SNMP notifications."}
+      - {id: D, text: "UDP 514", explanation: "Correct. Classic syslog."}
+    answer: [D]
+    explanation: "UDP delivery is not guaranteed; reliable transports exist but are less common on CCNA-level devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two commands improve the usefulness of log messages for incident correlation? (Choose two.)"
+    choices:
+      - {id: A, text: "NTP configuration so clocks are synchronized", explanation: "Correct. Consistent time across devices."}
+      - {id: B, text: "no logging buffered", explanation: "Incorrect. Removes local history."}
+      - {id: C, text: "no service sequence-numbers", explanation: "Incorrect. Removes ordering information."}
+      - {id: D, text: "service timestamps log datetime msec localtime show-timezone", explanation: "Correct. Precise, readable timestamps."}
+      - {id: E, text: "logging trap emergencies", explanation: "Incorrect. Sends almost nothing."}
+    answer: [A, D]
+    explanation: "Sequence numbers also help detect missing messages."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      During an incident only the line below reached the syslog server, but 'show logging' on the router showed several more related messages. Which setting explains this?
+      ```
+      %LINK-3-UPDOWN: Interface GigabitEthernet0/3, changed state to down
+      ```
+    choices:
+      - {id: A, text: "logging console debugging", explanation: "Incorrect. Console level does not affect the server."}
+      - {id: B, text: "logging trap warnings", explanation: "Correct. Only severities 0-4 are sent, so the Notice messages stay local."}
+      - {id: C, text: "logging buffered errors", explanation: "Incorrect. The buffer had more messages."}
+      - {id: D, text: "terminal monitor", explanation: "Incorrect. Affects VTY sessions only."}
+    answer: [B]
+    explanation: "Choose the trap level carefully: too high a filter hides the story of an incident."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0017
+    difficulty: medium
+    type: single
+    question: "In '%OSPF-5-ADJCHG: Process 1, Nbr 172.31.255.2 on Gi0/0 from LOADING to FULL, Loading Done', what is the mnemonic?"
+    choices:
+      - {id: A, text: "OSPF", explanation: "Incorrect. Facility."}
+      - {id: B, text: "ADJCHG", explanation: "Correct. Short code for adjacency change."}
+      - {id: C, text: "Loading Done", explanation: "Incorrect. Part of the description."}
+      - {id: D, text: "5", explanation: "Incorrect. Severity."}
+    answer: [B]
+    explanation: "The mnemonic identifies the specific event type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0018
+    difficulty: medium
+    type: single
+    question: "Which message indicates a Layer 1 change on an interface?"
+    choices:
+      - {id: A, text: "%SYS-5-CONFIG_I", explanation: "Incorrect. Configuration change."}
+      - {id: B, text: "%LINK-3-UPDOWN", explanation: "Correct. Physical link state."}
+      - {id: C, text: "%OSPF-5-ADJCHG", explanation: "Incorrect. Neighbor change."}
+      - {id: D, text: "%LINEPROTO-5-UPDOWN", explanation: "Incorrect. Layer 2 line protocol."}
+    answer: [B]
+    explanation: "LINEPROTO down with LINK up points to a Layer 2 issue such as encapsulation or keepalives."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      After a reload, the logs that explained a crash are missing. Refer to the configuration. Which change would preserve them?
+      ```
+      logging buffered 16000 debugging
+      no logging host
+      ```
+    choices:
+      - {id: A, text: "Increase the buffer size to 64000", explanation: "Incorrect. The buffer is still lost on reload."}
+      - {id: B, text: "Enable terminal monitor", explanation: "Incorrect. Only shows logs in a live session."}
+      - {id: C, text: "Lower the buffer level to emergencies", explanation: "Incorrect. Fewer messages and still lost on reload."}
+      - {id: D, text: "Send logs to a syslog server with logging host and logging trap", explanation: "Correct. Remote copies survive reloads."}
+    answer: [D]
+    explanation: "The local buffer is lost on reload, so always keep a remote copy of logs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0020
+    difficulty: medium
+    type: single
+    question: "What does 'logging source-interface Loopback0' do?"
+    choices:
+      - {id: A, text: "Uses Loopback0's address as the source of syslog packets", explanation: "Correct. A stable source for server filtering."}
+      - {id: B, text: "Stores logs in the loopback buffer", explanation: "Incorrect. No such buffer."}
+      - {id: C, text: "Disables logging on physical interfaces", explanation: "Incorrect. No."}
+      - {id: D, text: "Sends logs only about Loopback0", explanation: "Incorrect. It changes the source address only."}
+    answer: [A]
+    explanation: "A stable source address makes server-side filtering and correlation easier."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0021
+    difficulty: easy
+    type: single
+    question: "Which severity level number is Informational?"
+    choices:
+      - {id: A, text: "6", explanation: "Correct. Informational."}
+      - {id: B, text: "7", explanation: "Incorrect. Debugging."}
+      - {id: C, text: "5", explanation: "Incorrect. Notice."}
+      - {id: D, text: "4", explanation: "Incorrect. Warning."}
+    answer: [A]
+    explanation: "Informational messages describe normal events."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.6-q0022
+    difficulty: medium
+    type: single
+    question: "What is the difference between a Cisco message facility such as OSPF and the syslog protocol facility such as local7?"
+    choices:
+      - {id: A, text: "OSPF names the source process; local7 is a header field for server sorting", explanation: "Correct. Message facility versus protocol facility."}
+      - {id: B, text: "OSPF messages cannot be sent to a syslog server", explanation: "Incorrect. They can."}
+      - {id: C, text: "local7 is only used by OSPF", explanation: "Incorrect. All messages use the configured protocol facility."}
+      - {id: D, text: "They are the same thing with two names", explanation: "Incorrect. They are different concepts."}
+    answer: [A]
+    explanation: "Change the protocol facility with 'logging facility <name>'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc5424"]
+    source: original

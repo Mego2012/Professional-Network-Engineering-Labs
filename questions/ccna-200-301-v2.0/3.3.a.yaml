@@ -1,0 +1,327 @@
+certification: ccna-200-301-v2.0
+topic: "3.3.a"
+questions:
+  - id: ccna-200-301-v2.0-3.3.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which OSPF neighbor state means that the two routers have fully synchronized their link-state databases?"
+    choices:
+      - {id: A, text: "2-Way", explanation: "Incorrect. 2-Way means bidirectional communication; DROTHERs stay here with each other."}
+      - {id: B, text: "Loading", explanation: "Incorrect. In Loading the router is still requesting missing LSAs with LSR packets."}
+      - {id: C, text: "Full", explanation: "Correct. Databases are synchronized."}
+      - {id: D, text: "ExStart", explanation: "Incorrect. ExStart is where master/slave roles for the database exchange are negotiated."}
+    answer: [C]
+    explanation: "Order: Down, Init, 2-Way, ExStart, Exchange, Loading, Full."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which pair of OSPFv2 timers is the default on an Ethernet interface?"
+    choices:
+      - {id: A, text: "Hello 5 seconds, dead 15 seconds", explanation: "Incorrect. These are not OSPF defaults on any network type."}
+      - {id: B, text: "Hello 10, dead 40", explanation: "Correct. Broadcast and point-to-point defaults."}
+      - {id: C, text: "Hello 3 seconds, hold 10 seconds", explanation: "Incorrect. These are HSRP timers."}
+      - {id: D, text: "Hello 30 seconds, dead 120 seconds", explanation: "Incorrect. These are the NBMA defaults."}
+    answer: [B]
+    explanation: "Hello and dead intervals must match on both neighbors or no adjacency forms."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0003
+    difficulty: easy
+    type: single
+    question: "To which multicast address do OSPFv3 routers send Hello packets?"
+    choices:
+      - {id: A, text: "FF02::6", explanation: "Incorrect. FF02::6 is AllDRouters, used to reach the DR and BDR."}
+      - {id: B, text: "FF02::5", explanation: "Correct. AllSPFRouters for OSPFv3."}
+      - {id: C, text: "224.0.0.5", explanation: "Incorrect. That is the OSPFv2 AllSPFRouters address."}
+      - {id: D, text: "FF02::1", explanation: "Incorrect. FF02::1 is all-nodes and is not used by OSPF for Hellos."}
+    answer: [B]
+    explanation: "OSPFv2: 224.0.0.5 and 224.0.0.6. OSPFv3: FF02::5 and FF02::6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 and R2 are connected on Gi0/0 but never become neighbors. Refer to the output. What is the cause?
+      ```
+      R1# show ip ospf interface GigabitEthernet0/0 | include Area|Timer
+        Internet Address 10.0.12.1/30, Area 0, Attached via Network Statement
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+      R2# show ip ospf interface GigabitEthernet0/0 | include Area|Timer
+        Internet Address 10.0.12.2/30, Area 1, Attached via Network Statement
+        Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+      ```
+    choices:
+      - {id: A, text: "The two routers use different OSPF process IDs on the shared link", explanation: "Incorrect. Process IDs are local and do not need to match."}
+      - {id: B, text: "The subnet masks differ", explanation: "Incorrect. Both are /30."}
+      - {id: C, text: "The area IDs differ", explanation: "Correct. R1 is in area 0 and R2 in area 1 on the same link."}
+      - {id: D, text: "The Hello and dead timers do not match between the two routers", explanation: "Incorrect. Both show Hello 10 and Dead 40."}
+    answer: [C]
+    explanation: "Area ID, Hello/dead timers, subnet/mask (OSPFv2), MTU and compatible network type must match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from R1. What does it indicate?
+      ```
+      R1# show ip ospf neighbor
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      172.31.255.2      1   EXSTART/DR      00:00:36    10.0.12.2       GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "An MTU mismatch is the likely cause", explanation: "Correct. Adjacencies stuck in ExStart/Exchange usually point to an MTU mismatch."}
+      - {id: B, text: "R1 has passive-interface configured on GigabitEthernet0/0 for OSPF", explanation: "Incorrect. A passive interface sends no Hellos, so no neighbor would appear."}
+      - {id: C, text: "The adjacency is healthy because R2 is the elected designated router", explanation: "Incorrect. A healthy adjacency with the DR reaches Full."}
+      - {id: D, text: "The area IDs differ, so the routers cannot get past the neighbor discovery phase", explanation: "Incorrect. Area mismatch prevents the neighbor from appearing at all."}
+    answer: [A]
+    explanation: "DBD packets larger than the neighbor's MTU are dropped, so the exchange never completes. Fix the MTU or use 'ip ospf mtu-ignore' with care."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0006
+    difficulty: medium
+    type: single
+    question: "Which command enables OSPFv3 for IPv6 on an interface in area 0 with process 10?"
+    choices:
+      - {id: A, text: "ospfv3 network point-to-point area 0", explanation: "Incorrect. Not a valid command for enabling the protocol."}
+      - {id: B, text: "ipv6 ospf 10 area 0", explanation: "Correct. OSPFv3 is enabled per interface."}
+      - {id: C, text: "ip ospf 10 area 0", explanation: "Incorrect. That enables OSPFv2 on the interface."}
+      - {id: D, text: "network 2001:db8:12::/64 area 0", explanation: "Incorrect. OSPFv3 is not enabled with network statements."}
+    answer: [B]
+    explanation: "OSPFv3 also requires 'ipv6 unicast-routing' and a 32-bit router ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0007
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 shows no OSPF neighbor on Gi0/1. Refer to the configuration. What is wrong?
+      ```
+      router ospf 1
+       network 10.0.13.0 0.0.0.3 area 0
+       passive-interface GigabitEthernet0/1
+      !
+      interface GigabitEthernet0/1
+       ip address 10.0.13.1 255.255.255.252
+      ```
+    choices:
+      - {id: A, text: "The process ID 1 must match the process ID configured on the neighboring router", explanation: "Incorrect. Process IDs are locally significant."}
+      - {id: B, text: "The network statement must use the interface address with a 0.0.0.0 wildcard", explanation: "Incorrect. Both forms are valid."}
+      - {id: C, text: "The wildcard mask 0.0.0.3 does not match the interface address", explanation: "Incorrect. 0.0.0.3 matches the /30 correctly."}
+      - {id: D, text: "Gi0/1 is passive, so it sends no Hellos", explanation: "Correct. The network is advertised but no adjacency forms."}
+    answer: [D]
+    explanation: "Use passive-interface on user-facing interfaces only, never on links between routers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two parameters must match for two OSPFv2 routers on an Ethernet link to become neighbors? (Choose two.)"
+    choices:
+      - {id: A, text: "Interface priority", explanation: "Incorrect. Priority affects the DR election, not neighbor formation."}
+      - {id: B, text: "Hello and dead intervals", explanation: "Correct. Mismatched timers prevent adjacency."}
+      - {id: C, text: "Router ID", explanation: "Incorrect. Router IDs must be unique, not equal."}
+      - {id: D, text: "OSPF process ID", explanation: "Incorrect. It is locally significant."}
+      - {id: E, text: "Area ID", explanation: "Correct. Both interfaces must be in the same area."}
+    answer: [B, E]
+    explanation: "Also required: same subnet and mask, matching MTU and compatible network type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0009
+    difficulty: hard
+    type: scenario
+    question: |-
+      R3 has only IPv6 addresses and the OSPFv3 process does not start. Refer to the output. What is required?
+      ```
+      R3(config)# ipv6 router ospf 1
+      %OSPFv3-4-NORTRID: Process OSPFv3-1-IPv6 could not pick a router-id,
+      please configure manually
+      ```
+    choices:
+      - {id: A, text: "The 'ipv6 ospf network point-to-point' command on every interface", explanation: "Incorrect. Network type is unrelated to the router ID."}
+      - {id: B, text: "A manual router ID such as 'router-id 172.31.255.3'", explanation: "Correct. No IPv4 address exists to derive one."}
+      - {id: C, text: "An IPv6 global address on a loopback, because OSPFv3 takes its router ID from IPv6", explanation: "Incorrect. The router ID is always a 32-bit IPv4-format value."}
+      - {id: D, text: "A reload, because OSPFv3 only starts after boot", explanation: "Incorrect. A reload would not create an IPv4 address."}
+    answer: [B]
+    explanation: "OSPFv3 uses a 32-bit router ID in dotted format even on IPv6-only routers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: the OSPF process ID must be identical on two routers for them to form an adjacency."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Process IDs are locally significant."}
+      - {id: B, text: "False", explanation: "Correct. Two routers using process 1 and process 99 can be neighbors."}
+    answer: [B]
+    explanation: "What must match: area, timers, subnet/mask (OSPFv2), MTU and network type compatibility."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: OSPFv3 uses link-local addresses as neighbor addresses and as next hops in the routing table."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. OSPFv3 packets are sourced from link-local addresses."}
+      - {id: B, text: "False", explanation: "Incorrect. Next hops appear as FE80:: addresses with the interface."}
+    answer: [A]
+    explanation: "This is why 'show ipv6 route ospf' shows 'via FE80::x, Interface'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: a neighbor in the state 2WAY/DROTHER on an Ethernet segment with a DR always indicates a fault."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. DROTHERs stay in 2-Way with each other by design."}
+      - {id: B, text: "False", explanation: "Correct. Two DROTHERs only become Full with the DR and BDR."}
+    answer: [B]
+    explanation: "Only adjacencies with the DR and BDR reach Full on broadcast networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from R1 on a shared Ethernet segment. Which role does R1 itself have on Gi0/0?
+      ```
+      R1# show ip ospf neighbor
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      172.31.255.3      1   FULL/DR         00:00:38    10.0.1.3        GigabitEthernet0/0
+      172.31.255.5      1   FULL/BDR        00:00:35    10.0.1.5        GigabitEthernet0/0
+      172.31.255.4      1   2WAY/DROTHER    00:00:31    10.0.1.4        GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "R1 is the DR, because it is Full with the other two routers", explanation: "Incorrect. 172.31.255.3 is listed as the DR."}
+      - {id: B, text: "R1 has no role because the 2WAY state shows the segment has not converged", explanation: "Incorrect. 2-Way between DROTHERs is the stable, expected state."}
+      - {id: C, text: "R1 is a DROTHER", explanation: "Correct. It is Full with the DR and BDR and only 2-Way with the other DROTHER."}
+      - {id: D, text: "R1 is the BDR, because a BDR always lists both the DR and a DROTHER", explanation: "Incorrect. 172.31.255.5 is listed as the BDR."}
+    answer: [C]
+    explanation: "The State column shows the neighbor's role. A router that is Full with DR and BDR and 2-Way with another DROTHER is itself a DROTHER."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0014
+    difficulty: medium
+    type: single
+    question: "Which OSPF state follows Init when a router sees its own router ID in a neighbor's Hello?"
+    choices:
+      - {id: A, text: "2-Way", explanation: "Correct. Bidirectional communication is confirmed."}
+      - {id: B, text: "ExStart", explanation: "Incorrect. ExStart begins only when the routers decide to form a full adjacency."}
+      - {id: C, text: "Attempt", explanation: "Incorrect. Attempt is used only on NBMA networks with configured neighbors."}
+      - {id: D, text: "Down", explanation: "Incorrect. Down is the initial state with no Hellos received."}
+    answer: [A]
+    explanation: "In Init the router has received a Hello but does not see itself listed yet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 and R2 share 10.0.12.0/24 but no adjacency forms. 'show ip ospf interface' on R1 shows the output below; R2's interface is 10.0.12.2/24 in area 0. What is wrong?
+      ```
+      R1# show ip ospf interface brief
+      Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+      Gi0/0        1     0               10.0.12.1/25       1     DR    0/0
+      ```
+    choices:
+      - {id: A, text: "The area must be written as 0.0.0.0", explanation: "Incorrect. Area 0 and 0.0.0.0 are the same."}
+      - {id: B, text: "The subnet masks differ (/25 and /24)", explanation: "Correct. OSPFv2 requires the same subnet and mask on broadcast links."}
+      - {id: C, text: "R1 should use a higher interface cost", explanation: "Incorrect. Cost does not affect adjacency."}
+      - {id: D, text: "R1 cannot be the DR on a segment where only two routers are connected", explanation: "Incorrect. Any router can be DR on a broadcast segment."}
+    answer: [B]
+    explanation: "Hello packets carry the network mask; on broadcast links a mismatch causes the Hello to be ignored."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about OSPFv3 configuration on IOS XE are true? (Choose two.)"
+    choices:
+      - {id: A, text: "ipv6 unicast-routing must be enabled", explanation: "Correct. OSPFv3 for IPv6 needs IPv6 routing."}
+      - {id: B, text: "OSPFv3 neighbors must have global unicast addresses in the same /64", explanation: "Incorrect. OSPFv3 forms adjacencies over link-local addresses."}
+      - {id: C, text: "OSPFv3 uses 224.0.0.5 for Hellos", explanation: "Incorrect. OSPFv3 uses FF02::5."}
+      - {id: D, text: "Passive interfaces configured under router ospf also apply to OSPFv3", explanation: "Incorrect. Each process has its own passive-interface list."}
+      - {id: E, text: "Interfaces join the process with 'ipv6 ospf <pid> area <area>'", explanation: "Correct. OSPFv3 is enabled per interface."}
+    answer: [A, E]
+    explanation: "OSPFv3 runs per link and uses link-local addresses for neighbor communication."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0017
+    difficulty: medium
+    type: single
+    question: "Which command displays OSPFv3 neighbor states?"
+    choices:
+      - {id: A, text: "show ip ospf neighbor", explanation: "Incorrect. This is the OSPFv2 command."}
+      - {id: B, text: "show ipv6 ospf neighbor", explanation: "Correct. Shows OSPFv3 neighbors."}
+      - {id: C, text: "show ip protocols ipv6", explanation: "Incorrect. This command does not exist."}
+      - {id: D, text: "show ipv6 neighbors", explanation: "Incorrect. This shows the IPv6 neighbor discovery cache, not OSPF."}
+    answer: [B]
+    explanation: "On newer IOS XE, 'show ospfv3 neighbor' is also available."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0018
+    difficulty: easy
+    type: single
+    question: "Which OSPF network statement enables OSPF on interface 192.168.5.1/24 only, in area 0?"
+    choices:
+      - {id: A, text: "network 192.168.5.0 0.0.0.255 area 1", explanation: "Incorrect. Wrong area."}
+      - {id: B, text: "network 192.168.5.1 255.255.255.255 area 0", explanation: "Incorrect. OSPF network statements use wildcard masks."}
+      - {id: C, text: "network 192.168.0.0 0.0.255.255 area 0", explanation: "Incorrect. This would also match other 192.168.x interfaces."}
+      - {id: D, text: "network 192.168.5.1 0.0.0.0 area 0", explanation: "Correct. A zero wildcard matches exactly that interface address."}
+    answer: [D]
+    explanation: "An alternative is 'ip ospf 1 area 0' under the interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      R2's OSPF neighbor R1 keeps cycling between FULL and DOWN about every 40 seconds. Refer to the log. What is the most likely cause?
+      ```
+      %OSPF-5-ADJCHG: Process 1, Nbr 172.31.255.1 on GigabitEthernet0/0 from FULL to DOWN, Neighbor Down: Dead timer expired
+      %OSPF-5-ADJCHG: Process 1, Nbr 172.31.255.1 on GigabitEthernet0/0 from LOADING to FULL, Loading Done
+      ```
+    choices:
+      - {id: A, text: "A duplicate router ID between R1 and R2, which causes both routers to reject each other's LSAs", explanation: "Incorrect. Duplicate RIDs produce different messages and usually prevent Full altogether."}
+      - {id: B, text: "A passive interface on R2", explanation: "Incorrect. Passive interfaces never form adjacencies."}
+      - {id: C, text: "A mismatched area ID, which causes the adjacency to drop every time an LSA is refreshed", explanation: "Incorrect. An area mismatch prevents the neighbor from forming at all."}
+      - {id: D, text: "Hellos from R1 are not reaching R2 reliably", explanation: "Correct. The dead timer expired, so R2 stopped receiving Hellos from R1."}
+    answer: [D]
+    explanation: "'Dead timer expired' means no Hello was received within the dead interval; check the link, errors, ACLs and timer configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which OSPFv2 packet type is used to discover neighbors and keep adjacencies alive?"
+    choices:
+      - {id: A, text: "Link-State Request (LSR)", explanation: "Incorrect. LSRs ask for specific LSAs in the Loading state."}
+      - {id: B, text: "Link-State Acknowledgment (LSAck)", explanation: "Incorrect. LSAcks acknowledge received LSAs."}
+      - {id: C, text: "Database Description (DBD)", explanation: "Incorrect. DBD packets summarize the database during Exchange."}
+      - {id: D, text: "Hello", explanation: "Correct. Sent every Hello interval."}
+    answer: [D]
+    explanation: "OSPF has five packet types: Hello, DBD, LSR, LSU and LSAck."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original

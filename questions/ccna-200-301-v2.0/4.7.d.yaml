@@ -1,0 +1,290 @@
+certification: ccna-200-301-v2.0
+topic: "4.7.d"
+questions:
+  - id: ccna-200-301-v2.0-4.7.d-q0001
+    difficulty: easy
+    type: single
+    question: "What does IPv6 RA guard protect against?"
+    choices:
+      - {id: A, text: "Rogue DHCPv6 servers that hand out false DNS servers", explanation: "Incorrect. That is DHCPv6 guard."}
+      - {id: B, text: "Rogue router advertisements", explanation: "Correct. False gateways and prefixes from host ports."}
+      - {id: C, text: "ARP poisoning on IPv4 networks", explanation: "Incorrect. DAI."}
+      - {id: D, text: "MAC flooding", explanation: "Incorrect. Port security."}
+    answer: [B]
+    explanation: "RA guard is defined in RFC 6105 and runs on Layer 2 switches."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which ICMPv6 type is a router advertisement?"
+    choices:
+      - {id: A, text: "136", explanation: "Incorrect. Neighbor advertisement."}
+      - {id: B, text: "134", explanation: "Correct. Router advertisement."}
+      - {id: C, text: "133", explanation: "Incorrect. Router solicitation."}
+      - {id: D, text: "135", explanation: "Incorrect. Neighbor solicitation."}
+    answer: [B]
+    explanation: "RS (133) asks for routers; RA (134) announces gateway, prefixes and M/O flags."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0003
+    difficulty: medium
+    type: single
+    question: "Which device-role in an RA guard policy drops RAs received on that port?"
+    choices:
+      - {id: A, text: "host", explanation: "Correct. RAs from host ports are dropped."}
+      - {id: B, text: "router", explanation: "Incorrect. Allows RAs."}
+      - {id: C, text: "switch", explanation: "Incorrect. Not the role used for blocking RAs."}
+      - {id: D, text: "monitor", explanation: "Incorrect. Not the RA guard role for blocking."}
+    answer: [A]
+    explanation: "Attach the host policy to user ports and the router policy to the gateway link."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Linux PCs in VLAN 10 show two IPv6 default routes. Refer to the output. What is the most likely cause?
+      ```
+      $ ip -6 route show default
+      default via fe80::1 dev eth0 proto ra metric 1024 expires 1790sec pref medium
+      default via fe80::a8bb:ccff:fedd:eeff dev eth0 proto ra metric 1024 expires 1795sec pref high
+      ```
+    choices:
+      - {id: A, text: "SLAAC is disabled", explanation: "Incorrect. Both entries were learned from RAs."}
+      - {id: B, text: "A device in the VLAN sends rogue RAs", explanation: "Correct. Enable RA guard on host ports."}
+      - {id: C, text: "Two real routers share the VLAN and load-balance IPv6 traffic as designed", explanation: "Incorrect. The second gateway is unknown and preferred (high)."}
+      - {id: D, text: "DHCPv6 assigned two gateways", explanation: "Incorrect. DHCPv6 does not assign default gateways."}
+    answer: [B]
+    explanation: "The rogue device's MAC can be derived from its EUI-64 link-local address and found in the MAC table."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two commands create and apply an RA guard policy for user ports? (Choose two.)"
+    choices:
+      - {id: A, text: "ipv6 nd raguard policy HOSTS with 'device-role host'", explanation: "Correct. Defines the policy."}
+      - {id: B, text: "ipv6 nd raguard attach-policy HOSTS on the interface", explanation: "Correct. Applies it."}
+      - {id: C, text: "ip dhcp snooping trust", explanation: "Incorrect. IPv4 DHCP feature."}
+      - {id: D, text: "ipv6 dhcp guard attach-policy HOSTS", explanation: "Incorrect. DHCPv6 guard."}
+      - {id: E, text: "ipv6 nd ra suppress on the switch port", explanation: "Incorrect. This is a router interface command."}
+    answer: [A, B]
+    explanation: "Ports toward the real router get a policy with 'device-role router'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0006
+    difficulty: hard
+    type: scenario
+    question: "After attaching an RA guard policy with 'device-role host' to all ports, including Gi1/0/48 toward router R1, IPv6 users slowly lose their default gateway. Why?"
+    choices:
+      - {id: A, text: "The policy needs 'ipv6 nd ra suppress'", explanation: "Incorrect. That stops R1 from sending RAs at all."}
+      - {id: B, text: "R1's RAs are dropped on Gi1/0/48", explanation: "Correct. The router port needs 'device-role router'."}
+      - {id: C, text: "SLAAC requires DHCPv6", explanation: "Incorrect. SLAAC works without DHCPv6."}
+      - {id: D, text: "RA guard does not support trunk ports", explanation: "Incorrect. Not the cause."}
+    answer: [B]
+    explanation: "Clients keep old information until the router lifetime expires, which explains the slow failure."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0007
+    difficulty: medium
+    type: single
+    question: "What does 'ipv6 nd ra suppress' do?"
+    choices:
+      - {id: A, text: "Disables SLAAC on clients", explanation: "Incorrect. Clients are not configured by this command."}
+      - {id: B, text: "Drops rogue RAs from hosts on a switch port", explanation: "Incorrect. That is RA guard."}
+      - {id: C, text: "Enables RA guard on a switch port", explanation: "Incorrect. Different feature."}
+      - {id: D, text: "Stops a router interface from sending RAs", explanation: "Correct. Configured on the router, not the switch."}
+    answer: [D]
+    explanation: "Do not confuse it with RA guard on the Layer 2 switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: RA guard is configured on Layer 2 access switches."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. It filters RAs on switch ports."}
+      - {id: B, text: "False", explanation: "Incorrect. It runs on the switch."}
+    answer: [A]
+    explanation: "RA guard policies are attached to switch ports (or VLANs) on the access switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: RA guard also blocks rogue DHCPv6 servers."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. DHCPv6 guard handles DHCPv6."}
+      - {id: B, text: "False", explanation: "Correct. RA guard only filters RAs."}
+    answer: [B]
+    explanation: "Use DHCPv6 guard when DHCPv6 (M flag) is used."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: in a multi-switch design, the access switch uplink toward the distribution switch where the router connects needs a router-role policy (or no host policy)."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. RAs from the real router arrive over the uplink."}
+      - {id: B, text: "False", explanation: "Incorrect. The uplink must accept RAs."}
+    answer: [A]
+    explanation: "Otherwise the legitimate router's RAs are dropped on the uplink and hosts lose their gateway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0011
+    difficulty: hard
+    type: scenario
+    question: "A rogue RA came from link-local address fe80::a8bb:ccff:fedd:eeff. Which MAC address should be searched in the MAC address table?"
+    choices:
+      - {id: A, text: "aabb.ccdd.eeff", explanation: "Correct. Remove FFFE and flip the seventh bit (a8 to aa)."}
+      - {id: B, text: "a8bb.ccdd.eeff, the first 48 bits of the interface ID without the FF:FE", explanation: "Incorrect. The U/L bit must be flipped back."}
+      - {id: C, text: "fe80.a8bb.ccff", explanation: "Incorrect. Uses the prefix."}
+      - {id: D, text: "a8bb.ccff.fedd", explanation: "Incorrect. FFFE was not removed."}
+    answer: [A]
+    explanation: "Use 'show mac address-table address aabb.ccdd.eeff' to find the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861", "https://www.rfc-editor.org/rfc/rfc4291"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which information do hosts learn from a router advertisement?"
+    choices:
+      - {id: A, text: "The VLAN ID", explanation: "Incorrect. No."}
+      - {id: B, text: "The MAC address of the DHCP server", explanation: "Incorrect. No."}
+      - {id: C, text: "Default gateway, SLAAC prefixes and M/O flags", explanation: "Correct. RA content."}
+      - {id: D, text: "Their DNS host name and domain suffix only", explanation: "Incorrect. Not the core RA content."}
+    answer: [C]
+    explanation: "The gateway is the RA's link-local source address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two attacks can rogue RAs enable? (Choose two.)"
+    choices:
+      - {id: A, text: "VLAN hopping through DTP", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "STP root takeover", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "MAC table overflow", explanation: "Incorrect. MAC flooding."}
+      - {id: D, text: "Denial of service with bad prefixes or zero lifetime", explanation: "Correct. Clients lose connectivity."}
+      - {id: E, text: "Man-in-the-middle via a false gateway", explanation: "Correct. Traffic goes to the attacker."}
+    answer: [D, E]
+    explanation: "RA guard mitigates both by dropping RAs that arrive on host-role ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0014
+    difficulty: medium
+    type: single
+    question: "Which command shows an RA guard policy and where it is attached?"
+    choices:
+      - {id: A, text: "show ipv6 interface brief", explanation: "Incorrect. Interface status."}
+      - {id: B, text: "show ipv6 nd raguard policy HOSTS", explanation: "Correct. Shows role and targets."}
+      - {id: C, text: "show ip dhcp snooping", explanation: "Incorrect. IPv4 feature."}
+      - {id: D, text: "show ipv6 route", explanation: "Incorrect. Routing table."}
+    answer: [B]
+    explanation: "The output lists the device role and every target port; its format varies by platform and release."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      An engineer configured the following on access switch SW1 to block rogue RAs. Users still receive rogue RAs. What is wrong?
+      ```
+      SW1(config)# ipv6 nd raguard policy HOSTS
+      SW1(config-nd-raguard)# device-role host
+      SW1(config-nd-raguard)# end
+      ```
+    choices:
+      - {id: A, text: "The policy was never attached to any interface", explanation: "Correct. Use 'ipv6 nd raguard attach-policy HOSTS'."}
+      - {id: B, text: "The device-role should be 'router' on user ports", explanation: "Incorrect. Router role allows RAs."}
+      - {id: C, text: "The policy name must be 'default'", explanation: "Incorrect. Any name works."}
+      - {id: D, text: "RA guard requires DHCP snooping on IPv6 first", explanation: "Incorrect. Not a requirement."}
+    answer: [A]
+    explanation: "A policy does nothing until it is attached; verify that the policy lists target ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0016
+    difficulty: easy
+    type: single
+    question: "Which ICMPv6 message does a host send to ask routers for an immediate RA?"
+    choices:
+      - {id: A, text: "Echo Request (type 128)", explanation: "Incorrect. Ping."}
+      - {id: B, text: "Router Solicitation (type 133)", explanation: "Correct. RS."}
+      - {id: C, text: "Redirect (type 137)", explanation: "Incorrect. Redirect."}
+      - {id: D, text: "Neighbor Solicitation (type 135)", explanation: "Incorrect. Address resolution and DAD."}
+    answer: [B]
+    explanation: "Routers answer a Router Solicitation with a Router Advertisement (ICMPv6 type 134)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0017
+    difficulty: medium
+    type: single
+    question: "Which feature should complement RA guard when hosts use the M flag to get addresses from DHCPv6?"
+    choices:
+      - {id: A, text: "Port security sticky on the uplink", explanation: "Incorrect. Not relevant."}
+      - {id: B, text: "BPDU guard on every user port", explanation: "Incorrect. STP protection."}
+      - {id: C, text: "Storm control on the router port", explanation: "Incorrect. Not specific."}
+      - {id: D, text: "DHCPv6 guard", explanation: "Correct. Blocks rogue DHCPv6 servers."}
+    answer: [D]
+    explanation: "RA guard and DHCPv6 guard together protect IPv6 first-hop configuration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0018
+    difficulty: hard
+    type: scenario
+    question: "A virtual lab switch accepts the RA guard commands but rogue RAs still reach the VMs. All configuration is correct and attached. What is the most likely explanation?"
+    choices:
+      - {id: A, text: "RA guard needs a reload to take effect", explanation: "Incorrect. Not required."}
+      - {id: B, text: "The virtual switch image does not fully support RA guard in its data plane", explanation: "Correct. Many virtual images support it partially or not at all."}
+      - {id: C, text: "RA guard only works on fiber ports", explanation: "Incorrect. Not true."}
+      - {id: D, text: "Rogue RAs are allowed if their preference is high", explanation: "Incorrect. Host-role ports drop all RAs."}
+    answer: [B]
+    explanation: "Verify feature support on the actual platform before relying on it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0019
+    difficulty: medium
+    type: single
+    question: "On which port should a 'device-role router' policy be attached?"
+    choices:
+      - {id: A, text: "The management SVI", explanation: "Incorrect. RA guard is attached to ports or VLANs."}
+      - {id: B, text: "Unused shut-down ports", explanation: "Incorrect. No traffic."}
+      - {id: C, text: "The port toward the legitimate IPv6 router", explanation: "Correct. Its RAs must be accepted."}
+      - {id: D, text: "Every user access port, so that hosts can advertise themselves as routers", explanation: "Incorrect. Users should be host role."}
+    answer: [C]
+    explanation: "All other ports normally use the host role."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.d-q0020
+    difficulty: medium
+    type: single
+    question: "Which switch feature drops ICMPv6 type 134 messages that arrive on host-facing ports?"
+    choices:
+      - {id: A, text: "Storm control", explanation: "Incorrect. Rate based, not message type."}
+      - {id: B, text: "RA guard", explanation: "Correct. Filters RAs."}
+      - {id: C, text: "Dynamic ARP inspection", explanation: "Incorrect. IPv4 ARP."}
+      - {id: D, text: "DHCPv6 guard", explanation: "Incorrect. Filters DHCPv6."}
+    answer: [B]
+    explanation: "A Router Advertisement is ICMPv6 type 134; RA guard drops it on host-facing ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc6105", "https://www.rfc-editor.org/rfc/rfc4861"]
+    source: original

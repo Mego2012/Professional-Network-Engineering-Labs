@@ -1,0 +1,323 @@
+certification: ccna-200-301-v2.0
+topic: "4.3"
+questions:
+  - id: ccna-200-301-v2.0-4.3-q0001
+    difficulty: easy
+    type: single
+    question: "In NAT terminology, what is the inside local address?"
+    choices:
+      - {id: A, text: "The public address that represents an inside host on the Internet", explanation: "Incorrect. That is inside global."}
+      - {id: B, text: "The router's outside interface address", explanation: "Incorrect. That is usually used as inside global with PAT."}
+      - {id: C, text: "The private address of the inside host", explanation: "Correct. The real address on the inside network."}
+      - {id: D, text: "The address of an outside server as seen from the outside", explanation: "Incorrect. That is outside global."}
+    answer: [C]
+    explanation: "Inside local is translated to inside global as packets leave."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0002
+    difficulty: easy
+    type: single
+    question: "Which keyword enables PAT on a dynamic NAT rule?"
+    choices:
+      - {id: A, text: "static", explanation: "Incorrect. Static is one-to-one."}
+      - {id: B, text: "pool", explanation: "Incorrect. Pool defines addresses but not port translation."}
+      - {id: C, text: "extendable", explanation: "Incorrect. Used with static NAT for multiple mappings of one address."}
+      - {id: D, text: "overload", explanation: "Correct. Many inside hosts share one address using ports."}
+    answer: [D]
+    explanation: "ip nat inside source list 1 interface Gi0/1 overload."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0003
+    difficulty: medium
+    type: single
+    question: "Which command translates inside host 192.168.1.10 to public address 203.0.113.10 permanently, in both directions?"
+    choices:
+      - {id: A, text: "ip nat outside source static 192.168.1.10 203.0.113.10", explanation: "Incorrect. This translates outside addresses."}
+      - {id: B, text: "ip nat inside source list 1 pool PUB overload", explanation: "Incorrect. This is dynamic PAT."}
+      - {id: C, text: "ip nat static 203.0.113.10 192.168.1.10", explanation: "Incorrect. Not valid syntax."}
+      - {id: D, text: "ip nat inside source static 192.168.1.10 203.0.113.10", explanation: "Correct. Static one-to-one NAT."}
+    answer: [D]
+    explanation: "Static NAT allows connections initiated from the outside to reach the inside server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the configuration. No translations appear and users cannot reach the Internet. What is wrong?
+      ```
+      interface GigabitEthernet0/0
+       description LAN 192.168.10.0/24
+       ip nat outside
+      interface GigabitEthernet0/1
+       description ISP
+       ip nat inside
+      access-list 1 permit 192.168.10.0 0.0.0.255
+      ip nat inside source list 1 interface GigabitEthernet0/1 overload
+      ```
+    choices:
+      - {id: A, text: "The ACL wildcard mask is wrong for the 192.168.10.0/24 LAN", explanation: "Incorrect. 0.0.0.255 matches the /24."}
+      - {id: B, text: "NAT requires a pool when overload is used", explanation: "Incorrect. Interface PAT needs no pool."}
+      - {id: C, text: "The inside and outside interfaces are reversed", explanation: "Correct. LAN must be inside, ISP outside."}
+      - {id: D, text: "overload cannot be used with an interface", explanation: "Incorrect. Interface overload is valid."}
+    answer: [C]
+    explanation: "NAT only translates packets that move between an inside and an outside interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which address is the inside global address?
+      ```
+      R1# show ip nat translations
+      Pro  Inside global        Inside local        Outside local       Outside global
+      tcp  203.0.113.2:1024     192.168.10.5:51544  198.51.100.80:443   198.51.100.80:443
+      ```
+    choices:
+      - {id: A, text: "192.168.10.5:51544, the address that the outside server sees as the client", explanation: "Incorrect. This is inside local."}
+      - {id: B, text: "There is no inside global address because PAT does not use one", explanation: "Incorrect. PAT does use an inside global."}
+      - {id: C, text: "198.51.100.80:443, the address of the web server the client is visiting", explanation: "Incorrect. This is the outside address."}
+      - {id: D, text: "203.0.113.2:1024", explanation: "Correct. The public address and port of the inside host."}
+    answer: [D]
+    explanation: "The port 1024 shows that PAT changed the source port as well."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      Only the first four users can reach the Internet; others fail. Refer to the configuration. What is the fix?
+      ```
+      ip nat pool PUB 203.0.113.10 203.0.113.13 netmask 255.255.255.248
+      ip nat inside source list 1 pool PUB
+      ```
+    choices:
+      - {id: A, text: "Replace the ACL with a standard named ACL", explanation: "Incorrect. ACL type is not the problem."}
+      - {id: B, text: "Change the inside interface to outside", explanation: "Incorrect. Interfaces are not the issue."}
+      - {id: C, text: "Make the pool larger by changing the netmask to 255.255.255.0", explanation: "Incorrect. The mask must match the real addressing; the range is still four addresses."}
+      - {id: D, text: "Add 'overload' to the NAT rule", explanation: "Correct. PAT lets many hosts share the pool."}
+    answer: [D]
+    explanation: "Dynamic NAT without overload maps one inside host to one pool address at a time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two commands verify NAT operation on IOS XE? (Choose two.)"
+    choices:
+      - {id: A, text: "show nat pools brief", explanation: "Incorrect. Not valid on IOS XE."}
+      - {id: B, text: "show ip route nat", explanation: "Incorrect. Not a valid command."}
+      - {id: C, text: "show ip interface brief nat", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "show ip nat statistics", explanation: "Correct. Shows hits, misses, interfaces and pool usage."}
+      - {id: E, text: "show ip nat translations", explanation: "Correct. Shows active mappings."}
+    answer: [D, E]
+    explanation: "'clear ip nat translation *' removes dynamic entries during testing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0008
+    difficulty: medium
+    type: single
+    question: "Which address type does R1 use as the translated source when configured with 'ip nat inside source list 1 interface GigabitEthernet0/1 overload'?"
+    choices:
+      - {id: A, text: "A random address from 203.0.113.0/24", explanation: "Incorrect. No random addresses."}
+      - {id: B, text: "Addresses from a NAT pool named after Gi0/1", explanation: "Incorrect. No pool is used."}
+      - {id: C, text: "The IP address of GigabitEthernet0/1", explanation: "Correct. Interface PAT."}
+      - {id: D, text: "The inside local address of the first host", explanation: "Incorrect. Inside local is the private address."}
+    answer: [C]
+    explanation: "Common on small sites with a single public address, including DHCP-assigned ones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: PAT allows many inside hosts to share one public IPv4 address by tracking source ports."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Port numbers distinguish sessions."}
+      - {id: B, text: "False", explanation: "Incorrect. This is how PAT works."}
+    answer: [A]
+    explanation: "PAT is also called NAT overload because many hosts overload one public address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: with static NAT, hosts on the Internet can initiate connections to the inside server."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Static NAT is bidirectional."}
+      - {id: B, text: "False", explanation: "Incorrect. The mapping is permanent and works in both directions."}
+    answer: [A]
+    explanation: "Static NAT is used for servers that must be reachable from the Internet on a fixed public address."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: for traffic going from inside to outside, the router performs NAT before the routing decision."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Inside-to-outside: routing first, then translation."}
+      - {id: B, text: "False", explanation: "Correct. Translation happens after routing for inside-to-outside packets."}
+    answer: [B]
+    explanation: "Outside-to-inside packets are translated first and routed afterwards."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show ip nat statistics
+      Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+      Outside interfaces:
+        GigabitEthernet0/1
+      Inside interfaces:
+      Hits: 0  Misses: 0
+      Dynamic mappings:
+      -- Inside Source
+      [Id: 1] access-list 1 interface GigabitEthernet0/1 refcount 0
+      ```
+    choices:
+      - {id: A, text: "No interface is marked ip nat inside", explanation: "Correct. The Inside interfaces list is empty."}
+      - {id: B, text: "The ACL is matching no traffic because it uses the wrong wildcard mask", explanation: "Incorrect. Without an inside interface nothing reaches the ACL check."}
+      - {id: C, text: "PAT is not configured", explanation: "Incorrect. A dynamic mapping is configured; the empty inside interface list is the real problem."}
+      - {id: D, text: "Gi0/1 should be the inside interface", explanation: "Incorrect. Gi0/1 is correctly outside."}
+    answer: [A]
+    explanation: "Add 'ip nat inside' on the LAN interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0013
+    difficulty: medium
+    type: single
+    question: "A web server 192.168.5.20 must be reachable on public address 203.0.113.20 for HTTPS only. Which command is correct?"
+    choices:
+      - {id: A, text: "ip nat inside source list 5 interface Gi0/1 overload", explanation: "Incorrect. This is outbound PAT, not port forwarding."}
+      - {id: B, text: "ip nat inside source static 192.168.5.20 203.0.113.20 any", explanation: "Incorrect. Not valid syntax."}
+      - {id: C, text: "ip nat inside source static tcp 192.168.5.20 443 203.0.113.20 443", explanation: "Correct. Static PAT for one port."}
+      - {id: D, text: "ip nat outside source static tcp 203.0.113.20 443 192.168.5.20 443", explanation: "Incorrect. Outside source translates outside hosts."}
+    answer: [C]
+    explanation: "Static port forwarding maps one public port to one inside host and port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Internet users cannot reach the inside web server published with static NAT 192.168.5.20 to 203.0.113.20. The engineer added this ACL inbound on the outside interface. What is wrong?
+      ```
+      ip access-list extended OUTSIDE-IN
+       permit tcp any host 192.168.5.20 eq 443
+       deny ip any any
+      ```
+    choices:
+      - {id: A, text: "Port 443 must be written as 'https'", explanation: "Incorrect. Both forms are valid."}
+      - {id: B, text: "Static NAT does not support HTTPS", explanation: "Incorrect. It supports any protocol."}
+      - {id: C, text: "The ACL must match the public address 203.0.113.20", explanation: "Correct. Inbound ACLs are checked before outside-to-inside NAT."}
+      - {id: D, text: "The ACL should be applied outbound on the inside interface instead of the outside", explanation: "Incorrect. The location can work; the address is the problem."}
+    answer: [C]
+    explanation: "Order of operations: inbound ACL, then NAT (outside to inside), then routing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0015
+    difficulty: medium
+    type: single
+    question: "Which address range is commonly used as inside local addresses?"
+    choices:
+      - {id: A, text: "127.0.0.0/8", explanation: "Incorrect. Loopback."}
+      - {id: B, text: "RFC 1918 private ranges such as 10.0.0.0/8", explanation: "Correct. Private addresses are not routed on the Internet."}
+      - {id: C, text: "224.0.0.0/4", explanation: "Incorrect. Multicast."}
+      - {id: D, text: "203.0.113.0/24, the range assigned by the ISP for inside hosts", explanation: "Incorrect. This is a documentation range used here as public."}
+    answer: [B]
+    explanation: "RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two items are required for dynamic PAT with a pool on IOS XE? (Choose two.)"
+    choices:
+      - {id: A, text: "A DHCP pool for the public addresses", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "A loopback with the pool address", explanation: "Incorrect. Not needed."}
+      - {id: C, text: "A static route for each inside host", explanation: "Incorrect. Not needed."}
+      - {id: D, text: "'ip nat inside' and 'ip nat outside' on the correct interfaces", explanation: "Correct. Defines direction."}
+      - {id: E, text: "An ACL that matches the inside local addresses", explanation: "Correct. Selects traffic to translate."}
+    answer: [D, E]
+    explanation: "Then 'ip nat pool' and 'ip nat inside source list <acl> pool <name> overload'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0017
+    difficulty: hard
+    type: scenario
+    question: "R1 has a NAT pool 198.51.100.32-198.51.100.38, but replies from the Internet never arrive. Outbound translations appear in 'show ip nat translations'. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The ACL does not match the inside hosts", explanation: "Incorrect. Translations are being created, so the ACL matches."}
+      - {id: B, text: "The pool must use the outside interface address", explanation: "Incorrect. Any routed pool works."}
+      - {id: C, text: "PAT must be disabled to receive replies", explanation: "Incorrect. PAT works with replies normally."}
+      - {id: D, text: "The ISP does not route the pool back to R1", explanation: "Correct. Replies are sent elsewhere."}
+    answer: [D]
+    explanation: "Public pools must be routed to the NAT router by the upstream provider."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0018
+    difficulty: medium
+    type: single
+    question: "What does 'Outside global' represent in show ip nat translations?"
+    choices:
+      - {id: A, text: "The router's loopback", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "The NAT pool name", explanation: "Incorrect. Not an address."}
+      - {id: C, text: "The private address of the inside host", explanation: "Incorrect. That is inside local."}
+      - {id: D, text: "The real address of the outside host", explanation: "Correct. As seen on the outside network."}
+    answer: [D]
+    explanation: "Without outside NAT, outside local and outside global are the same."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0019
+    difficulty: easy
+    type: single
+    question: "Which interface command marks the LAN interface for NAT?"
+    choices:
+      - {id: A, text: "ip nat enable", explanation: "Incorrect. Used for NVI, not classic NAT."}
+      - {id: B, text: "nat inside", explanation: "Incorrect. Missing 'ip'."}
+      - {id: C, text: "ip nat outside", explanation: "Incorrect. Used on the Internet-facing interface."}
+      - {id: D, text: "ip nat inside", explanation: "Correct. Marks the inside network."}
+    answer: [D]
+    explanation: "Both inside and outside interfaces must be configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.3-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration. Users on 10.1.20.0/24 can reach the Internet, but users on 10.1.21.0/24 cannot. What is wrong?
+      ```
+      access-list 10 permit 10.1.20.0 0.0.0.255
+      ip nat inside source list 10 interface GigabitEthernet0/1 overload
+      ```
+    choices:
+      - {id: A, text: "The second subnet needs its own outside interface", explanation: "Incorrect. Not required."}
+      - {id: B, text: "PAT cannot translate more than one subnet at a time", explanation: "Incorrect. It can translate any number of subnets."}
+      - {id: C, text: "ACL 10 does not include 10.1.21.0/24", explanation: "Correct. Add the subnet or use 0.0.1.255 for both."}
+      - {id: D, text: "The overload keyword limits PAT to 254 hosts", explanation: "Incorrect. No such limit."}
+    answer: [C]
+    explanation: "'access-list 10 permit 10.1.20.0 0.0.1.255' matches both /24 networks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc3022", "https://www.rfc-editor.org/rfc/rfc1918"]
+    source: original

@@ -1,0 +1,318 @@
+certification: ccna-200-301-v2.0
+topic: "3.3.d"
+questions:
+  - id: ccna-200-301-v2.0-3.3.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which source has the highest preference when IOS chooses the OSPF router ID?"
+    choices:
+      - {id: A, text: "The lowest MAC address on the chassis", explanation: "Incorrect. MAC addresses are not used."}
+      - {id: B, text: "The highest IPv4 address on a physical interface in the up state", explanation: "Incorrect. This is the last choice."}
+      - {id: C, text: "The router-id command", explanation: "Correct. A manual RID always wins."}
+      - {id: D, text: "The highest IPv4 address on an up loopback interface", explanation: "Incorrect. This is the second choice."}
+    answer: [C]
+    explanation: "Order: router-id command, highest up loopback IPv4, highest up physical IPv4."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0002
+    difficulty: easy
+    type: single
+    question: "What is the format of an OSPFv3 router ID?"
+    choices:
+      - {id: A, text: "A 32-bit value written like an IPv4 address", explanation: "Correct. Same format as OSPFv2."}
+      - {id: B, text: "A 48-bit MAC address", explanation: "Incorrect. No."}
+      - {id: C, text: "A 128-bit IPv6 address", explanation: "Incorrect. OSPFv3 still uses a 32-bit RID."}
+      - {id: D, text: "A 16-bit number", explanation: "Incorrect. No."}
+    answer: [A]
+    explanation: "IPv6-only routers must have a manual router ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0003
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 has no router-id command and these interfaces are up. Which RID does OSPF choose?
+      ```
+      Loopback0          10.255.0.1
+      Loopback1          10.255.0.9
+      GigabitEthernet0/0 192.168.100.1
+      GigabitEthernet0/1 172.16.1.1
+      ```
+    choices:
+      - {id: A, text: "192.168.100.1, the highest address on the router", explanation: "Incorrect. Loopbacks are preferred over physical interfaces."}
+      - {id: B, text: "10.255.0.9", explanation: "Correct. Highest up loopback address."}
+      - {id: C, text: "172.16.1.1, the lowest physical address", explanation: "Incorrect. No."}
+      - {id: D, text: "10.255.0.1, because Loopback0 is the first loopback", explanation: "Incorrect. Loopback order does not matter."}
+    answer: [B]
+    explanation: "Loopbacks beat physical interfaces even if their address is lower."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0004
+    difficulty: medium
+    type: scenario
+    question: "An engineer configures 'router-id 172.31.255.1' on R1, but 'show ip protocols' still shows 'Router ID 10.255.0.9'. What is needed?"
+    choices:
+      - {id: A, text: "clear ip ospf process", explanation: "Correct. The new RID takes effect after the process restarts."}
+      - {id: B, text: "The 'ip ospf router-id' interface command", explanation: "Incorrect. Not a valid command."}
+      - {id: C, text: "A loopback with address 172.31.255.1", explanation: "Incorrect. Not needed with a manual router-id."}
+      - {id: D, text: "A reload of the router", explanation: "Incorrect. A reload works, but there is a less disruptive option."}
+    answer: [A]
+    explanation: "IOS warns: 'Reload or use \"clear ip ospf process\" command, for this to take effect'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0005
+    difficulty: hard
+    type: scenario
+    question: |-
+      R2 logs the following message. What is the problem?
+      ```
+      %OSPF-4-DUP_RTRID_NBR: OSPF detected duplicate router-id 172.31.255.1 from 10.0.12.1 on interface GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "The neighbor 10.0.12.1 is in a different area and is rejected", explanation: "Incorrect. This message is about the RID."}
+      - {id: B, text: "R1 and R2 use the same router ID", explanation: "Correct. Router IDs must be unique."}
+      - {id: C, text: "R2's interface has an IP address that overlaps with R1's loopback network on another segment", explanation: "Incorrect. The message reports a duplicate RID, not an address."}
+      - {id: D, text: "Two OSPF processes on R2 use the same process ID, which makes OSPF send duplicate Hellos", explanation: "Incorrect. Process IDs are local; this is not reported this way."}
+    answer: [B]
+    explanation: "A common cause is copying a configuration with the same router-id line to another router."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which command displays the OSPF router ID currently in use?"
+    choices:
+      - {id: A, text: "show running-config | include ospf", explanation: "Incorrect. May show a configured value that is not yet active."}
+      - {id: B, text: "show ip protocols", explanation: "Correct. Shows 'Router ID x.x.x.x'."}
+      - {id: C, text: "show ip interface brief", explanation: "Incorrect. No OSPF details."}
+      - {id: D, text: "show ip ospf neighbor", explanation: "Incorrect. It shows neighbors' RIDs, not R1's own."}
+    answer: [B]
+    explanation: "'show ip ospf' also shows the active router ID in its first line."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about the OSPF router ID are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It must be unique within the OSPF domain", explanation: "Correct. Duplicates cause adjacency and database problems."}
+      - {id: B, text: "It must be the address of the interface used for the adjacency", explanation: "Incorrect. No such requirement."}
+      - {id: C, text: "It does not need to be a reachable address", explanation: "Correct. It is only an identifier."}
+      - {id: D, text: "OSPFv3 uses a 128-bit router ID", explanation: "Incorrect. Both versions use 32 bits."}
+      - {id: E, text: "It changes automatically when a higher loopback is added", explanation: "Incorrect. It changes only after the process restarts."}
+    answer: [A, C]
+    explanation: "Configure router IDs manually for predictability."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: an OSPF router ID must be reachable via the routing table."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The RID is only an identifier."}
+      - {id: B, text: "False", explanation: "Correct. It does not need to be routable."}
+    answer: [B]
+    explanation: "Many designs use a loopback address as the RID for clarity, but it is not required."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: a loopback interface in the down state is ignored when IOS selects the OSPF router ID automatically."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Only up interfaces are considered."}
+      - {id: B, text: "False", explanation: "Incorrect. A shut down loopback is skipped."}
+    answer: [A]
+    explanation: "The router then uses the next candidate."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: adding a new loopback with a higher IPv4 address immediately changes the OSPF router ID."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The RID is chosen when the process starts."}
+      - {id: B, text: "False", explanation: "Correct. It does not change until the process restarts."}
+    answer: [B]
+    explanation: "This avoids unexpected adjacency resets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      R7 is IPv6-only and runs OSPFv3. Which configuration lets the process start?
+      ```
+      ipv6 unicast-routing
+      ipv6 router ospf 1
+      !
+      interface GigabitEthernet0/0
+       ipv6 address 2001:db8:7::7/64
+       ipv6 ospf 1 area 0
+      ```
+    choices:
+      - {id: A, text: "Add 'ipv6 ospf router-id 2001:db8:7::7' under the interface", explanation: "Incorrect. RIDs are not IPv6 addresses."}
+      - {id: B, text: "Add 'router-id 172.31.255.7' under 'ipv6 router ospf 1'", explanation: "Correct. A 32-bit RID is required."}
+      - {id: C, text: "Add 'ip routing'", explanation: "Incorrect. This does not create a router ID."}
+      - {id: D, text: "Add an IPv6 loopback address", explanation: "Incorrect. IPv6 addresses cannot become the RID."}
+    answer: [B]
+    explanation: "Without any IPv4 address, OSPFv3 cannot pick a router ID by itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0012
+    difficulty: medium
+    type: single
+    question: "R1 has 'router-id 172.31.255.9' and Loopback0 10.0.0.1. Which RID does OSPF use after the process restarts?"
+    choices:
+      - {id: A, text: "172.31.255.9", explanation: "Correct. The router-id command wins."}
+      - {id: B, text: "0.0.0.0", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "10.0.0.1", explanation: "Incorrect. A manual RID has priority."}
+      - {id: D, text: "The highest physical interface address", explanation: "Incorrect. Only used without manual or loopback candidates."}
+    answer: [A]
+    explanation: "Order: manual router-id, then loopback, then physical."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Why does R3 not form adjacencies after the engineer copied R1's configuration template?
+      ```
+      R3# show ip protocols | include Router ID
+        Router ID 172.31.255.1
+      R1# show ip protocols | include Router ID
+        Router ID 172.31.255.1
+      ```
+    choices:
+      - {id: A, text: "R3 has no loopback", explanation: "Incorrect. A manual RID does not need a loopback."}
+      - {id: B, text: "The RID must be different from the area ID", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "Both routers have router ID 172.31.255.1", explanation: "Correct. Change R3's router-id and clear the process."}
+      - {id: D, text: "The two routers use the same process ID", explanation: "Incorrect. Process IDs are local."}
+    answer: [C]
+    explanation: "Duplicate RIDs on directly connected routers prevent the adjacency."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0014
+    difficulty: medium
+    type: single
+    question: "Which RID does R1 choose if it has no router-id command, no loopbacks, and up interfaces 10.1.1.1 and 10.2.2.2?"
+    choices:
+      - {id: A, text: "10.2.2.2", explanation: "Correct. Highest up physical IPv4."}
+      - {id: B, text: "It cannot start OSPF", explanation: "Incorrect. It can, using a physical interface."}
+      - {id: C, text: "0.0.0.0", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "10.1.1.1", explanation: "Incorrect. The highest address is chosen."}
+    answer: [A]
+    explanation: "Physical interfaces are the last fallback."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0015
+    difficulty: medium
+    type: multiple
+    question: "An engineer changed the OSPF router ID of R4 from 172.31.255.4 to 10.10.10.4 and ran 'clear ip ospf process'. Which two outcomes are expected? (Choose two.)"
+    choices:
+      - {id: A, text: "R4's interface addresses change to 10.10.10.4", explanation: "Incorrect. The RID is not an interface address."}
+      - {id: B, text: "R4's DR role is preserved through the reset", explanation: "Incorrect. Clearing the process restarts elections on its segments."}
+      - {id: C, text: "The old RID 172.31.255.4 stays in the neighbor table permanently", explanation: "Incorrect. Old entries age out."}
+      - {id: D, text: "Neighbors show R4 as 10.10.10.4 in 'show ip ospf neighbor'", explanation: "Correct. Neighbor ID is the RID."}
+      - {id: E, text: "Adjacencies on R4 reset and re-form", explanation: "Correct. Clearing the process restarts OSPF."}
+    answer: [D, E]
+    explanation: "Schedule RID changes during maintenance windows."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1's output is shown. Why is the RID 172.16.1.1 and not 10.255.0.1?
+      ```
+      R1# show ip interface brief
+      Interface              IP-Address      OK? Method Status                Protocol
+      GigabitEthernet0/0     172.16.1.1      YES manual up                    up
+      Loopback0              10.255.0.1      YES manual administratively down down
+      ```
+    choices:
+      - {id: A, text: "172.16.1.1 is numerically higher, and the highest address of all interfaces is used", explanation: "Incorrect. If the loopback were up it would win regardless."}
+      - {id: B, text: "The RID was configured manually as 172.16.1.1", explanation: "Incorrect. Nothing shows that."}
+      - {id: C, text: "Loopback0 is down, so it is not a candidate", explanation: "Correct. Only up interfaces are considered."}
+      - {id: D, text: "Physical interfaces are preferred over loopbacks", explanation: "Incorrect. Loopbacks are preferred when up."}
+    answer: [C]
+    explanation: "Bring Loopback0 up and clear the process, or configure router-id manually."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which command sets a manual OSPFv2 router ID of 172.31.255.2?"
+    choices:
+      - {id: A, text: "router-id 172.31.255.2 (under router ospf)", explanation: "Correct. Configured in router configuration mode."}
+      - {id: B, text: "ip ospf router-id 172.31.255.2", explanation: "Incorrect. Not an interface command."}
+      - {id: C, text: "ospf rid 172.31.255.2", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "router ospf 172.31.255.2", explanation: "Incorrect. The number after 'router ospf' is a process ID."}
+    answer: [A]
+    explanation: "The same 'router-id' command is used under the OSPFv3 process."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0018
+    difficulty: medium
+    type: single
+    question: "Where does a neighbor's router ID appear in 'show ip ospf neighbor'?"
+    choices:
+      - {id: A, text: "In the Pri column", explanation: "Incorrect. Pri is the interface priority."}
+      - {id: B, text: "In the Neighbor ID column", explanation: "Correct. Neighbor ID is the RID."}
+      - {id: C, text: "In the Interface column", explanation: "Incorrect. That is the local interface."}
+      - {id: D, text: "In the Address column", explanation: "Incorrect. Address is the neighbor's interface IP."}
+    answer: [B]
+    explanation: "The Neighbor ID and Address columns often differ."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output from R1. Which statement is true?
+      ```
+      R1# show ip ospf neighbor
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      192.0.2.2         1   FULL/DR         00:00:36    10.0.12.2       GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "192.0.2.2 must be a loopback on the neighbor", explanation: "Incorrect. It could be manual or any interface."}
+      - {id: B, text: "The neighbor has a duplicate RID", explanation: "Incorrect. Nothing indicates that."}
+      - {id: C, text: "R1 reaches the neighbor through 192.0.2.2", explanation: "Incorrect. That is the RID, not the next hop."}
+      - {id: D, text: "The neighbor's RID is 192.0.2.2 and its interface address is 10.0.12.2", explanation: "Correct. The two columns show different things."}
+    answer: [D]
+    explanation: "Next hops in the routing table use the Address column, not the Neighbor ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.d-q0020
+    difficulty: medium
+    type: single
+    question: "Which message is shown on IOS when 'router-id' is changed on a running OSPF process?"
+    choices:
+      - {id: A, text: "Reload or use \"clear ip ospf process\" command, for this to take effect", explanation: "Correct. The change is pending until restart."}
+      - {id: B, text: "% Invalid input detected", explanation: "Incorrect. The command is valid."}
+      - {id: C, text: "%OSPF-5-ADJCHG: router ID changed", explanation: "Incorrect. ADJCHG reports neighbor state changes."}
+      - {id: D, text: "%SYS-5-CONFIG_I: Configured from console", explanation: "Incorrect. This is a generic configuration message, not specific to the RID."}
+    answer: [A]
+    explanation: "The RID change is deferred to avoid disrupting adjacencies unexpectedly."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original

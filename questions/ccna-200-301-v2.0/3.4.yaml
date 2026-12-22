@@ -1,0 +1,359 @@
+certification: ccna-200-301-v2.0
+topic: "3.4"
+questions:
+  - id: ccna-200-301-v2.0-3.4-q0001
+    difficulty: easy
+    type: single
+    question: "Which HSRP role forwards traffic sent to the virtual IP address?"
+    choices:
+      - {id: A, text: "Standby", explanation: "Incorrect. Standby monitors the Active router and takes over if it fails."}
+      - {id: B, text: "Active", explanation: "Correct. The Active router owns the virtual MAC and forwards."}
+      - {id: C, text: "Listen", explanation: "Incorrect. Routers in Listen know the VIP but are neither Active nor Standby."}
+      - {id: D, text: "Master", explanation: "Incorrect. Master is the VRRP term, not HSRP."}
+    answer: [B]
+    explanation: "HSRP roles: Active, Standby, Listen. VRRP roles: Master and Backup."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default HSRP and VRRP priority?"
+    choices:
+      - {id: A, text: "100", explanation: "Correct. Both protocols default to 100."}
+      - {id: B, text: "255", explanation: "Incorrect. 255 is reserved in VRRP for the address owner."}
+      - {id: C, text: "1", explanation: "Incorrect. 1 is the default OSPF interface priority."}
+      - {id: D, text: "110", explanation: "Incorrect. 110 is often configured to make a router preferred, but it is not the default."}
+    answer: [A]
+    explanation: "Highest priority wins; on a tie the highest interface IP address wins."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0003
+    difficulty: easy
+    type: single
+    question: "Which virtual MAC address does HSRP version 2 use for group 10?"
+    choices:
+      - {id: A, text: "0000.0c9f.f00a", explanation: "Correct. HSRPv2 uses 0000.0c9f.fXXX; 10 = 0x00a."}
+      - {id: B, text: "0000.5e00.010a", explanation: "Incorrect. That is the VRRP format."}
+      - {id: C, text: "0000.0c9f.f010", explanation: "Incorrect. The group number is written in hexadecimal, so 10 is 00a."}
+      - {id: D, text: "0000.0c07.ac0a", explanation: "Incorrect. That is the HSRPv1 format."}
+    answer: [A]
+    explanation: "HSRPv1: 0000.0c07.acXX. HSRPv2: 0000.0c9f.fXXX. VRRP: 0000.5e00.01XX."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      R1# show standby brief
+                           P indicates configured to preempt.
+                           |
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Gi0/2       10   110 P Active  local           192.168.10.3    192.168.10.1
+      ```
+    choices:
+      - {id: A, text: "R1 is the Standby router and 192.168.10.3 forwards traffic", explanation: "Incorrect. 'Active local' means R1 is Active."}
+      - {id: B, text: "R1 forwards traffic for 192.168.10.1", explanation: "Correct. R1 is Active with priority 110 and preemption."}
+      - {id: C, text: "Hosts should use 192.168.10.3 as their default gateway", explanation: "Incorrect. Hosts use the virtual IP 192.168.10.1."}
+      - {id: D, text: "Preemption is disabled on R1 because the P column is a header", explanation: "Incorrect. The P under the column marks preemption as enabled."}
+    answer: [B]
+    explanation: "Read show standby brief as: group, current priority, P flag, state, Active, Standby, VIP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1's uplink to the Internet failed. Refer to the output. Why is R1 still Active?
+      ```
+      R1# show standby GigabitEthernet0/2 10
+      GigabitEthernet0/2 - Group 10 (version 2)
+        State is Active
+        Virtual IP address is 192.168.10.1
+        Preemption enabled
+        Active router is local
+        Standby router is 192.168.10.3, priority 100 (expires in 9.104 sec)
+        Priority 90 (configured 110)
+          Track object 1 state Down decrement 20
+      ```
+    choices:
+      - {id: A, text: "The decrement must be larger than 20 to move the role", explanation: "Incorrect. 90 is already below R2's 100."}
+      - {id: B, text: "R1 must reload to apply the tracked priority", explanation: "Incorrect. The tracked priority is already applied."}
+      - {id: C, text: "R2 (192.168.10.3) is not configured to preempt", explanation: "Correct. Lower priority alone does not move the role."}
+      - {id: D, text: "Tracking did not lower the priority", explanation: "Incorrect. Priority dropped from 110 to 90."}
+    answer: [C]
+    explanation: "Tracking lowers priority, but the other router needs 'standby 10 preempt' to take over the Active role."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0006
+    difficulty: medium
+    type: single
+    question: "Which HSRP default is different from VRRP?"
+    choices:
+      - {id: A, text: "The default priority value", explanation: "Incorrect. Both use 100."}
+      - {id: B, text: "Preemption: disabled in HSRP, enabled in VRRP", explanation: "Correct. This difference often explains failover issues."}
+      - {id: C, text: "Both use a virtual IP address", explanation: "Incorrect. Same in both."}
+      - {id: D, text: "The highest priority wins", explanation: "Incorrect. Same in both."}
+    answer: [B]
+    explanation: "HSRP needs 'standby <group> preempt'; VRRP preempts by default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0007
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the outputs. What is the most likely cause?
+      ```
+      R1# show standby brief
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Gi0/2       10   110 P Active  local           unknown         192.168.10.1
+      R2# show standby brief
+      Interface   Grp  Pri P State   Active          Standby         Virtual IP
+      Gi0/2       10   100   Active  local           unknown         192.168.10.1
+      R1# show standby | include version
+      GigabitEthernet0/2 - Group 10 (version 2)
+      R2# show standby | include version
+      GigabitEthernet0/2 - Group 10 (version 1)
+      ```
+    choices:
+      - {id: A, text: "Preemption on R1 forces both routers into the Active state", explanation: "Incorrect. Preemption does not create two Active routers."}
+      - {id: B, text: "The virtual IP addresses differ", explanation: "Incorrect. Both show 192.168.10.1."}
+      - {id: C, text: "R2 has a lower priority, so both routers must be Active", explanation: "Incorrect. Priority decides which one is Active, not both."}
+      - {id: D, text: "The HSRP versions differ, so they do not hear each other", explanation: "Correct. v1 uses 224.0.0.2 and v2 uses 224.0.0.102."}
+    answer: [D]
+    explanation: "Two Active routers with 'Standby unknown' means they cannot hear each other's Hellos: version, group, VLAN or an ACL blocking UDP 1985."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the VRRP output from R2. Which statement is correct?
+      ```
+      R2# show vrrp brief
+        Interface          Grp  A-F Pri  Time Own Pre State   Master addr/Group addr
+        Gi0/0.20            20 IPv4 100  3609  N   Y  BACKUP  10.0.20.2 10.0.20.1
+      ```
+    choices:
+      - {id: A, text: "R2 owns the virtual address", explanation: "Incorrect. Own N means not the owner."}
+      - {id: B, text: "Preemption is disabled on R2", explanation: "Incorrect. Pre Y shows preemption enabled."}
+      - {id: C, text: "R2 is the Master for group 20", explanation: "Incorrect. State is BACKUP."}
+      - {id: D, text: "10.0.20.2 is the Master and 10.0.20.1 is the VIP", explanation: "Correct. Master address then group address."}
+    answer: [D]
+    explanation: "3609 ms is the Master Down Interval for priority 100 with a 1-second advertisement interval."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0009
+    difficulty: easy
+    type: single
+    question: "What are the VRRP router states?"
+    choices:
+      - {id: A, text: "Down, Init, 2-Way, Full", explanation: "Incorrect. These are OSPF neighbor states."}
+      - {id: B, text: "Blocking, Listening, Learning, Forwarding", explanation: "Incorrect. These are STP port states."}
+      - {id: C, text: "Initialize, Backup, Master", explanation: "Correct. VRRP has three states."}
+      - {id: D, text: "Init, Learn, Listen, Speak, Standby, Active", explanation: "Incorrect. These are HSRP states."}
+    answer: [C]
+    explanation: "Only the Master forwards; Backups wait for advertisements to stop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0010
+    difficulty: medium
+    type: single
+    question: "What does 'Priority 90 (configured 110)' in show standby indicate?"
+    choices:
+      - {id: A, text: "The configuration was not saved", explanation: "Incorrect. Unrelated to saving."}
+      - {id: B, text: "The standby router has priority 110", explanation: "Incorrect. The line describes the local router."}
+      - {id: C, text: "A tracked object is down and lowered the priority by 20", explanation: "Correct. The current priority differs from the configured one."}
+      - {id: D, text: "Priority will return to 110 after the hold timer", explanation: "Incorrect. It returns only when the tracked object comes up."}
+    answer: [C]
+    explanation: "Look for the 'Track object' line under it to see which object caused the decrement."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two statements describe VRRP defaults? (Choose two.)"
+    choices:
+      - {id: A, text: "Advertisements are sent to 224.0.0.102", explanation: "Incorrect. That is HSRPv2. VRRP uses 224.0.0.18."}
+      - {id: B, text: "Preemption is enabled", explanation: "Correct. VRRP preempts by default."}
+      - {id: C, text: "It uses UDP port 1985", explanation: "Incorrect. VRRP uses IP protocol 112."}
+      - {id: D, text: "Hello time 3 seconds and hold time 10 seconds", explanation: "Incorrect. These are HSRP timers."}
+      - {id: E, text: "Advertisements are sent every 1 second", explanation: "Correct. Only the Master sends them."}
+    answer: [B, E]
+    explanation: "The address owner uses priority 255 and is always Master."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0012
+    difficulty: easy
+    type: true-false
+    question: "True or false: hosts on the LAN should use the real interface address of the Active HSRP router as their default gateway."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Hosts must use the virtual IP."}
+      - {id: B, text: "False", explanation: "Correct. Using a real address loses the redundancy."}
+    answer: [B]
+    explanation: "If the gateway is the real address, hosts lose connectivity when that router fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0013
+    difficulty: medium
+    type: true-false
+    question: "True or false: a third router in an HSRP group that is neither Active nor Standby stays in the Listen state."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Listen is the normal state for extra routers."}
+      - {id: B, text: "False", explanation: "Incorrect. It is not a fault."}
+    answer: [A]
+    explanation: "Only one Active and one Standby exist per group."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0014
+    difficulty: medium
+    type: true-false
+    question: "True or false: HSRP detects a failure of a link that is two hops away from the Active router without any extra configuration."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. HSRP only sees the local router and its LAN interface."}
+      - {id: B, text: "False", explanation: "Correct. Object tracking is needed for upstream failures."}
+    answer: [B]
+    explanation: "Tracking lowers priority when a tracked interface or route fails."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the log message from R2. What happened?
+      ```
+      %HSRP-5-STATECHANGE: GigabitEthernet0/2 Grp 10 state Standby -> Active
+      ```
+    choices:
+      - {id: A, text: "R2's priority was set to 0 by the administrator", explanation: "Incorrect. Priority 0 is not shown in this message."}
+      - {id: B, text: "R2 took over as the gateway for group 10", explanation: "Correct. It stopped hearing the Active router or preempted it."}
+      - {id: C, text: "R2 changed from HSRP version 1 to version 2", explanation: "Incorrect. The message reports a state change, not a version change."}
+      - {id: D, text: "R2 lost connectivity and stopped forwarding traffic for the group", explanation: "Incorrect. It moved to Active, so it now forwards."}
+    answer: [B]
+    explanation: "Check show standby and the logs on the old Active router to see why it stopped sending Hellos or lost priority."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0016
+    difficulty: medium
+    type: single
+    question: "Which virtual MAC address does VRRP use for IPv4 group 20?"
+    choices:
+      - {id: A, text: "0000.0c9f.f014", explanation: "Incorrect. That is the HSRPv2 format."}
+      - {id: B, text: "0000.5e00.0120", explanation: "Incorrect. The group number is written in hexadecimal: 20 = 0x14."}
+      - {id: C, text: "0000.0c07.ac14", explanation: "Incorrect. That is the HSRPv1 format."}
+      - {id: D, text: "0000.5e00.0114", explanation: "Correct. 0000.5e00.01XX with XX = 14."}
+    answer: [D]
+    explanation: "Convert the group number to hex for the last byte."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0017
+    difficulty: hard
+    type: scenario
+    question: "R1 and R2 run VRRP for group 30. R1 has priority 120 and R2 has priority 100. R1 reloads and comes back. What happens after R1 is ready again?"
+    choices:
+      - {id: A, text: "R2 lowers its priority to 99", explanation: "Incorrect. Priorities do not change on their own."}
+      - {id: B, text: "R2 stays Master because VRRP does not preempt by default", explanation: "Incorrect. VRRP preempts by default."}
+      - {id: C, text: "Both routers become Master", explanation: "Incorrect. Only one Master exists in a working group."}
+      - {id: D, text: "R1 becomes Master again", explanation: "Correct. VRRP preempts by default."}
+    answer: [D]
+    explanation: "In HSRP the same scenario would leave R2 Active unless R1 has 'standby preempt'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0018
+    difficulty: medium
+    type: multiple
+    question: "Two routers show Active for the same HSRP group with 'Standby unknown'. Which two causes are possible? (Choose two.)"
+    choices:
+      - {id: A, text: "An ACL drops UDP 1985 between them", explanation: "Correct. HSRP Hellos are blocked."}
+      - {id: B, text: "The virtual MAC is 0000.0c9f.f00a", explanation: "Incorrect. Normal HSRPv2 MAC."}
+      - {id: C, text: "Their priorities are 110 and 100", explanation: "Incorrect. Normal configuration."}
+      - {id: D, text: "The routers use different HSRP group numbers", explanation: "Correct. Different groups do not interact."}
+      - {id: E, text: "Preemption is enabled on one router", explanation: "Incorrect. Preemption alone does not cause two Active routers."}
+    answer: [A, D]
+    explanation: "Also check VLAN/port assignment and the HSRP version."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0019
+    difficulty: medium
+    type: single
+    question: "Which protocol is an IETF open standard first-hop redundancy protocol?"
+    choices:
+      - {id: A, text: "VRRP", explanation: "Correct. VRRPv3 is defined in RFC 5798."}
+      - {id: B, text: "HSRP", explanation: "Incorrect. HSRP is Cisco proprietary."}
+      - {id: C, text: "CDP", explanation: "Incorrect. CDP is a discovery protocol."}
+      - {id: D, text: "GLBP", explanation: "Incorrect. GLBP is Cisco proprietary and is no longer in the v2.0 topic list."}
+    answer: [A]
+    explanation: "VRRPv3 (RFC 5798) is an open standard and supports both IPv4 and IPv6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. A user complains that the gateway did not move to R2 when R1's uplink failed. Which statement explains it?
+      ```
+      R2# show standby GigabitEthernet0/2 10 | include State|Priority|Preempt
+        State is Standby
+        Priority 100 (default 100)
+      R1# show standby GigabitEthernet0/2 10 | include State|Priority|Track
+        State is Active
+        Priority 105 (configured 115)
+          Track object 1 state Down decrement 10
+      ```
+    choices:
+      - {id: A, text: "R1 is configured without tracking", explanation: "Incorrect. R1 tracks object 1."}
+      - {id: B, text: "R2 is in the Listen state", explanation: "Incorrect. R2 is Standby."}
+      - {id: C, text: "R1's priority is still 105, higher than R2's 100", explanation: "Correct. The decrement of 10 is too small; use 20 or more."}
+      - {id: D, text: "R2 lacks preemption, and enabling preemption on R2 alone would make it take over", explanation: "Incorrect. With preemption R2 still needs a higher priority than R1's current 105."}
+    answer: [C]
+    explanation: "Design the decrement so that the tracked priority falls below the peer's priority, and enable preemption on the peer."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0021
+    difficulty: medium
+    type: single
+    question: "Which transport does HSRP use for its Hello messages?"
+    choices:
+      - {id: A, text: "UDP port 520", explanation: "Incorrect. That is RIP."}
+      - {id: B, text: "TCP port 1985", explanation: "Incorrect. HSRP does not use TCP."}
+      - {id: C, text: "UDP port 1985", explanation: "Correct. Both HSRPv1 and HSRPv2 use UDP 1985."}
+      - {id: D, text: "IP protocol 112", explanation: "Incorrect. That is VRRP."}
+    answer: [C]
+    explanation: "HSRPv1 sends to 224.0.0.2 and HSRPv2 to 224.0.0.102."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.4-q0022
+    difficulty: medium
+    type: single
+    question: "In VRRP, which priority value identifies the router that owns the virtual IP address on its own interface?"
+    choices:
+      - {id: A, text: "255", explanation: "Correct. The address owner always becomes Master."}
+      - {id: B, text: "100", explanation: "Incorrect. 100 is the default."}
+      - {id: C, text: "254", explanation: "Incorrect. 254 is the highest value that can be configured for a non-owner."}
+      - {id: D, text: "0", explanation: "Incorrect. Priority 0 is sent by a Master that is stopping VRRP."}
+    answer: [A]
+    explanation: "Own Y in show vrrp brief marks the owner."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2281", "https://www.rfc-editor.org/rfc/rfc5798"]
+    source: original

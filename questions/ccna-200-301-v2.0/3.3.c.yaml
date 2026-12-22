@@ -1,0 +1,326 @@
+certification: ccna-200-301-v2.0
+topic: "3.3.c"
+questions:
+  - id: ccna-200-301-v2.0-3.3.c-q0001
+    difficulty: easy
+    type: single
+    question: "An engineer has not changed any OSPF settings on a router interface. Which OSPF priority does that interface use?"
+    choices:
+      - {id: A, text: "0", explanation: "Incorrect. 0 means the router never becomes DR or BDR."}
+      - {id: B, text: "100", explanation: "Incorrect. 100 is the default HSRP and VRRP priority."}
+      - {id: C, text: "1", explanation: "Correct. The default is 1."}
+      - {id: D, text: "255", explanation: "Incorrect. 255 is the maximum."}
+    answer: [C]
+    explanation: "Priority range: 0-255; highest wins, then highest router ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which tie-breaker is used when two routers have the same OSPF priority in a DR election?"
+    choices:
+      - {id: A, text: "The first router to boot", explanation: "Incorrect. Boot order affects the outcome only because the election is non-preemptive."}
+      - {id: B, text: "The highest router ID", explanation: "Correct. RID breaks the tie."}
+      - {id: C, text: "The lowest router ID wins the election", explanation: "Incorrect. The highest router ID wins."}
+      - {id: D, text: "The lowest interface IP address on the segment", explanation: "Incorrect. IP address is not the tie-breaker."}
+    answer: [B]
+    explanation: "Priority first, then the highest router ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0003
+    difficulty: medium
+    type: scenario
+    question: |-
+      Three routers share VLAN 10. Which router becomes the DR if all start together?
+      ```
+      Router   RID         Gi0/0 priority
+      R1       172.31.255.1     1
+      R2       172.31.255.2     0
+      R3       172.31.255.3     1
+      ```
+    choices:
+      - {id: A, text: "R2, because its priority value is the lowest", explanation: "Incorrect. Priority 0 means it cannot be elected at all."}
+      - {id: B, text: "R1, because it has the lowest router ID", explanation: "Incorrect. Higher RID wins ties."}
+      - {id: C, text: "R3", explanation: "Correct. R1 and R3 tie on priority; R3 has the higher RID."}
+      - {id: D, text: "No DR is elected because priorities differ", explanation: "Incorrect. Differing priorities are normal."}
+    answer: [C]
+    explanation: "R3 becomes DR and R1 becomes BDR; R2 is always a DROTHER."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0004
+    difficulty: medium
+    type: single
+    question: "An engineer sets 'ip ospf priority 200' on R4, which is currently a DROTHER. What happens?"
+    choices:
+      - {id: A, text: "R4 becomes the BDR immediately", explanation: "Incorrect. Roles do not change without a new election."}
+      - {id: B, text: "R4 immediately becomes the DR on the segment", explanation: "Incorrect. The election is not preemptive."}
+      - {id: C, text: "Nothing until the current DR and BDR are gone or OSPF is reset", explanation: "Correct. DR/BDR elections are non-preemptive."}
+      - {id: D, text: "The adjacency resets on all routers", explanation: "Incorrect. Changing priority does not reset adjacencies."}
+    answer: [C]
+    explanation: "Use 'clear ip ospf process' carefully during a maintenance window to force a new election."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two multicast addresses are used by OSPFv2 on a broadcast network? (Choose two.)"
+    choices:
+      - {id: A, text: "224.0.0.10", explanation: "Incorrect. This is EIGRP."}
+      - {id: B, text: "224.0.0.5 (AllSPFRouters)", explanation: "Correct. All OSPF routers listen."}
+      - {id: C, text: "224.0.0.6 (AllDRouters)", explanation: "Correct. DR and BDR listen; DROTHERs send updates here."}
+      - {id: D, text: "224.0.0.9", explanation: "Incorrect. This is RIPv2."}
+      - {id: E, text: "224.0.0.18", explanation: "Incorrect. This is VRRP."}
+    answer: [B, C]
+    explanation: "OSPFv3 equivalents are FF02::5 and FF02::6."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which statement about the segment on Gi0/0 is correct?
+      ```
+      R2# show ip ospf interface GigabitEthernet0/0
+        Internet Address 10.1.1.2/24, Area 0
+        Process ID 1, Router ID 172.31.255.2, Network Type BROADCAST, Cost: 1
+        Transmit Delay is 1 sec, State BDR, Priority 1
+        Designated Router (ID) 172.31.255.9, Interface address 10.1.1.9
+        Backup Designated router (ID) 172.31.255.2, Interface address 10.1.1.2
+        Neighbor Count is 3, Adjacent neighbor count is 3
+      ```
+    choices:
+      - {id: A, text: "R2 is the BDR and is Full with all three neighbors", explanation: "Correct. As BDR it forms Full adjacencies with every router."}
+      - {id: B, text: "172.31.255.9 has priority 0", explanation: "Incorrect. A priority-0 router cannot be DR."}
+      - {id: C, text: "R2 is a DROTHER with only two adjacencies", explanation: "Incorrect. Adjacent neighbor count is 3."}
+      - {id: D, text: "R2 is the DR because it reports the segment's details", explanation: "Incorrect. R2 is the BDR."}
+    answer: [A]
+    explanation: "DR and BDR form Full adjacencies with every router on the segment."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0007
+    difficulty: medium
+    type: single
+    question: "Which command makes R1 ineligible to become DR or BDR on Gi0/0?"
+    choices:
+      - {id: A, text: "ip ospf cost 0", explanation: "Incorrect. Cost affects path selection, not the election."}
+      - {id: B, text: "passive-interface GigabitEthernet0/0", explanation: "Incorrect. This stops all adjacencies on that interface."}
+      - {id: C, text: "ip ospf priority 255", explanation: "Incorrect. This makes it the most preferred."}
+      - {id: D, text: "ip ospf priority 0", explanation: "Correct. Priority 0 removes it from the election."}
+    answer: [D]
+    explanation: "Routers with priority 0 never become DR or BDR and always stay DROTHERs on that segment."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0008
+    difficulty: hard
+    type: scenario
+    question: "All four routers on a LAN were configured with 'ip ospf priority 0'. What is the result?"
+    choices:
+      - {id: A, text: "No DR is elected and no Full adjacencies form on that LAN", explanation: "Correct. Routes over that segment are not exchanged."}
+      - {id: B, text: "The segment automatically changes to point-to-point", explanation: "Incorrect. Network type does not change automatically."}
+      - {id: C, text: "The router with the highest RID becomes DR anyway", explanation: "Incorrect. Priority 0 routers are never eligible."}
+      - {id: D, text: "All routers become DR", explanation: "Incorrect. Only one DR can exist."}
+    answer: [A]
+    explanation: "On broadcast networks, at least one router must be eligible to become DR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output from R4 on a broadcast segment. Which statement is correct?
+      ```
+      R4# show ip ospf neighbor
+      Neighbor ID     Pri   State           Dead Time   Address         Interface
+      172.31.255.1      1   FULL/DR         00:00:39    10.1.1.1        Gi0/0
+      172.31.255.2      1   FULL/BDR        00:00:34    10.1.1.2        Gi0/0
+      172.31.255.3      1   2WAY/DROTHER    00:00:33    10.1.1.3        Gi0/0
+      ```
+    choices:
+      - {id: A, text: "R4 has an adjacency problem with 172.31.255.3 that must be fixed", explanation: "Incorrect. 2-Way between DROTHERs is normal."}
+      - {id: B, text: "172.31.255.1 has the highest RID", explanation: "Incorrect. It may have become DR before others started (non-preemptive)."}
+      - {id: C, text: "172.31.255.2 will become DR when 172.31.255.3 fails", explanation: "Incorrect. 172.31.255.3 is not the DR."}
+      - {id: D, text: "R4 is a DROTHER", explanation: "Correct. Full with DR and BDR, 2-Way with another DROTHER."}
+    answer: [D]
+    explanation: "This is a healthy broadcast segment: Full with DR and BDR, 2-Way between DROTHERs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0010
+    difficulty: easy
+    type: true-false
+    question: "True or false: the DR/BDR election in OSPF is preemptive: a router with a higher priority takes over as soon as it joins."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The election is non-preemptive."}
+      - {id: B, text: "False", explanation: "Correct. A new higher-priority router waits until the DR and BDR fail."}
+    answer: [B]
+    explanation: "This is why the first routers to boot often become DR/BDR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: a DR is elected per multi-access network segment, not per router."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. Each broadcast segment has its own DR."}
+      - {id: B, text: "False", explanation: "Incorrect. A router can be DR on one segment and DROTHER on another."}
+    answer: [A]
+    explanation: "Check roles per interface with 'show ip ospf interface'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0012
+    difficulty: medium
+    type: true-false
+    question: "True or false: the DR originates the Type 2 network LSA for its segment."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The DR describes the segment with a Type 2 LSA."}
+      - {id: B, text: "False", explanation: "Incorrect. Only the DR creates the Type 2 LSA."}
+    answer: [A]
+    explanation: "Type 2 LSAs list all routers attached to the multi-access network."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0013
+    difficulty: medium
+    type: single
+    question: "Why does OSPF elect a DR on a broadcast network?"
+    choices:
+      - {id: A, text: "To reduce the number of adjacencies and flooding", explanation: "Correct. Routers form Full adjacencies only with DR and BDR."}
+      - {id: B, text: "To choose the router that forwards all user traffic on the segment", explanation: "Incorrect. The DR does not forward all user traffic."}
+      - {id: C, text: "To act as the default gateway for hosts on the LAN", explanation: "Incorrect. That is an FHRP role."}
+      - {id: D, text: "To summarize routes between areas", explanation: "Incorrect. That is an ABR function."}
+    answer: [A]
+    explanation: "Without a DR, n routers would need n(n-1)/2 Full adjacencies."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 (priority 1, RID 172.31.255.1) is the DR. R5 (priority 50, RID 172.31.255.5) is added to the running segment. Refer to the output from R5. Why is R5 not the BDR?
+      ```
+      R5# show ip ospf interface Gi0/0 | include State|Designated
+        Transmit Delay is 1 sec, State DROTHER, Priority 50
+        Designated Router (ID) 172.31.255.1, Interface address 10.1.1.1
+        Backup Designated router (ID) 172.31.255.3, Interface address 10.1.1.3
+      ```
+    choices:
+      - {id: A, text: "Priority 50 is lower than the default", explanation: "Incorrect. The default is 1."}
+      - {id: B, text: "R5's RID is too high", explanation: "Incorrect. A higher RID is preferred, not rejected."}
+      - {id: C, text: "R5 is in a different area", explanation: "Incorrect. R5 has adjacencies with the DR and BDR."}
+      - {id: D, text: "An existing BDR (172.31.255.3) keeps its role; elections are non-preemptive", explanation: "Correct. R5 must wait for a new election."}
+    answer: [D]
+    explanation: "Neither DR nor BDR is replaced by a newcomer, regardless of priority."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about DROTHERs are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They have priority 0", explanation: "Incorrect. Any priority can be a DROTHER."}
+      - {id: B, text: "They do not send Hellos", explanation: "Incorrect. All OSPF routers send Hellos."}
+      - {id: C, text: "They form Full adjacencies only with the DR and BDR", explanation: "Correct. This reduces the number of adjacencies."}
+      - {id: D, text: "They send LSUs to 224.0.0.6 (FF02::6 in OSPFv3)", explanation: "Correct. Updates go to AllDRouters."}
+      - {id: E, text: "They stay in ExStart with each other", explanation: "Incorrect. They stay in 2-Way."}
+    answer: [C, D]
+    explanation: "The DR then floods updates to 224.0.0.5 (FF02::5)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which command sets the OSPFv3 priority to 10 on an interface?"
+    choices:
+      - {id: A, text: "ospf priority 10", explanation: "Incorrect. Not a valid IOS interface command."}
+      - {id: B, text: "ipv6 ospf priority 10", explanation: "Correct. OSPFv3 interface command."}
+      - {id: C, text: "ip ospf priority 10", explanation: "Incorrect. This affects OSPFv2 only."}
+      - {id: D, text: "ipv6 router ospf priority 10", explanation: "Incorrect. Not valid."}
+    answer: [B]
+    explanation: "OSPFv2 and OSPFv3 priorities are configured independently."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. The engineer expected R2 to be DR because of its priority. What explains the result?
+      ```
+      R2# show ip ospf interface Gi0/0 | include State|Designated
+        Transmit Delay is 1 sec, State BDR, Priority 100
+        Designated Router (ID) 172.31.255.1, Interface address 10.1.1.1
+      R2# show running-config interface Gi0/0 | include priority
+       ip ospf priority 100
+      ```
+    choices:
+      - {id: A, text: "R2's router ID is lower, so it can never be DR", explanation: "Incorrect. RID only breaks priority ties."}
+      - {id: B, text: "Priority 100 is outside the valid range", explanation: "Incorrect. Valid range is 0-255."}
+      - {id: C, text: "R1 has a priority higher than 100", explanation: "Incorrect. Not needed to explain the result; non-preemption does."}
+      - {id: D, text: "R1 was already DR when R2's priority was raised, and the election is non-preemptive", explanation: "Correct. R2 became BDR in a later election."}
+    answer: [D]
+    explanation: "Changing priority does not trigger a new election by itself."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0018
+    difficulty: easy
+    type: single
+    question: "What is the default OSPF network type on an Ethernet interface, which causes a DR election?"
+    choices:
+      - {id: A, text: "Point-to-multipoint", explanation: "Incorrect. This type has no election."}
+      - {id: B, text: "Point-to-point", explanation: "Incorrect. This type has no election."}
+      - {id: C, text: "Broadcast", explanation: "Correct. Ethernet defaults to broadcast."}
+      - {id: D, text: "Loopback", explanation: "Incorrect. This is for loopback interfaces only."}
+    answer: [C]
+    explanation: "Broadcast and non-broadcast types elect a DR/BDR."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0019
+    difficulty: medium
+    type: single
+    question: "R3 is a DROTHER. To which address does it send an LSU when its link state changes on a broadcast segment?"
+    choices:
+      - {id: A, text: "224.0.0.5", explanation: "Incorrect. The DR uses this to flood to all routers."}
+      - {id: B, text: "255.255.255.255", explanation: "Incorrect. OSPF does not use broadcast."}
+      - {id: C, text: "Directly to every neighbor with unicast", explanation: "Incorrect. Broadcast networks use multicast."}
+      - {id: D, text: "224.0.0.6", explanation: "Correct. AllDRouters: the DR and BDR receive it."}
+    answer: [D]
+    explanation: "The DR then refloods the update to 224.0.0.5 so that every router on the segment receives it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.3.c-q0020
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the OSPFv3 output from R2. Which router is the DR on Gi0/0?
+      ```
+      R2# show ipv6 ospf neighbor
+      Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+      172.31.255.1      1   FULL/BDR        00:00:31    3               GigabitEthernet0/0
+      172.31.255.3          50   FULL/DR         00:00:36    3               GigabitEthernet0/0
+      172.31.255.4      0   2WAY/DROTHER    00:00:33    3               GigabitEthernet0/0
+      ```
+    choices:
+      - {id: A, text: "R2 itself, because the output lists every other router on the segment", explanation: "Incorrect. R2 is 2-Way with a DROTHER, so R2 is a DROTHER too."}
+      - {id: B, text: "172.31.255.3", explanation: "Correct. The State column shows DR."}
+      - {id: C, text: "172.31.255.4, because priority 0 gives a router the DR role on OSPFv3 segments", explanation: "Incorrect. Priority 0 makes a router ineligible."}
+      - {id: D, text: "172.31.255.1, because it has the lowest router ID and booted first", explanation: "Incorrect. 172.31.255.1 is listed as BDR."}
+    answer: [B]
+    explanation: "OSPFv3 uses the same DR/BDR election and the same State column format as OSPFv2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2328", "https://www.rfc-editor.org/rfc/rfc5340"]
+    source: original

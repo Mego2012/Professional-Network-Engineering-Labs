@@ -1,0 +1,310 @@
+certification: ccna-200-301-v2.0
+topic: "4.7.a"
+questions:
+  - id: ccna-200-301-v2.0-4.7.a-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default trust state of switch ports when DHCP snooping is enabled?"
+    choices:
+      - {id: A, text: "Trusted, so existing DHCP servers keep working without changes", explanation: "Incorrect. All ports start untrusted."}
+      - {id: B, text: "Untrusted", explanation: "Correct. Every port is untrusted until configured otherwise."}
+      - {id: C, text: "Trusted only in VLAN 1", explanation: "Incorrect. VLAN does not set trust."}
+      - {id: D, text: "Trusted on access ports and untrusted on trunk ports", explanation: "Incorrect. There is no automatic distinction."}
+    answer: [B]
+    explanation: "Mark the uplink toward the real DHCP server as trusted with 'ip dhcp snooping trust'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which DHCP messages are dropped when they arrive on an untrusted port?"
+    choices:
+      - {id: A, text: "All DHCP messages", explanation: "Incorrect. Clients still get addresses through untrusted ports."}
+      - {id: B, text: "DISCOVER and REQUEST, because clients are not allowed on untrusted ports", explanation: "Incorrect. Client messages are allowed."}
+      - {id: C, text: "Server messages such as OFFER, ACK and NAK", explanation: "Correct. Untrusted ports must not host DHCP servers."}
+      - {id: D, text: "Only RELEASE messages", explanation: "Incorrect. RELEASE is a client message and is checked against the binding table, not blocked by default."}
+    answer: [C]
+    explanation: "This stops rogue DHCP servers on access ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which two commands are required for DHCP snooping to start working in VLAN 10? (Choose two.)"
+    choices:
+      - {id: A, text: "ip dhcp snooping", explanation: "Correct. Global enable."}
+      - {id: B, text: "ip dhcp snooping information option", explanation: "Incorrect. Option 82 insertion is already on by default."}
+      - {id: C, text: "ip dhcp snooping trust on every access port", explanation: "Incorrect. Access ports should stay untrusted."}
+      - {id: D, text: "ip dhcp snooping vlan 10", explanation: "Correct. Per-VLAN enable."}
+      - {id: E, text: "ip arp inspection vlan 10", explanation: "Incorrect. That enables DAI."}
+    answer: [A, D]
+    explanation: "Without the VLAN command, no bindings are built and nothing is filtered."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Right after enabling DHCP snooping, no client in VLAN 20 receives an address. Refer to the output. What is the fix?
+      ```
+      SW1# show ip dhcp snooping
+      Switch DHCP snooping is enabled
+      DHCP snooping is configured on following VLANs:
+      20
+      Interface                  Trusted    Allow option    Rate limit (pps)
+      -----------------------    -------    ------------    ----------------
+      GigabitEthernet1/0/1       no         no              15
+      ```
+    choices:
+      - {id: A, text: "Increase the rate limit on Gi1/0/1 to 100 pps", explanation: "Incorrect. Rate limit is unrelated to OFFERs being dropped."}
+      - {id: B, text: "Add VLAN 20 to DHCP snooping", explanation: "Incorrect. VLAN 20 is already listed."}
+      - {id: C, text: "Disable option 82 globally, because it always breaks DHCP when snooping is enabled", explanation: "Incorrect. Option 82 issues are specific to some servers; the trust list is the problem here."}
+      - {id: D, text: "Trust the uplink toward the DHCP server", explanation: "Correct. No interface is trusted, so OFFERs are dropped."}
+    answer: [D]
+    explanation: "Only interfaces explicitly marked trusted appear as 'yes' in the Trusted column."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0005
+    difficulty: medium
+    type: single
+    question: "Which information is stored in the DHCP snooping binding table?"
+    choices:
+      - {id: A, text: "MAC, IP, lease, VLAN and interface", explanation: "Correct. Used later by DAI and IP Source Guard."}
+      - {id: B, text: "The full DHCP option list of every lease", explanation: "Incorrect. Not stored."}
+      - {id: C, text: "MAC address, hostname and DNS server of each client", explanation: "Incorrect. Hostname and DNS are not stored."}
+      - {id: D, text: "Only the IP addresses of trusted DHCP servers", explanation: "Incorrect. Servers are not in the binding table."}
+    answer: [A]
+    explanation: "View it with 'show ip dhcp snooping binding'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0006
+    difficulty: hard
+    type: scenario
+    question: "After enabling DHCP snooping, clients behind SW1 fail to get addresses from the IOS DHCP server on R1, which is connected to a trusted port. R1 logs show 'inconsistent relay information'. What is the cause?"
+    choices:
+      - {id: A, text: "Option 82 is inserted with giaddr 0.0.0.0, which the IOS server rejects", explanation: "Correct. Fix with 'ip dhcp relay information trust-all' on R1 or 'no ip dhcp snooping information option' on SW1."}
+      - {id: B, text: "DHCP snooping cannot be used with an IOS DHCP server", explanation: "Incorrect. It can, with the right option 82 settings."}
+      - {id: C, text: "The binding table is full", explanation: "Incorrect. Not related to this message."}
+      - {id: D, text: "The uplink port must be untrusted for the server to see client requests", explanation: "Incorrect. The server port must be trusted."}
+    answer: [A]
+    explanation: "Option 82 insertion is enabled by default with DHCP snooping."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0007
+    difficulty: medium
+    type: single
+    question: "What happens to an untrusted port that exceeds its 'ip dhcp snooping limit rate'?"
+    choices:
+      - {id: A, text: "The port goes err-disabled (dhcp-rate-limit)", explanation: "Correct. Protects against DHCP starvation floods."}
+      - {id: B, text: "The port becomes trusted", explanation: "Incorrect. No."}
+      - {id: C, text: "Excess DHCP packets are dropped silently and the port keeps forwarding other traffic", explanation: "Incorrect. IOS err-disables the port."}
+      - {id: D, text: "The VLAN is removed from snooping", explanation: "Incorrect. No."}
+    answer: [A]
+    explanation: "Use errdisable recovery or shutdown/no shutdown to restore it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Port Gi1/0/12 connects an IP phone with a PC behind it, and it went err-disabled when power returned after an outage. Refer to the configuration. What is the likely cause?
+      ```
+      interface GigabitEthernet1/0/12
+       switchport access vlan 10
+       switchport voice vlan 110
+       ip dhcp snooping limit rate 2
+      ```
+    choices:
+      - {id: A, text: "The port needs 'ip dhcp snooping trust' to get addresses", explanation: "Incorrect. Trust is for server-facing ports."}
+      - {id: B, text: "The voice VLAN must be trusted for the phone to get an address", explanation: "Incorrect. Phones are clients; trusting the port defeats the purpose."}
+      - {id: C, text: "DHCP snooping cannot be used on ports with a voice VLAN", explanation: "Incorrect. It can."}
+      - {id: D, text: "A rate limit of 2 pps is too low for a phone and a PC booting together", explanation: "Correct. Use a higher value, such as 15 or more."}
+    answer: [D]
+    explanation: "Size rate limits for all devices on the port, including APs and phones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: ports connected to end users should be configured as DHCP snooping trusted to avoid problems."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Trusting user ports defeats the purpose."}
+      - {id: B, text: "False", explanation: "Correct. User ports stay untrusted."}
+    answer: [B]
+    explanation: "Only uplinks and ports toward legitimate DHCP servers are trusted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: the DHCP snooping binding table is the reference used by Dynamic ARP Inspection."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. DAI validates ARP against it."}
+      - {id: B, text: "False", explanation: "Incorrect. DAI depends on the binding table."}
+    answer: [A]
+    explanation: "IP Source Guard uses the same binding table to filter IP traffic by source."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: without saving the binding table to a database, DAI may drop valid ARP packets after a switch reload until clients renew their leases."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. The table is lost on reload."}
+      - {id: B, text: "False", explanation: "Incorrect. Bindings are rebuilt only as leases renew."}
+    answer: [A]
+    explanation: "Use 'ip dhcp snooping database' to persist bindings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. A client on Gi1/0/5 has a valid lease, but DAI drops its ARP replies. What is the most likely reason?
+      ```
+      SW1# show ip dhcp snooping binding
+      MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+      ------------------  ---------------  ----------  -------------  ----  --------------------
+      00:11:22:33:44:55   192.168.10.21    86120       dhcp-snooping  10    GigabitEthernet1/0/5
+      00:11:22:33:44:66   192.168.10.22    86100       dhcp-snooping  10    GigabitEthernet1/0/6
+      SW1# show interfaces Gi1/0/5 switchport | include Access Mode VLAN
+      Access Mode VLAN: 20 (VOICE)
+      ```
+    choices:
+      - {id: A, text: "The lease has expired, which removes the binding used by DAI", explanation: "Incorrect. The lease has about 24 hours left."}
+      - {id: B, text: "The MAC address format is invalid in the binding table", explanation: "Incorrect. The format is normal."}
+      - {id: C, text: "The port is now in VLAN 20 but the binding is for VLAN 10", explanation: "Correct. VLAN must match the binding."}
+      - {id: D, text: "DAI does not check the VLAN", explanation: "Incorrect. DAI matches VLAN, IP, MAC and interface."}
+    answer: [C]
+    explanation: "Moving a port to another VLAN invalidates its bindings until the client renews in the new VLAN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0013
+    difficulty: medium
+    type: single
+    question: "Which attack does DHCP snooping prevent?"
+    choices:
+      - {id: A, text: "Rogue IPv6 router advertisements", explanation: "Incorrect. That is RA guard."}
+      - {id: B, text: "ARP poisoning attacks between hosts in the same VLAN", explanation: "Incorrect. That is DAI."}
+      - {id: C, text: "Rogue DHCP servers handing out a false gateway", explanation: "Correct. Server messages from untrusted ports are dropped."}
+      - {id: D, text: "MAC flooding of the CAM table", explanation: "Incorrect. That is port security."}
+    answer: [C]
+    explanation: "Rate limiting also mitigates DHCP starvation attacks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two ports should normally be trusted for DHCP snooping on an access switch? (Choose two.)"
+    choices:
+      - {id: A, text: "Ports connected to printers", explanation: "Incorrect. Clients only."}
+      - {id: B, text: "A port connected directly to the legitimate DHCP server", explanation: "Correct. Its OFFERs must be accepted."}
+      - {id: C, text: "Ports connected to employee laptops", explanation: "Incorrect. Clients only."}
+      - {id: D, text: "Ports connected to wireless guest APs", explanation: "Incorrect. Usually untrusted."}
+      - {id: E, text: "The uplink to the distribution switch", explanation: "Correct. Server replies arrive through it."}
+    answer: [B, E]
+    explanation: "Every other port stays untrusted so that rogue servers cannot answer clients."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0015
+    difficulty: easy
+    type: single
+    question: "Which command shows DHCP snooping bindings?"
+    choices:
+      - {id: A, text: "show arp", explanation: "Incorrect. Shows the ARP table."}
+      - {id: B, text: "show ip dhcp snooping binding", explanation: "Correct. Lists MAC, IP, lease, VLAN and interface."}
+      - {id: C, text: "show dhcp lease", explanation: "Incorrect. Not valid on IOS switches."}
+      - {id: D, text: "show ip dhcp binding", explanation: "Incorrect. This shows bindings of an IOS DHCP server."}
+    answer: [B]
+    explanation: "'show ip dhcp snooping' shows global status and trust settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0016
+    difficulty: hard
+    type: scenario
+    question: "A user plugs a home router into an office port. Other users in VLAN 30 start getting 192.168.0.x addresses with the home router as gateway. Which configuration would have prevented this?"
+    choices:
+      - {id: A, text: "port-security maximum 1 on every port, because a home router uses several MAC addresses", explanation: "Incorrect. It might limit MACs but does not stop DHCP OFFERs."}
+      - {id: B, text: "DHCP snooping on VLAN 30 with only the uplink trusted", explanation: "Correct. OFFERs from the access port are dropped."}
+      - {id: C, text: "storm-control broadcast level 1.00", explanation: "Incorrect. DHCP replies are not a storm."}
+      - {id: D, text: "ip arp inspection vlan 30", explanation: "Incorrect. DAI relies on snooping bindings but does not block DHCP OFFERs."}
+    answer: [B]
+    explanation: "This is the classic rogue DHCP server scenario."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0017
+    difficulty: medium
+    type: single
+    question: "Which interface command marks a port as trusted for DHCP snooping?"
+    choices:
+      - {id: A, text: "ip dhcp snooping trust", explanation: "Correct. Interface-level trust."}
+      - {id: B, text: "ip dhcp snooping vlan 10 trust", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "ip arp inspection trust", explanation: "Incorrect. That is DAI trust."}
+      - {id: D, text: "dhcp trust", explanation: "Incorrect. Not valid."}
+    answer: [A]
+    explanation: "DAI and DHCP snooping have separate trust settings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log. What happened?
+      ```
+      %DHCP_SNOOPING-4-DHCP_SNOOPING_ERRDISABLE_WARNING: DHCP Snooping received 50 DHCP packets on interface Gi1/0/9
+      %PM-4-ERR_DISABLE: dhcp-rate-limit error detected on Gi1/0/9, putting Gi1/0/9 in err-disable state
+      ```
+    choices:
+      - {id: A, text: "Gi1/0/9 is connected to a rogue DHCP server that sent too many OFFER messages", explanation: "Incorrect. Rate limit counts all DHCP packets; a starvation attack is more typical."}
+      - {id: B, text: "Gi1/0/9 exceeded its DHCP rate limit", explanation: "Correct. The port is err-disabled."}
+      - {id: C, text: "The binding table is full and DHCP snooping disabled the port for that reason", explanation: "Incorrect. The message names the rate limit."}
+      - {id: D, text: "A loop was detected by DHCP snooping", explanation: "Incorrect. Loops are detected by STP."}
+    answer: [B]
+    explanation: "Investigate the host, then recover the port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0019
+    difficulty: hard
+    type: scenario
+    question: "DHCP snooping is enabled for VLAN 40 and Gi1/0/48 (uplink) is trusted. A new DHCP server is connected to Gi1/0/20 on the same access switch, and its clients receive no addresses. Which change is correct?"
+    choices:
+      - {id: A, text: "Increase the rate limit on Gi1/0/20", explanation: "Incorrect. Rate limit does not allow OFFERs on untrusted ports."}
+      - {id: B, text: "Trust every port in VLAN 40", explanation: "Incorrect. Defeats the feature."}
+      - {id: C, text: "Configure 'ip dhcp snooping trust' on Gi1/0/20", explanation: "Correct. The legitimate server's port must be trusted."}
+      - {id: D, text: "Disable DHCP snooping for VLAN 40 so the new server can reply to its clients", explanation: "Incorrect. Removes protection for the whole VLAN."}
+    answer: [C]
+    explanation: "Trust exactly the ports that face legitimate DHCP servers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.a-q0020
+    difficulty: easy
+    type: single
+    question: "DHCP snooping operates at which layer of the network?"
+    choices:
+      - {id: A, text: "On Layer 2 access switches", explanation: "Correct. It filters DHCP messages per port and VLAN."}
+      - {id: B, text: "On the client operating system", explanation: "Incorrect. No."}
+      - {id: C, text: "Only on the DHCP server", explanation: "Incorrect. The server does not filter rogue servers."}
+      - {id: D, text: "On routers, as part of the routing table lookup", explanation: "Incorrect. It is a switch feature."}
+    answer: [A]
+    explanation: "It is configured per VLAN and per interface on the access switch."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc2131", "https://www.rfc-editor.org/rfc/rfc3046"]
+    source: original

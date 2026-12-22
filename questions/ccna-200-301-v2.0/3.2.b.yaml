@@ -1,0 +1,331 @@
+certification: ccna-200-301-v2.0
+topic: "3.2.b"
+questions:
+  - id: ccna-200-301-v2.0-3.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which command creates a static route to 10.20.0.0/22 via 10.0.0.2?"
+    choices:
+      - {id: A, text: "ip route 10.20.0.0 255.255.252.0 10.0.0.2", explanation: "Correct. /22 = 255.255.252.0."}
+      - {id: B, text: "ip route 10.20.0.0 0.0.3.255 10.0.0.2", explanation: "Incorrect. A wildcard mask is not used in ip route."}
+      - {id: C, text: "ip route 10.20.0.0 255.255.255.252 10.0.0.2", explanation: "Incorrect. That is a /30 mask."}
+      - {id: D, text: "ip route 10.20.0.0/22 10.0.0.2", explanation: "Incorrect. IOS IPv4 static routes need a dotted-decimal mask."}
+    answer: [A]
+    explanation: "Syntax: ip route <network> <mask> <next-hop | exit-interface> [AD]."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which command creates an IPv6 static route to 2001:db8:20::/64 via 2001:db8:12::2?"
+    choices:
+      - {id: A, text: "ip route 2001:db8:20::/64 2001:db8:12::2", explanation: "Incorrect. IPv4 command."}
+      - {id: B, text: "ipv6 route 2001:db8:20:: 255.255.255.0 2001:db8:12::2", explanation: "Incorrect. IPv6 uses a prefix length."}
+      - {id: C, text: "ipv6 route 2001:db8:20::/64 2001:db8:12::2", explanation: "Correct. Prefix/length followed by the next hop."}
+      - {id: D, text: "ipv6 route 2001:db8:12::2 2001:db8:20::/64", explanation: "Incorrect. The order is reversed."}
+    answer: [C]
+    explanation: "ipv6 route <prefix/length> <next-hop | interface [link-local]> [AD]."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0003
+    difficulty: medium
+    type: scenario
+    question: |-
+      PC1 (10.1.1.10) can ping R1 and R2 but not PC2 (10.2.2.10). R1 has 'ip route 10.2.2.0 255.255.255.0 10.0.12.2'. R2's table is shown. What is the problem?
+      ```
+      R2# show ip route
+      Gateway of last resort is not set
+      C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+      L        10.0.12.2/32 is directly connected, GigabitEthernet0/0
+      C        10.2.2.0/24 is directly connected, GigabitEthernet0/1
+      L        10.2.2.1/32 is directly connected, GigabitEthernet0/1
+      ```
+    choices:
+      - {id: A, text: "R2 has no return route to 10.1.1.0/24", explanation: "Correct. Every static path needs a return path."}
+      - {id: B, text: "R1's route has the wrong mask", explanation: "Incorrect. The mask matches PC2's /24."}
+      - {id: C, text: "R2 needs 'ip routing' re-enabled before it can forward between its connected networks", explanation: "Incorrect. Connected routing already works."}
+      - {id: D, text: "PC2's default gateway must be 10.0.12.2", explanation: "Incorrect. PC2's gateway should be on its own subnet (10.2.2.1)."}
+    answer: [A]
+    explanation: "Forgetting the reverse route is the most common static routing fault. Add 'ip route 10.1.1.0 255.255.255.0 10.0.12.1' on R2."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      The engineer configured the route below, yet 'show ip route static' shows nothing. 'show ip interface brief' shows Gi0/1 as 'administratively down'. What happens when Gi0/1 is enabled?
+      ```
+      ip route 172.16.30.0 255.255.255.0 GigabitEthernet0/1 10.0.13.3
+      ```
+    choices:
+      - {id: A, text: "The route is installed as a connected route", explanation: "Incorrect. It stays a static route."}
+      - {id: B, text: "The route is installed automatically once the interface is up", explanation: "Correct. Static routes are reinstalled when their interface and next hop become usable."}
+      - {id: C, text: "Nothing; the route must be re-entered", explanation: "Incorrect. IOS keeps the static route in the configuration."}
+      - {id: D, text: "The route is installed only after 'clear ip route *'", explanation: "Incorrect. No manual clear is needed."}
+    answer: [B]
+    explanation: "Static routes are evaluated continuously: removed when unusable, restored automatically."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0005
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 has the routes below. What happens to a packet for 10.10.7.1 if no subnet 10.10.7.0 exists anywhere?
+      ```
+      S     0.0.0.0/0 [1/0] via 203.0.113.1
+      S     10.10.0.0/16 is directly connected, Null0
+      S     10.10.1.0/24 [1/0] via 10.0.0.2
+      S     10.10.2.0/24 [1/0] via 10.0.0.6
+      ```
+    choices:
+      - {id: A, text: "Dropped locally by the 10.10.0.0/16 route to Null0", explanation: "Correct. It matches the /16 but not either /24."}
+      - {id: B, text: "Sent to 10.0.0.2 because it is the first 10.10 route", explanation: "Incorrect. 10.10.1.0/24 does not contain 10.10.7.1."}
+      - {id: C, text: "Sent to the ISP via the default route", explanation: "Incorrect. The /16 route is longer than /0 and matches first."}
+      - {id: D, text: "Load-balanced between 10.0.0.2 and 10.0.0.6", explanation: "Incorrect. Neither /24 matches."}
+    answer: [A]
+    explanation: "A Null0 summary prevents unused addresses of an internal block from leaking to the ISP and looping back."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "Which entry is the correct syntax for a static route to 192.168.40.0/26 via 10.0.0.9?"
+    choices:
+      - {id: A, text: "ip route 192.168.40.0 0.0.0.63 10.0.0.9", explanation: "Incorrect. A wildcard mask is not used in routes."}
+      - {id: B, text: "ip route 192.168.40.0 255.255.255.192 10.0.0.9", explanation: "Correct. /26 = 255.255.255.192."}
+      - {id: C, text: "ip route 192.168.40.0 255.255.255.224 10.0.0.9", explanation: "Incorrect. That is /27."}
+      - {id: D, text: "ip route 192.168.40.0 255.255.255.0 10.0.0.9", explanation: "Incorrect. /24 is too broad."}
+    answer: [B]
+    explanation: "A mask broader than intended is accepted silently and may capture traffic that belongs elsewhere."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0007
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Why is the route to 10.40.0.0/24 missing from the routing table?
+      ```
+      R1# show running-config | include ip route
+      ip route 10.40.0.0 255.255.255.0 10.0.14.6
+      R1# show ip interface brief | exclude unassigned
+      Interface              IP-Address      OK? Method Status    Protocol
+      GigabitEthernet0/0     10.0.14.1       YES manual up        up
+      R1# show ip route 10.0.14.6
+      % Subnet not in table
+      ```
+    choices:
+      - {id: A, text: "Static routes require an exit interface on IOS XE", explanation: "Incorrect. A next-hop-only route is valid."}
+      - {id: B, text: "The next hop is not on a connected subnet", explanation: "Correct. 10.0.14.0/30 contains only .1 and .2, and 'show ip route 10.0.14.6' finds no entry."}
+      - {id: C, text: "The routing table hides static routes until they are used for the first time", explanation: "Incorrect. Valid static routes always appear."}
+      - {id: D, text: "Gi0/0 is down", explanation: "Incorrect. Gi0/0 is up/up."}
+    answer: [B]
+    explanation: "Check that the next hop is in the connected subnet. With a /30, only .1 and .2 are usable hosts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about IPv6 static network routes are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A global next hop must always be paired with an interface", explanation: "Incorrect. A global next hop can be used alone."}
+      - {id: B, text: "A link-local next hop must be paired with the exit interface", explanation: "Correct. Link-local addresses are unique only per link."}
+      - {id: C, text: "IPv6 static routes work without ipv6 unicast-routing", explanation: "Incorrect. Routing must be enabled for forwarding."}
+      - {id: D, text: "IPv6 static routes have a default AD of 0", explanation: "Incorrect. Static default AD is 1."}
+      - {id: E, text: "The prefix is written with a slash and a length, such as 2001:db8:5::/64", explanation: "Correct. IPv6 never uses dotted masks."}
+    answer: [B, E]
+    explanation: "The syntax is 'ipv6 route <prefix/len> [interface] <next-hop> [AD]'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: a static route is still displayed in the routing table when its next-hop address becomes unreachable."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. IOS removes it from the table while the next hop is unresolvable."}
+      - {id: B, text: "False", explanation: "Correct. It stays in the configuration but is removed from the routing table."}
+    answer: [B]
+    explanation: "The route returns automatically when the next hop becomes reachable again."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: an IPv4 static route to 10.8.0.0 with mask 255.255.0.0 also matches packets for 10.8.200.1."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. 10.8.0.0/16 covers 10.8.0.0 to 10.8.255.255."}
+      - {id: B, text: "False", explanation: "Incorrect. The /16 contains every 10.8.x.x address."}
+    answer: [A]
+    explanation: "Broad masks can capture more traffic than intended, so double-check the mask."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: a static route to a remote LAN is enough for two-way communication between two LANs connected by two routers."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Each router needs a route to the other side's network."}
+      - {id: B, text: "False", explanation: "Correct. Replies need a return route on the far router."}
+    answer: [B]
+    explanation: "Static routes are configured in both directions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      R1 has two static routes for the same prefix. What does R1 do?
+      ```
+      ip route 10.70.0.0 255.255.0.0 10.0.0.2
+      ip route 10.70.0.0 255.255.0.0 10.0.0.6
+      ```
+    choices:
+      - {id: A, text: "Rejects the second command", explanation: "Incorrect. IOS accepts it."}
+      - {id: B, text: "Uses only 10.0.0.2, because the first static route entered for a prefix takes precedence", explanation: "Incorrect. Order does not matter."}
+      - {id: C, text: "Installs both and shares the traffic", explanation: "Correct. Equal AD and metric routes are both installed."}
+      - {id: D, text: "Uses 10.0.0.6 because it is the higher address", explanation: "Incorrect. No such tie-breaker exists."}
+    answer: [C]
+    explanation: "Equal-cost static routes are load-shared, usually per destination with CEF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      R2 can reach 10.50.1.0/24 but traffic to 10.50.2.0/24 loops between R1 and R2 until the TTL expires. Based on the static routes, what is the cause?
+      ```
+      R1: ip route 10.50.0.0 255.255.0.0 10.0.12.2
+      R2: ip route 10.50.1.0 255.255.255.0 10.0.23.3
+      R2: ip route 0.0.0.0 0.0.0.0 10.0.12.1
+      ```
+    choices:
+      - {id: A, text: "The TTL on R1 is set too low", explanation: "Incorrect. TTL is only a symptom."}
+      - {id: B, text: "R2 lacks a route for 10.50.2.0/24 and defaults back to R1", explanation: "Correct. Classic summary/default loop."}
+      - {id: C, text: "R1's mask is too narrow", explanation: "Incorrect. It is broad, not narrow."}
+      - {id: D, text: "R2 should use exit interfaces instead of next-hop addresses, because next hops cause recursive loops", explanation: "Incorrect. That would not change the logic."}
+    answer: [B]
+    explanation: "Fix with an exact route on R2 for 10.50.2.0/24, or a Null0 route for unused parts of the block."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0014
+    difficulty: easy
+    type: single
+    question: "Which mask corresponds to /20 in an ip route command?"
+    choices:
+      - {id: A, text: "255.255.255.0", explanation: "Incorrect. That is /24."}
+      - {id: B, text: "255.255.240.0", explanation: "Correct. 20 bits = 255.255.240.0."}
+      - {id: C, text: "255.255.248.0", explanation: "Incorrect. That is /21."}
+      - {id: D, text: "255.255.224.0", explanation: "Incorrect. That is /19."}
+    answer: [B]
+    explanation: "Remember: /17=128, /18=192, /19=224, /20=240, /21=248, /22=252 in the third octet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0015
+    difficulty: medium
+    type: single
+    question: "What is the effect of 'ip route 10.0.0.0 255.0.0.0 10.0.0.1' entered on a router whose Gi0/0 is 10.0.0.2/30?"
+    choices:
+      - {id: A, text: "The connected route is removed", explanation: "Incorrect. Connected routes always stay."}
+      - {id: B, text: "The route is rejected because it overlaps a connected network", explanation: "Incorrect. Overlap with a longer connected route is allowed."}
+      - {id: C, text: "All 10.x traffic, including the /30, goes to 10.0.0.1", explanation: "Incorrect. The /30 is more specific."}
+      - {id: D, text: "It is installed; the connected /30 still wins for its addresses", explanation: "Correct. Longest match keeps the connected network local."}
+    answer: [D]
+    explanation: "A broad static route coexists with more specific routes; each packet uses the longest match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0016
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1's IPv6 static route is shown. Which statement is correct?
+      ```
+      R1# show ipv6 route static
+      S   2001:db8:30::/64 [1/0]
+           via 2001:db8:13::3
+      ```
+    choices:
+      - {id: A, text: "The next hop must be a link-local address, so IOS installed the route but will never use it", explanation: "Incorrect. A global next hop is valid."}
+      - {id: B, text: "The route applies only to the host 2001:db8:30::", explanation: "Incorrect. /64 covers the whole subnet."}
+      - {id: C, text: "The route has AD 0 because no AD is written", explanation: "Incorrect. Displayed [1/0] shows AD 1."}
+      - {id: D, text: "Traffic to 2001:db8:30::/64 is sent to 2001:db8:13::3", explanation: "Correct. The route is installed and recursive to the connected network."}
+    answer: [D]
+    explanation: "IPv6 static routes appear with code S and [AD/metric] like IPv4."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two values are valid as the forwarding target in an IOS 'ip route' command? (Choose two.)"
+    choices:
+      - {id: A, text: "A next-hop IPv4 address", explanation: "Correct. Most common form."}
+      - {id: B, text: "A VLAN ID", explanation: "Incorrect. VLAN IDs are not route targets."}
+      - {id: C, text: "An OSPF process ID", explanation: "Incorrect. Process IDs are not route targets."}
+      - {id: D, text: "A MAC address", explanation: "Incorrect. Routes do not point to MAC addresses."}
+      - {id: E, text: "An exit interface (optionally followed by a next-hop address)", explanation: "Correct. Both forms are valid."}
+    answer: [A, E]
+    explanation: "On Ethernet, prefer a next hop or interface plus next hop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0018
+    difficulty: medium
+    type: single
+    question: "A /24 static route and a default route both exist on R1. A packet arrives for an address inside the /24. Which route is used?"
+    choices:
+      - {id: A, text: "The /24 route because it is the longest match", explanation: "Correct. Longest prefix wins."}
+      - {id: B, text: "The default route because it was installed first", explanation: "Incorrect. Order is irrelevant."}
+      - {id: C, text: "The one with the lower next-hop address", explanation: "Incorrect. No such rule exists."}
+      - {id: D, text: "Both, alternating per packet", explanation: "Incorrect. Different prefixes are not load-shared."}
+    answer: [A]
+    explanation: "Longest match beats any shorter route, including summaries and defaults."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 shows the output below. An engineer wants traffic for 10.60.0.0/16 to use 10.0.0.6, which is the link through a new WAN circuit. The command 'ip route 10.60.0.0 255.255.0.0 10.0.0.6' was added but traffic still uses 10.0.0.2. Why?
+      ```
+      R1# show ip route 10.60.0.0 255.255.0.0 longer-prefixes
+      S        10.60.0.0/16 [1/0] via 10.0.0.6
+                            [1/0] via 10.0.0.2
+      ```
+    choices:
+      - {id: A, text: "The old route via 10.0.0.2 was never removed", explanation: "Correct. Remove the old route with 'no ip route 10.60.0.0 255.255.0.0 10.0.0.2'."}
+      - {id: B, text: "The new route was not installed", explanation: "Incorrect. It is installed as a second path."}
+      - {id: C, text: "10.0.0.6 has a higher AD", explanation: "Incorrect. Both show AD 1."}
+      - {id: D, text: "Static routes only take effect after the configuration is saved and the router is reloaded", explanation: "Incorrect. They take effect immediately."}
+    answer: [A]
+    explanation: "When moving a static route, remove the old entry; otherwise the two become equal-cost paths."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original
+
+  - id: ccna-200-301-v2.0-3.2.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which static route sends traffic for 172.16.32.0/19 to next hop 10.0.0.2?"
+    choices:
+      - {id: A, text: "ip route 172.16.32.0 255.255.224.0 10.0.0.2", explanation: "Correct. /19 = 255.255.224.0, covering 172.16.32.0 to 172.16.63.255."}
+      - {id: B, text: "ip route 172.16.32.0 0.0.31.255 10.0.0.2", explanation: "Incorrect. Wildcard masks are used in ACLs and OSPF network statements, not in static routes."}
+      - {id: C, text: "ip route 172.16.32.0 255.255.240.0 10.0.0.2", explanation: "Incorrect. 255.255.240.0 is /20, which covers only half of the /19."}
+      - {id: D, text: "ip route 172.16.0.0 255.255.224.0 10.0.0.2", explanation: "Incorrect. This is 172.16.0.0/19, a different block."}
+    answer: [A]
+    explanation: "Convert the prefix length to a dotted mask carefully: /19 leaves 13 host bits, so the third-octet block size is 32."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc1812", "https://www.rfc-editor.org/rfc/rfc4632"]
+    source: original

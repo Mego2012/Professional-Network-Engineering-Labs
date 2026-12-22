@@ -1,0 +1,298 @@
+certification: ccna-200-301-v2.0
+topic: "4.7.c"
+questions:
+  - id: ccna-200-301-v2.0-4.7.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which traffic types can storm control limit on a switch port?"
+    choices:
+      - {id: A, text: "Broadcast, multicast and unicast", explanation: "Correct. Each type has its own threshold."}
+      - {id: B, text: "Only traffic leaving the port", explanation: "Incorrect. Storm control measures incoming traffic."}
+      - {id: C, text: "Only IPv6 traffic", explanation: "Incorrect. Not protocol specific."}
+      - {id: D, text: "Only broadcast traffic, because multicast and unicast are never flooded", explanation: "Incorrect. Multicast and unknown unicast can also flood."}
+    answer: [A]
+    explanation: "Thresholds are set separately for each traffic type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default storm control action when a threshold is exceeded?"
+    choices:
+      - {id: A, text: "An SNMP trap is sent and traffic is forwarded", explanation: "Incorrect. Trap requires configuration."}
+      - {id: B, text: "The port is shut down and put into err-disabled state", explanation: "Incorrect. That requires 'storm-control action shutdown'."}
+      - {id: C, text: "Excess traffic of that type is dropped", explanation: "Correct. Filtering only."}
+      - {id: D, text: "The VLAN is suspended", explanation: "Incorrect. No."}
+    answer: [C]
+    explanation: "Other actions: 'shutdown' (err-disabled) and 'trap'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0003
+    difficulty: medium
+    type: single
+    question: "Which command limits broadcast traffic to 1 percent of port bandwidth and resumes forwarding below 0.5 percent?"
+    choices:
+      - {id: A, text: "storm-control level broadcast 0.50 1.00", explanation: "Incorrect. Order and syntax incorrect."}
+      - {id: B, text: "storm-control broadcast 1 0.5 percent", explanation: "Incorrect. Not valid syntax."}
+      - {id: C, text: "storm-control broadcast level 1.00 0.50", explanation: "Correct. Rising 1%, falling 0.5%."}
+      - {id: D, text: "storm-control broadcast pps 1 0.5", explanation: "Incorrect. pps means packets per second, not percent."}
+    answer: [C]
+    explanation: "The falling threshold is optional and equals the rising threshold if omitted."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the output. What is happening on Gi1/0/5?
+      ```
+      SW-ACC# show storm-control GigabitEthernet1/0/5 broadcast
+      Interface  Filter State   Upper        Lower        Current
+      ---------  -------------  -----------  -----------  ----------
+      Gi1/0/5    Blocking           1.00%        0.50%        37.40%
+      ```
+    choices:
+      - {id: A, text: "Storm control is configured but not active", explanation: "Incorrect. The state is Blocking."}
+      - {id: B, text: "Broadcasts on Gi1/0/5 are being dropped", explanation: "Correct. Current 37.40% exceeds the 1% upper level."}
+      - {id: C, text: "All traffic on the port is blocked", explanation: "Incorrect. Only broadcast traffic is filtered."}
+      - {id: D, text: "The port is err-disabled by storm control because the current value exceeds 1 percent", explanation: "Incorrect. Blocking is filtering, not err-disabled."}
+    answer: [B]
+    explanation: "It returns to Forwarding when broadcast traffic drops below the lower level (0.50%)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0005
+    difficulty: medium
+    type: single
+    question: "How much broadcast bandwidth does 'storm-control broadcast level 1.00' allow on a 1 Gbps port?"
+    choices:
+      - {id: A, text: "1 Gbps", explanation: "Incorrect. That would be 100%."}
+      - {id: B, text: "10 Mbps", explanation: "Correct. 1% of 1000 Mbps."}
+      - {id: C, text: "100 Mbps", explanation: "Incorrect. That would be 10%."}
+      - {id: D, text: "1 Mbps", explanation: "Incorrect. That would be 0.1%."}
+    answer: [B]
+    explanation: "1% of a gigabit port still allows thousands of broadcast frames per second."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0006
+    difficulty: hard
+    type: scenario
+    question: "A loop on an unmanaged switch flooded VLAN 10. Storm control with 'action shutdown' put Gi1/0/22 in err-disabled state. Which configuration recovers the port automatically after 5 minutes?"
+    choices:
+      - {id: A, text: "errdisable recovery cause storm-control with interval 300", explanation: "Correct. Automatic recovery after 300 s."}
+      - {id: B, text: "no storm-control broadcast level on all ports", explanation: "Incorrect. Removes protection."}
+      - {id: C, text: "storm-control action trap", explanation: "Incorrect. Changes the action but does not recover the port."}
+      - {id: D, text: "errdisable recovery cause psecure-violation, with the default interval", explanation: "Incorrect. Wrong cause."}
+    answer: [A]
+    explanation: "Automatic recovery is useful, but find and remove the loop first."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about storm control are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It prevents Layer 2 loops", explanation: "Incorrect. It limits their impact; STP prevents loops."}
+      - {id: B, text: "It replaces BPDU guard", explanation: "Incorrect. Complementary features."}
+      - {id: C, text: "Thresholds can be percent, bps or pps", explanation: "Correct. Depending on platform."}
+      - {id: D, text: "It applies only to trunk ports", explanation: "Incorrect. Usually configured on access ports."}
+      - {id: E, text: "It measures traffic arriving on the port", explanation: "Correct. Ingress measurement."}
+    answer: [C, E]
+    explanation: "Combine storm control with STP, PortFast and BPDU guard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: storm control prevents switching loops from forming."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. It only limits the flood."}
+      - {id: B, text: "False", explanation: "Correct. STP and BPDU guard prevent loops."}
+    answer: [B]
+    explanation: "Storm control limits the damage of a storm; STP and BPDU guard prevent the loop."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: if no falling threshold is configured, it is equal to the rising threshold."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is the default."}
+      - {id: B, text: "False", explanation: "Incorrect. The falling level defaults to the rising level."}
+    answer: [A]
+    explanation: "Set a lower falling level to avoid rapid toggling."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: 'storm-control action trap' sends an SNMP trap when the threshold is exceeded."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. It generates a trap."}
+      - {id: B, text: "False", explanation: "Incorrect. This is the trap action."}
+    answer: [A]
+    explanation: "Filtering still happens unless shutdown is configured."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0011
+    difficulty: hard
+    type: scenario
+    question: |-
+      Users of a video multicast application on Gi1/0/30 report frequent freezes since storm control was deployed. Refer to the configuration. What is the likely cause?
+      ```
+      interface GigabitEthernet1/0/30
+       storm-control broadcast level 1.00
+       storm-control multicast level 0.50
+      ```
+    choices:
+      - {id: A, text: "Storm control shuts the port every minute", explanation: "Incorrect. No shutdown action is configured."}
+      - {id: B, text: "Storm control filters only broadcast, so it cannot affect a multicast application", explanation: "Incorrect. Multicast has its own threshold."}
+      - {id: C, text: "The multicast threshold is too low for the legitimate video stream", explanation: "Correct. Raise it or exclude that port."}
+      - {id: D, text: "Broadcast level 1.00 blocks multicast as well", explanation: "Incorrect. Each type is measured separately."}
+    answer: [C]
+    explanation: "Set thresholds based on measured normal traffic for each port role."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0012
+    difficulty: medium
+    type: single
+    question: "Which command shows storm control state and current levels?"
+    choices:
+      - {id: A, text: "show spanning-tree", explanation: "Incorrect. STP status only."}
+      - {id: B, text: "show interfaces counters errors", explanation: "Incorrect. Shows errors, not storm control."}
+      - {id: C, text: "show errdisable recovery", explanation: "Incorrect. Recovery settings only."}
+      - {id: D, text: "show storm-control", explanation: "Correct. Shows upper, lower, current and filter state."}
+    answer: [D]
+    explanation: "Add an interface and traffic type to narrow the output."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which log message indicates that storm control filtered traffic?"
+    choices:
+      - {id: A, text: "%STORM_CONTROL-3-FILTERED", explanation: "Correct. Storm detected and filtered."}
+      - {id: B, text: "%SPANTREE-2-BLOCK_BPDUGUARD", explanation: "Incorrect. BPDU guard event."}
+      - {id: C, text: "%LINK-3-UPDOWN", explanation: "Incorrect. Interface state change."}
+      - {id: D, text: "%PM-4-ERR_RECOVER", explanation: "Incorrect. Err-disable recovery event."}
+    answer: [A]
+    explanation: "With the shutdown action, an err-disable message follows."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0014
+    difficulty: hard
+    type: scenario
+    question: "An engineer applies 'storm-control broadcast level 0.10' to all access ports and the same value to the trunk uplinks of a large distribution switch. Soon after, ARP and DHCP fail intermittently across many VLANs. What is the problem?"
+    choices:
+      - {id: A, text: "Access ports cannot use storm control together with DHCP snooping", explanation: "Incorrect. They can."}
+      - {id: B, text: "Storm control on trunks forces STP reconvergence", explanation: "Incorrect. It does not affect STP."}
+      - {id: C, text: "0.10 is not a valid level", explanation: "Incorrect. It is valid."}
+      - {id: D, text: "The uplink limit drops legitimate aggregated broadcast", explanation: "Correct. Uplinks carry broadcasts from many hosts."}
+    answer: [D]
+    explanation: "Use higher thresholds on uplinks or rely on access-port limits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two actions can storm control take besides dropping excess traffic? (Choose two.)"
+    choices:
+      - {id: A, text: "trap (send an SNMP trap)", explanation: "Correct. Alert sent."}
+      - {id: B, text: "disable STP", explanation: "Incorrect. No."}
+      - {id: C, text: "reload the switch", explanation: "Incorrect. No."}
+      - {id: D, text: "shutdown (err-disable the port)", explanation: "Correct. Port shut down."}
+      - {id: E, text: "move the port to another VLAN", explanation: "Incorrect. No."}
+    answer: [A, D]
+    explanation: "Without a configured action, the default is filtering only."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0016
+    difficulty: easy
+    type: single
+    question: "What is the main purpose of storm control?"
+    choices:
+      - {id: A, text: "To limit floods of broadcast, multicast or unicast traffic on a port", explanation: "Correct. Protects the network from storms."}
+      - {id: B, text: "To encrypt broadcast traffic between switches", explanation: "Incorrect. No."}
+      - {id: C, text: "To elect the root bridge in each VLAN", explanation: "Incorrect. STP function."}
+      - {id: D, text: "To learn MAC addresses faster", explanation: "Incorrect. No."}
+    answer: [A]
+    explanation: "It is a Layer 2 protection feature measured each second."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0017
+    difficulty: medium
+    type: single
+    question: "Which configuration limits broadcasts on Gi1/0/40 to 500 packets per second, resuming below 300?"
+    choices:
+      - {id: A, text: "storm-control pps broadcast 500", explanation: "Incorrect. Invalid order."}
+      - {id: B, text: "storm-control broadcast level pps 500 300", explanation: "Correct. pps thresholds."}
+      - {id: C, text: "storm-control broadcast bps 500 300", explanation: "Incorrect. Not the right keyword order."}
+      - {id: D, text: "storm-control broadcast level 500 300", explanation: "Incorrect. Without 'pps' the values are percentages, and 500% is invalid."}
+    answer: [B]
+    explanation: "Not every platform supports pps or a falling level; check the platform documentation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output taken a few minutes after a loop was removed. Which statement is correct?
+      ```
+      SW1# show storm-control Gi1/0/5 broadcast
+      Interface  Filter State   Upper        Lower        Current
+      ---------  -------------  -----------  -----------  ----------
+      Gi1/0/5    Forwarding         1.00%        0.50%         0.02%
+      ```
+    choices:
+      - {id: A, text: "Storm control is disabled on Gi1/0/5", explanation: "Incorrect. Thresholds are configured."}
+      - {id: B, text: "The thresholds must be reset manually after a storm", explanation: "Incorrect. No manual reset is needed for filter mode."}
+      - {id: C, text: "Broadcasts are forwarded again; the current level is below 0.50%", explanation: "Correct. The storm ended."}
+      - {id: D, text: "The port is still err-disabled", explanation: "Incorrect. Forwarding means it passes traffic."}
+    answer: [C]
+    explanation: "Forwarding resumes automatically when traffic falls below the lower threshold."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0019
+    difficulty: medium
+    type: single
+    question: "On which ports is storm control usually configured with the strictest thresholds?"
+    choices:
+      - {id: A, text: "Trunk uplinks to the core", explanation: "Incorrect. Uplinks aggregate many hosts."}
+      - {id: B, text: "Ports in the shutdown state", explanation: "Incorrect. No traffic."}
+      - {id: C, text: "Router-facing routed ports", explanation: "Incorrect. Rarely needed there."}
+      - {id: D, text: "Access ports connected to end users", explanation: "Correct. They should never send floods."}
+    answer: [D]
+    explanation: "Thresholds depend on the role of each port."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.c-q0020
+    difficulty: medium
+    type: single
+    question: "A storm control threshold is configured as 'level 5.00' for multicast on a 100 Mbps port. Approximately how much multicast traffic is allowed?"
+    choices:
+      - {id: A, text: "500 kbps", explanation: "Incorrect. That is 0.5%."}
+      - {id: B, text: "50 Mbps", explanation: "Incorrect. That is 50%."}
+      - {id: C, text: "5 Mbps", explanation: "Correct. 5% of 100 Mbps."}
+      - {id: D, text: "5 Gbps", explanation: "Incorrect. More than the port speed."}
+    answer: [C]
+    explanation: "Percentages are relative to the port's operating speed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"]
+    source: original

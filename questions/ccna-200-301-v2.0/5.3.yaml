@@ -1,0 +1,299 @@
+certification: ccna-200-301-v2.0
+topic: "5.3"
+questions:
+  - id: ccna-200-301-v2.0-5.3-q0001
+    difficulty: easy
+    type: single
+    question: "Which management approach configures each device individually through the console, SSH or a device web UI?"
+    choices:
+      - {id: A, text: "Controller-based management with northbound APIs", explanation: "Incorrect. Centralized controller."}
+      - {id: B, text: "Device-based", explanation: "Correct. Each device is managed on its own."}
+      - {id: C, text: "Infrastructure as code with a Git repository", explanation: "Incorrect. Desired state in a repository."}
+      - {id: D, text: "Cloud-based management from a vendor dashboard", explanation: "Incorrect. Managed from the vendor's cloud."}
+    answer: [B]
+    explanation: "Device-based management is simple but does not scale and leads to drift."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0002
+    difficulty: easy
+    type: single
+    question: "In cloud-based management such as Cisco Meraki, where does user data traffic flow?"
+    choices:
+      - {id: A, text: "Only over IPsec tunnels to the vendor", explanation: "Incorrect. Not how the data plane works."}
+      - {id: B, text: "Through the vendor's cloud dashboard for every packet", explanation: "Incorrect. Only management traffic goes to the cloud."}
+      - {id: C, text: "Through a controller in the company data center", explanation: "Incorrect. That is controller-based."}
+      - {id: D, text: "Locally through the devices", explanation: "Correct. The data plane stays on site."}
+    answer: [D]
+    explanation: "If the cloud connection is lost, devices keep forwarding with the last configuration but cannot be changed from the dashboard."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0003
+    difficulty: easy
+    type: single
+    question: "Which API sits between a controller and the network devices it manages?"
+    choices:
+      - {id: A, text: "Southbound API", explanation: "Correct. Examples: NETCONF, SSH, SNMP."}
+      - {id: B, text: "Northbound API", explanation: "Incorrect. Northbound faces applications and engineers."}
+      - {id: C, text: "Eastbound API", explanation: "Incorrect. Not the term used for this."}
+      - {id: D, text: "Public cloud API", explanation: "Incorrect. Not specific to controllers."}
+    answer: [A]
+    explanation: "Northbound APIs (often REST) let applications talk to the controller."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0004
+    difficulty: medium
+    type: single
+    question: "What makes infrastructure as code (IaC) different from simple automation scripts?"
+    choices:
+      - {id: A, text: "The desired state lives in version control as the reviewed source of truth", explanation: "Correct. Changes go through review, tests and CI/CD."}
+      - {id: B, text: "Scripts cannot use SSH", explanation: "Incorrect. Scripts often use SSH."}
+      - {id: C, text: "IaC needs no tooling at all", explanation: "Incorrect. Tools such as Terraform or Ansible apply the state."}
+      - {id: D, text: "IaC runs faster because it uses compiled languages", explanation: "Incorrect. Speed is not the defining difference."}
+    answer: [A]
+    explanation: "IaC is usually declarative: you describe what you want, and the tool works out how."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0005
+    difficulty: medium
+    type: scenario
+    question: "An engineer manually changes the NTP server on a switch that is managed by an IaC pipeline. The next pipeline run reverts it. Why?"
+    choices:
+      - {id: A, text: "NTP changes always revert after 24 hours", explanation: "Incorrect. No such behavior."}
+      - {id: B, text: "The manual change was drift from the repository, so the tool restored the desired state", explanation: "Correct. The repository is the source of truth."}
+      - {id: C, text: "The pipeline uses SNMP, which overwrites all settings", explanation: "Incorrect. Not the reason."}
+      - {id: D, text: "The switch rejected the manual command because it was managed by a pipeline", explanation: "Incorrect. The switch accepted it."}
+    answer: [B]
+    explanation: "With IaC, change the file through a reviewed pull request, not the device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which two are examples of controller-based management? (Choose two.)"
+    choices:
+      - {id: A, text: "Cisco Catalyst Center for the enterprise campus", explanation: "Correct. Formerly DNA Center."}
+      - {id: B, text: "A single Python script on a laptop", explanation: "Incorrect. Automation-based."}
+      - {id: C, text: "A Git repository with YAML variables", explanation: "Incorrect. That is the IaC source of truth."}
+      - {id: D, text: "A wireless LAN controller managing lightweight APs", explanation: "Correct. WLC manages APs centrally."}
+      - {id: E, text: "Typing commands over SSH on each switch", explanation: "Incorrect. Device-based."}
+    answer: [A, D]
+    explanation: "Other examples: Catalyst SD-WAN Manager and APIC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0007
+    difficulty: medium
+    type: single
+    question: "What is a key disadvantage of device-based management at scale?"
+    choices:
+      - {id: A, text: "It needs a constant Internet connection to the vendor cloud", explanation: "Incorrect. That is cloud-based."}
+      - {id: B, text: "It cannot be used when the controller fails", explanation: "Incorrect. Device access is the emergency path."}
+      - {id: C, text: "It requires Git", explanation: "Incorrect. Not required."}
+      - {id: D, text: "Repeated manual changes cause errors and drift", explanation: "Correct. No central record and slow changes."}
+    answer: [D]
+    explanation: "Console and SSH remain the emergency path when other systems fail."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: with cloud-managed devices, user traffic always passes through the vendor's cloud."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Only management traffic goes to the cloud."}
+      - {id: B, text: "False", explanation: "Correct. Forwarding stays local."}
+    answer: [B]
+    explanation: "Cloud management moves the management plane, not the data plane."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: IaC typically uses a declarative description of the desired state."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. You describe the end state; the tool calculates changes."}
+      - {id: B, text: "False", explanation: "Incorrect. IaC is usually declarative."}
+    answer: [A]
+    explanation: "Tools such as Terraform use plan and apply steps."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: after adopting a controller, console and SSH access to devices are no longer needed."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. They remain the emergency path."}
+      - {id: B, text: "False", explanation: "Correct. Direct access is still needed when the controller or cloud fails."}
+    answer: [B]
+    explanation: "Keep secure local access and out-of-band management."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0011
+    difficulty: hard
+    type: scenario
+    question: "A company must change the NTP server on 60 branch switches. Which approach provides peer review, automated testing and one-command rollback?"
+    choices:
+      - {id: A, text: "Device-based: 60 SSH sessions with a checklist", explanation: "Incorrect. No review pipeline or rollback."}
+      - {id: B, text: "IaC: edit the repo file, open a pull request, test in CI/CD, then apply", explanation: "Correct. Rollback with git revert."}
+      - {id: C, text: "Automation-based: one Python script run from a laptop", explanation: "Incorrect. Fast, but review and rollback depend on discipline."}
+      - {id: D, text: "Cloud-based: edit the dashboard template", explanation: "Incorrect. Fast, but without code review."}
+    answer: [B]
+    explanation: "IaC adds review, testing, an audit trail and drift detection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0012
+    difficulty: medium
+    type: single
+    question: "Which protocol is commonly used as a northbound API on a controller?"
+    choices:
+      - {id: A, text: "REST over HTTPS", explanation: "Correct. Applications call REST APIs on the controller."}
+      - {id: B, text: "Syslog", explanation: "Incorrect. Logging protocol."}
+      - {id: C, text: "CDP", explanation: "Incorrect. Discovery protocol."}
+      - {id: D, text: "SNMP", explanation: "Incorrect. Usually southbound."}
+    answer: [A]
+    explanation: "Southbound protocols include NETCONF, SSH and SNMP."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0013
+    difficulty: medium
+    type: single
+    question: "Which approach is best described as 'the network is configured through intent and policies that a central system translates into device configuration'?"
+    choices:
+      - {id: A, text: "Device-based management through the console", explanation: "Incorrect. Configuration is per device."}
+      - {id: B, text: "Controller-based", explanation: "Correct. The controller translates intent into configuration."}
+      - {id: C, text: "Automation-based with a procedural script", explanation: "Incorrect. Scripts execute steps."}
+      - {id: D, text: "Manual documentation", explanation: "Incorrect. Not a management approach."}
+    answer: [B]
+    explanation: "Example intent: 'Guest VLAN is isolated from the internal network'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. What does it represent?
+      ```text
+      $ git diff main -- group_vars/branch_switches.yml
+      -  - 192.0.2.10
+      +  - 192.0.2.123
+      $ ansible-playbook -i inventory.yml site.yml --check --diff
+      ```
+    choices:
+      - {id: A, text: "An IaC change previewed with a dry run", explanation: "Correct. The repository file changes first."}
+      - {id: B, text: "A controller southbound API call", explanation: "Incorrect. No controller shown."}
+      - {id: C, text: "A device-based change made directly on a switch", explanation: "Incorrect. The change is in a file."}
+      - {id: D, text: "A cloud dashboard template change", explanation: "Incorrect. No dashboard involved."}
+    answer: [A]
+    explanation: "In IaC the file changes and the devices are then made to match it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two are advantages of cloud-based management? (Choose two.)"
+    choices:
+      - {id: A, text: "A single view across distributed sites", explanation: "Correct. Central visibility."}
+      - {id: B, text: "Zero-touch provisioning for new sites", explanation: "Correct. Devices pull their configuration."}
+      - {id: C, text: "Full CLI flexibility on every device", explanation: "Incorrect. Less flexibility than full CLI."}
+      - {id: D, text: "No dependence on Internet connectivity for management", explanation: "Incorrect. Management needs the cloud."}
+      - {id: E, text: "No subscription or license costs", explanation: "Incorrect. Subscriptions are typical."}
+    answer: [A, B]
+    explanation: "Disadvantages include Internet dependency, licensing and data sovereignty questions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0016
+    difficulty: medium
+    type: single
+    question: "Which approach uses Python with libraries like Netmiko, or Ansible playbooks, to push the same steps to many devices?"
+    choices:
+      - {id: A, text: "Controller intent only", explanation: "Incorrect. Controller-based."}
+      - {id: B, text: "Cloud-based", explanation: "Incorrect. Vendor dashboard."}
+      - {id: C, text: "Device-based", explanation: "Incorrect. Manual."}
+      - {id: D, text: "Automation-based", explanation: "Correct. Scripts and tools execute changes programmatically."}
+    answer: [D]
+    explanation: "Automation is fast and consistent, but a script error is repeated on every device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0017
+    difficulty: easy
+    type: single
+    question: "An audit finds that 12 of 60 identical branch switches have slightly different settings from the standard. What is this called?"
+    choices:
+      - {id: A, text: "A routing loop caused by static routes", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Differences from the intended or standard configuration", explanation: "Correct. Often caused by manual changes."}
+      - {id: C, text: "Clock differences between devices", explanation: "Incorrect. That is an NTP issue."}
+      - {id: D, text: "The time a configuration takes to reach a device over the WAN", explanation: "Incorrect. Not drift."}
+    answer: [B]
+    explanation: "IaC detects drift by comparing devices with the repository."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0018
+    difficulty: hard
+    type: scenario
+    question: "A branch loses its Internet link for two hours. The branch switches are cloud-managed. What is the expected behavior?"
+    choices:
+      - {id: A, text: "All switching stops until the cloud connection returns", explanation: "Incorrect. Forwarding continues."}
+      - {id: B, text: "The switches automatically become controller-managed", explanation: "Incorrect. No."}
+      - {id: C, text: "Forwarding continues, but the dashboard cannot push changes", explanation: "Correct. Management plane is unavailable."}
+      - {id: D, text: "The switches reset to factory defaults", explanation: "Incorrect. No."}
+    answer: [C]
+    explanation: "Local console or SSH access is the fallback for urgent changes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0019
+    difficulty: medium
+    type: single
+    question: "Which plane of the network stays on the devices in all five management approaches?"
+    choices:
+      - {id: A, text: "Policy plane", explanation: "Incorrect. Not a standard term here."}
+      - {id: B, text: "Application plane", explanation: "Incorrect. Applications are outside the devices."}
+      - {id: C, text: "Data plane", explanation: "Correct. Packet forwarding always happens on the devices."}
+      - {id: D, text: "Management plane", explanation: "Incorrect. It moves to the cloud, controller or repository depending on the approach."}
+    answer: [C]
+    explanation: "The approaches differ in where configuration lives and how it is changed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0020
+    difficulty: medium
+    type: single
+    question: "Which Terraform workflow step shows what will change without applying it?"
+    choices:
+      - {id: A, text: "destroy", explanation: "Incorrect. Removes resources."}
+      - {id: B, text: "init", explanation: "Incorrect. Initializes the working directory."}
+      - {id: C, text: "apply", explanation: "Incorrect. Applies the changes."}
+      - {id: D, text: "plan", explanation: "Correct. Previews the changes."}
+    answer: [D]
+    explanation: "Ansible's equivalent preview is '--check --diff'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: ccna-200-301-v2.0-5.3-q0021
+    difficulty: hard
+    type: scenario
+    question: "A controller manages 200 switches. The controller loses power and is down for a day. Which statement is correct?"
+    choices:
+      - {id: A, text: "Switches keep forwarding; central changes and assurance pause until it returns", explanation: "Correct. The controller is a key point to protect and make redundant."}
+      - {id: B, text: "The switches stop forwarding because they depend on the controller for every frame", explanation: "Incorrect. The data plane is local."}
+      - {id: C, text: "All switches revert to VLAN 1 only", explanation: "Incorrect. No."}
+      - {id: D, text: "Each switch automatically becomes a controller", explanation: "Incorrect. No."}
+    answer: [A]
+    explanation: "Plan controller redundancy and keep device-level emergency access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc7426", "https://www.rfc-editor.org/rfc/rfc6241", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original

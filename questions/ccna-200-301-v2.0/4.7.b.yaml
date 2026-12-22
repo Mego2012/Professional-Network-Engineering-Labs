@@ -1,0 +1,304 @@
+certification: ccna-200-301-v2.0
+topic: "4.7.b"
+questions:
+  - id: ccna-200-301-v2.0-4.7.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which attack does Dynamic ARP Inspection prevent?"
+    choices:
+      - {id: A, text: "Rogue DHCP servers handing out false default gateways", explanation: "Incorrect. That is DHCP snooping."}
+      - {id: B, text: "VLAN hopping with double tagging", explanation: "Incorrect. Mitigated by native VLAN practices."}
+      - {id: C, text: "Telnet brute-force attacks on the management interface", explanation: "Incorrect. Not ARP related."}
+      - {id: D, text: "ARP spoofing (poisoning)", explanation: "Correct. DAI validates IP-to-MAC bindings in ARP packets."}
+    answer: [D]
+    explanation: "DAI compares ARP packets with DHCP snooping bindings and ARP ACLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which feature must be in place before enabling DAI in a DHCP environment?"
+    choices:
+      - {id: A, text: "RA guard on every access port", explanation: "Incorrect. IPv6 feature."}
+      - {id: B, text: "Storm control on every uplink", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "Port security with sticky MAC addresses on every access port", explanation: "Incorrect. Not required."}
+      - {id: D, text: "DHCP snooping on the same VLANs", explanation: "Correct. DAI uses its binding table."}
+    answer: [D]
+    explanation: "Without bindings, DAI drops ARP from all untrusted ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0003
+    difficulty: medium
+    type: single
+    question: "What is the default DAI rate limit on untrusted interfaces?"
+    choices:
+      - {id: A, text: "100 ARP packets per second", explanation: "Incorrect. Too high."}
+      - {id: B, text: "1 ARP packet per second", explanation: "Incorrect. Too low."}
+      - {id: C, text: "15 ARP packets per second", explanation: "Correct. Exceeding it err-disables the port."}
+      - {id: D, text: "No limit", explanation: "Incorrect. Untrusted ports have a default limit."}
+    answer: [C]
+    explanation: "Trusted ports have no rate limit by default."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0004
+    difficulty: medium
+    type: scenario
+    question: "After enabling DAI on VLAN 10, the printer at 192.168.10.200 (static IP) stops working. DHCP clients are fine. What is the fix?"
+    choices:
+      - {id: A, text: "Add an ARP ACL for it and apply it with 'ip arp inspection filter'", explanation: "Correct. Static hosts need explicit bindings."}
+      - {id: B, text: "Disable DAI on VLAN 10 and rely on DHCP snooping alone for ARP protection", explanation: "Incorrect. Removes protection."}
+      - {id: C, text: "Enable DHCP on the printer so it gets a binding", explanation: "Incorrect. Possible, but the question is about keeping a static IP."}
+      - {id: D, text: "Configure 'ip dhcp snooping trust' on the printer port", explanation: "Incorrect. DHCP trust does not affect DAI."}
+    answer: [A]
+    explanation: "Example: arp access-list STATIC / permit ip host 192.168.10.200 mac host 0011.2233.4455; ip arp inspection filter STATIC vlan 10."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the log. What does it indicate?
+      ```
+      %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi1/0/7, vlan 10.([0011.2233.4499/192.168.10.1/...
+      ```
+    choices:
+      - {id: A, text: "DHCP snooping is disabled on VLAN 10", explanation: "Incorrect. The message shows DAI checking bindings."}
+      - {id: B, text: "A legitimate ARP request from the default gateway was forwarded", explanation: "Incorrect. The ARP was denied."}
+      - {id: C, text: "The port exceeded the DAI rate limit of 15 packets per second", explanation: "Incorrect. That would be an err-disable message."}
+      - {id: D, text: "A host on Gi1/0/7 claimed 192.168.10.1 with a MAC not in the bindings", explanation: "Correct. Likely an ARP poisoning attempt."}
+    answer: [D]
+    explanation: "Spoofing the gateway address is the typical man-in-the-middle technique."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      After enabling DAI on SW2, the trunk to SW1 goes err-disabled during busy hours. Refer to the output. What is the fix?
+      ```
+      SW2# show ip arp inspection interfaces Gi1/0/48
+       Interface        Trust State     Rate (pps)    Burst Interval
+       ---------------  -----------     ----------    --------------
+       Gi1/0/48         Untrusted               15                 1
+      ```
+    choices:
+      - {id: A, text: "Configure 'ip arp inspection validate ip' only", explanation: "Incorrect. Validation adds checks; it does not raise limits."}
+      - {id: B, text: "Trust the uplink with 'ip arp inspection trust'", explanation: "Correct. ARP from many hosts crosses it."}
+      - {id: C, text: "Disable DHCP snooping on the trunk interface", explanation: "Incorrect. Does not address DAI."}
+      - {id: D, text: "Increase the DHCP snooping rate limit on Gi1/0/48 to allow more DHCP traffic", explanation: "Incorrect. DHCP rate limit is separate."}
+    answer: [B]
+    explanation: "Uplinks between switches should be trusted; each switch inspects ARP on its own access ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which command enables additional validation of source MAC, destination MAC and IP address in ARP packets?"
+    choices:
+      - {id: A, text: "ip arp inspection check all", explanation: "Incorrect. Not valid."}
+      - {id: B, text: "ip arp inspection validate src-mac dst-mac ip", explanation: "Correct. All checks in one command."}
+      - {id: C, text: "ip arp inspection validate src-mac, followed by separate commands for dst-mac and ip", explanation: "Incorrect. Separate commands replace each other."}
+      - {id: D, text: "arp inspection validate full", explanation: "Incorrect. Not valid."}
+    answer: [B]
+    explanation: "Each new 'validate' command replaces the previous one."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0008
+    difficulty: easy
+    type: true-false
+    question: "True or false: DAI inspects ARP packets on trusted ports."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. Trusted ports bypass inspection."}
+      - {id: B, text: "False", explanation: "Correct. Only untrusted ports are inspected."}
+    answer: [B]
+    explanation: "Configure trusted ports carefully, because ARP arriving on them is never checked."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0009
+    difficulty: medium
+    type: true-false
+    question: "True or false: entering 'ip arp inspection validate src-mac' and then 'ip arp inspection validate ip' results in both checks being active."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The second command replaces the first."}
+      - {id: B, text: "False", explanation: "Correct. Write all options in a single command."}
+    answer: [B]
+    explanation: "Use: ip arp inspection validate src-mac dst-mac ip."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: exceeding the DAI rate limit on an untrusted port puts the port into err-disabled state."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. This is the default reaction."}
+      - {id: B, text: "False", explanation: "Incorrect. The port is err-disabled."}
+    answer: [A]
+    explanation: "Recover manually or with errdisable recovery."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two sources can DAI use to validate ARP packets? (Choose two.)"
+    choices:
+      - {id: A, text: "The DHCP snooping binding table", explanation: "Correct. Dynamic bindings."}
+      - {id: B, text: "ARP ACLs applied with 'ip arp inspection filter'", explanation: "Correct. Static bindings."}
+      - {id: C, text: "The routing table of the default gateway", explanation: "Incorrect. Not used."}
+      - {id: D, text: "The MAC address table only", explanation: "Incorrect. DAI needs IP-to-MAC mappings."}
+      - {id: E, text: "The STP topology", explanation: "Incorrect. Unrelated."}
+    answer: [A, B]
+    explanation: "DHCP clients are checked against bindings; static hosts are handled with ARP ACLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0012
+    difficulty: medium
+    type: single
+    question: "Which command enables DAI for VLAN 30?"
+    choices:
+      - {id: A, text: "arp inspection enable vlan 30", explanation: "Incorrect. Not valid."}
+      - {id: B, text: "ip arp inspection vlan 30", explanation: "Correct. Enables DAI per VLAN."}
+      - {id: C, text: "ip arp inspection trust vlan 30", explanation: "Incorrect. Trust is an interface command."}
+      - {id: D, text: "ip dhcp snooping vlan 30 arp", explanation: "Incorrect. Not valid."}
+    answer: [B]
+    explanation: "Verify with 'show ip arp inspection vlan 30'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. Which statement is correct?
+      ```
+      SW1# show ip arp inspection statistics vlan 10
+       Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+       ----      ---------        -------     ----------      ---------
+         10          45210            312            312              0
+      ```
+    choices:
+      - {id: A, text: "DAI is not enabled on VLAN 10", explanation: "Incorrect. Statistics show active inspection."}
+      - {id: B, text: "All ARP packets are being dropped on VLAN 10 because DAI is in strict mode", explanation: "Incorrect. 45210 were forwarded."}
+      - {id: C, text: "ARP ACLs are dropping the packets on VLAN 10", explanation: "Incorrect. ACL drops are 0."}
+      - {id: D, text: "312 ARPs were dropped for not matching the DHCP snooping bindings", explanation: "Correct. DHCP drops count binding mismatches."}
+    answer: [D]
+    explanation: "Check which hosts generated the drops; they may be attackers or static hosts without ARP ACLs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0014
+    difficulty: medium
+    type: single
+    question: "Where does DAI apply its inspection?"
+    choices:
+      - {id: A, text: "On DHCP packets only", explanation: "Incorrect. That is DHCP snooping."}
+      - {id: B, text: "On routed interfaces only, as part of the ARP process of the router", explanation: "Incorrect. DAI is a VLAN feature on switches."}
+      - {id: C, text: "On all IP packets in the VLAN", explanation: "Incorrect. Only ARP is inspected."}
+      - {id: D, text: "On ARP packets received on untrusted ports in the enabled VLANs", explanation: "Correct. Ingress inspection."}
+    answer: [D]
+    explanation: "IP Source Guard extends similar checks to all IP traffic."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0015
+    difficulty: hard
+    type: scenario
+    question: "An engineer enables DAI on VLAN 50 before enabling DHCP snooping on that VLAN. What is the immediate impact?"
+    choices:
+      - {id: A, text: "None, because DAI only logs violations until DHCP snooping is enabled", explanation: "Incorrect. DAI drops invalid ARPs."}
+      - {id: B, text: "Hosts on untrusted ports lose connectivity as their ARP is dropped", explanation: "Correct. There are no bindings to validate against."}
+      - {id: C, text: "Only static hosts are affected", explanation: "Incorrect. All hosts on untrusted ports are affected."}
+      - {id: D, text: "The switch automatically enables DHCP snooping", explanation: "Incorrect. It does not."}
+    answer: [B]
+    explanation: "Always enable DHCP snooping first, let bindings populate, then enable DAI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two devices typically need ARP ACL entries when DAI is enabled? (Choose two.)"
+    choices:
+      - {id: A, text: "A DHCP client phone", explanation: "Incorrect. Has a binding."}
+      - {id: B, text: "A printer with a static IP address", explanation: "Correct. No DHCP binding exists."}
+      - {id: C, text: "A trunk to another switch", explanation: "Incorrect. Trust the trunk instead."}
+      - {id: D, text: "A DHCP client laptop", explanation: "Incorrect. Has a binding."}
+      - {id: E, text: "A server with a manually configured IP on an untrusted port", explanation: "Correct. No DHCP binding exists."}
+    answer: [B, E]
+    explanation: "Alternatively, connect static devices to trusted ports where policy allows."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0017
+    difficulty: easy
+    type: single
+    question: "Which interface command makes a port trusted for DAI?"
+    choices:
+      - {id: A, text: "ip dhcp snooping trust", explanation: "Incorrect. DHCP snooping trust."}
+      - {id: B, text: "switchport trust arp", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "ip arp inspection trust", explanation: "Correct. DAI trust."}
+      - {id: D, text: "arp trust", explanation: "Incorrect. Not valid."}
+    answer: [C]
+    explanation: "Typically used on uplinks and router-facing ports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0018
+    difficulty: hard
+    type: scenario
+    question: "A switch has DAI enabled on VLAN 20 with default settings. A virtualization host on Gi1/0/3 runs 40 VMs and the port goes err-disabled each morning. What is the best fix?"
+    choices:
+      - {id: A, text: "Disable DAI on VLAN 20", explanation: "Incorrect. Removes protection for everyone."}
+      - {id: B, text: "Configure 'ip dhcp snooping trust' on Gi1/0/3", explanation: "Incorrect. DHCP trust does not change DAI limits."}
+      - {id: C, text: "Add 'storm-control broadcast level 0.5' on Gi1/0/3", explanation: "Incorrect. Storm control does not change DAI limits."}
+      - {id: D, text: "Raise the DAI rate limit on Gi1/0/3", explanation: "Correct. 15 pps is too low for 40 VMs."}
+    answer: [D]
+    explanation: "Example: 'ip arp inspection limit rate 100' on the interface."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0019
+    difficulty: medium
+    type: single
+    question: "Which command shows the DAI trust state and rate limit of interfaces?"
+    choices:
+      - {id: A, text: "show interfaces status err-disabled", explanation: "Incorrect. Shows only err-disabled ports."}
+      - {id: B, text: "show arp detail", explanation: "Incorrect. Not valid on IOS."}
+      - {id: C, text: "show ip dhcp snooping", explanation: "Incorrect. Shows DHCP trust."}
+      - {id: D, text: "show ip arp inspection interfaces", explanation: "Correct. Shows trust state, rate and burst interval."}
+    answer: [D]
+    explanation: "Combine with 'show ip arp inspection statistics'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.7.b-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on SW1. Which ARP reply is dropped by DAI on untrusted port Gi1/0/4?
+      ```
+      ip dhcp snooping
+      ip dhcp snooping vlan 10
+      ip arp inspection vlan 10
+      ip arp inspection validate src-mac
+      ! binding on Gi1/0/4: MAC 0011.2233.4444  IP 192.168.10.44  VLAN 10
+      ```
+    choices:
+      - {id: A, text: "Ethernet source 0011.2233.4444, ARP sender 0011.2233.4444 / 192.168.10.1", explanation: "Correct. The sender IP does not match the binding for that MAC and port."}
+      - {id: B, text: "Any ARP reply that arrives on the trusted uplink toward the distribution switch", explanation: "Incorrect. ARP on trusted ports is not inspected."}
+      - {id: C, text: "Ethernet source 0011.2233.4444, ARP sender 0011.2233.4444 / 192.168.10.44", explanation: "Incorrect. This matches the binding and passes the src-mac check."}
+      - {id: D, text: "A gratuitous ARP from 0011.2233.4444 announcing 192.168.10.44", explanation: "Incorrect. It matches the binding."}
+    answer: [A]
+    explanation: "DAI compares the sender MAC/IP pair in the ARP body with the bindings; src-mac validation also compares the Ethernet source with the ARP sender MAC."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc826"]
+    source: original

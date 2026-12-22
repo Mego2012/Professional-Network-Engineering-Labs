@@ -1,0 +1,296 @@
+certification: ccna-200-301-v2.0
+topic: "4.2"
+questions:
+  - id: ccna-200-301-v2.0-4.2-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport do SCP and SFTP use?"
+    choices:
+      - {id: A, text: "SSH on TCP 22", explanation: "Correct. Both run over SSH."}
+      - {id: B, text: "TCP 21, the FTP control connection", explanation: "Incorrect. That is FTP."}
+      - {id: C, text: "UDP 69, the same port that TFTP uses for file transfer", explanation: "Incorrect. That is TFTP."}
+      - {id: D, text: "TCP 443 inside an HTTPS session", explanation: "Incorrect. That is HTTPS."}
+    answer: [A]
+    explanation: "SSH provides encryption, integrity and authentication for both."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0002
+    difficulty: easy
+    type: single
+    question: "Which file transfer protocol has no authentication and runs over UDP 69?"
+    choices:
+      - {id: A, text: "FTP", explanation: "Incorrect. FTP uses TCP 21 with clear-text passwords."}
+      - {id: B, text: "SCP", explanation: "Incorrect. SCP uses SSH."}
+      - {id: C, text: "SFTP", explanation: "Incorrect. SFTP uses SSH."}
+      - {id: D, text: "TFTP", explanation: "Correct. No authentication, no encryption."}
+    answer: [D]
+    explanation: "TFTP is still common in labs but should be avoided in production."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0003
+    difficulty: medium
+    type: single
+    question: "Which command copies the running configuration from R1 to an SCP server at 192.0.2.50 as user backup?"
+    choices:
+      - {id: A, text: "copy scp://backup@192.0.2.50/r1.cfg running-config", explanation: "Incorrect. Direction is reversed."}
+      - {id: B, text: "copy running-config scp://backup@192.0.2.50/r1.cfg", explanation: "Correct. R1 acts as the SCP client."}
+      - {id: C, text: "scp running-config backup@192.0.2.50", explanation: "Incorrect. IOS uses the copy command."}
+      - {id: D, text: "copy running-config tftp://192.0.2.50/r1.cfg", explanation: "Incorrect. TFTP is not SCP."}
+    answer: [B]
+    explanation: "IOS prompts for the password and file name if not given in the URL."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0004
+    difficulty: medium
+    type: scenario
+    question: "An engineer wants to copy a new image from an SFTP server to the router's bootflash. Which command is correct?"
+    choices:
+      - {id: A, text: "archive download-sw sftp://192.0.2.60", explanation: "Incorrect. Not the generic copy method."}
+      - {id: B, text: "copy sftp:192.0.2.60 bootflash: image cat9k.bin user ops", explanation: "Incorrect. Not valid syntax."}
+      - {id: C, text: "copy bootflash:cat9k.bin sftp://ops@192.0.2.60/images/cat9k.bin", explanation: "Incorrect. This uploads from the router."}
+      - {id: D, text: "copy sftp://ops@192.0.2.60/images/cat9k.bin bootflash:", explanation: "Correct. Source first, destination second."}
+    answer: [D]
+    explanation: "IOS copy syntax is always 'copy <source> <destination>'; the URL names the protocol, user and server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two settings are needed for an IOS XE router to act as an SCP server? (Choose two.)"
+    choices:
+      - {id: A, text: "ip http server", explanation: "Incorrect. HTTP server is unrelated."}
+      - {id: B, text: "service password-encryption", explanation: "Incorrect. Unrelated to SCP."}
+      - {id: C, text: "ip scp server enable", explanation: "Correct. Enables the SCP server."}
+      - {id: D, text: "SSH with AAA exec authorization for a privilege-15 user", explanation: "Correct. SCP server needs authenticated, authorized privileged users."}
+      - {id: E, text: "ip tftp source-interface", explanation: "Incorrect. TFTP-related."}
+    answer: [C, D]
+    explanation: "Needed: SSH enabled, aaa new-model with login authentication and exec authorization, a level-15 user, and ip scp server enable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0006
+    difficulty: hard
+    type: scenario
+    question: |-
+      An engineer can SSH to R1 as 'ops' (privilege 15), but 'scp' from a laptop to R1's bootflash fails. Refer to the configuration. What is missing?
+      ```
+      aaa new-model
+      aaa authentication login default local
+      username ops privilege 15 secret CHANGE_ME_LAB_ONLY
+      ip ssh version 2
+      ```
+    choices:
+      - {id: A, text: "A TFTP server on the laptop", explanation: "Incorrect. Not related."}
+      - {id: B, text: "ip ssh version 1, because SCP on IOS only works over the original SSH protocol", explanation: "Incorrect. SCP works over SSHv2."}
+      - {id: C, text: "ip scp server enable and aaa authorization exec default local", explanation: "Correct. Both are required for the SCP server."}
+      - {id: D, text: "transport input telnet on the VTY lines so the file can be copied in clear text", explanation: "Incorrect. Telnet is not used by SCP."}
+    answer: [C]
+    explanation: "SSH login success does not mean SCP server is enabled."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0007
+    difficulty: medium
+    type: single
+    question: "Which command verifies the integrity of an image copied to bootflash before it is used?"
+    choices:
+      - {id: A, text: "verify /md5 bootflash:cat9k.bin", explanation: "Correct. Computes the hash to compare with the vendor's published value."}
+      - {id: B, text: "dir bootflash:", explanation: "Incorrect. Shows size and free space, not integrity."}
+      - {id: C, text: "show version", explanation: "Incorrect. Shows the running image."}
+      - {id: D, text: "show flash: checksum", explanation: "Incorrect. Not valid."}
+    answer: [A]
+    explanation: "Compare the hash with the value published by the vendor before changing the boot system statement."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0008
+    difficulty: medium
+    type: single
+    question: "What advantage does SFTP offer over SCP?"
+    choices:
+      - {id: A, text: "It does not need SSH and can run over UDP", explanation: "Incorrect. SFTP runs over SSH."}
+      - {id: B, text: "It does not require authentication", explanation: "Incorrect. SFTP authenticates users."}
+      - {id: C, text: "It uses a separate unencrypted data channel for faster transfers", explanation: "Incorrect. SFTP uses the encrypted SSH channel."}
+      - {id: D, text: "Full file operations such as listing, deleting and resuming", explanation: "Correct. SCP only copies."}
+    answer: [D]
+    explanation: "Both provide confidentiality and integrity; SFTP offers a richer file system protocol."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0009
+    difficulty: easy
+    type: true-false
+    question: "True or false: TFTP encrypts configuration files in transit."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. TFTP has no encryption or authentication."}
+      - {id: B, text: "False", explanation: "Correct. TFTP sends data in clear text."}
+    answer: [B]
+    explanation: "Use SCP or SFTP for configuration and image transfers."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0010
+    difficulty: medium
+    type: true-false
+    question: "True or false: a user with privilege level 1 can write files to bootflash: using the IOS SCP server."
+    choices:
+      - {id: A, text: "True", explanation: "Incorrect. The SCP server requires privilege 15."}
+      - {id: B, text: "False", explanation: "Correct. Lower privilege levels fail."}
+    answer: [B]
+    explanation: "Privileged access is required to read running-config or write to flash."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0011
+    difficulty: medium
+    type: true-false
+    question: "True or false: before copying a large image, 'dir bootflash:' helps confirm that enough free space exists."
+    choices:
+      - {id: A, text: "True", explanation: "Correct. dir shows total and free bytes."}
+      - {id: B, text: "False", explanation: "Incorrect. It is a recommended pre-check."}
+    answer: [A]
+    explanation: "Transfers that run out of space fail midway."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      R1 shows the error below while backing up to SCP. The server is reachable and the credentials work for SSH. What is the most likely cause?
+      ```
+      R1# copy running-config scp://backup@192.0.2.50/backups/r1.cfg
+      %Error opening scp://backup@192.0.2.50/backups/r1.cfg (No such file or directory)
+      ```
+    choices:
+      - {id: A, text: "SCP cannot copy running-config, only startup-config", explanation: "Incorrect. Both can be copied."}
+      - {id: B, text: "The 'backups' directory does not exist in the user's path on the server", explanation: "Correct. The path is usually relative to the user's home directory."}
+      - {id: C, text: "The file must end in .bin", explanation: "Incorrect. File names are free."}
+      - {id: D, text: "The router needs ip scp server enable", explanation: "Incorrect. R1 is the client here."}
+    answer: [B]
+    explanation: "Create the directory on the server or use the correct path."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0013
+    difficulty: medium
+    type: single
+    question: "Which port must be open on a firewall between a router and an SFTP server?"
+    choices:
+      - {id: A, text: "UDP 161", explanation: "Incorrect. SNMP."}
+      - {id: B, text: "TCP 21", explanation: "Incorrect. FTP control."}
+      - {id: C, text: "TCP 22", explanation: "Correct. SSH."}
+      - {id: D, text: "UDP 69", explanation: "Incorrect. TFTP."}
+    answer: [C]
+    explanation: "SCP and SFTP both run inside SSH, so only TCP 22 must be allowed for them."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0014
+    difficulty: hard
+    type: scenario
+    question: |-
+      After copying an image, the engineer runs the command below. What should be done next?
+      ```
+      R1# verify /md5 bootflash:c8000v-17.09.bin
+      ........................Done!
+      verify /md5 (bootflash:c8000v-17.09.bin) = 3f2a...e91
+      ```
+    choices:
+      - {id: A, text: "Delete the file, because verify /md5 only reports a hash when the file is corrupt", explanation: "Incorrect. The output does not indicate corruption."}
+      - {id: B, text: "Reload immediately, because the Done! message confirms that the file is valid", explanation: "Incorrect. Done! only means the hash was calculated."}
+      - {id: C, text: "Compare the hash with the vendor's published value", explanation: "Correct. A mismatch means a corrupt or modified file."}
+      - {id: D, text: "Copy the image again with TFTP to double-check it", explanation: "Incorrect. TFTP is less secure and adds nothing."}
+    answer: [C]
+    explanation: "Then update 'boot system', save the configuration and schedule the reload."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two security properties do SCP and SFTP provide that TFTP does not? (Choose two.)"
+    choices:
+      - {id: A, text: "Broadcast-based server discovery", explanation: "Incorrect. No."}
+      - {id: B, text: "Automatic image signing", explanation: "Incorrect. Signing is a separate mechanism."}
+      - {id: C, text: "Faster transfer over UDP", explanation: "Incorrect. SSH runs over TCP."}
+      - {id: D, text: "User authentication", explanation: "Correct. Users must log in."}
+      - {id: E, text: "Confidentiality through encryption", explanation: "Correct. SSH encrypts the session."}
+    answer: [D, E]
+    explanation: "SSH also provides integrity protection for the transferred data."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0016
+    difficulty: easy
+    type: single
+    question: "Which protocol sends usernames and passwords in clear text and uses TCP 21?"
+    choices:
+      - {id: A, text: "FTP", explanation: "Correct. Clear-text credentials."}
+      - {id: B, text: "SFTP", explanation: "Incorrect. Encrypted."}
+      - {id: C, text: "SSH", explanation: "Incorrect. Encrypted."}
+      - {id: D, text: "SCP", explanation: "Incorrect. Encrypted."}
+    answer: [A]
+    explanation: "FTP should be replaced by SFTP or SCP for device management."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0017
+    difficulty: medium
+    type: scenario
+    question: "R1 must act as an SCP client and copy 'startup-config' to the server 192.0.2.70 as user 'archive'. Which command does this?"
+    choices:
+      - {id: A, text: "copy startup-config scp://archive@192.0.2.70/r1-startup.cfg", explanation: "Correct. Upload from R1 to the server."}
+      - {id: B, text: "scp startup-config archive@192.0.2.70:r1-startup.cfg", explanation: "Incorrect. Linux syntax, not IOS."}
+      - {id: C, text: "copy startup-config sftp:", explanation: "Incorrect. Different protocol; the question asks for SCP."}
+      - {id: D, text: "copy scp://archive@192.0.2.70/r1-startup.cfg startup-config", explanation: "Incorrect. This overwrites R1's startup config."}
+    answer: [A]
+    explanation: "The router as a client does not need ip scp server enable."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0018
+    difficulty: hard
+    type: scenario
+    question: "A junior engineer proposes using TFTP for nightly configuration backups 'because it is easier'. Which risk is the strongest reason to refuse?"
+    choices:
+      - {id: A, text: "TFTP always overwrites the router's running configuration after the backup completes", explanation: "Incorrect. It does not."}
+      - {id: B, text: "TFTP cannot transfer files larger than 1 MB, so most configuration backups will be truncated", explanation: "Incorrect. Size is not the main concern for configs."}
+      - {id: C, text: "TFTP is not supported on IOS XE routers", explanation: "Incorrect. It is supported."}
+      - {id: D, text: "Configs with secrets cross the network unencrypted and unauthenticated", explanation: "Correct. Anyone on the path can read them."}
+    answer: [D]
+    explanation: "Configuration files contain keys, community strings and password hashes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0019
+    difficulty: medium
+    type: single
+    question: "Where does IOS XE store images and configuration files on most routers?"
+    choices:
+      - {id: A, text: "nvram: for images", explanation: "Incorrect. NVRAM holds startup-config, not images."}
+      - {id: B, text: "bootflash: (or flash:)", explanation: "Correct. Primary file system for images."}
+      - {id: C, text: "system:running-config only", explanation: "Incorrect. That is the running config, not storage."}
+      - {id: D, text: "tftp: by default", explanation: "Incorrect. TFTP is a remote location."}
+    answer: [B]
+    explanation: "Use 'dir bootflash:' to list files and free space."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
+
+  - id: ccna-200-301-v2.0-4.2-q0020
+    difficulty: medium
+    type: single
+    question: "Which statement about SCP on IOS is correct?"
+    choices:
+      - {id: A, text: "SCP only copies files", explanation: "Correct. It has no file management commands."}
+      - {id: B, text: "SCP requires TFTP to be enabled", explanation: "Incorrect. No dependency."}
+      - {id: C, text: "SCP provides directory listing and file deletion on the remote server through the copy command", explanation: "Incorrect. These are SFTP features."}
+      - {id: D, text: "SCP sends data in clear text after authentication", explanation: "Incorrect. SSH encrypts everything."}
+    answer: [A]
+    explanation: "Use SFTP when you need to browse or manage remote files."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf", "https://www.rfc-editor.org/rfc/rfc4251", "https://www.rfc-editor.org/rfc/rfc4253"]
+    source: original
