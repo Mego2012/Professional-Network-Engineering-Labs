@@ -20,7 +20,8 @@ that the file exists.
 A book is COMPLETE only when every official topic has a valid section, every topic (and every
 section of the optional legacy part, L*.md) is marked "reviewed" in REVIEW.md by an independent
 technical review, and the appendices A1 (glossary),
-A2 (command reference) and A3 (exam guide) exist with real content.
+A2 (command reference) and A3 (exam guide) exist with real content. The prologue (00-*.md, if
+any) and each appendix also need their own "reviewed" row (ids: prologue, A1, A2, A3).
 
     python3 tools/books.py            validate, print per-book progress
     python3 tools/books.py --check    same, exit 1 on any error (CI)
@@ -143,12 +144,19 @@ def load_books(regs: dict, errors: list[str]) -> dict[str, dict]:
                 legacy.append(slug)
         chapters = [c for c in chapters if not c.name.startswith("A") and c.name != REVIEW_LOG]
         reviewed = set()
+        extras = {"A1": "A1-glossary.md", "A2": "A2-command-reference.md", "A3": "A3-exam-guide.md"}
+        extras = {k for k, v in extras.items() if (folder / v).is_file()}
+        if any(c.name.startswith("00-") for c in chapters):
+            extras.add("prologue")
+        extras_reviewed = set()
         log = folder / REVIEW_LOG
         if log.is_file():
             for line in log.read_text(encoding="utf-8").splitlines():
                 cells = [c.strip() for c in line.strip().strip("|").split("|")]
                 if len(cells) >= 3 and (cells[0] in topics or cells[0] in legacy) and cells[-1].lower() == "reviewed":
                     reviewed.add(cells[0])
+                if len(cells) >= 3 and cells[0] in extras and cells[-1].lower() == "reviewed":
+                    extras_reviewed.add(cells[0])
         appendix_ok = {}
         for name, minimum in APPENDICES.items():
             path = folder / name
@@ -157,7 +165,7 @@ def load_books(regs: dict, errors: list[str]) -> dict[str, dict]:
         books[cert] = {"folder": folder, "chapters": chapters, "done": done, "topics": topics,
                        "status": regs[cert]["doc"]["status"], "reviewed": reviewed & set(done), "legacy": legacy,
                        "legacy_reviewed": reviewed & set(legacy),
-                       "appendices": appendix_ok}
+                       "appendices": appendix_ok, "extras": extras, "extras_reviewed": extras_reviewed}
     return books
 
 
@@ -209,9 +217,11 @@ def main(argv: list[str] | None = None) -> int:
         if cert in books:
             b = books[cert]
             complete = (len(b["done"]) == len(b["topics"]) and b["reviewed"] == set(b["topics"])
-                        and all(b["appendices"].values()) and b["legacy_reviewed"] == set(b["legacy"]))
+                        and all(b["appendices"].values()) and b["legacy_reviewed"] == set(b["legacy"])
+                        and b["extras_reviewed"] == b["extras"])
             print(f"{cert:34} sections={len(b['done']):4}/{len(b['topics']):<4} reviewed={len(b['reviewed']):4} "
-                  f"appendices={sum(b['appendices'].values())}/{len(APPENDICES)} legacy={len(b['legacy_reviewed'])}/{len(b['legacy'])} reviewed "
+                  f"appendices={sum(b['appendices'].values())}/{len(APPENDICES)} legacy={len(b['legacy_reviewed'])}/{len(b['legacy'])} "
+                  f"extras={len(b['extras_reviewed'])}/{len(b['extras'])} reviewed "
                   f"{'COMPLETE' if complete else 'in progress'}")
         else:
             print(f"{cert:34} book not started (0/{len(reg['topics'])} topics)")
