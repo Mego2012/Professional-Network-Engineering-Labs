@@ -1,0 +1,355 @@
+certification: encor-350-401-v1.2
+topic: "6.7"
+questions:
+  - id: encor-350-401-v1.2-6.7-q0001
+    difficulty: easy
+    type: single
+    question: "What defines an agentless configuration management tool?"
+    choices:
+      - {id: A, text: "It has no central server or control node at all", explanation: "Incorrect. Agentless tools still run from a control node."}
+      - {id: B, text: "It can only read data and never change configuration", explanation: "Incorrect. Agentless tools change configuration too."}
+      - {id: C, text: "It needs no software installed on managed devices", explanation: "Correct. It connects with existing protocols such as SSH, NETCONF or HTTPS APIs."}
+      - {id: D, text: "It works only with cloud resources", explanation: "Incorrect. Agentless tools also manage on-premises devices."}
+    answer: [C]
+    explanation: "Network devices usually cannot host third-party agents, which makes agentless tools a natural fit."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0002
+    difficulty: easy
+    type: single
+    question: "Which tool is agentless and uses YAML playbooks pushed from a control node?"
+    choices:
+      - {id: A, text: "Ansible", explanation: "Correct. Ansible connects over SSH or APIs and runs tasks defined in YAML playbooks."}
+      - {id: B, text: "Puppet", explanation: "Incorrect. Puppet normally uses an agent that pulls catalogs from a Puppet server."}
+      - {id: C, text: "Chef", explanation: "Incorrect. Chef uses an agent (Chef Infra Client) that pulls cookbooks."}
+      - {id: D, text: "SaltStack with minions", explanation: "Incorrect. Minions are agents; salt-ssh is Salt's agentless option."}
+    answer: [A]
+    explanation: "Ansible's model is push: the control node connects to targets when a playbook runs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0003
+    difficulty: easy
+    type: single
+    question: "In a pull-based model such as Puppet, which component starts the configuration exchange?"
+    choices:
+      - {id: A, text: "The central server, which logs in to each node over SSH", explanation: "Incorrect. That is the push model."}
+      - {id: B, text: "An engineer, who must trigger every run manually", explanation: "Incorrect. Agents run periodically on their own."}
+      - {id: C, text: "The network switch, by sending SNMP traps", explanation: "Incorrect. SNMP traps do not request configuration."}
+      - {id: D, text: "The agent on the managed node", explanation: "Correct. The agent requests its catalog and enforces the desired state."}
+    answer: [D]
+    explanation: "Puppet agents connect to the Puppet server on TCP 8140, by default every 30 minutes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://github.com/puppetlabs/puppet"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0004
+    difficulty: easy
+    type: single
+    question: "Which language are Chef recipes and cookbooks written in?"
+    choices:
+      - {id: A, text: "YAML", explanation: "Incorrect. YAML is used by Ansible playbooks and Salt states."}
+      - {id: B, text: "A Ruby-based DSL", explanation: "Correct. Chef uses a Ruby domain-specific language."}
+      - {id: C, text: "HCL (HashiCorp Configuration Language)", explanation: "Incorrect. HCL is used by Terraform."}
+      - {id: D, text: "Tcl", explanation: "Incorrect. Tcl is used for EEM scripts on IOS."}
+    answer: [B]
+    explanation: "Puppet manifests use Puppet's own declarative language, which is also Ruby-influenced."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.chef.io/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0005
+    difficulty: easy
+    type: single
+    question: "Which transport does Ansible commonly use to manage Cisco IOS XE devices through CLI modules?"
+    choices:
+      - {id: A, text: "SSH", explanation: "Correct. The network_cli connection plugin uses SSH to the device."}
+      - {id: B, text: "Telnet only", explanation: "Incorrect. SSH is the standard; Telnet is insecure."}
+      - {id: C, text: "SNMP set requests", explanation: "Incorrect. Ansible network modules do not use SNMP for configuration."}
+      - {id: D, text: "A Python agent in the device's guest shell", explanation: "Incorrect. No agent is required."}
+    answer: [A]
+    explanation: "Ansible can also use NETCONF (netconf connection) or RESTCONF/HTTPS (httpapi) on supported devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0006
+    difficulty: easy
+    type: single
+    question: "What does it mean that a configuration management task is idempotent?"
+    choices:
+      - {id: A, text: "It runs on many devices at the same time", explanation: "Incorrect. That is parallelism."}
+      - {id: B, text: "It always produces a different result on each run", explanation: "Incorrect. That is the opposite of idempotency."}
+      - {id: C, text: "It can only be run once per device", explanation: "Incorrect. Idempotent tasks are designed to be re-run safely."}
+      - {id: D, text: "Re-running it changes nothing once compliant", explanation: "Correct. Repeated runs report 'ok' rather than making changes."}
+    answer: [D]
+    explanation: "Idempotency makes automation safe to re-run and helps detect configuration drift."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two tools use an agent installed on each managed node in their standard architecture? (Choose two.)"
+    choices:
+      - {id: A, text: "Puppet", explanation: "Correct. The Puppet agent pulls and enforces catalogs."}
+      - {id: B, text: "Chef", explanation: "Correct. Chef Infra Client runs on each node."}
+      - {id: C, text: "Ansible", explanation: "Incorrect. Ansible is agentless."}
+      - {id: D, text: "Terraform", explanation: "Incorrect. Terraform calls provider APIs from where it runs."}
+      - {id: E, text: "Python scripts using Netmiko", explanation: "Incorrect. Netmiko connects over SSH without agents."}
+    answer: [A, B]
+    explanation: "Salt also uses agents (minions) by default, with salt-ssh and proxy minions as alternatives."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.chef.io/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0008
+    difficulty: medium
+    type: single
+    question: "Which component of SaltStack lets it manage network devices that cannot run a minion?"
+    choices:
+      - {id: A, text: "Grains", explanation: "Incorrect. Grains are static facts about a minion."}
+      - {id: B, text: "Pillar", explanation: "Incorrect. Pillar holds secure per-minion data."}
+      - {id: C, text: "Proxy minion", explanation: "Correct. A proxy minion runs elsewhere and talks to the device over its API or CLI."}
+      - {id: D, text: "Salt mine", explanation: "Incorrect. The mine shares data between minions."}
+    answer: [C]
+    explanation: "Salt masters talk to minions over ZeroMQ on TCP 4505 (publish) and 4506 (return)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.saltproject.io/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0009
+    difficulty: medium
+    type: single
+    question: "Which statement describes Terraform?"
+    choices:
+      - {id: A, text: "An agent-based tool that pulls Ruby recipes", explanation: "Incorrect. That describes Chef."}
+      - {id: B, text: "A declarative, agentless HCL tool with state", explanation: "Correct. 'terraform plan' compares desired state with the recorded state; 'apply' makes changes through providers."}
+      - {id: C, text: "A Cisco on-box scripting framework", explanation: "Incorrect. That would be EEM or guest shell Python."}
+      - {id: D, text: "A protocol that replaces NETCONF", explanation: "Incorrect. Terraform is a tool, not a protocol."}
+    answer: [B]
+    explanation: "Providers exist for many platforms, including Cisco controllers, so infrastructure can be described as code."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.hashicorp.com/terraform/docs"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0010
+    difficulty: medium
+    type: single
+    question: "Why are agentless tools usually preferred for managing routers and switches?"
+    choices:
+      - {id: A, text: "Network OSs rarely allow third-party agents", explanation: "Correct. Agentless tools use SSH, NETCONF or REST already on the device."}
+      - {id: B, text: "Agent-based tools cannot manage Linux servers", explanation: "Incorrect. Agent tools are widely used for servers."}
+      - {id: C, text: "Agentless tools require no credentials", explanation: "Incorrect. They need credentials for each connection."}
+      - {id: D, text: "Agentless tools never change device configurations", explanation: "Incorrect. They configure devices routinely."}
+    answer: [A]
+    explanation: "Agent-based tools reach network devices through proxies (Puppet device, Salt proxy minion) rather than on-box agents."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the Ansible playbook. What does it do?
+      ```yaml
+      - name: Configure NTP on branch routers
+        hosts: branch_routers
+        gather_facts: false
+        tasks:
+          - name: Add NTP server
+            cisco.ios.ios_config:
+              lines:
+                - ntp server 192.0.2.123
+      ```
+    choices:
+      - {id: A, text: "It installs an NTP agent on each router", explanation: "Incorrect. Ansible installs nothing on network devices."}
+      - {id: B, text: "It reads the NTP status and makes no changes", explanation: "Incorrect. ios_config changes configuration."}
+      - {id: C, text: "It adds the NTP server on each branch router", explanation: "Correct. The task pushes the line to all hosts in the inventory group."}
+      - {id: D, text: "It schedules the change for the next agent check-in", explanation: "Incorrect. Ansible pushes immediately when the playbook runs."}
+    answer: [C]
+    explanation: "If the line already exists, ios_config reports 'ok' instead of 'changed', which is idempotent behaviour."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0012
+    difficulty: medium
+    type: single
+    question: "Where does Ansible get the list of devices and groups that a playbook targets?"
+    choices:
+      - {id: A, text: "From the inventory", explanation: "Correct. A static INI or YAML file, or a dynamic inventory plugin, defines hosts, groups and variables."}
+      - {id: B, text: "From agents that register automatically", explanation: "Incorrect. There are no agents."}
+      - {id: C, text: "From the device's startup configuration", explanation: "Incorrect. Device configs do not define Ansible groups."}
+      - {id: D, text: "From the Terraform state file", explanation: "Incorrect. Terraform state belongs to Terraform."}
+    answer: [A]
+    explanation: "Dynamic inventory can pull devices from Catalyst Center, NetBox or cloud APIs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0013
+    difficulty: medium
+    type: single
+    question: "Which TCP port does the Puppet agent use by default to reach the Puppet server?"
+    choices:
+      - {id: A, text: "22", explanation: "Incorrect. 22 is SSH, used by Ansible."}
+      - {id: B, text: "830", explanation: "Incorrect. 830 is NETCONF over SSH."}
+      - {id: C, text: "4505", explanation: "Incorrect. 4505 is the Salt master publish port."}
+      - {id: D, text: "8140", explanation: "Correct. The agent connects to the server over HTTPS on 8140."}
+    answer: [D]
+    explanation: "Agent and server authenticate each other with certificates signed by the Puppet CA."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://github.com/puppetlabs/puppet"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two are advantages of agent-based (pull) tools? (Choose two.)"
+    choices:
+      - {id: A, text: "Nodes correct drift on their own schedule", explanation: "Correct. Agents re-enforce the desired state at every run."}
+      - {id: B, text: "It scales well, as nodes fetch their own configuration", explanation: "Correct. The server does not need to open sessions to every node."}
+      - {id: C, text: "No software has to be installed or maintained on nodes", explanation: "Incorrect. That is an advantage of agentless tools."}
+      - {id: D, text: "Changes take effect instantly on every node", explanation: "Incorrect. Nodes apply changes at their next check-in unless triggered."}
+      - {id: E, text: "It works on every router without vendor support", explanation: "Incorrect. Most network devices cannot run the agents."}
+    answer: [A, B]
+    explanation: "Trade-offs: agents need installation, upgrades and certificates; push tools need reachability and credentials for every node."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://github.com/puppetlabs/puppet"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0015
+    difficulty: medium
+    type: single
+    question: "What is the difference between declarative and imperative automation?"
+    choices:
+      - {id: A, text: "Declarative tools run only on Windows", explanation: "Incorrect. The difference is about the approach, not the platform."}
+      - {id: B, text: "Imperative tools cannot use variables", explanation: "Incorrect. Both styles use variables."}
+      - {id: C, text: "Declarative states the end state; imperative lists the steps", explanation: "Correct. The tool works out how to reach a declared state."}
+      - {id: D, text: "Declarative tools always need an agent", explanation: "Incorrect. Terraform is declarative and agentless."}
+    answer: [C]
+    explanation: "Puppet and Terraform are declarative; a CLI script or many Ansible command tasks are imperative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.hashicorp.com/terraform/docs"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0016
+    difficulty: medium
+    type: single
+    question: "What does Ansible require on a Cisco IOS XE device managed with the network_cli connection?"
+    choices:
+      - {id: A, text: "A Python interpreter on the device", explanation: "Incorrect. Network modules run on the control node."}
+      - {id: B, text: "An Ansible agent package", explanation: "Incorrect. Ansible has no agent."}
+      - {id: C, text: "SSH access with privileged credentials", explanation: "Correct. The control node logs in and issues commands."}
+      - {id: D, text: "A NETCONF candidate datastore", explanation: "Incorrect. network_cli does not use NETCONF."}
+    answer: [C]
+    explanation: "Linux targets need Python because modules execute there; network modules execute on the control node."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the comparison table. Which tool is described in the highlighted row?
+      ```
+      Tool  Agent   Model  Language        Transport / port
+      ----  ------  -----  --------------  ---------------------------
+      X     Yes*    Push   YAML (SLS)      ZeroMQ TCP 4505/4506
+      * an agentless SSH mode and proxy agents also exist
+      ```
+    choices:
+      - {id: A, text: "Puppet", explanation: "Incorrect. Puppet uses its own DSL and TCP 8140."}
+      - {id: B, text: "Chef", explanation: "Incorrect. Chef uses Ruby and HTTPS to the Chef server."}
+      - {id: C, text: "Terraform", explanation: "Incorrect. Terraform uses HCL and has no agents."}
+      - {id: D, text: "SaltStack", explanation: "Correct. Salt master and minions use ZeroMQ on 4505/4506; salt-ssh is agentless."}
+    answer: [D]
+    explanation: "Salt is event-driven and fast because minions keep a persistent connection to the master."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.saltproject.io/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0018
+    difficulty: hard
+    type: single
+    question: "A team manages 2,000 Linux servers with strict drift correction and 300 routers that cannot host agents. Which approach fits both?"
+    choices:
+      - {id: A, text: "Puppet agents on everything, routers included", explanation: "Incorrect. Routers cannot host the Puppet agent."}
+      - {id: B, text: "Agents for servers; agentless or proxy tools for routers", explanation: "Correct. Each estate uses the model it supports, and drift on routers is checked by scheduled runs."}
+      - {id: C, text: "Manual CLI changes for both estates", explanation: "Incorrect. That does not scale or detect drift."}
+      - {id: D, text: "EEM applets on the Linux servers", explanation: "Incorrect. EEM runs on Cisco devices only."}
+    answer: [B]
+    explanation: "Mixed estates are common; the deciding factors are agent support, scale and the change model (push vs pull)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the playbook run. What does the output show on the second run?
+      ```
+      PLAY RECAP ************************************************
+      edge1 : ok=2  changed=0  unreachable=0  failed=0  skipped=0
+      edge2 : ok=2  changed=0  unreachable=0  failed=0  skipped=0
+      edge3 : ok=1  changed=0  unreachable=0  failed=1  skipped=0
+      ```
+    choices:
+      - {id: A, text: "All three routers were reconfigured", explanation: "Incorrect. changed=0 everywhere."}
+      - {id: B, text: "edge3 was unreachable", explanation: "Incorrect. unreachable=0; a task failed after connecting."}
+      - {id: C, text: "The play is not idempotent because changed is 0", explanation: "Incorrect. changed=0 on a re-run is the sign of idempotency."}
+      - {id: D, text: "edge3 failed a task; the others were compliant", explanation: "Correct. No changes were needed on edge1 and edge2, and edge3 had one failed task."}
+    answer: [D]
+    explanation: "Run with -v (or check the task output) to see why edge3 failed, for example a rejected command."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about the push model used by Ansible are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Changes apply as soon as the operator runs the playbook", explanation: "Correct. The control node connects and pushes immediately."}
+      - {id: B, text: "The control node needs reachability and credentials for each target", explanation: "Correct. Every target must be reachable over SSH or its API."}
+      - {id: C, text: "Targets periodically download their desired state", explanation: "Incorrect. That describes the pull model."}
+      - {id: D, text: "Drift is corrected automatically between playbook runs", explanation: "Incorrect. Nothing runs between playbook executions unless scheduled."}
+      - {id: E, text: "Each target needs a certificate signed by the control node", explanation: "Incorrect. Ansible uses SSH keys or passwords, not an agent CA."}
+    answer: [A, B]
+    explanation: "Schedule playbooks (for example from AWX/Automation Controller or a CI pipeline) to get regular drift checks."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0021
+    difficulty: hard
+    type: single
+    question: "Which tool keeps a state file that records the resources it manages, so it can calculate a change plan before applying it?"
+    choices:
+      - {id: A, text: "Terraform", explanation: "Correct. The state file maps configuration to real resources; 'plan' shows the differences."}
+      - {id: B, text: "Ansible", explanation: "Incorrect. Ansible does not keep a persistent state file of managed resources."}
+      - {id: C, text: "Chef", explanation: "Incorrect. Chef nodes converge to recipes but do not use a plan/state file workflow."}
+      - {id: D, text: "EEM", explanation: "Incorrect. EEM is on-box event automation."}
+    answer: [A]
+    explanation: "Protect and share the state file carefully (remote backends with locking), because it can contain sensitive values."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.hashicorp.com/terraform/docs"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.7-q0022
+    difficulty: hard
+    type: config-task
+    question: "Write an Ansible inventory group 'campus_switches' with sw1 (192.168.100.11) and sw2 (192.168.100.12) using the network_cli connection for IOS, and a playbook that configures VLAN 30 named USERS on those switches and then saves the configuration only when changed. Use a vaulted variable for the password."
+    model_answer: |
+      # inventory.ini
+      [campus_switches]
+      sw1 ansible_host=192.168.100.11
+      sw2 ansible_host=192.168.100.12
+
+      [campus_switches:vars]
+      ansible_connection=ansible.netcommon.network_cli
+      ansible_network_os=cisco.ios.ios
+      ansible_user=netops
+      ansible_password="{{ vault_switch_password }}"
+
+      # vlans.yml
+      - name: Configure user VLAN
+        hosts: campus_switches
+        gather_facts: false
+        tasks:
+          - name: Create VLAN 30
+            cisco.ios.ios_config:
+              parents: vlan 30
+              lines:
+                - name USERS
+              save_when: changed
+    explanation: "ios_config is idempotent: a second run reports ok. Store vault_switch_password in an Ansible Vault file and run with --ask-vault-pass; the cisco.ios.ios_vlans resource module is an alternative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.ansible.com/"]
+    source: original

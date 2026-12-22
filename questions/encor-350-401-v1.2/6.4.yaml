@@ -1,0 +1,358 @@
+certification: encor-350-401-v1.2
+topic: "6.4"
+questions:
+  - id: encor-350-401-v1.2-6.4-q0001
+    difficulty: easy
+    type: single
+    question: "Which Catalyst Center API category lets external applications and scripts request network outcomes, such as listing devices or provisioning sites, through REST?"
+    choices:
+      - {id: A, text: "The southbound multivendor SDK", explanation: "Incorrect. That lets Catalyst Center manage third-party devices."}
+      - {id: B, text: "The Intent API (northbound)", explanation: "Correct. The northbound Intent API exposes Catalyst Center functions to applications over REST."}
+      - {id: C, text: "The NETCONF interface of each switch", explanation: "Incorrect. That is a device API, not a Catalyst Center API."}
+      - {id: D, text: "The SNMP trap receiver", explanation: "Incorrect. SNMP traps are device notifications."}
+    answer: [B]
+    explanation: "Intent API paths start with /dna/intent/api/v1/, for example /dna/intent/api/v1/network-device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0002
+    difficulty: easy
+    type: single
+    question: "Which request obtains an authentication token from Catalyst Center?"
+    choices:
+      - {id: A, text: "GET /dna/intent/api/v1/token with an API key header", explanation: "Incorrect. The token endpoint is under /dna/system and uses POST with Basic authentication."}
+      - {id: B, text: "POST /j_security_check with form data", explanation: "Incorrect. That is the SD-WAN Manager login."}
+      - {id: C, text: "POST /dna/system/api/v1/auth/token (Basic)", explanation: "Correct. The JSON response contains the token in the 'Token' field."}
+      - {id: D, text: "PUT /restconf/data/token with the admin password", explanation: "Incorrect. RESTCONF is a device API and has no token endpoint."}
+    answer: [C]
+    explanation: "The token is then sent as the X-Auth-Token header on every Intent API call."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0003
+    difficulty: easy
+    type: single
+    question: "Which URL path prefix identifies Cisco Catalyst SD-WAN Manager REST API resources?"
+    choices:
+      - {id: A, text: "/dataservice/", explanation: "Correct. For example, /dataservice/device returns the device inventory."}
+      - {id: B, text: "/dna/intent/api/v1/", explanation: "Incorrect. That is the Catalyst Center Intent API."}
+      - {id: C, text: "/restconf/data/", explanation: "Incorrect. That is the RESTCONF data resource on a device."}
+      - {id: D, text: "/api/v2/monitor/", explanation: "Incorrect. That is not the SD-WAN Manager path."}
+    answer: [A]
+    explanation: "SD-WAN Manager also publishes interactive API documentation (Swagger) at https://<manager>/apidocs."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0004
+    difficulty: easy
+    type: single
+    question: "In controller terminology, what does a northbound API connect?"
+    choices:
+      - {id: A, text: "The controller to the network devices it manages", explanation: "Incorrect. That is southbound."}
+      - {id: B, text: "Two controllers in a cluster for state replication", explanation: "Incorrect. That is sometimes called east-west."}
+      - {id: C, text: "Network devices to each other for routing", explanation: "Incorrect. Routing protocols are not controller APIs."}
+      - {id: D, text: "Applications and scripts to the controller", explanation: "Correct. Northbound APIs expose controller functions to applications."}
+    answer: [D]
+    explanation: "Southbound interfaces (NETCONF, CLI, SNMP, controller-specific protocols) push intent down to devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0005
+    difficulty: easy
+    type: single
+    question: "How does a script authenticate to SD-WAN Manager using its classic session-based login?"
+    choices:
+      - {id: A, text: "It sends an X-Auth-Token header from /dna/system/api/v1/auth/token", explanation: "Incorrect. That is Catalyst Center."}
+      - {id: B, text: "It POSTs j_username and j_password to /j_security_check", explanation: "Correct. The JSESSIONID cookie returned is used on later calls."}
+      - {id: C, text: "It sends an SNMPv3 user name with the request", explanation: "Incorrect. SNMP is not used for the REST API."}
+      - {id: D, text: "It opens an SSH session and runs 'request token'", explanation: "Incorrect. There is no such procedure."}
+    answer: [B]
+    explanation: "For POST, PUT and DELETE, fetch GET /dataservice/client/token and send it as X-XSRF-TOKEN."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0006
+    difficulty: easy
+    type: single
+    question: "Which Catalyst Center capability sends notifications to external systems, such as an ITSM tool or a webhook receiver, when an assurance issue occurs?"
+    choices:
+      - {id: A, text: "Events and notifications", explanation: "Correct. Catalyst Center publishes events to webhooks, email, syslog and ITSM integrations."}
+      - {id: B, text: "Plug and Play onboarding", explanation: "Incorrect. PnP onboards new devices."}
+      - {id: C, text: "Software image management", explanation: "Incorrect. SWIM manages device images."}
+      - {id: D, text: "The command runner API", explanation: "Incorrect. Command runner executes read-only CLI commands on devices."}
+    answer: [A]
+    explanation: "Event-driven integration avoids polling: the controller pushes events when they happen."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the Catalyst Center response. What should the script do next?
+      ```
+      HTTP/1.1 202 Accepted
+      {
+        "response": {
+          "taskId": "9a0e6c4f-1f2b-4c36-9d1e-2b1f5f9c0a11",
+          "url": "/api/v1/task/9a0e6c4f-1f2b-4c36-9d1e-2b1f5f9c0a11"
+        },
+        "version": "1.0"
+      }
+      ```
+    choices:
+      - {id: A, text: "Treat the change as complete because 202 means success", explanation: "Incorrect. 202 means the request was accepted for asynchronous processing, not that it finished."}
+      - {id: B, text: "Resend the request because no data was returned", explanation: "Incorrect. Resending could run the job twice."}
+      - {id: C, text: "Re-authenticate, because 202 indicates an expired token", explanation: "Incorrect. Expired tokens return 401."}
+      - {id: D, text: "Poll the task until it completes or fails", explanation: "Correct. The task ID is checked to learn the final result."}
+    answer: [D]
+    explanation: "Poll /dna/intent/api/v1/task/{taskId} and check fields such as 'isError', 'progress' and 'failureReason'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0008
+    difficulty: medium
+    type: single
+    question: "Which top-level key normally wraps the useful results in a Catalyst Center Intent API JSON response?"
+    choices:
+      - {id: A, text: "data", explanation: "Incorrect. 'data' is the wrapper typically used by SD-WAN Manager."}
+      - {id: B, text: "result", explanation: "Incorrect. This is not the usual Catalyst Center wrapper."}
+      - {id: C, text: "response", explanation: "Correct. For example, resp.json()['response'] holds the device list."}
+      - {id: D, text: "items", explanation: "Incorrect. This is not the usual Catalyst Center wrapper."}
+    answer: [C]
+    explanation: "Catalyst Center responses commonly contain 'response' and 'version'; SD-WAN Manager responses contain 'header' and 'data'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the SD-WAN Manager response from GET /dataservice/device. Which statement is correct?
+      ```json
+      {
+        "header": {"title": "Devices"},
+        "data": [
+          {"host-name": "Branch-1", "system-ip": "10.255.1.1", "device-type": "vedge", "reachability": "reachable"},
+          {"host-name": "Branch-2", "system-ip": "10.255.1.2", "device-type": "vedge", "reachability": "unreachable"}
+        ]
+      }
+      ```
+    choices:
+      - {id: A, text: "The device records are in the 'data' list", explanation: "Correct. SD-WAN Manager places results in 'data'; Branch-2 is unreachable."}
+      - {id: B, text: "The device records are under the 'response' key", explanation: "Incorrect. 'response' is the Catalyst Center wrapper."}
+      - {id: C, text: "Both devices are reachable from the manager", explanation: "Incorrect. Branch-2 reports 'unreachable'."}
+      - {id: D, text: "The request failed because a 'header' object is present", explanation: "Incorrect. The header describes the dataset; it is not an error."}
+    answer: [A]
+    explanation: "In Python: [d['host-name'] for d in resp.json()['data'] if d['reachability'] != 'reachable'] lists unreachable devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two tasks are commonly automated through the Catalyst Center Intent API? (Choose two.)"
+    choices:
+      - {id: A, text: "Retrieving the device inventory and health", explanation: "Correct. Network device and health endpoints provide inventory and assurance data."}
+      - {id: B, text: "Deploying configuration templates to devices", explanation: "Correct. The template programmer API creates, versions and deploys templates."}
+      - {id: C, text: "Changing the BIOS settings of client laptops", explanation: "Incorrect. Catalyst Center does not manage endpoint firmware."}
+      - {id: D, text: "Electing the OSPF designated router", explanation: "Incorrect. Routing protocols elect DRs; controllers do not."}
+      - {id: E, text: "Encrypting traffic between two hosts", explanation: "Incorrect. That is a data plane function."}
+    answer: [A, B]
+    explanation: "Other Intent API domains include sites and hierarchy, SWIM, PnP, command runner, path trace and client health."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0011
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the Catalyst Center command runner API?"
+    choices:
+      - {id: A, text: "To collect show command output from devices", explanation: "Correct. Results are returned asynchronously through a task and a file."}
+      - {id: B, text: "To push arbitrary configuration commands without templates", explanation: "Incorrect. Command runner is intended for read-only commands."}
+      - {id: C, text: "To execute Python scripts on Catalyst Center itself", explanation: "Incorrect. It sends CLI commands to devices."}
+      - {id: D, text: "To reboot all devices in a site in sequence", explanation: "Incorrect. That is not its purpose."}
+    answer: [A]
+    explanation: "Typical flow: POST the commands and device IDs, poll the task, then download the output file by its file ID."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0012
+    difficulty: medium
+    type: single
+    question: "Where can an engineer browse and test the Catalyst Center API endpoints available on a specific cluster?"
+    choices:
+      - {id: A, text: "In the Developer Toolkit API catalog", explanation: "Correct. The catalog documents each API with parameters, sample responses and a try-it option."}
+      - {id: B, text: "In the device's 'show restconf' output", explanation: "Incorrect. Device commands do not list controller APIs."}
+      - {id: C, text: "In the ISE live logs", explanation: "Incorrect. ISE logs authentication events."}
+      - {id: D, text: "In the SD-WAN Manager template editor", explanation: "Incorrect. That belongs to a different controller."}
+    answer: [A]
+    explanation: "The public documentation on developer.cisco.com and the Python SDK cover the same endpoints."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0013
+    difficulty: medium
+    type: single
+    question: "What is the role of the Catalyst Center southbound multivendor SDK?"
+    choices:
+      - {id: A, text: "It lets scripts call Catalyst Center from Python", explanation: "Incorrect. That is a northbound client SDK."}
+      - {id: B, text: "It replaces the Intent API on large clusters", explanation: "Incorrect. The Intent API remains the northbound interface."}
+      - {id: C, text: "It encrypts traffic between fabric edge nodes", explanation: "Incorrect. Encryption is a data plane function."}
+      - {id: D, text: "It lets Catalyst Center manage third-party devices", explanation: "Correct. Device packages extend southbound support to non-Cisco devices."}
+    answer: [D]
+    explanation: "Northbound = applications to controller; southbound = controller to devices."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the Python fragment for SD-WAN Manager. Why does the POST return 403 even though the login succeeded and GET requests work?
+      ```python
+      import requests
+
+      base = "https://sdwan-mgr.corp.example.com"
+      s = requests.Session()
+      s.post(f"{base}/j_security_check",
+             data={"j_username": "apiuser", "j_password": "CHANGE_ME_LAB_ONLY"})
+      r = s.post(f"{base}/dataservice/template/device/config/attachfeature",
+                 json={"deviceTemplateList": []})
+      print(r.status_code)
+      ```
+    choices:
+      - {id: A, text: "The JSESSIONID cookie is not sent by a requests.Session", explanation: "Incorrect. A Session stores and resends cookies automatically."}
+      - {id: B, text: "The X-XSRF-TOKEN header is missing from the POST", explanation: "Correct. State-changing calls need the token from /dataservice/client/token."}
+      - {id: C, text: "POST is not supported by SD-WAN Manager", explanation: "Incorrect. Many configuration APIs use POST."}
+      - {id: D, text: "The JSON body must be sent as form data", explanation: "Incorrect. Configuration APIs accept JSON bodies."}
+    answer: [B]
+    explanation: "Add: token = s.get(f\"{base}/dataservice/client/token\").text, then s.headers['X-XSRF-TOKEN'] = token."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two functions are available through the SD-WAN Manager REST API? (Choose two.)"
+    choices:
+      - {id: A, text: "Retrieving device inventory, status and alarms", explanation: "Correct. Monitoring APIs return device lists, alarms and statistics."}
+      - {id: B, text: "Attaching device templates and configuration to edge routers", explanation: "Correct. Configuration APIs manage templates and configuration groups."}
+      - {id: C, text: "Assigning SGTs to wired endpoints after 802.1X", explanation: "Incorrect. That is ISE."}
+      - {id: D, text: "Controlling wireless access point RF power", explanation: "Incorrect. That is a WLAN controller or Catalyst Center function."}
+      - {id: E, text: "Running EEM applets on campus switches", explanation: "Incorrect. EEM runs on the devices themselves."}
+    answer: [A, B]
+    explanation: "SD-WAN Manager API groups include monitoring, configuration, device inventory, certificate management, troubleshooting and administration."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0016
+    difficulty: medium
+    type: single
+    question: "Why are webhooks preferred over frequent polling for reacting to Catalyst Center assurance issues?"
+    choices:
+      - {id: A, text: "Webhooks need no authentication on the receiver", explanation: "Incorrect. Receivers should still authenticate the sender."}
+      - {id: B, text: "Polling is not supported by the Intent API", explanation: "Incorrect. Polling works but is inefficient."}
+      - {id: C, text: "Events arrive as they happen, without polling load", explanation: "Correct. Event-driven notifications reduce latency and API calls."}
+      - {id: D, text: "Webhooks return the full device configuration", explanation: "Incorrect. Webhooks carry event details, not full configurations."}
+    answer: [C]
+    explanation: "Polling many endpoints every few seconds wastes resources and can trigger rate limits."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the script. What does it print if Catalyst Center returns two devices, edge1 (Reachable) and edge2 (Unreachable)?
+      ```python
+      import requests
+
+      base = "https://catc.corp.example.com"
+      tok = requests.post(f"{base}/dna/system/api/v1/auth/token",
+                          auth=("apiuser", "CHANGE_ME_LAB_ONLY"), timeout=30).json()["Token"]
+      hdr = {"X-Auth-Token": tok}
+      devs = requests.get(f"{base}/dna/intent/api/v1/network-device",
+                          headers=hdr, timeout=30).json()["response"]
+      print([d["hostname"] for d in devs if d["reachabilityStatus"] != "Reachable"])
+      ```
+    choices:
+      - {id: A, text: "['edge1']", explanation: "Incorrect. edge1 is Reachable, so the filter excludes it."}
+      - {id: B, text: "['edge1', 'edge2']", explanation: "Incorrect. Only devices that are not Reachable are kept."}
+      - {id: C, text: "['edge2']", explanation: "Correct. The comprehension keeps devices whose status differs from 'Reachable'."}
+      - {id: D, text: "A KeyError for 'response'", explanation: "Incorrect. Intent API results are wrapped in 'response'."}
+    answer: [C]
+    explanation: "The script authenticates, reuses the token in X-Auth-Token and filters the inventory list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0018
+    difficulty: hard
+    type: single
+    question: "An integration must open an incident in an ITSM system whenever Catalyst Center detects a high-severity issue, and close it when the issue clears. Which approach fits best?"
+    choices:
+      - {id: A, text: "A script that polls every device with SNMP every 10 seconds", explanation: "Incorrect. It duplicates assurance and loads the network."}
+      - {id: B, text: "The ITSM integration or event webhooks of Catalyst Center", explanation: "Correct. Catalyst Center publishes issue events that the ITSM side turns into incidents."}
+      - {id: C, text: "The command runner API to collect show logging output", explanation: "Incorrect. It collects CLI output and does not track issue state."}
+      - {id: D, text: "A RESTCONF subscription on every switch", explanation: "Incorrect. It bypasses Catalyst Center's issue correlation."}
+    answer: [B]
+    explanation: "Westbound/eastbound integrations connect the controller to ITSM, IPAM and other enterprise systems."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0019
+    difficulty: hard
+    type: single
+    question: "Why should an automation tool use the controller APIs rather than configure Catalyst SD-WAN edge routers directly over SSH?"
+    choices:
+      - {id: A, text: "Edge routers cannot accept SSH connections", explanation: "Incorrect. SSH is available, but direct changes bypass the controller."}
+      - {id: B, text: "The controller APIs encrypt data plane traffic", explanation: "Incorrect. Data plane encryption uses IPsec between edges."}
+      - {id: C, text: "Direct device changes are faster to roll back", explanation: "Incorrect. Templates and configuration groups make rollback easier."}
+      - {id: D, text: "Devices would drift from the controller's intent", explanation: "Correct. SD-WAN Manager owns the configuration of template-attached devices; out-of-band edits conflict with it."}
+    answer: [D]
+    explanation: "Controller-centric automation keeps one source of truth, enforces RBAC and logs changes centrally."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two differences between the Catalyst Center and SD-WAN Manager APIs are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Catalyst Center uses an X-Auth-Token header; SD-WAN Manager uses a session cookie plus XSRF token", explanation: "Correct. These are the classic authentication models of each controller."}
+      - {id: B, text: "Catalyst Center wraps results in 'response'; SD-WAN Manager in 'data'", explanation: "Correct. Scripts must parse each controller's envelope."}
+      - {id: C, text: "SD-WAN Manager APIs use SOAP and XML only", explanation: "Incorrect. They are REST APIs with JSON."}
+      - {id: D, text: "Catalyst Center APIs are reachable only over Telnet", explanation: "Incorrect. They use HTTPS."}
+      - {id: E, text: "Neither controller provides API documentation", explanation: "Incorrect. Both offer API documentation on the controller and on developer.cisco.com."}
+    answer: [A, B]
+    explanation: "Both are northbound REST APIs over HTTPS with JSON payloads and role-based access."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/sdwan/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0021
+    difficulty: hard
+    type: single
+    question: "A script queries the Catalyst Center device list for a network with 3,000 devices but receives only the first 500 records. What should it do?"
+    choices:
+      - {id: A, text: "Repeat the same request until all devices appear", explanation: "Incorrect. The same request returns the same page."}
+      - {id: B, text: "Request a new token, which raises the record limit", explanation: "Incorrect. Tokens do not change page sizes."}
+      - {id: C, text: "Page through with offset and limit", explanation: "Correct. Paginated endpoints return results in pages; the client increments the offset."}
+      - {id: D, text: "Switch to SD-WAN Manager, which has no limits", explanation: "Incorrect. SD-WAN Manager does not manage campus inventory and also limits responses."}
+    answer: [C]
+    explanation: "Count endpoints (such as /network-device/count) help determine how many pages are needed."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.4-q0022
+    difficulty: hard
+    type: single
+    question: "Which statement describes the Catalyst Center API flow to provision a new site with a configuration template?"
+    choices:
+      - {id: A, text: "One synchronous call returns the device configuration after it is pushed", explanation: "Incorrect. Provisioning calls are asynchronous."}
+      - {id: B, text: "The script must SSH to each device after the API call", explanation: "Incorrect. Catalyst Center pushes the configuration itself."}
+      - {id: C, text: "Templates can only be deployed from the GUI, not the API", explanation: "Incorrect. The template programmer API deploys templates."}
+      - {id: D, text: "Create the site, deploy the template, then poll each task", explanation: "Correct. Each intent call returns a task or execution ID that must be checked."}
+    answer: [D]
+    explanation: "Robust workflows check every asynchronous step before starting the next one."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original

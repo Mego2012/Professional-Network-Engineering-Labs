@@ -1,0 +1,405 @@
+certification: encor-350-401-v1.2
+topic: "6.5"
+questions:
+  - id: encor-350-401-v1.2-6.5-q0001
+    difficulty: easy
+    type: single
+    question: "Which class of HTTP status codes indicates that a REST request was received, understood and accepted successfully?"
+    choices:
+      - {id: A, text: "1xx", explanation: "Incorrect. 1xx codes are informational."}
+      - {id: B, text: "3xx", explanation: "Incorrect. 3xx codes indicate redirection."}
+      - {id: C, text: "4xx", explanation: "Incorrect. 4xx codes indicate client errors."}
+      - {id: D, text: "2xx", explanation: "Correct. 2xx codes such as 200, 201, 202 and 204 indicate success."}
+    answer: [D]
+    explanation: "5xx codes indicate server errors; the client request may be valid, but the server failed to process it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0002
+    difficulty: easy
+    type: single
+    question: "A RESTCONF POST successfully creates a new loopback interface. Which status code is returned?"
+    choices:
+      - {id: A, text: "200 OK", explanation: "Incorrect. 200 is typical for successful GET requests."}
+      - {id: B, text: "201 Created", explanation: "Correct. RESTCONF returns 201 with a Location header for a newly created resource."}
+      - {id: C, text: "202 Accepted", explanation: "Incorrect. 202 means asynchronous processing; RESTCONF edits are synchronous."}
+      - {id: D, text: "301 Moved Permanently", explanation: "Incorrect. That is a redirection."}
+    answer: [B]
+    explanation: "RFC 8040: POST creates a child resource and returns 201; if it already exists, 409 Conflict is returned."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0003
+    difficulty: easy
+    type: single
+    question: "What does HTTP status 204 No Content mean after a RESTCONF DELETE?"
+    choices:
+      - {id: A, text: "The resource does not exist", explanation: "Incorrect. A missing resource returns 404."}
+      - {id: B, text: "The request is queued for later processing", explanation: "Incorrect. That is 202."}
+      - {id: C, text: "The deletion succeeded, with no body", explanation: "Correct. 204 signals success without a response body."}
+      - {id: D, text: "The server refused the deletion", explanation: "Incorrect. Refusals use 4xx codes."}
+    answer: [C]
+    explanation: "RESTCONF commonly returns 204 for successful DELETE, PATCH and PUT replacing an existing resource."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0004
+    difficulty: easy
+    type: single
+    question: "A GET request to a RESTCONF URL for an interface that does not exist returns which status code?"
+    choices:
+      - {id: A, text: "404 Not Found", explanation: "Correct. The target resource is not present on the server."}
+      - {id: B, text: "401 Unauthorized", explanation: "Incorrect. 401 concerns authentication."}
+      - {id: C, text: "409 Conflict", explanation: "Incorrect. 409 occurs when creating something that already exists."}
+      - {id: D, text: "500 Internal Server Error", explanation: "Incorrect. A missing resource is a client-side error, not a server fault."}
+    answer: [A]
+    explanation: "Check the URL: module prefix, container names and the list key value (for example interface=Loopback100)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0005
+    difficulty: easy
+    type: single
+    question: "Which status code indicates that the server encountered an unexpected condition while processing a valid request?"
+    choices:
+      - {id: A, text: "400 Bad Request", explanation: "Incorrect. 400 blames the client request."}
+      - {id: B, text: "403 Forbidden", explanation: "Incorrect. 403 is an authorization refusal."}
+      - {id: C, text: "429 Too Many Requests", explanation: "Incorrect. 429 indicates rate limiting."}
+      - {id: D, text: "500 Internal Server Error", explanation: "Correct. 5xx codes indicate a problem on the server side."}
+    answer: [D]
+    explanation: "503 Service Unavailable indicates temporary overload or maintenance; retry later."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0006
+    difficulty: easy
+    type: single
+    question: "A client sends a JSON body to a RESTCONF server with 'Content-Type: text/plain'. Which status code is the likely result?"
+    choices:
+      - {id: A, text: "415 Unsupported Media Type", explanation: "Correct. The server does not accept the declared body format."}
+      - {id: B, text: "406 Not Acceptable", explanation: "Incorrect. 406 relates to the Accept header (response format)."}
+      - {id: C, text: "201 Created", explanation: "Incorrect. The body is not processed."}
+      - {id: D, text: "405 Method Not Allowed", explanation: "Incorrect. 405 is about the method, not the media type."}
+    answer: [A]
+    explanation: "Use Content-Type and Accept 'application/yang-data+json' with RESTCONF."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exchange. Why did the request fail?
+      ```
+      POST /restconf/data/ietf-interfaces:interfaces HTTP/1.1
+      Content-Type: application/yang-data+json
+      (body creates interface Loopback100)
+
+      HTTP/1.1 409 Conflict
+      {
+        "ietf-restconf:errors": {
+          "error": [
+            {"error-type": "application", "error-tag": "data-exists"}
+          ]
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "The user lacks permission to create interfaces", explanation: "Incorrect. That would return 403 with 'access-denied'."}
+      - {id: B, text: "The JSON body is malformed", explanation: "Incorrect. That would return 400 with 'malformed-message'."}
+      - {id: C, text: "Loopback100 already exists", explanation: "Correct. POST only creates; an existing resource returns 409 'data-exists'."}
+      - {id: D, text: "The server is overloaded", explanation: "Incorrect. Overload returns a 5xx or 429 code."}
+    answer: [C]
+    explanation: "Use PUT to create or replace, or PATCH to merge changes into an existing resource."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0008
+    difficulty: medium
+    type: single
+    question: "Which RESTCONF method creates a resource if it does not exist or replaces it completely if it does?"
+    choices:
+      - {id: A, text: "POST", explanation: "Incorrect. POST fails with 409 if the resource exists."}
+      - {id: B, text: "PATCH", explanation: "Incorrect. PATCH merges into an existing resource."}
+      - {id: C, text: "GET", explanation: "Incorrect. GET only reads."}
+      - {id: D, text: "PUT", explanation: "Correct. PUT returns 201 when it creates and 204 when it replaces."}
+    answer: [D]
+    explanation: "Replacing means child nodes not included in the PUT body are removed, so send the complete resource."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the RESTCONF response. What is the operational status of the interface?
+      ```
+      GET /restconf/data/ietf-interfaces:interfaces-state/interface=GigabitEthernet2
+      HTTP/1.1 200 OK
+      Content-Type: application/yang-data+json
+
+      {
+        "ietf-interfaces:interface": {
+          "name": "GigabitEthernet2",
+          "type": "iana-if-type:ethernetCsmacd",
+          "admin-status": "up",
+          "oper-status": "down",
+          "phys-address": "52:54:00:1a:2b:3c",
+          "speed": "1000000000"
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "Administratively shut down", explanation: "Incorrect. admin-status is up."}
+      - {id: B, text: "Enabled but operationally down", explanation: "Correct. admin-status up and oper-status down, for example a disconnected cable."}
+      - {id: C, text: "Up and forwarding at 1 Gbps", explanation: "Incorrect. oper-status is down."}
+      - {id: D, text: "Unknown, because 200 means no data", explanation: "Incorrect. 200 OK returns the data in the body."}
+    answer: [B]
+    explanation: "The equivalent CLI state is 'GigabitEthernet2 is down, line protocol is down'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8343"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0010
+    difficulty: medium
+    type: multiple
+    question: "A RESTCONF automation job logs several failures. Which two status codes mean the job itself must change its request, rather than wait for the server to recover? (Choose two.)"
+    choices:
+      - {id: A, text: "400 Bad Request", explanation: "Correct. The request syntax or content is invalid."}
+      - {id: B, text: "405 Method Not Allowed", explanation: "Correct. The resource does not support the method used."}
+      - {id: C, text: "502 Bad Gateway", explanation: "Incorrect. 5xx codes are server-side."}
+      - {id: D, text: "503 Service Unavailable", explanation: "Incorrect. 5xx codes are server-side."}
+      - {id: E, text: "204 No Content", explanation: "Incorrect. 204 is a success code."}
+    answer: [A, B]
+    explanation: "Fix 4xx errors by changing the request; retry 5xx errors later or escalate to the service owner."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the Catalyst Center task result. What happened?
+      ```json
+      {
+        "response": {
+          "taskId": "9a0e6c4f-1f2b-4c36-9d1e-2b1f5f9c0a11",
+          "isError": true,
+          "progress": "Template deployment failed",
+          "failureReason": "Device 10.10.1.5 is not reachable"
+        },
+        "version": "1.0"
+      }
+      ```
+    choices:
+      - {id: A, text: "The task is still running", explanation: "Incorrect. The task has ended with an error."}
+      - {id: B, text: "The template was deployed successfully", explanation: "Incorrect. isError is true."}
+      - {id: C, text: "The API token expired during the task", explanation: "Incorrect. An expired token returns 401 to the polling request, not a task failure."}
+      - {id: D, text: "The task failed: a device was unreachable", explanation: "Correct. isError true and failureReason give the cause."}
+    answer: [D]
+    explanation: "An HTTP 200 on the task poll only means the task status was read; the task outcome is in the payload."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0012
+    difficulty: medium
+    type: single
+    question: "A script receives 202 Accepted from a Catalyst Center provisioning call. What does it mean?"
+    choices:
+      - {id: A, text: "It was accepted for asynchronous work", explanation: "Correct. The body returns a task or execution ID to track the outcome."}
+      - {id: B, text: "The provisioning completed successfully", explanation: "Incorrect. Completion must be checked separately."}
+      - {id: C, text: "The request was redirected to another cluster node", explanation: "Incorrect. Redirection uses 3xx codes."}
+      - {id: D, text: "The request was rejected but logged", explanation: "Incorrect. Rejections use 4xx codes."}
+    answer: [A]
+    explanation: "Poll the task API and check 'isError' and 'progress' before continuing."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the error body. Which status code most likely accompanied it?
+      ```json
+      {
+        "ietf-restconf:errors": {
+          "error": [
+            {
+              "error-type": "protocol",
+              "error-tag": "malformed-message",
+              "error-message": "unexpected token at line 4"
+            }
+          ]
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "201 Created", explanation: "Incorrect. Errors are not returned with success codes."}
+      - {id: B, text: "400 Bad Request", explanation: "Correct. RFC 8040 maps 'malformed-message' to 400."}
+      - {id: C, text: "404 Not Found", explanation: "Incorrect. A missing resource is not a malformed message."}
+      - {id: D, text: "503 Service Unavailable", explanation: "Incorrect. The problem is in the client's body."}
+    answer: [B]
+    explanation: "Validate the JSON body (for example with json.loads) before sending it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0014
+    difficulty: medium
+    type: single
+    question: "A script sends DELETE to a read-only operational resource on a RESTCONF server. Which status code best fits?"
+    choices:
+      - {id: A, text: "204 No Content", explanation: "Incorrect. Operational state cannot be deleted."}
+      - {id: B, text: "202 Accepted", explanation: "Incorrect. Nothing is accepted for processing."}
+      - {id: C, text: "405 Method Not Allowed", explanation: "Correct. The resource does not support DELETE."}
+      - {id: D, text: "301 Moved Permanently", explanation: "Incorrect. Nothing was moved."}
+    answer: [C]
+    explanation: "Config false data is read-only; only GET (and HEAD) apply to it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two fields appear in each error entry of a RESTCONF 'ietf-restconf:errors' body? (Choose two.)"
+    choices:
+      - {id: A, text: "error-type", explanation: "Correct. It names the layer: transport, rpc, protocol or application."}
+      - {id: B, text: "error-tag", explanation: "Correct. It names the specific condition, such as data-exists or access-denied."}
+      - {id: C, text: "isError", explanation: "Incorrect. That is a Catalyst Center task field."}
+      - {id: D, text: "taskId", explanation: "Incorrect. That is a Catalyst Center field."}
+      - {id: E, text: "retry-count", explanation: "Incorrect. This is not part of the RESTCONF error structure."}
+    answer: [A, B]
+    explanation: "Optional fields include error-message, error-path and error-info."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0016
+    difficulty: medium
+    type: single
+    question: "A RESTCONF PUT that replaces an existing interface configuration succeeds. Which status code is returned?"
+    choices:
+      - {id: A, text: "204 No Content", explanation: "Correct. Replacing an existing resource returns 204."}
+      - {id: B, text: "409 Conflict, because the interface already exists", explanation: "Incorrect. PUT does not fail because the resource exists."}
+      - {id: C, text: "202 Accepted", explanation: "Incorrect. RESTCONF edits complete synchronously."}
+      - {id: D, text: "201 Created", explanation: "Incorrect. 201 is returned only when PUT creates a new resource."}
+    answer: [A]
+    explanation: "The difference between 201 and 204 after PUT tells the client whether the resource was new."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the script output. Which conclusion is correct?
+      ```
+      GET  /dna/intent/api/v1/network-device        -> 200
+      POST /dna/intent/api/v1/template-programmer/template/deploy -> 403
+      GET  /dna/intent/api/v1/site                  -> 200
+      ```
+    choices:
+      - {id: A, text: "The token expired between the first and second request", explanation: "Incorrect. An expired token returns 401, and the third request succeeded."}
+      - {id: B, text: "The account can read but lacks rights to deploy", explanation: "Correct. 403 means authenticated but not authorized for that operation."}
+      - {id: C, text: "The deploy endpoint does not exist on this release", explanation: "Incorrect. A missing endpoint returns 404."}
+      - {id: D, text: "Catalyst Center was overloaded during the POST", explanation: "Incorrect. Overload is reported with 5xx or 429."}
+    answer: [B]
+    explanation: "Assign a role with write access to templates, or run deployment from a separate provisioning account."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc9110"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the script. What does it print when the RESTCONF server returns 204?
+      ```python
+      import requests
+
+      url = "https://192.0.2.10/restconf/data/ietf-interfaces:interfaces/interface=Loopback100"
+      r = requests.delete(url, auth=("api", "CHANGE_ME_LAB_ONLY"),
+                          headers={"Accept": "application/yang-data+json"}, timeout=30)
+      if r.status_code in (200, 204):
+          print("deleted", len(r.text))
+      elif r.status_code == 404:
+          print("not found")
+      else:
+          print("error", r.status_code)
+      ```
+    choices:
+      - {id: A, text: "not found", explanation: "Incorrect. That branch runs only for 404."}
+      - {id: B, text: "error 204", explanation: "Incorrect. 204 is handled by the first branch."}
+      - {id: C, text: "A JSONDecodeError", explanation: "Incorrect. The script never calls r.json()."}
+      - {id: D, text: "deleted 0", explanation: "Correct. 204 has no body, so r.text is an empty string."}
+    answer: [D]
+    explanation: "Calling r.json() on a 204 response would raise an error, so check the status code before parsing a body."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0019
+    difficulty: hard
+    type: single
+    question: "A script gets 429 Too Many Requests with 'Retry-After: 60' from a controller. What is the correct reaction?"
+    choices:
+      - {id: A, text: "Retry immediately in a tight loop until it succeeds", explanation: "Incorrect. That worsens the rate-limit condition."}
+      - {id: B, text: "Request a new token because the old one is blocked", explanation: "Incorrect. Rate limiting is not an authentication failure."}
+      - {id: C, text: "Wait at least 60 seconds, then retry with backoff", explanation: "Correct. Honor Retry-After and slow the request rate."}
+      - {id: D, text: "Switch to HTTP to bypass the limit", explanation: "Incorrect. Limits apply regardless of transport, and HTTP is insecure."}
+    answer: [C]
+    explanation: "Exponential backoff with jitter is the standard pattern for 429 and transient 5xx responses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc6585"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two RESTCONF responses would follow a PATCH that merges a new description into an existing interface? (Choose two.)"
+    choices:
+      - {id: A, text: "204 No Content when the merge succeeds", explanation: "Correct. PATCH commonly returns 204 on success (200 is also allowed)."}
+      - {id: B, text: "404 Not Found when the target interface does not exist", explanation: "Correct. A plain PATCH requires the target resource to exist."}
+      - {id: C, text: "201 Created when the description is added", explanation: "Incorrect. Adding a leaf inside an existing resource is a modification."}
+      - {id: D, text: "409 Conflict because PATCH never works on existing data", explanation: "Incorrect. PATCH is designed for existing data."}
+      - {id: E, text: "202 Accepted because PATCH is asynchronous", explanation: "Incorrect. RESTCONF PATCH is synchronous."}
+    answer: [A, B]
+    explanation: "Use PATCH for partial changes, PUT for full replacement and POST for creation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the RESTCONF response. Which Python expression returns the IPv4 address after data = r.json()?
+      ```json
+      {
+        "ietf-interfaces:interface": {
+          "name": "Loopback100",
+          "enabled": true,
+          "ietf-ip:ipv4": {
+            "address": [
+              {"ip": "10.255.255.1", "netmask": "255.255.255.255"}
+            ]
+          }
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: 'data["ietf-interfaces:interface"]["ipv4"]["address"][0]["ip"]', explanation: "Incorrect. The key includes the module prefix: 'ietf-ip:ipv4'."}
+      - {id: B, text: 'data["ietf-interfaces:interface"]["ietf-ip:ipv4"]["address"]["ip"]', explanation: "Incorrect. 'address' is a list and must be indexed first."}
+      - {id: C, text: 'data["ietf-interfaces:interface"]["ietf-ip:ipv4"]["address"][0]["ip"]', explanation: "Correct. Prefixed keys, then index 0 of the address list."}
+      - {id: D, text: 'data["interface"]["ietf-ip:ipv4"]["address"][0]["ip"]', explanation: "Incorrect. The top-level key carries the 'ietf-interfaces:' prefix."}
+    answer: [C]
+    explanation: "YANG JSON keys must be used exactly as returned, including module prefixes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7951"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.5-q0022
+    difficulty: hard
+    type: single
+    question: "A GET to Catalyst Center returns 200 OK with the body {\"response\": [], \"version\": \"1.0\"}. What does this indicate?"
+    choices:
+      - {id: A, text: "The query matched no objects", explanation: "Correct. An empty list is a valid result, for example after a filter that matches nothing."}
+      - {id: B, text: "The token is invalid", explanation: "Incorrect. Invalid tokens return 401."}
+      - {id: C, text: "The endpoint does not exist", explanation: "Incorrect. A missing endpoint returns 404."}
+      - {id: D, text: "The request failed and should be retried", explanation: "Incorrect. 200 means the request succeeded."}
+    answer: [A]
+    explanation: "Always check both the status code and the payload; success with an empty result is common with filters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://developer.cisco.com/docs/dna-center/"]
+    source: original

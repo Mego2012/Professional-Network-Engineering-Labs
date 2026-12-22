@@ -1,0 +1,347 @@
+certification: encor-350-401-v1.2
+topic: "6.3"
+questions:
+  - id: encor-350-401-v1.2-6.3-q0001
+    difficulty: easy
+    type: single
+    question: "Which description of YANG is correct?"
+    choices:
+      - {id: A, text: "A transport protocol that carries configuration over SSH", explanation: "Incorrect. NETCONF is the protocol; YANG describes the data it carries."}
+      - {id: B, text: "A data modeling language that defines structure and constraints", explanation: "Correct. YANG (RFC 7950) models configuration, state data, RPCs and notifications."}
+      - {id: C, text: "An encoding format that replaces JSON and XML", explanation: "Incorrect. YANG data is encoded as XML or JSON."}
+      - {id: D, text: "A Cisco CLI parser for show command output", explanation: "Incorrect. YANG is an IETF standard, not a CLI parser."}
+    answer: [B]
+    explanation: "YANG defines what the data looks like; NETCONF, RESTCONF or gNMI move it; XML or JSON encode it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0002
+    difficulty: easy
+    type: single
+    question: "Which YANG statement defines a node that holds exactly one value, such as an interface MTU?"
+    choices:
+      - {id: A, text: "container", explanation: "Incorrect. A container groups other nodes and has no value itself."}
+      - {id: B, text: "list", explanation: "Incorrect. A list defines a sequence of entries identified by keys."}
+      - {id: C, text: "leaf", explanation: "Correct. A leaf has one value of a specific type."}
+      - {id: D, text: "leaf-list", explanation: "Incorrect. A leaf-list holds multiple values of one type."}
+    answer: [C]
+    explanation: "The four basic data nodes are leaf, leaf-list, container and list."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0003
+    difficulty: easy
+    type: single
+    question: "Which YANG node type models multiple entries, such as interfaces, each identified by a key?"
+    choices:
+      - {id: A, text: "list", explanation: "Correct. A list is a sequence of entries, each uniquely identified by its key leaf or leaves."}
+      - {id: B, text: "leaf", explanation: "Incorrect. A leaf holds a single value."}
+      - {id: C, text: "container", explanation: "Incorrect. A container appears at most once and has no key."}
+      - {id: D, text: "typedef", explanation: "Incorrect. A typedef defines a reusable type, not data instances."}
+    answer: [A]
+    explanation: "For configuration lists the 'key' statement is mandatory, for example key \"name\" for interfaces."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0004
+    difficulty: easy
+    type: single
+    question: "What does 'config false' mean on a YANG node?"
+    choices:
+      - {id: A, text: "The node is deprecated and should not be used", explanation: "Incorrect. Deprecation uses the 'status' statement."}
+      - {id: B, text: "The node is mandatory in every configuration", explanation: "Incorrect. That is the 'mandatory' statement."}
+      - {id: C, text: "The node is hidden from NETCONF clients", explanation: "Incorrect. State data is readable with get operations."}
+      - {id: D, text: "It is read-only operational state data", explanation: "Correct. Examples are counters and operational status."}
+    answer: [D]
+    explanation: "In pyang tree output, config true nodes show 'rw' and config false nodes show 'ro'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0005
+    difficulty: easy
+    type: single
+    question: "Which family of YANG models is developed by a group of network operators to be vendor-neutral?"
+    choices:
+      - {id: A, text: "Cisco IOS XE native models", explanation: "Incorrect. Native models are vendor-specific and mirror the device CLI."}
+      - {id: B, text: "OpenConfig models", explanation: "Correct. OpenConfig is driven by operators to get one model across vendors."}
+      - {id: C, text: "SNMP MIB modules", explanation: "Incorrect. MIBs use SMI, not YANG."}
+      - {id: D, text: "Cisco IOS XE operational CLI", explanation: "Incorrect. CLI output is unstructured text."}
+    answer: [B]
+    explanation: "IETF models are standards-based but often minimal; native models cover every feature of one platform."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.openconfig.net/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0006
+    difficulty: easy
+    type: single
+    question: "Which RFC defines YANG version 1.1?"
+    choices:
+      - {id: A, text: "RFC 6241", explanation: "Incorrect. RFC 6241 defines NETCONF."}
+      - {id: B, text: "RFC 8040", explanation: "Incorrect. RFC 8040 defines RESTCONF."}
+      - {id: C, text: "RFC 6020", explanation: "Incorrect. RFC 6020 defines YANG 1.0."}
+      - {id: D, text: "RFC 7950", explanation: "Correct. RFC 7950 defines YANG 1.1."}
+    answer: [D]
+    explanation: "RFC 7951 defines the JSON encoding of YANG data, and RFC 8342 the NMDA datastore architecture."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the pyang tree output. Which statement is correct?
+      ```
+      module: example-vlans
+        +--rw vlans
+           +--rw vlan* [id]
+              +--rw id              uint16
+              +--rw name?           string
+              +--rw tagged-ports*   string
+              +--ro oper-status?    enumeration
+      ```
+    choices:
+      - {id: A, text: "'vlan' is a list keyed by 'id'", explanation: "Correct. The asterisk marks a list or leaf-list, and [id] names the key."}
+      - {id: B, text: "'name' is mandatory for every VLAN", explanation: "Incorrect. The question mark marks an optional leaf."}
+      - {id: C, text: "'oper-status' can be set by a client", explanation: "Incorrect. 'ro' marks read-only state data."}
+      - {id: D, text: "'tagged-ports' holds a single string", explanation: "Incorrect. The asterisk on a leaf indicates a leaf-list with multiple values."}
+    answer: [A]
+    explanation: "Tree symbols: rw = config, ro = state, ? = optional, * = list or leaf-list, [key] = list key."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8340"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the YANG fragment. A client sends a VLAN entry with id 5000. What happens?
+      ```
+      leaf id {
+        type uint16 {
+          range "1..4094";
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "The device truncates the value to 4094", explanation: "Incorrect. Values are validated, not silently changed."}
+      - {id: B, text: "The value is accepted because uint16 allows up to 65535", explanation: "Incorrect. The range statement restricts the base type further."}
+      - {id: C, text: "The request is rejected as an invalid value", explanation: "Correct. The server validates data against the model before applying it."}
+      - {id: D, text: "The device converts the value to a string", explanation: "Incorrect. The type stays uint16."}
+    answer: [C]
+    explanation: "Model-driven validation catches errors before configuration is applied, a key benefit over screen-scraping the CLI."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two are benefits of model-driven programmability with YANG compared with CLI screen-scraping? (Choose two.)"
+    choices:
+      - {id: A, text: "Data is structured and typed, so it can be parsed reliably", explanation: "Correct. No regular expressions over changing CLI output are needed."}
+      - {id: B, text: "The same model can be used over different protocols and encodings", explanation: "Correct. A YANG model works with NETCONF, RESTCONF or gNMI, in XML or JSON."}
+      - {id: C, text: "Devices no longer need any authentication", explanation: "Incorrect. The protocols still require authentication."}
+      - {id: D, text: "Every vendor uses identical native models", explanation: "Incorrect. Native models differ; OpenConfig and IETF models aim at consistency."}
+      - {id: E, text: "CLI commands are removed from the device", explanation: "Incorrect. The CLI remains available."}
+    answer: [A, B]
+    explanation: "Other benefits include validation before commit and, with NETCONF, transactional changes."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0010
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the YANG 'augment' statement?"
+    choices:
+      - {id: A, text: "It adds nodes to a node defined in another module", explanation: "Correct. For example, ietf-ip augments ietf-interfaces with IPv4 and IPv6 containers."}
+      - {id: B, text: "It increases the maximum value of a numeric type", explanation: "Incorrect. Range restrictions are changed differently."}
+      - {id: C, text: "It merges two devices' configurations", explanation: "Incorrect. Augment acts on schema, not device data."}
+      - {id: D, text: "It marks a node as deprecated", explanation: "Incorrect. That is the 'status' statement."}
+    answer: [A]
+    explanation: "Augmentation lets models be extended without editing the original module."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8343"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0011
+    difficulty: medium
+    type: single
+    question: "What does a vendor publish with the YANG 'deviation' statement?"
+    choices:
+      - {id: A, text: "A new version of the protocol used to carry YANG data", explanation: "Incorrect. Deviations concern the model, not the transport."}
+      - {id: B, text: "A list of known security vulnerabilities", explanation: "Incorrect. That is published in security advisories."}
+      - {id: C, text: "The default values of every leaf", explanation: "Incorrect. Defaults use the 'default' statement in the model."}
+      - {id: D, text: "Where its implementation differs from a standard model", explanation: "Correct. For example, a node may be 'not-supported' or have a different range."}
+    answer: [D]
+    explanation: "Clients can read deviations to know exactly which parts of a standard model the device supports."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0012
+    difficulty: medium
+    type: single
+    question: "Which YANG statements define a reusable group of nodes and insert it into several places of a model?"
+    choices:
+      - {id: A, text: "typedef and type", explanation: "Incorrect. These define and use reusable data types, not node groups."}
+      - {id: B, text: "grouping and uses", explanation: "Correct. A grouping is a reusable set of nodes instantiated with 'uses'."}
+      - {id: C, text: "container and list", explanation: "Incorrect. These are data nodes."}
+      - {id: D, text: "import and include", explanation: "Incorrect. These reference other modules and submodules."}
+    answer: [B]
+    explanation: "Groupings keep models consistent and avoid repeating the same definitions."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0013
+    difficulty: medium
+    type: single
+    question: "Which YANG model would an engineer use to configure an IOS XE-specific feature that standard models do not cover?"
+    choices:
+      - {id: A, text: "ietf-interfaces", explanation: "Incorrect. It covers only generic interface parameters."}
+      - {id: B, text: "openconfig-interfaces", explanation: "Incorrect. OpenConfig covers common features across vendors, not every platform feature."}
+      - {id: C, text: "Cisco-IOS-XE-native", explanation: "Correct. The native model covers the full IOS XE configuration."}
+      - {id: D, text: "ietf-yang-library", explanation: "Incorrect. It lists the modules a server supports."}
+    answer: [C]
+    explanation: "Native models are complete but vendor-specific; choose IETF or OpenConfig models where multivendor consistency matters."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://github.com/YangModels/yang"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0014
+    difficulty: medium
+    type: single
+    question: "Which YANG statement defines an operation, such as clearing counters, that a client can invoke on the server?"
+    choices:
+      - {id: A, text: "rpc", explanation: "Correct. RPCs (and, in YANG 1.1, actions tied to a data node) define operations with input and output."}
+      - {id: B, text: "notification", explanation: "Incorrect. Notifications are events sent by the server."}
+      - {id: C, text: "feature", explanation: "Incorrect. 'feature' marks optional parts of a module."}
+      - {id: D, text: "revision", explanation: "Incorrect. 'revision' records the module version history."}
+    answer: [A]
+    explanation: "Notifications enable event-driven telemetry, while RPCs and actions trigger operations."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two statements describe the relationship between YANG, NETCONF and RESTCONF? (Choose two.)"
+    choices:
+      - {id: A, text: "NETCONF and RESTCONF carry data structured according to YANG models", explanation: "Correct. Both protocols operate on YANG-modeled datastores."}
+      - {id: B, text: "RESTCONF can encode YANG data in JSON or XML", explanation: "Correct. RESTCONF supports application/yang-data+json and +xml."}
+      - {id: C, text: "YANG can only be used with NETCONF", explanation: "Incorrect. YANG is protocol-independent."}
+      - {id: D, text: "RESTCONF requires its own modeling language instead of YANG", explanation: "Incorrect. RESTCONF uses YANG."}
+      - {id: E, text: "NETCONF encodes YANG data in JSON only", explanation: "Incorrect. NETCONF uses XML."}
+    answer: [A, B]
+    explanation: "gNMI can also carry YANG-modeled data, typically for streaming telemetry."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0016
+    difficulty: medium
+    type: single
+    question: "In a YANG module header, what is the purpose of the 'namespace' statement?"
+    choices:
+      - {id: A, text: "It sets the module's file name on disk", explanation: "Incorrect. File names follow the module name and revision by convention."}
+      - {id: B, text: "It assigns the module a globally unique URI", explanation: "Correct. Namespaces keep node names from different modules distinct, for example in XML encoding."}
+      - {id: C, text: "It defines the TCP port for NETCONF", explanation: "Incorrect. Ports are protocol settings."}
+      - {id: D, text: "It lists the devices that support the module", explanation: "Incorrect. Support is advertised by each device's capabilities or YANG library."}
+    answer: [B]
+    explanation: "The 'prefix' statement defines a short name used to reference the module's nodes inside YANG files."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the YANG module. Which instance data is valid for it?
+      ```
+      module example-vlans {
+        yang-version 1.1;
+        namespace "urn:example:vlans";
+        prefix exv;
+        container vlans {
+          list vlan {
+            key "id";
+            leaf id { type uint16 { range "1..4094"; } }
+            leaf name { type string; }
+            leaf-list tagged-ports { type string; }
+          }
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: '{"example-vlans:vlans": {"vlan": [{"id": 10, "name": "USERS", "tagged-ports": ["Gi1/0/48"]}]}}', explanation: "Correct. The list and the leaf-list are arrays and the top-level node carries the module prefix."}
+      - {id: B, text: '{"example-vlans:vlans": {"vlan": {"name": "USERS", "tagged-ports": "Gi1/0/48"}}}', explanation: "Incorrect. The key 'id' is missing, a list must be an array and a leaf-list must be an array."}
+      - {id: C, text: '{"vlans": {"vlan": [{"id": 0, "name": "USERS"}]}}', explanation: "Incorrect. 0 is outside the range, and the top-level name lacks the module prefix."}
+      - {id: D, text: '{"example-vlans:vlans": {"vlan": [{"id": "ten", "name": "USERS"}]}}', explanation: "Incorrect. 'ten' is not a uint16 value."}
+    answer: [A]
+    explanation: "Validation against the model checks keys, types, ranges and structure."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7951"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0018
+    difficulty: hard
+    type: single
+    question: "In the NMDA datastore architecture (RFC 8342), which datastore shows the configuration actually in use together with state data?"
+    choices:
+      - {id: A, text: "<candidate>", explanation: "Incorrect. Candidate holds uncommitted configuration changes."}
+      - {id: B, text: "<startup>", explanation: "Incorrect. Startup holds the configuration loaded at boot."}
+      - {id: C, text: "<running>", explanation: "Incorrect. Running holds the current intended configuration, not state data."}
+      - {id: D, text: "<operational>", explanation: "Correct. It contains the applied configuration and the operational state."}
+    answer: [D]
+    explanation: "Comparing <running> or <intended> with <operational> shows configuration that failed to apply."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8342"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0019
+    difficulty: hard
+    type: single
+    question: "Why do automation teams often prefer OpenConfig models over native models in a multivendor network, despite native models being more complete?"
+    choices:
+      - {id: A, text: "OpenConfig models encrypt data, while native models do not", explanation: "Incorrect. Encryption is provided by the transport (SSH, TLS)."}
+      - {id: B, text: "One payload format can configure several vendors' devices", explanation: "Correct. The same model reduces per-vendor code, at the cost of covering fewer features."}
+      - {id: C, text: "OpenConfig models are required for RESTCONF", explanation: "Incorrect. RESTCONF works with any YANG model the device supports."}
+      - {id: D, text: "Native models cannot be validated", explanation: "Incorrect. Any YANG model supports validation."}
+    answer: [B]
+    explanation: "A common approach uses OpenConfig or IETF models for common features and native models for platform-specific ones."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.openconfig.net/"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about YANG list keys are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Each entry of a configuration list must have a unique key value", explanation: "Correct. The key identifies the entry, so duplicates are rejected."}
+      - {id: B, text: "A list key can consist of more than one leaf", explanation: "Correct. Keys such as 'key \"vrf prefix\"' combine several leaves."}
+      - {id: C, text: "Keys are optional for configuration lists", explanation: "Incorrect. Configuration lists must define a key."}
+      - {id: D, text: "A key leaf may be a leaf-list", explanation: "Incorrect. Keys must be leaves."}
+      - {id: E, text: "Keys can be changed in place without recreating the entry", explanation: "Incorrect. Changing the key identifies a different entry."}
+    answer: [A, B]
+    explanation: "RESTCONF URLs use key values to address list entries, for example /interface=GigabitEthernet1."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0021
+    difficulty: hard
+    type: single
+    question: "How can a client discover which YANG modules, revisions and features an IOS XE device supports?"
+    choices:
+      - {id: A, text: "From the device's YANG library or NETCONF hello capabilities", explanation: "Correct. The server advertises its modules, revisions, features and deviations."}
+      - {id: B, text: "By running 'show running-config' and parsing it", explanation: "Incorrect. The configuration does not list supported models."}
+      - {id: C, text: "From the device's SNMP sysDescr value", explanation: "Incorrect. sysDescr contains only a text description."}
+      - {id: D, text: "By assuming every device supports every IETF model", explanation: "Incorrect. Support differs by platform and release."}
+    answer: [A]
+    explanation: "Tools such as YANG Suite or ncclient read this information to choose the right model and revision."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8525"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.3-q0022
+    difficulty: hard
+    type: single
+    question: "Which statement best describes the role of 'when' and 'must' statements in a YANG model?"
+    choices:
+      - {id: A, text: "They schedule configuration changes for a later time", explanation: "Incorrect. YANG has no scheduling statements."}
+      - {id: B, text: "They define the order in which a client must send RPCs", explanation: "Incorrect. They do not control message order."}
+      - {id: C, text: "They select which transport protocol carries a node", explanation: "Incorrect. Models are transport independent."}
+      - {id: D, text: "They express conditions that valid data must satisfy", explanation: "Correct. 'when' makes a node conditional; 'must' adds an XPath constraint."}
+    answer: [D]
+    explanation: "These constraints move validation into the model, so invalid combinations are rejected before they reach the device."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7950"]
+    source: original

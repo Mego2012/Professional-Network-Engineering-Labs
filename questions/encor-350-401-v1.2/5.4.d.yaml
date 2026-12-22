@@ -1,0 +1,354 @@
+certification: encor-350-401-v1.2
+topic: "5.4.d"
+questions:
+  - id: encor-350-401-v1.2-5.4.d-q0001
+    difficulty: easy
+    type: single
+    question: "What is a Security Group Tag (SGT) in Cisco TrustSec?"
+    choices:
+      - {id: A, text: "A 16-bit value that represents a group or role", explanation: "Correct. Policy is written between source and destination groups instead of IP addresses."}
+      - {id: B, text: "A VLAN ID reserved for security devices", explanation: "Incorrect. SGTs are independent of VLANs."}
+      - {id: C, text: "An 802.1Q priority value used for QoS marking", explanation: "Incorrect. That is the CoS field."}
+      - {id: D, text: "A certificate serial number used by MACsec", explanation: "Incorrect. MACsec does not use SGTs as keys."}
+    answer: [A]
+    explanation: "Group-based policy stays valid when endpoints move or change IP addresses."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which three functions make up the TrustSec architecture?"
+    choices:
+      - {id: A, text: "Authentication, accounting and auditing", explanation: "Incorrect. These are AAA-related terms, not the TrustSec functions."}
+      - {id: B, text: "Discovery, election and forwarding", explanation: "Incorrect. These describe other protocols."}
+      - {id: C, text: "Classification, propagation and enforcement", explanation: "Correct. Endpoints are tagged, tags are carried through the network, and SGACLs enforce policy."}
+      - {id: D, text: "Encryption, hashing and signing", explanation: "Incorrect. These are cryptographic functions."}
+    answer: [C]
+    explanation: "Classification can be dynamic (ISE) or static; propagation uses inline tagging or SXP; enforcement usually happens at egress."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which IEEE standard defines MACsec?"
+    choices:
+      - {id: A, text: "IEEE 802.1Q", explanation: "Incorrect. 802.1Q defines VLAN tagging."}
+      - {id: B, text: "IEEE 802.1X", explanation: "Incorrect. 802.1X defines port-based access control (and, since 2010, MKA)."}
+      - {id: C, text: "IEEE 802.3ad", explanation: "Incorrect. 802.3ad defined link aggregation (LACP)."}
+      - {id: D, text: "IEEE 802.1AE", explanation: "Correct. 802.1AE defines MAC security: Layer 2 encryption and integrity."}
+    answer: [D]
+    explanation: "MKA, the key agreement protocol for MACsec, is defined in IEEE 802.1X-2010."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0004
+    difficulty: easy
+    type: single
+    question: "What scope of protection does MACsec provide?"
+    choices:
+      - {id: A, text: "Hop-by-hop protection on each Ethernet link", explanation: "Correct. Frames are encrypted on the link and decrypted by the next device."}
+      - {id: B, text: "End-to-end protection from the client to the server", explanation: "Incorrect. That describes TLS or IPsec between end systems."}
+      - {id: C, text: "Protection of routing tables against invalid routes", explanation: "Incorrect. That is route filtering or RPKI."}
+      - {id: D, text: "Protection only of the management plane traffic", explanation: "Incorrect. MACsec protects all frames on the link."}
+    answer: [A]
+    explanation: "Because each hop decrypts, intermediate switches can still apply QoS, ACLs and SGACLs to the clear-text frame."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which cipher family does MACsec use?"
+    choices:
+      - {id: A, text: "3DES-CBC", explanation: "Incorrect. 3DES is a legacy cipher not used by MACsec."}
+      - {id: B, text: "AES-GCM", explanation: "Correct. GCM-AES-128 and GCM-AES-256 (and XPN variants) provide confidentiality and integrity."}
+      - {id: C, text: "RC4", explanation: "Incorrect. RC4 is obsolete and not used by MACsec."}
+      - {id: D, text: "MD5-HMAC", explanation: "Incorrect. MD5 is a hash, not the MACsec cipher."}
+    answer: [B]
+    explanation: "GCM provides authenticated encryption, so each frame carries an integrity check value (ICV)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0006
+    difficulty: easy
+    type: single
+    question: "Where is an SGACL usually enforced in a TrustSec network?"
+    choices:
+      - {id: A, text: "On the endpoint's operating system", explanation: "Incorrect. SGACLs are enforced by network devices."}
+      - {id: B, text: "At the ingress switch where the source connects", explanation: "Incorrect. The destination group may not be known at ingress, so enforcement is usually done at egress."}
+      - {id: C, text: "At the egress device closest to the destination", explanation: "Correct. Both the source SGT and destination SGT are known there."}
+      - {id: D, text: "On the RADIUS server", explanation: "Incorrect. The RADIUS server distributes policy; it does not forward traffic."}
+    answer: [C]
+    explanation: "Enforcement is enabled with 'cts role-based enforcement' (and per VLAN with 'cts role-based enforcement vlan-list')."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0007
+    difficulty: medium
+    type: single
+    question: "Which protocol propagates IP-to-SGT bindings across devices that cannot tag traffic inline?"
+    choices:
+      - {id: A, text: "SGT Exchange Protocol (SXP)", explanation: "Correct. SXP runs over TCP (port 64999) between a speaker and a listener."}
+      - {id: B, text: "MACsec Key Agreement (MKA)", explanation: "Incorrect. MKA manages MACsec keys."}
+      - {id: C, text: "Cisco Discovery Protocol (CDP)", explanation: "Incorrect. CDP discovers neighbors."}
+      - {id: D, text: "RADIUS accounting", explanation: "Incorrect. Accounting records sessions; it does not distribute bindings to switches."}
+    answer: [A]
+    explanation: "Inline tagging carries the SGT in the Cisco Meta Data header on each frame; SXP sends bindings over a control-plane session instead."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0008
+    difficulty: medium
+    type: single
+    question: "What does MKA (MACsec Key Agreement) do?"
+    choices:
+      - {id: A, text: "It assigns SGTs to authenticated users", explanation: "Incorrect. ISE assigns SGTs."}
+      - {id: B, text: "It replaces 802.1X authentication for endpoints", explanation: "Incorrect. On host links MKA uses keys derived from 802.1X; it does not replace it."}
+      - {id: C, text: "It compresses frames before encryption", explanation: "Incorrect. MACsec does not compress."}
+      - {id: D, text: "It elects a key server and distributes MACsec keys", explanation: "Correct. MKA derives and rotates the secure association keys from a connectivity association key (CAK)."}
+    answer: [D]
+    explanation: "The CAK comes from the 802.1X EAP session (host links) or from a pre-shared key chain (switch-to-switch links)."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two methods can classify an endpoint into an SGT? (Choose two.)"
+    choices:
+      - {id: A, text: "Dynamic assignment by ISE after 802.1X or MAB", explanation: "Correct. The SGT is returned as an authorization result."}
+      - {id: B, text: "Static IP-to-SGT mapping on a switch for a server subnet", explanation: "Correct. Static mappings suit servers and devices that do not authenticate."}
+      - {id: C, text: "The DSCP value set by the endpoint", explanation: "Incorrect. DSCP is a QoS marking, not a group classification."}
+      - {id: D, text: "The OSPF router ID of the access switch", explanation: "Incorrect. Router IDs have no role in classification."}
+      - {id: E, text: "The TTL value of the first packet", explanation: "Incorrect. TTL is not used for classification."}
+    answer: [A, B]
+    explanation: "Other static options include VLAN-to-SGT and port-to-SGT mappings."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0010
+    difficulty: medium
+    type: single
+    question: "Why must the MTU be considered when MACsec is enabled on a link?"
+    choices:
+      - {id: A, text: "MACsec halves the usable MTU because every frame is duplicated", explanation: "Incorrect. Frames are not duplicated."}
+      - {id: B, text: "MACsec adds a SecTAG and ICV, increasing frame size", explanation: "Correct. Up to 32 bytes of overhead can exceed the MTU of transport links if not accounted for."}
+      - {id: C, text: "MACsec forces jumbo frames on all access ports", explanation: "Incorrect. Jumbo frames are not required, only sufficient headroom."}
+      - {id: D, text: "MACsec removes the Ethernet FCS, shortening frames", explanation: "Incorrect. The FCS is still present."}
+    answer: [B]
+    explanation: "This matters especially when MACsec runs over a carrier Ethernet service with a fixed MTU."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0011
+    difficulty: medium
+    type: single
+    question: "In SXP, which role sends IP-to-SGT bindings, and which role receives them?"
+    choices:
+      - {id: A, text: "The listener sends; the speaker receives", explanation: "Incorrect. The roles are reversed."}
+      - {id: B, text: "The server sends; the client receives", explanation: "Incorrect. SXP roles are not called server and client."}
+      - {id: C, text: "The speaker sends; the listener receives", explanation: "Correct. A switch that learns bindings (speaker) sends them to an enforcement device (listener)."}
+      - {id: D, text: "Both peers always send and receive equally", explanation: "Incorrect. Each connection has defined roles, although a device can be both on different connections."}
+    answer: [C]
+    explanation: "A typical case: access switches without inline tagging act as speakers toward a firewall or data center switch acting as listener."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the TrustSec policy matrix. A user tagged Employees (SGT 10) tries to open SSH to a server tagged PCI (SGT 30). What is the result?
+      ```
+                       Destination
+      Source           Servers(20)        PCI(30)            Guests(40)
+      Employees(10)    Permit-Web         Deny-IP            Deny-IP
+      Contractors(15)  Permit-Web         Deny-IP            Deny-IP
+      Admins(50)       Permit-IP          Permit-SSH         Deny-IP
+      ```
+    choices:
+      - {id: A, text: "Permitted, because Employees may reach servers", explanation: "Incorrect. The destination is PCI (30), not Servers (20)."}
+      - {id: B, text: "Permitted only for HTTPS by Permit-Web", explanation: "Incorrect. Permit-Web is the cell for Servers, not PCI."}
+      - {id: C, text: "Allowed by the Admins row, because SSH is listed", explanation: "Incorrect. The source is Employees, not Admins."}
+      - {id: D, text: "Denied by the Deny-IP SGACL for 10 to 30", explanation: "Correct. The cell for source 10 and destination 30 denies all IP traffic."}
+    answer: [D]
+    explanation: "The matrix is read as source row, destination column; the cell names the SGACL applied at enforcement."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0013
+    difficulty: medium
+    type: single
+    question: "How is the SGT carried with each frame when inline tagging is used between TrustSec-capable switches?"
+    choices:
+      - {id: A, text: "In a Cisco Meta Data (CMD) header", explanation: "Correct. The CMD header (EtherType 0x8909) carries the SGT hop by hop, optionally protected by MACsec."}
+      - {id: B, text: "In the IP header's DSCP bits", explanation: "Incorrect. DSCP has only 6 bits and is used for QoS."}
+      - {id: C, text: "In the TCP options field of every segment", explanation: "Incorrect. SGT propagation is not done in TCP."}
+      - {id: D, text: "In the 802.1Q VLAN ID field", explanation: "Incorrect. The VLAN ID keeps its normal meaning."}
+    answer: [A]
+    explanation: "In SD-Access, the SGT is carried in the VXLAN header (Group Policy ID) across the fabric."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0014
+    difficulty: medium
+    type: single
+    question: "Which key source is used for MACsec between an access switch and a host that authenticates with 802.1X?"
+    choices:
+      - {id: A, text: "A static key typed on both the host and switch", explanation: "Incorrect. Host links use keys derived dynamically from 802.1X."}
+      - {id: B, text: "The RADIUS shared secret between the switch and ISE", explanation: "Incorrect. That secret protects RADIUS, not the host link."}
+      - {id: C, text: "The switch's SSH host key", explanation: "Incorrect. SSH keys are unrelated."}
+      - {id: D, text: "Keying material derived from the EAP session", explanation: "Correct. The EAP method (for example EAP-TLS) produces a master key from which MKA derives the CAK."}
+    answer: [D]
+    explanation: "ISE must authorize the session with a MACsec policy (must-secure or should-secure), and the host needs a MACsec-capable supplicant."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two benefits does group-based policy with SGTs offer compared with IP-address ACLs? (Choose two.)"
+    choices:
+      - {id: A, text: "Policy does not need to change when endpoints change IP addresses", explanation: "Correct. Rules reference groups, not addresses."}
+      - {id: B, text: "The number of rules grows with the number of groups, not hosts", explanation: "Correct. A matrix of groups is far smaller than per-address ACLs."}
+      - {id: C, text: "It encrypts traffic between groups automatically", explanation: "Incorrect. SGTs classify; encryption requires MACsec or IPsec."}
+      - {id: D, text: "It removes the need to authenticate endpoints", explanation: "Incorrect. Dynamic SGTs depend on authentication."}
+      - {id: E, text: "It works without any network device support", explanation: "Incorrect. Devices must support classification, propagation and enforcement."}
+    answer: [A, B]
+    explanation: "Group-based segmentation is the basis of SD-Access micro-segmentation."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0016
+    difficulty: medium
+    type: single
+    question: "Which command displays the IP-to-SGT bindings known by an IOS XE switch?"
+    choices:
+      - {id: A, text: "show ip sgt bindings", explanation: "Incorrect. This is not valid syntax."}
+      - {id: B, text: "show cts role-based sgt-map all", explanation: "Correct. It lists each IP address or prefix with its SGT and the binding source."}
+      - {id: C, text: "show access-lists role-based", explanation: "Incorrect. This does not display the binding table."}
+      - {id: D, text: "show mka sessions", explanation: "Incorrect. It shows MACsec key agreement sessions."}
+    answer: [B]
+    explanation: "'show cts role-based permissions' displays the SGACLs downloaded for each source-destination pair."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the output. What does it show?
+      ```
+      Switch# show mka sessions
+      Total MKA Sessions....... 1
+            Secured Sessions... 1
+            Pending Sessions... 0
+
+      Interface      Local-TxSCI         Policy-Name      Inherited         Key-Server
+      Port-ID        Peer-RxSCI          MACsec-Peers     Status            CKN
+      ========================================================================================
+      Te1/1/1        00a2.891c.4d81/0011 MKA-POL          NO                YES
+      17             00a2.891c.6e02/0011 1                Secured           01
+      ```
+    choices:
+      - {id: A, text: "MACsec failed because the session is still pending", explanation: "Incorrect. Pending Sessions is 0 and the status is Secured."}
+      - {id: B, text: "The link is protected by IPsec with key ID 01", explanation: "Incorrect. This is an MKA/MACsec session, not IPsec."}
+      - {id: C, text: "Te1/1/1 is secured with one peer, and this switch is key server", explanation: "Correct. Status Secured, MACsec-Peers 1 and Key-Server YES."}
+      - {id: D, text: "The peer is the key server and this switch only receives keys", explanation: "Incorrect. Key-Server YES refers to the local switch."}
+    answer: [C]
+    explanation: "CKN 01 identifies the pre-shared connectivity association key used on this uplink. 'show macsec summary' gives a per-interface overview."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0018
+    difficulty: hard
+    type: single
+    question: "A company needs encryption on a dark-fiber link between two campus switches and also wants SGTs carried inline across it. Which design fits?"
+    choices:
+      - {id: A, text: "MACsec on the link with inline SGT tagging", explanation: "Correct. MACsec protects the link at line rate, and the CMD header with the SGT is carried inside the protected frame."}
+      - {id: B, text: "IPsec between loopbacks, with SXP for the SGTs", explanation: "Incorrect. It works but adds overhead and loses inline tagging; it is not the fit for a Layer 2 link."}
+      - {id: C, text: "GRE without encryption, with DSCP marking", explanation: "Incorrect. GRE does not encrypt, and DSCP cannot carry SGTs."}
+      - {id: D, text: "SSH tunnels between the switch management ports", explanation: "Incorrect. Management tunnels do not protect data traffic."}
+    answer: [A]
+    explanation: "Switch-to-switch MACsec commonly uses MKA with a pre-shared key chain; Cisco SAP is an older alternative on TrustSec links."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0019
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the configuration on an egress switch. Static bindings and a policy exist, but traffic from SGT 10 to SGT 20 is never filtered. What is missing?
+      ```
+      cts role-based sgt-map 10.10.0.0/16 sgt 10
+      cts role-based sgt-map 10.20.5.10 sgt 20
+      ip access-list role-based RBACL-WEB
+       permit tcp dst eq 443
+       deny ip
+      cts role-based permissions from 10 to 20 RBACL-WEB
+      ```
+    choices:
+      - {id: A, text: "An SXP connection to ISE", explanation: "Incorrect. Bindings are configured statically here."}
+      - {id: B, text: "'cts role-based enforcement'", explanation: "Correct. Without it, SGACLs are not enforced on routed traffic (add 'vlan-list' for switched traffic)."}
+      - {id: C, text: "A 'log' keyword on the deny entry", explanation: "Incorrect. Logging does not enable enforcement."}
+      - {id: D, text: "MACsec on the egress port", explanation: "Incorrect. Enforcement does not require encryption."}
+    answer: [B]
+    explanation: "Check with 'show cts role-based permissions' and 'show cts role-based counters'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0020
+    difficulty: hard
+    type: single
+    question: "In MKA, how is the key server elected when two peers share the same CAK?"
+    choices:
+      - {id: A, text: "The peer with the highest MAC address always wins", explanation: "Incorrect. Priority is checked first, and the tie-breaker is the lowest SCI."}
+      - {id: B, text: "The peer that sends the first EAPoL-Start wins", explanation: "Incorrect. Timing does not decide the election."}
+      - {id: C, text: "Both peers act as key servers and alternate keys", explanation: "Incorrect. Only one key server is elected per connectivity association."}
+      - {id: D, text: "Lowest key-server priority value wins; ties go to the lowest SCI", explanation: "Correct. The key server then generates and distributes the secure association key."}
+    answer: [D]
+    explanation: "Priority is set in the MKA policy ('key-server priority'); a value of 255 means the device will not act as key server."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://1.ieee802.org/"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0021
+    difficulty: hard
+    type: multiple
+    question: "Which two statements compare MACsec with IPsec correctly? (Choose two.)"
+    choices:
+      - {id: A, text: "MACsec protects one Layer 2 hop; IPsec can protect traffic across a routed path", explanation: "Correct. IPsec works end to end over Layer 3; MACsec is link-local."}
+      - {id: B, text: "MACsec lets each switch see clear-text frames for QoS and policy", explanation: "Correct. Frames are decrypted at each hop."}
+      - {id: C, text: "IPsec encrypts Ethernet headers including MAC addresses", explanation: "Incorrect. IPsec protects IP packets; Ethernet headers are rebuilt per hop."}
+      - {id: D, text: "MACsec requires an IKEv2 negotiation", explanation: "Incorrect. MACsec uses MKA, not IKE."}
+      - {id: E, text: "IPsec is the only option that offers AES-GCM", explanation: "Incorrect. MACsec also uses AES-GCM."}
+    answer: [A, B]
+    explanation: "Choose MACsec for LAN or dark-fiber links and IPsec (or WAN MACsec where available) for routed or untrusted transport."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc4301"]
+    source: original
+
+  - id: encor-350-401-v1.2-5.4.d-q0022
+    difficulty: hard
+    type: config-task
+    question: "On an IOS XE switch, map subnet 10.10.0.0/16 to SGT 10 and server 10.20.5.10 to SGT 20, create an SGACL RBACL-WEB that permits only HTTPS and denies all other IP traffic, apply it from SGT 10 to SGT 20, enable enforcement for routed traffic and VLAN 20, and add an SXP speaker connection to listener 10.99.0.5 using the default password CHANGE_ME_LAB_ONLY. Include verification commands."
+    model_answer: |
+      configure terminal
+      cts role-based sgt-map 10.10.0.0/16 sgt 10
+      cts role-based sgt-map 10.20.5.10 sgt 20
+      ip access-list role-based RBACL-WEB
+       permit tcp dst eq 443
+       deny ip
+      cts role-based permissions from 10 to 20 RBACL-WEB
+      cts role-based enforcement
+      cts role-based enforcement vlan-list 20
+      cts sxp enable
+      cts sxp default password CHANGE_ME_LAB_ONLY
+      cts sxp connection peer 10.99.0.5 password default mode local speaker
+      end
+      show cts role-based sgt-map all
+      show cts role-based permissions
+      show cts sxp connections
+    explanation: "In production, ISE usually supplies the SGACLs and dynamic SGTs; static mappings suit servers. The SXP peer must be configured as listener with the same password."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/solutions/enterprise-networks/trustsec/index.html"]
+    source: original

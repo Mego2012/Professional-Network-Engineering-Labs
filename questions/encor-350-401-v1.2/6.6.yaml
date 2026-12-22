@@ -1,0 +1,370 @@
+certification: encor-350-401-v1.2
+topic: "6.6"
+questions:
+  - id: encor-350-401-v1.2-6.6-q0001
+    difficulty: easy
+    type: single
+    question: "Which two parts must every EEM applet contain to do useful work?"
+    choices:
+      - {id: A, text: "A trigger script and a Tcl interpreter", explanation: "Incorrect. Applets are written in CLI; Tcl is used for EEM scripts, not applets."}
+      - {id: B, text: "An event statement and at least one action", explanation: "Correct. The event detector triggers the applet, and actions run in label order."}
+      - {id: C, text: "A RESTCONF subscription and a webhook", explanation: "Incorrect. EEM runs locally on the device."}
+      - {id: D, text: "A cron job on an external server and an SSH key", explanation: "Incorrect. EEM has its own timer detectors."}
+    answer: [B]
+    explanation: "Syntax: 'event manager applet NAME', one 'event ...' line, then 'action <label> ...' lines."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0002
+    difficulty: easy
+    type: single
+    question: "Which EEM event detector triggers an applet when a matching log message is generated?"
+    choices:
+      - {id: A, text: "event cli", explanation: "Incorrect. It matches commands typed at the CLI."}
+      - {id: B, text: "event timer", explanation: "Incorrect. It triggers on time."}
+      - {id: C, text: "event syslog", explanation: "Correct. 'event syslog pattern \"regex\"' matches log messages."}
+      - {id: D, text: "event none", explanation: "Incorrect. 'none' means the applet only runs manually."}
+    answer: [C]
+    explanation: "The matched message is available in the built-in variable $_syslog_msg."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0003
+    difficulty: easy
+    type: single
+    question: "Which action is commonly the first CLI action in an applet that runs privileged commands?"
+    choices:
+      - {id: A, text: "action 1.0 cli command \"enable\"", explanation: "Correct. The EEM CLI session starts in user EXEC mode, so 'enable' is issued first."}
+      - {id: B, text: "action 1.0 cli command \"login\"", explanation: "Incorrect. The session does not need to log in."}
+      - {id: C, text: "action 1.0 syslog msg \"start\"", explanation: "Incorrect. Logging is optional, not required to gain privileges."}
+      - {id: D, text: "action 1.0 cli command \"terminal length 0\"", explanation: "Incorrect. It is useful, but it does not grant privilege."}
+    answer: [A]
+    explanation: "Configuration changes then follow with 'configure terminal' as the next CLI action."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0004
+    difficulty: easy
+    type: single
+    question: "Which event statement runs an applet every day at 02:00?"
+    choices:
+      - {id: A, text: "event timer watchdog time 0200", explanation: "Incorrect. A watchdog timer repeats every N seconds; 0200 is not a time of day."}
+      - {id: B, text: "event timer countdown time 7200", explanation: "Incorrect. A countdown fires once after the given number of seconds."}
+      - {id: C, text: "event schedule daily 02:00", explanation: "Incorrect. This is not EEM syntax."}
+      - {id: D, text: "event timer cron cron-entry \"0 2 * * *\"", explanation: "Correct. Cron fields are minute, hour, day of month, month and day of week."}
+    answer: [D]
+    explanation: "Accurate device time (NTP) is required for cron-based applets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0005
+    difficulty: easy
+    type: single
+    question: "How is an applet with 'event none' started?"
+    choices:
+      - {id: A, text: "It starts automatically after every reload", explanation: "Incorrect. That would need a different detector."}
+      - {id: B, text: "Manually with 'event manager run <applet-name>'", explanation: "Correct. 'event none' applets run only on demand."}
+      - {id: C, text: "When any syslog message appears", explanation: "Incorrect. That would be a syslog detector."}
+      - {id: D, text: "It never runs; 'event none' disables the applet", explanation: "Incorrect. It can be run manually."}
+    answer: [B]
+    explanation: "On-demand applets are handy for packaged troubleshooting data collection."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0006
+    difficulty: easy
+    type: single
+    question: "Which command lists the EEM applets and policies that are registered on a device?"
+    choices:
+      - {id: A, text: "show event manager policy registered", explanation: "Correct. It shows each registered policy with its event type and trigger."}
+      - {id: B, text: "show running-config | include applet", explanation: "Incorrect. It shows configured lines, not registration status or details."}
+      - {id: C, text: "show eem applets", explanation: "Incorrect. This is not valid syntax."}
+      - {id: D, text: "show processes eem", explanation: "Incorrect. This is not valid syntax."}
+    answer: [A]
+    explanation: "'show event manager history events' lists recent triggers; 'debug event manager action cli' shows CLI actions as they run."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the applet. What does it do?
+      ```
+      event manager applet GI101-DOWN
+       event syslog pattern "Interface GigabitEthernet1/0/1, changed state to down"
+       action 1.0 cli command "enable"
+       action 2.0 cli command "show interfaces GigabitEthernet1/0/1 | append flash:gi101.txt"
+       action 3.0 cli command "show logging | append flash:gi101.txt"
+       action 4.0 syslog priority notifications msg "Gi1/0/1 down - data saved to flash:gi101.txt"
+      ```
+    choices:
+      - {id: A, text: "It shuts down Gi1/0/1 when the link flaps", explanation: "Incorrect. No configuration commands are issued."}
+      - {id: B, text: "It reloads the switch when Gi1/0/1 goes down", explanation: "Incorrect. There is no reload action."}
+      - {id: C, text: "It saves diagnostics when Gi1/0/1 goes down", explanation: "Correct. Two show commands are appended to flash:gi101.txt, then a log message is sent."}
+      - {id: D, text: "It emails the output to the NOC", explanation: "Incorrect. There is no mail action."}
+    answer: [C]
+    explanation: "Data collection at the moment of failure is a classic EEM use case."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0008
+    difficulty: medium
+    type: single
+    question: "What is the default maximum run time of an EEM applet before it is terminated?"
+    choices:
+      - {id: A, text: "20 seconds", explanation: "Correct. Use 'maxrun <seconds>' in the applet to allow longer execution."}
+      - {id: B, text: "5 seconds", explanation: "Incorrect. The default is longer."}
+      - {id: C, text: "60 seconds", explanation: "Incorrect. That is a common maxrun value, not the default."}
+      - {id: D, text: "Unlimited", explanation: "Incorrect. Applets are limited to avoid runaway policies."}
+    answer: [A]
+    explanation: "Collection applets running many show commands often need 'maxrun 120' or more."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0009
+    difficulty: medium
+    type: single
+    question: "Which event statement triggers an applet when IP SLA-based tracked object 10 goes down?"
+    choices:
+      - {id: A, text: "event sla 10 down", explanation: "Incorrect. This is not EEM syntax."}
+      - {id: B, text: "event syslog pattern \"track 10\"", explanation: "Incorrect. It depends on log text instead of the object state."}
+      - {id: C, text: "event interface name track10 parameter down", explanation: "Incorrect. Tracked objects are not interfaces."}
+      - {id: D, text: "event track 10 state down", explanation: "Correct. The track event detector reacts to object state changes."}
+    answer: [D]
+    explanation: "Common use: when an ISP probe fails, adjust routing or shut a tunnel and log the change."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two are valid EEM event detectors on IOS XE? (Choose two.)"
+    choices:
+      - {id: A, text: "event snmp", explanation: "Correct. It polls an OID and compares the value with a threshold."}
+      - {id: B, text: "event interface", explanation: "Correct. It monitors interface counters such as input errors."}
+      - {id: C, text: "event webhook", explanation: "Incorrect. EEM has no webhook detector."}
+      - {id: D, text: "event python", explanation: "Incorrect. Python scripts are not an event detector."}
+      - {id: E, text: "event ospf-neighbor", explanation: "Incorrect. OSPF neighbor changes are detected through syslog or SNMP."}
+    answer: [A, B]
+    explanation: "Other detectors include syslog, cli, timer, track, none and counter."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the applet. What happens when an administrator types 'write erase'?
+      ```
+      event manager applet BLOCK-ERASE
+       event cli pattern "write erase" sync yes
+       action 1.0 syslog msg "blocked command: $_cli_msg"
+       action 2.0 set _exit_status "0"
+      ```
+    choices:
+      - {id: A, text: "The command runs and a log message is sent", explanation: "Incorrect. With sync yes, _exit_status 0 prevents the command from running."}
+      - {id: B, text: "The command is blocked and a log message is sent", explanation: "Correct. sync yes runs the applet first; _exit_status 0 skips the original command."}
+      - {id: C, text: "The applet runs after the command completes", explanation: "Incorrect. With sync yes it runs before the command."}
+      - {id: D, text: "The device reloads to protect the configuration", explanation: "Incorrect. No reload action exists."}
+    answer: [B]
+    explanation: "Setting _exit_status to 1 would allow the original command to run after the applet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0012
+    difficulty: medium
+    type: single
+    question: "Which built-in variable contains the output of the most recent 'action cli command'?"
+    choices:
+      - {id: A, text: "$_syslog_msg", explanation: "Incorrect. It contains the log message that triggered a syslog applet."}
+      - {id: B, text: "$_cli_msg", explanation: "Incorrect. It contains the command that triggered a cli applet."}
+      - {id: C, text: "$_cli_result", explanation: "Correct. Later actions can parse it with regexp or write it to a log."}
+      - {id: D, text: "$_exit_status", explanation: "Incorrect. It controls whether a synchronous CLI command is executed."}
+    answer: [C]
+    explanation: "Example: 'action 3.0 regexp \"line protocol is up\" \"$_cli_result\"' sets $_regexp_result to 1 on a match."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0013
+    difficulty: medium
+    type: single
+    question: "A device uses AAA command authorization with TACACS+. EEM CLI actions fail authorization. What fixes it?"
+    choices:
+      - {id: A, text: "Set 'event manager session cli username <user>'", explanation: "Correct. EEM CLI sessions then run as that user and pass command authorization."}
+      - {id: B, text: "Remove 'aaa new-model' from the device", explanation: "Incorrect. That disables AAA for everyone."}
+      - {id: C, text: "Add 'privilege level 15' under 'line vty 0 15'", explanation: "Incorrect. EEM sessions do not use VTY lines."}
+      - {id: D, text: "Raise maxrun to 600 seconds", explanation: "Incorrect. Run time is not the issue."}
+    answer: [A]
+    explanation: "The username must exist on the TACACS+ server with permission for the commands the applets run."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0014
+    difficulty: medium
+    type: single
+    question: "What does 'event timer watchdog time 300' do?"
+    choices:
+      - {id: A, text: "Runs the applet once, 300 seconds after configuration", explanation: "Incorrect. That describes a countdown timer."}
+      - {id: B, text: "Runs the applet every day at 03:00", explanation: "Incorrect. That would be a cron entry."}
+      - {id: C, text: "Stops the applet if it runs longer than 300 seconds", explanation: "Incorrect. That is maxrun."}
+      - {id: D, text: "Runs the applet every 300 seconds", explanation: "Correct. A watchdog timer re-arms after each expiry."}
+    answer: [D]
+    explanation: "Watchdog = periodic, countdown = once, cron = calendar-based, absolute = at a specific time."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two use cases are a good fit for EEM applets? (Choose two.)"
+    choices:
+      - {id: A, text: "Collecting show output at the moment an interface fails", explanation: "Correct. On-box reaction captures data that might be lost later."}
+      - {id: B, text: "Saving the configuration to a server on a schedule", explanation: "Correct. A cron timer applet can copy the configuration regularly."}
+      - {id: C, text: "Managing the configuration of 500 devices from one place", explanation: "Incorrect. Fleet-wide orchestration belongs in tools such as Ansible or Catalyst Center."}
+      - {id: D, text: "Building a central inventory database", explanation: "Incorrect. EEM runs on one device and is not a database."}
+      - {id: E, text: "Replacing routing protocols for failover", explanation: "Incorrect. EEM can react to failures but should not replace routing."}
+    answer: [A, B]
+    explanation: "EEM is distributed, event-driven automation on each device; it complements centralized tools."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0016
+    difficulty: medium
+    type: single
+    question: "Which action sends a custom message to the device log from an applet?"
+    choices:
+      - {id: A, text: "action 5.0 syslog msg \"BGP peer down\"", explanation: "Correct. The message appears in the log with the HA_EM facility."}
+      - {id: B, text: "action 5.0 log \"BGP peer down\"", explanation: "Incorrect. 'log' is not a valid EEM action keyword."}
+      - {id: C, text: "action 5.0 cli command \"logging BGP peer down\"", explanation: "Incorrect. That would try to configure a logging host."}
+      - {id: D, text: "action 5.0 print \"BGP peer down\"", explanation: "Incorrect. 'puts' prints to the terminal in applets; 'print' is not an action."}
+    answer: [A]
+    explanation: "The 'priority' keyword sets the severity, for example 'syslog priority critical msg ...'."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the applet. In which order do the actions run?
+      ```
+      event manager applet ORDER-TEST
+       event none
+       action 1.0 cli command "enable"
+       action 2.0 cli command "show clock"
+       action 10.0 cli command "show version"
+      ```
+    choices:
+      - {id: A, text: "1.0, 2.0, then 10.0", explanation: "Incorrect. Labels are not compared numerically."}
+      - {id: B, text: "10.0, 1.0, then 2.0", explanation: "Incorrect. '1.0' sorts before '10.0' as text."}
+      - {id: C, text: "In the order they were typed in the configuration", explanation: "Incorrect. Actions are sorted by label."}
+      - {id: D, text: "1.0, 10.0, then 2.0", explanation: "Correct. Labels sort as strings, so '10.0' comes before '2.0'."}
+    answer: [D]
+    explanation: "Use labels of equal width (010, 020, 100) or decimal sub-labels to keep the intended order."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the applet. An engineer expects Gi1/0/2 to be re-enabled automatically after err-disable, but nothing changes. Why?
+      ```
+      event manager applet RECOVER-GI102
+       event syslog pattern "%PM-4-ERR_DISABLE.*Gi1/0/2"
+       action 1.0 cli command "configure terminal"
+       action 2.0 cli command "interface GigabitEthernet1/0/2"
+       action 3.0 cli command "shutdown"
+       action 4.0 cli command "no shutdown"
+      ```
+    choices:
+      - {id: A, text: "Syslog patterns cannot contain regular expressions", explanation: "Incorrect. Patterns are regular expressions."}
+      - {id: B, text: "No 'enable' action runs before configure terminal", explanation: "Correct. The EEM session starts in user EXEC, so 'configure terminal' fails."}
+      - {id: C, text: "'shutdown' and 'no shutdown' cannot be used in EEM", explanation: "Incorrect. Any CLI command can be issued."}
+      - {id: D, text: "Applets cannot change configuration, only collect data", explanation: "Incorrect. Applets can configure the device."}
+    answer: [B]
+    explanation: "Add 'action 0.5 cli command \"enable\"' (or renumber). Consider 'errdisable recovery cause' as a built-in alternative."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0019
+    difficulty: hard
+    type: single
+    question: "Which event statement triggers only if a matching log message occurs 3 times within 60 seconds?"
+    choices:
+      - {id: A, text: "event syslog pattern \"OSPF-5-ADJCHG\" repeat 3 time 60", explanation: "Incorrect. 'repeat' and 'time' are not syslog detector options."}
+      - {id: B, text: "event syslog pattern \"OSPF-5-ADJCHG\" occurs 3 period 60", explanation: "Correct. 'occurs' counts matches and 'period' sets the time window in seconds."}
+      - {id: C, text: "event timer countdown time 60 pattern \"OSPF-5-ADJCHG\"", explanation: "Incorrect. Timers do not match log patterns."}
+      - {id: D, text: "event syslog pattern \"OSPF-5-ADJCHG\" maxrun 60 count 3", explanation: "Incorrect. maxrun is an applet setting, and count is not a syslog option."}
+    answer: [B]
+    explanation: "Counting occurrences avoids triggering on a single benign flap."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the applet. What is written to the log when interface Gi0/0/1 is up?
+      ```
+      event manager applet CHECK-WAN
+       event timer watchdog time 300
+       action 1.0 cli command "enable"
+       action 2.0 cli command "show interfaces GigabitEthernet0/0/1 | include line protocol"
+       action 3.0 regexp "line protocol is up" "$_cli_result"
+       action 4.0 if $_regexp_result eq "1"
+       action 4.1  syslog msg "WAN OK"
+       action 5.0 else
+       action 5.1  syslog msg "WAN DOWN"
+       action 6.0 end
+      ```
+    choices:
+      - {id: A, text: "WAN DOWN every 300 seconds", explanation: "Incorrect. The regexp matches, so the else branch is skipped."}
+      - {id: B, text: "WAN OK, then WAN DOWN", explanation: "Incorrect. Only one branch of if/else runs."}
+      - {id: C, text: "Nothing, because regexp cannot read $_cli_result", explanation: "Incorrect. Parsing $_cli_result with regexp is a standard pattern."}
+      - {id: D, text: "WAN OK every 300 seconds", explanation: "Correct. The match sets $_regexp_result to 1, so the if branch runs."}
+    answer: [D]
+    explanation: "Applets support if/else/end, while and foreach control blocks with variables."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0021
+    difficulty: hard
+    type: config-task
+    question: "Write an EEM applet named CPU-HIGH that runs when the log contains the CPU rising-threshold message %SYS-1-CPURISINGTHRESHOLD, allows up to 90 seconds of run time, collects 'show processes cpu sorted' and 'show logging' into flash:cpu-high.txt, and writes a log message with severity critical saying data was collected. Include a verification command."
+    model_answer: |
+      configure terminal
+      event manager applet CPU-HIGH
+       event syslog pattern "%SYS-1-CPURISINGTHRESHOLD"
+       maxrun 90
+       action 1.0 cli command "enable"
+       action 2.0 cli command "show processes cpu sorted | append flash:cpu-high.txt"
+       action 3.0 cli command "show logging | append flash:cpu-high.txt"
+       action 4.0 syslog priority critical msg "CPU-HIGH: data collected in flash:cpu-high.txt"
+      end
+      show event manager policy registered
+      show event manager history events
+    explanation: "The CPU threshold message requires 'process cpu threshold type total rising <pct> interval <sec>' to be configured. Labels 1.0 to 4.0 sort correctly as text."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.6-q0022
+    difficulty: hard
+    type: config-task
+    question: "Write an EEM applet named BACKUP-NIGHTLY that every night at 01:30 saves the running configuration and copies it to TFTP server 192.0.2.50 with the file name edge1-confg, without interactive prompts, and logs completion. Include a command to test it."
+    model_answer: |
+      configure terminal
+      file prompt quiet
+      event manager applet BACKUP-NIGHTLY
+       event timer cron cron-entry "30 1 * * *"
+       maxrun 120
+       action 1.0 cli command "enable"
+       action 2.0 cli command "write memory"
+       action 3.0 cli command "copy running-config tftp://192.0.2.50/edge1-confg"
+       action 4.0 syslog msg "BACKUP-NIGHTLY: configuration copied to 192.0.2.50"
+      end
+      show event manager policy registered
+    explanation: "'file prompt quiet' suppresses copy confirmation prompts that would otherwise stall the EEM session. A cron applet cannot be triggered with 'event manager run'; to test, temporarily use a near cron entry or an 'event none' copy of the applet."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.cisco.com/c/en/us/products/ios-nx-os-software/ios-embedded-event-manager-eem/index.html"]
+    source: original

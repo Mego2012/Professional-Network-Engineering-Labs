@@ -1,0 +1,365 @@
+certification: encor-350-401-v1.2
+topic: "6.2"
+questions:
+  - id: encor-350-401-v1.2-6.2-q0001
+    difficulty: easy
+    type: single
+    question: "Which line is a valid JSON object?"
+    choices:
+      - {id: A, text: "{'hostname': 'core1'}", explanation: "Incorrect. JSON strings and keys must use double quotes, not single quotes."}
+      - {id: B, text: '{hostname: "edge1", "managed": false}', explanation: "Incorrect. Every object key must be a quoted string."}
+      - {id: C, text: '{"hostname": "edge1", "managed": true,}', explanation: "Incorrect. A trailing comma after the last member is not allowed."}
+      - {id: D, text: '{"hostname": "edge1", "site": "HQ"}', explanation: "Correct. Double-quoted keys and string values, separated by a comma."}
+    answer: [D]
+    explanation: "JSON (RFC 8259) is stricter than JavaScript or Python literals: double quotes only, no trailing commas, no comments."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0002
+    difficulty: easy
+    type: single
+    question: "How are Boolean values written in JSON?"
+    choices:
+      - {id: A, text: "As capitalized literals True and False, as in Python", explanation: "Incorrect. Capitalized True is Python syntax; JSON literals are lowercase."}
+      - {id: B, text: "As lowercase literals without quotes", explanation: "Correct. JSON literals are lowercase: true, false and null."}
+      - {id: C, text: "As the quoted strings yes and no", explanation: "Incorrect. Quoted values are strings, not Booleans."}
+      - {id: D, text: "As the numbers 1 and 0", explanation: "Incorrect. 1 and 0 are numbers in JSON, not Booleans."}
+    answer: [B]
+    explanation: "Python's json module converts True to true, False to false and None to null."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0003
+    difficulty: easy
+    type: single
+    question: "In a JSON document, which characters enclose an ordered list of values such as several NTP server addresses?"
+    choices:
+      - {id: A, text: "Square brackets [ ]", explanation: "Correct. Arrays hold ordered values separated by commas."}
+      - {id: B, text: "Curly braces { }", explanation: "Incorrect. Braces enclose objects."}
+      - {id: C, text: "Parentheses ( )", explanation: "Incorrect. JSON does not use parentheses."}
+      - {id: D, text: "Angle brackets < >", explanation: "Incorrect. Angle brackets belong to XML."}
+    answer: [A]
+    explanation: "Objects are unordered name/value collections in braces; arrays are ordered value lists in brackets."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0004
+    difficulty: easy
+    type: single
+    question: "An engineer adds '// uplink to core' inside a JSON payload. What happens when the API parses it?"
+    choices:
+      - {id: A, text: "The comment is ignored like whitespace", explanation: "Incorrect. JSON has no comment syntax."}
+      - {id: B, text: "The comment is stored as an extra field", explanation: "Incorrect. It is not parsed as a field."}
+      - {id: C, text: "Parsing fails; JSON has no comments", explanation: "Correct. Standard parsers reject the payload."}
+      - {id: D, text: "The parser converts it into a description string", explanation: "Incorrect. No such conversion exists."}
+    answer: [C]
+    explanation: "If documentation is needed inside the data, use a normal field such as \"description\"."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0005
+    difficulty: easy
+    type: single
+    question: "In the JSON object {\"vlan\": 10, \"name\": \"USERS\"}, what is the data type of the value of \"vlan\"?"
+    choices:
+      - {id: A, text: "String", explanation: "Incorrect. It is not quoted, so it is not a string."}
+      - {id: B, text: "Array", explanation: "Incorrect. Arrays use square brackets."}
+      - {id: C, text: "Object", explanation: "Incorrect. Objects use braces."}
+      - {id: D, text: "Number", explanation: "Correct. An unquoted 10 is a JSON number."}
+    answer: [D]
+    explanation: "\"10\" (quoted) would be a string; some APIs reject a string where a number is expected."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0006
+    difficulty: easy
+    type: multiple
+    question: "Which two are JSON data types? (Choose two.)"
+    choices:
+      - {id: A, text: "null", explanation: "Correct. null represents an empty value."}
+      - {id: B, text: "array", explanation: "Correct. Arrays are one of the six JSON types."}
+      - {id: C, text: "date", explanation: "Incorrect. Dates are usually written as strings, for example in ISO 8601 format."}
+      - {id: D, text: "tuple", explanation: "Incorrect. Tuples are a Python type; they serialize to JSON arrays."}
+      - {id: E, text: "comment", explanation: "Incorrect. JSON has no comments."}
+    answer: [A, B]
+    explanation: "The six JSON types are object, array, string, number, boolean (true/false) and null."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the payload. Why does the API reject it as invalid JSON?
+      ```
+      {
+        "hostname": "edge1",
+        "interfaces": [
+          {"name": "Gi0/0/0", "enabled": true},
+          {"name": "Gi0/0/1", "enabled": false},
+        ]
+      }
+      ```
+    choices:
+      - {id: A, text: "Boolean values must be capitalized", explanation: "Incorrect. Lowercase true and false are correct."}
+      - {id: B, text: "A trailing comma follows the last element", explanation: "Correct. The comma after the second object makes the array invalid."}
+      - {id: C, text: "Arrays cannot contain objects", explanation: "Incorrect. Arrays can contain any JSON values."}
+      - {id: D, text: "Interface names cannot contain a slash", explanation: "Incorrect. A slash is valid inside a string."}
+    answer: [B]
+    explanation: "Remove the comma after the last element; a JSON linter or json.loads() points to the exact position."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the payload. What is wrong with it?
+      ```
+      {
+        "name": "Loopback100"
+        "description": "router-id"
+      }
+      ```
+    choices:
+      - {id: A, text: "A comma is missing between members", explanation: "Correct. Members of an object must be separated by commas."}
+      - {id: B, text: "The keys must not be quoted", explanation: "Incorrect. Keys must be quoted."}
+      - {id: C, text: "Strings must use single quotes", explanation: "Incorrect. JSON strings use double quotes."}
+      - {id: D, text: "Objects cannot span several lines", explanation: "Incorrect. Whitespace and line breaks between tokens are insignificant."}
+    answer: [A]
+    explanation: "Each name/value pair except the last is followed by a comma."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0009
+    difficulty: medium
+    type: single
+    question: "What does Python's json.dumps({\"enabled\": True, \"vrf\": None}) return?"
+    choices:
+      - {id: A, text: "A JSON string that keeps the Python literals True and None", explanation: "Incorrect. dumps converts Python literals to JSON literals."}
+      - {id: B, text: "A Python dict identical to the input", explanation: "Incorrect. dumps returns a str, not a dict."}
+      - {id: C, text: "A JSON string in which they become true and null", explanation: "Correct. True becomes true and None becomes null."}
+      - {id: D, text: "A JSON string with the quoted values \"True\" and \"None\"", explanation: "Incorrect. Values are not converted to strings."}
+    answer: [C]
+    explanation: "json.dumps serializes to a JSON string; json.loads performs the reverse conversion."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.python.org/3/library/json.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0010
+    difficulty: medium
+    type: single
+    question: "Which HTTP Content-Type header should accompany a JSON body sent to a RESTCONF server?"
+    choices:
+      - {id: A, text: "application/yang-data+json", explanation: "Correct. RESTCONF defines this media type for YANG data encoded as JSON."}
+      - {id: B, text: "text/plain", explanation: "Incorrect. The server will not treat the body as YANG data."}
+      - {id: C, text: "application/xml", explanation: "Incorrect. That indicates XML; the RESTCONF XML type is application/yang-data+xml."}
+      - {id: D, text: "multipart/form-data", explanation: "Incorrect. That is used for form uploads."}
+    answer: [A]
+    explanation: "A wrong media type typically returns 415 Unsupported Media Type."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8040"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0011
+    difficulty: medium
+    type: single
+    question: "How should a list of VLANs, each with an ID and a name, be represented in JSON?"
+    choices:
+      - {id: A, text: '{"vlans": {"id": 10, "id": 20, "name": "USERS", "name": "VOICE"}}', explanation: "Incorrect. Duplicate names in one object are not interoperable; most parsers keep only the last value."}
+      - {id: B, text: '{"vlans": [{"id": 10, "name": "USERS"}, {"id": 20, "name": "VOICE"}]}', explanation: "Correct. An array of objects, one object per VLAN."}
+      - {id: C, text: '{"vlans": ("10:USERS", "20:VOICE")}', explanation: "Incorrect. Parentheses are not JSON syntax."}
+      - {id: D, text: '["vlans": 10, 20]', explanation: "Incorrect. Arrays cannot contain name/value pairs."}
+    answer: [B]
+    explanation: "Repeated records with the same fields map naturally to an array of objects; in Python this is a list of dicts."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two values are valid JSON numbers? (Choose two.)"
+    choices:
+      - {id: A, text: "-1.5", explanation: "Correct. A leading minus sign and a decimal fraction are allowed."}
+      - {id: B, text: "2e3", explanation: "Correct. Exponent notation is allowed."}
+      - {id: C, text: ".5", explanation: "Incorrect. A digit is required before the decimal point."}
+      - {id: D, text: "0x1F", explanation: "Incorrect. Hexadecimal is not allowed."}
+      - {id: E, text: "007", explanation: "Incorrect. Leading zeros are not allowed."}
+    answer: [A, B]
+    explanation: "A leading plus sign (+1), NaN and Infinity are also invalid in standard JSON."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0013
+    difficulty: medium
+    type: single
+    question: "A description must contain the text: Link to \"core\" switch. How is it written as a JSON string?"
+    choices:
+      - {id: A, text: "Keep the inner quotes as they are inside double quotes", explanation: "Incorrect. The inner quotes would end the string early."}
+      - {id: B, text: "Wrap the whole string in single quotes instead", explanation: "Incorrect. Single-quoted strings are not valid JSON."}
+      - {id: C, text: "Double each inner quote, as SQL does", explanation: "Incorrect. JSON does not use doubled quotes as an escape."}
+      - {id: D, text: "Precede each inner quote with a backslash", explanation: "Correct. The string becomes \"Link to \\\"core\\\" switch\"."}
+    answer: [D]
+    explanation: "Backslash escapes include \\\" (quote), \\\\ (backslash), \\n (newline) and \\uXXXX."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the JSON. Which Python expression returns "Gi0/0/1" after data = json.loads(text)?
+      ```json
+      {
+        "device": {
+          "hostname": "edge1",
+          "interfaces": [
+            {"name": "Gi0/0/0", "ip": "192.0.2.1"},
+            {"name": "Gi0/0/1", "ip": "198.51.100.1"}
+          ]
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: 'data["interfaces"][1]["name"]', explanation: "Incorrect. 'interfaces' is nested inside 'device'."}
+      - {id: B, text: 'data["device"]["interfaces"][2]["name"]', explanation: "Incorrect. Index 2 does not exist; indexes start at 0."}
+      - {id: C, text: 'data["device"]["interfaces"][1]["name"]', explanation: "Correct. The second interface (index 1) is Gi0/0/1."}
+      - {id: D, text: 'data["device"]["interfaces"]["name"][1]', explanation: "Incorrect. A list must be indexed before its objects' keys can be used."}
+    answer: [C]
+    explanation: "Objects are accessed by key and arrays by zero-based index."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.python.org/3/library/json.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0015
+    difficulty: medium
+    type: single
+    question: "In a RESTCONF JSON body for IOS XE, why does the top-level key look like \"ietf-interfaces:interface\"?"
+    choices:
+      - {id: A, text: "The colon separates the device name from the interface name", explanation: "Incorrect. The prefix is not a device name."}
+      - {id: B, text: "It is a URL that the server downloads before parsing", explanation: "Incorrect. Nothing is downloaded."}
+      - {id: C, text: "YANG JSON encoding adds the module name", explanation: "Correct. RFC 7951 qualifies top-level names (and names from another module) with the YANG module name."}
+      - {id: D, text: "JSON requires every key to contain a colon", explanation: "Incorrect. Keys are arbitrary strings."}
+    answer: [C]
+    explanation: "Child nodes from the same module are not prefixed; nodes from an augmenting module are, for example \"ietf-ip:ipv4\"."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7951"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0016
+    difficulty: medium
+    type: single
+    question: "What does json.loads('[{\"id\": 10}]') return in Python?"
+    choices:
+      - {id: A, text: "A dict with key 'id'", explanation: "Incorrect. The outer brackets create a list."}
+      - {id: B, text: "A tuple containing one dict", explanation: "Incorrect. JSON arrays become lists, not tuples."}
+      - {id: C, text: "The string '[{\"id\": 10}]'", explanation: "Incorrect. loads parses the string into objects."}
+      - {id: D, text: "A list containing one dict", explanation: "Correct. Arrays map to lists and objects to dicts."}
+    answer: [D]
+    explanation: "Mapping: object -> dict, array -> list, string -> str, number -> int or float, true/false -> True/False, null -> None."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.python.org/3/library/json.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the RESTCONF request body intended to create Loopback100 with ietf-interfaces. Which statement is correct?
+      ```json
+      {
+        "ietf-interfaces:interface": {
+          "name": "Loopback100",
+          "description": "router-id",
+          "type": "iana-if-type:softwareLoopback",
+          "enabled": true,
+          "ietf-ip:ipv4": {
+            "address": [
+              {"ip": "10.255.255.1", "netmask": "255.255.255.255"}
+            ]
+          }
+        }
+      }
+      ```
+    choices:
+      - {id: A, text: "It is invalid because 'enabled' must be the string \"true\"", explanation: "Incorrect. The YANG type is boolean, encoded as the JSON literal true."}
+      - {id: B, text: "It is invalid because 'address' must be an object, not an array", explanation: "Incorrect. 'address' is a YANG list, which JSON encodes as an array."}
+      - {id: C, text: "It is invalid because 'ietf-ip:ipv4' must not carry a prefix", explanation: "Incorrect. ipv4 comes from a different module (ietf-ip), so the prefix is required."}
+      - {id: D, text: "It is valid JSON that follows the YANG JSON encoding rules", explanation: "Correct. Types, nesting and module prefixes are all correct."}
+    answer: [D]
+    explanation: "YANG lists and leaf-lists are JSON arrays; containers are objects; identities such as the interface type carry a module prefix."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7951"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0018
+    difficulty: hard
+    type: single
+    question: "According to RFC 8259, which of these is a complete, valid JSON text?"
+    choices:
+      - {id: A, text: "hostname: edge1", explanation: "Incorrect. Unquoted names and values are not JSON."}
+      - {id: B, text: "\"edge1\"", explanation: "Correct. Any JSON value, including a single string, is a valid JSON text."}
+      - {id: C, text: "set hostname 'edge1'", explanation: "Incorrect. This is CLI-style text, and single quotes are not valid string delimiters."}
+      - {id: D, text: "<hostname>edge1</hostname>", explanation: "Incorrect. That is XML, not JSON."}
+    answer: [B]
+    explanation: "The older RFC 4627 required an object or array at the top level; RFC 8259 allows any value, though APIs usually expect an object."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0019
+    difficulty: hard
+    type: single
+    question: "What does Python return for json.loads('{\"vlan\": 10, \"vlan\": 20}')?"
+    choices:
+      - {id: A, text: "{'vlan': 10}", explanation: "Incorrect. Python keeps the last occurrence, not the first."}
+      - {id: B, text: "{'vlan': [10, 20]}", explanation: "Incorrect. Duplicate names are not merged into a list."}
+      - {id: C, text: "{'vlan': 20}", explanation: "Correct. Python's parser keeps the last value for a duplicate name."}
+      - {id: D, text: "A JSONDecodeError", explanation: "Incorrect. Python accepts duplicate names by default."}
+    answer: [C]
+    explanation: "RFC 8259 says names SHOULD be unique because behaviour with duplicates differs between parsers; never rely on it."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two YANG node types are encoded as JSON arrays in RESTCONF payloads? (Choose two.)"
+    choices:
+      - {id: A, text: "list", explanation: "Correct. Each list entry becomes an object inside an array."}
+      - {id: B, text: "leaf-list", explanation: "Correct. The values become an array of scalars."}
+      - {id: C, text: "container", explanation: "Incorrect. Containers are JSON objects."}
+      - {id: D, text: "leaf", explanation: "Incorrect. A leaf is a single scalar value."}
+      - {id: E, text: "choice", explanation: "Incorrect. Choice and case nodes do not appear in the encoded data at all."}
+    answer: [A, B]
+    explanation: "RFC 7951 defines the JSON encoding of YANG data, including arrays for list and leaf-list instances."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc7951"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0021
+    difficulty: hard
+    type: single
+    question: "A JSON file is generated by a script that writes Python values with str(dict) instead of json.dumps(). Why does the API reject it?"
+    choices:
+      - {id: A, text: "str() emits Python syntax such as single quotes", explanation: "Correct. Python's repr format differs from JSON syntax."}
+      - {id: B, text: "str() sorts the keys alphabetically", explanation: "Incorrect. Key order does not make JSON invalid."}
+      - {id: C, text: "str() removes all whitespace", explanation: "Incorrect. Whitespace is not the issue and is not removed."}
+      - {id: D, text: "str() encodes the output in Base64", explanation: "Incorrect. No encoding is applied."}
+    answer: [A]
+    explanation: "Always serialize with json.dump()/json.dumps(); use indent=2 for human-readable files."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://docs.python.org/3/library/json.html"]
+    source: original
+
+  - id: encor-350-401-v1.2-6.2-q0022
+    difficulty: hard
+    type: config-task
+    question: "Write a valid JSON document describing router edge1: management IP 192.0.2.10, site \"HQ\", a Boolean 'managed' set to true, an empty 'notes' value, a list of NTP servers 192.0.2.123 and 198.51.100.123, and two interfaces (Gi0/0/0 enabled with IP 203.0.113.2, Gi0/0/1 disabled with no IP)."
+    model_answer: |
+      {
+        "hostname": "edge1",
+        "managementIp": "192.0.2.10",
+        "site": "HQ",
+        "managed": true,
+        "notes": null,
+        "ntpServers": ["192.0.2.123", "198.51.100.123"],
+        "interfaces": [
+          {"name": "Gi0/0/0", "enabled": true, "ip": "203.0.113.2"},
+          {"name": "Gi0/0/1", "enabled": false, "ip": null}
+        ]
+      }
+    explanation: "Double-quoted keys and strings, lowercase true/false/null, arrays for repeated values, commas between members and none after the last. Validate with python3 -m json.tool."
+    references: ["https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf", "https://www.rfc-editor.org/rfc/rfc8259"]
+    source: original
