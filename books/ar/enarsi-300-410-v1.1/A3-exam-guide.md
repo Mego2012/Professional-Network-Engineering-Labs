@@ -35,7 +35,7 @@
 
 ### A3.2 خطة مذاكرة موزعة حسب الأوزان (12 أسبوعاً)
 
-الخطة لمن يعمل بدوام كامل ويملك 8 إلى 12 ساعة أسبوعياً، وقد أنهى CCNA أو ما يعادله. وزعنا الأسابيع العشرة الأولى تقريباً بنسبة الأوزان (المجال الأول نحو أربعة أسابيع، والرابع نحو أسبوعين ونصف، والثاني والثالث نحو أسبوعين لكل منهما)، ثم أسبوعين للدمج والمراجعة. إن كانت خبرتك العملية في التوجيه قوية فاضغط كل أسبوعين في أسبوع واحد لتصبح الخطة ستة أسابيع.
+الخطة لمن يعمل بدوام كامل ويملك 8 إلى 12 ساعة أسبوعياً، وقد أنهى CCNA أو ما يعادله. وزعنا الأسابيع الأحد عشر الأولى على المجالات مع ترجيح المجال الأول لأنه الأثقل وزناً (35%) والأساس الذي تقوم عليه بقية المجالات: المجال الأول ستة أسابيع (آخرها للمراجعة)، والثاني أسبوعان، والثالث أسبوع، والرابع أسبوعان، ثم أسبوع أخير للدمج والمراجعة الشاملة. إن كانت خبرتك العملية في التوجيه قوية فاضغط كل أسبوعين في أسبوع واحد لتصبح الخطة ستة أسابيع.
 
 | الأسبوع | الأقسام | اللابات | هدف نهاية الأسبوع |
 |---|---|---|---|
@@ -120,20 +120,20 @@
 - ☐ **3.1** — استكشاف أعطال أمان الأجهزة باستخدام AAA في IOS: TACACS+ وRADIUS وقاعدة البيانات المحلية · [القسم](03-infrastructure-security.md#topic-3.1) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md)
 - ☐ **3.2.a** — قوائم التحكم بالوصول في IPv4: القياسية والموسعة والمعتمدة على الوقت · [القسم](03-infrastructure-security.md#topic-3.2.a) · اللابات: [ENARSI 10-01](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md)
 - ☐ **3.2.b** — مرشح حركة IPv6 · [القسم](03-infrastructure-security.md#topic-3.2.b) · اللابات: لا لاب مخصص
-- ☐ **3.2.c** — التحقق من المسار العكسي للحزم الأحادية · [القسم](03-infrastructure-security.md#topic-3.2.c) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
-- ☐ **3.3** — استكشاف أعطال حماية مستوى التحكم بالتقييد · [القسم](03-infrastructure-security.md#topic-3.3) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
+- ☐ **3.2.c** — التحقق من المسار العكسي للحزم الأحادية · [القسم](03-infrastructure-security.md#topic-3.2.c) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md)
+- ☐ **3.3** — استكشاف أعطال حماية مستوى التحكم بالتقييد · [القسم](03-infrastructure-security.md#topic-3.3) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md)
 - ☐ **3.4** — ميزات أمان الحافة الأولى في IPv6 · [القسم](03-infrastructure-security.md#topic-3.4) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
 
 #### المجال 4.0 خدمات البنية التحتية (25%)
 
 - ☐ **4.1.a** — الكونسول وخطوط VTY · [القسم](04-infrastructure-services.md#topic-4.1.a) · اللابات: [ENARSI 10-01](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md)
-- ☐ **4.1.b** — بروتوكولات Telnet وHTTP وHTTPS وSSH وSCP · [القسم](04-infrastructure-services.md#topic-4.1.b) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
+- ☐ **4.1.b** — بروتوكولات Telnet وHTTP وHTTPS وSSH وSCP · [القسم](04-infrastructure-services.md#topic-4.1.b) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 14-01](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md)
 - ☐ **4.1.c** — نقل الملفات بـ FTP وTFTP · [القسم](04-infrastructure-services.md#topic-4.1.c) · اللابات: لا لاب مخصص
-- ☐ **4.2** — استكشاف أعطال SNMP بالإصدارين v2c وv3 · [القسم](04-infrastructure-services.md#topic-4.2) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
-- ☐ **4.3** — استكشاف أعطال الشبكة باستخدام السجلات: المحلية وSyslog وdebug والمشروطة والطوابع الزمنية · [القسم](04-infrastructure-services.md#topic-4.3) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
+- ☐ **4.2** — استكشاف أعطال SNMP بالإصدارين v2c وv3 · [القسم](04-infrastructure-services.md#topic-4.2) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 20-01](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md)
+- ☐ **4.3** — استكشاف أعطال الشبكة باستخدام السجلات: المحلية وSyslog وdebug والمشروطة والطوابع الزمنية · [القسم](04-infrastructure-services.md#topic-4.3) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 20-01](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md)
 - ☐ **4.4** — استكشاف أعطال DHCP في IPv4 وIPv6: العميل والخادم في IOS والترحيل والخيارات · [القسم](04-infrastructure-services.md#topic-4.4) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 13-01](../../../ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md)
-- ☐ **4.5** — استكشاف أعطال أداء الشبكة باستخدام IP SLA: التذبذب وكائنات التتبع والتأخير والاتصال · [القسم](04-infrastructure-services.md#topic-4.5) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 02-01](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md)
-- ☐ **4.6** — استكشاف أعطال NetFlow: الإصدار 5 والإصدار 9 وFlexible NetFlow · [القسم](04-infrastructure-services.md#topic-4.6) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)
+- ☐ **4.5** — استكشاف أعطال أداء الشبكة باستخدام IP SLA: التذبذب وكائنات التتبع والتأخير والاتصال · [القسم](04-infrastructure-services.md#topic-4.5) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 02-01](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md)، [ENCOR 20-01](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md)
+- ☐ **4.6** — استكشاف أعطال NetFlow: الإصدار 5 والإصدار 9 وFlexible NetFlow · [القسم](04-infrastructure-services.md#topic-4.6) · اللابات: [ENARSI 09-01](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md)، [ENCOR 20-01](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md)
 - ☐ **4.7** — استكشاف أعطال الشبكة باستخدام ضمان Cisco DNA Center: الاتصال والمراقبة وصحة الأجهزة وصحة الشبكة · [القسم](04-infrastructure-services.md#topic-4.7) · اللابات: لا لاب مخصص
 
 المجموع: **45** موضوعاً رسمياً. إذا بقي أي موضوع دون علامة قبل أسبوع من الامتحان، فهو أولويتك الأولى.
@@ -184,7 +184,7 @@
 | BGP | TCP 179 | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | OSPF / EIGRP | بروتوكول IP رقم 89 / رقم 88 | [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
 | LDP | UDP 646 للاكتشاف وTCP 646 للجلسة | [2.1](02-vpn-technologies.md#topic-2.1) |
-| GRE / ESP / AH | بروتوكول IP رقم 47 / 50 / 51 | [2.3.a](02-vpn-technologies.md#topic-2.3.a) |
+| GRE / ESP / AH | بروتوكول IP رقم 47 / 50 / 51 | [2.3.a](02-vpn-technologies.md#topic-2.3.a)، [2.3.c](02-vpn-technologies.md#topic-2.3.c) |
 | IKE / NAT-T | UDP 500 / UDP 4500 | [2.3.c](02-vpn-technologies.md#topic-2.3.c) |
 | TACACS+ | TCP 49 | [3.1](03-infrastructure-security.md#topic-3.1) |
 | RADIUS | UDP 1812 و1813 (قديماً 1645 و1646) | [3.1](03-infrastructure-security.md#topic-3.1) |

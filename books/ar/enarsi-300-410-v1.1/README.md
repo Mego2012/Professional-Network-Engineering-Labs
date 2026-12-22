@@ -25,10 +25,13 @@
 
 | الفصل | الموضوع | عدد الموضوعات | الوزن في المخطط |
 |---|---|---|---|
+| [تمهيد](00-routing-history.md) | قصة التوجيه: من أول الراوترات إلى BGP وMPLS وDMVPN (خارج أهداف الامتحان) | — | — |
 | [الفصل 1](01-layer3-technologies.md) | تقنيات الطبقة الثالثة (Layer 3 Technologies) | 23 | 35% |
 | [الفصل 2](02-vpn-technologies.md) | تقنيات VPN (VPN Technologies) | 7 | 20% |
 | [الفصل 3](03-infrastructure-security.md) | أمان البنية التحتية (Infrastructure Security) | 6 | 20% |
 | [الفصل 4](04-infrastructure-services.md) | خدمات البنية التحتية (Infrastructure Services) | 9 | 25% |
+
+**موضوعات من المناهج السابقة** (إثراء خارج أهداف الامتحان الحالي، بنفس بنية الأقسام): [L1 من ROUTE وTSHOOT إلى ENARSI](L1-legacy-route-tshoot.md) — سلوك IP وTCP وUDP، وأنفاق الانتقال إلى IPv6، وNAT64 وNPTv6، والتوجيه فوق Frame Relay وNBMA، وEVN، ومنهجية استكشاف الأعطال من TSHOOT.
 
 **الملاحق:** [A1 قاموس المصطلحات](A1-glossary.md)، و[A2 مرجع الأوامر والإعدادات](A2-command-reference.md)، و[A3 دليل الامتحان وخطة المذاكرة](A3-exam-guide.md).
 

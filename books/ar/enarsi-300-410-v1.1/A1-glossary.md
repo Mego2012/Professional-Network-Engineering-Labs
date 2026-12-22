@@ -53,7 +53,7 @@
 | allow-default | — | خيار في uRPF يسمح باعتبار المسار الافتراضي دليلاً كافياً على صحة عنوان المصدر؛ دونه تفشل الحزم التي لا يوجد لمصدرها إلا المسار الافتراضي. | [3.2.c](03-infrastructure-security.md#topic-3.2.c) |
 | Application 360 | — | صفحة في Catalyst Center تعرض صحة تطبيق معين وأداءه ومن يستخدمه ومشكلاته عبر الزمن. | [4.7](04-infrastructure-services.md#topic-4.7) |
 | AS | Autonomous System | مجموعة شبكات تحت إدارة واحدة بسياسة توجيه واحدة، ولها رقم يميزها في BGP. الأرقام 64512–65534 والنطاق 4200000000–4294967294 خاصة لا تُعلن على الإنترنت. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
-| ASBR | Autonomous System Boundary Router | راوتر OSPF يُدخل مسارات خارجية بإعادة التوزيع فيولد LSA من النوع 5 أو 7، ويُعلن عن نفسه بالنوع 4 عبر ABR. | [1.10.c](01-layer3-technologies.md#topic-1.10.c)، [1.4](01-layer3-technologies.md#topic-1.4) |
+| ASBR | Autonomous System Boundary Router | راوتر OSPF يُدخل مسارات خارجية بإعادة التوزيع فيولد LSA من النوع 5 (أو النوع 7 داخل NSSA)، ويولد ABR عنه LSA من النوع 4 في المناطق الأخرى ليعرف الراوترات كيف تصل إليه. | [1.10.c](01-layer3-technologies.md#topic-1.10.c)، [1.4](01-layer3-technologies.md#topic-1.4) |
 | AS_PATH | — | سمة BGP إلزامية معروفة تسجل أرقام الأنظمة المستقلة التي عبرها المسار؛ يرفض الراوتر أي تحديث يحوي رقمه لمنع الحلقات، والمسار الأقصر مفضل في اختيار الأفضل. | [1.11.c](01-layer3-technologies.md#topic-1.11.c) |
 | AS-path access list | — | قائمة تستخدم التعابير النمطية لمطابقة سمة AS_PATH، تُطبق بـ neighbor filter-list؛ والتعبير ^$ يطابق المسارات المنشأة محلياً فقط، وهو أساس منع تحول الشركة إلى نظام عبور. | [1.11.e](01-layer3-technologies.md#topic-1.11.e) |
 | AS-path prepending | — | إضافة رقم النظام المستقل نفسه عدة مرات إلى AS_PATH عند الإعلان لجار معين لجعل المسار أطول فيُفضِّل الآخرون مدخلاً آخر؛ أداة تأثير على الحركة الواردة. | [1.11.e](01-layer3-technologies.md#topic-1.11.e)، [1.11.c](01-layer3-technologies.md#topic-1.11.c) |
@@ -179,7 +179,7 @@
 | ESP | Encapsulating Security Payload | بروتوكول IPsec رقمه 50 يوفر التشفير والسلامة، وهو المستخدم في حماية DMVPN. | [2.3.c](02-vpn-technologies.md#topic-2.3.c) |
 | Established | — | الحالة النهائية السليمة لجلسة BGP، يتبادل فيها الجاران التحديثات؛ تظهر في الملخص بعدد البادئات المستلمة بدل اسم الحالة. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | EXEC authorization | — | تفويض بدء جلسة الأوامر وتحديد مستوى الصلاحية من الخادم؛ غيابه يجعل المستخدم يدخل بمستوى 1. | [3.1](03-infrastructure-security.md#topic-3.1) |
-| exec-timeout | — | مدة الخمول قبل قطع جلسة الخط تلقائياً؛ القيمة 0 0 تعطله وتسبب امتلاء خطوط VTY بجلسات معلقة. | [4.1.a](04-infrastructure-services.md#topic-4.1.a) |
+| exec-timeout | — | مدة الخمول قبل قطع جلسة الخط تلقائياً؛ القيمة 0 0 تعطله، وقد تبقى معها جلسات معلقة تشغل خطوط VTY. | [4.1.a](04-infrastructure-services.md#topic-4.1.a) |
 | Export / Import RT | — | قيم Route Target التي يضيفها PE إلى مسارات VRF عند تصديرها إلى MP-BGP، والقيم التي يستورد بها المسارات إلى VRF. | [2.2](02-vpn-technologies.md#topic-2.2) |
 | Export (NetFlow) | — | إرسال سجلات التدفق المنتهية من الذاكرة إلى المجمّع عبر UDP. | [4.6](04-infrastructure-services.md#topic-4.6) |
 | EXSTART / EXCHANGE | — | حالتا OSPF لتبادل وصف قاعدة البيانات؛ التوقف فيهما يدل غالباً على عدم تطابق MTU أو تكرار Router ID. | [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
@@ -233,7 +233,7 @@
 | Hard reset (BGP) | — | إسقاط جلسة BGP بالكامل وإعادة بنائها بالأمر clear ip bgp دون soft، مما يقطع الحركة. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | Health score | — | رقم من 1 إلى 10 يلخص حالة جهاز أو عميل أو الشبكة في Catalyst Center؛ يصنف جيد ومقبول وضعيف. | [4.7](04-infrastructure-services.md#topic-4.7) |
 | Hello | — | رسالة دورية لاكتشاف الجيران والحفاظ على الجوار في EIGRP وOSPF وLDP. | [1.9.b](01-layer3-technologies.md#topic-1.9.b)، [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
-| HMAC-SHA-256 | — | دالة بصمة بمفتاح أقوى من MD5، تدعمها مصادقة EIGRP المسمى وOSPFv2 بسلاسل المفاتيح. | [1.9.b](01-layer3-technologies.md#topic-1.9.b)، [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
+| HMAC-SHA-256 | — | دالة بصمة بمفتاح أقوى من MD5؛ يدعمها EIGRP بالوضع المسمى (authentication mode hmac-sha-256 بكلمة مرور تحت af-interface)، وOSPFv2 بسلسلة مفاتيح فيها cryptographic-algorithm hmac-sha-256. | [1.9.b](01-layer3-technologies.md#topic-1.9.b)، [1.10.b](01-layer3-technologies.md#topic-1.10.b) |
 | Holddown | — | آلية تمنع قبول معلومات أسوأ عن مسار سقط حديثاً لفترة، لمنع الحلقات في بروتوكولات Distance-vector. | [1.3](01-layer3-technologies.md#topic-1.3) |
 | Hold time (BGP) | — | المدة التي ينتظرها BGP دون Keepalive أو Update قبل إسقاط الجلسة؛ الافتراضي 180 ثانية مع Keepalive كل 60، ويُعتمد الأقل بين الطرفين. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | Hold time (EIGRP) | — | مدة انتظار Hello قبل إسقاط جار EIGRP؛ الافتراضي ثلاثة أضعاف Hello أي 15 ثانية على معظم الواجهات. | [1.9.b](01-layer3-technologies.md#topic-1.9.b) |
@@ -551,7 +551,7 @@
 | Unequal-cost load balancing | — | ميزة EIGRP لتوزيع الحمل على مسارات غير متساوية بشرط أن تكون خلفاء ممكنين وضمن variance مضروبة في المسافة الممكنة. | [1.9.e](01-layer3-technologies.md#topic-1.9.e) |
 | Update (BGP) | — | رسالة BGP تعلن بادئات جديدة مع سماتها أو تسحب بادئات. | [1.11.a](01-layer3-technologies.md#topic-1.11.a) |
 | Update group | — | تجميع IOS التلقائي للجيران الذين لهم السياسة الصادرة نفسها لحساب التحديث مرة واحدة. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
-| Update source | — | الواجهة التي يأخذ منها BGP عنوان المصدر للجلسة، غالباً Loopback0 في iBGP، ويجب أن يطابق ما ضبطه الجار في remote-as. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
+| Update source | — | الواجهة التي يأخذ منها BGP عنوان المصدر لجلسة TCP، غالباً Loopback0 في iBGP، ويجب أن يطابق عنوانها العنوان الذي عرّفه الجار في أمر neighbor <address> remote-as، وإلا رفض الجار الاتصال. | [1.11.b](01-layer3-technologies.md#topic-1.11.b) |
 | uRPF | Unicast Reverse Path Forwarding | فحص عنوان مصدر الحزمة في FIB لإسقاط المزيف منها؛ له نمطان صارم ومرن، ويحتاج CEF. | [3.2.c](03-infrastructure-security.md#topic-3.2.c) |
 | USM | User-based Security Model | نموذج أمان SNMPv3 للمستخدمين والمصادقة والتشفير. | [4.2](04-infrastructure-services.md#topic-4.2) |
 
