@@ -187,7 +187,7 @@
 #### المجال 2.0 الوصول إلى الشبكة (20%)
 
 - ☐ **2.1.a** — منافذ الوصول للبيانات والصوت (Access ports (data and voice)) · [القسم](02-network-access.md#topic-2.1.a) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.a.yaml)
-- ☐ **2.1.b** — الـ VLAN الافتراضية VLAN 1 (Default VLAN) · [القسم](02-network-access.md#topic-2.1.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.b.yaml)
+- ☐ **2.1.b** — الشبكة الافتراضية VLAN 1 (Default VLAN) · [القسم](02-network-access.md#topic-2.1.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.b.yaml)
 - ☐ **2.1.c** — الاتصال بين شبكات VLAN (InterVLAN connectivity) · [القسم](02-network-access.md#topic-2.1.c) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.1.c.yaml)
 - ☐ **2.2.a** — منافذ الـ Trunk (Trunk ports) · [القسم](02-network-access.md#topic-2.2.a) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.2.a.yaml)
 - ☐ **2.2.b** — معيار الوسم 802.1Q (802.1Q) · [القسم](02-network-access.md#topic-2.2.b) · [بنك الأسئلة](../../../questions/ccna-200-301-v1.1/2.2.b.yaml)
@@ -278,14 +278,14 @@
 | متصل مباشرة (Connected) | 0 |
 | Static Route | 1 |
 | ملخص EIGRP (EIGRP summary) | 5 |
-| BGP خارجي (eBGP) | 20 |
-| EIGRP داخلي | 90 |
+| eBGP (External BGP) | 20 |
+| EIGRP (المسارات الداخلية) | 90 |
 | IGRP (قديم) | 100 |
 | OSPF | 110 |
 | IS-IS | 115 |
 | RIP | 120 |
-| EIGRP خارجي | 170 |
-| BGP داخلي (iBGP) | 200 |
+| EIGRP (المسارات الخارجية) | 170 |
+| iBGP (Internal BGP) | 200 |
 | Default Route من DHCP (على أجهزة Cisco) | 254 |
 | غير معروف / غير موثوق (لا يُثبّت في الجدول) | 255 |
 
@@ -380,7 +380,7 @@
 
 انظر [2.5.a](02-network-access.md#topic-2.5.a) و[2.5.b](02-network-access.md#topic-2.5.b).
 
-| السرعة | الـ Cost القصير (802.1D الأصلي، 16 بت) | الـ Cost الطويل (32 بت) |
+| السرعة | الـ Short Cost (المعيار الأصلي 802.1D، 16 بت) | الـ Long Cost (32 بت) |
 |---|---|---|
 | 10 Mbps | 100 | 2,000,000 |
 | 100 Mbps | 19 | 200,000 |
@@ -398,9 +398,9 @@
 | خطوة الأولوية | مضاعفات 4096 (من 0 إلى 61440) |
 | أولوية الـ Port الافتراضية | 128 (مضاعفات 16) |
 | `root primary` / `root secondary` | 24576 (أو أقل من الـ Root الحالي) / 28672 |
-| حالات STP (802.1D) | Disabled، Blocking، Listening، Learning، Forwarding |
-| حالات RSTP (802.1w) | Discarding، Learning، Forwarding |
-| أدوار RSTP | Root، Designated، Alternate، Backup، Disabled |
+| حالات STP (802.1D) | Disabled وBlocking وListening وLearning وForwarding |
+| حالات RSTP (802.1w) | Discarding وLearning وForwarding |
+| أدوار RSTP | Root وDesignated وAlternate وBackup وDisabled |
 
 **ترتيب انتخاب الـ Root Port:** أقل Cost إلى الـ Root، ثم أقل Bridge ID للـ Neighbor المرسل، ثم أقل أولوية للـ Port لدى الـ Neighbor، ثم أقل رقم Port لدى الـ Neighbor.
 
@@ -419,7 +419,7 @@
 | متعدد (Multicast) | `ff00::/8` | لا يوجد Broadcast في IPv6 |
 | كل الأجهزة على الـ Link | `ff02::1` | |
 | كل الـ Routers على الـ Link | `ff02::2` | |
-| كل OSPFv3 Routers / DR وBDR | `ff02::5` / `ff02::6` | |
+| كل الـ OSPFv3 Routers / الـ DR والـ BDR | `ff02::5` / `ff02::6` | |
 | كل الـ Routers العاملة بـ RIPng / EIGRP | `ff02::9` / `ff02::a` | |
 | الـ Servers والـ Relay Agents في DHCPv6 | `ff02::1:2` | |
 | Solicited-node | `ff02::1:ff00:0/104` + آخر 24 بتاً من العنوان | تستخدمه NS وDAD |
@@ -455,7 +455,7 @@
 | /28 | 255.255.255.240 | 16 | 16 | 14 | 0.0.0.15 |
 | /29 | 255.255.255.248 | 8 | 8 | 6 | 0.0.0.7 |
 | /30 | 255.255.255.252 | 4 | 4 | 2 | 0.0.0.3 |
-| /31 | 255.255.255.254 | 2 | 2 | 2 (Links نقطة إلى نقطة فقط، RFC 3021) | 0.0.0.1 |
+| /31 | 255.255.255.254 | 2 | 2 | 2 (لـ Links نقطة إلى نقطة فقط حسب RFC 3021) | 0.0.0.1 |
 | /32 | 255.255.255.255 | 1 | 1 | Host واحد (Host route أو Loopback) | 0.0.0.0 |
 
 **القاعدة:** الـ Hosts = 2^(بتات الـ Host) − 2. وحجم الكتلة = 256 − قيمة الـ Mask في الخانة المهمة. والنمط نفسه يتكرر في الخانة الثالثة: /16 إلى /23.
@@ -480,11 +480,11 @@
 | القنوات غير المتداخلة في 2.4 GHz | 1 و6 و11 (بعرض 20 MHz) |
 | المسافة بين مراكز قنوات 2.4 GHz | 5 MHz |
 | أمان WPA | TKIP (مبني على RC4) — قديم |
-| أمان WPA2 | AES-CCMP؛ Personal بـ PSK، وEnterprise بـ 802.1X |
+| أمان WPA2 | AES-CCMP، ووضع Personal بـ PSK، ووضع Enterprise بـ 802.1X |
 | أمان WPA3 | SAE في Personal، وPMF إلزامي، وGCMP-256 في وضع Enterprise 192-bit |
 | طول عبارة مرور WPA2-PSK | 8 إلى 63 حرفاً |
-| ملفات QoS في WLC | Platinum (صوت)، Gold (فيديو)، Silver (عادي)، Bronze (خلفية) |
-| CAPWAP | UDP 5246 تحكم (مشفر بـ DTLS)، وUDP 5247 بيانات |
+| ملفات QoS في WLC | Platinum للصوت، وGold للفيديو، وSilver للعادي، وBronze للخلفية |
+| CAPWAP | UDP 5246 للتحكم (مشفر بـ DTLS)، وUDP 5247 للبيانات |
 
 #### OSPF وFHRP في لمحة
 
@@ -493,9 +493,9 @@
 | OSPFv2 | القيمة |
 |---|---|
 | AD / رقم البروتوكول | 110 / 89 |
-| عناوين Multicast | 224.0.0.5 (كل OSPF Routers)، 224.0.0.6 (DR وBDR) |
+| عناوين Multicast | 224.0.0.5 لكل الـ OSPF Routers، و224.0.0.6 للـ DR والـ BDR |
 | Hello / Dead على Broadcast وPoint-to-point | 10 / 40 ثانية |
-| الـ Bandwidth المرجعي الافتراضي | 100 Mbps (فكل Interface 100 Mbps أو أسرع تكلفتها 1) |
+| الـ Reference Bandwidth الافتراضي | 100 Mbps (فكل Interface 100 Mbps أو أسرع تكلفتها 1) |
 | أولوية الـ Interface الافتراضية | 1 (من 0 إلى 255؛ 0 = لا يترشح) |
 | اختيار Router ID | يدوي ← أعلى Loopback ← أعلى عنوان على Interface فعالة |
 | حالات الـ Adjacency | Down ← Init ← 2-Way ← ExStart ← Exchange ← Loading ← Full |
@@ -506,8 +506,8 @@
 | الأدوار | Active / Standby | Master / Backup | AVG / AVF |
 | الأولوية الافتراضية | 100 | 100 | 100 |
 | الاستباق افتراضياً | معطل | مفعّل | معطل لدور AVG |
-| MAC افتراضي | v1: `0000.0c07.acXX`، v2: `0000.0c9f.fXXX` | `0000.5e00.01XX` | `0007.b400.XXYY` |
-| Multicast | v1: 224.0.0.2، v2: 224.0.0.102 | 224.0.0.18 | 224.0.0.102 |
+| الـ Virtual MAC | `0000.0c07.acXX` في v1، و`0000.0c9f.fXXX` في v2 | `0000.5e00.01XX` | `0007.b400.XXYY` |
+| Multicast | 224.0.0.2 في v1، و224.0.0.102 في v2 | 224.0.0.18 | 224.0.0.102 |
 | الـ Load Balancing | لكل مجموعة/VLAN | لكل مجموعة/VLAN | داخل المجموعة الواحدة |
 
 #### الأمان في لمحة

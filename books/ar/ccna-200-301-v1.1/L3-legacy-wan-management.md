@@ -1,6 +1,6 @@
 ## موضوعات من المناهج السابقة: الشبكات الواسعة وإدارة الأجهزة (Legacy topics: WAN and device management)
 
-يجمع هذا الجزء موضوعات كانت مقررة في مناهج CCNA السابقة، ثم حُذفت من الامتحان الحالي **200-301 v1.1**؛ فهي **ليست من أهداف الامتحان الحالي** ولن تُسأل عنها فيه مباشرة. حين حلّ امتحان 200-301 في 24 فبراير 2020 محل امتحان CCNA Routing and Switching بإصداره الثالث (200-125، ومعه الامتحانان المنفصلان ICND1 100-105 وICND2 200-105)، أعادت Cisco ترتيب المنهج: خرجت الـ Links التسلسلية (Serial) وبروتوكولا HDLC وPPP وPPPoE وGRE وIP SLA وإدارة الـ Licenses وصيانة صور IOS واستعادة كلمات المرور والـ Controller APIC-EM، بعد أن كان Frame Relay قد خرج قبل ذلك مع نهاية الامتحان 200-120. لكن هذه الموضوعات تستحق الدراسة لثلاثة أسباب: أولاً، أسئلة المقابلات الوظيفية لا تزال تدور حولها كثيراً (ما الفرق بين PAP وCHAP؟ كيف تستعيد كلمة مرور Router؟ لماذا تكون قيمة MTU في الـ GRE Tunnel هي 1476؟). ثانياً، شبكات حقيقية كثيرة تعمل بها حتى اليوم: PPPoE Links في خطوط DSL والألياف المنزلية والتجارية، وGRE Tunnels فوق IPsec بين الفروع، وIP SLA في كل Router طرفي له مزودان للإنترنت. ثالثاً، كثير منها انتقل إلى مستوى أعلى: GRE وIPsec وIP SLA في امتحان **ENCOR 350-401**، وDMVPN وتتبع الكائنات واستكشاف أعطال البنية التحتية في امتحان **ENARSI 300-410**. أما ما استُبدل فعلاً، فقد حلت Ethernet وMPLS وخدمات Metro Ethernet والإنترنت العريض والشبكات المعرّفة بالبرمجيات SD-WAN محل Frame Relay وISDN وATM، وحلت **DNA Center** (التي صار اسمها **Catalyst Center**) محل APIC-EM، وحل الـ License الذكي (Smart Licensing) محل الـ License بمفاتيح PAK. اقرأ كل قسم هنا على أنه خلفية مهنية وجسر نحو شهادات CCNP، لا مادة امتحانية لامتحان 200-301.
+يجمع هذا الجزء موضوعات كانت مقررة في مناهج CCNA السابقة، ثم حُذفت من الامتحان الحالي **200-301 v1.1**؛ فهي **ليست من أهداف الامتحان الحالي** ولن تُسأل عنها فيه مباشرة. حين حلّ امتحان 200-301 في 24 فبراير 2020 محل امتحان CCNA Routing and Switching بإصداره الثالث (200-125، ومعه الامتحانان المنفصلان ICND1 100-105 وICND2 200-105)، أعادت Cisco ترتيب المنهج: خرجت الـ Serial Links وبروتوكولا HDLC وPPP وPPPoE وGRE وIP SLA وإدارة الـ Licenses وصيانة صور IOS واستعادة كلمات المرور والـ Controller APIC-EM، بعد أن كان Frame Relay قد خرج قبل ذلك مع نهاية الامتحان 200-120. لكن هذه الموضوعات تستحق الدراسة لثلاثة أسباب: أولاً، أسئلة المقابلات الوظيفية لا تزال تدور حولها كثيراً (ما الفرق بين PAP وCHAP؟ كيف تستعيد كلمة مرور Router؟ لماذا تكون قيمة MTU في الـ GRE Tunnel هي 1476؟). ثانياً، شبكات حقيقية كثيرة تعمل بها حتى اليوم: PPPoE Links في خطوط DSL والألياف المنزلية والتجارية، وGRE Tunnels فوق IPsec بين الفروع، وIP SLA في كل Router طرفي له مزودان للإنترنت. ثالثاً، كثير منها انتقل إلى مستوى أعلى: GRE وIPsec وIP SLA في امتحان **ENCOR 350-401**، وDMVPN وتتبع الكائنات واستكشاف أعطال البنية التحتية في امتحان **ENARSI 300-410**. أما ما استُبدل فعلاً، فقد حلت Ethernet وMPLS وخدمات Metro Ethernet والإنترنت العريض والشبكات المعرّفة بالبرمجيات SD-WAN محل Frame Relay وISDN وATM، وحلت **DNA Center** (التي صار اسمها **Catalyst Center**) محل APIC-EM، وحل الـ Smart Licensing محل الـ License بمفاتيح PAK. اقرأ كل قسم هنا على أنه خلفية مهنية وجسر نحو شهادات CCNP، لا مادة امتحانية لامتحان 200-301.
 
 <a id="legacy-serial-hdlc-ppp"></a>
 ### L3.1 — الروابط التسلسلية وبروتوكولا HDLC وPPP مع المصادقة PAP وCHAP (Serial WAN links, HDLC and PPP with PAP/CHAP)
@@ -72,7 +72,7 @@ C        10.0.12.2/32 is directly connected, Serial0/0/0
 L        10.0.12.1/32 is directly connected, Serial0/0/0
 ```
 
-مخرجات `show controllers` هنا مختصرة إلى أسطرها الأولى، ونص سطر الـ Hardware (GT96K) يختلف حسب المنصة. لاحظ «LCP Open» ثم قائمة بروتوكولات NCP المفتوحة، ومسار الـ Host `10.0.12.2/32` الذي أضافه PPP. والنطاق الترددي الافتراضي للـ Interface التسلسلية 1544 Kbit/sec مهما كانت سرعة التوقيت الفعلية، لأنه قيمة إدارية تستخدمها الـ Routing Protocols، لا قياس للسرعة.
+مخرجات `show controllers` هنا مختصرة إلى أسطرها الأولى، ونص سطر الـ Hardware (GT96K) يختلف حسب المنصة. لاحظ «LCP Open» ثم قائمة بروتوكولات NCP المفتوحة، ومسار الـ Host `10.0.12.2/32` الذي أضافه PPP. والنطاق الترددي الافتراضي للـ Serial Interface هو 1544 Kbit/sec مهما كانت سرعة التوقيت الفعلية، لأنه قيمة إدارية تستخدمها الـ Routing Protocols، لا قياس للسرعة.
 
 | الخاصية | Cisco HDLC | PPP |
 |---|---|---|
@@ -112,9 +112,9 @@ L        10.0.12.1/32 is directly connected, Serial0/0/0
 هذه نقاط للمقابلات الوظيفية ولامتحاني ENCOR وENARSI، لا لامتحان 200-301:
 
 - طرف DCE يولّد التوقيت (`clock rate`)، والـ Router في الشبكة الحقيقية هو DTE.
-- Cisco HDLC هو الافتراضي على الـ Interfaces التسلسلية وهو خاص بـ Cisco؛ PPP معيار مفتوح.
+- الـ Encapsulation الافتراضي على الـ Serial Interfaces هو Cisco HDLC، وهو خاص بـ Cisco؛ أما PPP فمعيار مفتوح.
 - LCP يفتح الـ Link ويتفاوض على المصادقة وMRU والدمج؛ NCP (مثل IPCP وIPv6CP) لكل بروتوكول طبقة ثالثة.
-- PAP Handshake ثنائية بنص واضح؛ CHAP Handshake ثلاثية ببصمة MD5 ولا يرسل كلمة المرور.
+- الـ Handshake في PAP ثنائية بنص واضح، وفي CHAP ثلاثية ببصمة MD5 دون إرسال كلمة المرور.
 - اسم المستخدم في CHAP هو الـ Hostname للطرف الآخر، وكلمة المرور متطابقة على الطرفين.
 - عدم تطابق الـ Encapsulation أو فشل المصادقة يعطي `up/down`.
 
@@ -149,7 +149,7 @@ L        10.0.12.1/32 is directly connected, Serial0/0/0
 
 > **من المنهج السابق:** أُضيف MLPPP إلى أهداف ICND2 200-105 وCCNA 200-125 (ضبط PPP متعدد الـ Links والتحقق منه)، وخرج مع 200-301. فكرة تجميع الـ Links بقيت في المنهج الحالي عبر EtherChannel وLACP في الموضوع 2.4.
 
-حين لا يكفي خط T1 واحد (1.544 Mbps) بين موقعين، يستأجر المكتب خطاً ثانياً أو ثالثاً. لكن الـ IP Links المستقلة المتوازية لها مشكلات: فلكل Link منها Subnet مستقل، والـ Load Balancing بينها يعتمد على الـ Routing Table وعلى تبديل CEF الذي يوزع **لكل وجهة** افتراضياً، فقد تتكدس محادثة كبيرة على Link واحد ويبقى الآخر فارغاً. **PPP متعدد الـ Links (Multilink PPP, MLPPP)** المعرّف في RFC 1990 يحل ذلك: يدمج عدة PPP Links فعلية في **Bundle** منطقية واحدة، لها عنوان IP واحد وInterface منطقية واحدة، وتظهر للـ Routing Protocols كأنها Link واحد نطاقه الترددي مجموع نطاقات الأعضاء.
+حين لا يكفي خط T1 واحد (1.544 Mbps) بين موقعين، يستأجر المكتب خطاً ثانياً أو ثالثاً. لكن تشغيل IP Links مستقلة ومتوازية له مشكلات: فلكل Link منها Subnet مستقل، والـ Load Balancing بينها يعتمد على الـ Routing Table وعلى تبديل CEF الذي يوزع **لكل وجهة** افتراضياً، فقد تتكدس محادثة كبيرة على Link واحد ويبقى الآخر فارغاً. **PPP متعدد الـ Links (Multilink PPP, MLPPP)** المعرّف في RFC 1990 يحل ذلك: يدمج عدة PPP Links فعلية في **Bundle** منطقية واحدة، لها عنوان IP واحد وInterface منطقية واحدة، وتظهر للـ Routing Protocols كأنها Link واحد نطاقه الترددي مجموع نطاقات الأعضاء.
 
 **كيف يعمل:**
 
@@ -160,7 +160,7 @@ L        10.0.12.1/32 is directly connected, Serial0/0/0
 
 **التقسيم والتداخل (LFI, Link Fragmentation and Interleaving):** على الـ Links البطيئة، قد تؤخر Packet كبيرة تحمل بيانات Packet صغيرة تحمل صوتاً خلفها. يسمح MLPPP بتقسيم الـ Packets الكبيرة إلى أجزاء صغيرة وإدخال الـ Packets الصوتية بينها، بالأمرين `ppp multilink fragment delay` و`ppp multilink interleave`. هذه الفكرة كانت جزءاً من مواد الـ QoS القديمة على الـ WAN Links البطيئة.
 
-**الـ Interface المنطقية:** في Cisco IOS تُنشأ Interface `interface Multilink<n>` يوضع عليها عنوان IP وكل إعدادات الطبقة الثالثة، والـ Interfaces التسلسلية الأعضاء لا تحمل عنوان IP، بل تُضبط بالـ Encapsulation PPP وتُربط بالمجموعة نفسها. المصادقة (PAP أو CHAP) تُضبط على الـ Interfaces الأعضاء لأنها هي التي تتفاوض في LCP، ويمكن وضعها أيضاً على الـ Multilink Interface حسب الإصدار؛ الأوضح في المختبر وضعها على الأعضاء.
+**الـ Logical Interface:** في Cisco IOS تُنشأ Interface بالأمر `interface Multilink<n>` يوضع عليها عنوان IP وكل إعدادات الطبقة الثالثة، والـ Serial Interfaces الأعضاء لا تحمل عنوان IP، بل تُضبط بـ PPP Encapsulation وتُربط بالمجموعة نفسها. المصادقة (PAP أو CHAP) تُضبط على الـ Interfaces الأعضاء لأنها هي التي تتفاوض في LCP، ويمكن وضعها أيضاً على الـ Multilink Interface حسب الإصدار؛ الأوضح في المختبر وضعها على الأعضاء.
 
 #### مثال عملي
 
@@ -204,7 +204,7 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
   Open: IPCP, CDPCP, loopback not set
 ```
 
-الحساب: نطاق كل Interface تسلسلية افتراضياً 1544 Kbit/sec، فمجموع العضوين 2 × 1544 = 3088 Kbit/sec، وهي القيمة التي تراها الـ Routing Protocols على `Multilink1`. ولو سقط `Serial0/0/1` لانخفض النطاق إلى 1544 مع بقاء الـ Interface `up/up` والعنوان نفسه.
+الحساب: نطاق كل Serial Interface افتراضياً 1544 Kbit/sec، فمجموع العضوين 2 × 1544 = 3088 Kbit/sec، وهي القيمة التي تراها الـ Routing Protocols على `Multilink1`. ولو سقط `Serial0/0/1` لانخفض النطاق إلى 1544 مع بقاء الـ Interface `up/up` والعنوان نفسه.
 
 | المقارنة | IP Links متوازية | MLPPP | EtherChannel (المنهج الحالي) |
 |---|---|---|---|
@@ -217,8 +217,8 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 #### الأخطاء الشائعة
 
 - **وضع عنوان IP على الـ Interfaces الأعضاء** بدل الـ Multilink Interface، فتعمل الـ Links مستقلة ولا تُبنى الـ Bundle.
-- **اختلاف رقم المجموعة** بين العضو والـ Interface المنطقية، فيبقى العضو خارج الـ Bundle.
-- **نسيان `encapsulation ppp`** على عضو؛ يبقى بـ HDLC Encapsulation الافتراضي ولا يدخل الـ Bundle.
+- **اختلاف رقم المجموعة** بين العضو والـ Logical Interface، فيبقى العضو خارج الـ Bundle.
+- **نسيان `encapsulation ppp`** على عضو؛ يبقى على الـ Encapsulation الافتراضي HDLC ولا يدخل الـ Bundle.
 - **اختلاف المصادقة أو كلمة المرور** على أحد الأعضاء فقط؛ تعمل الـ Bundle بعضو واحد بنصف النطاق دون أن يلاحظ أحد.
 - **توقع زيادة سرعة محادثة واحدة مع IP Links متوازية**؛ هذا ما يحققه MLPPP لا التوزيع لكل وجهة.
 
@@ -228,7 +228,7 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 2. `show interfaces Multilink1`: سطر `LCP Open, multilink Open` والنطاق الترددي المجموع.
 3. `show interfaces serial <if>` لكل عضو: الـ Encapsulation PPP وحالة LCP؛ العضو الذي LCP عنده مغلق لن ينضم.
 4. `debug ppp negotiation`: ابحث عن خيار MRRU وEndpoint Discriminator في رسائل `CONFREQ`؛ رفض MRRU يعني أن الطرف الآخر لم يُضبط عليه الدمج.
-5. عدادات «lost fragments» المتزايدة تدل على أخطاء على أحد الأعضاء؛ افحص أخطاء CRC على كل Interface تسلسلية.
+5. عدادات «lost fragments» المتزايدة تدل على أخطاء على أحد الأعضاء؛ افحص أخطاء CRC على كل Serial Interface.
 
 #### نقاط مهمة للامتحان
 
@@ -246,7 +246,7 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 1. ما الميزة الأساسية لـ MLPPP مقارنة بـ IP Links متوازية متساوية الكلفة؟
    <details><summary>الإجابة</summary>يظهر Link منطقياً واحداً بعنوان واحد، ويقسم كل Packet على كل الأعضاء مع حفظ الترتيب، فتنتفع حتى محادثة واحدة بكل النطاق، ولا يتغير الـ Routing Table عند سقوط عضو.</details>
 2. أين يوضع عنوان IP في إعداد MLPPP؟
-   <details><summary>الإجابة</summary>على Interface `Multilink<n>` المنطقية فقط، لا على الـ Interfaces التسلسلية الأعضاء.</details>
+   <details><summary>الإجابة</summary>على الـ Logical Interface `Multilink<n>` فقط، لا على الـ Serial Interfaces الأعضاء.</details>
 3. ما وظيفة الرقم التسلسلي في الـ MLPPP Header؟
    <details><summary>الإجابة</summary>يسمح للطرف المستقبل بإعادة ترتيب الأجزاء القادمة من Links مختلفة وتجميعها في الـ Packet الأصلية بالترتيب الصحيح.</details>
 4. Bundle من ثلاثة E1 Links نطاق كل منها مضبوط على 2048 Kbit/sec. كم يكون نطاق الـ Multilink Interface؟
@@ -263,7 +263,7 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 - [القسم 2.4: EtherChannel مع LACP](02-network-access.md#topic-2.4) في هذا الكتاب، وهو البديل الحالي لفكرة دمج الـ Links.
 - [Lab 08-02: EtherChannel بـ LACP](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — المستوى المتوسط.
 - [Lab 19-02: LLQ وCBWFQ على طرف WAN](../../../ccna/19-qos-fundamentals/labs/ccna-lab-19-02-llq-cbwfq-wan-edge/README.md) للـ QoS على الـ Links البطيئة.
-- [القسم L3.1: الـ Links التسلسلية وPPP](#legacy-serial-hdlc-ppp) في هذا الجزء.
+- [القسم L3.1: الـ Serial Links وPPP](#legacy-serial-hdlc-ppp) في هذا الجزء.
 
 <a id="legacy-pppoe"></a>
 ### L3.3 — عميل PPPoE على الراوتر (PPPoE client configuration)
@@ -291,8 +291,8 @@ R1# show interfaces Multilink1 | include BW|Encapsulation|Open
 
 **البنية في Cisco IOS:** ثلاث طبقات من الـ Interfaces:
 
-- **الـ Interface الفعلية** (مثل `GigabitEthernet0/1`) بلا عنوان IP، يُفعّل عليها PPPoE وتُربط بـ **مجمّع اتصال (Dial pool)** برقم.
-- **الـ Dialer Interface** المنطقية: عليها كل الإعدادات المنطقية: `encapsulation ppp`، و`ip address negotiated` لأخذ العنوان من المزود، وبيانات المصادقة، وMTU، وNAT الخارجي، ورقم المجمّع نفسه.
+- **الـ Physical Interface** (مثل `GigabitEthernet0/1`) بلا عنوان IP، يُفعّل عليها PPPoE وتُربط بـ **مجمّع اتصال (Dial pool)** برقم.
+- **الـ Dialer Interface** المنطقية: عليها كل الإعدادات المنطقية: `encapsulation ppp`، و`ip address negotiated` لأخذ العنوان من المزود، وبيانات المصادقة، وMTU، وضبط NAT Outside، ورقم المجمّع نفسه.
 - **الـ Virtual-Access Interface** التي يُنشئها الـ Router تلقائياً عند قيام الـ Session، وهي التي تحمل الـ Session فعلياً، وتظهر في المخرجات.
 
 #### مثال عملي
@@ -322,7 +322,7 @@ R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255
 R1(config)# ip nat inside source list 1 interface Dialer1 overload
 ```
 
-الكلمة `callin` تعني أن الـ Client لا يطلب من المُركِّز أن يصادق نفسه، بل يجيب عن تحدي المُركِّز فقط. وفي إصدارات IOS الأقدم كان الأمر `pppoe enable` بدل `pppoe enable group global`. والـ Default Route يشير إلى الـ Dialer Interface لأن عنوان الـ Gateway عند المزود قد يتغير.
+الكلمة `callin` تعني أن الـ Client لا يطلب من المُركِّز أن يصادق نفسه، بل يجيب عن تحدي المُركِّز فقط. وفي إصدارات IOS القديمة كان الأمر `pppoe enable` بدل `pppoe enable group global`. والـ Default Route يشير إلى الـ Dialer Interface لأن عنوان الـ Gateway عند المزود قد يتغير.
 
 التحقق (مخرجات تمثيلية):
 
@@ -356,16 +356,16 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 
 #### الأخطاء الشائعة
 
-- **وضع عنوان IP على الـ Interface الفعلية** أو نسيان `pppoe-client dial-pool-number`؛ لا تُرسل PADI أصلاً.
+- **وضع عنوان IP على الـ Physical Interface** أو نسيان `pppoe-client dial-pool-number`؛ لا تُرسل PADI أصلاً.
 - **اختلاف رقم المجمّع** بين `pppoe-client dial-pool-number 1` و`dialer pool 1`.
 - **ترك MTU على 1500** دون تعديل MSS؛ يعمل `ping` الصغير وتتعطل المواقع الكبيرة.
-- **بيانات مصادقة خاطئة أو على الـ Interface الخطأ**؛ تُضبط على الـ Dialer Interface لا على الـ Interface الفعلية.
-- **نسيان `ip nat outside` على الـ Dialer Interface** ووضعه على الـ Interface الفعلية التي لا عنوان لها.
+- **بيانات مصادقة خاطئة أو على الـ Interface الخطأ**؛ تُضبط على الـ Dialer Interface لا على الـ Physical Interface.
+- **نسيان `ip nat outside` على الـ Dialer Interface** ووضعه على الـ Physical Interface التي لا عنوان لها.
 - **Default Route نحو عنوان IP ثابت** للـ Gateway بدل الـ Dialer Interface، فيتعطل عند تغير العنوان.
 
 #### استكشاف الأعطال
 
-1. `show pppoe session`: هل توجد Session؟ إذا لم تظهر أي Session، فالمشكلة في مرحلة الاكتشاف (Cable، VLAN عند المزود، أو PPPoE غير مفعّل).
+1. `show pppoe session`: هل توجد Session؟ إذا لم تظهر أي Session، فالمشكلة في مرحلة الاكتشاف (الـ Cable، أو الـ VLAN عند المزود، أو PPPoE غير مفعّل).
 2. `debug pppoe events`: تُظهر إرسال PADI واستقبال PADO؛ إرسال PADI متكرر بلا رد يعني أن المُركِّز لا يُرى.
 3. إذا قامت الـ Session ولم يأتِ عنوان: `debug ppp negotiation` و`debug ppp authentication`؛ فشل CHAP يعني اسماً أو كلمة مرور خاطئة.
 4. `show ip interface brief`: يجب أن تحمل الـ Dialer Interface عنواناً بطريقة IPCP.
@@ -378,7 +378,7 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 - PPPoE (RFC 2516) يحمل PPP فوق Ethernet ليعطي المزود المصادقة وتوزيع العناوين والمحاسبة لكل مشترك.
 - الاكتشاف بأربع رسائل: PADI ثم PADO ثم PADR ثم PADS، والإنهاء بـ PADT؛ نوع Ethernet للاكتشاف `0x8863` وللـ Session `0x8864`.
 - الإضافة 8 بايتات، فـ MTU يساوي 1492 وMSS يساوي 1452.
-- في IOS: Interface فعلية مع `pppoe-client dial-pool-number`، وDialer Interface مع `dialer pool` و`ip address negotiated` و`encapsulation ppp`، وVirtual-Access Interface تلقائية.
+- في IOS: Physical Interface مع `pppoe-client dial-pool-number`، وDialer Interface مع `dialer pool` و`ip address negotiated` و`encapsulation ppp`، وVirtual-Access Interface تلقائية.
 - التحقق بـ `show pppoe session` و`show ip interface brief` (الطريقة IPCP).
 
 #### أسئلة مراجعة
@@ -390,9 +390,9 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 3. رتب رسائل اكتشاف PPPoE وبيّن أيها Broadcast.
    <details><summary>الإجابة</summary>PADI (Broadcast من الـ Client)، ثم PADO، ثم PADR، ثم PADS؛ والإنهاء بـ PADT.</details>
 4. على أي Interface تُضبط بيانات CHAP وعنوان IP في الـ PPPoE Client؟
-   <details><summary>الإجابة</summary>على الـ Dialer Interface المنطقية، والعنوان بالأمر `ip address negotiated`؛ والـ Interface الفعلية تبقى بلا عنوان.</details>
+   <details><summary>الإجابة</summary>على الـ Dialer Interface المنطقية، والعنوان بالأمر `ip address negotiated`؛ والـ Physical Interface تبقى بلا عنوان.</details>
 5. `show pppoe session` لا يعرض أي Session، و`debug pppoe events` يُظهر PADI متكرراً. أين المشكلة؟
-   <details><summary>الإجابة</summary>في مرحلة الاكتشاف: المُركِّز لا يرد بـ PADO، بسبب الـ Link الفعلي أو المودم أو VLAN مطلوبة عند المزود، لا بسبب المصادقة التي تأتي لاحقاً.</details>
+   <details><summary>الإجابة</summary>في مرحلة الاكتشاف: المُركِّز لا يرد بـ PADO، بسبب الـ Physical Link أو المودم أو VLAN مطلوبة عند المزود، لا بسبب المصادقة التي تأتي لاحقاً.</details>
 6. ما معنى `callin` في `ppp authentication chap callin`؟
    <details><summary>الإجابة</summary>أن الـ Router لا يطلب من المُركِّز إثبات هويته، بل يكتفي بالإجابة عن تحدي CHAP الذي يرسله المُركِّز.</details>
 
@@ -401,7 +401,7 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 لا يوجد بنك أسئلة لهذا الموضوع القديم. الأقرب إليه في الكتاب والمستودع:
 
 - [القسم 1.2.e: شبكات المكاتب الصغيرة والمنزلية](01-network-fundamentals.md#topic-1.2.e) و[القسم 1.2.d: الـ WANs](01-network-fundamentals.md#topic-1.2.d).
-- [القسم 4.1: NAT الثابت وPAT](04-ip-services.md#topic-4.1)، لأن الـ PPPoE Client يعمل غالباً مع PAT على الـ Dialer Interface.
+- [القسم 4.1: Static NAT وPAT](04-ip-services.md#topic-4.1)، لأن الـ PPPoE Client يعمل غالباً مع PAT على الـ Dialer Interface.
 - [Lab 12-01: DHCP وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) — المستوى الأساسي.
 - [Lab 02-02: الـ Ports في طبقة النقل وMTU](../../../ccna/02-osi-and-tcpip-models/labs/ccna-lab-02-02-transport-ports-mtu/README.md) لمسائل MTU وMSS.
 - [القسم L3.1: PPP والمصادقة](#legacy-serial-hdlc-ppp) في هذا الجزء.
@@ -411,9 +411,9 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 
 #### الشرح
 
-> **من المنهج السابق:** كان «ضبط اتصال GRE Tunnels والتحقق منه واستكشاف أعطاله» من أهداف ICND2 200-105 وCCNA 200-125. في 200-301 v1.1 بقي وصف شبكات IPsec الافتراضية في الموضوع 5.5، وانتقل ضبط GRE وGRE فوق IPsec إلى امتحان ENCOR 350-401، وDMVPN إلى ENARSI 300-410.
+> **من المنهج السابق:** كان «ضبط اتصال GRE Tunnels والتحقق منه واستكشاف أعطاله» من أهداف ICND2 200-105 وCCNA 200-125. في 200-301 v1.1 بقي وصف الـ IPsec VPNs في الموضوع 5.5، وانتقل ضبط GRE وGRE فوق IPsec إلى امتحان ENCOR 350-401، وDMVPN إلى ENARSI 300-410.
 
-**GRE (Generic Routing Encapsulation)** هو بروتوكول **Encapsulation** بسيط معرّف في RFC 2784، يأخذ Packet كاملة (الـ Payload، Passenger) ويضعها داخل IP Packet جديدة (الناقل، Transport) تعبر شبكة وسيطة مثل الإنترنت. والنتيجة **Tunnel** يبدو لكلا الـ Routers كأنه Link مباشر من نوع نقطة إلى نقطة، حتى لو كان بينهما عشرات الـ Hops. ورقم بروتوكول GRE في الـ IP Header الخارجي هو **47**.
+**GRE (Generic Routing Encapsulation)** هو بروتوكول **Encapsulation** بسيط معرّف في RFC 2784، يأخذ Packet كاملة (هي الـ Payload، وتسمى أيضاً Passenger) ويضعها داخل IP Packet جديدة (هي الناقل، أي Transport) تعبر شبكة وسيطة مثل الإنترنت. والنتيجة **Tunnel** يبدو لكلا الـ Routers كأنه Link مباشر من نوع نقطة إلى نقطة، حتى لو كان بينهما عشرات الـ Hops. ورقم بروتوكول GRE في الـ Outer IP Header هو **47**.
 
 **ما يميز GRE:**
 
@@ -421,13 +421,13 @@ R1# show interfaces Dialer1 | include MTU|Encapsulation
 - **لا يشفّر ولا يصادق** على البيانات؛ الـ Payload يعبر الإنترنت مقروءاً. لذلك يُجمع غالباً مع IPsec.
 - **عديم الحالة (Stateless):** لا يوجد افتراضياً أي تفاوض أو رسائل بين طرفي الـ Tunnel، فالـ Tunnel يبقى `up/up` حتى لو كان الطرف الآخر معطلاً، ما لم تُفعّل رسائل **Keepalive** بالأمر `keepalive`.
 
-**الـ Header والحمل الإضافي:** يضيف GRE الأساسي **24 بايتاً**: 20 بايتاً للـ IPv4 Header الخارجي (المصدر والوجهة هما عنوانا طرفي الـ Tunnel) و4 بايتات للـ GRE Header (أعلام ورقم الإصدار في بايتين، ثم حقل **نوع البروتوكول (Protocol Type)** في بايتين، وقيمته `0x0800` حين يكون الـ Payload من نوع IPv4). وتضيف الخيارات الاختيارية مثل المفتاح (Key) والرقم التسلسلي والمجموع الاختباري بايتات أخرى. لذلك أكبر Packet داخلية تمر دون تقسيم على Link قيمة MTU فيه 1500 هي **1500 − 24 = 1476**، ولهذا يُضبط عادة `ip mtu 1476` و`ip tcp adjust-mss 1436` (1476 − 40) على الـ Tunnel Interface.
+**الـ Header والحمل الإضافي:** يضيف GRE في شكله الأساسي **24 بايتاً**: 20 بايتاً للـ Outer IPv4 Header (المصدر والوجهة هما عنوانا طرفي الـ Tunnel) و4 بايتات للـ GRE Header (أعلام ورقم الإصدار في بايتين، ثم حقل **نوع البروتوكول (Protocol Type)** في بايتين، وقيمته `0x0800` حين يكون الـ Payload من نوع IPv4). وتضيف الخيارات الاختيارية مثل المفتاح (Key) والرقم التسلسلي والمجموع الاختباري بايتات أخرى. لذلك أكبر Packet داخلية تمر دون تقسيم على Link قيمة MTU فيه 1500 هي **1500 − 24 = 1476**، ولهذا يُضبط عادة `ip mtu 1476` و`ip tcp adjust-mss 1436` (1476 − 40) على الـ Tunnel Interface.
 
 **شروط قيام الـ Tunnel Interface:** في Cisco IOS تصبح الـ Tunnel Interface `up/up` حين: يكون لها مصدر (`tunnel source`) صالح على Interface قائمة لها عنوان، ووجهة (`tunnel destination`) يوجد لها مسار في الـ Routing Table، ولا يكون ذلك المسار عبر الـ Tunnel نفسه. وإذا فُعّلت Keepalive فيجب أيضاً أن تصل الردود.
 
 **التوجيه التكراري (Recursive routing):** المشكلة الكلاسيكية. إذا تعلّم الـ Router **المسار إلى عنوان وجهة الـ Tunnel عبر الـ Tunnel نفسه** (مثلاً لأن OSPF يعمل داخل الـ Tunnel ويعلن أيضاً شبكة عناوين الإنترنت)، فسيحاول إجراء الـ Encapsulation للـ Packet الخارجية داخل الـ Tunnel مرة أخرى بلا نهاية. يكتشف IOS ذلك فيعطل الـ Tunnel مؤقتاً برسالة مثل `%TUN-5-RECURDOWN: Tunnel0 temporarily disabled due to recursive routing`، ثم يعود فيقوم ويسقط دورياً (Flapping). الحل: الفصل بين **شبكة الناقل (Underlay)** و**الشبكة الداخلية (Overlay)**: لا تعلن عناوين الناقل في الـ Routing Protocol الذي يعمل داخل الـ Tunnel، واجعل الوصول إلى عنوان الوجهة عبر Default Route أو Static Route نحو المزود.
 
-**GRE فوق IPsec:** IPsec بالخرائط التشفيرية (Crypto map) يحمي الـ Unicast فقط، ولا يحمل OSPF الذي يرسل إلى عناوين Multicast. وGRE يحمل كل شيء لكنه لا يحمي شيئاً. الجمع بينهما يعطي الميزتين: الحركة الداخلية تُغلف في GRE، ثم تُشفَّر الـ GRE Packet كاملة بـ IPsec. الحمل الإضافي هنا أكبر، فتُخفض قيمة MTU أكثر (قيم مثل 1400 شائعة). والبديل الحديث هو **الـ Tunnel Interface الافتراضية (IPsec VTI)** (`tunnel mode ipsec ipv4`) التي تبسط الإعداد. وفي الشبكات الكبيرة حلت **DMVPN** ثم **SD-WAN** محل الـ Tunnels اليدوية بين كل موقعين.
+**GRE فوق IPsec:** IPsec بالخرائط التشفيرية (Crypto map) يحمي الـ Unicast فقط، ولا يحمل OSPF الذي يرسل إلى عناوين Multicast. وGRE يحمل كل شيء لكنه لا يحمي شيئاً. الجمع بينهما يعطي الميزتين: الحركة الداخلية تُغلف في GRE، ثم تُشفَّر الـ GRE Packet كاملة بـ IPsec. الحمل الإضافي هنا أكبر، فتُخفض قيمة MTU أكثر (قيم مثل 1400 شائعة). والبديل الحديث هو **الـ Virtual Tunnel Interface (IPsec VTI)** (`tunnel mode ipsec ipv4`) التي تبسط الإعداد. وفي الشبكات الكبيرة حلت **DMVPN** ثم **SD-WAN** محل الـ Tunnels اليدوية بين كل موقعين.
 
 #### مثال عملي
 
@@ -500,7 +500,7 @@ flowchart LR
 
 #### استكشاف الأعطال
 
-1. `show ip interface brief | include Tunnel`: إذا كانت `up/down`، فتحقق من مسار نحو `tunnel destination` ومن أن الـ Interface المصدر قائمة.
+1. `show ip interface brief | include Tunnel`: إذا كانت `up/down`، فتحقق من مسار نحو `tunnel destination` ومن أن الـ Source Interface قائمة.
 2. `show interfaces Tunnel0`: المصدر والوجهة ونوع الـ Tunnel `GRE/IP` وحالة Keepalive.
 3. `show ip route 198.51.100.2`: يجب أن يكون المسار إلى وجهة الـ Tunnel عبر الـ Interface المتصلة بالإنترنت، **لا** عبر Tunnel0.
 4. `show logging | include TUN`: رسائل `RECURDOWN` تعني توجيهاً تكرارياً.
@@ -511,7 +511,7 @@ flowchart LR
 هذه النقاط مطلوبة في ENCOR 350-401 والمقابلات، لا في 200-301:
 
 - GRE (RFC 2784) بروتوكول IP رقم 47، يغلف أي Payload بما فيها الـ Multicast، ولا يشفّر.
-- الحمل الإضافي الأساسي 24 بايتاً (20 IP Header خارجي + 4 GRE Header)، فـ MTU 1476 وMSS 1436.
+- الحمل الإضافي الأساسي 24 بايتاً (20 للـ Outer IP Header + 4 للـ GRE Header)، فـ MTU 1476 وMSS 1436.
 - الـ Tunnel `up/up` بوجود مصدر صالح ومسار إلى الوجهة؛ دون Keepalive لا يعكس حالة الطرف الآخر.
 - التوجيه التكراري: تعلّم المسار إلى وجهة الـ Tunnel عبر الـ Tunnel نفسه؛ الحل فصل الناقل عن الشبكة الداخلية.
 - GRE فوق IPsec يجمع حمل الـ Routing Protocols مع التشفير؛ والبديل الحديث IPsec VTI.
@@ -523,7 +523,7 @@ flowchart LR
 2. احسب أكبر MTU لـ IP Packet داخل GRE Tunnel أساسي على Link قيمة MTU فيه 1500، وقيمة MSS المناسبة.
    <details><summary>الإجابة</summary>1500 − 24 = 1476 لـ MTU، و1476 − 20 − 20 = 1436 لـ MSS.</details>
 3. يتذبذب GRE Tunnel وتظهر رسالة RECURDOWN. ما السبب وما الحل؟
-   <details><summary>الإجابة</summary>تعلّم الـ Router المسار إلى عنوان وجهة الـ Tunnel عبر الـ Tunnel نفسه، غالباً لأن شبكة الناقل أُعلنت في الـ Routing Protocol داخل الـ Tunnel. الحل إزالة شبكة الناقل من ذلك البروتوكول والوصول إلى الوجهة بـ Static Route أو افتراضي عبر المزود.</details>
+   <details><summary>الإجابة</summary>تعلّم الـ Router المسار إلى عنوان وجهة الـ Tunnel عبر الـ Tunnel نفسه، غالباً لأن شبكة الناقل أُعلنت في الـ Routing Protocol داخل الـ Tunnel. الحل إزالة شبكة الناقل من ذلك البروتوكول والوصول إلى الوجهة بـ Static Route أو Default Route عبر المزود.</details>
 4. سقط R2 تماماً لكن الـ Interface Tunnel0 على R1 بقيت `up/up`. لماذا؟
    <details><summary>الإجابة</summary>لأن GRE عديم الحالة، والـ Tunnel يبقى قائماً ما دام المصدر صالحاً والمسار إلى الوجهة موجوداً. تفعيل `keepalive` يجعل الـ Tunnel يسقط عند غياب الردود.</details>
 5. ما رقم بروتوكول GRE، ولماذا يهم مسؤول الـ Firewall؟
@@ -556,12 +556,12 @@ flowchart LR
 
 **Frame Relay:** شبكة تبديل Packets من مزود الخدمة حلت محل X.25 في التسعينيات، وتترك تصحيح الأخطاء للأطراف فهي أسرع بكثير. مفاهيمها:
 
-- **الدائرة الافتراضية الدائمة PVC (Permanent Virtual Circuit):** مسار منطقي ثابت يضبطه المزود بين موقعين داخل سحابته. فرع واحد بـ Interface تسلسلية واحدة يصل إلى عدة مواقع عبر عدة PVCs.
+- **الدائرة الافتراضية الدائمة PVC (Permanent Virtual Circuit):** مسار منطقي ثابت يضبطه المزود بين موقعين داخل سحابته. فرع واحد بـ Serial Interface واحدة يصل إلى عدة مواقع عبر عدة PVCs.
 - **DLCI (Data-Link Connection Identifier):** رقم من 10 بتات يحدد الدائرة على الـ Link بين الـ Router والـ Switch لدى المزود، وهو **ذو أهمية محلية (Locally significant)**: الدائرة نفسها قد تحمل الرقم 102 في طرف و201 في الطرف الآخر. والأرقام المتاحة للمستخدم عادة من 16 إلى 1007.
 - **LMI (Local Management Interface):** رسائل حالة بين الـ Router والـ Switch لدى المزود: Keepalive كل 10 ثوانٍ، وتقرير حالة كامل بكل الدوائر دورياً. أنواعها ثلاثة: `cisco` (على DLCI 1023) و`ansi` (Annex D على DLCI 0) و`q933a` (Annex A على DLCI 0)، ويكتشف IOS النوع تلقائياً في الإصدارات الحديثة نسبياً. حالات الدائرة: **ACTIVE** (تعمل) و**INACTIVE** (الطرف البعيد معطل) و**DELETED** (غير مضبوطة عند المزود).
 - **Inverse ARP:** يربط كل DLCI بعنوان IP للطرف الآخر تلقائياً، بدل الخرائط اليدوية `frame-relay map ip`.
 - **التحكم في الازدحام:** معدل المعلومات الملتزم به **CIR**، وبتات **FECN** و**BECN** للإبلاغ عن الازدحام، وبت **DE** لتعليم الـ Frames القابلة للإسقاط أولاً.
-- **NBMA ومشكلاته:** سحابة Frame Relay **متعددة الوصول لكن دون Broadcast (Non-Broadcast Multi-Access)**. في تصميم المحور والأطراف (Hub-and-spoke) على Interface واحدة متعددة النقاط، يمنع **Split horizon** في بروتوكولات متجه المسافة (RIP وEIGRP) المحورَ من إعادة إعلان مسار تعلّمه من طرف إلى طرف آخر عبر الـ Interface نفسها. وفي OSPF يكون نوع الشبكة الافتراضي **NBMA** (Hello كل 30 ثانية، والـ Neighbors يُعرَّفون يدوياً، والمحور يجب أن يكون DR). وفي Cisco IOS تفصيل مهم: Split horizon الخاص بـ IP (الذي يحكم RIP) **معطل افتراضياً** على الـ Interface الرئيسية المغلّفة بـ Frame Relay، ومفعّل على الـ Interfaces الفرعية بنوعيها؛ أما EIGRP فيستخدم إعداده المستقل `ip split-horizon eigrp` المفعّل افتراضياً، فيلزم `no ip split-horizon eigrp <AS>` على الـ Interface متعددة النقاط في المحور. الحل الشائع كان **الـ Interfaces الفرعية نقطة إلى نقطة**، كل واحدة بـ Subnet وDLCI واحد.
+- **NBMA ومشكلاته:** سحابة Frame Relay **متعددة الوصول لكن دون Broadcast (Non-Broadcast Multi-Access)**. في تصميم المحور والأطراف (Hub-and-spoke) على Multipoint Interface واحدة، يمنع **Split horizon** في بروتوكولات متجه المسافة (RIP وEIGRP) المحورَ من إعادة إعلان مسار تعلّمه من طرف إلى طرف آخر عبر الـ Interface نفسها. وفي OSPF يكون نوع الشبكة الافتراضي **NBMA** (Hello كل 30 ثانية، والـ Neighbors يُعرَّفون يدوياً، والمحور يجب أن يكون DR). وفي Cisco IOS تفصيل مهم: Split horizon الخاص بـ IP (الذي يحكم RIP) **معطل افتراضياً** على الـ Main Interface المغلّفة بـ Frame Relay، ومفعّل على الـ Subinterfaces بنوعيها؛ أما EIGRP فيستخدم إعداده المستقل `ip split-horizon eigrp` المفعّل افتراضياً، فيلزم `no ip split-horizon eigrp <AS>` على الـ Multipoint Interface في المحور. الحل الشائع كان **الـ Point-to-Point Subinterfaces**، كل واحدة بـ Subnet وDLCI واحد.
 
 **ATM (Asynchronous Transfer Mode):** تقنية عالية السرعة تنقل كل شيء في **خلايا (Cells)** ثابتة الطول **53 بايتاً**: 5 بايتات Header و48 Payload، وتحدد الدائرة بزوج **VPI/VCI**. الطول الثابت سهّل التبديل في الـ Hardware وضمن تأخيراً ثابتاً للصوت، لكن نسبة الـ Payload 48 ÷ 53 ≈ 90.6% فقط. بقي ATM طويلاً في شبكات DSL الخلفية لدى المزودين.
 
@@ -569,7 +569,7 @@ flowchart LR
 
 #### مثال عملي
 
-إعداد فرع Frame Relay كلاسيكي بـ Interface فرعية نقطة إلى نقطة (للاطلاع التاريخي؛ لا يتوفر في IOS XE الحديث على كل المنصات):
+إعداد فرع Frame Relay كلاسيكي بـ Point-to-Point Subinterface (للاطلاع التاريخي؛ لا يتوفر في إصدارات IOS XE الحديثة على كل المنصات):
 
 ```text
 R2(config)# interface Serial0/0/0
@@ -600,14 +600,14 @@ Serial0/0/0 (up): ip 10.0.12.2 dlci 102(0x66,0x1860), dynamic,
               broadcast, status defined, active
 ```
 
-في السطر الأخير على المحور R1 (الـ Interface الرئيسية لديه متعددة النقاط تعتمد Inverse ARP، والطرف الآخر للدائرة هو R2 الذي يراها بالرقم 201): «dynamic» تعني أن الخريطة جاءت من Inverse ARP. والقيمتان بين القوسين هما DLCI بالست عشري (102 = `0x66` = `0001100110` ثنائياً) ثم شكله داخل حقل العنوان ذي البايتين في الـ Frame. البايت الأول: البتات الستة العليا من DLCI (`000110`) ثم بت **C/R** ثم بت **EA** = 0، فيصبح `0x18`. البايت الثاني: البتات الأربع الدنيا (`0110`) ثم بتات **FECN** و**BECN** و**DE** ثم بت **EA** = 1 (نهاية حقل العنوان)، فيصبح `0x60` إذا صُفّرت كل هذه البتات. ويعرض IOS القيمة `0x1860` بتصفير بتات C/R وFECN وBECN وDE وEA كلها؛ أما في الـ Frame الفعلي فبت EA الأخير يساوي 1 فتكون القيمة `0x1861` على الأقل.
+في السطر الأخير على المحور R1 (الـ Main Interface لديه من نوع Multipoint وتعتمد Inverse ARP، والطرف الآخر للدائرة هو R2 الذي يراها بالرقم 201): «dynamic» تعني أن الخريطة جاءت من Inverse ARP. والقيمتان بين القوسين هما DLCI بالست عشري (102 = `0x66` = `0001100110` ثنائياً) ثم شكله داخل حقل العنوان ذي البايتين في الـ Frame. البايت الأول: البتات الستة العليا من DLCI (`000110`) ثم بت **C/R** ثم بت **EA** = 0، فيصبح `0x18`. البايت الثاني: البتات الأربع الدنيا (`0110`) ثم بتات **FECN** و**BECN** و**DE** ثم بت **EA** = 1 (نهاية حقل العنوان)، فيصبح `0x60` إذا صُفّرت كل هذه البتات. ويعرض IOS القيمة `0x1860` بتصفير بتات C/R وFECN وBECN وDE وEA كلها؛ أما في الـ Frame الفعلي فبت EA الأخير يساوي 1 فتكون القيمة `0x1861` على الأقل.
 
 | التقنية | النوع | الوحدة والمعرّف | السرعة النموذجية | ما حل محلها |
 |---|---|---|---|---|
-| X.25 | تبديل Packets مع تصحيح لكل Hop | Packets، عناوين X.121 | Kbps منخفضة | Frame Relay |
-| ISDN | تبديل دوائر عند الطلب | قنوات B وD | BRI 144 Kbps، PRI حتى خط T1 أو E1 | الإنترنت العريض و4G/5G احتياطياً |
-| Frame Relay | تبديل Packets بدوائر افتراضية | Frames، DLCI محلي | حتى T3 تقريباً | MPLS وMetro Ethernet |
-| ATM | تبديل خلايا | خلايا 53 بايتاً، VPI/VCI | حتى مئات Mbps | MPLS وEthernet |
+| X.25 | تبديل Packets مع تصحيح لكل Hop | Packets مع عناوين X.121 | Kbps منخفضة | Frame Relay |
+| ISDN | تبديل دوائر عند الطلب | قنوات B وD | BRI بسرعة 144 Kbps، وPRI حتى خط T1 أو E1 | الإنترنت العريض و4G/5G احتياطياً |
+| Frame Relay | تبديل Packets بدوائر افتراضية | Frames مع DLCI محلي | حتى T3 تقريباً | MPLS وMetro Ethernet |
+| ATM | تبديل خلايا | خلايا 53 بايتاً مع VPI/VCI | حتى مئات Mbps | MPLS وEthernet |
 | DMVPN | Tunnels فوق الإنترنت | mGRE وNHRP وIPsec | حسب خط الإنترنت | SD-WAN (أو يبقى معه) |
 
 #### الأخطاء الشائعة
@@ -644,8 +644,8 @@ Serial0/0/0 (up): ip 10.0.12.2 dlci 102(0x66,0x1860), dynamic,
    <details><summary>الإجابة</summary>لا؛ DLCI ذو أهمية محلية بين كل Router والـ Switch لدى المزود، والمزود يربط الرقمين داخل سحابته.</details>
 2. ما الفرق بين الحالتين INACTIVE وDELETED للدائرة؟
    <details><summary>الإجابة</summary>INACTIVE: الدائرة معرّفة لدى المزود لكن الطرف البعيد معطل. DELETED: الـ DLCI المضبوط على الـ Router غير معرّف لدى المزود.</details>
-3. لماذا لا يصل مسار تعلّمه المحور من الفرع A إلى الفرع B في تصميم محور وأطراف على Interface متعددة النقاط مع EIGRP؟
-   <details><summary>الإجابة</summary>بسبب Split horizon الذي يمنع إعلان المسار عبر الـ Interface نفسها التي تعلّمه منها؛ الحل تعطيله على المحور أو استخدام Interfaces فرعية نقطة إلى نقطة.</details>
+3. لماذا لا يصل مسار تعلّمه المحور من الفرع A إلى الفرع B في تصميم محور وأطراف على Multipoint Interface مع EIGRP؟
+   <details><summary>الإجابة</summary>بسبب Split horizon الذي يمنع إعلان المسار عبر الـ Interface نفسها التي تعلّمه منها؛ الحل تعطيله على المحور أو استخدام Point-to-Point Subinterfaces.</details>
 4. احسب السعة الكلية للـ ISDN BRI Interface، وسعة البيانات القابلة للاستخدام.
    <details><summary>الإجابة</summary>2 × 64 + 16 = 144 Kbps إجمالاً، و128 Kbps للبيانات في القناتين B.</details>
 5. ما الدور الذي يقوم به NHRP في DMVPN؟ وبأي آلية قديمة يُشبَّه؟
@@ -682,7 +682,7 @@ Serial0/0/0 (up): ip 10.0.12.2 dlci 102(0x66,0x1860), dynamic,
 
 ثم يُربط الـ Static Route بالكائن بالكلمة `track`: يبقى المسار في الـ Routing Table ما دام الكائن Up، ويُسحب عندما يصبح Down، فيظهر الـ Floating Static Route ذو الـ Administrative Distance الأعلى. وعندما يعود الهدف للرد يرجع المسار الأساسي تلقائياً.
 
-**نقطة تصميم دقيقة:** يجب أن يخرج اختبار IP SLA **دائماً عبر المزود الأساسي**. فإذا انتقل الـ Default Route إلى المزود الاحتياطي، وخرج ping الاختبار عبره ونجح، لعاد المسار الأساسي ثم فشل ثم عاد... تذبذب دائم. لذلك يُضاف **Host Route ثابت** للهدف عبر العنوان التالي للمزود الأساسي، ويُحدد مصدر الاختبار بالـ Interface المتصلة بالمزود الأساسي.
+**نقطة تصميم دقيقة:** يجب أن يخرج اختبار IP SLA **دائماً عبر المزود الأساسي**. فإذا انتقل الـ Default Route إلى المزود الاحتياطي، وخرج ping الاختبار عبره ونجح، لعاد المسار الأساسي ثم فشل ثم عاد... تذبذب دائم. لذلك يُضاف **Static Host Route** للهدف عبر العنوان التالي للمزود الأساسي، ويُحدد مصدر الاختبار بالـ Interface المتصلة بالمزود الأساسي.
 
 ويُستخدم الكائن نفسه في مواضع أخرى: خفض أولوية HSRP (كما في الموضوع 3.5)، أو التحكم في NAT وPBR. وفي الـ Routers الحديثة تتولى منصات المراقبة وSD-WAN قياسات مشابهة بصورة مركزية، لكن IP SLA لا يزال الطريقة الأكثر شيوعاً في فروع الإنترنت المزدوج.
 
@@ -767,7 +767,7 @@ flowchart LR
 2. `show ip sla statistics 1`: آخر نتيجة (`OK` أو `Timeout` أو `Over threshold`) وعدادات النجاح والفشل.
 3. `show track 1`: الحالة الحالية وعدد التغيرات ووقت آخر تغيير؛ تغيرات كثيرة تعني تذبذباً.
 4. `show ip route 198.51.100.10`: يجب أن يكون مسار الهدف عبر المزود الأساسي دائماً.
-5. `debug ip routing` أثناء اختبار التحويل لرؤية سحب المسار الأساسي وإدخال العائم، ثم `undebug all`.
+5. `debug ip routing` أثناء اختبار التحويل لرؤية سحب المسار الأساسي وإدخال الـ Floating Static Route، ثم `undebug all`.
 
 #### نقاط مهمة للامتحان
 
@@ -928,7 +928,7 @@ flowchart TD
 
 - ترتيب الإقلاع: POST ثم Bootstrap ثم البحث عن IOS ثم تحميل الإعداد.
 - `0x2102` عادي، و`0x2142` يتجاهل NVRAM (للاستعادة)، و`0x2100` يُقلع إلى ROMMON.
-- الاستعادة: Break خلال 60 ثانية، `confreg 0x2142`، `reset`، ثم `copy startup-config running-config`، وتغيير كلمة المرور، و`config-register 0x2102`، والحفظ.
+- الاستعادة: Break خلال 60 ثانية، ثم `confreg 0x2142`، ثم `reset`، ثم `copy startup-config running-config`، وتغيير كلمة المرور، و`config-register 0x2102`، والحفظ.
 - النسخ إلى running-config دمج؛ و`configure replace` للاستبدال.
 - الترقية: `show flash:` ثم `copy tftp: flash:` ثم `verify /md5` ثم `boot system`.
 - `no service password-recovery` يمنع الاستعادة دون مسح الإعداد.
@@ -969,7 +969,7 @@ flowchart TD
 
 **1) صور منفصلة لكل مجموعة ميزات (قبل IOS 15):** كانت توجد صورة IOS مختلفة لكل مستوى، مثل IP Base وAdvanced IP Services وAdvanced Enterprise Services. للحصول على ميزة إضافية كان عليك تنزيل صورة أخرى وتثبيتها.
 
-**2) الصورة الموحدة مع Packages التقنية والـ License بـ PAK (IOS 15 على Routers ISR G2، مثل سلاسل 1900 و2900 و3900):** صورة واحدة **عالمية (Universal)** فيها كل الميزات، وتُفتح **Packages التقنية (Technology packages)** بالـ Licenses:
+**2) الصورة الموحدة مع الـ Technology Packages والـ License بـ PAK (IOS 15 على Routers ISR G2، مثل سلاسل 1900 و2900 و3900):** صورة واحدة **عالمية (Universal)** فيها كل الميزات، وتُفتح **الـ Technology Packages** بالـ Licenses:
 
 | الـ Package | المحتوى العام |
 |---|---|
@@ -980,9 +980,9 @@ flowchart TD
 
 الـ License مربوط بـ **المعرّف الفريد للجهاز UDI (Unique Device Identifier)**، وهو رقم المنتج (PID) مع الرقم التسلسلي (SN). الخطوات: تشتري **مفتاح تفعيل المنتج PAK (Product Activation Key)**، وتدخله مع UDI في بوابة تسجيل الـ Licenses لدى Cisco، فتحصل على **ملف License** (`.lic`) لا يعمل إلا على هذا الجهاز، ثم تثبته بالأمر `license install` وتعيد التشغيل. وكانت هناك أيضاً Licenses **تقييم (Evaluation)** أو **حق الاستخدام (Right-to-Use, RTU)**: تُفعّل الـ Package بالأمر `license boot module ... technology-package ...` مع قبول اتفاقية الاستخدام (EULA)، فتعمل مؤقتاً (60 يوماً في تقييم ISR G2) على أساس الثقة، دون ملف من Cisco.
 
-**3) الـ License الذكي (Smart Licensing):** بدل ملفات مربوطة بجهاز بعينه، تُحفظ الـ Licenses في **حساب ذكي (Smart Account)** لدى Cisco، مقسم إلى **حسابات افتراضية (Virtual Accounts)** (لكل فرع أو قسم مثلاً)، وتُدار من بوابة **Cisco Smart Software Manager (CSSM)**. يُسجَّل الجهاز مرة واحدة برمز **Token** من الحساب الافتراضي، ثم يُبلغ دورياً عن الـ Licenses التي يستهلكها، فتصبح الـ Licenses **مجمّعة (Pooled)** يمكن نقلها بين الأجهزة. وللشبكات التي لا تتصل بالإنترنت يوجد Server محلي (كان يُسمى **Satellite**، ثم **Smart Software Manager On-Prem**).
+**3) الـ Smart Licensing:** بدل ملفات مربوطة بجهاز بعينه، تُحفظ الـ Licenses في **حساب ذكي (Smart Account)** لدى Cisco، مقسم إلى **حسابات افتراضية (Virtual Accounts)** (لكل فرع أو قسم مثلاً)، وتُدار من بوابة **Cisco Smart Software Manager (CSSM)**. يُسجَّل الجهاز مرة واحدة برمز **Token** من الحساب الافتراضي، ثم يُبلغ دورياً عن الـ Licenses التي يستهلكها، فتصبح الـ Licenses **مجمّعة (Pooled)** يمكن نقلها بين الأجهزة. وللشبكات التي لا تتصل بالإنترنت يوجد Server محلي (كان يُسمى **Satellite**، ثم **Smart Software Manager On-Prem**).
 
-**4) الـ License الذكي القائم على الـ Policy (Smart Licensing Using Policy, SLP):** تطوير لاحق في IOS XE، بدءاً من الإصدار 17.3.2 (17.3.2a في بعض المنصات). يلغي حالتي «التسجيل» و«التقييم»: الجهاز يعمل بالـ Licenses المطلوبة فوراً، ثم يُرسل **تقارير استخدام** بحسب **Policy** تحدد متى يلزم الإبلاغ. ويمكن الإبلاغ مباشرة إلى CSSM، أو عبر Server محلي، أو عبر Controller مثل Catalyst Center، أو يدوياً بملفات للشبكات المعزولة.
+**4) الـ Smart Licensing Using Policy (SLP):** تطوير لاحق في IOS XE، بدءاً من الإصدار 17.3.2 (17.3.2a في بعض المنصات). يلغي حالتي «التسجيل» و«التقييم»: الجهاز يعمل بالـ Licenses المطلوبة فوراً، ثم يُرسل **تقارير استخدام** بحسب **Policy** تحدد متى يلزم الإبلاغ. ويمكن الإبلاغ مباشرة إلى CSSM، أو عبر Server محلي، أو عبر Controller مثل Catalyst Center، أو يدوياً بملفات للشبكات المعزولة.
 
 وفي الـ Catalyst 9000 Switches مثلاً يتكون الـ License عادة من مستويين: **License للشبكة (Network Essentials أو Network Advantage)** وهو دائم، و**اشتراك زمني** إضافي لميزات الإدارة المركزية والتحليل (عُرف باسم DNA Essentials أو DNA Advantage، وتغيرت تسمياته مع الزمن).
 
@@ -1017,15 +1017,15 @@ uc            None          None           None
 data          None          None           None
 ```
 
-لاحظ أن الـ Package لا تعمل إلا **بعد إعادة التشغيل**، وأن نوعها `EvalRightToUse`، أي تقييم مؤقت. لتحويلها إلى دائمة يُثبت ملف الـ License المشترى بالأمر `license install flash:<file>.lic` فيصبح النوع `Permanent`. وفي الأجهزة الحديثة بالـ License الذكي تُستخدم أوامر مثل `show license summary` و`show license status` و`show license usage`.
+لاحظ أن الـ Package لا تعمل إلا **بعد إعادة التشغيل**، وأن نوعها `EvalRightToUse`، أي تقييم مؤقت. لتحويلها إلى دائمة يُثبت ملف الـ License المشترى بالأمر `license install flash:<file>.lic` فيصبح النوع `Permanent`. وفي الأجهزة الحديثة التي تعمل بالـ Smart Licensing تُستخدم أوامر مثل `show license summary` و`show license status` و`show license usage`.
 
 | المرحلة | أين يُحفظ الـ License؟ | مربوط بجهاز؟ | التفعيل | مثال منصات |
 |---|---|---|---|---|
 | صور منفصلة | لا License؛ صورة مختلفة | — | تثبيت صورة أخرى | ما قبل IOS 15 |
 | PAK وملف `.lic` | ملف على Flash | نعم (UDI) | `license install` وإعادة تشغيل | ISR G2 |
 | RTU / التقييم | لا ملف؛ قبول EULA | — | `license boot module` | ISR G2 وأوائل ISR 4000 |
-| الـ License الذكي | الحساب الذكي في CSSM | لا، مجمّع | تسجيل بـ Token | IOS XE 16.x |
-| الـ License القائم على الـ Policy | CSSM مع تقارير استخدام | لا | يعمل فوراً ثم يُبلغ | IOS XE 17.x |
+| الـ Smart Licensing | الحساب الذكي في CSSM | لا، مجمّع | تسجيل بـ Token | IOS XE 16.x |
+| الـ SLP | CSSM مع تقارير استخدام | لا | يعمل فوراً ثم يُبلغ | IOS XE 17.x |
 
 #### الأخطاء الشائعة
 
@@ -1034,7 +1034,7 @@ data          None          None           None
 - **نقل ملف `.lic` إلى جهاز آخر**؛ لا يعمل لأنه مربوط بـ UDI.
 - **الخلط بين اسم الـ Package والميزة**: IPsec يحتاج `securityk9`، والصوت يحتاج `uck9`.
 - **الظن أن صورة IOS بدون k9 تدعم SSH أو IPsec**؛ ميزات التشفير تحتاج صورة k9 أولاً.
-- **عزل جهاز بالـ License الذكي عن الإنترنت** دون Server محلي أو إبلاغ يدوي، فتظهر رسائل عدم الامتثال.
+- **عزل جهاز يعمل بالـ Smart Licensing عن الإنترنت** دون Server محلي أو إبلاغ يدوي، فتظهر رسائل عدم الامتثال.
 
 #### استكشاف الأعطال
 
@@ -1048,23 +1048,23 @@ data          None          None           None
 
 نقاط مفاهيمية للمقابلات وللعمل الميداني، وليست من أهداف 200-301:
 
-- IOS 15 على ISR G2: صورة موحدة وPackages تقنية (`ipbasek9` و`securityk9` و`uck9` و`datak9`) تُفتح بالـ Licenses.
+- IOS 15 على ISR G2: صورة موحدة وTechnology Packages (`ipbasek9` و`securityk9` و`uck9` و`datak9`) تُفتح بالـ Licenses.
 - PAK يتحول إلى ملف License مربوط بـ UDI (PID + SN)، ويُثبت بـ `license install`.
 - التقييم أو RTU يُفعّل بقبول EULA ويعمل مؤقتاً، وتفعيل الـ Package يحتاج إلى إعادة تشغيل.
-- الـ License الذكي: حساب ذكي وحسابات افتراضية في CSSM، وتسجيل بـ Token، وLicenses مجمّعة غير مربوطة بجهاز.
-- الـ License القائم على الـ Policy يلغي التسجيل والتقييم ويعتمد على تقارير الاستخدام.
+- الـ Smart Licensing: حساب ذكي وحسابات افتراضية في CSSM، وتسجيل بـ Token، وLicenses مجمّعة غير مربوطة بجهاز.
+- الـ SLP يلغي التسجيل والتقييم ويعتمد على تقارير الاستخدام.
 
 #### أسئلة مراجعة
 
-1. ما الفرق الجوهري بين PAK License والـ License الذكي؟
-   <details><summary>الإجابة</summary>PAK License ينتج ملفاً مربوطاً بالـ UDI لجهاز واحد، بينما الـ License الذكي يحفظ الـ Licenses في حساب مركزي مجمّع يمكن توزيعه على الأجهزة دون ربط ثابت.</details>
+1. ما الفرق الجوهري بين PAK License والـ Smart Licensing؟
+   <details><summary>الإجابة</summary>PAK License ينتج ملفاً مربوطاً بالـ UDI لجهاز واحد، بينما الـ Smart Licensing يحفظ الـ Licenses في حساب مركزي مجمّع يمكن توزيعه على الأجهزة دون ربط ثابت.</details>
 2. ما مكونا UDI؟
    <details><summary>الإجابة</summary>رقم المنتج (PID) والرقم التسلسلي (SN).</details>
 3. فعّلت الـ Package `securityk9` بأمر `license boot module` لكن أوامر IPsec لا تعمل بعد. لماذا؟
    <details><summary>الإجابة</summary>لأن الـ Package لا تُفعَّل إلا بعد حفظ الإعداد وإعادة تشغيل الـ Router.</details>
 4. أي Technology Package تحتاجها لتشغيل IPsec VPN على Router من طراز ISR G2؟
    <details><summary>الإجابة</summary>`securityk9`.</details>
-5. ما الذي ألغاه الـ License القائم على الـ Policy مقارنة بالـ License الذكي الأول؟
+5. ما الذي ألغاه الـ SLP مقارنة بالإصدار الأول من الـ Smart Licensing؟
    <details><summary>الإجابة</summary>ألغى خطوتي التسجيل الإلزامي ووضع التقييم؛ يعمل الجهاز بالـ Licenses فوراً ثم يرسل تقارير الاستخدام حسب الـ Policy.</details>
 6. ما دور الحسابات الافتراضية داخل الحساب الذكي؟
    <details><summary>الإجابة</summary>تقسيم الـ Licenses والأجهزة داخل المؤسسة حسب الفروع أو الأقسام أو المشاريع، ولكل حساب افتراضي رموز تسجيل خاصة به.</details>
@@ -1085,7 +1085,7 @@ data          None          None           None
 
 > **من المنهج السابق:** أدخل امتحان CCNA 200-125 لأول مرة موضوع البرمجة الشبكية في المؤسسات، ومن أهدافه «التحقق من الـ ACLs باستخدام أداة تحليل ACL في APIC-EM Path Trace». في 200-301 حلت محله مفاهيم الشبكات المعتمدة على الـ Controller في الموضوعين 6.2 و6.3، وأصبح المنتج الفعلي هو Cisco DNA Center، الذي صار اسمه **Catalyst Center**.
 
-**APIC-EM (Application Policy Infrastructure Controller – Enterprise Module)** كان أول **SDN Controller** من Cisco موجه إلى شبكات المؤسسات (الـ Campus والفروع وWAN)، ويعمل على Server أو VM. لا تخلط بينه وبين **APIC** وحده، وهو الـ Controller في مراكز البيانات ضمن حل ACI. وميزة APIC-EM الكبرى أنه لم يشترط أجهزة جديدة ولا بروتوكول OpenFlow؛ بل كان يتعامل مع الـ Routers والـ Switches **الموجودة** عبر Interfaces **جنوبية (Southbound)** تقليدية: **CLI عبر SSH أو Telnet** و**SNMP**، ويعرض للمبرمجين والتطبيقات **Northbound REST API**.
+**APIC-EM (Application Policy Infrastructure Controller – Enterprise Module)** كان أول **SDN Controller** من Cisco موجه إلى شبكات المؤسسات (الـ Campus والفروع وWAN)، ويعمل على Server أو VM. لا تخلط بينه وبين **APIC** وحده، وهو الـ Controller في مراكز البيانات ضمن حل ACI. وميزة APIC-EM الكبرى أنه لم يشترط أجهزة جديدة ولا بروتوكول OpenFlow؛ بل كان يتعامل مع الـ Routers والـ Switches **الموجودة** عبر **Southbound Interfaces** تقليدية: **CLI عبر SSH أو Telnet** و**SNMP**، ويعرض للمبرمجين والتطبيقات **Northbound REST API**.
 
 **تطبيقاته الرئيسية:**
 
@@ -1096,7 +1096,7 @@ data          None          None           None
 - **IWAN:** أتمتة إعداد WAN الذكي على الفروع.
 - **Path Trace:** موضوع الامتحان القديم.
 
-**أداة Path Trace:** يدخل المسؤول **عنوان المصدر** و**عنوان الوجهة**، واختيارياً **الـ Ports** و**البروتوكول**، فيحسب الـ Controller **المسار الذي ستسلكه الحركة** Hop بعد Hop اعتماداً على المعلومات التي جمعها من الأجهزة (الـ Routing Tables والـ Adjacency وغيرها)، ويرسمه على الـ Topology مع الـ Interfaces الداخلة والخارجة في كل جهاز. ومع خيار **ACL Trace (تحليل قوائم التحكم)** يفحص كل قائمة ACL مطبقة على الـ Interfaces في هذا المسار، ويبين أي سطر (ACE) **يسمح** بالتدفق أو **يمنعه**، وأين بالضبط. بدل أن يسجل المهندس الدخول إلى عشرة أجهزة ويقرأ قوائمها يدوياً، يحصل على جواب واحد: «التدفق ممنوع على R3، الـ Interface Gi0/1 الداخلة، القائمة BRANCH-IN، السطر 30». هذا جوهر ما أرادت Cisco أن يفهمه طالب CCNA: الـ Controller يرى الشبكة كلها **كنظام واحد**.
+**أداة Path Trace:** يدخل المسؤول **عنوان المصدر** و**عنوان الوجهة**، واختيارياً **الـ Ports** و**البروتوكول**، فيحسب الـ Controller **المسار الذي ستسلكه الحركة** Hop بعد Hop اعتماداً على المعلومات التي جمعها من الأجهزة (الـ Routing Tables والـ Adjacency وغيرها)، ويرسمه على الـ Topology مع الـ Ingress Interface والـ Egress Interface في كل جهاز. ومع خيار **ACL Trace (تحليل قوائم التحكم)** يفحص كل قائمة ACL مطبقة على الـ Interfaces في هذا المسار، ويبين أي سطر (ACE) **يسمح** بالتدفق أو **يمنعه**، وأين بالضبط. بدل أن يسجل المهندس الدخول إلى عشرة أجهزة ويقرأ قوائمها يدوياً، يحصل على جواب واحد: «التدفق ممنوع على R3، في الـ Ingress Interface Gi0/1، في القائمة BRANCH-IN، عند السطر 30». هذا جوهر ما أرادت Cisco أن يفهمه طالب CCNA: الـ Controller يرى الشبكة كلها **كنظام واحد**.
 
 **التطور إلى DNA Center ثم Catalyst Center:** عام 2017 قدمت Cisco رؤية **الشبكة المعتمدة على النية (Intent-Based Networking)** ومنتجها **DNA Center**، الذي ورث وظائف APIC-EM ووسعها: **التصميم** (المواقع والعناوين والصور الذهبية)، و**الـ Policy** (عبر SD-Access)، و**التجهيز** (Provisioning)، و**الضمان (Assurance)** الذي يجمع القياسات ويحلل الأعطال ويقترح الحلول. وتوجد في الضمان أداة **Path Trace** نفسها بصورة أحدث. ثم أعادت Cisco تسمية المنتج إلى **Catalyst Center** عام 2023. أما APIC-EM فقد توقف تطويره وانتهى دعمه.
 
@@ -1104,9 +1104,9 @@ data          None          None           None
 
 #### مثال عملي
 
-**تحليل ACL بأداة Path Trace (سيناريو):** المستخدم `10.10.20.15` في الفرع لا يستطيع الوصول إلى الـ Web Server `10.50.1.10` على الـ Port TCP 443. يدخل المهندس في Path Trace: المصدر `10.10.20.15`، والوجهة `10.50.1.10`، والبروتوكول TCP، والـ Destination Port 443، ويفعّل ACL Trace. النتيجة (تمثيلية):
+**تحليل ACL بأداة Path Trace (سيناريو):** المستخدم `10.10.20.15` في الفرع لا يستطيع الوصول إلى الـ Web Server `10.50.1.10` على TCP Port 443. يدخل المهندس في Path Trace: المصدر `10.10.20.15`، والوجهة `10.50.1.10`، والبروتوكول TCP، والـ Destination Port 443، ويفعّل ACL Trace. النتيجة (تمثيلية):
 
-| الـ Hop | الجهاز | الـ Interface الداخلة | الـ Interface الخارجة | نتيجة ACL |
+| الـ Hop | الجهاز | الـ Ingress Interface | الـ Egress Interface | نتيجة ACL |
 |---|---|---|---|---|
 | 1 | SW-ACC1 | Gi1/0/12 (VLAN 20) | Gi1/0/48 | لا توجد ACL |
 | 2 | R-BR1 | Gi0/1 | Tunnel0 | `BRANCH-OUT` سطر 10: مسموح |
@@ -1165,7 +1165,7 @@ flowchart TB
 - **الخلط بين APIC وAPIC-EM**: الأول لمراكز البيانات (ACI)، والثاني للمؤسسات.
 - **الظن أن APIC-EM احتاج OpenFlow أو أجهزة جديدة**؛ كان يدير الأجهزة الموجودة عبر CLI وSNMP.
 - **الظن أن Path Trace يرسل حركة حقيقية** دائماً؛ أساسه تحليل المعلومات التي جمعها الـ Controller، فإذا كانت قديمة أو ناقصة جاءت النتيجة ناقصة.
-- **نسيان تحديد الـ Port والبروتوكول** في Path Trace؛ تحليل ACL الموسعة يحتاجهما ليعطي نتيجة دقيقة.
+- **نسيان تحديد الـ Port والبروتوكول** في Path Trace؛ تحليل الـ Extended ACL يحتاجهما ليعطي نتيجة دقيقة.
 - **الظن أن الـ Northbound API تتحدث مع الأجهزة**؛ الـ Northbound API بين التطبيقات والـ Controller، والـ Southbound API بين الـ Controller والأجهزة.
 
 #### استكشاف الأعطال

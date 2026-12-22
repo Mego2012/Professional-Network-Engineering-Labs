@@ -101,7 +101,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `copy tftp: flash:` | Privileged EXEC | تحميل صورة نظام أو ملف من TFTP | تحقق من المساحة الحرة أولاً |
 | `copy ftp://<user>:<pw>@<ip>/<file> flash:` | Privileged EXEC | نقل ملف عبر FTP | أو اضبط `ip ftp username` و`ip ftp password` |
 | `ip ftp username <user>` / `ip ftp password <pw>` | global config | بيانات FTP الافتراضية للجهاز | `ip ftp password CHANGE_ME_LAB_ONLY` |
-| `ip tftp source-interface <if>` | global config | الـ Interface المصدر لحركة TFTP | مفيد مع ACL على الـ Server |
+| `ip tftp source-interface <if>` | global config | الـ Source Interface لحركة TFTP | مفيد مع ACL على الـ Server |
 | `verify /md5 flash:<file>` | Privileged EXEC | حساب بصمة MD5 للصورة للتحقق من سلامتها | قارنها بالقيمة المنشورة من Cisco |
 | `boot system flash:<file>` | global config | تحديد صورة النظام عند الإقلاع | احفظ الإعداد بعدها |
 | `config-register 0x2142` | global config (أو `confreg` في ROMMON) | تجاهل startup-config عند الإقلاع التالي | لاستعادة كلمة المرور؛ أعده إلى `0x2102` بعدها |
@@ -136,7 +136,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `show interfaces counters errors` | Privileged EXEC (Switch) | عدادات الأخطاء لكل الـ Ports | سريع للمقارنة بين الـ Ports |
 | `show interfaces description` | Privileged EXEC | الحالة والوصف لكل Interface | مفيد في الشبكات الكبيرة |
 | `show ip interface <if>` | Privileged EXEC | تفاصيل الطبقة الثالثة: الـ Mask وACL المطبقة وhelper | يعرض الـ Mask بصيغة /x |
-| `show controllers <if>` | Privileged EXEC | معلومات الـ Hardware؛ على الـ Interfaces التسلسلية يبين DCE/DTE | قديم لكنه يرد في الامتحان |
+| `show controllers <if>` | Privileged EXEC | معلومات الـ Hardware؛ على الـ Serial Interfaces يبين DCE/DTE | قديم لكنه يرد في الامتحان |
 | `clear counters [<if>]` | Privileged EXEC | تصفير العدادات | لمعرفة هل الأخطاء ما زالت تزيد الآن |
 | `errdisable recovery cause <cause>` | global config | الاستعادة التلقائية لـ Port في حالة err-disabled | `errdisable recovery cause bpduguard` |
 | `errdisable recovery interval <sec>` | global config | مدة الانتظار قبل الاستعادة | الافتراضي 300 ثانية |
@@ -149,7 +149,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `up / up` | الـ Interface تعمل في الطبقتين الأولى والثانية |
 | `administratively down / down` | الأمر `shutdown` مضبوط |
 | `down / down` | مشكلة فيزيائية: عطل في الـ Cable، أو الطرف الآخر مغلق، أو عدم تطابق السرعة |
-| `up / down` | مشكلة في الطبقة الثانية: عدم تطابق الـ Encapsulation، أو keepalive، أو ساعة DCE على التسلسلي |
+| `up / down` | مشكلة في الطبقة الثانية: عدم تطابق الـ Encapsulation، أو keepalive، أو غياب ساعة DCE على الـ Serial Link |
 | `down / down (err-disabled)` | أغلقها الـ Switch بسبب مخالفة (Port security أو BPDU guard) |
 
 ---
@@ -165,7 +165,7 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `no vlan <id>` | global config | حذف VLAN | الـ Ports التابعة لها تصبح غير نشطة حتى تُنقل |
 | `switchport mode access` | interface config | جعل الـ Port يعمل Access Port بشكل ثابت | يعطل تفاوض DTP على Trunk |
 | `switchport access vlan <id>` | interface config | ربط الـ Access Port بشبكة VLAN | `switchport access vlan 10`؛ ينشئ VLAN إن لم تكن موجودة |
-| `switchport voice vlan <id>` | interface config | VLAN الصوت للهاتف على الـ Port نفسه | `switchport voice vlan 110` |
+| `switchport voice vlan <id>` | interface config | الـ Voice VLAN للهاتف على الـ Port نفسه | `switchport voice vlan 110` |
 | `switchport trunk encapsulation dot1q` | interface config | اختيار 802.1Q على الـ Switches التي تدعم ISL أيضاً | غير مطلوب على المنصات التي تدعم 802.1Q فقط مثل Catalyst 9000، وقد لا يظهر فيها أصلاً |
 | `switchport mode trunk` | interface config | جعل الـ Port يعمل Trunk بشكل ثابت | يظل يرسل DTP ما لم يُضف `switchport nonegotiate` |
 | `switchport nonegotiate` | interface config | إيقاف رسائل DTP | ممارسة أمنية على كل Trunk ثابت |
@@ -176,13 +176,13 @@ R1# show ip interface brief | exclude unassigned    ! الواجهات التي 
 | `switchport trunk allowed vlan remove <id>` | interface config | حذف VLAN من القائمة | |
 | `switchport trunk native vlan <id>` | interface config | تغيير الـ Native VLAN | `switchport trunk native vlan 999`؛ يجب أن تتطابق على الطرفين |
 | `vtp mode transparent` / `vtp mode off` | global config | إيقاف مشاركة الـ Switch في مزامنة VTP | VTP خارج أهداف 200-301 v1.1 (انظر [L1.2](L1-legacy-switching.md#legacy-vtp))؛ كثير من المؤسسات تعطله؛ `off` متاح في الإصدارات التي تدعم VTPv3 |
-| `interface <if>.<sub>` | global config | إنشاء Interface فرعية على الـ Router | `interface GigabitEthernet0/0/1.10` |
-| `encapsulation dot1Q <vlan> [native]` | subinterface config | ربط الـ Interface الفرعية بـ VLAN | `encapsulation dot1Q 10`؛ يجب أن يسبق `ip address` |
+| `interface <if>.<sub>` | global config | إنشاء Subinterface على الـ Router | `interface GigabitEthernet0/0/1.10` |
+| `encapsulation dot1Q <vlan> [native]` | subinterface config | ربط الـ Subinterface بـ VLAN | `encapsulation dot1Q 10`؛ يجب أن يسبق `ip address` |
 | `ip routing` | global config | تفعيل التوجيه في Switch متعدد الطبقات | الافتراضي يختلف بين المنصات |
 | `no switchport` | interface config | تحويل الـ Port في الـ Switch إلى Port من الطبقة الثالثة (Routed port) | ثم `ip address` |
 | `show vlan brief` | Privileged EXEC | الشبكات والـ Access Ports التابعة لكل منها | الـ Trunk Ports لا تظهر هنا |
 | `show interfaces trunk` | Privileged EXEC | الـ Trunk Ports والـ Native VLAN وقوائم الـ VLANs المسموح بها والنشطة وغير المحجوبة بـ STP | أهم أمر لفحص الـ Trunk |
-| `show interfaces <if> switchport` | Privileged EXEC | الوضع الإداري والتشغيلي وVLAN الوصول والصوت والـ Native | يبين نتيجة تفاوض DTP |
+| `show interfaces <if> switchport` | Privileged EXEC | الوضع الإداري والتشغيلي والـ Access VLAN والـ Voice VLAN والـ Native VLAN | يبين نتيجة تفاوض DTP |
 
 **مثال متكامل (Router on a stick):**
 
@@ -225,7 +225,7 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `lldp run` / `no lldp run` | global config | تفعيل LLDP أو تعطيله | معطل افتراضياً على كثير من أجهزة Cisco |
 | `lldp transmit` / `lldp receive` | interface config | التحكم في الإرسال والاستقبال كلاً على حدة | `no lldp transmit` يوقف الإرسال فقط |
 | `lldp timer <sec>` / `lldp holdtime <sec>` | global config | فترة الإرسال ومدة الاحتفاظ | الافتراضي 30 و120 ثانية |
-| `show lldp neighbors [detail]` | Privileged EXEC | LLDP Neighbors | رموز القدرات: R Router، B Bridge، T هاتف، W Access Point |
+| `show lldp neighbors [detail]` | Privileged EXEC | LLDP Neighbors | رموز القدرات: R للـ Router، وB للـ Bridge، وT للهاتف، وW للـ Access Point |
 
 ---
 
@@ -239,7 +239,7 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `channel-group <n> mode passive` | interface config | LACP بانتظار الطرف الآخر | passive مع passive لا يكوّن قناة |
 | `channel-group <n> mode desirable` / `auto` | interface config | PAgP (خاص بـ Cisco) | auto مع auto لا يكوّن قناة |
 | `channel-group <n> mode on` | interface config | قناة ثابتة دون تفاوض | يجب أن يكون الطرفان `on`؛ مطلوب عادةً مع WLC من نوع AireOS |
-| `interface port-channel <n>` | global config | إعداد الـ Interface المنطقية للقناة | الإعدادات هنا تنتقل إلى الأعضاء |
+| `interface port-channel <n>` | global config | إعداد الـ Logical Interface للقناة | الإعدادات هنا تنتقل إلى الأعضاء |
 | `no switchport` (على الأعضاء والقناة) | interface config | EtherChannel من الطبقة الثالثة | ثم `ip address` على `Port-channel` |
 | `port-channel load-balance <method>` | global config | طريقة توزيع الحركة | `port-channel load-balance src-dst-ip` |
 | `show etherchannel summary` | Privileged EXEC | حالة القنوات والأعضاء | `SU` = طبقة ثانية قيد الاستخدام، `RU` = طبقة ثالثة، `P` = عضو مجمع، `s` = معلّق، `D` = down |
@@ -247,7 +247,7 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `show lacp neighbor` | Privileged EXEC | الـ LACP Neighbors وحالتها | |
 | `show etherchannel port-channel` | Privileged EXEC | تفاصيل كل قناة والبروتوكول | |
 
-**شروط تكوين القناة:** تطابق السرعة والازدواج والوضع (Access/Trunk) وVLAN الوصول أو قائمة VLANs المسموح بها والـ Native VLAN على كل الأعضاء.
+**شروط تكوين القناة:** تطابق السرعة والازدواج والوضع (Access/Trunk) والـ Access VLAN أو قائمة الـ VLANs المسموح بها والـ Native VLAN على كل الأعضاء.
 
 ---
 
@@ -272,9 +272,9 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `spanning-tree bpdufilter enable` | interface config | إيقاف إرسال BPDU واستقبالها على الـ Port | خطير: قد يسمح بـ Loop |
 | `spanning-tree guard root` | interface config | منع الـ Port من أن يصبح Root Port | على الـ Ports المواجهة للـ Switches في الـ Access Layer |
 | `spanning-tree guard loop` | interface config | منع الانتقال إلى Forwarding عند انقطاع BPDU | للـ Ports غير المعيّنة؛ وعلى مستوى الجهاز كله `spanning-tree loopguard default` |
-| `show spanning-tree` | Privileged EXEC | الـ Root وBID المحلي وأدوار الـ Ports وحالاتها لكل VLAN | `This bridge is the root` يعني أنك على الـ Root |
+| `show spanning-tree` | Privileged EXEC | الـ Root والـ BID المحلي وأدوار الـ Ports وحالاتها لكل VLAN | `This bridge is the root` يعني أنك على الـ Root |
 | `show spanning-tree vlan <id>` | Privileged EXEC | الشيء نفسه لـ VLAN واحدة | |
-| `show spanning-tree summary` | Privileged EXEC | النسخة وحالة PortFast وBPDU guard عامة | |
+| `show spanning-tree summary` | Privileged EXEC | النسخة وحالة PortFast وBPDU guard على مستوى الجهاز | |
 | `show spanning-tree interface <if> [detail]` | Privileged EXEC | دور الـ Port وحالته في كل VLAN | |
 | `show spanning-tree inconsistentports` | Privileged EXEC | الـ Ports الموقوفة بـ Root guard أو Loop guard | |
 
@@ -317,11 +317,11 @@ R1(config-subif)# ip address 192.168.20.1 255.255.255.0
 | `ip route <host> 255.255.255.255 <next-hop>` | global config | Host Route /32 | `ip route 192.0.2.10 255.255.255.255 10.1.13.2` |
 | `ip route <net> <mask> <next-hop> <AD>` | global config | Floating Static Route بـ Administrative Distance أعلى | `ip route 0.0.0.0 0.0.0.0 198.51.100.1 200` |
 | `ip route <net> <mask> Null0` | global config | إسقاط حركة الشبكة عمداً (Black hole) | يستخدم مع الـ Summarization |
-| `ipv6 route <prefix>/<len> <next-hop>` | global config | مسار IPv6 ثابت | `ipv6 route 2001:db8:50::/64 2001:db8:14::2` |
+| `ipv6 route <prefix>/<len> <next-hop>` | global config | IPv6 Static Route | `ipv6 route 2001:db8:50::/64 2001:db8:14::2` |
 | `ipv6 route ::/0 <next-hop>` | global config | الـ Default Route في IPv6 | `ipv6 route ::/0 2001:db8:14::1` |
 | `ipv6 route <prefix>/<len> <exit-if> <fe80::x>` | global config | Next Hop بعنوان ربط محلي (Link-local) | عنوان Link-local يتطلب ذكر الـ Interface دائماً |
 | `ipv6 route <prefix>/128 <next-hop>` | global config | IPv6 Host Route | |
-| `show ip route` | Privileged EXEC | الـ Routing Table كاملاً | الرموز: C متصل، L محلي، S ثابت، O OSPF، `*` مرشح افتراضي |
+| `show ip route` | Privileged EXEC | الـ Routing Table كاملاً | الرموز: C للمتصل، وL للمحلي، وS للثابت، وO لـ OSPF، و`*` للمرشح الافتراضي |
 | `show ip route <ip>` | Privileged EXEC | المسار الذي سيُستخدم لوجهة محددة | يطبق أطول تطابق ويعرض AD والـ Metric |
 | `show ip route static` / `connected` / `ospf` | Privileged EXEC | المسارات من مصدر واحد | |
 | `show ipv6 route [static]` | Privileged EXEC | الـ IPv6 Routing Table | |
@@ -348,7 +348,7 @@ O        192.168.30.0/24 [110/3] via 10.1.12.2, 00:12:41, GigabitEthernet0/0/0
 | `ip ospf <process-id> area <id>` | interface config | تفعيل OSPF على الـ Interface مباشرة | `ip ospf 1 area 0`؛ بديل أوضح من `network` |
 | `passive-interface <if>` | router config | الإعلان عن الشبكة دون إرسال Hello | على الـ LAN Interfaces التي لا توجد خلفها Routers أخرى |
 | `passive-interface default` | router config | جعل كل الـ Interfaces في وضع passive | ثم `no passive-interface <if>` للـ Links بين الـ Routers |
-| `auto-cost reference-bandwidth <Mbps>` | router config | تغيير الـ Bandwidth المرجعي | `auto-cost reference-bandwidth 10000`؛ اضبطه على كل الـ Routers |
+| `auto-cost reference-bandwidth <Mbps>` | router config | تغيير الـ Reference Bandwidth | `auto-cost reference-bandwidth 10000`؛ اضبطه على كل الـ Routers |
 | `default-information originate [always]` | router config | الإعلان عن الـ Default Route في OSPF | يحتاج مساراً افتراضياً في الجدول ما لم تُضف `always` |
 | `maximum-paths <n>` | router config | عدد المسارات المتساوية (ECMP) | الافتراضي 4 |
 | `ip ospf cost <n>` | interface config | Cost يدوي للـ Interface | يتغلب على الحساب التلقائي |
@@ -358,7 +358,7 @@ O        192.168.30.0/24 [110/3] via 10.1.12.2, 00:12:41, GigabitEthernet0/0/0
 | `clear ip ospf process` | Privileged EXEC | إعادة تشغيل OSPF | يقطع الـ Adjacency مؤقتاً؛ لتطبيق RID جديد |
 | `show ip ospf neighbor` | Privileged EXEC | الـ Neighbors مع حالة كل منها ودوره والـ Interface المؤدية إليه | `FULL/DR` و`FULL/BDR` و`2WAY/DROTHER` حالات سليمة |
 | `show ip ospf interface [brief]` | Privileged EXEC | الـ Area والـ Cost ونوع الشبكة والـ Timers والدور | أفضل أمر لاكتشاف عدم التطابق |
-| `show ip ospf` | Privileged EXEC | RID والـ Bandwidth المرجعي والـ Areas | |
+| `show ip ospf` | Privileged EXEC | RID والـ Reference Bandwidth والـ Areas | |
 | `show ip ospf database` | Privileged EXEC | محتوى LSDB | |
 | `show ip protocols` | Privileged EXEC | البروتوكولات العاملة وRID والشبكات والـ Interfaces التي في وضع passive والمصادر | |
 | `show ip route ospf` | Privileged EXEC | المسارات المتعلمة من OSPF | الرمز O، وO IA بين الـ Areas |
@@ -399,7 +399,7 @@ R1(config-if)# ip ospf 1 area 0
 | `standby <grp> track <obj> decrement <n>` | interface config | خفض الأولوية عند فشل كائن متتبَّع | `standby 10 track 1 decrement 20` |
 | `standby <grp> timers <hello> <hold>` | interface config | الـ Timers | الافتراضي 3 و10 ثوانٍ |
 | `track <obj> interface <if> line-protocol` | global config | إنشاء كائن تتبع لحالة Interface | `track 1 interface GigabitEthernet0/0/2 line-protocol` |
-| `show standby [brief]` | Privileged EXEC | الحالة (Active/Standby) والأولوية وVIP والـ Router النشط | |
+| `show standby [brief]` | Privileged EXEC | الحالة (Active/Standby) والأولوية وVIP والـ Active Router | |
 | `vrrp <grp> ip <vip>` | interface config | VRRPv2 بالصيغة الكلاسيكية | متاحة على المنصات التي تدعم VRRPv2 ولم يُفعّل فيها VRRPv3 |
 | `vrrp <grp> priority <n>` | interface config | أولوية VRRPv2 (الافتراضي 100) | الاستباق مفعّل افتراضياً |
 | `fhrp version vrrp v3` | global config | الانتقال إلى صيغة VRRPv3 (RFC 5798) | بعده تُرفض أوامر VRRPv2 الكلاسيكية؛ بعض المنصات تدعم VRRPv3 فقط |
@@ -415,15 +415,15 @@ R1(config-if)# ip ospf 1 area 0
 
 | الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
 |---|---|---|---|
-| `ip nat inside` | interface config | تحديد الـ Interface الداخلية | على الـ LAN Interfaces |
-| `ip nat outside` | interface config | تحديد الـ Interface الخارجية | على الـ Interface المواجهة للإنترنت |
-| `ip nat inside source static <local> <global>` | global config | NAT ثابت واحد إلى واحد | `ip nat inside source static 192.168.10.10 203.0.113.10` |
+| `ip nat inside` | interface config | تحديد الـ Inside Interface | على الـ LAN Interfaces |
+| `ip nat outside` | interface config | تحديد الـ Outside Interface | على الـ Interface المواجهة للإنترنت |
+| `ip nat inside source static <local> <global>` | global config | Static NAT واحد إلى واحد | `ip nat inside source static 192.168.10.10 203.0.113.10` |
 | `ip nat inside source static tcp <local> <port> <global> <port>` | global config | نشر Port لخدمة داخلية (Static PAT) | `ip nat inside source static tcp 192.168.10.10 443 203.0.113.10 443` |
 | `ip nat pool <name> <start> <end> netmask <mask>` | global config | مجمّع عناوين عامة | `ip nat pool PUB-POOL 203.0.113.17 203.0.113.30 netmask 255.255.255.240` (أو `prefix-length 28`) |
 | `access-list <n> permit <net> <wildcard>` | global config | تحديد العناوين الداخلية المسموح بترجمتها | `access-list 1 permit 192.168.10.0 0.0.0.255` |
-| `ip nat inside source list <acl> pool <name>` | global config | NAT ديناميكي بالمجمّع | تنفد العناوين بعدد المجمّع |
+| `ip nat inside source list <acl> pool <name>` | global config | Dynamic NAT بالمجمّع | تنفد العناوين بعدد المجمّع |
 | `ip nat inside source list <acl> pool <name> overload` | global config | PAT بعناوين المجمّع | |
-| `ip nat inside source list <acl> interface <if> overload` | global config | PAT بعنوان الـ Interface الخارجية | الأكثر شيوعاً في الفروع والمنازل |
+| `ip nat inside source list <acl> interface <if> overload` | global config | PAT بعنوان الـ Outside Interface | الأكثر شيوعاً في الفروع والمنازل |
 | `show ip nat translations` | Privileged EXEC | جدول الترجمات | الأعمدة: Inside global وInside local وOutside local وOutside global |
 | `show ip nat statistics` | Privileged EXEC | العدادات والـ Interfaces والمجمعات والإصابات | |
 | `clear ip nat translation *` | Privileged EXEC | مسح الترجمات الديناميكية | لا يمسح الثابتة |
@@ -479,7 +479,7 @@ R1(config-if)# ip ospf 1 area 0
 | `ntp server <ip> [prefer]` | global config | جعل الجهاز NTP Client لهذا الـ Server | `ntp server 192.0.2.123 prefer` |
 | `ntp master [<stratum>]` | global config | جعل الجهاز NTP Server يعتمد على ساعته الداخلية | الافتراضي stratum 8؛ للمختبرات أو عند غياب مصدر خارجي |
 | `ntp peer <ip>` | global config | تزامن متبادل بين جهازين متكافئين | |
-| `ntp source <if>` | global config | الـ Interface المصدر لحركة NTP | `ntp source Loopback0` |
+| `ntp source <if>` | global config | الـ Source Interface لحركة NTP | `ntp source Loopback0` |
 | `ntp authenticate` | global config | تفعيل مصادقة NTP | |
 | `ntp authentication-key <n> md5 <key>` | global config | تعريف مفتاح | `ntp authentication-key 1 md5 CHANGE_ME_LAB_ONLY` |
 | `ntp trusted-key <n>` | global config | اعتبار المفتاح موثوقاً | |
@@ -523,7 +523,7 @@ R1(config-if)# ip ospf 1 area 0
 | `logging console <level>` | global config | ما يظهر على الـ Console | `logging console warnings` |
 | `logging monitor <level>` | global config | ما يظهر في VTY Sessions | يحتاج `terminal monitor` في الـ Session |
 | `terminal monitor` | Privileged EXEC | عرض السجلات و`debug` في الـ SSH Session الحالية | `terminal no monitor` لإيقافه |
-| `logging source-interface <if>` | global config | الـ Interface المصدر لرسائل syslog | |
+| `logging source-interface <if>` | global config | الـ Source Interface لرسائل syslog | |
 | `logging facility <facility>` | global config | تصنيف المصدر لدى الـ Server | `logging facility local5`؛ الافتراضي local7 |
 | `service timestamps log datetime msec` | global config | ختم زمني دقيق للرسائل | |
 | `service sequence-numbers` | global config | ترقيم الرسائل تسلسلياً | لكشف الرسائل المفقودة |
@@ -553,7 +553,7 @@ R1(config-if)# ip ospf 1 area 0
 | `set dscp <value>` | pmap-c config | وسم الـ Packets | `set dscp af41` |
 | `police <bps> conform-action transmit exceed-action drop` | pmap-c config | تقييد بالإسقاط (Policing) | `police 10000000 conform-action transmit exceed-action drop` |
 | `shape average <bps>` | pmap-c config | تشكيل الحركة (Shaping) | `shape average 50000000`؛ يُطبق على الخروج |
-| `service-policy <name>` | pmap-c config | Policy فرعية داخل التشكيل (Hierarchical) | `service-policy WAN-QUEUING` |
+| `service-policy <name>` | pmap-c config | Child Policy داخل التشكيل (Hierarchical) | `service-policy WAN-QUEUING` |
 | `service-policy {input / output} <name>` | interface config | تطبيق الـ Policy على الـ Interface | الـ Queues والتشكيل على `output` فقط |
 | `show policy-map interface <if>` | Privileged EXEC | الإحصاءات لكل فئة: المطابق والمُسقط | أهم أمر للتحقق |
 | `show class-map` / `show policy-map` | Privileged EXEC | عرض التعريفات | |
@@ -621,10 +621,10 @@ R1(config-line)# exec-timeout 10 0
 
 | الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
 |---|---|---|---|
-| `access-list <1-99> {permit / deny} <src> [<wildcard>]` | global config | ACL قياسية مرقمة | `access-list 10 permit 192.168.10.0 0.0.0.255` |
-| `access-list <100-199> {permit / deny} <proto> <src> <wc> <dst> <wc> [eq <port>]` | global config | ACL ممتدة مرقمة | `access-list 110 permit tcp 192.168.10.0 0.0.0.255 host 192.168.50.10 eq 443` |
-| `ip access-list standard <name>` | global config | ACL قياسية مسماة | ثم `permit host 192.168.99.10` |
-| `ip access-list extended <name>` | global config | ACL ممتدة مسماة | ثم `permit udp any host 192.168.1.53 eq domain` |
+| `access-list <1-99> {permit / deny} <src> [<wildcard>]` | global config | Standard ACL مرقمة | `access-list 10 permit 192.168.10.0 0.0.0.255` |
+| `access-list <100-199> {permit / deny} <proto> <src> <wc> <dst> <wc> [eq <port>]` | global config | Extended ACL مرقمة | `access-list 110 permit tcp 192.168.10.0 0.0.0.255 host 192.168.50.10 eq 443` |
+| `ip access-list standard <name>` | global config | Standard ACL مسماة | ثم `permit host 192.168.99.10` |
+| `ip access-list extended <name>` | global config | Extended ACL مسماة | ثم `permit udp any host 192.168.1.53 eq domain` |
 | `<seq> {permit / deny} ...` | nacl config | إدراج سطر برقم تسلسلي | `25 permit icmp any any echo-reply` |
 | `no <seq>` | nacl config | حذف سطر واحد | `no 25` |
 | `remark <text>` | nacl config | تعليق توثيقي | |
@@ -632,14 +632,14 @@ R1(config-line)# exec-timeout 10 0
 | `permit tcp any any established` | ext nacl config | السماح بحركة TCP الراجعة فقط (ACK أو RST مضبوط) | فلترة بسيطة دون حالة |
 | `ip access-list resequence <name> <start> <step>` | global config | إعادة ترقيم الأسطر | `ip access-list resequence USERS-IN 10 10` |
 | `ip access-group <acl> {in / out}` | interface config | تطبيق ACL على Interface | واحدة لكل اتجاه ولكل بروتوكول |
-| `access-class <acl> in` | line config | تطبيق ACL قياسية على خطوط VTY | لحماية الإدارة |
+| `access-class <acl> in` | line config | تطبيق Standard ACL على خطوط VTY | لحماية الإدارة |
 | `ipv6 access-list <name>` | global config | ACL لـ IPv6 (مسماة دائماً) | فيها سماح ضمني لـ ND قبل المنع الضمني |
 | `ipv6 traffic-filter <name> {in / out}` | interface config | تطبيق ACL لـ IPv6 على الـ Interface | |
 | `show access-lists` / `show ip access-lists [<name>]` | Privileged EXEC | محتوى القوائم وعدادات التطابق | `(n matches)` بجانب كل سطر |
-| `show ip interface <if>` | Privileged EXEC | يبين ACL المطبقة في كل اتجاه | |
+| `show ip interface <if>` | Privileged EXEC | يبين الـ ACL المطبقة في كل اتجاه | |
 | `clear ip access-list counters [<name>]` | Privileged EXEC | تصفير العدادات | |
 
-**كلمات مختصرة:** `host 192.0.2.1` = `192.0.2.1 0.0.0.0`، و`any` = `0.0.0.0 255.255.255.255`. أسماء TCP Ports مقبولة: `www` (80)، `domain` (53)، `ftp` (21)، `telnet` (23)، `smtp` (25)، `bgp` (179)؛ وأسماء UDP مثل `domain` (53)، `bootps` (67)، `tftp` (69)، `ntp` (123)، `snmp` (161). أما SSH فاكتبه رقماً: `eq 22`. العوامل: `eq` و`neq` و`gt` و`lt` و`range`.
+**كلمات مختصرة:** `host 192.0.2.1` = `192.0.2.1 0.0.0.0`، و`any` = `0.0.0.0 255.255.255.255`. أسماء TCP Ports مقبولة: `www` (80) و`domain` (53) و`ftp` (21) و`telnet` (23) و`smtp` (25) و`bgp` (179)، وأسماء UDP مثل `domain` (53) و`bootps` (67) و`tftp` (69) و`ntp` (123) و`snmp` (161). أما SSH فاكتبه رقماً: `eq 22`. العوامل: `eq` و`neq` و`gt` و`lt` و`range`.
 
 ---
 
@@ -659,7 +659,7 @@ R1(config-line)# exec-timeout 10 0
 | `show port-security interface <if>` | Privileged EXEC | الحالة (Secure-up أو Secure-shutdown) والعدد وآخر عنوان مخالف | |
 | `show port-security address` | Privileged EXEC | العناوين الآمنة | |
 | `errdisable recovery cause psecure-violation` | global config | استعادة تلقائية بعد مخالفة | |
-| `ip dhcp snooping` | global config | تفعيل DHCP snooping عامة | |
+| `ip dhcp snooping` | global config | تفعيل DHCP snooping على مستوى الجهاز | |
 | `ip dhcp snooping vlan <list>` | global config | تفعيله على شبكات محددة | لا يعمل دون هذا الأمر |
 | `no ip dhcp snooping information option` | global config | إيقاف إدراج الخيار 82 | ضروري أحياناً إذا رفض الـ Server الطلبات |
 | `ip dhcp snooping trust` | interface config | Port موثوق (نحو الـ Server أو الـ Uplink) | كل الـ Ports غير موثوقة افتراضياً |
@@ -708,7 +708,7 @@ R1(config-line)# exec-timeout 10 0
 | `show wireless client summary` | Privileged EXEC | الـ Clients المتصلة وحالتها | `Run` = متصل ومصادق |
 | `show wireless tag policy summary` | Privileged EXEC | الـ Policy Tags | |
 
-**على AireOS Controller القديم** تُستخدم أوامر عرض مختلفة مثل `show sysinfo` و`show ap summary` و`show client summary` و`show wlan summary`.
+**في أجهزة AireOS Controller القديمة** تُستخدم أوامر عرض مختلفة مثل `show sysinfo` و`show ap summary` و`show client summary` و`show wlan summary`.
 
 ---
 
@@ -718,7 +718,7 @@ R1(config-line)# exec-timeout 10 0
 
 | الأمر | الوضع (mode) | الوظيفة | مثال/ملاحظة |
 |---|---|---|---|
-| `ping <ip>` | User/Privileged EXEC | اختبار الوصول بـ ICMP Echo | `!` نجاح، `.` Timeout، `U` وجهة غير قابلة للوصول |
+| `ping <ip>` | User/Privileged EXEC | اختبار الوصول بـ ICMP Echo | `!` للنجاح، و`.` للـ Timeout، و`U` لوجهة غير قابلة للوصول |
 | `ping` (دون عنوان) | Privileged EXEC | Ping موسع: المصدر والحجم والتكرار وبت DF | |
 | `ping <ip> source <if> repeat <n> size <bytes> df-bit` | Privileged EXEC | Ping بمصدر وحجم محددين | `ping 192.168.30.1 source Loopback0 repeat 100` |
 | `ping vrf <name> <ip>` | Privileged EXEC | Ping داخل VRF | |
@@ -741,7 +741,7 @@ R1(config-line)# exec-timeout 10 0
 **منهجية سريعة (من الأسفل إلى الأعلى):**
 
 1. الطبقة الأولى والثانية: `show ip interface brief` و`show interfaces` و`show interfaces status` و`show cdp neighbors`.
-2. VLAN والـ Trunk: `show vlan brief` و`show interfaces trunk` و`show spanning-tree vlan <id>`.
+2. الـ VLANs والـ Trunk: `show vlan brief` و`show interfaces trunk` و`show spanning-tree vlan <id>`.
 3. العنونة: `show ip interface` و`show ipv6 interface` و`show ip arp`.
 4. التوجيه: `show ip route <dest>` و`show ip ospf neighbor` و`show ip protocols`.
 5. الخدمات والفلترة: `show ip nat translations` و`show access-lists` و`show ip dhcp binding` و`show ntp status`.
@@ -839,7 +839,7 @@ R1(config-line)# exec-timeout 10 0
 | `spanning-tree uplinkfast` | global config | تقارب سريع لـ Switch في الـ Access Layer عند فشل الـ Root Port | يرفع قيمة أولوية الـ Bridge إلى 49152 ويزيد الـ Cost على الـ Ports الخاصة به حتى لا يصبح Root ولا مساراً عابراً؛ لا حاجة إليه مع RSTP |
 | `spanning-tree backbonefast` | global config | اختصار انتظار Max age عند فشل Link غير مباشر | يُفعّل على كل الـ Switches؛ لا حاجة إليه مع RSTP |
 | `vtp domain <name>` | global config | اسم نطاق VTP | حساس لحالة الأحرف ويجب أن يتطابق |
-| `vtp mode {server / client / transparent / off}` | global config | دور الـ Switch في VTP | الافتراضي `server`؛ `off` في الإصدارات التي تدعم VTPv3 |
+| `vtp mode {server / client / transparent / off}` | global config | دور الـ Switch في VTP | الافتراضي `server`، والوضع `off` متاح في الإصدارات التي تدعم VTPv3 |
 | `vtp version {1 / 2 / 3}` | global config | إصدار VTP | VTPv3 يتطلب `vtp primary` لتعديل قاعدة VLANs |
 | `vtp password <pw>` | global config | كلمة مرور النطاق | `vtp password CHANGE_ME_LAB_ONLY` |
 | `vtp pruning` | global config | تقليم غمر الحركة على الـ Trunk | |
@@ -849,10 +849,10 @@ R1(config-line)# exec-timeout 10 0
 | `switch <n> renumber <new-n>` | Privileged EXEC (IOS XE) | تغيير رقم العضو في المجموعة | يتطلب إعادة تشغيل العضو |
 | `show switch` | Privileged EXEC | أعضاء المجموعة وأدوارهم وأولوياتهم وحالتهم | |
 | `monitor session <n> source {interface <if> / vlan <id>} [rx / tx / both]` | global config | مصدر SPAN | `monitor session 1 source interface GigabitEthernet1/0/10 both` |
-| `monitor session <n> destination interface <if> [encapsulation replicate]` | global config | الـ Destination Port في SPAN | الـ Port الوجهة لا يعمل كـ Port عادي أثناء الـ Session |
+| `monitor session <n> destination interface <if> [encapsulation replicate]` | global config | الـ Destination Port في SPAN | الـ Destination Port لا يعمل كـ Port عادي أثناء الـ Session |
 | `remote-span` | vlan config | تخصيص VLAN لنقل حركة RSPAN | على كل الـ Switches في المسار |
-| `monitor session <n> destination remote vlan <id>` / `monitor session <n> source remote vlan <id>` | global config | طرفا RSPAN: الـ Switch المصدر ثم الـ Switch المتصل بالمحلل | |
-| `monitor session <n> type erspan-source` | global config | ERSPAN Session مصدرية | يليه `source` و`destination` و`erspan-id` و`ip address` و`origin ip address` |
+| `monitor session <n> destination remote vlan <id>` / `monitor session <n> source remote vlan <id>` | global config | طرفا RSPAN: الـ Source Switch ثم الـ Switch المتصل بالمحلل | |
+| `monitor session <n> type erspan-source` | global config | ERSPAN Source Session | يليه `source` و`destination` و`erspan-id` و`ip address` و`origin ip address` |
 | `show monitor [session <n>]` | Privileged EXEC | الـ SPAN Sessions ومصادرها ووجهاتها | |
 
 #### RIP وEIGRP
@@ -864,7 +864,7 @@ R1(config-line)# exec-timeout 10 0
 | `router rip` | global config | تشغيل RIP | |
 | `version 2` | router config | استخدام RIPv2 | دونه يرسل الـ Router v1 ويستقبل v1 وv2 |
 | `network <classful-network>` | router config | تفعيل RIP على الـ Interfaces التابعة للشبكة الرئيسية | `network 10.0.0.0`؛ لا يقبل Mask |
-| `no auto-summary` | router config | إيقاف الـ Summarization التلقائي عند حدود الفئات | ضروري مع الشبكات غير المتصلة |
+| `no auto-summary` | router config | إيقاف الـ Auto-summary عند حدود الفئات | ضروري مع الشبكات غير المتصلة |
 | `show ip rip database` | Privileged EXEC | قاعدة مسارات RIP | |
 | `ipv6 router rip <name>` | global config | تشغيل RIPng | الاسم محلي |
 | `ipv6 rip <name> enable` | interface config | تفعيل RIPng على الـ Interface | |
@@ -900,7 +900,7 @@ R1(config-line)# exec-timeout 10 0
 | `neighbor <ip> default-originate` | router config | إرسال Default Route إلى الـ Neighbor | |
 | `show ip bgp summary` | Privileged EXEC | الـ Neighbors وحالتها وعدد الـ Prefixes المستلمة | رقم في عمود State/PfxRcd = الـ Session في حالة Established |
 | `show ip bgp` | Privileged EXEC | جدول BGP | `*>` = أفضل مسار صالح |
-| `redistribute static subnets` | router config (OSPF) | إدخال الـ Static Routes إلى OSPF | الـ Router يصبح ASBR؛ `subnets` تضاف تلقائياً في إصدارات IOS الحديثة |
+| `redistribute static subnets` | router config (OSPF) | إدخال الـ Static Routes إلى OSPF | يصبح الـ Router هو ASBR، والكلمة `subnets` تضاف تلقائياً في إصدارات IOS الحديثة |
 | `redistribute ospf <pid> metric <bw> <delay> <rel> <load> <mtu>` | router config (EIGRP) | إدخال مسارات OSPF إلى EIGRP بـ Metric أولي | دون Metric تُعدّ المسارات غير قابلة للوصول في EIGRP |
 
 #### الروابط التسلسلية وPPP وPPPoE وGRE والإقلاع
@@ -912,12 +912,12 @@ R1(config-line)# exec-timeout 10 0
 | `encapsulation {hdlc / ppp}` | interface config (Serial) | الـ Encapsulation في الطبقة الثانية | الافتراضي HDLC؛ يجب أن يتطابق الطرفان |
 | `clock rate <bps>` | interface config (Serial) | سرعة الساعة على طرف DCE | تحقق من الطرف بـ `show controllers serial <if>` |
 | `ppp authentication {chap / pap}` | interface config | طلب مصادقة PPP من الطرف الآخر | |
-| `username <peer-hostname> password <pw>` | global config | كلمة سر CHAP المشتركة | اسم المستخدم هو hostname الطرف الآخر، وكلمة المرور متطابقة على الطرفين |
+| `username <peer-hostname> password <pw>` | global config | كلمة سر CHAP المشتركة | اسم المستخدم هو الـ Hostname للطرف الآخر، وكلمة المرور متطابقة على الطرفين |
 | `ppp pap sent-username <user> password <pw>` | interface config | البيانات التي يرسلها الـ Router في PAP | |
-| `interface multilink <n>` ثم `ppp multilink group <n>` | global config ثم interface config | دمج Links في Multilink PPP | تُضاف `ppp multilink` على الـ Interfaces الفيزيائية والمنطقية |
+| `interface multilink <n>` ثم `ppp multilink group <n>` | global config ثم interface config | دمج Links في Multilink PPP | تُضاف `ppp multilink` على الـ Physical Interfaces والـ Logical Interface |
 | `show ppp multilink` | Privileged EXEC | أعضاء الحزمة (Bundle) وحالتها | |
-| `interface dialer <n>` | global config | الـ Interface المنطقية لـ PPPoE Client | يليه `encapsulation ppp` و`ip address negotiated` و`dialer pool <n>` و`ip mtu 1492` |
-| `pppoe enable group global` ثم `pppoe-client dial-pool-number <n>` | interface config (الفيزيائية) | ربط الـ Interface الفيزيائية بـ Dialer Pool | |
+| `interface dialer <n>` | global config | الـ Logical Interface للـ PPPoE Client | يليه `encapsulation ppp` و`ip address negotiated` و`dialer pool <n>` و`ip mtu 1492` |
+| `pppoe enable group global` ثم `pppoe-client dial-pool-number <n>` | interface config (Physical) | ربط الـ Physical Interface بـ Dialer Pool | |
 | `show pppoe session` | Privileged EXEC | الـ PPPoE Sessions | |
 | `interface tunnel <n>` | global config | إنشاء Tunnel Interface | يليه `ip address` و`tunnel source <if>` و`tunnel destination <ip>` |
 | `tunnel mode gre ip` | interface config (Tunnel) | وضع GRE فوق IPv4 | الوضع الافتراضي لـ Tunnel Interfaces |
