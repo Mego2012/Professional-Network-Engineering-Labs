@@ -101,7 +101,12 @@ def md_to_soup(text: str):
     from bs4 import BeautifulSoup
 
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "md_in_html", "sane_lists"])
-    return BeautifulSoup(body, "html.parser")
+    soup = BeautifulSoup(body, "html.parser")
+    # GitHub tables need "\|" for a literal pipe inside inline code; python-markdown keeps the backslash.
+    for code in soup.select("td code, th code"):
+        if "\\|" in code.get_text():
+            code.string = code.get_text().replace("\\|", "|")
+    return soup
 
 
 def fix_links(soup, book_folder: Path, chapter_files: set[str]) -> None:
