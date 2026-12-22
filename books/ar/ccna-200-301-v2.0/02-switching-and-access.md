@@ -75,9 +75,9 @@ flowchart LR
 
 - **كتابة `ip address` على منفذ ما زال Switchport.** يرفض السويتش الأمر لأن المنفذ في الطبقة الثانية؛ يجب `no switchport` أولاً.
 - **نسيان أن `no switchport` يمسح إعدادات الطبقة الثانية للمنفذ** (VLAN والـ Trunk)، والعكس: الأمر `switchport` يمسح عنوان IP.
-- **إغلاق واجهة الراوتر:** الوصلة تبدو سليمة من جهة السويتش (`notconnect` أو `down`) والسبب أن واجهة الراوتر ما زالت `administratively down`.
+- **إغلاق واجهة الراوتر:** الكابل سليم لكن منفذ السويتش يظهر `notconnect` (أو `down/down`)، والسبب أن واجهة الراوتر ما زالت `administratively down`.
 - **ضبط السرعة أو Duplex يدوياً في طرف وتركه تلقائياً في الطرف الآخر**، فتنتج حالة Duplex mismatch مع أخطاء متأخرة (Late collisions) وبطء.
-- **ربط منفذ موجّه بمنفذ Trunk** في الطرف الآخر: الطرف الموجّه يرى إطارات موسومة لا يفهمها، فلا يعمل شيء رغم أن الحالة `up/up`.
+- **ربط منفذ موجّه بمنفذ Trunk** في الطرف الآخر: الطرف الموجّه يُسقط الإطارات الموسومة لأنه لا يفهم الوسم، فلا تعمل إلا حركة الشبكة الأصلية غير الموسومة (إن تطابقت شبكتها مع عنوان المنفذ الموجّه)، رغم أن الحالة `up/up` في الطرفين.
 - **عدم تفعيل `ip routing`** على السويتش متعدد الطبقات، فيرد على ping لعناوينه لكنه لا يوجّه بين الشبكات.
 
 #### استكشاف الأعطال
@@ -520,8 +520,8 @@ flowchart TB
    <details><summary>الإجابة</summary>`ip default-gateway` على سويتش الطبقة الثانية، فهو لا يعرف كيف يرسل الرد إلى شبكة خارج شبكته.</details>
 4. ما الفرق بين وضع عنوان البوابة على SVI ووضعه على منفذ موجّه؟
    <details><summary>الإجابة</summary>الـ SVI تمثل VLAN قد تضم منافذ كثيرة على عدة سويتشات، فتصلح بوابة للأجهزة. المنفذ الموجّه يمثل وصلة فيزيائية واحدة لا تنتمي إلى VLAN، ويصلح لوصلات النقل بين أجهزة التوجيه.</details>
-5. حاسوب في VLAN 10 يصل إلى بوابته `10.10.10.1` على DSW1 ولا يصل إلى `10.10.20.1`. ما الذي تفحصه أولاً على DSW1؟
-   <details><summary>الإجابة</summary>تفعيل `ip routing`. لو كانت SVI 20 تعمل وكان التوجيه مفعلاً لوصل الحاسوب إليها، فالأرجح أن السويتش لا يوجّه بين واجهاته. ثم تفحص حالة SVI 20 وأي ACL مطبقة.</details>
+5. حاسوب في VLAN 10 يصل إلى بوابته `10.10.10.1` وإلى عنوان SVI 20 (`10.10.20.1`) على DSW1، لكنه لا يصل إلى خادم في VLAN 20 عنوانه `10.10.20.50`. ما الذي تفحصه أولاً على DSW1؟
+   <details><summary>الإجابة</summary>تفعيل `ip routing`. وصول الحاسوب إلى عنوان SVI 20 لا يثبت التوجيه، لأن الحزمة موجهة إلى عنوان يملكه السويتش نفسه فيرد عليها كمضيف. أما تمرير الحزمة إلى جهاز آخر في VLAN 20 فيحتاج التوجيه. ثم تفحص حالة SVI 20، وبوابة الخادم، وأي ACL مطبقة.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -731,7 +731,7 @@ Interface Admin  Oper       Power   Device              Class Max
 Gi1/0/20  auto   on         30.0    C9120AXI-E          4     30.0
 ```
 
-المخرجات تمثيلية؛ الطراز وفئة الطاقة مثال. على الـ AP في الوضع المحلي يكفي أن ترى في `show mac address-table interface Gi1/0/20` عنوان MAC واحداً في VLAN 100، أما على منفذ FlexConnect فسترى عناوين المستخدمين في VLAN 10 و30 أيضاً.
+المخرجات تمثيلية؛ الطراز وفئة الطاقة ورموز القدرات (Capability) أمثلة تختلف حسب طراز الـ AP وإصدار برمجياتها. على الـ AP في الوضع المحلي يكفي أن ترى في `show mac address-table interface Gi1/0/20` عنوان MAC واحداً في VLAN 100، أما على منفذ FlexConnect فسترى عناوين المستخدمين في VLAN 10 و30 أيضاً.
 
 ```mermaid
 flowchart LR
@@ -818,7 +818,7 @@ flowchart LR
 
 **الطاقة PoE.** أغلب الهواتف المكتبية تحتاج طاقة 802.3af (فئة 1 إلى 3)، وبعض الهواتف الكبيرة ذات الشاشات أو وحدات المفاتيح الإضافية (Key expansion modules) تحتاج أكثر، وقد يتفاوض الهاتف على قيمة أدق عبر CDP أو LLDP بعد التشغيل. الهاتف الذي يعيد التشغيل حين تُوصل به وحدة إضافية علامة على نقص الطاقة.
 
-**الأولوية والثقة (Trust).** حذف الإصدار 2.0 هدف جودة الخدمة المستقل، لكن يبقى أن يعرف المهندس أن علامات الهاتف تُحترم فقط إذا كان المنفذ يثق بها. سلوك الثقة الافتراضي يختلف حسب المنصة: سويتشات Catalyst الحديثة تحترم العلامات افتراضياً، أما المنصات القديمة التي فُعّل فيها `mls qos` فتمسحها ما لم يُضبط المنفذ للثقة (مثل `mls qos trust device cisco-phone` أو `auto qos voip cisco-phone`). وفي الحالتين لا يثق المنفذ عادةً بعلامات الحاسوب الموصول خلف الهاتف.
+**الأولوية والثقة (Trust).** حذف الإصدار 2.0 هدف جودة الخدمة المستقل، لكن يبقى أن يعرف المهندس أن علامات الهاتف تُحترم فقط إذا كان المنفذ يثق بها. سلوك الثقة الافتراضي يختلف حسب المنصة: سويتشات Catalyst 9000 تحترم العلامات الواردة افتراضياً (ومنها علامات الحاسوب خلف الهاتف، ما لم تُطبَّق سياسة دخول تعيد وسمها)، أما المنصات القديمة التي فُعّل فيها `mls qos` فتمسحها ما لم يُضبط المنفذ للثقة. والأمر `mls qos trust device cisco-phone` (أو `auto qos voip cisco-phone`) على تلك المنصات يجعل الثقة مشروطة بوجود هاتف Cisco يكتشفه السويتش عبر CDP، فلا يستفيد حاسوب موصول مباشرة بالمنفذ من الثقة.
 
 **خصائص المنفذ الأخرى:** `spanning-tree portfast` (وفي بعض المنصات يُفعَّل تلقائياً مع `switchport voice vlan`)، و`spanning-tree bpduguard enable`، و`switchport port-security maximum 2` أو 3 إذا فُعل أمن المنافذ، لأن على المنفذ عنوانين على الأقل: عنوان الهاتف في VLAN الصوت وعنوان الحاسوب في VLAN البيانات.
 
@@ -1019,7 +1019,7 @@ flowchart LR
 
 1. `show interfaces <if> switchport` و`show interfaces trunk`: الوضع والأصلية وقائمة السماح.
 2. `show mac address-table address <vm-mac>`: على أي منفذ وأي VLAN يظهر الجهاز الافتراضي؟ وهل يتنقل؟
-3. `show logging | include MACFLAP`: رسائل تذبذب العنوان بين منفذين، وهي علامة عدم تطابق سياسة التجميع.
+3. `show logging | include MACFLAP`: رسائل تذبذب العنوان بين منفذين (`%SW_MATM-4-MACFLAP_NOTIF`، وقد تحتاج بعض المنصات تفعيل إشعارات تنقل العناوين)، وهي علامة عدم تطابق سياسة التجميع.
 4. `show etherchannel summary` و`show lacp neighbor`: إن وُجدت قناة، هل المضيف يتفاوض؟
 5. على المضيف: رقم VLAN في مجموعة المنافذ، وسياسة التجميع، وحالة كل وصلة صاعدة.
 6. ping بحجم كبير مع منع التجزئة من جهاز في الشبكة نفسها لاختبار الإطارات الضخمة.
@@ -1149,7 +1149,7 @@ flowchart TB
 - **وضع تجميع غير متطابق**: LACP على السويتش وجهاز يدعم الثابت فقط، أو العكس.
 - **توزيع القناة على سويتشين مستقلين** لا يعملان جهازاً منطقياً واحداً، فلا تتكون القناة.
 - **وضع وصلة المراقبة في VLAN مشتركة** مع حركة أخرى أو تمريرها على مسار غير موثوق، فيظن كل جهاز أن الآخر تعطل فيصبح الاثنان نشطين (Split brain).
-- **غياب PortFast**، فيتأخر الانتقال ثوانيَ إضافية بعد كل تحويل.
+- **غياب PortFast**، فيتأخر رجوع منفذ الجهاز إلى الإرسال نحو 30 ثانية بعد كل إعادة تشغيل له أو تذبذب في وصلته، فيطول انقطاع الانتقال.
 - **استخدام منفذ وجهة SPAN لحركة عادية**: المنفذ في هذا الدور لا يعمل منفذَ وصول طبيعياً.
 
 #### استكشاف الأعطال
@@ -1404,8 +1404,8 @@ Vlan    Mac Address       Type        Ports
 ----    -----------       --------    -----
 (لا يوجد أي عنوان على منفذ الخادم)
 
-DSW1# show logging | include Gi1/0/15
-*Mar  3 09:14:22.418: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/15 with BPDU Guard enabled. Disabling port.
+DSW1# show logging | include 1/0/15
+*Mar  3 09:14:22.418: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/15 with BPDU Guard enabled. Disabling port.
 *Mar  3 09:14:22.420: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/15, putting Gi1/0/15 in err-disable state
 
 DSW1# show interfaces status err-disabled
@@ -1420,7 +1420,7 @@ DSW1# ping 10.20.20.10 source vlan 10
 .!!!!
 Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/2 ms
 DSW1# traceroute 10.20.20.10 source vlan 10 numeric
-  1 10.20.20.10 1 msec *  1 msec
+  1 10.20.20.10 1 msec 1 msec 1 msec
 ```
 
 النقطة الأولى سببها ARP. والآن اختبار MTU بالـ ping الممتد لأن المستخدم يشكو بطء تحميل الملفات الكبيرة من مكتب فرعي عبر نفق:
@@ -1441,7 +1441,7 @@ R1# ping 10.20.20.10 source GigabitEthernet0/0/1 size 1400 df-bit repeat 5
 
 ```text
 DSW1# monitor capture CAP interface GigabitEthernet1/0/15 both
-DSW1# monitor capture CAP match ipv4 host 10.10.10.50 host 10.20.20.10
+DSW1# monitor capture CAP match ipv4 any any
 DSW1# monitor capture CAP start
 DSW1# monitor capture CAP stop
 DSW1# show monitor capture CAP buffer brief
@@ -1450,7 +1450,7 @@ DSW1# show monitor capture CAP buffer brief
    1   60    0.000812   10.20.20.10      ->  10.10.10.50      0  BE   TCP
 ```
 
-صيغة `monitor capture` وأعمدة العرض تختلف قليلاً حسب المنصة والإصدار؛ ويمكن تصدير الالتقاط إلى ملف pcap لفتحه في Wireshark. وفي التفاصيل ستعرف هل الحزمة الثانية SYN-ACK (الخدمة تعمل) أم RST (الخدمة متوقفة).
+صيغة `monitor capture` وأعمدة العرض تختلف قليلاً حسب المنصة والإصدار. استخدمنا مرشحاً واسعاً (`any any`) لأن مرشح `match` بعنوانين محددين يصف اتجاهاً واحداً، فلرؤية الطلب والرد معاً بمرشح ضيق استخدم قائمة وصول (ACL) تسمح بالاتجاهين؛ ويمكن تصدير الالتقاط إلى ملف pcap لفتحه في Wireshark. وفي التفاصيل ستعرف هل الحزمة الثانية SYN-ACK (الخدمة تعمل) أم RST (الخدمة متوقفة).
 
 ```mermaid
 flowchart TD
@@ -1594,7 +1594,7 @@ ASW1(config)# spanning-tree mode rapid-pvst
 | DSW2 | مباشرة إلى DSW1 | 2 | المنفذ نحو DSW1 |
 | DSW2 | عبر ASW1 | 4 + 4 = 8 | — |
 
-على المقطع ASW1–DSW2: DSW2 يعلن تكلفة 2 وASW1 يعلن 4، فمنفذ DSW2 **معيّن**، ومنفذ ASW1 `Gi1/0/50` **بديل** (محجوب). وبالطريقة الطويلة تبقى النتيجة نفسها (20,000 مقابل 22,000).
+على المقطع ASW1–DSW2: DSW2 يعلن تكلفة 2 وASW1 يعلن 4، فمنفذ DSW2 **معيّن**، ومنفذ ASW1 `Gi1/0/50` **بديل** (محجوب). وبالطريقة الطويلة تبقى النتيجة نفسها: تكلفة ASW1 إلى الجذر 20,000 مباشرة مقابل 22,000 عبر DSW2، وعلى المقطع ASW1–DSW2 يعلن DSW2 تكلفة 2,000 مقابل 20,000 من ASW1.
 
 ```text
 ASW1# show spanning-tree vlan 10
@@ -1643,7 +1643,7 @@ flowchart TB
 3. `show spanning-tree bridge`: أولوية هذا السويتش لكل VLAN.
 4. `show running-config | include spanning-tree`: هل الأوامر موجودة؟ وهل `root primary` كتب الرقم المتوقع؟
 5. `show spanning-tree summary`: الوضع (`rapid-pvst`) وطريقة التكلفة.
-6. إذا تغير الجذر فجأة: `show spanning-tree detail | include ieee|occurr|from` لمعرفة عدد تغييرات الطوبولوجيا ومصدرها، وابحث عن سويتش جديد بأولوية منخفضة (وفكر في Root guard، الموضوع 2.5.d).
+6. إذا تغير الجذر فجأة: `show spanning-tree detail | include rstp|ieee|occurr|from` لمعرفة عدد تغييرات الطوبولوجيا ومصدرها، وابحث عن سويتش جديد بأولوية منخفضة (وفكر في Root guard، الموضوع 2.5.d).
 
 #### نقاط مهمة للامتحان
 
@@ -1977,12 +1977,13 @@ ASW1(config)# errdisable recovery interval 600
 DSW1(config)# interface GigabitEthernet1/0/1
 DSW1(config-if)# description TO-ASW1 (downlink)
 DSW1(config-if)# spanning-tree guard root
+! والأمر نفسه على منفذ DSW2 النازل نحو ASW1، وعلى كل منفذ نازل في التوزيع
 ```
 
 **حدث 1 — مستخدم وصل سويتشاً منزلياً في `Gi1/0/7` على ASW1:**
 
 ```text
-%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/7 with BPDU Guard enabled. Disabling port.
+%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port GigabitEthernet1/0/7 with BPDU Guard enabled. Disabling port.
 %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/7, putting Gi1/0/7 in err-disable state
 ASW1# show interfaces status err-disabled
 Port      Name           Status       Reason
@@ -2001,7 +2002,7 @@ DSW1# show spanning-tree vlan 10 | include Gi1/0/1
 Gi1/0/1             Desg BKN*4         128.1    P2p *ROOT_Inc
 ```
 
-المخرجات تمثيلية. بقي DSW1 جذراً، وحُجب المنفذ نحو ASW1 في VLAN 10 وحدها؛ فإذا كان لـ ASW1 وصلة أخرى إلى DSW2 بقي متصلاً عبرها، وإلا انقطعت VLAN 10 عنه حتى يُصحَّح الخطأ. عند إرجاع الأولوية الصحيحة تتوقف الـ BPDU الأفضل ويعود المنفذ تلقائياً.
+المخرجات تمثيلية. بقي DSW1 جذراً، وحُجب المنفذ نحو ASW1 في VLAN 10 وحدها. ولأن Root guard مفعل أيضاً على منفذ DSW2 النازل، يُحجب ذلك المنفذ كذلك، فتنعزل VLAN 10 على ASW1 عن التوزيع حتى يُصحَّح الخطأ، بينما تبقى بقية الشبكة سليمة. لو كان Root guard على DSW1 وحده لدخلت BPDU الأفضل عبر DSW2 وأصبح ASW1 جذراً للشبكة كلها، ولهذا يُفعَّل على كل المنافذ النازلة في التوزيع. عند إرجاع الأولوية الصحيحة تتوقف الـ BPDU الأفضل ويعود المنفذ تلقائياً.
 
 **حدث 3 — وصلة ألياف ASW1–DSW2 فقدت اتجاه الاستقبال نحو ASW1:** المنفذ البديل `Gi1/0/50` توقف عن تلقي BPDU، فبدلاً من التحول إلى معيّن مرسِل يظهر `BKN*` مع `*LOOP_Inc`، ويمنع Loop guard الحلقة.
 
@@ -2044,7 +2045,7 @@ flowchart TB
 #### أسئلة مراجعة
 
 1. وصل موظف سويتشاً صغيراً في منفذ مكتبه فتوقف المنفذ تماماً. ما الميزة التي فعلت ذلك؟ وكيف تعيده؟
-   <details><summary>الإجابة</summary>BPDU guard: استقبل المنفذ BPDU فوُضع في `err-disabled`. تُزال السويتش ثم `shutdown` و`no shutdown` على المنفذ، أو ينتظر الاسترجاع التلقائي إن كان `errdisable recovery cause bpduguard` مفعلاً.</details>
+   <details><summary>الإجابة</summary>BPDU guard: استقبل المنفذ BPDU فوُضع في `err-disabled`. يُزال السويتش ثم `shutdown` و`no shutdown` على المنفذ، أو ينتظر الاسترجاع التلقائي إن كان `errdisable recovery cause bpduguard` مفعلاً.</details>
 2. أين تضع Root guard في تصميم من طبقتين: التوزيع (الجذر) والوصول؟ ولماذا ليس على منافذ الوصول العلوية؟
    <details><summary>الإجابة</summary>على منافذ سويتشات التوزيع النازلة نحو سويتشات الوصول، لأنها منافذ معيّنة يجب ألا يأتي منها جذر. أما المنافذ العلوية على سويتشات الوصول فهي جذرية أو بديلة، ومن خلالها تصل BPDU الجذر الشرعي، فوضع Root guard عليها يحجب المسار الصحيح.</details>
 3. منفذ ظهر `BKN*` مع `*ROOT_Inc`، ثم عاد إلى `FWD` بعد دقيقة دون أن يلمسه أحد. ماذا حدث؟
