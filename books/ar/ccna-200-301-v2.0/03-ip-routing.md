@@ -102,7 +102,7 @@ Routing entry for 10.20.30.0/24
       Route metric is 12, traffic share count is 1
 ```
 
-وفي IPv6 القراءة نفسها، مع اختلاف الشكل: كل سطر على سطرين، والقوسان يظهران حتى للمتصل:
+والقراءة نفسها في جداول IPv6، مع اختلاف الشكل: كل سطر على سطرين، والقوسان يظهران حتى للمتصل:
 
 ```text
 R1# show ipv6 route
@@ -121,7 +121,7 @@ L   2001:DB8:10::2/128 [0/0]
 - **اختيار السطر صاحب أقل AD أو أقل Metric قبل تطبيق أطول تطابق.** الـ Mask الأطول يفوز أولاً دائماً.
 - **مقارنة الـ Metrics بين بروتوكولين مختلفين**، مثل الـ Cost في OSPF وعدد الـ Hops في RIP؛ المقارنة بين المصادر بالـ AD فقط.
 - **قراءة عنوان `L` على أنه شبكة.** السطر `L` هو عنوان الـ Interface نفسها، وحزمه موجهة إلى الـ Router لا تُمرر.
-- **الظن أن الـ Packet تُرسل إلى الوجهة نفسها دائماً.** إذا لم تكن الوجهة متصلة مباشرة، فالـ Frame يحمل عنوان MAC للـ Next Hop، بينما يبقى عنوان IP الوجهة كما هو.
+- **الظن أن الـ Packet تُرسل إلى الوجهة نفسها دائماً.** إذا لم تكن الوجهة متصلة مباشرة، فالـ Frame يحمل عنوان MAC للـ Next Hop، بينما يبقى الـ Destination IP كما هو.
 - **نسيان أن غياب الـ Default Route يعني الإسقاط**؛ عندها يظهر `Gateway of last resort is not set`.
 
 #### استكشاف الأعطال
@@ -130,22 +130,22 @@ L   2001:DB8:10::2/128 [0/0]
 2. إذا كان المسار المتوقع غائباً، فابحث عن سبب غيابه: هل خسر بالـ AD أمام مصدر آخر للـ Prefix نفسه؟ استخدم `show ip route <البادئة> <القناع> longer-prefixes` لترى كل السطور الأدق داخل نطاق ما.
 3. تحقق من أن الـ Next Hop نفسه قابل للوصول (`ping`)، وأن سجل ARP الخاص به مكتمل (`show ip arp`).
 4. استخدم `traceroute` لترى الـ Hops الفعلية، وقارنها بما توقعته من الجدول؛ الاختلاف يعني أن Router لاحقاً يتخذ قراراً مختلفاً.
-5. `show ip cef <الوجهة>` يعرض ما في **الـ Forwarding Table (FIB)** فعلاً، وهو ما يُستخدم لتمرير الـ Packets.
+5. الأمر `show ip cef <الوجهة>` يعرض ما في **الـ Forwarding Table (FIB)** فعلاً، وهو ما يُستخدم لتمرير الـ Packets.
 
 #### نقاط مهمة للامتحان
 
 - ترتيب القرار: أطول تطابق للـ Prefix، ثم أقل AD بين المصادر لنفس الـ Prefix والـ Mask، ثم أقل Metric داخل البروتوكول.
 - في `[110/12]` الرقم الأول الـ Administrative Distance والثاني الـ Metric.
-- AD الافتراضية: متصل 0، ثابت 1، eBGP 20، EIGRP 90، OSPF 110، RIP 120، iBGP 200.
-- `S*` Default Route ثابت، و`Gateway of last resort` يعرض قفزته التالية.
-- `L` عنوان الـ Interface بـ Mask `/32` أو `/128`، و`C` الشبكة المتصلة.
+- قيم الـ AD الافتراضية: متصل 0، ثابت 1، eBGP 20، EIGRP 90، OSPF 110، RIP 120، iBGP 200.
+- الرمز `S*` يعني Default Route ثابتاً، والسطر `Gateway of last resort` يعرض قفزته التالية.
+- الرمز `L` عنوان الـ Interface بـ Mask `/32` أو `/128`، و`C` الشبكة المتصلة.
 - في IPv6 يكون الـ Next Hop لمسارات البروتوكولات غالباً عنوان Link-local مع الـ Interface.
 
 #### أسئلة مراجعة
 
 1. في الجدول أعلاه، ما الـ Next Hop لـ Packet إلى `10.20.30.41`؟
    <details><summary>الإجابة</summary>`10.1.13.2` عبر Gi0/1. المسار `/32` يخص `10.20.30.40` فقط، فأطول تطابق للعنوان `.41` هو `10.20.30.0/24` من OSPF.</details>
-2. Router تعلم `172.16.5.0/24` من OSPF بالـ Metric 20 ومن RIP بالـ Metric 2. أيهما يُثبت في الجدول؟
+2. تعلّم أحد الـ Routers الشبكة `172.16.5.0/24` من OSPF بالـ Metric 20 ومن RIP بالـ Metric 2. أيهما يُثبت في الجدول؟
    <details><summary>الإجابة</summary>مسار OSPF، لأن الـ Prefix والـ Mask متطابقان فتُستخدم الـ Administrative Distance: 110 أقل من 120. المقياسان لا يُقارنان لأنهما من بروتوكولين مختلفين.</details>
 3. يحتوي الجدول `0.0.0.0/0` و`172.16.0.0/12`. إلى أين تُرسل Packet إلى `172.32.1.1`؟
    <details><summary>الإجابة</summary>إلى الـ Default Route. النطاق `172.16.0.0/12` يمتد من `172.16.0.0` إلى `172.31.255.255`، فلا يشمل `172.32.1.1`.</details>
@@ -200,7 +200,7 @@ L   2001:DB8:10::2/128 [0/0]
 2. **الـ Exit Interface فقط (Directly attached):** `ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/3`. مناسب على الـ Links من نوع نقطة إلى نقطة. أما على Ethernet فيعامل الـ Router كل وجهة كأنها متصلة مباشرة، فيرسل ARP لكل عنوان وجهة في الإنترنت، ويعتمد على أن الـ Router المقابل يرد بـ **Proxy ARP**. إن كان Proxy ARP معطلاً عند المزود فشل المرور، وإن كان مفعلاً امتلأ جدول ARP. لذلك لا يُنصح به على Ethernet.
 3. **محدد بالكامل (Fully specified):** `ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/3 203.0.113.1`. يجمع الـ Interface والـ Next Hop. وفي IPv6 يصبح **إلزامياً** إذا كان الـ Next Hop عنوان Link-local: `ipv6 route ::/0 GigabitEthernet0/3 FE80::1`، لأن عنوان Link-local وحده لا يحدد الـ Link.
 
-**كيف يظهر في الجدول:** السطر `S* 0.0.0.0/0 [1/0] via 203.0.113.1`، ورأس الجدول `Gateway of last resort is 203.0.113.1 to network 0.0.0.0`. وفي IPv6 السطر `S ::/0 [1/0] via 2001:DB8:FFFF:1::1`، ولا يوجد سطر «Gateway of last resort» في جدول IPv6.
+**كيف يظهر في الجدول:** السطر `S* 0.0.0.0/0 [1/0] via 203.0.113.1`، ورأس الجدول `Gateway of last resort is 203.0.113.1 to network 0.0.0.0`. وفي جدول IPv6 يظهر السطر `S ::/0 [1/0] via 2001:DB8:FFFF:1::1`، ولا يوجد سطر «Gateway of last resort» في جدول IPv6.
 
 **الـ Default Route والـ Switch:** الـ Switch من الطبقة الثانية الذي لا يوجه (`no ip routing`) لا يستخدم `ip route`، بل يحتاج `ip default-gateway <عنوان>` ليصل إليه المدير من شبكات أخرى. أما الـ Switch متعدد الطبقات مع `ip routing` فيستخدم `ip route 0.0.0.0 0.0.0.0` مثل الـ Router، ويتجاهل `ip default-gateway`.
 
@@ -272,32 +272,32 @@ R1#
 | المسار موجود وping للمزود ينجح، والمستخدمون لا يصلون | لا NAT أو لا طريق عودة | `show ip nat translations`، `traceroute` من المستخدم |
 | IPv6 لا يمرر رغم وجود `::/0` | `ipv6 unicast-routing` غير مفعل | `show running-config \| include unicast` |
 | مسار `::/0` عبر `FE80::1` مرفوض | Link-local دون Interface | أعد كتابته محدداً بالكامل |
-| Switch L2 لا يُدار من شبكة أخرى | لا `ip default-gateway` | `show running-config \| include default-gateway` |
+| تعذّر إدارة Switch L2 من شبكة أخرى | لا `ip default-gateway` | `show running-config \| include default-gateway` |
 
 #### الأخطاء الشائعة
 
-- **Next Hop خارج الشبكة المتصلة** أو عنوان المزود مكتوب خطأ، فلا يُثبت المسار.
+- **عنوان Next Hop خارج الشبكة المتصلة** أو عنوان المزود مكتوب خطأ، فلا يُثبت المسار.
 - **استخدام الـ Exit Interface وحدها على Ethernet** والاعتماد على Proxy ARP.
 - **نسيان `ipv6 unicast-routing`** أو كتابة Next Hop من نوع Link-local دون اسم الـ Interface.
 - **وضع `ip default-gateway` على Router يوجه** وتوقع أن يعمل كـ Default Route؛ مع `ip routing` يُتجاهل.
 - **إصلاح المسار ونسيان طريق العودة**، أي NAT للعناوين الخاصة نحو الإنترنت.
-- **Default Route نحو مزودين بالمسافة نفسها** دون قصد، فيوزع الـ Router الحركة بينهما ويحدث خلل مع NAT.
+- **ضبط Default Route نحو مزودين بالمسافة نفسها** دون قصد، فيوزع الـ Router الحركة بينهما ويحدث خلل مع NAT.
 
 #### استكشاف الأعطال
 
-1. `show ip route 0.0.0.0` و`show ipv6 route ::/0`: هل المسار مثبت؟ وما قفزته التالية؟
+1. افحص `show ip route 0.0.0.0` و`show ipv6 route ::/0`: هل المسار مثبت؟ وما قفزته التالية؟
 2. إن لم يكن مثبتاً: `show running-config | include ip route` لترى الأمر، ثم `show ip route <القفزة التالية>` لترى إن كانت قابلة للوصول، و`show ip interface brief` لحالة الـ Interface.
-3. `ping` للـ Next Hop، ثم `ping` لعنوان خارجي بمصدر شبكة المستخدمين: `ping 198.51.100.10 source GigabitEthernet0/2`. نجاح الأول وفشل الثاني يشير إلى طريق العودة أو NAT.
-4. `traceroute` من جهاز مستخدم: أين يتوقف؟ عند R1 يعني أن R1 لا يجد مخرجاً، وبعده يعني أن المشكلة لاحقة.
+3. نفّذ `ping` للـ Next Hop، ثم `ping` لعنوان خارجي بمصدر شبكة المستخدمين: `ping 198.51.100.10 source GigabitEthernet0/2`. نجاح الأول وفشل الثاني يشير إلى طريق العودة أو NAT.
+4. نفّذ `traceroute` من جهاز مستخدم: أين يتوقف؟ عند R1 يعني أن R1 لا يجد مخرجاً، وبعده يعني أن المشكلة لاحقة.
 5. لـ IPv6: تحقق من `ipv6 unicast-routing`، ومن أن الأجهزة استلمت Default Gateway عبر RA، ومن صيغة الـ Next Hop.
 
 #### نقاط مهمة للامتحان
 
-- الـ Default Route `0.0.0.0 0.0.0.0` في IPv4 و`::/0` في IPv6، وAD الـ Static Route 1 افتراضياً.
+- الـ Default Route `0.0.0.0 0.0.0.0` في IPv4 و`::/0` في IPv6، والـ AD للـ Static Route هي 1 افتراضياً.
 - يظهر بالرمز `S*`، ورأس الجدول يعرض `Gateway of last resort is <القفزة التالية> to network 0.0.0.0`.
 - الـ Static Route المكتوب بعنوان Next Hop لا يُثبت في الجدول إذا كان الـ Next Hop غير قابل للوصول.
 - الـ Next Hop من نوع Link-local في IPv6 يتطلب ذكر الـ Exit Interface.
-- `ipv6 unicast-routing` شرط لتمرير IPv6، و`ip default-gateway` للـ Switch الذي لا يوجه فقط.
+- الأمر `ipv6 unicast-routing` شرط لتمرير IPv6، و`ip default-gateway` للـ Switch الذي لا يوجه فقط.
 
 #### أسئلة مراجعة
 
@@ -305,7 +305,7 @@ R1#
    <details><summary>الإجابة</summary>لأن `10.1.12.6` يقع في الشبكة `10.1.12.4/30` لا في `10.1.12.0/30`، ولا يوجد سطر يوصل إليه، فالـ Next Hop غير قابل للوصول ولا يُثبت المسار.</details>
 2. رفض IOS الأمر `ipv6 route ::/0 FE80::1` برسالة تطلب تحديد الـ Interface. ما الصيغة الصحيحة؟
    <details><summary>الإجابة</summary>`ipv6 route ::/0 GigabitEthernet0/3 FE80::1`، لأن عنوان Link-local يتكرر على كل الروابط فيجب ربطه بـ Interface.</details>
-3. Switch Catalyst من الطبقة الثانية فقط لا يرد على SSH من شبكة الإدارة البعيدة، مع أن عنوان SVI صحيح. ما الذي ينقصه غالباً؟
+3. لا يرد Switch Catalyst من الطبقة الثانية فقط على SSH من شبكة الإدارة البعيدة، مع أن عنوان SVI صحيح. ما الذي ينقصه غالباً؟
    <details><summary>الإجابة</summary>`ip default-gateway <عنوان الراوتر>`، لأن الـ Switch الذي لا يوجه لا يستخدم Routing Table للرد على الشبكات الأخرى.</details>
 4. الـ Default Route على R1 سليم، وping من R1 إلى `198.51.100.10` ينجح، لكن المستخدمين على `192.168.10.0/24` لا يصلون إليه. ما أول ما تشك فيه؟
    <details><summary>الإجابة</summary>طريق العودة: العناوين الخاصة لا تُوجه في الإنترنت، فيلزم NAT/PAT على R1 (أو مسار عودة عند الطرف الآخر في شبكة خاصة). ping من R1 نجح لأن مصدره عنوان الـ Interface العام.</details>
@@ -344,9 +344,9 @@ R1#
 **أعطال الصيغة الشائعة:**
 
 - **الشبكة لا تتوافق مع الـ Mask**، مثل `ip route 10.30.0.5 255.255.255.0 ...`. يرد IOS برسالة الخطأ `%Inconsistent address and mask` ولا يقبل الأمر، لأن عنوان الشبكة يجب أن تكون بتات الـ Host فيه أصفاراً.
-- **Mask خاطئ لكنه مقبول**، مثل `10.30.0.0 255.255.0.0` بدل `255.255.255.0`. يُقبل الأمر لأن `10.30.0.0` عنوان شبكة صالح لـ `/16` أيضاً، لكنه يغطي نطاقاً أوسع من المقصود، فقد يسحب حركة شبكات أخرى إلى الاتجاه الخطأ، أو يُغلب بمسار أدق.
-- **Next Hop خاطئ** يشير إلى جهاز ليس على الـ Link، أو إلى عنوان الـ Router نفسه.
-- **Administrative Distance خاطئة مكتوبة صراحة**؛ كتابة رقم في آخر الأمر يغير AD، فإن كان أكبر من الـ AD الخاصة بـ Routing Protocol يعلن الـ Prefix نفسه صار المسار عائماً لا يظهر.
+- **كتابة Mask خاطئ لكنه مقبول**، مثل `10.30.0.0 255.255.0.0` بدل `255.255.255.0`. يُقبل الأمر لأن `10.30.0.0` عنوان شبكة صالح لـ `/16` أيضاً، لكنه يغطي نطاقاً أوسع من المقصود، فقد يسحب حركة شبكات أخرى إلى الاتجاه الخطأ، أو يُغلب بمسار أدق.
+- **عنوان Next Hop خاطئ** يشير إلى جهاز ليس على الـ Link، أو إلى عنوان الـ Router نفسه.
+- **قيمة Administrative Distance خاطئة مكتوبة صراحة**؛ كتابة رقم في آخر الأمر يغير AD، فإن كان أكبر من الـ AD الخاصة بـ Routing Protocol يعلن الـ Prefix نفسه صار المسار عائماً لا يظهر.
 
 **الـ Static Route عبر شبكات متعددة الوصول:** عند ذكر Ethernet Interface وحدها يصبح المسار «متصلاً مباشرة» في نظر الـ Router، ويعتمد على Proxy ARP كما شرحنا في [3.2.a](#topic-3.2.a). والأسلوب الآمن هو استخدام الـ Next Hop أو الصيغة المحددة بالكامل.
 
@@ -382,7 +382,7 @@ C:\> tracert -d 10.30.0.20
   3     *        *        *     Request timed out.
 ```
 
-R1 (الـ Hop 1) رد، ولا رد بعده. لاحظ أن عدم ظهور R3 لا يعني أن الـ Packet لم تصله: رسالة ICMP Time Exceeded التي يولدها R3 موجهة إلى عنوان المستخدم، فإن لم يعرف R3 طريق العودة ضاعت هي أيضاً. نتحقق من الذهاب على R1 ثم نفحص R3 (مخرجات تمثيلية):
+ردّ R1 (الـ Hop 1)، ولا رد بعده. لاحظ أن عدم ظهور R3 لا يعني أن الـ Packet لم تصله: رسالة ICMP Time Exceeded التي يولدها R3 موجهة إلى عنوان المستخدم، فإن لم يعرف R3 طريق العودة ضاعت هي أيضاً. نتحقق من الذهاب على R1 ثم نفحص R3 (مخرجات تمثيلية):
 
 ```text
 R1# show ip route 10.30.0.20
@@ -414,7 +414,7 @@ R3# show ip route static
 S        192.168.10.0/24 [1/0] via 10.1.13.1
 ```
 
-**حالة ثانية — المسار لا يظهر:** على R3 (ولا Default Route عليه) أُضيف `ip route 10.40.0.0 255.255.255.0 10.1.34.2`، ولا يظهر في الجدول. `show ip route 10.1.34.2` يرد بأن الشبكة غير موجودة، لأن الـ Link `10.1.34.0/30` لم يُعنون بعد على الـ Interface. المسار سيُثبت تلقائياً حين تُضبط الـ Interface وتصبح up/up. وانتبه: لو احتوى جدول الـ Router على Default Route، فقد يحل IOS الـ Next Hop عبره ويثبت المسار نحو وجهة خاطئة، لذلك تحقق دائماً من السطر الذي يُحل به الـ Next Hop.
+**حالة ثانية — المسار لا يظهر:** على R3 (ولا Default Route عليه) أُضيف `ip route 10.40.0.0 255.255.255.0 10.1.34.2`، ولا يظهر في الجدول. والأمر `show ip route 10.1.34.2` يرد بأن الشبكة غير موجودة، لأن الـ Link `10.1.34.0/30` لم يُعنون بعد على الـ Interface. المسار سيُثبت تلقائياً حين تُضبط الـ Interface وتصبح up/up. وانتبه: لو احتوى جدول الـ Router على Default Route، فقد يحل IOS الـ Next Hop عبره ويثبت المسار نحو وجهة خاطئة، لذلك تحقق دائماً من السطر الذي يُحل به الـ Next Hop.
 
 | الأمر | ما يكشفه |
 |---|---|
@@ -427,7 +427,7 @@ S        192.168.10.0/24 [1/0] via 10.1.13.1
 
 - **نسيان مسار العودة** على الـ Router البعيد.
 - **خطأ في رقم الشبكة أو الـ Mask**، وخصوصاً Mask أوسع من المقصود يُقبل دون اعتراض.
-- **Next Hop ليس على شبكة متصلة** أو هو عنوان الـ Router نفسه.
+- **عنوان Next Hop ليس على شبكة متصلة** أو هو عنوان الـ Router نفسه.
 - **استخدام `/24` في أمر IPv4** بدل الـ Mask العشري، أو الـ Mask العشري في أمر IPv6.
 - **تجميع نطاق دون مسار Null0** فتنشأ Loop للـ Packets الموجهة إلى الأجزاء غير المستخدمة.
 - **الحكم بأن المسار غير موجود** من `show ip route` وحده، مع أنه مكتوب ولكنه غير مثبت بسبب الـ Next Hop.
@@ -450,7 +450,7 @@ S        192.168.10.0/24 [1/0] via 10.1.13.1
 
 #### أسئلة مراجعة
 
-1. ping من المستخدم إلى الـ Server يفشل، وtraceroute يظهر R1 ثم نجوماً فقط، بينما ping من R1 إلى الـ Server ينجح. الـ Server سليم ويصل إلى R3. ما الاحتمال الأقوى؟
+1. يفشل ping من المستخدم إلى الـ Server، ويُظهر traceroute ردّ R1 ثم نجوماً فقط، بينما ينجح ping من R1 إلى الـ Server. الـ Server سليم ويصل إلى R3. ما الاحتمال الأقوى؟
    <details><summary>الإجابة</summary>مسار العودة من R3 (أو من الـ Server) إلى شبكة المستخدمين مفقود أو خاطئ، فالطلب يصل ويضيع الرد، وتضيع معه رسائل traceroute من R3. نجح ping من R1 لأن مصدره عنوان على الـ Link الذي يعرفه R3.</details>
 2. كتب مهندس `ip route 10.30.0.0 255.255.0.0 10.1.13.2` وهو يقصد `10.30.0.0/24`. ما أثر ذلك؟
    <details><summary>الإجابة</summary>يُقبل الأمر لكنه يغطي `10.30.0.0/16` كاملاً، فيرسل إلى R3 حركة شبكات `10.30.x.0` أخرى قد تكون في مكان آخر، ما لم توجد لها مسارات أدق.</details>
@@ -566,7 +566,7 @@ srv$ traceroute -n 192.168.10.50
 
 #### الأخطاء الشائعة
 
-- **Mask `/24` بدل `/32`** فيتحول الـ Host Route إلى مسار شبكة كامل، أو يُرفض الأمر.
+- **كتابة Mask `/24` بدل `/32`** فيتحول الـ Host Route إلى مسار شبكة كامل، أو يُرفض الأمر.
 - **التوجيه غير المتماثل** بعد إضافة Host Route في اتجاه واحد عبر Firewall أو NAT.
 - **نسيان Host Route قديم** يسحب حركة Server نُقل إلى مكان آخر.
 - **ظن أن OSPF «أفضل» لأنه ديناميكي**؛ القرار هنا بأطول تطابق قبل أي شيء.
@@ -576,8 +576,8 @@ srv$ traceroute -n 192.168.10.50
 #### استكشاف الأعطال
 
 1. عند شكوى تخص عنواناً واحداً: `show ip route <العنوان>` يكشف فوراً إن كان Host Route هو الفائز.
-2. `show ip route static | include /32` و`show ipv6 route static` لجرد الـ Host Routes.
-3. traceroute من الطرفين لكشف عدم التماثل، ومقارنة مسار الذهاب بالعودة.
+2. استخدم `show ip route static | include /32` و`show ipv6 route static` لجرد الـ Host Routes.
+3. نفّذ traceroute من الطرفين لكشف عدم التماثل، ومقارنة مسار الذهاب بالعودة.
 4. إذا كانت الوجهة Null0، فكل الـ Packets تُسقط عمداً. يرد الـ Router افتراضياً برسائل ICMP Unreachable محدودة المعدل، وكثير من الشبكات تعطلها بـ `no ip unreachables` على الـ Interface Null0 فيصبح الإسقاط صامتاً؛ فلا تخلط بين ذلك وعطل في الطبقة الأولى، وابحث دائماً عن `Null0` في `show ip route <العنوان>`.
 5. بعد التعديل تحقق بـ `show ip cef <العنوان>` أن الـ Forwarding Table قد تحدّث.
 
@@ -586,8 +586,8 @@ srv$ traceroute -n 192.168.10.50
 - الـ Host Route قناعه `/32` (`255.255.255.255`) في IPv4 و`/128` في IPv6.
 - هو أدق سطر ممكن، فيغلب أي مسار شبكة أو تجميع أو افتراضي يطابق العنوان نفسه.
 - المسارات `L` في الجدول Host Routes ينشئها IOS لعناوين الـ Interfaces في الـ Router.
-- OSPF يعلن عناوين Loopback بـ Mask `/32` افتراضياً.
-- Host Route نحو `Null0` يسقط حركة عنوان واحد بعينه.
+- يعلن OSPF عناوين Loopback بـ Mask `/32` افتراضياً.
+- الـ Host Route نحو `Null0` يسقط حركة عنوان واحد بعينه.
 
 #### أسئلة مراجعة
 
@@ -617,7 +617,7 @@ srv$ traceroute -n 192.168.10.50
 
 #### الشرح
 
-**الـ Floating static route** Static Route احتياطي، تُرفع مسافته الإدارية عمداً فوق الـ Administrative Distance للمسار الأساسي نحو الـ Prefix نفسه. ما دام المسار الأساسي موجوداً في الجدول، يخسر العائم في مقارنة AD فلا يُثبت، أي إنه «يطفو» تحت السطح. وحين يختفي المسار الأساسي من الجدول، يصعد العائم ويُثبت تلقائياً، وحين يعود الأساسي يختفي العائم من جديد.
+**الـ Floating static route** هو Static Route احتياطي، تُرفع مسافته الإدارية عمداً فوق الـ Administrative Distance للمسار الأساسي نحو الـ Prefix نفسه. ما دام المسار الأساسي موجوداً في الجدول، يخسر العائم في مقارنة AD فلا يُثبت، أي إنه «يطفو» تحت السطح. وحين يختفي المسار الأساسي من الجدول، يصعد العائم ويُثبت تلقائياً، وحين يعود الأساسي يختفي العائم من جديد.
 
 **الصيغة:** رقم AD في آخر الأمر، من 1 إلى 255:
 
@@ -626,7 +626,7 @@ ip route 0.0.0.0 0.0.0.0 198.51.100.1 130
 ipv6 route ::/0 2001:db8:fffe:1::1 130
 ```
 
-**القاعدة الذهبية:** يجب أن تكون AD العائم **أكبر** من AD المسار الذي يحميه. إن كان الأساسي مساراً ثابتاً (AD 1)، فأي قيمة أكبر من 1 تكفي، مثل 5 أو 10. وإن كان الأساسي من OSPF (AD 110)، فيجب أن يكون العائم أكبر من 110، مثل 120 أو 130 أو 200. أما القيمة 255 فتعني «غير موثوق» ولا يُثبت المسار أبداً، فلا فائدة منها.
+**القاعدة الذهبية:** يجب أن تكون الـ AD للـ Floating Static Route **أكبر** من الـ AD للمسار الذي يحميه. إن كان الأساسي مساراً ثابتاً (AD 1)، فأي قيمة أكبر من 1 تكفي، مثل 5 أو 10. وإن كان الأساسي من OSPF (AD 110)، فيجب أن يكون العائم أكبر من 110، مثل 120 أو 130 أو 200. أما القيمة 255 فتعني «غير موثوق» ولا يُثبت المسار أبداً، فلا فائدة منها.
 
 **متى يختفي المسار الأساسي؟ هنا قلب الاستكشاف:**
 
@@ -653,7 +653,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-R1 يتعلم شبكة الموقع البعيد `10.20.0.0/16` عبر OSPF من R2 (الـ Link الأساسي)، ونريد Link احتياطياً ثابتاً عبر R3:
+يتعلم R1 شبكة الموقع البعيد `10.20.0.0/16` عبر OSPF من R2 (الـ Link الأساسي)، ونريد Link احتياطياً ثابتاً عبر R3:
 
 ```text
 R1(config)# ip route 10.20.0.0 255.255.0.0 10.1.13.2 130
@@ -688,7 +688,7 @@ Routing entry for 10.20.0.0/16
 
 المسار «الاحتياطي» صار هو الأساسي دائماً، لأن 100 أقل من 110، والـ Link عبر R3 يحمل الحركة كلها. الإصلاح: `no ip route 10.20.0.0 255.255.0.0 10.1.13.2 100` ثم إعادة كتابته بالقيمة 130.
 
-| المسار الأساسي | AD الأساسي | AD عائم مناسب | ملاحظة |
+| المسار الأساسي | الـ AD للأساسي | الـ AD المناسبة للعائم | ملاحظة |
 |---|---|---|---|
 | ثابت | 1 | 5 أو 10 | يحتاج تتبعاً إن كان على Ethernet |
 | EIGRP داخلي | 90 | 95 أو أكثر | — |
@@ -697,7 +697,7 @@ Routing entry for 10.20.0.0/16
 
 #### الأخطاء الشائعة
 
-- **AD العائم أقل من AD الأساسي أو مساوية له**، فيصبح أساسياً، أو يتقاسم الحركة معه إن كان الأساسي مساراً ثابتاً بالمسافة نفسها.
+- **الـ AD للعائم أقل من الـ AD للأساسي أو مساوية لها**، فيصبح أساسياً، أو يتقاسم الحركة معه إن كان الأساسي مساراً ثابتاً بالمسافة نفسها.
 - **الاعتماد على العائم خلف Ethernet Link دون تتبع**، فلا يحدث التحويل عند سقوط ما بعد المزود.
 - **التحقق بـ `show ip route` قبل العطل** والاستنتاج أن العائم غير موجود.
 - **تحويل في اتجاه واحد فقط** دون مسار احتياطي مقابل على الطرف الآخر.
@@ -706,27 +706,27 @@ Routing entry for 10.20.0.0/16
 
 #### استكشاف الأعطال
 
-1. `show running-config | include route` لترى العائم ورقم AD المكتوب في آخره.
-2. `show ip route <البادئة>` في الوضع الطبيعي: يجب أن يظهر الأساسي. إن ظهر الثابت بالمسافة المرفوعة، فالأساسي غائب أو AD العائم أقل من اللازم.
+1. استخدم `show running-config | include route` لترى العائم ورقم الـ AD المكتوب في آخره.
+2. افحص `show ip route <البادئة>` في الوضع الطبيعي: يجب أن يظهر الأساسي. إن ظهر الثابت بالمسافة المرفوعة، فالأساسي غائب أو الـ AD للعائم أقل من اللازم.
 3. محاكاة العطل (في نافذة صيانة): أسقط الـ Link الأساسي، وراقب `show ip route` وسجل `ADJCHG`، وقِس زمن التحويل بـ ping مستمر.
 4. إن لم يحدث التحويل: هل المسار الأساسي ما زال مثبتاً لأن الـ Interface بقيت up؟ هنا يلزم التتبع.
 5. بعد التحويل: `traceroute` من الطرفين للتأكد من أن العودة تمر من الطريق الاحتياطي أيضاً.
 
 #### نقاط مهمة للامتحان
 
-- العائم Static Route بـ Administrative Distance أكبر من مسافة المسار الأساسي للـ Prefix نفسه.
+- العائم هو Static Route بـ Administrative Distance أكبر من مسافة المسار الأساسي للـ Prefix نفسه.
 - لا يظهر في `show ip route` إلا بعد اختفاء الأساسي، ويظهر بالقيمة المرفوعة مثل `[130/0]`.
-- لحماية مسار OSPF يجب أن تكون AD العائم أكبر من 110، ولحماية Static Route أكبر من 1.
+- لحماية مسار OSPF يجب أن تكون الـ AD للعائم أكبر من 110، ولحماية Static Route أكبر من 1.
 - الـ Static Route عبر Ethernet لا يُحذف عند عطل بعيد ما دامت الـ Interface up، فلا يتحول إلى العائم دون تتبع.
 - الصيغة نفسها في IPv6 مع رقم AD في آخر الأمر.
 
 #### أسئلة مراجعة
 
-1. ما AD المناسبة لـ Static Route احتياطي لمسار يتعلمه الـ Router من OSPF؟ وماذا يحدث لو اخترت 90؟
+1. ما الـ AD المناسبة لـ Static Route احتياطي لمسار يتعلمه الـ Router من OSPF؟ وماذا يحدث لو اخترت 90؟
    <details><summary>الإجابة</summary>أي قيمة أكبر من 110 وأقل من 255، مثل 130. لو اخترت 90 لغلب الثابت OSPF دائماً وصار هو المسار الأساسي.</details>
 2. ظهر في الجدول `S* 0.0.0.0/0 [5/0] via 198.51.100.1`. ماذا تستنتج؟
    <details><summary>الإجابة</summary>أن الشبكة تعمل على الـ Floating Static Route الاحتياطي (AD 5)، وأن المسار الأساسي (غالباً ثابت بمسافة 1) غير موجود في الجدول حالياً.</details>
-3. Default Route أساسي `ip route 0.0.0.0 0.0.0.0 203.0.113.1` وعائم بمسافة 10 نحو مزود ثانٍ. تعطل الـ Router لدى المزود الأول ولم يتحول R1. لماذا؟
+3. على R1 مسار Default Route أساسي `ip route 0.0.0.0 0.0.0.0 203.0.113.1` وآخر عائم بمسافة 10 نحو مزود ثانٍ. تعطل الـ Router لدى المزود الأول ولم يتحول R1. لماذا؟
    <details><summary>الإجابة</summary>لأن الـ Interface على R1 بقيت up والـ Next Hop ما زال على شبكة متصلة، فالمسار الأساسي لم يُحذف. يلزم IP SLA مع التتبع لحذفه عند فشل الوصول.</details>
 4. كيف تعرف أن مساراً عائماً مضبوط على الـ Router إذا لم يظهر في `show ip route`؟
    <details><summary>الإجابة</summary>من `show running-config | include ip route`، حيث يظهر رقم AD في آخر الأمر.</details>
@@ -749,11 +749,11 @@ Routing entry for 10.20.0.0/16
 
 يقع هذا الموضوع تحت الهدف 3.3 «اضبط OSPFv2 لـ IPv4 وOSPFv3 لـ IPv6 في Area واحدة» (Configure single area OSPFv2 for IPv4 and OSPFv3 for IPv6). والجديد في الإصدار 2.0 أن **OSPFv3** صار جزءاً صريحاً من الهدف، وأن المصادقة مستثناة نصاً من موضوع الـ Adjacency.
 
-**OSPF (Open Shortest Path First)** Routing Protocol داخلي مفتوح من نوع **حالة الـ Links (Link-state)**. كل Router يصف روابطه في **إعلانات حالة الـ Links (LSA)**، وتنتشر الإعلانات داخل **الـ Area** حتى يملك كل Router نسخة متطابقة من **قاعدة بيانات حالة الـ Links (LSDB)**، ثم يحسب كل Router أقصر طريق بخوارزمية **SPF** (Dijkstra). و«Area واحدة» في CCNA تعني عادة **الـ Area 0 (Backbone)**. لكن لا يتبادل جهازا Router أي إعلان قبل أن يصبحا **Neighbors** ثم **متجاورين بالكامل (Fully adjacent)**.
+**OSPF (Open Shortest Path First)** هو Routing Protocol داخلي مفتوح من نوع **حالة الـ Links (Link-state)**. كل Router يصف روابطه في **إعلانات حالة الـ Links (LSA)**، وتنتشر الإعلانات داخل **الـ Area** حتى يملك كل Router نسخة متطابقة من **قاعدة بيانات حالة الـ Links (LSDB)**، ثم يحسب كل Router أقصر طريق بخوارزمية **SPF** (Dijkstra). و«Area واحدة» في CCNA تعني عادة **الـ Area 0 (Backbone)**. لكن لا يتبادل جهازا Router أي إعلان قبل أن يصبحا **Neighbors** ثم **متجاورين بالكامل (Fully adjacent)**.
 
 **رسائل OSPF الخمس:** Hello (النوع 1) للـ Neighbor Discovery وإبقاء العلاقة، وDatabase Description أو DBD (النوع 2) لملخص القاعدة، وLink-State Request أو LSR (النوع 3) لطلب إعلانات ناقصة، وLink-State Update أو LSU (النوع 4) لحمل الإعلانات، وLink-State Acknowledgment أو LSAck (النوع 5) للتأكيد. تُحمل كلها مباشرة فوق IP برقم البروتوكول **89** (وفي IPv6 قيمة Next Header هي 89 أيضاً).
 
-**حالات الـ Adjacency بالترتيب:** Down (لا Hello) ← Init (وصلت Hello من الـ Neighbor لكنه لم يذكرنا فيها) ← 2-Way (كل منا يرى الآخر في Hello؛ هنا يُنتخب DR/BDR على شبكات Broadcast، وتتوقف عندها العلاقة بين جهازي Router من نوع DROTHER وهذا طبيعي) ← ExStart (تحديد Master وSlave لتبادل القاعدة؛ صاحب Router ID الأعلى يصبح Master) ← Exchange (تبادل DBD) ← Loading (طلب الناقص بـ LSR واستلامه بـ LSU) ← Full (القاعدتان متطابقتان).
+**حالات الـ Adjacency بالترتيب:** Down (لا Hello) ← Init (وصلت Hello من الـ Neighbor لكنه لم يذكرنا فيها) ← 2-Way (كل منا يرى الآخر في Hello؛ هنا يُنتخب DR/BDR على شبكات Broadcast، وتتوقف عندها العلاقة بين جهازي Router من نوع DROTHER وهذا طبيعي) ← ExStart (تحديد Master وSlave لتبادل القاعدة؛ صاحب أعلى Router ID يصبح Master) ← Exchange (تبادل DBD) ← Loading (طلب الناقص بـ LSR واستلامه بـ LSU) ← Full (القاعدتان متطابقتان).
 
 **ما يجب أن يتطابق في Hello على طرفي الـ Link حتى يتكون الـ Adjacency:**
 
@@ -777,7 +777,7 @@ Routing entry for 10.20.0.0/16
 - يحتاج `ipv6 unicast-routing` على الـ Router.
 - يرسل Hello من **عنوان Link-local** للـ Interface إلى `FF02::5` (كل الـ OSPF Routers)، ويستخدم `FF02::6` للـ DR/BDR، مقابل `224.0.0.5` و`224.0.0.6` في OSPFv2. لذلك تظهر الـ Neighbors والـ Next Hops بعناوين `FE80::`.
 - **لا يشترط تطابق الـ Prefix** على الـ Link لتكوين الـ Adjacency، لأنه يعمل على مستوى الـ Link لا الـ Subnet؛ بينما تبقى الـ Area والـ Timers والـ MTU ونوع الشبكة كلها شروطاً.
-- **Router ID ما زال رقماً بطول 32 بت بصيغة IPv4**، وإن لم يجد الـ Router عنوان IPv4 يأخذه منه وجب ضبطه يدوياً.
+- **الـ Router ID ما زال رقماً بطول 32 بت بصيغة IPv4**، وإن لم يجد الـ Router عنوان IPv4 يأخذه منه وجب ضبطه يدوياً.
 - عملية OSPFv3 مستقلة تماماً عن OSPFv2: لها واجهاتها السلبية ومؤقتاتها وتكاليفها.
 
 ```mermaid
@@ -798,7 +798,7 @@ sequenceDiagram
 
 #### مثال عملي
 
-R1 وR2 على الـ Link `10.1.12.0/30` و`2001:db8:12::/64`، وكلاهما يشغل OSPFv2 وOSPFv3 في الـ Area 0:
+يقع R1 وR2 على الـ Link `10.1.12.0/30` و`2001:db8:12::/64`، وكلاهما يشغل OSPFv2 وOSPFv3 في الـ Area 0:
 
 ```text
 R1(config)# ipv6 unicast-routing
@@ -852,37 +852,37 @@ R2# show ipv6 ospf interface GigabitEthernet0/0
 #### الأخطاء الشائعة
 
 - **رقم Area مختلف** أو **Timers مختلفة** على طرف واحد.
-- **Wildcard خاطئ** في أمر `network` فلا يُفعّل OSPFv2 على الـ Interface المقصودة.
+- **كتابة Wildcard Mask خاطئ** في أمر `network` فلا يُفعّل OSPFv2 على الـ Interface المقصودة.
 - **جعل Interface تصل بين جهازي Router سلبيةً**، أو نسيان أن قائمة الـ Interfaces السلبية مستقلة في OSPFv3.
 - **نسيان `ipv6 unicast-routing`** أو تفعيل OSPFv2 فقط على الـ Interface وتوقع ظهور OSPFv3 Neighbors.
 - **عدم ضبط Router ID لـ OSPFv3** على Router بلا أي عنوان IPv4، فلا تبدأ العملية.
-- **MTU مختلف** فيعلق الـ Adjacency في ExStart، و**الظن أن `2WAY/DROTHER` عطل**.
+- **اختلاف الـ MTU** فيعلق الـ Adjacency في ExStart، و**الظن أن `2WAY/DROTHER` عطل**.
 
 #### استكشاف الأعطال
 
-1. `show ip ospf neighbor` و`show ipv6 ospf neighbor`: غياب الـ Neighbor يعني أن Hello لا تصل أو تُرفض؛ التوقف في `INIT` يعني اتجاهاً واحداً؛ التوقف في `EXSTART/EXCHANGE` يشير إلى MTU.
-2. `show ip ospf interface <if>` و`show ipv6 ospf interface <if>` على الطرفين: قارن الـ Area والـ Timers ونوع الشبكة وحالة Passive.
-3. `show ip protocols` و`show ipv6 protocols` لمراجعة الـ Interfaces والشبكات المفعلة والـ Interfaces السلبية.
-4. `ping` لعنوان الـ Neighbor (وفي IPv6 لعنوان Link-local مع الـ Interface)، والتأكد من أن قائمة تحكم لا تمنع البروتوكول 89 أو عناوين `224.0.0.5` و`FF02::5`.
+1. افحص `show ip ospf neighbor` و`show ipv6 ospf neighbor`: غياب الـ Neighbor يعني أن Hello لا تصل أو تُرفض؛ التوقف في `INIT` يعني اتجاهاً واحداً؛ التوقف في `EXSTART/EXCHANGE` يشير إلى MTU.
+2. افحص `show ip ospf interface <if>` و`show ipv6 ospf interface <if>` على الطرفين: قارن الـ Area والـ Timers ونوع الشبكة وحالة Passive.
+3. استخدم `show ip protocols` و`show ipv6 protocols` لمراجعة الـ Interfaces والشبكات المفعلة والـ Interfaces السلبية.
+4. نفّذ `ping` لعنوان الـ Neighbor (وفي IPv6 لعنوان Link-local مع الـ Interface)، وتأكد من أن قائمة تحكم لا تمنع البروتوكول 89 أو عناوين `224.0.0.5` و`FF02::5`.
 5. في بيئة Lab: `debug ip ospf hello` و`debug ip ospf adj` (و`debug ipv6 ospf hello`) تُظهر سبب الرفض مثل عدم تطابق المعاملات.
 
 #### نقاط مهمة للامتحان
 
 - حالات الـ Adjacency: Down ← Init ← 2-Way ← ExStart ← Exchange ← Loading ← Full.
-- شروط الـ Adjacency: Area وTimers Hello/Dead متطابقة، شبكة وMask متطابقان في OSPFv2، Router ID فريد، MTU متطابق، ونوع شبكة متوافق.
-- Hello كل 10 ثوانٍ وDead 40 على Ethernet وP2P، إلى `224.0.0.5` في OSPFv2 و`FF02::5` في OSPFv3.
-- OSPFv3 يُفعّل على الـ Interface، ويستخدم عناوين Link-local للـ Neighbors والـ Next Hops، ويحتاج Router ID بطول 32 بت.
+- شروط الـ Adjacency: تطابق الـ Area ومؤقتي Hello/Dead، وتطابق الشبكة والـ Mask في OSPFv2، وتفرّد الـ Router ID، وتطابق الـ MTU، وتوافق نوع الشبكة.
+- تُرسل Hello كل 10 ثوانٍ ومؤقت Dead هو 40 ثانية على Ethernet وP2P، إلى `224.0.0.5` في OSPFv2 و`FF02::5` في OSPFv3.
+- يُفعّل OSPFv3 على الـ Interface، ويستخدم عناوين Link-local للـ Neighbors والـ Next Hops، ويحتاج Router ID بطول 32 بت.
 - رقم العملية محلي، والـ Interface السلبية تعلن شبكتها دون تكوين Adjacency.
 
 #### أسئلة مراجعة
 
 1. يظهر R2 في الـ Neighbor Table على R1 في الحالة `INIT` فقط. ما المعنى؟
-   <details><summary>الإجابة</summary>R1 يستقبل Hello من R2، لكن R2 لا يذكر معرّف R1 فيها، أي إن Hello التي يرسلها R1 لا تصل إلى R2 أو تُرفض هناك. الاتصال في اتجاه واحد فعلياً (قائمة تحكم أو مشكلة في الطبقة الثانية في اتجاه واحد).</details>
+   <details><summary>الإجابة</summary>يستقبل R1 رسائل Hello من R2، لكن R2 لا يذكر معرّف R1 فيها، أي إن Hello التي يرسلها R1 لا تصل إلى R2 أو تُرفض هناك. الاتصال في اتجاه واحد فعلياً (قائمة تحكم أو مشكلة في الطبقة الثانية في اتجاه واحد).</details>
 2. على Link واحد عنوان R1 `10.1.12.1/30` وعنوان R2 `10.1.12.2/29`. هل يتكون Adjacency في OSPFv2؟ وماذا لو كان طرفا الـ Link في OSPFv3 يحملان IPv6 Prefixes مختلفة؟
    <details><summary>الإجابة</summary>في OSPFv2 لا، لأن الـ Mask في Hello مختلف على شبكة Broadcast. في OSPFv3 يتكون الـ Adjacency لأنه يعتمد على عناوين Link-local ولا يتحقق من تطابق الـ Prefix.</details>
-3. Router ليس عليه أي عنوان IPv4، وفُعل عليه `ipv6 router ospf 1`. ما المشكلة المتوقعة؟ وما الحل؟
+3. فُعّل `ipv6 router ospf 1` على Router ليس عليه أي عنوان IPv4. ما المشكلة المتوقعة؟ وما الحل؟
    <details><summary>الإجابة</summary>لا يستطيع اختيار Router ID فلا تعمل العملية. الحل ضبط `router-id` يدوياً بصيغة IPv4 داخل `ipv6 router ospf 1`.</details>
-4. Neighbor عالق بين `EXSTART` و`EXCHANGE`. ما أول ما تفحصه؟
+4. علِق Neighbor بين `EXSTART` و`EXCHANGE`. ما أول ما تفحصه؟
    <details><summary>الإجابة</summary>الـ MTU على الـ Interface في الطرفين بـ `show interfaces` أو `show ip ospf interface`.</details>
 5. لماذا يظهر الـ Neighbor في `show ipv6 ospf neighbor` بمعرّف مثل `10.0.0.2` مع أن البروتوكول لـ IPv6؟
    <details><summary>الإجابة</summary>لأن عمود Neighbor ID يعرض Router ID، وهو في OSPFv3 أيضاً رقم 32 بت يُكتب بصيغة IPv4، ولا علاقة له بعناوين IPv6.</details>
@@ -916,7 +916,7 @@ R2# show ipv6 ospf interface GigabitEthernet0/0
 - **لا انتخاب لـ DR ولا BDR**، لأن الـ Link لا يربط إلا بين Neighbor واحد في كل طرف، فلا فائدة من Router مركزي.
 - **لا مؤقت انتظار (Wait timer)**: على شبكة Broadcast ينتظر الـ Router حتى 40 ثانية (قيمة Dead) قبل الانتخاب، أما على P2P فينتقل الـ Adjacency إلى Full مباشرة، فيتقارب الـ Link أسرع.
 - **لا LSA من النوع 2 (Network LSA)** لهذا الـ Link، فتصبح قاعدة البيانات أصغر وأبسط.
-- Hello إلى `224.0.0.5` (أو `FF02::5`)، كل 10 ثوانٍ وDead بعد 40 افتراضياً، مثل Broadcast.
+- تُرسل Hello إلى `224.0.0.5` (أو `FF02::5`) كل 10 ثوانٍ، ومؤقت Dead هو 40 ثانية افتراضياً، مثل Broadcast.
 - في `show ip ospf neighbor` يظهر الدور شرطة: `FULL/  -`.
 
 **لماذا نغير Ethernet إلى P2P؟** أغلب الـ Links بين الـ Routers اليوم من نوع Ethernet، وكثير منها Link بين جهازي Router فقط، مثل `10.1.12.0/30` بين R1 وR2. تركه على Broadcast يعني انتخاباً بلا فائدة، وتأخيراً في التقارب، وLSA إضافية. فيُضبط على الـ Interface في الطرفين:
@@ -980,7 +980,7 @@ Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
 
 لاحظ اختفاء DR/BDR، وظهور الأولوية 0 في عمود `Pri` لأنها لا تُستخدم على هذا النوع. وتغيير نوع الشبكة يعيد تكوين الـ Adjacency، فنفذه في نافذة صيانة.
 
-**تذكرة عطل:** بعد أن غيّر مهندس R1 وحده إلى P2P، صار الـ Adjacency Full لكن شبكات R2 غابت عن جدول R1. `show ip ospf interface` على الطرفين أظهر `POINT_TO_POINT` على R1 و`BROADCAST` على R2. الإصلاح: الأمر نفسه على R2.
+**تذكرة عطل:** بعد أن غيّر مهندس R1 وحده إلى P2P، صار الـ Adjacency Full لكن شبكات R2 غابت عن جدول R1. وعند فحص `show ip ospf interface` على الطرفين ظهر `POINT_TO_POINT` على R1 و`BROADCAST` على R2. الإصلاح: الأمر نفسه على R2.
 
 #### الأخطاء الشائعة
 
@@ -992,14 +992,14 @@ Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
 
 #### استكشاف الأعطال
 
-1. `show ip ospf interface <if>` و`show ipv6 ospf interface <if>` على الطرفين: قارن `Network Type`.
+1. قارن `Network Type` في `show ip ospf interface <if>` و`show ipv6 ospf interface <if>` على الطرفين.
 2. إذا كان الـ Adjacency Full والمسارات ناقصة: اشتبه بعدم تطابق نوع الشبكة، وافحص `show ip ospf database` بحثاً عن Network LSA غير متوقعة.
 3. إذا لم يتكون الـ Adjacency بعد تغيير النوع: قارن الـ Timers، فقد يكون النوع الآخر (مثل NBMA) بـ Timers مختلفة.
-4. `show ip ospf neighbor`: على P2P يجب ألا ترى DR أو BDR.
+4. افحص `show ip ospf neighbor`: على P2P يجب ألا ترى DR أو BDR.
 
 #### نقاط مهمة للامتحان
 
-- Ethernet نوعه Broadcast افتراضياً، والتسلسلي بـ HDLC/PPP نوعه Point-to-point.
+- نوع Ethernet هو Broadcast افتراضياً، ونوع التسلسلي بـ HDLC/PPP هو Point-to-point.
 - نوع P2P لا ينتخب DR/BDR، ولا ينتظر Wait timer، ولا يولد LSA من النوع 2.
 - الأمر `ip ospf network point-to-point` لـ OSPFv2 و`ipv6 ospf network point-to-point` لـ OSPFv3، على الطرفين.
 - الحالة الطبيعية للـ Neighbor على P2P هي `FULL/  -`.
@@ -1034,7 +1034,7 @@ Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
 
 على شبكة **متعددة الوصول (Multi-access)** مثل Ethernet قد يجتمع عدة Routers في VLAN واحدة. لو كوّن كل Router Adjacency كاملاً مع كل الآخرين، لاحتجنا n(n−1)/2 علاقة Full، ولأغرق كل تغيير الشبكة بنسخ متكررة من الإعلان نفسه. لذلك يعرّف OSPF على النوع **Broadcast** دورين:
 
-- **الموجّه المعيّن (Designated Router - DR):** نقطة مركزية. كل الـ Routers تكوّن Full معه، وهو يولّد **LSA النوع 2 (Network LSA)** التي تصف الشبكة المشتركة وأعضاءها.
+- **الموجّه المعيّن (Designated Router - DR):** نقطة مركزية. كل الـ Routers تكوّن Full معه، وهو يولّد **الـ LSA من النوع 2 (Network LSA)** التي تصف الشبكة المشتركة وأعضاءها.
 - **الموجّه المعيّن الاحتياطي (Backup DR - BDR):** يكوّن Full مع الجميع أيضاً، ويراقب الـ DR بصمت، فإن سقط حل محله فور اكتشاف سقوطه (بانتهاء Dead أو سقوط الـ Interface) دون إعادة بناء العلاقات من الصفر.
 - **البقية DROTHER:** تكوّن علاقات Full مع الـ DR والـ BDR فقط، وتبقى علاقاتها ببعضها في **2-Way**، وهذا طبيعي تماماً.
 
@@ -1096,8 +1096,8 @@ R1# show ip ospf interface GigabitEthernet0/0 | include State|Designated|Backup
 
 | الخطوة | النتيجة |
 |---|---|
-| سقوط R4 | R3 (BDR) يصبح DR فوراً |
-| انتخاب BDR جديد بين R1 (أولوية 1) وR2 (أولوية 0) | R1 يصبح BDR، وR2 لا يترشح |
+| سقوط R4 | يصبح R3 (الـ BDR) هو الـ DR فوراً |
+| انتخاب BDR جديد بين R1 (أولوية 1) وR2 (أولوية 0) | يصبح R1 هو الـ BDR، ولا يترشح R2 |
 | عودة R4 بأولوية 100 | يبقى DROTHER؛ الانتخاب غير استباقي |
 | لاستعادة التصميم | `clear ip ospf process` على R3 ثم R1 في نافذة صيانة |
 
@@ -1112,26 +1112,26 @@ R1# show ip ospf interface GigabitEthernet0/0 | include State|Designated|Backup
 
 #### استكشاف الأعطال
 
-1. `show ip ospf neighbor` و`show ipv6 ospf neighbor`: من DR ومن BDR؟ وهل علاقاتك معهما Full؟
-2. `show ip ospf interface <if>`: أولوية الـ Interface وحالتها وعناوين DR وBDR.
+1. افحص `show ip ospf neighbor` و`show ipv6 ospf neighbor`: من DR ومن BDR؟ وهل علاقاتك معهما Full؟
+2. افحص `show ip ospf interface <if>`: أولوية الـ Interface وحالتها وعناوين DR وBDR.
 3. إذا كانت كل العلاقات `2WAY`: هل الأولوية 0 على كل الـ Routers؟ عندها لا DR، فلا Full.
 4. إذا لم يكن DR هو المتوقع: راجع ترتيب الإقلاع والطبيعة غير الاستباقية قبل الشك في الإعداد.
-5. `show ip ospf database network` لرؤية Network LSA التي يولدها الـ DR وأعضاء الشبكة فيها.
+5. استخدم `show ip ospf database network` لرؤية Network LSA التي يولدها الـ DR وأعضاء الشبكة فيها.
 
 #### نقاط مهمة للامتحان
 
 - الأولوية الافتراضية 1، والمدى 0–255، والأعلى يفوز، ثم أعلى Router ID.
 - الأولوية 0 تمنع الترشح، والانتخاب غير استباقي.
 - الـ DROTHERs تبقى في 2-Way فيما بينها، وفي Full مع الـ DR والـ BDR فقط.
-- AllSPFRouters `224.0.0.5` / `FF02::5`، وAllDRouters `224.0.0.6` / `FF02::6`.
-- الـ DR يولد LSA النوع 2، ونوع Broadcast هو الافتراضي على Ethernet.
+- عنوان AllSPFRouters هو `224.0.0.5` / `FF02::5`، وعنوان AllDRouters هو `224.0.0.6` / `FF02::6`.
+- الـ DR يولد الـ LSA من النوع 2، ونوع Broadcast هو الافتراضي على Ethernet.
 
 #### أسئلة مراجعة
 
 1. ثلاثة Routers بالأولوية الافتراضية وRouter IDs هي `10.0.0.1` و`10.0.0.2` و`10.0.0.3` أقلعت معاً. من DR ومن BDR؟
    <details><summary>الإجابة</summary>عند تعادل الأولويات يفوز أعلى RID: `10.0.0.3` هو DR و`10.0.0.2` هو BDR.</details>
 2. أُضيف Router رابع بأولوية 200 إلى الشبكة السابقة. ما دوره؟
-   <details><summary>الإجابة</summary>DROTHER، لأن الانتخاب غير استباقي؛ لا يصبح DR إلا إذا سقط DR وBDR أو أُعيد الانتخاب.</details>
+   <details><summary>الإجابة</summary>يبقى DROTHER، لأن الانتخاب غير استباقي؛ لا يصبح DR إلا إذا سقط DR وBDR أو أُعيد الانتخاب.</details>
 3. كم علاقة Full تتكون على شبكة Broadcast فيها ستة Routers، مع DR وBDR؟
    <details><summary>الإجابة</summary>2×6−3 = 9: أربعة DROTHERs لكل منها علاقتان (8) إضافة إلى علاقة DR–BDR.</details>
 4. كل الـ Neighbors على شبكة Ethernet عالقة في `2WAY/DROTHER` ولا تُتبادل أي مسارات. ما السبب المرجح؟
@@ -1165,7 +1165,7 @@ R1# show ip ospf interface GigabitEthernet0/0 | include State|Designated|Backup
 
 **OSPFv3 والـ RID:** رغم أن OSPFv3 يوجه IPv6، فإن RID فيه ما زال 32 بت بصيغة IPv4، ويُختار بالقواعد نفسها من **عناوين IPv4** على الـ Router. فإذا كان الـ Router يعمل بـ IPv6 فقط ولا يملك أي عنوان IPv4، لا يجد ما يختاره، فترفض العملية العمل وتُسجل رسالة تطلب ضبط RID يدوياً، مثل `%OSPFv3-4-NORTRID: ... could not pick a router-id, please configure manually`. والحل `router-id 10.0.0.x` داخل `ipv6 router ospf`.
 
-**RID المكرر:** إذا حمل جهازا Router الـ RID نفسه:
+**تكرار الـ RID:** إذا حمل جهازا Router الـ RID نفسه:
 
 - **على Link مباشر بينهما:** لا يتكون الـ Adjacency، ويسجل الـ Router رسالة تفيد اكتشاف Router ID مكرر من الـ Neighbor على Interface معينة.
 - **في الـ Area نفسها دون Adjacency مباشر:** كل منهما يولد LSA من النوع 1 بالمعرّف نفسه، فيعتبر الآخرون أن LSA الأحدث تستبدل الأقدم، فتتقلب قاعدة البيانات وتتأرجح المسارات وتختفي شبكات أحد الجهازين، مع رسائل سجل متكررة.
@@ -1196,7 +1196,7 @@ flowchart TD
 
 الـ RID هو `10.0.0.5`: القاعدة الثانية تسبق الثالثة، فالـ Loopback يفوز رغم أن `192.168.50.1` أعلى، وLoopback1 مستبعد لأنه down.
 
-**تذكرة عطل — RID مكرر:** بعد نسخ إعداد R3 إلى Router جديد R6 ونسيان تعديله، ظهر في سجل R2 (مخرجات تمثيلية):
+**تذكرة عطل — تكرار الـ RID:** بعد نسخ إعداد R3 إلى Router جديد R6 ونسيان تعديله، ظهر في سجل R2 (مخرجات تمثيلية):
 
 ```text
 %OSPF-4-DUP_RTRID_NBR: OSPF detected duplicate router-id 10.0.0.3 from 10.1.26.6 on interface GigabitEthernet0/2
@@ -1217,35 +1217,35 @@ R6# show ip protocols | include Router ID
   Router ID 10.0.0.6
 ```
 
-لاحظ الرسالة التي تذكّر بأن RID الجديد لا يُطبق دون إعادة تشغيل العملية. والتحقق لـ OSPFv3 بـ `show ipv6 ospf | include ID` أو `show ipv6 protocols`.
+لاحظ الرسالة التي تذكّر بأن الـ RID الجديد لا يُطبق دون إعادة تشغيل العملية. والتحقق لـ OSPFv3 بـ `show ipv6 ospf | include ID` أو `show ipv6 protocols`.
 
 #### الأخطاء الشائعة
 
 - **تغيير `router-id` دون `clear ip ospf process`** والظن أنه طُبق.
 - **نسخ إعداد Router إلى آخر** مع سطر `router-id` نفسه.
-- **Router يعمل بـ IPv6 فقط دون RID يدوي لـ OSPFv3**.
+- **تشغيل Router بـ IPv6 فقط دون RID يدوي لـ OSPFv3**.
 - **الظن أن RID يجب أن يكون قابلاً للوصول** أو أنه عنوان الـ Interface التي تكوّن الـ Adjacency.
 - **توقع تغير RID تلقائياً** بعد إضافة Loopback أعلى.
 - **نسيان أن Loopback في حالة down لا يُحتسب**.
 
 #### استكشاف الأعطال
 
-1. `show ip protocols` و`show ip ospf` (والمقابلان لـ IPv6): ما RID الحالي لكل عملية؟
-2. ابحث في السجل عن رسائل RID المكرر: `show logging | include DUP_RTRID`.
-3. `show ip ospf database router` لرؤية LSAs النوع 1 والمعلن لكل منها؛ وجود LSA تتغير باستمرار لمعرّف واحد علامة تكرار في الـ Area.
+1. افحص `show ip protocols` و`show ip ospf` (والمقابلَين لـ IPv6): ما الـ RID الحالي لكل عملية؟
+2. ابحث في السجل عن رسائل تكرار الـ RID: `show logging | include DUP_RTRID`.
+3. استخدم `show ip ospf database router` لرؤية الـ LSAs من النوع 1 والمعلن لكل منها؛ وجود LSA تتغير باستمرار لمعرّف واحد علامة تكرار في الـ Area.
 4. بعد أي تعديل: `clear ip ospf process` و`clear ipv6 ospf process` في نافذة صيانة، ثم تحقق من الـ Neighbors.
 
 #### نقاط مهمة للامتحان
 
 - ترتيب الاختيار: `router-id` يدوي، ثم أعلى IPv4 على Loopback في حالة up، ثم أعلى IPv4 على Interface فعلية في حالة up.
-- RID بطول 32 بت بصيغة IPv4 في OSPFv2 وOSPFv3 معاً.
-- RID الجديد لا يُطبق إلا بعد `clear ip ospf process` أو إعادة التشغيل.
-- RID يجب أن يكون فريداً؛ التكرار على Link مباشر يمنع الـ Adjacency.
-- Router بلا أي عنوان IPv4 يحتاج RID يدوياً ليعمل OSPFv3.
+- الـ RID بطول 32 بت بصيغة IPv4 في OSPFv2 وOSPFv3 معاً.
+- الـ RID الجديد لا يُطبق إلا بعد `clear ip ospf process` أو إعادة التشغيل.
+- يجب أن يكون الـ RID فريداً؛ التكرار على Link مباشر يمنع الـ Adjacency.
+- يحتاج الـ Router الذي لا يملك أي عنوان IPv4 إلى RID يدوي ليعمل OSPFv3.
 
 #### أسئلة مراجعة
 
-1. Router له Loopback0 `172.16.0.1` وInterface Gi0/0 `192.168.1.1`، كلاهما up، ولا `router-id`. ما RID؟
+1. على Router عنوان Loopback0 هو `172.16.0.1`، وعنوان الـ Interface Gi0/0 هو `192.168.1.1`، وكلاهما up، ولا يوجد `router-id`. ما الـ RID؟
    <details><summary>الإجابة</summary>`172.16.0.1`، لأن الـ Loopback يسبق الـ Interfaces الفعلية مهما كان عنوانها أعلى.</details>
 2. أُضيف Loopback1 بعنوان `10.255.255.1` إلى Router يعمل منذ شهر بـ RID `10.0.0.1` مأخوذ من Loopback0. هل يتغير RID؟
    <details><summary>الإجابة</summary>لا، ما دام لم يُعد تشغيل العملية. وعند إعادة تشغيلها يصبح `10.255.255.1` لأنه أعلى عنوان Loopback، ما لم يُضبط `router-id` يدوياً.</details>
@@ -1253,7 +1253,7 @@ R6# show ip protocols | include Router ID
    <details><summary>الإجابة</summary>لا يتكون الـ Adjacency بينهما، ويسجل الـ Router رسالة تفيد اكتشاف Router ID مكرر من الـ Neighbor على الـ Interface.</details>
 4. ما الأمر الذي يطبق RID جديداً دون إعادة تشغيل الـ Router؟ ولماذا يُنفذ في نافذة صيانة؟
    <details><summary>الإجابة</summary>`clear ip ospf process` (و`clear ipv6 ospf process` لـ OSPFv3). لأنه يُسقط كل علاقات الـ Neighbors ويعيد بناءها، فتنقطع الحركة لحظياً.</details>
-5. لماذا يُنصح بأن يساوي RID عنوان Loopback0؟
+5. لماذا يُنصح بأن يساوي الـ RID عنوان Loopback0؟
    <details><summary>الإجابة</summary>لأنه ثابت لا يسقط مع الـ Interfaces الفعلية، ولأنه يسهل مطابقة Neighbor ID والمعلن في LSDB بالـ Router الحقيقي عند الاستكشاف.</details>
 
 #### اللابات وبنك الأسئلة
@@ -1305,7 +1305,7 @@ R6# show ip protocols | include Router ID
 | الـ Timers الافتراضية | Hello 3 ث، Hold 10 ث | إعلان كل 1 ث، Master Down نحو 3.6 ث |
 | العنوان المتعدد | v1 `224.0.0.2`، v2 `224.0.0.102` | `224.0.0.18` |
 | النقل | UDP 1985 | بروتوكول IP 112 |
-| MAC الافتراضي | v1 `0000.0c07.acXX`، v2 `0000.0c9f.fXXX` | `0000.5e00.01XX` |
+| الـ Virtual MAC | v1 `0000.0c07.acXX`، v2 `0000.0c9f.fXXX` | `0000.5e00.01XX` |
 | أمر العرض | `show standby [brief]` | `show vrrp [brief]` |
 
 ```mermaid
@@ -1321,7 +1321,7 @@ flowchart TD
 
 #### مثال عملي
 
-**التصميم:** R1 (`192.168.10.2`) وR2 (`192.168.10.3`) بوابتان للشبكة `192.168.10.0/24`، والـ VIP هو `192.168.10.1`، بـ HSRPv2 المجموعة 10. R1 أولويته 110 مع الاستباق، ويتتبع رابطه نحو الإنترنت بخفض 20.
+**التصميم:** R1 (`192.168.10.2`) وR2 (`192.168.10.3`) بوابتان للشبكة `192.168.10.0/24`، والـ VIP هو `192.168.10.1`، بـ HSRPv2 المجموعة 10. وأولوية R1 هي 110 مع الاستباق، ويتتبع رابطه نحو الإنترنت بخفض 20.
 
 ```text
 R1(config)# track 1 interface GigabitEthernet0/3 line-protocol
@@ -1375,7 +1375,7 @@ Interface   Grp  Pri P State   Active          Standby         Virtual IP
 Gi0/2       10   100   Active  local           unknown         192.168.10.1
 ```
 
-`Standby unknown` على الاثنين يعني أن أحدهما لا يسمع Hello الآخر. افحص `show standby` على الاثنين: إن ظهر `(version 2)` على أحدهما و`(version 1)` على الآخر فهذا هو السبب، لأن رسائل v1 تذهب إلى `224.0.0.2` ورسائل v2 إلى `224.0.0.102`. أسباب أخرى: VLAN مختلفة على الـ Ports في الـ Switch، أو رقم مجموعة مختلف، أو قائمة تحكم تمنع UDP 1985.
+ظهور `Standby unknown` على الاثنين يعني أن أحدهما لا يسمع Hello الآخر. افحص `show standby` على الاثنين: إن ظهر `(version 2)` على أحدهما و`(version 1)` على الآخر فهذا هو السبب، لأن رسائل v1 تذهب إلى `224.0.0.2` ورسائل v2 إلى `224.0.0.102`. أسباب أخرى: VLAN مختلفة على الـ Ports في الـ Switch، أو رقم مجموعة مختلف، أو قائمة تحكم تمنع UDP 1985.
 
 **المشهد 4 — VRRPv3 على IOS XE** للشبكة `10.0.20.0/24`:
 
@@ -1391,7 +1391,7 @@ R2# show vrrp brief
   Gi0/0.20            20 IPv4 100  3609  N   Y  BACKUP  10.0.20.2 10.0.20.1
 ```
 
-القراءة: R2 في حالة `BACKUP`، أولويته 100، و`Pre Y` أي الاستباق مفعل (افتراضي في VRRP)، و`Own N` أي ليس مالك العنوان، والـ Master هو `10.0.20.2` (R1)، والـ VIP `10.0.20.1`. والعمود `Time` هنا 3609 ميلي ثانية: Master Down Interval لأولوية 100 مع إعلان كل ثانية. وعنوان MAC الافتراضي للمجموعة 20 هو `0000.5e00.0114` لأن 20 بالست عشري `14`.
+القراءة: R2 في حالة `BACKUP`، أولويته 100، و`Pre Y` أي الاستباق مفعل (افتراضي في VRRP)، و`Own N` أي ليس مالك العنوان، والـ Master هو `10.0.20.2` (R1)، والـ VIP `10.0.20.1`. والعمود `Time` هنا 3609 ميلي ثانية: Master Down Interval لأولوية 100 مع إعلان كل ثانية. والـ Virtual MAC للمجموعة 20 هو `0000.5e00.0114` لأن 20 بالست عشري `14`.
 
 **رسائل السجل** تخبرك بالتسلسل: في HSRP رسالة مثل `%HSRP-5-STATECHANGE: GigabitEthernet0/2 Grp 10 state Standby -> Active`، وفي VRRP رسالة تغير حالة مماثلة من Backup إلى Master.
 
@@ -1407,9 +1407,9 @@ R2# show vrrp brief
 
 #### استكشاف الأعطال
 
-1. `show standby brief` أو `show vrrp brief` على **كل** الـ Routers في المجموعة: هل يوجد Active/Master واحد فقط؟ وهل الـ VIP متطابق؟
-2. `show standby` أو `show vrrp` بالتفصيل: الإصدار، والأولوية الحالية مقابل المضبوطة (`Priority X (configured Y)`)، وحالة الاستباق، وحالة كائن التتبع.
-3. `show track` لحالة الكائنات المتتبعة.
+1. نفّذ `show standby brief` أو `show vrrp brief` على **كل** الـ Routers في المجموعة: هل يوجد Active/Master واحد فقط؟ وهل الـ VIP متطابق؟
+2. افحص `show standby` أو `show vrrp` بالتفصيل: الإصدار، والأولوية الحالية مقابل المضبوطة (`Priority X (configured Y)`)، وحالة الاستباق، وحالة كائن التتبع.
+3. استخدم `show track` لمعرفة حالة الكائنات المتتبعة.
 4. على جهاز مستخدم: الـ Gateway (`ipconfig` أو `ip route`) وARP للـ Gateway؛ يجب أن يعطي العنوان الافتراضي مثل `0000.0c9f.f00a` أو `0000.5e00.0114`.
 5. على الـ Switch: `show mac address-table address <MAC الافتراضي>` يجب أن يُظهر الـ Port المتصل بالـ Router النشط فقط.
 6. اختبار تحويل في نافذة صيانة: ping مستمر من جهاز مستخدم وإسقاط الـ Interface في الـ Router النشط. مع الـ Timers الافتراضية، إذا اختفى الـ Router النشط فجأة دون إنذار فأقصى انقطاع متوقع قرابة 10 ثوانٍ في HSRP (Hold) ونحو 3.6 ثانية في VRRP (Master Down Interval). وقد يكون أقصر إذا أعلن الـ Router النشط تخليه قبل سقوطه، كإيقاف المجموعة إدارياً.
@@ -1419,19 +1419,19 @@ R2# show vrrp brief
 - HSRP: Active/Standby، الحالات Init ثم Learn ثم Listen ثم Speak ثم Standby ثم Active؛ الاستباق معطل افتراضياً؛ Hello 3 وHold 10.
 - VRRP: Master/Backup، الحالات Initialize وBackup وMaster؛ الاستباق مفعّل افتراضياً؛ إعلان كل ثانية؛ المالك أولويته 255.
 - الأولوية الافتراضية 100 في الاثنين، والأعلى يفوز، ثم أعلى عنوان IP.
-- MAC الافتراضي: HSRPv1 `0000.0c07.acXX`، HSRPv2 `0000.0c9f.fXXX`، VRRP `0000.5e00.01XX`.
-- `Priority 90 (configured 110)` تعني أن التتبع خفض الأولوية؛ والتحويل يحتاج استباقاً على الـ Router الآخر.
+- الـ Virtual MAC: في HSRPv1 `0000.0c07.acXX`، وفي HSRPv2 `0000.0c9f.fXXX`، وفي VRRP `0000.5e00.01XX`.
+- السطر `Priority 90 (configured 110)` يعني أن التتبع خفض الأولوية؛ والتحويل يحتاج استباقاً على الـ Router الآخر.
 - وجود جهازي Router في حالة Active مع `Standby unknown` يعني أنهما لا يسمعان بعضهما.
 
 #### أسئلة مراجعة
 
 1. في `show standby brief` يظهر R1 بأولوية 120 في حالة `Standby`، وR2 بأولوية 100 في حالة `Active`، ولا يوجد حرف `P` على R1. ما التفسير؟
    <details><summary>الإجابة</summary>الاستباق غير مفعل على R1، وR2 أصبح Active سابقاً (مثلاً أثناء عطل R1 أو لأنه أقلع أولاً)، فلا يستعيد R1 الدور بأولويته وحدها. الحل `standby <group> preempt` على R1.</details>
-2. ما عنوان MAC الافتراضي لمجموعة VRRP رقم 30؟ ولمجموعة HSRPv1 رقم 30؟
-   <details><summary>الإجابة</summary>30 بالست عشري `1e`: VRRP `0000.5e00.011e`، وHSRPv1 `0000.0c07.ac1e`.</details>
-3. Router في مجموعة HSRP تضم ثلاثة Routers يظهر في حالة `Listen`. هل هذا عطل؟
+2. ما الـ Virtual MAC لمجموعة VRRP رقم 30؟ ولمجموعة HSRPv1 رقم 30؟
+   <details><summary>الإجابة</summary>30 بالست عشري `1e`: في VRRP `0000.5e00.011e`، وفي HSRPv1 `0000.0c07.ac1e`.</details>
+3. يظهر Router في مجموعة HSRP تضم ثلاثة Routers في حالة `Listen`. هل هذا عطل؟
    <details><summary>الإجابة</summary>لا. في HSRP يكون Router واحد Active وآخر Standby، والبقية في Listen تستمع وتتدخل إذا سقط أحد الدورين.</details>
-4. في VRRP، R1 الـ Master أولويته 120 مع تتبع بخفض 30، وR2 Backup بأولوية 100. سقط الكائن المتتبع على R1. ماذا يحدث؟ ولماذا يختلف عن HSRP بالإعداد الافتراضي؟
+4. في VRRP، الـ Master هو R1 بأولوية 120 مع تتبع بخفض 30، والـ Backup هو R2 بأولوية 100. سقط الكائن المتتبع على R1. ماذا يحدث؟ ولماذا يختلف عن HSRP بالإعداد الافتراضي؟
    <details><summary>الإجابة</summary>تصبح أولوية R1 = 90 < 100، فيصبح R2 Master لأن الاستباق مفعّل افتراضياً في VRRP. في HSRP لا يحدث ذلك إلا إذا ضُبط `preempt` على R2.</details>
 5. على R1 وR2 يظهر `Active` و`Standby unknown`. اذكر ثلاثة أسباب محتملة.
    <details><summary>الإجابة</summary>اختلاف إصدار HSRP، أو اختلاف رقم المجموعة، أو وجود الجهازين في VLANs مختلفة، أو قائمة تحكم تمنع رسائل HSRP على UDP 1985.</details>
