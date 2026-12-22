@@ -4,7 +4,7 @@
 
 **قبل أن تبدأ:**
 
-- الصيغ مكتوبة لـ IOS XE الحديث (الـ Routers من طراز Catalyst 8000 وISR، والـ Switches من طراز Catalyst 9000) ما لم يُذكر غير ذلك. الأوامر المعلّمة بالرمز **†** تختلف صيغتها أو توفرها حسب المنصة أو الإصدار (مثل أوامر WLC، وEPC، وRA Guard، وبعض خيارات Storm control والتثبيت)؛ تحقق منها بعلامة الاستفهام `?` على جهازك قبل الاعتماد عليها.
+- الصيغ مكتوبة لإصدارات IOS XE الحديثة (الـ Routers من طراز Catalyst 8000 وISR، والـ Switches من طراز Catalyst 9000) ما لم يُذكر غير ذلك. الأوامر المعلّمة بالرمز **†** تختلف صيغتها أو توفرها حسب المنصة أو الإصدار (مثل أوامر WLC، وEPC، وRA Guard، وبعض خيارات Storm control والتثبيت)؛ تحقق منها بعلامة الاستفهام `?` على جهازك قبل الاعتماد عليها.
 - ما بين `< >` قيمة تضعها أنت، و`[ ]` جزء اختياري، و`{a / b}` اختيار واحد من البدائل، و`...` تعني بقية الأمر كما في السطر السابق. داخل الجداول تُكتب علامة الأنبوب في أوامر الفلترة بصيغة `\|`، وهي في الجهاز `|` عادية.
 - كل العناوين في الأمثلة من النطاقات الخاصة (RFC 1918) أو نطاقات التوثيق (192.0.2.0/24 و198.51.100.0/24 و203.0.113.0/24 و2001:db8::/32)، وكل كلمة مرور أو مفتاح هو `CHANGE_ME_LAB_ONLY`. هذه قيمة مخبرية فقط، ولا تُستخدم في شبكة حقيقية.
 - الأمر وحده لا يكفي: افتح القسم المرتبط لتفهم لماذا تكتبه، وما الخطأ الشائع معه، وكيف تتحقق من أثره.
@@ -56,7 +56,7 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `show interfaces` | EXEC | الحالة الكاملة لكل Interface: up/down، والسرعة والاتجاه، وعدادات CRC وinput errors وcollisions وlate collision | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
+| `show interfaces` | EXEC | الحالة الكاملة لكل Interface، وتشمل up/down، والسرعة والاتجاه، وعدادات CRC وinput errors وcollisions وlate collision | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
 | `show interfaces <if>` | EXEC | تفاصيل Interface واحدة؛ ابدأ بسطر الحالة ثم العدادات | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
 | `show interfaces status` | EXEC | جدول مختصر: الوصف، الحالة (connected/notconnect/err-disabled)، VLAN أو trunk أو routed، الاتجاه والسرعة (a- تعني تفاوضاً) | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
 | `show interfaces status err-disabled` | EXEC | الـ Ports المعطلة وسبب التعطيل لكل منها | [2.4](02-switching-and-access.md#topic-2.4) |
@@ -77,7 +77,7 @@
 | `switchport` | Interface | إعادة الـ Port إلى الطبقة الثانية | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
 | `ip routing` | Global | تفعيل التوجيه في الـ Switch من الطبقة الثالثة؛ بدونه لا توجيه بين SVIs | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
 | `ip mtu <bytes>` | Interface | أكبر IP Packet على الـ Interface الموجهة | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
-| `system mtu <bytes>` † | Global | MTU الطبقة الثانية في الـ Switch (للـ Jumbo Frames الكبيرة)؛ يختلف أثره حسب المنصة | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
+| `system mtu <bytes>` † | Global | قيمة MTU للطبقة الثانية في الـ Switch (للـ Jumbo Frames)؛ يختلف أثره حسب المنصة | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
 | `show interfaces <if> switchport` | EXEC | الوضع الإداري والتشغيلي (access/trunk)، وVLAN البيانات والصوت، وحالة التفاوض وNative VLAN | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `show running-config interface <if>` | EXEC | إعداد Interface واحدة فقط من الإعداد الجاري | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | `show logging \| include <text>` | EXEC | البحث في السجل عن رسائل محددة، مثل DUPLEX_MISMATCH أو UPDOWN | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
@@ -92,8 +92,8 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `ip address <ip> <mask>` | Interface | عنوان IPv4 ثابت للـ Interface؛ يرفض IOS العنوان إن تداخلت شبكته مع Interface أخرى | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
-| `ip address <ip> 255.255.255.254` | Interface | Link نقطة إلى نقطة بـ Mask /31 (RFC 3021) دون عنوان شبكة أو Broadcast | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
+| `ip address <ip> <mask>` | Interface | عنوان IPv4 ثابت للـ Interface؛ ويرفض IOS أي عنوان تتداخل شبكته مع Interface أخرى | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
+| `ip address <ip> 255.255.255.254` | Interface | عنونة Link نقطة إلى نقطة بـ Mask /31 (RFC 3021) دون عنوان شبكة أو Broadcast | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | `ip address dhcp` | Interface | جعل الـ Interface تعمل كـ DHCP Client (مثل الـ Link نحو المزود) | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `ip default-gateway <ip>` | Global | الـ Default Gateway للـ Switch من الطبقة الثانية لحركة الإدارة؛ لا أثر له إذا فُعّل ip routing | [2.1.d](02-switching-and-access.md#topic-2.1.d) |
 | `show ip interface brief` | EXEC | كل الـ Interfaces مع العنوان والطريقة (manual/DHCP/NVRAM) والحالة والبروتوكول | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
@@ -103,12 +103,12 @@
 | `show mac address-table address <mac>` | EXEC | على أي Port وVLAN يقع عنوان MAC معين | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | `ipv6 unicast-routing` | Global | تفعيل توجيه IPv6 وإرسال RA؛ غيابه يجعل الـ Router يتصرف كـ Host لا يوجه | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `ipv6 address <prefix>/<len>` | Interface | عنوان IPv6 عام ثابت | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
-| `ipv6 address <prefix>/64 eui-64` | Interface | عنوان يشتق معرف الـ Interface من MAC بطريقة EUI-64 المعدلة | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
+| `ipv6 address <prefix>/64 eui-64` | Interface | عنوان يشتق معرف الـ Interface من عنوان MAC بطريقة Modified EUI-64 | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `ipv6 address fe80::1 link-local` | Interface | تثبيت عنوان link-local سهل القراءة لتستخدمه الـ Hosts كـ Gateway | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `ipv6 address autoconfig [default]` | Interface | الـ Interface تبني عنوانها بـ SLAAC، و default تضيف مساراً افتراضياً من RA | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `ipv6 enable` | Interface | تفعيل IPv6 بعنوان link-local فقط | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `show ipv6 interface brief` | EXEC | عناوين IPv6 لكل Interface؛ [DUP] أو [TEN] علامة مشكلة | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
-| `show ipv6 interface <if>` | EXEC | العناوين ومجموعات Multicast المنضمة (FF02::1 وFF02::2) وإعدادات ND | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
+| `show ipv6 interface <if>` | EXEC | العناوين ومجموعات Multicast التي انضمت إليها الـ Interface (FF02::1 وFF02::2) وإعدادات ND | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `show ipv6 neighbors` | EXEC | الـ Neighbor Table في IPv6 (المقابل لجدول ARP) | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | `show running-config \| include ipv6 unicast-routing` | EXEC | التأكد من تفعيل توجيه IPv6 | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 
@@ -137,7 +137,7 @@
 | `show wlan summary` † | EXEC (WLC) | كل ملفات WLAN وحالتها والـ SSID وطريقة الأمان | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | `show wlan name <name>` † | EXEC (WLC) | تفاصيل ملف WLAN واحد بما فيها AKM وPMF | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | `show wireless client summary` † | EXEC (WLC) | الـ Clients المتصلة وحالتها (Run تعني الاكتمال) | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
-| `show wireless client mac-address <mac> detail` † | EXEC (WLC) | تفاصيل Client: SSID ونوع الـ Policy والتشفير وAKM وحالة مدير الـ Policy | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| `show wireless client mac-address <mac> detail` † | EXEC (WLC) | تفاصيل الـ Client، وتشمل SSID ونوع الـ Policy والتشفير وAKM وحالة مدير الـ Policy | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | `show ap dot11 24ghz summary` † | EXEC (WLC) | قنوات الـ Access Points وقدرتها على راديو 2.4 GHz | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | `show ap dot11 5ghz summary` † | EXEC (WLC) | قنوات الـ Access Points وعرضها وقدرتها على راديو 5 GHz | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 
@@ -156,7 +156,7 @@
 | `ip dhcp pool <name>` | Global | إنشاء نطاق DHCP ودخول وضع dhcp-config | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `network <net> <mask>` | DHCP pool | شبكة النطاق؛ يجب أن تحتوي عنوان giaddr للطلبات المرحّلة | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `default-router <ip>` | DHCP pool | الـ Gateway الذي يُعطى للـ Clients | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
-| `dns-server <ip>` | DHCP pool | DNS Server للـ Clients | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
+| `dns-server <ip>` | DHCP pool | عنوان الـ DNS Server للـ Clients | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `domain-name <name>` | DHCP pool | اسم النطاق للـ Clients | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `lease <days> [<hours>]` | DHCP pool | مدة الإيجار، مثل lease 0 8 لثماني ساعات | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | `ip helper-address <server-ip>` | Interface | جعل الـ Interface أو الـ SVI تعمل كـ Relay Agent يحوّل رسائل DHCP Broadcast إلى الـ Server | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
@@ -186,15 +186,15 @@
 |---|---|---|---|
 | `vlan <id>` | Global | إنشاء VLAN ودخول وضعها | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `name <name>` | VLAN | اسم الـ VLAN | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport mode access` | Interface | Access Port ثابت لا يتفاوض عبر DTP ليصبح Trunk؛ أضف switchport nonegotiate لإيقاف رسائل DTP صراحة | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| `switchport access vlan <id>` | Interface | VLAN البيانات للـ Access Port | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| `switchport mode trunk` | Interface | Trunk Port ثابت | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport mode dynamic desirable` | Interface | DTP يبادر بطلب Trunk | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport mode dynamic auto` | Interface | DTP ينتظر؛ طرفان auto يبقيان Access | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| `switchport mode access` | Interface | جعل الـ Port بوضع Access ثابت لا يتفاوض عبر DTP ليصبح Trunk؛ أضف switchport nonegotiate لإيقاف رسائل DTP صراحة | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
+| `switchport access vlan <id>` | Interface | تحديد الـ Data VLAN للـ Access Port | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
+| `switchport mode trunk` | Interface | جعل الـ Port بوضع Trunk ثابت | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| `switchport mode dynamic desirable` | Interface | يبادر الـ Port عبر DTP بطلب Trunk | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| `switchport mode dynamic auto` | Interface | ينتظر الـ Port طلب DTP؛ والطرفان بوضع auto يبقيان Access | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport nonegotiate` | Interface | إيقاف رسائل DTP على Trunk أو Access ثابت | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport trunk encapsulation dot1q` † | Interface | مطلوب فقط على المنصات القديمة التي تدعم ISL أيضاً | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport trunk native vlan <id>` | Interface | Native VLAN؛ يجب أن تتطابق على الطرفين | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
-| `switchport trunk allowed vlan <list>` | Interface | استبدال قائمة VLANs المسموحة كاملة | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| `switchport trunk native vlan <id>` | Interface | تحديد الـ Native VLAN؛ ويجب أن تتطابق على الطرفين | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| `switchport trunk allowed vlan <list>` | Interface | استبدال قائمة الـ VLANs المسموحة كاملةً | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport trunk allowed vlan add <list>` | Interface | إضافة VLANs إلى القائمة الحالية دون حذف ما فيها | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport trunk allowed vlan remove <list>` | Interface | حذف VLANs من القائمة | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | `switchport trunk allowed vlan except <list>` | Interface | السماح بكل شيء عدا القائمة | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
@@ -244,19 +244,19 @@
 | `power inline auto max <mW>` † | Interface | تحديد أقصى قدرة للـ Port، مثل max 15400 | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | `power inline static [max <mW>]` | Interface | حجز قدرة ثابتة من الميزانية مسبقاً للجهاز المهم | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | `power inline never` | Interface | تعطيل PoE على Port لا يحتاجه | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| `show power inline [<if>]` | EXEC | الميزانية الكلية والمستخدم والمتبقي، ولكل Port الحالة والقدرة والفئة | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
+| `show power inline [<if>]` | EXEC | الميزانية الكلية والمستخدم والمتبقي، والحالة والقدرة والفئة لكل Port | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | `show power inline <if> detail` | EXEC | تفاصيل التفاوض على القدرة لـ Port واحد | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| `switchport voice vlan <id>` | Interface | VLAN الصوت التي يُعلمها الـ Switch للهاتف عبر CDP أو LLDP-MED | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
+| `switchport voice vlan <id>` | Interface | الـ Voice VLAN التي يُعلمها الـ Switch للهاتف عبر CDP أو LLDP-MED | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | `switchport voice vlan dot1p / untagged / none` | Interface | خيارات بديلة لحركة الهاتف: أولوية بلا VLAN، أو Untagged، أو لا شيء | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | `mls qos trust device cisco-phone` † | Interface | الثقة بعلامات QoS فقط إذا اكتُشف هاتف Cisco (منصات قديمة) | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | `auto qos voip cisco-phone` † | Interface | إعداد QoS آلي لـ Port متصل بهاتف | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
-| `show interfaces <if> switchport \| include Mode\|VLAN` | EXEC | التحقق من VLAN البيانات والصوت على الـ Port المتصل بالهاتف | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
-| `spanning-tree portfast edge trunk` † | Interface | PortFast على Trunk نحو Host افتراضي أو Firewall (الصيغة الأحدث بكلمة edge) | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
+| `show interfaces <if> switchport \| include Mode\|VLAN` | EXEC | التحقق من الـ Data VLAN والـ Voice VLAN على الـ Port المتصل بالهاتف | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
+| `spanning-tree portfast edge trunk` † | Interface | تفعيل PortFast على Trunk نحو Host افتراضي أو Firewall (الصيغة الأحدث بكلمة edge) | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
 | `spanning-tree portfast trunk` | Interface | الصيغة الأقدم للأمر نفسه | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | `show mac address-table interface <if>` | EXEC | العناوين المتعلمة على Port (VMs خلف Host، هاتف وحاسوب) | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | `show mac address-table vlan <id>` | EXEC | العناوين في VLAN معينة | [2.4](02-switching-and-access.md#topic-2.4) |
 | `show logging \| include MACFLAP` | EXEC | رسائل تنقل عنوان MAC بين اثنين من الـ Ports (Teaming خاطئ أو Loop أو آلة مستنسخة) | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
-| `monitor session <n> source interface <if> [both/rx/tx]` | Global | مصدر SPAN Session المحلية | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
+| `monitor session <n> source interface <if> [both/rx/tx]` | Global | مصدر الـ Local SPAN Session | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | `monitor session <n> destination interface <if>` | Global | الـ Port الوجهة الموصول بجهاز التحليل (المستشعر)، وإليه تُنسخ الحركة | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | `show monitor session {<n> / all}` | EXEC | مصادر SPAN Sessions ووجهاتها | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 
@@ -281,7 +281,7 @@
 | `show cdp entry <name>` | EXEC | تفاصيل Neighbor واحد بالاسم | [2.3](02-switching-and-access.md#topic-2.3) |
 | `show cdp interface [<if>]` | EXEC | هل CDP يعمل على الـ Port ومؤقتاته | [2.3](02-switching-and-access.md#topic-2.3) |
 | `show cdp traffic` | EXEC | عدادات رسائل CDP | [2.3](02-switching-and-access.md#topic-2.3) |
-| `show lldp neighbors [detail]` | EXEC | LLDP Neighbors؛ عمود Port ID هو الـ Port على الـ Neighbor | [2.3](02-switching-and-access.md#topic-2.3) |
+| `show lldp neighbors [detail]` | EXEC | عرض الـ LLDP Neighbors؛ وعمود Port ID هو الـ Port على الـ Neighbor | [2.3](02-switching-and-access.md#topic-2.3) |
 | `show lldp neighbors <if> detail` | EXEC | تفاصيل LLDP Neighbor على Port، مثل الـ Network Policy التي يعلنها LLDP-MED للهاتف | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | `show lldp interface [<if>] / show lldp traffic` | EXEC | حالة LLDP على الـ Port وعداداته | [2.3](02-switching-and-access.md#topic-2.3) |
 | `clear cdp table / clear lldp table` | EXEC | مسح الـ Neighbor Tables لتُبنى من جديد بعد تعديل التوصيل | [2.3](02-switching-and-access.md#topic-2.3) |
@@ -303,9 +303,9 @@
 | `show environment` | EXEC | الحرارة والمراوح ومزودات الطاقة | [2.4](02-switching-and-access.md#topic-2.4) |
 | `show logging` | EXEC | إعدادات التسجيل ومحتوى ذاكرة السجل | [2.4](02-switching-and-access.md#topic-2.4) |
 | `show ip protocols` | EXEC | الـ Routing Protocols العاملة ومعرف الـ Router والشبكات والـ Neighbors | [2.4](02-switching-and-access.md#topic-2.4) |
-| `ping <ip>` | EXEC | اختبار الوصول؛ ! نجاح، . Timeout، U غير قابل للوصول، M يحتاج تجزئة | [2.4](02-switching-and-access.md#topic-2.4) |
-| `ping <ip> source {<if> / vlan <id>} repeat <n>` | EXEC | ping ممتد من عنوان مصدر محدد لاختبار طريق العودة أيضاً | [2.4](02-switching-and-access.md#topic-2.4) |
-| `ping <ip> size <bytes> df-bit` | EXEC | اختبار MTU المسار بـ Packet كبيرة ممنوعة من التجزئة | [2.4](02-switching-and-access.md#topic-2.4) |
+| `ping <ip>` | EXEC | اختبار الوصول؛ الرمز ! يعني النجاح، والنقطة . تعني Timeout، والحرف U يعني أن الوجهة غير قابلة للوصول، والحرف M يعني الحاجة إلى التجزئة | [2.4](02-switching-and-access.md#topic-2.4) |
+| `ping <ip> source {<if> / vlan <id>} repeat <n>` | EXEC | أمر ping ممتد من عنوان مصدر محدد لاختبار طريق العودة أيضاً | [2.4](02-switching-and-access.md#topic-2.4) |
+| `ping <ip> size <bytes> df-bit` | EXEC | اختبار الـ Path MTU بـ Packet كبيرة ممنوعة من التجزئة | [2.4](02-switching-and-access.md#topic-2.4) |
 | `ping` | EXEC | دون معاملات يفتح الحوار التفاعلي لـ ping الممتد | [2.4](02-switching-and-access.md#topic-2.4) |
 | `traceroute <ip> [source <if>] [numeric]` | EXEC | المسار Hop بـ Hop؛ * لا رد، !H و!N و!A رموز عدم الوصول | [2.4](02-switching-and-access.md#topic-2.4) |
 | `show ip cef <ip>` | EXEC | الـ Next Hop والـ Interface الفعلية التي سيستخدمها الـ Forwarding | [3.1](03-ip-routing.md#topic-3.1) |
@@ -333,20 +333,20 @@
 | `spanning-tree vlan <id> port-priority <0-240>` | Interface | أولوية الـ Port (بمضاعفات 16) لكسر التعادل عند الـ Neighbor | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | `spanning-tree pathcost method long` | Global | تكاليف 32 بت للـ Links السريعة | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | `spanning-tree link-type point-to-point` | Interface | اعتبار الـ Link نقطة إلى نقطة ليعمل Proposal/Agreement | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
-| `spanning-tree portfast [edge]` | Interface | PortFast على Access Port طرفي | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
-| `spanning-tree portfast default` | Global | PortFast لكل الـ Access Ports (غير Trunk) | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
+| `spanning-tree portfast [edge]` | Interface | تفعيل PortFast على Access Port طرفي | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
+| `spanning-tree portfast default` | Global | تفعيل PortFast على كل الـ Access Ports (غير Trunk) | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
 | `spanning-tree portfast edge default` † | Global | الصيغة الأحدث للأمر السابق | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
-| `spanning-tree portfast disable` | Interface | استثناء Port من PortFast الافتراضي | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
-| `spanning-tree bpduguard enable` | Interface | BPDU guard على Port واحد | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| `spanning-tree portfast bpduguard default` | Global | BPDU guard على كل الـ Ports المفعّل عليها PortFast | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| `spanning-tree guard root` | Interface | Root guard على الـ Ports النازلة من التوزيع | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| `spanning-tree guard loop` | Interface | Loop guard على Port واحد | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| `spanning-tree loopguard default` | Global | Loop guard على كل الـ Links نقطة إلى نقطة | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| `show spanning-tree vlan <id>` | EXEC | معرف الـ Root والـ Bridge والـ Timers، ولكل Port الدور والحالة والـ Cost والنوع | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
+| `spanning-tree portfast disable` | Interface | استثناء Port حين يكون PortFast مفعلاً افتراضياً على كل الـ Ports | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
+| `spanning-tree bpduguard enable` | Interface | تفعيل BPDU guard على Port واحد | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `spanning-tree portfast bpduguard default` | Global | تفعيل BPDU guard على كل الـ Ports المفعّل عليها PortFast | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `spanning-tree guard root` | Interface | تفعيل Root guard على الـ Ports النازلة من التوزيع | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `spanning-tree guard loop` | Interface | تفعيل Loop guard على Port واحد | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `spanning-tree loopguard default` | Global | تفعيل Loop guard على كل الـ Links نقطة إلى نقطة | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `show spanning-tree vlan <id>` | EXEC | معرف الـ Root والـ Bridge والـ Timers، والدور والحالة والـ Cost والنوع لكل Port | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | `show spanning-tree root` | EXEC | الـ Root وتكلفته والـ Root Port لكل VLAN | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | `show spanning-tree bridge` | EXEC | معرف الـ Bridge المحلي لكل VLAN | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | `show spanning-tree summary` | EXEC | الوضع وحالة الميزات الافتراضية (PortFast وBPDU guard وLoop guard) | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
-| `show spanning-tree interface <if> detail` | EXEC | تفاصيل الـ Port: BPDUs المرسلة والمستقبلة ونوع الـ Link والحماية | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
+| `show spanning-tree interface <if> detail` | EXEC | تفاصيل الـ Port، وتشمل الـ BPDUs المرسلة والمستقبلة ونوع الـ Link والحماية | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | `show spanning-tree interface <if> portfast` | EXEC | هل PortFast فعال على الـ Port لكل VLAN | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
 | `show spanning-tree detail \| include occurr\|from` | EXEC | عدد تغييرات الـ Topology ومن أي Port جاء آخرها | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | `show spanning-tree inconsistentports` | EXEC | الـ Ports الموقوفة بسبب Root guard أو Loop guard | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
@@ -361,22 +361,22 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `show ip route` | EXEC | IPv4 Routing Table كاملاً مع الرموز وGateway of last resort | [3.1](03-ip-routing.md#topic-3.1) |
+| `show ip route` | EXEC | عرض الـ IPv4 Routing Table كاملاً مع الرموز وGateway of last resort | [3.1](03-ip-routing.md#topic-3.1) |
 | `show ip route <ip>` | EXEC | أي مسار سيُستخدم لهذا العنوان (أطول تطابق) ومصدره وAD والـ Metric | [3.1](03-ip-routing.md#topic-3.1) |
 | `show ip route <prefix> <mask> longer-prefixes` | EXEC | كل المسارات داخل Prefix معين | [3.1](03-ip-routing.md#topic-3.1) |
 | `show ip route static` | EXEC | الـ Static Routes المثبتة في الجدول فقط | [3.2.a](03-ip-routing.md#topic-3.2.a) |
-| `show ipv6 route [<prefix>]` | EXEC | IPv6 Routing Table أو مسار واحد | [3.1](03-ip-routing.md#topic-3.1) |
-| `show ipv6 route static` | EXEC | مسارات IPv6 الثابتة المثبتة | [3.2.b](03-ip-routing.md#topic-3.2.b) |
-| `ip route 0.0.0.0 0.0.0.0 <next-hop>` | Global | IPv4 Default Route نحو Next Hop | [3.2.a](03-ip-routing.md#topic-3.2.a) |
-| `ip route 0.0.0.0 0.0.0.0 <if> [<next-hop>]` | Global | Default Route عبر Interface (أو مسار محدد بالكامل) | [3.2.a](03-ip-routing.md#topic-3.2.a) |
-| `ipv6 route ::/0 <next-hop>` | Global | IPv6 Default Route | [3.2.a](03-ip-routing.md#topic-3.2.a) |
+| `show ipv6 route [<prefix>]` | EXEC | عرض الـ IPv6 Routing Table أو مسار واحد | [3.1](03-ip-routing.md#topic-3.1) |
+| `show ipv6 route static` | EXEC | الـ IPv6 Static Routes المثبتة | [3.2.b](03-ip-routing.md#topic-3.2.b) |
+| `ip route 0.0.0.0 0.0.0.0 <next-hop>` | Global | إنشاء IPv4 Default Route نحو Next Hop | [3.2.a](03-ip-routing.md#topic-3.2.a) |
+| `ip route 0.0.0.0 0.0.0.0 <if> [<next-hop>]` | Global | إنشاء Default Route عبر Interface (أو مسار محدد بالكامل) | [3.2.a](03-ip-routing.md#topic-3.2.a) |
+| `ipv6 route ::/0 <next-hop>` | Global | إنشاء IPv6 Default Route | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | `ipv6 route ::/0 <if> fe80::<x>` | Global | مسار IPv6 بـ Next Hop من نوع link-local يحتاج ذكر الـ Interface | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | `ip route <net> <mask> <next-hop> [<AD>]` | Global | مسار شبكة ثابت؛ الـ Mask يجب أن يطابق عنوان الشبكة | [3.2.b](03-ip-routing.md#topic-3.2.b) |
 | `ipv6 route <prefix>/<len> <next-hop> [<AD>]` | Global | مسار شبكة IPv6 ثابت | [3.2.b](03-ip-routing.md#topic-3.2.b) |
 | `ip route <net> <mask> Null0` | Global | مسار إسقاط (للـ Summarization أو الحجب) | [3.2.b](03-ip-routing.md#topic-3.2.b) |
-| `ip route <host> 255.255.255.255 <next-hop>` | Global | Host Route /32 | [3.2.c](03-ip-routing.md#topic-3.2.c) |
-| `ipv6 route <host>/128 <next-hop>` | Global | IPv6 Host Route /128 | [3.2.c](03-ip-routing.md#topic-3.2.c) |
-| `ip route <net> <mask> <next-hop> 130` | Global | Floating Static Route بـ Administrative Distance أعلى من OSPF (110) | [3.2.d](03-ip-routing.md#topic-3.2.d) |
+| `ip route <host> 255.255.255.255 <next-hop>` | Global | إنشاء Host Route بطول /32 | [3.2.c](03-ip-routing.md#topic-3.2.c) |
+| `ipv6 route <host>/128 <next-hop>` | Global | إنشاء IPv6 Host Route بطول /128 | [3.2.c](03-ip-routing.md#topic-3.2.c) |
+| `ip route <net> <mask> <next-hop> 130` | Global | إنشاء Floating Static Route بـ Administrative Distance أعلى من OSPF (110) | [3.2.d](03-ip-routing.md#topic-3.2.d) |
 | `no ip route <...>` | Global | حذف Static Route بكتابة الأمر نفسه مسبوقاً بـ no | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | `no ip unreachables` | Interface | منع إرسال ICMP Unreachable من الـ Interface (مثلاً على Null0) | [3.2.c](03-ip-routing.md#topic-3.2.c) |
 | `show running-config \| include ip route` | EXEC | الـ Static Routes المكتوبة حتى لو لم تُثبت في الجدول | [3.2.a](03-ip-routing.md#topic-3.2.a) |
@@ -410,14 +410,14 @@
 | `ipv6 ospf hello-interval <sec>` | Interface | مؤقت Hello في OSPFv3 | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | `clear ip ospf process` | EXEC | إعادة تشغيل OSPFv2 (يُسقط الـ Adjacency لحظياً) لتطبيق RID جديد أو فرض انتخاب | [3.3.d](03-ip-routing.md#topic-3.3.d) |
 | `clear ipv6 ospf process` | EXEC | الأمر نفسه لـ OSPFv3 | [3.3.d](03-ip-routing.md#topic-3.3.d) |
-| `show ip ospf neighbor` | EXEC | الـ Neighbors: المعرف والأولوية والحالة (FULL/DR، 2WAY/DROTHER، FULL/ -) والعنوان والـ Interface | [3.3.a](03-ip-routing.md#topic-3.3.a) |
-| `show ipv6 ospf neighbor` | EXEC | OSPFv3 Neighbors مع Interface ID | [3.3.a](03-ip-routing.md#topic-3.3.a) |
+| `show ip ospf neighbor` | EXEC | الـ Neighbors: المعرف والأولوية والحالة (FULL/DR أو 2WAY/DROTHER أو FULL/ -) والعنوان والـ Interface | [3.3.a](03-ip-routing.md#topic-3.3.a) |
+| `show ipv6 ospf neighbor` | EXEC | عرض الـ OSPFv3 Neighbors مع Interface ID | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | `show ip ospf interface [<if>]` | EXEC | الـ Area ونوع الشبكة والـ Cost والحالة والـ Timers وDR/BDR | [3.3.b](03-ip-routing.md#topic-3.3.b) |
 | `show ipv6 ospf interface <if>` | EXEC | تفاصيل OSPFv3 على الـ Interface بما فيها عنوان link-local | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | `show ip ospf` | EXEC | معرف الـ Router ومعلومات العملية والـ Areas | [3.3.d](03-ip-routing.md#topic-3.3.d) |
 | `show ipv6 ospf` | EXEC | معرف الـ Router لعملية OSPFv3 | [3.3.d](03-ip-routing.md#topic-3.3.d) |
-| `show ip ospf database [router / network]` | EXEC | محتوى LSDB؛ LSA الشبكة يصدره DR فقط | [3.3.c](03-ip-routing.md#topic-3.3.c) |
-| `show ipv6 protocols` | EXEC | بروتوكولات IPv6 العاملة ومعرف الـ Router | [3.3.d](03-ip-routing.md#topic-3.3.d) |
+| `show ip ospf database [router / network]` | EXEC | محتوى LSDB؛ والـ Network LSA يصدره DR فقط | [3.3.c](03-ip-routing.md#topic-3.3.c) |
+| `show ipv6 protocols` | EXEC | الـ Routing Protocols العاملة في IPv6 ومعرف الـ Router | [3.3.d](03-ip-routing.md#topic-3.3.d) |
 | `debug ip ospf hello / debug ip ospf adj` | EXEC | تتبع عدم تطابق Hello وتقدم الـ Adjacency (في المختبر) | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | `debug ipv6 ospf hello` | EXEC | التتبع نفسه لـ OSPFv3 | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 
@@ -431,7 +431,7 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `standby version 2` | Interface | HSRPv2 (يدعم IPv6 وأرقام مجموعات حتى 4095) | [3.4](03-ip-routing.md#topic-3.4) |
+| `standby version 2` | Interface | تفعيل HSRPv2 (يدعم IPv6 وأرقام مجموعات حتى 4095) | [3.4](03-ip-routing.md#topic-3.4) |
 | `standby <grp> ip <vip>` | Interface | العنوان الافتراضي لمجموعة HSRP | [3.4](03-ip-routing.md#topic-3.4) |
 | `standby <grp> priority <0-255>` | Interface | أولوية HSRP (الافتراضي 100) | [3.4](03-ip-routing.md#topic-3.4) |
 | `standby <grp> preempt` | Interface | السماح بالاستباق (معطل افتراضياً في HSRP) | [3.4](03-ip-routing.md#topic-3.4) |
@@ -440,9 +440,9 @@
 | `vrrp <grp> address-family ipv4` † | Interface | إنشاء مجموعة VRRPv3 ودخول وضعها | [3.4](03-ip-routing.md#topic-3.4) |
 | `address <vip> primary` † | VRRP | العنوان الافتراضي لمجموعة VRRPv3 | [3.4](03-ip-routing.md#topic-3.4) |
 | `priority <1-254>` † | VRRP | أولوية VRRP (الافتراضي 100) | [3.4](03-ip-routing.md#topic-3.4) |
-| `show standby [brief]` | EXEC | حالة HSRP: Active/Standby والأولوية والاستباق، وعنوانا IP وMAC الافتراضيان | [3.4](03-ip-routing.md#topic-3.4) |
+| `show standby [brief]` | EXEC | حالة HSRP، وتشمل Active/Standby والأولوية والاستباق، وعنوانا IP وMAC الافتراضيان | [3.4](03-ip-routing.md#topic-3.4) |
 | `show standby <if> <grp>` | EXEC | تفاصيل مجموعة واحدة بما فيها Priority X (configured Y) | [3.4](03-ip-routing.md#topic-3.4) |
-| `show vrrp [brief]` | EXEC | حالة VRRP: Master/Backup والأولوية والمالك والاستباق | [3.4](03-ip-routing.md#topic-3.4) |
+| `show vrrp [brief]` | EXEC | حالة VRRP، وتشمل Master/Backup والأولوية والمالك والاستباق | [3.4](03-ip-routing.md#topic-3.4) |
 
 ---
 
@@ -483,7 +483,7 @@
 | `debug aaa authentication / debug tacacs / debug radius` | EXEC | تتبع حوار AAA مع الـ Server (بحذر) | [4.1](04-services-and-security.md#topic-4.1) |
 | `ip domain name <name>` | Global | اسم النطاق، مطلوب لتوليد مفتاح RSA | [4.2](04-services-and-security.md#topic-4.2) |
 | `crypto key generate rsa modulus 2048` | Global | توليد زوج مفاتيح RSA لـ SSH Server | [4.2](04-services-and-security.md#topic-4.2) |
-| `ip ssh version 2` | Global | فرض SSH الإصدار 2 | [4.2](04-services-and-security.md#topic-4.2) |
+| `ip ssh version 2` | Global | فرض الإصدار 2 من SSH | [4.2](04-services-and-security.md#topic-4.2) |
 | `show ip ssh` | EXEC | حالة الـ SSH Server وإصداره | [4.2](04-services-and-security.md#topic-4.2) |
 
 ---
@@ -498,7 +498,7 @@
 |---|---|---|---|
 | `dir bootflash:` | EXEC | محتوى نظام الملفات والمساحة الحرة قبل نسخ صورة | [4.2](04-services-and-security.md#topic-4.2) |
 | `show file systems` | EXEC | أنظمة الملفات المتاحة (bootflash: وnvram: وsystem:...) | [4.2](04-services-and-security.md#topic-4.2) |
-| `copy running-config scp://<user>@<host>/<path>` | EXEC | Backup مشفر للإعداد الجاري إلى SSH Server | [4.2](04-services-and-security.md#topic-4.2) |
+| `copy running-config scp://<user>@<host>/<path>` | EXEC | أخذ Backup مشفر للإعداد الجاري إلى SSH Server | [4.2](04-services-and-security.md#topic-4.2) |
 | `copy sftp://<user>@<host>/<path> bootflash:` | EXEC | جلب صورة نظام عبر SFTP | [4.2](04-services-and-security.md#topic-4.2) |
 | `copy scp://<user>@<host>/<path> running-config` | EXEC | دمج ملف إعداد في الإعداد الجاري (دمج لا استبدال) | [4.2](04-services-and-security.md#topic-4.2) |
 | `copy running-config startup-config` | EXEC | حفظ الإعداد ليبقى بعد إعادة التشغيل | [4.2](04-services-and-security.md#topic-4.2) |
@@ -520,10 +520,10 @@
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
 | `ip nat inside / ip nat outside` | Interface | تحديد الـ Interfaces الداخلية والخارجية؛ كلاهما مطلوب | [4.3](04-services-and-security.md#topic-4.3) |
-| `ip nat inside source list <acl> interface <if> overload` | Global | PAT على عنوان الـ Interface الخارجية | [4.3](04-services-and-security.md#topic-4.3) |
+| `ip nat inside source list <acl> interface <if> overload` | Global | تفعيل PAT على عنوان الـ Interface الخارجية | [4.3](04-services-and-security.md#topic-4.3) |
 | `ip nat pool <name> <first> <last> {netmask <mask> / prefix-length <n>}` | Global | مجموعة عناوين عامة لـ NAT الديناميكي | [4.3](04-services-and-security.md#topic-4.3) |
-| `ip nat inside source list <acl> pool <name> [overload]` | Global | NAT ديناميكي (أو PAT) من مجموعة | [4.3](04-services-and-security.md#topic-4.3) |
-| `ip nat inside source static <local> <global>` | Global | NAT ثابت واحد لواحد لـ Server | [4.3](04-services-and-security.md#topic-4.3) |
+| `ip nat inside source list <acl> pool <name> [overload]` | Global | تفعيل NAT ديناميكي (أو PAT) من مجموعة | [4.3](04-services-and-security.md#topic-4.3) |
+| `ip nat inside source static <local> <global>` | Global | تفعيل NAT ثابت واحد لواحد لـ Server | [4.3](04-services-and-security.md#topic-4.3) |
 | `ip nat inside source static tcp <local> <port> <global> <port>` | Global | إعادة توجيه Port (Port forwarding) | [4.3](04-services-and-security.md#topic-4.3) |
 | `show ip nat translations` | EXEC | جدول الترجمة: Inside global وInside local وOutside local وOutside global | [4.3](04-services-and-security.md#topic-4.3) |
 | `show ip nat statistics` | EXEC | الـ Interfaces الداخلية والخارجية وعدد الترجمات وHits/Misses | [4.3](04-services-and-security.md#topic-4.3) |
@@ -569,10 +569,10 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `access-list <1-99> {permit / deny} <src> <wildcard>` | Global | ACL قياسية مرقمة (المصدر فقط) | [4.6](04-services-and-security.md#topic-4.6) |
+| `access-list <1-99> {permit / deny} <src> <wildcard>` | Global | إنشاء ACL قياسية مرقمة (المصدر فقط) | [4.6](04-services-and-security.md#topic-4.6) |
 | `access-list <n> remark <text>` | Global | ملاحظة توضيحية في ACL مرقمة | [4.6](04-services-and-security.md#topic-4.6) |
-| `ip access-list standard <name/number>` | Global | ACL قياسية مسماة (أو مرقمة بصيغة المسماة) | [4.6](04-services-and-security.md#topic-4.6) |
-| `ip access-list extended <name/number>` | Global | ACL موسعة مسماة؛ تسمح بتعديل الأسطر بأرقام التسلسل | [4.6](04-services-and-security.md#topic-4.6) |
+| `ip access-list standard <name/number>` | Global | إنشاء ACL قياسية مسماة (أو مرقمة بصيغة المسماة) | [4.6](04-services-and-security.md#topic-4.6) |
+| `ip access-list extended <name/number>` | Global | إنشاء ACL موسعة مسماة؛ تسمح بتعديل الأسطر بأرقام التسلسل | [4.6](04-services-and-security.md#topic-4.6) |
 | `remark <text>` | ACL | ملاحظة داخل ACL مسماة | [4.6](04-services-and-security.md#topic-4.6) |
 | `permit/deny <proto> <src> <wc> <dst> <wc> [eq/neq/lt/gt/range <port>] [log]` | ACL | مدخل موسع: البروتوكول (ip/tcp/udp/icmp) والمصدر والوجهة والـ Port | [4.6](04-services-and-security.md#topic-4.6) |
 | `permit tcp any any established` | ACL | السماح بحركة TCP العائدة لـ Sessions بدأت من الداخل | [4.6](04-services-and-security.md#topic-4.6) |
@@ -599,12 +599,12 @@
 |---|---|---|---|
 | `ip dhcp snooping` | Global | تفعيل الميزة عاماً | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `ip dhcp snooping vlan <list>` | Global | تفعيلها على VLANs محددة؛ بدونه لا تعمل | [4.7.a](04-services-and-security.md#topic-4.7.a) |
-| `ip dhcp snooping trust` | Interface | Port موثوق نحو الـ Server أو الـ Uplink | [4.7.a](04-services-and-security.md#topic-4.7.a) |
+| `ip dhcp snooping trust` | Interface | جعل الـ Port موثوقاً نحو الـ Server أو الـ Uplink | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `ip dhcp snooping limit rate <pps>` | Interface | حد رسائل DHCP في الثانية على Port غير موثوق | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `no ip dhcp snooping information option` | Global | إيقاف إضافة Option 82 حين يرفضها الـ Router | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `ip dhcp snooping information option allow-untrusted` † | Global | على الـ Switch في طبقة التجميع: قبول رسائل تحمل Option 82 من Ports غير موثوقة | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `ip dhcp snooping database <url>` † | Global | حفظ جدول الربط في ملف ليبقى بعد إعادة التشغيل | [4.7.a](04-services-and-security.md#topic-4.7.a) |
-| `show ip dhcp snooping` | EXEC | VLANs المفعلة وحالة Option 82 والـ Ports الموثوقة وحدودها | [4.7.a](04-services-and-security.md#topic-4.7.a) |
+| `show ip dhcp snooping` | EXEC | الـ VLANs المفعلة وحالة Option 82 والـ Ports الموثوقة وحدودها | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `show ip dhcp snooping binding` | EXEC | جدول الربط: MAC وIP والإيجار وVLAN والـ Port | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 | `show ip dhcp snooping statistics` | EXEC | عدادات الرسائل المسقطة وأسبابها | [4.7.a](04-services-and-security.md#topic-4.7.a) |
 
@@ -619,10 +619,10 @@
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
 | `ip arp inspection vlan <list>` | Global | تفعيل DAI على VLANs | [4.7.b](04-services-and-security.md#topic-4.7.b) |
-| `ip arp inspection trust` | Interface | Port موثوق لا تُفحص رسائله | [4.7.b](04-services-and-security.md#topic-4.7.b) |
+| `ip arp inspection trust` | Interface | جعل الـ Port موثوقاً فلا تُفحص رسائله | [4.7.b](04-services-and-security.md#topic-4.7.b) |
 | `ip arp inspection limit rate <pps>` | Interface | حد رسائل ARP (الافتراضي 15 pps على غير الموثوق) | [4.7.b](04-services-and-security.md#topic-4.7.b) |
 | `ip arp inspection validate src-mac dst-mac ip` | Global | فحوص إضافية لتطابق MAC والعناوين غير الصالحة | [4.7.b](04-services-and-security.md#topic-4.7.b) |
-| `arp access-list <name>` | Global | ARP ACL لأجهزة ذات عناوين ثابتة | [4.7.b](04-services-and-security.md#topic-4.7.b) |
+| `arp access-list <name>` | Global | إنشاء ARP ACL لأجهزة ذات عناوين ثابتة | [4.7.b](04-services-and-security.md#topic-4.7.b) |
 | `permit ip host <ip> mac host <mac>` | ARP ACL | السماح بزوج IP/MAC محدد | [4.7.b](04-services-and-security.md#topic-4.7.b) |
 | `ip arp inspection filter <acl> vlan <id>` | Global | ربط ARP ACL بـ VLAN | [4.7.b](04-services-and-security.md#topic-4.7.b) |
 | `show ip arp inspection vlan <id>` | EXEC | حالة DAI والفحوص وACL المرتبطة | [4.7.b](04-services-and-security.md#topic-4.7.b) |
@@ -659,7 +659,7 @@
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
 | `ipv6 nd raguard policy <name>` † | Global | إنشاء RA Guard Policy | [4.7.d](04-services-and-security.md#topic-4.7.d) |
-| `device-role {host / router}` † | RA guard policy | host يسقط RA الواردة، وrouter يسمح بها | [4.7.d](04-services-and-security.md#topic-4.7.d) |
+| `device-role {host / router}` † | RA guard policy | القيمة host تسقط رسائل RA الواردة، والقيمة router تسمح بها | [4.7.d](04-services-and-security.md#topic-4.7.d) |
 | `ipv6 nd raguard attach-policy <name>` † | Interface | ربط الـ Policy بالـ Port | [4.7.d](04-services-and-security.md#topic-4.7.d) |
 | `show ipv6 nd raguard policy <name>` † | EXEC | إعداد الـ Policy والـ Ports المرتبطة بها | [4.7.d](04-services-and-security.md#topic-4.7.d) |
 | `ipv6 nd ra suppress [all]` | Interface | على الـ Router: منع إرسال RA من الـ Interface | [4.7.d](04-services-and-security.md#topic-4.7.d) |
@@ -696,7 +696,7 @@
 
 | الأمر | الوضع | الوظيفة | القسم |
 |---|---|---|---|
-| `errdisable recovery cause <cause>` | Global | استعادة تلقائية لسبب محدد (bpduguard، psecure-violation، dhcp-rate-limit، arp-inspection، storm-control) | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| `errdisable recovery cause <cause>` | Global | استعادة تلقائية لسبب محدد (bpduguard وpsecure-violation وdhcp-rate-limit وarp-inspection وstorm-control) | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | `errdisable recovery interval <sec>` | Global | مدة الانتظار قبل الاستعادة (الافتراضي 300) | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | `show errdisable recovery` | EXEC | الأسباب المفعلة والـ Timer والـ Ports المنتظرة | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 
@@ -719,7 +719,7 @@
 | `show snmp user` | EXEC | مستخدمو v3 وبروتوكولا المصادقة والخصوصية | [5.4](05-ai-operations-management.md#topic-5.4) |
 | `show snmp group` | EXEC | المجموعات ومستوى الأمان والعروض | [5.4](05-ai-operations-management.md#topic-5.4) |
 | `show snmp host` | EXEC | وجهات التنبيهات | [5.4](05-ai-operations-management.md#topic-5.4) |
-| `show snmp` | EXEC | عدادات SNMP Packets الواردة والصادرة والأخطاء | [5.4](05-ai-operations-management.md#topic-5.4) |
+| `show snmp` | EXEC | عدادات الـ SNMP Packets الواردة والصادرة والأخطاء | [5.4](05-ai-operations-management.md#topic-5.4) |
 | `show running-config \| include traps` | EXEC | التحقق من التنبيهات المفعلة | [5.4](05-ai-operations-management.md#topic-5.4) |
 
 ---
@@ -769,7 +769,7 @@
 | `cisco.ios.ios_config (lines: / parents:)` | Playbook | وحدة تضيف أسطر إعداد بشكل متكرر الأثر، مع parents للأوامر داخل Interface | [5.5](05-ai-operations-management.md#topic-5.5) |
 | `cisco.ios.ios_facts` | Playbook | وحدة تجمع حقائق الجهاز (الإصدار والـ Interfaces...) | [5.5](05-ai-operations-management.md#topic-5.5) |
 | `register: <var> / ansible.builtin.debug (var:)` | Playbook | حفظ نتيجة المهمة في متغير ثم عرضها (stdout_lines) | [5.5](05-ai-operations-management.md#topic-5.5) |
-| `ssh <user>@<host>` | Shell | اختبار وصول SSH اليدوي قبل لوم Ansible | [5.5](05-ai-operations-management.md#topic-5.5) |
+| `ssh <user>@<host>` | Shell | اختبار الوصول اليدوي عبر SSH قبل لوم Ansible | [5.5](05-ai-operations-management.md#topic-5.5) |
 | `git diff main -- <file>` | Shell | مراجعة التغيير في ملف المصدر الموثوق قبل الدمج | [5.3](05-ai-operations-management.md#topic-5.3) |
 | `git revert <commit>` | Shell | التراجع عن تغيير بإنشاء تغيير معاكس يمر بالخط نفسه | [5.3](05-ai-operations-management.md#topic-5.3) |
 | `terraform plan / terraform apply` † | Shell | معاينة الخطة ثم تطبيقها في أداة IaC تصريحية | [5.3](05-ai-operations-management.md#topic-5.3) |
@@ -787,9 +787,9 @@
 | `ipconfig` | cmd | العنوان والـ Mask والـ Gateway باختصار | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | `ipconfig /all` | cmd | كل التفاصيل: MAC وDHCP وDHCP Server ومدة الإيجار وDNS | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `ipconfig /release / ipconfig /renew` | cmd | تحرير عنوان DHCP وطلب عنوان جديد | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
-| `ipconfig /displaydns / ipconfig /flushdns` | cmd | عرض ذاكرة DNS المؤقتة أو مسحها | [4.4](04-services-and-security.md#topic-4.4) |
+| `ipconfig /displaydns / ipconfig /flushdns` | cmd | عرض الـ DNS Cache أو مسحها | [4.4](04-services-and-security.md#topic-4.4) |
 | `Get-NetIPConfiguration` | PowerShell | إعداد IP لكل Interface بصيغة PowerShell | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
-| `netsh wlan show interfaces` | cmd | حالة Wi-Fi: SSID والمصادقة والتشفير والنطاق والقناة والإشارة | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
+| `netsh wlan show interfaces` | cmd | حالة Wi-Fi، وتشمل SSID والمصادقة والتشفير والنطاق والقناة والإشارة | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `netsh wlan show profiles` | cmd | ملفات الشبكات اللاسلكية المحفوظة | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `netsh wlan delete profile name="<SSID>"` | cmd | حذف ملف محفوظ بإعدادات أمان قديمة ثم الاتصال من جديد | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `arp -a` | cmd | جدول ARP على الـ Host | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
@@ -818,7 +818,7 @@
 | `sudo ipconfig set en0 DHCP` | Terminal | إعادة طلب DHCP على الـ Interface | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `sudo wdutil info` † | Terminal | تفاصيل Wi-Fi (SSID والأمان والقناة وRSSI والضجيج) في الإصدارات الحديثة؛ أداة airport القديمة أُزيلت | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `netstat -rn` | Terminal | الـ Routing Table | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
-| `ping -c <n> <ip>` | Terminal | ping بعدد محدد من الـ Packets | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
+| `ping -c <n> <ip>` | Terminal | أمر ping بعدد محدد من الـ Packets | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `traceroute <ip>` | Terminal | تتبع المسار (UDP افتراضياً) | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 | `arp -a` | Terminal | جدول ARP | [1.6](01-infrastructure-and-connectivity.md#topic-1.6) |
 
@@ -852,7 +852,7 @@
 | `dig -x <ip>` | Shell | بحث عكسي (PTR) | [4.4](04-services-and-security.md#topic-4.4) |
 | `dig @<server> <name> <type>` | Shell | سؤال Server معين مباشرة (مثل الـ Authoritative Server) لتجاوز الـ Cache | [4.4](04-services-and-security.md#topic-4.4) |
 | `nslookup <name>` | Shell | سؤال DNS بأداة متوفرة على كل الأنظمة | [4.4](04-services-and-security.md#topic-4.4) |
-| `scp -O <user>@<host>:running-config ./R1.cfg` † | Shell | سحب الإعداد من الـ SCP Server على الجهاز؛ الخيار -O يفرض بروتوكول SCP القديم في OpenSSH الحديث | [4.2](04-services-and-security.md#topic-4.2) |
+| `scp -O <user>@<host>:running-config ./R1.cfg` † | Shell | سحب الإعداد من الـ SCP Server على الجهاز؛ الخيار -O يفرض بروتوكول SCP القديم في الإصدارات الحديثة من OpenSSH | [4.2](04-services-and-security.md#topic-4.2) |
 
 ---
 
@@ -892,7 +892,7 @@
 | `ip access-group NAME in` | `access-class NAME in` | الأول يرشح الحركة المارة عبر الـ Interface؛ الثاني يرشح من يدخل إلى خطوط VTY. ([4.6](04-services-and-security.md#topic-4.6)) |
 | `ip dhcp snooping trust` | `ip arp inspection trust` | ثقتان مستقلتان: كل ميزة تحتاج منفذها الموثوق الخاص بها على الـ Uplink. ([4.7.b](04-services-and-security.md#topic-4.7.b)) |
 | `storm-control action trap` | `storm-control action shutdown` | الأول يسقط الفائض ويرسل تنبيهاً؛ الثاني يضع الـ Port في حالة err-disabled. ([4.7.c](04-services-and-security.md#topic-4.7.c)) |
-| `switchport port-security violation restrict` | `... violation protect` | كلاهما يسقط الـ Frames المخالفة ويبقي الـ Port يعمل؛ restrict يسجل ويزيد العداد، protect صامت. ([4.7.e](04-services-and-security.md#topic-4.7.e)) |
+| `switchport port-security violation restrict` | `... violation protect` | كلاهما يسقط الـ Frames المخالفة ويبقي الـ Port يعمل؛ يسجل restrict ويزيد العداد، أما protect فصامت. ([4.7.e](04-services-and-security.md#topic-4.7.e)) |
 | `logging trap warnings` | `logging buffered informational` | الأول للـ Server الخارجي، والثاني لذاكرة الجهاز؛ لكل وجهة مستواها المستقل. ([5.6](05-ai-operations-management.md#topic-5.6)) |
 | `cisco.ios.ios_command` | `cisco.ios.ios_config` | الأولى تقرأ (show) ولا تغير؛ الثانية تضيف أسطر إعداد وتعيد changed. ([5.5](05-ai-operations-management.md#topic-5.5)) |
 | `ansible-playbook ... --check --diff` | `ansible-playbook ...` | الأول معاينة لا تغير شيئاً؛ الثاني تطبيق فعلي. ([5.5](05-ai-operations-management.md#topic-5.5)) |

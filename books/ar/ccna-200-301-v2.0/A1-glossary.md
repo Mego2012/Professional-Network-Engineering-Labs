@@ -7,7 +7,7 @@
 - **أثناء القراءة:** إذا صادفت مصطلحاً غامضاً في أي قسم، ابحث عنه هنا (Ctrl+F في المتصفح أو في ملف PDF)، اقرأ التعريف القصير، ثم ارجع إلى القسم المرتبط لتفهمه في سياقه الكامل. التعريف هنا تذكير وليس بديلاً عن الشرح.
 - **للمراجعة السريعة:** غطِّ عمود «المعنى بالعربية» وحاول أن تشرح المصطلح بكلماتك، ثم غطِّ عمود المصطلح واقرأ التعريف وحاول تسميته. كثير من أسئلة الامتحان تعطيك وصفاً وتطلب الاسم، أو تعطيك الاسم وتطلب الوظيفة.
 - **الاختصارات:** الامتحان يستخدم الاختصارات دون شرحها، فاحفظ عمود «الاختصار»، وانتبه للمتشابه منها: DR وBDR، وRA وRS، وPSK وPMK وPTK، وSAE وOWE، وNBI وSBI، وTACACS+ وRADIUS.
-- **الأرقام والقيم الافتراضية:** القيم المذكورة (الـ Timers، والأولويات، وأرقام الـ Ports) هي قيم Cisco IOS XE الشائعة، وقد تختلف بين المنصات والإصدارات. تحقق دائماً بأوامر `show` على جهازك أو في الـ Lab.
+- **الأرقام والقيم الافتراضية:** القيم المذكورة (الـ Timers، والأولويات، وأرقام الـ Ports) هي القيم الشائعة في Cisco IOS XE، وقد تختلف بين المنصات والإصدارات. تحقق دائماً بأوامر `show` على جهازك أو في الـ Lab.
 - **الروابط:** رقم القسم في العمود الأخير يقودك إلى الموضوع نفسه في المخطط الرسمي. بعض المصطلحات تظهر في أكثر من قسم، والرابط يشير إلى المكان الذي يُشرح فيه المصطلح أوضح شرح.
 
 الفهرس الحرفي: [0–9](#a1-09) · [A](#a1-a) · [B](#a1-b) · [C](#a1-c) · [D](#a1-d) · [E](#a1-e) · [F](#a1-f) · [G](#a1-g) · [H](#a1-h) · [I](#a1-i) · [J](#a1-j) · [K](#a1-k) · [L](#a1-l) · [M](#a1-m) · [N](#a1-n) · [O](#a1-o) · [P](#a1-p) · [R](#a1-r) · [S](#a1-s) · [T](#a1-t) · [U](#a1-u) · [V](#a1-v) · [W](#a1-w) · [Y](#a1-y) · [Z](#a1-z)
@@ -22,14 +22,14 @@
 | المصطلح (English) | الاختصار | المعنى بالعربية | انظر القسم |
 |---|---|---|---|
 | 2.4 GHz band | — | النطاق الترددي الأقدم في Wi-Fi؛ مداه أطول واختراقه للجدران أفضل، لكن فيه ثلاث قنوات غير متداخلة فقط (1 و6 و11) ويكثر فيه التداخل من الأجهزة غير اللاسلكية. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
-| 2WAY (OSPF state) | 2-Way | حالة يرى فيها كل راوتر نفسه في Hello الآخر؛ نهائية بين راوترين DROTHER، وما بعدها يتجه نحو FULL. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
+| 2WAY (OSPF state) | 2-Way | حالة يرى فيها كل راوتر نفسه في رسالة Hello التي يرسلها الآخر؛ نهائية بين راوترين DROTHER، وما بعدها يتجه نحو FULL. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | 5 GHz band | — | نطاق فيه قنوات كثيرة غير متداخلة بعرض 20 MHz، ويسمح بربط القنوات إلى 40 و80 و160 MHz؛ مداه أقصر من 2.4 GHz وبعض قنواته تخضع لـ DFS. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | 6 GHz band | — | النطاق الذي أضافه Wi-Fi 6E ويستخدمه Wi-Fi 7؛ قنوات واسعة كثيرة دون أجهزة قديمة، ويشترط WPA3 أو OWE، ومداه أقصر من 5 GHz. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | 802.11ax | Wi-Fi 6/6E | معيار الجيل السادس لـ Wi-Fi؛ يرفع الكفاءة في الكثافة العالية، والإصدار 6E يضيف نطاق 6 GHz. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | 802.11be | Wi-Fi 7 | معيار الجيل السابع؛ يضيف قنوات بعرض 320 MHz في 6 GHz والتشغيل متعدد الروابط MLO. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | 802.1Q | dot1Q | معيار IEEE لوسم إطارات Ethernet برقم VLAN على وصلات Trunk؛ يضيف وسماً من 4 بايت فيه TPID قيمته 0x8100 وأولوية PCP وبت DEI ورقم VLAN في 12 بت. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | 802.1w | RSTP | معيار IEEE لبروتوكول الشجرة الممتدة السريع الذي يقوم عليه Rapid PVST+؛ يتقارب في ثوانٍ عبر Proposal/Agreement بدل المؤقتات. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
-| 802.1X | — | إطار المصادقة على مستوى المنفذ: العميل (Supplicant) يرسل EAP إلى المصادِق (السويتش أو نقطة الوصول) الذي يسأل خادم RADIUS؛ أساس WPA2/WPA3 المؤسسي. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| 802.1X | — | إطار المصادقة على مستوى المنفذ: العميل (Supplicant) يرسل EAP إلى المصادِق (السويتش أو نقطة الوصول) الذي يسأل خادم RADIUS؛ أساس الوضع WPA2/WPA3-Enterprise. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 
 <a id="a1-a"></a>
 
@@ -48,7 +48,7 @@
 | ACK of SNMP Inform | — | إشعار الاستلام الذي يرسله NMS ردا على Inform، فيعيد الوكيل الإرسال إن لم يصل. | [5.4](05-ai-operations-management.md#topic-5.4) |
 | ACL | ACL | قائمة تحكم بالوصول: مدخلات مرتبة تُفحص من الأعلى، وأول تطابق يقرر، وفي نهايتها رفض ضمني لكل شيء. | [4.6](04-services-and-security.md#topic-4.6) |
 | Active (HSRP state) | — | حالة الراوتر الذي يرد على العنوان الافتراضي ويمرر حركة البوابة في مجموعة HSRP. | [3.4](03-ip-routing.md#topic-3.4) |
-| Active/Passive (LACP modes) | — | وضعا LACP: active يبدأ التفاوض، وpassive ينتظر؛ تتشكل القناة إذا كان أحد الطرفين على الأقل active. | [2.1.c](02-switching-and-access.md#topic-2.1.c) |
+| Active/Passive (LACP modes) | — | وضعا LACP هما: active يبدأ التفاوض، وpassive ينتظر؛ تتشكل القناة إذا كان أحد الطرفين على الأقل active. | [2.1.c](02-switching-and-access.md#topic-2.1.c) |
 | Active/Standby (appliance pair) | — | زوج أجهزة أمان أحدهما يعمل والآخر ينتظر ليأخذ مكانه عند الفشل، مع وصلة Failover بينهما. | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | Ad-hoc command (Ansible) | — | تنفيذ وحدة Ansible واحدة مباشرة من سطر الأوامر بالأمر ansible دون كتابة Playbook، مثل جمع show clock من مجموعة أجهزة. | [5.5](05-ai-operations-management.md#topic-5.5) |
 | Adjacent-channel interference | ACI | تداخل من قناة مجاورة متراكبة جزئياً مع قناتك (مثل القناة 3 مع 1 و6 في 2.4 GHz)؛ يظهر ضجيجاً يرفع أرضية الضجيج. | [1.5.d](01-infrastructure-and-connectivity.md#topic-1.5.d) |
@@ -58,17 +58,17 @@
 | Advertising router | — | حقل في LSA يحمل معرف الراوتر (RID) الذي أنشأ الإعلان في قاعدة OSPF. | [3.3.d](03-ip-routing.md#topic-3.3.d) |
 | AES | AES | خوارزمية التشفير المتماثل المعتمدة في WPA2/WPA3 (عبر CCMP أو GCMP) وفي IPsec وSNMPv3. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Agentic AI | — | ذكاء اصطناعي يعمل كوكيل: يأخذ هدفاً، ويخطط خطوات، ويستدعي أدوات (مثل أوامر show)، ويلاحظ النتائج ويكرر حتى يحقق الهدف، تحت ضوابط وموافقة بشرية للتغييرات. | [5.1](05-ai-operations-management.md#topic-5.1) |
-| Agentless | — | صفة Ansible: لا يحتاج برنامجاً على الجهاز المُدار، بل يتصل عبر SSH أو API الموجودة أصلاً. | [5.5](05-ai-operations-management.md#topic-5.5) |
+| Agentless | — | صفة Ansible: لا يحتاج برنامجاً على الجهاز المُدار، بل يتصل عبر SSH أو عبر APIs موجودة أصلاً على الجهاز. | [5.5](05-ai-operations-management.md#topic-5.5) |
 | Aging (port security) | — | مدة بقاء العنوان الآمن، مطلقة (absolute) أو بعد خمول (inactivity). | [4.7.e](04-services-and-security.md#topic-4.7.e) |
 | AI agent | — | برنامج يجمع نموذجاً لغوياً مع أدوات وذاكرة وسياسات ليؤدي مهمة متعددة الخطوات بنفسه، بخلاف المساعد الذي يجيب فقط. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Air Quality | AQ | مقياس تعرضه متحكمات Cisco لمدى نظافة الطيف من التداخل غير اللاسلكي (100 أفضل قيمة). | [1.5.d](01-infrastructure-and-connectivity.md#topic-1.5.d) |
 | Alerting | — | إرسال تنبيه عند تجاوز حد أو وقوع حدث (Trap أو Syslog)، أحد استخدامات SNMP في التشغيل. | [5.4](05-ai-operations-management.md#topic-5.4) |
-| Allowed VLAN list | — | قائمة VLANs المسموح بمرورها على Trunk؛ تُعدل بالأمر switchport trunk allowed vlan مع add أو remove أو except، وكتابتها دون add تستبدل القائمة كلها. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| Allowed VLAN list | — | قائمة الـ VLANs المسموح بمرورها على Trunk؛ تُعدل بالأمر switchport trunk allowed vlan مع add أو remove أو except، وكتابتها دون add تستبدل القائمة كلها. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | Alternate port | Altn | دور منفذ في RSTP: مسار احتياطي إلى الجذر عبر سويتش آخر، يبقى في Discarding ويتحول فوراً إلى Root port عند فشل الأساسي. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | Amplitude | — | ارتفاع الموجة أو قوتها؛ يرتبط بقدرة الإشارة. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Ansible | — | أداة مفتوحة المصدر لإدارة الإعدادات والأتمتة؛ بلا وكيل، تقرأ قائمة الأجهزة (Inventory) وتنفذ مهام Playbook بصيغة YAML عبر SSH. | [5.5](05-ai-operations-management.md#topic-5.5) |
 | ansible_connection | — | متغير Inventory يحدد طريقة الاتصال؛ لأجهزة IOS يكون ansible.netcommon.network_cli. | [5.5](05-ai-operations-management.md#topic-5.5) |
-| ansible_network_os | — | متغير Inventory يحدد نظام الجهاز ليختار Ansible المحلل المناسب، مثل cisco.ios.ios. | [5.5](05-ai-operations-management.md#topic-5.5) |
+| ansible_network_os | — | متغير Inventory يحدد نظام الجهاز ليعرف Ansible أي محلل يستخدم، مثل cisco.ios.ios. | [5.5](05-ai-operations-management.md#topic-5.5) |
 | Anti-replay | — | حماية في IPsec ترفض الحزم المكررة أو القديمة اعتماداً على رقم التسلسل. | [4.5](04-services-and-security.md#topic-4.5) |
 | AP (Access Point) | AP | نقطة الوصول اللاسلكية: تربط العملاء اللاسلكيين بالشبكة السلكية. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | APIPA | APIPA | عنوان IPv4 ذاتي من 169.254.0.0/16 يضعه العميل عندما يفشل DHCP؛ رؤيته تعني «لم يصل رد DHCP». | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
@@ -203,10 +203,10 @@
 | Default route | — | المسار 0.0.0.0/0 أو ::/0 الذي يطابق كل الوجهات بأقصر بادئة، ويُستخدم عندما لا يوجد مسار أدق. | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | Deprecated | — | مهمل: معيار لم يعد مقبولاً أمنياً مثل WEP وTKIP، ولا يُستخدم في تصميم جديد. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Designated port | Desg | دور منفذ STP: المنفذ الذي يرسل BPDUs ويمرر الحركة نحو مقطع ما؛ لكل مقطع منفذ معيّن واحد، وكل منافذ جسر الجذر معيّنة. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
-| Designated router | DR | الراوتر المنتخب على شبكة OSPF متعددة الوصول؛ يبني علاقة كاملة مع الجميع ويصدر LSA الشبكة، والانتخاب غير استباقي. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
+| Designated router | DR | الراوتر المنتخب على شبكة OSPF متعددة الوصول؛ يبني علاقة كاملة مع الجميع ويصدر الـ Network LSA، والانتخاب غير استباقي. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Desired state | — | الحالة المطلوبة المكتوبة في مستودع الكود، التي تسعى أداة الأتمتة لجعل الأجهزة تطابقها. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Device-based management | — | الإدارة التقليدية: الدخول إلى كل جهاز على حدة بـ SSH أو الكونسول وإعداده يدوياً. | [5.3](05-ai-operations-management.md#topic-5.3) |
-| Device role (RA guard) | — | إعداد في سياسة RA Guard: host يسقط إعلانات الراوتر الواصلة إلى المنفذ، وrouter يسمح بها. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
+| Device role (RA guard) | — | إعداد في سياسة RA Guard له قيمتان: host تسقط إعلانات الراوتر الواصلة إلى المنفذ، وrouter تسمح بها. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
 | DFS | DFS | اختيار التردد الديناميكي في قنوات 5 GHz المشتركة مع الرادار: على نقطة الوصول أن تغادر القناة فوراً إذا رصدت رادار. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | DHCP | DHCP | بروتوكول التوزيع التلقائي لعنوان IPv4 والقناع والبوابة وDNS؛ العميل على UDP 68 والخادم على UDP 67. | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | DHCP relay agent | — | واجهة راوتر أو SVI تحمل ip helper-address، تحول بث DHCP إلى رسالة Unicast نحو الخادم وتضع عنوانها في giaddr. | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
@@ -219,7 +219,7 @@
 | Dijkstra (SPF) | SPF | الخوارزمية التي يحسب بها OSPF أقصر مسار إلى كل شبكة من قاعدة حالة الروابط. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | Directional antenna | — | هوائي يركز الطاقة في اتجاه واحد بكسب أعلى، للممرات أو الروابط بين المباني. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Disabled (STP role) | — | منفذ مغلق إدارياً أو لا يعمل، فلا يشارك في الشجرة. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
-| Discarding (RSTP state) | — | حالة RSTP التي تجمع Blocking وListening القديمتين: المنفذ لا يمرر بيانات ولا يتعلم عناوين. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
+| Discarding (RSTP state) | — | حالة RSTP التي تجمع حالتي Blocking وListening القديمتين: المنفذ لا يمرر بيانات ولا يتعلم عناوين. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | Discard route | Null0 | مسار ثابت نحو Null0 يسقط الحزم بصمت؛ يُستخدم مع التلخيص لمنع الحلقات. | [3.2.b](03-ip-routing.md#topic-3.2.b) |
 | Distribution layer | — | طبقة التوزيع في الحرم: تجمع سويتشات الوصول وتحمل SVIs والسياسات وFHRP. | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
 | Divide and conquer | — | طريقة استكشاف أعطال تبدأ من الطبقة الوسطى (غالباً ping) ثم تتجه إلى أعلى أو أسفل حسب النتيجة. | [2.4](02-switching-and-access.md#topic-2.4) |
@@ -227,8 +227,8 @@
 | DNS | DNS | نظام أسماء النطاقات: يحول الأسماء إلى عناوين وبالعكس؛ يستخدم UDP/TCP 53. | [4.4](04-services-and-security.md#topic-4.4) |
 | Docker | — | منصة شائعة لبناء الحاويات وتشغيلها؛ تنشئ جسر docker0 افتراضياً. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | DOM/DDM | DOM | مراقبة الوحدة الضوئية الرقمية: تعرض الحرارة والجهد وقدرة الإرسال والاستقبال بالـ dBm مع حدود الإنذار. | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
-| DORA | DORA | تسلسل DHCP: Discover ثم Offer ثم Request ثم Acknowledge. | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
-| Double tagging | — | هجوم قفز VLAN يضع وسمين 802.1Q مستغلاً تطابق VLAN المهاجم مع Native VLAN؛ يُمنع بجعل Native VLAN غير مستخدمة. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| DORA | DORA | تسلسل رسائل DHCP بالترتيب: Discover ثم Offer ثم Request ثم Acknowledge. | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
+| Double tagging | — | هجوم قفز VLAN يضع وسمين 802.1Q مستغلاً تطابق الـ VLAN التي يتصل بها المهاجم مع الـ Native VLAN؛ يُمنع بجعل الـ Native VLAN غير مستخدمة. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | DROTHER | — | راوتر OSPF على شبكة بث ليس DR ولا BDR؛ يبقى مع أمثاله في حالة 2WAY ويصل إلى FULL مع DR وBDR فقط. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | DSCP | DSCP | حقل 6 بت في رأس IP لتعليم الأولوية؛ الصوت يُعلَّم EF (46). | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | DTP | DTP | بروتوكول Cisco لتفاوض Trunk تلقائياً (dynamic auto/desirable)؛ يوصى بتعطيله بـ switchport nonegotiate. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
@@ -255,10 +255,10 @@
 | Encryption | — | تحويل البيانات إلى صيغة لا يقرؤها إلا من يملك المفتاح. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Engine ID | — | معرف فريد لوكيل SNMPv3 تُربط به مفاتيح المستخدم. | [5.4](05-ai-operations-management.md#topic-5.4) |
 | Enhanced Open | OWE | الاسم التجاري لـ OWE: تشفير الشبكات المفتوحة دون كلمة مرور. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
-| Enterprise mode (WPA) | — | وضع WPA2/WPA3 المؤسسي: مصادقة كل مستخدم بـ 802.1X وRADIUS بدل كلمة مرور مشتركة. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| Enterprise mode (WPA) | — | الوضع WPA2/WPA3-Enterprise: مصادقة كل مستخدم بـ 802.1X وRADIUS بدل كلمة مرور مشتركة. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | err-disabled | — | حالة يغلق فيها السويتش المنفذ تلقائياً بسبب مخالفة (BPDU guard أو Port Security أو storm-control...)؛ يعود بـ shutdown/no shutdown أو errdisable recovery. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | errdisable recovery | — | إعادة تشغيل المنافذ المعطلة تلقائياً بعد مدة لسبب محدد. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
-| Errors/Warnings/Notifications (3–5) | — | مستويات Syslog الوسطى؛ رسائل UPDOWN للرابط مستوى 3 ولبروتوكول الخط مستوى 5. | [5.6](05-ai-operations-management.md#topic-5.6) |
+| Errors/Warnings/Notifications (3–5) | — | المستويات الوسطى في Syslog؛ رسائل UPDOWN للرابط مستوى 3 ولبروتوكول الخط مستوى 5. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | ESXi | — | مشرف افتراضي من النوع الأول من VMware. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | EtherChannel | — | تجميع عدة روابط فيزيائية في رابط منطقي واحد (Port-channel) يراه STP رابطاً واحداً. | [2.1.c](02-switching-and-access.md#topic-2.1.c) |
 | EtherType | — | حقل في إطار Ethernet يحدد بروتوكول الطبقة الأعلى؛ في الإطار الموسوم تسبقه قيمة TPID 0x8100. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
@@ -267,11 +267,11 @@
 | Excessive agency | — | خطر منح الوكيل صلاحيات أو أدوات أكثر مما يلزم فيستطيع ضرراً كبيراً عند خطأ أو تلاعب. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Exec-timeout | — | مدة الخمول التي تُقطع بعدها جلسة الكونسول أو VTY. | [4.1](04-services-and-security.md#topic-4.1) |
 | Exit interface | — | الواجهة التي تخرج منها الحزمة نحو القفزة التالية. | [3.1](03-ip-routing.md#topic-3.1) |
-| ExStart/Exchange/Loading | — | حالات OSPF بين 2WAY وFULL: اختيار Master/Slave، ثم تبادل DBD، ثم طلب LSAs الناقصة؛ التعلق في ExStart غالباً عدم تطابق MTU. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
+| ExStart/Exchange/Loading | — | حالات OSPF بين 2WAY وFULL: اختيار Master/Slave، ثم تبادل DBD، ثم طلب الـ LSAs الناقصة؛ التعلق في ExStart غالباً عدم تطابق MTU. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | Extended ACL | — | قائمة تطابق المصدر والوجهة والبروتوكول والمنافذ؛ أرقامها 100–199 و2000–2699، وتوضع قرب المصدر. | [4.6](04-services-and-security.md#topic-4.6) |
-| Extended ping | — | ping بخيارات إضافية: عنوان أو واجهة مصدر، وعدد الحزم، والحجم، وبت DF؛ مهم لاختبار طريق العودة. | [2.4](02-switching-and-access.md#topic-2.4) |
+| Extended ping | — | أمر ping بخيارات إضافية: عنوان أو واجهة مصدر، وعدد الحزم، والحجم، وبت DF؛ مهم لاختبار طريق العودة. | [2.4](02-switching-and-access.md#topic-2.4) |
 | Extended System ID | — | رقم VLAN المضاف إلى أولوية الجسر في PVST+، فتظهر الأولوية مثلاً 32778 = 32768 + 10. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
-| Extension headers | — | رؤوس IPv6 إضافية قد يستغلها المهاجم لإخفاء RA عن فحص RA Guard البسيط. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
+| Extension headers | — | رؤوس IPv6 إضافية قد يستغلها المهاجم لإخفاء RA عن الفحص البسيط في RA Guard. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
 
 <a id="a1-f"></a>
 
@@ -289,7 +289,7 @@
 | Floating static route | — | مسار ثابت بمسافة إدارية أعلى من المسار الأساسي، يبقى خارج الجدول حتى يختفي الأساسي. | [3.2.d](03-ip-routing.md#topic-3.2.d) |
 | Flooding | — | إرسال إطار من كل منافذ الـ VLAN عدا المنفذ الذي وصل منه؛ يحدث للبث وللعناوين غير المعروفة، وتغيير الطوبولوجيا يزيده. | [2.5.c](02-switching-and-access.md#topic-2.5.c) |
 | Follow the path | — | تتبع مسار الحزمة جهازاً بجهاز من المصدر إلى الوجهة لإيجاد نقطة التوقف. | [2.4](02-switching-and-access.md#topic-2.4) |
-| Forward Delay | — | مؤقت STP الكلاسيكي (15 ثانية) لكل من Listening وLearning؛ RSTP لا يعتمد عليه على الروابط نقطة إلى نقطة. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
+| Forward Delay | — | مؤقت في STP بصيغته الكلاسيكية (15 ثانية) لكل من Listening وLearning؛ RSTP لا يعتمد عليه على الروابط نقطة إلى نقطة. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | Forwarding (STP state) | FWD | حالة منفذ يمرر البيانات ويتعلم عناوين MAC. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | Forward secrecy | — | خاصية تضمن أن كشف كلمة المرور لاحقاً لا يكشف الجلسات المسجلة سابقاً؛ يوفرها SAE في WPA3. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Free Space Path Loss | FSPL | ضعف الإشارة الطبيعي مع المسافة والتردد حتى دون عوائق؛ الترددات الأعلى تفقد أكثر. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
@@ -308,7 +308,7 @@
 | GenAI assistant | — | مساعد محادثة يجيب ويقترح فقط ولا ينفذ شيئاً بنفسه، بخلاف الوكيل. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Generative AI | GenAI | نماذج تنتج نصاً أو كوداً جديداً من الطلب، مثل شرح مخرجات أو مسودة إعداد؛ تحتاج مراجعة لأنها قد تخطئ بثقة. | [5.2](05-ai-operations-management.md#topic-5.2) |
 | GetBulk | — | عملية SNMPv2c/v3 لجلب كمية كبيرة من الكائنات في طلب واحد. | [5.4](05-ai-operations-management.md#topic-5.4) |
-| Get/Set (SNMP) | — | عمليتا SNMP: Get يقرأ قيمة OID، وSet يغيرها (نادراً ما تُفعل في الإنتاج). | [5.4](05-ai-operations-management.md#topic-5.4) |
+| Get/Set (SNMP) | — | عمليتان في SNMP: تقرأ Get قيمة OID، وتغيرها Set (نادراً ما تُفعل في الإنتاج). | [5.4](05-ai-operations-management.md#topic-5.4) |
 | giaddr | — | حقل في رسالة DHCP يضع فيه وكيل الترحيل عنوان واجهته، فيختار الخادم النطاق الذي يحتويه ويرسل الرد إليه. | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | Git | — | نظام التحكم بالإصدارات الموزع الذي يحفظ ملفات IaC بسجل كامل. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Global routing prefix | — | الجزء الأول من عنوان IPv6 العام الذي يخصصه المزود أو السجل للمؤسسة (مثل /48). | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
@@ -341,7 +341,7 @@
 | Hot Standby Router Protocol | HSRP | بروتوكول Cisco للبوابة الاحتياطية: راوتر Active وآخر Standby وعنوان IP وMAC افتراضيان؛ الاستباق معطل افتراضياً. | [3.4](03-ip-routing.md#topic-3.4) |
 | Human-in-the-loop | — | يوافق إنسان على كل إجراء قبل تنفيذه؛ النمط الموصى به للتغييرات على الشبكة. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Human-on-the-loop | — | يعمل النظام بنفسه ويراقبه إنسان يستطيع التدخل والإيقاف. | [5.1](05-ai-operations-management.md#topic-5.1) |
-| Hyper-V | — | مشرف Microsoft الافتراضي. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
+| Hyper-V | — | المشرف الافتراضي (Hypervisor) من Microsoft. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | Hypervisor | — | المشرف الافتراضي: برنامج يقسم العتاد بين آلات افتراضية؛ النوع الأول على العتاد مباشرة، والثاني فوق نظام مضيف. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 
 <a id="a1-i"></a>
@@ -418,14 +418,14 @@
 | Lease | — | مدة إيجار عنوان DHCP؛ يجدد العميل عند نصفها (T1) ويعيد الربط عند 87.5% (T2). | [1.7](01-infrastructure-and-connectivity.md#topic-1.7) |
 | Least privilege | — | إعطاء المستخدم أو الوكيل أقل صلاحية تكفي لعمله فقط. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Link-local address | LLA | عنوان IPv6 من fe80::/10 يُنشأ تلقائياً على كل واجهة ولا يُوجَّه؛ يُستخدم للجيران والبوابة وOSPFv3. | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
-| Link-local multicast (OSPF) | 224.0.0.5 / 224.0.0.6 | عنوانا OSPF: AllSPFRouters (FF02::5 في IPv6) وAllDRouters (FF02::6). | [3.3.c](03-ip-routing.md#topic-3.3.c) |
+| Link-local multicast (OSPF) | 224.0.0.5 / 224.0.0.6 | عنوانا OSPF هما: AllSPFRouters (FF02::5 في IPv6) وAllDRouters (FF02::6). | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Link-state | — | نوع بروتوكول توجيه يبني فيه كل راوتر خريطة كاملة للشبكة من LSAs ويحسب المسارات بـ SPF، مثل OSPF. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
-| Link type (STP) | — | نوع الرابط في RSTP: P2p للرابط Full-duplex حيث يعمل Proposal/Agreement، وShr للمقطع المشترك Half-duplex. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
+| Link type (STP) | — | نوع الرابط في RSTP، وهو P2p للرابط Full-duplex حيث يعمل Proposal/Agreement، وShr للمقطع المشترك Half-duplex. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
 | LLDP | LLDP | بروتوكول اكتشاف الجيران القياسي IEEE 802.1AB؛ يرسل كل 30 ثانية ومدة الاحتفاظ 120 ثانية، ومعطل افتراضياً على كثير من أجهزة Cisco. | [2.3](02-switching-and-access.md#topic-2.3) |
 | LLDP-MED | — | امتداد LLDP للأجهزة الطرفية؛ يعلن للهاتف Voice VLAN وسياسة الشبكة. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | LLM | LLM | نموذج لغوي كبير يولد النص ويخطط في أنظمة الذكاء الاصطناعي التوليدي والوكلاء. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Load balancing (EtherChannel) | — | توزيع التدفقات على أعضاء القناة حسب الدالة المضبوطة بالأمر port-channel load-balance. | [2.1.c](02-switching-and-access.md#topic-2.1.c) |
-| local0–local7 | — | منشآت Syslog المحلية التي يختار منها الجهاز (الافتراضي local7) لفرز الرسائل على الخادم. | [5.6](05-ai-operations-management.md#topic-5.6) |
+| local0–local7 | — | المنشآت المحلية في Syslog التي يختار منها الجهاز (الافتراضي local7) لفرز الرسائل على الخادم. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | Local mode (AP) | — | الوضع الافتراضي لنقطة الوصول المعتمدة على المتحكم: كل حركة العملاء تمر في نفق CAPWAP إلى WLC. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | Local route | L | مسار /32 أو /128 لعنوان الواجهة نفسها في جدول التوجيه. | [3.1](03-ip-routing.md#topic-3.1) |
 | Local switching (FlexConnect) | — | وضع تضع فيه نقطة الوصول حركة العملاء على VLAN محلية مباشرة دون نفقها إلى المتحكم؛ منفذها Trunk. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
@@ -435,7 +435,7 @@
 | Loop guard | — | حماية تمنع منفذاً غير معيّن (Root أو Alternate) من التحول إلى Forwarding إذا توقفت BPDUs فجأة، كما في رابط ألياف أحادي الاتجاه. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | LSA | LSA | إعلان حالة الرابط في OSPF يصف الراوتر وروابطه، ويُخزن في LSDB. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | LSDB | LSDB | قاعدة بيانات حالة الروابط؛ متطابقة عند كل راوترات المنطقة. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
-| LSU/LSR/LSAck | — | رسائل OSPF: LSR يطلب LSA، وLSU يحملها، وLSAck يؤكد استلامها. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
+| LSU/LSR/LSAck | — | رسائل في OSPF: يطلب LSR الـ LSA، ويحملها LSU، ويؤكد LSAck استلامها. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 
 <a id="a1-m"></a>
 
@@ -484,7 +484,7 @@
 | NAS | NAS | جهاز تخزين متصل بالشبكة؛ قد يحتاج منفذاً بـ EtherChannel. | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
 | NAT | NAT | ترجمة عناوين الشبكة: تغيير عناوين IP عند عبور الراوتر، غالباً من خاصة إلى عامة. | [4.3](04-services-and-security.md#topic-4.3) |
 | NAT inside/outside | — | تحديد الواجهات الداخلية والخارجية بالأمرين ip nat inside وip nat outside؛ نسيان أحدهما يمنع الترجمة. | [4.3](04-services-and-security.md#topic-4.3) |
-| Native VLAN | — | VLAN التي تُرسل إطاراتها على Trunk دون وسم؛ يجب أن تتطابق على الطرفين، ويوصى بجعلها VLAN غير مستخدمة. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
+| Native VLAN | — | الـ VLAN التي تُرسل إطاراتها على Trunk دون وسم؛ يجب أن تتطابق على الطرفين، ويوصى بجعلها VLAN غير مستخدمة. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | NAT-T | NAT-T | تغليف ESP داخل UDP 4500 ليعبر أجهزة NAT. | [4.5](04-services-and-security.md#topic-4.5) |
 | NDP | NDP | بروتوكول اكتشاف الجيران في IPv6 (RS وRA وNS وNA)؛ يحل محل ARP ويقدم SLAAC وDAD. | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
 | Neighbor (OSPF) | — | راوتر على الرابط نفسه تبادل معه Hello بقيم متوافقة؛ قد يصل إلى FULL أو يبقى 2WAY. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
@@ -493,7 +493,7 @@
 | Netmiko | — | مكتبة Python للاتصال بالأجهزة عبر SSH وتنفيذ الأوامر. | [5.3](05-ai-operations-management.md#topic-5.3) |
 | Network appliance | — | جهاز شبكة متخصص كالجدار الناري أو موازن الأحمال أو المستشعر، يتصل بالسويتش بمتطلبات خاصة. | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | Network LSA | Type 2 | إعلان يصدره DR يصف شبكة البث ومن عليها. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
-| Network Policy TLV | — | حقل في LLDP-MED يعلن للهاتف VLAN الصوت وأولوية CoS/DSCP. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
+| Network Policy TLV | — | حقل في LLDP-MED يعلن للهاتف الـ Voice VLAN وأولوية CoS/DSCP. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | Network route | — | مسار ثابت لشبكة فرعية كاملة بقناعها. | [3.2.b](03-ip-routing.md#topic-3.2.b) |
 | Network type (OSPF) | — | نوع الشبكة على الواجهة (Broadcast أو Point-to-point)، يحدد الانتخاب والمؤقتات. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | Next hop | — | عنوان الراوتر التالي الذي تُسلم إليه الحزمة. | [3.1](03-ip-routing.md#topic-3.1) |
@@ -531,7 +531,7 @@
 | OSPFv3 | — | إصدار OSPF لـ IPv6؛ يُفعَّل على الواجهة بـ ipv6 ospf، ويستخدم link-local للجوار ويحتاج RID بصيغة IPv4. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
 | Output format | — | مكون الطلب الذي يحدد شكل الإجابة (جدول، JSON، أوامر فقط) لتسهل مراجعتها واستخدامها. | [5.2](05-ai-operations-management.md#topic-5.2) |
 | Outside global/local | — | عنوان الطرف الخارجي كما يراه العالم وكما يراه الداخل؛ عادة متساويان. | [4.3](04-services-and-security.md#topic-4.3) |
-| Overhead | — | البايتات الإضافية التي يضيفها التغليف مثل ESP؛ تقلل MTU الفعلي. | [4.5](04-services-and-security.md#topic-4.5) |
+| Overhead | — | البايتات الإضافية التي يضيفها التغليف مثل ESP؛ تقلل قيمة MTU الفعلية. | [4.5](04-services-and-security.md#topic-4.5) |
 | Overload (PAT) | PAT | ترجمة عناوين داخلية كثيرة إلى عنوان عام واحد بتمييز المنافذ؛ الكلمة overload في الأمر. | [4.3](04-services-and-security.md#topic-4.3) |
 
 <a id="a1-p"></a>
@@ -544,7 +544,7 @@
 | Packet storm | — | فيض مفاجئ من البث أو المتعدد أو Unicast مجهول يستهلك الروابط والمعالجات. | [4.7.c](04-services-and-security.md#topic-4.7.c) |
 | PAgP | PAgP | بروتوكول Cisco الخاص لتفاوض EtherChannel بوضعي desirable وauto. | [2.1.c](02-switching-and-access.md#topic-2.1.c) |
 | Passive interface | — | واجهة يعلن OSPF شبكتها لكنه لا يرسل منها Hello فلا يقيم جواراً. | [3.3.a](03-ip-routing.md#topic-3.3.a) |
-| PC port | — | المنفذ الخلفي في الهاتف الذي يوصل الحاسوب، فتمر حركته بلا وسم في VLAN البيانات. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
+| PC port | — | المنفذ الخلفي في الهاتف الذي يوصل الحاسوب، فتمر حركته بلا وسم في الـ Data VLAN. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | PEAP | — | طريقة EAP تبني نفق TLS بشهادة الخادم ثم تتحقق من اسم المستخدم وكلمة المرور داخله. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Personal mode (WPA) | — | وضع كلمة المرور المشتركة: PSK في WPA2 وSAE في WPA3. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Persona / Role | — | مكون في الطلب يحدد الدور الذي يتقمصه النموذج، مثل «مهندس أمن شبكات أول». | [5.2](05-ai-operations-management.md#topic-5.2) |
@@ -555,7 +555,7 @@
 | PMF (802.11w) | PMF | حماية إطارات الإدارة من التزوير (مثل فك الارتباط المزيف)؛ إلزامية في WPA3. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | PMK | PMK | المفتاح الرئيسي الناتج من 802.1X أو PSK أو SAE، ومنه تشتق المصافحة الرباعية PTK. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | PoE | PoE | تغذية الجهاز بالكهرباء عبر كابل Ethernet نفسه؛ لكل سويتش ميزانية قدرة إجمالية. | [2.2.a](02-switching-and-access.md#topic-2.2.a) |
-| PoE+ / UPOE | — | PoE+ (802.3at) حتى 30 W للمنفذ؛ وUPOE من Cisco حتى 60 W، و802.3bt (Type 3 وType 4) وUPOE+ حتى 60 أو 90 W لنقاط الوصول الحديثة. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
+| PoE+ / UPOE | — | المعيار PoE+ (802.3at) يعطي حتى 30 W للمنفذ؛ وUPOE من Cisco حتى 60 W، و802.3bt (Type 3 وType 4) وUPOE+ حتى 60 أو 90 W لنقاط الوصول الحديثة. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | Point-to-point network type | — | نوع شبكة OSPF بين راوترين فقط: لا انتخاب DR/BDR وتظهر الحالة FULL/ -. | [3.3.b](03-ip-routing.md#topic-3.3.b) |
 | Polarization | — | اتجاه المجال الكهربائي للموجة؛ عدم تطابقه بين الهوائيين يضعف الإشارة. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Policy (RA guard) | — | سياسة تحدد دور الجهاز على المنفذ وتُربط بالأمر ipv6 nd raguard attach-policy. | [4.7.d](04-services-and-security.md#topic-4.7.d) |
@@ -572,7 +572,7 @@
 | Preferred Scanning Channels | PSC | قنوات في 6 GHz كل 80 MHz يبحث فيها العملاء أولاً لتسريع الاكتشاف. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | Prefix length | — | عدد بتات الشبكة في العنوان بصيغة /n. | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | Prefix sizing | — | اختيار طول البادئة في IPv6: /64 للشبكات العادية، و/127 للروابط بين الراوترات، و/48 أو /56 للموقع. | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
-| Pre-shared key | PSK | مفتاح سري مشترك معد مسبقاً على الطرفين، في WPA2 الشخصي أو مصادقة IKE. | [4.5](04-services-and-security.md#topic-4.5) |
+| Pre-shared key | PSK | مفتاح سري مشترك معد مسبقاً على الطرفين، في الوضع WPA2-Personal أو في مصادقة IKE. | [4.5](04-services-and-security.md#topic-4.5) |
 | PRI | PRI | القيمة في رأس رسالة Syslog = المنشأة × 8 + الخطورة. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | Priority (HSRP/VRRP) | — | رقم يحدد أي الراوترات يصبح Active/Master (افتراضياً 100). | [3.4](03-ip-routing.md#topic-3.4) |
 | Priority (STP) | — | الجزء الأول من Bridge ID (افتراضياً 32768)، يُغير بمضاعفات 4096. | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
@@ -647,7 +647,7 @@
 
 | المصطلح (English) | الاختصار | المعنى بالعربية | انظر القسم |
 |---|---|---|---|
-| SAE | SAE | مصادقة متزامنة بين أنداد في WPA3 الشخصي؛ تقاوم تخمين كلمة المرور دون اتصال وتوفر Forward secrecy. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| SAE | SAE | مصادقة متزامنة بين أنداد في الوضع WPA3-Personal؛ تقاوم تخمين كلمة المرور دون اتصال وتوفر Forward secrecy. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | Scattering | — | تشتت الموجة في اتجاهات كثيرة عند سطح خشن أو جزيئات صغيرة. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | SCP | SCP | نسخ الملفات الآمن فوق SSH (TCP 22)؛ على IOS XE يعمل خادماً بالأمر ip scp server enable مع AAA. | [4.2](04-services-and-security.md#topic-4.2) |
 | Scripted automation | — | أتمتة بسكربت يتبع خطوات ثابتة كتبها الإنسان، بخلاف الوكيل الذي يقرر خطواته. | [5.1](05-ai-operations-management.md#topic-5.1) |
@@ -655,7 +655,7 @@
 | Secret (enable/username) | — | كلمة مرور مخزنة بتجزئة أحادية الاتجاه؛ scrypt (النوع 9) هو المفضل. | [4.1](04-services-and-security.md#topic-4.1) |
 | Secure Client (remote access) | — | برنامج VPN على جهاز المستخدم يبني نفق IPsec/IKEv2 أو TLS إلى البوابة. | [4.5](04-services-and-security.md#topic-4.5) |
 | Security Association | SA | اتفاق أحادي الاتجاه على الخوارزميات والمفاتيح بين طرفي IPsec، يعرف بـ SPI. | [4.5](04-services-and-security.md#topic-4.5) |
-| Sequence numbers (ACL) | — | أرقام أسطر ACL المسماة (10، 20...)؛ تسمح بإدراج سطر في المنتصف أو حذفه. | [4.6](04-services-and-security.md#topic-4.6) |
+| Sequence numbers (ACL) | — | أرقام الأسطر في الـ Named ACL (10، 20...)؛ تسمح بإدراج سطر في المنتصف أو حذفه. | [4.6](04-services-and-security.md#topic-4.6) |
 | Sequence numbers (syslog) | — | ترقيم رسائل السجل بالأمر service sequence-numbers لكشف المفقود منها. | [5.6](05-ai-operations-management.md#topic-5.6) |
 | SERVFAIL | — | رد DNS يعني فشل الخادم في الحصول على إجابة، مثل تفويض أعرج. | [4.4](04-services-and-security.md#topic-4.4) |
 | SET (Switch Embedded Teaming) | SET | تجميع بطاقات في Hyper-V مستقل عن السويتش. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
@@ -682,7 +682,7 @@
 | Spatial streams | — | تدفقات بيانات متوازية عبر هوائيات متعددة (MIMO) تضاعف السرعة. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Spectrum analysis | — | تحليل الطيف الراديوي لاكتشاف مصادر التداخل غير اللاسلكية. | [1.5.d](01-infrastructure-and-connectivity.md#topic-1.5.d) |
 | Speed mismatch | — | اختلاف السرعة على طرفي الرابط؛ يجعل الرابط down/down، بخلاف عدم تطابق الاتجاه. | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
-| SPI | SPI | رقم 32 بت في رأس ESP يحدد SA التي تفك بها الحزمة. | [4.5](04-services-and-security.md#topic-4.5) |
+| SPI | SPI | رقم 32 بت في رأس ESP يحدد الـ SA التي تفك بها الحزمة. | [4.5](04-services-and-security.md#topic-4.5) |
 | Spine-leaf | — | معمارية مراكز البيانات: كل Leaf يتصل بكل Spine بمسافة ثابتة. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | Split brain | — | فقدان زوج HA للاتصال بينهما فيظن كل منهما أنه النشط. | [2.2.e](02-switching-and-access.md#topic-2.2.e) |
 | SSH | SSH | بروتوكول الإدارة الآمنة على TCP 22؛ يحتاج اسم مضيف واسم نطاق ومفتاح RSA، والإصدار 2. | [4.2](04-services-and-security.md#topic-4.2) |
@@ -696,7 +696,7 @@
 | Static route | S | مسار مكتوب يدوياً بالأمر ip route أو ipv6 route؛ قيمته الإدارية 1 افتراضياً. | [3.2.a](03-ip-routing.md#topic-3.2.a) |
 | Sticky client | — | عميل يبقى متصلاً بنقطة وصول بعيدة رغم وجود أقرب، فيضعف أداؤه. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | Sticky MAC | — | في Port Security: تعلّم العناوين ديناميكياً وكتابتها في running-config؛ تحتاج حفظاً لتبقى بعد إعادة التشغيل. | [4.7.e](04-services-and-security.md#topic-4.7.e) |
-| Storm control | — | حد لحركة البث أو المتعدد أو Unicast المجهول على المنفذ كنسبة أو bps أو pps؛ عند التجاوز تُسقط الحركة مع Trap أو إغلاق اختياري. | [4.7.c](04-services-and-security.md#topic-4.7.c) |
+| Storm control | — | حد لحركة البث أو المتعدد أو الـ Unknown Unicast على المنفذ كنسبة أو bps أو pps؛ عند التجاوز تُسقط الحركة مع Trap أو إغلاق اختياري. | [4.7.c](04-services-and-security.md#topic-4.7.c) |
 | Straight-through cable | — | كابل بنفس الترتيب على الطرفين، بين أجهزة مختلفة كالحاسوب والسويتش. | [1.1](01-infrastructure-and-connectivity.md#topic-1.1) |
 | Streaming telemetry | — | دفع الجهاز للبيانات باستمرار إلى المجمع بدل استطلاعه؛ أدق وأسرع من SNMP. | [5.4](05-ai-operations-management.md#topic-5.4) |
 | Subinterface | — | واجهة منطقية على واجهة فيزيائية، تُربط بـ VLAN بالأمر encapsulation dot1Q. | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
@@ -704,14 +704,14 @@
 | Subnet mask | — | القناع الذي يفصل جزء الشبكة عن جزء المضيف في عنوان IPv4. | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | Subnetting | — | تقسيم شبكة إلى شبكات أصغر باستعارة بتات من جزء المضيف: عدد المضيفين 2^h − 2. | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | Summary route | — | مسار واحد يغطي عدة شبكات متجاورة، يُعلن بقناع أقصر. | [3.2.b](03-ip-routing.md#topic-3.2.b) |
-| Superior BPDU | — | BPDU يعلن جذراً أفضل (Bridge ID أقل) من الحالي. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
+| Superior BPDU | — | رسالة BPDU تعلن جذراً أفضل (Bridge ID أقل) من الجذر الحالي. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | Supplicant | — | برنامج العميل في 802.1X الذي يقدم الهوية والاعتماد. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | SVI | SVI | واجهة VLAN الافتراضية (interface vlan) في السويتش؛ تحمل عنوان الإدارة أو بوابة VLAN على سويتش الطبقة الثالثة. | [2.1.d](02-switching-and-access.md#topic-2.1.d) |
-| Switch-dependent teaming | — | Teaming يتطلب إعداد السويتش (EtherChannel static أو LACP)، مثل IP hash أو LACP mode 4. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
-| Switch-independent teaming | — | Teaming لا يتطلب إعداداً خاصاً في السويتش: كل منفذ Trunk مستقل ولا EtherChannel. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
+| Switch-dependent teaming | — | أسلوب Teaming يتطلب إعداد السويتش (EtherChannel static أو LACP)، مثل IP hash أو LACP mode 4. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
+| Switch-independent teaming | — | أسلوب Teaming لا يتطلب إعداداً خاصاً في السويتش: كل منفذ Trunk مستقل ولا EtherChannel. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
 | Switchport | — | منفذ في الطبقة الثانية (Access أو Trunk)؛ الأمر no switchport يحوله إلى منفذ موجه. | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
 | Switch stack | — | عدة سويتشات موصولة بكابلات خاصة تعمل كجهاز واحد بإعداد واحد. | [2.1.a](02-switching-and-access.md#topic-2.1.a) |
-| Syslog | — | معيار رسائل السجل المرسلة إلى خادم على UDP 514؛ صيغة IOS: %FACILITY-SEVERITY-MNEMONIC: description. | [5.6](05-ai-operations-management.md#topic-5.6) |
+| Syslog | — | معيار رسائل السجل المرسلة إلى خادم على UDP 514؛ وصيغة الرسالة في IOS هي: %FACILITY-SEVERITY-MNEMONIC: description. | [5.6](05-ai-operations-management.md#topic-5.6) |
 
 <a id="a1-t"></a>
 
@@ -728,8 +728,8 @@
 | Terraform | — | أداة IaC تصريحية تعرض الخطة (plan) قبل التطبيق (apply). | [5.3](05-ai-operations-management.md#topic-5.3) |
 | TFTP/FTP | — | بروتوكولا نقل ملفات قديمان بلا تشفير (TFTP على UDP 69 دون مصادقة)؛ يحل محلهما SCP/SFTP. | [4.2](04-services-and-security.md#topic-4.2) |
 | Timestamps (service timestamps) | — | إضافة التاريخ والوقت (واختيارياً بالمللي ثانية مع الكلمة msec) إلى كل رسالة سجل؛ بدونه لا يمكن ترتيب الأحداث. | [5.6](05-ai-operations-management.md#topic-5.6) |
-| TKIP | TKIP | آلية تشفير قديمة من WPA الأول؛ مهملة ولا تُستخدم. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
-| TLS VPN | — | VPN وصول عن بعد يعتمد على TLS (يسمى أحياناً SSL VPN)، بديل IPsec للمستخدمين. | [4.5](04-services-and-security.md#topic-4.5) |
+| TKIP | TKIP | آلية تشفير قديمة من الإصدار الأول من WPA؛ مهملة ولا تُستخدم. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| TLS VPN | — | شبكة VPN للوصول عن بعد تعتمد على TLS (وتسمى أحياناً SSL VPN)، وهي بديل IPsec للمستخدمين. | [4.5](04-services-and-security.md#topic-4.5) |
 | Tool allow-list | — | قائمة صريحة بالأدوات والأوامر المسموح للوكيل باستدعائها، وكل ما عداها مرفوض. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Tools/Actions (AI agent) | — | الوظائف التي يستطيع الوكيل استدعاءها، مثل تشغيل show أو قراءة تذكرة أو اقتراح تغيير. | [5.1](05-ai-operations-management.md#topic-5.1) |
 | Topology change | TC | حدث STP عند تحول منفذ غير طرفي إلى Forwarding، يجعل السويتشات تمسح جداول MAC بسرعة؛ PortFast يمنعه على الأطراف. | [2.5.b](02-switching-and-access.md#topic-2.5.b) |
@@ -776,13 +776,13 @@
 | Violation mode | — | إجراء Port Security عند المخالفة: protect يسقط بصمت، restrict يسقط ويسجل ويعد، shutdown (الافتراضي) يعطل المنفذ. | [4.7.e](04-services-and-security.md#topic-4.7.e) |
 | Virtual IP | VIP | عنوان البوابة الافتراضي الذي يضبطه المضيفون، ويحمله الراوتر النشط في FHRP. | [3.4](03-ip-routing.md#topic-3.4) |
 | Virtualization | — | تجريد العتاد لتشغيل عدة أنظمة أو تطبيقات معزولة على خادم واحد. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
-| Virtual MAC | — | عنوان MAC الافتراضي لمجموعة FHRP: HSRPv1 0000.0c07.acXX، HSRPv2 0000.0c9f.fXXX، VRRP 0000.5e00.01XX. | [3.4](03-ip-routing.md#topic-3.4) |
+| Virtual MAC | — | عنوان MAC الافتراضي لمجموعة FHRP، وهو 0000.0c07.acXX في HSRPv1، و0000.0c9f.fXXX في HSRPv2، و0000.5e00.01XX في VRRP. | [3.4](03-ip-routing.md#topic-3.4) |
 | Virtual machine | VM | حاسوب افتراضي كامل بنظام ضيف وعتاد افتراضي (vCPU وvNIC) يعمل فوق مشرف افتراضي. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | Virtual switch | vSwitch | سويتش برمجي داخل المضيف الافتراضي يربط vNICs بالمنافذ الفيزيائية (vSS أو vDS). | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
 | VLAN | VLAN | شبكة محلية منطقية تفصل نطاقات البث على السويتش نفسه؛ رقمها 12 بت (1–4094). | [2.1.b](02-switching-and-access.md#topic-2.1.b) |
 | vMotion | — | نقل آلة افتراضية حية بين مضيفين؛ له VLAN خاصة عادة. | [2.2.d](02-switching-and-access.md#topic-2.2.d) |
 | vNIC | vNIC | بطاقة الشبكة الافتراضية في الآلة الافتراضية، لها عنوان MAC خاص. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
-| Voice VLAN | — | VLAN منفصلة لحركة الهاتف الموسومة على منفذ الوصول نفسه، تُعلن للهاتف عبر CDP أو LLDP-MED. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
+| Voice VLAN | — | شبكة VLAN منفصلة لحركة الهاتف الموسومة على منفذ الوصول نفسه، تُعلن للهاتف عبر CDP أو LLDP-MED. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | VoIP phone | — | هاتف IP يحتاج PoE وVLAN صوت وجودة خدمة، وفيه سويتش صغير للحاسوب خلفه. | [2.2.c](02-switching-and-access.md#topic-2.2.c) |
 | VRF | VRF | جدول توجيه مستقل داخل الجهاز يفصل الشبكات المنطقية. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | VRRP | VRRP | بروتوكول التكرار القياسي (RFC 5798 للإصدار 3)؛ Master وBackup، والاستباق مفعل افتراضياً، والإعلانات إلى 224.0.0.18. | [3.4](03-ip-routing.md#topic-3.4) |
@@ -797,12 +797,12 @@
 |---|---|---|---|
 | Wait timer | — | مؤقت OSPF على شبكات البث (يساوي Dead) ينتظر فيه الراوتر قبل انتخاب DR. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
 | Wavelength | — | المسافة بين قمتين في الموجة؛ تقصر كلما ارتفع التردد. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
-| Wi-Fi 6E | — | Wi-Fi 6 مع نطاق 6 GHz. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
+| Wi-Fi 6E | — | هو Wi-Fi 6 مع إضافة نطاق 6 GHz. | [1.5.a](01-infrastructure-and-connectivity.md#topic-1.5.a) |
 | Wildcard mask | — | قناع عكسي في ACL وOSPF: 0 يجب أن يطابق و1 لا يهم؛ يساوي 255.255.255.255 ناقص القناع. | [4.6](04-services-and-security.md#topic-4.6) |
 | Wireshark | — | أداة تحليل الحزم المفتوحة المصدر لقراءة ملفات الالتقاط. | [2.4](02-switching-and-access.md#topic-2.4) |
 | WLC | WLC | متحكم الشبكة اللاسلكية الذي يدير نقاط الوصول خفيفة الوزن، مثل Catalyst 9800. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | WPA2 | WPA2 | معيار أمن Wi-Fi بتشفير AES-CCMP؛ الشخصي بـ PSK وعرضة لتخمين كلمة المرور دون اتصال بعد التقاط المصافحة. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
-| WPA3 | WPA3 | الجيل الحالي من أمن Wi-Fi: SAE للشخصي، و802.1X للمؤسسي مع وضع 192-bit اختياري، وPMF إلزامي؛ شرط لنطاق 6 GHz. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
+| WPA3 | WPA3 | الجيل الحالي من أمن Wi-Fi، يستخدم SAE للوضع الشخصي، و802.1X للوضع المؤسسي مع وضع 192-bit اختياري، وPMF إلزامي؛ شرط لنطاق 6 GHz. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 
 <a id="a1-y"></a>
 
@@ -835,17 +835,17 @@
 | VM / Container | الآلة الافتراضية تحمل نظام تشغيل ضيفاً كاملاً فوق مشرف افتراضي؛ الحاوية تشارك نواة المضيف وتحمل التطبيق ومكتباته فقط. | [1.2](01-infrastructure-and-connectivity.md#topic-1.2) |
 | APIPA / Link-local IPv6 | 169.254.0.0/16 علامة فشل DHCP في IPv4؛ أما fe80::/10 فموجود دائماً على كل واجهة IPv6 وهو طبيعي. | [1.3](01-infrastructure-and-connectivity.md#topic-1.3) |
 | SLAAC / Stateful DHCPv6 | في SLAAC يبني المضيف عنوانه من البادئة في RA؛ في DHCPv6 ذي الحالة يوزع الخادم العنوان ويتتبعه. | [1.4](01-infrastructure-and-connectivity.md#topic-1.4) |
-| RSSI / SNR | RSSI قوة الإشارة وحدها؛ SNR الفرق بينها وبين أرضية الضجيج، وهو الذي يحدد معدل البيانات الممكن. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
+| RSSI / SNR | الأول قوة الإشارة وحدها؛ والثاني الفرق بينها وبين أرضية الضجيج، وهو الذي يحدد معدل البيانات الممكن. | [1.5.b](01-infrastructure-and-connectivity.md#topic-1.5.b) |
 | WPA2-Personal / WPA3-Personal | الأول بـ PSK ويمكن تخمين كلمة مروره دون اتصال؛ الثاني بـ SAE مع PMF إلزامي وForward secrecy. | [1.5.c](01-infrastructure-and-connectivity.md#topic-1.5.c) |
 | CCI / ACI | التداخل على القناة نفسها يقسم وقت البث؛ التداخل من قناة مجاورة متراكبة يرفع الضجيج. | [1.5.d](01-infrastructure-and-connectivity.md#topic-1.5.d) |
-| Local mode / FlexConnect local switching | في الأول كل حركة العملاء داخل نفق CAPWAP ومنفذ AP هو Access؛ في الثاني تضع AP الحركة على VLAN محلية ومنفذها Trunk. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
+| Local mode / FlexConnect local switching | في الأول كل حركة العملاء داخل نفق CAPWAP ومنفذ AP هو Access؛ في الثاني تضع الـ AP الحركة على VLAN محلية ومنفذها Trunk. | [2.2.b](02-switching-and-access.md#topic-2.2.b) |
 | CDP / LLDP | الأول خاص بـ Cisco ويعمل افتراضياً؛ الثاني قياسي (802.1AB) وغالباً يحتاج lldp run. | [2.3](02-switching-and-access.md#topic-2.3) |
 | Root port / Designated port | منفذ الجذر يتجه نحو الجذر (واحد لكل سويتش)؛ المنفذ المعيّن يخدم المقطع بعيداً عن الجذر (واحد لكل مقطع). | [2.5.a](02-switching-and-access.md#topic-2.5.a) |
 | BPDU guard / Root guard / Loop guard | الأول يعطل منفذ الطرف إذا وصله أي BPDU؛ الثاني يوقف المنفذ النازل إذا وصله BPDU أفضل؛ الثالث يوقف المنفذ غير المعيّن إذا انقطعت عنه BPDUs. | [2.5.d](02-switching-and-access.md#topic-2.5.d) |
 | AD / Metric | المسافة الإدارية تفاضل بين مصادر مختلفة؛ المقياس يفاضل بين مسارات البروتوكول نفسه؛ وكلاهما بعد أطول تطابق. | [3.1](03-ip-routing.md#topic-3.1) |
 | Host route / Network route | الأول /32 أو /128 لعنوان واحد؛ الثاني لشبكة كاملة بقناعها. | [3.2.c](03-ip-routing.md#topic-3.2.c) |
-| DR / BDR / DROTHER | DR وBDR يبنيان FULL مع الجميع؛ DROTHER يبقى 2WAY مع أمثاله؛ والانتخاب غير استباقي. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
-| HSRP / VRRP | الأول من Cisco: Active/Standby والاستباق معطل افتراضياً؛ الثاني قياسي: Master/Backup والاستباق مفعل افتراضياً. | [3.4](03-ip-routing.md#topic-3.4) |
+| DR / BDR / DROTHER | يبني DR وBDR حالة FULL مع الجميع؛ ويبقى DROTHER في 2WAY مع أمثاله؛ والانتخاب غير استباقي. | [3.3.c](03-ip-routing.md#topic-3.3.c) |
+| HSRP / VRRP | الأول من Cisco بدوري Active/Standby والاستباق فيه معطل افتراضياً؛ والثاني قياسي بدوري Master/Backup والاستباق فيه مفعل افتراضياً. | [3.4](03-ip-routing.md#topic-3.4) |
 | TACACS+ / RADIUS | الأول على TCP 49 ويشفر الحزمة كلها ويفصل التفويض؛ الثاني على UDP 1812/1813 ويشفر كلمة المرور فقط. | [4.1](04-services-and-security.md#topic-4.1) |
 | SCP / SFTP | كلاهما فوق SSH؛ SCP نسخ مباشر، وSFTP نظام فرعي يدعم التصفح والعمليات على الملفات. | [4.2](04-services-and-security.md#topic-4.2) |
 | Inside local / Inside global | العنوان الخاص الحقيقي للمضيف الداخلي، والعنوان العام الذي يمثله بعد الترجمة. | [4.3](04-services-and-security.md#topic-4.3) |
