@@ -1026,7 +1026,7 @@ flowchart TB
 Install-WindowsFeature -Name Hyper-V, Failover-Clustering -IncludeManagementTools -Restart
 
 # من عقدة واحدة
-Test-Cluster -Node HV01, HV02 -Include 'Inventory','Network','System Configuration','Storage','Hyper-V Configuration'
+Test-Cluster -Node HV01, HV02
 New-Cluster -Name CLU-HV -Node HV01, HV02 -StaticAddress 10.0.100.50
 Set-ClusterQuorum -FileShareWitness '\\FS01.corp.example.com\Witness-CLU-HV'
 Add-ClusterSharedVolume -Name 'Cluster Disk 1'
@@ -2023,7 +2023,7 @@ az vmss scale --resource-group rg-corp-prod --name vmss-web --new-capacity 4
 | جهازان أو أكثر في مجموعة الإتاحة نفسها | 99.95% |
 | جهاز واحد بكل أقراصه Premium SSD أو Premium SSD v2 أو Ultra | 99.9% |
 | جهاز واحد بأقراص Standard SSD | 99.5% |
-| جهاز واحد بأقراص Standard HDD | 99% |
+| جهاز واحد بأقراص Standard HDD | 95% |
 
 **أدوات مكملة:** **مجموعة القرب (Proximity placement group)** لتقريب الأجهزة لأقل زمن استجابة (وهي عكس فكرة التوزيع، فوازن بينهما)، و**Azure Site Recovery** للتعافي بين منطقتين أو بين مناطق الإتاحة، و**الإشعارات المجدولة (Scheduled Events)** التي تُعلم الجهاز بصيانة قادمة عبر خدمة البيانات الوصفية.
 
@@ -2127,7 +2127,7 @@ Get-AzVM -ResourceGroupName rg-corp-prod -Name vm-app02 -Status |
 3. ما الفرق بين نطاق الأعطال ونطاق التحديث؟
    <details><summary>الإجابة</summary>نطاق الأعطال يمثل عتاداً مشتركاً (طاقة وشبكة) يتعطل معاً بشكل غير مخطط، ونطاق التحديث يمثل مجموعة يُعاد تشغيلها معاً أثناء الصيانة المخططة، نطاقاً بعد نطاق.</details>
 4. جهاز واحد بقرص نظام Premium SSD وقرص بيانات Standard HDD. ما SLA المنطبق؟
-   <details><summary>الإجابة</summary>لا ينطبق 99.9% لأن شرطه أن تكون **كل** الأقراص Premium أو Premium v2 أو Ultra؛ ينطبق المستوى الأدنى المرتبط بأضعف قرص (99% لـ Standard HDD).</details>
+   <details><summary>الإجابة</summary>لا ينطبق 99.9% لأن شرطه أن تكون **كل** الأقراص Premium أو Premium v2 أو Ultra؛ ينطبق المستوى المرتبط بأضعف قرص، أي مستوى Standard HDD (95%).</details>
 5. وحدتا تحكم بالمجال في Azure: كيف تضعهما؟
    <details><summary>الإجابة</summary>في منطقتي إتاحة مختلفتين (أو على الأقل في مجموعة إتاحة إن لم تدعم المنطقة المناطق)، بعناوين خاصة ثابتة، وكل منهما يحمل AD DS على قرص بيانات بتخزين مؤقت None.</details>
 
@@ -2136,3 +2136,272 @@ Get-AzVM -ResourceGroupName rg-corp-prod -Name vm-app02 -Status |
 - لا يوجد في المستودع بعد لاب لمجموعات الإتاحة والمناطق (يحتاج اشتراك Azure)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
 - لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
 - المقابل المحلي: [وحدة Windows Server 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md) والقسم [3.1.i](#topic-3.1.i).
+
+<a id="topic-3.2.d"></a>
+### 3.2.d — إدارة الوصول في الوقت المناسب (JIT) وAzure Bastion (Manage just-in-time (JIT) VM access and Azure Bastion)
+
+#### الشرح
+
+أكبر خطر على جهاز Windows Server في السحابة هو منفذ إدارة مفتوح للإنترنت: RDP على 3389 أو WinRM على 5985/5986 يتعرض لمحاولات تخمين كلمات السر على مدار الساعة. يقدم المخطط أداتين متكاملتين لإغلاق هذا الباب.
+
+**1. الوصول في الوقت المناسب (Just-in-time VM access — JIT):**
+ميزة في **Microsoft Defender for Cloud** تتطلب خطة **Defender for Servers Plan 2** على الاشتراك. فكرتها: المنافذ الإدارية **مغلقة دائماً**، وتُفتح **عند الطلب** لعنوان مصدر محدد ومدة محدودة، ثم تُغلق تلقائياً.
+- **الآلية:** عند تفعيل JIT على جهاز، يضيف Defender for Cloud إلى **مجموعة أمان الشبكة (NSG)** المرتبطة بالجهاز (أو إلى **Azure Firewall** إن كان أمامه) قواعد **منع** للمنافذ المحددة. عند الموافقة على طلب، يضيف قاعدة **سماح** بأولوية أعلى من قاعدة المنع، لعنوان IP الطالب أو مدى يحدده، طوال المدة المطلوبة، ثم يحذفها.
+- **الإعدادات الافتراضية:** المنافذ **22 و3389 و5985 و5986**، وأقصى مدة للطلب **3 ساعات**؛ وتستطيع تعديل المنافذ والمدة والعناوين المسموح بها لكل جهاز.
+- **الطلب:** من صفحة الجهاز ← **Connect**، أو من Defender for Cloud ← **Just-in-time VM access**، أو بـ PowerShell (`Start-AzJitNetworkAccessPolicy`) أو API.
+- **الصلاحيات:** يمكن منح المستخدم صلاحية **طلب** الوصول فقط (عبر دور مخصص يتضمن الإجراء `Microsoft.Security/locations/jitNetworkAccessPolicies/initiate/action` وصلاحيات القراءة اللازمة) دون أن يملك تعديل NSG نفسها.
+- **التدقيق:** كل طلب يُسجل في **سجل النشاط (Activity Log)**.
+- **الشرط:** أن يكون للجهاز NSG على البطاقة أو الشبكة الفرعية، أو Azure Firewall يحميه.
+
+**2. Azure Bastion:**
+خدمة PaaS مُدارة تُنشر داخل الشبكة الافتراضية، وتوفر اتصال **RDP وSSH عبر TLS على المنفذ 443** من البوابة في المتصفح (HTML5) أو من العميل الأصلي، إلى العنوان **الخاص** للجهاز. لا يحتاج الجهاز عنواناً عاماً ولا منفذاً مفتوحاً للإنترنت.
+- **الشبكة الفرعية:** يجب أن يكون اسمها حرفياً **`AzureBastionSubnet`** وحجمها **/26 أو أكبر**.
+- **عنوان عام:** Bastion نفسه يحتاج **Standard public IP** ثابتاً (عدا النشر الخاص فقط في Premium ونمط Developer).
+- **الوصول عبر الشبكات المقترنة (Peered VNets):** Bastion واحد يخدم شبكات مقترنة (من فئة Basic فما فوق).
+- **الفئات (SKUs):**
+
+| الميزة | Developer | Basic | Standard | Premium |
+|---|---|---|---|---|
+| التكلفة والبنية | مجاني، بنية مشتركة، مناطق محدودة | مخصص، نسختان ثابتتان | مخصص، **توسيع النسخ** (Host scaling) | كل ما في Standard |
+| الاتصال من البوابة | نعم | نعم | نعم | نعم |
+| العميل الأصلي (`az network bastion rdp/ssh`) | لا | لا | نعم | نعم |
+| الاتصال بعنوان IP (أجهزة محلية عبر VPN/ExpressRoute) | لا | لا | نعم | نعم |
+| رابط قابل للمشاركة، منافذ مخصصة، نقل الملفات بالعميل الأصلي | لا | لا | نعم | نعم |
+| تسجيل الجلسات، نشر خاص فقط | لا | لا | لا | نعم |
+
+يمكن ترقية الفئة لاحقاً (لا خفضها). وإذا وضعت NSG على `AzureBastionSubnet` فيجب أن تسمح بالحد الأدنى من القواعد التي توثقها Microsoft: داخلياً 443 من الإنترنت ومن وسم الخدمة `GatewayManager` ومن `AzureLoadBalancer`، وخارجياً RDP/SSH إلى `VirtualNetwork` و443 إلى `AzureCloud`، إضافة إلى منافذ اتصال مستوى البيانات بين نسخ Bastion.
+
+**JIT أم Bastion؟** JIT يقلل مدة التعرض لكنه يبقي الاتصال المباشر بعنوان عام؛ Bastion يلغي العنوان العام للجهاز كلياً ويركز الوصول في نقطة واحدة قابلة للتدقيق. والأفضل غالباً **Bastion للأجهزة بلا عناوين عامة**، وJIT حيث يلزم وصول مباشر استثنائي، ويمكن الجمع بينهما. ويُكمل ذلك **مصادقة Microsoft Entra** وMFA وسياسات الوصول المشروط حيثما أمكن.
+
+```mermaid
+sequenceDiagram
+    participant A as المسؤول (متصفح أو az CLI)
+    participant B as Azure Bastion (AzureBastionSubnet)
+    participant V as vm-app01 (عنوان خاص فقط)
+    A->>B: TLS 443 (مصادقة Entra ID + RBAC على البوابة)
+    B->>V: RDP 3389 داخل الشبكة الافتراضية
+    Note over V: لا عنوان عام ولا قاعدة NSG من الإنترنت
+```
+
+#### مثال عملي
+
+**نشر Bastion بفئة Standard مع العميل الأصلي:**
+
+```bash
+az network vnet subnet create --resource-group rg-corp-prod --vnet-name vnet-corp \
+  --name AzureBastionSubnet --address-prefixes 10.20.255.0/26
+az network public-ip create --resource-group rg-corp-prod --name pip-bastion --sku Standard --allocation-method Static
+az network bastion create --resource-group rg-corp-prod --name bas-corp --vnet-name vnet-corp \
+  --public-ip-address pip-bastion --sku Standard --enable-tunneling true --location westeurope
+
+# اتصال RDP بالعميل الأصلي من محطة Windows
+az network bastion rdp --resource-group rg-corp-prod --name bas-corp \
+  --target-resource-id $(az vm show -g rg-corp-prod -n vm-app01 --query id -o tsv)
+```
+
+**حساب الشبكة الفرعية:** `/26` = 64 عنواناً، تحجز Azure منها 5، فيبقى 59 عنواناً لنسخ Bastion عند التوسيع.
+
+**تفعيل JIT بـ PowerShell (Az.Security):**
+
+```powershell
+$vmId = (Get-AzVM -ResourceGroupName rg-corp-prod -Name vm-app01).Id
+$policy = @(@{
+    id    = $vmId
+    ports = @(@{ number = 3389; protocol = '*'; allowedSourceAddressPrefix = @('*'); maxRequestAccessDuration = 'PT3H' })
+})
+Set-AzJitNetworkAccessPolicy -Kind 'Basic' -Location 'westeurope' -Name 'default' `
+    -ResourceGroupName rg-corp-prod -VirtualMachine $policy
+
+# طلب وصول لمدة ساعة من عنوان مكتب المسؤول
+$req = @(@{
+    id    = $vmId
+    ports = @(@{ number = 3389; endTimeUtc = (Get-Date).ToUniversalTime().AddHours(1).ToString('o'); allowedSourceAddressPrefix = @('203.0.113.25') })
+})
+Start-AzJitNetworkAccessPolicy -ResourceId "/subscriptions/<sub-id>/resourceGroups/rg-corp-prod/providers/Microsoft.Security/locations/westeurope/jitNetworkAccessPolicies/default" -VirtualMachine $req
+```
+
+نتيجة تمثيلية في NSG أثناء صلاحية الطلب (مبسطة):
+
+| الأولوية | الاسم | المنفذ | المصدر | الإجراء |
+|---|---|---|---|---|
+| 100 | SecurityCenter-JITRule-…-allow | 3389 | 203.0.113.25 | Allow |
+| 1000 | SecurityCenter-JITRule-…-deny | 3389 | Any | Deny |
+
+#### الأخطاء الشائعة
+
+- **تسمية الشبكة الفرعية بغير `AzureBastionSubnet`** أو جعلها أصغر من /26.
+- **NSG على AzureBastionSubnet تحجب منافذ التحكم** فيفشل النشر أو الاتصال.
+- **توقع العميل الأصلي أو الاتصال بعنوان IP في فئة Basic.**
+- **تفعيل JIT دون خطة Defender for Servers Plan 2** أو على جهاز بلا NSG/Azure Firewall.
+- **قاعدة NSG يدوية تسمح بـ 3389 من Any** بأولوية أعلى، فتُبطل JIT عملياً.
+- **إبقاء عنوان عام على الجهاز بعد نشر Bastion** بلا حاجة.
+
+#### استكشاف الأعطال
+
+1. Bastion لا يتصل: تحقق من حالة المورد، ومن أن الجهاز يعمل وأن RDP مفعّل في Windows وجدار حماية Windows يسمح به من مدى `AzureBastionSubnet`.
+2. افحص NSG على الشبكة الفرعية للجهاز: يجب السماح بـ 3389/22 من مدى Bastion، وأداة **Effective security rules** على بطاقة الجهاز.
+3. العميل الأصلي يرفض: الفئة Standard/Premium، وخيار **Native client support** مفعّل، وإصدار Azure CLI حديث، ودور RBAC يسمح بقراءة الجهاز وBastion.
+4. طلب JIT ينجح لكن الاتصال يفشل: تحقق أن عنوان المصدر الحقيقي (بعد NAT في المكتب) هو المسموح، وأنه لا توجد NSG أخرى على مستوى الشبكة الفرعية تحجب.
+5. مراجعة التدقيق: Activity Log لعمليات `Initiate JIT Network Access Policy`، وسجلات تشخيص Bastion للجلسات.
+
+#### نقاط مهمة للامتحان
+
+- JIT جزء من **Defender for Cloud** ويحتاج **Defender for Servers Plan 2**، ويعمل بتعديل **NSG** أو **Azure Firewall**.
+- منافذ JIT الافتراضية **22 و3389 و5985 و5986**، وأقصى مدة افتراضية **3 ساعات**.
+- Bastion: شبكة فرعية **`AzureBastionSubnet` بحجم /26 على الأقل**، واتصال **TLS 443**، والجهاز بلا عنوان عام.
+- **Standard** يضيف العميل الأصلي والاتصال بعنوان IP وتوسيع النسخ والرابط القابل للمشاركة؛ **Premium** يضيف تسجيل الجلسات والنشر الخاص.
+- Bastion يخدم الشبكات **المقترنة** من فئة Basic فما فوق.
+
+#### أسئلة مراجعة
+
+1. مدقق أمني يطلب إزالة كل العناوين العامة من الأجهزة مع إبقاء RDP للمسؤولين من البوابة. ما الحل؟
+   <details><summary>الإجابة</summary>نشر **Azure Bastion** في `AzureBastionSubnet` (‏/26 أو أكبر) والاتصال من البوابة عبر TLS 443 إلى العناوين الخاصة، ثم حذف العناوين العامة من الأجهزة.</details>
+2. فريق يستخدم `mstsc` من محطاته ويريد ذلك عبر Bastion. أي فئة وأي إعداد؟
+   <details><summary>الإجابة</summary>فئة **Standard** أو أعلى مع تفعيل **Native client support**، ثم `az network bastion rdp`.</details>
+3. مقاول يجب أن يصل إلى جهاز عبر RDP ساعتين فقط من عنوان مكتبه، دون أن يعدّل NSG بنفسه. ما الأداة؟
+   <details><summary>الإجابة</summary>**JIT VM access**: يُمنح دوراً يسمح بطلب الوصول فقط، فيضيف Defender for Cloud قاعدة سماح مؤقتة لعنوانه بأولوية أعلى من قاعدة المنع ثم يحذفها بعد ساعتين.</details>
+4. فُعّل JIT لكن المنفذ 3389 بقي مفتوحاً للإنترنت دائماً. ما السبب المحتمل؟
+   <details><summary>الإجابة</summary>قاعدة NSG يدوية تسمح بـ 3389 من أي مصدر بأولوية أعلى (رقم أقل) من قاعدة منع JIT، أو NSG أخرى على مستوى الشبكة الفرعية؛ يجب حذفها.</details>
+5. Bastion في شبكة المحور (Hub)، والأجهزة في شبكة فرعية مقترنة (Spoke). هل يلزم Bastion ثانٍ؟
+   <details><summary>الإجابة</summary>لا، Bastion من فئة Basic فما فوق يصل إلى الأجهزة في الشبكات المقترنة، بشرط السماح بالحركة من مدى Bastion في NSG.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع بعد لاب لـ JIT وBastion (يحتاج اشتراك Azure وخطة Defender for Servers)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
+- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- المقابل المحلي لتقوية الوصول الإداري: [وحدة جدار حماية Windows](../../../windows-server/03-network-services/04-windows-firewall/README.md)، و[وحدة التقوية وسياسات الأمان](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md).
+
+<a id="topic-3.2.e"></a>
+### 3.2.e — إدارة إعدادات الشبكة لأجهزة Azure الافتراضية (Manage Azure Virtual Machines network configuration)
+
+#### الشرح
+
+كل جهاز Azure متصل بشبكة افتراضية (**Virtual Network — VNet**) عبر **بطاقة شبكة (Network interface — NIC)** هي مورد مستقل. فهم العلاقة بين هذه الموارد هو مفتاح الموضوع.
+
+**الشبكة الافتراضية والشبكات الفرعية:** VNet بمدى خاص (مثل `10.20.0.0/16`) مقسوم إلى **شبكات فرعية (Subnets)**. تحجز Azure **5 عناوين** في كل شبكة فرعية: عنوان الشبكة، و`.1` للبوابة الافتراضية، و`.2` و`.3` لخدمة DNS في Azure، وعنوان البث الأخير. أصغر شبكة فرعية `/29` (3 عناوين صالحة).
+
+**بطاقة الشبكة وإعدادات IP:**
+- لكل جهاز بطاقة **أساسية (Primary)** واحدة على الأقل، ويمكن إضافة بطاقات **ثانوية** حسب حد حجم الجهاز. البطاقات كلها في **الشبكة الافتراضية نفسها** (وقد تكون في شبكات فرعية مختلفة). وإضافة بطاقة أو إزالتها تتطلب أن يكون الجهاز **متوقفاً مع تحرير موارده**.
+- لكل بطاقة **إعداد IP (IP configuration)** أو أكثر. **العنوان الخاص** إما **Dynamic** أو **Static** — والمعنى في Azure أن العنوان محجوز للبطاقة، وليس أن تكتبه داخل Windows. **داخل Windows تبقى البطاقة على DHCP دائماً**؛ كتابة عنوان ثابت يدوياً داخل النظام قد تقطع الاتصال بالجهاز.
+- **العنوان العام (Public IP):** مورد مستقل يُربط بإعداد IP. الفئة الحالية **Standard**: ثابت، **مغلق افتراضياً** حتى تسمح NSG بالحركة، ويدعم المناطق. أما فئة Basic فقد أُوقفت.
+- **إعادة توجيه IP (IP forwarding):** خيار على البطاقة يسمح للجهاز بتمرير حركة ليست موجهة إليه، لازم لأجهزة الشبكة الافتراضية (NVA) أو لخادم Windows يعمل موجهاً، مع تفعيل التوجيه داخل النظام أيضاً.
+- **الشبكة المسرّعة (Accelerated networking):** تقنية SR-IOV تتجاوز المحول الافتراضي على المضيف لأقل زمن استجابة وأعلى إنتاجية وأقل استهلاك للمعالج. مدعومة في معظم الأحجام بمعالجين فأكثر، وتُفعّل عند الإنشاء أو والجهاز متوقف.
+
+**DNS:** افتراضياً يستخدم الجهاز **DNS المقدم من Azure** عبر العنوان الافتراضي **`168.63.129.16`**. لبيئة Active Directory تُضبط **خوادم DNS مخصصة** على مستوى **الشبكة الافتراضية** (أو البطاقة، وإعداد البطاقة يتقدم على الشبكة) لتشير إلى وحدات التحكم بالمجال، ويلتقط الجهاز التغيير بعد إعادة التشغيل أو تجديد DHCP. ولا تحجب العنوان `168.63.129.16` لأنه يخدم أيضاً DHCP ومسبارات الصحة ووكيل الجهاز.
+
+**مجموعات أمان الشبكة (NSGs):** قوائم قواعد ذات حالة (Stateful) تُربط **بالشبكة الفرعية** أو **بالبطاقة** أو بكليهما. للحركة الواردة تُقيَّم قواعد الشبكة الفرعية أولاً ثم البطاقة، وللصادرة العكس، ويجب أن يسمح المستويان. القواعد المخصصة بأولوية **100 إلى 4096** (الأقل رقماً يُقيَّم أولاً، وأول تطابق يُنهي التقييم)، والقواعد الافتراضية في نطاق **65000–65500**: السماح داخل الشبكة الافتراضية (`AllowVnetInBound`)، والسماح من موازن حمل Azure، ثم **منع كل وارد** (`DenyAllInBound`)؛ وفي الصادر يُسمح بالإنترنت افتراضياً. وتستخدم القواعد **وسوم الخدمات (Service tags)** مثل `Internet` و`VirtualNetwork` و`AzureLoadBalancer`، و**مجموعات أمان التطبيقات (ASGs)** لتجميع الأجهزة حسب الدور (مثل `asg-web`) بدل العناوين.
+
+**التوجيه والاتصال الصادر:** مسارات النظام الافتراضية تربط الشبكات الفرعية ببعضها وبالإنترنت، و**جداول التوجيه المخصصة (UDR)** تفرض مروراً بجدار حماية. وقد أعلنت Microsoft إنهاء «الوصول الصادر الافتراضي» تدريجياً للشبكات الجديدة، فخطط لاتصال صادر صريح عبر **NAT Gateway** أو موازن حمل بقواعد صادرة أو عنوان عام.
+
+**أدوات Network Watcher:** **IP flow verify** (هل تسمح NSG بحزمة معينة؟)، و**Effective security rules** و**Effective routes** على البطاقة، و**Connection troubleshoot**، و**Next hop**.
+
+```mermaid
+flowchart LR
+    I["الإنترنت"] --> PIP["Standard public IP"]
+    PIP --> NSGS["NSG الشبكة الفرعية"]
+    NSGS --> NSGN["NSG البطاقة"]
+    NSGN --> NIC["nic-vm-web01<br/>10.20.1.10 (Static)<br/>Accelerated networking"]
+    NIC --> VM["vm-web01 (DHCP داخل Windows)"]
+    VM -->|"DNS"| DC["DCs: 10.20.0.4 و10.20.0.5<br/>(DNS مخصص على VNet)"]
+```
+
+#### مثال عملي
+
+**التخطيط:**
+
+| الشبكة الفرعية | المدى | العناوين | الصالحة بعد حجز Azure |
+|---|---|---|---|
+| snet-identity | 10.20.0.0/24 | 256 | 251 |
+| snet-app | 10.20.1.0/24 | 256 | 251 |
+| AzureBastionSubnet | 10.20.255.0/26 | 64 | 59 |
+
+**التنفيذ بـ Azure CLI:**
+
+```bash
+# DNS مخصص على مستوى الشبكة الافتراضية يشير إلى وحدتي التحكم
+az network vnet update --resource-group rg-corp-prod --name vnet-corp --dns-servers 10.20.0.4 10.20.0.5
+
+# عنوان خاص ثابت لبطاقة خادم الويب
+az network nic ip-config update --resource-group rg-corp-prod --nic-name nic-vm-web01 \
+  --name ipconfig1 --private-ip-address 10.20.1.10
+
+# مجموعة أمان تطبيقات وقاعدة NSG لـ HTTPS
+az network asg create --resource-group rg-corp-prod --name asg-web
+az network nic ip-config update --resource-group rg-corp-prod --nic-name nic-vm-web01 \
+  --name ipconfig1 --application-security-groups asg-web
+az network nsg rule create --resource-group rg-corp-prod --nsg-name nsg-snet-app --name Allow-HTTPS-Web \
+  --priority 200 --direction Inbound --access Allow --protocol Tcp \
+  --source-address-prefixes Internet --destination-asgs asg-web --destination-port-ranges 443
+
+# الشبكة المسرّعة (الجهاز متوقف مع تحرير الموارد)
+az vm deallocate --resource-group rg-corp-prod --name vm-web01
+az network nic update --resource-group rg-corp-prod --name nic-vm-web01 --accelerated-networking true
+az vm start --resource-group rg-corp-prod --name vm-web01
+
+# التحقق
+az network nic list-effective-nsg --resource-group rg-corp-prod --name nic-vm-web01 --output table
+az network watcher test-ip-flow --resource-group rg-corp-prod --vm vm-web01 --direction Inbound \
+  --protocol TCP --local 10.20.1.10:443 --remote 198.51.100.20:50000
+```
+
+مخرجات تمثيلية لاختبار IP flow verify:
+
+```text
+Access    RuleName
+--------  ----------------------------------------------
+Allow     securityRules/Allow-HTTPS-Web
+```
+
+داخل Windows بعد تغيير DNS:
+
+```powershell
+ipconfig /renew
+Get-DnsClientServerAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, ServerAddresses
+```
+
+#### الأخطاء الشائعة
+
+- **ضبط عنوان IP ثابت يدوياً داخل Windows** بدل حجزه في إعداد البطاقة، فيفقد الجهاز اتصاله.
+- **نسيان أن العنوان العام Standard مغلق افتراضياً** حتى تسمح NSG.
+- **قاعدة سماح في NSG البطاقة مع منع في NSG الشبكة الفرعية** والاستغراب من الحجب.
+- **إضافة بطاقة ثانية والجهاز يعمل** أو من شبكة افتراضية أخرى.
+- **حجب `168.63.129.16`** بجدار حماية داخلي فيتعطل DNS وتقارير صحة الوكيل.
+- **ضبط DNS مخصص يشير إلى DCs غير متاحة** فيفقد كل جهاز في الشبكة حل الأسماء.
+
+#### استكشاف الأعطال
+
+1. الحركة محجوبة: **IP flow verify** يعطي اسم القاعدة الحاجبة، ثم **Effective security rules** على البطاقة لرؤية الدمج بين المستويين.
+2. المسار خاطئ: **Effective routes** و**Next hop** لكشف UDR تمرر الحركة إلى جهاز غير متاح.
+3. لا يوجد اتصال RDP بعد إعداد شبكي خاطئ داخل Windows: من البوابة **Reset password ← Reset configuration only** أو **Run command** أو **Serial console** لإعادة البطاقة إلى DHCP.
+4. حل الأسماء: `Resolve-DnsName` داخل الجهاز، والتحقق من إعداد DNS للشبكة والبطاقة وأنه أُعيد التشغيل أو التجديد.
+5. أداء الشبكة: تحقق من تفعيل الشبكة المسرّعة داخل Windows (`Get-NetAdapter` يُظهر بطاقة Mellanox/MANA بجانب بطاقة Hyper-V حسب العتاد) ومن حد عرض النطاق لحجم الجهاز.
+
+#### نقاط مهمة للامتحان
+
+- Azure تحجز **5 عناوين** في كل شبكة فرعية؛ أصغر شبكة فرعية **/29**.
+- العنوان الخاص **Static** يُضبط في إعداد البطاقة؛ **داخل Windows تبقى البطاقة DHCP**.
+- إضافة/إزالة بطاقة وتفعيل الشبكة المسرّعة تتطلب **إيقاف الجهاز مع تحرير الموارد**؛ كل البطاقات في الشبكة الافتراضية نفسها.
+- NSG: أولوية مخصصة **100–4096**، الافتراضية 65000–65500 وتنتهي بـ **DenyAllInBound**؛ الوارد يمر بـ NSG الشبكة الفرعية ثم البطاقة.
+- DNS المخصص على **الشبكة الافتراضية أو البطاقة** يشير إلى DCs؛ عنوان منصة Azure **168.63.129.16**.
+
+#### أسئلة مراجعة
+
+1. وحدة تحكم بالمجال في Azure يجب أن يبقى عنوانها 10.20.0.4 دائماً. كيف تضبطه؟
+   <details><summary>الإجابة</summary>في إعداد IP للبطاقة في Azure بنمط **Static** و`10.20.0.4`، مع إبقاء Windows على DHCP؛ ثم ضبط هذا العنوان كخادم DNS مخصص على الشبكة الافتراضية.</details>
+2. أضفت قاعدة سماح لـ 443 في NSG البطاقة، لكن الحركة ما زالت محجوبة. ما الذي تفحصه؟
+   <details><summary>الإجابة</summary>NSG المرتبطة بالشبكة الفرعية؛ الحركة الواردة تُقيَّم هناك أولاً ويجب أن تسمح بها أيضاً. **IP flow verify** يحدد القاعدة الحاجبة.</details>
+3. كم عنواناً صالحاً للأجهزة في شبكة فرعية `/27`؟
+   <details><summary>الإجابة</summary>32 − 5 = **27** عنواناً.</details>
+4. تريد إضافة بطاقة شبكة ثانية لجهاز في شبكة فرعية للنسخ الاحتياطي. ما الشروط؟
+   <details><summary>الإجابة</summary>أن يسمح حجم الجهاز بعدد البطاقات، وأن تكون الشبكة الفرعية في **الشبكة الافتراضية نفسها**، وأن يكون الجهاز **متوقفاً مع تحرير موارده** أثناء الإضافة.</details>
+5. خوادم ويب متعددة في الشبكة الفرعية نفسها يتغير عددها، وتريد قاعدة NSG لا تعتمد على العناوين. ما الأداة؟
+   <details><summary>الإجابة</summary>**مجموعة أمان التطبيقات (ASG)** مثل `asg-web` تُربط بها بطاقات الخوادم، وتكون وجهة القاعدة هي الـ ASG.</details>
+6. غيرت خوادم DNS في الشبكة الافتراضية، لكن جهازاً قائماً ما زال يستخدم DNS الخاص بـ Azure. لماذا؟
+   <details><summary>الإجابة</summary>الجهاز يأخذ إعداد DNS من DHCP؛ يلزم تجديد العنوان (`ipconfig /renew`) أو إعادة تشغيل الجهاز، أو أن البطاقة نفسها تحمل إعداد DNS يتقدم على إعداد الشبكة.</details>
+
+#### اللابات وبنك الأسئلة
+
+- لا يوجد في المستودع بعد لاب لشبكات أجهزة Azure (يحتاج اشتراك Azure)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
+- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- مفاهيم محلية مقابلة: [وحدة خادم DNS](../../../windows-server/03-network-services/01-dns-server/README.md)، و[وحدة جدار حماية Windows](../../../windows-server/03-network-services/04-windows-firewall/README.md)، والقسم [3.1.k](#topic-3.1.k) عن بطاقات Hyper-V.
+- مراجعة العناوين والشبكات الفرعية: [CCNA 1.6 — عناوين IPv4 والشبكات الفرعية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.6).
