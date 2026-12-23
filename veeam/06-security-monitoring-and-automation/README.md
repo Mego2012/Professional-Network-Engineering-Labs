@@ -17,12 +17,13 @@ malware detection, monitors everything with notifications and **Veeam ONE**
 - Describe Veeam ONE components, alarms, reports and dashboards relevant to backup operations.
 - Configure and verify an encrypted configuration backup and describe the restore/migrate procedure for the backup server.
 - Automate reports and checks with Veeam PowerShell and query the REST API with OAuth2 tokens without embedding secrets.
+- Implement Veeam Backup Enterprise Manager: deployment, adding backup servers, roles and restore scope, reports, licensing and encryption key management with password-loss recovery.
 
 ## Exam Mapping
 
 | Track | Objective area | Notes |
 |---|---|---|
-| **VMCE+** | Security and compliance features, malware detection, monitoring and reporting with Veeam ONE, configuration backup, automation | Confirm the current exam guide on veeam.com. |
+| **VMCE+** | 1.10 security concepts; 1.11 malware detection and remediation; 1.14 monitoring, reporting and alerting (Veeam ONE); 1.15 Enterprise Manager; configuration backup, automation | Confirm the current exam guide on veeam.com. |
 | **Legacy — VMCE v12** (retired 2026-03-31) | Security best practices, configuration backup, monitoring | MFA arrived in v12; four-eyes authorization and malware detection in v12.1; v13 extends security defaults (check release notes). |
 
 ## Key Concepts
@@ -124,6 +125,30 @@ covers deploying it, connecting VBR servers and using alarms and reports.
 | **REST API** | HTTPS on the backup server, TCP 9419; OAuth 2.0 token from `/api/oauth2/token` (password grant), then `Authorization: Bearer <token>`; every request needs the `x-api-version` header matching your VBR build; Swagger UI available on the server |
 | Enterprise Manager REST API | Older, separate API (port 9398) mainly for multi-server and self-service scenarios |
 | Secrets | `Get-Credential` / `Read-Host -AsSecureString` or a secret vault (e.g. `Microsoft.PowerShell.SecretManagement`); service accounts used for automation excluded from MFA must be tightly scoped |
+
+### 7. Veeam Backup Enterprise Manager
+
+Enterprise Manager (EM) is the optional web layer that **federates several backup servers**: one dashboard, job
+control (start, stop, edit, clone), reports, licence distribution, file and application item search/restore,
+self-service portals, and **encryption key management**.
+
+| Topic | Detail (v13 Help Center) |
+|---|---|
+| Deployment | On Windows (IIS website, default HTTPS **9443**, REST API) or on Linux as part of the **Veeam Software Appliance** (select Enterprise Manager at installation); on the backup server or a dedicated machine; PostgreSQL or SQL Server configuration database |
+| Backup servers | *Configuration → Backup Servers → Add*; EM must be the **same or newer** version than each server (v12.3+ supported). Windows EM connects to Windows servers on TCP 9392 (Kerberos, NTLM fallback for workgroup servers); Linux EM supports only **domain-joined** Windows backup servers (Kerberos) |
+| Roles | **Portal Administrator** (full, default: local Administrators of the EM server and the installer), **Portal User** (restore scope + dashboards/jobs/reports + quick backup), **Restore Operator** (restore scope only); accounts can be users, groups or SAML external identities |
+| Restore delegation | Restore scope per role (custom scope needs Enterprise Plus), allowed operations, **Self-Service File Restore Portal** `/selfrestore` for local administrators of Windows machines (Enterprise Plus) |
+| Reports | Dashboard, job and policy statistics, **audit reports** (CSV of user operations per backup server) |
+| Licensing | Install/update licence once in EM; it is distributed to the connected backup servers; monthly usage reports for rental licences |
+| **Key management** | *Configuration → Settings → Key Management → Enable encryption password loss protection*. EM holds an **Enterprise Manager keyset** (public key encrypts storage keys on connected servers; private key decrypts them). Generate new keysets regularly, **activate**, set retention, **export to a PEM file** and keep it offline |
+
+Password-loss recovery flow: on the backup server the **Encryption Key Restore** wizard (started from the encrypted
+backup, e.g. after import, when the password is unknown) creates a **request** (RSA 2048); in EM *Key Management → Password Recovery* paste the
+request; EM decrypts the storage keys with its private key and returns a **response** that only works on the requesting
+backup server. Prerequisites: the backup was created **after** the server was connected to EM with password loss
+protection enabled, and EM still has the matching keyset (removing a backup server from EM deletes its public key; a
+new EM database without the imported keyset cannot help). Password loss protection needs a **paid licence** (not
+Community Edition), and each backup server should be connected to **one** Enterprise Manager only.
 
 ## Configuration Reference
 
@@ -246,9 +271,11 @@ Use a dedicated service account excluded from MFA with the minimal role needed, 
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [vbr-lab-06-01-security-monitoring-automation](labs/vbr-lab-06-01-security-monitoring-automation/README.md) | MFA and four-eyes, malware detection, notifications, Veeam ONE, encrypted configuration backup with a restore test, PowerShell and REST automation |
+| Lab | Level | Description |
+|---|---|---|
+| [vbr-lab-06-01-security-monitoring-automation](labs/vbr-lab-06-01-security-monitoring-automation/README.md) | Fundamentals | MFA and four-eyes, malware detection, notifications, Veeam ONE, encrypted configuration backup with a restore test, PowerShell and REST automation |
+| [vbr-lab-06-02-enterprise-manager-keys-and-veeam-one-alerting](labs/vbr-lab-06-02-enterprise-manager-keys-and-veeam-one-alerting/README.md) | Intermediate | Enterprise Manager password loss protection and keyset lifecycle, roles and audit reports; Veeam ONE alarm tuning and routing with measured alert latency |
+| [vbr-lab-06-03-ransomware-and-key-loss-incident-drill](labs/vbr-lab-06-03-ransomware-and-key-loss-incident-drill/README.md) | Advanced | Timed incidents: malware triage, backup scans with YARA, last clean point, secure restore and evidence-based mark-clean; encrypted backup unlocked on another server with Enterprise Manager keys |
 
 ### References
 

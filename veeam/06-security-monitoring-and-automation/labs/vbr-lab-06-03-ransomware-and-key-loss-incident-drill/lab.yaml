@@ -1,0 +1,70 @@
+id: vbr-lab-06-03-ransomware-and-key-loss-incident-drill
+title: Ransomware and Lost-Key Incident Drill - Malware Detection Triage, Backup Scans, Last Clean Point, Secure Restore and Enterprise Manager Key Recovery
+track: veeam
+module: 06-security-monitoring-and-automation
+difficulty: expert
+estimated_time_minutes: 240
+level: advanced
+requirements:
+  - >-
+    Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence (backup scans with
+    Start-VBRScanBackup need Enterprise or higher; password loss protection needs a paid licence)
+  - "EM01 with password loss protection and the exported keyset from lab 06-02; job BJ-ENC-EM with encrypted APP01 backups"
+  - "Veeam ONE on MON01 (lab 06-01/06-02); Microsoft Defender on VBR01 as the antivirus for scans"
+  - "A second backup server VBR02 (Windows Server 2025 evaluation, 180-day, free, VBR v13 trial) to play the server that lost the password"
+exam_mapping:
+  - >-
+    VMCE+ (VBR v13): configure malware detection and remediate; implement Enterprise Manager; recover data;
+    monitoring and alerting; security concepts (confirm on veeam.com)
+objectives:
+  - "veeam-vmce-plus:1.11"
+  - "veeam-vmce-plus:1.15"
+  - "veeam-vmce-plus:1.12"
+  - "veeam-vmce-plus:1.14"
+  - "veeam-vmce-plus:1.10"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Two linked incidents. First, simulated ransomware on APP01 produces suspicious restore points: triage malware events,
+  scan a range of backups with antivirus and a YARA rule, find the last clean point, restore with secure restore and
+  mark points clean only with documented evidence. Second, the encrypted backup is imported on another backup server
+  whose operators do not know the password: recover access with an Enterprise Manager key restore request/response and
+  the exported keyset. Detection, decision and recovery times are measured against targets.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence), Microsoft Defender"
+    role: "Production backup server - 10.0.100.40"
+    config: scripts/Invoke-VbrIncidentTriage.ps1
+  - name: VBR02
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Backup & Replication v13 (trial licence)"
+    role: "Second backup server that imports the encrypted backup - 10.0.100.39"
+  - name: EM01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Backup Enterprise Manager v13"
+    role: "Enterprise Manager with password loss protection - 10.0.100.44"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01)"
+    role: "Hyper-V host - 10.0.100.41"
+  - name: MON01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam ONE v13"
+    role: "Veeam ONE alarms - 10.0.100.42"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MON01:Ethernet", b: "LAB-SW:port6", subnet: "10.0.100.0/24"}
+  - {a: "EM01:Ethernet", b: "LAB-SW:port17", subnet: "10.0.100.0/24"}
+  - {a: "VBR02:Ethernet", b: "LAB-SW:port20", subnet: "10.0.100.0/24"}
