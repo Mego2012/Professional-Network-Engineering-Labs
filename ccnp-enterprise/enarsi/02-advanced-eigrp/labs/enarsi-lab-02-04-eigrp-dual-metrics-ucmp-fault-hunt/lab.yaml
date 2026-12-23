@@ -1,0 +1,46 @@
+id: enarsi-lab-02-04-eigrp-dual-metrics-ucmp-fault-hunt
+title: EIGRP Dual-Stack Fault Hunt - K-Values, Wide Metrics, Feasible Successors, UCMP, Summaries, Stubs and Query Scope
+track: ccnp-enarsi
+module: 02-advanced-eigrp
+level: advanced
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.9.a EIGRP address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.9.b Neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.9.c Loop-free path selection (RD, FD, FC, successor, feasible successor, stuck in active)"
+  - "ENARSI 300-410 v1.1: 1.9.d Stubs"
+  - "ENARSI 300-410 v1.1: 1.9.e Load balancing (equal and unequal cost)"
+  - "ENARSI 300-410 v1.1: 1.9.f Metrics"
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot manual summarization"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A dual-stack named-mode EIGRP campus: HQ R1 must load-share unequally (variance 2) to a stub branch R4
+  through two distribution routers joined by a cross-link, and R4 must advertise one summary per AF
+  on both uplinks. Six faults in the start state break K-values, metrics (bandwidth instead of delay),
+  maximum-paths, variance in one AF, a summary on one uplink and the IPv6 stub type. The learner
+  also measures query scope and analyses stuck-in-active protection.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "HQ, unequal-cost load balancing in both AFs"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Distribution A (primary)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Distribution B (secondary, higher delay to HQ)"}
+  - {name: R4, type: router, image: "Cat8000v 17.9+", config: configs/final/R4.cfg, role: "Stub branch, summaries towards both uplinks"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "2001:db8:ffff:12::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "delay 200 both ends; 2001:db8:ffff:13::/64"}
+  - {a: "R2:GigabitEthernet2", b: "R4:GigabitEthernet1", subnet: "10.255.24.0/30", note: "2001:db8:ffff:24::/64"}
+  - {a: "R3:GigabitEthernet2", b: "R4:GigabitEthernet2", subnet: "10.255.34.0/30", note: "2001:db8:ffff:34::/64"}
+  - {a: "R2:GigabitEthernet3", b: "R3:GigabitEthernet3", subnet: "10.255.23.0/30", note: "distribution cross-link; 2001:db8:ffff:23::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.9.a"
+  - "enarsi-300-410-v1.1:1.9.b"
+  - "enarsi-300-410-v1.1:1.9.c"
+  - "enarsi-300-410-v1.1:1.9.d"
+  - "enarsi-300-410-v1.1:1.9.e"
+  - "enarsi-300-410-v1.1:1.9.f"
+  - "enarsi-300-410-v1.1:1.5"

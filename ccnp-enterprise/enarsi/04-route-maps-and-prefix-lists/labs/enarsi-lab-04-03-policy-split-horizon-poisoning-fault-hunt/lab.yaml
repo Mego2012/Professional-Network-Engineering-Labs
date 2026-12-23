@@ -1,0 +1,47 @@
+id: enarsi-lab-04-03-policy-split-horizon-poisoning-fault-hunt
+title: Policy Fault Hunt - Route-Map Continue, Tags, AS-Path Regex, Communities, Split Horizon and Route Poisoning
+track: ccnp-enarsi
+module: 04-route-maps-and-prefix-lists
+level: advanced
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route maps for any routing protocol (attributes, tagging, filtering)"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms (filtering, tagging, split horizon, route poisoning)"
+  - "ENARSI 300-410 v1.1: 1.4 Troubleshoot redistribution (BGP into EIGRP)"
+  - "ENARSI 300-410 v1.1: 1.11.e BGP policies (inbound filtering, AS-path and community matching)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "5 routers plus one unmanaged emulator switch (no licence cost): fits the 5-node CML-Free limit"
+  - "Wireshark (free) for the route-poisoning capture in Task 7; GNS3 and CML can capture on a link"
+summary: >-
+  An edge router redistributes provider routes into a hub-and-spoke EIGRP network whose spokes share one
+  segment but peer only with the hub (unicast neighbors). Route maps match AS paths and communities,
+  set tags with continue clauses, and a spoke filters by tag. Five faults - split horizon on the hub, a
+  missing continue, a wrong tag, an over-strict AS-path regex and a deny-only distribute list - must be
+  found, and the learner captures EIGRP route poisoning on the wire.
+nodes:
+  - name: ISP
+    type: isp
+    image: "IOSv 15.9(3)M"
+    config: configs/final/ISP.cfg
+    role: "AS 64500: default, partner 198.51.100.0/24 (path 64500 64510, community 64500:100) and an unwanted prefix"
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Edge AS 65001: BGP inbound policy, BGP to EIGRP with tags"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "EIGRP hub on a shared segment, split horizon disabled"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Store spoke"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Kiosk spoke, filters partner routes by tag"}
+  - {name: SW1, type: switch, image: "Unmanaged emulator switch / bridge", role: "Shared WAN segment 10.255.100.0/24"}
+links:
+  - {a: "ISP:Gi0/0", b: "R1:Gi0/1", subnet: "203.0.113.0/30", note: "eBGP 64500-65001"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "EIGRP"}
+  - {a: "R2:Gi0/1", b: "SW1:port1", subnet: "10.255.100.0/24", note: "shared WAN segment, hub"}
+  - {a: "R3:Gi0/0", b: "SW1:port2", subnet: "10.255.100.0/24", note: "spoke"}
+  - {a: "R4:Gi0/0", b: "SW1:port3", subnet: "10.255.100.0/24", note: "spoke"}
+objectives:
+  - "enarsi-300-410-v1.1:1.2"
+  - "enarsi-300-410-v1.1:1.3"
+  - "enarsi-300-410-v1.1:1.4"
+  - "enarsi-300-410-v1.1:1.11.e"

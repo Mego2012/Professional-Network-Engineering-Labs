@@ -1,0 +1,38 @@
+id: enarsi-lab-05-03-two-point-redistribution-ad-tag-fault-hunt
+title: Two-Point Mutual Redistribution Fault Hunt - Administrative Distance, Tags and Feedback Prevention
+track: ccnp-enarsi
+module: 05-route-redistribution
+level: advanced
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.1 Troubleshoot administrative distance (all routing protocols)"
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route maps (tagging, filtering)"
+  - "ENARSI 300-410 v1.1: 1.3 Troubleshoot loop prevention mechanisms (filtering, tagging)"
+  - "ENARSI 300-410 v1.1: 1.4 Troubleshoot redistribution between routing protocols and routing sources"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  OSPF (R1) and EIGRP (R4) are joined by two boundary routers, R2 and R3, that redistribute in both directions.
+  Tags, inbound tag filters and a raised OSPF external distance keep the design loop-free and optimal. Four
+  faults - a missing distance, a missing tag, a missing seed metric and a static-route prefix list with the
+  wrong length - produce suboptimal paths, route feedback and lost redundancy that the learner must untangle.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "OSPF core, redistributes static 172.16.11.0/24"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Boundary router A (OSPF <-> EIGRP)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Boundary router B (OSPF <-> EIGRP)"}
+  - {name: R4, type: router, image: "Cat8000v 17.9+", config: configs/final/R4.cfg, role: "EIGRP plant router, redistributes static 172.16.44.0/24"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "OSPF area 0"}
+  - {a: "R2:GigabitEthernet2", b: "R4:GigabitEthernet1", subnet: "10.255.24.0/30", note: "EIGRP AS 100"}
+  - {a: "R3:GigabitEthernet2", b: "R4:GigabitEthernet2", subnet: "10.255.34.0/30", note: "EIGRP AS 100"}
+objectives:
+  - "enarsi-300-410-v1.1:1.1"
+  - "enarsi-300-410-v1.1:1.2"
+  - "enarsi-300-410-v1.1:1.3"
+  - "enarsi-300-410-v1.1:1.4"

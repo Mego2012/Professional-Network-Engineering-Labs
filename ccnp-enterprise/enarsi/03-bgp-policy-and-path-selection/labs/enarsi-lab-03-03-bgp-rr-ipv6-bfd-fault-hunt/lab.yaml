@@ -1,0 +1,45 @@
+id: enarsi-lab-03-03-bgp-rr-ipv6-bfd-fault-hunt
+title: BGP Route Reflector and IPv6 Address Family Fault Hunt - Next Hop, Update Source, Activation, MD5 and BFD
+track: ccnp-enarsi
+module: 03-bgp-policy-and-path-selection
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.11.a BGP address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.11.b Neighbor relationship and authentication (next hop, peer group, route refresh, states)"
+  - "ENARSI 300-410 v1.1: 1.11.c Path preference (attributes and best path)"
+  - "ENARSI 300-410 v1.1: 1.11.d Route reflector"
+  - "ENARSI 300-410 v1.1: 1.8 Bidirectional Forwarding Detection"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Link suspend (GNS3) or link conditioning with 100% loss (CML) for the BFD failover test"
+summary: >-
+  The dual-stack route-reflector design of lab 03-02, extended with BFD on the provider links, is
+  delivered with six faults: a missing route-reflector-client in the IPv6 AF, a missing next-hop-self,
+  a missing update-source, a provider neighbor not activated in the IPv6 AF, a one-sided TCP MD5
+  password and a one-sided BFD configuration. The learner restores it AF by AF and measures BFD failover.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Route reflector, originates 192.0.2.0/24 and 2001:db8:100::/48"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "RR client, primary border (local preference 200)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "RR client, secondary border"}
+  - name: ISP
+    type: isp
+    image: "Cat8000v 17.9+"
+    config: configs/final/ISP.cfg
+    role: "Provider AS 64500: default route, 198.51.100.0/24, 2001:db8:5100::/48 and two prefixes that must be filtered"
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "OSPFv3 underlay; 2001:db8:ffff:12::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "OSPFv3 underlay; 2001:db8:ffff:13::/64"}
+  - {a: "R2:GigabitEthernet2", b: "ISP:GigabitEthernet1", subnet: "203.0.113.0/30", note: "eBGP 65001-64500, MD5, BFD; 2001:db8:ffff:a2::/64"}
+  - {a: "R3:GigabitEthernet2", b: "ISP:GigabitEthernet2", subnet: "203.0.113.4/30", note: "eBGP 65001-64500, MD5, BFD; 2001:db8:ffff:a3::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.11.a"
+  - "enarsi-300-410-v1.1:1.11.b"
+  - "enarsi-300-410-v1.1:1.11.c"
+  - "enarsi-300-410-v1.1:1.11.d"
+  - "enarsi-300-410-v1.1:1.8"

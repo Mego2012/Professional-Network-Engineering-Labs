@@ -243,9 +243,11 @@ Tags follow the route automatically, so new prefixes are handled without changin
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-05-01-mutual-redistribution](labs/enarsi-lab-05-01-mutual-redistribution/README.md) | OSPF ⇄ EIGRP at two points plus BGP into OSPF; tags, AD and filters |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-05-01-mutual-redistribution](labs/enarsi-lab-05-01-mutual-redistribution/README.md) | Fundamentals | OSPF ⇄ EIGRP at two points plus BGP into OSPF; tags, AD and filters |
+| [enarsi-lab-05-02-dual-stack-redistribution-fault-hunt](labs/enarsi-lab-05-02-dual-stack-redistribution-fault-hunt/README.md) | Intermediate | IPv4/IPv6 OSPF ⇄ named EIGRP: seed metric, route-type match, `include-connected`, ASBR summaries |
+| [enarsi-lab-05-03-two-point-redistribution-ad-tag-fault-hunt](labs/enarsi-lab-05-03-two-point-redistribution-ad-tag-fault-hunt/README.md) | Advanced | Two-point mutual redistribution: AD-driven suboptimal paths, missing tag feedback, seed metric, static sources |
 
 Previous: [04 — Route Maps and Prefix Lists](../04-route-maps-and-prefix-lists/README.md) · Next: [06 — MPLS Fundamentals](../06-mpls-fundamentals/README.md)
 

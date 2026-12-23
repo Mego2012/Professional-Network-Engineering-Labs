@@ -1,0 +1,50 @@
+id: enarsi-lab-03-04-dual-isp-policy-vrf-lite-fault-hunt
+title: Dual-Provider BGP Policy Fault Hunt - Filtering, Maximum-Prefix, Local Preference, Prepending, Communities and a VRF-Lite Guest Session
+track: ccnp-enarsi
+module: 03-bgp-policy-and-path-selection
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.11.a BGP address families (IPv4, IPv6, VRF-Lite)"
+  - "ENARSI 300-410 v1.1: 1.11.b Neighbor relationship (maximum-prefix, route refresh, states)"
+  - "ENARSI 300-410 v1.1: 1.11.c Path preference (attributes and best path)"
+  - "ENARSI 300-410 v1.1: 1.11.d Route reflector"
+  - "ENARSI 300-410 v1.1: 1.11.e Policies (inbound/outbound filtering, path manipulation)"
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route maps (attributes, filtering)"
+  - "ENARSI 300-410 v1.1: 1.7 VRF-Lite"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "5 nodes: exactly the 5-node CML-Free limit"
+summary: >-
+  AS 65001 is dual-homed to ISP-A (primary, AS 64500) and ISP-B (backup, AS 64501) behind a route
+  reflector, in IPv4 and IPv6, and offers guests Internet access through a separate eBGP session in
+  VRF GUEST on R3. Six policy faults hide in the start state: a route-map sequence that permits bogons,
+  a maximum-prefix limit that shuts the primary session, weight used instead of local preference, a
+  foreign AS in the prepend, a missing send-community and a VRF without a route distinguisher.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Route reflector, originates 192.0.2.0/24 and 2001:db8:100::/48"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Border to ISP-A (primary exit, LP 200)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Border to ISP-B (backup: prepend + community) and VRF GUEST session"}
+  - {name: ISPA, type: isp, image: "Cat8000v 17.9+", config: configs/final/ISPA.cfg, role: "AS 64500, leaks 10.99.0.0/16"}
+  - {name: ISPB, type: isp, image: "Cat8000v 17.9+", config: configs/final/ISPB.cfg, role: "AS 64501, sets LP 80 for customer routes tagged 64501:80"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "OSPFv3 underlay; 2001:db8:ffff:12::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "OSPFv3 underlay; 2001:db8:ffff:13::/64"}
+  - {a: "R2:GigabitEthernet2", b: "ISPA:GigabitEthernet1", subnet: "203.0.113.0/30", note: "eBGP 65001-64500; 2001:db8:ffff:a2::/64"}
+  - a: "R3:GigabitEthernet2"
+    b: "ISPB:GigabitEthernet1"
+    subnet: "203.0.113.4/30"
+    note: "untagged global eBGP 65001-64501 (2001:db8:ffff:b3::/64); dot1Q 100 = VRF GUEST 203.0.113.8/30"
+  - {a: "ISPA:GigabitEthernet2", b: "ISPB:GigabitEthernet2", subnet: "203.0.113.12/30", note: "provider peering; 2001:db8:ffff:ab::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.11.a"
+  - "enarsi-300-410-v1.1:1.11.b"
+  - "enarsi-300-410-v1.1:1.11.c"
+  - "enarsi-300-410-v1.1:1.11.d"
+  - "enarsi-300-410-v1.1:1.11.e"
+  - "enarsi-300-410-v1.1:1.2"
+  - "enarsi-300-410-v1.1:1.7"

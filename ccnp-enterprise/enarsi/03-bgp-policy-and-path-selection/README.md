@@ -18,17 +18,20 @@ outbound and inbound traffic in a dual-homed enterprise. Background:
 - Configure standard, extended and well-known communities (`no-export`, `no-advertise`, `local-AS`) and `send-community`.
 - Use route refresh / soft reconfiguration correctly and know when a policy change takes effect.
 - Explain route reflector basics, peer groups, 4-byte ASNs and private AS removal.
+- Configure and troubleshoot BGP address families (IPv4, IPv6 and VRF), knowing which settings are per session and which are per AF.
 
 ## Exam Mapping
 
 | ENARSI v1.1 objective | Section |
 |---|---|
-| 1.11.a Address families | Configuration Reference (ipv4/ipv6 AF) |
+| 1.11.a Address families | Address families (IPv4, IPv6, VRF); labs 03-02, 03-03, 03-04 |
 | 1.11.b Neighbor relationship and authentication (next hop, multihop, 4-byte AS, private AS, route refresh, synchronization, peer group, states and timers) | Session troubleshooting |
 | 1.11.c Path preference (attributes and best-path) | Best-path algorithm |
 | 1.11.d Route reflector | Route reflectors |
 | 1.11.e Policies (inbound/outbound filtering, path manipulation) | Traffic engineering, Module 04 |
 | 1.2 Route maps (attributes, tagging, filtering) | Configuration Reference |
+| 1.7 VRF-Lite (BGP in a VRF) | Address families; lab 03-04 |
+| 1.8 BFD for BGP (`fall-over bfd`) | Lab 03-03; theory in [01 — Advanced OSPF](../01-advanced-ospf/README.md#bidirectional-forwarding-detection-bfd) |
 
 ## Key Concepts
 
@@ -111,6 +114,26 @@ prepend, MED, communities, more-specific prefixes).
 | `AA:NN` | Provider or enterprise-defined action/tag |
 
 Communities are **not** sent by default on IOS; configure `neighbor x send-community [both|extended]`. Use `ip bgp-community new-format` so they display as `AA:NN`. Match them with `ip community-list` and set with `set community ... additive` (without `additive` existing communities are replaced).
+
+### Address families (IPv4, IPv6, VRF)
+
+Multiprotocol BGP (RFC 4760) carries every kind of reachability in its own **address family** (AFI/SAFI pair): IPv4 unicast (1/1), IPv6 unicast (2/1),
+VPNv4 (1/128) and so on. Each AF has its own BGP table, its own best-path run, its own policy and its own per-neighbor settings. The *session* (TCP, AS, timers,
+password, update-source) is configured once under `router bgp`; *everything that concerns routes* is configured per AF.
+
+| Concept | What to remember when troubleshooting |
+|---|---|
+| Capability exchange | Peers advertise the AFs they want in the OPEN message (Multiprotocol capability). An AF is exchanged only if both sides activated it; `show bgp ipv6 unicast neighbors x` lists "Address family IPv6 Unicast: advertised and received". |
+| `no bgp default ipv4-unicast` | Without it every neighbor is automatically activated for IPv4 unicast — including IPv6 neighbors, which then try to carry IPv4 prefixes with an IPv6 next hop. Modern designs disable the default and `activate` explicitly. |
+| Transport versus payload | The TCP session's address family does not have to match the AF it carries, but the next hop must be usable: IPv6 prefixes learned over an IPv4 session get an IPv4-mapped next hop (`::FFFF:a.b.c.d`) unless a route map sets an IPv6 next hop. Most enterprises run one IPv4 session for IPv4 and one IPv6 session for IPv6 (labs 03-02 to 03-04). |
+| Per-AF neighbor settings | `activate`, `next-hop-self`, `route-reflector-client`, `send-community`, `route-map`, `prefix-list`, `filter-list`, `maximum-prefix`, `default-originate`, `soft-reconfiguration` and `fall-over bfd` exist per AF — a fix in the IPv4 AF does nothing for IPv6. Peer groups and peer-policy templates can hold them, still per AF. |
+| IPv6 next hop | An eBGP IPv6 update carries the global next hop and, on a shared link, the link-local next hop as well (seen as `2001:DB8:…(FE80::B)` in `show bgp ipv6 unicast`). The `network` command for IPv6 takes a prefix/length (`network 2001:db8:100::/48`) and, as for IPv4, needs an exact match in the RIB. |
+| VRF address families | `address-family ipv4 vrf NAME` runs a separate BGP table per VRF. IOS requires the VRF to have a route distinguisher before it accepts the AF, even in VRF-Lite where the RD is never exported; neighbors configured inside the VRF AF are reached through the VRF's interfaces. |
+| Show commands | `show bgp ipv4 unicast …`, `show bgp ipv6 unicast …`, `show bgp ipv4 unicast vrf NAME …`, `show bgp all summary`; `show ip bgp` is the legacy IPv4-only form. |
+
+Troubleshooting sequence for one AF: is the neighbor listed in that AF's summary (activated)? Is the AF negotiated (capability in the neighbor output)? Are prefixes
+received but not accepted (policy, maximum-prefix, AS-path loop) or accepted but not best (attributes, inaccessible next hop)? Is the RIB entry for the next hop in
+the same address family?
 
 ### Route reflectors, peer groups, AS details
 
@@ -281,11 +304,22 @@ The ORIGINATOR_ID and CLUSTER_LIST attributes; an RR drops updates containing it
 
 </details>
 
+**Q11.** An IPv6 neighbor is Established, `send-community` is configured for it under `address-family ipv4`, and the provider does not see your communities on IPv6 prefixes. Why?
+
+<details><summary>Answer</summary>
+
+`send-community` is a per-AF neighbor setting. The IPv6 prefixes are sent in the IPv6 unicast AF, where the command is missing; configure it under `address-family ipv6` and soft-clear outbound.
+
+</details>
+
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-03-01-bgp-path-selection](labs/enarsi-lab-03-01-bgp-path-selection/README.md) | Dual-homed AS 65001: weight, local preference, MED, prepend, communities |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-03-02-ibgp-route-reflector-dual-stack-af](labs/enarsi-lab-03-02-ibgp-route-reflector-dual-stack-af/README.md) | Fundamentals | Route reflector with IPv4/IPv6 AFs, peer groups, update-source, next-hop-self, MD5, prefix-list filtering, LP, route refresh |
+| [enarsi-lab-03-01-bgp-path-selection](labs/enarsi-lab-03-01-bgp-path-selection/README.md) | Intermediate | Dual-homed AS 65001: weight, local preference, MED, prepend, communities |
+| [enarsi-lab-03-03-bgp-rr-ipv6-bfd-fault-hunt](labs/enarsi-lab-03-03-bgp-rr-ipv6-bfd-fault-hunt/README.md) | Intermediate | Six faults: per-AF RR client and activation, next hop, update-source, one-sided MD5, BFD fall-over |
+| [enarsi-lab-03-04-dual-isp-policy-vrf-lite-fault-hunt](labs/enarsi-lab-03-04-dual-isp-policy-vrf-lite-fault-hunt/README.md) | Advanced | Dual-provider policy audit: route-map sequences, maximum-prefix, weight vs LP, prepend, send-community, BGP in VRF GUEST |
 
 Previous: [02 — Advanced EIGRP](../02-advanced-eigrp/README.md) · Next: [04 — Route Maps and Prefix Lists](../04-route-maps-and-prefix-lists/README.md)
 
@@ -305,3 +339,5 @@ Previous: [02 — Advanced EIGRP](../02-advanced-eigrp/README.md) · Next: [04 �
 ترتيب اختيار أفضل مسار: Weight (محلي في الراوتر) ثم Local Preference (على مستوى الـ AS) ثم المسار المُنشأ محلياً ثم أقصر AS-Path ثم Origin ثم أقل MED ثم eBGP قبل iBGP ثم أقل تكلفة IGP ثم أقدم مسار ثم أقل Router ID.
 
 للتحكم في **الحركة الخارجة** من المؤسسة نعدّل المسارات المستلمة (Weight وLocal Preference). وللتحكم في **الحركة الداخلة** نعدّل المسارات المُعلنة: إطالة AS-Path بالأمر prepend، أو MED (يُقارن فقط بين مسارات من نفس الـ AS المجاور)، أو Communities يحددها مزود الخدمة. لا تُرسل Communities افتراضياً ويجب تفعيل `send-community`. ويجب دائماً منع المؤسسة من أن تصبح AS عبور باستخدام فلاتر خارجة.
+
+في BGP متعدد البروتوكولات تكون الجلسة (TCP ورقم AS وكلمة المرور) مشتركة، أما كل ما يخص المسارات فيُضبط داخل عائلة العناوين: IPv4 وIPv6 وVRF. مع `no bgp default ipv4-unicast` لا يتبادل الجار أي مسارات حتى يُفعَّل بالأمر `activate` في العائلة المطلوبة، وأوامر مثل `next-hop-self` و`route-reflector-client` و`send-community` تُضبط لكل عائلة على حدة. ويحتاج `address-family ipv4 vrf` إلى RD حتى في VRF-Lite.

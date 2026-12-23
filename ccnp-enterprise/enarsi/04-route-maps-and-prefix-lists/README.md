@@ -21,7 +21,8 @@ language and teaches you to read it precisely.
 | ENARSI v1.1 objective | Section |
 |---|---|
 | 1.2 Route map for any routing protocol (attributes, tagging, filtering) | Route maps |
-| 1.3 Loop prevention (filtering, tagging) | Distribute lists, tags |
+| 1.3 Loop prevention (filtering, tagging, split horizon, route poisoning) | Distribute lists, tags; lab 04-03 (split horizon, poisoning) |
+| 1.4 Redistribution (route maps at the boundary) | Labs 04-02, 04-03; Module 05 |
 | 1.6 Policy-based routing | PBR |
 | 1.11.e BGP inbound/outbound filtering, path manipulation | AS-path ACLs, BGP filter order |
 
@@ -258,9 +259,11 @@ Locally originated routes (empty AS path). Permitting only `^$` outbound prevent
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-04-01-route-maps-prefix-lists](labs/enarsi-lab-04-01-route-maps-prefix-lists/README.md) | Prefix lists with ge/le, tiered route maps, AS-path filters, OSPF distribute list |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-04-01-route-maps-prefix-lists](labs/enarsi-lab-04-01-route-maps-prefix-lists/README.md) | Fundamentals | Prefix lists with ge/le, tiered route maps, AS-path filters, OSPF distribute list |
+| [enarsi-lab-04-02-route-map-prefix-list-fault-hunt](labs/enarsi-lab-04-02-route-map-prefix-list-fault-hunt/README.md) | Intermediate | Four faults: missing `le`, implicit deny in a redistribution route map, ACL instead of prefix list, deny-only distribute list |
+| [enarsi-lab-04-03-policy-split-horizon-poisoning-fault-hunt](labs/enarsi-lab-04-03-policy-split-horizon-poisoning-fault-hunt/README.md) | Advanced | `continue`, tags, AS-path regex and communities in BGP → EIGRP policy; split horizon on a hub; route-poisoning capture |
 
 Previous: [03 — BGP Policy and Path Selection](../03-bgp-policy-and-path-selection/README.md) · Next: [05 — Route Redistribution](../05-route-redistribution/README.md)
 

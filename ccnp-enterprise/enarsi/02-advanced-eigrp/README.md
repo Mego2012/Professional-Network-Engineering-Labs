@@ -30,6 +30,8 @@ both. Background: [ENCOR 04 — EIGRP](../../encor/04-eigrp/README.md).
 | 1.9.e Load balancing (equal and unequal cost) | Load balancing |
 | 1.9.f Metrics | Metrics |
 | 1.3 / 1.5 Loop prevention, summarization | Split horizon, Summarization, Filtering |
+| 1.7 VRF-Lite (EIGRP in a VRF) | Named mode structure; lab 02-03 |
+| 1.8 BFD for EIGRP | Lab 02-03 (`af-interface … bfd`); BFD theory in [01 — Advanced OSPF](../01-advanced-ospf/README.md#bidirectional-forwarding-detection-bfd) |
 
 ## Key Concepts
 
@@ -304,9 +306,12 @@ Internal 90, external 170, summary (discard route) 5.
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-02-01-eigrp-named-mode](labs/enarsi-lab-02-01-eigrp-named-mode/README.md) | Named mode, key-chain authentication, stub, filtering, variance, six injected neighbor faults |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-02-02-eigrp-classic-named-dual-stack-metrics](labs/enarsi-lab-02-02-eigrp-classic-named-dual-stack-metrics/README.md) | Fundamentals | Classic and named mode side by side, IPv4/IPv6 AFs, MD5 interop, classic vs wide metric arithmetic, successor/FS, variance |
+| [enarsi-lab-02-01-eigrp-named-mode](labs/enarsi-lab-02-01-eigrp-named-mode/README.md) | Intermediate | Named mode, key-chain authentication, stub, filtering, variance, seven injected neighbor and path faults |
+| [enarsi-lab-02-03-eigrp-vrf-lite-dual-stack-fault-hunt](labs/enarsi-lab-02-03-eigrp-vrf-lite-dual-stack-fault-hunt/README.md) | Intermediate | VRF-Lite with two overlapping tenants: per-VRF IPv4/IPv6 AFs, AS and authentication faults, BFD in a VRF |
+| [enarsi-lab-02-04-eigrp-dual-metrics-ucmp-fault-hunt](labs/enarsi-lab-02-04-eigrp-dual-metrics-ucmp-fault-hunt/README.md) | Advanced | Dual-stack fault hunt: K-values, bandwidth vs delay, per-AF variance/maximum-paths, leaking summary, stub type, query scope and SIA |
 
 Previous: [01 — Advanced OSPF](../01-advanced-ospf/README.md) · Next: [03 — BGP Policy and Path Selection](../03-bgp-policy-and-path-selection/README.md)
 

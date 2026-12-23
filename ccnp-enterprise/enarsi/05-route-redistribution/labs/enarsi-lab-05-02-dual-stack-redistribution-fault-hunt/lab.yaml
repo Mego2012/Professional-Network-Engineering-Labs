@@ -1,0 +1,31 @@
+id: enarsi-lab-05-02-dual-stack-redistribution-fault-hunt
+title: Dual-Stack Redistribution Fault Hunt - Seed Metrics, Route Types, include-connected and Summarisation
+track: ccnp-enarsi
+module: 05-route-redistribution
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.4 Troubleshoot redistribution between any routing protocols or routing sources"
+  - "ENARSI 300-410 v1.1: 1.2 Troubleshoot route maps (setting tags and metric type at redistribution)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "3 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  R2 redistributes between OSPF (OSPFv2 for IPv4, OSPFv3 for IPv6, towards R1) and named-mode EIGRP AS 100
+  (both address families, towards R3), summarising the site at the ASBR. Four faults show the classic
+  redistribution traps: no seed metric into EIGRP, a route-type match that drops the external default, IPv6
+  redistribution that silently omits connected interfaces, and a summary with the wrong mask.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "OSPF/OSPFv3 HQ router, originates the default in both AFs"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "ASBR: mutual redistribution OSPF <-> EIGRP in IPv4 and IPv6"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "EIGRP site with 10.30.0.0/22 and 2001:db8:30::/62"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "OSPF/OSPFv3 area 0; 2001:db8:ffff:12::/64"}
+  - {a: "R2:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.23.0/30", note: "EIGRP AS 100; 2001:db8:ffff:23::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.4"
+  - "enarsi-300-410-v1.1:1.2"

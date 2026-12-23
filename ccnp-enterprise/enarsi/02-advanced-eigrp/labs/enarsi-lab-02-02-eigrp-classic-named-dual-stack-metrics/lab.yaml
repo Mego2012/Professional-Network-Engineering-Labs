@@ -1,0 +1,41 @@
+id: enarsi-lab-02-02-eigrp-classic-named-dual-stack-metrics
+title: EIGRP Classic and Named Mode Side by Side - IPv4/IPv6 Address Families, Authentication, Metrics and DUAL
+track: ccnp-enarsi
+module: 02-advanced-eigrp
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 110
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.9.a EIGRP address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.9.b Neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.9.c Loop-free path selection (RD, FD, FC, successor, feasible successor)"
+  - "ENARSI 300-410 v1.1: 1.9.d Stubs"
+  - "ENARSI 300-410 v1.1: 1.9.e Load balancing (equal and unequal cost)"
+  - "ENARSI 300-410 v1.1: 1.9.f Metrics"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "3 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  R1 runs classic-mode EIGRP (router eigrp 100 and ipv6 router eigrp 100); R2 and R3 run named mode with
+  IPv4 and IPv6 address families in the same AS. The learner builds both styles, interoperates them with
+  MD5 key-chain authentication, computes classic and wide metrics by hand, identifies successor and
+  feasible successor from the topology table, proves fast DUAL failover and tests unequal-cost load balancing.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "HQ, classic-mode EIGRP for IPv4 and IPv6"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Distribution, named mode (both AFs)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Branch, named mode (both AFs)"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "2001:db8:ffff:12::/64"}
+  - {a: "R2:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.23.0/30", note: "2001:db8:ffff:23::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet2", subnet: "10.255.13.0/30", note: "delay 100 (1000 us) both ends; 2001:db8:ffff:13::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.9.a"
+  - "enarsi-300-410-v1.1:1.9.b"
+  - "enarsi-300-410-v1.1:1.9.c"
+  - "enarsi-300-410-v1.1:1.9.d"
+  - "enarsi-300-410-v1.1:1.9.e"
+  - "enarsi-300-410-v1.1:1.9.f"
+  - "encor-350-401-v1.2:3.2.a"

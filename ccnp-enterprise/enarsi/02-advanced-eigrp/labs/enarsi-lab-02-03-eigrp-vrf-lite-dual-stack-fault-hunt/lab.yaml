@@ -1,0 +1,42 @@
+id: enarsi-lab-02-03-eigrp-vrf-lite-dual-stack-fault-hunt
+title: EIGRP VRF-Lite Fault Hunt - Two Tenants, IPv4 and IPv6 Address Families, Authentication and BFD
+track: ccnp-enarsi
+module: 02-advanced-eigrp
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.7 Configure and verify VRF-Lite"
+  - "ENARSI 300-410 v1.1: 1.9.a EIGRP address families (IPv4, IPv6) - VRF and global"
+  - "ENARSI 300-410 v1.1: 1.9.b Neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.8 Bidirectional Forwarding Detection"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Catalyst 8000V IOS XE 17.9+ (CML reference image; legally obtained image for GNS3/EVE-NG), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "3 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Three routers carry two tenants (VRFs BLUE and RED, identical overlapping addressing) and a global
+  management table over 802.1Q subinterfaces. EIGRP named mode runs one IPv4 AF in the global table and
+  IPv4 plus IPv6 AFs per VRF, with HMAC-SHA-256 (BLUE) or MD5 (RED) authentication and BFD. The start
+  state contains five faults; after repairing them the learner proves tenant isolation.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Site 1 edge: BLUE and RED site LANs"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Shared core: transit for both VRFs and the global table"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Site 3 edge: BLUE and RED site LANs"}
+links:
+  - a: "R1:GigabitEthernet1"
+    b: "R2:GigabitEthernet1"
+    subnet: "10.255.121.0/30"
+    note: "untagged = global; .10 BLUE and .20 RED both 10.255.12.0/30 + 2001:db8:ffff:12::/64"
+  - a: "R2:GigabitEthernet2"
+    b: "R3:GigabitEthernet1"
+    subnet: "10.255.231.0/30"
+    note: "untagged = global; .10 BLUE and .20 RED both 10.255.23.0/30 + 2001:db8:ffff:23::/64"
+objectives:
+  - "enarsi-300-410-v1.1:1.7"
+  - "enarsi-300-410-v1.1:1.9.a"
+  - "enarsi-300-410-v1.1:1.9.b"
+  - "enarsi-300-410-v1.1:1.8"
+  - "encor-350-401-v1.2:2.2.a"
