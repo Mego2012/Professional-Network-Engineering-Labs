@@ -1,0 +1,37 @@
+id: encor-lab-06-03-bgp-ospf-edge-redistribution
+title: Internet Edge Redistribution - OSPF into eBGP and BGP into OSPF with Prefix Lists, MED, Default Route and Aggregation
+track: ccnp-encor
+module: 06-route-redistribution
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "Supplementary - redistribution is not on ENCOR 350-401 v1.2"
+  - "ENCOR 350-401 v1.2: 3.2.c eBGP between directly connected neighbors (neighbor relationship, best path inspection)"
+  - "ENARSI 300-410 v1.1: 1.2 route maps, 1.4 redistribution, 1.5 summarization, 1.11.e BGP outbound filtering"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  An edge router joins the enterprise OSPF domain to an ISP over eBGP. The learner redistributes only the public
+  block from OSPF into BGP (internal and E2 routes), reads MED and origin, adds an outbound prefix list and an
+  aggregate, redistributes one provider prefix into OSPF (seed metric 1) and propagates the BGP default with
+  default-information originate, then fixes leak, missing-default and aggregation faults.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "OSPF internal, public 192.0.2.0/25"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Internet edge, OSPF ASBR, eBGP AS 65001"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "OSPF internal, DMZ 192.0.2.128/25 as E2"}
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP1.cfg, role: "Provider AS 64500, sends default and 203.0.113.0/24"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R3:Gi0/1", b: "R2:Gi0/2", subnet: "10.255.23.0/30", note: "OSPF area 0"}
+  - {a: "R2:Gi0/3", b: "ISP1:Gi0/1", subnet: "198.51.100.0/30", note: "eBGP 65001-64500"}
+objectives:
+  - "encor-350-401-v1.2:3.2.c"
+  - "enarsi-300-410-v1.1:1.2"
+  - "enarsi-300-410-v1.1:1.4"
+  - "enarsi-300-410-v1.1:1.5"
+  - "enarsi-300-410-v1.1:1.11.e"

@@ -1,0 +1,16 @@
+# FreeRADIUS 3.x - changes in /etc/freeradius/3.0/mods-available/eap (lab encor-lab-13-03)
+# Only the lines shown change; keep the rest of the module as shipped.
+eap {
+    default_eap_type = peap
+    tls-config tls-common {
+        private_key_file = ${certdir}/lab/server.key
+        certificate_file = ${certdir}/lab/server.pem
+        ca_file = ${certdir}/lab/ca.pem
+        tls_min_version = "1.2"
+    }
+    peap {
+        tls = tls-common
+        default_eap_type = mschapv2
+        virtual_server = "inner-tunnel"
+    }
+}

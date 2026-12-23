@@ -1,0 +1,51 @@
+id: encor-lab-13-02-rf-design-and-wpa3-personal-hwsim
+title: RF Design Math, Channel Planning and a WPA3-Personal Autonomous AP on Virtual Radios (mac80211_hwsim)
+track: ccnp-encor
+module: 13-enterprise-wireless
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Supplementary - wireless was removed from ENCOR 350-401 v1.2 (was v1.1 3.3, 5.4)"
+  - "ENCOR 350-401 v1.2: 3.1.a troubleshoot 802.1Q trunking (AP uplink trunk)"
+  - "CCNA 200-301 v1.1: 1.11.a-d wireless principles, 2.7 WLAN physical connections, 5.9 WPA2/WPA3"
+  - "CCNA 200-301 v2.0: 1.5.a-d wireless principles, 1.6 wireless client troubleshooting on Linux, 2.2.b switch ports for standalone APs"
+scope: supplementary
+platforms: [gns3, cml, eve-ng, physical, vmware-workstation, virtualbox]
+validation_status: static-review
+requirements:
+  - >-
+      Linux host or VM with a kernel that provides the mac80211_hwsim module (Ubuntu 24.04 generic kernel:
+      package linux-modules-extra-$(uname -r)); containers and WSL2 cannot load it - free
+  - "hostapd 2.10+, wpa_supplicant 2.10+, iw, bridge/iproute2, tcpdump, tshark or Wireshark, isc-dhcp-client, python3-yaml (Ubuntu archive - free)"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) for SW1; any 802.1Q-capable switch also works"
+  - "No Wi-Fi hardware needed; optional: a USB Wi-Fi adapter that supports AP mode to repeat Tasks 6-9 over real RF"
+  - "2 emulated nodes: fits the 5-node CML-Free limit (use the CML Ubuntu image with linux-modules-extra installed, or bridge an external VM)"
+summary: >-
+  Part 1 is a design exercise checked by a script: dBm/mW, EIRP, free-space path loss, RSSI/SNR and cell size,
+  then fixing a faulty 2.4/5 GHz channel, width and power plan (overlap, co-channel interference, DFS, EIRP limits).
+  Part 2 builds an autonomous AP with hostapd on virtual mac80211_hwsim radios: WPA3-Personal (SAE, PMF required) and a
+  WPA2/WPA3 transition guest SSID mapped to VLANs on an 802.1Q trunk to SW1, a Linux client in its own namespace,
+  regulatory-domain measurements with iw, and a frame capture of beacons, SAE and the 4-way handshake.
+nodes:
+  - name: WLAN-HOST
+    type: server
+    image: Ubuntu 24.04 LTS + mac80211_hwsim, hostapd, wpa_supplicant
+    role: Autonomous AP (hostapd on hwsim radio 0) and test client (radio 1 in netns sta); mgmt 10.0.99.20
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Trunk to the AP host, SVIs and DHCP for VLAN 10/30/99"}
+links:
+  - {a: "WLAN-HOST:eth0", b: "SW1:Gi0/0", note: "802.1Q trunk 10,30,99 native 999 (SSID-to-VLAN mapping)"}
+objectives:
+  - "encor-350-401-v1.2:3.1.a"
+  - "ccna-200-301-v1.1:1.11.a"
+  - "ccna-200-301-v1.1:1.11.b"
+  - "ccna-200-301-v1.1:1.11.c"
+  - "ccna-200-301-v1.1:1.11.d"
+  - "ccna-200-301-v1.1:2.7"
+  - "ccna-200-301-v1.1:5.9"
+  - "ccna-200-301-v2.0:1.5.a"
+  - "ccna-200-301-v2.0:1.5.b"
+  - "ccna-200-301-v2.0:1.5.c"
+  - "ccna-200-301-v2.0:1.5.d"
+  - "ccna-200-301-v2.0:1.6"
+  - "ccna-200-301-v2.0:2.2.b"

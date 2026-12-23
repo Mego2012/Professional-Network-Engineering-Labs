@@ -8,20 +8,20 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 65 | 14 | 14 | 62 | 1433 | **12.2%** | 0 of 62 labs emulator-tested |
-| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 117 | 1968 | **100.0%** | 0 of 117 labs emulator-tested |
-| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 105 | 1060 | **100.0%** | 0 of 105 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 22 | 108 | 20 | 0 | 62 | 2379 | **17.4%** | 0 of 62 labs emulator-tested |
+| [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
+| [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | **0.0%** | - |
 | [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
-| [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 9 | 45 | 9 | 0 | 33 | 1007 | **20.0%** | 0 of 33 labs emulator-tested |
-| [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 96 | 1041 | **100.0%** | 0 of 96 labs emulator-tested |
+| [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 41 | 39 | 45 | 37 | 0 | 52 | 1007 | **82.2%** | 0 of 52 labs emulator-tested |
+| [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 107 | 1041 | **100.0%** | 0 of 107 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
 | [Fortinet NSE 7 Secure Networking](#fortinet-nse7-secure-networking-76) | Fortinet NSE 7 - Secure Networking 7.6 Architect | 7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6) | current | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | **0.0%** | - |
-| [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 0 | 0 | 0 | 0 | 7 | 0 | **0.0%** | 0 of 7 labs emulator-tested |
+| [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 9 | 0 | 0 | 0 | 16 | 0 | **0.0%** | 0 of 16 labs emulator-tested |
 | [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
-| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 12 | 0 | 0 | 0 | 4 | 6 | 0 | **0.0%** | 0 of 6 labs emulator-tested |
+| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 12 | 3 | 0 | 0 | 2 | 14 | 0 | **0.0%** | 0 of 14 labs emulator-tested |
 
 Legend: ✅ complete · 🟡 partial (the State column lists what is missing: theory, labs, questions) · ❌ nothing yet · ⛔ retired
 
@@ -382,31 +382,31 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **4.2.b (4.2)** Troubleshoot IP addressing in hybrid environments | — | 0 | 22 | 🟡 needs theory, labs |
 | **4.2.c (4.2)** Create and manage DHCP scopes | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 2 (FI) | 22 | 🟡 needs labs |
 | **4.2.d (4.2)** Create IP reservations | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.2.e (4.2)** Implement high availability for DHCP | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
+| **4.2.e (4.2)** Implement high availability for DHCP | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 2 (FA) | 22 | 🟡 needs labs |
 
 ### 5.0 Manage storage and file services
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Create and manage Azure file shares | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.b (5.1)** Manage permissions for Azure file shares | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.c (5.1)** Configure and manage Azure File Sync | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.d (5.1)** Monitor Azure File Sync | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
-| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 2 (I) | 0 | 🟡 needs theory, labs, questions |
-| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **5.3.a (5.3)** Configure disks and volumes | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
-| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.d (5.3)** Configure and manage Storage Replica | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.g (5.3)** Configure Storage QoS | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FI) | 0 | 🟡 needs labs, questions |
+| **5.1.a (5.1)** Create and manage Azure file shares | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.1.b (5.1)** Manage permissions for Azure file shares | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.1.c (5.1)** Configure and manage Azure File Sync | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.1.d (5.1)** Monitor Azure File Sync | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FA) | 22 | 🟡 needs labs |
+| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 2 (I) | 22 | 🟡 needs theory, labs |
+| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 22 | ✅ |
+| **5.3.a (5.3)** Configure disks and volumes | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 22 | 🟡 needs labs |
+| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.3.d (5.3)** Configure and manage Storage Replica | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 22 | 🟡 needs labs |
+| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 0 | 22 | 🟡 needs theory, labs |
+| **5.3.g (5.3)** Configure Storage QoS | — | 1 (I) | 22 | 🟡 needs theory, labs |
+| **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FI) | 22 | 🟡 needs labs |
 | **5.3.i (5.3)** Configure and manage iSCSI | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
 | **5.3.k (5.3)** Manage and recover encrypted volumes | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
@@ -429,34 +429,34 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **6.2.c (6.2)** Manage protected users | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 2 (FA) | 22 | 🟡 needs labs |
 | **6.2.d (6.2)** Harden domain controllers | — | 1 (I) | 22 | 🟡 needs theory, labs |
 | **6.2.e (6.2)** Restrict access to domain controllers | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 1 (I) | 22 | 🟡 needs labs |
-| **6.2.f (6.2)** Configure security options for user accounts | — | 2 (I) | 0 | 🟡 needs theory, labs, questions |
-| **6.2.g (6.2)** Configure security options for built-in administrative groups | — | 2 (IA) | 0 | 🟡 needs theory, labs, questions |
-| **6.2.h (6.2)** Manage AD delegation | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FA) | 0 | 🟡 needs labs, questions |
-| **6.2.i (6.2)** Manage authentication protocols and methods for AD DS | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
+| **6.2.f (6.2)** Configure security options for user accounts | — | 2 (I) | 22 | 🟡 needs theory, labs |
+| **6.2.g (6.2)** Configure security options for built-in administrative groups | — | 2 (IA) | 22 | 🟡 needs theory, labs |
+| **6.2.h (6.2)** Manage AD delegation | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FA) | 22 | 🟡 needs labs |
+| **6.2.i (6.2)** Manage authentication protocols and methods for AD DS | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 6 (FIA) | 22 | ✅ |
 
 ### 7.0 Monitor and troubleshoot Windows Server environments
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **7.1.a (7.1)** Monitor by using Performance Monitor | — | 2 (IA) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.b (7.1)** Create and configure data collector sets | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 13 (FIA) | 0 | 🟡 needs questions |
-| **7.1.f (7.1)** Configure data collection rules for Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.1.g (7.1)** Create alerts | — | 1 (I) | 0 | 🟡 needs theory, labs, questions |
-| **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 8 (FA) | 0 | 🟡 needs labs, questions |
-| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 6 (FIA) | 0 | 🟡 needs questions |
-| **7.2.c (7.2)** Troubleshoot Windows Update | [06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FA) | 0 | 🟡 needs labs, questions |
-| **7.2.e (7.2)** Troubleshoot performance issues | — | 1 (A) | 0 | 🟡 needs theory, labs, questions |
-| **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 5 (IA) | 0 | 🟡 needs labs, questions |
-| **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
-| **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
+| **7.1.a (7.1)** Monitor by using Performance Monitor | — | 2 (IA) | 22 | 🟡 needs theory, labs |
+| **7.1.b (7.1)** Create and configure data collector sets | — | 1 (I) | 22 | 🟡 needs theory, labs |
+| **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | — | 1 (I) | 22 | 🟡 needs theory, labs |
+| **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 13 (FIA) | 22 | ✅ |
+| **7.1.f (7.1)** Configure data collection rules for Azure Monitor | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.1.g (7.1)** Create alerts | — | 1 (I) | 22 | 🟡 needs theory, labs |
+| **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 8 (FA) | 22 | 🟡 needs labs |
+| **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 6 (FIA) | 22 | ✅ |
+| **7.2.c (7.2)** Troubleshoot Windows Update | [06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 4 (FA) | 22 | 🟡 needs labs |
+| **7.2.e (7.2)** Troubleshoot performance issues | — | 1 (A) | 22 | 🟡 needs theory, labs |
+| **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 5 (IA) | 22 | 🟡 needs labs |
+| **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (F) | 22 | 🟡 needs labs |
+| **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **7.3.c (7.3)** Recover SYSVOL | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 2 (A) | 22 | 🟡 needs labs |
 | **7.3.d (7.3)** Troubleshoot AD replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
 | **7.3.e (7.3)** Troubleshoot on-premises AD | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md), [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
 | **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
@@ -499,10 +499,10 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **1.9.c (1.9)** Multicast | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 3 (FIA) | 21 | ✅ |
 | **1.9.d (1.9)** Modified EUI 64 | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 3 (FIA) | 20 | ✅ |
 | **1.10** Verify IP parameters for Client OS (Windows, Mac OS, Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 9 (FIA) | 21 | ✅ |
-| **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
+| **1.11.a (1.11)** Nonoverlapping Wi-Fi channels | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
+| **1.11.b (1.11)** SSID | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 5 (FIA) | 20 | ✅ |
+| **1.11.c (1.11)** RF | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
+| **1.11.d (1.11)** Encryption | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 5 (FIA) | 20 | ✅ |
 | **1.12** Explain virtualization fundamentals (server virtualization, containers, and VRFs) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 4 (FIA) | 21 | ✅ |
 | **1.13.a (1.13)** MAC learning and aging | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 20 | ✅ |
 | **1.13.b (1.13)** Frame switching | [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 4 (FIA) | 20 | ✅ |
@@ -526,7 +526,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **2.5.c (2.5)** PortFast | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 6 (FIA) | 20 | ✅ |
 | **2.5.d (2.5)** Root guard, loop guard, BPDU filter, and BPDU guard | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 6 (FIA) | 20 | ✅ |
 | **2.6** Describe Cisco Wireless Architectures and AP modes | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **2.7** Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
+| **2.7** Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 5 (FIA) | 20 | ✅ |
 | **2.8** Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, and cloud managed) | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 20 | ✅ |
 | **2.9** Interpret the wireless LAN GUI configuration for client connectivity, such as WLAN creation, security settings, QoS profiles, and advanced settings | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 
@@ -580,7 +580,7 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **5.6** Configure and verify access control lists | [13-access-control-lists](ccna/13-access-control-lists/README.md) | 7 (FIA) | 20 | ✅ |
 | **5.7** Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security) | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md), [03-ethernet-and-switching](ccna/03-ethernet-and-switching/README.md) | 5 (FIA) | 20 | ✅ |
 | **5.8** Compare authentication, authorization, and accounting concepts | [14-network-security-fundamentals](ccna/14-network-security-fundamentals/README.md) | 3 (FIA) | 20 | ✅ |
-| **5.9** Describe wireless security protocols (WPA, WPA2, and WPA3) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
+| **5.9** Describe wireless security protocols (WPA, WPA2, and WPA3) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 6 (FIA) | 20 | ✅ |
 | **5.10** Configure and verify WLAN within the GUI using WPA2 PSK | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
 
 ### 6.0 Automation and Programmability
@@ -611,11 +611,11 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **1.2** Describe the role and function of hypervisors, virtual machines, and containers | [01-network-fundamentals](ccna/01-network-fundamentals/README.md) | 3 (FIA) | 21 | ✅ |
 | **1.3** Troubleshoot IPv4 address configuration, assignment, and subnetting (public and private) | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md), [05-subnetting-and-vlsm](ccna/05-subnetting-and-vlsm/README.md) | 10 (FIA) | 21 | ✅ |
 | **1.4** Troubleshoot IPv6 address configuration, assignment, and prefix sizing (unicast and modified EUI 64) | [04-ipv4-and-ipv6-addressing](ccna/04-ipv4-and-ipv6-addressing/README.md) | 5 (FIA) | 21 | ✅ |
-| **1.5.a (1.5)** Band and channel selection | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.5.b (1.5)** RF characteristics | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.5.c (1.5)** Security protocols | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
-| **1.5.d (1.5)** Cause of interference | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 20 | ✅ |
-| **1.6** Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 7 (FIA) | 21 | ✅ |
+| **1.5.a (1.5)** Band and channel selection | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
+| **1.5.b (1.5)** RF characteristics | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
+| **1.5.c (1.5)** Security protocols | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 7 (FIA) | 20 | ✅ |
+| **1.5.d (1.5)** Cause of interference | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 4 (FIA) | 20 | ✅ |
+| **1.6** Troubleshoot wired and wireless client connectivity (IP configuration, network reachability, and wireless security parameters on Windows, MacOS, and Linux) | [01-network-fundamentals](ccna/01-network-fundamentals/README.md), [16-network-troubleshooting](ccna/16-network-troubleshooting/README.md) | 9 (FIA) | 21 | ✅ |
 | **1.7** Troubleshoot DHCPv4 client, server, and relay on IOS devices | [12-ip-services-dhcp-dns-nat-ntp](ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) | 4 (FIA) | 21 | ✅ |
 
 ### 2.0 Switching and Network Access
@@ -627,7 +627,7 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **2.1.c (2.1)** Layer 2/Layer 3 LACP port-channel/EtherChannel | [08-stp-and-etherchannel](ccna/08-stp-and-etherchannel/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.1.d (2.1)** Switch virtual interface (SVI) | [07-inter-vlan-routing](ccna/07-inter-vlan-routing/README.md) | 5 (FIA) | 20 | ✅ |
 | **2.2.a (2.2)** Desktop, printer, and IOT appliances | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 6 (FIA) | 20 | ✅ |
-| **2.2.b (2.2)** Wireless access points (standalone and controller based) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 3 (FIA) | 21 | ✅ |
+| **2.2.b (2.2)** Wireless access points (standalone and controller based) | [11-wireless-networking](ccna/11-wireless-networking/README.md) | 5 (FIA) | 21 | ✅ |
 | **2.2.c (2.2)** Voice over IP phone | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 3 (FIA) | 20 | ✅ |
 | **2.2.d (2.2)** Virtualized hosts | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 4 (FIA) | 20 | ✅ |
 | **2.2.e (2.2)** Network appliances | [06-vlans-and-trunking](ccna/06-vlans-and-trunking/README.md) | 3 (FIA) | 20 | ✅ |
@@ -1178,41 +1178,41 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Troubleshoot administrative distance (all routing protocols) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 4 (FI) | 22 | 🟡 needs labs |
-| **1.2** Troubleshoot route map for any routing protocol (attributes, tagging, filtering) | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 4 (FI) | 22 | 🟡 needs labs |
-| **1.3** Troubleshoot loop prevention mechanisms (filtering, tagging, split horizon, route poisoning) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 5 (FI) | 22 | 🟡 needs labs |
-| **1.4** Troubleshoot redistribution between any routing protocols or routing sources | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [06-route-redistribution](ccnp-enterprise/encor/06-route-redistribution/README.md) | 3 (FA) | 22 | 🟡 needs labs |
-| **1.5** Troubleshoot manual and auto-summarization with any routing protocol | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.1** Troubleshoot administrative distance (all routing protocols) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.2** Troubleshoot route map for any routing protocol (attributes, tagging, filtering) | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md) | 8 (FIA) | 22 | ✅ |
+| **1.3** Troubleshoot loop prevention mechanisms (filtering, tagging, split horizon, route poisoning) | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 6 (FIA) | 22 | ✅ |
+| **1.4** Troubleshoot redistribution between any routing protocols or routing sources | [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [06-route-redistribution](ccnp-enterprise/encor/06-route-redistribution/README.md) | 6 (FIA) | 22 | ✅ |
+| **1.5** Troubleshoot manual and auto-summarization with any routing protocol | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 9 (FIA) | 22 | ✅ |
 | **1.6** Configure and verify policy-based routing | [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 3 (FIA) | 22 | ✅ |
-| **1.7** Configure and verify VRF-Lite | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 3 (FA) | 22 | 🟡 needs labs |
-| **1.8** Describe Bidirectional Forwarding Detection | — | 1 (F) | 22 | 🟡 needs theory, labs |
-| **1.9.a (1.9)** Address families (IPv4, IPv6) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 22 | 🟡 needs labs |
-| **1.9.b (1.9)** Neighbor relationship and authentication | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 4 (IA) | 22 | 🟡 needs labs |
-| **1.9.c (1.9)** Loop-free path selections (RD, FD, FC, successor, feasible successor, stuck in active) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 3 (FI) | 22 | 🟡 needs labs |
-| **1.9.d (1.9)** Stubs | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 3 (IA) | 22 | 🟡 needs labs |
-| **1.9.e (1.9)** Load balancing (equal and unequal cost) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 3 (FI) | 23 | 🟡 needs labs |
-| **1.9.f (1.9)** Metrics | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 3 (FI) | 22 | 🟡 needs labs |
-| **1.10.a (1.10)** Address families (IPv4, IPv6) | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 3 (FI) | 22 | 🟡 needs labs |
-| **1.10.b (1.10)** Neighbor relationship and authentication | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 3 (FIA) | 23 | ✅ |
-| **1.10.c (1.10)** Network types, area types, and router types; i) Point-to-point, multipoint, broadcast, nonbroadcast; ii) Area type: backbone, normal, transit, stub, NSSA, totally stub; iii) Internal router, backbone router, ABR, ASBR; iv) Virtual link | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 3 (FIA) | 24 | ✅ |
-| **1.10.d (1.10)** Path preference | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 2 (FI) | 22 | 🟡 needs labs |
-| **1.11.a (1.11)** Address families (IPv4, IPv6) | — | 0 | 22 | 🟡 needs theory, labs |
-| **1.11.b (1.11)** Neighbor relationship and authentication (next-hop, mulithop, 4-byte AS, private AS, route refresh, synchronization, operation, peer group, states and timers) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 5 (FIA) | 24 | ✅ |
-| **1.11.c (1.11)** Path preference (attributes and best-path) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 3 (IA) | 24 | 🟡 needs labs |
-| **1.11.d (1.11)** Route reflector (excluding multiple route reflectors, confederations, dynamic peer) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 23 | 🟡 needs labs |
-| **1.11.e (1.11)** Policies (inbound/outbound filtering, path manipulation) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 3 (FI) | 23 | 🟡 needs labs |
+| **1.7** Configure and verify VRF-Lite | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 7 (FIA) | 22 | ✅ |
+| **1.8** Describe Bidirectional Forwarding Detection | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **1.9.a (1.9)** Address families (IPv4, IPv6) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.9.b (1.9)** Neighbor relationship and authentication | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 7 (FIA) | 22 | ✅ |
+| **1.9.c (1.9)** Loop-free path selections (RD, FD, FC, successor, feasible successor, stuck in active) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.9.d (1.9)** Stubs | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 4 (IA) | 22 | 🟡 needs labs |
+| **1.9.e (1.9)** Load balancing (equal and unequal cost) | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 5 (FIA) | 23 | ✅ |
+| **1.9.f (1.9)** Metrics | [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.10.a (1.10)** Address families (IPv4, IPv6) | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.10.b (1.10)** Neighbor relationship and authentication | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 4 (FIA) | 23 | ✅ |
+| **1.10.c (1.10)** Network types, area types, and router types; i) Point-to-point, multipoint, broadcast, nonbroadcast; ii) Area type: backbone, normal, transit, stub, NSSA, totally stub; iii) Internal router, backbone router, ABR, ASBR; iv) Virtual link | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 4 (FIA) | 24 | ✅ |
+| **1.10.d (1.10)** Path preference | [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.11.a (1.11)** Address families (IPv4, IPv6) | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **1.11.b (1.11)** Neighbor relationship and authentication (next-hop, mulithop, 4-byte AS, private AS, route refresh, synchronization, operation, peer group, states and timers) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 8 (FIA) | 24 | ✅ |
+| **1.11.c (1.11)** Path preference (attributes and best-path) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 6 (FIA) | 24 | ✅ |
+| **1.11.d (1.11)** Route reflector (excluding multiple route reflectors, confederations, dynamic peer) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 3 (FIA) | 23 | ✅ |
+| **1.11.e (1.11)** Policies (inbound/outbound filtering, path manipulation) | [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) | 7 (FIA) | 23 | ✅ |
 
 ### 2.0 VPN Technologies
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1** Describe MPLS operations (LSR, LDP, label switching, LSP) | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 (F) | 23 | 🟡 needs labs |
-| **2.2** Describe MPLS Layer 3 VPN | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **2.3.a (2.3)** GRE/mGRE | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **2.3.b (2.3)** NHRP | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 (FA) | 22 | 🟡 needs labs |
-| **2.3.c (2.3)** IPsec | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **2.3.d (2.3)** Dynamic neighbor | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **2.3.e (2.3)** Spoke-to-spoke | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 2 (FA) | 22 | 🟡 needs labs |
+| **2.1** Describe MPLS operations (LSR, LDP, label switching, LSP) | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 3 (FIA) | 23 | ✅ |
+| **2.2** Describe MPLS Layer 3 VPN | [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md), [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.a (2.3)** GRE/mGRE | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.b (2.3)** NHRP | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.3.c (2.3)** IPsec | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.d (2.3)** Dynamic neighbor | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.e (2.3)** Spoke-to-spoke | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 4 (FIA) | 22 | ✅ |
 
 ### 3.0 Infrastructure Security
 
@@ -1220,23 +1220,23 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 |---|---|---|---|---|
 | **3.1** Troubleshoot device security using IOS AAA (TACACS+, RADIUS, local database) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 4 (FIA) | 23 | ✅ |
 | **3.2.a (3.2)** IPv4 access control lists (standard, extended, time-based) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 4 (FIA) | 23 | ✅ |
-| **3.2.b (3.2)** IPv6 traffic filter | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 1 (I) | 23 | 🟡 needs labs |
-| **3.2.c (3.2)** Unicast reverse path forwarding (uRPF) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 2 (FA) | 23 | 🟡 needs labs |
+| **3.2.b (3.2)** IPv6 traffic filter | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 (FI) | 23 | 🟡 needs labs |
+| **3.2.c (3.2)** Unicast reverse path forwarding (uRPF) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 23 | ✅ |
 | **3.3** Troubleshoot control plane policing (CoPP) (Telnet, SSH, HTTP(S), SNMP, EIGRP, OSPF, BGP) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 23 | ✅ |
-| **3.4** Describe IPv6 First Hop security features (RA guard, DHCP guard, binding table, ND inspection/snooping, source guard) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 1 (F) | 23 | 🟡 needs labs |
+| **3.4** Describe IPv6 First Hop security features (RA guard, DHCP guard, binding table, ND inspection/snooping, source guard) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 (FI) | 23 | 🟡 needs labs |
 
 ### 4.0 Infrastructure Services
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1.a (4.1)** Console and VTY | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 1 (A) | 22 | 🟡 needs labs |
-| **4.1.b (4.1)** Telnet, HTTP, HTTPS, SSH, SCP | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 (FA) | 22 | 🟡 needs labs |
-| **4.1.c (4.1)** (T)FTP | — | 0 | 22 | 🟡 needs theory, labs |
-| **4.2** Troubleshoot SNMP (v2c, v3) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 2 (FA) | 22 | 🟡 needs labs |
-| **4.3** Troubleshoot network problems using logging (local, syslog, debugs, conditional debugs, timestamps) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 2 (FA) | 22 | 🟡 needs labs |
-| **4.4** Troubleshoot IPv4 and IPv6 DHCP (DHCP client, IOS DHCP server, DHCP relay, DHCP options) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 2 (F) | 22 | 🟡 needs labs |
+| **4.1.a (4.1)** Console and VTY | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.b (4.1)** Telnet, HTTP, HTTPS, SSH, SCP | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.1.c (4.1)** (T)FTP | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **4.2** Troubleshoot SNMP (v2c, v3) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.3** Troubleshoot network problems using logging (local, syslog, debugs, conditional debugs, timestamps) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4** Troubleshoot IPv4 and IPv6 DHCP (DHCP client, IOS DHCP server, DHCP relay, DHCP options) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 3 (FI) | 22 | 🟡 needs labs |
 | **4.5** Troubleshoot network performance issues using IP SLA (jitter, tracking objects, delay, connectivity) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 4 (FIA) | 22 | ✅ |
-| **4.6** Troubleshoot NetFlow (v5, v9, flexible NetFlow) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 2 (FA) | 22 | 🟡 needs labs |
+| **4.6** Troubleshoot NetFlow (v5, v9, flexible NetFlow) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.7** Troubleshoot network problems using Cisco DNA Center assurance (connectivity, monitoring, device health, network health) | — | 0 | 22 | 🟡 needs theory, labs |
 
 <a id="encor-350-401-v12"></a>
@@ -1265,8 +1265,8 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **2.1.a (2.1)** Hypervisor type 1 and 2 | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.1.b (2.1)** Virtual machine | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.1.c (2.1)** Virtual switching | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 3 (FIA) | 22 | ✅ |
-| **2.2.a (2.2)** VRF | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 5 (FIA) | 23 | ✅ |
-| **2.2.b (2.2)** GRE and IPsec tunneling | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 6 (FIA) | 22 | ✅ |
+| **2.2.a (2.2)** VRF | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 9 (FIA) | 23 | ✅ |
+| **2.2.b (2.2)** GRE and IPsec tunneling | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 8 (FIA) | 22 | ✅ |
 | **2.3.a (2.3)** LISP | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 6 (FIA) | 22 | ✅ |
 | **2.3.b (2.3)** VXLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 4 (FIA) | 22 | ✅ |
 
@@ -1274,12 +1274,12 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Troubleshoot static and dynamic 802.1q trunking protocols | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.1.a (3.1)** Troubleshoot static and dynamic 802.1q trunking protocols | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 6 (FIA) | 22 | ✅ |
 | **3.1.b (3.1)** Troubleshoot static and dynamic EtherChannels | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.1.c (3.1)** Configure and verify common Spanning Tree Protocols (RSTP, MST) and Spanning Tree enhancements such as root guard and BPDU guard | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 3 (FIA) | 22 | ✅ |
-| **3.2.a (3.2)** Compare routing concepts of EIGRP and OSPF (advanced distance vector vs. link state, load balancing, path selection, path operations, metrics, and area types) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.2.a (3.2)** Compare routing concepts of EIGRP and OSPF (advanced distance vector vs. link state, load balancing, path selection, path operations, metrics, and area types) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md) | 6 (FIA) | 22 | ✅ |
 | **3.2.b (3.2)** Configure simple OSPFv2/v3 environments, including multiple normal areas, summarization, and filtering (neighbor adjacency, point-to-point, and broadcast network types, and passive-interface) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md) | 5 (FIA) | 22 | ✅ |
-| **3.2.c (3.2)** Configure and verify eBGP between directly connected neighbors (best path selection algorithm and neighbor relationships) | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md) | 4 (FIA) | 22 | ✅ |
+| **3.2.c (3.2)** Configure and verify eBGP between directly connected neighbors (best path selection algorithm and neighbor relationships) | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md) | 6 (FIA) | 22 | ✅ |
 | **3.2.d (3.2)** Describe policy-based routing | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.3.a (3.3)** Interpret network time protocol configurations such as NTP and PTP | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.3.b (3.3)** Configure NAT/PAT | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) | 4 (FIA) | 22 | ✅ |
@@ -1290,8 +1290,8 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Diagnose network problems using such as debugs, conditional debugs, traceroute, ping, SNMP, and syslog | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.2** Configure and verify Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1** Diagnose network problems using such as debugs, conditional debugs, traceroute, ping, SNMP, and syslog | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2** Configure and verify Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 4 (FIA) | 22 | ✅ |
 | **4.3** Configure SPAN/RSPAN/ERSPAN | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.4** Configure and verify IPSLA | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 6 (FIA) | 22 | ✅ |
 | **4.5** Describe how Cisco Catalyst Center (formerly Cisco DNA Center) is used to apply network configuration, monitoring, and management using traditional and AI-powered workflows | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 23 | ✅ |
@@ -1301,9 +1301,9 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Lines and local user authentication | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.a (5.1)** Lines and local user authentication | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.1.b (5.1)** Authentication and authorization using AAA | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.2.a (5.2)** ACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.a (5.2)** ACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.2.b (5.2)** CoPP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3** Describe REST API security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.4.a (5.4)** Threat defense | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 3 (FIA) | 22 | ✅ |
@@ -1406,18 +1406,18 @@ Status: **no-public-exam** · Source: [https://support.kaspersky.com/KSC/15.1/en
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Architecture: Administration Server, database, Network Agent, consoles, hierarchy, distribution points | [01-architecture-and-deployment](kaspersky/01-architecture-and-deployment/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **1.2** Installation and initial configuration of the Administration Server and Web Console | [01-architecture-and-deployment](kaspersky/01-architecture-and-deployment/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
-| **1.3** Device discovery and managed groups (moving rules) | [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.4** Deployment of Network Agent and Kaspersky Endpoint Security (installation packages, remote installation tasks) | [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.5** Policies, policy profiles and inheritance | [03-policies-tasks-and-profiles](kaspersky/03-policies-tasks-and-profiles/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.6** Tasks: update, virus scan, install application, scheduling | [03-policies-tasks-and-profiles](kaspersky/03-policies-tasks-and-profiles/README.md) | 2 (F) | 0 | 🟡 needs labs, questions |
-| **1.7** Kaspersky Endpoint Security protection components (threat protection, firewall, exploit prevention, behavior detection) | [04-endpoint-protection-components](kaspersky/04-endpoint-protection-components/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.8** Security controls: application, device and web control; encryption | [04-endpoint-protection-components](kaspersky/04-endpoint-protection-components/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.9** Updates: repository, update sources and distribution points | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.10** Vulnerability and patch management, application inventory | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
+| **1.1** Architecture: Administration Server, database, Network Agent, consoles, hierarchy, distribution points | [01-architecture-and-deployment](kaspersky/01-architecture-and-deployment/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.2** Installation and initial configuration of the Administration Server and Web Console | [01-architecture-and-deployment](kaspersky/01-architecture-and-deployment/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.3** Device discovery and managed groups (moving rules) | [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **1.4** Deployment of Network Agent and Kaspersky Endpoint Security (installation packages, remote installation tasks) | [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.5** Policies, policy profiles and inheritance | [03-policies-tasks-and-profiles](kaspersky/03-policies-tasks-and-profiles/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.6** Tasks: update, virus scan, install application, scheduling | [03-policies-tasks-and-profiles](kaspersky/03-policies-tasks-and-profiles/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **1.7** Kaspersky Endpoint Security protection components (threat protection, firewall, exploit prevention, behavior detection) | [04-endpoint-protection-components](kaspersky/04-endpoint-protection-components/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.8** Security controls: application, device and web control; encryption | [04-endpoint-protection-components](kaspersky/04-endpoint-protection-components/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.9** Updates: repository, update sources and distribution points | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **1.10** Vulnerability and patch management, application inventory | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **1.11** Monitoring: dashboards, events, notifications, reports and SIEM export | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md) | 1 (F) | 0 | 🟡 needs labs, questions |
-| **1.12** Maintenance: Administration Server backup and restore, upgrade, troubleshooting of connectivity | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md), [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 3 (F) | 0 | 🟡 needs labs, questions |
+| **1.12** Maintenance: Administration Server backup and restore, upgrade, troubleshooting of connectivity | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md), [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 5 (FA) | 0 | 🟡 needs labs, questions |
 
 <a id="scor-350-701-v20"></a>
 
@@ -1556,20 +1556,20 @@ Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_cours
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Articulate Veeam's data protection strategy | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2** Explain the role of each of Veeam's core components | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.3** Configure and manage the Veeam Software Appliance | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4** Given a scenario, configure a backup job and backup copy job | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.5** Protect physical servers with Veeam agents | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.6** Configure unstructured data backup jobs (NAS/SMB shares, etc) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1** Articulate Veeam's data protection strategy | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 2 (FI) | 0 | 🟡 needs labs, questions |
+| **1.2** Explain the role of each of Veeam's core components | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **1.3** Configure and manage the Veeam Software Appliance | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.4** Given a scenario, configure a backup job and backup copy job | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 5 (FI) | 0 | 🟡 needs labs, questions |
+| **1.5** Protect physical servers with Veeam agents | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 3 (FA) | 0 | 🟡 needs labs, questions |
+| **1.6** Configure unstructured data backup jobs (NAS/SMB shares, etc) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
 | **1.7** Describe Veeam's replication capabilities | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 1 | 0 | 🟡 needs labs, questions |
 | **1.8** Determine appropriate use case for backups, replicas and continuous data protection | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 1 | 0 | 🟡 needs labs, questions |
-| **1.9** Ensure backup recoverability by leveraging SureBackup and immutable repositories | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.10** Describe Veeam security concepts and how to implement within the product | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md), [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 | 0 | 🟡 needs labs, questions |
+| **1.9** Ensure backup recoverability by leveraging SureBackup and immutable repositories | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (I) | 0 | 🟡 needs labs, questions |
+| **1.10** Describe Veeam security concepts and how to implement within the product | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md), [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 5 (I) | 0 | 🟡 needs labs, questions |
 | **1.11** Configure malware detection and explain how to remediate | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 2 | 0 | 🟡 needs labs, questions |
-| **1.12** Given a scenario, recover data from backups for VMs, agents and applications | [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.12** Given a scenario, recover data from backups for VMs, agents and applications | [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 2 (A) | 0 | 🟡 needs labs, questions |
 | **1.13** Articulate the enterprise products Veeam has developed plug-ins for | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **1.14** Describe how to monitoring, reporting and alerting function | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 1 | 0 | 🟡 needs labs, questions |
 | **1.15** Implement the enterprise manager | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 1 | 0 | 🟡 needs labs, questions |
+| **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 4 (IA) | 0 | 🟡 needs labs, questions |
 

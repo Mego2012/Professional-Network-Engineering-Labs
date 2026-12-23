@@ -24,6 +24,8 @@ problem here, then study filtering and troubleshooting in depth there.
 |---|---|---|
 | Redistribution mechanics, seed metrics | ENARSI 300-410 v1.1 (not ENCOR v1.2) | Key Concepts |
 | Mutual redistribution, tags, route maps | ENARSI 300-410 v1.1 | Configuration Reference; Lab 06-01 |
+| Single-point redistribution, seed metrics, E1/E2, external summaries | ENARSI 300-410 v1.1 (1.2, 1.4, 1.5) | Lab 06-02 |
+| OSPF ↔ BGP redistribution at the Internet edge, default route, aggregation | ENARSI 300-410 v1.1 (1.2, 1.4, 1.5, 1.11.e); eBGP neighbor part ENCOR v1.2 3.2.c | Lab 06-03 |
 | AD and metric comparison of OSPF and EIGRP | ENCOR v1.2 Infrastructure / Layer 3 (concepts) | Key Concepts → AD problems |
 
 > **Supplementary — not on the current ENCOR blueprint.** Confirm both exam
@@ -234,9 +236,11 @@ ENARSI 300-410. It is not an objective on ENCOR 350-401 v1.2.
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-06-01-ospf-eigrp-mutual-redistribution](labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | Supplementary | OSPF ↔ EIGRP mutual redistribution at two boundary routers, seed metrics, tags |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-06-02-single-point-redistribution-seed-metrics](labs/encor-lab-06-02-single-point-redistribution-seed-metrics/README.md) | 1 Fundamentals | Supplementary | One ASBR: connected/static/OSPF/EIGRP redistribution, seed metrics, `subnets`, E1 vs E2, external summary (ENARSI 1.2, 1.4, 1.5) |
+| [encor-lab-06-03-bgp-ospf-edge-redistribution](labs/encor-lab-06-03-bgp-ospf-edge-redistribution/README.md) | 2 Intermediate | Supplementary + ENCOR 3.2.c | Internet edge: eBGP neighbor, OSPF → BGP (match external, MED, origin), outbound prefix list, aggregate, BGP → OSPF, default-information originate (ENARSI 1.2, 1.4, 1.5, 1.11.e) |
+| [encor-lab-06-01-ospf-eigrp-mutual-redistribution](labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) | 3 Advanced | Supplementary | OSPF ↔ EIGRP mutual redistribution at two boundary routers, tags, AD-induced hairpin, multi-fault troubleshooting (ENARSI 1.1–1.4) |
 
 Continue with [ENARSI 05 — Route Redistribution](../../enarsi/05-route-redistribution/README.md)
 and [ENARSI 04 — Route Maps and Prefix Lists](../../enarsi/04-route-maps-and-prefix-lists/README.md).

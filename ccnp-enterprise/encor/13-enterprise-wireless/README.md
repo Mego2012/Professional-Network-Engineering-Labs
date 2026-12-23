@@ -23,6 +23,11 @@ has to design switch ports for APs, integrate WLCs with AAA and troubleshoot roa
 | Wireless security: EAP, WebAuth, PSK | 5.4 | Removed — Supplementary |
 | 802.1X on wired ports | 5.x (NAC) | Still in scope — see [Module 14](../14-network-security/README.md) |
 
+Because wireless was **reduced to zero objectives in ENCOR v1.2**, the labs of this module map only to objectives that
+still exist in the repository's registries: the CCNA 200-301 wireless objectives (v1.1 1.11, 2.7, 5.9 and v2.0 1.5,
+1.6, 2.2.b), the ENCOR v1.2 trunking objective 3.1.a where an AP or WLC uplink trunk is configured and verified, and
+ENARSI 4.4 for DHCP option 43. They count as supplementary for ENCOR.
+
 ## Key Concepts
 
 ### RF fundamentals
@@ -340,9 +345,14 @@ Neighbour reports: the AP tells the client which neighbouring APs/channels exist
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [encor-lab-13-01-c9800-wpa3-enterprise](labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) | Catalyst 9800-CL with WPA3-Enterprise (802.1X/RADIUS) and WPA3/WPA2 transition PSK guest WLAN, profiles and tags, plus the distribution switch with AP ports, option 43 and WLC trunk. |
+| Lab | Level | Description | Objectives practised |
+|---|---|---|---|
+| [encor-lab-13-02-rf-design-and-wpa3-personal-hwsim](labs/encor-lab-13-02-rf-design-and-wpa3-personal-hwsim/README.md) | 1 Fundamentals | RF math and a script-checked channel/power plan (overlap, CCI, DFS, EIRP), regulatory domains with `iw`, then a hostapd autonomous AP on `mac80211_hwsim` virtual radios: WPA3-Personal (SAE, PMF) and a WPA2/WPA3 transition guest SSID on VLANs over a trunk; frame capture of beacons, SAE and the 4-way handshake. No Wi-Fi hardware. | CCNA v1.1 1.11.a–d, 2.7, 5.9; CCNA v2.0 1.5.a–d, 1.6, 2.2.b; ENCOR v1.2 3.1.a |
+| [encor-lab-13-01-c9800-wpa3-enterprise](labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) | 2 Intermediate | Catalyst 9800-CL with WPA3-Enterprise (802.1X/RADIUS) and WPA3/WPA2 transition PSK guest WLAN, profiles and tags, plus the distribution switch with AP ports, option 43 and WLC trunk. Client tests need a physical AP. | ENCOR v1.2 3.1.a; ENARSI 4.4; CCNA v1.1 1.11.b, 2.7, 5.9; CCNA v2.0 1.5.c, 2.2.b |
+| [encor-lab-13-03-wpa3-enterprise-ft-roaming-hwsim](labs/encor-lab-13-03-wpa3-enterprise-ft-roaming-hwsim/README.md) | 3 Advanced | WPA3-Enterprise with FreeRADIUS (PEAP, lab CA, server validation), two virtual APs with 802.11r and 802.11v, roam-time measurement (full 802.1X vs PMKSA/OKC vs FT) under emulated RADIUS latency, multi-fault ticket. | CCNA v1.1 1.11.d, 5.9; CCNA v2.0 1.5.c, 1.6 |
+
+Labs 13-02 and 13-03 use the Linux `mac80211_hwsim` driver, so they need no Wi-Fi hardware and no controller licence;
+Lab 13-01 needs a Catalyst 9800-CL image obtained under your own Cisco entitlement or evaluation terms.
 
 ## References
 

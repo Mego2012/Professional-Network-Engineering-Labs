@@ -1,0 +1,31 @@
+id: encor-lab-06-02-single-point-redistribution-seed-metrics
+title: Single-Point Redistribution - Connected, Static, OSPF and EIGRP Seed Metrics, E1 vs E2 and External Summaries
+track: ccnp-encor
+module: 06-route-redistribution
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "Supplementary - not on ENCOR 350-401 v1.2"
+  - "ENARSI 300-410 v1.1: 1.2 route maps, 1.4 redistribution, 1.5 summarization"
+scope: supplementary
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "3 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  One boundary router (R2) joins an OSPF area and a named-mode EIGRP AS. The learner injects connected and
+  static routes selectively with route maps, proves that EIGRP needs a seed metric while OSPF uses 20 (E2),
+  compares E1 and E2 metrics, sees why IOS 15 needs the subnets keyword and summarizes external routes on the ASBR.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "OSPF internal, redistributes one connected LAN"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "ASBR / single redistribution point"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "EIGRP internal (named mode)"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.23.0/30", note: "EIGRP AS 100"}
+objectives:
+  - "enarsi-300-410-v1.1:1.2"
+  - "enarsi-300-410-v1.1:1.4"
+  - "enarsi-300-410-v1.1:1.5"

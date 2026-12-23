@@ -6,10 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-06-01-ospf-eigrp-mutual-redistribution` |
 | Track / Module | CCNP ENCOR — [06 Route Redistribution](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML |
-| Image | Cisco IOSv 15.9(3)M (all routers) |
+| Requirements | Cisco IOSv 15.9(3)M on all routers (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Exam mapping | Supplementary — ENARSI 300-410 v1.1 route redistribution; reinforces ENCOR AD/metric concepts |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -263,3 +264,10 @@ for the partner route. Configs: [R1](configs/final/R1.cfg) ·
 - The long-term goal of a migration is to remove redistribution, not to perfect it.
 
 > **ملاحظة:** الوسوم (tags) تمنع عودة المسار إلى مجاله الأصلي، أما مشكلة الـ AD فتُحل بتعديل `distance` على راوترات الحدود فقط.
+
+## 14. Cleanup and Reset
+
+1. Undo the faults: restore the `metric` and `subnets` keywords, `distance ospf external 171` and `route-map OSPF-TO-EIGRP deny 10` on R2 and R3.
+2. To remove redistribution only: on R2 and R3 `router ospf 1` → `no redistribute eigrp 100` and `no distance ospf external 171`; `router eigrp 100` → `no redistribute ospf 1`; `no route-map EIGRP-TO-OSPF` and `no route-map OSPF-TO-EIGRP`. On R4 `no ip route 172.16.44.0 255.255.255.0 Null0`.
+3. Full reset: `write erase` and `reload` without saving on R1–R4.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution --replace`. CML: Stop → Wipe → Delete the lab.

@@ -4,10 +4,12 @@
 |---|---|
 | Lab ID | `encor-lab-13-01-c9800-wpa3-enterprise` |
 | Track / Module | CCNP ENCOR — [13 Enterprise Wireless](../../README.md) (Supplementary) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), CML, EVE-NG (Catalyst 9800-CL + IOSvL2); a physical Catalyst 9100 AP for client tests |
-| Exam mapping | Supplementary — removed from ENCOR 350-401 v1.2 (was v1.1 1.3, 3.3, 5.4) |
+| Requirements | Catalyst 9800-CL 17.9+ (your own Cisco entitlement/evaluation), IOSvL2 15.2, FreeRADIUS 3 on Ubuntu (free) or Windows NPS (evaluation); optional physical Catalyst 9100 AP for client tests |
+| Exam mapping | Supplementary — removed from ENCOR 350-401 v1.2 (was v1.1 1.3, 3.3, 5.4); trunk troubleshooting ENCOR v1.2 3.1.a; DHCP option 43 ENARSI 4.4; CCNA 200-301 v1.1 1.11.b, 2.7, 5.9 / v2.0 1.5.c, 2.2.b |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
 > **Limitations.** The Catalyst 9800-CL image is downloadable from Cisco with a
@@ -312,3 +314,11 @@ guest Internet-only ACL. Configs: [WLC1](configs/final/WLC1.cfg) · [DSW1](confi
 - Without a physical AP, validate the controller and AAA path and be honest about what was not tested.
 
 > **ملاحظة:** في وضع Local تصل بيانات العملاء إلى الـ WLC داخل نفق CAPWAP، لذلك يجب أن تكون شبكات VLAN 10 و 30 مسموحة على الـ trunk الخاص بالـ WLC وليس على منفذ الـ AP.
+
+## 14. Cleanup and Reset
+
+1. Undo the faults: restore option 43 in pool AP-MGMT, align the RADIUS secret in `clients.conf` with the WLC key, `switchport trunk allowed vlan 10,30,99` on DSW1 Gi0/0.
+2. WLC1 partial reset: `no ap 0000.5e00.5301`, `no wireless tag policy HQ-POLICY-TAG`, `no wireless tag site HQ-SITE-TAG`, `no wireless profile policy CORP-POLICY`, `no wireless profile policy GUEST-POLICY`, `no wlan CORP-WPA3`, `no wlan GUEST-PSK` (shut the WLANs and policy profiles first if the CLI refuses).
+3. Full reset: WLC1 `write erase` and `reload` (the 9800-CL then starts the day-0 dialog again); DSW1 `write erase`, `delete flash:vlan.dat`, `reload`. On SRV-RAD1 remove the `WLC1` client block from `/etc/freeradius/3.0/clients.conf` and restart FreeRADIUS.
+4. Physical AP: `capwap ap erase all` (or reset to factory defaults with the mode button) before reusing it in another lab.
+5. GNS3: stop the nodes and delete the project, or rebuild with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise --replace`. CML: Stop → Wipe → Delete the lab.

@@ -1,0 +1,44 @@
+id: encor-lab-13-03-wpa3-enterprise-ft-roaming-hwsim
+title: WPA3-Enterprise with FreeRADIUS, 802.11r Fast Roaming and 802.11v Steering - Measure and Troubleshoot on Virtual Radios
+track: ccnp-encor
+module: 13-enterprise-wireless
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Supplementary - wireless was removed from ENCOR 350-401 v1.2 (was v1.1 3.3.d roaming, 5.4 EAP)"
+  - "CCNA 200-301 v1.1: 1.11.d encryption, 5.9 WPA2/WPA3"
+  - "CCNA 200-301 v2.0: 1.5.c security protocols, 1.6 wireless client troubleshooting on Linux"
+scope: supplementary
+platforms: [gns3, cml, eve-ng, physical, vmware-workstation, virtualbox]
+validation_status: static-review
+requirements:
+  - >-
+      Linux host or VM with the mac80211_hwsim kernel module (Ubuntu 24.04 generic kernel:
+      linux-modules-extra-$(uname -r)); containers and WSL2 cannot load it - free
+  - >-
+      hostapd 2.10+ and wpa_supplicant 2.10+ built with 802.11r, SAE/PMF and EAP support (Ubuntu 24.04
+      packages), FreeRADIUS 3.2, OpenSSL, iw, tcpdump, tshark, isc-dhcp-client, iproute2 tc/netem (Ubuntu
+      archive - free)
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) for SW1; any 802.1Q switch works"
+  - "No Wi-Fi hardware or wireless controller needed; Catalyst 9800 equivalents are listed for comparison only"
+  - "2 emulated nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two hostapd APs on virtual mac80211_hwsim radios serve one WPA3-Enterprise SSID (802.1X-SHA256 + FT-802.1X, PMF
+  required) authenticated by FreeRADIUS with PEAP-MSCHAPv2 and a server certificate from a lab CA that the client
+  validates. The learner measures roaming with full 802.1X, PMKSA caching and 802.11r FT under emulated RADIUS latency
+  (netem), steers the client with an 802.11v BSS Transition request, proves each case from a frame capture and solves
+  a multi-fault ticket (shared secret, certificate trust, PMF, mobility domain, credentials).
+nodes:
+  - name: WLAN-HOST
+    type: server
+    image: Ubuntu 24.04 LTS + mac80211_hwsim, hostapd, wpa_supplicant, FreeRADIUS 3.2
+    role: AP1 (radio 0, ch 1), AP2 (radio 1, ch 6), RADIUS 127.0.0.1, client (radio 2, netns sta); mgmt 10.0.99.20
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Trunk, VLAN 10 gateway and DHCP"}
+links:
+  - {a: "WLAN-HOST:eth0", b: "SW1:Gi0/0", note: "802.1Q trunk 10,99 native 999"}
+objectives:
+  - "ccna-200-301-v1.1:1.11.d"
+  - "ccna-200-301-v1.1:5.9"
+  - "ccna-200-301-v2.0:1.5.c"
+  - "ccna-200-301-v2.0:1.6"

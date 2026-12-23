@@ -1,0 +1,42 @@
+# Lab 13-02 - final solution plan. Check: python3 scripts/check_rf_design.py plan design/channel-plan-final.yaml
+site:
+  name: HQ-FLOOR-2
+  # 60 m x 40 m open-plan office; positions are AP mounting points in metres
+  path_loss_exponent: 3.0        # indoor office estimate (free space = 2.0)
+  cell_radius_m: 15              # farthest client from its AP in the design
+  min_rssi_dbm: -67              # voice/video-grade design target at the cell edge (5 GHz)
+  cci_threshold_dbm: -82         # a neighbour AP on the same channel heard above this = co-channel interference
+  max_eirp_dbm: {"2.4": 20, "5": 23}   # example limits (UNII-1 / 2.4 GHz, ETSI-style); use your country's values
+  min_24_radios: 4               # legacy 2.4 GHz-only clients need a 2.4 GHz overlay
+  avoid_dfs: true                # the site has a weather radar nearby: no DFS channels
+access_points:
+  - name: AP1
+    x_m: 10
+    y_m: 10
+    radio_24: {channel: 1, width_mhz: 20, tx_power_dbm: 4, antenna_gain_dbi: 4, cable_loss_db: 1}
+    radio_5: {channel: 36, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
+  - name: AP2
+    x_m: 30
+    y_m: 10
+    radio_24: {enabled: false}
+    radio_5: {channel: 149, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
+  - name: AP3
+    x_m: 50
+    y_m: 10
+    radio_24: {channel: 6, width_mhz: 20, tx_power_dbm: 4, antenna_gain_dbi: 4, cable_loss_db: 1}
+    radio_5: {channel: 40, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
+  - name: AP4
+    x_m: 10
+    y_m: 30
+    radio_24: {channel: 11, width_mhz: 20, tx_power_dbm: 4, antenna_gain_dbi: 4, cable_loss_db: 1}
+    radio_5: {channel: 153, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
+  - name: AP5
+    x_m: 30
+    y_m: 30
+    radio_24: {enabled: false}
+    radio_5: {channel: 44, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
+  - name: AP6
+    x_m: 50
+    y_m: 30
+    radio_24: {channel: 1, width_mhz: 20, tx_power_dbm: 4, antenna_gain_dbi: 4, cable_loss_db: 1}
+    radio_5: {channel: 48, width_mhz: 20, tx_power_dbm: 14, antenna_gain_dbi: 4, cable_loss_db: 1}
