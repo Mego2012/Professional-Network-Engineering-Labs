@@ -1,0 +1,23 @@
+# TrustSec policy as code - encor-lab-14-16. Source of truth for R2's SGACL matrix.
+# Validate and render:  python3 scripts/sgt_matrix.py policy/sgt-matrix.yaml --check-config configs/final/R2.cfg
+default: DENY-IP          # anything not listed below is denied (default-deny design)
+
+sgts:
+  10: Employees
+  20: Contractors
+  30: Web_Servers
+  40: DB_Servers
+
+rbacls:
+  EMP-TO-WEB: ["permit tcp dst eq 80", "permit tcp dst eq 443", "permit icmp", "deny ip log"]
+  HTTPS-ONLY: ["permit tcp dst eq 443", "deny ip log"]
+  WEB-REPLIES: ["permit tcp src eq 80", "permit tcp src eq 443", "permit icmp", "deny ip log"]
+  WEB-TO-DB: ["permit tcp dst eq 5432", "deny ip log"]
+  DB-REPLIES: ["permit tcp src eq 5432", "deny ip log"]
+  DENY-IP: ["deny ip log"]
+
+matrix:                   # source SGT -> destination SGT -> RBACL
+  10: {30: EMP-TO-WEB}
+  20: {30: HTTPS-ONLY}
+  30: {10: WEB-REPLIES, 20: WEB-REPLIES, 40: WEB-TO-DB}
+  40: {30: DB-REPLIES}

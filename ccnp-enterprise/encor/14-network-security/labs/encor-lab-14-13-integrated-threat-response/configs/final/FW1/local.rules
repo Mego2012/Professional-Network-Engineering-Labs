@@ -1,0 +1,7 @@
+# /etc/suricata/rules/local.rules on FW1 - encor-lab-14-13 (Suricata 6/7, NFQUEUE inline)
+# HOME_NET in suricata.yaml must contain 10.0.10.0/24, 10.0.50.0/24 and 10.0.100.0/24.
+
+drop tls $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB C2 beacon SNI"; flow:to_server; tls.sni; content:"c2.malware.example"; endswith; nocase; sid:1000010; rev:1;)
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB C2 beacon HTTP check-in"; flow:to_server; http.uri; content:"/beacon?id="; startswith; sid:1000011; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"LAB DNS query for C2 domain"; dns.query; content:"malware.example"; nocase; endswith; sid:1000012; rev:1;)
+drop ssh $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB APP-ID SSH to the Internet is not allowed"; flow:to_server; sid:1000001; rev:1;)

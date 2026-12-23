@@ -1,0 +1,38 @@
+id: encor-lab-14-11-open-source-ngfw-ips-dns-layer
+title: NGFW Functions with Open-Source Tools — Inline IPS, Application ID, SNI/URL Filtering and Protective DNS
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: threat defense"
+  - "ENCOR 350-401 v1.2: Security — network security design: next-generation firewall"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 FW1 with two NICs (free): nftables, suricata 6/7 (Ubuntu package or OISF PPA), unbound, jq"
+  - "Ubuntu 22.04/24.04 PC1 and INET (free): curl, openssh, nginx with self-signed certificates on INET"
+  - >-
+      Cisco Secure Firewall (FTD/FMC) is not required; FTD uses the same Snort/Suricata-style inspection concepts
+      and its virtual appliance needs a Cisco licence or evaluation
+summary: >-
+  A Linux router becomes a small next-generation firewall: an nftables stateful policy forces DNS through a
+  protective resolver and queues every permitted flow to Suricata in inline IPS mode. Custom rules identify SSH by
+  protocol on any port, block a category by TLS SNI without decryption, filter an HTTP path, drop an SQL-injection
+  pattern, flag a known-bad file hash and log DNS queries to a blocked domain. The learner verifies each control,
+  analyses eve.json with jq and discusses fail-open versus fail-closed inspection.
+nodes:
+  - {name: FW1, type: firewall, image: "Ubuntu Linux 22.04 + nftables + Suricata + unbound", role: "NGFW 10.0.10.1 / 10.255.1.2"}
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Edge router"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04", role: "10.0.10.10 inside user"}
+  - {name: INET, type: server, image: "Ubuntu Linux 22.04 (nginx, sshd)", role: "203.0.113.2 Internet web/SSH host"}
+links:
+  - {a: "PC1:eth0", b: "FW1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "FW1:eth1", b: "R1:Gi2", subnet: "10.255.1.0/30"}
+  - {a: "R1:Gi1", b: "INET:eth0", subnet: "203.0.113.0/30"}
+objectives:
+  - "encor-350-401-v1.2:5.4.a"
+  - "encor-350-401-v1.2:5.4.c"

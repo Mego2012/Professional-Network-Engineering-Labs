@@ -367,6 +367,21 @@ Classification, propagation and enforcement. SXP (SGT Exchange Protocol) propaga
 | Lab | Description |
 |---|---|
 | [encor-lab-14-01-infrastructure-security](labs/encor-lab-14-01-infrastructure-security/README.md) | Edge router with TACACS+/RADIUS AAA, VTY hardening, iACL, CoPP, strict/loose uRPF and NAT; access switch with 802.1X + MAB and CoA. |
+| [encor-lab-14-02-device-access-local-radius](labs/encor-lab-14-02-device-access-local-radius/README.md) | Fundamentals — local users and privilege levels, secured lines, SSH, login block-for, AAA with RADIUS (FreeRADIUS) and local fallback. |
+| [encor-lab-14-03-acl-copp-fundamentals](labs/encor-lab-14-03-acl-copp-fundamentals/README.md) | Fundamentals — standard, extended, named and time-based ACLs; first CoPP policy with police/monitor and verification. |
+| [encor-lab-14-04-tacacs-command-authorization](labs/encor-lab-14-04-tacacs-command-authorization/README.md) | Intermediate — TACACS+ (tac_plus) per-command authorization and accounting vs RADIUS, fallback behaviour, packet comparison. |
+| [encor-lab-14-05-edge-iacl-ipv6-copp-tuning](labs/encor-lab-14-05-edge-iacl-ipv6-copp-tuning/README.md) | Intermediate — object-group infrastructure ACL, IPv6 edge ACL with ND, dual-stack CoPP tuning for BGP/OSPF/ND. |
+| [encor-lab-14-06-securing-restconf-https-aaa](labs/encor-lab-14-06-securing-restconf-https-aaa/README.md) | Fundamentals — REST API security: HTTPS-only RESTCONF, trustpoint and TLS version, AAA authz, API access-class, secure Python client. |
+| [encor-lab-14-07-api-token-rbac-rate-limit](labs/encor-lab-14-07-api-token-rbac-rate-limit/README.md) | Intermediate — REST API tokens, expiry, RBAC, rate limiting and audit with a mock controller and resilient Python client. |
+| [encor-lab-14-08-mtls-api-gateway-troubleshooting](labs/encor-lab-14-08-mtls-api-gateway-troubleshooting/README.md) | Advanced — mutual-TLS API gateway (nginx) with lab CA, CRL, per-identity authorization and rate limits; certificate troubleshooting tickets. |
+| [encor-lab-14-09-zbfw-layered-threat-defense](labs/encor-lab-14-09-zbfw-layered-threat-defense/README.md) | Fundamentals — layered threat defense with IOS XE zone-based firewall, self zone, anti-spoofing, logging; NGFW gap analysis. |
+| [encor-lab-14-10-endpoint-security-fundamentals](labs/encor-lab-14-10-endpoint-security-fundamentals/README.md) | Fundamentals — endpoint security controls on Linux (host firewall, ClamAV, auditd, posture script) plus DHCP snooping/DAI/port security. |
+| [encor-lab-14-11-open-source-ngfw-ips-dns-layer](labs/encor-lab-14-11-open-source-ngfw-ips-dns-layer/README.md) | Intermediate — NGFW functions with nftables + Suricata inline (app-ID, SNI/URL filtering, IPS, file hash) and protective DNS. |
+| [encor-lab-14-12-endpoint-telemetry-nac-quarantine](labs/encor-lab-14-12-endpoint-telemetry-nac-quarantine/README.md) | Intermediate — EDR-style telemetry and posture drive MAB/RADIUS VLAN assignment and CoA quarantine via a Python decision engine. |
+| [encor-lab-14-13-integrated-threat-response](labs/encor-lab-14-13-integrated-threat-response/README.md) | Advanced — end-to-end threat response: IPS alert → incident record → IOC block → CoA quarantine; five-fault troubleshooting. |
+| [encor-lab-14-14-macsec-fundamentals-linux](labs/encor-lab-14-14-macsec-fundamentals-linux/README.md) | Fundamentals — MACsec with static SAKs and MKA PSK on Linux; SecTAG/ICV on the wire, MTU overhead, replay and attacker tests. |
+| [encor-lab-14-15-trustsec-sgt-sgacl-inline-tagging](labs/encor-lab-14-15-trustsec-sgt-sgacl-inline-tagging/README.md) | Intermediate — TrustSec on IOS XE: static SGT classification, inline tagging, SGACL matrix enforcement and counters. |
+| [encor-lab-14-16-trustsec-sxp-matrix-macsec-design](labs/encor-lab-14-16-trustsec-sxp-matrix-macsec-design/README.md) | Advanced — SXP propagation, default-deny SGT matrix as code with validator/drift check, MACsec placement design, multi-fault troubleshooting. |
 
 ## References
 

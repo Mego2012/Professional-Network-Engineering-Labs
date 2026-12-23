@@ -1,0 +1,35 @@
+id: encor-lab-14-12-endpoint-telemetry-nac-quarantine
+title: Endpoint Telemetry and Posture Driving Network Access — MAB, RADIUS VLAN Assignment and CoA Quarantine
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: endpoint security"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - MAB, RADIUS VLAN
+      assignment and CoA should be confirmed on your IOSvL2 release; a physical Catalyst access switch behaves as
+      documented
+  - "Ubuntu 22.04/24.04 SRV-AAA (free) with freeradius, freeradius-utils (radclient), nginx and Python 3.10+"
+  - "Ubuntu 22.04/24.04 PC1 (free) with a fixed MAC address 52:54:00:0a:01:0a and the posture script from Lab 14-10"
+  - "Cisco ISE and Cisco Secure Endpoint are not required; the README maps their roles to FreeRADIUS and the sample event feed"
+summary: >-
+  Endpoint security signals decide network access. A switch port uses MAB with RADIUS-assigned VLANs and accepts
+  RADIUS Change of Authorization. A Python decision engine reads an EDR-style event export and posture reports,
+  classifies each endpoint as allow, monitor, remediate or quarantine, rewrites a FreeRADIUS include file and sends a
+  CoA bounce-host-port with radclient so the endpoint lands in a quarantine VLAN that can reach only the remediation
+  server. The learner verifies the sessions, the accounting trail and the release from quarantine.
+nodes:
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "NAC access switch and gateway"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04", role: "Endpoint, MAC 52:54:00:0a:01:0a, DHCP"}
+  - {name: SRV-AAA, type: server, image: "Ubuntu Linux 22.04 + FreeRADIUS 3 + nginx", role: "10.0.100.20 RADIUS, CoA client, remediation web, DNS"}
+links:
+  - {a: "SW1:Gi0/0", b: "PC1:eth0", subnet: "10.0.10.0/24 or 10.0.50.0/24 (assigned by RADIUS)"}
+  - {a: "SW1:Gi0/1", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.4.b"

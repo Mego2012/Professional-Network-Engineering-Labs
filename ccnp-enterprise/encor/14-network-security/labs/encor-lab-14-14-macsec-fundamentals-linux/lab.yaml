@@ -1,0 +1,38 @@
+id: encor-lab-14-14-macsec-fundamentals-linux
+title: MACsec Fundamentals — Static SAKs and MKA with a Pre-Shared Key on Linux, Seen on the Wire
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: MACsec"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Ubuntu 22.04/24.04 H1, H2 and ATTACKER (free) with iproute2, tcpdump and wpasupplicant (MKA needs a
+      wpa_supplicant built with MACsec support, which the Ubuntu package is); the macsec kernel module must load
+      (modprobe macsec)
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference platform image; IOL-L2 on CML-Free; any L2 switch works because MACsec is transparent to it)"
+  - "Wireshark on the emulator host for link captures"
+summary: >-
+  First contact with IEEE 802.1AE MACsec without special hardware. Two Linux hosts build a MACsec secure channel
+  with static secure association keys, the learner captures plaintext and protected frames (EtherType 0x88E5, SecTAG,
+  ICV), measures the 32-byte overhead and its MTU effect, shows that an attacker in the same VLAN cannot talk to or
+  inject into the protected channel, and observes replay protection and packet-number counters. The keys are then
+  automated with MKA (802.1X-2010) using a pre-shared CAK/CKN on a direct link, and the learner compares the
+  approaches and maps them to Cisco switch MACsec (switch-to-host and switch-to-switch).
+nodes:
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "VLAN 20 access switch, transparent to MACsec"}
+  - {name: H1, type: vm, image: "Ubuntu Linux 22.04", role: "MACsec peer A; eth0 static SA via SW1, eth1 MKA direct link"}
+  - {name: H2, type: vm, image: "Ubuntu Linux 22.04", role: "MACsec peer B"}
+  - {name: ATTACKER, type: workstation, image: "Ubuntu Linux 22.04", role: "Same VLAN, no keys"}
+links:
+  - {a: "SW1:Gi0/0", b: "H1:eth0", subnet: "VLAN 20 - 192.168.20.0/24 plain, 10.20.0.0/24 inside macsec0"}
+  - {a: "SW1:Gi0/1", b: "H2:eth0", subnet: "VLAN 20"}
+  - {a: "SW1:Gi0/2", b: "ATTACKER:eth0", subnet: "VLAN 20"}
+  - {a: "H1:eth1", b: "H2:eth1", subnet: "10.21.0.0/24 inside the MKA-built MACsec interface"}
+objectives:
+  - "encor-350-401-v1.2:5.4.d"

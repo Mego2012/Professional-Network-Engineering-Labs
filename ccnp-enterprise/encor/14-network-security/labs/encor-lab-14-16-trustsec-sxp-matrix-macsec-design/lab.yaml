@@ -1,0 +1,43 @@
+id: encor-lab-14-16-trustsec-sxp-matrix-macsec-design
+title: TrustSec with SXP, a Default-Deny SGT Matrix as Code, and MACsec Placement — Design and Multi-Fault Troubleshooting
+track: ccnp-encor
+module: 14-network-security
+level: advanced
+difficulty: expert
+estimated_time_minutes: 240
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: TrustSec and MACsec"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Cisco Catalyst 8000V 17.x for R1 and R2 (CML reference platform image; GNS3/EVE-NG need a legally obtained
+      image). SXP and SGACL enforcement support depends on platform and release - check the feature navigator; on an
+      unsupported image do the TrustSec part as a configuration/design exercise
+  - >-
+      Ubuntu 22.04/24.04 EMP, SRV-WEB, SRV-DB (free); SRV-WEB and SRV-DB need wpasupplicant and the macsec kernel
+      module; SRV-DB runs PostgreSQL or any listener on TCP 5432 (nc -lk 5432 is enough)
+  - "Python 3.10+ with PyYAML on the learner workstation for scripts/sgt_matrix.py"
+  - "Complete Labs 14-14 (MACsec) and 14-15 (TrustSec inline tagging) first"
+summary: >-
+  An advanced TrustSec and MACsec design lab. Bindings are propagated with SXP instead of inline tagging; the SGT
+  matrix is kept as YAML, validated by a Python checker (undefined groups, address-based entries, stateless return
+  traffic under default-deny) and rendered into IOS XE configuration that is checked for drift against the router.
+  A backend server-to-server link is protected with MACsec MKA, and the learner writes a placement design for
+  MACsec (host links, uplinks, WAN) and TrustSec propagation. A final round injects five simultaneous faults across
+  SXP, classification, the matrix and MKA for the learner to diagnose and fix.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R1.cfg, role: "Classification, SXP speaker"}
+  - {name: R2, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R2.cfg, role: "SXP listener, default-deny SGACL enforcement"}
+  - {name: EMP, type: workstation, image: "Ubuntu Linux 22.04", role: "Employee 10.0.10.10 (SGT 10) + contractor alias 10.0.10.20 (SGT 20)"}
+  - {name: SRV-WEB, type: server, image: "Ubuntu Linux 22.04 (nginx)", role: "10.0.30.10 (SGT 30); eth1 MACsec backend 10.0.40.1"}
+  - {name: SRV-DB, type: server, image: "Ubuntu Linux 22.04 (TCP 5432)", role: "10.0.31.20 (SGT 40); eth1 MACsec backend 10.0.40.2"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.0.0/30 (SXP TCP 64999)"}
+  - {a: "R1:GigabitEthernet2", b: "EMP:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R2:GigabitEthernet2", b: "SRV-WEB:eth0", subnet: "10.0.30.0/24"}
+  - {a: "R2:GigabitEthernet3", b: "SRV-DB:eth0", subnet: "10.0.31.0/24"}
+  - {a: "SRV-WEB:eth1", b: "SRV-DB:eth1", subnet: "10.0.40.0/30 inside MACsec (MKA PSK)"}
+objectives:
+  - "encor-350-401-v1.2:5.4.d"

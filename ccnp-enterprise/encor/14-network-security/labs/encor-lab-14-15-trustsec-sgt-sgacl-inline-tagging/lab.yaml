@@ -1,0 +1,40 @@
+id: encor-lab-14-15-trustsec-sgt-sgacl-inline-tagging
+title: Cisco TrustSec on IOS XE — Static SGT Classification, Inline Tagging and SGACL Enforcement
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: TrustSec"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Cisco Catalyst 8000V 17.x for R1 and R2 (CML reference platform image; GNS3/EVE-NG need a legally obtained
+      image). TrustSec inline tagging and SGACL enforcement support differs by platform and release - check the
+      feature navigator for your image; on an unsupported image do the tasks as a configuration and design exercise.
+      IOL-XE support for cts is not assumed
+  - "Ubuntu 22.04/24.04 EMP, CON and SRV (free); SRV runs nginx on 80/443 and sshd"
+  - "Cisco ISE is not required: SGTs and SGACLs are configured statically; the README maps each step to its ISE equivalent"
+summary: >-
+  The learner builds a TrustSec domain from scratch on two IOS XE routers: classification with static subnet/host to
+  SGT mappings, propagation with inline tagging (Cisco Meta Data header) on the inter-router link, and enforcement with
+  role-based ACLs applied by the SGT matrix at the egress router. Employees reach the web server on HTTP/HTTPS,
+  contractors on HTTPS only, and the learner proves it with role-based counters, packet captures of the CMD
+  header and policy changes that need no IP addressing changes. Troubleshooting covers a one-sided inline-tagging link,
+  stateless return traffic and an unknown SGT.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R1.cfg, role: "Classification + inline tagging"}
+  - {name: R2, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R2.cfg, role: "Inline tagging + SGACL enforcement"}
+  - {name: EMP, type: workstation, image: "Ubuntu Linux 22.04", role: "Employee 10.0.10.10 (SGT 10)"}
+  - {name: CON, type: workstation, image: "Ubuntu Linux 22.04", role: "Contractor 10.0.11.10 (SGT 20)"}
+  - {name: SRV, type: server, image: "Ubuntu Linux 22.04 (nginx)", role: "Web server 10.0.30.10 (SGT 30)"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.0.0/30 (inline SGT)"}
+  - {a: "R1:GigabitEthernet2", b: "EMP:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet3", b: "CON:eth0", subnet: "10.0.11.0/24"}
+  - {a: "R2:GigabitEthernet2", b: "SRV:eth0", subnet: "10.0.30.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.4.d"

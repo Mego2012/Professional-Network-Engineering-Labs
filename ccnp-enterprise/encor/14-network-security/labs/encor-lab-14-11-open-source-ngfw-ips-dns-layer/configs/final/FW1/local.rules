@@ -1,0 +1,20 @@
+# /etc/suricata/rules/local.rules on FW1 - encor-lab-14-11 (Suricata 6/7, IPS mode via NFQUEUE)
+# Domains are under .example (RFC 2606) and served by the lab INET host only.
+
+# 1. Application identification independent of port: SSH is detected by its protocol, so SSH on TCP 443 is caught too.
+drop ssh $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB APP-ID SSH to the Internet is not allowed"; flow:to_server; sid:1000001; rev:1;)
+
+# 2. URL/category filtering on encrypted traffic without decryption: TLS Server Name Indication.
+drop tls $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB URL-FILTER gambling category SNI"; flow:to_server; tls.sni; content:"casino.example"; endswith; nocase; sid:1000002; rev:1;)
+
+# 3. URL filtering on clear-text HTTP.
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB URL-FILTER blocked download path"; flow:to_server; http.uri; content:"/downloads/keygen"; nocase; sid:1000003; rev:1;)
+
+# 4. IPS signature: SQL injection pattern in an outbound request (e.g. compromised host attacking a site).
+drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB IPS SQL injection UNION SELECT in URI"; flow:to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; sid:1000004; rev:1;)
+
+# 5. File reputation: alert when a downloaded file matches a known-bad SHA-256 list (one hash per line).
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB MALWARE known-bad file hash"; flow:to_client; filesha256:lab-bad-files.sha256; sid:1000005; rev:1;)
+
+# 6. Visibility: log DNS queries for the blocked malware domain (the resolver already answers NXDOMAIN).
+alert dns $HOME_NET any -> any any (msg:"LAB DNS query for blocked malware domain"; dns.query; content:"malware.example"; nocase; endswith; sid:1000006; rev:1;)

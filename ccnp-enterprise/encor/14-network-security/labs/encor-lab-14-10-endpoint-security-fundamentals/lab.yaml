@@ -1,0 +1,34 @@
+id: encor-lab-14-10-endpoint-security-fundamentals
+title: Endpoint Security Fundamentals — Host Firewall, Anti-Malware, Custom Detections, Telemetry and Posture
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: endpoint security"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "Ubuntu 22.04/24.04 endpoint PC1 (free) with nftables, clamav, clamav-daemon, auditd and Python 3.10+"
+  - "Ubuntu 22.04/24.04 PC2 (free) with nmap; Ubuntu SRV-LOG (free) with rsyslog"
+  - "Commercial EDR (e.g. Cisco Secure Endpoint) is not required; its concepts are mapped to the open-source tools in the README"
+summary: >-
+  A Linux endpoint is hardened and instrumented with the building blocks of an endpoint security product: a
+  default-deny host firewall verified by scanning, ClamAV with on-demand scans and quarantine, a hash-based custom
+  detection (the equivalent of a simple custom detection list), auditd execution telemetry forwarded to a central
+  collector, and a posture script that reports compliance as JSON. The access switch adds port security, DHCP snooping
+  and dynamic ARP inspection so a rogue endpoint cannot attack its neighbours.
+nodes:
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch and gateway"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04 (nftables, ClamAV, auditd)", role: "Managed endpoint, DHCP in VLAN 10"}
+  - {name: PC2, type: workstation, image: "Ubuntu Linux 22.04 (nmap)", role: "Unmanaged endpoint / attacker, DHCP in VLAN 10"}
+  - {name: SRV-LOG, type: server, image: "Ubuntu Linux 22.04 (rsyslog)", role: "10.0.100.20 log collector"}
+links:
+  - {a: "SW1:Gi0/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/1", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "SRV-LOG:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.4.b"

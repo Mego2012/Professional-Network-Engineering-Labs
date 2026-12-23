@@ -1,0 +1,43 @@
+id: encor-lab-14-13-integrated-threat-response
+title: Integrated Threat Response — From NGFW Alert to IOC Block and Endpoint Quarantine, with Multi-Fault Troubleshooting
+track: ccnp-encor
+module: 14-network-security
+level: advanced
+difficulty: expert
+estimated_time_minutes: 240
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: threat defense"
+  - "ENCOR 350-401 v1.2: Security — network security design: endpoint security"
+  - "ENCOR 350-401 v1.2: Security — network security design: next-generation firewall"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - MAB/CoA
+      behaviour should be confirmed on your release; a physical Catalyst switch behaves as documented
+  - "Ubuntu 22.04/24.04 FW1 with two NICs (free): nftables, suricata, unbound, jq, Python 3.10+"
+  - "Ubuntu 22.04/24.04 SRV-AAA (free): freeradius, freeradius-utils, nginx; PC1 and INET (free): curl, nginx"
+  - "Builds on Labs 14-11 (NGFW) and 14-12 (NAC quarantine); complete those first"
+summary: >-
+  The NGFW and NAC building blocks of the previous labs are combined into one threat-defense chain. A simulated
+  beacon on PC1 contacts a C2 server; Suricata blocks and alerts; a script turns the alerts into an incident record
+  and blocks the indicator IP in an nftables timeout set; the analyst identifies the endpoint and quarantines it with a
+  RADIUS CoA, adds the domain to protective DNS, verifies containment, and releases the host. A troubleshooting round
+  then injects five simultaneous faults across the chain (HOME_NET, quarantine policy order, CoA key, fail-closed
+  inspection, IOC set) for the learner to find and fix.
+nodes:
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access/NAC switch, gateway"}
+  - {name: FW1, type: firewall, image: "Ubuntu Linux 22.04 + nftables + Suricata + unbound", role: "NGFW 10.255.2.2 / 203.0.113.1"}
+  - {name: SRV-AAA, type: server, image: "Ubuntu Linux 22.04 + FreeRADIUS 3 + nginx", role: "10.0.100.20 RADIUS, CoA, remediation, syslog"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04", role: "Endpoint MAC 52:54:00:0a:01:0a"}
+  - {name: INET, type: server, image: "Ubuntu Linux 22.04 (nginx)", role: "203.0.113.2 web, 203.0.113.66 simulated C2"}
+links:
+  - {a: "SW1:Gi0/0", b: "PC1:eth0", subnet: "10.0.10.0/24 or 10.0.50.0/24 (RADIUS)"}
+  - {a: "SW1:Gi0/1", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+  - {a: "SW1:Gi0/2", b: "FW1:eth0", subnet: "10.255.2.0/30"}
+  - {a: "FW1:eth1", b: "INET:eth0", subnet: "203.0.113.0/30 (+203.0.113.66/32 on INET lo)"}
+objectives:
+  - "encor-350-401-v1.2:5.4.a"
+  - "encor-350-401-v1.2:5.4.b"
+  - "encor-350-401-v1.2:5.4.c"

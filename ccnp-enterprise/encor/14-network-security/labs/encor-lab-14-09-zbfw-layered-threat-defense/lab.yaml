@@ -1,0 +1,36 @@
+id: encor-lab-14-09-zbfw-layered-threat-defense
+title: Layered Threat Defense at the Edge — Zone-Based Firewall, Anti-Spoofing and the Gap to an NGFW
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — network security design: threat defense"
+  - "ENCOR 350-401 v1.2: Security — network security design: next-generation firewall"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+      Cisco Catalyst 8000V 17.x with the Zone-Based Firewall (CML reference platform image; GNS3/EVE-NG need a
+      legally obtained image) - IOL-XE on CML-Free may not support every inspect parameter
+  - "Three Ubuntu 22.04/24.04 nodes (free): PC1 with curl/ssh, SRV-WEB with nginx and openssh-server, INET with hping3, nmap, nginx and openssh-server"
+summary: >-
+  An IOS XE edge router becomes a three-zone stateful firewall (INSIDE, DMZ, OUTSIDE plus self) layered behind an
+  anti-spoofing ACL, with per-flow audit trail, dropped-packet logging and half-open session limits. The learner
+  tests every zone pair, floods the DMZ with SYNs to watch the limits act, then tunnels SSH over TCP 443 to show what a
+  port-based stateful firewall cannot see, and writes an NGFW requirements table (application identification, IPS,
+  URL filtering, malware, TLS decryption, identity) that the next labs implement.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Edge router with ZBFW"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04", role: "10.0.10.10 inside user"}
+  - {name: SRV-WEB, type: server, image: "Ubuntu Linux 22.04 + nginx", role: "10.0.50.10 DMZ web server"}
+  - {name: INET, type: server, image: "Ubuntu Linux 22.04 (hping3, nmap, nginx, sshd)", role: "203.0.113.2 Internet host / attacker"}
+links:
+  - {a: "R1:Gi1", b: "INET:eth0", subnet: "203.0.113.0/30"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:Gi3", b: "SRV-WEB:eth0", subnet: "10.0.50.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.4.a"
+  - "encor-350-401-v1.2:5.4.c"
